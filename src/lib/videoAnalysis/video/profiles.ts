@@ -1,0 +1,97 @@
+import type { JudgeField } from "@/types/videoAnalysis/judge";
+import type { PanelVariant, PanelVariantId, Profile, ProfileId } from "@/types/videoAnalysis/layout";
+
+/** 基準の座標の幅（どの配置も 1080p で書いている） */
+export const BASE_W = 1920;
+
+/**
+ * プレーする場所の配置ごとの座標（1080p）。どれかは、OCR で読んだ目印（anchors）がいちばんよく当てはまるもので決める。
+ * 目印の座標は、実際の動画を OCR したときの文字の枠の中心
+ */
+export const PROFILES: Record<ProfileId, Profile> = {
+  // 1P 側（左端にレーン）
+  "1p-stream": {
+    id: "1p-stream",
+    side: "1P",
+    anchors: [
+      { text: "SUB-LENGTH", x: 226, y: 187 },
+      { text: "NOTES TIME", x: 357, y: 187.5 },
+      { text: "GROOVE GAUGE", x: 101, y: 884 },
+      { text: "HI-SPEED", x: 434.5, y: 952.5 },
+      { text: "SCORE", x: 217.5, y: 951.5 },
+    ],
+    lanes: [
+      [78, 161],
+      [170, 215],
+      [224, 256],
+      [266, 311],
+      [320, 352],
+      [362, 407],
+      [416, 448],
+      [458, 503],
+    ],
+    bandA: { x: 0, y: 285, w: 540, h: 50 },
+    bandB: { x: 0, y: 420, w: 540, h: 50 },
+    judgeLineY: 718,
+    coverBottomY: 220,
+    overlay: { tagX: 514, tagAlign: "left", keyLabelY: 772, emptyPoor: { x: 290, y: 650 } },
+  },
+  // 2P 側（右端にレーン、皿は右）
+  "2p-standard": {
+    id: "2p-standard",
+    side: "2P",
+    anchors: [
+      { text: "GROOVE GAUGE", x: 1809, y: 885 },
+      { text: "HI-SPEED", x: 1503, y: 947.5 },
+      { text: "SCORE", x: 1679, y: 947 },
+    ],
+    lanes: [
+      [1758, 1841],
+      [1411, 1463],
+      [1470, 1503],
+      [1509, 1560],
+      [1566, 1599],
+      [1605, 1655],
+      [1662, 1695],
+      [1701, 1751],
+    ],
+    bandA: { x: 1380, y: 80, w: 540, h: 50 },
+    bandB: { x: 1380, y: 230, w: 540, h: 50 },
+    judgeLineY: 516,
+    coverBottomY: 30,
+    overlay: { tagX: 1398, tagAlign: "right", keyLabelY: 780, emptyPoor: { x: 1600, y: 450 } },
+  },
+};
+
+export const PROFILE_IDS = Object.keys(PROFILES) as ProfileId[];
+
+/** 判定表の各欄の行の高さ（どの並びでも同じ: PG・GR・GD・BD・PR・CB、FAST は GD の行、SLOW は CB の行） */
+const ROWS: Record<Exclude<JudgeField, "fast" | "slow">, number> = { pg: 43, gr: 59, gd: 75, bd: 91, pr: 107, cb: 123 };
+
+const fields = (counts: [number, number], fs: [number, number]): PanelVariant["fields"] => ({
+  pg: [ROWS.pg, ...counts],
+  gr: [ROWS.gr, ...counts],
+  gd: [ROWS.gd, ...counts],
+  bd: [ROWS.bd, ...counts],
+  pr: [ROWS.pr, ...counts],
+  cb: [ROWS.cb, ...counts],
+  fast: [ROWS.gd, ...fs],
+  slow: [ROWS.cb, ...fs],
+});
+
+/** 判定表の並び。どちらかは、左の文字（PG: GR: …）の見本とよく合う方で決める */
+export const PANEL_VARIANTS: Record<PanelVariantId, PanelVariant> = {
+  "fs-right": { id: "fs-right", w: 330, h: 165, fromJudge: { x: -71, y: -24.5 }, fields: fields([64, 124], [140, 195]) },
+  "fs-left": { id: "fs-left", w: 190, h: 150, fromJudge: { x: -131, y: -24 }, fields: fields([114, 176], [10, 66]) },
+};
+
+/** 1 フレームから読む部分（判定表と 2 本の帯）を、縦に詰めて並べた作業用キャンバスでの位置 */
+export function probeLayout(p: Profile, v: PanelVariant) {
+  return {
+    w: Math.max(v.w, p.bandA.w, p.bandB.w),
+    h: v.h + p.bandA.h + p.bandB.h,
+    panel: { x: 0, y: 0 },
+    bandA: { x: 0, y: v.h },
+    bandB: { x: 0, y: v.h + p.bandA.h },
+  };
+}
