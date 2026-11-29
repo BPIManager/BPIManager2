@@ -18,22 +18,40 @@ export type Events = {
 
 const zero = (): JudgeCounts => ({ pg: 0, gr: 0, gd: 0, bd: 0, pr: 0, cb: 0, fast: 0, slow: 0 });
 
+/**
+ * 累計の推移から、増えたフレームを数える。判定表の欄はフレームの途中で 1 つずつ書き換わることがあり、
+ * 差し引きで求める累計（PR − 見逃し など）は一時的に多く出る。のちに下回る値は採らず、その後ずっと保たれる値だけで数える
+ */
+function settledSteps(cum: number[]): number[] {
+  const settled = new Array<number>(cum.length);
+  let min = Infinity;
+  for (let i = cum.length - 1; i >= 0; i--) settled[i] = min = Math.min(min, Math.max(cum[i]!, 0));
+  let last = 0;
+  return settled.map((v) => {
+    const d = Math.max(v - last, 0);
+    last = Math.max(last, v);
+    return d;
+  });
+}
+
 /** 判定表の推移を、フレームごとの増分に分ける */
 export function toEvents(frames: CountFrame[]): Events {
   const hits: HitEvent[] = [];
   const misses: MissEvent[] = [];
   const emptyPoor: number[] = [];
   const fastSlow = new Map<number, [number, number]>();
+  // 見逃し POOR の累計 = CB − BAD、空 POOR の累計 = PR − 見逃し POOR
+  const missSteps = settledSteps(frames.map(({ counts: c }) => c.cb - c.bd));
+  const emptySteps = settledSteps(frames.map(({ counts: c }) => c.pr - (c.cb - c.bd)));
   let prev = zero();
-  for (const { frame, ms, counts } of frames) {
+  frames.forEach(({ frame, ms, counts }, i) => {
     const d = zero();
     for (const k of FIELD_KEYS) d[k] = counts[k] - prev[k];
     prev = counts;
     if (d.fast || d.slow) fastSlow.set(frame, [d.fast, d.slow]);
-    const miss = Math.max(d.cb - d.bd, 0);
-    for (let i = 0; i < miss; i++) misses.push({ frame, ms });
-    for (let i = 0; i < Math.max(d.pr - miss, 0); i++) emptyPoor.push(frame);
-    for (const judge of ["pg", "gr", "gd", "bd"] as const) for (let i = 0; i < d[judge]; i++) hits.push({ frame, ms, judge });
-  }
+    for (let j = 0; j < missSteps[i]!; j++) misses.push({ frame, ms });
+    for (let j = 0; j < emptySteps[i]!; j++) emptyPoor.push(frame);
+    for (const judge of ["pg", "gr", "gd", "bd"] as const) for (let j = 0; j < d[judge]; j++) hits.push({ frame, ms, judge });
+  });
   return { hits, misses, emptyPoor, fastSlow, final: prev };
 }

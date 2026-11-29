@@ -1,13 +1,13 @@
 /// <reference lib="webworker" />
 import { ALL_FORMATS, BlobSource, Input, VideoSampleSink, type InputVideoTrack, type VideoSample } from "mediabunny";
 import digitsJson from "@/constants/videoAnalysis/digits.json";
-import { decodeTemplates, PanelReader } from "@/lib/videoAnalysis/judge/digits";
+import { decodeTemplates, PanelReader, readPanel } from "@/lib/videoAnalysis/judge/digits";
 import { laneBits } from "@/lib/videoAnalysis/lanes/band";
 import { findBga, MOTION_H, MOTION_W, MotionMap } from "@/lib/videoAnalysis/layout/bga";
 import { findPanelNudge, NUDGE_RANGE } from "@/lib/videoAnalysis/layout/refine";
 import type { Layout, LayoutTransform, PanelVariant, Profile, ProfileId } from "@/types/videoAnalysis/layout";
 import type { PanelReading } from "@/types/videoAnalysis/judge";
-import type { ProbeResult, Rect, ScanMessage, ScanRequest, ScanResult } from "@/types/videoAnalysis/video";
+import type { GrayImage, ProbeResult, Rect, ScanMessage, ScanRequest, ScanResult } from "@/types/videoAnalysis/video";
 import { toGray } from "./gray";
 import { LumaReader } from "./luma";
 import { Thumbnailer } from "./thumbnail";
@@ -54,11 +54,12 @@ async function probe(file: File): Promise<ProbeResult> {
 const toVideo = (r: Rect, t: LayoutTransform, dx = 0, dy = 0) => ({ x: (r.x + dx) * t.s + t.dx, y: (r.y + dy) * t.s + t.dy, w: r.w * t.s, h: r.h * t.s });
 
 /** 「JUDGE」の文字が見つからないときの、プレーサイドごとの既定の位置（基準の座標） */
-const DEFAULT_JUDGE: Record<ProfileId, { x: number; y: number }> = { "1p-stream": { x: 1061, y: 939.5 }, "2p-standard": { x: 1311, y: 942 } };
+const DEFAULT_JUDGE: Record<ProfileId, { x: number; y: number }> = { "1p-stream": { x: 1061, y: 939.5 }, "1p-standard": { x: 1061, y: 939.5 }, "2p-standard": { x: 1311, y: 942 } };
 
 /**
  * 判定表の並び（FAST/SLOW が右か左か）と位置を決める。「JUDGE」の文字から見た位置を出発点に、
- * 左の文字（PG: GR: …）の見本と曲の途中の数フレームを照らし合わせ、いちばんよく合う並び・位置を使う
+ * 左の文字（PG: GR: …）の見本と曲の途中の数フレームを照らし合わせて位置を合わせる。
+ * 左の文字はどちらの並びでも同じなので、並びは、その位置で読んだ数字が FAST + SLOW = GR + GD を満たすフレームの多い方にする
  */
 async function locatePanel(sink: VideoSampleSink, t: LayoutTransform, durationMs: number, judge: { x: number; y: number }): Promise<{ variant: PanelVariant; x: number; y: number }> {
   const frames = [];
@@ -66,22 +67,34 @@ async function locatePanel(sink: VideoSampleSink, t: LayoutTransform, durationMs
     const s = await sink.getSample((durationMs / 1000) * p);
     if (s) frames.push(s);
   }
-  let best = { variant: PANEL_VARIANTS["fs-right"], x: judge.x - 71, y: judge.y - 24.5, error: Infinity };
+  let best = { variant: PANEL_VARIANTS["fs-right"], x: judge.x - 71, y: judge.y - 24.5, playing: -1, error: Infinity };
   for (const v of Object.values(PANEL_VARIANTS)) {
     const x0 = Math.round(judge.x + v.fromJudge.x);
     const y0 = Math.round(judge.y + v.fromJudge.y);
     const area: Rect = { x: x0 - NUDGE_RANGE, y: y0 - NUDGE_RANGE, w: v.w + 2 * NUDGE_RANGE, h: v.h + 2 * NUDGE_RANGE };
     const c = new OffscreenCanvas(area.w, area.h);
     const ctx = c.getContext("2d", { willReadFrequently: true })!;
+    let cand = { x: x0, y: y0, error: Infinity };
+    let playing = 0;
     for (const s of frames) {
       const a = toVideo(area, t);
       s.draw(ctx, a.x, a.y, a.w, a.h, 0, 0, area.w, area.h);
-      const r = findPanelNudge(toGray(ctx.getImageData(0, 0, area.w, area.h).data, area.w, 0, 0, area.w, area.h), v.id);
-      if (r.error < best.error) best = { variant: v, x: x0 + r.x, y: y0 + r.y, error: r.error };
+      const gray = toGray(ctx.getImageData(0, 0, area.w, area.h).data, area.w, 0, 0, area.w, area.h);
+      const r = findPanelNudge(gray, v.id);
+      if (isPlaying(readPanel(crop(gray, NUDGE_RANGE + r.x, NUDGE_RANGE + r.y, v.w, v.h), templates, v.fields))) playing++;
+      if (r.error < cand.error) cand = { x: x0 + r.x, y: y0 + r.y, error: r.error };
     }
+    if (playing > best.playing || (playing === best.playing && cand.error < best.error)) best = { variant: v, ...cand, playing };
   }
   for (const s of frames) s.close();
   return best;
+}
+
+/** グレースケール画像の一部を切り出す */
+function crop(img: GrayImage, x: number, y: number, w: number, h: number): GrayImage {
+  const data = new Uint8Array(w * h);
+  for (let j = 0; j < h; j++) data.set(img.data.subarray((y + j) * img.width + x, (y + j) * img.width + x + w), j * w);
+  return { width: w, height: h, data };
 }
 
 async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge: { x: number; y: number } | null, detected: boolean): Promise<ScanResult> {

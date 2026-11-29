@@ -3,7 +3,7 @@ import type { Side } from "./playback";
 import type { Rect } from "./video";
 
 /** プレーする場所（レーン・ゲージなど）の配置の種類。プレーサイドとゲームの画面で決まり、プレイヤーの設定では動かない */
-export type ProfileId = "1p-stream" | "2p-standard";
+export type ProfileId = "1p-stream" | "1p-standard" | "2p-standard";
 
 /** 判定表の並びの種類（FAST/SLOW が右にあるか左にあるか） */
 export type PanelVariantId = "fs-right" | "fs-left";
