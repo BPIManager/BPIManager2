@@ -12,13 +12,11 @@ const SLOT = TAG_H + 4;
 const LIFE_MS = 1600;
 const PUSH_MS = 120;
 
-/** 印を出し始める高さ。レーンカバー（SUD+）の下端の既定値より、判定ラインが上がっていればそれに合わせて上げる */
-const topOf = (scene: Scene, p: Profile) => Math.max(0, Math.min(p.coverBottomY, scene.judgeLineY - 200));
-
 /** 映像の時刻 t に、落ちてくる途中の印と、その高さ（marks は hitMs の昇順） */
-function falling(scene: Scene, t: number, p: Profile): { m: SceneNote; y: number }[] {
+function falling(scene: Scene, t: number): { m: SceneNote; y: number }[] {
   const now = msToPos(scene.tempo, t - scene.offsetMs);
-  const top = topOf(scene, p);
+  // ノーツが見え始める所（レーンカバーの下端）から出す
+  const top = scene.laneTopY;
   const out: { m: SceneNote; y: number }[] = [];
   for (const m of scene.marks) {
     if (m.hitMs < t) continue;
@@ -48,7 +46,7 @@ export function drawMarks(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
   const p = PROFILES[scene.profile];
   ctx.save();
   ctx.textBaseline = "middle";
-  for (const { m, y } of falling(scene, t, p)) {
+  for (const { m, y } of falling(scene, t)) {
     const [x0, x1] = p.lanes[m.lane]!;
     ctx.beginPath();
     ctx.roundRect(x0 - 4, y - 13, x1 - x0 + 9, 20, 5);

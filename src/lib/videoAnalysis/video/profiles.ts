@@ -31,7 +31,6 @@ const P1_STREAM: Profile = {
   ],
   band: { x: 0, w: 540, h: 50 },
   judgeLineY: 718,
-  coverBottomY: 220,
   overlay: { tagX: 514, tagAlign: "left", keyLabelY: 772, emptyPoor: { x: 290, y: 650 } },
 };
 
@@ -69,7 +68,6 @@ export const PROFILES: Record<ProfileId, Profile> = {
     ],
     band: { x: 1380, w: 540, h: 50 },
     judgeLineY: 516,
-    coverBottomY: 30,
     overlay: { tagX: 1398, tagAlign: "right", keyLabelY: 780, emptyPoor: { x: 1600, y: 450 } },
   },
 };

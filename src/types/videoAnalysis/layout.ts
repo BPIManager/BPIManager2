@@ -20,8 +20,6 @@ export type Profile = {
   band: { x: number; w: number; h: number };
   /** 判定ラインの高さの既定値（動画から見つからないとき。LIFT を使うと上がる） */
   judgeLineY: number;
-  /** レーンカバー（SUD+）の下端 */
-  coverBottomY: number;
   /** 重ねて描くものの置き場所 */
   overlay: { tagX: number; tagAlign: "left" | "right"; keyLabelY: number; emptyPoor: { x: number; y: number } };
 };
@@ -51,6 +49,8 @@ export type Layout = {
   bga: Rect | null;
   /** 判定ラインの高さ（基準の座標）。LIFT の高さはプレイヤーごとに違うので、動画の赤い線から測る */
   judgeLineY: number;
+  /** ノーツが見え始める高さ（レーンカバーの下端。基準の座標）。SUD+ の高さもプレイヤーごとに違うので、レーンの動きから測る */
+  laneTopY: number;
   /** プレーする場所を OCR で特定できたか（できなければ、プレーサイドの既定の位置で読んだ） */
   detected: boolean;
 };

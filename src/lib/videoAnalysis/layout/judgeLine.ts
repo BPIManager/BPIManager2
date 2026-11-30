@@ -1,4 +1,5 @@
-import type { Profile } from "@/types/videoAnalysis/layout";
+import type { LayoutTransform, Profile } from "@/types/videoAnalysis/layout";
+import { MOTION_H, MOTION_W } from "./bga";
 import type { Rect } from "@/types/videoAnalysis/video";
 
 /** 判定ラインを探す縦の範囲（基準の座標）。鍵盤より上で、下端の赤いゲージを含めない */
@@ -41,4 +42,29 @@ export function findJudgeLine(frames: ImageData[]): number | null {
   if (!found.length) return null;
   found.sort((a, b) => a - b);
   return found[found.length >> 1]!;
+}
+
+/**
+ * ノーツが見え始める高さ（レーンカバー SUD+ の下端。基準の座標）。SUD+ の高さもプレイヤーが自由に変えられるので、
+ * プレー中の動きの大きさ（MotionMap）で、レーンの上から見て初めてよく動く行を探す。
+ * 曲の途中で SUD+ を動かすとカバーの所も少し揺れるので、レーンの行の揺れ（中央値）の半分を超えた所をカバーの下端とする。
+ * カバーの絵柄が動くスキンでは見分けられず、上端（0）になる
+ * @param std MotionMap.std() の結果
+ */
+export function findLaneTop(std: Float32Array, p: Profile, t: LayoutTransform, videoW: number, videoH: number, judgeY: number): number {
+  const area = judgeLineArea(p);
+  const sx = MOTION_W / videoW;
+  const sy = MOTION_H / videoH;
+  const c0 = Math.max(0, Math.floor((area.x * t.s + t.dx) * sx));
+  const c1 = Math.min(MOTION_W - 1, Math.ceil(((area.x + area.w) * t.s + t.dx) * sx));
+  const last = Math.min(MOTION_H - 1, Math.floor((judgeY * t.s + t.dy) * sy));
+  const rows: number[] = [];
+  for (let r = 0; r <= last; r++) {
+    let sum = 0;
+    for (let c = c0; c <= c1; c++) sum += std[r * MOTION_W + c]!;
+    rows.push(sum / (c1 - c0 + 1));
+  }
+  const median = [...rows].sort((a, b) => a - b)[rows.length >> 1] ?? 0;
+  const r = rows.findIndex((v) => v > median / 2);
+  return r <= 0 ? 0 : Math.max(0, (r / sy - t.dy) / t.s);
 }

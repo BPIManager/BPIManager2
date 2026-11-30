@@ -12,7 +12,7 @@ import { toGray } from "./gray";
 import { LumaReader } from "./luma";
 import { Thumbnailer } from "./thumbnail";
 import { bandsAt, PANEL_VARIANTS, PROFILES, probeLayout } from "./profiles";
-import { findJudgeLine, judgeLineArea } from "@/lib/videoAnalysis/layout/judgeLine";
+import { findJudgeLine, findLaneTop, judgeLineArea } from "@/lib/videoAnalysis/layout/judgeLine";
 import { analysisError } from "@/lib/videoAnalysis/errors";
 
 const templates = decodeTemplates(digitsJson as Record<string, string[]>);
@@ -174,6 +174,7 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       self.postMessage({ type: "progress", done: i, total, thumb } satisfies ScanMessage, thumb ? [thumb] : []);
     }
   }
+  const std = motion.std();
   return {
     width,
     height,
@@ -182,8 +183,9 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       profile: profileId,
       transform: t,
       panel: { variant: panel.variant.id, x: panel.x, y: panel.y },
-      bga: findBga(motion.std(), t, width, height, [lanesRect(profile), PANEL]),
+      bga: findBga(std, t, width, height, [lanesRect(profile), PANEL]),
       judgeLineY,
+      laneTopY: findLaneTop(std, profile, t, width, height, judgeLineY),
       detected,
     } satisfies Layout,
     frameMs: Float64Array.from(frameMs),

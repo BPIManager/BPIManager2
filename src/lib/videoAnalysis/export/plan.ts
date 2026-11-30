@@ -75,6 +75,7 @@ export function buildScene(
     offsetMs: a.offsetMs,
     pxPerPos: m.pxPerPos,
     judgeLineY: m.judgeLineY,
+    laneTopY: scan.layout.laneTopY,
     notes,
     marks: notes.filter((n) => wanted(n, options.marks)).sort((x, y) => x.hitMs - y.hitMs),
     measures: measures.filter((x) => x.n >= 1),

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildTempo, msToPos, posToMs } from "@/lib/videoAnalysis/chart/tempo";
-import { findJudgeLine } from "@/lib/videoAnalysis/layout/judgeLine";
+import { findJudgeLine, findLaneTop } from "@/lib/videoAnalysis/layout/judgeLine";
+import { MOTION_H, MOTION_W } from "@/lib/videoAnalysis/layout/bga";
+import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 
 describe("譜面の位置 ↔ 時刻", () => {
   // 120 BPM で 4 拍（128）進んだところから 240 BPM
@@ -31,5 +33,25 @@ describe("判定ライン（LIFT で高さが変わる）", () => {
 
   it("赤い画素が少ない（エフェクトなど）フレームは使わず、どれにも無ければ null", () => {
     expect(findJudgeLine([frame(400, 620, 380, 0.1)])).toBeNull();
+  });
+});
+
+describe("ノーツが見え始める高さ（SUD+ で変わる）", () => {
+  const profile = PROFILES["1p-stream"];
+  const t = { s: 1, dx: 0, dy: 0 };
+  /** 動きの大きさの地図。上から cover 行は揺れ still、その下は 20 */
+  const map = (cover: number, still: number) => {
+    const std = new Float32Array(MOTION_W * MOTION_H);
+    for (let r = 0; r < MOTION_H; r++) std.fill(r < cover ? still : 20, r * MOTION_W, (r + 1) * MOTION_W);
+    return std;
+  };
+
+  it("動かない行（カバー）の下から見え始める。曲の途中で SUD+ を動かして少し揺れていても、カバーとみなす", () => {
+    expect(findLaneTop(map(17, 0), profile, t, 1920, 1080, 718)).toBe(170);
+    expect(findLaneTop(map(17, 5), profile, t, 1920, 1080, 718)).toBe(170);
+  });
+
+  it("カバーの絵柄も動くときは見分けられないので、上端から", () => {
+    expect(findLaneTop(map(17, 20), profile, t, 1920, 1080, 718)).toBe(0);
   });
 });

@@ -74,6 +74,8 @@ export type Scene = {
   pxPerPos: number;
   /** 判定ラインの高さ（基準の座標。LIFT で動く） */
   judgeLineY: number;
+  /** ノーツが見え始める高さ（基準の座標。SUD+ で動く） */
+  laneTopY: number;
   notes: SceneNote[];
   /** 印を付けるノーツ（notes のうち、MarkFilter で選んだもの） */
   marks: SceneNote[];
