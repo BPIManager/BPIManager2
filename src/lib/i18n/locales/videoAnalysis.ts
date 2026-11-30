@@ -70,10 +70,10 @@ export const videoAnalysisTranslations = {
   "videoAnalysis.error.soflan": { ja: "BPM が変わる曲（ソフラン）にはまだ対応していません", en: "Songs with BPM changes are not supported yet.", "zh-TW": "尚未支援變速（BPM 變化）的曲子。", ko: "BPM이 바뀌는 곡(소프란)은 아직 지원하지 않습니다." },
   "videoAnalysis.error.chartNotReadable": { ja: "この譜面は読めませんでした", en: "This chart could not be read.", "zh-TW": "無法讀取此譜面。", ko: "이 채보를 읽지 못했습니다." },
   "videoAnalysis.error.chartNotFound": {
-    ja: "判定済みのノーツ数（{n}）に合う譜面が、曲名の候補の中に見つかりませんでした。候補から譜面を選んでください",
-    en: "No candidate chart has the judged note count ({n}). Choose a chart from the candidates.",
-    "zh-TW": "候選曲中找不到符合已判定音符數（{n}）的譜面。請從候選中選擇。",
-    ko: "판정된 노트 수({n})에 맞는 채보를 후보 중에서 찾지 못했습니다. 후보에서 채보를 선택해 주세요.",
+    ja: "判定済みのノーツ数（{n}）に合う譜面が、曲名の候補の中に見つかりませんでした。曲を検索して譜面を選んでください",
+    en: "No candidate chart has the judged note count ({n}). Search for the song and choose a chart.",
+    "zh-TW": "候選曲中找不到符合已判定音符數（{n}）的譜面。請搜尋曲目並選擇譜面。",
+    ko: "판정된 노트 수({n})에 맞는 채보를 후보 중에서 찾지 못했습니다. 곡을 검색해 채보를 선택해 주세요.",
   },
   "videoAnalysis.error.noJudgeChange": { ja: "判定表の数字を読み取れませんでした", en: "Could not read the judge panel numbers.", "zh-TW": "無法讀取判定表的數字。", ko: "판정표의 숫자를 읽지 못했습니다." },
   "videoAnalysis.error.noteCountMismatch": {
@@ -99,7 +99,22 @@ export const videoAnalysisTranslations = {
   "videoAnalysis.song.layoutDetected": { ja: "画面の配置: OCR で特定", en: "Layout: detected by OCR", "zh-TW": "畫面配置：由 OCR 判定", ko: "화면 배치: OCR로 특정" },
   "videoAnalysis.song.layoutDefault": { ja: "画面の配置: 既定の位置で読んだ", en: "Layout: default positions", "zh-TW": "畫面配置：使用預設位置", ko: "화면 배치: 기본 위치로 읽음" },
   "videoAnalysis.song.openTextage": { ja: "textage で開く（プレー時の配置）", en: "Open on textage (as played)", "zh-TW": "在 textage 開啟（遊玩時的配置）", ko: "textage에서 열기(플레이 시 배치)" },
-  "videoAnalysis.song.wrongSong": { ja: "曲が違うとき", en: "Wrong song?", "zh-TW": "曲子不對時", ko: "곡이 다를 때" },
+  "videoAnalysis.song.change": { ja: "曲・難易度を選び直す", en: "Change song / chart", "zh-TW": "重新選擇曲目・難度", ko: "곡・난이도 다시 선택" },
+
+  // 曲・難易度の選択
+  "videoAnalysis.picker.title": { ja: "曲・難易度を選ぶ", en: "Choose a song and chart", "zh-TW": "選擇曲目・難度", ko: "곡・난이도 선택" },
+  "videoAnalysis.picker.judged": {
+    ja: "この動画の判定済みノーツ数は {n} です。ノーツ数が同じ譜面を選んでください",
+    en: "This video has {n} judged notes. Choose a chart with the same note count.",
+    "zh-TW": "此影片已判定的音符數為 {n}。請選擇音符數相同的譜面。",
+    ko: "이 영상의 판정된 노트 수는 {n}입니다. 노트 수가 같은 채보를 선택하세요.",
+  },
+  "videoAnalysis.picker.search": { ja: "曲名・アーティストで検索", en: "Search by title or artist", "zh-TW": "以曲名・作者搜尋", ko: "곡명・아티스트로 검색" },
+  "videoAnalysis.picker.results": { ja: "検索結果", en: "Results", "zh-TW": "搜尋結果", ko: "검색 결과" },
+  "videoAnalysis.picker.noResult": { ja: "見つかりませんでした", en: "No songs found.", "zh-TW": "找不到曲目。", ko: "곡을 찾지 못했습니다." },
+  "videoAnalysis.picker.loading": { ja: "曲一覧を読み込んでいます…", en: "Loading the song list…", "zh-TW": "正在讀取曲目列表…", ko: "곡 목록을 불러오는 중…" },
+  "videoAnalysis.picker.loadFailed": { ja: "曲一覧を読み込めませんでした", en: "Could not load the song list.", "zh-TW": "無法讀取曲目列表。", ko: "곡 목록을 불러오지 못했습니다." },
+  "videoAnalysis.picker.back": { ja: "曲の一覧に戻る", en: "Back to songs", "zh-TW": "返回曲目列表", ko: "곡 목록으로 돌아가기" },
 
   // 判定の内訳
   "videoAnalysis.summary.ex": { ja: "EX スコア", en: "EX score", "zh-TW": "EX 分數", ko: "EX 스코어" },
