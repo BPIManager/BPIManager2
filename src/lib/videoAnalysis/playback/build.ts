@@ -36,8 +36,13 @@ export function buildResult(scan: ScanResult, ref: ChartRef, chart: Chart): Play
   const a = onsets(scan.bandA, scan.frameMs);
   const judgeY = scan.layout.judgeLineY;
   const bands = bandsAt(PROFILES[scan.layout.profile], judgeY);
-  const mapping = findMapping(a, onsets(scan.bandB, scan.frameMs), chart.notes, chart.tempo, analysis.offsetMs, bands, judgeY);
+  const b = onsets(scan.bandB, scan.frameMs);
+  const mapping = findMapping(a, b, chart.notes, chart.tempo, analysis.offsetMs, bands, judgeY);
   // 配置が曲の途中で変わる（S-RANDOM など）なら、ノーツごとに画面のレーンを調べる
-  if (mapping.match < FIXED_MATCH) mapping.noteLanes = perNoteLanes(chart.notes, a, (n) => bandTime(n, analysis.offsetMs, mapping, chart.tempo));
+  if (mapping.match < FIXED_MATCH)
+    mapping.noteLanes = perNoteLanes(chart.notes, [
+      { onsets: a, time: (n) => bandTime(n, analysis.offsetMs, mapping, chart.tempo, "a") },
+      { onsets: b, time: (n) => bandTime(n, analysis.offsetMs, mapping, chart.tempo, "b") },
+    ]);
   return { ref, chart, analysis, mapping };
 }

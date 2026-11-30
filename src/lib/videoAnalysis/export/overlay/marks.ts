@@ -19,7 +19,7 @@ function falling(scene: Scene, t: number): { m: SceneNote; y: number }[] {
   const top = scene.laneTopY;
   const out: { m: SceneNote; y: number }[] = [];
   for (const m of scene.marks) {
-    if (m.hitMs < t) continue;
+    if (m.hitMs < t || !m.laneKnown) continue;
     const y = scene.judgeLineY - (m.hitPos - now) * scene.pxPerPos;
     if (y < top) break;
     out.push({ m, y });

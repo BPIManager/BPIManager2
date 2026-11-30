@@ -4,7 +4,7 @@ import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
 import { highlights, summarize } from "@/lib/videoAnalysis/analysis/summary";
 import { toCountFrames } from "@/lib/videoAnalysis/judge/counts";
-import { judgeLineTime, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
+import { judgeLineTime, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import { msToPos, posToMs } from "@/lib/videoAnalysis/chart/tempo";
 import type { Rect } from "@/types/videoAnalysis/video";
 
@@ -39,6 +39,7 @@ export function buildScene(
     return {
       index: n.index,
       lane: lane(n),
+      laneKnown: laneKnown(n, m),
       origLane: n.lane,
       measure: n.measure,
       pos: n.pos,

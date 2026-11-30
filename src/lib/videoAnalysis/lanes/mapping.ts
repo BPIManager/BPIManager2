@@ -20,17 +20,43 @@ const LEAD_STEP = 0.25;
 
 /**
  * 帯に入ってから判定表が増えるまでの、譜面の位置の差（ノーツの流れる速さは BPM に比例するので、時間ではなく位置で一定）。
- * 全レーンまとめて、照合できる数が最大になる値
+ * 全レーンまとめて照合できる数を数えると、照合の許容差の分だけ最大の値が続くので、その続く範囲の真ん中を取る
+ * （端を取ると、上下の帯で偏り方が変わって、流れる速さ・判定ラインに届く時刻がずれる）
  */
 function estimateLead(video: number[][], chartAbs: number[][], tempo: Tempo, offset: number, max = MAX_LEAD): number {
   const v = video.slice(1).flat().sort((x, y) => x - y);
   const c = chartAbs.slice(1).flat().sort((x, y) => x - y);
-  let best = [0, 0];
-  for (let lead = 0; lead < max; lead += LEAD_STEP) {
-    const n = matchCount(v, c.map((p) => posToMs(tempo, p - lead) + offset), 12);
-    if (n > best[0]!) best = [n, lead];
+  const counts: number[] = [];
+  for (let lead = 0; lead < max; lead += LEAD_STEP) counts.push(matchCount(v, c.map((p) => posToMs(tempo, p - lead) + offset), 12));
+  let top = 0;
+  for (let i = 1; i < counts.length; i++) if (counts[i]! > counts[top]!) top = i;
+  // 最大の 98% 以上が続く範囲（読み取りの揺れで 1 つ 2 つ欠けても途切れないように）
+  const floor = counts[top]! * 0.98;
+  let lo = top;
+  let hi = top;
+  while (lo > 0 && counts[lo - 1]! >= floor) lo--;
+  while (hi < counts.length - 1 && counts[hi + 1]! >= floor) hi++;
+  return refineLead(v, c, tempo, offset, ((lo + hi) / 2) * LEAD_STEP);
+}
+
+/**
+ * 刻みより細かく合わせる。照合できた組ごとのずれ（映像の時刻 - 予想の時刻）を譜面の位置に直し、その中央値だけずらす
+ * （流れる速さは、上下の帯のこの値の差から出すので、刻みの粗さがそのまま速さの誤差になる）
+ */
+function refineLead(video: number[], chart: number[], tempo: Tempo, offset: number, lead: number): number {
+  const d: number[] = [];
+  let i = 0;
+  for (const p of chart) {
+    const t = posToMs(tempo, p - lead) + offset;
+    while (i < video.length && video[i]! < t - 12) i++;
+    if (i >= video.length || Math.abs(video[i]! - t) > 12) continue;
+    // ずれ（ms）→ 譜面の位置。映像の方が遅ければ、帯からの距離（lead）は小さい
+    const perMs = (posToMs(tempo, p - lead + 1) - posToMs(tempo, p - lead)) || 1;
+    d.push((video[i]! - t) / perMs);
   }
-  return best[1]!;
+  if (!d.length) return lead;
+  d.sort((x, y) => x - y);
+  return lead - d[d.length >> 1]!;
 }
 
 const PERMS = (() => {
@@ -72,5 +98,5 @@ export function findMapping(a: number[][], b: number[][], notes: Note[], tempo: 
     }
   }
   const keys = chartAbs.slice(1).reduce((n, l) => n + l.length, 0);
-  return { perm, match: keys ? best / keys : 0, noteLanes: null, leadA, judgeLead, pxPerPos, judgeLineY: judgeY };
+  return { perm, match: keys ? best / keys : 0, noteLanes: null, leadA, leadB, judgeLead, pxPerPos, judgeLineY: judgeY };
 }

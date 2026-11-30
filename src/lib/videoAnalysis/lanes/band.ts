@@ -29,13 +29,17 @@ export function laneBits(band: GrayImage, lanes: Profile["lanes"], bandX: number
   return bits;
 }
 
-/** レーンごとに、ノーツが帯に入ったフレームの時刻（ms） */
+/**
+ * レーンごとに、ノーツが帯に入った時刻（ms）。入ったのは、帯の中に見えた最初のフレームと、その前のフレームの間なので、
+ * 2 つのフレームの真ん中の時刻にする（見えたフレームの時刻だと、平均で半フレーム遅れる）
+ */
 export function onsets(bits: Uint8Array, frameMs: ArrayLike<number>): number[][] {
   const out: number[][] = Array.from({ length: 8 }, () => []);
   for (let i = 1; i < bits.length; i++) {
     const rise = bits[i]! & ~bits[i - 1]!;
     if (!rise) continue;
-    for (let lane = 0; lane < 8; lane++) if ((rise >> lane) & 1) out[lane]!.push(frameMs[i]!);
+    const t = (frameMs[i - 1]! + frameMs[i]!) / 2;
+    for (let lane = 0; lane < 8; lane++) if ((rise >> lane) & 1) out[lane]!.push(t);
   }
   return out;
 }

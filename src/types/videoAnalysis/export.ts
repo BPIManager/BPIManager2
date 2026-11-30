@@ -44,6 +44,8 @@ export type SceneNote = {
   index: number;
   /** 画面のレーン（0 = 皿） */
   lane: number;
+  /** 画面のレーンが分かっているか（S-RANDOM などで帯から見つからなかったノーツは、落ちてくる枠を出さない） */
+  laneKnown: boolean;
   /** 譜面の元のレーン */
   origLane: number;
   measure: number;

@@ -8,26 +8,33 @@ const PG_MS = 1000 / 60;
 const GR_MS = 2000 / 60;
 const GD_MS = 7000 / 60;
 
-/** 判定と FAST/SLOW から分かる、押した時刻のずれの範囲 [下限, 上限]（ms。負 = FAST）。分からなければ null */
-export function judgeWindow(judge: Judge, timing: Timing | null): [number, number] | null {
-  if (judge === "pg") return [-PG_MS, PG_MS];
+type Range = [number, number];
+
+/**
+ * 判定と FAST/SLOW から分かる、押した時刻のずれの範囲（ms。負 = FAST）。分からなければ null。
+ * FAST/SLOW が決まらない GREAT・GOOD（同時押しで混ざったとき）は、早い側と遅い側の 2 つの範囲になる（真ん中の PGREAT の範囲は含まない）
+ */
+export function judgeWindow(judge: Judge, timing: Timing | null): Range[] | null {
+  if (judge === "pg") return [[-PG_MS, PG_MS]];
   const edge = judge === "gr" ? [PG_MS, GR_MS] : judge === "gd" ? [GR_MS, GD_MS] : null;
   if (!edge) return null;
-  if (timing === "fast") return [-edge[1]!, -edge[0]!];
-  if (timing === "slow") return [edge[0]!, edge[1]!];
-  return [-edge[1]!, edge[1]!];
+  const fast: Range = [-edge[1]!, -edge[0]!];
+  const slow: Range = [edge[0]!, edge[1]!];
+  if (timing === "fast") return [fast];
+  if (timing === "slow") return [slow];
+  return [fast, slow];
 }
 
 /**
  * 1 ノーツの手がかり。判定表が増えたのは、押してから映像の 1 フレームの間のどこか。
  * shown = 判定表が増えたフレームの時刻 - ノーツの時刻（映像との時差は引いていない）
  */
-export type TimingClue = { shown: number; window: [number, number] | null };
+export type TimingClue = { shown: number; window: Range[] | null };
 
 /** 時差 offset のとき、押した時刻のずれがありうる範囲（映像の 1 フレームの幅） */
-const observed = (c: TimingClue, offset: number, frameMs: number): [number, number] => [c.shown - offset - frameMs, c.shown - offset];
+const observed = (c: TimingClue, offset: number, frameMs: number): Range => [c.shown - offset - frameMs, c.shown - offset];
 
-const overlaps = (a: [number, number], b: [number, number]) => a[0] <= b[1] && b[0] <= a[1];
+const overlaps = (a: Range, ranges: Range[]) => ranges.some((b) => a[0] <= b[1] && b[0] <= a[1]);
 
 /** 探す範囲（初めの見積もりの前後 ms）と刻み */
 const SEARCH_MS = 80;
@@ -64,9 +71,17 @@ export function calibrateOffset(clues: TimingClue[], initial: number, frameMs: n
 export function estimateDelta(c: TimingClue, offset: number, frameMs: number): number {
   const [lo, hi] = observed(c, offset, frameMs);
   if (!c.window) return (lo + hi) / 2;
-  const [wl, wh] = c.window;
-  const a = Math.max(lo, wl);
-  const b = Math.min(hi, wh);
-  if (a <= b) return (a + b) / 2;
-  return hi < wl ? wl : wh;
+  let best = 0;
+  let bestGap = Infinity;
+  for (const [wl, wh] of c.window) {
+    const a = Math.max(lo, wl);
+    const b = Math.min(hi, wh);
+    if (a <= b) return (a + b) / 2;
+    const gap = hi < wl ? wl - hi : lo - wh;
+    if (gap < bestGap) {
+      bestGap = gap;
+      best = hi < wl ? wl : wh;
+    }
+  }
+  return best;
 }

@@ -5,10 +5,19 @@ const F = 1000 / 60;
 
 describe("判定の範囲", () => {
   it("PGREAT は ±1 フレーム、GREAT の FAST は -2〜-1 フレーム、SLOW は +1〜+2 フレーム", () => {
-    expect(judgeWindow("pg", null)).toEqual([-F, F]);
-    expect(judgeWindow("gr", "fast")).toEqual([-2 * F, -F]);
-    expect(judgeWindow("gr", "slow")).toEqual([F, 2 * F]);
+    expect(judgeWindow("pg", null)).toEqual([[-F, F]]);
+    expect(judgeWindow("gr", "fast")).toEqual([[-2 * F, -F]]);
+    expect(judgeWindow("gr", "slow")).toEqual([[F, 2 * F]]);
     expect(judgeWindow("bd", null)).toBeNull();
+  });
+
+  it("FAST/SLOW が決まらない GREAT は、PGREAT の範囲を除いた早い側か遅い側", () => {
+    expect(judgeWindow("gr", "?")).toEqual([
+      [-2 * F, -F],
+      [F, 2 * F],
+    ]);
+    // 映像のフレームでは -14〜+3ms の間に押している → PGREAT の範囲ではなく、早い側の端（-1 フレーム）
+    expect(estimateDelta({ shown: 3, window: judgeWindow("gr", "?") }, 0, F)).toBeCloseTo(-F, 6);
   });
 });
 
