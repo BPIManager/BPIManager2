@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { RotateCcw } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { FlaskConical, RotateCcw } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useErrorText } from "@/hooks/videoAnalysis/useErrorText";
@@ -16,6 +16,16 @@ import SongHeader from "./SongHeader";
 import StageProgress from "./StageProgress";
 import TallySection from "./TallySection";
 
+/** α版のあいだ、使う前に知っておいてほしい制約 */
+const ALPHA_LIMITS = [
+  "videoAnalysis.alpha.load",
+  "videoAnalysis.alpha.sRandom",
+  "videoAnalysis.alpha.lift",
+  "videoAnalysis.alpha.bpm",
+  "videoAnalysis.alpha.sudden",
+  "videoAnalysis.alpha.ui",
+] as const;
+
 /** プレー動画 1 本を読み込み、どのノーツで何を出したかを見て、印付きの動画を書き出す画面 */
 export default function VideoAnalysis() {
   const { t } = useTranslation();
@@ -27,6 +37,18 @@ export default function VideoAnalysis() {
 
   return (
     <div className="flex flex-col gap-6">
+      <Alert variant="info">
+        <FlaskConical aria-hidden />
+        <AlertTitle>{t("videoAnalysis.alpha.title")}</AlertTitle>
+        <AlertDescription>
+          <ul className="list-disc pl-4">
+            {ALPHA_LIMITS.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ul>
+          <p>{t("videoAnalysis.alpha.announce")}</p>
+        </AlertDescription>
+      </Alert>
       <p className="text-xs text-bpim-muted">{t("videoAnalysis.privacy")}</p>
       {stage === "idle" && <ImportPanel onFile={start} />}
       {busy && file && <StageProgress stage={stage} progress={state.progress} fileName={file.name} />}

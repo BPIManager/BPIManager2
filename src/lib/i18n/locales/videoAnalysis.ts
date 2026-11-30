@@ -14,6 +14,56 @@ export const videoAnalysisTranslations = {
     ko: "모든 처리는 이 브라우저 안에서 이루어지며 영상은 전송되지 않습니다. 곡명 인식 모델(약 60MB)은 처음 한 번만 내려받습니다.",
   },
 
+  // α版の制約
+  "videoAnalysis.alpha.title": {
+    ja: "α版：開発中の機能です",
+    en: "Alpha: this feature is still in development",
+    "zh-TW": "α 版：此功能仍在開發中",
+    ko: "α판: 개발 중인 기능입니다",
+  },
+  "videoAnalysis.alpha.load": {
+    ja: "動画の読み込み・書き出しに負荷がかかります（RTX 5070 Ti 推奨）",
+    en: "Loading and exporting videos is heavy (RTX 5070 Ti recommended).",
+    "zh-TW": "讀取與輸出影片的負擔較重（建議 RTX 5070 Ti）。",
+    ko: "영상 읽기·내보내기에 부하가 큽니다(RTX 5070 Ti 권장).",
+  },
+  "videoAnalysis.alpha.sRandom": {
+    ja: "S乱の場合、失点箇所が正しく表示されないことがあります",
+    en: "With S-RANDOM, missed notes may not be shown correctly.",
+    "zh-TW": "使用 S-RANDOM 時，失分位置可能無法正確顯示。",
+    ko: "S-RANDOM일 때 실점 위치가 제대로 표시되지 않을 수 있습니다.",
+  },
+  "videoAnalysis.alpha.lift": {
+    ja: "LIFT を使っている場合、表示がずれることがあります",
+    en: "With LIFT on, the overlay may be misaligned.",
+    "zh-TW": "使用 LIFT 時，顯示可能會偏移。",
+    ko: "LIFT를 사용하면 표시가 어긋날 수 있습니다.",
+  },
+  "videoAnalysis.alpha.bpm": {
+    ja: "ソフランする曲・変拍子の曲では、挙動がおかしくなることがあります",
+    en: "Songs with BPM changes or irregular time signatures may not work correctly.",
+    "zh-TW": "有變速或變拍子的曲子，可能會出現異常。",
+    ko: "BPM이 변하거나 변박자인 곡에서는 동작이 이상할 수 있습니다.",
+  },
+  "videoAnalysis.alpha.sudden": {
+    ja: "途中で皿チョンして SUD+ の位置が変わった場合、挙動がおかしくなることがあります",
+    en: "If SUD+ is moved mid-song (by tapping the turntable), results may be wrong.",
+    "zh-TW": "若中途轉盤改變 SUD+ 位置，可能會出現異常。",
+    ko: "도중에 턴테이블로 SUD+ 위치를 바꾸면 동작이 이상할 수 있습니다.",
+  },
+  "videoAnalysis.alpha.ui": {
+    ja: "各種 UI はまだ最適化されていません",
+    en: "The UI is not yet optimized.",
+    "zh-TW": "各項介面尚未最佳化。",
+    ko: "각종 UI는 아직 최적화되지 않았습니다.",
+  },
+  "videoAnalysis.alpha.announce": {
+    ja: "一般に利用できる状態になったら X（@BPIManager）でお知らせします",
+    en: "We will announce on X (@BPIManager) when it is ready for general use.",
+    "zh-TW": "可正式使用時，會在 X（@BPIManager）上公告。",
+    ko: "일반 공개 준비가 되면 X(@BPIManager)에서 알려 드립니다.",
+  },
+
   // 読み込み
   "videoAnalysis.import.title": { ja: "プレー動画を選ぶ", en: "Choose a play video", "zh-TW": "選擇遊玩影片", ko: "플레이 영상 선택" },
   "videoAnalysis.import.desc": {
