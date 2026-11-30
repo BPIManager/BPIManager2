@@ -6,13 +6,13 @@ import { FAINT, MUTED, text } from "./kit";
 const HISTORY = 50;
 /** 端までの ms（GOOD の窓くらい） */
 const RANGE_MS = 120;
-/** 目安の帯（PGREAT・GREAT の窓のおおよそ） */
-const PG_MS = 17;
-const GR_MS = 33;
+/** 目安の帯（PGREAT は ±1 フレーム、GREAT は ±2 フレーム） */
+const PG_MS = 1000 / 60;
+const GR_MS = 2000 / 60;
 
 /**
  * 早い・遅いの履歴。真ん中が 0 ms、左が FAST、右が SLOW で、直近のノーツを判定の色の縦線で打つ。
- * ずれは判定表が増えたフレームからの推定なので、1 フレーム（約 17ms）刻みになる
+ * ずれは、判定表が増えたフレームの幅（約 17ms）と判定・FAST/SLOW の範囲が重なる所からの推定（src/lib/videoAnalysis/analysis/timing.ts）
  */
 export function drawHitErrors(ctx: OffscreenCanvasRenderingContext2D, judged: SceneNote[], x: number, y: number, w: number) {
   const mid = x + w / 2;

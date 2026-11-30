@@ -15,6 +15,14 @@ import { bandTime } from "@/lib/videoAnalysis/lanes/timeline";
  */
 const FIXED_MATCH = 0.8;
 
+/** 映像の 1 フレームの長さ（ms。フレームの時刻の間隔の中央値） */
+function framePeriod(frameMs: ArrayLike<number>): number {
+  const d: number[] = [];
+  for (let i = 1; i < frameMs.length; i++) d.push(frameMs[i]! - frameMs[i - 1]!);
+  d.sort((a, b) => a - b);
+  return d[d.length >> 1] ?? 1000 / 60;
+}
+
 /** 判定表の最終値から求めた判定済みノーツ数（譜面の特定に使う） */
 export function judgedNotes(scan: ScanResult): number {
   const frames = toCountFrames(scan.panels, scan.frameMs);
@@ -24,7 +32,7 @@ export function judgedNotes(scan: ScanResult): number {
 
 /** 読み取りと譜面から、ノーツごとの判定と配置を決める */
 export function buildResult(scan: ScanResult, ref: ChartRef, chart: Chart): PlaybackResult {
-  const analysis = analyze(chart, toCountFrames(scan.panels, scan.frameMs));
+  const analysis = analyze(chart, toCountFrames(scan.panels, scan.frameMs), framePeriod(scan.frameMs));
   const a = onsets(scan.bandA, scan.frameMs);
   const judgeY = scan.layout.judgeLineY;
   const bands = bandsAt(PROFILES[scan.layout.profile], judgeY);

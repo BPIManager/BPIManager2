@@ -3,6 +3,7 @@ import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import type { CountFrame } from "@/types/videoAnalysis/judge";
 import { judgedCount } from "@/lib/videoAnalysis/judge/counts";
 import { toEvents, type Events } from "./events";
+import { calibrateOffset, estimateDelta, judgeWindow, type TimingClue } from "./timing";
 import { analysisError } from "@/lib/videoAnalysis/errors";
 
 /** 見逃し POOR が出るまでの遅れの目安（ms）。判定窓を過ぎてから出る */
@@ -66,24 +67,40 @@ export function chooseMisses(notes: Note[], ev: Events, offset: number): boolean
   return missed;
 }
 
-/** 判定表の推移から、ノーツごとの判定を決める */
-export function analyze(chart: Chart, frames: CountFrame[]): Analysis {
+/**
+ * 判定表の推移から、ノーツごとの判定を決める
+ * @param frameMs 映像の 1 フレームの長さ（判定表が増えたフレームと、その前のフレームの間に押している）
+ */
+export function analyze(chart: Chart, frames: CountFrame[], frameMs: number): Analysis {
   const notes = chart.notes;
-  const offsetMs = estimateOffset(notes, frames);
+  const roughOffset = estimateOffset(notes, frames);
   const ev = toEvents(frames);
   if (ev.hits.length + ev.misses.length !== notes.length)
     throw analysisError("noteCountMismatch", `${ev.hits.length + ev.misses.length}/${notes.length}`);
-  const missed = chooseMisses(notes, ev, offsetMs);
+  const missed = chooseMisses(notes, ev, roughOffset);
   const judged = new Map<number, JudgedNote>();
   let h = 0;
   let m = 0;
   notes.forEach((note, i) => {
     const e = missed[i] ? ev.misses[m++]! : ev.hits[h++]!;
     const judge = missed[i] ? "poor" : (e as (typeof ev.hits)[number]).judge;
-    judged.set(note.index, { index: note.index, judge, frame: e.frame, videoMs: e.ms, deltaMs: e.ms - offsetMs - note.ms, group: [], timing: null });
+    judged.set(note.index, { index: note.index, judge, frame: e.frame, videoMs: e.ms, deltaMs: 0, group: [], timing: null });
   });
   markGroups(notes, judged);
   markTiming(judged, ev.fastSlow);
+  // 押した時刻のずれ: 判定（と FAST/SLOW）の範囲を物差しに時差を合わせ、映像のフレームの幅と判定の範囲が重なる所を取る
+  const clues: TimingClue[] = notes.map((note) => {
+    const j = judged.get(note.index)!;
+    return { shown: j.videoMs - note.ms, window: judgeWindow(j.judge, j.timing) };
+  });
+  // 同じフレームで判定が混ざった同時押しは、どれがどの判定か決まらないので、時差を合わせるのには使わない
+  const offsetMs = calibrateOffset(
+    clues.filter((_, i) => judged.get(notes[i]!.index)!.group.length === 0),
+    roughOffset,
+    frameMs,
+  );
+  // 札には割り当てた判定を出すので、ずれもその判定の範囲で出す
+  notes.forEach((note, i) => (judged.get(note.index)!.deltaMs = estimateDelta(clues[i]!, offsetMs, frameMs)));
   return { offsetMs, judged, emptyPoor: ev.emptyPoor, final: ev.final };
 }
 
