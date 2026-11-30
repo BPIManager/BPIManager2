@@ -1,4 +1,5 @@
 import type { JudgeField } from "@/types/videoAnalysis/judge";
+import type { Rect } from "@/types/videoAnalysis/video";
 import type { PanelVariant, PanelVariantId, Profile, ProfileId } from "@/types/videoAnalysis/layout";
 
 /** 基準の座標の幅（どの配置も 1080p で書いている） */
@@ -28,8 +29,7 @@ const P1_STREAM: Profile = {
     [416, 448],
     [458, 503],
   ],
-  bandA: { x: 0, y: 285, w: 540, h: 50 },
-  bandB: { x: 0, y: 420, w: 540, h: 50 },
+  band: { x: 0, w: 540, h: 50 },
   judgeLineY: 718,
   coverBottomY: 220,
   overlay: { tagX: 514, tagAlign: "left", keyLabelY: 772, emptyPoor: { x: 290, y: 650 } },
@@ -67,8 +67,7 @@ export const PROFILES: Record<ProfileId, Profile> = {
       [1662, 1695],
       [1701, 1751],
     ],
-    bandA: { x: 1380, y: 80, w: 540, h: 50 },
-    bandB: { x: 1380, y: 230, w: 540, h: 50 },
+    band: { x: 1380, w: 540, h: 50 },
     judgeLineY: 516,
     coverBottomY: 30,
     overlay: { tagX: 1398, tagAlign: "right", keyLabelY: 780, emptyPoor: { x: 1600, y: 450 } },
@@ -97,13 +96,25 @@ export const PANEL_VARIANTS: Record<PanelVariantId, PanelVariant> = {
   "fs-left": { id: "fs-left", w: 190, h: 150, fromJudge: { x: -131, y: -24 }, fields: fields([114, 176], [10, 66]) },
 };
 
+/**
+ * ノーツの通過を見る 2 本の帯の、判定ラインからの高さ（帯の上端まで）。判定ラインの上の判定の文字（GREAT 123 など。
+ * 判定ラインの 110〜190px 上）より上に置く。LIFT で判定ラインが上がっても、帯が判定ラインより下に来ないように判定ラインから決める
+ */
+const BAND_ABOVE = { a: 395, b: 260 };
+
+/** 判定ラインの高さ judgeY のときの 2 本の帯（基準の座標） */
+export function bandsAt(p: Profile, judgeY: number): { a: Rect; b: Rect } {
+  const at = (above: number): Rect => ({ x: p.band.x, y: Math.max(0, Math.round(judgeY - above)), w: p.band.w, h: p.band.h });
+  return { a: at(BAND_ABOVE.a), b: at(BAND_ABOVE.b) };
+}
+
 /** 1 フレームから読む部分（判定表と 2 本の帯）を、縦に詰めて並べた作業用キャンバスでの位置 */
 export function probeLayout(p: Profile, v: PanelVariant) {
   return {
-    w: Math.max(v.w, p.bandA.w, p.bandB.w),
-    h: v.h + p.bandA.h + p.bandB.h,
+    w: Math.max(v.w, p.band.w),
+    h: v.h + 2 * p.band.h,
     panel: { x: 0, y: 0 },
     bandA: { x: 0, y: v.h },
-    bandB: { x: 0, y: v.h + p.bandA.h },
+    bandB: { x: 0, y: v.h + p.band.h },
   };
 }

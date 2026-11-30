@@ -10,7 +10,9 @@ export function drawEmptyPoor(ctx: OffscreenCanvasRenderingContext2D, scene: Sce
   const e = scene.emptyPoorMs.find((ms) => t >= ms && t <= ms + SHOW_MS);
   if (e === undefined) return;
   // レーンの中央、判定ラインより少し上（どのレーンで空打ちしたかは判定表からは分からない）
-  const AT = PROFILES[scene.profile].overlay.emptyPoor;
+  const p = PROFILES[scene.profile];
+  // 判定ラインは LIFT で動くので、既定の判定ラインからの高さを保って置く
+  const AT = { x: p.overlay.emptyPoor.x, y: p.overlay.emptyPoor.y - p.judgeLineY + scene.judgeLineY };
   const label = scene.labels.emptyPoorLong;
   ctx.save();
   ctx.globalAlpha = Math.min(1, (1 - (t - e) / SHOW_MS) * 2);

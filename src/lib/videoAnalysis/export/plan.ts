@@ -5,7 +5,7 @@ import type { ScanResult } from "@/types/videoAnalysis/video";
 import { highlights, summarize } from "@/lib/videoAnalysis/analysis/summary";
 import { toCountFrames } from "@/lib/videoAnalysis/judge/counts";
 import { judgeLineTime, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
-import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
+import { msToPos, posToMs } from "@/lib/videoAnalysis/chart/tempo";
 import type { Rect } from "@/types/videoAnalysis/video";
 
 /** 印を付けるか。FAST/SLOW だけを選んだときは、FAST/SLOW の付く GR/GD に印を付ける */
@@ -32,19 +32,32 @@ export function buildScene(
 ): Scene {
   const { chart, analysis: a, mapping: m } = result;
   const lane = (n: (typeof chart.notes)[number]) => noteScreenLane(n, m);
-  // 譜面の時刻 → 判定ラインに届く映像の時刻 は、一定の差を足すだけ
-  const profile = PROFILES[scan.layout.profile];
-  const shift = chart.notes.length ? judgeLineTime(chart.notes[0]!, a.offsetMs, m, profile) - chart.notes[0]!.ms : 0;
+  // 譜面の位置 → 判定ラインに届く映像の時刻（BPM が変わる曲もあるので、位置からその都度求める）
+  const hitAt = (abs: number) => posToMs(chart.tempo, abs - m.judgeLead) + a.offsetMs;
   const notes: SceneNote[] = chart.notes.map((n) => {
     const j = a.judged.get(n.index)!;
-    return { index: n.index, lane: lane(n), origLane: n.lane, measure: n.measure, pos: n.pos, hitMs: n.ms + shift, judgedMs: j.videoMs, judge: j.judge, timing: j.timing, ambiguous: j.group.length > 0, deltaMs: j.deltaMs };
+    return {
+      index: n.index,
+      lane: lane(n),
+      origLane: n.lane,
+      measure: n.measure,
+      pos: n.pos,
+      hitMs: judgeLineTime(n, a.offsetMs, m, chart.tempo),
+      hitPos: n.abs - m.judgeLead,
+      judgedMs: j.videoMs,
+      judge: j.judge,
+      timing: j.timing,
+      ambiguous: j.group.length > 0,
+      deltaMs: j.deltaMs,
+    };
   });
 
   const order = Object.keys(chart.measureLens).map(Number).sort((x, y) => x - y);
   const measures: SceneMeasure[] = order.map((n, i) => {
     const next = order[i + 1];
-    const end = next !== undefined ? chart.measureMs[next]! : (chart.notes[chart.notes.length - 1]?.ms ?? chart.measureMs[n]!) + 500;
-    return { n, startMs: chart.measureMs[n]! + shift, endMs: end + shift, notes: 0, gr: 0, gd: 0, bd: 0, poor: 0, fast: 0, slow: 0 };
+    const start = msToPos(chart.tempo, chart.measureMs[n]!);
+    const end = next !== undefined ? hitAt(msToPos(chart.tempo, chart.measureMs[next]!)) : hitAt(chart.notes[chart.notes.length - 1]?.abs ?? start) + 500;
+    return { n, startMs: hitAt(start), endMs: end, notes: 0, gr: 0, gd: 0, bd: 0, poor: 0, fast: 0, slow: 0 };
   });
   const byN = new Map(measures.map((x) => [x.n, x]));
   for (const n of notes) {
@@ -58,7 +71,10 @@ export function buildScene(
 
   const last = notes[notes.length - 1];
   return {
-    speed: m.speed,
+    tempo: chart.tempo,
+    offsetMs: a.offsetMs,
+    pxPerPos: m.pxPerPos,
+    judgeLineY: m.judgeLineY,
     notes,
     marks: notes.filter((n) => wanted(n, options.marks)).sort((x, y) => x.hitMs - y.hitMs),
     measures: measures.filter((x) => x.n >= 1),

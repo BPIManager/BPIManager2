@@ -3,6 +3,7 @@ import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import type { Profile } from "@/types/videoAnalysis/layout";
 import { JUDGE_COLOR, JUDGE_LABEL, TIMING_COLOR, TIMING_LABEL } from "../palette";
 import { dot, font, MUTED, msLabel, panel, text } from "./kit";
+import { msToPos } from "@/lib/videoAnalysis/chart/tempo";
 
 /** 札の高さ（いちばん新しい札は判定ラインの少し上、レーンの横に出す） */
 const TAG_H = 34;
@@ -11,13 +12,19 @@ const SLOT = TAG_H + 4;
 const LIFE_MS = 1600;
 const PUSH_MS = 120;
 
-/** 映像の時刻 t に、落ちてくる途中の印（marks は hitMs の昇順） */
-function falling(marks: SceneNote[], t: number, speed: number, p: Profile): SceneNote[] {
-  const before = (p.judgeLineY - p.coverBottomY) / speed;
-  const out: SceneNote[] = [];
-  for (const m of marks) {
-    if (m.hitMs > t + before) break;
-    if (m.hitMs >= t) out.push(m);
+/** 印を出し始める高さ。レーンカバー（SUD+）の下端の既定値より、判定ラインが上がっていればそれに合わせて上げる */
+const topOf = (scene: Scene, p: Profile) => Math.max(0, Math.min(p.coverBottomY, scene.judgeLineY - 200));
+
+/** 映像の時刻 t に、落ちてくる途中の印と、その高さ（marks は hitMs の昇順） */
+function falling(scene: Scene, t: number, p: Profile): { m: SceneNote; y: number }[] {
+  const now = msToPos(scene.tempo, t - scene.offsetMs);
+  const top = topOf(scene, p);
+  const out: { m: SceneNote; y: number }[] = [];
+  for (const m of scene.marks) {
+    if (m.hitMs < t) continue;
+    const y = scene.judgeLineY - (m.hitPos - now) * scene.pxPerPos;
+    if (y < top) break;
+    out.push({ m, y });
   }
   return out;
 }
@@ -41,9 +48,8 @@ export function drawMarks(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
   const p = PROFILES[scene.profile];
   ctx.save();
   ctx.textBaseline = "middle";
-  for (const m of falling(scene.marks, t, scene.speed, p)) {
+  for (const { m, y } of falling(scene, t, p)) {
     const [x0, x1] = p.lanes[m.lane]!;
-    const y = p.judgeLineY - (m.hitMs - t) * scene.speed;
     ctx.beginPath();
     ctx.roundRect(x0 - 4, y - 13, x1 - x0 + 9, 20, 5);
     ctx.lineWidth = 3;
@@ -62,7 +68,7 @@ export function drawMarks(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
     const alpha = Math.max(0, Math.min(1, (t - m.hitMs) / 60)) * Math.max(0, 1 - Math.max(age, offset / 6));
     if (alpha <= 0.02) return;
     ctx.globalAlpha = alpha;
-    drawTag(ctx, m, scene.showTiming, p.judgeLineY - 36 + offset * SLOT, p);
+    drawTag(ctx, m, scene.showTiming, scene.judgeLineY - 36 + offset * SLOT, p);
   });
   ctx.restore();
 }

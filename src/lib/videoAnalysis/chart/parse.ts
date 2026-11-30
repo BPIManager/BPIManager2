@@ -1,7 +1,8 @@
-import type { Chart, Note } from "@/types/videoAnalysis/chart";
+import type { Chart, Note, Tempo } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
 import { runPage } from "./script";
 import { decodeSharp } from "./sharp";
+import { buildTempo, posToMs } from "./tempo";
 
 /** textage の内部単位での 4/4 の小節長 */
 const LNDEF = 384;
@@ -75,10 +76,13 @@ export function parseChart(html: string, difficulty: Difficulty): Chart {
   raw.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
   const bpm = String(env.vars.get("bpm") ?? "");
   const starts = measureStarts(measureLens);
-  const toMs = timeline(starts, bpm, env.tc, env.gap);
-  const notes: Note[] = raw.map(([measure, pos, lane], i) => ({ index: i + 1, measure, pos, lane, ms: toMs(starts[measure]! + pos) }));
+  const tempo = timeline(starts, bpm, env.tc, env.gap);
+  const notes: Note[] = raw.map(([measure, pos, lane], i) => {
+    const abs = starts[measure]! + pos;
+    return { index: i + 1, measure, pos, lane, abs, ms: posToMs(tempo, abs) };
+  });
   const measureMs: Record<number, number> = {};
-  for (const m of Object.keys(starts).map(Number)) measureMs[m] = toMs(starts[m]!);
+  for (const m of Object.keys(starts).map(Number)) measureMs[m] = posToMs(tempo, starts[m]!);
   return {
     title: String(env.vars.get("title") ?? ""),
     artist: String(env.vars.get("artist") ?? ""),
@@ -86,15 +90,16 @@ export function parseChart(html: string, difficulty: Difficulty): Chart {
     notesDeclared: Number(env.vars.get("notes") ?? 0),
     measureLens,
     measureMs,
+    tempo,
     notes,
   };
 }
 
 /**
- * 曲頭からの位置（1 拍 = 32）→ 時刻（ms）。BPM の変わり目（tc）があれば、区間ごとの BPM で積み上げる。
+ * BPM の変わり目（tc）から、位置 ↔ 時刻 の対応を作る。
  * 最初の変わり目までは、ページの bpm の最初の数（"150〜160" なら 150）を使う
  */
-function timeline(starts: Record<number, number>, bpm: string, tc: Map<number, string[]>, gap: number): (abs: number) => number {
+function timeline(starts: Record<number, number>, bpm: string, tc: Map<number, string[]>, gap: number): Tempo {
   const first = Number(bpm.match(/\d+(\.\d+)?/)?.[0] ?? 120) || 120;
   const events: [number, number][] = [];
   for (const [n, list] of tc)
@@ -105,18 +110,7 @@ function timeline(starts: Record<number, number>, bpm: string, tc: Map<number, s
       if (b > 0 && start !== undefined) events.push([start + p, b]);
     }
   events.sort((a, b) => a[0] - b[0]);
-  return (abs: number) => {
-    let t = 0;
-    let at = 0;
-    let cur = first;
-    for (const [p, b] of events) {
-      if (p >= abs) break;
-      t += ((p - at) / 32) * (60000 / cur);
-      at = p;
-      cur = b;
-    }
-    return t + ((abs - at) / 32) * (60000 / cur);
-  };
+  return buildTempo(first, events);
 }
 
 /** 小節番号 → 曲頭からの位置（1 拍 = 32） */

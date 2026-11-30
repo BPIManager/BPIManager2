@@ -1,7 +1,8 @@
 import type { Profile } from "@/types/videoAnalysis/layout";
 import type { GrayImage } from "@/types/videoAnalysis/video";
 
-const BRIGHT = 150;
+/** ノーツの明るさ。レーンの地は 10 前後、青いノーツはスキンによって 150 前後まで暗い */
+const BRIGHT = 100;
 /** 横 1 行のうち明るい画素がこの割合以上なら「ノーツの線」 */
 const FILL = 0.8;
 

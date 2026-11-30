@@ -6,10 +6,14 @@ import { toCountFrames, judgedCount } from "@/lib/videoAnalysis/judge/counts";
 import { onsets } from "@/lib/videoAnalysis/lanes/band";
 import { findMapping } from "@/lib/videoAnalysis/lanes/mapping";
 import { perNoteLanes } from "@/lib/videoAnalysis/lanes/perNote";
-import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
+import { bandsAt, PROFILES } from "@/lib/videoAnalysis/video/profiles";
+import { bandTime } from "@/lib/videoAnalysis/lanes/timeline";
 
-/** 配置が曲を通して同じとみなす、一致の割合 */
-const FIXED_MATCH = 0.95;
+/**
+ * 配置が曲を通して同じとみなす、一致の割合。CN の終点など、帯では拾えないノーツがあるので 1 にはならない
+ * （曲を通して同じなら 0.9 以上、S-RANDOM なら 0.4 前後）
+ */
+const FIXED_MATCH = 0.8;
 
 /** 判定表の最終値から求めた判定済みノーツ数（譜面の特定に使う） */
 export function judgedNotes(scan: ScanResult): number {
@@ -21,10 +25,11 @@ export function judgedNotes(scan: ScanResult): number {
 /** 読み取りと譜面から、ノーツごとの判定と配置を決める */
 export function buildResult(scan: ScanResult, ref: ChartRef, chart: Chart): PlaybackResult {
   const analysis = analyze(chart, toCountFrames(scan.panels, scan.frameMs));
-  const chartLane = Array.from({ length: 8 }, (_, l) => chart.notes.filter((n) => n.lane === l).map((n) => n.ms));
   const a = onsets(scan.bandA, scan.frameMs);
-  const mapping = findMapping(a, onsets(scan.bandB, scan.frameMs), chartLane, analysis.offsetMs, PROFILES[scan.layout.profile]);
+  const judgeY = scan.layout.judgeLineY;
+  const bands = bandsAt(PROFILES[scan.layout.profile], judgeY);
+  const mapping = findMapping(a, onsets(scan.bandB, scan.frameMs), chart.notes, chart.tempo, analysis.offsetMs, bands, judgeY);
   // 配置が曲の途中で変わる（S-RANDOM など）なら、ノーツごとに画面のレーンを調べる
-  if (mapping.match < FIXED_MATCH) mapping.noteLanes = perNoteLanes(chart.notes, a, analysis.offsetMs, mapping.leadMs);
+  if (mapping.match < FIXED_MATCH) mapping.noteLanes = perNoteLanes(chart.notes, a, (n) => bandTime(n, analysis.offsetMs, mapping, chart.tempo));
   return { ref, chart, analysis, mapping };
 }

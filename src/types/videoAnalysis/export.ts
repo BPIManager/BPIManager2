@@ -1,5 +1,6 @@
 import type { Judge, Timing } from "./domain";
 import type { LayoutTransform, ProfileId } from "./layout";
+import type { Tempo } from "./chart";
 import type { JudgeCounts } from "./judge";
 import type { Rect } from "./video";
 
@@ -49,6 +50,8 @@ export type SceneNote = {
   pos: number;
   /** 判定ラインに届く映像の時刻（ms） */
   hitMs: number;
+  /** 判定ラインに届くときの譜面の位置（1 拍 = 32）。落ちてくる途中の高さは、いまの譜面の位置との差で決まる */
+  hitPos: number;
   /** 判定表にこのノーツの判定が数えられた映像の時刻（ms）。画面の判定表・EX スコアと同じ時刻 */
   judgedMs: number;
   judge: Judge;
@@ -63,8 +66,14 @@ export type SceneMeasure = { n: number; startMs: number; endMs: number; notes: n
 
 /** 動画に重ねて描くための材料。時刻はすべて映像の時刻（ms）、座標は 1080p */
 export type Scene = {
-  /** 流れる速さ（px / ms） */
-  speed: number;
+  /** 譜面の位置 ↔ 時刻（BPM の変わり目） */
+  tempo: Tempo;
+  /** 映像の時刻 - 譜面の時刻 */
+  offsetMs: number;
+  /** 流れる速さ（1080p の px / 譜面の位置 1） */
+  pxPerPos: number;
+  /** 判定ラインの高さ（基準の座標。LIFT で動く） */
+  judgeLineY: number;
   notes: SceneNote[];
   /** 印を付けるノーツ（notes のうち、MarkFilter で選んだもの） */
   marks: SceneNote[];

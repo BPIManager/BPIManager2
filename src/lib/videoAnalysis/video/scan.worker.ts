@@ -11,7 +11,8 @@ import type { GrayImage, ProbeResult, Rect, ScanMessage, ScanRequest, ScanResult
 import { toGray } from "./gray";
 import { LumaReader } from "./luma";
 import { Thumbnailer } from "./thumbnail";
-import { PANEL_VARIANTS, PROFILES, probeLayout } from "./profiles";
+import { bandsAt, PANEL_VARIANTS, PROFILES, probeLayout } from "./profiles";
+import { findJudgeLine, judgeLineArea } from "@/lib/videoAnalysis/layout/judgeLine";
 import { analysisError } from "@/lib/videoAnalysis/errors";
 
 const templates = decodeTemplates(digitsJson as Record<string, string[]>);
@@ -90,6 +91,23 @@ async function locatePanel(sink: VideoSampleSink, t: LayoutTransform, durationMs
   return best;
 }
 
+/** 判定ラインの高さ（基準の座標）を、曲の途中の数フレームの赤い横線から求める */
+async function locateJudgeLine(sink: VideoSampleSink, t: LayoutTransform, durationMs: number, p: Profile): Promise<number | null> {
+  const area = judgeLineArea(p);
+  const c = new OffscreenCanvas(area.w, area.h);
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  const a = toVideo(area, t);
+  const frames: ImageData[] = [];
+  for (const q of [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) {
+    const s = await sink.getSample((durationMs / 1000) * q);
+    if (!s) continue;
+    s.draw(ctx, a.x, a.y, a.w, a.h, 0, 0, area.w, area.h);
+    s.close();
+    frames.push(ctx.getImageData(0, 0, area.w, area.h));
+  }
+  return findJudgeLine(frames);
+}
+
 /** グレースケール画像の一部を切り出す */
 function crop(img: GrayImage, x: number, y: number, w: number, h: number): GrayImage {
   const data = new Uint8Array(w * h);
@@ -99,7 +117,6 @@ function crop(img: GrayImage, x: number, y: number, w: number, h: number): GrayI
 
 async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge: { x: number; y: number } | null, detected: boolean): Promise<ScanResult> {
   const profile = PROFILES[profileId];
-  const { bandA: BAND_A, bandB: BAND_B } = profile;
   const track = await open(file);
   const width = track.displayWidth;
   const height = track.displayHeight;
@@ -110,6 +127,8 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
   const panel = await locatePanel(sink, t, durationMs, judge ?? DEFAULT_JUDGE[profileId]);
   const PANEL: Rect = { x: panel.x, y: panel.y, w: panel.variant.w, h: panel.variant.h };
   const PROBE = probeLayout(profile, panel.variant);
+  const judgeLineY = (await locateJudgeLine(sink, t, durationMs, profile)) ?? profile.judgeLineY;
+  const { a: BAND_A, b: BAND_B } = bandsAt(profile, judgeLineY);
 
   const probeC = new OffscreenCanvas(PROBE.w, PROBE.h);
   const ctx = probeC.getContext("2d", { willReadFrequently: true })!;
@@ -134,7 +153,7 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       direct ??= LumaReader.supports(sample);
       const [panelGray, grayA, grayB] = direct
         ? await Promise.all([luma.panel.read(sample, src.panel, PANEL.w, PANEL.h), luma.a.read(sample, src.a, BAND_A.w, BAND_A.h), luma.b.read(sample, src.b, BAND_B.w, BAND_B.h)])
-        : readViaCanvas(sample, ctx, src, PROBE, PANEL, profile);
+        : readViaCanvas(sample, ctx, src, PROBE, PANEL, profile.band);
       const reading = reader.read(panelGray);
       panels.push(reading);
       bandA.push(laneBits(grayA, profile.lanes, BAND_A.x));
@@ -164,6 +183,7 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       transform: t,
       panel: { variant: panel.variant.id, x: panel.x, y: panel.y },
       bga: findBga(motion.std(), t, width, height, [lanesRect(profile), PANEL]),
+      judgeLineY,
       detected,
     } satisfies Layout,
     frameMs: Float64Array.from(frameMs),
@@ -183,15 +203,15 @@ const lanesRect = (p: Profile): Rect => {
 };
 
 /** 明るさのまま読めないフレームは、判定表と 2 本の帯を基準の縮尺で作業用キャンバスに並べて描き、グレーに直す */
-function readViaCanvas(sample: VideoSample, ctx: OffscreenCanvasRenderingContext2D, src: Record<"panel" | "a" | "b", Rect>, PROBE: ReturnType<typeof probeLayout>, PANEL: Rect, p: Profile) {
+function readViaCanvas(sample: VideoSample, ctx: OffscreenCanvasRenderingContext2D, src: Record<"panel" | "a" | "b", Rect>, PROBE: ReturnType<typeof probeLayout>, PANEL: Rect, band: Profile["band"]) {
   sample.draw(ctx, src.panel.x, src.panel.y, src.panel.w, src.panel.h, PROBE.panel.x, PROBE.panel.y, PANEL.w, PANEL.h);
-  sample.draw(ctx, src.a.x, src.a.y, src.a.w, src.a.h, PROBE.bandA.x, PROBE.bandA.y, p.bandA.w, p.bandA.h);
-  sample.draw(ctx, src.b.x, src.b.y, src.b.w, src.b.h, PROBE.bandB.x, PROBE.bandB.y, p.bandB.w, p.bandB.h);
+  sample.draw(ctx, src.a.x, src.a.y, src.a.w, src.a.h, PROBE.bandA.x, PROBE.bandA.y, band.w, band.h);
+  sample.draw(ctx, src.b.x, src.b.y, src.b.w, src.b.h, PROBE.bandB.x, PROBE.bandB.y, band.w, band.h);
   const px = ctx.getImageData(0, 0, PROBE.w, PROBE.h).data;
   return [
     toGray(px, PROBE.w, PROBE.panel.x, PROBE.panel.y, PANEL.w, PANEL.h),
-    toGray(px, PROBE.w, PROBE.bandA.x, PROBE.bandA.y, p.bandA.w, p.bandA.h),
-    toGray(px, PROBE.w, PROBE.bandB.x, PROBE.bandB.y, p.bandB.w, p.bandB.h),
+    toGray(px, PROBE.w, PROBE.bandA.x, PROBE.bandA.y, band.w, band.h),
+    toGray(px, PROBE.w, PROBE.bandB.x, PROBE.bandB.y, band.w, band.h),
   ] as const;
 }
 

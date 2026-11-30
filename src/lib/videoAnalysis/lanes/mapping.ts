@@ -1,5 +1,7 @@
 import type { LaneMapping } from "@/types/videoAnalysis/lanes";
-import type { Profile } from "@/types/videoAnalysis/layout";
+import type { Note, Tempo } from "@/types/videoAnalysis/chart";
+import type { Rect } from "@/types/videoAnalysis/video";
+import { posToMs } from "@/lib/videoAnalysis/chart/tempo";
 
 /** 譜面の時刻 t のそれぞれに、tol 以内の映像の時刻があれば数える。どちらも昇順 */
 function matchCount(video: number[], chart: number[], tol: number): number {
@@ -12,13 +14,20 @@ function matchCount(video: number[], chart: number[], tol: number): number {
   return c;
 }
 
-/** 帯に入ってから判定表が増えるまでの時間。全レーンまとめて、照合できる数が最大になる値 */
-function estimateLead(video: number[][], chartLane: number[][], offset: number, maxMs = 1500): number {
-  const v = video.slice(1).flat().sort((a, b) => a - b);
-  const c = chartLane.slice(1).flat().sort((a, b) => a - b);
+/** 帯に入る映像の時刻を出すときの、譜面の位置のずらし方を調べる範囲と刻み（位置の単位。1 拍 = 32） */
+const MAX_LEAD = 12 * 32;
+const LEAD_STEP = 0.25;
+
+/**
+ * 帯に入ってから判定表が増えるまでの、譜面の位置の差（ノーツの流れる速さは BPM に比例するので、時間ではなく位置で一定）。
+ * 全レーンまとめて、照合できる数が最大になる値
+ */
+function estimateLead(video: number[][], chartAbs: number[][], tempo: Tempo, offset: number, max = MAX_LEAD): number {
+  const v = video.slice(1).flat().sort((x, y) => x - y);
+  const c = chartAbs.slice(1).flat().sort((x, y) => x - y);
   let best = [0, 0];
-  for (let lead = 0; lead < maxMs; lead += 4) {
-    const n = matchCount(v, c.map((t) => t + offset - lead), 12);
+  for (let lead = 0; lead < max; lead += LEAD_STEP) {
+    const n = matchCount(v, c.map((p) => posToMs(tempo, p - lead) + offset), 12);
     if (n > best[0]!) best = [n, lead];
   }
   return best[1]!;
@@ -36,17 +45,21 @@ const PERMS = (() => {
 
 /**
  * 画面の鍵盤 1〜7 に、譜面のどのレーンが来ているか（RANDOM・MIRROR など、曲を通して同じ配置）を決める。
- * あわせて、2 本の帯の通過時刻の差から、流れる速さを出す
+ * あわせて、2 本の帯の通過の差から流れる速さ（位置あたりの px）と、判定ラインに届く位置を出す
  * @param a 上の帯の、レーンごとの通過時刻
  * @param b 下の帯の、レーンごとの通過時刻
- * @param chartLane 譜面のレーンごとのノーツ時刻
+ * @param notes 譜面のノーツ
  * @param offset 映像の時刻 - 譜面の時刻
+ * @param bands 2 本の帯（基準の座標）
+ * @param judgeY 判定ラインの高さ（基準の座標）
  */
-export function findMapping(a: number[][], b: number[][], chartLane: number[][], offset: number, profile: Profile): LaneMapping {
-  const leadA = estimateLead(a, chartLane, offset);
-  const leadB = estimateLead(b, chartLane, offset, leadA);
-  const speed = (profile.bandB.y - profile.bandA.y) / Math.max(leadA - leadB, 1);
-  const shifted = chartLane.map((ts) => ts.map((t) => t + offset - leadA));
+export function findMapping(a: number[][], b: number[][], notes: Note[], tempo: Tempo, offset: number, bands: { a: Rect; b: Rect }, judgeY: number): LaneMapping {
+  const chartAbs = Array.from({ length: 8 }, (_, l) => notes.filter((n) => n.lane === l).map((n) => n.abs));
+  const leadA = estimateLead(a, chartAbs, tempo, offset);
+  const leadB = estimateLead(b, chartAbs, tempo, offset, leadA);
+  const pxPerPos = (bands.b.y - bands.a.y) / Math.max(leadA - leadB, LEAD_STEP);
+  const judgeLead = leadA - (judgeY - bands.a.y) / pxPerPos;
+  const shifted = chartAbs.map((ps) => ps.map((p) => posToMs(tempo, p - leadA) + offset));
   const S = a.map((v) => shifted.map((c) => matchCount(v, c, 25)));
   let best = -1;
   let perm = PERMS[0]!;
@@ -58,6 +71,6 @@ export function findMapping(a: number[][], b: number[][], chartLane: number[][],
       perm = p;
     }
   }
-  const keys = chartLane.slice(1).reduce((n, l) => n + l.length, 0);
-  return { perm, match: keys ? best / keys : 0, noteLanes: null, leadMs: leadA, speed };
+  const keys = chartAbs.slice(1).reduce((n, l) => n + l.length, 0);
+  return { perm, match: keys ? best / keys : 0, noteLanes: null, leadA, judgeLead, pxPerPos, judgeLineY: judgeY };
 }

@@ -16,9 +16,9 @@ export type Profile = {
   anchors: { text: string; x: number; y: number }[];
   /** レーンの x の範囲（両端含む）。0 = 皿、1〜7 = 鍵盤 */
   lanes: readonly (readonly [number, number])[];
-  /** ノーツの通過を見る 2 本の帯 */
-  bandA: Rect;
-  bandB: Rect;
+  /** ノーツの通過を見る帯の横の範囲と高さ。縦の位置は判定ラインから決める（src/lib/videoAnalysis/video/profiles.ts の bandsAt） */
+  band: { x: number; w: number; h: number };
+  /** 判定ラインの高さの既定値（動画から見つからないとき。LIFT を使うと上がる） */
   judgeLineY: number;
   /** レーンカバー（SUD+）の下端 */
   coverBottomY: number;
@@ -49,6 +49,8 @@ export type Layout = {
   panel: { variant: PanelVariantId; x: number; y: number } | null;
   /** 曲の動画（BGA）が映っている枠（基準の座標）。見つからなければ null */
   bga: Rect | null;
+  /** 判定ラインの高さ（基準の座標）。LIFT の高さはプレイヤーごとに違うので、動画の赤い線から測る */
+  judgeLineY: number;
   /** プレーする場所を OCR で特定できたか（できなければ、プレーサイドの既定の位置で読んだ） */
   detected: boolean;
 };
