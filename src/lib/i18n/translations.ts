@@ -20,6 +20,7 @@ import { newBpiTranslations } from "./locales/newBpi";
 import { linkedAccountsTranslations } from "./locales/linkedAccounts";
 import { announcementsTranslations } from "./locales/announcements";
 import { componentsTranslations } from "./locales/components";
+import { videoAnalysisTranslations } from "./locales/videoAnalysis";
 
 export type Locale = "ja" | "en" | "zh-TW" | "ko";
 
@@ -46,6 +47,7 @@ export const translations = {
   ...linkedAccountsTranslations,
   ...announcementsTranslations,
   ...componentsTranslations,
+  ...videoAnalysisTranslations,
 } as const;
 
 export type TranslationKey = keyof typeof translations;

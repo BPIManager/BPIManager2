@@ -3,12 +3,16 @@ import type { NextConfig } from "next";
 const cspHeader = [
   "default-src 'self'",
   // Next.js requires unsafe-inline for its runtime inline scripts
-  "script-src 'self' https://www.googletagmanager.com https://apis.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com 'unsafe-inline'",
+  // 動画分析の曲名の OCR（onnxruntime-web）: 'wasm-unsafe-eval' で WASM を動かし、版を固定した CDN のパスからだけ読み込み用のスクリプトを取る
+  "script-src 'self' https://www.googletagmanager.com https://apis.google.com https://static.cloudflareinsights.com https://challenges.cloudflare.com 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: https:",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.google.com",
+  // 動画分析: OCR のランタイム（jsDelivr）とモデル（Hugging Face。大きなファイルは *.hf.co へ転送される）を取得するため
+  "connect-src 'self' https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.google.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co",
   "frame-src 'self' https://bpimv2.firebaseapp.com https://challenges.cloudflare.com",
+  // 動画分析: 書き出した動画（blob:）をページ内で再生するため
+  "media-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
 ].join("; ");
@@ -55,6 +59,11 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
+      // 動画分析: textage は CORS を許可していないので、同じオリジンから譜面ページと曲一覧を取る（取得するだけで、スクリプトは実行しない）
+      {
+        source: "/textage/:path*",
+        destination: "https://textage.cc/:path*",
+      },
       {
         source: "/.well-known/oauth-authorization-server",
         destination: "/api/oauth/authorization-server-metadata",

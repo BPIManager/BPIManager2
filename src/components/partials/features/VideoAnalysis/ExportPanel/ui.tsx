@@ -1,0 +1,158 @@
+import { Download, Film, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import type { ExportState } from "@/hooks/videoAnalysis/useExportVideo";
+import type { ClipOptions, ExportOptions, Layers, MarkFilter } from "@/types/videoAnalysis/export";
+import type { TranslationKey } from "@/lib/i18n/translations";
+import ProgressView from "../ProgressView";
+
+const MARKS: (keyof MarkFilter)[] = ["miss", "good", "great", "timing"];
+const LAYERS: (keyof Layers)[] = ["stats", "keyLabels", "emptyPoor", "summary"];
+
+type Props = {
+  options: ExportOptions;
+  onOptions: (o: ExportOptions) => void;
+  clip: ClipOptions;
+  onClip: (c: ClipOptions) => void;
+  state: ExportState;
+  errorText: (message: string) => string;
+  onFull: () => void;
+  onClips: () => void;
+  onCancel: () => void;
+};
+
+const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)}MB`;
+
+function Toggle({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+      <Label htmlFor={id} className="text-xs">
+        {label}
+      </Label>
+    </div>
+  );
+}
+
+/** 書き出しの設定と、書き出した動画の確認・保存 */
+export default function ExportPanelView({ options, onOptions, clip, onClip, state, errorText, onFull, onClips, onCancel }: Props) {
+  const { t, tFormat } = useTranslation();
+  const running = state.status === "running";
+  return (
+    <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
+      <div className="flex items-center gap-2">
+        <Film className="h-5 w-5 text-bpim-muted" aria-hidden />
+        <h2 className="text-sm font-bold">{t("videoAnalysis.export.title")}</h2>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <fieldset className="flex flex-col gap-2" disabled={running}>
+          <legend className="pb-2 text-xs text-bpim-muted">{t("videoAnalysis.export.marks")}</legend>
+          {MARKS.map((k) => (
+            <Toggle key={k} id={`mark-${k}`} label={t(`videoAnalysis.export.marks.${k}` as TranslationKey)} checked={options.marks[k]} onChange={(v) => onOptions({ ...options, marks: { ...options.marks, [k]: v } })} />
+          ))}
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-2" disabled={running}>
+          <legend className="pb-2 text-xs text-bpim-muted">{t("videoAnalysis.export.layers")}</legend>
+          {LAYERS.map((k) => (
+            <Toggle key={k} id={`layer-${k}`} label={t(`videoAnalysis.export.layers.${k}` as TranslationKey)} checked={options.layers[k]} onChange={(v) => onOptions({ ...options, layers: { ...options.layers, [k]: v } })} />
+          ))}
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-2" disabled={running}>
+          <legend className="pb-2 text-xs text-bpim-muted">{t("videoAnalysis.export.claps")}</legend>
+          <Toggle id="claps" label={t("videoAnalysis.export.claps.enable")} checked={options.claps} onChange={(v) => onOptions({ ...options, claps: v })} />
+          <label className="flex items-center gap-2 text-xs">
+            <span className="w-16 shrink-0 text-bpim-muted">{t("videoAnalysis.export.claps.volume")}</span>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={options.clapVolume}
+              disabled={!options.claps}
+              onChange={(e) => onOptions({ ...options, clapVolume: Number(e.target.value) })}
+              className="w-full accent-bpim-primary"
+            />
+            <span className="w-10 text-right font-mono tabular-nums">{Math.round(options.clapVolume * 100)}</span>
+          </label>
+          <label className="flex items-center gap-2 text-xs">
+            <span className="w-16 shrink-0 text-bpim-muted">{t("videoAnalysis.export.claps.offset")}</span>
+            <input
+              type="number"
+              step={5}
+              value={options.clapOffsetMs}
+              disabled={!options.claps}
+              onChange={(e) => onOptions({ ...options, clapOffsetMs: Number(e.target.value) })}
+              className="h-8 w-24 rounded-lg border border-bpim-border bg-bpim-bg px-2 font-mono text-xs"
+            />
+            <span className="text-bpim-muted">{t("videoAnalysis.export.claps.offsetUnit")}</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-xl bg-bpim-surface-2 p-3">
+        <p className="text-xs font-bold">{t("videoAnalysis.export.clips.title")}</p>
+        <p className="text-xs text-bpim-muted">{t("videoAnalysis.export.clips.desc")}</p>
+        <div className="flex flex-wrap items-center gap-4">
+          <Toggle id="clip-good" label={t("videoAnalysis.export.clips.good")} checked={clip.good} onChange={(v) => onClip({ ...clip, good: v })} />
+          <label className="flex items-center gap-2 text-xs">
+            <span className="text-bpim-muted">{t("videoAnalysis.export.clips.pad")}</span>
+            <select value={clip.padMs} onChange={(e) => onClip({ ...clip, padMs: Number(e.target.value) })} className="h-8 rounded-lg border border-bpim-border bg-bpim-bg px-2 text-xs">
+              {[1000, 1500, 2000].map((v) => (
+                <option key={v} value={v}>
+                  {tFormat("videoAnalysis.export.clips.padValue", { n: v / 1000 })}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-xs">
+            <span className="text-bpim-muted">{t("videoAnalysis.export.clips.rate")}</span>
+            <select value={clip.rate} onChange={(e) => onClip({ ...clip, rate: Number(e.target.value) })} className="h-8 rounded-lg border border-bpim-border bg-bpim-bg px-2 text-xs">
+              {[0.5, 0.75, 1].map((v) => (
+                <option key={v} value={v}>
+                  {tFormat("videoAnalysis.export.clips.rateValue", { n: v })}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        {running ? (
+          <div className="flex w-full flex-col gap-3">
+            <ProgressView progress={state.progress} label={t("videoAnalysis.progress.export")} />
+            <Button variant="outline" size="sm" className="self-start" onClick={onCancel}>
+              <X aria-hidden />
+              {t("videoAnalysis.export.cancel")}
+            </Button>
+          </div>
+        ) : (
+          <>
+            <Button onClick={onFull}>{t("videoAnalysis.export.full")}</Button>
+            <Button variant="secondary" onClick={onClips}>
+              {t("videoAnalysis.export.clipsButton")}
+            </Button>
+          </>
+        )}
+        {state.status === "error" && <p className="text-xs text-bpim-danger">{errorText(state.message)}</p>}
+      </div>
+
+      {state.status === "done" && (
+        <div className="flex flex-col gap-3">
+          <video src={state.url} controls className="w-full rounded-lg bg-black" />
+          <Button asChild variant="secondary" className="self-start">
+            <a href={state.url} download={state.name}>
+              <Download aria-hidden />
+              {tFormat("videoAnalysis.export.save", { size: mb(state.size) })}
+            </a>
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+}
