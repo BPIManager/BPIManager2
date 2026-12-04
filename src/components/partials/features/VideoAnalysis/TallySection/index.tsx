@@ -7,7 +7,7 @@ import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { PatternKey, Tally } from "@/types/videoAnalysis/summary";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import { highlights, lossRate, summarize } from "@/lib/videoAnalysis/analysis/summary";
-import { noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
+import { knownScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 
 type Props = { result: PlaybackResult };
 
@@ -46,7 +46,7 @@ export default function TallySection({ result }: Props) {
   const { t, tFormat } = useTranslation();
   const highlightText = useHighlightText();
   const { chart, analysis, mapping } = result;
-  const table = useMemo(() => summarize(chart, analysis, (n) => noteScreenLane(n, mapping)), [chart, analysis, mapping]);
+  const table = useMemo(() => summarize(chart, analysis, (n) => knownScreenLane(n, mapping)), [chart, analysis, mapping]);
   const notes = useMemo(() => highlights(table), [table]);
   const [played, setPlayed] = useState(true);
   const lanes = played ? table.played : table.original;

@@ -18,6 +18,8 @@ type Props = {
   judged: Map<number, JudgedNote>;
   /** ノーツ → 表示するレーン */
   laneOf: (note: Note) => number;
+  /** 流れてきたレーンが分かっているか。分からないノーツは、推定のレーンに薄く描く */
+  known: (note: Note) => boolean;
   visible: (j: JudgedNote) => boolean;
   focus: ChartFocus | null;
 };
@@ -26,7 +28,7 @@ type Props = {
 export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
 /** textage 風の譜面（下から上へ 4 小節ずつの列）。判定の色で塗り、FAST/SLOW は枠の色で示す */
-export default function ChartView({ chart, judged, laneOf, visible, focus }: Props) {
+export default function ChartView({ chart, judged, laneOf, known, visible, focus }: Props) {
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -81,13 +83,14 @@ export default function ChartView({ chart, judged, laneOf, visible, focus }: Pro
                           width={LW[l]! + 4}
                           height={NOTE_H + 6}
                           rx={2}
+                          opacity={known(n) ? undefined : 0.35}
                           {...style}
                         />
                       );
                     })}
                     {notes.map((n) => {
                       const l = laneOf(n);
-                      return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} className={noteFill(l)} />;
+                      return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} opacity={known(n) ? undefined : 0.35} className={noteFill(l)} />;
                     })}
                   </g>
                 );

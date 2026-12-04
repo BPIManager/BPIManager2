@@ -26,16 +26,19 @@ const canFollow = (a: JudgeCounts, aFrame: number, b: JudgeCounts, bFrame: numbe
  * 曲の前の画面を読み違えた値などを先に採っても、以降の正しい値がすべて「減った」として捨てられないようにするため
  */
 export function toCountFrames(panels: PanelReading[], frameMs: ArrayLike<number>): CountFrame[] {
-  // 同じ値が続いた区間（2 フレーム以上）
-  const runs: { frame: number; len: number; counts: JudgeCounts }[] = [];
-  let last: { frame: number; len: number; counts: JudgeCounts } | null = null;
+  // 同じ値が続いた区間（2 フレーム以上）。end はその値を最後に読んだフレーム
+  type Run = { frame: number; end: number; len: number; counts: JudgeCounts };
+  const runs: Run[] = [];
+  let last: Run | null = null;
   for (let frame = 0; frame < panels.length; frame++) {
     const r = panels[frame]!;
     if (!complete(r) || r.fast + r.slow !== r.gr + r.gd) continue;
-    if (last && same(last.counts, r)) last.len++;
-    else {
+    if (last && same(last.counts, r)) {
+      last.len++;
+      last.end = frame;
+    } else {
       if (last && last.len >= 2) runs.push(last);
-      last = { frame, len: 1, counts: r };
+      last = { frame, end: frame, len: 1, counts: r };
     }
   }
   if (last && last.len >= 2) runs.push(last);
@@ -48,7 +51,7 @@ export function toCountFrames(panels: PanelReading[], frameMs: ArrayLike<number>
     best[i] = canFollow(ZERO, 0, run.counts, run.frame) ? run.len : -Infinity;
     from[i] = -1;
     for (let j = 0; j < i; j++) {
-      if (best[j]! + run.len <= best[i]! || !canFollow(runs[j]!.counts, runs[j]!.frame, run.counts, run.frame)) continue;
+      if (best[j]! + run.len <= best[i]! || !canFollow(runs[j]!.counts, runs[j]!.end, run.counts, run.frame)) continue;
       best[i] = best[j]! + run.len;
       from[i] = j;
     }

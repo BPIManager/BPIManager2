@@ -43,26 +43,30 @@ export function chooseKinds(notes: Note[], ev: Events, offset: number): NoteKind
   const W = m + 1;
   const S = k + 1;
   const at = (i: number, s: number, j: number) => (i * S + s) * W + j;
-  const cost = new Float64Array((n + 1) * S * W).fill(Infinity);
+  // 戻り道（back）は全ノーツ分を持つが、ずれの合計は今のノーツと次のノーツの 2 行分だけ持てばよい
+  let cost = new Float64Array(S * W).fill(Infinity);
+  let next = new Float64Array(S * W);
   const back = new Uint8Array((n + 1) * S * W);
   cost[0] = 0;
-  const relax = (to: number, v: number, kind: number) => {
-    if (v < cost[to]!) {
-      cost[to] = v;
-      back[to] = kind;
-    }
-  };
   for (let i = 0; i < n; i++) {
+    next.fill(Infinity);
+    const relax = (s: number, j: number, v: number, kind: number) => {
+      if (v < next[s * W + j]!) {
+        next[s * W + j] = v;
+        back[at(i + 1, s, j)] = kind;
+      }
+    };
     const nt = notes[i]!.ms + offset;
     for (let s = 0; s <= Math.min(i, k); s++)
       for (let j = 0; j <= Math.min(i - s, m); j++) {
-        const c = cost[at(i, s, j)]!;
+        const c = cost[s * W + j]!;
         if (c === Infinity) continue;
         const h = i - j - s;
-        if (h < ev.hits.length) relax(at(i + 1, s, j), c + Math.abs(ev.hits[h]!.ms - nt), 0);
-        if (j < m) relax(at(i + 1, s, j + 1), c + Math.abs(ev.misses[j]!.ms - nt - MISS_DELAY_MS), 1);
-        if (s < k) relax(at(i + 1, s + 1, j), c, 2);
+        if (h < ev.hits.length) relax(s, j, c + Math.abs(ev.hits[h]!.ms - nt), 0);
+        if (j < m) relax(s, j + 1, c + Math.abs(ev.misses[j]!.ms - nt - MISS_DELAY_MS), 1);
+        if (s < k) relax(s + 1, j, c, 2);
       }
+    [cost, next] = [next, cost];
   }
   const kinds = new Array<NoteKind>(n);
   let j = m;

@@ -47,7 +47,8 @@ export function findJudgeLine(frames: ImageData[]): number | null {
 /**
  * ノーツが見え始める高さ（レーンカバー SUD+ の下端。基準の座標）。SUD+ の高さもプレイヤーが自由に変えられるので、
  * プレー中の動きの大きさ（MotionMap）で、レーンの上から見て初めてよく動く行を探す。
- * 曲の途中で SUD+ を動かすとカバーの所も少し揺れるので、レーンの行の揺れ（中央値）の半分を超えた所をカバーの下端とする。
+ * 曲の途中で SUD+ を動かすとカバーの所も少し揺れるので、レーンの行の揺れの半分を超えた所をカバーの下端とする。
+ * レーンの行の揺れは上位 1/4 の値で測る（中央値では、カバーが範囲の半分を超えるとカバーの揺れになる）。
  * カバーの絵柄が動くスキンでは見分けられず、上端（0）になる
  * @param std MotionMap.std() の結果
  */
@@ -64,7 +65,8 @@ export function findLaneTop(std: Float32Array, p: Profile, t: LayoutTransform, v
     for (let c = c0; c <= c1; c++) sum += std[r * MOTION_W + c]!;
     rows.push(sum / (c1 - c0 + 1));
   }
-  const median = [...rows].sort((a, b) => a - b)[rows.length >> 1] ?? 0;
-  const r = rows.findIndex((v) => v > median / 2);
+  const sorted = [...rows].sort((a, b) => a - b);
+  const lane = sorted[Math.floor(sorted.length * 0.75)] ?? 0;
+  const r = rows.findIndex((v) => v > lane / 2);
   return r <= 0 ? 0 : Math.max(0, (r / sy - t.dy) / t.s);
 }

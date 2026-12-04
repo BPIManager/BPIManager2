@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
-import { noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
+import { knownScreenLane, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import ChartView, { type ChartFocus } from "./ChartView";
 import ColorLegend from "./ColorLegend";
 import FilterChips from "./FilterChips";
@@ -35,11 +35,12 @@ export default function ResultBrowser({ result }: Props) {
     () =>
       chart.notes.flatMap((note) => {
         const judged = analysis.judged.get(note.index);
-        return judged && isVisible(judged, filter) ? [{ note, judged, screenLane: noteScreenLane(note, mapping) }] : [];
+        return judged && isVisible(judged, filter) ? [{ note, judged, screenLane: knownScreenLane(note, mapping) }] : [];
       }),
     [chart, analysis, mapping, filter],
   );
   const laneOf = useCallback((note: Note) => (played ? noteScreenLane(note, mapping) : note.lane), [played, mapping]);
+  const known = useCallback((note: Note) => !played || laneKnown(note, mapping), [played, mapping]);
   const visible = useCallback((j: JudgedNote) => isVisible(j, filter), [filter]);
 
   const focus = (kind: ChartFocus["kind"], id: number) => {
@@ -78,7 +79,7 @@ export default function ResultBrowser({ result }: Props) {
               <JudgeTable rows={rows} played={played} onFocus={(i) => focus("note", i)} />
             </aside>
           )}
-          <ChartView chart={chart} judged={analysis.judged} laneOf={laneOf} visible={visible} focus={focused} />
+          <ChartView chart={chart} judged={analysis.judged} laneOf={laneOf} known={known} visible={visible} focus={focused} />
         </div>
       </section>
     </>

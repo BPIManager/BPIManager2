@@ -114,7 +114,8 @@ export function bandsAt(p: Profile, judgeY: number, laneTop = 0): { a: Rect; b: 
   const top = laneTop > 0 ? laneTop + COVER_MARGIN : 0;
   const a = judgeY - BAND_ABOVE.a;
   if (a >= top) return { a: at(a), b: at(judgeY - BAND_ABOVE.b) };
-  const b = judgeY - B_LOWEST;
+  // 判定ラインがとても高いときは、下の帯が判定の文字にかかっても、上の帯を画面の上端に置ける高さは残す（2 本が重なると速さを測れない）
+  const b = Math.max(judgeY - B_LOWEST, p.band.h);
   // カバーが低すぎて 2 本が重なるなら、上の帯の一部はカバーに隠れるのを受け入れて、重ならない所に置く
   return { a: at(Math.min(top, b - p.band.h)), b: at(b) };
 }

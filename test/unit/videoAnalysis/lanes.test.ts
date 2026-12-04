@@ -58,6 +58,14 @@ describe("ノーツの通過を見る 2 本の帯", () => {
     const { a, b } = bandsAt(p, 380, 120);
     expect(a.y + a.h).toBeLessThanOrEqual(b.y);
   });
+
+  it("判定ラインがとても高くても、2 本は重ならず、どちらも判定ラインより上にある", () => {
+    for (const judgeY of [100, 150, 250]) {
+      const { a, b } = bandsAt(p, judgeY, 0);
+      expect(a.y + a.h).toBeLessThanOrEqual(b.y);
+      expect(b.y + 13).toBeLessThan(judgeY);
+    }
+  });
 });
 
 describe("帯の中のノーツ", () => {

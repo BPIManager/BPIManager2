@@ -51,6 +51,7 @@ export default function ChartPickerView({ query, onQuery, searching, loading, er
               <p className="truncate text-xs text-bpim-muted">{song.artist}</p>
             </div>
           </div>
+          {loading && charts.length === 0 && <p className="text-xs text-bpim-muted">{t("videoAnalysis.picker.loading")}</p>}
           <div className="flex flex-wrap gap-2">
             {charts.map(({ difficulty, level }) => {
               const selected = current?.song.tag === song.tag && current.difficulty === difficulty;

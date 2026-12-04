@@ -4,7 +4,7 @@ import type { Note } from "@/types/videoAnalysis/chart";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import { cn } from "@/lib/utils";
 
-type Row = { note: Note; judged: JudgedNote; screenLane: number };
+type Row = { note: Note; judged: JudgedNote; screenLane: number | null };
 type Props = { rows: Row[]; played: boolean; onFocus: (index: number) => void };
 
 const JUDGE_NAME = { pg: "PGREAT", gr: "GREAT", gd: "GOOD", bd: "BAD", poor: "POOR" } as const;
@@ -50,7 +50,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
               <td className="border-b border-bpim-border px-2 py-1.5 text-right">{note.measure}</td>
               <td className="border-b border-bpim-border px-2 py-1.5 text-right">{+(1 + note.pos / 32).toFixed(2)}</td>
               <td className="border-b border-bpim-border px-2 py-1.5 text-right">
-                {laneName(played ? screenLane : note.lane)}
+                {played && screenLane === null ? "?" : laneName(played ? screenLane! : note.lane)}
                 {played && note.lane !== 0 && <span className="text-bpim-muted">（{note.lane}）</span>}
               </td>
               <td className="border-b border-bpim-border px-2 py-1.5 text-right">

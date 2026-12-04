@@ -19,7 +19,18 @@ const outName = (file: File, suffix: string) => file.name.replace(/(\.[^.]+)?$/,
 export function useExportVideo(file: File, scan: ScanResult, result: PlaybackResult) {
   const [state, setState] = useState<ExportState>({ status: "idle" });
   const cancelRef = useRef<(() => void) | null>(null);
+  // 画面を離れたあとに終わった書き出しは、結果を使わない（blob: の URL を作ると解放されずに残る）
+  const alive = useRef(true);
   const text = useOverlayText();
+
+  // 書き出し中に画面を離れたら、書き出しを止める
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      cancelRef.current?.();
+    };
+  }, []);
 
   // 前に書き出した動画の URL は、作り直したとき・画面を離れたときに解放する
   useEffect(() => {
@@ -38,8 +49,10 @@ export function useExportVideo(file: File, scan: ScanResult, result: PlaybackRes
       setState({ status: "running", progress: null });
       try {
         const blob = await job.promise;
+        if (!alive.current) return;
         setState({ status: "done", url: URL.createObjectURL(blob), name: outName(file, clip ? "misses" : "marked"), size: blob.size });
       } catch (e) {
+        if (!alive.current) return;
         setState({ status: "error", message: e instanceof Error ? e.message : String(e) });
       } finally {
         cancelRef.current = null;

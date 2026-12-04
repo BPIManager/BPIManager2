@@ -34,5 +34,8 @@ export const screenLane = (lane: number, perm: number[]): number => (lane === 0 
 /** 画面のどのレーンに流れてきたか分かっているか（配置が曲の途中で変わり、帯で見つからなかったノーツは分からない） */
 export const laneKnown = (note: Note, m: LaneMapping): boolean => !m.noteLanes || m.noteLanes[note.index - 1] !== null;
 
+/** 流れてきた画面のレーン。分からないノーツは null（集計・一覧では推定のレーンに入れない） */
+export const knownScreenLane = (note: Note, m: LaneMapping): number | null => (laneKnown(note, m) ? noteScreenLane(note, m) : null);
+
 /** ノーツが流れてきた画面のレーン。配置が曲の途中で変わるときはノーツごとに調べた値、それ以外は perm から */
 export const noteScreenLane = (note: Note, m: LaneMapping): number => m.noteLanes?.[note.index - 1] ?? screenLane(note.lane, m.perm);
