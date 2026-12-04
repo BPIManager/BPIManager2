@@ -824,7 +824,7 @@ export const settingsTranslations = {
   },
 
   "settings.videoAnalysisStats.title": { ja: "動画分析の統計への協力", en: "Video analysis: help with statistics", "zh-TW": "影片分析：協助統計", ko: "영상 분석 통계 협력" },
-  "settings.videoAnalysisStats.desc": { ja: "オンにすると、動画分析で読み込んだ動画と解析結果を、読み取りの精度を上げるために送ります。この端末のブラウザにだけ保存する設定です。", en: "When on, videos loaded in Video Analysis and their results are sent to help improve recognition. This setting is stored only in this browser.", "zh-TW": "開啟後，會傳送在影片分析中讀取的影片與分析結果，用於提升辨識精準度。此設定只保存在這台裝置的瀏覽器中。", ko: "켜면 영상 분석에서 불러온 영상과 분석 결과를 인식 정확도 향상을 위해 보냅니다. 이 기기의 브라우저에만 저장되는 설정입니다." },
+  "settings.videoAnalysisStats.desc": { ja: "オンにすると、分析の改善に役立てるため、動画分析で読み込んだ動画と解析結果をサーバーへ送信します。この設定はこの端末のブラウザにだけ保存されます。", en: "When on, videos loaded in Video Analysis and their results are sent to our server to help improve the analysis. This setting is stored only in this browser.", "zh-TW": "開啟後，為了改善分析，會將在影片分析中讀取的影片與分析結果傳送到伺服器。此設定只保存在這台裝置的瀏覽器中。", ko: "켜면 분석 개선에 활용하기 위해 영상 분석에서 불러온 영상과 분석 결과를 서버로 전송합니다. 이 설정은 이 기기의 브라우저에만 저장됩니다." },
   "settings.layout.title": {
     ja: "ダッシュボードレイアウト",
     en: "Dashboard Layout",

@@ -13,7 +13,7 @@ export const videoAnalysisTranslations = {
   "videoAnalysis.stats.what": { ja: "送るもの: 読み込んだ動画（元のファイル）と、解析結果（判定・FAST/SLOW・画面の配置・特定した譜面）", en: "Sent: the video you load (the original file) and the results (judgements, FAST/SLOW, screen layout, identified chart).", "zh-TW": "傳送內容：讀取的影片（原始檔案）與分析結果（判定、FAST/SLOW、畫面配置、辨識出的譜面）。", ko: "보내는 것: 불러온 영상(원본 파일)과 분석 결과(판정·FAST/SLOW·화면 배치·특정한 채보)" },
   "videoAnalysis.stats.why": { ja: "使い道: 読み取りの精度を上げるための検証・学習と、統計", en: "Used for: checking and training recognition, and statistics.", "zh-TW": "用途：提升辨識精準度的驗證・訓練，以及統計。", ko: "용도: 인식 정확도를 높이기 위한 검증·학습과 통계" },
   "videoAnalysis.stats.not": { ja: "送らないもの: ファイル名、アカウントの情報。端末ごとのランダムな ID だけを付けます", en: "Not sent: the file name or account details. Only a random ID per device is attached.", "zh-TW": "不傳送：檔名與帳號資訊。只附上每台裝置的隨機 ID。", ko: "보내지 않는 것: 파일 이름, 계정 정보. 기기별 무작위 ID만 붙입니다" },
-  "videoAnalysis.stats.where": { ja: "送り先: BPIM2-Camera と同じ保存先（Cloudflare R2）", en: "Stored in: the same storage as BPIM2-Camera (Cloudflare R2).", "zh-TW": "儲存位置：與 BPIM2-Camera 相同（Cloudflare R2）。", ko: "저장 위치: BPIM2-Camera와 같은 곳(Cloudflare R2)" },
+  "videoAnalysis.stats.where": { ja: "送り先: BPIM2の管理するCloudflare R2ストレージ", en: "Stored in: Cloudflare R2 storage managed by BPIM2.", "zh-TW": "儲存位置：由 BPIM2 管理的 Cloudflare R2 儲存空間。", ko: "저장 위치: BPIM2가 관리하는 Cloudflare R2 스토리지" },
   "videoAnalysis.stats.local": { ja: "あとから、この画面の下や設定の画面でいつでも選び直せます", en: "You can change this any time below the analyzer or in Settings.", "zh-TW": "之後可隨時在此畫面下方或設定畫面重新選擇。", ko: "나중에 이 화면 아래나 설정 화면에서 언제든 다시 고를 수 있습니다" },
   "videoAnalysis.stats.agree": { ja: "協力する", en: "Help", "zh-TW": "協助", ko: "협력하기" },
   "videoAnalysis.stats.decline": { ja: "協力しない", en: "Don't help", "zh-TW": "不協助", ko: "협력하지 않기" },
@@ -28,7 +28,7 @@ export const videoAnalysisTranslations = {
   "videoAnalysis.model.cancel": { ja: "やめる", en: "Cancel", "zh-TW": "取消", ko: "그만두기" },
   "videoAnalysis.model.progress": { ja: "{done} / {total} MB", en: "{done} / {total} MB", "zh-TW": "{done} / {total} MB", ko: "{done} / {total} MB" },
   "videoAnalysis.model.progressUnknown": { ja: "{done} / 約 60 MB", en: "{done} / about 60 MB", "zh-TW": "{done} / 約 60 MB", ko: "{done} / 약 60 MB" },
-  "videoAnalysis.privacy": { ja: "動画の解析はこのブラウザの中で行います。統計への協力に同意した場合だけ、元の動画と解析結果を送ります。", en: "Videos are analyzed in this browser. The original video and the results are sent only if you agree to help with statistics.", "zh-TW": "影片在此瀏覽器中分析。只有在同意協助統計時，才會傳送原始影片與分析結果。", ko: "영상 분석은 이 브라우저 안에서 합니다. 통계 협력에 동의한 경우에만 원본 영상과 분석 결과를 보냅니다." },
+  "videoAnalysis.privacy": { ja: "動画の解析はこのブラウザの中で行います。分析の改善に役立てるため、統計情報の送信に同意した場合のみサーバーへ動画・解析結果を送信します。", en: "Videos are analyzed in this browser. To help improve the analysis, the video and the results are sent to our server only if you agree to share statistics.", "zh-TW": "影片在此瀏覽器中分析。為了改善分析，只有在同意傳送統計資訊時，才會將影片與分析結果傳送到伺服器。", ko: "영상 분석은 이 브라우저 안에서 합니다. 분석 개선에 활용하기 위해, 통계 정보 전송에 동의한 경우에만 서버로 영상·분석 결과를 전송합니다." },
 
   // α版の制約
   "videoAnalysis.alpha.title": {
