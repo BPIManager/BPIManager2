@@ -53,7 +53,7 @@ export default function ResultView({ file, scan, result, candidates, judged, sha
   return (
     <>
       <div className="flex flex-col gap-10">
-        <SongHeader result={result} layout={scan.layout} candidates={candidates} judged={judged} onChoose={onChoose} />
+        <SongHeader result={result} candidates={candidates} judged={judged} onChoose={onChoose} />
         <JudgeSummary analysis={result.analysis} />
         <ResultBrowser result={result} />
         <Accordion type="single" collapsible className="rounded-xl border border-bpim-border px-4">

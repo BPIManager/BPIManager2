@@ -226,8 +226,6 @@ export const videoAnalysisTranslations = {
   "videoAnalysis.song.random": { ja: "RANDOM {perm}", en: "RANDOM {perm}", "zh-TW": "RANDOM {perm}", ko: "RANDOM {perm}" },
   "videoAnalysis.song.shifting": { ja: "配置が途中で変わる（S-RANDOM など）", en: "Lane order changes (S-RANDOM etc.)", "zh-TW": "配置中途改變（S-RANDOM 等）", ko: "배치가 중간에 바뀜(S-RANDOM 등)" },
   "videoAnalysis.song.notes": { ja: "{n} ノーツ", en: "{n} notes", "zh-TW": "{n} 個音符", ko: "{n} 노트" },
-  "videoAnalysis.song.layoutDetected": { ja: "画面の配置: OCR で特定", en: "Layout: detected by OCR", "zh-TW": "畫面配置：由 OCR 判定", ko: "화면 배치: OCR로 특정" },
-  "videoAnalysis.song.layoutDefault": { ja: "画面の配置: 既定の位置で読んだ", en: "Layout: default positions", "zh-TW": "畫面配置：使用預設位置", ko: "화면 배치: 기본 위치로 읽음" },
   "videoAnalysis.song.openTextage": { ja: "textage で開く（プレー時の配置）", en: "Open on textage (as played)", "zh-TW": "在 textage 開啟（遊玩時的配置）", ko: "textage에서 열기(플레이 시 배치)" },
   "videoAnalysis.song.change": { ja: "曲・難易度を選び直す", en: "Change song / chart", "zh-TW": "重新選擇曲目・難度", ko: "곡・난이도 다시 선택" },
 
