@@ -35,8 +35,11 @@ export async function readLayout(probe: ProbeResult): Promise<LayoutReading> {
   return { profile, transform, judge, detected: fits.length > 0, side, clues: boxes.map((b, i) => cluesOf(b, probe.frames[i]!)) };
 }
 
-/** 判定表を見つけた配置（判定表を探し始める「JUDGE」の位置と、基準の座標 → 動画の画素の変換） */
-export type PanelFound = { transform: LayoutTransform; judge: { x: number; y: number } };
+/**
+ * 判定表を見つけた配置（判定表を探し始める「JUDGE」の位置と、基準の座標 → 動画の画素の変換）。
+ * side は、その位置に判定表があるのが片方のサイドの画面だけのときのサイド（OCR でサイドを判別できなかったときに使う）
+ */
+export type PanelFound = { transform: LayoutTransform; judge: { x: number; y: number }; side: Side | null };
 
 /**
  * 判定表（JUDGE の欄。PG・GR… と FAST・SLOW の数）を、動画を通して読む前に、取り出し済みのフレームで探す。映っていなければ null。
@@ -61,20 +64,27 @@ export function findJudgePanel(probe: ProbeResult, reading: LayoutReading): Pane
   const plain = defaultTransform(probe.width);
   // OCR で読んだ「JUDGE」の位置を、既定の配置の座標に直したもの
   const judgeOnPlain = reading.judge && { x: (reading.judge.x * fit.s + fit.dx - plain.dx) / plain.s, y: (reading.judge.y * fit.s + fit.dy - plain.dy) / plain.s };
-  const tries: [LayoutTransform, { x: number; y: number } | null][] = [
-    [fit, reading.judge],
-    [fit, DEFAULT_JUDGE[reading.profile]],
-    [plain, judgeOnPlain],
-    [plain, DEFAULT_JUDGE["1p-standard"]],
-    [plain, DEFAULT_JUDGE["2p-standard"]],
-    ...OTHER_JUDGE.map((j): [LayoutTransform, { x: number; y: number }] => [plain, j]),
+  type Try = [LayoutTransform, { x: number; y: number } | null, Side | null];
+  const tries: Try[] = [
+    [fit, reading.judge, null],
+    [fit, DEFAULT_JUDGE[reading.profile], null],
+    [plain, judgeOnPlain, null],
+    [plain, DEFAULT_JUDGE["1p-standard"], "1P"],
+    [plain, DEFAULT_JUDGE["2p-standard"], "2P"],
+    // ほかにありうる所は、OCR で合わせた配置でも試す（録画によって画面全体が少しずれていることがある）
+    ...OTHER_JUDGE.flatMap(({ side, ...j }): Try[] => [
+      [fit, j, side],
+      [plain, j, side],
+    ]),
   ];
   // 判定表として読めたフレームが最も多い所（同じなら先の候補）。たまたま 1 フレーム読めた所を採らないため
   let best: (PanelFound & { playing: number }) | null = null;
-  for (const [transform, judge] of tries) {
+  for (const [transform, judge, side] of tries) {
     if (!judge) continue;
     const playing = locatePanel(grabWith(transform), judge).playing;
-    if (playing > 0 && (!best || playing > best.playing)) best = { transform, judge, playing };
+    if (playing > 0 && (!best || playing > best.playing)) best = { transform, judge, side, playing };
+    // 同じだけ読めた候補（同じ判定表を別の手がかりから見つけたもの）が片方のサイドにしかない所なら、そのサイドも使う
+    else if (best && playing === best.playing && !best.side) best.side = side;
   }
-  return best && { transform: best.transform, judge: best.judge };
+  return best && { transform: best.transform, judge: best.judge, side: best.side };
 }

@@ -82,7 +82,9 @@ export function useVideoAnalysis() {
       // 見つかったら、その配置で読む（OCR の目印を読み違えて配置がずれていたら、ここで直る）
       const panel = findJudgePanel(probe, read);
       if (!panel) throw analysisError("noJudgePanel");
-      const layout = { ...read, ...panel };
+      // OCR でサイドを判別できなくても、判定表が片方のサイドの画面にしかない所で見つかれば、そのサイドとする
+      const foundSide = read.side ?? panel.side;
+      const layout = { ...read, transform: panel.transform, judge: panel.judge, side: foundSide, profile: !read.side && foundSide ? profileOfSide(foundSide) : read.profile };
       const candidates = identifySong(layout.clues, songs);
       const preview = probe.frames[0] ? await createImageBitmap(probe.frames[0], { resizeWidth: 640, resizeHeight: 360 }) : null;
       patch({ candidates, side: layout.side, preview, stage: "confirm" });

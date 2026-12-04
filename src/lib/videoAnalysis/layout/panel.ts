@@ -2,6 +2,7 @@ import digitsJson from "@/constants/videoAnalysis/digits.json";
 import { decodeTemplates, readPanel } from "@/lib/videoAnalysis/judge/digits";
 import { PANEL_VARIANTS } from "@/lib/videoAnalysis/video/profiles";
 import type { PanelVariant, ProfileId } from "@/types/videoAnalysis/layout";
+import type { Side } from "@/types/videoAnalysis/playback";
 import type { DigitTemplates, PanelReading } from "@/types/videoAnalysis/judge";
 import type { GrayImage, Rect } from "@/types/videoAnalysis/video";
 import { findPanelNudge, NUDGE_RANGE } from "./refine";
@@ -13,8 +14,15 @@ export const digitTemplates = (): DigitTemplates => (templates ??= decodeTemplat
 /** 「JUDGE」の文字が見つからないときの、プレーサイドごとの既定の位置（基準の座標） */
 export const DEFAULT_JUDGE: Record<ProfileId, { x: number; y: number }> = { "1p-stream": { x: 1061, y: 939.5 }, "1p-standard": { x: 1061, y: 939.5 }, "2p-standard": { x: 1311, y: 942 } };
 
-/** 既定の位置のほかに判定表がありうる所。1P 側でグラフを右端に置いた画面（曲の動画が中央）では、判定表がレーンのすぐ右に来る */
-export const OTHER_JUDGE: { x: number; y: number }[] = [{ x: 635, y: 939.5 }];
+/**
+ * 既定の位置のほかに判定表がありうる所。1P でグラフを右端に置いた画面（曲の動画が中央）ではレーンのすぐ右、
+ * 2P でグラフをレーンの隣に置いた画面（曲の動画が左端）では画面の中央寄りに来る（スキンによって 10px ほど上下する）
+ */
+export const OTHER_JUDGE: { x: number; y: number; side: Side }[] = [
+  { x: 635, y: 939.5, side: "1P" },
+  { x: 870, y: 950, side: "2P" },
+  { x: 862, y: 938, side: "2P" },
+];
 
 /** 判定表がそろって読め、FAST + SLOW = GR + GD が成り立つ（＝プレー中の画面） */
 export const isPlaying = (r: PanelReading) => r.gr !== null && r.gd !== null && r.fast !== null && r.slow !== null && r.pg !== null && r.fast + r.slow === r.gr + r.gd;
