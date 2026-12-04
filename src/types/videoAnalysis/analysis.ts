@@ -19,6 +19,7 @@ export type JudgedNote = {
 export type Analysis = {
   /** 映像の時刻 - 譜面の時刻（判定表の更新の遅れを含む）。判定の範囲と食い違うノーツが最も少なくなるように合わせる */
   offsetMs: number;
+  /** ノーツの index → 判定。ゲームが判定を出さなかったノーツ（まれ）は入らない */
   judged: Map<number, JudgedNote>;
   /** 空 POOR が出たフレーム */
   emptyPoor: number[];

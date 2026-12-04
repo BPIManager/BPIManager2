@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   FileUp,
   Settings,
+  Mail,
   ScrollText,
   LayoutDashboard,
   HeartHandshake,
@@ -22,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import SidebarSection from "./Section/ui";
 import { MenuItemButton } from "./NavButtons/ui";
+import { useFeedback } from "@/contexts/feedback/FeedbackContext";
 import {
   getRivalMenuItems,
   getAnalyticsMenuItems,
@@ -59,6 +61,7 @@ const SidebarContent = ({
   const rivalMenuItems = getRivalMenuItems(t);
   const analyticsMenuItems = getAnalyticsMenuItems(t, user?.userId);
   const betaMenuItems = getBetaMenuItems(t);
+  const feedback = useFeedback();
   const infoMenuItems = getInfoMenuItems(t);
 
   return (
@@ -210,6 +213,11 @@ const SidebarContent = ({
         </SidebarSection>
 
         <Sep expanded={expanded} />
+        <MenuItemButton
+          item={{ label: t("nav.reportIssue"), icon: Mail, href: "#feedback", onSelect: () => feedback.open() }}
+          expanded={expanded}
+          onClose={onClose}
+        />
         <MenuItemButton
           item={{ label: t("nav.settings"), icon: Settings, href: "/settings" }}
           expanded={expanded}

@@ -5,6 +5,9 @@ import { chooseProfile, defaultTransform, findJudgeLabel, profileOfSide } from "
 import { sideOf } from "@/lib/videoAnalysis/layout/side";
 import { cluesOf, type FrameClues } from "@/lib/videoAnalysis/title/fromFrame";
 import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
+import { DEFAULT_JUDGE, locatePanel, OTHER_JUDGE } from "@/lib/videoAnalysis/layout/panel";
+import { toGray } from "@/lib/videoAnalysis/video/gray";
+import type { Rect } from "@/types/videoAnalysis/video";
 import { readFrames } from "./workers";
 
 export type LayoutReading = {
@@ -30,4 +33,48 @@ export async function readLayout(probe: ProbeResult): Promise<LayoutReading> {
   const transform = fits[0]?.transform ?? defaultTransform(probe.width);
   const judge = boxes.map((b) => findJudgeLabel(b, transform)).find((j) => j !== null) ?? null;
   return { profile, transform, judge, detected: fits.length > 0, side, clues: boxes.map((b, i) => cluesOf(b, probe.frames[i]!)) };
+}
+
+/** 判定表を見つけた配置（判定表を探し始める「JUDGE」の位置と、基準の座標 → 動画の画素の変換） */
+export type PanelFound = { transform: LayoutTransform; judge: { x: number; y: number } };
+
+/**
+ * 判定表（JUDGE の欄。PG・GR… と FAST・SLOW の数）を、動画を通して読む前に、取り出し済みのフレームで探す。映っていなければ null。
+ * OCR で求めた配置のほか、拡大縮小のない既定の配置（OCR の目印を読み違えて、配置がずれることがある）、1P・2P の既定の位置、
+ * 画面の設定で判定表が動く位置でも探し、判定表として読めたフレームが最も多い所を採る
+ */
+export function findJudgePanel(probe: ProbeResult, reading: LayoutReading): PanelFound | null {
+  const sources = probe.frames.map((f) => {
+    const c = new OffscreenCanvas(f.width, f.height);
+    c.getContext("2d")!.putImageData(f, 0, 0);
+    return c;
+  });
+  const grabWith = (t: LayoutTransform) => (area: Rect) => {
+    const c = new OffscreenCanvas(area.w, area.h);
+    const ctx = c.getContext("2d", { willReadFrequently: true })!;
+    return sources.map((src) => {
+      ctx.drawImage(src, area.x * t.s + t.dx, area.y * t.s + t.dy, area.w * t.s, area.h * t.s, 0, 0, area.w, area.h);
+      return toGray(ctx.getImageData(0, 0, area.w, area.h).data, area.w, 0, 0, area.w, area.h);
+    });
+  };
+  const fit = reading.transform;
+  const plain = defaultTransform(probe.width);
+  // OCR で読んだ「JUDGE」の位置を、既定の配置の座標に直したもの
+  const judgeOnPlain = reading.judge && { x: (reading.judge.x * fit.s + fit.dx - plain.dx) / plain.s, y: (reading.judge.y * fit.s + fit.dy - plain.dy) / plain.s };
+  const tries: [LayoutTransform, { x: number; y: number } | null][] = [
+    [fit, reading.judge],
+    [fit, DEFAULT_JUDGE[reading.profile]],
+    [plain, judgeOnPlain],
+    [plain, DEFAULT_JUDGE["1p-standard"]],
+    [plain, DEFAULT_JUDGE["2p-standard"]],
+    ...OTHER_JUDGE.map((j): [LayoutTransform, { x: number; y: number }] => [plain, j]),
+  ];
+  // 判定表として読めたフレームが最も多い所（同じなら先の候補）。たまたま 1 フレーム読めた所を採らないため
+  let best: (PanelFound & { playing: number }) | null = null;
+  for (const [transform, judge] of tries) {
+    if (!judge) continue;
+    const playing = locatePanel(grabWith(transform), judge).playing;
+    if (playing > 0 && (!best || playing > best.playing)) best = { transform, judge, playing };
+  }
+  return best && { transform: best.transform, judge: best.judge };
 }

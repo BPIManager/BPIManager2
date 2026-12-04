@@ -99,11 +99,24 @@ export const PANEL_VARIANTS: Record<PanelVariantId, PanelVariant> = {
  * 判定ラインの 110〜190px 上）より上に置く。LIFT で判定ラインが上がっても、帯が判定ラインより下に来ないように判定ラインから決める
  */
 const BAND_ABOVE = { a: 395, b: 260 };
+/** 下の帯を下げてよい限界（帯の上端の、判定ラインからの高さ）。帯の下端が判定の文字（判定ラインの 190px 上まで）にかからない所 */
+const B_LOWEST = 245;
+/** 帯の上端を、レーンカバー（SUD+）の下端からこれだけ離す */
+const COVER_MARGIN = 8;
 
-/** 判定ラインの高さ judgeY のときの 2 本の帯（基準の座標） */
-export function bandsAt(p: Profile, judgeY: number): { a: Rect; b: Rect } {
-  const at = (above: number): Rect => ({ x: p.band.x, y: Math.max(0, Math.round(judgeY - above)), w: p.band.w, h: p.band.h });
-  return { a: at(BAND_ABOVE.a), b: at(BAND_ABOVE.b) };
+/**
+ * 判定ラインの高さ judgeY・レーンカバーの下端 laneTop のときの 2 本の帯（基準の座標）。
+ * LIFT で判定ラインが上がり、上の帯がレーンカバーに隠れるときは、上の帯をカバーのすぐ下に下ろし、
+ * 下の帯は判定の文字にかからない所まで下げて、2 本の間を空ける（間が流れる速さを測る長さになる）
+ */
+export function bandsAt(p: Profile, judgeY: number, laneTop = 0): { a: Rect; b: Rect } {
+  const at = (y: number): Rect => ({ x: p.band.x, y: Math.max(0, Math.round(y)), w: p.band.w, h: p.band.h });
+  const top = laneTop > 0 ? laneTop + COVER_MARGIN : 0;
+  const a = judgeY - BAND_ABOVE.a;
+  if (a >= top) return { a: at(a), b: at(judgeY - BAND_ABOVE.b) };
+  const b = judgeY - B_LOWEST;
+  // カバーが低すぎて 2 本が重なるなら、上の帯の一部はカバーに隠れるのを受け入れて、重ならない所に置く
+  return { a: at(Math.min(top, b - p.band.h)), b: at(b) };
 }
 
 /** 1 フレームから読む部分（判定表と 2 本の帯）を、縦に詰めて並べた作業用キャンバスでの位置 */

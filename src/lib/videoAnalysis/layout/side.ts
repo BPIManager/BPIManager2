@@ -1,6 +1,6 @@
 import type { OcrBox } from "@/types/videoAnalysis/layout";
 import type { Side } from "@/types/videoAnalysis/playback";
-import { normalizeTitle, normalizedSimilarity } from "@/lib/videoAnalysis/title/normalize";
+import { normalizeTitle, normalizedSimilarity } from "@bpim/textage";
 
 /** レーンカバーの下に出る文字。プレーする側のレーンの上にある */
 const LANE_LABELS = ["SUB-LENGTH", "NOTES TIME", "GROOVE GAUGE"];

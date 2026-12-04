@@ -1,6 +1,6 @@
+import { WorkerOcrEngine } from "@bpim/ocr";
 import type { ExportMessage, ExportRequest } from "@/types/videoAnalysis/export";
 import type { LayoutTransform, OcrBox, ProfileId } from "@/types/videoAnalysis/layout";
-import type { OcrMessage } from "@/types/videoAnalysis/title";
 import type { ProbeResult, ScanMessage, ScanRequest, ScanResult } from "@/types/videoAnalysis/video";
 import type { Progress } from "@/types/videoAnalysis/playback";
 import { analysisError } from "@/lib/videoAnalysis/errors";
@@ -36,13 +36,19 @@ export const runScan = (
 ): Promise<ScanResult> => scanWorker({ type: "scan", file, profile, transform, judge, detected }, onProgress, (m) => (m.type === "done" ? m.result : undefined));
 
 /** フレーム全体を OCR する（Worker）。モデルの読み込みに数秒かかる */
-export function readFrames(images: ImageData[]): Promise<OcrBox[][]> {
-  const w = new Worker(new URL("../title/ocr.worker.ts", import.meta.url), { type: "module" });
-  return new Promise<OcrBox[][]>((resolve, reject) => {
-    w.onmessage = (e: MessageEvent<OcrMessage>) => (e.data.type === "done" ? resolve(e.data.boxes) : reject(new Error(e.data.message)));
-    w.onerror = (e) => reject(new Error(e.message));
-    w.postMessage({ images });
-  }).finally(() => w.terminate());
+export async function readFrames(images: ImageData[]): Promise<OcrBox[][]> {
+  const engine = new WorkerOcrEngine(() => new Worker(new URL("../title/ocr.worker.ts", import.meta.url), { type: "module" }));
+  try {
+    const boxes: OcrBox[][] = [];
+    // 渡した画像のバッファは Worker に移るので、写しを渡す（フレームは判定表を探すのにも使う）
+    for (const img of images) {
+      const lines = await engine.readLines(new ImageData(new Uint8ClampedArray(img.data), img.width, img.height));
+      boxes.push(lines.map(({ text, box }) => ({ text, x0: box.x, y0: box.y, x1: box.x + box.width, y1: box.y + box.height })));
+    }
+    return boxes;
+  } finally {
+    engine.dispose();
+  }
 }
 
 /** 印とハンドクラップを付けた動画（またはミス集）を書き出す（Worker） */

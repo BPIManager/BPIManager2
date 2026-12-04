@@ -1,25 +1,25 @@
 /// <reference lib="webworker" />
 import { ALL_FORMATS, BlobSource, Input, VideoSampleSink, type InputVideoTrack, type VideoSample } from "mediabunny";
-import digitsJson from "@/constants/videoAnalysis/digits.json";
-import { decodeTemplates, PanelReader, readPanel } from "@/lib/videoAnalysis/judge/digits";
+import { PanelReader } from "@/lib/videoAnalysis/judge/digits";
 import { laneBits } from "@/lib/videoAnalysis/lanes/band";
 import { findBga, MOTION_H, MOTION_W, MotionMap } from "@/lib/videoAnalysis/layout/bga";
-import { findPanelNudge, NUDGE_RANGE } from "@/lib/videoAnalysis/layout/refine";
-import type { Layout, LayoutTransform, PanelVariant, Profile, ProfileId } from "@/types/videoAnalysis/layout";
+import { DEFAULT_JUDGE, digitTemplates, isPlaying, locatePanel, type PanelLocation } from "@/lib/videoAnalysis/layout/panel";
+import type { Layout, LayoutTransform, Profile, ProfileId } from "@/types/videoAnalysis/layout";
 import type { PanelReading } from "@/types/videoAnalysis/judge";
-import type { GrayImage, ProbeResult, Rect, ScanMessage, ScanRequest, ScanResult } from "@/types/videoAnalysis/video";
+import type { ProbeResult, Rect, ScanMessage, ScanRequest, ScanResult } from "@/types/videoAnalysis/video";
 import { toGray } from "./gray";
 import { LumaReader } from "./luma";
 import { Thumbnailer } from "./thumbnail";
-import { bandsAt, PANEL_VARIANTS, PROFILES, probeLayout } from "./profiles";
+import { bandsAt, PROFILES, probeLayout } from "./profiles";
 import { findJudgeLine, findLaneTop, judgeLineArea } from "@/lib/videoAnalysis/layout/judgeLine";
 import { analysisError } from "@/lib/videoAnalysis/errors";
 
-const templates = decodeTemplates(digitsJson as Record<string, string[]>);
 /** 配置を調べるフレーム（曲の長さに対する位置）。曲の途中なら、判定表や曲名が出ている */
 const PROBE_AT = [0.4, 0.6];
 /** 動きの大きさは、このフレームおきに測る */
 const MOTION_EVERY = 4;
+/** 帯の上端の細い所の行数（ノーツの線の太さくらい） */
+const THIN_BAND_ROWS = 12;
 
 const post = (m: ScanMessage) => self.postMessage(m);
 
@@ -54,41 +54,26 @@ async function probe(file: File): Promise<ProbeResult> {
 /** 基準の座標の枠を、動画の画素の枠にする */
 const toVideo = (r: Rect, t: LayoutTransform, dx = 0, dy = 0) => ({ x: (r.x + dx) * t.s + t.dx, y: (r.y + dy) * t.s + t.dy, w: r.w * t.s, h: r.h * t.s });
 
-/** 「JUDGE」の文字が見つからないときの、プレーサイドごとの既定の位置（基準の座標） */
-const DEFAULT_JUDGE: Record<ProfileId, { x: number; y: number }> = { "1p-stream": { x: 1061, y: 939.5 }, "1p-standard": { x: 1061, y: 939.5 }, "2p-standard": { x: 1311, y: 942 } };
-
-/**
- * 判定表の並び（FAST/SLOW が右か左か）と位置を決める。「JUDGE」の文字から見た位置を出発点に、
- * 左の文字（PG: GR: …）の見本と曲の途中の数フレームを照らし合わせて位置を合わせる。
- * 左の文字はどちらの並びでも同じなので、並びは、その位置で読んだ数字が FAST + SLOW = GR + GD を満たすフレームの多い方にする
- */
-async function locatePanel(sink: VideoSampleSink, t: LayoutTransform, durationMs: number, judge: { x: number; y: number }): Promise<{ variant: PanelVariant; x: number; y: number }> {
-  const frames = [];
+/** 判定表の並びと位置を、曲の途中の数フレームから決める（layout/panel.ts の locatePanel） */
+async function locatePanelInVideo(sink: VideoSampleSink, t: LayoutTransform, durationMs: number, judge: { x: number; y: number }): Promise<PanelLocation> {
+  const frames: VideoSample[] = [];
   for (const p of [0.4, 0.5, 0.6, 0.7]) {
     const s = await sink.getSample((durationMs / 1000) * p);
     if (s) frames.push(s);
   }
-  let best = { variant: PANEL_VARIANTS["fs-right"], x: judge.x - 71, y: judge.y - 24.5, playing: -1, error: Infinity };
-  for (const v of Object.values(PANEL_VARIANTS)) {
-    const x0 = Math.round(judge.x + v.fromJudge.x);
-    const y0 = Math.round(judge.y + v.fromJudge.y);
-    const area: Rect = { x: x0 - NUDGE_RANGE, y: y0 - NUDGE_RANGE, w: v.w + 2 * NUDGE_RANGE, h: v.h + 2 * NUDGE_RANGE };
-    const c = new OffscreenCanvas(area.w, area.h);
-    const ctx = c.getContext("2d", { willReadFrequently: true })!;
-    let cand = { x: x0, y: y0, error: Infinity };
-    let playing = 0;
-    for (const s of frames) {
+  try {
+    return locatePanel((area) => {
+      const c = new OffscreenCanvas(area.w, area.h);
+      const ctx = c.getContext("2d", { willReadFrequently: true })!;
       const a = toVideo(area, t);
-      s.draw(ctx, a.x, a.y, a.w, a.h, 0, 0, area.w, area.h);
-      const gray = toGray(ctx.getImageData(0, 0, area.w, area.h).data, area.w, 0, 0, area.w, area.h);
-      const r = findPanelNudge(gray, v.id);
-      if (isPlaying(readPanel(crop(gray, NUDGE_RANGE + r.x, NUDGE_RANGE + r.y, v.w, v.h), templates, v.fields))) playing++;
-      if (r.error < cand.error) cand = { x: x0 + r.x, y: y0 + r.y, error: r.error };
-    }
-    if (playing > best.playing || (playing === best.playing && cand.error < best.error)) best = { variant: v, ...cand, playing };
+      return frames.map((s) => {
+        s.draw(ctx, a.x, a.y, a.w, a.h, 0, 0, area.w, area.h);
+        return toGray(ctx.getImageData(0, 0, area.w, area.h).data, area.w, 0, 0, area.w, area.h);
+      });
+    }, judge);
+  } finally {
+    for (const s of frames) s.close();
   }
-  for (const s of frames) s.close();
-  return best;
 }
 
 /** 判定ラインの高さ（基準の座標）を、曲の途中の数フレームの赤い横線から求める */
@@ -108,11 +93,34 @@ async function locateJudgeLine(sink: VideoSampleSink, t: LayoutTransform, durati
   return findJudgeLine(frames);
 }
 
-/** グレースケール画像の一部を切り出す */
-function crop(img: GrayImage, x: number, y: number, w: number, h: number): GrayImage {
-  const data = new Uint8Array(w * h);
-  for (let j = 0; j < h; j++) data.set(img.data.subarray((y + j) * img.width + x, (y + j) * img.width + x + w), j * w);
-  return { width: w, height: h, data };
+/** レーンカバーの下端を先に測る区間（曲の長さに対する位置と、そこから続けて読む秒数） */
+const COVER_PROBE_AT = [0.4, 0.55, 0.7];
+const COVER_PROBE_SEC = 0.75;
+
+/**
+ * ノーツの通過を見る帯の位置を決めるため、動画を通して読む前に、レーンカバー（SUD+）の下端を測る。
+ * 曲の途中の短い区間を続けて読み、動きの大きさから求める（通して読んだあとに、すべてのフレームで測り直す）
+ */
+async function locateLaneTop(sink: VideoSampleSink, t: LayoutTransform, durationMs: number, p: Profile, judgeY: number, width: number, height: number): Promise<number> {
+  const motion = new MotionMap();
+  const luma = new LumaReader();
+  const c = new OffscreenCanvas(MOTION_W, MOTION_H);
+  const ctx = c.getContext("2d")!;
+  for (const q of COVER_PROBE_AT) {
+    const start = (durationMs / 1000) * q;
+    for await (const s of sink.samples(start, start + COVER_PROBE_SEC)) {
+      try {
+        if (LumaReader.supports(s)) motion.addGray((await luma.read(s, { x: 0, y: 0, w: width, h: height }, MOTION_W, MOTION_H)).data);
+        else {
+          s.draw(ctx, 0, 0, MOTION_W, MOTION_H);
+          motion.add(ctx.getImageData(0, 0, MOTION_W, MOTION_H).data);
+        }
+      } finally {
+        s.close();
+      }
+    }
+  }
+  return findLaneTop(motion.std(), p, t, width, height, judgeY);
 }
 
 async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge: { x: number; y: number } | null, detected: boolean): Promise<ScanResult> {
@@ -123,21 +131,24 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
   const durationMs = (await track.computeDuration()) * 1000;
   const rate = (await track.computePacketStats(120)).averagePacketRate;
   const total = Math.round((durationMs / 1000) * rate);
-  const sink = new VideoSampleSink(track);
-  const panel = await locatePanel(sink, t, durationMs, judge ?? DEFAULT_JUDGE[profileId]);
+  // ソフトウェアでデコードする。GPU でデコードしたフレームは GPU のメモリにあり、毎フレームの copyTo が
+  // フレーム全体を GPU から引き戻すので、10 フレーム/秒ほどまで遅くなる（ソフトウェアなら CPU のメモリから写すだけ）
+  const sink = new VideoSampleSink(track, { hardwareAcceleration: "prefer-software" });
+  const panel = await locatePanelInVideo(sink, t, durationMs, judge ?? DEFAULT_JUDGE[profileId]);
   const PANEL: Rect = { x: panel.x, y: panel.y, w: panel.variant.w, h: panel.variant.h };
   const PROBE = probeLayout(profile, panel.variant);
   const judgeLineY = (await locateJudgeLine(sink, t, durationMs, profile)) ?? profile.judgeLineY;
-  const { a: BAND_A, b: BAND_B } = bandsAt(profile, judgeLineY);
+  const coverTop = await locateLaneTop(sink, t, durationMs, profile, judgeLineY, width, height);
+  const { a: BAND_A, b: BAND_B } = bandsAt(profile, judgeLineY, coverTop);
 
   const probeC = new OffscreenCanvas(PROBE.w, PROBE.h);
   const ctx = probeC.getContext("2d", { willReadFrequently: true })!;
   // 縮小は GPU で済ませ、小さくなった画素だけを読み戻す（willReadFrequently にすると、フレーム全体を CPU で縮小することになる）
   const motionC = new OffscreenCanvas(MOTION_W, MOTION_H);
   const mctx = motionC.getContext("2d")!;
-  // 写し先の作業領域は読み手ごとに持つので、3 か所を同時に読める
-  const luma = { panel: new LumaReader(), a: new LumaReader(), b: new LumaReader() };
-  const reader = new PanelReader(templates, panel.variant.fields);
+  // 写し先の作業領域は読み手ごとに持つので、3 か所を同時に読める（motion は動きの大きさを測るための、フレーム全体の縮小）
+  const luma = { panel: new LumaReader(), a: new LumaReader(), b: new LumaReader(), motion: new LumaReader() };
+  const reader = new PanelReader(digitTemplates(), panel.variant.fields);
   let direct: boolean | null = null;
   const motion = new MotionMap();
   const src = { panel: toVideo(PANEL, t), a: toVideo(BAND_A, t), b: toVideo(BAND_B, t) };
@@ -146,6 +157,8 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
   const panels: PanelReading[] = [];
   const bandA: number[] = [];
   const bandB: number[] = [];
+  const bandAThin: number[] = [];
+  const bandBThin: number[] = [];
   let i = 0;
   const thumbs = new Thumbnailer();
   for await (const sample of sink.samples()) {
@@ -158,12 +171,18 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       panels.push(reading);
       bandA.push(laneBits(grayA, profile.lanes, BAND_A.x));
       bandB.push(laneBits(grayB, profile.lanes, BAND_B.x));
+      bandAThin.push(laneBits(grayA, profile.lanes, BAND_A.x, THIN_BAND_ROWS));
+      bandBThin.push(laneBits(grayB, profile.lanes, BAND_B.x, THIN_BAND_ROWS));
       frameMs.push(sample.timestamp * 1000);
       if (i % 30 === 29) thumbs.capture(sample);
       // 曲を選ぶ画面やリザルトでは画面全体が動くので、プレー中（判定表が読める）フレームだけで測る
+      // 明るさのまま読めるときは CPU で縮める（ソフトウェアでデコードしたフレームは CPU のメモリにあり、キャンバスに描くと GPU への送り直しと読み戻しが要る）
       if (i % MOTION_EVERY === 0 && isPlaying(reading)) {
-        sample.draw(mctx, 0, 0, MOTION_W, MOTION_H);
-        motion.add(mctx.getImageData(0, 0, MOTION_W, MOTION_H).data);
+        if (direct) motion.addGray((await luma.motion.read(sample, { x: 0, y: 0, w: width, h: height }, MOTION_W, MOTION_H)).data);
+        else {
+          sample.draw(mctx, 0, 0, MOTION_W, MOTION_H);
+          motion.add(mctx.getImageData(0, 0, MOTION_W, MOTION_H).data);
+        }
       }
     } finally {
       sample.close();
@@ -186,17 +205,17 @@ async function scan(file: File, profileId: ProfileId, t: LayoutTransform, judge:
       bga: findBga(std, t, width, height, [lanesRect(profile), PANEL]),
       judgeLineY,
       laneTopY: findLaneTop(std, profile, t, width, height, judgeLineY),
+      bands: { a: BAND_A, b: BAND_B },
       detected,
     } satisfies Layout,
     frameMs: Float64Array.from(frameMs),
     panels,
     bandA: Uint8Array.from(bandA),
     bandB: Uint8Array.from(bandB),
+    bandAThin: Uint8Array.from(bandAThin),
+    bandBThin: Uint8Array.from(bandBThin),
   };
 }
-
-/** 判定表がそろって読め、FAST + SLOW = GR + GD が成り立つ（＝プレー中の画面） */
-const isPlaying = (r: PanelReading) => r.gr !== null && r.gd !== null && r.fast !== null && r.slow !== null && r.pg !== null && r.fast + r.slow === r.gr + r.gd;
 
 /** レーンのある範囲（BGA を探すときに除く） */
 const lanesRect = (p: Profile): Rect => {

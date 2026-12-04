@@ -761,6 +761,143 @@ body {
   }
 }
 
+/* 動画分析の読み込む前の画面のイメージ（VideoAnalysis/Intro/HeroAnimation）。4 枚 × 4 秒を 1 周として順に出す */
+@keyframes vaHeroSlide {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  23% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vaHeroCaption {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  3%,
+  22% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes vaHeroProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  25% {
+    transform: scaleX(1);
+  }
+  25.1%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes vaHeroFall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(270px);
+    opacity: 1;
+  }
+  64%,
+  100% {
+    transform: translateY(270px);
+    opacity: 0;
+  }
+}
+/* 枚の中の要素。その枚が隠れる前に消し、次に出たときまた 0 から出す */
+@keyframes vaHeroPop {
+  0% {
+    opacity: 0;
+  }
+  1.5%,
+  30% {
+    opacity: 1;
+  }
+  31%,
+  100% {
+    opacity: 0;
+  }
+}
+/* 小節ごとのグラフの再生位置。0.4 秒から 24 小節を 1 小節 0.115 秒で進む */
+@keyframes vaHeroSweep {
+  0%,
+  2.5% {
+    transform: translateX(0);
+  }
+  19.75%,
+  100% {
+    transform: translateX(400px);
+  }
+}
+.va-hero-sweep {
+  animation: vaHeroSweep 16s linear infinite both;
+}
+.va-hero-slides {
+  display: grid;
+}
+.va-hero-slide {
+  grid-area: 1 / 1;
+  animation: vaHeroSlide 16s linear infinite both;
+}
+.va-hero-caption {
+  animation: vaHeroCaption 16s ease-out infinite both;
+}
+.va-hero-progress-bar {
+  animation: vaHeroProgress 16s linear infinite both;
+}
+.va-hero-note {
+  animation: vaHeroFall 4s linear infinite;
+}
+.va-hero-pop {
+  animation: vaHeroPop 16s ease-out infinite both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .va-hero-slides {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+  .va-hero-slide {
+    grid-area: auto;
+  }
+  .va-hero-progress {
+    display: none;
+  }
+  .va-hero-slide,
+  .va-hero-caption,
+  .va-hero-note,
+  .va-hero-pop,
+  .va-hero-sweep {
+    animation: none;
+  }
+}
+/* 動画解析の譜面で、押した所を数回点滅させてから残す */
+@keyframes vaFocus {
+  0%, 30%, 60% { opacity: 1; }
+  15%, 45% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+.va-focus {
+  animation: vaFocus 1.2s ease-in-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .va-focus {
+    animation: none;
+  }
+}
 /* V34: 麻の葉風タイルの固定背景。操作を妨げないよう pointer-events を無効にする */
 [data-theme="dark-v34"] body::before {
   content: "";

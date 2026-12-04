@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSongCatalog } from "@/hooks/videoAnalysis/useSongCatalog";
 import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { SongCandidate } from "@/types/videoAnalysis/title";
-import { searchSongs } from "@/lib/videoAnalysis/chart/search";
+import { searchSongs } from "@bpim/textage";
 import { DIFFICULTIES } from "@/constants/videoAnalysis/difficulty";
 import ChartPickerView from "./ui";
 

@@ -6,7 +6,6 @@ import { toCountFrames, judgedCount } from "@/lib/videoAnalysis/judge/counts";
 import { onsets } from "@/lib/videoAnalysis/lanes/band";
 import { findMapping } from "@/lib/videoAnalysis/lanes/mapping";
 import { perNoteLanes } from "@/lib/videoAnalysis/lanes/perNote";
-import { bandsAt, PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import { bandTime } from "@/lib/videoAnalysis/lanes/timeline";
 
 /**
@@ -33,11 +32,21 @@ export function judgedNotes(scan: ScanResult): number {
 /** 読み取りと譜面から、ノーツごとの判定と配置を決める */
 export function buildResult(scan: ScanResult, ref: ChartRef, chart: Chart): PlaybackResult {
   const analysis = analyze(chart, toCountFrames(scan.panels, scan.frameMs), framePeriod(scan.frameMs));
-  const a = onsets(scan.bandA, scan.frameMs);
   const judgeY = scan.layout.judgeLineY;
-  const bands = bandsAt(PROFILES[scan.layout.profile], judgeY);
-  const b = onsets(scan.bandB, scan.frameMs);
-  const mapping = findMapping(a, b, chart.notes, chart.tempo, analysis.offsetMs, bands, judgeY);
+  const bands = scan.layout.bands;
+  // 帯の全体で見た通過と、上端の細い所で見た通過のうち、配置がよく合う方を使う
+  // （HI-SPEED が遅く、ノーツが詰まって並ぶ動画では、細い所の方が続けて来たノーツを分けられる）
+  const read = (bitsA: Uint8Array, bitsB: Uint8Array) => {
+    const a = onsets(bitsA, scan.frameMs);
+    const b = onsets(bitsB, scan.frameMs);
+    return { a, b, mapping: findMapping(a, b, chart.notes, chart.tempo, analysis.offsetMs, bands, judgeY) };
+  };
+  let best = read(scan.bandA, scan.bandB);
+  if (best.mapping.match < FIXED_MATCH) {
+    const thin = read(scan.bandAThin, scan.bandBThin);
+    if (thin.mapping.match > best.mapping.match) best = thin;
+  }
+  const { a, b, mapping } = best;
   // 配置が曲の途中で変わる（S-RANDOM など）なら、ノーツごとに画面のレーンを調べる
   if (mapping.match < FIXED_MATCH)
     mapping.noteLanes = perNoteLanes(chart.notes, [

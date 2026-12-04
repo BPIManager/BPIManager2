@@ -3,6 +3,7 @@ import type { LayoutTransform, ProfileId } from "./layout";
 import type { Tempo } from "./chart";
 import type { JudgeCounts } from "./judge";
 import type { Rect } from "./video";
+import type { SpeedSpan } from "./lanes";
 
 /** 書き出す動画に描く印の対象 */
 export type MarkFilter = { miss: boolean; good: boolean; great: boolean; timing: boolean };
@@ -15,6 +16,8 @@ export type Layers = {
   summary: boolean;
   /** その時点までの判定の数・FAST/SLOW・レーン別の取りこぼし・直近のミス・ミスの位置（曲の動画の上に薄く） */
   stats: boolean;
+  /** 統計の早い・遅いの履歴を、皿と鍵盤 1〜7 のレーンごとに分ける（stats を出すときだけ） */
+  laneHitErrors: boolean;
   /** 鍵盤の上に、元の譜面のどのレーンか（RANDOM の配置）を出す */
   keyLabels: boolean;
 };
@@ -27,6 +30,8 @@ export type ExportOptions = {
   clapVolume: number;
   /** ハンドクラップをずらす量（ms、+ で遅く） */
   clapOffsetMs: number;
+  /** 統計のパネルを置く枠（基準の座標）。null なら曲の動画の左上に自動で置く */
+  statsRect: Rect | null;
 };
 
 /** ミス集の設定 */
@@ -72,8 +77,8 @@ export type Scene = {
   tempo: Tempo;
   /** 映像の時刻 - 譜面の時刻 */
   offsetMs: number;
-  /** 流れる速さ（1080p の px / 譜面の位置 1） */
-  pxPerPos: number;
+  /** 流れる速さ（曲の途中で HI-SPEED を変えたら、区間ごと） */
+  speeds: SpeedSpan[];
   /** 判定ラインの高さ（基準の座標。LIFT で動く） */
   judgeLineY: number;
   /** ノーツが見え始める高さ（基準の座標。SUD+ で動く） */
@@ -93,8 +98,10 @@ export type Scene = {
   showTiming: boolean;
   /** 基準の座標 → 動画の画素 */
   transform: LayoutTransform;
-  /** 曲の動画（BGA）の枠（基準の座標）。統計・分布・まとめはここに重ねる */
+  /** 曲の動画（BGA）の枠（基準の座標）。まとめはここに重ねる */
   bga: Rect;
+  /** 統計のパネルを置く枠（基準の座標） */
+  statsRect: Rect;
   /** プレーする場所の配置（レーン・判定ラインの位置） */
   profile: ProfileId;
   /** 曲を通して同じ配置なら、画面の鍵盤 1〜7 に来る譜面のレーン。途中で変わるなら null */

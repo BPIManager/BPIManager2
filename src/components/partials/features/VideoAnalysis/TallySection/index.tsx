@@ -41,7 +41,7 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
   );
 }
 
-/** レーン別・パターン別の集計と、偏りのまとめ。レーンはプレー時の配置と元の譜面の配置を切り替えられる */
+/** レーン別・パターン別の集計と、偏りのまとめ（見出しは、開閉する欄の側に出す）。レーンはプレー時の配置と元の譜面の配置を切り替えられる */
 export default function TallySection({ result }: Props) {
   const { t, tFormat } = useTranslation();
   const highlightText = useHighlightText();
@@ -53,8 +53,7 @@ export default function TallySection({ result }: Props) {
   const laneName = (l: number) => (l === 0 ? t("videoAnalysis.lane.scratch") : tFormat("videoAnalysis.lane.key", { n: l }));
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-bold">{t("videoAnalysis.tally.title")}</h2>
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <Switch id="tally-played" checked={played} onCheckedChange={setPlayed} />
           <Label htmlFor="tally-played" className="text-xs">

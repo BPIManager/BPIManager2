@@ -1,4 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -6,52 +8,79 @@ import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import { noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
-import ChartView from "./ChartView";
+import ChartView, { type ChartFocus } from "./ChartView";
+import ColorLegend from "./ColorLegend";
 import FilterChips from "./FilterChips";
 import JudgeTable from "./JudgeTable";
+import JudgeTimeline from "./JudgeTimeline";
+import { cn } from "@/lib/utils";
 import { DEFAULT_FILTER, isVisible, type ViewFilter } from "./filters";
 
 type Props = { result: PlaybackResult };
 
-/** 判定の一覧と譜面。表示する判定と、配置（プレー時・元の譜面）を切り替えられる */
+/**
+ * 判定の推移と、判定を重ねた譜面。判定の一覧は横に開閉でき、表示する判定と配置（プレー時・元の譜面）を切り替えられる。
+ * 一覧の行・推移の点や棒を押すと、譜面のそのノーツ・小節へ移って目立たせる
+ */
 export default function ResultBrowser({ result }: Props) {
   const { t } = useTranslation();
   const { chart, analysis, mapping } = result;
   const [filter, setFilter] = useState<ViewFilter>(DEFAULT_FILTER);
   const [played, setPlayed] = useState(true);
-  const [focused, setFocused] = useState<number | null>(null);
+  const [focused, setFocused] = useState<ChartFocus | null>(null);
+  // 判定の一覧は横に開くサイドバー（はじめは閉じて、譜面を広く見せる）
+  const [listOpen, setListOpen] = useState(false);
 
   const rows = useMemo(
     () =>
-      chart.notes
-        .map((note) => ({ note, judged: analysis.judged.get(note.index)!, screenLane: noteScreenLane(note, mapping) }))
-        .filter((r) => isVisible(r.judged, filter)),
+      chart.notes.flatMap((note) => {
+        const judged = analysis.judged.get(note.index);
+        return judged && isVisible(judged, filter) ? [{ note, judged, screenLane: noteScreenLane(note, mapping) }] : [];
+      }),
     [chart, analysis, mapping, filter],
   );
   const laneOf = useCallback((note: Note) => (played ? noteScreenLane(note, mapping) : note.lane), [played, mapping]);
   const visible = useCallback((j: JudgedNote) => isVisible(j, filter), [filter]);
 
-  const focus = (index: number) => {
-    setFocused(index);
-    document.getElementById(`note-${index}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+  const focus = (kind: ChartFocus["kind"], id: number) => {
+    // at は同じ所をもう一度押したときにも目立たせ直すためのもの
+    setFocused({ kind, id, at: Date.now() });
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`${kind}-${id}`)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center", inline: "center" });
   };
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <FilterChips value={filter} onChange={setFilter} />
-        <div className="flex items-center gap-2">
-          <Switch id="played-layout" checked={played} onCheckedChange={setPlayed} />
-          <Label htmlFor="played-layout" className="text-xs">
-            {t("videoAnalysis.browser.played")}
-          </Label>
+    <>
+      <JudgeTimeline chart={chart} judged={analysis.judged} onNote={(i) => focus("note", i)} onMeasure={(m) => focus("measure", m)} />
+      <section aria-labelledby="va-browser" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="va-browser" className="text-base font-bold">
+            {t("videoAnalysis.browser.title")}
+          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <ColorLegend />
+            <div className="flex items-center gap-2 px-2">
+              <Switch id="played-layout" checked={played} onCheckedChange={setPlayed} />
+              <Label htmlFor="played-layout" className="text-xs">
+                {t("videoAnalysis.browser.played")}
+              </Label>
+            </div>
+            <Button variant="outline" size="sm" aria-expanded={listOpen} aria-controls="va-judge-list" onClick={() => setListOpen((v) => !v)}>
+              {listOpen ? <PanelLeftClose aria-hidden /> : <PanelLeftOpen aria-hidden />}
+              {t("videoAnalysis.browser.list")}
+            </Button>
+          </div>
         </div>
-      </div>
-      <p className="text-xs text-bpim-muted">{t("videoAnalysis.browser.legend")}</p>
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <JudgeTable rows={rows} played={played} onFocus={focus} />
-        <ChartView chart={chart} judged={analysis.judged} laneOf={laneOf} visible={visible} focused={focused} />
-      </div>
-    </section>
+        <FilterChips value={filter} onChange={setFilter} />
+        <div className={cn("grid gap-3", listOpen && "lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]")}>
+          {listOpen && (
+            <aside id="va-judge-list" className="min-w-0">
+              <JudgeTable rows={rows} played={played} onFocus={(i) => focus("note", i)} />
+            </aside>
+          )}
+          <ChartView chart={chart} judged={analysis.judged} laneOf={laneOf} visible={visible} focus={focused} />
+        </div>
+      </section>
+    </>
   );
 }

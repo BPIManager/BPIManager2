@@ -1,7 +1,7 @@
 import type { LayoutTransform, OcrBox, Profile, ProfileId } from "@/types/videoAnalysis/layout";
 import type { Side } from "@/types/videoAnalysis/playback";
 import { BASE_W, PROFILES, PROFILE_IDS } from "@/lib/videoAnalysis/video/profiles";
-import { normalizeTitle, normalizedSimilarity } from "@/lib/videoAnalysis/title/normalize";
+import { normalizeTitle, normalizedSimilarity } from "@bpim/textage";
 
 /** 既定の配置（動画の幅に合わせて縮めるだけ） */
 export const defaultTransform = (width: number): LayoutTransform => ({ s: width / BASE_W, dx: 0, dy: 0 });
@@ -65,7 +65,18 @@ export const profileOfSide = (side: Side): ProfileId => (side === "2P" ? "2p-sta
 /** 「JUDGE」の文字の中心（基準の座標）。判定表はプレーする場所とは別に動かせるので、これを手がかりに探す */
 export function findJudgeLabel(boxes: OcrBox[], t: LayoutTransform): { x: number; y: number } | null {
   const b = findText(boxes, "JUDGE", 0.8);
-  if (!b) return null;
-  const c = center(b);
+  const c = b ? center(b) : judgeInMerged(boxes);
+  if (!c) return null;
   return { x: (c.x - t.dx) / t.s, y: (c.y - t.dy) / t.s };
+}
+
+/**
+ * 「JUDGE」が右の「AUTO ADJUST」とひとまとまりに読まれた枠（「JUDGE AUTUST」など）から、先頭の「JUDGE」の中心を見積もる。
+ * 枠の幅を文字数で割り、先頭 5 文字ぶんの真ん中とする（判定表の位置合わせが ±10px 探すので、そのくらいの誤差は吸収できる）
+ */
+function judgeInMerged(boxes: OcrBox[]): { x: number; y: number } | null {
+  const b = boxes.find((x) => normalizeTitle(x.text).startsWith("judge") && x.text.trim().length > "JUDGE".length);
+  if (!b) return null;
+  const chars = b.text.trim().length;
+  return { x: b.x0 + ((b.x1 - b.x0) * ("JUDGE".length / chars)) / 2, y: (b.y0 + b.y1) / 2 };
 }

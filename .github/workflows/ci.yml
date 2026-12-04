@@ -80,6 +80,8 @@ jobs:
       - name: Build
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          # 動画分析の統計用の送信先（BPIM2-Camera の Worker）。未設定なら送信しない
+          NEXT_PUBLIC_VIDEO_ANALYSIS_UPLOAD_ENDPOINT: ${{ vars.NEXT_PUBLIC_VIDEO_ANALYSIS_UPLOAD_ENDPOINT }}
         run: pnpm build
 
       - name: Ship to VPS and restart

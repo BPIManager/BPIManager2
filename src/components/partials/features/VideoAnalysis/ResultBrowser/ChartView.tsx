@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
-import { cn } from "@/lib/utils";
-import { JUDGE_FILL, NOTE_FILL, TIMING_STROKE } from "@/constants/theme/judgeColors";
+import { NOTE_FILL } from "@/constants/theme/judgeColors";
+import { markStyle, noteFill } from "./markStyle";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -19,13 +19,14 @@ type Props = {
   /** ノーツ → 表示するレーン */
   laneOf: (note: Note) => number;
   visible: (j: JudgedNote) => boolean;
-  focused: number | null;
+  focus: ChartFocus | null;
 };
 
-const noteFill = (lane: number) => (lane === 0 ? NOTE_FILL.scratch : lane % 2 ? NOTE_FILL.white : NOTE_FILL.blue);
+/** 目立たせる所。at は押した時刻で、同じ所をもう一度押しても点滅をやり直す */
+export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
 /** textage 風の譜面（下から上へ 4 小節ずつの列）。判定の色で塗り、FAST/SLOW は枠の色で示す */
-export default function ChartView({ chart, judged, laneOf, visible, focused }: Props) {
+export default function ChartView({ chart, judged, laneOf, visible, focus }: Props) {
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -33,6 +34,8 @@ export default function ChartView({ chart, judged, laneOf, visible, focused }: P
     return cols;
   }, [chart]);
   const byMeasure = useMemo(() => Map.groupBy(chart.notes, (n) => n.measure), [chart]);
+  const focusNote = focus?.kind === "note" ? chart.notes.find((n) => n.index === focus.id) : undefined;
+  const focusMeasure = focus?.kind === "measure" ? focus.id : focusNote?.measure;
 
   return (
     <div className="overflow-x-auto rounded-lg border border-bpim-border bg-bpim-surface p-3">
@@ -40,6 +43,7 @@ export default function ChartView({ chart, judged, laneOf, visible, focused }: P
         {columns.map((cols) => {
           const h = cols.reduce((s, m) => s + chart.measureLens[m]! * SCALE, 0);
           let y0 = h + 1;
+          let overlay: React.ReactNode = null;
           return (
             <svg key={cols[0]} width={LANE_W + LABEL_W} height={h + 2} className="block" aria-hidden>
               {cols.map((m) => {
@@ -49,8 +53,9 @@ export default function ChartView({ chart, judged, laneOf, visible, focused }: P
                 y0 = top;
                 const notes = byMeasure.get(m) ?? [];
                 const beats = Math.floor(chart.measureLens[m]! / 32);
+                if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} top={top} bottom={bottom} />;
                 return (
-                  <g key={m}>
+                  <g key={m} id={`measure-${m}`}>
                     <rect x={0} y={top} width={LANE_W} height={mh} className={NOTE_FILL.lane} />
                     {LX.slice(1).map((x) => (
                       <line key={x} x1={x} x2={x} y1={top} y2={bottom} className="stroke-bpim-border" />
@@ -63,40 +68,53 @@ export default function ChartView({ chart, judged, laneOf, visible, focused }: P
                       {m}
                     </text>
                     {notes.map((n) => {
-                      const j = judged.get(n.index)!;
-                      if (!visible(j)) return null;
+                      const j = judged.get(n.index);
+                      if (!j || !visible(j)) return null;
                       const l = laneOf(n);
                       const y = bottom - n.pos * SCALE - NOTE_H;
-                      const timed = j.timing === "fast" || j.timing === "slow";
+                      const style = markStyle({ judge: j.judge, timing: j.timing, ambiguous: j.group.length > 0 });
                       return (
                         <rect
                           key={`h${n.index}`}
-                          id={`note-${n.index}`}
                           x={LX[l]! - 2}
                           y={y - 3}
                           width={LW[l]! + 4}
                           height={NOTE_H + 6}
                           rx={2}
-                          className={cn(JUDGE_FILL[j.judge], j.timing && TIMING_STROKE[j.timing], focused === n.index && "motion-safe:animate-pulse")}
-                          fillOpacity={j.group.length ? 0.35 : 0.9}
-                          strokeWidth={timed ? 2 : j.timing ? 1 : 0}
-                          strokeDasharray={j.group.length || j.timing === "?" ? "2 2" : undefined}
-                        >
-                          <title>{`#${n.index}`}</title>
-                        </rect>
+                          {...style}
+                        />
                       );
                     })}
                     {notes.map((n) => {
                       const l = laneOf(n);
-                      return <rect key={n.index} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} className={noteFill(l)} />;
+                      return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} className={noteFill(l)} />;
                     })}
                   </g>
                 );
               })}
+              {overlay}
             </svg>
           );
         })}
       </div>
     </div>
+  );
+}
+
+type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; top: number; bottom: number };
+
+/** 押した所の印。小節なら小節全体を囲み、ノーツなら横一列の帯と、ノーツを囲む太い枠を重ねる */
+function FocusMark({ note, laneOf, top, bottom }: MarkProps) {
+  if (!note) {
+    return <rect x={1} y={top + 1} width={LANE_W - 2} height={bottom - top - 2} strokeWidth={3} fillOpacity={0.2} className="va-focus fill-bpim-primary stroke-bpim-primary" />;
+  }
+  const l = laneOf(note);
+  const y = bottom - note.pos * SCALE - NOTE_H;
+  return (
+    <g className="va-focus">
+      <rect x={0} y={y - 5} width={LANE_W} height={NOTE_H + 10} strokeWidth={1.5} fillOpacity={0.3} className="fill-bpim-primary stroke-bpim-primary" />
+      <rect x={LX[l]! - 5} y={y - 6} width={LW[l]! + 10} height={NOTE_H + 12} rx={3} fill="none" strokeWidth={4} className="stroke-bpim-primary" />
+      <rect x={LX[l]! - 4} y={y - 5} width={LW[l]! + 8} height={NOTE_H + 10} rx={2} fill="none" strokeWidth={2} className="stroke-bpim-text" />
+    </g>
   );
 }

@@ -5,8 +5,9 @@ import type { Highlight, PatternKey, Tally, TallyTable } from "@/types/videoAnal
 const empty = (): Tally => ({ notes: 0, gr: 0, gd: 0, bd: 0, poor: 0, fast: 0, slow: 0 });
 
 function add(t: Tally, a: Analysis, note: Note) {
-  const j = a.judged.get(note.index)!;
+  const j = a.judged.get(note.index);
   t.notes++;
+  if (!j) return;
   if (j.judge !== "pg") t[j.judge]++;
   if (j.timing === "fast") t.fast++;
   if (j.timing === "slow") t.slow++;

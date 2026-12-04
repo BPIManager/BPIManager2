@@ -23,48 +23,57 @@ export function estimateOffset(notes: Note[], frames: CountFrame[]): number {
   return diffs[diffs.length >> 1]!;
 }
 
+/** 譜面のノーツ数より判定が少なくても読む上限。ゲームが判定を出さないノーツがまれにある（TRIUMPH SPA で 1724 ノーツに 1723 判定） */
+export const MAX_UNJUDGED = 2;
+
+/** ノーツが、叩いた判定・見逃し・判定なし のどれに当たるか */
+export type NoteKind = "hit" | "miss" | "none";
+
+const KIND: NoteKind[] = ["hit", "miss", "none"];
+
 /**
- * どのノーツが見逃しだったかを選ぶ。叩いた判定も見逃しも、それぞれ譜面の順に出るので、
- * k 番目の叩いた判定 ↔ 見逃しでない k 番目のノーツ、j 番目の見逃し ↔ j 番目の見逃しノーツ、と対応させ、
- * 時刻のずれの合計が最小になる選び方を動的計画法で求める
- * @returns ノーツごとに、見逃しなら true
+ * どのノーツが見逃し（と判定なし）だったかを選ぶ。叩いた判定も見逃しも、それぞれ譜面の順に出るので、
+ * k 番目の叩いた判定 ↔ 叩いた k 番目のノーツ、j 番目の見逃し ↔ j 番目の見逃しノーツ、と対応させ、
+ * 時刻のずれの合計が最小になる選び方を動的計画法で求める。判定なしは、判定の数がノーツ数に足りない分だけ選ぶ
  */
-export function chooseMisses(notes: Note[], ev: Events, offset: number): boolean[] {
+export function chooseKinds(notes: Note[], ev: Events, offset: number): NoteKind[] {
   const n = notes.length;
   const m = ev.misses.length;
+  const k = n - m - ev.hits.length;
   const W = m + 1;
-  const cost = new Float64Array((n + 1) * W).fill(Infinity);
-  const back = new Uint8Array((n + 1) * W);
+  const S = k + 1;
+  const at = (i: number, s: number, j: number) => (i * S + s) * W + j;
+  const cost = new Float64Array((n + 1) * S * W).fill(Infinity);
+  const back = new Uint8Array((n + 1) * S * W);
   cost[0] = 0;
+  const relax = (to: number, v: number, kind: number) => {
+    if (v < cost[to]!) {
+      cost[to] = v;
+      back[to] = kind;
+    }
+  };
   for (let i = 0; i < n; i++) {
     const nt = notes[i]!.ms + offset;
-    for (let j = 0; j <= Math.min(i, m); j++) {
-      const c = cost[i * W + j]!;
-      if (c === Infinity) continue;
-      const h = i - j;
-      if (h < ev.hits.length) {
-        const v = c + Math.abs(ev.hits[h]!.ms - nt);
-        if (v < cost[(i + 1) * W + j]!) {
-          cost[(i + 1) * W + j] = v;
-          back[(i + 1) * W + j] = 0;
-        }
+    for (let s = 0; s <= Math.min(i, k); s++)
+      for (let j = 0; j <= Math.min(i - s, m); j++) {
+        const c = cost[at(i, s, j)]!;
+        if (c === Infinity) continue;
+        const h = i - j - s;
+        if (h < ev.hits.length) relax(at(i + 1, s, j), c + Math.abs(ev.hits[h]!.ms - nt), 0);
+        if (j < m) relax(at(i + 1, s, j + 1), c + Math.abs(ev.misses[j]!.ms - nt - MISS_DELAY_MS), 1);
+        if (s < k) relax(at(i + 1, s + 1, j), c, 2);
       }
-      if (j < m) {
-        const v = c + Math.abs(ev.misses[j]!.ms - nt - MISS_DELAY_MS);
-        if (v < cost[(i + 1) * W + j + 1]!) {
-          cost[(i + 1) * W + j + 1] = v;
-          back[(i + 1) * W + j + 1] = 1;
-        }
-      }
-    }
   }
-  const missed = new Array<boolean>(n).fill(false);
+  const kinds = new Array<NoteKind>(n);
   let j = m;
+  let s = k;
   for (let i = n; i > 0; i--) {
-    missed[i - 1] = back[i * W + j] === 1;
-    if (missed[i - 1]) j--;
+    const kind = KIND[back[at(i, s, j)]!]!;
+    kinds[i - 1] = kind;
+    if (kind === "miss") j--;
+    else if (kind === "none") s--;
   }
-  return missed;
+  return kinds;
 }
 
 /**
@@ -72,18 +81,22 @@ export function chooseMisses(notes: Note[], ev: Events, offset: number): boolean
  * @param frameMs 映像の 1 フレームの長さ（判定表が増えたフレームと、その前のフレームの間に押している）
  */
 export function analyze(chart: Chart, frames: CountFrame[], frameMs: number): Analysis {
-  const notes = chart.notes;
-  const roughOffset = estimateOffset(notes, frames);
+  const roughOffset = estimateOffset(chart.notes, frames);
   const ev = toEvents(frames);
-  if (ev.hits.length + ev.misses.length !== notes.length)
-    throw analysisError("noteCountMismatch", `${ev.hits.length + ev.misses.length}/${notes.length}`);
-  const missed = chooseMisses(notes, ev, roughOffset);
+  const unjudged = chart.notes.length - ev.hits.length - ev.misses.length;
+  if (unjudged < 0 || unjudged > MAX_UNJUDGED)
+    throw analysisError("noteCountMismatch", `${ev.hits.length + ev.misses.length}/${chart.notes.length}`);
+  const kinds = chooseKinds(chart.notes, ev, roughOffset);
+  // 判定なしのノーツは judged に入れない
+  const notes = chart.notes.filter((_, i) => kinds[i] !== "none");
   const judged = new Map<number, JudgedNote>();
   let h = 0;
   let m = 0;
-  notes.forEach((note, i) => {
-    const e = missed[i] ? ev.misses[m++]! : ev.hits[h++]!;
-    const judge = missed[i] ? "poor" : (e as (typeof ev.hits)[number]).judge;
+  chart.notes.forEach((note, i) => {
+    if (kinds[i] === "none") return;
+    const miss = kinds[i] === "miss";
+    const e = miss ? ev.misses[m++]! : ev.hits[h++]!;
+    const judge = miss ? "poor" : (e as (typeof ev.hits)[number]).judge;
     judged.set(note.index, { index: note.index, judge, frame: e.frame, videoMs: e.ms, deltaMs: 0, group: [], timing: null });
   });
   markGroups(notes, judged);
