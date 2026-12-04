@@ -21,6 +21,7 @@ import { linkedAccountsTranslations } from "./locales/linkedAccounts";
 import { announcementsTranslations } from "./locales/announcements";
 import { componentsTranslations } from "./locales/components";
 import { videoAnalysisTranslations } from "./locales/videoAnalysis";
+import { feedbackTranslations } from "./locales/feedback";
 
 export type Locale = "ja" | "en" | "zh-TW" | "ko";
 
@@ -48,6 +49,7 @@ export const translations = {
   ...announcementsTranslations,
   ...componentsTranslations,
   ...videoAnalysisTranslations,
+  ...feedbackTranslations,
 } as const;
 
 export type TranslationKey = keyof typeof translations;

@@ -3,10 +3,12 @@ import type { Highlight } from "@/types/videoAnalysis/summary";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
 import { highlights, summarize } from "@/lib/videoAnalysis/analysis/summary";
+import { autoStatsRect } from "@/lib/videoAnalysis/export/overlay/stats";
 import { toCountFrames } from "@/lib/videoAnalysis/judge/counts";
 import { judgeLineTime, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
-import { msToPos, posToMs } from "@/lib/videoAnalysis/chart/tempo";
+import { msToPos, posToMs } from "@bpim/textage";
 import type { Rect } from "@/types/videoAnalysis/video";
+import type { ProfileId } from "@/types/videoAnalysis/layout";
 
 /** 印を付けるか。FAST/SLOW だけを選んだときは、FAST/SLOW の付く GR/GD に印を付ける */
 function wanted(n: SceneNote, f: MarkFilter): boolean {
@@ -17,8 +19,18 @@ function wanted(n: SceneNote, f: MarkFilter): boolean {
   return false;
 }
 
-/** BGA の枠が見つからないときの位置（配信レイアウトの BGA） */
-const DEFAULT_BGA: Rect = { x: 1160, y: 182, w: 560, h: 420 };
+/**
+ * BGA の枠が見つからないとき（曲の動画が暗い・動きが少ないなど）の位置。配置ごとに違い、
+ * 2P では 1P の位置（右寄り）に出すと鍵盤のレーンにかぶる
+ */
+const DEFAULT_BGA: Record<ProfileId, Rect> = {
+  "1p-stream": { x: 1160, y: 182, w: 560, h: 420 },
+  "1p-standard": { x: 741, y: 180, w: 570, h: 430 },
+  "2p-standard": { x: 614, y: 182, w: 566, h: 424 },
+};
+
+/** 曲の動画（BGA）の枠。見つからなければ、プレーサイドの配置ごとの既定の位置 */
+export const bgaOf = (scan: ScanResult): Rect => scan.layout.bga ?? DEFAULT_BGA[scan.layout.profile];
 
 /** 曲が終わってから、まとめを出し始めるまで */
 const END_MARGIN_MS = 1500;
@@ -34,8 +46,10 @@ export function buildScene(
   const lane = (n: (typeof chart.notes)[number]) => noteScreenLane(n, m);
   // 譜面の位置 → 判定ラインに届く映像の時刻（BPM が変わる曲もあるので、位置からその都度求める）
   const hitAt = (abs: number) => posToMs(chart.tempo, abs - m.judgeLead) + a.offsetMs;
-  const notes: SceneNote[] = chart.notes.map((n) => {
-    const j = a.judged.get(n.index)!;
+  // 判定の無いノーツ（ゲームが判定を出さなかったもの）には印を付けない
+  const notes: SceneNote[] = chart.notes.flatMap((n) => {
+    const j = a.judged.get(n.index);
+    if (!j) return [];
     return {
       index: n.index,
       lane: lane(n),
@@ -74,7 +88,7 @@ export function buildScene(
   return {
     tempo: chart.tempo,
     offsetMs: a.offsetMs,
-    pxPerPos: m.pxPerPos,
+    speeds: m.speeds,
     judgeLineY: m.judgeLineY,
     laneTopY: scan.layout.laneTopY,
     notes,
@@ -88,7 +102,8 @@ export function buildScene(
     layers: options.layers,
     showTiming: options.marks.timing,
     transform: scan.layout.transform,
-    bga: scan.layout.bga ?? DEFAULT_BGA,
+    bga: bgaOf(scan),
+    statsRect: options.statsRect ?? autoStatsRect(bgaOf(scan)),
     profile: scan.layout.profile,
     perm: m.noteLanes ? null : m.perm,
   };

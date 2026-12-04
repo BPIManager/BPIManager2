@@ -15,6 +15,8 @@ export interface SidebarMenuItem {
   isExternal?: boolean;
   isComingSoon?: boolean;
   isBeta?: boolean;
+  /** ページを移らずに実行する操作（指定すると href へはリンクしない） */
+  onSelect?: () => void;
 }
 
 const labelCn =
@@ -44,6 +46,7 @@ export const MenuItemButton = ({
 
   const isActive =
     !item.isExternal &&
+    !item.onSelect &&
     (item.href === "/" || item.exact
       ? router.asPath === item.href
       : router.asPath === item.href ||
@@ -107,6 +110,10 @@ export const MenuItemButton = ({
     >
       {item.isComingSoon ? (
         content
+      ) : item.onSelect ? (
+        <button type="button" onClick={item.onSelect}>
+          {content}
+        </button>
       ) : item.isExternal ? (
         <a href={item.href} target="_blank" rel="noopener noreferrer">
           {content}

@@ -16,6 +16,7 @@ import DataExportUi from "@/components/partials/features/Settings/DataExport";
 import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSettings";
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
+import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();
@@ -48,6 +49,7 @@ export default function SettingsPage() {
 
             <LayoutSettingsUi />
             <ThemeSettingsUi />
+            <VideoAnalysisStatsUi />
             <DataExportUi />
             <AccountDeletionUi />
           </div>

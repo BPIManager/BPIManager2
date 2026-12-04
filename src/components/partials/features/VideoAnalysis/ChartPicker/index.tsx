@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSongCatalog } from "@/hooks/videoAnalysis/useSongCatalog";
 import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { SongCandidate } from "@/types/videoAnalysis/title";
-import { searchSongs } from "@/lib/videoAnalysis/chart/search";
+import { searchSongs } from "@bpim/textage";
 import { DIFFICULTIES } from "@/constants/videoAnalysis/difficulty";
 import ChartPickerView from "./ui";
 
@@ -27,9 +27,10 @@ export default function ChartPicker({ candidates, current, judged, onChoose }: P
     return catalog ? searchSongs(catalog.index, query) : [];
   }, [query, candidates, catalog]);
 
-  // 選んだ曲にある難易度と、そのレベル（レベル表に無い曲は全難易度を出す）
+  // 選んだ曲にある難易度と、そのレベル（レベル表に無い曲・取得に失敗したときは全難易度を出す）。
+  // 取得中は、曲に無い難易度を選べてしまうので出さない
   const levels = song ? catalog?.levels.get(song.tag) : undefined;
-  const charts = song ? DIFFICULTIES.filter((d) => !levels || levels[d]).map((d) => ({ difficulty: d, level: levels?.[d] ?? 0 })) : [];
+  const charts = song && (catalog || error) ? DIFFICULTIES.filter((d) => !levels || levels[d]).map((d) => ({ difficulty: d, level: levels?.[d] ?? 0 })) : [];
 
   return (
     <ChartPickerView

@@ -34,7 +34,7 @@ export default function ProgressView({ progress, label }: Props) {
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <p className="text-xs text-bpim-muted">{label}</p>
         <div className="h-1.5 overflow-hidden rounded-full bg-bpim-surface-2">
-          <div className="h-full origin-left bg-bpim-primary transition-transform duration-200" style={{ transform: `scaleX(${ratio})` }} />
+          <div className="h-full origin-left bg-bpim-primary transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleX(${ratio})` }} />
         </div>
         <dl className="grid grid-cols-3 gap-2">
           <div className="flex flex-col gap-0.5">

@@ -1,4 +1,4 @@
-import { Download, Film, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -9,9 +9,13 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import ProgressView from "../ProgressView";
 
 const MARKS: (keyof MarkFilter)[] = ["miss", "good", "great", "timing"];
-const LAYERS: (keyof Layers)[] = ["stats", "keyLabels", "emptyPoor", "summary"];
+const LAYERS: (keyof Layers)[] = ["stats", "laneHitErrors", "keyLabels", "emptyPoor", "summary"];
 
 type Props = {
+  /** 落ちてくる枠の位置を合わせる欄 */
+  tuner: React.ReactNode;
+  /** 統計のパネルを置く位置と大きさを決める欄 */
+  placer: React.ReactNode;
   options: ExportOptions;
   onOptions: (o: ExportOptions) => void;
   clip: ClipOptions;
@@ -25,27 +29,25 @@ type Props = {
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)}MB`;
 
-function Toggle({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (v: boolean) => void }) {
+function Toggle({ id, label, checked, disabled, onChange }: { id: string; label: string; checked: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
   return (
     <div className="flex items-center gap-2">
-      <Switch id={id} checked={checked} onCheckedChange={onChange} />
-      <Label htmlFor={id} className="text-xs">
+      <Switch id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} />
+      <Label htmlFor={id} className="text-xs aria-disabled:opacity-50" aria-disabled={disabled}>
         {label}
       </Label>
     </div>
   );
 }
 
-/** 書き出しの設定と、書き出した動画の確認・保存 */
-export default function ExportPanelView({ options, onOptions, clip, onClip, state, errorText, onFull, onClips, onCancel }: Props) {
+/** 書き出しの設定と、書き出した動画の確認・保存（モーダルの中身） */
+export default function ExportPanelView({ tuner, placer, options, onOptions, clip, onClip, state, errorText, onFull, onClips, onCancel }: Props) {
   const { t, tFormat } = useTranslation();
   const running = state.status === "running";
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
-      <div className="flex items-center gap-2">
-        <Film className="h-5 w-5 text-bpim-muted" aria-hidden />
-        <h2 className="text-sm font-bold">{t("videoAnalysis.export.title")}</h2>
-      </div>
+    <div className="flex flex-col gap-4">
+      {tuner}
+      {placer}
 
       <div className="grid gap-4 md:grid-cols-3">
         <fieldset className="flex flex-col gap-2" disabled={running}>
@@ -58,7 +60,15 @@ export default function ExportPanelView({ options, onOptions, clip, onClip, stat
         <fieldset className="flex flex-col gap-2" disabled={running}>
           <legend className="pb-2 text-xs text-bpim-muted">{t("videoAnalysis.export.layers")}</legend>
           {LAYERS.map((k) => (
-            <Toggle key={k} id={`layer-${k}`} label={t(`videoAnalysis.export.layers.${k}` as TranslationKey)} checked={options.layers[k]} onChange={(v) => onOptions({ ...options, layers: { ...options.layers, [k]: v } })} />
+            <Toggle
+              key={k}
+              id={`layer-${k}`}
+              label={t(`videoAnalysis.export.layers.${k}` as TranslationKey)}
+              checked={options.layers[k]}
+              // レーン別の履歴は統計の中に出すので、統計を出さないときは選べない
+              disabled={k === "laneHitErrors" && !options.layers.stats}
+              onChange={(v) => onOptions({ ...options, layers: { ...options.layers, [k]: v } })}
+            />
           ))}
         </fieldset>
 
@@ -153,6 +163,6 @@ export default function ExportPanelView({ options, onOptions, clip, onClip, stat
           </Button>
         </div>
       )}
-    </section>
+    </div>
   );
 }

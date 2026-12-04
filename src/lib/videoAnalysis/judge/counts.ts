@@ -8,34 +8,65 @@ const complete = (r: PanelReading): r is JudgeCounts => FIELD_KEYS.every((k) => 
 
 const same = (a: JudgeCounts, b: JudgeCounts) => FIELD_KEYS.every((k) => a[k] === b[k]);
 
-/**
- * フレームごとの読み取りから、値が変わったフレームだけを残す。読み違いは次の規則で捨てる
- * - FAST + SLOW = GR + GD（FAST/SLOW は GREAT と GOOD にだけ付く）
- * - 次のフレームも同じ値（1 フレームだけの値は読み違い）
- * - どの欄も減らない
- * - 前に採った値から、経過したフレーム数ではありえないほど増えない（桁の読み違いを 2 フレーム続けて採ると、
- *   以降の正しい値がすべて「減った」ことになって捨てられるため）
- */
-export function toCountFrames(panels: PanelReading[], frameMs: ArrayLike<number>): CountFrame[] {
-  const ok: { frame: number; counts: JudgeCounts }[] = [];
-  panels.forEach((r, frame) => {
-    if (complete(r) && r.fast + r.slow === r.gr + r.gd) ok.push({ frame, counts: r });
-  });
-  const out: CountFrame[] = [];
-  let prev: JudgeCounts = { pg: 0, gr: 0, gd: 0, bd: 0, pr: 0, cb: 0, fast: 0, slow: 0 };
-  let prevFrame = 0;
-  for (let i = 0; i < ok.length - 1; i++) {
-    const { frame, counts } = ok[i]!;
-    if (!same(ok[i + 1]!.counts, counts)) continue;
-    if (FIELD_KEYS.some((k: JudgeField) => counts[k] < prev[k])) continue;
-    if (same(prev, counts)) continue;
-    if (FIELD_KEYS.some((k: JudgeField) => counts[k] - prev[k] > maxStep(frame - prevFrame))) continue;
-    out.push({ frame, ms: frameMs[frame]!, counts });
-    prev = counts;
-    prevFrame = frame;
-  }
-  return out;
-}
+const ZERO: JudgeCounts = { pg: 0, gr: 0, gd: 0, bd: 0, pr: 0, cb: 0, fast: 0, slow: 0 };
 
 /** frames フレームのあいだに 1 つの欄が増えうる最大（1 フレームに 3 ノーツ = 毎秒 180 ノーツを上限とみなす） */
 const maxStep = (frames: number) => 6 + 3 * frames;
+
+/** a の後に b が来うるか（どの欄も減らず、経過したフレーム数でありえるだけしか増えない） */
+const canFollow = (a: JudgeCounts, aFrame: number, b: JudgeCounts, bFrame: number) => {
+  const limit = maxStep(bFrame - aFrame);
+  return FIELD_KEYS.every((k: JudgeField) => b[k] >= a[k] && b[k] - a[k] <= limit);
+};
+
+/**
+ * フレームごとの読み取りから、値が変わったフレームだけを残す。まず次の読みを捨てる
+ * - FAST + SLOW ≠ GR + GD（FAST/SLOW は GREAT と GOOD にだけ付く）、1 フレームしか続かない値
+ * 残った値の並びから、互いに矛盾しない（減らない・増えすぎない）並びのうち、続いたフレームの合計が最も長いものを採る。
+ * 曲の前の画面を読み違えた値などを先に採っても、以降の正しい値がすべて「減った」として捨てられないようにするため
+ */
+export function toCountFrames(panels: PanelReading[], frameMs: ArrayLike<number>): CountFrame[] {
+  // 同じ値が続いた区間（2 フレーム以上）。end はその値を最後に読んだフレーム
+  type Run = { frame: number; end: number; len: number; counts: JudgeCounts };
+  const runs: Run[] = [];
+  let last: Run | null = null;
+  for (let frame = 0; frame < panels.length; frame++) {
+    const r = panels[frame]!;
+    if (!complete(r) || r.fast + r.slow !== r.gr + r.gd) continue;
+    if (last && same(last.counts, r)) {
+      last.len++;
+      last.end = frame;
+    } else {
+      if (last && last.len >= 2) runs.push(last);
+      last = { frame, end: frame, len: 1, counts: r };
+    }
+  }
+  if (last && last.len >= 2) runs.push(last);
+
+  // best[i]: 区間 i で終わる、矛盾しない並びの長さの合計。from[i]: その並びの 1 つ前（-1 は曲の始まりの 0）
+  const best = new Float64Array(runs.length);
+  const from = new Int32Array(runs.length);
+  let end = -1;
+  runs.forEach((run, i) => {
+    best[i] = canFollow(ZERO, 0, run.counts, run.frame) ? run.len : -Infinity;
+    from[i] = -1;
+    for (let j = 0; j < i; j++) {
+      if (best[j]! + run.len <= best[i]! || !canFollow(runs[j]!.counts, runs[j]!.end, run.counts, run.frame)) continue;
+      best[i] = best[j]! + run.len;
+      from[i] = j;
+    }
+    if (best[i]! > -Infinity && (end < 0 || best[i]! > best[end]!)) end = i;
+  });
+
+  const chain: number[] = [];
+  for (let i = end; i >= 0; i = from[i]!) chain.push(i);
+  const out: CountFrame[] = [];
+  let prev = ZERO;
+  for (const i of chain.reverse()) {
+    const { frame, counts } = runs[i]!;
+    if (same(prev, counts)) continue;
+    out.push({ frame, ms: frameMs[frame]!, counts });
+    prev = counts;
+  }
+  return out;
+}

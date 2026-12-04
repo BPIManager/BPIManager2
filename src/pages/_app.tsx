@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { useEffect } from "react";
 import { UserProvider } from "@/contexts/users/UserContext";
 import { LocaleProvider } from "@/contexts/locale/LocaleContext";
+import { FeedbackProvider } from "@/contexts/feedback/FeedbackContext";
 import type { AppProps } from "next/app";
 import { PagesProgressBar as ProgressBar } from "next-nprogress-bar";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -37,10 +38,12 @@ export default function App({ Component, pageProps }: AppProps) {
       <LocaleProvider>
         <UserProvider>
           <TooltipProvider>
-            <Toaster />
-            <LocaleDetectionModal />
-            <AccountSettings />
-            <Component {...pageProps} />
+            <FeedbackProvider>
+              <Toaster />
+              <LocaleDetectionModal />
+              <AccountSettings />
+              <Component {...pageProps} />
+            </FeedbackProvider>
           </TooltipProvider>
         </UserProvider>
       </LocaleProvider>

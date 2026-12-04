@@ -22,6 +22,12 @@ export type ScanResult = {
   /** フレームごとの、上の帯・下の帯のレーン 8 本にノーツがあるか（ビット 0 = 皿） */
   bandA: Uint8Array;
   bandB: Uint8Array;
+  /**
+   * 同じ帯の、上端の細い所（THIN_BAND_ROWS 行）だけで見たもの。HI-SPEED が遅いとノーツが詰まって並び、
+   * 帯の全体では続けて来たノーツがつながって入った瞬間が分からないので、こちらで見る
+   */
+  bandAThin: Uint8Array;
+  bandBThin: Uint8Array;
 };
 
 export type ScanRequest = { type: "probe"; file: File } | { type: "scan"; file: File; profile: ProfileId; transform: LayoutTransform; judge: { x: number; y: number } | null; detected: boolean };

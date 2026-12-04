@@ -20,6 +20,16 @@ export class MotionMap {
     this.n++;
   }
 
+  /** 明るさ（MOTION_W × MOTION_H のグレースケール）で足す。フレームを明るさのまま読めるときに使う */
+  addGray(gray: Uint8Array) {
+    for (let i = 0; i < this.sum.length; i++) {
+      const v = gray[i]!;
+      this.sum[i]! += v;
+      this.sq[i]! += v * v;
+    }
+    this.n++;
+  }
+
   std(): Float32Array {
     const out = new Float32Array(this.sum.length);
     if (this.n < 2) return out;

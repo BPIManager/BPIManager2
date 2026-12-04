@@ -8,8 +8,9 @@ const cspHeader = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: https:",
   "font-src 'self' https://fonts.gstatic.com",
-  // 動画分析: OCR のランタイム（jsDelivr）とモデル（Hugging Face。大きなファイルは *.hf.co へ転送される）を取得するため
-  "connect-src 'self' https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.google.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co",
+  // 動画分析: OCR のランタイム（jsDelivr）とモデル（Hugging Face。大きなファイルは *.hf.co へ転送される）を取得するため。
+  // 統計への協力に同意した人の動画と解析結果は、アップロード用の Worker で署名付き URL を受け取り、R2 へ直接送る
+  "connect-src 'self' https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.google.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://bpim2-camera-upload.poyas.workers.dev https://*.r2.cloudflarestorage.com",
   "frame-src 'self' https://bpimv2.firebaseapp.com https://challenges.cloudflare.com",
   // 動画分析: 書き出した動画（blob:）をページ内で再生するため
   "media-src 'self' blob:",

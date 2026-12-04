@@ -5,8 +5,9 @@ import type { Highlight, PatternKey, Tally, TallyTable } from "@/types/videoAnal
 const empty = (): Tally => ({ notes: 0, gr: 0, gd: 0, bd: 0, poor: 0, fast: 0, slow: 0 });
 
 function add(t: Tally, a: Analysis, note: Note) {
-  const j = a.judged.get(note.index)!;
+  const j = a.judged.get(note.index);
   t.notes++;
+  if (!j) return;
   if (j.judge !== "pg") t[j.judge]++;
   if (j.timing === "fast") t.fast++;
   if (j.timing === "slow") t.slow++;
@@ -23,7 +24,7 @@ function patternOf(group: Note[]): PatternKey {
  * レーン別（プレー時の配置・譜面の元の配置）とパターン別の集計
  * @param screenLane ノーツ → 画面のレーン
  */
-export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number): TallyTable {
+export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number | null): TallyTable {
   const played = Array.from({ length: 8 }, empty);
   const original = Array.from({ length: 8 }, empty);
   const pattern: Record<PatternKey, Tally> = { scratchChord: empty(), keyChord: empty(), keySingle: empty(), scratchSingle: empty() };
@@ -31,7 +32,9 @@ export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) =>
   for (const group of byPos.values()) {
     const p = patternOf(group);
     for (const n of group) {
-      add(played[screenLane(n)]!, a, n);
+      // 流れてきたレーンが分からないノーツは、プレー時の配置の集計に入れない
+      const l = screenLane(n);
+      if (l !== null) add(played[l]!, a, n);
       add(original[n.lane]!, a, n);
       add(pattern[p], a, n);
     }

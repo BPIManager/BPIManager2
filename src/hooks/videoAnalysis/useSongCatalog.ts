@@ -1,6 +1,6 @@
 import useSWRImmutable from "swr/immutable";
 import { fetchLevels, fetchTitles } from "@/lib/videoAnalysis/chart/fetch";
-import { indexSongs } from "@/lib/videoAnalysis/chart/search";
+import { indexSongs } from "@bpim/textage";
 
 /** textage の曲一覧（検索用に正規化したもの）と、譜面ごとのレベル。ページを開いている間は取り直さない */
 export function useSongCatalog() {

@@ -2,7 +2,7 @@ import type { TextageSong } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
 import type { SongCandidate } from "@/types/videoAnalysis/title";
 import type { FrameClues } from "./fromFrame";
-import { normalizeTitle, normalizedSimilarity } from "./normalize";
+import { normalizeTitle, normalizedSimilarity } from "@bpim/textage";
 
 const DIFFICULTIES: Difficulty[] = ["BEGINNER", "NORMAL", "HYPER", "ANOTHER", "LEGGENDARIA"];
 

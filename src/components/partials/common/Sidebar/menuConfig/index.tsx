@@ -7,7 +7,6 @@ import {
   Code2,
   HelpCircle,
   FileClock,
-  Mail,
   Trophy,
   Music,
   Table,
@@ -111,12 +110,6 @@ export const getInfoMenuItems = (t: T) => [
     label: t("nav.changelog"),
     icon: FileClock,
     href: "https://www.notion.so/BPIM2-3289989ca87a80d08bf7f916b97285e3",
-    isExternal: true,
-  },
-  {
-    label: t("nav.reportIssue"),
-    icon: Mail,
-    href: "https://forms.gle/VfMJpFrKfSJqRYLA8",
     isExternal: true,
   },
   {

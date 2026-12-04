@@ -3,7 +3,8 @@ import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import type { Profile } from "@/types/videoAnalysis/layout";
 import { JUDGE_COLOR, JUDGE_LABEL, TIMING_COLOR, TIMING_LABEL } from "../palette";
 import { dot, font, MUTED, msLabel, panel, text } from "./kit";
-import { msToPos } from "@/lib/videoAnalysis/chart/tempo";
+import { msToPos } from "@bpim/textage";
+import { speedAt } from "@/lib/videoAnalysis/lanes/timeline";
 
 /** 札の高さ（いちばん新しい札は判定ラインの少し上、レーンの横に出す） */
 const TAG_H = 34;
@@ -12,15 +13,21 @@ const SLOT = TAG_H + 4;
 const LIFE_MS = 1600;
 const PUSH_MS = 120;
 
+/**
+ * 映像の時刻 t に、判定ラインに届く位置が hitPos のノーツがある高さ（基準の座標）。
+ * HI-SPEED を変えると、画面のノーツはすべてその場で新しい速さの間隔になるので、その時刻の速さで決まる
+ */
+export const noteY = (scene: Pick<Scene, "tempo" | "offsetMs" | "speeds" | "judgeLineY">, hitPos: number, t: number): number =>
+  scene.judgeLineY - (hitPos - msToPos(scene.tempo, t - scene.offsetMs)) * speedAt(scene.speeds, t);
+
 /** 映像の時刻 t に、落ちてくる途中の印と、その高さ（marks は hitMs の昇順） */
 function falling(scene: Scene, t: number): { m: SceneNote; y: number }[] {
-  const now = msToPos(scene.tempo, t - scene.offsetMs);
   // ノーツが見え始める所（レーンカバーの下端）から出す
   const top = scene.laneTopY;
   const out: { m: SceneNote; y: number }[] = [];
   for (const m of scene.marks) {
     if (m.hitMs < t || !m.laneKnown) continue;
-    const y = scene.judgeLineY - (m.hitPos - now) * scene.pxPerPos;
+    const y = noteY(scene, m.hitPos, t);
     if (y < top) break;
     out.push({ m, y });
   }
