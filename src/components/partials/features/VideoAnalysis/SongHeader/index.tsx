@@ -3,7 +3,6 @@ import { ExternalLink, ListMusic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartRef } from "@/types/videoAnalysis/chart";
-import type { Layout } from "@/types/videoAnalysis/layout";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { SongCandidate } from "@/types/videoAnalysis/title";
 import { chartUrl } from "@bpim/textage";
@@ -11,12 +10,12 @@ import { cn } from "@/lib/utils";
 import { DIFFICULTY_INITIAL, DIFFICULTY_TONE } from "@/constants/videoAnalysis/difficulty";
 import ChartPicker from "../ChartPicker";
 
-type Props = { result: PlaybackResult; layout: Layout; candidates: SongCandidate[]; judged: number | null; onChoose: (ref: ChartRef) => void };
+type Props = { result: PlaybackResult; candidates: SongCandidate[]; judged: number | null; onChoose: (ref: ChartRef) => void };
 
 const isDefault = (perm: number[]) => perm.every((c, i) => c === i + 1);
 
-/** 曲名・譜面・配置と、textage へのリンク。曲・難易度は検索して選び直せる */
-export default function SongHeader({ result, layout, candidates, judged, onChoose }: Props) {
+/** 曲名・譜面と、textage へのリンク。曲・難易度は検索して選び直せる */
+export default function SongHeader({ result, candidates, judged, onChoose }: Props) {
   const { t, tFormat } = useTranslation();
   const [picking, setPicking] = useState(false);
   const { ref, chart, mapping } = result;
@@ -36,7 +35,6 @@ export default function SongHeader({ result, layout, candidates, judged, onChoos
             <span>{chart.artist}</span>
             <span className="tabular-nums">BPM {chart.bpm}</span>
             <span className="tabular-nums">{tFormat("videoAnalysis.song.notes", { n: chart.notes.length })}</span>
-            <span>{layout.detected ? t("videoAnalysis.song.layoutDetected") : t("videoAnalysis.song.layoutDefault")}</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

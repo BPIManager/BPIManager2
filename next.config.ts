@@ -60,10 +60,10 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
-      // 動画分析: textage は CORS を許可していないので、同じオリジンから譜面ページと曲一覧を取る（取得するだけで、スクリプトは実行しない）
+      // 動画分析: textage は CORS を許可していないので、同じオリジンの API ルートが中継する（取得するだけで、スクリプトは実行しない）
       {
         source: "/textage/:path*",
-        destination: "https://textage.cc/:path*",
+        destination: "/api/v1/textage/:path*",
       },
       {
         source: "/.well-known/oauth-authorization-server",
