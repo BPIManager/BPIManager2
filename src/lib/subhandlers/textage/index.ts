@@ -1,0 +1,1 @@
+export { fetchTextage } from "./proxy";
