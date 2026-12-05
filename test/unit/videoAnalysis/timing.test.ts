@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calibrateOffset, estimateDelta, judgeWindow, type TimingClue } from "@/lib/videoAnalysis/analysis/timing";
+import { calibrateOffset, estimateDelta, formatDelta, judgeWindow, type TimingClue } from "@/lib/videoAnalysis/analysis/timing";
 
 const F = 1000 / 60;
 
@@ -46,5 +46,17 @@ describe("押した時刻のずれ", () => {
       if (i < 5) expect(Math.abs(d)).toBeLessThanOrEqual(F);
       else expect(d).toBeGreaterThanOrEqual(F);
     }
+  });
+});
+
+describe("formatDelta", () => {
+  const words = { approx: "約{ms}" };
+  it("ずれを 1ms 単位に丸めて「約」を付ける", () => {
+    expect(formatDelta("pg", 3.4, words)).toBe("約+3ms");
+    expect(formatDelta("gr", -23.4, words)).toBe("約-23ms");
+    expect(formatDelta("pg", 0.2, words)).toBe("約±0ms");
+  });
+  it("見逃し POOR は出さない", () => {
+    expect(formatDelta("poor", 40, words)).toBe("");
   });
 });

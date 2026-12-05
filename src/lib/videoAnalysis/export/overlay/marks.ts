@@ -1,3 +1,4 @@
+import type { DeltaWords } from "@/lib/videoAnalysis/analysis/timing";
 import type { Scene, SceneNote } from "@/types/videoAnalysis/export";
 import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import type { Profile } from "@/types/videoAnalysis/layout";
@@ -73,14 +74,14 @@ export function drawMarks(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
     const alpha = Math.max(0, Math.min(1, (t - m.hitMs) / 60)) * Math.max(0, 1 - Math.max(age, offset / 6));
     if (alpha <= 0.02) return;
     ctx.globalAlpha = alpha;
-    drawTag(ctx, m, scene.showTiming, scene.judgeLineY - 36 + offset * SLOT, p);
+    drawTag(ctx, m, scene.showTiming, scene.judgeLineY - 36 + offset * SLOT, p, scene.labels.delta);
   });
   ctx.restore();
 }
 
-function drawTag(ctx: OffscreenCanvasRenderingContext2D, m: SceneNote, showTiming: boolean, y: number, p: Profile) {
+function drawTag(ctx: OffscreenCanvasRenderingContext2D, m: SceneNote, showTiming: boolean, y: number, p: Profile, words: DeltaWords) {
   const timing = showTiming && (m.timing === "fast" || m.timing === "slow") ? m.timing : null;
-  const sub = [timing ? TIMING_LABEL[timing] : "", showTiming ? msLabel(m.judge, m.deltaMs) : ""].filter(Boolean).join(" ");
+  const sub = [timing ? TIMING_LABEL[timing] : "", showTiming ? msLabel(m, words) : ""].filter(Boolean).join(" ");
   ctx.font = font(21, 800);
   const w1 = ctx.measureText(JUDGE_LABEL[m.judge]).width;
   ctx.font = font(18, 700);

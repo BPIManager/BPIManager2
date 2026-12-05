@@ -1,11 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Judge } from "@/types/videoAnalysis/domain";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import { JUDGE_FILL, JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import { cn } from "@/lib/utils";
 import TimelineLegend from "./TimelineLegend";
+import TimingEstimateInfo from "./TimingEstimateInfo";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
 const RANGE_MS = 60;
@@ -125,7 +127,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
     if (n) onNote(n.hit.note.index);
   };
 
-  const ms = (d: number) => `${d > 0 ? "+" : ""}${Math.round(d)}ms`;
+  const delta = useDeltaFormat();
   const laneName = (l: number) => (l === 0 ? t("videoAnalysis.lane.scratch") : tFormat("videoAnalysis.lane.key", { n: l }));
   const parts: [Part, string][] = [
     ["all", t("videoAnalysis.timeline.all")],
@@ -142,6 +144,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
           {t("videoAnalysis.timeline.title")}
         </h3>
         <div className="flex flex-wrap items-center gap-2">
+          <TimingEstimateInfo />
           <TimelineLegend />
           <div className="inline-flex rounded-lg border border-bpim-border p-0.5" role="group" aria-label={t("videoAnalysis.timeline.part")}>
             {parts.map(([k, label]) => (
@@ -197,7 +200,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
                 {(noteTip.hit.j.timing === "fast" || noteTip.hit.j.timing === "slow") && (
                   <span className={TIMING_TEXT[noteTip.hit.j.timing]}>{noteTip.hit.j.timing.toUpperCase()}</span>
                 )}
-                <span className="font-mono tabular-nums">{ms(noteTip.hit.j.deltaMs)}</span>
+                <span className="font-mono tabular-nums">{delta(noteTip.hit.j.judge, noteTip.hit.j.deltaMs)}</span>
               </span>
               <span className="flex gap-2 text-bpim-muted">
                 <span>{tFormat("videoAnalysis.timeline.measure", { n: noteTip.hit.note.measure })}</span>

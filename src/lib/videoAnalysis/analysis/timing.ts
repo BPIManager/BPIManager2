@@ -85,3 +85,15 @@ export function estimateDelta(c: TimingClue, offset: number, frameMs: number): n
   }
   return best;
 }
+
+export type DeltaWords = { approx: string };
+
+/**
+ * 推定のずれの表記（「約+3ms」）。映像のコマからの推定なので「約」を付ける。見逃し POOR は空
+ * @param words approx は「約{ms}」の形
+ */
+export function formatDelta(judge: Judge, deltaMs: number, words: DeltaWords): string {
+  if (judge === "poor") return "";
+  const r = Math.round(deltaMs);
+  return words.approx.replace("{ms}", `${r > 0 ? "+" : r < 0 ? "-" : "±"}${Math.abs(r)}ms`);
+}

@@ -1,3 +1,5 @@
+import { formatDelta, type DeltaWords } from "@/lib/videoAnalysis/analysis/timing";
+import type { Judge } from "@/types/videoAnalysis/domain";
 /**
  * 動画に重ねる要素の共通の見た目。どの要素も「薄い暗色の面 + 細い縁 + 角丸」に揃え、
  * 数字は白、ラベルは灰、判定の色は小さな点と細い線にだけ使う（色で塗りつぶさない）
@@ -56,5 +58,5 @@ export const fmt = (template: string, params: Record<string, string | number>): 
 /** 画面のレーンの名前（皿・鍵盤 n） */
 export const laneLabel = (lane: number, labels: { scratch: string; key: string }): string => (lane === 0 ? labels.scratch : fmt(labels.key, { n: lane }));
 
-/** 推定のずれ（ms）の表記。見逃し POOR は判定窓を過ぎてから出るので付けない */
-export const msLabel = (judge: string, deltaMs: number): string => (judge === "poor" ? "" : `${deltaMs > 0 ? "+" : ""}${Math.round(deltaMs)}ms`);
+/** 推定のずれの表記（「約」付き）。見逃し POOR は判定窓を過ぎてから出るので付けない */
+export const msLabel = (n: { judge: Judge; deltaMs: number }, words: DeltaWords): string => formatDelta(n.judge, n.deltaMs, words);
