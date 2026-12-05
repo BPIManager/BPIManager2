@@ -1,6 +1,6 @@
 import type { ClipOptions, OverlayLabels, Scene, SceneNote } from "@/types/videoAnalysis/export";
 import { JUDGE_COLOR } from "./palette";
-import { dot, fmt, font, INK, laneLabel, MUTED, panel, text } from "./overlay/kit";
+import { dot, fmt, font, INK, laneLabel, msLabel, MUTED, panel, text } from "./overlay/kit";
 
 /** ミス集の 1 本（映像の時刻 ms）と、その中のミス */
 export type ClipRange = { startMs: number; endMs: number; notes: SceneNote[] };
@@ -26,7 +26,8 @@ const JUDGE_NAME = { pg: "PGREAT", gr: "GREAT", gd: "GOOD", bd: "BAD", poor: "PO
 /** 字幕の 1 行（「45小節 3拍目 / 鍵盤6 / POOR」） */
 export function captionOf(n: SceneNote, labels: OverlayLabels): string {
   const beat = +(1 + n.pos / 32).toFixed(2);
-  const ms = n.judge === "poor" ? "" : ` (${n.deltaMs > 0 ? "+" : ""}${Math.round(n.deltaMs)}ms)`;
+  const d = msLabel(n, labels.delta);
+  const ms = d ? ` (${d})` : "";
   const timing = n.timing === "fast" ? " FAST" : n.timing === "slow" ? " SLOW" : "";
   return `${fmt(labels.measure, { n: n.measure })} ${fmt(labels.beat, { n: beat })} / ${laneLabel(n.lane, labels)} / ${JUDGE_NAME[n.judge]}${timing}${ms}`;
 }

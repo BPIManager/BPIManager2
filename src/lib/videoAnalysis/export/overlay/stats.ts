@@ -104,6 +104,10 @@ export function drawStats(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
   // レーン別も出すときは、全レーンの帯の下に、皿と鍵盤 1〜7 の細い帯を 8 段（横軸は同じ）。
   // そのときは、レーン別の失点・直近の失点は出さず、空いた所を小節ごとのグラフに回す
   drawHitErrors(ctx, judged, x, y, w);
+  ctx.textAlign = "center";
+  text(ctx, scene.labels.estimateNote, x + w / 2, y + 44, 12, MUTED, 600);
+  ctx.textAlign = "left";
+  y += 14;
   if (scene.layers.laneHitErrors) {
     drawLaneHitErrors(ctx, judged, x, y + 32, w, scene.labels);
     y += 32 + LANE_HIT_ERRORS_H + 18;
@@ -138,7 +142,7 @@ function drawLost(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, judged: 
     dot(ctx, rx + 5, ry - 5, 4.5, JUDGE_COLOR[n.judge]);
     let end = text(ctx, `-${lost(n)}`, rx + 16, ry, 16, INK, 800);
     end = text(ctx, `${fmt(scene.labels.measure, { n: n.measure })} ${laneLabel(n.lane, scene.labels)} ${JUDGE_LABEL[n.judge]}`, end + 8, ry, 16, INK, 700);
-    const ms = msLabel(n.judge, n.deltaMs);
+    const ms = msLabel(n, scene.labels.delta);
     if (ms) text(ctx, ms, end + 8, ry, 14, MUTED, 600);
     ry += 24;
   }

@@ -1,4 +1,5 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
@@ -13,6 +14,7 @@ const TIMING_NAME = { fast: "FAST", slow: "SLOW", "?": "?" } as const;
 /** 判定の一覧。行を押すと譜面のその位置へ移る */
 export default function JudgeTable({ rows, played, onFocus }: Props) {
   const { t } = useTranslation();
+  const delta = useDeltaFormat();
   const laneName = (l: number) => (l === 0 ? t("videoAnalysis.lane.scratch") : String(l));
   const headers = [t("videoAnalysis.browser.judge"), "F/S", "#", t("videoAnalysis.browser.measure"), t("videoAnalysis.browser.beat"), t("videoAnalysis.browser.lane"), t("videoAnalysis.browser.offset")];
   return (
@@ -21,7 +23,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
         <thead className="sticky top-0 bg-bpim-surface text-bpim-muted">
           <tr>
             {headers.map((h) => (
-              <th key={h} className="border-b border-bpim-border px-2 py-1.5 text-right font-medium first:text-left">
+              <th key={h} className="border-b border-bpim-border px-2 py-1.5 text-right font-medium first:text-left last:whitespace-nowrap">
                 {h}
               </th>
             ))}
@@ -54,7 +56,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                 {played && note.lane !== 0 && <span className="text-bpim-muted">（{note.lane}）</span>}
               </td>
               <td className="border-b border-bpim-border px-2 py-1.5 text-right">
-                {judged.judge === "poor" ? "" : `${judged.deltaMs > 0 ? "+" : ""}${Math.round(judged.deltaMs)}ms`}
+                {delta(judged.judge, judged.deltaMs)}
               </td>
             </tr>
           ))}

@@ -1,3 +1,4 @@
+import type { DeltaWords } from "@/lib/videoAnalysis/analysis/timing";
 import type { Judge, Timing } from "./domain";
 import type { LayoutTransform, ProfileId } from "./layout";
 import type { Tempo } from "./chart";
@@ -125,6 +126,10 @@ export type OverlayLabels = {
   beat: string;
   clipTitle: string;
   clipRate: string;
+  /** 推定のずれの表記に使う言葉 */
+  delta: DeltaWords;
+  /** ずれの帯の下に添える「推定値」の断り書き */
+  estimateNote: string;
 };
 
 export type Clap = { ms: number; kind: "key" | "scratch" };

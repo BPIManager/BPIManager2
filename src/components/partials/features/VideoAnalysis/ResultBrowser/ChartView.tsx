@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
-import type { Chart, Note } from "@/types/videoAnalysis/chart";
+import type { Chart, Hold, Note } from "@/types/videoAnalysis/chart";
 import { NOTE_FILL } from "@/constants/theme/judgeColors";
 import { markStyle, noteFill } from "./markStyle";
 
@@ -12,6 +12,12 @@ const SCALE = 1.4;
 const NOTE_H = 4;
 const PER_COL = 4;
 const LABEL_W = 24;
+/** CN・BSS・MSS の帯の、レーンの幅からの細り（px）と濃さ */
+const HOLD_INSET = 2;
+const HOLD_OPACITY = 0.45;
+
+/** 1 小節の中に描く CN の帯（小節内の位置 from〜to） */
+type HoldPiece = { hold: Hold; from: number; to: number };
 
 type Props = {
   chart: Chart;
@@ -36,6 +42,13 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
     return cols;
   }, [chart]);
   const byMeasure = useMemo(() => Map.groupBy(chart.notes, (n) => n.measure), [chart]);
+  const holdsByMeasure = useMemo(() => holdPieces(chart), [chart]);
+  const byIndex = useMemo(() => new Map(chart.notes.map((n) => [n.index, n])), [chart]);
+  // 帯は始点（なければ終点）のノーツと同じレーンに描く（RANDOM で入れ替わったレーンに合わせる）
+  const holdLane = (h: Hold) => {
+    const n = byIndex.get(h.head ?? h.tail ?? -1);
+    return n ? { lane: laneOf(n), known: known(n) } : { lane: h.lane, known: true };
+  };
   const focusNote = focus?.kind === "note" ? chart.notes.find((n) => n.index === focus.id) : undefined;
   const focusMeasure = focus?.kind === "measure" ? focus.id : focusNote?.measure;
 
@@ -69,6 +82,20 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
                     <text x={LANE_W + 4} y={bottom - 3} className="fill-bpim-muted font-mono text-[11px]">
                       {m}
                     </text>
+                    {(holdsByMeasure.get(m) ?? []).map(({ hold, from, to }) => {
+                      const { lane: l, known: k } = holdLane(hold);
+                      return (
+                        <rect
+                          key={`c${hold.start.abs}-${hold.lane}`}
+                          x={LX[l]! + HOLD_INSET}
+                          y={bottom - to * SCALE - NOTE_H}
+                          width={LW[l]! - HOLD_INSET * 2}
+                          height={(to - from) * SCALE + NOTE_H}
+                          opacity={HOLD_OPACITY * (k ? 1 : 0.35)}
+                          className={noteFill(l)}
+                        />
+                      );
+                    })}
                     {notes.map((n) => {
                       const j = judged.get(n.index);
                       if (!j || !visible(j)) return null;
@@ -102,6 +129,21 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
       </div>
     </div>
   );
+}
+
+/** CN・BSS・MSS を小節ごとの帯に分ける。小節をまたぐものは、途中の小節では小節いっぱいに描く */
+function holdPieces(chart: Chart): Map<number, HoldPiece[]> {
+  const out = new Map<number, HoldPiece[]>();
+  for (const hold of chart.holds ?? []) {
+    for (let m = hold.start.measure; m <= hold.end.measure; m++) {
+      const len = chart.measureLens[m];
+      if (len === undefined) continue;
+      const from = m === hold.start.measure ? hold.start.pos : 0;
+      const to = m === hold.end.measure ? hold.end.pos : len;
+      out.set(m, [...(out.get(m) ?? []), { hold, from, to }]);
+    }
+  }
+  return out;
 }
 
 type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; top: number; bottom: number };
