@@ -1,7 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { DiffBadge, getLampClass } from "@/components/partials/common/Table/ui";
+import {
+  DiffBadge,
+  DjRankLabels,
+  getLampClass,
+} from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { SongWithScore } from "@/types/songs/score";
 
@@ -57,10 +61,10 @@ export const AllSongItem = ({
             <h3 className="text-sm font-bold text-bpim-text truncate leading-tight">
               {song.title}
             </h3>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:grid sm:grid-cols-[32px_12px_70px_70px] sm:gap-2">
               <div
                 className={cn(
-                  "w-8 h-4.5 flex items-center justify-center rounded-sm",
+                  "w-8 h-4.5 shrink-0 flex items-center justify-center rounded-sm",
                   diffColorAll[song.difficulty] || "bg-bpim-surface-2",
                 )}
               >
@@ -68,9 +72,15 @@ export const AllSongItem = ({
                   {song.difficultyLevel}
                 </span>
               </div>
-              <span className="text-xs font-bold text-bpim-muted">
+              <span className="shrink-0 text-xs font-bold text-bpim-muted leading-none sm:text-center">
                 {diffShort[song.difficulty]}
               </span>
+              {song.exScore !== null && song.notes > 0 && (
+                <DjRankLabels
+                  exScore={Number(song.exScore)}
+                  maxScore={song.notes * 2}
+                />
+              )}
             </div>
           </div>
         </div>
