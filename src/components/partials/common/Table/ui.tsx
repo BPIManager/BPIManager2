@@ -60,6 +60,33 @@ export const DiffBadge = ({
   );
 };
 
+/** 現在ランクからの超過分（例: AAA+12）と次ランクまでの不足分（例: MAX-34）を並べる */
+export const DjRankLabels = ({
+  exScore,
+  maxScore,
+}: {
+  exScore: number;
+  maxScore: number;
+}) => (
+  <>
+    {(["current", "next"] as const).map((mode) => (
+      <span
+        key={mode}
+        className={cn(
+          "text-[10px] text-bpim-text whitespace-nowrap leading-none font-mono max-[380px]:text-[9px]",
+          // 極端に狭い画面では次のランクを省いて右側のEX/BPIとの重なりを避ける
+          mode === "next" && "max-[340px]:hidden",
+        )}
+      >
+        {getDJRank(exScore, maxScore, { mode, output: "label" })}
+        <span className="ml-0.5 text-bpim-muted">
+          {getDJRank(exScore, maxScore, { mode, output: "value" })}
+        </span>
+      </span>
+    ))}
+  </>
+);
+
 const SongItem = ({
   song,
   compareVersion,
@@ -116,29 +143,10 @@ const SongItem = ({
               </span>
 
               {song.exScore !== null && (
-                <>
-                  {(["current", "next"] as const).map((mode) => (
-                    <span
-                      key={mode}
-                      className={cn(
-                        "text-[10px] text-bpim-text whitespace-nowrap leading-none font-mono max-[380px]:text-[9px]",
-                        // 極端に狭い画面では次のランクを省いて右側のEX/BPIとの重なりを避ける
-                        mode === "next" && "max-[340px]:hidden",
-                      )}
-                    >
-                      {getDJRank(Number(song.exScore), song.notes * 2, {
-                        mode,
-                        output: "label",
-                      })}
-                      <span className="ml-0.5 text-bpim-muted">
-                        {getDJRank(Number(song.exScore), song.notes * 2, {
-                          mode,
-                          output: "value",
-                        })}
-                      </span>
-                    </span>
-                  ))}
-                </>
+                <DjRankLabels
+                  exScore={Number(song.exScore)}
+                  maxScore={song.notes * 2}
+                />
               )}
             </div>
           </div>
