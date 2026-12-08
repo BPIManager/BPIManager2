@@ -4,7 +4,7 @@ import { dragSpeed, scaleSpeed, shiftFrames, spanIndexAt, type FrameTune } from 
 import { NOTE_BOTTOM_AT_ONSET } from "@/lib/videoAnalysis/lanes/band";
 import { findMapping } from "@/lib/videoAnalysis/lanes/mapping";
 import { speedAt } from "@/lib/videoAnalysis/lanes/timeline";
-import type { Note } from "@/types/videoAnalysis/chart";
+import type { Note, Tempo } from "@/types/videoAnalysis/chart";
 
 /** 決まった並びの乱数（テストの結果が毎回同じになるように） */
 function random(seed: number) {
@@ -21,19 +21,20 @@ const OFFSET = 1000;
 /** 画面の鍵盤 1〜7 に来る譜面のレーン */
 const PERM = [3, 2, 5, 4, 6, 7, 1];
 
+const note = (notes: Note[], tempo: Tempo, p: number, lane: number): Note => ({
+  index: notes.length + 1,
+  measure: Math.floor(p / 128),
+  pos: p % 128,
+  lane,
+  abs: p,
+  ms: posToMs(tempo, p),
+});
+
 /**
- * 譜面と、帯にノーツが入った映像の時刻を作る。曲の途中で BPM（ソフラン）と流れる速さ（ギアチェン）が変わる
+ * 上下の帯にノーツが入った映像の時刻
  * @param speed 映像の時刻 → 流れる速さ（px / 譜面の位置 1）
  */
-function synth(speed: (ms: number) => number, judgeLead: number) {
-  const rnd = random(7);
-  const tempo = buildTempo(150, [[128 * 24, 220]]);
-  const notes: Note[] = [];
-  for (let p = 128 * 2; p < 128 * 64; p += 8) {
-    if (rnd() < 0.45) continue;
-    const lane = rnd() < 0.12 ? 0 : 1 + Math.floor(rnd() * 7);
-    notes.push({ index: notes.length + 1, measure: Math.floor(p / 128), pos: p % 128, lane, abs: p, ms: posToMs(tempo, p) });
-  }
+function bandOnsets(notes: Note[], tempo: Tempo, speed: (ms: number) => number, judgeLead: number, rnd: () => number) {
   const frame = 1000 / 60;
   const onsetsAt = (bandTop: number) => {
     const out: number[][] = Array.from({ length: 8 }, () => []);
@@ -49,7 +50,37 @@ function synth(speed: (ms: number) => number, judgeLead: number) {
     }
     return out.map((l) => l.sort((x, y) => x - y));
   };
-  return { tempo, notes, a: onsetsAt(BANDS.a.y), b: onsetsAt(BANDS.b.y) };
+  return { a: onsetsAt(BANDS.a.y), b: onsetsAt(BANDS.b.y) };
+}
+
+/**
+ * 譜面と、帯にノーツが入った映像の時刻を作る。曲の途中で BPM（ソフラン）と流れる速さ（ギアチェン）が変わる
+ * @param speed 映像の時刻 → 流れる速さ（px / 譜面の位置 1）
+ */
+function synth(speed: (ms: number) => number, judgeLead: number) {
+  const rnd = random(7);
+  const tempo = buildTempo(150, [[128 * 24, 220]]);
+  const notes: Note[] = [];
+  for (let p = 128 * 2; p < 128 * 64; p += 8) {
+    if (rnd() < 0.45) continue;
+    notes.push(note(notes, tempo, p, rnd() < 0.12 ? 0 : 1 + Math.floor(rnd() * 7)));
+  }
+  return { tempo, notes, ...bandOnsets(notes, tempo, speed, judgeLead, rnd) };
+}
+
+/** 16 分のほとんど（92%）にノーツがあり、4 割は 2 つ同時の譜面（AA の ANOTHER と同じくらい詰まっている）。BPM・流れる速さは一定 */
+function synthDense(speed: number, judgeLead: number) {
+  const rnd = random(7);
+  const tempo = buildTempo(154, []);
+  const notes: Note[] = [];
+  for (let p = 128 * 2; p < 128 * 64; p += 8) {
+    if (rnd() < 0.08) continue;
+    const lanes = new Set<number>();
+    const size = rnd() < 0.4 ? 2 : 1;
+    while (lanes.size < size) lanes.add(rnd() < 0.08 ? 0 : 1 + Math.floor(rnd() * 7));
+    for (const lane of lanes) notes.push(note(notes, tempo, p, lane));
+  }
+  return { tempo, notes, ...bandOnsets(notes, tempo, () => speed, judgeLead, rnd) };
 }
 
 describe("流れる速さ（HI-SPEED を曲の途中で変える）", () => {
@@ -72,6 +103,19 @@ describe("流れる速さ（HI-SPEED を曲の途中で変える）", () => {
     expect(m.perm).toEqual(PERM);
     expect(m.speeds).toHaveLength(1);
     expect(m.speeds[0]!.pxPerPos).toBeCloseTo(9.5, 0);
+  });
+});
+
+describe("16 分がほとんど埋まった譜面", () => {
+  // 全レーンまとめての照合では、7・15 は速さを、9・17 は判定ラインに届く位置を 16 分 1 つ分取り違える
+  it.each([7, 9, 15, 17])("流れる速さ %d でも、16 分ずれた所に合わせず、配置・速さ・判定ラインに届く位置を求める", (speed) => {
+    const { tempo, notes, a, b } = synthDense(speed, 1);
+    const m = findMapping(a, b, notes, tempo, OFFSET, BANDS, JUDGE_Y);
+    expect(m.perm).toEqual(PERM);
+    expect(m.match).toBeGreaterThan(0.85);
+    expect(m.speeds).toHaveLength(1);
+    expect(m.speeds[0]!.pxPerPos).toBeCloseTo(speed, 0);
+    expect(m.judgeLead).toBeCloseTo(1, 0);
   });
 });
 

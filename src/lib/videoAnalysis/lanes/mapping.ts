@@ -75,6 +75,9 @@ const REFINE_STEP = 0.25;
 /** レーンごとに照合するのに要る、配置の一致の割合（これより低ければ、全レーンまとめての照合のまま） */
 const PER_LANE_MATCH = 0.6;
 
+/** 配置を選び直すときに、判定ラインに届く位置をずらす量（譜面の位置。16 分 = 8） */
+const PHASE_SHIFTS = [-32, -24, -16, -8, 8, 16, 24, 32];
+
 /** 照合する組: 上下の帯の通過時刻（昇順）と、そこに来る譜面のノーツの位置（昇順） */
 type Track = { a: number[]; b: number[]; chart: number[] };
 
@@ -391,6 +394,20 @@ function choosePerm(mapping: LaneMapping, a: number[][], notes: Note[], tempo: T
 }
 
 /**
+ * 16 分がほぼ埋まった譜面では、全レーンまとめての照合が 16 分いくつ分ずれた所でも合ってしまう。
+ * 判定ラインに届く位置を 16 分ずつずらし、配置がいちばんよく合う所を選ぶ（レーンごとに見れば、ずれた所では合わない）
+ */
+function withBestPhase(mapping: LaneMapping, a: number[][], notes: Note[], tempo: Tempo, offset: number): LaneMapping {
+  let best = mapping;
+  for (const k of PHASE_SHIFTS) {
+    const shifted: LaneMapping = { ...mapping, judgeLead: mapping.judgeLead + k };
+    choosePerm(shifted, a, notes, tempo, offset);
+    if (shifted.match > best.match) best = shifted;
+  }
+  return best;
+}
+
+/**
  * 画面の鍵盤 1〜7 に、譜面のどのレーンが来ているか（RANDOM・MIRROR など、曲を通して同じ配置）を決める。
  * あわせて、流れる速さ（曲の途中で HI-SPEED を変えたら区間ごと）と、判定ラインに届く位置を出す。
  * まず全レーンまとめて照合し、配置が決まったら、レーンごとに照合し直す
@@ -415,7 +432,7 @@ export function findMapping(a: number[][], b: number[][], notes: Note[], tempo: 
     choosePerm(m, a, notes, tempo, offset);
     return m;
   };
-  const first = solve([merged]);
+  const first = withBestPhase(solve([merged]), a, notes, tempo, offset);
   if (first.match < PER_LANE_MATCH) return first;
   const perLane: Track[] = [{ a: a[0]!, b: b[0]!, chart: lanePos(0) }, ...first.perm.map((l, v) => ({ a: a[v + 1]!, b: b[v + 1]!, chart: lanePos(l) }))];
   const second = solve(perLane);
