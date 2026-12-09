@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { NextApiRequest } from "next";
 import dayjs from "@/lib/dayjs";
 import { BpiCalculator } from "@/lib/bpi";
@@ -5,23 +6,97 @@ import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { ok } from "@/middlewares/api/apiResult";
+import { MemoryCache } from "@/lib/cache/memoryCache";
+import { createEventLoopYielder } from "@/utils/common/eventLoop";
 import { groupByOf, DIFFICULTY_LABELS } from "./_shared";
 import type { StatsQuery } from "@/types/stats/query";
 import type { HandlerResult } from "@/types/api";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
+import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 
 // 曲単位の厳密な内訳(rawTotalBpiAfter等)を計算する対象を直近この件数に絞り、履歴が長いユーザーでの計算量爆発を防ぐ
 const DETAIL_WINDOW_SIZE = 300;
+
+type ScoreHistory = Awaited<ReturnType<typeof statsSongTablesRepo.getScoreHistory>>;
+type SongMasterWithDef = Awaited<ReturnType<typeof songMasterRepo.getSongMasterWithDef>>;
+type RecordedTotalBpiLogs = Awaited<ReturnType<typeof userStatusLogsReadRepo.getTotalBpiLogsInRange>>;
+type TotalBpiHistory = Awaited<ReturnType<typeof buildTotalBpiHistory>>;
+
+// 計算は数秒かかるため、入力の指紋が同じなら前回の結果を返し、計算中の同じ入力は1本の計算を共有する
+const historyCache = new MemoryCache<string, { fingerprint: string; body: TotalBpiHistory }>(200);
+const inFlight = new Map<string, Promise<TotalBpiHistory>>();
+
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** JST（夏時間のない UTC+9 固定）での日の通し番号。dayjs の tz 変換はログ1件ごとに呼ぶと数百 ms かかるため数値で求める */
+const jstDayOf = (date: Date | string): number =>
+  Math.floor((new Date(date).getTime() + JST_OFFSET_MS) / DAY_MS);
+const jstDateStrOfDay = (day: number): string =>
+  new Date(day * DAY_MS).toISOString().slice(0, 10);
+
+/** 結果を決める入力（スコア履歴・楽曲定義・記録済み総合BPI）の指紋。行の上書き更新も拾うよう中身から作る */
+function fingerprintOf(
+  fullLogs: ScoreHistory,
+  fullMaster: SongMasterWithDef,
+  recordedLogs: RecordedTotalBpiLogs,
+): string {
+  const hash = createHash("sha1");
+  for (const l of fullLogs) {
+    hash.update(
+      `${l.logId}|${l.songId}|${l.exScore}|${l.bpi}|${new Date(l.lastPlayed as Date | string).getTime()}|${l.batchId}|${l.title}|${l.notes}|${l.difficulty}|${l.difficultyLevel}\n`,
+    );
+  }
+  hash.update("#");
+  for (const s of fullMaster) {
+    hash.update(`${s.songId}|${s.defId}|${s.notes}|${s.difficulty}|${s.difficultyLevel}\n`);
+  }
+  hash.update("#");
+  for (const r of recordedLogs) hash.update(`${r.createdAt.getTime()}|${r.totalBpi}\n`);
+  return hash.digest("hex");
+}
 
 export async function handleStatsTotalBpiHistory(
   q: StatsQuery,
   req: NextApiRequest,
 ): Promise<HandlerResult<unknown>> {
   const groupBy = groupByOf(req);
-  const [fullLogs, fullMaster] = await Promise.all([
+  const [fullLogs, fullMaster, recordedLogs] = await Promise.all([
     statsSongTablesRepo.getScoreHistory(q.userId, q.version, [], []),
     songMasterRepo.getSongMasterWithDef(),
+    userStatusLogsReadRepo.getTotalBpiLogsInRange(
+      q.userId,
+      q.version,
+      new Date(0),
+      new Date(),
+    ),
   ]);
+
+  const cacheKey = [q.userId, q.version, [...q.levels].sort().join(","), [...q.difficulties].sort().join(","), groupBy].join("|");
+  const fingerprint = fingerprintOf(fullLogs, fullMaster, recordedLogs);
+  const cached = historyCache.get(cacheKey);
+  if (cached?.fingerprint === fingerprint) return ok(cached.body);
+
+  const flightKey = `${cacheKey}|${fingerprint}`;
+  let pending = inFlight.get(flightKey);
+  if (!pending) {
+    pending = buildTotalBpiHistory(q, groupBy, fullLogs, fullMaster, recordedLogs).finally(
+      () => inFlight.delete(flightKey),
+    );
+    inFlight.set(flightKey, pending);
+  }
+  const body = await pending;
+  historyCache.set(cacheKey, { fingerprint, body });
+  return ok(body);
+}
+
+async function buildTotalBpiHistory(
+  q: StatsQuery,
+  groupBy: StatsGroupBy,
+  fullLogs: ScoreHistory,
+  fullMaster: SongMasterWithDef,
+  recordedLogs: RecordedTotalBpiLogs,
+) {
+  const yieldToOthers = createEventLoopYielder();
   const scopedMaster = fullMaster.filter(
     (s) =>
       (q.levels.length === 0 ||
@@ -33,10 +108,10 @@ export async function handleStatsTotalBpiHistory(
   const scopedLogs = fullLogs.filter(
     (log) => log.songId != null && scopedSongIds.has(log.songId),
   );
-  if (scopedLogs.length === 0) return ok([]);
+  if (scopedLogs.length === 0) return [];
 
   const toJSTDateStr = (date: Date | string): string =>
-    dayjs(date).tz().format("YYYY-MM-DD");
+    jstDateStrOfDay(jstDayOf(date));
 
   const scopedLogsByDate: Record<string, typeof scopedLogs> = {};
   scopedLogs.forEach((log) => {
@@ -56,20 +131,22 @@ export async function handleStatsTotalBpiHistory(
   let endDate = dayjs(scopedLogs[scopedLogs.length - 1].lastPlayed)
     .tz()
     .startOf("day");
+  const startDay = jstDayOf(scopedLogs[0].lastPlayed as Date | string);
+  const endDay = jstDayOf(scopedLogs[scopedLogs.length - 1].lastPlayed as Date | string);
 
   // observations(スコープ外含む全体)はstartDateより前に反映済みの状態から始める
   const latestExScoresBySong = new Map<number, number>();
   fullLogs.forEach((log) => {
     if (!log.songId || !log.lastPlayed) return;
-    if (dayjs(log.lastPlayed).tz().startOf("day").isBefore(startDate)) {
+    if (jstDayOf(log.lastPlayed) < startDay) {
       latestExScoresBySong.set(log.songId, log.exScore);
     }
   });
 
   const logsInRange = fullLogs.filter((log) => {
     if (!log.songId || !log.lastPlayed) return false;
-    const day = dayjs(log.lastPlayed).tz().startOf("day");
-    return !day.isBefore(startDate) && !day.isAfter(endDate);
+    const day = jstDayOf(log.lastPlayed);
+    return day >= startDay && day <= endDay;
   });
 
   // Pass 1: バッチ単位で全期間を安く計算する(日単位だと同日内の境界が拾えずPass2の起点がズレる)
@@ -102,6 +179,7 @@ export async function handleStatsTotalBpiHistory(
     let freshTotalBpi = 0;
     let latentSkill: number | null = null;
     while (idx < stepLogs.length) {
+      await yieldToOthers();
       const subDateStr = toJSTDateStr(stepLogs[idx].lastPlayed as Date | string);
       while (
         idx < stepLogs.length &&
@@ -143,12 +221,6 @@ export async function handleStatsTotalBpiHistory(
   }
 
   // 再推定で同じ時点の再計算値が記録済みより低く出うるため（monthly-review の buildBpiTimeline と同じ理由）、記録済みの値を日付ごとの下限として合流させる。
-  const recordedLogs = await userStatusLogsReadRepo.getTotalBpiLogsInRange(
-    q.userId,
-    q.version,
-    new Date(0),
-    new Date(),
-  );
   const recordedFloorByDate = new Map<string, number>();
   for (const log of recordedLogs) {
     const dateStr = toJSTDateStr(log.createdAt);
@@ -185,12 +257,12 @@ export async function handleStatsTotalBpiHistory(
 
   if (windowStartStepIdx < stepResults.length) {
     const windowStartLog = stepGroups.get(sortedStepKeys[windowStartStepIdx])![0];
-    const windowStart = dayjs(windowStartLog.lastPlayed as Date | string).tz();
+    const windowStartMs = new Date(windowStartLog.lastPlayed as Date | string).getTime();
 
     const seededExScoresBySong = new Map<number, number>();
     fullLogs.forEach((log) => {
       if (!log.songId || !log.lastPlayed) return;
-      if (dayjs(log.lastPlayed).tz().isBefore(windowStart)) {
+      if (new Date(log.lastPlayed).getTime() < windowStartMs) {
         seededExScoresBySong.set(log.songId, log.exScore);
       }
     });
@@ -216,6 +288,7 @@ export async function handleStatsTotalBpiHistory(
       .flatMap((key) => stepGroups.get(key)!);
     let isFirstScopedRowInWindow = true;
     for (const log of windowLogsInOrder) {
+      await yieldToOthers();
       if (log.songId != null) seededExScoresBySong.set(log.songId, log.exScore);
       const observations: IBpiScoreObservation[] = Array.from(
         seededExScoresBySong.entries(),
@@ -321,7 +394,7 @@ export async function handleStatsTotalBpiHistory(
     });
   }
 
-  if (groupBy === "day") return ok(trend);
+  if (groupBy === "day") return trend;
 
   const grouped = new Map<string, (typeof trend)[number]>();
   for (const item of trend) {
@@ -352,5 +425,5 @@ export async function handleStatsTotalBpiHistory(
       existing.updatedSongs.push(...item.updatedSongs);
     }
   }
-  return ok(Array.from(grouped.values()));
+  return Array.from(grouped.values());
 }
