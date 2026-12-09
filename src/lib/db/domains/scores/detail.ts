@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { sql } from "kysely";
 import { IIDXVersion } from "@/types/iidx/version";
 import { latestLogIdPerSongScalarSubquery, latestLogIdPerSongSubquery } from "@/lib/db/shared/latestScore/perSong";
-import { latestSongDefIdSubquery } from "@/lib/db/shared/songDef";
+import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
 /**
  * スコア詳細情報（比較・曲定義結合）の参照を担当するリポジトリクラス。
@@ -98,11 +98,12 @@ class LogScoreRepository {
             }
           }),
       )
-      .leftJoin(
-        () => latestSongDefIdSubquery().as("latest_sd"),
-        (join) => join.onRef("latest_sd.l_defSongId", "=", "s.songId"),
+      .leftJoin(songDefAsSdBySongId, (join) =>
+        join
+          .onRef("sd.songId", "=", "s.songId")
+          .on("sd.isCurrent", "=", 1)
+          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
       )
-      .leftJoin("songDef as sd", "sd.defId", "latest_sd.maxDefId")
       .select([
         "s.songId",
         "s.title",

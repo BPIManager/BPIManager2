@@ -1,3 +1,4 @@
+import { sql } from "kysely";
 import { db } from "@/lib/db";
 
 /**
@@ -8,13 +9,20 @@ export function currentSongDefSubquery() {
 }
 
 /**
- * 各曲の現在有効（isCurrent = 1）な songDef の defId を集計するサブクエリ（songId と maxDefId の2列）。
- * wrScore/kaidenAvg/coef/mu/sigma/residualVar は過去時点の定義を再現せず常に最新を参照する（再計算が最新定義を前提とするため）。
+ * songId のインデックスを強制した `songDef as sd` のテーブル式。`sd.songId`・`sd.isCurrent`・{@link currentSongDefIdOf} の条件で結合する。
+ * MariaDB 10.11 は小さい songDef に索引参照より全件照合（BNL）を選び、本番の /scores で 0.5〜1.7 秒かかるため指定する。
  */
-export function latestSongDefIdSubquery() {
+export const songDefAsSdBySongId = sql`${sql.table("songDef")} as ${sql.id("sd")} force index (${sql.id("songId_difficulty")})` as unknown as "songDef as sd";
+
+/**
+ * 曲の現在有効な songDef の defId を返す相関サブクエリ。定義値は過去時点を再現せず常に最新を使う。
+ *
+ * @param songIdColumn - 外側のクエリの songId 列への参照（例: s.songId）
+ */
+export function currentSongDefIdOf(songIdColumn: string) {
   return db
-    .selectFrom("songDef")
-    .select(["songId as l_defSongId", (eb) => eb.fn.max("defId").as("maxDefId")])
-    .where("isCurrent", "=", 1)
-    .groupBy("songId");
+    .selectFrom("songDef as sd_cur")
+    .select((eb) => eb.fn.max("sd_cur.defId").as("maxDefId"))
+    .where("sd_cur.songId", "=", sql.ref<number>(songIdColumn))
+    .where("sd_cur.isCurrent", "=", 1);
 }
