@@ -21,6 +21,7 @@ import { drawCaption, planClips } from "./clips";
 import { drawScene } from "./overlay";
 import { Thumbnailer } from "@/lib/videoAnalysis/video/thumbnail";
 import { analysisError } from "@/lib/videoAnalysis/errors";
+import { chooseAudioEncoding, chooseVideoEncoding } from "./encoding";
 
 const post = (m: ExportMessage) => self.postMessage(m);
 
@@ -64,6 +65,10 @@ function mixed(sample: AudioSample, mix: ReturnType<typeof createClapMixer> | nu
 async function full(req: Extract<ExportRequest, { kind: "full" }>): Promise<Blob> {
   const { file, scene, claps, options } = req;
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  const vtrack = await input.getPrimaryVideoTrack();
+  if (!vtrack) throw analysisError("noVideoTrack");
+  // 符号化を GPU でできるときだけ、復号も GPU を優先する
+  const encoding = await chooseVideoEncoding(await vtrack.getDisplayWidth(), await vtrack.getDisplayHeight());
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target });
   let canvas: OffscreenCanvas | null = null;
@@ -76,8 +81,7 @@ async function full(req: Extract<ExportRequest, { kind: "full" }>): Promise<Blob
     video: {
       forceTranscode: true,
       bitrate: QUALITY_HIGH,
-      // 復号・符号化は GPU（ハードウェア）を優先する。使えなければブラウザがソフトウェアで行う
-      hardwareAcceleration: "prefer-hardware",
+      ...encoding,
       process: (sample: VideoSample) => {
         if (!canvas) {
           canvas = new OffscreenCanvas(sample.displayWidth, sample.displayHeight);
@@ -136,9 +140,10 @@ async function clips(req: Extract<ExportRequest, { kind: "clips" }>): Promise<Bl
   const ctx = canvas.getContext("2d")!;
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target });
-  const video = new CanvasSource(canvas, { codec: "avc", bitrate: QUALITY_HIGH, hardwareAcceleration: "prefer-hardware" });
+  const video = new CanvasSource(canvas, { ...(await chooseVideoEncoding(canvas.width, canvas.height)), bitrate: QUALITY_HIGH });
   output.addVideoTrack(video);
-  const audio = atrack ? new AudioSampleSource({ codec: "aac", bitrate: 128_000 }) : null;
+  const audioEncoding = atrack ? await chooseAudioEncoding(await atrack.getNumberOfChannels(), await atrack.getSampleRate()) : null;
+  const audio = audioEncoding ? new AudioSampleSource({ ...audioEncoding, bitrate: 128_000 }) : null;
   if (audio) output.addAudioTrack(audio);
   await output.start();
 
@@ -154,7 +159,8 @@ async function clips(req: Extract<ExportRequest, { kind: "clips" }>): Promise<Bl
         s.draw(ctx, 0, 0, canvas.width, canvas.height);
         drawScene(ctx, scene, t);
         drawCaption(ctx, scene, r, i, ranges.length, clip.rate);
-        await video.add(cursor + (s.timestamp - r.startMs / 1000) / clip.rate, s.duration / clip.rate);
+        // 区切りの最初のフレームは区切りの頭より前から始まることがある。前の区切りより前に戻らないよう、頭に詰める
+        await video.add(cursor + Math.max(0, s.timestamp - r.startMs / 1000) / clip.rate, s.duration / clip.rate);
         report(canvas);
       } finally {
         s.close();
@@ -169,7 +175,13 @@ async function clips(req: Extract<ExportRequest, { kind: "clips" }>): Promise<Bl
           mix ??= options.claps ? createClapMixer(claps, a.sampleRate, options.clapVolume, options.clapOffsetMs) : null;
           const st = stretch(mixed(a, mix), a.numberOfFrames, a.numberOfChannels, clip.rate);
           // 音の塊がすき間なく続くよう、時刻は前の塊の終わりから数える
-          await audio.add(new AudioSample({ data: st.data, format: "f32-planar", numberOfChannels: a.numberOfChannels, sampleRate: a.sampleRate, timestamp: next }));
+          // add は渡したサンプルを閉じないので、渡し終えたら閉じる
+          const out = new AudioSample({ data: st.data, format: "f32-planar", numberOfChannels: a.numberOfChannels, sampleRate: a.sampleRate, timestamp: next });
+          try {
+            await audio.add(out);
+          } finally {
+            out.close();
+          }
           next += st.frames / a.sampleRate;
         } finally {
           a.close();

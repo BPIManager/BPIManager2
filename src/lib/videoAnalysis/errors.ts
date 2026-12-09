@@ -16,6 +16,7 @@ export type VideoAnalysisErrorCode =
   | "noJudgePanel"
   | "noteCountMismatch"
   | "exportInvalid"
+  | "exportUnsupported"
   | "noMisses"
   | "cancelled";
 

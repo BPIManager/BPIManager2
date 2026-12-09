@@ -25,8 +25,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))
       '@bpim/textage':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.1
+        version: 0.2.1
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -390,8 +390,8 @@ packages:
       onnxruntime-web: ^1.31.1
       ppu-paddle-ocr: ~6.7.1
 
-  '@bpim/textage@0.2.0':
-    resolution: {integrity: sha512-ZDXOnU1fPlbBepo8Tsw4oiv/eaf2dgvk6LUrV2Gn0es8hjfPduLgvDVDZuX2dOJdeVx2h2Lrc2B7iNESFgYeUQ==}
+  '@bpim/textage@0.2.1':
+    resolution: {integrity: sha512-2e9k0lZ7N3jvZ8JLwKqYZPYtxMO2CJut69jgx0wQoC0nDrWwhd0Jh7SDN6YvF3XFZj/pgnGIIvSEGk4MfORNCg==}
 
   '@bramus/specificity@2.4.3':
     resolution: {integrity: sha512-0GEz8qJWokkUVYQYRukmkSHIFNoBH8QTreeHrAFbvz1XFYc3Y+puhMs8PQ5x8GNugiC2l5jvDBXKLbBIByeSBw==}
@@ -6364,7 +6364,7 @@ snapshots:
       onnxruntime-web: 1.31.1
       ppu-paddle-ocr: 6.7.1(onnxruntime-web@1.31.1)
 
-  '@bpim/textage@0.2.0': {}
+  '@bpim/textage@0.2.1': {}
 
   '@bramus/specificity@2.4.3':
     dependencies:
