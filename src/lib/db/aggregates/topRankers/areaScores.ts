@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { latestSongDefIdSubquery } from "@/lib/db/shared/songDef";
+import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
 /**
  * 指定バージョン・エリアの各譜面の1位スコア（プレイヤーが特定できないものも含む）。
@@ -13,11 +13,12 @@ export const topRankersAreaScoresRepo = {
       .innerJoin("songs as bs", (join) =>
         join.onRef("bs.title", "=", "s.title").onRef("bs.difficulty", "=", "s.difficulty"),
       )
-      .leftJoin(
-        () => latestSongDefIdSubquery().as("latest_sd"),
-        (join) => join.onRef("latest_sd.l_defSongId", "=", "bs.songId"),
+      .leftJoin(songDefAsSdBySongId, (join) =>
+        join
+          .onRef("sd.songId", "=", "bs.songId")
+          .on("sd.isCurrent", "=", 1)
+          .on("sd.defId", "=", currentSongDefIdOf("bs.songId")),
       )
-      .leftJoin("songDef as sd", "sd.defId", "latest_sd.maxDefId")
       .select([
         "bs.songId",
         "bs.title",

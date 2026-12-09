@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
 /**
  * 指定ユーザーが未プレイの楽曲を、曲定義（WRスコア・皆伝平均・補正係数）付きで songs/songDef/scores を横断して取得する。
@@ -14,20 +15,12 @@ class UnplayedSongsAggregateRepository {
   async getUnplayedSongs(userId: string, version: string) {
     return await db
       .selectFrom("songs as s")
-      .innerJoin(
-        (qb) =>
-          qb
-            .selectFrom("songDef")
-            .select([
-              "songId as l_defSongId",
-              (eb) => eb.fn.max("defId").as("maxDefId"),
-            ])
-            .where("isCurrent", "=", 1)
-            .groupBy("songId")
-            .as("latest_sd"),
-        (join) => join.onRef("latest_sd.l_defSongId", "=", "s.songId"),
+      .innerJoin(songDefAsSdBySongId, (join) =>
+        join
+          .onRef("sd.songId", "=", "s.songId")
+          .on("sd.isCurrent", "=", 1)
+          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
       )
-      .leftJoin("songDef as sd", "sd.defId", "latest_sd.maxDefId")
       .leftJoin(
         (qb) =>
           qb

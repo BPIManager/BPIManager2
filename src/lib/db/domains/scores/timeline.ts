@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { IIDXVersion } from "@/types/iidx/version";
 import { correlatedLatestLogId } from "@/lib/db/shared/latestScore/correlated";
-import { latestSongDefIdSubquery } from "@/lib/db/shared/songDef";
+import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
 class ScoreTimelineRepository {
   /**
@@ -128,11 +128,12 @@ class ScoreTimelineRepository {
 
     const rows = await db
       .selectFrom("songs as s")
-      .innerJoin(
-        () => latestSongDefIdSubquery().as("latest_sd"),
-        (join) => join.onRef("latest_sd.l_defSongId", "=", "s.songId"),
+      .innerJoin(songDefAsSdBySongId, (join) =>
+        join
+          .onRef("sd.songId", "=", "s.songId")
+          .on("sd.isCurrent", "=", 1)
+          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
       )
-      .leftJoin("songDef as sd", "sd.defId", "latest_sd.maxDefId")
       .leftJoin("scores as cur", (join) =>
         join
           .onRef("cur.songId", "=", "s.songId")
