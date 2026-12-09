@@ -25,6 +25,10 @@ export class MemoryCache<K, V> {
     }
   }
 
+  delete(key: K): void {
+    this.store.delete(key);
+  }
+
   clear(): void {
     this.store.clear();
   }
