@@ -169,6 +169,12 @@ describe("handleAllSongRivals", () => {
       { hasAccess: true, viewerId: "viewer" },
     );
     expect(viewerId).toBe("viewer");
+    expect(getRivalScoresForAllSongMock).toHaveBeenCalledWith({
+      followerId: "target",
+      viewerId: "viewer",
+      songId: 7,
+      version: "31",
+    });
     expect(result).toEqual({
       ok: true,
       body: {

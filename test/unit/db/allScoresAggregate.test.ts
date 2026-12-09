@@ -113,6 +113,7 @@ describe("allScoresSelfRivalRepo.getRivalScoresForAllSong", () => {
     dbHolder.current = createDbSpy(rows);
 
     const result = await allScoresSelfRivalRepo.getRivalScoresForAllSong({
+      followerId: "owner-1",
       viewerId: "viewer-1",
       songId: 1,
       version: "33",
@@ -122,5 +123,9 @@ describe("allScoresSelfRivalRepo.getRivalScoresForAllSong", () => {
     expect(callsFor(dbHolder.current.calls, "selectFrom")[0].args).toEqual([
       "follows as f",
     ]);
+    // フォロー一覧は URL の持ち主で引き、閲覧可否は閲覧者で判定する
+    expect(
+      callsFor(dbHolder.current.calls, "where").map((c) => c.args),
+    ).toContainEqual(["f.followerId", "=", "owner-1"]);
   });
 });

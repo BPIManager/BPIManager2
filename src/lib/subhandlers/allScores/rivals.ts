@@ -24,7 +24,8 @@ export async function handleAllSongRivals(
 
   const version = resolveVersion(req.query.version);
   const rivalsScores = await allScoresSelfRivalRepo.getRivalScoresForAllSong({
-    viewerId: targetUserId,
+    followerId: targetUserId,
+    viewerId: viewerId ?? undefined,
     songId: Number(songId),
     version,
   });

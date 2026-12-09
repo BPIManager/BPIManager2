@@ -10,7 +10,7 @@ export function registerGetSongRivals(server: McpServer, userId: string) {
     {
       title: "特定楽曲の自分とライバルのスコアを比較取得",
       description:
-        `指定した1曲について、自分の現在のスコアと、フォロー中ライバル（公開プロフィールのみ）` +
+        `指定した1曲について、自分の現在のスコアと、フォロー中ライバル（公開プロフィール、または閲覧を承認された非公開プロフィール）` +
         `全員の現在のスコアを一覧で取得する。songIdはsearch_songsで取得すること。` +
         `「この曲で自分は何位？」「この曲、○○さんに勝ってる？」のような特定曲の比較質問に使うこと。`,
       inputSchema: songRivalsSchema.shape,
@@ -37,7 +37,7 @@ export function registerGetSongRivals(server: McpServer, userId: string) {
         };
       }
 
-      const notice = `${song.title} [${song.difficulty}] の自分とライバル（フォロー中の公開プロフィールユーザー）${rivals.length}人分のスコアを返却しました。`;
+      const notice = `${song.title} [${song.difficulty}] の自分とライバル（フォロー中で閲覧できるユーザー）${rivals.length}人分のスコアを返却しました。`;
 
       return {
         content: [

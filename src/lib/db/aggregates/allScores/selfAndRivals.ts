@@ -5,7 +5,7 @@ import { SongWithScore } from "@/types/songs/score";
 import { correlatedLatestLogId } from "@/lib/db/shared/latestScore/correlated";
 import { latestLogIdPerUserSongScalarSubquery } from "@/lib/db/shared/latestScore/perUser";
 import { userDisplayColumns } from "@/lib/db/shared/userDisplay";
-import { wherePublicOnly } from "@/lib/db/shared/visibility";
+import { whereViewableBy } from "@/lib/db/shared/visibility";
 import { getSongRankingFromTable } from "@/lib/db/aggregates/songRanking";
 
 /**
@@ -125,16 +125,18 @@ class AllScoresSelfRivalRepository {
 
   /**
    * 指定楽曲におけるフォロー中ユーザーの最新スコアリストを取得（allScores テーブル使用）
+   * followerId のフォロー先のうち、閲覧者が見てよいユーザーだけを返す（第三者閲覧では URL のユーザーと閲覧者が異なる）。
+   *
+   * @param params.followerId - フォロー一覧の持ち主（URL の userId）
+   * @param params.viewerId - 認証済みの閲覧者。未ログインなら undefined
    */
-  // viewerId に第三者閲覧の対象（URLの userId）が入りうるため、follows の存在を閲覧許可とみなせない。
-   // isPublic による絞り込みを維持する。
-
   async getRivalScoresForAllSong(params: {
-    viewerId: string;
+    followerId: string;
+    viewerId: string | undefined;
     songId: number;
     version: string;
   }) {
-    const { viewerId, songId, version } = params;
+    const { followerId, viewerId, songId, version } = params;
 
     return await db
       .selectFrom("follows as f")
@@ -152,10 +154,12 @@ class AllScoresSelfRivalRepository {
         "m.difficulty",
         "m.notes",
       ])
-      .where("f.followerId", "=", viewerId)
+      .where("f.followerId", "=", followerId)
       .where("s.songId", "=", songId)
       .where("s.version", "=", version)
-      .$call((qb) => wherePublicOnly(qb, "u.isPublic"))
+      .$call((qb) =>
+        whereViewableBy(qb, { userId: "u.userId", isPublic: "u.isPublic" }, viewerId),
+      )
       .where(
         "s.logId",
         "in",
