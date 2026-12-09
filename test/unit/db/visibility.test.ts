@@ -1,6 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { sql } from "kysely";
-import { canViewUserData, wherePublicOnly } from "@/lib/db/shared/visibility";
+import {
+  DummyDriver,
+  Kysely,
+  MysqlAdapter,
+  MysqlIntrospector,
+  MysqlQueryCompiler,
+  sql,
+} from "kysely";
+import {
+  canViewUserData,
+  wherePublicOnly,
+  whereViewableBy,
+} from "@/lib/db/shared/visibility";
 import { createQueryBuilderSpy, callsFor } from "../helpers/dbQuerySpy";
 
 describe("canViewUserData", () => {
@@ -117,5 +128,41 @@ describe("wherePublicOnly", () => {
     );
     expect(whereCalls[0].args[1]).toBe("=");
     expect(whereCalls[0].args[2]).toBe(1);
+  });
+});
+
+describe("whereViewableBy", () => {
+  // 接続せずに SQL へコンパイルするだけの Kysely
+  const compiler = new Kysely<{ users: { userId: string; isPublic: number } }>({
+    dialect: {
+      createAdapter: () => new MysqlAdapter(),
+      createDriver: () => new DummyDriver(),
+      createIntrospector: (db) => new MysqlIntrospector(db),
+      createQueryCompiler: () => new MysqlQueryCompiler(),
+    },
+  });
+  const compileFor = (viewerId: string | undefined) =>
+    whereViewableBy(
+      compiler.selectFrom("users as u").select("u.userId"),
+      { userId: "u.userId", isPublic: "u.isPublic" },
+      viewerId,
+    ).compile();
+
+  it("未ログインなら公開ユーザーだけに絞ること", () => {
+    const { sql: text, parameters } = compileFor(undefined);
+    expect(text).toContain("`u`.`isPublic` = ?");
+    expect(parameters).toEqual([1]);
+    expect(text).not.toContain("followApprovalNotifications");
+  });
+
+  it("ログイン中なら公開・本人・承認済みフォロー先を許可すること", () => {
+    const { sql: text, parameters } = compileFor("viewer-1");
+    expect(text).toContain("`u`.`isPublic` = 1");
+    expect(text).toContain("`u`.`userId` = ?");
+    // 承認記録とフォローの両方がある相手だけを許可する
+    expect(text).toContain("from followApprovalNotifications as fan");
+    expect(text).toContain("inner join follows as fan_f");
+    expect(text).toContain("fan.actorId = `u`.`userId`");
+    expect(parameters).toEqual(["viewer-1", "viewer-1"]);
   });
 });

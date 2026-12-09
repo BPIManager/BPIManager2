@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 
 import { latestLogIdPerUserSongSubquery, latestLogIdPerUserSongScalarSubquery } from "@/lib/db/shared/latestScore/perUser";
 import { userDisplayColumns } from "@/lib/db/shared/userDisplay";
+import { whereViewableBy } from "@/lib/db/shared/visibility";
 
 /**
  * フォロー中ライバルのスコア集計（平均・最新・トップ）を担当するリポジトリクラス。
@@ -84,9 +85,8 @@ class RivalAggregateRepository {
    * 特定楽曲におけるフォロー中ユーザーの最新スコア一覧を取得する
    * （ユーザー表示情報・楽曲情報付き）。単曲のライバル比較表示用。
    */
-  // 単曲比較は複数テーブルを横断JOINするため直接クエリを維持する。viewerId に第三者閲覧の対象が入りうるため、
-   // follows の存在を閲覧許可とみなさず isPublic による絞り込みを残す。
-
+  // 単曲比較は複数テーブルを横断JOINするため直接クエリを維持する。viewerId は認証済みの閲覧者本人で、
+  // 非公開ユーザーは閲覧者が承認されている場合だけ含める。
   async getFollowedScoresForSong(params: {
     viewerId: string;
     songId: number;
@@ -132,7 +132,9 @@ class RivalAggregateRepository {
       )
       .where("s.songId", "=", songId)
       .where("s.version", "=", version)
-      .where((eb) => eb.or([eb("u.isPublic", "=", 1), eb("u.userId", "=", viewerId)]))
+      .$call((qb) =>
+        whereViewableBy(qb, { userId: "u.userId", isPublic: "u.isPublic" }, viewerId),
+      )
       .where(
         "s.logId",
         "in",
