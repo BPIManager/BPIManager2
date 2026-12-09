@@ -3,6 +3,7 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { userRankingRepo } from "@/lib/db/aggregates/userProfiles/ranking";
+import { MemoryCache } from "@/lib/cache/memoryCache";
 import { radarCacheRepo } from "@/lib/db/domains/radar";
 import { canViewUserData } from "@/lib/db/shared/visibility";
 import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
@@ -14,6 +15,33 @@ import {
   type HandleOutcome,
 } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
+
+type GlobalRankingRows = Awaited<ReturnType<typeof userRankingRepo.getGlobalRanking>>;
+
+const RANKING_CACHE_TTL_MS = 60_000;
+const rankingRowsCache = new MemoryCache<string, { cachedAt: number; rows: Promise<GlobalRankingRows> }>(64);
+
+/**
+ * 全体ランキングの行を、絞り込み条件ごとに1分間共有する。集計に表の全件読みが要り、結果は閲覧者によらないため。
+ * 取得中の Promise ごと持つので、同時に来たリクエストも1回の問い合わせを待つ。失敗した結果は残さない。
+ */
+function getGlobalRankingRowsCached(
+  version: string,
+  category: string,
+  area: string | undefined,
+  arenaClass: string | undefined,
+): Promise<GlobalRankingRows> {
+  const key = [version, category, area ?? "", arenaClass ?? ""].join("|");
+  const hit = rankingRowsCache.get(key);
+  if (hit && Date.now() - hit.cachedAt < RANKING_CACHE_TTL_MS) return hit.rows;
+  const rows = userRankingRepo.getGlobalRanking(version, category, area, arenaClass);
+  const entry = { cachedAt: Date.now(), rows };
+  rankingRowsCache.set(key, entry);
+  rows.catch(() => {
+    if (rankingRowsCache.get(key) === entry) rankingRowsCache.delete(key);
+  });
+  return rows;
+}
 
 export async function handleGlobalRanking(
   req: AuthenticatedNextApiRequest,
@@ -51,7 +79,7 @@ export async function handleGlobalRanking(
 
   try {
     const [users, viewerRadarCache] = await Promise.all([
-      userRankingRepo.getGlobalRanking(
+      getGlobalRankingRowsCached(
         version,
         category,
         effectiveFilterArea,

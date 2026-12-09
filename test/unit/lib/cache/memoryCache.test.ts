@@ -29,6 +29,15 @@ describe("MemoryCache", () => {
     expect(cache.get("b")).toBe(2);
   });
 
+  it("delete で指定したキーだけ消えること", () => {
+    const cache = new MemoryCache<string, number>();
+    cache.set("a", 1);
+    cache.set("b", 2);
+    cache.delete("a");
+    expect(cache.get("a")).toBeUndefined();
+    expect(cache.get("b")).toBe(2);
+  });
+
   it("clear で全件消えること", () => {
     const cache = new MemoryCache<string, number>(2);
     cache.set("a", 1);

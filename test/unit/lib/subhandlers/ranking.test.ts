@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import {
   handleGlobalRanking,
@@ -162,6 +162,82 @@ describe("handleGlobalRanking", () => {
     getForUserAndVersionMock.mockResolvedValue(null);
     const { result } = await handleGlobalRanking(authReq({}));
     expect(result).toMatchObject({ ok: false, status: 500, message: "Internal Server Error" });
+  });
+
+  // キャッシュはモジュール内で共有されるため、テストごとに別の version を使ってキーを分ける
+  describe("行のキャッシュ", () => {
+    const row = (userId: string) => ({
+      userId,
+      userName: userId,
+      profileImage: null,
+      isPublic: 1,
+      iidxId: null,
+      totalBpi: "10",
+      arenaClass: null,
+    });
+
+    beforeEach(() => {
+      getForUserAndVersionMock.mockResolvedValue(null);
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("同じ条件の2回目はDBを引かず、閲覧者ごとの isSelf は都度付け直すこと", async () => {
+      getGlobalRankingMock.mockResolvedValue([row("me"), row("other")]);
+      await handleGlobalRanking(authReq({ version: "30" }));
+      const second = await handleGlobalRanking({
+        query: { version: "30" },
+        authUid: "other",
+      } as unknown as AuthenticatedNextApiRequest);
+
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(1);
+      if (!second.result.ok) throw new Error("not ok");
+      const body = second.result.body as { selfRank: number };
+      expect(body.selfRank).toBe(2);
+    });
+
+    it("絞り込み条件が違えば別に引くこと", async () => {
+      getGlobalRankingMock.mockResolvedValue([]);
+      await handleGlobalRanking(authReq({ version: "29" }));
+      await handleGlobalRanking(authReq({ version: "29", area: "東京都" }));
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("1分たったら引き直すこと", async () => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-12-10T00:00:00Z"));
+      getGlobalRankingMock.mockResolvedValue([]);
+      await handleGlobalRanking(authReq({ version: "28" }));
+      vi.setSystemTime(new Date("2026-12-10T00:00:59Z"));
+      await handleGlobalRanking(authReq({ version: "28" }));
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(1);
+      vi.setSystemTime(new Date("2026-12-10T00:01:00Z"));
+      await handleGlobalRanking(authReq({ version: "28" }));
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("失敗した結果は残さず、次のリクエストで引き直すこと", async () => {
+      getGlobalRankingMock.mockRejectedValueOnce(new Error("db")).mockResolvedValue([row("me")]);
+      const failed = await handleGlobalRanking(authReq({ version: "27" }));
+      expect(failed.result.ok).toBe(false);
+      const retried = await handleGlobalRanking(authReq({ version: "27" }));
+      expect(retried.result.ok).toBe(true);
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("同時に来たリクエストは1回の問い合わせを共有すること", async () => {
+      let resolve: (rows: unknown[]) => void = () => {};
+      getGlobalRankingMock.mockReturnValue(new Promise((r) => (resolve = r)));
+      const pending = Promise.all([
+        handleGlobalRanking(authReq({ version: "26" })),
+        handleGlobalRanking(authReq({ version: "26" })),
+      ]);
+      resolve([row("me")]);
+      const results = await pending;
+      expect(getGlobalRankingMock).toHaveBeenCalledTimes(1);
+      expect(results.every((r) => r.result.ok)).toBe(true);
+    });
   });
 });
 

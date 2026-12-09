@@ -4,6 +4,20 @@ import { IIDXVersion } from "@/types/iidx/version";
 import { latestLogIdPerSongScalarSubquery, latestLogIdPerSongSubquery } from "@/lib/db/shared/latestScore/perSong";
 import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
+/** 曲ごとに最大EXスコアの行を選ぶ。同点なら最新（logId最大）の行を採る */
+export function pickBestPerSong<T extends { songId: number; logId: number; exScore: number }>(
+  rows: T[],
+): T[] {
+  const bySong = new Map<number, T>();
+  for (const r of rows) {
+    const cur = bySong.get(r.songId);
+    if (!cur || r.exScore > cur.exScore || (r.exScore === cur.exScore && r.logId > cur.logId)) {
+      bySong.set(r.songId, r);
+    }
+  }
+  return [...bySong.values()];
+}
+
 /**
  * スコア詳細情報（比較・曲定義結合）の参照を担当するリポジトリクラス。
  */
@@ -225,19 +239,9 @@ class LogScoreRepository {
     inclusive: boolean,
   ) {
     const op = inclusive ? "<=" : "<";
-    const best = db
-      .selectFrom("scores")
-      .select(["songId", (eb) => eb.fn.max("exScore").as("maxEx")])
-      .where("userId", "=", userId)
-      .where("version", "=", version)
-      .where("lastPlayed", op, cutoff)
-      .groupBy("songId")
-      .as("best");
+    // 曲ごとの最大値は JS で選ぶ。集計の派生テーブルと結合すると MariaDB が外側の行ごとに作り直し、秒単位かかる
     const rows = await db
       .selectFrom("scores as s")
-      .innerJoin(best, (join) =>
-        join.onRef("best.songId", "=", "s.songId").onRef("best.maxEx", "=", "s.exScore"),
-      )
       .innerJoin("songs as m", "m.songId", "s.songId")
       .select([
         "s.songId",
@@ -258,13 +262,7 @@ class LogScoreRepository {
         ),
       )
       .execute();
-    // 同点が複数行ある曲は最新(logId最大)の行を採る
-    const bySong = new Map<number, (typeof rows)[number]>();
-    for (const r of rows) {
-      const cur = bySong.get(r.songId);
-      if (!cur || r.logId > cur.logId) bySong.set(r.songId, r);
-    }
-    return [...bySong.values()];
+    return pickBestPerSong(rows);
   }
 }
 
