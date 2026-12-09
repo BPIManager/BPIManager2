@@ -210,6 +210,12 @@ export const videoAnalysisTranslations = {
     ko: "판정된 노트 수가 채보의 노트 수와 맞지 않습니다.",
   },
   "videoAnalysis.error.exportInvalid": { ja: "この動画は書き出せませんでした", en: "This video could not be exported.", "zh-TW": "無法輸出此影片。", ko: "이 영상을 내보내지 못했습니다." },
+  "videoAnalysis.error.exportUnsupported": {
+    ja: "このブラウザでは動画を書き出せません（使える動画形式の符号化がありません）。Chrome か Edge でお試しください",
+    en: "This browser cannot export videos (no supported video encoder). Please try Chrome or Edge.",
+    "zh-TW": "此瀏覽器無法輸出影片（沒有可用的影片編碼器）。請改用 Chrome 或 Edge。",
+    ko: "이 브라우저에서는 영상을 내보낼 수 없습니다(사용 가능한 영상 인코더가 없음). Chrome 또는 Edge에서 시도해 주세요.",
+  },
   "videoAnalysis.error.noMisses": { ja: "ミスがないので、ミス集は作れません", en: "There are no misses, so no miss compilation can be made.", "zh-TW": "沒有失誤，無法製作失誤合集。", ko: "미스가 없어 미스 모음을 만들 수 없습니다." },
   "videoAnalysis.error.cancelled": { ja: "書き出しを止めました", en: "Export cancelled.", "zh-TW": "已停止輸出。", ko: "내보내기를 중지했습니다." },
   "videoAnalysis.error.unknown": { ja: "処理に失敗しました", en: "Processing failed.", "zh-TW": "處理失敗。", ko: "처리에 실패했습니다." },
