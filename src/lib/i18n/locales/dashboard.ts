@@ -1116,23 +1116,17 @@ export const dashboardTranslations = {
     ko: "명",
   },
   "dashboard.arenaHistory.active.help.algo": {
-    ja: "勝利数・アリーナクラスに変動があったユーザー数を推計しています。",
-    en: "Estimates the number of users with changes in wins or arena class.",
-    "zh-TW": "推估勝場數・等級有變動的玩家數量。",
-    ko: "승리 수・아리나 클래스에 변동이 있는 유저 수를 추정합니다.",
+    ja: "公式のアリーナキューブランキングで、最終プレー日時が直近30分以内のプレイヤーをSPのアリーナクラス別に数えています。",
+    en: "Counts players whose last play in the official ARENA cube ranking was within the last 30 minutes, grouped by SP arena class.",
+    "zh-TW": "統計官方ARENA方塊排行中，最後遊玩時間在近30分鐘內的玩家，並依SP等級分類。",
+    ko: "공식 아레나 큐브 랭킹에서 최종 플레이 일시가 최근 30분 이내인 플레이어를 SP 아레나 클래스별로 집계합니다.",
   },
-  "dashboard.arenaHistory.active.help.undercount": {
-    ja: "負けのみ（ランク変動なし）のプレイヤーは検出されないため、実際のプレイヤー数より少なく表示されます。",
-    en: "Players who only lost (no rank change) are not detected, so the count is lower than the actual number.",
+  "dashboard.arenaHistory.active.help.scope": {
+    ja: "SPのクラスランキングに載っていない人（DPだけで遊んでいる人など）は含みません。キューブはSPとDPの合算のため、両方で遊んでいる人は直近のプレーがDPでも数えます。",
+    en: "Players not on the SP class ranking (e.g. DP-only players) are excluded. Cubes combine SP and DP, so players who play both are counted even if their latest play was DP.",
     "zh-TW":
-      "僅負場（無等級變動）的玩家無法被偵測，因此顯示數量會少於實際玩家數。",
-    ko: "패배만 한（랭크 변동 없음） 플레이어는 감지되지 않아 실제 플레이어 수보다 적게 표시됩니다.",
-  },
-  "dashboard.arenaHistory.active.help.wip": {
-    ja: "近日中に推計アルゴリズムを改善予定です。",
-    en: "An improved estimation algorithm is coming soon.",
-    "zh-TW": "近期將改善推估演算法。",
-    ko: "가까운 시일 내에 추정 알고리즘을 개선할 예정입니다.",
+      "未列入SP等級排行的玩家（如僅遊玩DP者）不計入。方塊為SP與DP合計，因此同時遊玩兩者的玩家即使最近一次是DP也會計入。",
+    ko: "SP 클래스 랭킹에 없는 플레이어（DP만 플레이하는 경우 등）는 포함하지 않습니다. 큐브는 SP와 DP 합산이므로 둘 다 플레이하는 경우 최근 플레이가 DP여도 집계됩니다.",
   },
   "dashboard.arenaHistory.active.dead": {
     ja: "非アクティブ",

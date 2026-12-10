@@ -16,11 +16,18 @@ export interface EagatePlayer {
   a1continue: string;
 }
 
+export interface EagateCubePlayer {
+  id: string;
+  cube: number;
+  update_date: string; // "MM/DD HH:mm"（JST・年なし）
+}
+
 export function getUrls(version: IIDXVersion) {
   const BASE = `https://p.eagate.573.jp/game/2dx/${version}/ranking`;
   return {
     sessionUrl: `${BASE}/arena/top_ranking.html`,
     rankingUrl: `${BASE}/json/arena_class.html`,
+    cubeUrl: `${BASE}/json/arena_cube.html`,
   };
 }
 
@@ -132,6 +139,63 @@ export async function fetchGrade(
   const players = Array.from(seen.values());
   console.log(
     `[fetchGrade] Total fetched for grade_id=${gradeId}: ${players.length} players (unique).`,
+  );
+  return players;
+}
+
+/** 1 リクエストの件数。1000 以外を送ると JSON ではなく HTML のエラーページが返る */
+const CUBE_PAGE_LIMIT = 1000;
+
+/**
+ * 指定開催回のアリーナキューブランキング（SP・DP 合算）を全ページ取得する。
+ * @param round 開催回（`season_id`）
+ */
+export async function fetchCubeRanking(
+  round: number,
+  cookie: string,
+  cubeUrl: string,
+  sessionUrl: string,
+): Promise<EagateCubePlayer[]> {
+  const seen = new Map<string, EagateCubePlayer>();
+
+  for (let page = 0; page < 50; page++) {
+    const res = await fetch(cubeUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "User-Agent": UA,
+        Cookie: cookie,
+        Referer: sessionUrl,
+        Origin: "https://p.eagate.573.jp",
+        "X-Requested-With": "XMLHttpRequest",
+      },
+      body: new URLSearchParams({
+        season_id: String(round),
+        page: String(page),
+        limit: String(CUBE_PAGE_LIMIT),
+      }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(
+        `cube season_id=${round}, page=${page} failed: HTTP ${res.status}\n${body.slice(0, 200)}`,
+      );
+    }
+
+    // 最終ページの次は空リストか status:-1 が返る
+    const json = await res.json();
+    const list = (json.list ?? []) as EagateCubePlayer[];
+    const beforeSize = seen.size;
+    for (const p of list) seen.set(p.id, p);
+    if (list.length === 0 || seen.size === beforeSize) break;
+
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+
+  const players = Array.from(seen.values());
+  console.log(
+    `[fetchCubeRanking] Total fetched for season_id=${round}: ${players.length} players (unique).`,
   );
   return players;
 }
