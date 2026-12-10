@@ -59,21 +59,30 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
-    return [
-      // 動画分析: textage は CORS を許可していないので、同じオリジンの API ルートが中継する（取得するだけで、スクリプトは実行しない）
-      {
-        source: "/textage/:path*",
-        destination: "/api/v1/textage/:path*",
-      },
-      {
-        source: "/.well-known/oauth-authorization-server",
-        destination: "/api/oauth/authorization-server-metadata",
-      },
-      {
-        source: "/.well-known/oauth-protected-resource",
-        destination: "/api/oauth/protected-resource-metadata",
-      },
-    ];
+    return {
+      afterFiles: [
+        // 動画分析: textage は CORS を許可していないので、同じオリジンの API ルートが中継する（取得するだけで、スクリプトは実行しない）
+        {
+          source: "/textage/:path*",
+          destination: "/api/v1/textage/:path*",
+        },
+        {
+          source: "/.well-known/oauth-authorization-server",
+          destination: "/api/oauth/authorization-server-metadata",
+        },
+        {
+          source: "/.well-known/oauth-protected-resource",
+          destination: "/api/oauth/protected-resource-metadata",
+        },
+      ],
+      // next start は起動時点の public 一覧しか配信しない。cron が起動後に作った /data のファイルは API ルートが読む
+      fallback: [
+        {
+          source: "/data/:path*",
+          destination: "/api/v1/public-data/:path*",
+        },
+      ],
+    };
   },
 };
 
