@@ -36,8 +36,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           <HelpTooltip>
             <div className="space-y-1.5 text-[11px]">
               <p>{t("dashboard.arenaHistory.active.help.algo")}</p>
-              <p>{t("dashboard.arenaHistory.active.help.undercount")}</p>
-              <p>{t("dashboard.arenaHistory.active.help.wip")}</p>
+              <p>{t("dashboard.arenaHistory.active.help.scope")}</p>
             </div>
           </HelpTooltip>
         </div>

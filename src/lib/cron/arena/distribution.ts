@@ -7,14 +7,13 @@ import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { upsertOfficialArenaStats } from "@/lib/db/domains/arenaHistory";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { GRADE_IDS, getUrls, acquireSessionCookie, fetchGrade, normalizeId } from "@/lib/cron/arena/eagate";
-import { getOutputFile, getMetricsDir, PlayerRecord, getPlayersFile, getActiveFile, getActiveBackupFile, loadPlayersSnapshot, computeActiveByClass, roundTo15Min } from "@/lib/cron/arena/snapshot";
+import { getOutputFile, getMetricsDir, roundTo15Min } from "@/lib/cron/arena/snapshot";
+import { writeActivePlayers } from "@/lib/cron/arena/active";
 
 export async function fetchOfficialArenaDistribution(
   version: IIDXVersion = latestVersion,
 ) {
   console.log(`[OfficialArena] version=${version} Acquiring session cookie...`);
-  // 前回スナップショットをロード（差分計算用）
-  const prevSnapshot = await loadPlayersSnapshot(version);
   const { sessionUrl, rankingUrl } = getUrls(version);
   const outputFile = getOutputFile(version);
   const metricsDir = getMetricsDir(version);
@@ -132,39 +131,10 @@ export async function fetchOfficialArenaDistribution(
     }),
   );
 
-  // 今回の全プレイヤースナップショットを構築
-  const currentPlayers: PlayerRecord[] = Array.from(rawByNormalizedId.entries()).map(
-    ([id, p]) => ({
-      id,
-      c: p.arena_class.toUpperCase(),
-      w: parseInt(p.win ?? "0") || 0,
-    }),
-  );
-
-  // 前回との差分からアクティブプレイヤー数を算出して保存
-  const activeByClass = computeActiveByClass(prevSnapshot, currentPlayers);
-  const activePayload = JSON.stringify({
-    generatedAt: now.toISOString(),
-    prevFetchedAt: prevSnapshot?.fetchedAt ?? null,
-    byClass: activeByClass,
-  });
-
-  // 上書き前に旧データをバックアップ(失敗しても本処理は継続してよいベストエフォート)
-  if (prevSnapshot?.fetchedAt) {
-    const backupFile = getActiveBackupFile(version, prevSnapshot.fetchedAt, now.toISOString());
-    await fs.mkdir(path.dirname(backupFile), { recursive: true });
-    await fs.writeFile(backupFile, activePayload).catch(() => {});
-  }
-
-  await fs.writeFile(getActiveFile(version), activePayload);
-
-  // 今回スナップショットを保存（次回の prev として使用）
-  await fs.writeFile(
-    getPlayersFile(version),
-    JSON.stringify({ fetchedAt: now.toISOString(), players: currentPlayers }),
-  );
+  // 直近のアクティブプレイヤー数（開催中のみ）
+  await writeActivePlayers(version, playerClassMap, cookie, now);
 
   console.log(
-    `[OfficialArena] Done. version=${version} Matched ${totalMatched}/${users.length} users (${playerClassMap.size} in rankings). Active: ${Object.values(activeByClass).reduce((a, b) => a + b, 0)}`,
+    `[OfficialArena] Done. version=${version} Matched ${totalMatched}/${users.length} users (${playerClassMap.size} in rankings).`,
   );
 }
