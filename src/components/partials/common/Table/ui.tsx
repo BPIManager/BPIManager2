@@ -6,6 +6,7 @@ import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
+import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 
 export const getLampClass = (clearState: string | null | undefined) => {
   if (!clearState || clearState === "NO PLAY") return "bg-bpim-overlay";
@@ -214,6 +215,8 @@ const SongItem = ({
           </div>
         </div>
       </div>
+
+      {song.goal && <SongGoalProgress goal={song.goal} />}
     </div>
   );
 };

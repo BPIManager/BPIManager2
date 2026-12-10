@@ -471,6 +471,24 @@ export const commonTranslations = {
     "zh-TW": "分數率",
     ko: "점수율",
   },
+  "sort.goalScoreGap": {
+    ja: "目標スコアまでの差",
+    en: "Gap to target score",
+    "zh-TW": "與目標分數的差距",
+    ko: "목표 스코어까지의 차이",
+  },
+  "sort.goalBpiGap": {
+    ja: "目標BPIまでの差",
+    en: "Gap to target BPI",
+    "zh-TW": "與目標BPI的差距",
+    ko: "목표 BPI까지의 차이",
+  },
+  "sort.goalOrder": {
+    ja: "目標に追加した順",
+    en: "Order added to goal",
+    "zh-TW": "加入目標的順序",
+    ko: "목표에 추가한 순서",
+  },
   "sort.rivalBpi": {
     ja: "ライバルのBPI",
     en: "Rival BPI",

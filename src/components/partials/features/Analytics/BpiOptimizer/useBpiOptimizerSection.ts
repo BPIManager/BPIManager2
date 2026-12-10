@@ -9,7 +9,7 @@ import { BpiCalculator } from "@/lib/bpi";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 
 import { useUser } from "@/contexts/users/UserContext";
-import { useUserScores } from "@/hooks/table/useUserScores";
+import { useCurrentScoreMaps } from "@/hooks/analytics/useCurrentScoreMaps";
 import { useTotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
@@ -51,21 +51,7 @@ const {
 const { memos, saveMemo, deleteMemo, isSaving, isDeleting } =
   useBpiOptimizerMemos(user?.userId, fbUser);
 
-const { songs } = useUserScores(user?.userId);
-const currentScores = useMemo(() => {
-  const map = new Map<number, number | null>();
-  songs?.forEach((song) => {
-    map.set(song.songId, song.exScore);
-  });
-  return map;
-}, [songs]);
-const currentBpis = useMemo(() => {
-  const map = new Map<number, number | null>();
-  songs?.forEach((song) => {
-    map.set(song.songId, song.bpi ?? null);
-  });
-  return map;
-}, [songs]);
+const { currentScores, currentBpis } = useCurrentScoreMaps(user?.userId);
 
 const { stats: liveTotalBpiStats } = useTotalBpiStats(
   user?.userId,
@@ -103,7 +89,6 @@ const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 const [creationMode, setCreationMode] = useState<CreationMode>("select");
 const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 const [importInitialReportId, setImportInitialReportId] = useState("");
-const [deepLinkMemoId, setDeepLinkMemoId] = useState<string | null>(null);
 const [importedTargets, setImportedTargets] = useState<
   ImportedGoalTarget[] | undefined
 >(undefined);
@@ -276,25 +261,28 @@ useEffect(() => {
   return () => window.removeEventListener("beforeunload", handler);
 }, [hasUnsavedCreation]);
 
-// ?goal=<reportId> は自分の目標なら詳細を開き、他ユーザーの目標ならインポートモーダルに案内する。処理後はクエリを外す
+// ?goal=<reportId> は自分の目標なら詳細ページへ移し、他ユーザーの目標ならインポートモーダルに案内してクエリを外す
 const router = useRouter();
 const goalParam =
   typeof router.query.goal === "string" ? router.query.goal : null;
-// 状態への反映はレンダー中に1度だけ行い（処理済みの goal を覚える）、クエリの除去だけを effect で行う
+const isOwnGoal = !!memos?.some((m) => m.reportId === goalParam);
+// 状態への反映はレンダー中に1度だけ行い（処理済みの goal を覚える）、遷移だけを effect で行う
 const [handledGoal, setHandledGoal] = useState<string | null>(null);
 if (!goalParam && handledGoal !== null) {
   setHandledGoal(null);
 } else if (router.isReady && goalParam && memos && handledGoal !== goalParam) {
   setHandledGoal(goalParam);
-  if (memos.some((m) => m.reportId === goalParam)) {
-    setDeepLinkMemoId(goalParam);
-  } else {
+  if (!isOwnGoal) {
     setImportInitialReportId(goalParam);
     setIsImportModalOpen(true);
   }
 }
 useEffect(() => {
   if (!router.isReady || !goalParam || handledGoal !== goalParam) return;
+  if (isOwnGoal) {
+    router.replace(`/optimizer/${goalParam}`);
+    return;
+  }
   const { goal: _goal, ...rest } = router.query;
   void _goal;
   router.replace({ pathname: router.pathname, query: rest }, undefined, {
@@ -340,7 +328,6 @@ useEffect(() => {
     currentTotalBpi,
     customFooterState,
     datasetVersion,
-    deepLinkMemoId,
     deleteMemo,
     editingLoadingId,
     editingMemo,
@@ -364,7 +351,6 @@ useEffect(() => {
     isSaving,
     isSingleBpiTargetApplying,
     isSingleBpiTargetOpen,
-    liveCurrentTotalBpi,
     maxStepsInput,
     memos,
     pendingNavigation,

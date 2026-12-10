@@ -233,3 +233,54 @@ describe("sortSongs - Comprehensive Test", () => {
     expect(res[res.length - 1].songId).toBe(9);
   });
 });
+
+describe("sortSongs: 目標までの距離", () => {
+  const withGoal = (
+    songId: number,
+    order: number,
+    exScore: number | null,
+    bpi: number | null,
+    toExScore: number,
+    toBpi: number,
+  ): SongWithScore => ({
+    ...mockSongs[0],
+    songId,
+    exScore,
+    bpi,
+    goal: {
+      songId,
+      title: mockSongs[0].title,
+      difficulty: "ANOTHER",
+      order,
+      fromExScore: null,
+      currentExScore: exScore,
+      toExScore,
+      fromBpi: -15,
+      currentBpi: bpi,
+      toBpi,
+    },
+  });
+  // 残りEX: 1=10, 2=達成, 3=50, 4=未プレイ(900)　残りBPI: 1=20, 2=達成, 3=5, 4=45
+  const songs = [
+    withGoal(1, 2, 890, 10, 900, 30),
+    withGoal(2, 0, 900, 30, 900, 30),
+    withGoal(3, 3, 850, 25, 900, 30),
+    withGoal(4, 1, null, null, 900, 30),
+  ];
+  const ids = (p: Parameters<typeof sortSongs>[1]) =>
+    sortSongs(songs, p).map((s) => s.songId);
+
+  it("目標スコアまでの差は昇順=近い順・降順=遠い順で、達成済みはどちらも末尾になること", () => {
+    expect(ids({ sortKey: "goalScoreGap", sortOrder: "asc" })).toEqual([1, 3, 4, 2]);
+    expect(ids({ sortKey: "goalScoreGap", sortOrder: "desc" })).toEqual([4, 3, 1, 2]);
+  });
+
+  it("目標BPIまでの差は昇順=近い順・降順=遠い順で、達成済みはどちらも末尾になること", () => {
+    expect(ids({ sortKey: "goalBpiGap", sortOrder: "asc" })).toEqual([3, 1, 4, 2]);
+    expect(ids({ sortKey: "goalBpiGap", sortOrder: "desc" })).toEqual([4, 1, 3, 2]);
+  });
+
+  it("目標に追加した順で並ぶこと", () => {
+    expect(ids({ sortKey: "goalOrder", sortOrder: "asc" })).toEqual([2, 4, 1, 3]);
+  });
+});

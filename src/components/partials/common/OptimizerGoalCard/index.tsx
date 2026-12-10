@@ -1,21 +1,7 @@
 import { cn } from "@/lib/utils";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
-
-interface StepProgress {
-  songId: number;
-  title: string;
-  difficulty: string;
-  toExScore: number;
-  fromExScore: number | null;
-  currentExScore: number | null;
-  fromBpi: number;
-  currentBpi: number | null;
-  toBpi: number;
-  /** 古い保存済みメモには存在しない場合があるため、無い場合はレート表示を省略する */
-  notes: number | null;
-}
+import { journeyPct } from "@/utils/goals/progress";
 
 export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
   const { bg, color } = getBpiColorStyle(bpi);
@@ -41,14 +27,7 @@ export const BpiJourneyBar = ({
   showAchievedState?: boolean;
 }) => {
   const { t } = useTranslation();
-  const start = from ?? current;
-  const span = to - start;
-  const pct =
-    span === 0
-      ? current >= to
-        ? 100
-        : 0
-      : Math.min(100, Math.max(0, ((current - start) / span) * 100));
+  const pct = journeyPct(from ?? current, current, to);
   const isAchieved = showAchievedState && current >= to;
 
   return (
@@ -95,80 +74,3 @@ export const BpiJourneyBar = ({
     </div>
   );
 };
-
-export const buildStepProgress = (
-  memo: OptimizeMemoResponse,
-  currentScores: Map<number, number | null>,
-  currentBpis: Map<number, number | null>,
-): StepProgress[] =>
-  (memo.reportData.steps ?? []).map((step) => ({
-    songId: step.songId,
-    title: step.title,
-    difficulty: step.difficulty,
-    toExScore: step.toExScore,
-    fromExScore: step.fromExScore,
-    currentExScore: currentScores.get(step.songId) ?? null,
-    fromBpi: step.fromBpi,
-    currentBpi: currentBpis.get(step.songId) ?? null,
-    toBpi: step.toBpi,
-    notes: step.notes ?? null,
-  }));
-
-export type StepSortOrder =
-  | "added"
-  | "scoreNearest"
-  | "scoreFarthest"
-  | "bpiNearest"
-  | "bpiFarthest";
-export const STEP_SORT_ORDERS: StepSortOrder[] = [
-  "added",
-  "scoreNearest",
-  "scoreFarthest",
-  "bpiNearest",
-  "bpiFarthest",
-];
-
-interface SortableStep {
-  toExScore: number;
-  currentExScore: number | null;
-  fromBpi: number;
-  toBpi: number;
-  currentBpi: number | null;
-}
-
-const isAchieved = (step: SortableStep) =>
-  step.currentExScore != null && step.currentExScore >= step.toExScore;
-
-const remainingScoreToTarget = (step: SortableStep) =>
-  step.currentExScore == null
-    ? step.toExScore
-    : Math.max(0, step.toExScore - step.currentExScore);
-
-const remainingBpiToTarget = (step: SortableStep) =>
-  step.currentBpi == null
-    ? step.toBpi - step.fromBpi
-    : Math.max(0, step.toBpi - step.currentBpi);
-
-const SORT_METRIC_BY_ORDER: Record<
-  Exclude<StepSortOrder, "added">,
-  { metric: (step: SortableStep) => number; direction: 1 | -1 }
-> = {
-  scoreNearest: { metric: remainingScoreToTarget, direction: 1 },
-  scoreFarthest: { metric: remainingScoreToTarget, direction: -1 },
-  bpiNearest: { metric: remainingBpiToTarget, direction: 1 },
-  bpiFarthest: { metric: remainingBpiToTarget, direction: -1 },
-};
-
-export function sortStepsByOrder<T extends SortableStep>(
-  steps: T[],
-  order: StepSortOrder,
-): T[] {
-  if (order === "added") return steps;
-  const unachieved = steps.filter((s) => !isAchieved(s));
-  const achieved = steps.filter(isAchieved);
-  const { metric, direction } = SORT_METRIC_BY_ORDER[order];
-  const sorted = [...unachieved].sort(
-    (a, b) => direction * (metric(a) - metric(b)),
-  );
-  return [...sorted, ...achieved];
-}

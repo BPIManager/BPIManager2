@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { SongWithScore } from "@/types/songs/score";
+import type { GoalSongStep } from "@/types/songs/goal";
+import { pickGoalSongs } from "@/utils/goals/progress";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { useMergedCompareSongs } from "@/hooks/table/useMergedCompareSongs";
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
@@ -25,12 +27,22 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useProfile } from "@/hooks/users/useProfile";
 
+const DEFAULT_FILTERS = { isMyPlayed: SCORE_LIST_DEFAULT_PLAY_STATE };
+const GOAL_DEFAULT_FILTERS = {
+  ...DEFAULT_FILTERS,
+  sortKey: "goalOrder",
+  sortOrder: "asc",
+} as const;
+
 const SongsTable = ({
   userId,
   version,
+  goalSteps,
 }: {
   userId: string | undefined;
   version?: string;
+  /** 指定すると目標に含まれる曲だけを出し、各曲に目標までの距離を表示する */
+  goalSteps?: GoalSongStep[];
 }) => {
   const { t } = useTranslation();
   const { fbUser } = useUser();
@@ -58,13 +70,13 @@ const SongsTable = ({
     refresh: refreshUnplayed,
   } = useUnplayedScores(includeUnplayed ? userId : undefined, version);
 
-  const songs = useMemo(
-    () =>
+  const songs = useMemo(() => {
+    const all =
       playedSongs && includeUnplayed
         ? [...playedSongs, ...(unplayedSongs ?? [])]
-        : playedSongs,
-    [playedSongs, unplayedSongs, includeUnplayed],
-  );
+        : playedSongs;
+    return all && goalSteps ? pickGoalSongs(all, goalSteps) : all;
+  }, [playedSongs, unplayedSongs, includeUnplayed, goalSteps]);
   const isLoading = playedLoading || (includeUnplayed && unplayedLoading);
 
   const {
@@ -75,7 +87,7 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
-  } = useSongFilter(songs, { isMyPlayed: SCORE_LIST_DEFAULT_PLAY_STATE });
+  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : DEFAULT_FILTERS);
 
   const { compareData, compareError, isCompareLoading } = useCompareScores(
     userId,
@@ -114,6 +126,9 @@ const SongsTable = ({
         withSelfCompare
         withScoreRate
         withPlayStateFilter
+        // 目標の進捗は最新バージョンのスコアで測るため、表示バージョンは切り替えさせない
+        disableVersionSelect={!!goalSteps}
+        withGoalSort={!!goalSteps}
         currentVersion={currentVersion}
       />
 

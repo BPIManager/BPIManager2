@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { sortStepsByOrder } from "@/components/partials/common/OptimizerGoalCard";
+import { sortStepsByOrder } from "@/utils/goals/sort";
 
 interface Step {
   songId: number;

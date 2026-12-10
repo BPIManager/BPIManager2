@@ -31,7 +31,11 @@ export const useBpiOptimizerMemos = (
     [userId, apiUrl, fbUser],
   );
 
-  const { data: memos, isLoading: isMemosLoading } = useSWR<OptimizeMemoResponse[]>(
+  const {
+    data: memos,
+    isLoading: isMemosLoading,
+    error: memosError,
+  } = useSWR<OptimizeMemoResponse[]>(
     swrKey,
     () => fetcherV2([apiUrl, fbUser ?? null]),
   );
@@ -106,6 +110,7 @@ export const useBpiOptimizerMemos = (
   return {
     memos,
     isMemosLoading,
+    memosError,
     isSaving,
     isDeleting,
     isUpdating,
