@@ -1,3 +1,4 @@
+import { withElements } from "@/lib/songElements/profiles";
 import type { NextApiRequest } from "next";
 import { ticketsRepo } from "@/lib/db/aggregates/tickets";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -52,7 +53,7 @@ export async function handleTicketRecommendGet(
     const result: TicketRecommendResult = {
       ticketId,
       expiresAt,
-      items,
+      items: await withElements(items),
       hasMore,
       totalBpi,
     };
@@ -110,7 +111,7 @@ export async function handleTicketRecommendPost(
         return {
           ticketId,
           expiresAt,
-          items,
+          items: await withElements(items),
           hasMore,
           totalBpi,
         } satisfies TicketRecommendResult;

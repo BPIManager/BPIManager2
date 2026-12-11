@@ -366,35 +366,6 @@ CREATE TABLE IF NOT EXISTS `scores` (
   CONSTRAINT `fk_scores_batchId` FOREIGN KEY (`batchId`) REFERENCES `logs` (`batchId`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=3475030 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `songAttributes` (
-  `songId` int(11) NOT NULL,
-  `p_intensity` float DEFAULT 0,
-  `p_scratch` float DEFAULT 0,
-  `p_soflan` float DEFAULT 0,
-  `p_cn` float DEFAULT 0,
-  `p_udeoshi` float DEFAULT 0 COMMENT '腕押し',
-  `p_chord` float DEFAULT 0,
-  `p_delay` float DEFAULT 0,
-  `p_scratch_complex` float DEFAULT 0,
-  `p_tateren` float DEFAULT 0 COMMENT '縦連打',
-  `p_trill_denim` float DEFAULT 0,
-  `p_peak` float DEFAULT 0,
-  `g_intensity` float DEFAULT 0,
-  `g_scratch` float DEFAULT 0,
-  `g_soflan` float DEFAULT 0,
-  `g_cn` float DEFAULT 0,
-  `g_udeoshi` float DEFAULT 0,
-  `g_chord` float DEFAULT 0,
-  `g_delay` float DEFAULT 0,
-  `g_scratch_complex` float DEFAULT 0,
-  `g_tateren` float DEFAULT 0,
-  `g_trill_denim` float DEFAULT 0,
-  `g_peak` float DEFAULT 0,
-  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`songId`),
-  CONSTRAINT `fk_attr_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS `songDef` (
   `defId` int(11) NOT NULL AUTO_INCREMENT,
   `songId` int(11) NOT NULL,
@@ -550,6 +521,17 @@ CREATE TABLE IF NOT EXISTS `userRadarCache` (
   KEY `idx_scratch` (`scratch`),
   KEY `idx_soflan` (`soflan`),
   CONSTRAINT `fk_urc_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `userElementCache` (
+  `userId` varchar(128) NOT NULL,
+  `version` varchar(20) NOT NULL,
+  `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）。total は☆12全曲',
+  `totalBpi` decimal(5,2) NOT NULL,
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`userId`,`version`,`element`),
+  KEY `idx_version_element_bpi` (`version`,`element`,`totalBpi`),
+  CONSTRAINT `fk_uec_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `userRoles` (

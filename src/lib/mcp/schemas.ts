@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CLEAR_STATES } from "@/constants/iidx/clearLamps";
 import { scoresQuerySchema } from "@/schemas/scores/query";
 import type { ElementId } from "@bpim/chart-detect";
-import { PRACTICE_ELEMENTS } from "@/constants/iidx/practice";
+import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import { IIDX_LEVELS, IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 
 // MCP の応答は LLM の会話コンテキストを消費するため、MCP 側のみ既定の件数上限を設ける（limit を明示された場合はそれを尊重する）。
@@ -150,7 +150,7 @@ export const analyzeChartSchema = z.object({
 });
 
 export const recommendPracticeSchema = z.object({
-  element: z.enum(PRACTICE_ELEMENTS as [ElementId, ...ElementId[]]).describe("練習したい要素"),
+  element: z.enum(SONG_ELEMENTS as [ElementId, ...ElementId[]]).describe("練習したい要素"),
   levels: z
     .array(z.enum(["10", "11", "12"]))
     .min(1)

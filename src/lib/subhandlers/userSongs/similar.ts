@@ -1,4 +1,4 @@
-import { songSearchRepo } from "@/lib/db/domains/songs/search";
+import { findSimilarSongs } from "@/lib/songElements/similar";
 import { resolveVersion } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
@@ -24,13 +24,6 @@ export async function handleUserSongSimilar(
   const rawLimit = parseInt(String(req.query.limit ?? "10"), 10);
   const limit = isNaN(rawLimit) || rawLimit < 1 ? 10 : Math.min(rawLimit, 50);
 
-  const mode = req.query.mode === "global" ? "global" : "profile";
-
-  const result = await songSearchRepo.getSimilarSongs(
-    songIdNum,
-    version,
-    limit,
-    mode,
-  );
+  const result = await findSimilarSongs(songIdNum, version, limit);
   return { result: ok(result), targetUserId, viewerId };
 }

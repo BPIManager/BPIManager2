@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar/index";
+import ElementRadar from "@/components/partials/common/Songs/ElementRadar";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
-import { SONG_ATTRIBUTES } from "@/constants/iidx/songAttributes";
-import { SORT_OPTIONS, buildRadarData } from "@/utils/songs/songListFilter";
+import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
+import { sharePercent } from "@/utils/songs/chartElements";
+import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
@@ -117,21 +118,8 @@ interface SongRowProps {
 }
 
 export function SongRow({ song, sortKey }: SongRowProps) {
-  const hasAttributes =
-    song.g_scratch !== null ||
-    song.g_soflan !== null ||
-    song.g_cn !== null ||
-    song.g_chord !== null ||
-    song.g_intensity !== null ||
-    song.g_udeoshi !== null;
-
-  const attrDef = SONG_ATTRIBUTES.find((a) => a.sortKey === sortKey);
-  const attrValue =
-    attrDef !== undefined
-      ? (song[attrDef.dbKey.replace("p_", "g_") as keyof SongListItem] as
-          | number
-          | null)
-      : null;
+  const sortElement = ELEMENT_SORT_OPTIONS.find((o) => o.value === sortKey);
+  const share = sortElement && song.elements?.[sortElement.element];
 
   return (
     <Link
@@ -151,23 +139,17 @@ export function SongRow({ song, sortKey }: SongRowProps) {
           <span className="text-xs text-bpim-muted font-mono">
             {song.bpm} BPM
           </span>
-          {attrDef !== undefined && attrValue !== null && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold font-mono text-bpim-primary">
-              {attrDef.label} {Math.round(attrValue)}
+          {sortElement && share !== undefined && (
+            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-bpim-primary">
+              {sortElement.label} {sharePercent(share)}%
             </span>
           )}
         </div>
       </div>
 
       <div className="w-30 shrink-0">
-        {hasAttributes ? (
-          <RadarSectionChart
-            data={{}}
-            rivalData={buildRadarData(song, "global")}
-            rivalOnly
-            isMini
-            songAttr
-          />
+        {song.elements ? (
+          <ElementRadar elements={song.elements} isMini />
         ) : (
           <div className="flex h-25 items-center justify-center text-[10px] text-bpim-muted">
             データなし

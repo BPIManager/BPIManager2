@@ -1,4 +1,5 @@
 import { songSearchRepo } from "@/lib/db/domains/songs/search";
+import { withElements } from "@/lib/songElements/profiles";
 import { resolveVersion } from "@/lib/subhandlers/shared";
 import { ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
@@ -12,7 +13,7 @@ export async function handleSongList(
   access: AccessResult,
 ): Promise<HandleOutcome<unknown>> {
   const version = resolveVersion(req.query.version) as IIDXVersion;
-  const songs = await songSearchRepo.getSongList(version);
+  const songs = await withElements(await songSearchRepo.getSongList(version));
   return {
     result: ok(songs),
     targetUserId: targetOf(req),

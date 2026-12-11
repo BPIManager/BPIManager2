@@ -5,6 +5,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
 import { ChevronLeft, Music, FileText, BarChart3, Layers, AudioWaveform } from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
+import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import RankingTab from "./Ranking";
 import SimilarTab from "./Similar";
@@ -31,6 +32,7 @@ function SongDetailContent({
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
+  const { elements } = useSongElements(songId);
 
   function handleTabChange(tab: string) {
     router.push(`/songs/${songId}/${tab}`);
@@ -54,7 +56,7 @@ function SongDetailContent({
         <FetchErrorState error={isError} />
       ) : song ? (
         <>
-          <SongMetaCard song={song} />
+          <SongMetaCard song={song} elements={elements} />
 
           <Tabs value={activeTab} onValueChange={handleTabChange}>
             <AppTabsList visual="card" cols={5}>

@@ -15,6 +15,11 @@ class ChartElementsRepository {
     return new Set(rows.map((r) => r.songId));
   }
 
+  /** 解析済みの全譜面の要素の値（強い区間は含まない） */
+  async getAllValues() {
+    return await db.selectFrom("chartElements").select(["songId", "element", "strength", "average", "share", "isMain"]).execute();
+  }
+
   /** 1 譜面の要素を入れ替える。要素がない（強さ 0 の）ものは保存しない */
   async replaceForSong(songId: number, summary: ElementSummary[], detectVersion: number): Promise<void> {
     const rows = summary

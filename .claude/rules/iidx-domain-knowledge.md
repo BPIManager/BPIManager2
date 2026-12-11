@@ -13,8 +13,8 @@ BPIM2が扱う音楽ゲーム「beatmania IIDX」（SP専用。DPは扱わない
 - **DJ RANK**: EXスコアの達成率をアルファベットでランク分けしたもの。`F < E < D < C < B < A < AA < AAA < MAX-`。境界比率は `src/constants/iidx/rankBorders.ts` の `RANK_TABLE`（例: AAAは理論値の8/9、MAX-は17/18）。「AAA埋め」＝全譜面でAAAランク以上を達成する目標のこと
 - **クリアランプ**: 各楽曲のクリア判定結果。下から `FAILED < ASSIST CLEAR < EASY CLEAR < CLEAR < HARD CLEAR < EX HARD CLEAR < FULLCOMBO CLEAR`（`src/constants/iidx/clearLamps.ts`の`CLEAR_STATES`、`src/lib/lamp/index.ts`の`LAMP_RANK`で数値化）。HARD CLEAR、EX HARD CLEARは「体力ゲージが0になったら即死」という条件下でのクリア、FULLCOMBO CLEARは全ノーツを繋ぎ切った場合の判定。クリアランプはバージョンをまたいでもリセットされない。
 - **バージョン**: IIDXの作品（タイトル）番号。`src/constants/iidx/iidxVersions.ts`の`IIDX_VERSIONS`（`"26"`〜`"34"`、`"INF"`=INFINITAS）。`songs.releasedVersion`はその譜面が初出したバージョン
-- **ソフラン（SOFLAN）**: 曲中でBPM（速度）が変化する譜面。`isSofran`フィルタや楽曲属性`p_soflan`/`g_soflan`、レーダーカテゴリ`SOFLAN`として扱われる
-- **CN（チャージノート/ロングノート）**: 押しっぱなしにするノーツ。楽曲属性`p_cn`/`g_cn`
+- **ソフラン（SOFLAN）**: 曲中でBPM（速度）が変化する譜面。`isSofran`フィルタやレーダーカテゴリ`SOFLAN`として扱われる
+- **CN（チャージノート/ロングノート）**: 押しっぱなしにするノーツ。譜面の要素`charge`
 
 ## 難易度・レベル
 
@@ -48,7 +48,7 @@ IIDX本編内蔵のランクマッチ的な対戦・ランキング機能。プ�
 IIDX本編のプレイヤーレーダーチャート機能に対応する、6軸の「タイプ別総合BPI」。各譜面は`topElements.json`によっていずれか1カテゴリに一意に分類され、カテゴリごとに総合BPIを計算する（`src/lib/radar/calculator.ts`）。
 
 - `NOTES`（物量）/ `CHORD`（複合・同時押し）/ `PEAK`（急激なピーク配置）/ `CHARGE`（CN・纏り）/ `SCRATCH`（皿絡み）/ `SOFLAN`（ソフラン）
-- **楽曲属性（`SONG_ATTRIBUTES`）とは別物**: 属性は「皿」「同時押し」「縦連」等11軸の連続値スコア（曲の傾向を数値化、検索・ソート用途）で、譜面が複数属性を持てる。レーダーカテゴリは6分類の排他的な1譜面1カテゴリの分類（総合BPI計算用途）。混同しないこと
+- **譜面の要素（`SONG_ELEMENTS`）とは別物**: 要素は「物量」「縦連」「皿複合」等、`@bpim/chart-detect` が譜面データから判定した14種類の傾向（楽曲情報・類似楽曲・練習曲・得意苦手の推定に使う）で、1譜面が複数の要素を持てる。レーダーカテゴリは6分類の排他的な1譜面1カテゴリの分類（総合BPI計算用途）。混同しないこと
 
 ## IIDX Tower
 

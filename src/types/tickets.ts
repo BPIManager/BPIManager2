@@ -1,3 +1,5 @@
+import type { SongElements } from "@/types/songs/songElements";
+
 export interface TicketItem {
   ticketId: string;
   expiresAt: string;
@@ -21,15 +23,7 @@ export interface TicketSongResult {
   upvoteCount: number;
   downvoteCount: number;
   myVote: "upvote" | "downvote" | null;
-  g_scratch: number | null;
-  g_soflan: number | null;
-  g_cn: number | null;
-  g_chord: number | null;
-  g_intensity: number | null;
-  g_delay: number | null;
-  g_tateren: number | null;
-  g_trill_denim: number | null;
-  g_peak: number | null;
+  elements: SongElements;
 }
 
 export interface TicketRecommendResult {

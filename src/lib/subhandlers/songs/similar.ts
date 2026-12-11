@@ -1,5 +1,5 @@
 import type { NextApiRequest } from "next";
-import { songSearchRepo } from "@/lib/db/domains/songs/search";
+import { findSimilarSongs } from "@/lib/songElements/similar";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { num, resolveVersion, type HandleOutcome } from "./_shared";
@@ -16,14 +16,8 @@ export async function handleSongSimilar(
   const version = resolveVersion(req.query.version) as IIDXVersion;
   const rawLimit = parseInt(String(req.query.limit ?? "10"), 10);
   const limit = isNaN(rawLimit) || rawLimit < 1 ? 10 : Math.min(rawLimit, 50);
-  const mode = req.query.mode === "global" ? "global" : "profile";
   try {
-    const result = await songSearchRepo.getSimilarSongs(
-      songIdNum,
-      version,
-      limit,
-      mode,
-    );
+    const result = await findSimilarSongs(songIdNum, version, limit);
     return { result: ok(result), ...base };
   } catch (error: unknown) {
     return { result: err(500, toErrorMessage(error)), ...base };

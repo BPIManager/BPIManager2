@@ -6,7 +6,7 @@ import { useSongList } from "@/hooks/songs/useSongList";
 import { useDebouncedSearch } from "@/hooks/common/useDebouncedSearch";
 import { filterAndSortSongs } from "@/utils/songs/songListFilter";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { SONG_ATTRIBUTES } from "@/constants/iidx/songAttributes";
+import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SortKey, SortDir } from "@/types/songs/songList";
 
@@ -14,7 +14,7 @@ const VALID_SORT_KEYS = new Set<string>([
   "title",
   "notes",
   "bpm",
-  ...SONG_ATTRIBUTES.map((a) => a.sortKey),
+  ...ELEMENT_SORT_OPTIONS.map((o) => o.value),
 ]);
 const VALID_DIFFICULTIES: string[] = [...IIDX_DIFFICULTIES];
 const DEFAULT_DIFFICULTIES = new Set(IIDX_DIFFICULTIES);
@@ -126,7 +126,6 @@ export function useSongListFilter() {
         difficulties,
         sortKey,
         sortDir,
-        "global",
       ),
     [songs, committedSearch, difficulties, sortKey, sortDir],
   );

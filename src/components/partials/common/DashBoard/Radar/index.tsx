@@ -59,7 +59,7 @@ interface CustomDotProps {
 const CustomDot = (props: CustomDotProps) => {
   const { cx, cy, payload, dataKey, r = 2, primaryColor, warningColor } = props;
   if (!payload) return null;
-  const isMe = dataKey === "value";
+  const isMe = dataKey !== "rivalValue";
   const isMax = isMe ? payload.isMeMax : payload.isRivalMax;
   const color = isMe ? primaryColor : warningColor;
   const grad = isMe ? "url(#dotMeMax)" : "url(#dotRivalMax)";
@@ -99,6 +99,8 @@ export interface RadarSeriesLabels {
   growth?: boolean;
   /** ツールチップに出す数値の小数桁数（既定 2） */
   digits?: number;
+  /** 最大の値に付ける BEST を出さない */
+  hideBest?: boolean;
 }
 
 interface RadarCustomTooltipProps {
@@ -138,7 +140,7 @@ const RadarCustomTooltip = ({
             <span className="font-mono text-xs font-bold text-bpim-text">
               {meVal.toFixed(digits)}
             </span>
-            {data.isMeMax && (
+            {data.isMeMax && !labels?.hideBest && (
               <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
                 BEST
               </span>

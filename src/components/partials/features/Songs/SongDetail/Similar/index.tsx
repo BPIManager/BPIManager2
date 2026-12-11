@@ -1,5 +1,5 @@
 import { useSimilarSongs } from "@/hooks/songs/useSimilarSongs";
-import SimilarSongRow from "./ui";
+import SimilarSongRow from "@/components/partials/common/Songs/SimilarSongRow";
 import SimilarTabSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 
@@ -9,12 +9,7 @@ interface SimilarTabProps {
 }
 
 function SimilarTab({ songId, version }: SimilarTabProps) {
-  const { similar, isLoading, isError } = useSimilarSongs(
-    songId,
-    version,
-    15,
-    "global",
-  );
+  const { similar, isLoading, isError } = useSimilarSongs(songId, version, 15);
 
   if (isLoading) return <SimilarTabSkeleton />;
 

@@ -2,7 +2,8 @@ import { usePracticeFilter } from "@/hooks/songs/usePracticeFilter";
 import { usePracticeSongs } from "@/hooks/songs/usePracticeSongs";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import PracticeSongsSkeleton from "./skeleton";
-import { PracticeFilter, PracticeSongRow } from "./ui";
+import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
+import { PracticeFilter } from "./ui";
 
 /** 練習曲。選んだ要素（縦連・皿など）が強い譜面を、強い順に並べる */
 function PracticeSongs() {
