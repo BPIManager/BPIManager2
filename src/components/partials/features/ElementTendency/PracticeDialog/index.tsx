@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
+import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
+import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
+import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
+import { PRACTICE_DEFAULT_LEVELS, PRACTICE_LEVELS } from "@/constants/iidx/practice";
+import { usePracticeSongs } from "@/hooks/songs/usePracticeSongs";
+import { toggleArrayItem } from "@/hooks/common/useToggleArray";
+import type { ChartTarget } from "@/types/songs/chartTarget";
+import PracticeListSkeleton from "./skeleton";
+import PracticeDialogView, { PracticeEmpty } from "./ui";
+
+/** その傾向の練習曲の一覧。曲を押すと、上に譜面を開く */
+function PracticeDialog({ element, onClose }: { element: ElementId; onClose: () => void }) {
+  const [levels, setLevels] = useState<number[]>([...PRACTICE_DEFAULT_LEVELS]);
+  const { songs, isLoading, isError } = usePracticeSongs(element, levels);
+  // 閉じる動きの間も中身を残すため、開いているかは別に持つ
+  const [chart, setChart] = useState<ChartTarget | null>(null);
+  const [isChartOpen, setIsChartOpen] = useState(false);
+
+  const openChart = (target: ChartTarget) => {
+    setChart(target);
+    setIsChartOpen(true);
+  };
+
+  return (
+    <PracticeDialogView
+      title={`${ELEMENT_LABELS[element]}の練習曲`}
+      description={`${ELEMENT_LABELS[element]}が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています`}
+      onClose={onClose}
+      filter={<LevelCheckboxes levels={PRACTICE_LEVELS} selected={levels} onToggle={(l) => setLevels((prev) => toggleArrayItem(prev, l))} />}
+    >
+      {isError ? (
+        <FetchErrorState error={isError} className="min-h-64" />
+      ) : isLoading ? (
+        <PracticeListSkeleton />
+      ) : songs.length === 0 ? (
+        <PracticeEmpty>{levels.length === 0 ? "レベルを選んでください" : "練習曲が見つかりませんでした"}</PracticeEmpty>
+      ) : (
+        songs.map((s) => (
+          <PracticeSongRow
+            key={s.songId}
+            song={s}
+            element={element}
+            onOpen={() => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })}
+          />
+        ))
+      )}
+      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
+    </PracticeDialogView>
+  );
+}
+
+export default PracticeDialog;

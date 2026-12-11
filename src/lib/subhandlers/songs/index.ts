@@ -10,6 +10,7 @@ export * from "./songById";
 export * from "./arenaAverages";
 export * from "./songRanking";
 export * from "./similar";
+export * from "./similarGroups";
 export * from "./elements";
 export * from "./notes";
 export * from "./noteDetail";

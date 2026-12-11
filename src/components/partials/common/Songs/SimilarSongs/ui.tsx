@@ -12,8 +12,6 @@ interface SimilarSongsViewProps {
 }
 
 function SimilarSongsView({ songs, isReachingEnd, endRef, onOpen }: SimilarSongsViewProps) {
-  if (songs.length === 0) return <p className="py-8 text-center text-sm text-bpim-muted">似ている曲が見つかりませんでした</p>;
-
   const list = (items: SimilarSongItem[]) => (
     <ul className="flex flex-col gap-2">
       {items.map((s) => (
@@ -28,19 +26,12 @@ function SimilarSongsView({ songs, isReachingEnd, endRef, onOpen }: SimilarSongs
 
   return (
     <div className="flex flex-col gap-3">
-      {confident.length > 0 ? (
-        <>
-          <h3 className="text-sm font-bold text-bpim-text">よく似ている曲</h3>
-          {list(confident)}
-        </>
-      ) : (
-        <p className="text-xs text-bpim-muted">よく似ていると言い切れる曲はありません</p>
-      )}
+      {confident.length > 0 && list(confident)}
       {possible.length > 0 && (
         <>
           <div className="flex items-center gap-3 py-2">
             <span className="h-0.5 flex-1 bg-bpim-muted/40" aria-hidden />
-            <h3 className="shrink-0 text-xs font-bold text-bpim-muted">ここから下は、似ているかもしれない曲</h3>
+            <h4 className="shrink-0 text-xs font-bold text-bpim-muted">ここから下は、似ているかもしれない曲</h4>
             <span className="h-0.5 flex-1 bg-bpim-muted/40" aria-hidden />
           </div>
           {list(possible)}

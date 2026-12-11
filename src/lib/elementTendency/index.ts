@@ -7,21 +7,14 @@ import { songSearchRepo } from "@/lib/db/domains/songs/search";
 import { userElementsRepo } from "@/lib/db/domains/userElements";
 import { chartKey, getElementProfiles, type ElementProfiles, type ElementValue } from "@/lib/songElements/profiles";
 import type { IIDXVersion } from "@/types/iidx/version";
-import type { ElementTendency, ElementTendencyResponse, PredictedScoreResponse, TendencySong, TendencyVerdict } from "@/types/stats/elementTendency";
+import type { ElementTendency, ElementTendencyResponse, PredictedScoreResponse, TendencySong } from "@/types/stats/elementTendency";
 import type { PredictedScore } from "@/types/songs/tendency";
-import { TOTAL_KEY, buildElementSongs, calculateElementBpis, type ElementKey } from "./elements";
-import { fitSkill, predictScore, residualOf, standardize, type SkillModel, type SkillObservation, type SkillSong } from "./skill";
+import { compareBpi } from "./compare";
+import { buildElementSongs, calculateElementBpis, calculateElementContributions } from "./elements";
+import { fitSkill, predictScore, standardize, type SkillObservation, type SkillSong } from "./skill";
 
 /** 予想を出すのに必要なスコアの数 */
 export const MIN_OBSERVATIONS = 20;
-/** 得意・苦手を判定するのに必要な、その要素の曲の数 */
-const MIN_VERDICT_SONGS = 5;
-/** 差がばらつき（標準誤差）の何倍を超えたら得意・苦手とするか */
-const VERDICT_Z = 2;
-/** 得意・苦手とする差の下限（曲ごとのばらつきに対する割合）。曲が多いと、ごく小さい差でも標準誤差を超えるため */
-const VERDICT_MIN_EFFECT = 0.25;
-/** 1 曲だけ極端に低いスコアに引きずられないよう、曲ごとの差をこの倍率で頭打ちにする */
-const MAX_RESIDUAL = 3;
 /** 前作のスコアの重み */
 const PREVIOUS_WEIGHT = 0.5;
 
@@ -45,12 +38,11 @@ export function mergeObservations(current: { songId: number; exScore: number }[]
 
 const toSkillSong = (s: Song): SkillSong[] => (s.mu === null || !s.sigma || !s.notes ? [] : [{ songId: s.songId, notes: s.notes, mu: s.mu, sigma: s.sigma, residualVar: s.residualVar }]);
 
-/** 実力の推定に使う道具一式。difficulty は曲の難しさだけ、full は要素も使う */
-function buildModels(songs: Song[], profiles: ElementProfiles, observations: SkillObservation[], taggedIds: Set<number>) {
+/** 予想に使う、曲の難しさと要素ごとの実力 */
+function buildModel(songs: Song[], profiles: ElementProfiles, observations: SkillObservation[]) {
   const skillSongs = new Map(songs.flatMap((s) => toSkillSong(s).map((k) => [k.songId, k] as const)));
   const rated = songs.filter((s) => skillSongs.has(s.songId));
-  const difficulty = standardize(new Map(rated.map((s) => [s.songId, [skillSongs.get(s.songId)!.mu]])));
-  const full = standardize(
+  const features = standardize(
     new Map(
       rated.map((s) => {
         const values = profiles.get(chartKey(s));
@@ -59,49 +51,21 @@ function buildModels(songs: Song[], profiles: ElementProfiles, observations: Ski
     ),
   );
   const usable = observations.filter((o) => skillSongs.has(o.songId));
-  const fit = (o: SkillObservation[], f: typeof full) => (usable.length < MIN_OBSERVATIONS ? null : fitSkill(o, skillSongs, f));
-  return {
-    skillSongs,
-    // 要素のない曲との差ではなく要素どうしの差を見るため、どれかの要素に入る曲だけを基準にする
-    difficulty: { features: difficulty, model: fit(usable.filter((o) => taggedIds.has(o.songId)), difficulty) },
-    full: { features: full, model: fit(usable, full) },
-    usableCount: usable.length,
-  };
+  return { skillSongs, features, model: usable.length < MIN_OBSERVATIONS ? null : fitSkill(usable, skillSongs, features) };
 }
 
-type Models = ReturnType<typeof buildModels>;
+type Model = ReturnType<typeof buildModel>;
 
-/** その要素の曲で、実力から見込まれるスコアとどれだけ違うか */
-function compareToSkill(songs: Song[], observations: Map<number, SkillObservation>, { skillSongs, difficulty }: Models): { scoreGap: number | null; verdict: TendencyVerdict | null } {
-  const { model, features } = difficulty;
-  if (!model) return { scoreGap: null, verdict: null };
-  const played = songs.flatMap((s) => {
-    const song = skillSongs.get(s.songId);
-    const o = observations.get(s.songId);
-    const x = features.get(s.songId);
-    if (!song || !o || !x) return [];
-    const z = residualOf(model, song, x, o.exScore);
-    return [{ song, x, z: Math.min(Math.max(z, -MAX_RESIDUAL), MAX_RESIDUAL) }];
-  });
-  if (played.length === 0) return { scoreGap: null, verdict: null };
-  const average = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
-  const effect = average(played.map((p) => p.z));
-  const scoreGap = Math.round(average(played.map(({ song, x }) => predictScore(model, song, x, effect).exScore - predictScore(model, song, x).exScore)));
-  if (played.length < MIN_VERDICT_SONGS) return { scoreGap, verdict: null };
-  const clear = Math.abs(effect) >= VERDICT_MIN_EFFECT && Math.abs(effect) * Math.sqrt(played.length) >= VERDICT_Z;
-  return { scoreGap, verdict: !clear ? "even" : effect > 0 ? "strong" : "weak" };
-}
-
-function predict(song: Song, { skillSongs, full }: Models): PredictedScore | null {
+function predict(song: Song, { skillSongs, features, model }: Model): PredictedScore | null {
   const s = skillSongs.get(song.songId);
-  const x = full.features.get(song.songId);
-  if (!s || !x || !full.model) return null;
-  const { exScore, low, high } = predictScore(full.model as SkillModel, s, x);
+  const x = features.get(song.songId);
+  if (!s || !x || !model) return null;
+  const { exScore, low, high } = predictScore(model, s, x);
   const rounded = Math.round(exScore);
   return { exScore: rounded, low: Math.round(low), high: Math.round(high), bpi: BpiCalculator.calc(rounded, song) };
 }
 
-const toTendencySong = (song: Song, score: Score | undefined, { strength, share }: ElementValue, predicted: PredictedScore | null): TendencySong => ({
+const toTendencySong = (song: Song, score: Score | undefined, { strength, share }: ElementValue, predicted: PredictedScore | null): Omit<TendencySong, "contribution"> => ({
   ...song,
   releasedVersion: score?.releasedVersion ?? null,
   logId: score?.logId ?? null,
@@ -125,19 +89,28 @@ async function loadSkillData(userId: string, version: IIDXVersion, level: number
     previousVersion ? statsLatestScoresRepo.getLatestScoresWithMusicData(userId, previousVersion, [level]) : Promise.resolve([]),
   ]);
   const songs = allSongs.filter((s) => s.difficultyLevel === level);
-  const elementSongs = buildElementSongs(songs, profiles, level);
-  const merged = mergeObservations(scores, previous);
-  const taggedIds = new Set([...elementSongs.values()].flatMap((list) => list.map((s) => s.songId)));
-  return { songs, profiles, scores, merged, elementSongs, models: buildModels(songs, profiles, merged, taggedIds) };
+  return { songs, profiles, scores, model: buildModel(songs, profiles, mergeObservations(scores, previous)) };
 }
 
 /** 1 曲の予想スコア。同じレベルのスコアから計算する */
 export async function getPredictedScore(userId: string, version: IIDXVersion, songId: number): Promise<PredictedScoreResponse> {
   const level = (await songMasterRepo.getTitleDifficultyLevel(songId))?.difficultyLevel;
   if (!level || !SONG_TAB_LEVELS.includes(level)) return { predicted: null, needsMoreScores: false };
-  const { songs, models } = await loadSkillData(userId, version, level);
+  const { songs, model } = await loadSkillData(userId, version, level);
   const song = songs.find((s) => s.songId === songId);
-  return { predicted: song ? predict(song, models) : null, needsMoreScores: models.full.model === null };
+  return { predicted: song ? predict(song, model) : null, needsMoreScores: model.model === null };
+}
+
+const toObservations = (scores: Score[]) => scores.map((s) => ({ songId: s.songId, notes: s.notes, exScore: s.exScore }));
+
+/** 1 つの要素の総合 BPI。☆12 のスコアがなければ null */
+export async function getElementBpi(userId: string, version: IIDXVersion, element: ElementId): Promise<number | null> {
+  const [scores, master, profiles] = await Promise.all([
+    statsLatestScoresRepo.getLatestScoresWithMusicData(userId, version, [TENDENCY_LEVEL]),
+    songMasterRepo.getSongMasterWithDef(),
+    getElementProfiles(),
+  ]);
+  return scores.length === 0 ? null : (calculateElementBpis(toObservations(scores), master, buildElementSongs(master, profiles)).get(element) ?? null);
 }
 
 /**
@@ -145,40 +118,52 @@ export async function getPredictedScore(userId: string, version: IIDXVersion, so
  * @param element 指定すると、その要素の曲と予想スコアも返す
  */
 export async function getElementTendency(userId: string, version: IIDXVersion, element?: ElementId): Promise<ElementTendencyResponse> {
-  const [{ profiles, scores, merged, elementSongs, models }, master] = await Promise.all([loadSkillData(userId, version), songMasterRepo.getSongMasterWithDef()]);
-  // 順位を付ける相手（毎時の集計）と同じ曲の集まりで計算する
-  const bpis = calculateElementBpis(
-    scores.map((s) => ({ songId: s.songId, notes: s.notes, exScore: s.exScore })),
-    master,
-    buildElementSongs(master, profiles),
-  );
+  const [{ songs, profiles, scores, model }, master] = await Promise.all([loadSkillData(userId, version), songMasterRepo.getSongMasterWithDef()]);
+  // 総合 BPI は、順位を付ける相手（毎時の集計）と同じ曲の集まりで計算する
+  const masterSongs = buildElementSongs(master, profiles);
+  const observations = toObservations(scores);
+  const bpis = calculateElementBpis(observations, master, masterSongs);
   const ranks = await userElementsRepo.countAbove(version, userId, bpis);
-  const rankOf = (key: ElementKey) => {
-    const r = ranks.get(key);
-    return { rank: r && scores.length > 0 ? r.above + 1 : null, total: r ? r.others + 1 : 0 };
-  };
-
-  const byId = new Map(merged.map((o) => [o.songId, o]));
+  const elementSongs = buildElementSongs(songs, profiles);
   const scoreById = new Map(scores.map((s) => [s.songId, s]));
+  const bpiById = new Map(
+    songs.flatMap((s) => {
+      const exScore = scoreById.get(s.songId)?.exScore;
+      const bpi = exScore ? BpiCalculator.calc(exScore, s) : null;
+      return bpi === null ? [] : [[s.songId, bpi] as const];
+    }),
+  );
+  const all = [...bpiById.values()];
 
   const elements: ElementTendency[] = SONG_ELEMENTS.map((e) => {
     const list = elementSongs.get(e) ?? [];
+    const r = ranks.get(e);
     return {
       element: e,
       songCount: list.length,
       playedCount: list.filter((s) => scoreById.has(s.songId)).length,
       totalBpi: bpis.get(e) ?? -15,
-      ...rankOf(e),
-      ...compareToSkill(list, byId, models),
+      rank: r && scores.length > 0 ? r.above + 1 : null,
+      total: r ? r.others + 1 : 0,
+      ...compareBpi(
+        list.flatMap(({ songId, weight }) => {
+          const bpi = bpiById.get(songId);
+          return bpi === undefined ? [] : [{ bpi, weight }];
+        }),
+        all,
+      ),
     };
   });
 
+  const contributions = element && calculateElementContributions(observations, master, masterSongs.get(element) ?? []);
+  const toSong = (s: Song, e: ElementId): TendencySong => {
+    const { value, ratio } = contributions?.get(s.songId) ?? { value: 0, ratio: 0 };
+    return { ...toTendencySong(s, scoreById.get(s.songId), profiles.get(chartKey(s))![e]!, predict(s, model)), contribution: { value: scoreById.has(s.songId) ? value : null, ratio } };
+  };
+
   return {
     version,
-    overall: { totalBpi: bpis.get(TOTAL_KEY) ?? -15, ...rankOf(TOTAL_KEY) },
-    observations: models.usableCount,
-    usesPreviousVersion: merged.some((o) => o.weight < 1),
     elements,
-    ...(element && { songs: (elementSongs.get(element) ?? []).map((s) => toTendencySong(s, scoreById.get(s.songId), profiles.get(chartKey(s))![element]!, predict(s, models))) }),
+    ...(element && { songs: (elementSongs.get(element) ?? []).map((s) => toSong(s, element)) }),
   };
 }

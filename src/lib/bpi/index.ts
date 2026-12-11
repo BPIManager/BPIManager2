@@ -1,4 +1,4 @@
-import { BpiV2, type ChartV2, type PlayedScoreV2 } from "@bpim/bpicalc";
+import { BpiV2, V2_DEFAULTS, type ChartV2, type PlayedScoreV2, type PlayerBpiV2 } from "@bpim/bpicalc";
 import type {
   IBpiBasicSongData,
   IBpiScoreObservation,
@@ -13,6 +13,8 @@ import {
   NEW_BPI_RANK_CURVE,
   NEW_BPI_ARENA_POPULATION_SIZE,
 } from "@/constants/iidx/newBpi/modelConstants";
+
+type WeightedSong = IBpiBasicSongData & { songId: number; weight?: number };
 
 /**
  * BPI（Beat Power Indicator）計算の静的クラス。実体は @bpim/bpicalc の BpiV2（分布ベース）。
@@ -123,12 +125,12 @@ export class BpiCalculator {
    * 曲のまとまりごとの総合 BPI をまとめて計算する。潜在スキルは allSongs 全体から 1 回だけ推定し、どのまとまりにも使う。
    *
    * @param allSongs - 潜在スキルの推定に使う楽曲（songId 必須）
-   * @param groups - まとまりの名前 → 集計対象の楽曲
+   * @param groups - まとまりの名前 → 集計対象の楽曲。weight を付けると、その重みで平均する
    */
   public static calculateGroupTotals<K>(
     observations: IBpiScoreObservation[],
     allSongs: (IBpiBasicSongData & { songId: number })[],
-    groups: Map<K, (IBpiBasicSongData & { songId: number })[]>,
+    groups: Map<K, (IBpiBasicSongData & { songId: number; weight?: number })[]>,
   ): Map<K, number> {
     const player = this.v2.player(this.toPlayed(observations, allSongs));
     const exScoreBySongId = new Map(
@@ -136,6 +138,7 @@ export class BpiCalculator {
     );
     return new Map(
       [...groups].map(([key, songs]) => {
+        if (songs.some((s) => s.weight !== undefined)) return [key, this.weightedTotal(player, songs, exScoreBySongId)];
         const total = player.totalBpi(
           songs.map((song) => ({
             chart: this.toChart(song),
@@ -146,6 +149,47 @@ export class BpiCalculator {
         return [key, typeof total === "number" && Number.isFinite(total) ? total : -15];
       }),
     );
+  }
+
+  /**
+   * 曲ごとの、重みを付けた総合 BPI への貢献。全曲（未プレイ曲の予測分を含む）の合計は、総合 BPI から床（-15）を引いた値になる。
+   *
+   * @param allSongs - 潜在スキルの推定に使う楽曲
+   * @param songs - 集計対象の楽曲
+   * @returns songId → 貢献（value）と、重みの合計に占める割合（ratio、0〜1）
+   */
+  public static calculateContributions(
+    observations: IBpiScoreObservation[],
+    allSongs: (IBpiBasicSongData & { songId: number })[],
+    songs: WeightedSong[],
+  ): Map<number, { value: number; ratio: number }> {
+    const player = this.v2.player(this.toPlayed(observations, allSongs));
+    const { terms, power, weights } = this.weightedTerms(player, songs, new Map(observations.map((o) => [o.songId, o.exScore])));
+    const sum = terms.reduce((acc, t) => acc + t.term, 0);
+    const total = (sum / weights) ** (1 / power);
+    return new Map(terms.map(({ songId, weight, term }) => [songId, { value: sum > 0 ? (term / sum) * total : 0, ratio: weight / weights }]));
+  }
+
+  /** シフト法で平均する前の、曲ごとの値。べき指数は、重みのないときと同じく曲数で決める */
+  private static weightedTerms(player: PlayerBpiV2, songs: WeightedSong[], exScoreBySongId: Map<number, number>) {
+    const { bpiFloor: floor, totalBpiShift: shift } = V2_DEFAULTS;
+    const k = Math.log(songs.length) / Math.log((100 + shift) / (50 + shift));
+    // 1 曲だけだと指数が 0 になるので、そのまま平均する
+    const power = k > 0 ? k : 1;
+    const terms = songs.map((song) => {
+      const exScore = exScoreBySongId.get(song.songId);
+      const bpi = (exScore === undefined ? player.predictUnplayed(this.toChart(song)) : this.calc(exScore, song)) ?? floor;
+      const weight = song.weight ?? 1;
+      return { songId: song.songId, weight, term: weight * (bpi + shift) ** power };
+    });
+    return { terms, power, weights: terms.reduce((acc, t) => acc + t.weight, 0) };
+  }
+
+  /** 曲ごとの重みを付けた総合 BPI */
+  private static weightedTotal(player: PlayerBpiV2, songs: WeightedSong[], exScoreBySongId: Map<number, number>): number {
+    const { terms, power, weights } = this.weightedTerms(player, songs, exScoreBySongId);
+    const total = (terms.reduce((acc, t) => acc + t.term, 0) / weights) ** (1 / power) - V2_DEFAULTS.totalBpiShift;
+    return Number.isFinite(total) ? Math.round(total * 100) / 100 : V2_DEFAULTS.bpiFloor;
   }
 
   /** 潜在スキル推定には mu/sigma が要るため、observations を allSongs の曲データと突き合わせる */

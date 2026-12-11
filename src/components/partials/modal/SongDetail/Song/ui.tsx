@@ -27,7 +27,7 @@ function Value({ label, sub, className, children }: { label: string; sub?: strin
   );
 }
 
-function Prediction({ predicted, exScore, level }: { predicted: PredictedScore; exScore: number | null; level: number }) {
+function Prediction({ predicted, exScore }: { predicted: PredictedScore; exScore: number | null }) {
   const gap = exScore === null ? null : predicted.exScore - exScore;
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3">
@@ -41,7 +41,7 @@ function Prediction({ predicted, exScore, level }: { predicted: PredictedScore; 
         </Value>
       </div>
       <p className="text-xs leading-relaxed text-bpim-muted">
-        ☆{level}のスコアと譜面の傾向から計算したEXスコアです。{predicted.low}〜{predicted.high}には、7割ほどの曲が入ります
+        同じ譜面傾向の曲から予測した、到達可能なスコア範囲は{predicted.low}〜{predicted.high}です（確度70%）
       </p>
     </div>
   );
@@ -65,7 +65,7 @@ function SongTendencyView({ songId, level, elements, prediction, ownerName, exSc
     <div className="flex flex-col gap-6">
       {(prediction?.predicted || prediction?.needsMoreScores) && (
         <Section title={ownerName ? `${ownerName}さんの予想スコア` : "予想スコア"}>
-          {prediction.predicted ? <Prediction predicted={prediction.predicted} exScore={exScore} level={level} /> : <Empty>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Empty>}
+          {prediction.predicted ? <Prediction predicted={prediction.predicted} exScore={exScore} /> : <Empty>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Empty>}
         </Section>
       )}
       <Section title="譜面の要素">{elements.length === 0 ? <Empty>この譜面はまだ解析していません</Empty> : <ElementBars elements={elements} songId={songId} onOpen={onOpen} />}</Section>

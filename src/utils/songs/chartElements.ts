@@ -1,5 +1,5 @@
 import { CHART_ELEMENTS, type ElementId, type ElementSummary, type Section } from "@bpim/chart-detect";
-import { SONG_ELEMENTS, TENDENCY_MIN_SHARE } from "@/constants/iidx/songElements";
+import { SONG_ELEMENTS, TOP_ELEMENT_MIN_SHARE } from "@/constants/iidx/songElements";
 import type { SongElements } from "@/types/songs/songElements";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 
@@ -30,7 +30,7 @@ const TOP_ELEMENTS = 3;
 /** 一覧に短く出す、目立つ要素（割合の大きい順） */
 export const topElements = (elements: SongElements): { element: ElementId; share: number }[] =>
   SONG_ELEMENTS.map((element) => ({ element, share: elements?.[element] ?? 0 }))
-    .filter((e) => e.share >= TENDENCY_MIN_SHARE)
+    .filter((e) => e.share >= TOP_ELEMENT_MIN_SHARE)
     .sort((a, b) => b.share - a.share)
     .slice(0, TOP_ELEMENTS);
 

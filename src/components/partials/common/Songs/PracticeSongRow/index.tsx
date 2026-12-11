@@ -3,7 +3,7 @@ import type { ElementId } from "@bpim/chart-detect";
 import { ExternalLink } from "lucide-react";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
 import type { PracticeSong } from "@/types/songs/practice";
-import { formatSection, topPercent } from "@/utils/songs/chartElements";
+import { formatSection } from "@/utils/songs/chartElements";
 import { buildTextageUrl } from "@/utils/songs/links";
 
 const MAX_SECTIONS = 3;
@@ -33,11 +33,7 @@ function PracticeSongRow({ song, element, onOpen }: { song: PracticeSong; elemen
           </div>
         )}
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <span className="text-xs text-bpim-muted">☆12の</span>
-        <span className="text-sm font-bold text-bpim-text">上位{topPercent(song.strength)}%</span>
-        {song.isMain && <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-xs font-bold text-bpim-primary">主な要素</span>}
-      </div>
+      {song.isMain && <span className="shrink-0 rounded bg-bpim-primary/20 px-1.5 py-0.5 text-xs font-bold text-bpim-primary">主な要素</span>}
     </>
   );
   const className = "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";

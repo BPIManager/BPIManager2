@@ -39,3 +39,14 @@ export interface SimilarSongItem {
 }
 
 export type SimilarSongsResponse = SimilarSongItem[];
+
+/** 似ている曲のまとまり。共通する主な要素か、共通する要素がなければ other */
+export type SimilarGroupKey = ElementId | "other";
+
+export interface SimilarGroup {
+  group: SimilarGroupKey;
+  count: number;
+}
+
+/** 要素ごと。同じ曲が複数のまとまりに入ることもある */
+export type SimilarGroupsResponse = SimilarGroup[];

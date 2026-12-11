@@ -1,6 +1,6 @@
 import type { NextApiRequest } from "next";
 import { CHART_ELEMENTS, type ElementId } from "@bpim/chart-detect";
-import { songElementsRepo } from "@/lib/db/aggregates/songElements";
+import { findPracticeSongs } from "@/lib/songElements/practice";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
@@ -20,7 +20,7 @@ export async function handlePracticeSongs(req: NextApiRequest): Promise<HandlerR
   if (valid.length === 0) return err(400, "Invalid levels");
   const n = parseInt(String(limit ?? DEFAULT_LIMIT), 10);
   try {
-    const items = await songElementsRepo.getPracticeSongs({ element, levels: valid, limit: n >= 1 ? Math.min(n, DEFAULT_LIMIT) : DEFAULT_LIMIT });
+    const items = await findPracticeSongs(element, valid, n >= 1 ? Math.min(n, DEFAULT_LIMIT) : DEFAULT_LIMIT);
     return ok({ element, items });
   } catch (error: unknown) {
     return err(500, toErrorMessage(error));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitSkill, predictScore, residualOf, solve, standardize, type SkillSong } from "@/lib/elementTendency/skill";
+import { fitSkill, predictScore, solve, standardize, type SkillSong } from "@/lib/elementTendency/skill";
 
 const song = (songId: number, notes = 1500): SkillSong => ({ songId, notes, mu: -6, sigma: 0.4, residualVar: 0.01 });
 
@@ -45,14 +45,13 @@ describe("fitSkill / predictScore", () => {
     expect(fitSkill([], songs, features)).toBeNull();
   });
 
-  it("幅は予想をはさみ、理論値を超えない。残差は高ければ正になる", () => {
+  it("幅は予想をはさみ、理論値を超えない", () => {
     const obs = [...songs.values()].map((s) => ({ songId: s.songId, exScore: scoreAt(s, 4), weight: 1 }));
     const model = fitSkill(obs, songs, features)!;
     const s = songs.get(0)!;
     const p = predictScore(model, s, features.get(0)!);
     expect(p.low).toBeLessThan(p.exScore);
     expect(p.high).toBeGreaterThan(p.exScore);
-    expect(predictScore(model, s, features.get(0)!, 100).exScore).toBeLessThanOrEqual(3000);
-    expect(residualOf(model, s, features.get(0)!, Math.min(p.exScore + 50, 2999))).toBeGreaterThan(0);
+    expect(p.high).toBeLessThanOrEqual(3000);
   });
 });

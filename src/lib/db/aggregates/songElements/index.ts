@@ -1,24 +1,21 @@
 import { db } from "@/lib/db";
 import { parseSections } from "@/lib/db/domains/chartElements";
-import { PRACTICE_MIN_STRENGTH } from "@/constants/iidx/practice";
+import { MIN_SHARE, MIN_SHARE_BY_ELEMENT } from "@/constants/iidx/songElements";
 import type { PracticeSong } from "@/types/songs/practice";
 import type { ElementId } from "@bpim/chart-detect";
 
 interface PracticeQuery {
   element: ElementId;
   levels: readonly number[];
-  limit: number;
-  /** 強さの上限 */
-  maxStrength?: number;
 }
 
 /** 楽曲マスタと、譜面の要素の強さ（chartElements）を合わせて読むリポジトリ */
 class SongElementsAggregateRepository {
   /**
-   * 指定した要素が強い順の譜面。chartElements を強さの索引で絞りながら allSongs と結合するため、直接クエリを書く。
+   * 指定した要素が強い小節のある譜面（順不同）。chartElements と allSongs を結合するため、直接クエリを書く。
    * 楽曲ページは songs の songId で開くので、曲名と難易度から引き当てる。
    */
-  async getPracticeSongs({ element, levels, limit, maxStrength }: PracticeQuery): Promise<PracticeSong[]> {
+  async getPracticeSongs({ element, levels }: PracticeQuery): Promise<PracticeSong[]> {
     const rows = await db
       .selectFrom("chartElements as ce")
       .innerJoin("allSongs as a", "a.songId", "ce.songId")
@@ -33,15 +30,11 @@ class SongElementsAggregateRepository {
           .as("bpiSongId"),
       )
       .where("ce.element", "=", element)
-      .where("ce.strength", ">=", PRACTICE_MIN_STRENGTH)
-      .$if(maxStrength !== undefined, (qb) => qb.where("ce.strength", "<=", maxStrength!))
+      .where("ce.share", ">=", MIN_SHARE_BY_ELEMENT[element] ?? MIN_SHARE)
       .where("a.difficultyLevel", "in", [...levels])
       .where("a.deletedAt", "is", null)
       .where("a.isInfinitasOnly", "=", 0)
-      .orderBy("ce.strength", "desc")
-      .orderBy("ce.share", "desc")
       .orderBy("a.songId")
-      .limit(limit)
       .execute();
     return rows.map((r) => ({ ...r, bpiSongId: r.bpiSongId === null ? null : Number(r.bpiSongId), isMain: r.isMain === 1, sections: parseSections(r.sections) }));
   }

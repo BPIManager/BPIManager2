@@ -1,49 +1,22 @@
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { ChevronLeft, Target } from "lucide-react";
+import { ChevronRight, Dumbbell, Target } from "lucide-react";
+import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
 import { Button } from "@/components/ui/button";
-import { ELEMENT_DESCRIPTIONS, LANE_ORDER_ELEMENTS, SONG_ELEMENTS } from "@/constants/iidx/songElements";
-import { cn } from "@/lib/utils";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
-import { formatGap, tendencyHref } from "@/utils/stats/elementTendency";
-import { RankText, StatTile, VerdictBadge } from "../parts";
+import { RankText, VerdictBadge } from "../parts";
 
-export function ElementNav({ userId, version, element }: { userId: string; version: string; element: ElementId }) {
+/** 練習曲の一覧と、目標への追加 */
+export function SongListActions({ needsMoreScores, onPractice, onImport }: { needsMoreScores: boolean; onPractice: () => void; onImport?: () => void }) {
   return (
-    <div className="flex flex-col gap-3">
-      <Link href={tendencyHref(userId, version)} className="flex w-fit items-center gap-1 text-xs text-bpim-muted transition-colors hover:text-bpim-text">
-        <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        得意・苦手傾向
-      </Link>
-      <nav className="flex flex-wrap gap-1.5" aria-label="傾向">
-        {SONG_ELEMENTS.map((e) => (
-          <Link
-            key={e}
-            href={tendencyHref(userId, version, e)}
-            aria-current={e === element ? "page" : undefined}
-            className={cn(
-              "rounded-full border px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary",
-              e === element ? "border-bpim-primary/40 bg-bpim-primary/20 text-bpim-primary" : "border-bpim-border bg-bpim-overlay text-bpim-muted hover:border-bpim-primary/30",
-            )}
-          >
-            {ELEMENT_LABELS[e]}
-          </Link>
-        ))}
-      </nav>
-    </div>
-  );
-}
-
-/** 一覧の見かたと、目標への追加 */
-export function SongListHeader({ hasPrediction, onImport }: { hasPrediction: boolean; onImport?: () => void }) {
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs leading-relaxed text-bpim-muted">
-        棒は、この要素が強い小節の割合です。この一覧でいちばん強い曲を端まで伸ばしています。
-        {hasPrediction ? "予想は、☆12のスコアと譜面の傾向から計算したEXスコアです。" : "☆12のスコアが20曲以上になると、予想スコアが出ます。"}
-      </p>
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      {needsMoreScores && <p className="mr-auto text-xs text-bpim-muted">☆12のスコアが20曲以上になると、予想スコアが出ます</p>}
+      <Button size="sm" variant="outline" className="border-bpim-border font-bold" onClick={onPractice}>
+        <Dumbbell className="h-4 w-4" aria-hidden="true" />
+        練習曲一覧
+      </Button>
       {onImport && (
-        <Button size="sm" className="shrink-0 font-bold" onClick={onImport}>
+        <Button size="sm" className="font-bold" onClick={onImport}>
           <Target className="h-4 w-4" aria-hidden="true" />
           目標に追加
         </Button>
@@ -52,47 +25,73 @@ export function SongListHeader({ hasPrediction, onImport }: { hasPrediction: boo
   );
 }
 
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-0.5">
+      <span className="text-xs text-bpim-muted">{label}</span>
+      <span className="flex items-center gap-1.5 text-base font-bold text-bpim-text">{children}</span>
+    </div>
+  );
+}
+
+/** 押すと詳しく見られる値 */
+function StatButton({ onClick, ...stat }: { label: string; children: ReactNode; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex items-center justify-between gap-2 rounded-lg bg-bpim-surface-2 px-3 py-2 text-left transition-colors hover:bg-bpim-overlay focus-visible:outline-2 focus-visible:outline-bpim-primary"
+    >
+      <Stat {...stat} />
+      <ChevronRight className="h-4 w-4 shrink-0 text-bpim-muted" aria-hidden="true" />
+    </button>
+  );
+}
+
 interface TendencyDetailViewProps {
   data: ElementTendencyResponse;
   element: ElementId;
+  onRanking: () => void;
+  onContribution: () => void;
 }
 
-function TendencyDetailView({ data, element }: TendencyDetailViewProps) {
+function TendencyDetailView({ data, element, onRanking, onContribution }: TendencyDetailViewProps) {
   const tendency = data.elements.find((e) => e.element === element);
   if (!tendency) return null;
-  const { totalBpi, rank, total, scoreGap, verdict, playedCount, songCount } = tendency;
+  const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
-    <>
-      <div className="flex flex-col gap-1">
-        <p className="text-xs leading-relaxed text-bpim-muted">
-          {ELEMENT_DESCRIPTIONS[element]}
-          {LANE_ORDER_ELEMENTS.includes(element) && "。正規譜面での配置なので、RANDOMを付けると形が変わります"}
-        </p>
-        <Link href={{ pathname: "/songs", query: { view: "practice", element } }} className="w-fit text-xs font-medium text-bpim-primary hover:underline">
-          ☆10・11の練習曲を見る
-        </Link>
+    <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
+      <div className="flex flex-col @3xl:flex-row @3xl:items-stretch">
+        <div className="flex items-center gap-4 p-4">
+          <ElementPreview element={element} className="h-20" />
+          <div className="flex flex-col items-start gap-1.5">
+            <span className="text-base font-bold text-bpim-text">{ELEMENT_LABELS[element]}</span>
+            <VerdictBadge verdict={verdict} />
+          </div>
+        </div>
+        <div className="grid flex-1 grid-cols-2 items-center gap-4 border-t border-bpim-border p-4 @3xl:grid-cols-3 @3xl:border-t-0 @3xl:border-l @3xl:px-6">
+          {playedCount === 0 ? (
+            <Stat label="eBPI">-</Stat>
+          ) : (
+            <StatButton label="eBPI" onClick={onContribution}>
+              <span className="font-mono">{totalBpi.toFixed(2)}</span>
+            </StatButton>
+          )}
+          {rank === null ? (
+            <Stat label="順位">-</Stat>
+          ) : (
+            <StatButton label="順位" onClick={onRanking}>
+              <RankText rank={rank} total={total} />
+            </StatButton>
+          )}
+          <div className="px-3">
+            <Stat label="プレー済み">
+              {playedCount}/{songCount}曲
+            </Stat>
+          </div>
+        </div>
       </div>
-
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        <StatTile label="総合BPI" sub={`☆12全体 ${data.overall.totalBpi.toFixed(2)}`}>
-          <span className="font-mono font-black">{playedCount > 0 ? totalBpi.toFixed(2) : "-"}</span>
-        </StatTile>
-        <StatTile label="順位" sub={rank === null ? "最新のバージョンだけで出しています" : undefined}>
-          <span>
-            <RankText rank={rank} total={total} />
-          </span>
-        </StatTile>
-        <StatTile label="実力との差">
-          <span className="font-black">{scoreGap === null ? "-" : `${formatGap(scoreGap)}点`}</span>
-          <VerdictBadge verdict={verdict} />
-        </StatTile>
-        <StatTile label="プレー済み">
-          <span className="font-black">
-            {playedCount}/{songCount}曲
-          </span>
-        </StatTile>
-      </div>
-    </>
+    </section>
   );
 }
 

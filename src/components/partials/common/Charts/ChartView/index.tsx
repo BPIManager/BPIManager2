@@ -25,6 +25,8 @@ const HOLD_OPACITY = 0.45;
 /** 区間の枠の太さと、枠どうしを重ねずに内側へずらす幅（px） */
 const FRAME_W = 3;
 const FRAME_STEP = 4;
+/** BPM の数字の高さ（px） */
+const TEMPO_H = 12;
 
 /** ノーツに重ねる印の見た目 */
 export type NoteMark = Pick<SVGProps<SVGRectElement>, "className" | "fillOpacity" | "strokeWidth" | "strokeDasharray">;
@@ -41,6 +43,9 @@ export type SpotAnchor = { contextElement: Element; getBoundingClientRect: () =>
 /** 1 小節の中に描く CN の帯（小節内の位置 from〜to） */
 type HoldPiece = { hold: Hold; from: number; to: number };
 
+/** BPM の変わり目と、変わったあとの BPM */
+export type TempoMark = SongNoteSpot & { bpm: number };
+
 type Props = {
   chart: Chart;
   /** ノーツに重ねる印。印を付けないノーツは null */
@@ -50,6 +55,7 @@ type Props = {
   /** 流れてきたレーンが分かっているか。分からないノーツは、推定のレーンに薄く描く */
   known?: (note: Note) => boolean;
   frames?: MeasureFrame[];
+  tempos?: TempoMark[];
   focus: ChartFocus | null;
   pins?: ChartPin[];
   /** 選んでいる位置 */
@@ -62,12 +68,13 @@ const chartLane = (note: Note) => note.lane;
 const always = () => true;
 const NO_FRAMES: MeasureFrame[] = [];
 const NO_PINS: ChartPin[] = [];
+const NO_TEMPOS: TempoMark[] = [];
 
 /** 目立たせる所。at は押した時刻で、同じ所をもう一度押しても点滅をやり直す */
 export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
 /** textage 風の譜面（下から上へ 4 小節ずつの列）。ノーツの印と、小節の区間を囲む枠を重ねられる */
-function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, focus, pins = NO_PINS, spot = null, onSpot }: Props) {
+function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, tempos = NO_TEMPOS, focus, pins = NO_PINS, spot = null, onSpot }: Props) {
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -176,6 +183,7 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
                 {frames.map((f) => (
                   <Frame key={`${f.slot}-${f.from}`} frame={f} spans={cols.filter((m) => m >= f.from && m <= f.to).map((m) => spans.get(m)!)} />
                 ))}
+                <TempoMarks marks={tempos.filter((t) => cols.includes(t.measure))} spans={spans} />
                 {overlay}
                 {colPins.map((p) => (
                   <line key={`p${p.measure}-${p.pos}`} x1={0} x2={LANE_W + LABEL_W} y1={spotY(p)} y2={spotY(p)} strokeWidth={1.5} className="pointer-events-none stroke-bpim-info" />
@@ -239,6 +247,26 @@ function Frame({ frame, spans }: { frame: MeasureFrame; spans: Span[] }) {
   return (
     <rect x={inset} y={top} width={LANE_W - inset * 2} height={spans[0]!.bottom - inset - top} fill="none" strokeWidth={FRAME_W} strokeDasharray={frame.dash} className={cn("pointer-events-none", frame.className)} />
   );
+}
+
+/** 列の中の BPM の変わり目。線と、変わったあとの BPM を描く */
+function TempoMarks({ marks, spans }: { marks: TempoMark[]; spans: Map<number, Span> }) {
+  // 下から順に、小節番号や前の数字と重ならない高さへ上げる
+  let last = Infinity;
+  return marks.map(({ measure, pos, bpm }) => {
+    const { bottom } = spans.get(measure)!;
+    const y = bottom - pos * SCALE;
+    const label = Math.min(y - 3, last - TEMPO_H, ...(pos * SCALE < TEMPO_H ? [bottom - 3 - TEMPO_H] : []));
+    last = label;
+    return (
+      <g key={`${measure}-${pos}`} className="pointer-events-none">
+        <line x1={0} x2={LANE_W + LABEL_W} y1={y} y2={y} strokeWidth={1.5} className="stroke-bpim-warning" />
+        <text x={LANE_W + 2} y={label} className="fill-bpim-warning font-mono text-[11px] font-bold">
+          {bpm}
+        </text>
+      </g>
+    );
+  });
 }
 
 type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; top: number; bottom: number };

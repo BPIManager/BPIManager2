@@ -67,10 +67,10 @@ describe("getElementTendency", () => {
     h.ranks = new Map([["scratch", { above: 4, others: 99 }]]);
     const r = await getElementTendency("u", "34");
     expect(find(r, "scratch")).toMatchObject({ verdict: "strong", songCount: 20, playedCount: 20, rank: 5, total: 100 });
-    expect(find(r, "scratch").scoreGap).toBeGreaterThan(0);
+    expect(find(r, "scratch").bpiGap).toBeGreaterThan(0);
     expect(find(r, "jack").verdict).toBe("weak");
     expect(find(r, "scratch").totalBpi).toBeGreaterThan(find(r, "jack").totalBpi);
-    expect(find(r, "charge")).toMatchObject({ verdict: null, scoreGap: null, songCount: 0 });
+    expect(find(r, "charge")).toMatchObject({ verdict: null, bpiGap: null, songCount: 0 });
     expect(r.songs).toBeUndefined();
   });
 
@@ -79,6 +79,9 @@ describe("getElementTendency", () => {
     const r = await getElementTendency("u", "34", "scratch");
     expect(r.songs).toHaveLength(20);
     const [unplayed, played] = [r.songs!.find((s) => s.songId === 0)!, r.songs!.find((s) => s.songId === 10)!];
+    expect(unplayed.contribution.value).toBeNull();
+    expect(played.contribution.value).toBeGreaterThan(0);
+    expect(r.songs!.reduce((sum, s) => sum + s.contribution.ratio, 0)).toBeCloseTo(1);
     expect(unplayed).toMatchObject({ exScore: null, bpi: null, logId: null });
     expect(Math.abs(unplayed.predicted!.exScore - scoreAt(2))).toBeLessThan(40);
     expect(played).toMatchObject({ exScore: scoreAt(2), clearState: "CLEAR", scoreAt: "2026-12-01" });
@@ -88,14 +91,14 @@ describe("getElementTendency", () => {
     h.scores["34"] = [score(0, 2)];
     const r = await getElementTendency("u", "34", "scratch");
     expect(r.songs!.every((s) => s.predicted === null)).toBe(true);
-    expect(find(r, "scratch")).toMatchObject({ verdict: null, scoreGap: null });
+    expect(find(r, "scratch")).toMatchObject({ verdict: null, bpiGap: null });
   });
 
-  it("スコアがなければ順位を出さない。INFINITAS では前作を見ない", async () => {
-    h.ranks = new Map([["total", { above: 4, others: 99 }]]);
-    h.scores["33"] = [score(0, 2)];
-    expect((await getElementTendency("u", "34")).overall.rank).toBeNull();
-    expect((await getElementTendency("u", "34")).usesPreviousVersion).toBe(true);
-    expect((await getElementTendency("u", "INF")).usesPreviousVersion).toBe(false);
+  it("そのバージョンのスコアがなければ、前作のスコアがあっても順位と差を出さない", async () => {
+    h.ranks = new Map([["scratch", { above: 4, others: 99 }]]);
+    h.scores["33"] = Array.from({ length: 50 }, (_, i) => score(i, 2));
+    const r = await getElementTendency("u", "34", "scratch");
+    expect(find(r, "scratch")).toMatchObject({ rank: null, bpiGap: null });
+    expect(r.songs!.every((s) => s.predicted !== null)).toBe(true);
   });
 });

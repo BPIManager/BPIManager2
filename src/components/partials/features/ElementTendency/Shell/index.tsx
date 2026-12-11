@@ -9,7 +9,7 @@ import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 interface TendencyShellProps {
   userId: string;
   title: string;
-  description: string;
+  description?: string;
   children: ReactNode;
 }
 

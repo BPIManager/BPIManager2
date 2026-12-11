@@ -16,10 +16,18 @@ export interface ElementTendency extends TendencyRank {
   songCount: number;
   playedCount: number;
   totalBpi: number;
-  /** 実力から見込まれるスコアとの差の平均（点）。比べられる曲がなければ null */
-  scoreGap: number | null;
+  /** その傾向の曲の単曲 BPI の平均の、☆12 全体の平均との差。比べられる曲がなければ null */
+  bpiGap: number | null;
   /** 差がばらつきより大きいときだけ strong / weak。曲が少なければ null */
   verdict: TendencyVerdict | null;
+}
+
+/** その曲が、要素ごとの総合 BPI に貢献した点数 */
+export interface SongContribution {
+  /** 未プレーなら null */
+  value: number | null;
+  /** 総合 BPI の計算で、その曲の重みが占める割合（0〜1） */
+  ratio: number;
 }
 
 export interface TendencySong extends SongWithScore {
@@ -28,18 +36,34 @@ export interface TendencySong extends SongWithScore {
   /** その要素が強い小節の割合（0〜1） */
   share: number;
   predicted: PredictedScore | null;
+  contribution: SongContribution;
 }
 
 export interface ElementTendencyResponse {
   version: string;
-  overall: TendencyRank & { totalBpi: number };
-  /** 予想に使ったスコアの数。少なすぎると予想を出さない */
-  observations: number;
-  /** 前作のスコアも使ったか */
-  usesPreviousVersion: boolean;
   elements: ElementTendency[];
   /** element を指定したときだけ、その要素の曲 */
   songs?: TendencySong[];
+}
+
+/** 要素ごとの総合 BPI のランキングの 1 行 */
+export interface ElementRankingEntry {
+  rank: number;
+  userId: string;
+  /** 非公開のユーザーは空 */
+  userName: string;
+  profileImage: string | null;
+  totalBpi: number;
+  /** 閲覧している本人か */
+  isSelf: boolean;
+  /** 傾向を表示している相手か */
+  isTarget: boolean;
+}
+
+export interface ElementRankingResponse {
+  /** 閲覧者のライバルと本人・表示している相手。ログインしていなければ null */
+  rivals: ElementRankingEntry[] | null;
+  global: ElementRankingEntry[];
 }
 
 export interface PredictedScoreResponse {

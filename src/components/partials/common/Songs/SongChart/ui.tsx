@@ -1,8 +1,8 @@
 import { ELEMENT_LABELS, type ElementId, type ElementSummary } from "@bpim/chart-detect";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
-import { formatSection, rankElements, topPercent } from "@/utils/songs/chartElements";
+import { formatSection, rankElements } from "@/utils/songs/chartElements";
 
-/** 主な要素と、☆12 の譜面の中での位置 */
+/** 主な要素 */
 export function MainElements({ summary }: { summary: ElementSummary[] }) {
   const main = rankElements(summary).flatMap((e) => summary.filter((s) => s.element === e && s.main));
   return (
@@ -10,9 +10,8 @@ export function MainElements({ summary }: { summary: ElementSummary[] }) {
       <h3 className="text-sm font-bold text-bpim-text">主な要素</h3>
       {main.length === 0 && <p className="text-xs text-bpim-muted">とくに多い要素はありません</p>}
       {main.map((s) => (
-        <p key={s.element} className="flex items-baseline gap-1.5 text-xs">
-          <span className="font-bold text-bpim-text">{ELEMENT_LABELS[s.element]}</span>
-          <span className="text-bpim-muted">☆12の上位{topPercent(Math.max(s.average, s.element === "jack" ? s.strength : 0))}%</span>
+        <p key={s.element} className="text-xs font-bold text-bpim-text">
+          {ELEMENT_LABELS[s.element]}
         </p>
       ))}
     </div>

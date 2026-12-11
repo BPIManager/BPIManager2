@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
+import type { ElementId } from "@bpim/chart-detect";
+import ElementAccordion from "@/components/partials/common/Songs/ElementAccordion";
 import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
@@ -14,7 +15,7 @@ interface SongPracticeProps {
   onOpen?: (song: PracticeSong, element: ElementId) => void;
 }
 
-/** その譜面の主な要素を練習できる曲 */
+/** その譜面の主な要素を練習できる曲。要素ごとにたたんで並べる */
 function SongPractice({ practice, level, onOpen }: SongPracticeProps) {
   const choices = PRACTICE_LEVELS.filter((l) => l <= level);
   const [levels, setLevels] = useState<readonly number[]>(choices);
@@ -22,20 +23,24 @@ function SongPractice({ practice, level, onOpen }: SongPracticeProps) {
   const groups = practice.map((g) => ({ ...g, songs: g.songs.filter((s) => levels.includes(s.difficultyLevel)) })).filter((g) => g.songs.length > 0);
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-xs text-bpim-muted">この曲の主な要素ごとに、その要素が中心の曲を選び、練習に向いている順に並べています。☆{level}からは、この曲より簡単な曲だけを選びます。</p>
       <LevelCheckboxes levels={choices} selected={levels} onToggle={toggle} />
       {groups.length === 0 ? (
         <p className="py-8 text-center text-sm text-bpim-muted">{levels.length === 0 ? "レベルを選んでください" : "練習曲が見つかりませんでした"}</p>
       ) : (
-        groups.map(({ element, songs }) => (
-          <section key={element} className="flex flex-col gap-2">
-            <h3 className="text-xs font-bold text-bpim-muted">{ELEMENT_LABELS[element]}</h3>
-            <ul className="flex flex-col gap-2">
-              {songs.map((s) => (
-                <PracticeSongRow key={s.songId} song={s} element={element} onOpen={onOpen && (() => onOpen(s, element))} />
-              ))}
-            </ul>
-          </section>
-        ))
+        <ElementAccordion
+          items={groups.map(({ element, songs }) => ({
+            key: element,
+            count: songs.length,
+            content: (
+              <ul className="flex flex-col gap-2">
+                {songs.map((s) => (
+                  <PracticeSongRow key={s.songId} song={s} element={element} onOpen={onOpen && (() => onOpen(s, element))} />
+                ))}
+              </ul>
+            ),
+          }))}
+        />
       )}
     </div>
   );

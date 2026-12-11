@@ -11,6 +11,7 @@ export * from "./availablePeriods";
 export * from "./bpiBoxStats";
 export * from "./bpmBpiDistribution";
 export * from "./djRankDistribution";
+export * from "./elementRanking";
 export * from "./elements";
 export * from "./monthlyReviewV2";
 export * from "./neighborRecommended";

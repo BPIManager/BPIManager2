@@ -10,6 +10,7 @@ import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { ChartElements, SongChart } from "@/services/swr/songs/chart";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { rankElements } from "@/utils/songs/chartElements";
+import { tempoChanges } from "@/utils/songs/tempoChanges";
 import ElementGraph from "./ElementGraph";
 import SpotComments, { type ChartComments } from "./SpotComments";
 import { MainElements, SelectedSections } from "./ui";
@@ -32,7 +33,8 @@ type Slots = (ElementId | null)[];
 function initialSlots(elements: ChartElements | null, element?: ElementId): Slots {
   const summary = elements?.summary ?? [];
   const main = rankElements(summary).filter((e) => summary.some((s) => s.element === e && s.main));
-  const picked = element ? [element] : main;
+  // 主な要素でないものを選んで開いたときは、主な要素の最後の枠と入れ替える
+  const picked = element && !main.includes(element) ? [...main.slice(0, ELEMENT_SLOTS.length - 1), element] : main;
   return ELEMENT_SLOTS.map((_, i) => picked[i] ?? null);
 }
 
@@ -86,6 +88,7 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
     setSpot(at);
   }, []);
 
+  const tempos = useMemo(() => tempoChanges(chart), [chart]);
   const frames = useMemo(() => {
     if (!elements) return [];
     const { analysis, ranks } = elements;
@@ -127,7 +130,7 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
           )}
         </div>
         {comments && <p className="text-xs text-bpim-muted">譜面を押すと、その場所にコメントを付けられます</p>}
-        <ChartView chart={chart} markOf={markOf} frames={frames} focus={shown} pins={pins} spot={spot} onSpot={comments && openSpot} />
+        <ChartView chart={chart} markOf={markOf} frames={frames} tempos={tempos} focus={shown} pins={pins} spot={spot} onSpot={comments && openSpot} />
         {comments && <SpotComments spot={spot} anchor={anchor} comments={comments} onClose={() => setSpot(null)} />}
       </section>
     </div>

@@ -105,20 +105,11 @@ export function fitSkill(observations: SkillObservation[], songs: Map<number, Sk
   return { theta, spread: Math.max(Math.sqrt(unexplained / totalWeight), MIN_SPREAD) };
 }
 
-/**
- * 実力から見込まれるスコアと、その幅。
- * @param shift 見込みからずらす量（このプレイヤーのばらつき単位）
- */
-export function predictScore(model: SkillModel, song: SkillSong, x: number[], shift = 0) {
+/** 実力から見込まれるスコアと、その幅 */
+export function predictScore(model: SkillModel, song: SkillSong, x: number[]) {
   const max = song.notes * 2;
   const sd = model.spread * Math.sqrt(varianceOf(song));
-  const t = song.mu + song.sigma * predictZ(model.theta, x) + shift * sd;
+  const t = song.mu + song.sigma * predictZ(model.theta, x);
   const at = (v: number) => Math.min(Math.max(max - Math.exp(-v), 0), max);
   return { exScore: at(t), low: at(t - sd), high: at(t + sd) };
-}
-
-/** 見込みからのずれ（このプレイヤーのばらつき単位） */
-export function residualOf(model: SkillModel, song: SkillSong, x: number[], exScore: number): number {
-  const t = song.mu + song.sigma * predictZ(model.theta, x);
-  return (tOf(exScore, song.notes * 2) - t) / (model.spread * Math.sqrt(varianceOf(song)) || 1);
 }

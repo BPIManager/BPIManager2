@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SongWithScore } from "@/types/songs/score";
 import type { TendencySong } from "@/types/stats/elementTendency";
 import { sortSongs } from "@/utils/songs/sort";
-import { formatGap, gainOf, pickTendencySongs, toSongTendencies } from "@/utils/stats/elementTendency";
+import { nextContributionSort, sortContributions, formatGap, gainOf, pickTendencySongs, toSongTendencies } from "@/utils/stats/elementTendency";
 
 const predicted = (exScore: number) => ({ exScore, low: 0, high: 0, bpi: exScore / 100 });
 const tendencySongs = [
@@ -43,4 +43,24 @@ it("gainOf / formatGap", () => {
   expect(gainOf(100, null)).toBeNull();
   expect(gainOf(1000, predicted(1100))).toBe(100);
   expect([5, 0, -5].map(formatGap)).toEqual(["+5", "0", "-5"]);
+});
+
+describe("sortContributions", () => {
+  const song = (title: string, bpi: number | null, value: number | null, ratio: number) => ({ title, bpi, contribution: { value, ratio } });
+  const songs = [song("B", 10, 1, 0.2), song("A", 30, 3, 0.1), song("D", null, null, 0.3), song("C", null, null, 0.4)];
+  const titles = (key: "title" | "bpi" | "value" | "ratio", isDesc: boolean) => sortContributions(songs, { key, isDesc }).map((s) => s.title).join("");
+
+  it("列ごとに並べ替え、未プレーの曲は BPI・貢献では最後に置く", () => {
+    expect(titles("value", true)).toBe("ABCD");
+    expect(titles("value", false)).toBe("BACD");
+    expect(titles("bpi", false)).toBe("BACD");
+    expect(titles("ratio", true)).toBe("CDBA");
+    expect(titles("title", true)).toBe("DCBA");
+  });
+
+  it("同じ列を押すと向きが変わり、曲名は昇順から始まる", () => {
+    expect(nextContributionSort({ key: "value", isDesc: true }, "value")).toEqual({ key: "value", isDesc: false });
+    expect(nextContributionSort({ key: "value", isDesc: true }, "title")).toEqual({ key: "title", isDesc: false });
+    expect(nextContributionSort({ key: "title", isDesc: false }, "ratio")).toEqual({ key: "ratio", isDesc: true });
+  });
 });

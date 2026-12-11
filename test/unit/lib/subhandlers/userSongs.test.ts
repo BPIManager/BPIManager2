@@ -94,6 +94,6 @@ describe("handleUserSongSimilar", () => {
       req({ userId: "t", songId: "9", version: "31", limit: "999" }),
       access,
     );
-    expect(findSimilarSongsMock).toHaveBeenCalledWith(9, "31", 50);
+    expect(findSimilarSongsMock).toHaveBeenCalledWith(9, "31", { limit: 50 });
   });
 });

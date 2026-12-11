@@ -14,7 +14,7 @@ interface PracticeFilterProps {
 export function PracticeFilter({ element, levels, onElement, onToggleLevel }: PracticeFilterProps) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-      <p className="text-xs text-bpim-muted">練習したい要素を選ぶと、その要素が強い曲を強い順に並べます</p>
+      <p className="text-xs text-bpim-muted">選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています</p>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="要素">
         {SONG_ELEMENTS.map((e) => (
           <button

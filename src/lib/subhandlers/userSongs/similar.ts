@@ -24,6 +24,6 @@ export async function handleUserSongSimilar(
   const rawLimit = parseInt(String(req.query.limit ?? "10"), 10);
   const limit = isNaN(rawLimit) || rawLimit < 1 ? 10 : Math.min(rawLimit, 50);
 
-  const result = await findSimilarSongs(songIdNum, version, limit);
+  const result = await findSimilarSongs(songIdNum, version, { limit });
   return { result: ok(result), targetUserId, viewerId };
 }

@@ -1,6 +1,6 @@
 import type { ElementId } from "@bpim/chart-detect";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
-import { SONG_ELEMENTS, TENDENCY_MIN_SHARE, TENDENCY_MIN_STRENGTH, isSongElement } from "@/constants/iidx/songElements";
+import { SONG_ELEMENTS, isSongElement } from "@/constants/iidx/songElements";
 import { allSongsRepo } from "@/lib/db/domains/allSongs";
 import { chartElementsRepo } from "@/lib/db/domains/chartElements";
 import type { SongElements } from "@/types/songs/songElements";
@@ -68,6 +68,3 @@ export async function withElements<T extends { title: string; difficulty: string
   const profiles = await getElementProfiles();
   return songs.map((s) => ({ ...s, elements: toSongElements(profiles.get(chartKey(s))) }));
 }
-
-/** その要素の曲として数えるか */
-export const hasTendency = (v: ElementValue | undefined): boolean => !!v && (v.isMain || (v.strength >= TENDENCY_MIN_STRENGTH && v.share >= TENDENCY_MIN_SHARE));

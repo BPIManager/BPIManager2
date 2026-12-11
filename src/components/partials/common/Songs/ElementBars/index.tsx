@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { cn } from "@/lib/utils";
 import type { SongElement } from "@/types/songs/songElements";
-import { sharePercent, topPercent } from "@/utils/songs/chartElements";
+import { sharePercent } from "@/utils/songs/chartElements";
 
 interface ElementBarsProps {
   elements: SongElement[];
@@ -13,9 +13,9 @@ interface ElementBarsProps {
   onOpen?: (element: SongElement) => void;
 }
 
-const ROW = "grid w-full grid-cols-[4.5rem_1fr_2.5rem_5rem] items-center gap-2 rounded-md py-1 text-left text-xs transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
+const ROW = "grid w-full grid-cols-[4.5rem_1fr_2.5rem] items-center gap-2 rounded-md py-1 text-left text-xs transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
 
-/** 要素ごとの、強い小節の割合と、☆12 の中での強さの順位。割合の大きい順 */
+/** 要素ごとの、強い小節の割合。大きい順 */
 function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
   const present = elements.filter((e) => sharePercent(e.share) > 0);
   if (present.length === 0) return <p className="text-xs text-bpim-muted">目立つ傾向はありません</p>;
@@ -43,7 +43,6 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
                 <span className={cn("block h-full rounded-full", e.isMain ? "bg-bpim-primary" : "bg-bpim-primary/40")} style={{ width: `${sharePercent(e.share)}%` }} />
               </span>
               <span className="text-right font-mono text-bpim-text">{sharePercent(e.share)}%</span>
-              <span className="text-right text-bpim-muted">上位{topPercent(e.strength)}%</span>
             </>,
           )}
         </li>

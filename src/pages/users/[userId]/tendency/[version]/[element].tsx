@@ -16,7 +16,7 @@ export default function TendencyElementPage() {
   const title = isSongElement(element) ? `${ELEMENT_LABELS[element]}の傾向` : t("page.tendency.title");
 
   return (
-    <TendencyShell userId={userId} title={title} description={t("page.tendency.desc")}>
+    <TendencyShell userId={userId} title={title}>
       {isSongElement(element) ? <TendencyDetail key={element} userId={userId} version={version} element={element} /> : <FetchErrorState error={{ status: 404 }} className="min-h-64" />}
     </TendencyShell>
   );

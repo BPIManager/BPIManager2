@@ -3,6 +3,7 @@ import FetchErrorState from "@/components/partials/common/ErrorStates/FetchError
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";
 import { tendencyHref } from "@/utils/stats/elementTendency";
+import EbpiGuide from "../EbpiGuide";
 import TendencyOverviewSkeleton from "./skeleton";
 import TendencyOverviewView, { VersionSelect } from "./ui";
 
@@ -13,7 +14,10 @@ function TendencyOverview({ userId, version }: { userId: string; version: string
 
   return (
     <div className="@container flex flex-col gap-4">
-      <VersionSelect version={version} onChange={(v) => router.push(tendencyHref(userId, v))} />
+      <div className="flex items-end gap-2">
+        <VersionSelect version={version} onChange={(v) => router.push(tendencyHref(userId, v))} />
+        <EbpiGuide />
+      </div>
       {isError ? (
         <FetchErrorState error={isError} className="min-h-64" />
       ) : isLoading || !data ? (
