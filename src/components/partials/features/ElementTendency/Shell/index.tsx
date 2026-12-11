@@ -28,7 +28,7 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   }
 
   return (
-    <UserProfileLayout userId={userId} currentTab="">
+    <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
       <div className="flex flex-col gap-4">
         <h1 className="text-xl font-bold text-bpim-text">{title}</h1>
