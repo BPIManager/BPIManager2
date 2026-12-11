@@ -12,6 +12,7 @@ import {
   soleSortOptions,
   sortOptions,
   sortOrderOptions,
+  tendencySortOptions,
 } from "@/constants/ui/sort";
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
@@ -56,8 +57,10 @@ interface SongFilterBarProps {
   withScoreRate?: boolean;
   /** 目標までの距離などのソートを追加する（一覧の曲に `goal` があるとき） */
   withGoalSort?: boolean;
+  /** 伸びしろ・要素の強さのソートを追加する（一覧の曲に `tendency` があるとき） */
+  withTendencySort?: boolean;
   currentVersion?: string;
-  /** LEVELチェックボックスの選択肢（既定: ☆11/12。全曲ページでは☆1〜12を渡す） */
+  /** LEVELチェックボックスの選択肢（1 つなら出さない。既定: ☆11/12。全曲ページでは☆1〜12を渡す） */
   levelItems?: number[];
   /** DIFFICULTYチェックボックスの選択肢（既定: HYPER/ANOTHER/LEGGENDARIA。全曲ページではBEGINNER/NORMALも渡す） */
   difficultyItems?: string[];
@@ -81,6 +84,7 @@ const SongFilterBar = ({
   withPlayStateFilter = false,
   withScoreRate = false,
   withGoalSort = false,
+  withTendencySort = false,
   currentVersion,
   levelItems = [11, 12],
   difficultyItems = IIDX_DIFFICULTIES,
@@ -137,6 +141,7 @@ const SongFilterBar = ({
         ]
       : [
           ...(withGoalSort ? translateOpts(goalSortOptions) : []),
+          ...(withTendencySort ? translateOpts(tendencySortOptions) : []),
           ...translateOpts(soleSortOptions),
           ...(withScoreRate ? translateOpts([scoreRateSortOption]) : []),
           ...translateOpts(sortOptions),
@@ -149,7 +154,7 @@ const SongFilterBar = ({
     return filtered;
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
      // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [withRivals, withScoreRate, withGoalSort, hasCompare, excludeSortKeys, targetCount, t]);
+  }, [withRivals, withScoreRate, withGoalSort, withTendencySort, hasCompare, excludeSortKeys, targetCount, t]);
 
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";
@@ -278,15 +283,17 @@ const SongFilterBar = ({
       </div>
 
       <div className="flex gap-6 flex-wrap items-center">
-        <FilterCheckboxGroup
-          label="LEVEL"
-          items={levelItems}
-          selected={params.levels}
-          onToggle={(v) =>
-            onParamsChange({ levels: toggleArrayItem(params.levels, v) })
-          }
-          getLabel={(v) => `☆${v}`}
-        />
+        {levelItems.length > 1 && (
+          <FilterCheckboxGroup
+            label="LEVEL"
+            items={levelItems}
+            selected={params.levels}
+            onToggle={(v) =>
+              onParamsChange({ levels: toggleArrayItem(params.levels, v) })
+            }
+            getLabel={(v) => `☆${v}`}
+          />
+        )}
         <FilterCheckboxGroup
           label="DIFFICULTY"
           items={difficultyItems}

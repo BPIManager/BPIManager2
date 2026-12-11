@@ -1,22 +1,12 @@
 ﻿import { useState, useCallback } from "react";
 import { ThumbsUp, ThumbsDown } from "lucide-react";
 import { useUser } from "@/contexts/users/UserContext";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
-import { SONG_ATTRIBUTES_GLOBAL } from "@/constants/iidx/songAttributes";
+import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import { Badge } from "@/components/ui/badge";
 import { API_PREFIX } from "@/constants/logic/apiEndpoints";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketSongResult, ScoreMode } from "@/types/tickets";
-
-function buildRadarData(song: TicketSongResult): Record<string, number> {
-  return Object.fromEntries(
-    SONG_ATTRIBUTES_GLOBAL.map(({ dbKey, label }) => [
-      label,
-      (song[dbKey as keyof TicketSongResult] as number | null) ?? 0,
-    ]),
-  );
-}
 
 interface SongCardProps {
   song: TicketSongResult;
@@ -28,13 +18,10 @@ interface SongCardProps {
 function SongCard({ song, totalBpi, ticketId, scoreMode }: SongCardProps) {
   const { fbUser } = useUser();
   const { t } = useTranslation();
-  const [showRadar, setShowRadar] = useState(false);
   const [myVote, setMyVote] = useState<"upvote" | "downvote" | null>(song.myVote);
   const [upvoteCount, setUpvoteCount] = useState(song.upvoteCount);
   const [downvoteCount, setDownvoteCount] = useState(song.downvoteCount);
 
-  const radarData = buildRadarData(song);
-  const hasAttributes = Object.values(radarData).some((v) => v > 0);
   const bpiGapPositive = song.bpiGap != null && song.bpiGap > 0;
   const isLoggedIn = !!fbUser;
 
@@ -189,26 +176,7 @@ function SongCard({ song, totalBpi, ticketId, scoreMode }: SongCardProps) {
         )}
       </div>
 
-      {hasAttributes && (
-        <button
-          className="text-xs text-bpim-primary hover:underline text-left"
-          onClick={() => setShowRadar((v) => !v)}
-        >
-          {showRadar ? t("tickets.hideRadar") : t("tickets.showAttributes")}
-        </button>
-      )}
-
-      {showRadar && hasAttributes && (
-        <div className="w-full">
-          <RadarSectionChart
-            data={{}}
-            rivalData={radarData}
-            rivalOnly
-            songAttr
-            miniHeight={220}
-          />
-        </div>
-      )}
+      <ElementChips elements={song.elements} />
     </div>
   );
 }

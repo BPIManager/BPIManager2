@@ -26,3 +26,6 @@ export const TIMING_STROKE: Record<Timing, string> = { fast: "stroke-cyan-300", 
 
 /** 譜面の表示（textage と同じ色分け）。皿・白鍵・黒鍵・レーンの地 */
 export const NOTE_FILL = { scratch: "fill-red-500", white: "fill-slate-100", blue: "fill-blue-500", lane: "fill-slate-950" } as const;
+
+/** 譜面のノーツの色（textage と同じ）。皿は赤、白鍵（奇数）は白、黒鍵（偶数）は青 */
+export const noteFill = (lane: number) => (lane === 0 ? NOTE_FILL.scratch : lane % 2 ? NOTE_FILL.white : NOTE_FILL.blue);

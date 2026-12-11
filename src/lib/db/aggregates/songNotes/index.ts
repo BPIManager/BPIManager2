@@ -8,6 +8,8 @@ export interface RecentNoteRow {
   difficulty: string;
   difficultyLevel: number;
   body: string;
+  measure: number | null;
+  pos: number | null;
   authorTotalBpi: number | null;
   upvoteCount: number;
   createdAt: Date;
@@ -16,6 +18,9 @@ export interface RecentNoteRow {
 export interface SongNoteRow {
   id: number;
   body: string;
+  /** 譜面の上の位置（小節と、小節の中の位置）。譜面全体へのメモは null */
+  measure: number | null;
+  pos: number | null;
   authorTotalBpi: number | null;
   upvoteCount: number;
   upvoted: boolean;
@@ -40,6 +45,8 @@ class SongNotesAggregateRepository {
         "sn.id",
         "sn.userId",
         "sn.body",
+        "sn.measure",
+        "sn.pos",
         "sn.createdAt",
         "sn.updatedAt",
       ])
@@ -77,6 +84,8 @@ class SongNotesAggregateRepository {
     return rows.map((r) => ({
       id: r.id,
       body: r.body,
+      measure: r.measure,
+      pos: r.pos,
       authorTotalBpi:
         r.authorTotalBpi !== null ? Number(r.authorTotalBpi) : null,
       upvoteCount: Number(r.upvoteCount),
@@ -102,6 +111,8 @@ class SongNotesAggregateRepository {
         "s.difficulty",
         "s.difficultyLevel",
         "sn.body",
+        "sn.measure",
+        "sn.pos",
         "sn.createdAt",
       ])
       .select((eb) => [
@@ -137,6 +148,8 @@ class SongNotesAggregateRepository {
       difficulty: r.difficulty,
       difficultyLevel: r.difficultyLevel,
       body: r.body,
+      measure: r.measure,
+      pos: r.pos,
       authorTotalBpi:
         r.authorTotalBpi !== null ? Number(r.authorTotalBpi) : null,
       upvoteCount: Number(r.upvoteCount),

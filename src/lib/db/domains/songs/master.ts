@@ -6,7 +6,6 @@ import { IIDXVersion } from "@/types/iidx/version";
 import { SongMaster } from "@/types/songs/master";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { currentSongDefSubquery } from "@/lib/db/shared/songDef";
-import { SONG_ATTRIBUTE_SELECT_COLUMNS } from "@/lib/db/shared/songAttributes";
 
 /** 楽曲マスタのプロセス内キャッシュの有効期間。定義更新（外部の計算ジョブがDBを書く）の反映遅延の上限 */
 const SONG_MASTER_TTL_MS = 10 * 60 * 1000;
@@ -164,7 +163,7 @@ class SongMasterRepository {
    * 指定 songId の楽曲詳細を取得する。
    *
    * @param songId - 楽曲 ID
-   * @returns 楽曲詳細（属性情報含む）、存在しない場合は undefined
+   * @returns 楽曲詳細、存在しない場合は undefined
    */
   async getSongById(songId: number) {
     return await db
@@ -176,7 +175,6 @@ class SongMasterRepository {
             .as("def"),
         (join) => join.onRef("def.songId", "=", "s.songId"),
       )
-      .leftJoin("songAttributes as a", "a.songId", "s.songId")
       .select([
         "s.songId",
         "s.title",
@@ -187,7 +185,6 @@ class SongMasterRepository {
         "s.textage",
         "def.wrScore",
         "def.kaidenAvg",
-        ...SONG_ATTRIBUTE_SELECT_COLUMNS,
       ])
       .where("s.songId", "=", songId)
       .executeTakeFirst();
@@ -199,7 +196,7 @@ class SongMasterRepository {
   async getTitleDifficultyLevel(songId: number) {
     return await db
       .selectFrom("songs")
-      .select(["title", "difficulty", "difficultyLevel"])
+      .select(["title", "difficulty", "difficultyLevel", "textage"])
       .where("songId", "=", songId)
       .executeTakeFirst();
   }

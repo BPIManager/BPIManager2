@@ -9,7 +9,6 @@ import { AllDifficulties } from "./songs/allSongs";
 export interface Database {
   songs: Songs;
   songDef: SongDef;
-  songAttributes: SongAttributes;
   users: Users;
   scores: Scores;
   logs: Logs;
@@ -17,6 +16,7 @@ export interface Database {
   apiKeys: ApiKeys;
   follows: Follows;
   userRadarCache: UserRadarCache;
+  userElementCache: UserElementCache;
   songRankingCache: SongRankingCache;
   notifications: Notifications;
   userRoles: UserRoles;
@@ -35,6 +35,7 @@ export interface Database {
   songNotes: SongNotesTable;
   songNoteUpvotes: SongNoteUpvotesTable;
   songPatterns: SongPatternsTable;
+  chartElements: ChartElementsTable;
   songPatternVotes: SongPatternVotesTable;
   iidxTower: IidxTowerTable;
   topRankers: TopRankersTable;
@@ -272,6 +273,14 @@ export interface UserRadarCache {
   version: string;
 }
 
+export interface UserElementCache {
+  element: string;
+  totalBpi: Decimal;
+  updatedAt: Generated<Date>;
+  userId: string;
+  version: string;
+}
+
 export interface SongRankingCache {
   userId: string;
   version: string;
@@ -438,35 +447,6 @@ export interface OptimizeGoalStepsTable {
   isRadarStrength: Generated<number>;
 }
 
-export interface SongAttributes {
-  songId: number;
-  // Profile (相対評価: 0-100)
-  p_intensity: Generated<number | null>;
-  p_scratch: Generated<number | null>;
-  p_soflan: Generated<number | null>;
-  p_cn: Generated<number | null>;
-  p_udeoshi: Generated<number | null>;
-  p_chord: Generated<number | null>;
-  p_delay: Generated<number | null>;
-  p_scratch_complex: Generated<number | null>;
-  p_tateren: Generated<number | null>;
-  p_trill_denim: Generated<number | null>;
-  p_peak: Generated<number | null>;
-  // Global (絶対評価: 0-200)
-  g_intensity: Generated<number | null>;
-  g_scratch: Generated<number | null>;
-  g_soflan: Generated<number | null>;
-  g_cn: Generated<number | null>;
-  g_udeoshi: Generated<number | null>;
-  g_chord: Generated<number | null>;
-  g_delay: Generated<number | null>;
-  g_scratch_complex: Generated<number | null>;
-  g_tateren: Generated<number | null>;
-  g_trill_denim: Generated<number | null>;
-  g_peak: Generated<number | null>;
-  updatedAt: Generated<Date>;
-}
-
 export type UserStatusLog = Selectable<UserStatusLogs>;
 export type NewUserStatusLog = Insertable<UserStatusLogs>;
 export type TotalBPILog = Selectable<Logs>;
@@ -509,15 +489,14 @@ export type OptimizeGoalUpdate = Updateable<OptimizeGoalsTable>;
 export type OptimizeGoalStep = Selectable<OptimizeGoalStepsTable>;
 export type NewOptimizeGoalStep = Insertable<OptimizeGoalStepsTable>;
 export type OptimizeGoalStepUpdate = Updateable<OptimizeGoalStepsTable>;
-export type SongAttribute = Selectable<SongAttributes>;
-export type NewSongAttribute = Insertable<SongAttributes>;
-export type SongAttributeUpdate = Updateable<SongAttributes>;
 
 export interface SongNotesTable {
   id: Generated<number>;
   songId: number;
   userId: string;
   body: string;
+  measure: number | null;
+  pos: number | null;
   createdAt: Generated<Date>;
   updatedAt: Generated<Date>;
 }
@@ -534,6 +513,19 @@ export type NewSongNote = Insertable<SongNotesTable>;
 export type SongNoteUpdate = Updateable<SongNotesTable>;
 export type SongNoteUpvote = Selectable<SongNoteUpvotesTable>;
 export type NewSongNoteUpvote = Insertable<SongNoteUpvotesTable>;
+
+/** 譜面の要素（縦連・皿など）の強さ。songId は allSongs.songId */
+export interface ChartElementsTable {
+  songId: number;
+  element: string;
+  strength: number;
+  average: number;
+  share: number;
+  isMain: number;
+  sections: ColumnType<{ from: number; to: number; strength: number }[], string, string>;
+  detectVersion: number;
+  updatedAt: Generated<Date>;
+}
 
 export interface SongPatternsTable {
   songId: number;

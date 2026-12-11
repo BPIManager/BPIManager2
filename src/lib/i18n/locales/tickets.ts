@@ -149,18 +149,6 @@ export const ticketsTranslations = {
     "zh-TW": "配置分數",
     ko: "배치 점수",
   },
-  "tickets.hideRadar": {
-    ja: "レーダーチャートを隠す",
-    en: "Hide Radar",
-    "zh-TW": "隱藏雷達圖",
-    ko: "레이더 차트 숨기기",
-  },
-  "tickets.showAttributes": {
-    ja: "楽曲属性を表示",
-    en: "Show Attributes",
-    "zh-TW": "顯示樂曲屬性",
-    ko: "악곡 속성 표시",
-  },
   "tickets.singleBpi": {
     ja: "単曲BPI:",
     en: "Song BPI:",

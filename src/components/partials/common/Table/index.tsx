@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { SongWithScore } from "@/types/songs/score";
 import type { GoalSongStep } from "@/types/songs/goal";
+import type { SongTendency } from "@/types/songs/tendency";
 import { pickGoalSongs } from "@/utils/goals/progress";
+import { pickTendencySongs } from "@/utils/stats/elementTendency";
+import { TENDENCY_LEVEL } from "@/constants/iidx/songElements";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { useMergedCompareSongs } from "@/hooks/table/useMergedCompareSongs";
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
@@ -33,16 +36,27 @@ const GOAL_DEFAULT_FILTERS = {
   sortKey: "goalOrder",
   sortOrder: "asc",
 } as const;
+const TENDENCY_DEFAULT_FILTERS = {
+  ...DEFAULT_FILTERS,
+  sortKey: "tendencyGain",
+  sortOrder: "desc",
+} as const;
+const TENDENCY_LEVELS = [TENDENCY_LEVEL];
 
 const SongsTable = ({
   userId,
   version,
   goalSteps,
+  tendencies,
+  onScoreSaved,
 }: {
   userId: string | undefined;
   version?: string;
   /** 指定すると目標に含まれる曲だけを出し、各曲に目標までの距離を表示する */
   goalSteps?: GoalSongStep[];
+  /** 指定すると含まれる曲だけを出し、各曲に要素の強さと予想スコアを表示する（songId → 値） */
+  tendencies?: Map<number, SongTendency>;
+  onScoreSaved?: () => void;
 }) => {
   const { t } = useTranslation();
   const { fbUser } = useUser();
@@ -75,8 +89,9 @@ const SongsTable = ({
       playedSongs && includeUnplayed
         ? [...playedSongs, ...(unplayedSongs ?? [])]
         : playedSongs;
-    return all && goalSteps ? pickGoalSongs(all, goalSteps) : all;
-  }, [playedSongs, unplayedSongs, includeUnplayed, goalSteps]);
+    if (all && goalSteps) return pickGoalSongs(all, goalSteps);
+    return all && tendencies ? pickTendencySongs(all, tendencies) : all;
+  }, [playedSongs, unplayedSongs, includeUnplayed, goalSteps, tendencies]);
   const isLoading = playedLoading || (includeUnplayed && unplayedLoading);
 
   const {
@@ -87,7 +102,7 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
-  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : DEFAULT_FILTERS);
+  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : tendencies ? TENDENCY_DEFAULT_FILTERS : DEFAULT_FILTERS);
 
   const { compareData, compareError, isCompareLoading } = useCompareScores(
     userId,
@@ -127,8 +142,10 @@ const SongsTable = ({
         withScoreRate
         withPlayStateFilter
         // 目標の進捗は最新バージョンのスコアで測るため、表示バージョンは切り替えさせない
-        disableVersionSelect={!!goalSteps}
+        disableVersionSelect={!!goalSteps || !!tendencies}
         withGoalSort={!!goalSteps}
+        withTendencySort={!!tendencies}
+        levelItems={tendencies ? TENDENCY_LEVELS : undefined}
         currentVersion={currentVersion}
       />
 
@@ -185,6 +202,7 @@ const SongsTable = ({
           onSaved={() => {
             void refresh();
             if (includeUnplayed) void refreshUnplayed();
+            onScoreSaved?.();
           }}
           subjectUser={
             isOtherUser

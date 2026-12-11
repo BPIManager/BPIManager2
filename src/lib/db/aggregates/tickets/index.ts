@@ -12,7 +12,7 @@ class TicketsRepository {
     return row ? Number(row.totalBpi) : null;
   }
 
-  // songPatterns・songs・songAttributes・scores・songPatternVotesを横断JOIN
+  // songPatterns・songs・scores・songPatternVotesを横断JOIN
   // した投票付きチケット候補一覧のため、直接クエリを維持する。
   async getTopSongsForTicket(
     pattern: string,
@@ -21,7 +21,7 @@ class TicketsRepository {
     totalBpi: number | null,
     offset: number = 0,
     scoreMode: "relative" | "raw" = "relative",
-  ): Promise<{ items: TicketSongResult[]; hasMore: boolean }> {
+  ): Promise<{ items: Omit<TicketSongResult, "elements">[]; hasMore: boolean }> {
     const latestScores = db
       .selectFrom("scores")
       .select([
@@ -42,7 +42,6 @@ class TicketsRepository {
     const rows = await db
       .selectFrom("songPatterns as sp")
       .innerJoin("songs as s", "s.songId", "sp.songId")
-      .leftJoin("songAttributes as sa", "sa.songId", "sp.songId")
       .leftJoin(latestScores.as("sc"), (join) =>
         join.onRef("sc.songId", "=", "sp.songId").on("sc.rn", "=", 1),
       )
@@ -61,15 +60,6 @@ class TicketsRepository {
         "sc.exScore",
         "sc.bpi",
         "sc.clearState",
-        "sa.g_scratch",
-        "sa.g_soflan",
-        "sa.g_cn",
-        "sa.g_chord",
-        "sa.g_intensity",
-        "sa.g_delay",
-        "sa.g_tateren",
-        "sa.g_trill_denim",
-        "sa.g_peak",
         "mp.maxScore as maxPatternScore",
       ])
       .select(() => [
@@ -111,15 +101,6 @@ class TicketsRepository {
       upvoteCount: Number(r.upvoteCount),
       downvoteCount: Number(r.downvoteCount),
       myVote: r.myVote ?? null,
-      g_scratch: r.g_scratch != null ? Number(r.g_scratch) : null,
-      g_soflan: r.g_soflan != null ? Number(r.g_soflan) : null,
-      g_cn: r.g_cn != null ? Number(r.g_cn) : null,
-      g_chord: r.g_chord != null ? Number(r.g_chord) : null,
-      g_intensity: r.g_intensity != null ? Number(r.g_intensity) : null,
-      g_delay: r.g_delay != null ? Number(r.g_delay) : null,
-      g_tateren: r.g_tateren != null ? Number(r.g_tateren) : null,
-      g_trill_denim: r.g_trill_denim != null ? Number(r.g_trill_denim) : null,
-      g_peak: r.g_peak != null ? Number(r.g_peak) : null,
     }));
 
     return { items, hasMore };

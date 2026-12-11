@@ -25,3 +25,6 @@ export function buildChartViewerUrl(
   if (!suffix) return null;
   return `https://textage-chart-viewer.vercel.app/chart/${base}/${suffix}`;
 }
+
+/** textage の URL（`10/innocent.html?1AC00`）から、譜面ページのパスだけを取り出す */
+export const textagePagePath = (textage: string): string | null => /^(\w+\/[\w.-]+\.html)(\?|$)/.exec(textage)?.[1] ?? null;

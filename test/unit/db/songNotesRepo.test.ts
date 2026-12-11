@@ -18,6 +18,13 @@ describe("songNotesRepo.createNote", () => {
     dbHolder.current = createDbSpy({ insertId: 42n });
     const result = await songNotesRepo.createNote(1, "user-1", "本文");
     expect(result).toBe(42);
+    expect(callsFor(dbHolder.current.calls, "values")[0].args).toEqual([{ songId: 1, userId: "user-1", body: "本文", measure: null, pos: null }]);
+  });
+
+  it("譜面の上の位置を付けて保存すること", async () => {
+    dbHolder.current = createDbSpy({ insertId: 43n });
+    await songNotesRepo.createNote(1, "user-1", "本文", { measure: 35, pos: 64 });
+    expect(callsFor(dbHolder.current.calls, "values")[0].args).toEqual([{ songId: 1, userId: "user-1", body: "本文", measure: 35, pos: 64 }]);
   });
 });
 

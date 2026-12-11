@@ -11,6 +11,9 @@ export interface RecentNote {
   difficulty: string;
   difficultyLevel: number;
   body: string;
+  /** 譜面の上の位置。譜面全体へのメモは null */
+  measure: number | null;
+  pos: number | null;
   authorTotalBpi: number | null;
   upvoteCount: number;
   createdAt: string;

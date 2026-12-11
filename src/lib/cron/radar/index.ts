@@ -1,4 +1,6 @@
 import { calculateRadar, buildRadarSongMaster } from "@/lib/radar/calculator";
+import { buildElementSongs, calculateElementBpis } from "@/lib/elementTendency/elements";
+import { getElementProfiles } from "@/lib/songElements/profiles";
 import { computeCanonicalTotalBpi } from "@/lib/bpi/canonicalTotalBpi";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { statsLatestScoresRepo } from "@/lib/db/aggregates/stats/latestScores";
@@ -9,6 +11,7 @@ import {
   radarCacheRepo,
   type NewUserRadarCache,
 } from "@/lib/db/domains/radar";
+import { userElementsRepo, type NewUserElementCache } from "@/lib/db/domains/userElements";
 
 /**
  * getLatestScoresWithMusicDataForAllUsers を1回で呼ぶユーザー数の上限。
@@ -17,20 +20,23 @@ import {
 const USER_PAGE_SIZE = 200;
 
 /**
- * 全ユーザーのレーダーキャッシュを最新スコアから算出し、bulk UPSERTでまとめて書き込む。
+ * 全ユーザーのレーダーキャッシュと要素ごとの総合BPI（userElementCache）を最新スコアから算出し、bulk UPSERTでまとめて書き込む。
  * ユーザーを USER_PAGE_SIZE ごとのページに区切り、ページ単位でスコアを取得してDBラウンドトリップを抑える。
  */
 export async function updateAllUserRadarCache() {
   const version = latestVersion;
-  const [users, fullMaster, validSongKeys] = await Promise.all([
+  const [users, fullMaster, validSongKeys, profiles] = await Promise.all([
     usersRepo.getAllUserIds(),
     songMasterRepo.getSongMasterWithDef(),
     statsSongTablesRepo.getFilteredSongKeys(version),
+    getElementProfiles(),
   ]);
+  const elementSongs = buildElementSongs(fullMaster, profiles);
   const radarSongMaster = buildRadarSongMaster(fullMaster);
   const total = users.length;
   let done = 0;
   const pendingRows: NewUserRadarCache[] = [];
+  const elementRows: NewUserElementCache[] = [];
   const staleUserIds: string[] = [];
 
   for (
@@ -95,6 +101,10 @@ export async function updateAllUserRadarCache() {
             soflan: values.soflan.toFixed(2),
             totalBpi: values.totalBpi.toFixed(2),
           });
+
+          for (const [element, bpi] of calculateElementBpis(scores, fullMaster, elementSongs)) {
+            elementRows.push({ userId: user.userId, version, element, totalBpi: bpi.toFixed(2) });
+          }
         } else {
           staleUserIds.push(user.userId);
         }
@@ -112,6 +122,8 @@ export async function updateAllUserRadarCache() {
   console.log(`[Radar] Writing cache for ${pendingRows.length} users...`);
   await radarCacheRepo.bulkUpsert(pendingRows);
   await radarCacheRepo.deleteForUsers(staleUserIds, version);
+  await userElementsRepo.bulkUpsert(elementRows);
+  await userElementsRepo.deleteForUsers(staleUserIds, version);
 
   console.log(
     `[Radar] Cache update done: ${pendingRows.length}/${total} users updated`,

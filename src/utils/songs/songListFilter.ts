@@ -1,14 +1,13 @@
-﻿import { SONG_ATTRIBUTES, SONG_ATTRIBUTES_GLOBAL } from "@/constants/iidx/songAttributes";
-import type { SongListItem, SimilarSongItem } from "@/types/songs/songInfo";
-import type { SortKey, SortDir, AttrMode } from "@/types/songs/songList";
+import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
+import type { SongListItem } from "@/types/songs/songInfo";
+import type { SortKey, SortDir } from "@/types/songs/songList";
 import { getMaxBpm } from "./getMaxBPM";
-
 
 export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "title", label: "曲名" },
   { value: "notes", label: "ノート数" },
   { value: "bpm", label: "BPM" },
-  ...SONG_ATTRIBUTES.map((a) => ({ value: a.sortKey as SortKey, label: a.sortLabel })),
+  ...ELEMENT_SORT_OPTIONS,
 ];
 
 export function getBpmNum(bpm: string): number {
@@ -18,7 +17,6 @@ export function getBpmNum(bpm: string): number {
 export function getSortValue(
   song: SongListItem,
   key: SortKey,
-  mode: AttrMode = "profile",
 ): string | number {
   switch (key) {
     case "title":
@@ -28,30 +26,10 @@ export function getSortValue(
     case "bpm":
       return getBpmNum(song.bpm);
     default: {
-      const attr = SONG_ATTRIBUTES.find((a) => a.sortKey === key);
-      if (attr) {
-        const dbKey =
-          mode === "global" ? attr.dbKey.replace("p_", "g_") : attr.dbKey;
-        return (song[dbKey as keyof SongListItem] as number | null) ?? -1;
-      }
-      return -1;
+      const option = ELEMENT_SORT_OPTIONS.find((o) => o.value === key);
+      return (option && song.elements?.[option.element]) ?? -1;
     }
   }
-}
-
-export type RadarSource = SongListItem | SimilarSongItem;
-
-export function buildRadarData(
-  song: RadarSource,
-  mode: AttrMode = "profile",
-): Record<string, number> {
-  const attrs = mode === "global" ? SONG_ATTRIBUTES_GLOBAL : SONG_ATTRIBUTES;
-  return Object.fromEntries(
-    attrs.map(({ dbKey, label }) => [
-      label,
-      (song[dbKey as keyof RadarSource] as number | null) ?? 0,
-    ]),
-  );
 }
 
 export function filterAndSortSongs(
@@ -61,7 +39,6 @@ export function filterAndSortSongs(
   difficulties: Set<string>,
   sortKey: SortKey,
   sortDir: SortDir,
-  mode: AttrMode = "profile",
 ): SongListItem[] {
   let result = songs;
 
@@ -77,8 +54,8 @@ export function filterAndSortSongs(
   }
 
   return [...result].sort((a, b) => {
-    const av = getSortValue(a, sortKey, mode);
-    const bv = getSortValue(b, sortKey, mode);
+    const av = getSortValue(a, sortKey);
+    const bv = getSortValue(b, sortKey);
     const cmp = av < bv ? -1 : av > bv ? 1 : 0;
     return sortDir === "asc" ? cmp : -cmp;
   });

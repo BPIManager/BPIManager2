@@ -1017,3 +1017,38 @@ body {
   ) {
   --tw-ring-color: hsl(var(--bpim-text-subtle));
 }
+
+/* 要素の見本の譜面（ElementPreview）。16 分 11px を 1 小節ぶん流して、頭へ戻る */
+@keyframes elementFlow {
+  to {
+    transform: translateY(176px);
+  }
+}
+
+@keyframes elementFlowSoflan {
+  40% {
+    transform: translateY(36px);
+  }
+  75% {
+    transform: translateY(150px);
+  }
+  to {
+    transform: translateY(176px);
+  }
+}
+
+.element-flow,
+.element-flow-soflan {
+  animation: elementFlow 1.6s linear infinite paused;
+}
+
+.element-flow-soflan {
+  animation-name: elementFlowSoflan;
+  animation-duration: 2.4s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.element-preview, .element-preview-host):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
+    animation-play-state: running;
+  }
+}

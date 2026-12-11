@@ -366,35 +366,6 @@ CREATE TABLE IF NOT EXISTS `scores` (
   CONSTRAINT `fk_scores_batchId` FOREIGN KEY (`batchId`) REFERENCES `logs` (`batchId`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=3475030 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `songAttributes` (
-  `songId` int(11) NOT NULL,
-  `p_intensity` float DEFAULT 0,
-  `p_scratch` float DEFAULT 0,
-  `p_soflan` float DEFAULT 0,
-  `p_cn` float DEFAULT 0,
-  `p_udeoshi` float DEFAULT 0 COMMENT '腕押し',
-  `p_chord` float DEFAULT 0,
-  `p_delay` float DEFAULT 0,
-  `p_scratch_complex` float DEFAULT 0,
-  `p_tateren` float DEFAULT 0 COMMENT '縦連打',
-  `p_trill_denim` float DEFAULT 0,
-  `p_peak` float DEFAULT 0,
-  `g_intensity` float DEFAULT 0,
-  `g_scratch` float DEFAULT 0,
-  `g_soflan` float DEFAULT 0,
-  `g_cn` float DEFAULT 0,
-  `g_udeoshi` float DEFAULT 0,
-  `g_chord` float DEFAULT 0,
-  `g_delay` float DEFAULT 0,
-  `g_scratch_complex` float DEFAULT 0,
-  `g_tateren` float DEFAULT 0,
-  `g_trill_denim` float DEFAULT 0,
-  `g_peak` float DEFAULT 0,
-  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`songId`),
-  CONSTRAINT `fk_attr_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS `songDef` (
   `defId` int(11) NOT NULL AUTO_INCREMENT,
   `songId` int(11) NOT NULL,
@@ -418,6 +389,8 @@ CREATE TABLE IF NOT EXISTS `songNotes` (
   `songId` int(11) NOT NULL,
   `userId` varchar(128) NOT NULL,
   `body` text NOT NULL,
+  `measure` smallint(5) unsigned DEFAULT NULL COMMENT '譜面の上の位置（小節番号）。譜面全体へのメモは NULL',
+  `pos` smallint(5) unsigned DEFAULT NULL COMMENT '小節の中の位置（4/4 の 1 小節 = 128）',
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
@@ -438,6 +411,21 @@ CREATE TABLE IF NOT EXISTS `songNoteUpvotes` (
   CONSTRAINT `fk_upvote_noteId` FOREIGN KEY (`noteId`) REFERENCES `songNotes` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_upvote_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chartElements` (
+  `songId` int(11) NOT NULL COMMENT 'allSongs.songId',
+  `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）',
+  `strength` float NOT NULL COMMENT '強い8小節の平均を☆12の譜面と比べた位置（0〜100）',
+  `average` float NOT NULL COMMENT '全小節の平均を☆12の譜面と比べた位置（0〜100）',
+  `share` float NOT NULL COMMENT '強い小節の割合（0〜1）',
+  `isMain` tinyint(1) NOT NULL COMMENT '譜面の主な要素か',
+  `sections` json NOT NULL COMMENT '強い区間 [{from,to,strength}]（強い順）',
+  `detectVersion` int(11) NOT NULL COMMENT '検出の版（@bpim/chart-detect の DETECT_VERSION）',
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`songId`,`element`),
+  KEY `idx_element_strength` (`element`,`strength` DESC),
+  CONSTRAINT `fk_chartElements_allSongs` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `songPatterns` (
   `songId` int(11) NOT NULL,
@@ -535,6 +523,17 @@ CREATE TABLE IF NOT EXISTS `userRadarCache` (
   KEY `idx_scratch` (`scratch`),
   KEY `idx_soflan` (`soflan`),
   CONSTRAINT `fk_urc_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `userElementCache` (
+  `userId` varchar(128) NOT NULL,
+  `version` varchar(20) NOT NULL,
+  `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）。total は☆12全曲',
+  `totalBpi` decimal(5,2) NOT NULL,
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`userId`,`version`,`element`),
+  KEY `idx_version_element_bpi` (`version`,`element`,`totalBpi`),
+  CONSTRAINT `fk_uec_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `userRoles` (

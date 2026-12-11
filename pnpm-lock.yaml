@@ -21,12 +21,15 @@ importers:
       '@bpim/bpicalc':
         specifier: ^0.3.0
         version: 0.3.0
+      '@bpim/chart-detect':
+        specifier: ^0.1.2
+        version: 0.1.2
       '@bpim/ocr':
         specifier: ^0.1.0
         version: 0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))
       '@bpim/textage':
-        specifier: ^0.2.1
-        version: 0.2.1
+        specifier: ^0.2.2
+        version: 0.2.2
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -384,14 +387,17 @@ packages:
   '@bpim/bpicalc@0.3.0':
     resolution: {integrity: sha512-FDbzVvcykCn9Kcxe0ZTx3ECaKddFI7jgSCCHp0ETmTRMwYe+6V8VtC6glSDQVRjQT3okjcrRQZeDAgi7S/1Ocw==}
 
+  '@bpim/chart-detect@0.1.2':
+    resolution: {integrity: sha512-mRXA2V8EwzmXu8dGcpm4RgpRLs+GoMteR+nnkWWMvfT9n8Ui0HuLvyQwMozn9akIX+xGnakD28fUeB1oWcr5Wg==}
+
   '@bpim/ocr@0.1.0':
     resolution: {integrity: sha512-PxeRUi42hDcrusdebNVOb7DJvV2qcf6drhE4ikmwBEPZ2X3dBVoXgF9qb89DRSkJPnxY59aY9wjydAZrxUhNIQ==}
     peerDependencies:
       onnxruntime-web: ^1.31.1
       ppu-paddle-ocr: ~6.7.1
 
-  '@bpim/textage@0.2.1':
-    resolution: {integrity: sha512-2e9k0lZ7N3jvZ8JLwKqYZPYtxMO2CJut69jgx0wQoC0nDrWwhd0Jh7SDN6YvF3XFZj/pgnGIIvSEGk4MfORNCg==}
+  '@bpim/textage@0.2.2':
+    resolution: {integrity: sha512-aLSWBKzWUGozYDQmFdKmmzMTVFP+u1Cge6LMhoQbNaPTCrxclLSkymwJnTo2GMUjYWXwzgs63/K6mRlak65NiA==}
 
   '@bramus/specificity@2.4.3':
     resolution: {integrity: sha512-0GEz8qJWokkUVYQYRukmkSHIFNoBH8QTreeHrAFbvz1XFYc3Y+puhMs8PQ5x8GNugiC2l5jvDBXKLbBIByeSBw==}
@@ -6359,12 +6365,14 @@ snapshots:
 
   '@bpim/bpicalc@0.3.0': {}
 
+  '@bpim/chart-detect@0.1.2': {}
+
   '@bpim/ocr@0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))':
     dependencies:
       onnxruntime-web: 1.31.1
       ppu-paddle-ocr: 6.7.1(onnxruntime-web@1.31.1)
 
-  '@bpim/textage@0.2.1': {}
+  '@bpim/textage@0.2.2': {}
 
   '@bramus/specificity@2.4.3':
     dependencies:

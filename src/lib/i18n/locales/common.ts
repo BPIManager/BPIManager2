@@ -489,6 +489,24 @@ export const commonTranslations = {
     "zh-TW": "加入目標的順序",
     ko: "목표에 추가한 순서",
   },
+  "sort.tendencyGain": {
+    ja: "伸びしろ",
+    en: "Room to grow",
+    "zh-TW": "成長空間",
+    ko: "성장 여지",
+  },
+  "sort.tendencyStrength": {
+    ja: "要素の強さ",
+    en: "Element strength",
+    "zh-TW": "要素強度",
+    ko: "요소 강도",
+  },
+  "sort.tendencyPredictedBpi": {
+    ja: "予想BPI",
+    en: "Predicted BPI",
+    "zh-TW": "預測BPI",
+    ko: "예상 BPI",
+  },
   "sort.rivalBpi": {
     ja: "ライバルのBPI",
     en: "Rival BPI",

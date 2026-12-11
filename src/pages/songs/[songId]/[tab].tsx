@@ -6,18 +6,23 @@ import SongDetailContent from "@/components/partials/features/Songs/SongDetail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { SITE_URL } from "@/constants/site/url";
 
-const VALID_TABS = ["ranking", "similar", "notes", "pattern"] as const;
+const VALID_TABS = ["chart", "similar", "practice", "ranking", "pattern"] as const;
 type Tab = (typeof VALID_TABS)[number];
 
 const TAB_META: Record<Tab, { label: string; descSuffix: string; schemaType: string }> = {
-  notes: {
-    label: "攻略メモ",
-    descSuffix: "の攻略メモ・譜面傾向",
+  chart: {
+    label: "譜面",
+    descSuffix: "の譜面と攻略メモ、皿・縦連・同時押しなど要素ごとの強い区間。",
     schemaType: "Article",
   },
   similar: {
     label: "類似楽曲",
     descSuffix: "に譜面傾向が似ている楽曲一覧。",
+    schemaType: "ItemList",
+  },
+  practice: {
+    label: "練習曲",
+    descSuffix: "の主な要素を練習できる楽曲一覧。",
     schemaType: "ItemList",
   },
   ranking: {
@@ -124,7 +129,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) 
   ) {
     return {
       redirect: {
-        destination: `/songs/${rawSongId}/notes`,
+        destination: `/songs/${rawSongId}/chart`,
         permanent: false,
       },
     };

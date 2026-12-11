@@ -20,6 +20,8 @@ describe("songNotesAggregateRepo.getNotes", () => {
         id: 1,
         userId: "user-1",
         body: "メモ本文",
+        measure: 35,
+        pos: 64,
         createdAt: new Date("2025-01-01"),
         updatedAt: new Date("2025-01-02"),
         authorTotalBpi: "35.5",
@@ -35,6 +37,8 @@ describe("songNotesAggregateRepo.getNotes", () => {
       {
         id: 1,
         body: "メモ本文",
+        measure: 35,
+        pos: 64,
         authorTotalBpi: 35.5,
         upvoteCount: 3,
         upvoted: true,

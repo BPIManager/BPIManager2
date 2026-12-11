@@ -1,6 +1,7 @@
 import { Score } from "@/types/db";
 import type { IBpiBasicSongData } from "@/types/songs/bpi";
 import type { GoalSongStep } from "@/types/songs/goal";
+import type { SongTendency } from "@/types/songs/tendency";
 
 export interface RivalScore {
   userId?: string | null;
@@ -48,6 +49,9 @@ export interface SongWithScore
   /** 目標の詳細ページの一覧のみ。この曲の目標と進捗 */
   goal?: GoalSongStep;
 
+  /** 傾向別の一覧のみ。要素の強さと予想スコア */
+  tendency?: SongTendency;
+
   exDiff?: number;
   bpiDiff?: number;
   lastPlayedMax?: Date | string | null;
@@ -82,6 +86,9 @@ export type RivalSortKey =
 
 /** 目標の詳細ページの一覧でのみ使うソートキー */
 export type GoalSortKey = "goalOrder" | "goalScoreGap" | "goalBpiGap";
+
+/** 傾向別の一覧でのみ使うソートキー */
+export type TendencySortKey = "tendencyGain" | "tendencyStrength" | "tendencyPredictedBpi";
 
 export type SongForSort = SongWithScore;
 
@@ -139,7 +146,8 @@ export interface FilterParamsFrontend {
     | "myRate"
     | "myUpdated"
     | "scoreRate"
-    | GoalSortKey;
+    | GoalSortKey
+    | TendencySortKey;
   sortOrder?: "asc" | "desc";
   compareVersion?: string;
   /** 比較対象とのEX差で絞り込む(プラスのみ/マイナスのみ)。比較対象が有効なときのみ意味を持つ */

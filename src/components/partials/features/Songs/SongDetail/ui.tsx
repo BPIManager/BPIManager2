@@ -1,9 +1,8 @@
 ﻿import { useMemo } from "react";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar/index";
+import ElementBars from "@/components/partials/common/Songs/ElementBars";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
-import { SONG_ATTRIBUTES } from "@/constants/iidx/songAttributes";
-import { buildRadarData } from "@/utils/songs/songListFilter";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
+import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";
 
 // ---- helpers ----------------------------------------------------------------
@@ -18,28 +17,15 @@ function buildYouTubeUrl(song: SongListItem): string {
 
 interface SongMetaCardProps {
   song: SongListItem;
+  /** 要素の強さ（読み込み中や、解析していない譜面では空） */
+  elements: SongElement[];
 }
 
-function SongMetaCard({ song }: SongMetaCardProps) {
+function SongMetaCard({ song, elements }: SongMetaCardProps) {
   const textage1pUrl = useMemo(() => buildTextageUrl(song.textage, 1), [song]);
   const textage2pUrl = useMemo(() => buildTextageUrl(song.textage, 2), [song]);
   const chartViewerUrl = useMemo(() => buildChartViewerUrl(song.textage, song.difficulty), [song]);
   const youtubeUrl = useMemo(() => buildYouTubeUrl(song), [song]);
-
-  const barItems = useMemo(
-    () =>
-      SONG_ATTRIBUTES.filter(({ dbKey }) => dbKey !== "p_scratch_complex" && dbKey !== "p_udeoshi")
-        .map(({ dbKey, label }) => ({
-          label,
-          value: song[dbKey as keyof SongListItem] as number | null,
-        }))
-        .sort((a, b) => (b.value ?? 0) - (a.value ?? 0)),
-    [song],
-  );
-
-  const udeoshiRaw = song.p_udeoshi;
-  const scratchComplexRaw = song.p_scratch_complex;
-  const hasAttributes = barItems.some(({ value }) => value !== null);
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -131,96 +117,12 @@ function SongMetaCard({ song }: SongMetaCardProps) {
             </div>
           )}
         </div>
-
-        {hasAttributes && (
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1">
-              <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-                楽曲内評価
-              </p>
-              <div className="flex flex-col gap-1.5">
-                {barItems.map(({ label, value }) => (
-                  <div key={label} className="flex items-center gap-2">
-                    <span className="w-20 shrink-0 text-[10px] font-bold text-bpim-muted">
-                      {label}
-                    </span>
-                    <div className="flex-1 rounded-full bg-bpim-overlay h-1.5 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-bpim-primary/70"
-                        style={{ width: `${value ?? 0}%` }}
-                      />
-                    </div>
-                    <span className="w-6 text-right font-mono text-[10px] text-bpim-muted">
-                      {value ?? 0}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {udeoshiRaw !== null && (
-              <div className="flex flex-col gap-1">
-                <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-                  腕押し度
-                </p>
-                <div className="flex items-center gap-2">
-                  <div className="relative flex-1 h-1.5 rounded-full bg-bpim-overlay overflow-hidden">
-                    <div className="absolute left-1/2 top-0 h-full w-px bg-bpim-border z-10 -translate-x-px" />
-                    {udeoshiRaw > 0 ? (
-                      <div
-                        className="absolute top-0 left-1/2 h-full rounded-r-full bg-bpim-primary/80"
-                        style={{ width: `${udeoshiRaw / 2}%` }}
-                      />
-                    ) : udeoshiRaw < 0 ? (
-                      <div
-                        className="absolute top-0 right-1/2 h-full rounded-l-full bg-bpim-primary/40"
-                        style={{ width: `${-udeoshiRaw / 2}%` }}
-                      />
-                    ) : null}
-                  </div>
-                  <span className="w-6 text-right font-mono text-[10px] text-bpim-muted">
-                    {udeoshiRaw > 0 ? "+" : ""}{Math.round(udeoshiRaw)}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {scratchComplexRaw !== null && (
-              <div className="flex flex-col gap-1">
-                <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-                  皿複合度
-                </p>
-                <div className="flex items-center gap-2">
-                  <div className="relative flex-1 h-1.5 rounded-full bg-bpim-overlay overflow-hidden">
-                    <div
-                      className="absolute top-0 left-0 h-full rounded-full bg-bpim-primary/70"
-                      style={{ width: `${scratchComplexRaw}%` }}
-                    />
-                  </div>
-                  <span className="w-6 text-right font-mono text-[10px] text-bpim-muted">
-                    {Math.round(scratchComplexRaw)}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
-      <div className="w-full sm:w-70 shrink-0">
-        {hasAttributes ? (
-          <RadarSectionChart
-            data={{}}
-            rivalData={buildRadarData(song, "global")}
-            rivalOnly
-            songAttr
-          />
-        ) : (
-          <div className="flex h-70 items-center justify-center text-sm text-bpim-muted">
-            属性データなし
-          </div>
-        )}
-      </div>
+      <section className="flex w-full shrink-0 flex-col gap-2 sm:w-96">
+        <h3 className="text-xs font-bold text-bpim-text">楽曲内評価</h3>
+        {song.elements ? <ElementBars elements={elements} songId={song.songId} /> : <p className="text-xs text-bpim-muted">この譜面はまだ解析していません</p>}
+      </section>
     </div>
   );
 }

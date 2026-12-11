@@ -5,6 +5,7 @@ import { fetchOfficialArenaDistribution, getArenaEventPeriod } from "./arena";
 import { updateAllUserRadarCache } from "./radar";
 import { updateAllSongRankingCache } from "./songRanking";
 import { generateUserSitemap } from "./sitemaps";
+import { updateChartElements } from "./chartElements";
 import { invalidateArenaAveragesCache } from "@/lib/cache/arenaAverages";
 import dayjs from "../dayjs";
 
@@ -143,6 +144,12 @@ export async function setupArenaService() {
 
   schedule("0 6,18 * * *", () => {
     runCronJob("updateAllSongRankingCache", updateAllSongRankingCache);
+  });
+
+  schedule("0 18 * * 1", () => {
+    runCronJob("updateChartElements", async () => {
+      await updateChartElements();
+    });
   });
 
   console.log("[Cron] All jobs registered.");

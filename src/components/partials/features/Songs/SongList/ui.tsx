@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar/index";
+import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
-import { SONG_ATTRIBUTES } from "@/constants/iidx/songAttributes";
-import { SORT_OPTIONS, buildRadarData } from "@/utils/songs/songListFilter";
+import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
+import { sharePercent } from "@/utils/songs/chartElements";
+import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
@@ -117,30 +118,17 @@ interface SongRowProps {
 }
 
 export function SongRow({ song, sortKey }: SongRowProps) {
-  const hasAttributes =
-    song.g_scratch !== null ||
-    song.g_soflan !== null ||
-    song.g_cn !== null ||
-    song.g_chord !== null ||
-    song.g_intensity !== null ||
-    song.g_udeoshi !== null;
-
-  const attrDef = SONG_ATTRIBUTES.find((a) => a.sortKey === sortKey);
-  const attrValue =
-    attrDef !== undefined
-      ? (song[attrDef.dbKey.replace("p_", "g_") as keyof SongListItem] as
-          | number
-          | null)
-      : null;
+  const sortElement = ELEMENT_SORT_OPTIONS.find((o) => o.value === sortKey);
+  const share = sortElement && song.elements?.[sortElement.element];
 
   return (
     <Link
-      href={`/songs/${song.songId}/notes`}
+      href={`/songs/${song.songId}/chart`}
       className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
     >
-      <div className="flex-1 min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className="text-sm font-bold text-bpim-text truncate">{song.title}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <DifficultyBadge
             difficulty={song.difficulty}
             level={song.difficultyLevel}
@@ -151,28 +139,13 @@ export function SongRow({ song, sortKey }: SongRowProps) {
           <span className="text-xs text-bpim-muted font-mono">
             {song.bpm} BPM
           </span>
-          {attrDef !== undefined && attrValue !== null && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold font-mono text-bpim-primary">
-              {attrDef.label} {Math.round(attrValue)}
+          {sortElement && share !== undefined && (
+            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-bpim-primary">
+              {sortElement.label} {sharePercent(share)}%
             </span>
           )}
         </div>
-      </div>
-
-      <div className="w-30 shrink-0">
-        {hasAttributes ? (
-          <RadarSectionChart
-            data={{}}
-            rivalData={buildRadarData(song, "global")}
-            rivalOnly
-            isMini
-            songAttr
-          />
-        ) : (
-          <div className="flex h-25 items-center justify-center text-[10px] text-bpim-muted">
-            データなし
-          </div>
-        )}
+        <ElementChips elements={song.elements} />
       </div>
     </Link>
   );
@@ -180,7 +153,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
 
 // ---- SongVirtualList --------------------------------------------------------
 
-export const SONG_ROW_HEIGHT = 132;
+export const SONG_ROW_HEIGHT = 112;
 
 interface VirtualRowProps {
   songs: SongListItem[];

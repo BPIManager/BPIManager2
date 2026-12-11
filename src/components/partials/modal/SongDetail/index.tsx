@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LineChart, LucideHistory, Users } from "lucide-react";
+import { LineChart, LucideHistory, Music, Users } from "lucide-react";
 import type { SongDetailSubject } from "@/utils/songs/songDetailMode";
 import { hasBpiData } from "@/utils/songs/songDetailMode";
 import { BpiCalculator } from "@/lib/bpi";
+import { SONG_TAB_LEVELS } from "@/constants/iidx/songElements";
 import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useUser } from "@/contexts/users/UserContext";
 import { useManualScoreUpdate } from "@/hooks/scores/useManualScoreUpdate";
@@ -17,7 +18,7 @@ interface SongDetailViewProps {
   song: SongDetailSubject | null;
   isOpen: boolean;
   onClose: () => void;
-  defaultTab?: "stats" | "history" | "rivals";
+  defaultTab?: "stats" | "history" | "rivals" | "song";
   /** EXスコアの手動編集を有効にする場合、対象ユーザーIDとバージョンを渡す */
   userId?: string;
   version?: string;
@@ -59,6 +60,8 @@ const SongDetailView = ({
         { value: "stats", label: "Statistics", icon: LineChart },
         { value: "history", label: "History", icon: LucideHistory },
         { value: "rivals", label: "Rivals", icon: Users },
+        // 傾向の解析は BPI 対象曲だけに出す（全曲のモーダルは songId の体系が違う）
+        ...(SONG_TAB_LEVELS.includes(Number(fullSong.difficultyLevel)) ? [{ value: "song", label: "Song", icon: Music }] : []),
       ]
     : [
         { value: "history", label: "History", icon: LucideHistory },
@@ -210,6 +213,8 @@ const SongDetailView = ({
 
   if (!song) return null;
 
+  const ownerId = scoreOwnerId ?? fbUser?.uid;
+
   return (
     <SongDetailModalView
       song={song}
@@ -222,14 +227,16 @@ const SongDetailView = ({
           onClose();
         }
       }}
-      tab={tab}
+      tab={tabs.some((t) => t.value === tab) ? tab : tabs[0].value}
       onTabChange={setTab}
       tabs={tabs}
+      version={version}
       subjectUser={subjectUser}
       compare={compare}
       compareTargets={resolvedTargets}
       rankingTargets={compareTargets ? resolvedTargets : undefined}
       scoreOwnerId={scoreOwnerId}
+      predictionOwner={ownerId ? { userId: ownerId, userName: subjectUser?.userId === ownerId ? subjectUser.userName : undefined } : undefined}
       edit={{
         canEdit,
         isEditing,
