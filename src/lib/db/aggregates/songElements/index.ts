@@ -8,6 +8,8 @@ interface PracticeQuery {
   element: ElementId;
   levels: readonly number[];
   limit: number;
+  /** 強さの上限 */
+  maxStrength?: number;
 }
 
 /** 楽曲マスタと、譜面の要素の強さ（chartElements）を合わせて読むリポジトリ */
@@ -16,7 +18,7 @@ class SongElementsAggregateRepository {
    * 指定した要素が強い順の譜面。chartElements を強さの索引で絞りながら allSongs と結合するため、直接クエリを書く。
    * 楽曲ページは songs の songId で開くので、曲名と難易度から引き当てる。
    */
-  async getPracticeSongs({ element, levels, limit }: PracticeQuery): Promise<PracticeSong[]> {
+  async getPracticeSongs({ element, levels, limit, maxStrength }: PracticeQuery): Promise<PracticeSong[]> {
     const rows = await db
       .selectFrom("chartElements as ce")
       .innerJoin("allSongs as a", "a.songId", "ce.songId")
@@ -32,6 +34,7 @@ class SongElementsAggregateRepository {
       )
       .where("ce.element", "=", element)
       .where("ce.strength", ">=", PRACTICE_MIN_STRENGTH)
+      .$if(maxStrength !== undefined, (qb) => qb.where("ce.strength", "<=", maxStrength!))
       .where("a.difficultyLevel", "in", [...levels])
       .where("a.deletedAt", "is", null)
       .where("a.isInfinitasOnly", "=", 0)

@@ -21,20 +21,12 @@ function SongDetailSkeleton() {
               </div>
             ))}
           </div>
-
-          <div className="flex flex-col gap-1.5">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <Skeleton className="h-2.5 w-20 shrink-0" />
-                <Skeleton className="flex-1 h-1.5 rounded-full" />
-                <Skeleton className="h-2.5 w-5" />
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="w-full sm:w-70 shrink-0 flex items-center justify-center">
-          <Skeleton className="h-70 w-70 rounded-full" />
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-96">
+          {[...Array(6)].map((_, i) => (
+            <Skeleton key={i} className="h-5 w-full" />
+          ))}
         </div>
       </div>
 

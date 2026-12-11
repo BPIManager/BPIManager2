@@ -19,6 +19,7 @@ import type { SongWithScore } from "@/types/songs/score";
 import SongHistoryPanel from "./History";
 import RivalsRanking from "./Rivals";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import SongTab from "./Song";
 import StatsTab from "./Stats";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -44,10 +45,13 @@ interface SongDetailModalViewProps {
   tab: string;
   onTabChange: (tab: string) => void;
   tabs: TabItem[];
+  version?: string;
   subjectUser?: { userId: string; userName: string };
   /** 自分/相手それぞれのEXスコア。subjectUser指定時のみ値を持つ */
   compare: { myEx: number | null; subjectEx: number | null } | null;
   scoreOwnerId?: string;
+  /** Song タブで予想スコアを出す人 */
+  predictionOwner?: { userId: string; userName?: string };
   /** グラフに出す比較対象（空なら比較なし） */
   compareTargets: SongCompareTarget[];
   /** Rivalsタブのランキングへ差し込む比較対象 */
@@ -81,9 +85,11 @@ const SongDetailModalView = ({
   tab,
   onTabChange,
   tabs,
+  version,
   subjectUser,
   compare,
   scoreOwnerId,
+  predictionOwner,
   compareTargets,
   rankingTargets,
   edit,
@@ -285,6 +291,12 @@ const SongDetailModalView = ({
                 compareTargets={rankingTargets}
               />
             </TabsContent>
+
+            {tabs.some((t) => t.value === "song") && (
+              <TabsContent value="song" className="mt-0 outline-none">
+                <SongTab songId={song.songId} level={Number(song.difficultyLevel)} version={version} owner={predictionOwner} exScore={displayEx || null} />
+              </TabsContent>
+            )}
           </Tabs>
         </div>
       </DialogContent>

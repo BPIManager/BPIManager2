@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
-import ElementRadar from "@/components/partials/common/Songs/ElementRadar";
+import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
@@ -126,9 +126,9 @@ export function SongRow({ song, sortKey }: SongRowProps) {
       href={`/songs/${song.songId}/notes`}
       className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
     >
-      <div className="flex-1 min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className="text-sm font-bold text-bpim-text truncate">{song.title}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <DifficultyBadge
             difficulty={song.difficulty}
             level={song.difficultyLevel}
@@ -145,16 +145,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
             </span>
           )}
         </div>
-      </div>
-
-      <div className="w-30 shrink-0">
-        {song.elements ? (
-          <ElementRadar elements={song.elements} isMini />
-        ) : (
-          <div className="flex h-25 items-center justify-center text-[10px] text-bpim-muted">
-            データなし
-          </div>
-        )}
+        <ElementChips elements={song.elements} />
       </div>
     </Link>
   );
@@ -162,7 +153,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
 
 // ---- SongVirtualList --------------------------------------------------------
 
-export const SONG_ROW_HEIGHT = 132;
+export const SONG_ROW_HEIGHT = 112;
 
 interface VirtualRowProps {
   songs: SongListItem[];

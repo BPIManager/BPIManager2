@@ -26,7 +26,7 @@ export async function handleSongElements(req: NextApiRequest): Promise<HandlerRe
             return { element, strength, share, isMain, sections };
           }).sort((a, b) => b.share - a.share);
     const values = profiles.get(chartKey(song));
-    const practice = values ? await findPracticeForSong(song.difficultyLevel, values, profiles) : [];
+    const practice = values ? await findPracticeForSong(song, values, profiles) : [];
     return ok({ elements, practice });
   } catch (error: unknown) {
     return err(500, toErrorMessage(error));

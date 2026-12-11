@@ -9,7 +9,9 @@ import { chartKey, type ElementProfiles, type ElementValues } from "./profiles";
 /** 目立つ要素がない譜面で、代わりに選ぶ要素の数 */
 const FALLBACK_ELEMENTS = 2;
 const CANDIDATES = 40;
-const PER_ELEMENT = 4;
+/** 同じレベルの候補は、元の譜面より簡単な曲に絞り込むので多めに取る */
+const SAME_LEVEL_CANDIDATES = 200;
+const PER_LEVEL = 3;
 /** ほかの主な要素も入っている曲を優先する度合い */
 const OTHER_WEIGHT = 0.3;
 
@@ -30,18 +32,30 @@ export function rankPractice(element: ElementId, focus: readonly ElementId[], ca
   return candidates.map((s) => ({ s, score: score(s) })).sort((a, b) => b.score - a.score).map(({ s }) => s);
 }
 
-/** 譜面の主な要素ごとに、より低いレベルの練習曲を選ぶ。同じ曲は 1 度だけ出す */
-export async function findPracticeForSong(level: number, values: ElementValues, profiles: ElementProfiles): Promise<SongPracticeGroup[]> {
-  const levels = PRACTICE_LEVELS.filter((l) => l < level);
-  if (levels.length === 0) return [];
+/** 対象の要素がどれも、元の譜面より弱いか */
+export const isEasier = (focus: readonly ElementId[], values: ElementValues | undefined, base: ElementValues): boolean =>
+  focus.every((e) => (values?.[e]?.average ?? 0) < (base[e]?.average ?? 0) && (values?.[e]?.share ?? 0) <= (base[e]?.share ?? 0));
+
+/** 譜面の主な要素ごとに、同じレベル以下の練習曲をレベル別に選ぶ。同じレベルからは元の譜面より簡単な曲だけを、同じ曲は 1 度だけ出す */
+export async function findPracticeForSong(song: { title: string; difficulty: string; difficultyLevel: number }, values: ElementValues, profiles: ElementProfiles): Promise<SongPracticeGroup[]> {
   const focus = focusElements(values);
-  const candidates = await Promise.all(focus.map((element) => songElementsRepo.getPracticeSongs({ element, levels, limit: CANDIDATES })));
+  const levels = PRACTICE_LEVELS.filter((l) => l <= song.difficultyLevel).reverse();
+  const key = chartKey(song);
+  const pick = async (element: ElementId, level: number) => {
+    if (level < song.difficultyLevel) return songElementsRepo.getPracticeSongs({ element, levels: [level], limit: CANDIDATES });
+    const same = await songElementsRepo.getPracticeSongs({ element, levels: [level], limit: SAME_LEVEL_CANDIDATES, maxStrength: values[element]!.strength });
+    return same.filter((s) => chartKey(s) !== key && isEasier(focus, profiles.get(chartKey(s)), values));
+  };
+  const candidates = await Promise.all(focus.map((element) => Promise.all(levels.map((level) => pick(element, level)))));
   const used = new Set<number>();
   return focus.map((element, i) => {
-    const songs = rankPractice(element, focus, candidates[i], profiles)
-      .filter((s) => !used.has(s.songId))
-      .slice(0, PER_ELEMENT);
-    songs.forEach((s) => used.add(s.songId));
+    const songs = candidates[i].flatMap((list) => {
+      const picked = rankPractice(element, focus, list, profiles)
+        .filter((s) => !used.has(s.songId))
+        .slice(0, PER_LEVEL);
+      picked.forEach((s) => used.add(s.songId));
+      return picked;
+    });
     return { element, songs };
   });
 }

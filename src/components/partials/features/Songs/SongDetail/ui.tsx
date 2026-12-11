@@ -1,6 +1,5 @@
 ﻿import { useMemo } from "react";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
-import ElementRadar from "@/components/partials/common/Songs/ElementRadar";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
@@ -118,22 +117,12 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
             </div>
           )}
         </div>
-
-        {elements.length > 0 && (
-          <section className="flex flex-col gap-2">
-            <h3 className="text-xs font-bold text-bpim-text">楽曲内評価</h3>
-            <ElementBars elements={elements} songId={song.songId} />
-          </section>
-        )}
       </div>
 
-      <div className="w-full sm:w-80 shrink-0">
-        {song.elements ? (
-          <ElementRadar elements={song.elements} />
-        ) : (
-          <div className="flex h-70 items-center justify-center text-sm text-bpim-muted">解析データなし</div>
-        )}
-      </div>
+      <section className="flex w-full shrink-0 flex-col gap-2 sm:w-96">
+        <h3 className="text-xs font-bold text-bpim-text">楽曲内評価</h3>
+        {song.elements ? <ElementBars elements={elements} songId={song.songId} /> : <p className="text-xs text-bpim-muted">この譜面はまだ解析していません</p>}
+      </section>
     </div>
   );
 }

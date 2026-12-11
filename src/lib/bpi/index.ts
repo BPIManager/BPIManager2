@@ -102,18 +102,7 @@ export class BpiCalculator {
     observations: IBpiScoreObservation[],
     allSongs: (IBpiBasicSongData & { songId: number })[],
   ): number | null {
-    const songById = new Map(allSongs.map((s) => [s.songId, s]));
-    const played: PlayedScoreV2[] = observations.map((o) => ({
-      chart: this.toChart(
-        songById.get(o.songId) ?? {
-          notes: o.notes,
-          kaidenAvg: null,
-          wrScore: null,
-        },
-      ),
-      exScore: o.exScore,
-    }));
-    return this.v2.player(played).latentSkill;
+    return this.v2.player(this.toPlayed(observations, allSongs)).latentSkill;
   }
 
   /**
@@ -127,10 +116,45 @@ export class BpiCalculator {
     observations: IBpiScoreObservation[],
     allSongs: (IBpiBasicSongData & { songId: number })[],
   ): number {
-    // 潜在スキル推定にはmu/sigmaが要るため、observations自体ではなく
-    // allSongsに載っているmu/sigma込みの曲データと突き合わせる。
+    return this.calculateGroupTotals(observations, allSongs, new Map([["all", allSongs]])).get("all")!;
+  }
+
+  /**
+   * 曲のまとまりごとの総合 BPI をまとめて計算する。潜在スキルは allSongs 全体から 1 回だけ推定し、どのまとまりにも使う。
+   *
+   * @param allSongs - 潜在スキルの推定に使う楽曲（songId 必須）
+   * @param groups - まとまりの名前 → 集計対象の楽曲
+   */
+  public static calculateGroupTotals<K>(
+    observations: IBpiScoreObservation[],
+    allSongs: (IBpiBasicSongData & { songId: number })[],
+    groups: Map<K, (IBpiBasicSongData & { songId: number })[]>,
+  ): Map<K, number> {
+    const player = this.v2.player(this.toPlayed(observations, allSongs));
+    const exScoreBySongId = new Map(
+      observations.map((o) => [o.songId, o.exScore]),
+    );
+    return new Map(
+      [...groups].map(([key, songs]) => {
+        const total = player.totalBpi(
+          songs.map((song) => ({
+            chart: this.toChart(song),
+            exScore: exScoreBySongId.get(song.songId),
+          })),
+          songs.length,
+        );
+        return [key, typeof total === "number" && Number.isFinite(total) ? total : -15];
+      }),
+    );
+  }
+
+  /** 潜在スキル推定には mu/sigma が要るため、observations を allSongs の曲データと突き合わせる */
+  private static toPlayed(
+    observations: IBpiScoreObservation[],
+    allSongs: (IBpiBasicSongData & { songId: number })[],
+  ): PlayedScoreV2[] {
     const songById = new Map(allSongs.map((s) => [s.songId, s]));
-    const played: PlayedScoreV2[] = observations.map((o) => ({
+    return observations.map((o) => ({
       chart: this.toChart(
         songById.get(o.songId) ?? {
           notes: o.notes,
@@ -140,18 +164,6 @@ export class BpiCalculator {
       ),
       exScore: o.exScore,
     }));
-    const exScoreBySongId = new Map(
-      observations.map((o) => [o.songId, o.exScore]),
-    );
-
-    const total = this.v2.player(played).totalBpi(
-      allSongs.map((song) => ({
-        chart: this.toChart(song),
-        exScore: exScoreBySongId.get(song.songId),
-      })),
-      allSongs.length,
-    );
-    return typeof total === "number" && Number.isFinite(total) ? total : -15;
   }
 
   /**

@@ -13,15 +13,18 @@ export const ELEMENT_SORT_OPTIONS = SONG_ELEMENTS.map((e) => ({ value: `el_${e}`
 /** 得意・苦手傾向を出すレベル */
 export const TENDENCY_LEVEL = 12;
 
+/** 楽曲詳細の Song タブ（予想スコア・傾向・練習曲）を出すレベル */
+export const SONG_TAB_LEVELS: readonly number[] = [11, 12];
+
 /** その要素の曲として数える条件（☆12 の中での強さの順位と、強い小節の割合）。譜面の主な要素ならこれに満たなくても数える */
 export const TENDENCY_MIN_STRENGTH = 90;
 export const TENDENCY_MIN_SHARE = 0.1;
 
-/** レーダーが外周に届く、強い小節の割合 */
-const RADAR_FULL_SHARE = 0.4;
+/** 類似の比較で上限とする、強い小節の割合 */
+const DENSITY_FULL_SHARE = 0.4;
 
-/** 強い小節の割合（0〜1）を、レーダーや並べ替えに使う濃さ（0〜100）にする。少ない側の差も見えるよう平方根にする */
-export const elementDensity = (share: number): number => Math.round(Math.sqrt(Math.min(share / RADAR_FULL_SHARE, 1)) * 100);
+/** 強い小節の割合（0〜1）を、類似の比較に使う濃さ（0〜100）にする。少ない側の差も見えるよう平方根にする */
+export const elementDensity = (share: number): number => Math.round(Math.sqrt(Math.min(share / DENSITY_FULL_SHARE, 1)) * 100);
 
 /** 要素の短い説明 */
 export const ELEMENT_DESCRIPTIONS: Partial<Record<ElementId, string>> = {

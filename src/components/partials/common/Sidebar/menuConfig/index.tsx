@@ -15,6 +15,7 @@ import {
   BarChart2,
   Ticket,
   Clapperboard,
+  Target,
   Plug,
   LucideIcon,
 } from "lucide-react";
@@ -61,6 +62,11 @@ export const getAnalyticsMenuItems = (t: T, userId?: string) => [
   },
   ...(userId
     ? [
+        {
+          label: t("nav.tendency"),
+          icon: Target,
+          href: `/users/${userId}/tendency/${latestVersion}`,
+        },
         {
           label: t("nav.myTopRankers"),
           icon: Crown,

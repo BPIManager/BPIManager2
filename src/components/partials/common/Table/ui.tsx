@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
+import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
 
 export const getLampClass = (clearState: string | null | undefined) => {
   if (!clearState || clearState === "NO PLAY") return "bg-bpim-overlay";
@@ -217,6 +218,7 @@ const SongItem = ({
       </div>
 
       {song.goal && <SongGoalProgress goal={song.goal} />}
+      {song.tendency && <SongTendencyBar tendency={song.tendency} exScore={song.exScore} />}
     </div>
   );
 };
@@ -233,7 +235,7 @@ const SongList = ({
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
   return (
-    <div className="w-full p-2 flex flex-col" ref={listRef}>
+    <div className="@container w-full p-2 flex flex-col" ref={listRef}>
       {songs.map((song) => (
         <SongItem
           key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}

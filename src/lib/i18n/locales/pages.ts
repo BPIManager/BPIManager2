@@ -614,6 +614,18 @@ export const pagesTranslations = {
     ko: "분석",
   },
 
+  "page.tendency.title": {
+    ja: "得意・苦手傾向",
+    en: "Strengths & Weaknesses",
+    "zh-TW": "擅長與不擅長",
+    ko: "강점·약점",
+  },
+  "page.tendency.desc": {
+    ja: "☆12の譜面の傾向ごとに、得意・苦手と総合BPIを見られます。",
+    en: "See your strengths, weaknesses and Total BPI by ☆12 chart type.",
+    "zh-TW": "依☆12譜面的類型，查看擅長、不擅長與總合BPI。",
+    ko: "☆12 채보의 유형별로 강점·약점과 종합 BPI를 볼 수 있습니다.",
+  },
   "page.aaaTable.title": {
     ja: "AAA達成難易度表",
     en: "AAA-Achievement Difficulty Ratings",

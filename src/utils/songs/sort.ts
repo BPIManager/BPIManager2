@@ -9,6 +9,7 @@ import {
 import { getMaxBpm } from "./getMaxBPM";
 import { remainingBpiToGoal, remainingScoreToGoal } from "@/utils/goals/progress";
 import { goalDistanceSortValue } from "@/utils/goals/sort";
+import { gainOf } from "@/utils/stats/elementTendency";
 
 /** `<key>#<index>` 形式のソートキーを基底キーとターゲットindexに分解する */
 const parseSortKey = (sortKey: string): [string, number] => {
@@ -31,6 +32,8 @@ export const sortSongs = (
   const { sortKey: rawSortKey = "level", sortOrder = "desc", search } = p;
   const [sortKey, targetIndex] = parseSortKey(rawSortKey);
   const isAsc = sortOrder === "asc";
+  // 値のない曲は、昇順・降順のどちらでも最後に並べる
+  const last = isAsc ? Infinity : -Infinity;
 
   const getRate = (ex: number | null | undefined, notes: number) => {
     if (ex === null || ex === undefined || !notes) return -1;
@@ -98,6 +101,18 @@ export const sortSongs = (
       case "goalBpiGap":
         vA = goalDistanceSortValue(a.goal, remainingBpiToGoal, isAsc);
         vB = goalDistanceSortValue(b.goal, remainingBpiToGoal, isAsc);
+        break;
+      case "tendencyGain":
+        vA = gainOf(a.exScore, a.tendency?.predicted) ?? last;
+        vB = gainOf(b.exScore, b.tendency?.predicted) ?? last;
+        break;
+      case "tendencyStrength":
+        vA = a.tendency?.share ?? last;
+        vB = b.tendency?.share ?? last;
+        break;
+      case "tendencyPredictedBpi":
+        vA = a.tendency?.predicted?.bpi ?? last;
+        vB = b.tendency?.predicted?.bpi ?? last;
         break;
       case "rivalUpdated":
         {

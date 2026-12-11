@@ -29,11 +29,6 @@ const RadarDefs = ({
         <stop offset="100%" stopColor={warningColor} stopOpacity={0.5} />
       </radialGradient>
 
-      <radialGradient id="radarOverGradient" cx="50%" cy="50%" r="50%">
-        <stop offset="60%" stopColor={warningColor} stopOpacity={0} />
-        <stop offset="85%" stopColor={warningColor} stopOpacity={0.25} />
-        <stop offset="100%" stopColor={warningColor} stopOpacity={0.65} />
-      </radialGradient>
       <radialGradient id="dotMeMax" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor="white" stopOpacity={1} />
         <stop offset="100%" stopColor={primaryColor} stopOpacity={1} />
@@ -59,7 +54,7 @@ interface CustomDotProps {
 const CustomDot = (props: CustomDotProps) => {
   const { cx, cy, payload, dataKey, r = 2, primaryColor, warningColor } = props;
   if (!payload) return null;
-  const isMe = dataKey !== "rivalValue";
+  const isMe = dataKey === "value";
   const isMax = isMe ? payload.isMeMax : payload.isRivalMax;
   const color = isMe ? primaryColor : warningColor;
   const grad = isMe ? "url(#dotMeMax)" : "url(#dotRivalMax)";
@@ -99,8 +94,6 @@ export interface RadarSeriesLabels {
   growth?: boolean;
   /** ツールチップに出す数値の小数桁数（既定 2） */
   digits?: number;
-  /** 最大の値に付ける BEST を出さない */
-  hideBest?: boolean;
 }
 
 interface RadarCustomTooltipProps {
@@ -140,7 +133,7 @@ const RadarCustomTooltip = ({
             <span className="font-mono text-xs font-bold text-bpim-text">
               {meVal.toFixed(digits)}
             </span>
-            {data.isMeMax && !labels?.hideBest && (
+            {data.isMeMax && (
               <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
                 BEST
               </span>
@@ -206,8 +199,6 @@ interface RadarChartProps {
   miniHeight?: number;
   /** isMini でもツールチップを表示する */
   showTooltip?: boolean;
-  /** 楽曲属性モード: domain を [0,100] 固定にし、超過値がオーバーフローして強調表示される */
-  songAttr?: boolean;
   /** rivalData のみ黄色で表示し、自分のレーダー（青）を描画しない */
   rivalOnly?: boolean;
   /** ツールチップ・系列の表示名（未指定は YOU / RIVAL） */
@@ -222,7 +213,6 @@ const RadarSectionChart = ({
   isMini = false,
   miniHeight = 150,
   showTooltip = false,
-  songAttr = false,
   rivalOnly = false,
   labels,
   domain: domainOverride,
@@ -238,10 +228,10 @@ const RadarSectionChart = ({
       if (typeof val === "number") return val;
       if (val && typeof val === "object" && "totalBpi" in val)
         return val.totalBpi;
-      return songAttr ? 0 : -15;
+      return -15;
     };
 
-    const floor = songAttr ? 0 : -15;
+    const floor = -15;
 
     const raw = categories.map((key) => ({
       category: key.toUpperCase(),
@@ -258,24 +248,13 @@ const RadarSectionChart = ({
 
     return raw.map((d) => ({
       ...d,
-      // songAttr モード: グリッド内に収める capped 値（overflow Radar 用）
-      valueCapped: songAttr ? Math.min(d.value, 100) : d.value,
       isMeMax: d.value === meMax && meMax > floor,
       isRivalMax: rivalData && d.rivalValue === rivalMax && rivalMax > floor,
     }));
-  }, [data, rivalData, rivalOnly, songAttr]);
-
-  const hasOverflow =
-    songAttr &&
-    chartData.some((d) =>
-      rivalOnly
-        ? d.rivalValue !== undefined && d.rivalValue > 100
-        : d.value > 100,
-    );
+  }, [data, rivalData, rivalOnly]);
 
   const domain = useMemo(() => {
     if (domainOverride) return domainOverride;
-    if (songAttr) return [0, 100] as [number, number];
     const allValues = chartData.flatMap((d) =>
       rivalOnly
         ? [d.rivalValue].filter((v) => v !== undefined)
@@ -286,7 +265,7 @@ const RadarSectionChart = ({
     const range = Math.max(max - min, 10);
     const padding = range * 0.2;
     return [Math.floor(min - padding), Math.ceil(max + padding)];
-  }, [chartData, songAttr, rivalOnly, domainOverride]);
+  }, [chartData, rivalOnly, domainOverride]);
 
   const chartHeight = isMini ? miniHeight : 330;
 
@@ -317,7 +296,7 @@ const RadarSectionChart = ({
           {!rivalOnly && (
             <Radar
               name={labels?.me ?? "YOU"}
-              dataKey={songAttr ? "valueCapped" : "value"}
+              dataKey="value"
               stroke={c.primary}
               strokeWidth={1.5}
               fill="url(#radarMeGradient)"
@@ -326,20 +305,6 @@ const RadarSectionChart = ({
                 <CustomDot primaryColor={c.primary} warningColor={c.warning} />
               }
               isAnimationActive={!isMini}
-            />
-          )}
-
-          {hasOverflow && (
-            <Radar
-              name="OVERFLOW"
-              dataKey={rivalOnly ? "rivalValue" : "value"}
-              stroke={c.warning}
-              strokeWidth={2.5}
-              strokeOpacity={0.8}
-              fill="url(#radarOverGradient)"
-              fillOpacity={1}
-              isAnimationActive={false}
-              dot={false}
             />
           )}
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
-import ElementRadar from "@/components/partials/common/Songs/ElementRadar";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 
 /** 類似楽曲の 1 行 */
@@ -28,9 +27,6 @@ function SimilarSongRow({ song }: { song: SimilarSongItem }) {
             ))}
           </div>
         )}
-      </div>
-      <div className="w-25 shrink-0" aria-hidden="true">
-        <ElementRadar elements={song.elements} isMini />
       </div>
     </Link>
   );

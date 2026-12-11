@@ -11,6 +11,7 @@ import { followsRepo } from "@/lib/db/domains/follow";
 import { apiKeysRepo } from "@/lib/db/domains/apiKeys";
 import { notificationsRepo } from "@/lib/db/domains/notifications";
 import { radarCacheRepo } from "@/lib/db/domains/radar";
+import { userElementsRepo } from "@/lib/db/domains/userElements";
 import { discordLinksRepo } from "@/lib/db/domains/discord";
 import { followRequestsRepo } from "@/lib/db/domains/followRequests";
 import { followInviteLinksRepo } from "@/lib/db/domains/followInviteLinks";
@@ -142,6 +143,9 @@ export async function backupAndDeleteUser(userId: string): Promise<void> {
 
     // userRadarCache: FK to users(CASCADE)
     await radarCacheRepo.deleteByUser(trx, userId);
+
+    // userElementCache: FK to users(CASCADE)。スコアから作り直せるのでバックアップには含めない
+    await userElementsRepo.deleteByUser(trx, userId);
 
     // userRoles: FK to users(CASCADE)
     await discordLinksRepo.deleteRoleByUser(trx, userId);

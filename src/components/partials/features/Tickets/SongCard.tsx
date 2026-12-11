@@ -1,7 +1,7 @@
 ﻿import { useState, useCallback } from "react";
 import { ThumbsUp, ThumbsDown } from "lucide-react";
 import { useUser } from "@/contexts/users/UserContext";
-import ElementRadar from "@/components/partials/common/Songs/ElementRadar";
+import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import { Badge } from "@/components/ui/badge";
 import { API_PREFIX } from "@/constants/logic/apiEndpoints";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
@@ -18,7 +18,6 @@ interface SongCardProps {
 function SongCard({ song, totalBpi, ticketId, scoreMode }: SongCardProps) {
   const { fbUser } = useUser();
   const { t } = useTranslation();
-  const [showRadar, setShowRadar] = useState(false);
   const [myVote, setMyVote] = useState<"upvote" | "downvote" | null>(song.myVote);
   const [upvoteCount, setUpvoteCount] = useState(song.upvoteCount);
   const [downvoteCount, setDownvoteCount] = useState(song.downvoteCount);
@@ -177,20 +176,7 @@ function SongCard({ song, totalBpi, ticketId, scoreMode }: SongCardProps) {
         )}
       </div>
 
-      {song.elements && (
-        <button
-          className="text-xs text-bpim-primary hover:underline text-left"
-          onClick={() => setShowRadar((v) => !v)}
-        >
-          {showRadar ? t("tickets.hideRadar") : t("tickets.showAttributes")}
-        </button>
-      )}
-
-      {showRadar && song.elements && (
-        <div className="w-full">
-          <ElementRadar elements={song.elements} />
-        </div>
-      )}
+      <ElementChips elements={song.elements} />
     </div>
   );
 }

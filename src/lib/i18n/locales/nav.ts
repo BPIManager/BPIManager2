@@ -66,6 +66,12 @@ export const navTranslations = {
     "zh-TW": "我的歷代縣別",
     ko: "내 역대 지역별",
   },
+  "nav.tendency": {
+    ja: "得意・苦手傾向",
+    en: "Strengths & Weaknesses",
+    "zh-TW": "擅長與不擅長",
+    ko: "강점·약점",
+  },
   "nav.goalManagement": {
     ja: "目標管理",
     en: "Goal Management",

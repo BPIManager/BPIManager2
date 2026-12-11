@@ -1,4 +1,4 @@
-import type { GoalSortKey, RivalSortKey } from "@/types/songs/score";
+import type { GoalSortKey, RivalSortKey, TendencySortKey } from "@/types/songs/score";
 
 /** ソートオプション定数（ドロップダウン用） */
 export const rivalSortOptions = [
@@ -34,6 +34,13 @@ export const goalSortOptions: { label: string; value: GoalSortKey }[] = [
   { label: "目標スコアまでの差", value: "goalScoreGap" },
   { label: "目標BPIまでの差", value: "goalBpiGap" },
   { label: "目標に追加した順", value: "goalOrder" },
+];
+
+/** 傾向別の一覧に追加するソート */
+export const tendencySortOptions: { label: string; value: TendencySortKey }[] = [
+  { label: "伸びしろ", value: "tendencyGain" },
+  { label: "要素の強さ", value: "tendencyStrength" },
+  { label: "予想BPI", value: "tendencyPredictedBpi" },
 ];
 
 export const sortOptions = [

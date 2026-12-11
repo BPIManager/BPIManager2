@@ -6,7 +6,7 @@ vi.mock("@/lib/db/domains/songs/search", () => ({ songSearchRepo: {} }));
 const getPracticeSongs = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/aggregates/songElements", () => ({ songElementsRepo: { getPracticeSongs } }));
 
-import { focusElements, findPracticeForSong } from "@/lib/songElements/practice";
+import { findPracticeForSong, focusElements, isEasier } from "@/lib/songElements/practice";
 import { hasTendency, toSongElements } from "@/lib/songElements/profiles";
 import { elementDistance } from "@/lib/songElements/similar";
 
@@ -43,14 +43,34 @@ describe("練習曲", () => {
     expect(focusElements({ jack: v(0.1), scratch: v(0.3), chord: v(0.5) })).toEqual(["chord", "scratch"]);
   });
 
-  it("低いレベルから選び、同じ曲は 1 度だけ出す", async () => {
-    const song = (songId: number, strength: number) => ({ songId, title: `t${songId}`, difficulty: "ANOTHER", strength });
-    getPracticeSongs.mockResolvedValue([song(1, 99), song(2, 98), song(3, 97), song(4, 96), song(5, 95)]);
-    const groups = await findPracticeForSong(12, { jack: v(0.1, 50, true), scratch: v(0.3, 50, true) }, new Map());
-    expect(getPracticeSongs).toHaveBeenCalledWith(expect.objectContaining({ element: "scratch", levels: [10, 11] }));
+  const base = { title: "base", difficulty: "ANOTHER", difficultyLevel: 12 };
+  const song = (songId: number, difficultyLevel: number, strength = 90) => ({ songId, title: `t${songId}`, difficulty: "ANOTHER", difficultyLevel, strength });
+
+  it("レベルごとに 3 曲まで、同じ曲は 1 度だけ出す", async () => {
+    getPracticeSongs.mockImplementation(async ({ levels: [level] }: { levels: number[] }) => (level === 12 ? [] : [0, 1, 2, 3, 4].map((n) => song(level * 10 + n, level, 99 - n))));
+    const groups = await findPracticeForSong(base, { jack: v(0.1, 50, true), scratch: v(0.3, 50, true) }, new Map());
     expect(groups.map((g) => [g.element, g.songs.map((s) => s.songId)])).toEqual([
-      ["scratch", [1, 2, 3, 4]],
-      ["jack", [5]],
+      ["scratch", [110, 111, 112, 100, 101, 102]],
+      ["jack", [113, 114, 103, 104]],
     ]);
+  });
+
+  it("同じレベルからは、対象の要素が元の譜面より弱い曲だけを出す", async () => {
+    getPracticeSongs.mockImplementation(async ({ levels: [level] }: { levels: number[] }) => (level === 12 ? [{ ...song(1, 12), title: "base" }, song(2, 12), song(3, 12), song(4, 12)] : []));
+    const profiles = new Map([
+      ["base___ANOTHER", { jack: v(0.3, 90, true) }],
+      ["t2___ANOTHER", { jack: v(0.4, 80, true) }],
+      ["t3___ANOTHER", { jack: v(0.2, 95, true) }],
+      ["t4___ANOTHER", { jack: v(0.2, 85, true) }],
+    ]);
+    const [group] = await findPracticeForSong(base, { jack: v(0.3, 90, true) }, profiles);
+    expect(getPracticeSongs).toHaveBeenCalledWith(expect.objectContaining({ element: "jack", levels: [12], maxStrength: 90 }));
+    expect(group.songs.map((s) => s.songId)).toEqual([4]);
+  });
+
+  it("対象の要素が 1 つでも元の譜面より強ければ、簡単な曲とみなさない", () => {
+    const self = { jack: v(0.3, 90), scratch: v(0.3, 90) };
+    expect(isEasier(["jack", "scratch"], { jack: v(0.2, 80), scratch: v(0.2, 95) }, self)).toBe(false);
+    expect(isEasier(["jack", "scratch"], { jack: v(0.2, 80) }, self)).toBe(true);
   });
 });
