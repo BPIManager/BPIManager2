@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
+  goalSortOptions,
   PER_TARGET_SORT_KEYS,
   rivalSortOptions,
   scoreRateSortOption,
@@ -53,6 +54,8 @@ interface SongFilterBarProps {
   /** 詳細フィルターに「プレイ状態」がある一覧のとき true（バッジの件数に含める） */
   withPlayStateFilter?: boolean;
   withScoreRate?: boolean;
+  /** 目標までの距離などのソートを追加する（一覧の曲に `goal` があるとき） */
+  withGoalSort?: boolean;
   currentVersion?: string;
   /** LEVELチェックボックスの選択肢（既定: ☆11/12。全曲ページでは☆1〜12を渡す） */
   levelItems?: number[];
@@ -77,6 +80,7 @@ const SongFilterBar = ({
   withBestVersionFilter = false,
   withPlayStateFilter = false,
   withScoreRate = false,
+  withGoalSort = false,
   currentVersion,
   levelItems = [11, 12],
   difficultyItems = IIDX_DIFFICULTIES,
@@ -132,6 +136,7 @@ const SongFilterBar = ({
           ...expandRivalSortOptions(translateOpts(rivalSortOptions)),
         ]
       : [
+          ...(withGoalSort ? translateOpts(goalSortOptions) : []),
           ...translateOpts(soleSortOptions),
           ...(withScoreRate ? translateOpts([scoreRateSortOption]) : []),
           ...translateOpts(sortOptions),
@@ -144,7 +149,7 @@ const SongFilterBar = ({
     return filtered;
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
      // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [withRivals, withScoreRate, hasCompare, excludeSortKeys, targetCount, t]);
+  }, [withRivals, withScoreRate, withGoalSort, hasCompare, excludeSortKeys, targetCount, t]);
 
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";

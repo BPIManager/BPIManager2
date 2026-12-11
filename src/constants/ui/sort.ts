@@ -1,4 +1,4 @@
-import type { RivalSortKey } from "@/types/songs/score";
+import type { GoalSortKey, RivalSortKey } from "@/types/songs/score";
 
 /** ソートオプション定数（ドロップダウン用） */
 export const rivalSortOptions = [
@@ -28,6 +28,13 @@ export const soleSortOptions = [
 ];
 
 export const scoreRateSortOption = { label: "スコアレート", value: "scoreRate" };
+
+/** 目標の詳細ページの一覧に追加するソート（距離は昇順=近い順、降順=遠い順） */
+export const goalSortOptions: { label: string; value: GoalSortKey }[] = [
+  { label: "目標スコアまでの差", value: "goalScoreGap" },
+  { label: "目標BPIまでの差", value: "goalBpiGap" },
+  { label: "目標に追加した順", value: "goalOrder" },
+];
 
 export const sortOptions = [
   { label: "レベル", value: "level" },

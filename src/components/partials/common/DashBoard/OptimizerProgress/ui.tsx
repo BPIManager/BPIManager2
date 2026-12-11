@@ -1,5 +1,4 @@
 import NextLink from "next/link";
-import { User as FirebaseUser } from "firebase/auth";
 import {
   ChevronLeft,
   ChevronRight,
@@ -19,71 +18,48 @@ import {
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
+import type { GoalSongStep } from "@/types/songs/goal";
+import {
+  buildStepProgress,
+  goalProgressPct,
+  isGoalAchieved,
+  remainingScoreToGoal,
+} from "@/utils/goals/progress";
 import {
   sortStepsByOrder,
   STEP_SORT_ORDERS,
   type StepSortOrder,
-} from "@/components/partials/common/OptimizerGoalCard";
-import { GoalDetailDrawer } from "@/components/partials/common/OptimizerGoalCard/GoalDetailDrawer";
+} from "@/utils/goals/sort";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
-
-interface StepProgress {
-  songId: number;
-  title: string;
-  difficulty: string;
-  toExScore: number;
-  fromExScore: number | null;
-  currentExScore: number | null;
-  fromBpi: number;
-  toBpi: number;
-  currentBpi: number | null;
-}
 
 interface OptimizerProgressCardProps {
   isLoading: boolean;
   memos?: OptimizeMemoResponse[];
   currentScores: Map<number, number | null>;
   currentBpis: Map<number, number | null>;
-  liveCurrentTotalBpi: number | null;
   selectedIndex: number;
   onSelectIndex: (index: number) => void;
   sortOrder: StepSortOrder;
   onSortOrderChange: (order: StepSortOrder) => void;
-  isDetailOpen: boolean;
-  onOpenDetail: () => void;
-  onCloseDetail: () => void;
-  userId?: string;
-  fbUser?: FirebaseUser | null;
 }
 
 const StepProgressRow = ({
   step,
-  onClick,
+  href,
 }: {
-  step: StepProgress;
-  onClick: () => void;
+  step: GoalSongStep;
+  href: string;
 }) => {
   const { t, tFormat } = useTranslation();
   const current = step.currentExScore;
-  const currentBpi = step.currentBpi;
-  const baseline = step.fromBpi;
-  const target = step.toBpi;
-  const isAchieved = current != null && current >= step.toExScore;
-  const span = target - baseline;
-  // 進捗は EX スコアではなく BPI 空間の相対位置で出す。EX は終盤ほど1点の重みが跳ね上がり序盤の伸びが見えないため。
-   // BPI は難易度正規化済みのため曲ごとのスケールが揃う。
-  const pct = isAchieved
-    ? 100
-    : currentBpi == null || span <= 0
-      ? 0
-      : Math.min(100, Math.max(0, ((currentBpi - baseline) / span) * 100));
-  const remaining = Math.max(0, step.toExScore - (current ?? 0));
+  const isAchieved = isGoalAchieved(step);
+  const pct = goalProgressPct(step);
+  const remaining = remainingScoreToGoal(step);
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <NextLink
+      href={href}
       className="flex cursor-pointer flex-col gap-1 rounded-lg text-left transition-opacity hover:opacity-80"
     >
       <div className="flex items-center justify-between gap-2">
@@ -126,7 +102,7 @@ const StepProgressRow = ({
           style={{ width: `${Math.max(pct, 3)}%` }}
         />
       </div>
-    </button>
+    </NextLink>
   );
 };
 
@@ -165,16 +141,10 @@ const OptimizerProgressCard = ({
   memos,
   currentScores,
   currentBpis,
-  liveCurrentTotalBpi,
   selectedIndex,
   onSelectIndex,
   sortOrder,
   onSortOrderChange,
-  isDetailOpen,
-  onOpenDetail,
-  onCloseDetail,
-  userId,
-  fbUser,
 }: OptimizerProgressCardProps) => {
   const { t, tFormat } = useTranslation();
 
@@ -183,18 +153,8 @@ const OptimizerProgressCard = ({
 
   const clampedIndex = Math.min(selectedIndex, memos.length - 1);
   const memo = memos[clampedIndex];
-  const steps: StepProgress[] = sortStepsByOrder(
-    (memo.reportData.steps ?? []).map((step) => ({
-      songId: step.songId,
-      title: step.title,
-      difficulty: step.difficulty,
-      toExScore: step.toExScore,
-      fromExScore: step.fromExScore,
-      currentExScore: currentScores.get(step.songId) ?? null,
-      fromBpi: step.fromBpi,
-      toBpi: step.toBpi,
-      currentBpi: currentBpis.get(step.songId) ?? null,
-    })),
+  const steps = sortStepsByOrder(
+    buildStepProgress(memo, currentScores, currentBpis),
     sortOrder,
   );
 
@@ -276,21 +236,11 @@ const OptimizerProgressCard = ({
           <StepProgressRow
             key={step.songId}
             step={step}
-            onClick={onOpenDetail}
+            href={`/optimizer/${memo.reportId}`}
           />
         ))}
       </div>
 
-      <GoalDetailDrawer
-        memo={memo}
-        currentScores={currentScores}
-        currentBpis={currentBpis}
-        liveCurrentTotalBpi={liveCurrentTotalBpi}
-        isOpen={isDetailOpen}
-        onClose={onCloseDetail}
-        userId={userId}
-        fbUser={fbUser}
-      />
     </DashCard>
   );
 };

@@ -7,6 +7,8 @@ import {
   TargetComparison,
 } from "@/types/songs/score";
 import { getMaxBpm } from "./getMaxBPM";
+import { remainingBpiToGoal, remainingScoreToGoal } from "@/utils/goals/progress";
+import { goalDistanceSortValue } from "@/utils/goals/sort";
 
 /** `<key>#<index>` 形式のソートキーを基底キーとターゲットindexに分解する */
 const parseSortKey = (sortKey: string): [string, number] => {
@@ -84,6 +86,19 @@ export const sortSongs = (
         vB = targetOf(b, targetIndex).bpiDiff ?? Number.NEGATIVE_INFINITY;
         break;
 
+      case "goalOrder":
+        vA = a.goal?.order ?? Number.POSITIVE_INFINITY;
+        vB = b.goal?.order ?? Number.POSITIVE_INFINITY;
+        break;
+      // 昇順=目標に近い順、降順=目標から遠い順
+      case "goalScoreGap":
+        vA = goalDistanceSortValue(a.goal, remainingScoreToGoal, isAsc);
+        vB = goalDistanceSortValue(b.goal, remainingScoreToGoal, isAsc);
+        break;
+      case "goalBpiGap":
+        vA = goalDistanceSortValue(a.goal, remainingBpiToGoal, isAsc);
+        vB = goalDistanceSortValue(b.goal, remainingBpiToGoal, isAsc);
+        break;
       case "rivalUpdated":
         {
           const lpA = targetOf(a, targetIndex).rival?.lastPlayed;
