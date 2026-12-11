@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { SongElement } from "@/types/songs/songElements";
 import type { PredictedScore } from "@/types/songs/tendency";
 import type { PredictedScoreResponse } from "@/types/stats/elementTendency";
+import { sharePercent } from "@/utils/songs/chartElements";
 import { formatGap } from "@/utils/stats/elementTendency";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -15,7 +16,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const Empty = ({ children }: { children: ReactNode }) => <p className="text-xs text-bpim-muted">{children}</p>;
+const Note = ({ children }: { children: ReactNode }) => <p className="text-xs text-bpim-muted">{children}</p>;
 
 function Value({ label, sub, className, children }: { label: string; sub?: string; className?: string; children: ReactNode }) {
   return (
@@ -65,10 +66,13 @@ function SongTendencyView({ songId, level, elements, prediction, ownerName, exSc
     <div className="flex flex-col gap-6">
       {(prediction?.predicted || prediction?.needsMoreScores) && (
         <Section title={ownerName ? `${ownerName}さんの予想スコア` : "予想スコア"}>
-          {prediction.predicted ? <Prediction predicted={prediction.predicted} exScore={exScore} /> : <Empty>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Empty>}
+          {prediction.predicted ? <Prediction predicted={prediction.predicted} exScore={exScore} /> : <Note>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Note>}
         </Section>
       )}
-      <Section title="譜面の要素">{elements.length === 0 ? <Empty>この譜面はまだ解析していません</Empty> : <ElementBars elements={elements} songId={songId} onOpen={onOpen} />}</Section>
+      <Section title="譜面の要素">
+        {elements.some((e) => sharePercent(e.share) > 0) && <Note>各要素をタップすると、その要素が強い譜面の該当箇所を確認できます</Note>}
+        {elements.length === 0 ? <Note>この譜面はまだ解析していません</Note> : <ElementBars elements={elements} songId={songId} onOpen={onOpen} />}
+      </Section>
     </div>
   );
 }
