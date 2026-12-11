@@ -123,7 +123,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
 
   return (
     <Link
-      href={`/songs/${song.songId}/notes`}
+      href={`/songs/${song.songId}/chart`}
       className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">

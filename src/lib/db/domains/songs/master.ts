@@ -196,7 +196,7 @@ class SongMasterRepository {
   async getTitleDifficultyLevel(songId: number) {
     return await db
       .selectFrom("songs")
-      .select(["title", "difficulty", "difficultyLevel"])
+      .select(["title", "difficulty", "difficultyLevel", "textage"])
       .where("songId", "=", songId)
       .executeTakeFirst();
   }

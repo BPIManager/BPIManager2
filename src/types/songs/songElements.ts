@@ -24,6 +24,8 @@ export interface SongPracticeGroup {
 }
 
 export interface SongElementsResponse {
+  /** 譜面の textage の URL（score/ より後） */
+  textage: string;
   /** 割合が大きい順 */
   elements: SongElement[];
   practice: SongPracticeGroup[];

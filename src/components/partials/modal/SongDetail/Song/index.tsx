@@ -1,31 +1,77 @@
+import { useState } from "react";
+import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
+import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
+import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { useSimilarSongs } from "@/hooks/songs/useSimilarSongs";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { usePredictedScore } from "@/hooks/stats/usePredictedScore";
+import type { ChartTarget } from "@/types/songs/chartTarget";
 import SongTabSkeleton from "./skeleton";
-import SongTabView from "./ui";
+import SongTendencyView from "./ui";
 
-const SIMILAR_LIMIT = 5;
+const TABS = [
+  { value: "tendency", label: "傾向" },
+  { value: "similar", label: "類似楽曲" },
+  { value: "practice", label: "練習曲" },
+];
 
 interface SongTabProps {
-  songId: number;
-  level: number;
+  song: { songId: number; title: string; difficulty: string; difficultyLevel: number };
   version?: string;
   /** 予想スコアを出す人。exScore はこの人の今のスコア */
   owner?: { userId: string; userName?: string };
   exScore: number | null;
 }
 
-/** 楽曲の予想スコア・傾向・類似楽曲・練習曲 */
-function SongTab({ songId, level, version = latestVersion, owner, exScore }: SongTabProps) {
-  const { elements, practice, isLoading, isError } = useSongElements(songId);
-  const { similar, isLoading: isSimilarLoading } = useSimilarSongs(songId, version, SIMILAR_LIMIT);
+/** 楽曲の予想スコアと傾向・類似楽曲・練習曲。曲や要素を押すと、モーダルの上に譜面を開く */
+function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps) {
+  const { songId, title, difficulty } = song;
+  const level = Number(song.difficultyLevel);
+  const [tab, setTab] = useState("tendency");
+  // 閉じる動きの間も中身を残すため、開いているかは別に持つ
+  const [chart, setChart] = useState<ChartTarget | null>(null);
+  const [isChartOpen, setIsChartOpen] = useState(false);
+  const { textage, elements, practice, isLoading, isError } = useSongElements(songId);
   const { data: prediction, isLoading: isPredictionLoading } = usePredictedScore(owner?.userId, version, songId);
 
+  const openChart = (target: ChartTarget) => {
+    setChart(target);
+    setIsChartOpen(true);
+  };
+
   if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
-  if (isLoading || isSimilarLoading || isPredictionLoading) return <SongTabSkeleton />;
-  return <SongTabView songId={songId} level={level} elements={elements} similar={similar} practice={practice} prediction={prediction} ownerName={owner?.userName} exScore={exScore} />;
+  return (
+    <div className="flex flex-col gap-4 px-2 py-4">
+      <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
+        <AppTabsGroup visual="flat" tabs={TABS} />
+        <TabsContent value="tendency">
+          {isLoading || isPredictionLoading ? (
+            <SongTabSkeleton />
+          ) : (
+            <SongTendencyView
+              songId={songId}
+              level={level}
+              elements={elements}
+              prediction={prediction}
+              ownerName={owner?.userName}
+              exScore={exScore}
+              onOpen={textage ? (e) => openChart({ songId, title, difficulty, textage, element: e.element, measure: e.sections[0]?.from }) : undefined}
+            />
+          )}
+        </TabsContent>
+        <TabsContent value="similar">
+          <SimilarSongs songId={songId} version={version} onOpen={({ songId: id, title, difficulty, textage }) => openChart({ songId: id, title, difficulty, textage })} />
+        </TabsContent>
+        <TabsContent value="practice">
+          {isLoading ? <SongTabSkeleton /> : <SongPractice practice={practice} level={level} onOpen={(s, element) => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })} />}
+        </TabsContent>
+      </Tabs>
+      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
+    </div>
+  );
 }
 
 export default SongTab;

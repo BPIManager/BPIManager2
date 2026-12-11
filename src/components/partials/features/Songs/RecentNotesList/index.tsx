@@ -4,11 +4,13 @@ import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import { formatDate } from "@/utils/common/formatDate";
+import { formatSpot } from "@/utils/songs/chartElements";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RecentNote } from "@/hooks/songs/useRecentNotes";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
+  const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
   const bpiLabel =
     note.authorTotalBpi !== null
       ? `BPI ${note.authorTotalBpi.toFixed(2)}`
@@ -17,11 +19,12 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
   return (
     <div className="mb-2 rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
       <Link
-        href={`/songs/${note.songId}/notes`}
+        href={{ pathname: `/songs/${note.songId}/chart`, query: spot ? { measure: spot.measure } : {} }}
         className="flex items-center gap-2 flex-wrap hover:opacity-80 transition-opacity"
       >
         <DifficultyBadge difficulty={note.difficulty} level={note.difficultyLevel} />
         <span className="text-sm font-bold text-bpim-text truncate">{note.songTitle}</span>
+        {spot && <span className="rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info">{formatSpot(spot)}</span>}
       </Link>
 
       <p className="text-sm text-bpim-text whitespace-pre-wrap wrap-break-word line-clamp-3">

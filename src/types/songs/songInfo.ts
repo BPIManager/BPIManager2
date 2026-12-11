@@ -28,9 +28,13 @@ export interface SimilarSongItem {
   difficultyLevel: number;
   notes: number;
   bpm: string;
+  textage: string;
   elements: SongElements;
   /** どちらの譜面でも主な要素になっているもの */
   common: ElementId[];
+  /** よく似ていると言い切れるか */
+  confident: boolean;
+  /** 小さいほど似ている */
   distance: number;
 }
 

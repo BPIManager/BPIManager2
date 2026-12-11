@@ -4,6 +4,18 @@ import { songNotesAggregateRepo } from "@/lib/db/aggregates/songNotes";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { num, type HandleOutcome } from "./_shared";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
+
+const MAX_MEASURE = 999;
+const MAX_POS = 1000;
+
+const isIntIn = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
+
+/** 本文に付いた譜面の上の位置。どちらもなければ null（譜面全体へのメモ）、おかしな値なら undefined */
+function parseSpot({ measure, pos }: Record<string, unknown>): SongNoteSpot | null | undefined {
+  if (measure == null && pos == null) return null;
+  return isIntIn(measure, 1, MAX_MEASURE) && isIntIn(pos, 0, MAX_POS) ? { measure, pos } : undefined;
+}
 
 export async function handleSongNotesList(
   req: NextApiRequest,
@@ -49,7 +61,9 @@ export async function handleCreateSongNote(
   if (body.trim().length > 2000) {
     return { result: err(400, "body too long (max 2000)"), ...b };
   }
-  const id = await songNotesRepo.createNote(songId, uid, body.trim());
+  const spot = parseSpot(req.body);
+  if (spot === undefined) return { result: err(400, "Invalid position"), ...b };
+  const id = await songNotesRepo.createNote(songId, uid, body.trim(), spot);
   return { result: ok({ id }), successStatus: 201, ...b };
 }
 

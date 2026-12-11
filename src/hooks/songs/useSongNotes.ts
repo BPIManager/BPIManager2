@@ -1,13 +1,17 @@
-﻿import useSWR from "swr";
+﻿import useSWR, { useSWRConfig } from "swr";
 import { useState } from "react";
 import { User as FirebaseUser } from "firebase/auth";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { fetcherV2, unwrapApiResponse } from "@/services/swr/fetchV2";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
 
 export interface SongNote {
   id: number;
   body: string;
+  /** 譜面の上の位置。譜面全体へのメモは null */
+  measure: number | null;
+  pos: number | null;
   authorTotalBpi: number | null;
   upvoteCount: number;
   upvoted: boolean;
@@ -18,33 +22,32 @@ export interface SongNote {
 
 export type SongNoteSort = "latest" | "bpi";
 
-export function useSongNotes(songId: number, fbUser: FirebaseUser | null) {
+export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null) {
   const [sort, setSort] = useState<SongNoteSort>("latest");
 
-  const url = `${API_V2_PREFIX}/songs/${songId}/notes?sort=${sort}`;
+  const base = `${API_V2_PREFIX}/songs/${songId}/notes`;
+  const url = `${base}?sort=${sort}`;
   // キャッシュキーにはFirebase Userオブジェクト全体でなくuidのみを使う
-  const swrKey: [string, string | null] = [url, fbUser?.uid ?? null];
+  const swrKey: [string, string | null] | null = songId === null ? null : [url, fbUser?.uid ?? null];
+  const { mutate: mutateAll } = useSWRConfig();
+  // 並び順の違う一覧も、同じ譜面のものはまとめて取り直す
+  const mutate = () => mutateAll((key) => Array.isArray(key) && typeof key[0] === "string" && key[0].startsWith(`${base}?`));
 
-  const { data, isLoading, mutate } = useSWR<SongNote[]>(
+  const { data, isLoading, mutate: mutateOwn } = useSWR<SongNote[]>(
     swrKey,
     () => fetcherV2([url, fbUser]),
     { revalidateOnFocus: false },
   );
 
-  async function createNote(body: string): Promise<void> {
-    const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/notes`,
-      "POST",
-      fbUser,
-      { body },
-    );
+  async function createNote(body: string, spot?: SongNoteSpot): Promise<void> {
+    const res = await authFetch(base, "POST", fbUser, { body, ...spot });
     if (!res.ok) throw new Error("Failed to create note");
     await mutate();
   }
 
   async function updateNote(noteId: number, body: string): Promise<void> {
     const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/notes/${noteId}`,
+      `${base}/${noteId}`,
       "PATCH",
       fbUser,
       { body },
@@ -55,7 +58,7 @@ export function useSongNotes(songId: number, fbUser: FirebaseUser | null) {
 
   async function deleteNote(noteId: number): Promise<void> {
     const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/notes/${noteId}`,
+      `${base}/${noteId}`,
       "DELETE",
       fbUser,
     );
@@ -69,7 +72,7 @@ export function useSongNotes(songId: number, fbUser: FirebaseUser | null) {
   ): Promise<void> {
     const method = currentlyUpvoted ? "DELETE" : "POST";
     const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/notes/${noteId}/upvote`,
+      `${base}/${noteId}/upvote`,
       method,
       fbUser,
     );
@@ -77,7 +80,7 @@ export function useSongNotes(songId: number, fbUser: FirebaseUser | null) {
     const { upvoteCount } = await unwrapApiResponse<{ upvoteCount: number }>(
       res,
     );
-    await mutate(
+    await mutateOwn(
       (prev) =>
         prev?.map((n) =>
           n.id === noteId

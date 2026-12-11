@@ -495,6 +495,8 @@ export interface SongNotesTable {
   songId: number;
   userId: string;
   body: string;
+  measure: number | null;
+  pos: number | null;
   createdAt: Generated<Date>;
   updatedAt: Generated<Date>;
 }

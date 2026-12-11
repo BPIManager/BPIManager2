@@ -294,7 +294,7 @@ const SongDetailModalView = ({
 
             {tabs.some((t) => t.value === "song") && (
               <TabsContent value="song" className="mt-0 outline-none">
-                <SongTab songId={song.songId} level={Number(song.difficultyLevel)} version={version} owner={predictionOwner} exScore={displayEx || null} />
+                <SongTab song={song} version={version} owner={predictionOwner} exScore={displayEx || null} />
               </TabsContent>
             )}
           </Tabs>

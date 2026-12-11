@@ -1,7 +1,10 @@
-import { useMemo, type SVGProps } from "react";
+import { memo, useMemo, type MouseEvent, type SVGProps } from "react";
 import type { Chart, Hold, Note } from "@bpim/textage";
+import { MessageSquare } from "lucide-react";
 import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
 import { cn } from "@/lib/utils";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
+import { formatSpot } from "@/utils/songs/chartElements";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -11,6 +14,11 @@ const SCALE = 1.4;
 const NOTE_H = 4;
 const PER_COL = 4;
 const LABEL_W = 24;
+/** コメントの印を置く幅と、印の大きさ（px） */
+const PIN_W = 26;
+const PIN_SIZE = 24;
+/** 譜面を押した位置をそろえる単位（16分 = 8） */
+const SPOT_STEP = 8;
 /** CN・BSS・MSS の帯の、レーンの幅からの細り（px）と濃さ */
 const HOLD_INSET = 2;
 const HOLD_OPACITY = 0.45;
@@ -23,6 +31,12 @@ export type NoteMark = Pick<SVGProps<SVGRectElement>, "className" | "fillOpacity
 
 /** 小節 from〜to を囲む枠。slot は重なったときに内側へずらす順番（0 がいちばん外） */
 export type MeasureFrame = { from: number; to: number; slot: number; className: string; dash?: string };
+
+/** コメントのある位置 */
+export type ChartPin = SongNoteSpot & { count: number };
+
+/** 選んだ位置に吹き出しを付けるための足場（Popover の virtualRef に渡す） */
+export type SpotAnchor = { contextElement: Element; getBoundingClientRect: () => DOMRect };
 
 /** 1 小節の中に描く CN の帯（小節内の位置 from〜to） */
 type HoldPiece = { hold: Hold; from: number; to: number };
@@ -37,17 +51,23 @@ type Props = {
   known?: (note: Note) => boolean;
   frames?: MeasureFrame[];
   focus: ChartFocus | null;
+  pins?: ChartPin[];
+  /** 選んでいる位置 */
+  spot?: SongNoteSpot | null;
+  /** 譜面の位置かコメントの印を押したとき */
+  onSpot?: (spot: SongNoteSpot, anchor: SpotAnchor) => void;
 };
 
 const chartLane = (note: Note) => note.lane;
 const always = () => true;
 const NO_FRAMES: MeasureFrame[] = [];
+const NO_PINS: ChartPin[] = [];
 
 /** 目立たせる所。at は押した時刻で、同じ所をもう一度押しても点滅をやり直す */
 export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
 /** textage 風の譜面（下から上へ 4 小節ずつの列）。ノーツの印と、小節の区間を囲む枠を重ねられる */
-export default function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, focus }: Props) {
+function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, focus, pins = NO_PINS, spot = null, onSpot }: Props) {
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -72,80 +92,128 @@ export default function ChartView({ chart, markOf, laneOf = chartLane, known = a
           const h = cols.reduce((s, m) => s + chart.measureLens[m]! * SCALE, 0);
           let y0 = h + 1;
           let overlay: React.ReactNode = null;
-          const spans = new Map<number, { top: number; bottom: number }>();
+          const spans = new Map<number, Span>();
+          const colPins = pins.filter((p) => cols.includes(p.measure));
+          const spotY = ({ measure, pos }: SongNoteSpot) => spans.get(measure)!.bottom - pos * SCALE - NOTE_H / 2;
+          const open = (svg: Element, at: SongNoteSpot) => {
+            const y = spotY(at);
+            onSpot?.(at, {
+              contextElement: svg,
+              getBoundingClientRect: () => {
+                const box = svg.getBoundingClientRect();
+                return new DOMRect(box.left, box.top + y - PIN_SIZE / 2, LANE_W, PIN_SIZE);
+              },
+            });
+          };
+          const pick = (ev: MouseEvent<SVGSVGElement>) => {
+            const at = spotAt(ev.clientY - ev.currentTarget.getBoundingClientRect().top, spans);
+            if (at) open(ev.currentTarget, at);
+          };
           return (
-            <svg key={cols[0]} width={LANE_W + LABEL_W} height={h + 2} className="block" aria-hidden>
-              {cols.map((m) => {
-                const mh = chart.measureLens[m]! * SCALE;
-                const bottom = y0;
-                const top = bottom - mh;
-                y0 = top;
-                spans.set(m, { top, bottom });
-                const notes = byMeasure.get(m) ?? [];
-                const beats = Math.floor(chart.measureLens[m]! / 32);
-                if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} top={top} bottom={bottom} />;
-                return (
-                  <g key={m} id={`measure-${m}`}>
-                    <rect x={0} y={top} width={LANE_W} height={mh} className={NOTE_FILL.lane} />
-                    {LX.slice(1).map((x) => (
-                      <line key={x} x1={x} x2={x} y1={top} y2={bottom} className="stroke-bpim-border" />
-                    ))}
-                    {Array.from({ length: Math.max(beats - 1, 0) }, (_, b) => (
-                      <line key={b} x1={0} x2={LANE_W} y1={bottom - (b + 1) * 32 * SCALE} y2={bottom - (b + 1) * 32 * SCALE} className="stroke-bpim-border" strokeDasharray="2 3" strokeWidth={0.5} />
-                    ))}
-                    <line x1={0} x2={LANE_W} y1={top} y2={top} className="stroke-bpim-muted" />
-                    <text x={LANE_W + 4} y={bottom - 3} className="fill-bpim-muted font-mono text-[11px]">
-                      {m}
-                    </text>
-                    {(holdsByMeasure.get(m) ?? []).map(({ hold, from, to }) => {
-                      const { lane: l, known: k } = holdLane(hold);
-                      return (
-                        <rect
-                          key={`c${hold.start.abs}-${hold.lane}`}
-                          x={LX[l]! + HOLD_INSET}
-                          y={bottom - to * SCALE - NOTE_H}
-                          width={LW[l]! - HOLD_INSET * 2}
-                          height={(to - from) * SCALE + NOTE_H}
-                          opacity={HOLD_OPACITY * (k ? 1 : 0.35)}
-                          className={noteFill(l)}
-                        />
-                      );
-                    })}
-                    {notes.map((n) => {
-                      const style = markOf(n);
-                      if (!style) return null;
-                      const l = laneOf(n);
-                      const y = bottom - n.pos * SCALE - NOTE_H;
-                      return (
-                        <rect
-                          key={`h${n.index}`}
-                          x={LX[l]! - 2}
-                          y={y - 3}
-                          width={LW[l]! + 4}
-                          height={NOTE_H + 6}
-                          rx={2}
-                          opacity={known(n) ? undefined : 0.35}
-                          {...style}
-                        />
-                      );
-                    })}
-                    {notes.map((n) => {
-                      const l = laneOf(n);
-                      return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} opacity={known(n) ? undefined : 0.35} className={noteFill(l)} />;
-                    })}
-                  </g>
-                );
-              })}
-              {frames.map((f) => (
-                <Frame key={`${f.slot}-${f.from}`} frame={f} spans={cols.filter((m) => m >= f.from && m <= f.to).map((m) => spans.get(m)!)} />
+            <div key={cols[0]} className="relative shrink-0" style={{ paddingRight: colPins.length > 0 ? PIN_W : 0 }}>
+              <svg width={LANE_W + LABEL_W} height={h + 2} className={cn("block", onSpot && "cursor-pointer")} aria-hidden onClick={onSpot && pick}>
+                {cols.map((m) => {
+                  const mh = chart.measureLens[m]! * SCALE;
+                  const bottom = y0;
+                  const top = bottom - mh;
+                  y0 = top;
+                  spans.set(m, { top, bottom });
+                  const notes = byMeasure.get(m) ?? [];
+                  const beats = Math.floor(chart.measureLens[m]! / 32);
+                  if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} top={top} bottom={bottom} />;
+                  return (
+                    <g key={m} id={`measure-${m}`}>
+                      <rect x={0} y={top} width={LANE_W} height={mh} className={NOTE_FILL.lane} />
+                      {LX.slice(1).map((x) => (
+                        <line key={x} x1={x} x2={x} y1={top} y2={bottom} className="stroke-bpim-border" />
+                      ))}
+                      {Array.from({ length: Math.max(beats - 1, 0) }, (_, b) => (
+                        <line key={b} x1={0} x2={LANE_W} y1={bottom - (b + 1) * 32 * SCALE} y2={bottom - (b + 1) * 32 * SCALE} className="stroke-bpim-border" strokeDasharray="2 3" strokeWidth={0.5} />
+                      ))}
+                      <line x1={0} x2={LANE_W} y1={top} y2={top} className="stroke-bpim-muted" />
+                      <text x={LANE_W + 4} y={bottom - 3} className="fill-bpim-muted font-mono text-[11px]">
+                        {m}
+                      </text>
+                      {(holdsByMeasure.get(m) ?? []).map(({ hold, from, to }) => {
+                        const { lane: l, known: k } = holdLane(hold);
+                        return (
+                          <rect
+                            key={`c${hold.start.abs}-${hold.lane}`}
+                            x={LX[l]! + HOLD_INSET}
+                            y={bottom - to * SCALE - NOTE_H}
+                            width={LW[l]! - HOLD_INSET * 2}
+                            height={(to - from) * SCALE + NOTE_H}
+                            opacity={HOLD_OPACITY * (k ? 1 : 0.35)}
+                            className={noteFill(l)}
+                          />
+                        );
+                      })}
+                      {notes.map((n) => {
+                        const style = markOf(n);
+                        if (!style) return null;
+                        const l = laneOf(n);
+                        const y = bottom - n.pos * SCALE - NOTE_H;
+                        return (
+                          <rect
+                            key={`h${n.index}`}
+                            x={LX[l]! - 2}
+                            y={y - 3}
+                            width={LW[l]! + 4}
+                            height={NOTE_H + 6}
+                            rx={2}
+                            opacity={known(n) ? undefined : 0.35}
+                            {...style}
+                          />
+                        );
+                      })}
+                      {notes.map((n) => {
+                        const l = laneOf(n);
+                        return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} opacity={known(n) ? undefined : 0.35} className={noteFill(l)} />;
+                      })}
+                    </g>
+                  );
+                })}
+                {frames.map((f) => (
+                  <Frame key={`${f.slot}-${f.from}`} frame={f} spans={cols.filter((m) => m >= f.from && m <= f.to).map((m) => spans.get(m)!)} />
+                ))}
+                {overlay}
+                {colPins.map((p) => (
+                  <line key={`p${p.measure}-${p.pos}`} x1={0} x2={LANE_W + LABEL_W} y1={spotY(p)} y2={spotY(p)} strokeWidth={1.5} className="pointer-events-none stroke-bpim-info" />
+                ))}
+                {spot && spans.has(spot.measure) && <line x1={0} x2={LANE_W + LABEL_W} y1={spotY(spot)} y2={spotY(spot)} strokeWidth={3} className="pointer-events-none stroke-bpim-primary" />}
+              </svg>
+              {colPins.map((p) => (
+                <button
+                  key={`${p.measure}-${p.pos}`}
+                  type="button"
+                  aria-label={`${formatSpot(p)}のコメント${p.count}件`}
+                  onClick={(ev) => open(ev.currentTarget.parentElement!.querySelector("svg")!, { measure: p.measure, pos: p.pos })}
+                  className="absolute flex h-6 min-w-6 items-center justify-center gap-0.5 rounded-md bg-bpim-info/20 px-1 text-bpim-info transition-colors hover:bg-bpim-info/40 focus-visible:outline-2 focus-visible:outline-bpim-primary"
+                  style={{ left: LANE_W + LABEL_W, top: spotY(p) - PIN_SIZE / 2 }}
+                >
+                  <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {p.count > 1 && <span className="font-mono text-xs font-bold">{p.count}</span>}
+                </button>
               ))}
-              {overlay}
-            </svg>
+            </div>
           );
         })}
       </div>
     </div>
   );
+}
+
+export default memo(ChartView);
+
+/** 小節の上端と下端（列の中の px） */
+type Span = { top: number; bottom: number };
+
+/** 列の中の高さ y にあたる、小節と小節内の位置 */
+function spotAt(y: number, spans: Map<number, Span>): SongNoteSpot | null {
+  for (const [measure, { top, bottom }] of spans) {
+    if (y >= top && y < bottom) return { measure, pos: Math.floor((bottom - y) / SCALE / SPOT_STEP) * SPOT_STEP };
+  }
+  return null;
 }
 
 /** CN・BSS・MSS を小節ごとの帯に分ける。小節をまたぐものは、途中の小節では小節いっぱいに描く */
@@ -164,7 +232,7 @@ function holdPieces(chart: Chart): Map<number, HoldPiece[]> {
 }
 
 /** 1 列の中に入る小節を囲む枠 */
-function Frame({ frame, spans }: { frame: MeasureFrame; spans: { top: number; bottom: number }[] }) {
+function Frame({ frame, spans }: { frame: MeasureFrame; spans: Span[] }) {
   if (spans.length === 0) return null;
   const inset = FRAME_W / 2 + frame.slot * FRAME_STEP;
   const top = spans.at(-1)!.top + inset;

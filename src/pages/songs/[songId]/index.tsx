@@ -8,7 +8,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   const songId = params?.songId;
   return {
     redirect: {
-      destination: `/songs/${songId}/notes`,
+      destination: `/songs/${songId}/chart`,
       permanent: false,
     },
   };

@@ -389,6 +389,8 @@ CREATE TABLE IF NOT EXISTS `songNotes` (
   `songId` int(11) NOT NULL,
   `userId` varchar(128) NOT NULL,
   `body` text NOT NULL,
+  `measure` smallint(5) unsigned DEFAULT NULL COMMENT '譜面の上の位置（小節番号）。譜面全体へのメモは NULL',
+  `pos` smallint(5) unsigned DEFAULT NULL COMMENT '小節の中の位置（4/4 の 1 小節 = 128）',
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),

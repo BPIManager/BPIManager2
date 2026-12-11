@@ -1,5 +1,7 @@
 import { memo, useCallback, useState, type MouseEvent } from "react";
-import { CHART_ELEMENTS, ELEMENT_LABELS, STRONG, type ElementId } from "@bpim/chart-detect";
+import { ELEMENT_LABELS, STRONG, type ElementId } from "@bpim/chart-detect";
+import { ChevronDown } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
 import type { ChartElements } from "@/services/swr/songs/chart";
 import { topPercent } from "@/utils/songs/chartElements";
@@ -7,16 +9,26 @@ import { cn } from "@/lib/utils";
 
 interface ElementGraphProps {
   elements: ChartElements;
+  /** 強い順の要素 */
+  order: ElementId[];
+  /** 強さにかかわらず、はじめから出しておく要素 */
+  picked?: ElementId;
   slots: (ElementId | null)[];
   onToggle: (e: ElementId) => void;
   onMeasure: (m: number) => void;
 }
 
+/** はじめから出しておく要素の数 */
+const TOP = 3;
+
 /** 要素ごとの強弱の推移。横は小節、縦は ☆12 の全小節の中での順位 */
-function ElementGraph({ elements: { analysis, ranks }, slots, onToggle, onMeasure }: ElementGraphProps) {
+function ElementGraph({ elements: { analysis, ranks }, order, picked, slots, onToggle, onMeasure }: ElementGraphProps) {
   const [hover, setHover] = useState<{ element: ElementId; at: number } | null>(null);
   const onHover = useCallback((element: ElementId, at: number) => setHover((h) => (h?.element === element && h.at === at ? h : { element, at })), []);
   const onPick = useCallback((at: number) => onMeasure(analysis.measures[at]!), [analysis, onMeasure]);
+  const isTop = (e: ElementId, i: number) => i < TOP || e === picked;
+  const row = (e: ElementId) => <Row key={e} element={e} ranks={ranks[e]} slot={slots.indexOf(e)} onToggle={onToggle} onHover={onHover} onPick={onPick} />;
+  const rest = order.filter((e, i) => !isTop(e, i));
   const rank = hover ? ranks[hover.element][hover.at]! : 0;
 
   return (
@@ -26,11 +38,14 @@ function ElementGraph({ elements: { analysis, ranks }, slots, onToggle, onMeasur
           ? `${analysis.measures[hover.at]}小節 ${ELEMENT_LABELS[hover.element]} ${rank > 0 ? `☆12の全小節の上位${topPercent(rank)}%` : "なし"}`
           : "要素名を押すと譜面に枠が出ます（3つまで）。グラフを押すとその小節へ移ります。点線より上が強い小節です。"}
       </p>
-      <div className="border-t border-bpim-border">
-        {CHART_ELEMENTS.map((e) => (
-          <Row key={e} element={e} ranks={ranks[e]} slot={slots.indexOf(e)} onToggle={onToggle} onHover={onHover} onPick={onPick} />
-        ))}
-      </div>
+      <Collapsible>
+        <div className="border-t border-bpim-border">{order.filter(isTop).map(row)}</div>
+        <CollapsibleTrigger className="group flex h-9 w-full items-center gap-1.5 rounded-md px-1 text-xs font-bold text-bpim-muted transition-colors hover:text-bpim-text focus-visible:outline-2 focus-visible:outline-bpim-primary">
+          ほかの要素 {rest.length}
+          <ChevronDown className="h-4 w-4 shrink-0 group-data-[state=open]:rotate-180" aria-hidden />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="border-t border-bpim-border">{rest.map(row)}</CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }

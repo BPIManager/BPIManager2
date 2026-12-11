@@ -1,46 +1,62 @@
+import type { ElementId } from "@bpim/chart-detect";
 import { SONG_ELEMENTS, elementDensity } from "@/constants/iidx/songElements";
 import { songSearchRepo } from "@/lib/db/domains/songs/search";
+import { standardize } from "@/lib/elementTendency/skill";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { chartKey, getElementProfiles, toSongElements, type ElementValues } from "./profiles";
 
-/** 目立つ要素がない譜面どうしも比べられるよう、全体の平均の位置を弱めに混ぜる */
-const AVERAGE_WEIGHT = 0.5;
+/** 主な要素が 1 つ共通するごとに足す度合いと、数える上限 */
+const COMMON_BONUS = 0.15;
+const MAX_COMMON = 2;
+/** よく似ていると言い切る度合い。これ以上の曲どうしは、プレイヤーの得意・不得意もはっきり揃う */
+const CONFIDENT = 0.8;
+/** 一覧に出す度合いの下限。これより下は、でたらめに選んだ曲とあまり変わらない */
+const POSSIBLE = 0.5;
 
 const toVector = (values: ElementValues): number[] =>
-  SONG_ELEMENTS.flatMap((e) => [elementDensity(values[e]?.share ?? 0), (values[e]?.average ?? 0) * AVERAGE_WEIGHT]);
+  SONG_ELEMENTS.flatMap((e) => [elementDensity(values[e]?.share ?? 0), values[e]?.average ?? 0, values[e]?.strength ?? 0]);
 
-/** 要素の出方の違い（小さいほど似ている） */
-export function elementDistance(a: ElementValues, b: ElementValues): number {
-  const vb = toVector(b);
-  return Math.sqrt(toVector(a).reduce((sum, x, i) => sum + (x - vb[i]) ** 2, 0));
+const commonElements = (a: ElementValues, b: ElementValues): ElementId[] => SONG_ELEMENTS.filter((e) => a[e]?.isMain && b[e]?.isMain);
+
+function cosine(a: number[], b: number[]): number {
+  const dot = (x: number[], y: number[]) => x.reduce((sum, v, i) => sum + v * y[i], 0);
+  const norm = Math.sqrt(dot(a, a) * dot(b, b));
+  return norm === 0 ? 0 : dot(a, b) / norm;
+}
+
+/**
+ * 基準の譜面に似ている譜面を、似ている順に並べる。同じレベルの平均からの偏り方が近く、主な要素が共通するほど似ているとみなす。
+ * @param baseId 基準の譜面
+ * @param charts 同じレベルの全譜面（基準の譜面を含む）
+ */
+export function rankSimilar(baseId: number, charts: Map<number, ElementValues>): { songId: number; similarity: number; confident: boolean; common: ElementId[] }[] {
+  const base = charts.get(baseId);
+  if (!base) return [];
+  const vectors = standardize(new Map([...charts].map(([id, values]) => [id, toVector(values)])));
+  const origin = vectors.get(baseId)!;
+  return [...charts]
+    .filter(([id]) => id !== baseId)
+    .map(([songId, values]) => {
+      const common = commonElements(base, values);
+      const similarity = cosine(origin, vectors.get(songId)!) + Math.min(common.length, MAX_COMMON) * COMMON_BONUS;
+      return { songId, similarity, confident: similarity >= CONFIDENT, common };
+    })
+    .filter((s) => s.similarity >= POSSIBLE)
+    .sort((a, b) => b.similarity - a.similarity);
 }
 
 /** 同じレベルの中で、譜面の要素の出方が似ている曲（似ている順） */
-export async function findSimilarSongs(songId: number, version: IIDXVersion, limit = 10): Promise<SimilarSongItem[]> {
+export async function findSimilarSongs(songId: number, version: IIDXVersion, limit = 10, offset = 0): Promise<SimilarSongItem[]> {
   const [songs, profiles] = await Promise.all([songSearchRepo.getSongList(version), getElementProfiles()]);
   const target = songs.find((s) => s.songId === songId);
-  const base = target && profiles.get(chartKey(target));
-  if (!target || !base) return [];
-  return songs
-    .flatMap((s) => {
-      const values = profiles.get(chartKey(s));
-      if (!values || s.songId === songId || s.difficultyLevel !== target.difficultyLevel) return [];
-      const { title, difficulty, difficultyLevel, notes, bpm } = s;
-      return [
-        {
-          songId: s.songId,
-          title,
-          difficulty,
-          difficultyLevel,
-          notes,
-          bpm,
-          elements: toSongElements(values),
-          common: SONG_ELEMENTS.filter((e) => base[e]?.isMain && values[e]?.isMain),
-          distance: elementDistance(base, values),
-        },
-      ];
-    })
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, limit);
+  if (!target) return [];
+  const sameLevel = new Map(songs.filter((s) => s.difficultyLevel === target.difficultyLevel && profiles.has(chartKey(s))).map((s) => [s.songId, s]));
+  const charts = new Map([...sameLevel].map(([id, s]) => [id, profiles.get(chartKey(s))!]));
+  return rankSimilar(songId, charts)
+    .slice(offset, offset + limit)
+    .map(({ songId: id, similarity, confident, common }) => {
+      const { title, difficulty, difficultyLevel, notes, bpm, textage } = sameLevel.get(id)!;
+      return { songId: id, title, difficulty, difficultyLevel, notes, bpm, textage, elements: toSongElements(charts.get(id)), common, confident, distance: 1 + MAX_COMMON * COMMON_BONUS - similarity };
+    });
 }

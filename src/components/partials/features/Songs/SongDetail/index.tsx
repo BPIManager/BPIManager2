@@ -1,23 +1,20 @@
-import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
-import { ChevronLeft, Music, FileText, BarChart3, Layers, AudioWaveform } from "lucide-react";
+import { ChevronLeft, Music, BarChart3, Dumbbell, Layers, AudioWaveform } from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import RankingTab from "./Ranking";
-import SimilarTab from "./Similar";
-import WikiTab from "./Wiki";
+import ChartTab from "./Chart";
 import PatternTab from "./Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
-import ChartTabSkeleton from "./Chart/skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
-
-// 譜面の解析に使う基準データが大きいので、譜面タブを開いたときだけ読み込む
-const ChartTab = dynamic(() => import("./Chart"), { loading: () => <ChartTabSkeleton /> });
+import { SectionLoader } from "@/components/ui/loading-spinner";
+import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
+import SongPractice from "@/components/partials/common/Songs/SongPractice";
 
 interface SongDetailContentProps {
   songId: number;
@@ -32,7 +29,7 @@ function SongDetailContent({
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
-  const { elements } = useSongElements(songId);
+  const { elements, practice, isLoading: isElementsLoading, isError: elementsError } = useSongElements(songId);
 
   function handleTabChange(tab: string) {
     router.push(`/songs/${songId}/${tab}`);
@@ -61,9 +58,9 @@ function SongDetailContent({
           <Tabs value={activeTab} onValueChange={handleTabChange}>
             <AppTabsList visual="card" cols={5}>
               {[
-                { value: "notes", label: "攻略メモ", icon: FileText },
                 { value: "chart", label: "譜面", icon: AudioWaveform },
                 { value: "similar", label: "類似楽曲", icon: Layers },
+                { value: "practice", label: "練習曲", icon: Dumbbell },
                 { value: "ranking", label: "ランキング", icon: BarChart3 },
                 { value: "pattern", label: "当たり譜面", icon: Music },
               ].map((t) => (
@@ -88,11 +85,11 @@ function SongDetailContent({
             </TabsContent>
 
             <TabsContent value="similar">
-              <SimilarTab songId={songId} version={version} />
+              <SimilarSongs songId={songId} version={version} />
             </TabsContent>
 
-            <TabsContent value="notes">
-              <WikiTab songId={songId} />
+            <TabsContent value="practice">
+              {elementsError ? <FetchErrorState error={elementsError} className="min-h-64" /> : isElementsLoading ? <SectionLoader className="py-8" /> : <SongPractice practice={practice} level={song.difficultyLevel} />}
             </TabsContent>
 
             <TabsContent value="pattern">

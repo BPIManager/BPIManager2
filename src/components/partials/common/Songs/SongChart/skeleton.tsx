@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-function ChartTabSkeleton() {
+function SongChartSkeleton() {
   return (
     <div className="flex flex-col gap-4">
       <Skeleton className="h-96 w-full rounded-xl" />
@@ -9,4 +9,4 @@ function ChartTabSkeleton() {
   );
 }
 
-export default ChartTabSkeleton;
+export default SongChartSkeleton;

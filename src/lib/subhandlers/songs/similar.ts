@@ -17,7 +17,7 @@ export async function handleSongSimilar(
   const rawLimit = parseInt(String(req.query.limit ?? "10"), 10);
   const limit = isNaN(rawLimit) || rawLimit < 1 ? 10 : Math.min(rawLimit, 50);
   try {
-    const result = await findSimilarSongs(songIdNum, version, limit);
+    const result = await findSimilarSongs(songIdNum, version, limit, Math.max(num(req.query.offset) ?? 0, 0));
     return { result: ok(result), ...base };
   } catch (error: unknown) {
     return { result: err(500, toErrorMessage(error)), ...base };

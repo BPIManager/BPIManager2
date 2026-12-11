@@ -1,10 +1,10 @@
 import { ELEMENT_LABELS, type ElementId, type ElementSummary } from "@bpim/chart-detect";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
-import { formatSection, topPercent } from "@/utils/songs/chartElements";
+import { formatSection, rankElements, topPercent } from "@/utils/songs/chartElements";
 
 /** 主な要素と、☆12 の譜面の中での位置 */
 export function MainElements({ summary }: { summary: ElementSummary[] }) {
-  const main = summary.filter((s) => s.main).sort((a, b) => b.average - a.average);
+  const main = rankElements(summary).flatMap((e) => summary.filter((s) => s.element === e && s.main));
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
       <h3 className="text-sm font-bold text-bpim-text">主な要素</h3>

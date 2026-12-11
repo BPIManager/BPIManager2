@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-function WikiTabSkeleton() {
+function NotesSkeleton() {
   return (
     <div className="flex flex-col gap-2">
       {Array.from({ length: 3 }).map((_, i) => (
@@ -10,4 +10,4 @@ function WikiTabSkeleton() {
   );
 }
 
-export default WikiTabSkeleton;
+export default NotesSkeleton;

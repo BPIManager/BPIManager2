@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
 
 /**
  * songNotes・songNoteUpvotes の読み書き。投稿者情報や楽曲情報との複合ビューは aggregates/songNotes に置く。
@@ -8,10 +9,11 @@ class SongNotesRepository {
     songId: number,
     userId: string,
     body: string,
+    spot: SongNoteSpot | null = null,
   ): Promise<number> {
     const result = await db
       .insertInto("songNotes")
-      .values({ songId, userId, body })
+      .values({ songId, userId, body, measure: spot?.measure ?? null, pos: spot?.pos ?? null })
       .executeTakeFirstOrThrow();
     return Number(result.insertId);
   }

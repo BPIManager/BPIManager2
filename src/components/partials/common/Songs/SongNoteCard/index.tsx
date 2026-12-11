@@ -3,23 +3,22 @@ import { ThumbsUp, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { SongNote } from "@/hooks/songs/useSongNotes";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
+import { formatSpot } from "@/utils/songs/chartElements";
 import { formatDate } from "@/utils/common/formatDate";
 
-export interface NoteCardProps {
+interface SongNoteCardProps {
   note: SongNote;
   isLoggedIn: boolean;
-  onSave: (newBody: string) => Promise<void>;
-  onDelete: () => void;
+  /** 編集と削除。渡さなければ読むだけ */
+  edit?: { onSave: (newBody: string) => Promise<void>; onDelete: () => void };
   onToggleUpvote: () => void;
+  /** 譜面の上の位置を押したとき */
+  onSpot?: (spot: SongNoteSpot) => void;
 }
 
-function NoteCard({
-  note,
-  isLoggedIn,
-  onSave,
-  onDelete,
-  onToggleUpvote,
-}: NoteCardProps) {
+/** 攻略メモ・譜面のコメントの 1 件 */
+function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNoteCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editBody, setEditBody] = useState(note.body);
 
@@ -29,10 +28,12 @@ function NoteCard({
   };
 
   const handleSave = async () => {
-    if (!editBody.trim()) return;
-    await onSave(editBody.trim());
+    if (!edit || !editBody.trim()) return;
+    await edit.onSave(editBody.trim());
     setIsEditing(false);
   };
+
+  const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
 
   const bpiLabel =
     note.authorTotalBpi !== null
@@ -41,6 +42,11 @@ function NoteCard({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
+      {spot && onSpot && (
+        <button type="button" onClick={() => onSpot(spot)} className="self-start rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info transition-colors hover:bg-bpim-info/40 focus-visible:outline-2 focus-visible:outline-bpim-primary">
+          {formatSpot(spot)}
+        </button>
+      )}
       {isEditing ? (
         <>
           <Textarea
@@ -104,7 +110,7 @@ function NoteCard({
             <span>{note.upvoteCount}</span>
           </button>
 
-          {note.editable && !isEditing && (
+          {edit && note.editable && !isEditing && (
             <>
               <button
                 onClick={startEdit}
@@ -113,7 +119,7 @@ function NoteCard({
                 <Pencil className="h-3 w-3" />
               </button>
               <button
-                onClick={onDelete}
+                onClick={edit.onDelete}
                 className="rounded p-1 text-bpim-muted hover:text-red-400 transition-colors"
               >
                 <Trash2 className="h-3 w-3" />
@@ -126,4 +132,4 @@ function NoteCard({
   );
 }
 
-export default NoteCard;
+export default SongNoteCard;

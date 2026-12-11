@@ -1,13 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { strongRuns, type ElementId } from "@bpim/chart-detect";
 import type { Note } from "@bpim/textage";
-import ChartView, { type ChartFocus, type MeasureFrame } from "@/components/partials/common/Charts/ChartView";
+import ChartView, { type ChartFocus, type ChartPin, type MeasureFrame, type SpotAnchor } from "@/components/partials/common/Charts/ChartView";
 import { revealInChart } from "@/components/partials/common/Charts/ChartView/reveal";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
+import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { ChartElements, SongChart } from "@/services/swr/songs/chart";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
+import { rankElements } from "@/utils/songs/chartElements";
 import ElementGraph from "./ElementGraph";
+import SpotComments, { type ChartComments } from "./SpotComments";
 import { MainElements, SelectedSections } from "./ui";
 
 interface ChartBrowserProps {
@@ -16,22 +20,47 @@ interface ChartBrowserProps {
   element?: ElementId;
   /** はじめに見せる小節 */
   measure?: number;
+  /** 譜面の外から目立たせる所 */
+  jump?: ChartFocus | null;
+  /** 譜面に付けるコメント。付けられない譜面では渡さない */
+  comments?: ChartComments;
 }
 
 /** 選んだ要素の枠の順番。外した枠は null にして、ほかの要素の色を変えない */
 type Slots = (ElementId | null)[];
 
 function initialSlots(elements: ChartElements | null, element?: ElementId): Slots {
-  const main = (elements?.summary ?? []).filter((s) => s.main).sort((a, b) => b.average - a.average);
-  const picked = element ? [element] : main.map((s) => s.element);
+  const summary = elements?.summary ?? [];
+  const main = rankElements(summary).filter((e) => summary.some((s) => s.element === e && s.main));
+  const picked = element ? [element] : main;
   return ELEMENT_SLOTS.map((_, i) => picked[i] ?? null);
 }
 
+const NO_NOTES: SongNote[] = [];
+
+/** 譜面の上の位置ごとのコメントの数 */
+function toPins(notes: SongNote[]): ChartPin[] {
+  const pins = new Map<string, ChartPin>();
+  for (const { measure, pos } of notes) {
+    if (measure === null || pos === null) continue;
+    const key = `${measure}-${pos}`;
+    pins.set(key, { measure, pos, count: (pins.get(key)?.count ?? 0) + 1 });
+  }
+  return [...pins.values()];
+}
+
 /** 要素の強弱のグラフと譜面。グラフで選んだ要素の強い区間を、譜面の上で枠で囲む */
-function ChartBrowser({ data: { chart, elements }, element, measure }: ChartBrowserProps) {
+function ChartBrowser({ data: { chart, elements }, element, measure, jump, comments }: ChartBrowserProps) {
   const [slots, setSlots] = useState<Slots>(() => initialSlots(elements, element));
   const [marked, setMarked] = useState(true);
   const [focus, setFocus] = useState<ChartFocus | null>(measure ? { kind: "measure", id: measure, at: 0 } : null);
+
+  const [spot, setSpot] = useState<SongNoteSpot | null>(null);
+  const anchor = useRef<SpotAnchor>(null!);
+  const order = useMemo(() => rankElements(elements?.summary ?? []), [elements]);
+  const notes = comments?.notes ?? NO_NOTES;
+  const pins = useMemo(() => toPins(notes), [notes]);
+  const shown = jump && jump.at > (focus?.at ?? 0) ? jump : focus;
 
   useEffect(() => {
     if (measure) revealInChart("measure", measure);
@@ -50,6 +79,11 @@ function ChartBrowser({ data: { chart, elements }, element, measure }: ChartBrow
     // at は同じ小節をもう一度押したときにも目立たせ直すためのもの
     setFocus({ kind: "measure", id: m, at: Date.now() });
     revealInChart("measure", m);
+  }, []);
+
+  const openSpot = useCallback((at: SongNoteSpot, to: SpotAnchor) => {
+    anchor.current = to;
+    setSpot(at);
   }, []);
 
   const frames = useMemo(() => {
@@ -74,7 +108,7 @@ function ChartBrowser({ data: { chart, elements }, element, measure }: ChartBrow
       {elements ? (
         <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
           <MainElements summary={elements.summary} />
-          <ElementGraph elements={elements} slots={slots} onToggle={toggle} onMeasure={show} />
+          <ElementGraph elements={elements} order={order} picked={element} slots={slots} onToggle={toggle} onMeasure={show} />
           <SelectedSections summary={elements.summary} slots={slots} onMeasure={show} />
         </section>
       ) : (
@@ -87,12 +121,14 @@ function ChartBrowser({ data: { chart, elements }, element, measure }: ChartBrow
             <div className="flex items-center gap-2">
               <Switch id="mark-notes" checked={marked} onCheckedChange={setMarked} />
               <Label htmlFor="mark-notes" className="text-xs">
-                数えたノーツに印を付ける
+                対象ノーツをハイライト
               </Label>
             </div>
           )}
         </div>
-        <ChartView chart={chart} markOf={markOf} frames={frames} focus={focus} />
+        {comments && <p className="text-xs text-bpim-muted">譜面を押すと、その場所にコメントを付けられます</p>}
+        <ChartView chart={chart} markOf={markOf} frames={frames} focus={shown} pins={pins} spot={spot} onSpot={comments && openSpot} />
+        {comments && <SpotComments spot={spot} anchor={anchor} comments={comments} onClose={() => setSpot(null)} />}
       </section>
     </div>
   );

@@ -1,6 +1,5 @@
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import { cn } from "@/lib/utils";
@@ -32,16 +31,7 @@ export function PracticeFilter({ element, levels, onElement, onToggleLevel }: Pr
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-4" role="group" aria-label="レベル">
-        {PRACTICE_LEVELS.map((l) => (
-          <div key={l} className="flex items-center gap-2">
-            <Checkbox id={`practice-level-${l}`} checked={levels.includes(l)} onCheckedChange={() => onToggleLevel(l)} className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary" />
-            <Label htmlFor={`practice-level-${l}`} className="cursor-pointer text-xs font-bold text-bpim-text">
-              ☆{l}
-            </Label>
-          </div>
-        ))}
-      </div>
+      <LevelCheckboxes levels={PRACTICE_LEVELS} selected={levels} onToggle={onToggleLevel} />
     </div>
   );
 }

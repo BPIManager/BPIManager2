@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { formatSection, topPercent } from "@/utils/songs/chartElements";
+import { formatSection, formatSpot, rankElements, topPercent } from "@/utils/songs/chartElements";
 import { textagePagePath } from "@/utils/songs/links";
 import { parseSections } from "@/lib/db/domains/chartElements";
 
@@ -18,6 +18,20 @@ describe("formatSection", () => {
   it("1 小節だけなら範囲にしない", () => {
     expect(formatSection({ from: 54, to: 57 })).toBe("54〜57小節");
     expect(formatSection({ from: 54, to: 54 })).toBe("54小節");
+  });
+});
+
+describe("formatSpot", () => {
+  it("小節の中の位置を拍で表す", () => {
+    expect(formatSpot({ measure: 35, pos: 0 })).toBe("35小節1拍目");
+    expect(formatSpot({ measure: 35, pos: 72 })).toBe("35小節3拍目");
+  });
+});
+
+describe("rankElements", () => {
+  it("主な要素を先に、残りを強い順に並べる", () => {
+    const s = (element: "jack" | "trill" | "chord", average: number, main = false) => ({ element, average, strength: average, share: 0.1, main, sections: [] });
+    expect(rankElements([s("jack", 95), s("trill", 80, true), s("chord", 97)]).slice(0, 3)).toEqual(["trill", "chord", "jack"]);
   });
 });
 

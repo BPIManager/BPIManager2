@@ -8,7 +8,7 @@ vi.mock("@/lib/db/aggregates/songElements", () => ({ songElementsRepo: { getPrac
 
 import { findPracticeForSong, focusElements, isEasier } from "@/lib/songElements/practice";
 import { hasTendency, toSongElements } from "@/lib/songElements/profiles";
-import { elementDistance } from "@/lib/songElements/similar";
+import { rankSimilar } from "@/lib/songElements/similar";
 
 const v = (share: number, strength = 50, isMain = false) => ({ share, strength, average: strength, isMain });
 
@@ -29,11 +29,28 @@ describe("toSongElements", () => {
   });
 });
 
-describe("elementDistance", () => {
-  it("同じなら 0、要素が違うほど大きい", () => {
-    const a = { scratch: v(0.4) };
-    expect(elementDistance(a, a)).toBe(0);
-    expect(elementDistance(a, { scratch: v(0.3) })).toBeLessThan(elementDistance(a, { jack: v(0.4) }));
+describe("rankSimilar", () => {
+  const charts = new Map([
+    [1, { scratch: v(0.4, 95, true) }],
+    [2, { scratch: v(0.35, 92, true) }],
+    [3, { scratch: v(0.3, 90) }],
+    [4, { jack: v(0.4, 95, true) }],
+    [5, { chord: v(0.4, 95, true) }],
+  ]);
+
+  it("要素の出方が近い順に並べ、似ていない曲は出さない", () => {
+    expect(rankSimilar(1, charts).map((s) => s.songId)).toEqual([2, 3]);
+  });
+
+  it("主な要素が共通する曲を、より似ているとみなす", () => {
+    const [first, second] = rankSimilar(1, charts);
+    expect(first).toMatchObject({ songId: 2, confident: true, common: ["scratch"] });
+    expect(second.common).toEqual([]);
+    expect(first.similarity).toBeGreaterThan(1);
+  });
+
+  it("解析していない譜面には似ている曲がない", () => {
+    expect(rankSimilar(9, charts)).toEqual([]);
   });
 });
 

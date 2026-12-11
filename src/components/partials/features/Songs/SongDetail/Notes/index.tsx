@@ -6,15 +6,19 @@ import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequ
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
-import NoteCard from "./ui";
+import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
+import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
-import WikiTabSkeleton from "./skeleton";
+import NotesSkeleton from "./skeleton";
 
-interface WikiTabProps {
+interface NotesProps {
   songId: number;
+  /** 譜面の上の位置を押したとき */
+  onSpot: (spot: SongNoteSpot) => void;
 }
 
-function WikiTab({ songId }: WikiTabProps) {
+/** 攻略メモ。譜面の上に付けたコメントも並べる */
+function Notes({ songId, onSpot }: NotesProps) {
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
 
@@ -43,11 +47,10 @@ function WikiTab({ songId }: WikiTabProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4 mt-2">
+    <section className="flex flex-col gap-4">
+      <h3 className="text-sm font-bold text-bpim-text">攻略メモ</h3>
       <div className="flex items-center gap-2">
-        <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-          並び替え
-        </span>
+        <span className="text-xs font-bold text-bpim-muted">並び替え</span>
         <SortButton
           active={sort === "latest"}
           icon={<Clock className="h-3 w-3" />}
@@ -91,7 +94,7 @@ function WikiTab({ songId }: WikiTabProps) {
       )}
 
       {isLoading ? (
-        <WikiTabSkeleton />
+        <NotesSkeleton />
       ) : notes.length === 0 ? (
         <p className="py-8 text-center text-sm text-bpim-muted">
           まだ攻略メモがありません
@@ -99,13 +102,13 @@ function WikiTab({ songId }: WikiTabProps) {
       ) : (
         <div className="flex flex-col gap-2">
           {notes.map((note) => (
-            <NoteCard
+            <SongNoteCard
               key={note.id}
               note={note}
               isLoggedIn={isLoggedIn}
-              onSave={(newBody) => updateNote(note.id, newBody)}
-              onDelete={() => setDeletingId(note.id)}
+              edit={{ onSave: (newBody) => updateNote(note.id, newBody), onDelete: () => setDeletingId(note.id) }}
               onToggleUpvote={() => toggleUpvote(note.id, note.upvoted)}
+              onSpot={onSpot}
             />
           ))}
         </div>
@@ -120,8 +123,8 @@ function WikiTab({ songId }: WikiTabProps) {
         confirmLabel="削除"
         isDestructive
       />
-    </div>
+    </section>
   );
 }
 
-export default WikiTab;
+export default Notes;
