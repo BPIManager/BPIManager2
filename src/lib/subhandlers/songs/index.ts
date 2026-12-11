@@ -17,3 +17,4 @@ export * from "./recentNotes";
 export * from "./patterns";
 export * from "./patternSearch";
 export * from "./patternVote";
+export * from "./practice";

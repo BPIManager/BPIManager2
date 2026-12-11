@@ -35,6 +35,7 @@ export interface Database {
   songNotes: SongNotesTable;
   songNoteUpvotes: SongNoteUpvotesTable;
   songPatterns: SongPatternsTable;
+  chartElements: ChartElementsTable;
   songPatternVotes: SongPatternVotesTable;
   iidxTower: IidxTowerTable;
   topRankers: TopRankersTable;
@@ -534,6 +535,19 @@ export type NewSongNote = Insertable<SongNotesTable>;
 export type SongNoteUpdate = Updateable<SongNotesTable>;
 export type SongNoteUpvote = Selectable<SongNoteUpvotesTable>;
 export type NewSongNoteUpvote = Insertable<SongNoteUpvotesTable>;
+
+/** 譜面の要素（縦連・皿など）の強さ。songId は allSongs.songId */
+export interface ChartElementsTable {
+  songId: number;
+  element: string;
+  strength: number;
+  average: number;
+  share: number;
+  isMain: number;
+  sections: ColumnType<{ from: number; to: number; strength: number }[], string, string>;
+  detectVersion: number;
+  updatedAt: Generated<Date>;
+}
 
 export interface SongPatternsTable {
   songId: number;

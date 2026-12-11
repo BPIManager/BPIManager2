@@ -439,6 +439,21 @@ CREATE TABLE IF NOT EXISTS `songNoteUpvotes` (
   CONSTRAINT `fk_upvote_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `chartElements` (
+  `songId` int(11) NOT NULL COMMENT 'allSongs.songId',
+  `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）',
+  `strength` float NOT NULL COMMENT '強い8小節の平均を☆12の譜面と比べた位置（0〜100）',
+  `average` float NOT NULL COMMENT '全小節の平均を☆12の譜面と比べた位置（0〜100）',
+  `share` float NOT NULL COMMENT '強い小節の割合（0〜1）',
+  `isMain` tinyint(1) NOT NULL COMMENT '譜面の主な要素か',
+  `sections` json NOT NULL COMMENT '強い区間 [{from,to,strength}]（強い順）',
+  `detectVersion` int(11) NOT NULL COMMENT '検出の版（@bpim/chart-detect の DETECT_VERSION）',
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`songId`,`element`),
+  KEY `idx_element_strength` (`element`,`strength` DESC),
+  CONSTRAINT `fk_chartElements_allSongs` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `songPatterns` (
   `songId` int(11) NOT NULL,
   `pattern` varchar(10) NOT NULL,
