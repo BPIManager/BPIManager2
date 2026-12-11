@@ -14,6 +14,7 @@ allowBuilds:
 # 自前パッケージは公開直後に取り込むため minimumReleaseAge の隔離対象から除外する。
 minimumReleaseAgeExclude:
   - "@bpim/bpicalc"
+  - "@bpim/chart-detect"
   - "@bpim/ocr"
   - "@bpim/textage"
 onlyBuiltDependencies:

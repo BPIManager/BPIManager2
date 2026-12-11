@@ -521,6 +521,12 @@ export const pagesTranslations = {
     "zh-TW": "搜尋樂曲",
     ko: "악곡 검색",
   },
+  "page.songs.practice": {
+    ja: "練習曲",
+    en: "Practice Songs",
+    "zh-TW": "練習曲",
+    ko: "연습곡",
+  },
   "page.songs.comments": {
     ja: "コメント一覧",
     en: "Comments",

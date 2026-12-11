@@ -63,7 +63,9 @@ export function useSongListFilter() {
 
   useEffect(() => {
     if (!router.isReady || !initializedRef.current) return;
-    const newQuery: Record<string, string> = {};
+    // ほかのタブ（練習曲など）の絞り込みは残す
+    const newQuery = { ...router.query };
+    delete newQuery.q;
     if (version !== latestVersion) newQuery.version = version;
     if (committedSearch) newQuery.q = committedSearch;
     newQuery.diff = [...difficulties].join(",");

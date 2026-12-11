@@ -2,8 +2,10 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
+import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";
 import RecentNotesList from "@/components/partials/features/Songs/RecentNotesList";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { useRouter } from "next/router";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
 
@@ -27,8 +29,13 @@ const SONGS_JSONLD = {
   },
 };
 
+const VIEWS = ["songs", "practice", "notes"] as const;
+
 export default function SongsPage() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const view = VIEWS.find((v) => v === router.query.view) ?? "songs";
+  const handleViewChange = (next: string) => router.replace({ query: { ...router.query, view: next } }, undefined, { shallow: true, scroll: false });
   return (
     <DashboardLayout>
       <PageHeader
@@ -41,25 +48,31 @@ export default function SongsPage() {
       />
       <JsonLd data={SONGS_JSONLD} />
       <PageContainer>
-        <div className="hidden md:grid md:grid-cols-[2fr_1fr] md:gap-6 md:items-start">
-          <SongListContent />
-          <RecentNotesList />
-        </div>
-
-        <div className="md:hidden">
-          <Tabs defaultValue="songs">
-            <TabsList>
-              <TabsTrigger value="songs">{t("page.songs.search")}</TabsTrigger>
-              <TabsTrigger value="notes">{t("page.songs.comments")}</TabsTrigger>
-            </TabsList>
-            <TabsContent value="songs">
-              <SongListContent />
-            </TabsContent>
-            <TabsContent value="notes">
+        <Tabs value={view} onValueChange={handleViewChange}>
+          <div className="md:grid md:grid-cols-[2fr_1fr] md:items-start md:gap-6">
+            <div className="flex min-w-0 flex-col gap-4">
+              <TabsList>
+                <TabsTrigger value="songs">{t("page.songs.search")}</TabsTrigger>
+                <TabsTrigger value="practice">{t("page.songs.practice")}</TabsTrigger>
+                <TabsTrigger value="notes" className="md:hidden">
+                  {t("page.songs.comments")}
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="songs">
+                <SongListContent />
+              </TabsContent>
+              <TabsContent value="practice">
+                <PracticeSongs />
+              </TabsContent>
+              <TabsContent value="notes" className="md:hidden">
+                <RecentNotesList />
+              </TabsContent>
+            </div>
+            <div className="hidden md:block">
               <RecentNotesList />
-            </TabsContent>
-          </Tabs>
-        </div>
+            </div>
+          </div>
+        </Tabs>
       </PageContainer>
     </DashboardLayout>
   );

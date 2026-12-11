@@ -35,11 +35,23 @@ export const TOOLS: ToolDoc[] = [
     name: "get_song_rivals",
     desc: "特定の1曲について、自分とフォロー中ライバル全員の現在のスコアを一覧取得",
   },
+  {
+    name: "analyze_chart",
+    desc: "特定の1譜面について、皿・縦連・同時押しなどの要素の強さと、強い小節を取得",
+  },
+  {
+    name: "recommend_practice",
+    desc: "練習したい要素(縦連・皿など)を指定して、その要素が強い譜面を☆10〜12から取得",
+  },
 ];
 
 export type Example = { q: string; a: string };
 
 export const EXAMPLES: Example[] = [
+  {
+    q: "縦連が苦手なので、練習になる☆11を教えて",
+    a: "recommend_practice で縦連が強い☆11の譜面を取得",
+  },
   {
     q: "今のプレイデータから、AAA埋めまであと僅かな☆12を教えて",
     a: "get_my_scores を絞り込みなしに近い形で呼び出し、スコア率が近い曲を分析",
