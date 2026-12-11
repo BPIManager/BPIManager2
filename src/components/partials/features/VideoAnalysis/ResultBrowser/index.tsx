@@ -4,15 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
+import ChartView, { type ChartFocus } from "@/components/partials/common/Charts/ChartView";
+import { revealInChart } from "@/components/partials/common/Charts/ChartView/reveal";
 import { knownScreenLane, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
-import ChartView, { type ChartFocus } from "./ChartView";
 import ColorLegend from "./ColorLegend";
 import FilterChips from "./FilterChips";
 import JudgeTable from "./JudgeTable";
 import JudgeTimeline from "./JudgeTimeline";
+import { markStyle } from "./markStyle";
 import { cn } from "@/lib/utils";
 import { DEFAULT_FILTER, isVisible, type ViewFilter } from "./filters";
 
@@ -41,13 +42,18 @@ export default function ResultBrowser({ result }: Props) {
   );
   const laneOf = useCallback((note: Note) => (played ? noteScreenLane(note, mapping) : note.lane), [played, mapping]);
   const known = useCallback((note: Note) => !played || laneKnown(note, mapping), [played, mapping]);
-  const visible = useCallback((j: JudgedNote) => isVisible(j, filter), [filter]);
+  const markOf = useCallback(
+    (note: Note) => {
+      const j = analysis.judged.get(note.index);
+      return j && isVisible(j, filter) ? markStyle({ judge: j.judge, timing: j.timing, ambiguous: j.group.length > 0 }) : null;
+    },
+    [analysis, filter],
+  );
 
   const focus = (kind: ChartFocus["kind"], id: number) => {
     // at は同じ所をもう一度押したときにも目立たせ直すためのもの
     setFocused({ kind, id, at: Date.now() });
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(`${kind}-${id}`)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center", inline: "center" });
+    revealInChart(kind, id);
   };
 
   return (
@@ -79,7 +85,7 @@ export default function ResultBrowser({ result }: Props) {
               <JudgeTable rows={rows} played={played} onFocus={(i) => focus("note", i)} />
             </aside>
           )}
-          <ChartView chart={chart} judged={analysis.judged} laneOf={laneOf} known={known} visible={visible} focus={focused} />
+          <ChartView chart={chart} markOf={markOf} laneOf={laneOf} known={known} focus={focused} />
         </div>
       </section>
     </>

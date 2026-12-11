@@ -4,7 +4,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { NOTE_FILL } from "@/constants/theme/judgeColors";
-import { markStyle, noteFill, type MarkInput } from "./markStyle";
+import { noteFill } from "@/constants/theme/judgeColors";
+import { markStyle, type MarkInput } from "./markStyle";
 
 /** 見本の大きさ（譜面と同じ縮尺を少し大きくしたもの） */
 const W = 56;

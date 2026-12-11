@@ -1,8 +1,7 @@
-import { useMemo } from "react";
-import type { JudgedNote } from "@/types/videoAnalysis/analysis";
-import type { Chart, Hold, Note } from "@/types/videoAnalysis/chart";
-import { NOTE_FILL } from "@/constants/theme/judgeColors";
-import { markStyle, noteFill } from "./markStyle";
+import { useMemo, type SVGProps } from "react";
+import type { Chart, Hold, Note } from "@bpim/textage";
+import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
+import { cn } from "@/lib/utils";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -15,26 +14,40 @@ const LABEL_W = 24;
 /** CN・BSS・MSS の帯の、レーンの幅からの細り（px）と濃さ */
 const HOLD_INSET = 2;
 const HOLD_OPACITY = 0.45;
+/** 区間の枠の太さと、枠どうしを重ねずに内側へずらす幅（px） */
+const FRAME_W = 3;
+const FRAME_STEP = 4;
+
+/** ノーツに重ねる印の見た目 */
+export type NoteMark = Pick<SVGProps<SVGRectElement>, "className" | "fillOpacity" | "strokeWidth" | "strokeDasharray">;
+
+/** 小節 from〜to を囲む枠。slot は重なったときに内側へずらす順番（0 がいちばん外） */
+export type MeasureFrame = { from: number; to: number; slot: number; className: string; dash?: string };
 
 /** 1 小節の中に描く CN の帯（小節内の位置 from〜to） */
 type HoldPiece = { hold: Hold; from: number; to: number };
 
 type Props = {
   chart: Chart;
-  judged: Map<number, JudgedNote>;
+  /** ノーツに重ねる印。印を付けないノーツは null */
+  markOf: (note: Note) => NoteMark | null;
   /** ノーツ → 表示するレーン */
-  laneOf: (note: Note) => number;
+  laneOf?: (note: Note) => number;
   /** 流れてきたレーンが分かっているか。分からないノーツは、推定のレーンに薄く描く */
-  known: (note: Note) => boolean;
-  visible: (j: JudgedNote) => boolean;
+  known?: (note: Note) => boolean;
+  frames?: MeasureFrame[];
   focus: ChartFocus | null;
 };
+
+const chartLane = (note: Note) => note.lane;
+const always = () => true;
+const NO_FRAMES: MeasureFrame[] = [];
 
 /** 目立たせる所。at は押した時刻で、同じ所をもう一度押しても点滅をやり直す */
 export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
-/** textage 風の譜面（下から上へ 4 小節ずつの列）。判定の色で塗り、FAST/SLOW は枠の色で示す */
-export default function ChartView({ chart, judged, laneOf, known, visible, focus }: Props) {
+/** textage 風の譜面（下から上へ 4 小節ずつの列）。ノーツの印と、小節の区間を囲む枠を重ねられる */
+export default function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, focus }: Props) {
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -59,6 +72,7 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
           const h = cols.reduce((s, m) => s + chart.measureLens[m]! * SCALE, 0);
           let y0 = h + 1;
           let overlay: React.ReactNode = null;
+          const spans = new Map<number, { top: number; bottom: number }>();
           return (
             <svg key={cols[0]} width={LANE_W + LABEL_W} height={h + 2} className="block" aria-hidden>
               {cols.map((m) => {
@@ -66,6 +80,7 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
                 const bottom = y0;
                 const top = bottom - mh;
                 y0 = top;
+                spans.set(m, { top, bottom });
                 const notes = byMeasure.get(m) ?? [];
                 const beats = Math.floor(chart.measureLens[m]! / 32);
                 if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} top={top} bottom={bottom} />;
@@ -97,11 +112,10 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
                       );
                     })}
                     {notes.map((n) => {
-                      const j = judged.get(n.index);
-                      if (!j || !visible(j)) return null;
+                      const style = markOf(n);
+                      if (!style) return null;
                       const l = laneOf(n);
                       const y = bottom - n.pos * SCALE - NOTE_H;
-                      const style = markStyle({ judge: j.judge, timing: j.timing, ambiguous: j.group.length > 0 });
                       return (
                         <rect
                           key={`h${n.index}`}
@@ -122,6 +136,9 @@ export default function ChartView({ chart, judged, laneOf, known, visible, focus
                   </g>
                 );
               })}
+              {frames.map((f) => (
+                <Frame key={`${f.slot}-${f.from}`} frame={f} spans={cols.filter((m) => m >= f.from && m <= f.to).map((m) => spans.get(m)!)} />
+              ))}
               {overlay}
             </svg>
           );
@@ -144,6 +161,16 @@ function holdPieces(chart: Chart): Map<number, HoldPiece[]> {
     }
   }
   return out;
+}
+
+/** 1 列の中に入る小節を囲む枠 */
+function Frame({ frame, spans }: { frame: MeasureFrame; spans: { top: number; bottom: number }[] }) {
+  if (spans.length === 0) return null;
+  const inset = FRAME_W / 2 + frame.slot * FRAME_STEP;
+  const top = spans.at(-1)!.top + inset;
+  return (
+    <rect x={inset} y={top} width={LANE_W - inset * 2} height={spans[0]!.bottom - inset - top} fill="none" strokeWidth={FRAME_W} strokeDasharray={frame.dash} className={cn("pointer-events-none", frame.className)} />
+  );
 }
 
 type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; top: number; bottom: number };
