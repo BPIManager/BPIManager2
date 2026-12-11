@@ -1,8 +1,9 @@
+import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
-import { ChevronLeft, Music, FileText, BarChart3, Layers } from "lucide-react";
+import { ChevronLeft, Music, FileText, BarChart3, Layers, AudioWaveform } from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import RankingTab from "./Ranking";
@@ -11,7 +12,11 @@ import WikiTab from "./Wiki";
 import PatternTab from "./Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
+import ChartTabSkeleton from "./Chart/skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+
+// 譜面の解析に使う基準データが大きいので、譜面タブを開いたときだけ読み込む
+const ChartTab = dynamic(() => import("./Chart"), { loading: () => <ChartTabSkeleton /> });
 
 interface SongDetailContentProps {
   songId: number;
@@ -52,9 +57,10 @@ function SongDetailContent({
           <SongMetaCard song={song} />
 
           <Tabs value={activeTab} onValueChange={handleTabChange}>
-            <AppTabsList visual="card" cols={4}>
+            <AppTabsList visual="card" cols={5}>
               {[
                 { value: "notes", label: "攻略メモ", icon: FileText },
+                { value: "chart", label: "譜面", icon: AudioWaveform },
                 { value: "similar", label: "類似楽曲", icon: Layers },
                 { value: "ranking", label: "ランキング", icon: BarChart3 },
                 { value: "pattern", label: "当たり譜面", icon: Music },
@@ -70,6 +76,10 @@ function SongDetailContent({
                 </AppTabsTrigger>
               ))}
             </AppTabsList>
+
+            <TabsContent value="chart">
+              <ChartTab song={song} />
+            </TabsContent>
 
             <TabsContent value="ranking">
               <RankingTab songId={songId} />

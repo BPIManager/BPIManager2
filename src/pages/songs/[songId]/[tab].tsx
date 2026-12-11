@@ -6,13 +6,18 @@ import SongDetailContent from "@/components/partials/features/Songs/SongDetail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { SITE_URL } from "@/constants/site/url";
 
-const VALID_TABS = ["ranking", "similar", "notes", "pattern"] as const;
+const VALID_TABS = ["ranking", "similar", "notes", "chart", "pattern"] as const;
 type Tab = (typeof VALID_TABS)[number];
 
 const TAB_META: Record<Tab, { label: string; descSuffix: string; schemaType: string }> = {
   notes: {
     label: "攻略メモ",
     descSuffix: "の攻略メモ・譜面傾向",
+    schemaType: "Article",
+  },
+  chart: {
+    label: "譜面",
+    descSuffix: "の譜面と、皿・縦連・同時押しなど要素ごとの強い区間。",
     schemaType: "Article",
   },
   similar: {
