@@ -879,6 +879,12 @@ export const pagesTranslations = {
     "zh-TW": "歷代縣別",
     ko: "역대 지역별",
   },
+  "profile.tab.tendency": {
+    ja: "得意傾向",
+    en: "Strengths",
+    "zh-TW": "擅長傾向",
+    ko: "강점",
+  },
   "page.topRankers.title": {
     ja: "歴代県別",
     en: "Area Records",

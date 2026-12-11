@@ -6,13 +6,14 @@ import ProfileLayoutShell from "@/components/partials/shell/ProfileLayoutShell";
 import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
-import { LayoutDashboard, Music, Table, History, Crown } from "lucide-react";
+import { LayoutDashboard, Music, Table, History, Crown, Target } from "lucide-react";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { tendencyHref } from "@/utils/stats/elementTendency";
 
 interface UserProfileLayoutProps {
   userId: string;
-  currentTab: "overview" | "songs" | "logs" | "aaaTable" | "topRankers" | "";
+  currentTab: "overview" | "songs" | "logs" | "aaaTable" | "topRankers" | "tendency" | "";
   children: ReactNode;
 }
 
@@ -34,7 +35,7 @@ const UserProfileLayout = ({
     <ProfileLayoutShell userId={userId} bannerType="user">
       {() => (
         <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={5} className="mb-4 mx-auto">
+          <AppTabsList visual="card" cols={6} className="mb-4 mx-auto">
             {[
               {
                 value: "overview",
@@ -65,6 +66,12 @@ const UserProfileLayout = ({
                 href: `/users/${userId}/top-rankers/${TOP_RANKER_VERSIONS[TOP_RANKER_VERSIONS.length - 1]}`,
                 label: t("profile.tab.topRankers"),
                 icon: Crown,
+              },
+              {
+                value: "tendency",
+                href: tendencyHref(userId, latestVersion),
+                label: t("profile.tab.tendency"),
+                icon: Target,
               },
             ].map((tab) => (
               <AppTabsTrigger
