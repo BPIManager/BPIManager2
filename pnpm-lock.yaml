@@ -22,8 +22,8 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0
       '@bpim/chart-detect':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.2
+        version: 0.1.2
       '@bpim/ocr':
         specifier: ^0.1.0
         version: 0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))
@@ -387,8 +387,8 @@ packages:
   '@bpim/bpicalc@0.3.0':
     resolution: {integrity: sha512-FDbzVvcykCn9Kcxe0ZTx3ECaKddFI7jgSCCHp0ETmTRMwYe+6V8VtC6glSDQVRjQT3okjcrRQZeDAgi7S/1Ocw==}
 
-  '@bpim/chart-detect@0.1.0':
-    resolution: {integrity: sha512-Z0sm4LsUiIrdVRGmR6UAYLKe6dCFe9rk8NBgxczeomXTE+8LdEbvMiT7w6dC2OtD094cbLP4YXE0VIjXCvOH8g==}
+  '@bpim/chart-detect@0.1.2':
+    resolution: {integrity: sha512-mRXA2V8EwzmXu8dGcpm4RgpRLs+GoMteR+nnkWWMvfT9n8Ui0HuLvyQwMozn9akIX+xGnakD28fUeB1oWcr5Wg==}
 
   '@bpim/ocr@0.1.0':
     resolution: {integrity: sha512-PxeRUi42hDcrusdebNVOb7DJvV2qcf6drhE4ikmwBEPZ2X3dBVoXgF9qb89DRSkJPnxY59aY9wjydAZrxUhNIQ==}
@@ -6365,7 +6365,7 @@ snapshots:
 
   '@bpim/bpicalc@0.3.0': {}
 
-  '@bpim/chart-detect@0.1.0': {}
+  '@bpim/chart-detect@0.1.2': {}
 
   '@bpim/ocr@0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))':
     dependencies:

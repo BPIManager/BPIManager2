@@ -13,9 +13,9 @@ vi.mock("@/lib/cron/chartElements/pages", () => ({ createPageLoader: () => load 
 
 const { updateChartElements } = await import("@/lib/cron/chartElements");
 
-/** 4 小節、毎小節 16 分の縦連 8 個 */
+/** 4 小節、毎小節 8 分の縦連 8 個（BPM 240 で 125ms 間隔） */
 const PAGE = `<script type="text/javascript"><!--
-title="T";bpm="150";measure=4;gap--;
+title="T";bpm="240";measure=4;gap--;
 if(k){notes=32;sp[1]=sp[2]=sp[3]=sp[4]="0202020202020202";}
 //--></script>`;
 const song = (o: object) => ({ songId: 1, title: "T", notes: 32, difficulty: "ANOTHER", difficultyLevel: 11, bpm: "150", textage: "1/t.html?1AB00", ...o });

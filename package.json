@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@bpim/bpicalc": "^0.3.0",
-    "@bpim/chart-detect": "^0.1.0",
+    "@bpim/chart-detect": "^0.1.2",
     "@bpim/ocr": "^0.1.0",
     "@bpim/textage": "^0.2.2",
     "@dnd-kit/core": "^6.3.1",
