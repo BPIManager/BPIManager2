@@ -38,7 +38,7 @@ const GOAL_DEFAULT_FILTERS = {
 } as const;
 const TENDENCY_DEFAULT_FILTERS = {
   ...DEFAULT_FILTERS,
-  sortKey: "tendencyGain",
+  sortKey: "tendencyStrength",
   sortOrder: "desc",
 } as const;
 const TENDENCY_LEVELS = [TENDENCY_LEVEL];
