@@ -63,11 +63,6 @@ export const getAnalyticsMenuItems = (t: T, userId?: string) => [
   ...(userId
     ? [
         {
-          label: t("nav.tendency"),
-          icon: Target,
-          href: `/users/${userId}/tendency/${latestVersion}`,
-        },
-        {
           label: t("nav.myTopRankers"),
           icon: Crown,
           href: `/users/${userId}/top-rankers/${TOP_RANKER_VERSIONS[TOP_RANKER_VERSIONS.length - 1]}`,
@@ -76,7 +71,7 @@ export const getAnalyticsMenuItems = (t: T, userId?: string) => [
     : []),
 ];
 
-export const getBetaMenuItems = (t: T) => [
+export const getBetaMenuItems = (t: T, userId?: string) => [
   { label: t("nav.songs"), icon: Music, href: "/songs" },
   {
     label: t("nav.allSongs"),
@@ -85,6 +80,7 @@ export const getBetaMenuItems = (t: T) => [
   },
   { label: t("nav.tickets"), icon: Ticket, href: "/tickets" },
   { label: t("nav.videoAnalysis"), icon: Clapperboard, href: "/video-analysis" },
+  ...(userId ? [{ label: t("nav.tendency"), icon: Target, href: `/users/${userId}/tendency/${latestVersion}` }] : []),
 ];
 
 export const getInfoMenuItems = (t: T) => [

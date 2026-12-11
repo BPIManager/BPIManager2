@@ -60,7 +60,7 @@ const SidebarContent = ({
 
   const rivalMenuItems = getRivalMenuItems(t);
   const analyticsMenuItems = getAnalyticsMenuItems(t, user?.userId);
-  const betaMenuItems = getBetaMenuItems(t);
+  const betaMenuItems = getBetaMenuItems(t, user?.userId);
   const feedback = useFeedback();
   const infoMenuItems = getInfoMenuItems(t);
 
