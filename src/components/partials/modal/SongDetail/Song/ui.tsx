@@ -1,16 +1,22 @@
 import type { ReactNode } from "react";
+import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
+import PlayOptionBars from "@/components/partials/common/Songs/PlayOptionBars";
 import { cn } from "@/lib/utils";
+import type { PlayOption, PlayOptionsBySide, PlaySideKey } from "@/types/songs/playOptions";
 import type { SongElement } from "@/types/songs/songElements";
 import type { PredictedScore } from "@/types/songs/tendency";
 import type { PredictedScoreResponse } from "@/types/stats/elementTendency";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { formatGap } from "@/utils/stats/elementTendency";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-bold text-bpim-text">{title}</h3>
+      <div className="flex items-center gap-2">
+        <h3 className="text-sm font-bold text-bpim-text">{title}</h3>
+        {actions}
+      </div>
       {children}
     </section>
   );
@@ -56,17 +62,26 @@ interface SongTendencyViewProps {
   /** 自分以外の予想を出しているときの、その人の名前 */
   ownerName?: string;
   exScore: number | null;
+  /** オプションごとの当たり確率。当たり譜面を作っていない譜面は null */
+  playOptions?: PlayOptionsBySide | null;
+  /** オプションに高評価を付ける・取り消す。ログインしていなければ渡さない */
+  onVoteOption?: (side: PlaySideKey, option: PlayOption, on: boolean) => void;
   /** 要素を押したとき */
   onOpen?: (element: SongElement) => void;
 }
 
 /** 予想スコアと、譜面の要素の傾向 */
-function SongTendencyView({ songId, level, elements, prediction, ownerName, exScore, onOpen }: SongTendencyViewProps) {
+function SongTendencyView({ songId, level, elements, prediction, ownerName, exScore, playOptions, onVoteOption, onOpen }: SongTendencyViewProps) {
   return (
     <div className="flex flex-col gap-6">
       {(prediction?.predicted || prediction?.needsMoreScores) && (
         <Section title={ownerName ? `${ownerName}さんの予想スコア` : "予想スコア"}>
           {prediction.predicted ? <Prediction predicted={prediction.predicted} exScore={exScore} /> : <Note>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Note>}
+        </Section>
+      )}
+      {playOptions && (
+        <Section title="オプション別の当たり確率" actions={<PlaySideToggle className="ml-auto" />}>
+          <PlayOptionBars options={playOptions} onVote={onVoteOption} />
         </Section>
       )}
       <Section title="譜面の要素">

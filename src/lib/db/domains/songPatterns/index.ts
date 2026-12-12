@@ -183,6 +183,17 @@ class SongPatternsRepository {
     return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId, margin: Number(r.margin) }));
   }
 
+  /** 指定した並び（1P）それぞれの、譜面全体で見た topRatio と z */
+  async getStandings(songId: number, patterns: readonly string[]): Promise<Map<string, { topRatio: number; z: number }>> {
+    const rows = await db
+      .selectFrom("songPatterns")
+      .select(["pattern", "topRatio", "z"])
+      .where("songId", "=", songId)
+      .where("pattern", "in", [...patterns])
+      .execute();
+    return new Map(rows.map((r) => [r.pattern, { topRatio: Number(r.topRatio), z: Number(r.z) }]));
+  }
+
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */
   async searchPattern(
     songId: number,
