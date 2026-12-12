@@ -19,4 +19,6 @@ export * from "./recentNotes";
 export * from "./patterns";
 export * from "./patternSearch";
 export * from "./patternVote";
+export * from "./patternOptions";
+export * from "./patternOptionVote";
 export * from "./practice";

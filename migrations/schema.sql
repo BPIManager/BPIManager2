@@ -474,6 +474,18 @@ CREATE TABLE IF NOT EXISTS `songPatternVotes` (
   CONSTRAINT `fk_pattern_votes_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `songOptionVotes` (
+  `songId` int(11) NOT NULL,
+  `side` enum('1P','2P') NOT NULL COMMENT 'プレーサイド（正規と MIRROR はサイドで当たりが入れ替わる）',
+  `option` enum('正規','MIRROR','R-RANDOM','RANDOM') NOT NULL,
+  `userId` varchar(128) NOT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`songId`,`side`,`option`,`userId`),
+  KEY `fk_option_votes_userId` (`userId`),
+  CONSTRAINT `fk_option_votes_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE,
+  CONSTRAINT `fk_option_votes_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='楽曲ごとのおすすめオプションへの高評価';
+
 CREATE TABLE IF NOT EXISTS `songs` (
   `songId` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,

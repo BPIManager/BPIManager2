@@ -38,6 +38,7 @@ export interface Database {
   songPatternFocus: SongPatternFocusTable;
   chartElements: ChartElementsTable;
   songPatternVotes: SongPatternVotesTable;
+  songOptionVotes: SongOptionVotesTable;
   iidxTower: IidxTowerTable;
   topRankers: TopRankersTable;
   officialArenaStats: OfficialArenaStats;
@@ -568,6 +569,14 @@ export interface SongPatternVotesTable {
   pattern: string;
   userId: string;
   voteType: VoteType;
+  createdAt: Generated<Date>;
+}
+
+export interface SongOptionVotesTable {
+  songId: number;
+  side: "1P" | "2P";
+  option: "正規" | "MIRROR" | "R-RANDOM" | "RANDOM";
+  userId: string;
   createdAt: Generated<Date>;
 }
 
