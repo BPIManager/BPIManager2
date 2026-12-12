@@ -22,8 +22,8 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0
       '@bpim/chart-detect':
-        specifier: ^0.1.2
-        version: 0.1.2
+        specifier: ^0.1.3
+        version: 0.1.3
       '@bpim/lane-ticket':
         specifier: ^0.2.0
         version: 0.2.0
@@ -390,8 +390,8 @@ packages:
   '@bpim/bpicalc@0.3.0':
     resolution: {integrity: sha512-FDbzVvcykCn9Kcxe0ZTx3ECaKddFI7jgSCCHp0ETmTRMwYe+6V8VtC6glSDQVRjQT3okjcrRQZeDAgi7S/1Ocw==}
 
-  '@bpim/chart-detect@0.1.2':
-    resolution: {integrity: sha512-mRXA2V8EwzmXu8dGcpm4RgpRLs+GoMteR+nnkWWMvfT9n8Ui0HuLvyQwMozn9akIX+xGnakD28fUeB1oWcr5Wg==}
+  '@bpim/chart-detect@0.1.3':
+    resolution: {integrity: sha512-SvPe8EgzRqbSySlOCj9tfbOpA/Dz6nbEoHXmlgtg6iZYQt/aQ/iCZSBugDENE6zhqmswXdQQMYBiXMXEBBateg==}
 
   '@bpim/lane-ticket@0.2.0':
     resolution: {integrity: sha512-V/R8ZMkbdfzLqx5oZ/cqMPczxJ28Kd8uvaTMlc9shQb2fIhmYJw5/dm7EaTJtK3O8j1jxYQHs1BK/cFX3rZd0A==}
@@ -6371,7 +6371,7 @@ snapshots:
 
   '@bpim/bpicalc@0.3.0': {}
 
-  '@bpim/chart-detect@0.1.2': {}
+  '@bpim/chart-detect@0.1.3': {}
 
   '@bpim/lane-ticket@0.2.0':
     dependencies:

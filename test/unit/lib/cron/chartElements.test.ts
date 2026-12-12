@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, "log").mockImplementation(() => {});
   getAnalyzedSongIds.mockResolvedValue(new Set());
-  load.mockResolvedValue(PAGE);
+  load.mockResolvedValue({ html: PAGE });
 });
 
 describe("updateChartElements", () => {
@@ -52,7 +52,7 @@ describe("updateChartElements", () => {
       song({ songId: 4, textage: "1/broken.html?1AB00" }),
       song({ songId: 5 }),
     ]);
-    load.mockImplementation(async (page: string) => (page === "1/none.html" ? null : page === "1/broken.html" ? "<html></html>" : PAGE));
+    load.mockImplementation(async (page: string) => (page === "1/none.html" ? { reason: "譜面ページを取れない（HTTP 404）" } : { html: page === "1/broken.html" ? "<html></html>" : PAGE }));
     const result = await updateChartElements();
     expect(result.analyzed).toBe(1);
     expect(result.skipped.map((s) => s.songId)).toEqual([1, 2, 3, 4]);

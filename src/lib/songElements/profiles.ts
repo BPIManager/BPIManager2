@@ -9,6 +9,8 @@ export interface ElementValue {
   strength: number;
   average: number;
   share: number;
+  /** 強い 8 小節の平均が、☆12 の上位 10% の値の何倍か */
+  scale: number;
   isMain: boolean;
 }
 
@@ -42,10 +44,10 @@ export const clearElementProfiles = () => {
 async function load(): Promise<ElementProfiles> {
   const [songs, rows] = await Promise.all([allSongsRepo.getAllLevelMaster(), chartElementsRepo.getAllValues()]);
   const bySongId = new Map<number, ElementValues>();
-  for (const { songId, element, strength, average, share, isMain } of rows) {
+  for (const { songId, element, strength, average, share, scale, isMain } of rows) {
     if (!isSongElement(element)) continue;
     const values = bySongId.get(songId) ?? {};
-    values[element] = { strength, average, share, isMain: isMain === 1 };
+    values[element] = { strength, average, share, scale, isMain: isMain === 1 };
     bySongId.set(songId, values);
   }
   const profiles: ElementProfiles = new Map();

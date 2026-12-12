@@ -30,7 +30,7 @@ describe("formatSpot", () => {
 
 describe("rankElements", () => {
   it("主な要素を先に、残りを強い順に並べる", () => {
-    const s = (element: "jack" | "trill" | "chord", average: number, main = false) => ({ element, average, strength: average, share: 0.1, main, sections: [] });
+    const s = (element: "jack" | "trill" | "chord", average: number, main = false) => ({ element, average, strength: average, share: 0.1, scale: 1, main, sections: [] });
     expect(rankElements([s("jack", 95), s("trill", 80, true), s("chord", 97)]).slice(0, 3)).toEqual(["trill", "chord", "jack"]);
   });
 });

@@ -159,3 +159,7 @@ export const recommendPracticeSchema = z.object({
     .describe("対象の難易度レベル（複合指定可。デフォルトは10と11）"),
   limit: z.coerce.number().int().positive().max(100).default(20).describe("返却する最大件数（デフォルト20件）"),
 });
+
+export const myWeaknessSchema = z.object({
+  version: mcpVersionSchema,
+});

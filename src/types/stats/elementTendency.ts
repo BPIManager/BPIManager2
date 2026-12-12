@@ -35,6 +35,8 @@ export interface TendencySong extends SongWithScore {
   strength: number;
   /** その要素が強い小節の割合（0〜1） */
   share: number;
+  /** その要素の曲としての重み。その要素がその曲のスコアを左右し、全曲の中でも強いほど大きい */
+  weight: number;
   predicted: PredictedScore | null;
   contribution: SongContribution;
 }

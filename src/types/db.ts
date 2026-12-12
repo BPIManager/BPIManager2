@@ -523,6 +523,7 @@ export interface ChartElementsTable {
   strength: number;
   average: number;
   share: number;
+  scale: Generated<number>;
   isMain: number;
   sections: ColumnType<{ from: number; to: number; strength: number }[], string, string>;
   detectVersion: number;

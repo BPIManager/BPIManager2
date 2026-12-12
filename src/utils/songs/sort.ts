@@ -107,8 +107,8 @@ export const sortSongs = (
         vB = gainOf(b.exScore, b.tendency?.predicted) ?? last;
         break;
       case "tendencyStrength":
-        vA = a.tendency?.share ?? last;
-        vB = b.tendency?.share ?? last;
+        vA = a.tendency?.ratio ?? last;
+        vB = b.tendency?.ratio ?? last;
         break;
       case "tendencyPredictedBpi":
         vA = a.tendency?.predicted?.bpi ?? last;

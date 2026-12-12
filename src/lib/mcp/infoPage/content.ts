@@ -43,6 +43,10 @@ export const TOOLS: ToolDoc[] = [
     name: "recommend_practice",
     desc: "練習したい要素(縦連・皿など)を指定して、その要素が強い譜面を☆10〜12から取得",
   },
+  {
+    name: "get_my_weakness",
+    desc: "自分の☆12のスコアから、要素(縦連・皿など)ごとの得意・苦手と、要素ごとの総合BPI・順位を取得",
+  },
 ];
 
 export type Example = { q: string; a: string };
@@ -51,6 +55,10 @@ export const EXAMPLES: Example[] = [
   {
     q: "縦連が苦手なので、練習になる☆11を教えて",
     a: "recommend_practice で縦連が強い☆11の譜面を取得",
+  },
+  {
+    q: "自分の苦手な要素と、その練習曲を教えて",
+    a: "get_my_weakness で苦手な要素を調べ、その要素を recommend_practice に指定して練習曲を取得",
   },
   {
     q: "今のプレイデータから、AAA埋めまであと僅かな☆12を教えて",
