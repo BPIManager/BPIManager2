@@ -418,6 +418,7 @@ CREATE TABLE IF NOT EXISTS `chartElements` (
   `strength` float NOT NULL COMMENT '強い8小節の平均を☆12の譜面と比べた位置（0〜100）',
   `average` float NOT NULL COMMENT '全小節の平均を☆12の譜面と比べた位置（0〜100）',
   `share` float NOT NULL COMMENT '強い小節の割合（0〜1）',
+  `scale` float NOT NULL DEFAULT 0 COMMENT '強い8小節の平均が☆12の譜面の上位10%の値の何倍か',
   `isMain` tinyint(1) NOT NULL COMMENT '譜面の主な要素か',
   `sections` json NOT NULL COMMENT '強い区間 [{from,to,strength}]（強い順）',
   `detectVersion` int(11) NOT NULL COMMENT '検出の版（@bpim/chart-detect の DETECT_VERSION）',
@@ -473,6 +474,18 @@ CREATE TABLE IF NOT EXISTS `songPatternVotes` (
   CONSTRAINT `fk_pattern_votes_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE,
   CONSTRAINT `fk_pattern_votes_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `songOptionVotes` (
+  `songId` int(11) NOT NULL,
+  `side` enum('1P','2P') NOT NULL COMMENT 'プレーサイド（正規と MIRROR はサイドで当たりが入れ替わる）',
+  `option` enum('正規','MIRROR','R-RANDOM','RANDOM') NOT NULL,
+  `userId` varchar(128) NOT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`songId`,`side`,`option`,`userId`),
+  KEY `fk_option_votes_userId` (`userId`),
+  CONSTRAINT `fk_option_votes_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE,
+  CONSTRAINT `fk_option_votes_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='楽曲ごとのおすすめオプションへの高評価';
 
 CREATE TABLE IF NOT EXISTS `songs` (
   `songId` int(11) NOT NULL AUTO_INCREMENT,

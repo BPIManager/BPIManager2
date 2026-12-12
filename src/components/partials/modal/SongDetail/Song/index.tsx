@@ -8,6 +8,8 @@ import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useSongElements } from "@/hooks/songs/useSongElements";
+import { useSongPlayOptions } from "@/hooks/songs/useSongPlayOptions";
+import { useUser } from "@/contexts/users/UserContext";
 import { usePredictedScore } from "@/hooks/stats/usePredictedScore";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import SongTabSkeleton from "./skeleton";
@@ -38,6 +40,8 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
   const [isChartOpen, setIsChartOpen] = useState(false);
   const { textage, elements, practice, isLoading, isError } = useSongElements(songId);
   const { data: prediction, isLoading: isPredictionLoading } = usePredictedScore(owner?.userId, version, songId);
+  const { fbUser } = useUser();
+  const { options: playOptions, vote: voteOption } = useSongPlayOptions(songId, fbUser ?? null);
 
   const openChart = (target: ChartTarget) => {
     setChart(target);
@@ -58,6 +62,8 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
               level={level}
               elements={elements}
               prediction={prediction}
+              playOptions={playOptions}
+              onVoteOption={fbUser ? (side, option, on) => void voteOption(side, option, on) : undefined}
               ownerName={owner?.userName}
               exScore={exScore}
               onOpen={textage ? (e) => openChart({ songId, title, difficulty, textage, element: e.element, measure: e.sections[0]?.from }) : undefined}

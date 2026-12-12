@@ -43,8 +43,8 @@ export const gainOf = (exScore: number | null, predicted: PredictedScore | null 
 
 /** 楽曲一覧の行に出す値（songId → 値） */
 export function toSongTendencies(songs: TendencySong[], label: string): Map<number, SongTendency> {
-  const max = Math.max(...songs.map((s) => s.share));
-  return new Map(songs.map(({ songId, share, predicted }) => [songId, { label, share, ratio: max > 0 ? share / max : 0, predicted }]));
+  const max = Math.max(...songs.map((s) => s.weight));
+  return new Map(songs.map(({ songId, weight, predicted }) => [songId, { label, ratio: max > 0 ? weight / max : 0, predicted }]));
 }
 
 /** 一覧に含まれる曲だけを残し、要素の強さと予想スコアを `tendency` に持たせる */

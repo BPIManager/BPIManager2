@@ -20,11 +20,14 @@ const hold = (lane: number, at: number, to: number): PatternNote => ({ at, to, l
 /** 要素を代表する、短い譜面 */
 export const ELEMENT_PATTERNS: Partial<Record<ElementId, PatternNote[]>> = {
   density: row("15 3 27 46 1 357 24 6 13 57 2 46 17 35 4 26"),
+  speed: row("1 5 3 7 2 6 4 1 6 3 5 2 7 4 1 5"),
+  midSpeed: row("2 6 3 7 1 5 4 2 6 3 5 1 7 4 2 6"),
   chord: row("1357 - 246 - 1346 - 2357 - 1267 - 3457 - 1256 - 2467 -"),
   gachi: row("14 26 37 15 24 67 13 56 27 14 35 17 26 45 13 27"),
   scratch: row("05 - 0 - 03 - 0 - 06 0 - 0 02 0 0 0"),
   scratchMix: row("01 4 06 2 03 5 07 4 02 6 01 5 04 3 07 2"),
   jack: row("4 4 4 4 27 27 27 27 15 15 15 15 36 36 36 36"),
+  axis: row("1 4 1 6 1 3 1 5 1 7 1 4 1 6 1 3"),
   trill: row("2 4 2 4 2 4 2 4 5 7 5 7 5 7 5 7"),
   denim: row("13 57 13 57 13 57 13 57 24 67 24 67 24 67 24 67"),
   stairs: row("1 2 3 4 5 6 7 - 7 6 5 4 3 2 1 -"),

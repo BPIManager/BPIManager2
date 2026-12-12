@@ -9,6 +9,7 @@ import { registerGetMyDashboard } from "@/lib/mcp/tools/getMyDashboard";
 import { registerGetSongRivals } from "@/lib/mcp/tools/getSongRivals";
 import { registerAnalyzeChart } from "@/lib/mcp/tools/analyzeChart";
 import { registerRecommendPractice } from "@/lib/mcp/tools/recommendPractice";
+import { registerGetMyWeakness } from "@/lib/mcp/tools/getMyWeakness";
 
 export function createMcpServer(userId: string) {
   const server = new McpServer({ name: "bpim2", version: "1.0.0" });
@@ -23,6 +24,7 @@ export function createMcpServer(userId: string) {
   registerGetSongRivals(server, userId);
   registerAnalyzeChart(server);
   registerRecommendPractice(server);
+  registerGetMyWeakness(server, userId);
 
   return server;
 }

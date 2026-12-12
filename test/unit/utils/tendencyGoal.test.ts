@@ -3,7 +3,7 @@ import type { OptimizationResult } from "@/types/bpi-optimizer";
 import type { TendencySong } from "@/types/stats/elementTendency";
 import { goalCandidates, keepGoalOrigin, mergeGoalTargets } from "@/utils/goals/tendencyGoal";
 
-const song = (songId: number, exScore: number | null, to: number | null, share = 0.2) => ({ songId, exScore, share, predicted: to === null ? null : { exScore: to, low: 0, high: 0, bpi: null } }) as TendencySong;
+const song = (songId: number, exScore: number | null, to: number | null, weight = 2) => ({ songId, exScore, weight, predicted: to === null ? null : { exScore: to, low: 0, high: 0, bpi: null } }) as TendencySong;
 
 describe("goalCandidates", () => {
   it("予想に届いていない曲を、伸びしろが大きい順に出す。未プレーは最後に要素が強い順", () => {

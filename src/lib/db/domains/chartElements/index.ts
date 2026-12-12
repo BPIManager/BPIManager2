@@ -17,7 +17,7 @@ class ChartElementsRepository {
 
   /** 解析済みの全譜面の要素の値（強い区間は含まない） */
   async getAllValues() {
-    return await db.selectFrom("chartElements").select(["songId", "element", "strength", "average", "share", "isMain"]).execute();
+    return await db.selectFrom("chartElements").select(["songId", "element", "strength", "average", "share", "scale", "isMain"]).execute();
   }
 
   /** 1 譜面の要素を入れ替える。要素がない（強さ 0 の）ものは保存しない */
@@ -30,6 +30,7 @@ class ChartElementsRepository {
         strength: s.strength,
         average: s.average,
         share: s.share,
+        scale: s.scale,
         isMain: s.main ? 1 : 0,
         sections: JSON.stringify(s.sections.slice(0, MAX_SECTIONS)),
         detectVersion,
