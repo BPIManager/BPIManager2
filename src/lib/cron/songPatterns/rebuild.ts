@@ -1,6 +1,7 @@
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { songPatternsRebuildRepo } from "@/lib/db/domains/songPatterns/rebuild";
-import { rankChartPatterns, type RankedChart } from "@/lib/tickets/songPatterns";
+import { songPatternTraitsRepo } from "@/lib/db/domains/songPatternTraits";
+import { gachiRatio, parseSongChart, rankChartPatterns, type RankedChart } from "@/lib/tickets/songPatterns";
 
 export interface RebuildSongPatternsOptions {
   levels: number[];
@@ -39,7 +40,10 @@ export async function rebuildSongPatterns(o: RebuildSongPatternsOptions): Promis
       result = { ok: false, reason: e instanceof Error ? e.message : String(e) };
     }
     if (result.ok) {
-      if (!o.dryRun) await songPatternsRebuildRepo.insertNext(result.rows, result.focus);
+      if (!o.dryRun) {
+        await songPatternsRebuildRepo.insertNext(result.rows, result.focus);
+        await songPatternTraitsRepo.upsert(s.songId, result.gachiRatio);
+      }
       ranked++;
     } else {
       skipped.push({ songId: s.songId, title: s.title, difficulty: s.difficulty, reason: result.reason });
@@ -57,4 +61,21 @@ export async function rebuildSongPatterns(o: RebuildSongPatternsOptions): Promis
     swapped = true;
   }
   return { charts: songs.length, ranked, skipped, swapped };
+}
+
+/** songPatternTraits だけを書き直す（5040 通りの順位は作らない）。読めない譜面の数を返す */
+export async function rebuildSongPatternTraits(o: Pick<RebuildSongPatternsOptions, "levels" | "loadPage" | "onProgress">): Promise<{ charts: number; skipped: number }> {
+  const songs = await songMasterRepo.listTextageCharts(o.levels);
+  let skipped = 0;
+  for (const [i, s] of songs.entries()) {
+    try {
+      const parsed = parseSongChart(await o.loadPage(s.textage.split("?")[0]!), s);
+      if (parsed.ok) await songPatternTraitsRepo.upsert(s.songId, gachiRatio(parsed.chart));
+      else skipped++;
+    } catch {
+      skipped++;
+    }
+    o.onProgress?.(i + 1, songs.length, `${s.title} [${s.difficulty}]`);
+  }
+  return { charts: songs.length, skipped };
 }

@@ -10,6 +10,12 @@ vi.mock("@bpim/textage", async (importOriginal) => ({
 const patternFocuses = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/tickets/patternFocus", () => ({ FOCUS_SLOTS: 3, patternFocuses }));
 
+const analyzeChart = vi.hoisted(() => vi.fn(() => ({ notes: { gachi: [1, 2, 3] } })));
+vi.mock("@bpim/chart-detect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@bpim/chart-detect")>()),
+  analyzeChart,
+}));
+
 import { patternForLookup, rankChartPatterns } from "@/lib/tickets/songPatterns";
 
 /** 100 ms おきに、レーン 1〜7 を 1 つずつ順に押す小さな譜面 */
@@ -99,5 +105,12 @@ describe("rankChartPatterns", () => {
     if (!result.ok) throw new Error(result.reason);
     expect(result.focus).toEqual([]);
     expect(result.rows[0]).toMatchObject({ focusRank1: null, focusTopRatio1: null });
+  });
+
+  it("鍵盤のノーツのうちガチ押しのノーツの割合を返すこと", () => {
+    parseChart.mockReturnValue(stairsChart(14));
+    const result = rankChartPatterns("<html>", { songId: 7, difficulty: "HYPER", notes: 14 });
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.gachiRatio).toBeCloseTo(3 / 14);
   });
 });

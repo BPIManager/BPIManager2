@@ -2,7 +2,8 @@ import type { NextApiRequest } from "next";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { defaultSlot, focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
+import { FILTER_PATTERNS } from "@/lib/tickets/playOptions";
+import { defaultSlot, filterOf, focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
 export async function handleSongPatternsList(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {
@@ -31,6 +32,11 @@ export async function handleSongPatternsList(
   if (focus === null) {
     return { result: err(400, "Invalid focus"), targetUserId: "", viewerId: null };
   }
+  const filter = filterOf(req.query.option);
+  if (filter === null) {
+    return { result: err(400, "Invalid option"), targetUserId: "", viewerId: null };
+  }
+  const only = FILTER_PATTERNS[filter];
   const viewerId = (await resolveOptionalUid(req)) ?? null;
   const focusOptions = await songPatternsRepo.getFocusOptions(songId);
   const [resolved, otherOptions] = await Promise.all([resolveFocus(songId, focus, focusOptions), otherFocusOptions(songId, focusOptions)]);
@@ -39,8 +45,8 @@ export async function handleSongPatternsList(
   }
   const page =
     "slot" in resolved
-      ? await songPatternsRepo.getPatterns(songId, cursor, viewerId ?? undefined, sortBy, resolved.slot)
-      : await songPatternsRepo.getPatternsByRanking(songId, cursor, viewerId ?? undefined, sortBy, resolved.ranking);
+      ? await songPatternsRepo.getPatterns(songId, cursor, viewerId ?? undefined, sortBy, resolved.slot, only)
+      : await songPatternsRepo.getPatternsByRanking(songId, cursor, viewerId ?? undefined, sortBy, resolved.ranking, only);
   return {
     result: ok({
       ...page,

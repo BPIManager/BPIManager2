@@ -460,6 +460,14 @@ CREATE TABLE IF NOT EXISTS `songPatternFocus` (
   CONSTRAINT `fk_songPatternFocus_songId_a` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 当たり譜面のオプションの判断に使う譜面の値。pnpm rebuild-song-patterns（--traits-only で、これだけ）が譜面ごとに書き直す
+CREATE TABLE IF NOT EXISTS `songPatternTraits` (
+  `songId` int(11) NOT NULL,
+  `gachiRatio` double NOT NULL COMMENT '鍵盤のノーツ（CN の終点を除く）のうち、ガチ押しのノーツの割合',
+  PRIMARY KEY (`songId`),
+  CONSTRAINT `fk_songPatternTraits_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `songPatternVotes` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `songId` int(11) NOT NULL,
@@ -478,7 +486,7 @@ CREATE TABLE IF NOT EXISTS `songPatternVotes` (
 CREATE TABLE IF NOT EXISTS `songOptionVotes` (
   `songId` int(11) NOT NULL,
   `side` enum('1P','2P') NOT NULL COMMENT 'プレーサイド（正規と MIRROR はサイドで当たりが入れ替わる）',
-  `option` enum('正規','MIRROR','R-RANDOM','RANDOM') NOT NULL,
+  `option` enum('正規','MIRROR','R-RANDOM','RANDOM','S-RANDOM') NOT NULL,
   `userId` varchar(128) NOT NULL,
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`songId`,`side`,`option`,`userId`),

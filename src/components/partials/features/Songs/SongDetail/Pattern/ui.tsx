@@ -17,6 +17,7 @@ import {
 } from "@/utils/songs/patternUtils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
 
 const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
   normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
@@ -198,6 +199,22 @@ export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) 
           </DropdownMenuContent>
         </DropdownMenu>
       )}
+    </div>
+  );
+}
+
+const FILTER_LABELS: Record<PatternFilter, string> = { random: "RANDOM", regular: "正規系", rRandom: "R-RANDOM" };
+
+/** 当たり譜面を、オプションで出る並びに絞るタブ */
+export function OptionFilterTabs({ value, onChange }: { value: PatternFilter; onChange: (v: PatternFilter) => void }) {
+  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
+  return (
+    <div role="radiogroup" aria-label="オプション" className={appTabsListVariants({ visual: "flat" })} style={{ gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))` }}>
+      {PATTERN_FILTERS.map((f) => (
+        <button key={f} type="button" role="radio" aria-checked={value === f} data-state={value === f ? "active" : "inactive"} onClick={() => onChange(f)} className={trigger(value === f)}>
+          <span className="min-w-0 truncate">{FILTER_LABELS[f]}</span>
+        </button>
+      ))}
     </div>
   );
 }

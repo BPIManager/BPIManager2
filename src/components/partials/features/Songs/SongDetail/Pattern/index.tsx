@@ -11,9 +11,11 @@ import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { PatternFocus } from "@/types/songs/patterns";
+import type { PatternFilter } from "@/types/songs/playOptions";
 import { isTicket, patternOf } from "@/utils/songs/laneLayout";
 import {
   FocusTabs,
+  OptionFilterTabs,
   PATTERN_ROW_HEIGHT,
   PatternListRow,
   PatternSearchBar,
@@ -26,6 +28,9 @@ import PatternTabSkeleton from "./skeleton";
 interface PatternTabProps {
   songId: number;
   song: Pick<SongListItem, "title" | "difficulty" | "textage">;
+  /** オプションで出る並びへの絞り込み。渡さなければこのタブの中で持つ */
+  filter?: PatternFilter;
+  onFilterChange?: (f: PatternFilter) => void;
 }
 
 interface PatternSearchResponse {
@@ -60,12 +65,15 @@ function usePatternSearch(songId: number, pattern: string, focus: PatternFocus):
   }, [isValid, isLoading, data]);
 }
 
-function PatternTab({ songId, song }: PatternTabProps) {
+function PatternTab({ songId, song, filter: filterProp, onFilterChange }: PatternTabProps) {
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
   const [side] = usePlaySide();
 
   const [sortBy, setSortBy] = useState<"score" | "upvote">("score");
+  const [ownFilter, setOwnFilter] = useState<PatternFilter>("random");
+  const filter = filterProp ?? ownFilter;
+  const setFilter = onFilterChange ?? setOwnFilter;
   // 選ぶまでは譜面ごとの既定（いちばん強い要素が抜けていればその要素、そうでなければ全体）
   const [picked, setFocus] = useState<PatternFocus | null>(null);
   // 閉じる動きの間も中身を残すため、開いているかは別に持つ
@@ -73,7 +81,7 @@ function PatternTab({ songId, song }: PatternTabProps) {
   const [isChartOpen, setIsChartOpen] = useState(false);
 
   const { allItems, focusOptions, otherOptions, defaultFocus, isLoading, hasMore, loadMore, vote, deleteVote } =
-    useSongPatterns(songId, fbUser ?? null, sortBy, picked);
+    useSongPatterns(songId, fbUser ?? null, sortBy, picked, filter);
   const focus: PatternFocus = picked ?? defaultFocus;
 
   const [ticketInput, setTicketInput] = useState("");
@@ -125,6 +133,10 @@ function PatternTab({ songId, song }: PatternTabProps) {
       </div>
 
       <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+        <div className="flex flex-col gap-2">
+          <h3 className="text-sm font-bold text-bpim-text">オプション</h3>
+          <OptionFilterTabs value={filter} onChange={setFilter} />
+        </div>
         {focusOptions.length > 0 && (
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold text-bpim-text">重視する要素</h3>
