@@ -17,6 +17,7 @@ export interface PlayOptionResult {
 }
 
 export interface PlayOptionsSide {
+  /** おすすめのオプションを先に、あとは当たり確率の高い順 */
   options: PlayOptionResult[];
   /** 当たり確率 − ハズレ確率が、ほかより十分に高いオプション（同じくらいなら複数）。差がなければ空 */
   recommended: PlayOption[];
@@ -26,3 +27,15 @@ export type PlayOptionsBySide = Record<PlaySideKey, PlayOptionsSide>;
 
 /** GET /songs/[songId]/patterns/options。当たり譜面を作っていない譜面は null */
 export type PlayOptionsResponse = PlayOptionsBySide | null;
+
+/** 当たり譜面の一覧を、オプションで出る並びに絞る。random は絞らない（5040 通りすべて） */
+export const PATTERN_FILTERS = ["random", "regular", "rRandom"] as const;
+export type PatternFilter = (typeof PATTERN_FILTERS)[number];
+
+/** オプション別の当たり確率から開く、当たり譜面の絞り込み */
+export const FILTER_OF_OPTION: Record<PlayOption, PatternFilter> = {
+  正規: "regular",
+  MIRROR: "regular",
+  "R-RANDOM": "rRandom",
+  RANDOM: "random",
+};

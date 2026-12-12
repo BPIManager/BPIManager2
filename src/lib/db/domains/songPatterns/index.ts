@@ -57,6 +57,8 @@ class SongPatternsRepository {
     viewerId: string,
     sortBy: "score" | "upvote" = "score",
     slot: PatternFocusSlot = 0,
+    /** この並び（1P）だけにする。null は絞らない */
+    only: readonly string[] | null = null,
   ): Promise<PatternsPage> {
     const rows = await db
       .selectFrom("songPatterns as sp")
@@ -75,6 +77,7 @@ class SongPatternsRepository {
         ),
       ])
       .where("sp.songId", "=", songId)
+      .$if(only !== null, (qb) => qb.where("sp.pattern", "in", [...only!]))
       .orderBy(
         sortBy === "upvote"
           ? sql`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'upvote')`
@@ -137,16 +140,19 @@ class SongPatternsRepository {
     viewerId: string | undefined,
     sortBy: "score" | "upvote",
     ranking: ComputedRanking,
+    /** この並び（1P）だけにする。null は絞らない */
+    only: readonly string[] | null = null,
   ): Promise<PatternsPage> {
     const withRank = (r: SongPatternRow): SongPatternRow => {
       const at = ranking.byPattern.get(r.pattern);
       return at ? { ...r, patternRank: at.rank, topRatio: at.topRatio } : r;
     };
     if (sortBy === "upvote") {
-      const page = await this.getPatterns(songId, offset, viewerId ?? "", "upvote", 0);
+      const page = await this.getPatterns(songId, offset, viewerId ?? "", "upvote", 0, only);
       return { ...page, items: page.items.map(withRank) };
     }
-    const patterns = ranking.order.slice(offset, offset + PAGE_SIZE);
+    const order = only === null ? ranking.order : ranking.order.filter((p) => only.includes(p));
+    const patterns = order.slice(offset, offset + PAGE_SIZE);
     const rows =
       patterns.length === 0
         ? []
@@ -174,7 +180,7 @@ class SongPatternsRepository {
       ];
     });
     const next = offset + PAGE_SIZE;
-    return { items, nextCursor: next < ranking.order.length ? next : null };
+    return { items, nextCursor: next < order.length ? next : null };
   }
 
   /** 譜面で重視できる要素（slot の順） */

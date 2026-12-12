@@ -7,6 +7,7 @@ import { focusOrder, prefersFocus } from "@/lib/tickets/patternFocus";
 import { latestVersion, IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { IIDXVersion } from "@/types/iidx/version";
 import type { HandlerResult } from "@/types/api";
+import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
 
 /**
  * songs 全般（`/songs/**`、ユーザースコープ外）の subhandler 共通型・ヘルパー。
@@ -40,6 +41,12 @@ export function focusOf(raw: unknown): PatternFocusParam | null {
   if (raw === undefined) return { auto: true };
   if (raw === "0" || raw === "1" || raw === "2" || raw === "3") return { slot: Number(raw) as PatternFocusSlot };
   return typeof raw === "string" && Object.hasOwn(ELEMENT_LABELS, raw) ? { element: raw as ElementId } : null;
+}
+
+/** 当たり譜面の絞り込み（option の値）。省略時は絞らない。不正な値は null */
+export function filterOf(raw: unknown): PatternFilter | null {
+  if (raw === undefined) return "random";
+  return (PATTERN_FILTERS as readonly unknown[]).includes(raw) ? (raw as PatternFilter) : null;
 }
 
 /** 譜面ごとに先に出す順位。いちばん強い要素が抜けていれば slot 1、まんべんなく強い譜面は譜面全体（0） */

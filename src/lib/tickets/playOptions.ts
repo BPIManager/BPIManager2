@@ -1,4 +1,4 @@
-import type { PlayOption, PlayOptionResult, PlayOptionsBySide } from "@/types/songs/playOptions";
+import type { PatternFilter, PlayOption, PlayOptionResult, PlayOptionsBySide } from "@/types/songs/playOptions";
 
 /** 5040 通りの上位この割合に入る並びを「当たり」、下位この割合を「ハズレ」とする */
 export const HIT_RATIO = 0.1;
@@ -16,6 +16,13 @@ export const R_RANDOM_PATTERNS: readonly string[] = [1, 2, 3, 4, 5, 6].flatMap((
 /** オプションの評価に使う並び（1P の並び） */
 export const OPTION_PATTERNS: readonly string[] = [NORMAL, reverse(NORMAL), ...R_RANDOM_PATTERNS];
 
+/** 当たり譜面の絞り込みで出す並び（1P の並び。どれも左右逆にしても同じ集まりなので 2P も同じ）。random は絞らない */
+export const FILTER_PATTERNS: Record<PatternFilter, readonly string[] | null> = {
+  random: null,
+  regular: [NORMAL, reverse(NORMAL)],
+  rRandom: R_RANDOM_PATTERNS,
+};
+
 /** 1 つの並びの、5040 通りの中での位置 */
 export interface LayoutStanding {
   /** その並び以上に良い並びの割合（0〜1） */
@@ -32,6 +39,15 @@ const resultOf = (option: PlayOption, layouts: readonly LayoutStanding[]): PlayO
 });
 
 const value = (r: PlayOptionResult) => r.hitRate - r.missRate;
+
+/** おすすめを先に、あとは当たり確率の高い順（同じならハズレ確率の低い順） */
+const ordered = (options: PlayOptionResult[], recommended: readonly PlayOption[]) =>
+  [...options].sort(
+    (a, b) =>
+      Number(recommended.includes(b.option)) - Number(recommended.includes(a.option)) ||
+      b.hitRate - a.hitRate ||
+      a.missRate - b.missRate,
+  );
 
 /**
  * 正規・MIRROR・R-RANDOM・RANDOM それぞれの当たり・ハズレの確率と、おすすめのオプション。
@@ -52,7 +68,8 @@ export function evaluatePlayOptions(byPattern: ReadonlyMap<string, LayoutStandin
     // RANDOM 以外は、当たりがハズレより出やすいときだけすすめる
     const worth = best > 0 || (top.length === 1 && top[0] === random);
     const clear = worth && top.length < options.length && best - rest >= RECOMMEND_MARGIN;
-    return { options, recommended: clear ? top.map((o) => o.option) : [] };
+    const recommended = clear ? top.map((o) => o.option) : [];
+    return { options: ordered(options, recommended), recommended };
   };
   return { "1P": side(NORMAL, reverse(NORMAL)), "2P": side(reverse(NORMAL), NORMAL) };
 }
