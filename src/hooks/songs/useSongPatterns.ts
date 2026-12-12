@@ -5,6 +5,7 @@ import { authFetch } from "@/utils/common/fetch";
 import { fetchSongPatternsPage } from "@/services/swr/songs/songPatterns";
 import type { VoteType } from "@/types/db";
 import type { PatternFocus, PatternsPage, SongPatternItem } from "@/types/songs/patterns";
+import type { PatternFilter } from "@/types/songs/playOptions";
 
 export function useSongPatterns(
   songId: number,
@@ -12,6 +13,8 @@ export function useSongPatterns(
   sortBy: "score" | "upvote" = "score",
   /** null は譜面ごとの既定（サーバーが defaultFocus で返す） */
   focus: PatternFocus | null = null,
+  /** オプションで出る並びへの絞り込み。random は絞らない */
+  filter: PatternFilter = "random",
 ) {
   const getKey = (
     _pageIndex: number,
@@ -19,7 +22,7 @@ export function useSongPatterns(
   ): [string, string | null] | null => {
     if (previousPageData && previousPageData.nextCursor === null) return null;
     const cursor = previousPageData?.nextCursor ?? 0;
-    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}${focus === null ? "" : `&focus=${focus}`}`;
+    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}${focus === null ? "" : `&focus=${focus}`}${filter === "random" ? "" : `&option=${filter}`}`;
     // キャッシュキーにはFirebase Userオブジェクト全体でなくuidのみを使う
     return [url, fbUser?.uid ?? null];
   };

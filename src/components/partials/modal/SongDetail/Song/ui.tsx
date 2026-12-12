@@ -66,12 +66,14 @@ interface SongTendencyViewProps {
   playOptions?: PlayOptionsBySide | null;
   /** オプションに高評価を付ける・取り消す。ログインしていなければ渡さない */
   onVoteOption?: (side: PlaySideKey, option: PlayOption, on: boolean) => void;
+  /** オプションを押したとき（そのオプションで出る当たり譜面を開く） */
+  onSelectOption?: (option: PlayOption) => void;
   /** 要素を押したとき */
   onOpen?: (element: SongElement) => void;
 }
 
 /** 予想スコアと、譜面の要素の傾向 */
-function SongTendencyView({ songId, level, elements, prediction, ownerName, exScore, playOptions, onVoteOption, onOpen }: SongTendencyViewProps) {
+function SongTendencyView({ songId, level, elements, prediction, ownerName, exScore, playOptions, onVoteOption, onSelectOption, onOpen }: SongTendencyViewProps) {
   return (
     <div className="flex flex-col gap-6">
       {(prediction?.predicted || prediction?.needsMoreScores) && (
@@ -80,8 +82,8 @@ function SongTendencyView({ songId, level, elements, prediction, ownerName, exSc
         </Section>
       )}
       {playOptions && (
-        <Section title="オプション別の当たり確率" actions={<PlaySideToggle className="ml-auto" />}>
-          <PlayOptionBars options={playOptions} onVote={onVoteOption} />
+        <Section title="推奨オプション（β）" actions={<PlaySideToggle className="ml-auto" />}>
+          <PlayOptionBars options={playOptions} onVote={onVoteOption} onSelect={onSelectOption} />
         </Section>
       )}
       <Section title="譜面の要素">

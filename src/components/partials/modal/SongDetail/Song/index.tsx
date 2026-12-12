@@ -12,6 +12,7 @@ import { useSongPlayOptions } from "@/hooks/songs/useSongPlayOptions";
 import { useUser } from "@/contexts/users/UserContext";
 import { usePredictedScore } from "@/hooks/stats/usePredictedScore";
 import type { ChartTarget } from "@/types/songs/chartTarget";
+import { FILTER_OF_OPTION, type PatternFilter } from "@/types/songs/playOptions";
 import SongTabSkeleton from "./skeleton";
 import SongTendencyView from "./ui";
 
@@ -35,6 +36,7 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
   const { songId, title, difficulty } = song;
   const level = Number(song.difficultyLevel);
   const [tab, setTab] = useState("tendency");
+  const [patternFilter, setPatternFilter] = useState<PatternFilter>("random");
   // 閉じる動きの間も中身を残すため、開いているかは別に持つ
   const [chart, setChart] = useState<ChartTarget | null>(null);
   const [isChartOpen, setIsChartOpen] = useState(false);
@@ -64,6 +66,12 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
               prediction={prediction}
               playOptions={playOptions}
               onVoteOption={fbUser ? (side, option, on) => void voteOption(side, option, on) : undefined}
+              onSelectOption={(option) => {
+                const filter = FILTER_OF_OPTION[option];
+                if (!filter) return;
+                setPatternFilter(filter);
+                setTab("pattern");
+              }}
               ownerName={owner?.userName}
               exScore={exScore}
               onOpen={textage ? (e) => openChart({ songId, title, difficulty, textage, element: e.element, measure: e.sections[0]?.from }) : undefined}
@@ -77,7 +85,7 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
           {isLoading ? <SongTabSkeleton /> : <SongPractice practice={practice} level={level} onOpen={(s, element) => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })} />}
         </TabsContent>
         <TabsContent value="pattern">
-          <PatternTab songId={songId} song={{ title, difficulty, textage: textage ?? "" }} />
+          <PatternTab songId={songId} song={{ title, difficulty, textage: textage ?? "" }} filter={patternFilter} onFilterChange={setPatternFilter} />
         </TabsContent>
       </Tabs>
       <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
