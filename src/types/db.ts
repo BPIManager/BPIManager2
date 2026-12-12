@@ -39,7 +39,6 @@ export interface Database {
   chartElements: ChartElementsTable;
   songPatternVotes: SongPatternVotesTable;
   songOptionVotes: SongOptionVotesTable;
-  songPatternTraits: SongPatternTraitsTable;
   iidxTower: IidxTowerTable;
   topRankers: TopRankersTable;
   officialArenaStats: OfficialArenaStats;
@@ -574,16 +573,10 @@ export interface SongPatternVotesTable {
   createdAt: Generated<Date>;
 }
 
-export interface SongPatternTraitsTable {
-  songId: number;
-  /** 鍵盤のノーツ（CN の終点を除く）のうち、ガチ押しのノーツの割合 */
-  gachiRatio: number;
-}
-
 export interface SongOptionVotesTable {
   songId: number;
   side: "1P" | "2P";
-  option: "正規" | "MIRROR" | "R-RANDOM" | "RANDOM" | "S-RANDOM";
+  option: "正規" | "MIRROR" | "R-RANDOM" | "RANDOM";
   userId: string;
   createdAt: Generated<Date>;
 }

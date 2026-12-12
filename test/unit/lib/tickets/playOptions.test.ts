@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluatePlayOptions, FILTER_PATTERNS, OPTION_PATTERNS, R_RANDOM_PATTERNS, S_RANDOM_GACHI_RATIO } from "@/lib/tickets/playOptions";
+import { evaluatePlayOptions, FILTER_PATTERNS, OPTION_PATTERNS, R_RANDOM_PATTERNS } from "@/lib/tickets/playOptions";
 
 const MIRROR = "7654321";
 /** 指定しない並びは、5040 通りのちょうど真ん中 */
@@ -36,16 +36,6 @@ describe("evaluatePlayOptions", () => {
   it("おすすめを先に、あとは当たり確率の高い順に並べる", () => {
     const r = evaluatePlayOptions(standings({ "3456712": 0.03, "5432176": 0.04, [MIRROR]: 0.05 }));
     expect(r!["1P"].options.map((o) => o.option)).toEqual(["MIRROR", "R-RANDOM", "RANDOM", "正規"]);
-  });
-  it("ガチ押しばかりの譜面は S-RANDOM だけをすすめ、先頭に出す", () => {
-    const r = evaluatePlayOptions(standings({ "1234567": 0.01 }), S_RANDOM_GACHI_RATIO);
-    expect(r!["1P"].recommended).toEqual(["S-RANDOM"]);
-    expect(r!["1P"].options[0]).toMatchObject({ option: "S-RANDOM", hitRate: null });
-    expect(r!["2P"].recommended).toEqual(["S-RANDOM"]);
-  });
-  it("ガチ押しが少ない譜面には S-RANDOM を出さない", () => {
-    const r = evaluatePlayOptions(standings(), S_RANDOM_GACHI_RATIO - 0.01);
-    expect(r!["1P"].options.map((o) => o.option)).not.toContain("S-RANDOM");
   });
   it("絞り込みの並びは、左右逆にしても同じ集まり", () => {
     const rev = (p: string) => [...p].reverse().join("");
