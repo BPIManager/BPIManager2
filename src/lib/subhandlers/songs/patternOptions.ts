@@ -1,7 +1,6 @@
 import type { NextApiRequest } from "next";
 import { songOptionVotesRepo } from "@/lib/db/domains/songOptionVotes";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
-import { songPatternTraitsRepo } from "@/lib/db/domains/songPatternTraits";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { evaluatePlayOptions, OPTION_PATTERNS } from "@/lib/tickets/playOptions";
 import { err, ok } from "@/middlewares/api/apiResult";
@@ -16,12 +15,8 @@ export async function handleSongPlayOptions(req: NextApiRequest): Promise<Handle
   if (songId === null) return err(400, "Invalid songId");
   try {
     const viewerId = (await resolveOptionalUid(req)) ?? null;
-    const [standings, gachiRatio, votes] = await Promise.all([
-      songPatternsRepo.getStandings(songId, OPTION_PATTERNS),
-      songPatternTraitsRepo.getGachiRatio(songId),
-      songOptionVotesRepo.getCounts(songId, viewerId),
-    ]);
-    const evaluated = evaluatePlayOptions(standings, gachiRatio);
+    const [standings, votes] = await Promise.all([songPatternsRepo.getStandings(songId, OPTION_PATTERNS), songOptionVotesRepo.getCounts(songId, viewerId)]);
+    const evaluated = evaluatePlayOptions(standings);
     if (!evaluated) return ok(null);
     const withVotes = (side: PlaySideKey) => ({
       ...evaluated[side],

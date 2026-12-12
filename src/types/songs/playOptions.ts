@@ -1,16 +1,16 @@
-export const PLAY_OPTIONS = ["正規", "MIRROR", "R-RANDOM", "RANDOM", "S-RANDOM"] as const;
+export const PLAY_OPTIONS = ["正規", "MIRROR", "R-RANDOM", "RANDOM"] as const;
 export type PlayOption = (typeof PLAY_OPTIONS)[number];
 export type PlaySideKey = "1P" | "2P";
 
-/** 1 つのオプションで出る並びの、当たり・ハズレの確率。S-RANDOM は鍵盤の並びで測れないので null */
+/** 1 つのオプションで出る並びの、当たり・ハズレの確率 */
 export interface PlayOptionResult {
   option: PlayOption;
   /** 5040 通りの上位 10% の並びが出る確率（0〜1） */
-  hitRate: number | null;
+  hitRate: number;
   /** 5040 通りの下位 20% の並びが出る確率（0〜1） */
-  missRate: number | null;
+  missRate: number;
   /** 出る並びの押しやすさの平均（5040 通りの平均が 0、標準偏差単位） */
-  meanZ: number | null;
+  meanZ: number;
   /** ユーザーの高評価の数と、見ている人が高評価しているか（API で足す） */
   upvotes?: number;
   myVote?: boolean;
@@ -32,8 +32,8 @@ export type PlayOptionsResponse = PlayOptionsBySide | null;
 export const PATTERN_FILTERS = ["random", "regular", "rRandom"] as const;
 export type PatternFilter = (typeof PATTERN_FILTERS)[number];
 
-/** オプション別の当たり確率から開く、当たり譜面の絞り込み。S-RANDOM は鍵盤の並びがないので開かない */
-export const FILTER_OF_OPTION: Partial<Record<PlayOption, PatternFilter>> = {
+/** オプション別の当たり確率から開く、当たり譜面の絞り込み */
+export const FILTER_OF_OPTION: Record<PlayOption, PatternFilter> = {
   正規: "regular",
   MIRROR: "regular",
   "R-RANDOM": "rRandom",

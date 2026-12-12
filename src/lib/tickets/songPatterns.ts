@@ -1,6 +1,6 @@
 import { parseChart, type Chart, type Difficulty } from "@bpim/textage";
 import { extractPresses, rankPatterns, type Ranking } from "@bpim/lane-ticket";
-import { analyzeChart, type ElementId } from "@bpim/chart-detect";
+import type { ElementId } from "@bpim/chart-detect";
 import { FOCUS_SLOTS, patternFocuses } from "./patternFocus";
 
 /** songPatterns の 1 行。1P の並びとしての点・順位（2P は並びを左右逆にした行を引く） */
@@ -30,7 +30,7 @@ export interface SongPatternFocusRow {
 }
 
 export type RankedChart =
-  | { ok: true; rows: SongPatternRow[]; focus: SongPatternFocusRow[]; gachiRatio: number }
+  | { ok: true; rows: SongPatternRow[]; focus: SongPatternFocusRow[] }
   | { ok: false; reason: string };
 
 const DIFFICULTIES: readonly Difficulty[] = ["BEGINNER", "NORMAL", "HYPER", "ANOTHER", "LEGGENDARIA"];
@@ -69,17 +69,7 @@ export function rankChartPatterns(
       focusTopRatio3: slot(2, p.pattern)?.topRatio ?? null,
     })),
     focus: focuses.slice(0, FOCUS_SLOTS).map((f, i) => ({ songId: song.songId, slot: i + 1, element: f.element, margin: f.margin })),
-    gachiRatio: gachiRatio(chart),
   };
-}
-
-/** 鍵盤のノーツ（CN の終点を除く）のうち、ガチ押しのノーツの割合。S-RANDOM をすすめるかを決める */
-export function gachiRatio(chart: Chart): number {
-  const tails = new Set(chart.holds.map((h) => h.tail));
-  const keys = chart.notes.filter((n) => n.lane >= 1 && n.lane <= 7 && !tails.has(n.index));
-  if (keys.length === 0) return 0;
-  const gachi = new Set(analyzeChart(chart).notes.gachi ?? []);
-  return keys.filter((n) => gachi.has(n.index)).length / keys.length;
 }
 
 /** textage の譜面ページを読む。ノーツ数が楽曲マスタと合わない譜面（別の譜面を読んでいる恐れがある）は読まない */

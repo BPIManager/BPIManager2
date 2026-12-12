@@ -9,10 +9,7 @@ const repo = vi.hoisted(() => ({
 const listTextageCharts = vi.hoisted(() => vi.fn());
 const rankChartPatterns = vi.hoisted(() => vi.fn());
 
-const upsertTraits = vi.hoisted(() => vi.fn());
-
 vi.mock("@/lib/db/domains/songPatterns/rebuild", () => ({ songPatternsRebuildRepo: repo }));
-vi.mock("@/lib/db/domains/songPatternTraits", () => ({ songPatternTraitsRepo: { upsert: upsertTraits } }));
 vi.mock("@/lib/db/domains/songs/master", () => ({ songMasterRepo: { listTextageCharts } }));
 vi.mock("@/lib/tickets/songPatterns", () => ({ rankChartPatterns }));
 
@@ -32,7 +29,7 @@ describe("rebuildSongPatterns", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     listTextageCharts.mockResolvedValue([chart(1), chart(2)]);
-    rankChartPatterns.mockImplementation((_html: string, s: { songId: number }) => ({ ok: true, rows: rows(s.songId), gachiRatio: s.songId / 10 }));
+    rankChartPatterns.mockImplementation((_html: string, s: { songId: number }) => ({ ok: true, rows: rows(s.songId) }));
     repo.countNext.mockResolvedValue({ songs: 2, rows: 2 * 5040 });
   });
 
@@ -41,8 +38,6 @@ describe("rebuildSongPatterns", () => {
     const result = await rebuildSongPatterns({ levels: [12], loadPage });
 
     expect(listTextageCharts).toHaveBeenCalledWith([12]);
-    expect(upsertTraits).toHaveBeenCalledWith(1, 0.1);
-    expect(upsertTraits).toHaveBeenCalledWith(2, 0.2);
     expect(loadPage.mock.calls).toEqual([["12/s1.html"], ["12/s2.html"]]);
     expect(repo.createNext).toHaveBeenCalledTimes(1);
     expect(repo.insertNext).toHaveBeenCalledTimes(2);
