@@ -1,8 +1,9 @@
-﻿import { useState, useCallback } from "react";
+﻿import { useState, useCallback, useEffect, useRef } from "react";
 import useSWRMutation from "swr/mutation";
 import { useUser } from "@/contexts/users/UserContext";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import type { TicketItem, TicketRecommendResult, TicketSortKey, ScoreMode } from "@/types/tickets";
+import { usePlaySide } from "@/hooks/songs/usePlaySide";
+import type { TicketFocus, TicketItem, TicketRecommendResult, TicketSide, TicketSortKey } from "@/types/tickets";
 import { searchTickets, loadMoreTicketResults } from "@/services/swr/tickets";
 
 export interface TicketCardState {
@@ -31,7 +32,9 @@ function parseTicketCsv(csv: string): TicketItem[] {
 export function useTicketSearch() {
   const { user, fbUser } = useUser();
   const [csvInput, setCsvInput] = useState("");
-  const [scoreMode, setScoreMode] = useState<ScoreMode>("relative");
+  const [side] = usePlaySide();
+  const searchedSide = useRef<TicketSide | null>(null);
+  const [focus, setFocus] = useState<TicketFocus>("main");
   const [cardStates, setCardStates] = useState<Map<string, TicketCardState>>(new Map());
   const [orderedTicketIds, setOrderedTicketIds] = useState<string[]>([]);
   const [lastTickets, setLastTickets] = useState<TicketItem[]>([]);
@@ -43,8 +46,8 @@ export function useTicketSearch() {
     key,
     (
       url: string,
-      { arg }: { arg: { ticketIds: TicketItem[]; scoreMode: ScoreMode } },
-    ) => searchTickets(url, fbUser!, arg.ticketIds, arg.scoreMode),
+      { arg }: { arg: { ticketIds: TicketItem[]; side: TicketSide; focus: TicketFocus } },
+    ) => searchTickets(url, fbUser!, arg.ticketIds, arg.side, arg.focus),
   );
 
   const applyResults = useCallback((results: TicketRecommendResult[]) => {
@@ -53,7 +56,7 @@ export function useTicketSearch() {
     for (const result of results) {
       newStates.set(result.ticketId, {
         result,
-        sortKey: "patternScore",
+        sortKey: "topRatio",
         isLoadingMore: false,
         allItems: result.items,
         hasMore: result.hasMore,
@@ -73,19 +76,29 @@ export function useTicketSearch() {
     }
     setParseError(null);
     setLastTickets(tickets);
-    const results = await trigger({ ticketIds: tickets, scoreMode });
+    searchedSide.current = side;
+    const results = await trigger({ ticketIds: tickets, side, focus });
     if (results) applyResults(results);
-  }, [csvInput, scoreMode, trigger, applyResults]);
+  }, [csvInput, side, focus, trigger, applyResults]);
 
-  const handleScoreModeChange = useCallback(
-    async (mode: ScoreMode) => {
-      setScoreMode(mode);
+  // サイドは譜面のドロワーからも切り替わるので、探したあとに変わったら同じチケットで探し直す
+  useEffect(() => {
+    if (searchedSide.current === null || searchedSide.current === side || lastTickets.length === 0) return;
+    searchedSide.current = side;
+    void trigger({ ticketIds: lastTickets, side, focus }).then((results) => {
+      if (results) applyResults(results);
+    });
+  }, [side, lastTickets, focus, trigger, applyResults]);
+
+  const handleFocusChange = useCallback(
+    async (next: TicketFocus) => {
+      setFocus(next);
       if (lastTickets.length > 0) {
-        const results = await trigger({ ticketIds: lastTickets, scoreMode: mode });
+        const results = await trigger({ ticketIds: lastTickets, side, focus: next });
         if (results) applyResults(results);
       }
     },
-    [lastTickets, trigger, applyResults],
+    [lastTickets, side, trigger, applyResults],
   );
 
   const handleLoadMore = useCallback(
@@ -106,7 +119,8 @@ export function useTicketSearch() {
           ticketId,
           expiresAt: state.result.expiresAt,
           offset: String(state.offset),
-          scoreMode,
+          side: state.result.side,
+          focus: state.result.focus,
         });
         const data = await loadMoreTicketResults(
           `${API_V2_PREFIX}/users/${user.userId}/tickets/recommend?${params}`,
@@ -135,7 +149,7 @@ export function useTicketSearch() {
         });
       }
     },
-    [user, fbUser, cardStates, scoreMode],
+    [user, fbUser, cardStates],
   );
 
   const handleSortChange = useCallback((ticketId: string, sortKey: TicketSortKey) => {
@@ -152,8 +166,8 @@ export function useTicketSearch() {
   return {
     csvInput,
     setCsvInput,
-    scoreMode,
-    handleScoreModeChange,
+    focus,
+    handleFocusChange,
     isLoading: isMutating,
     error,
     cardStates,

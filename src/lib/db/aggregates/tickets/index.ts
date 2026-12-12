@@ -1,8 +1,10 @@
 import { db } from "@/lib/db";
 import { sql } from "kysely";
-import type { TicketSongResult } from "@/types/tickets";
+import type { ElementId } from "@bpim/chart-detect";
+import type { TicketFocus, TicketSide, TicketSongResult } from "@/types/tickets";
 import type { VoteType } from "@/types/db";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
+import { patternForLookup } from "@/lib/tickets/songPatterns";
 
 const PAGE_SIZE = 10;
 
@@ -14,13 +16,19 @@ class TicketsRepository {
 
   // songPatterns・songs・scores・songPatternVotesを横断JOIN
   // した投票付きチケット候補一覧のため、直接クエリを維持する。
+  /**
+   * チケットの並びが、普通の RANDOM と比べて珍しく良い譜面の順（topRatio の小さい順、同じなら z の大きい順）。
+   * focus が main なら、譜面ごとにいちばん強い要素を重視した順位で並べる。
+   * 投票は 1P で見た並び（sp.pattern）に数えるので、曲ページの並び一覧の投票と同じものを指す
+   */
   async getTopSongsForTicket(
-    pattern: string,
+    ticket: string,
+    side: TicketSide,
+    focus: TicketFocus,
     userId: string,
     version: string,
     totalBpi: number | null,
     offset: number = 0,
-    scoreMode: "relative" | "raw" = "relative",
   ): Promise<{ items: Omit<TicketSongResult, "elements">[]; hasMore: boolean }> {
     const latestScores = db
       .selectFrom("scores")
@@ -34,23 +42,21 @@ class TicketsRepository {
       .where("userId", "=", userId)
       .where("version", "=", version);
 
-    const maxPatternScores = db
-      .selectFrom("songPatterns")
-      .select(["songId", (eb) => eb.fn.max("score").as("maxScore")])
-      .groupBy("songId");
+    const main = focus === "main";
+    const rank = main ? sql<number>`COALESCE(sp.focusRank1, sp.patternRank)` : sql<number>`sp.patternRank`;
+    const ratio = main ? sql<number>`COALESCE(sp.focusTopRatio1, sp.topRatio)` : sql<number>`sp.topRatio`;
 
-    const rows = await db
+    const query = db
       .selectFrom("songPatterns as sp")
       .innerJoin("songs as s", "s.songId", "sp.songId")
+      .leftJoin("songPatternFocus as f", (join) => join.onRef("f.songId", "=", "sp.songId").on("f.slot", "=", 1))
       .leftJoin(latestScores.as("sc"), (join) =>
         join.onRef("sc.songId", "=", "sp.songId").on("sc.rn", "=", 1),
-      )
-      .leftJoin(maxPatternScores.as("mp"), (join) =>
-        join.onRef("mp.songId", "=", "sp.songId"),
       )
       .select([
         "sp.songId",
         "sp.score as patternScore",
+        "sp.z",
         "s.title",
         "s.difficulty",
         "s.difficultyLevel",
@@ -60,22 +66,19 @@ class TicketsRepository {
         "sc.exScore",
         "sc.bpi",
         "sc.clearState",
-        "mp.maxScore as maxPatternScore",
+        "f.element as focusElement",
       ])
       .select(() => [
+        rank.as("patternRank"),
+        ratio.as("topRatio"),
         sql<number>`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'upvote')`.as("upvoteCount"),
         sql<number>`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'downvote')`.as("downvoteCount"),
         sql<VoteType | null>`(SELECT voteType FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND userId = ${userId} LIMIT 1)`.as("myVote"),
       ])
-      .where("sp.pattern", "=", pattern)
-      .orderBy(
-        scoreMode === "raw"
-          ? sql`sp.score`
-          : sql`CASE WHEN mp.maxScore > 0
-                  THEN sp.score / mp.maxScore
-                  ELSE -9999 END`,
-        "desc",
-      )
+      .where("sp.pattern", "=", patternForLookup(ticket, side));
+    const rows = await (main ? query.orderBy(ratio, "asc") : query.orderBy("sp.topRatio", "asc"))
+      .orderBy("sp.z", "desc")
+      .orderBy("sp.songId", "asc")
       .limit(PAGE_SIZE + 1)
       .offset(offset)
       .execute();
@@ -90,10 +93,10 @@ class TicketsRepository {
       bpm: r.bpm,
       textage: r.textage ?? null,
       patternScore: Number(r.patternScore),
-      maxPatternScore: Number(r.maxPatternScore),
-      relativeScore: Number(r.maxPatternScore) > 0
-        ? (Number(r.patternScore) / Number(r.maxPatternScore)) * 100
-        : 0,
+      patternRank: Number(r.patternRank),
+      topRatio: Number(r.topRatio),
+      z: Number(r.z),
+      focusElement: main ? ((r.focusElement as ElementId | null) ?? null) : null,
       exScore: r.exScore ?? null,
       bpi: r.bpi != null ? Number(r.bpi) : null,
       clearState: r.clearState ?? null,

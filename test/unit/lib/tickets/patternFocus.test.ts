@@ -1,0 +1,58 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+const analyzeChart = vi.hoisted(() => vi.fn());
+const summarizeChart = vi.hoisted(() => vi.fn());
+const rankMeasures = vi.hoisted(() => vi.fn());
+vi.mock("@bpim/chart-detect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@bpim/chart-detect")>()),
+  analyzeChart,
+  summarizeChart,
+  rankMeasures,
+}));
+
+import { patternFocuses } from "@/lib/tickets/patternFocus";
+
+const summary = (element: string, strength: number, average: number, share: number, main: boolean) => ({ element, strength, average, share, main, sections: [] });
+
+/** 小節 1・2 に 2 つずつノーツがある譜面 */
+const chart = {
+  notes: [1, 2, 3, 4].map((index) => ({ index, measure: index <= 2 ? 1 : 2, pos: 0, lane: 1, abs: index, ms: index })),
+  holds: [],
+  measureLens: {},
+  measureMs: {},
+  tempo: { ms: [0], bpm: [150] },
+};
+
+describe("patternFocuses", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    analyzeChart.mockReturnValue({ measures: [1, 2], measureMs: [0, 1000], values: {}, notes: { trill: [1, 2], scratch: [3], jack: [4] } });
+  });
+
+  it("主な要素を、位置と強い小節の割合の順に最大 3 つ返すこと", () => {
+    summarizeChart.mockReturnValue([
+      summary("scratch", 90, 80, 0.1, true),
+      summary("trill", 99, 95, 0.2, true),
+      summary("jack", 99, 99, 0.5, false),
+    ]);
+    expect(patternFocuses(chart as never)).toEqual([
+      { element: "trill", notes: [1, 2] },
+      { element: "scratch", notes: [3] },
+    ]);
+  });
+
+  it("主な要素がなければ、ピークを除くいちばん強い要素 1 つを返すこと", () => {
+    summarizeChart.mockReturnValue([
+      summary("peak", 100, 100, 0.9, false),
+      summary("jack", 60, 50, 0, false),
+      summary("trill", 40, 30, 0, false),
+    ]);
+    expect(patternFocuses(chart as never)).toEqual([{ element: "jack", notes: [4] }]);
+  });
+
+  it("物量など、ノーツに印のない要素は、その要素が強い小節のノーツを使うこと", () => {
+    summarizeChart.mockReturnValue([summary("density", 95, 90, 0.3, true)]);
+    rankMeasures.mockReturnValue({ density: [50, 90] });
+    expect(patternFocuses(chart as never)).toEqual([{ element: "density", notes: [3, 4] }]);
+  });
+});

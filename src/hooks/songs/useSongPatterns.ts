@@ -4,12 +4,13 @@ import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { fetchSongPatternsPage } from "@/services/swr/songs/songPatterns";
 import type { VoteType } from "@/types/db";
-import type { PatternsPage, SongPatternItem } from "@/types/songs/patterns";
+import type { PatternFocus, PatternsPage, SongPatternItem } from "@/types/songs/patterns";
 
 export function useSongPatterns(
   songId: number,
   fbUser: FirebaseUser | null,
   sortBy: "score" | "upvote" = "score",
+  focus: PatternFocus = "1",
 ) {
   const getKey = (
     _pageIndex: number,
@@ -17,7 +18,7 @@ export function useSongPatterns(
   ): [string, string | null] | null => {
     if (previousPageData && previousPageData.nextCursor === null) return null;
     const cursor = previousPageData?.nextCursor ?? 0;
-    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}`;
+    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}&focus=${focus}`;
     // キャッシュキーにはFirebase Userオブジェクト全体でなくuidのみを使う
     return [url, fbUser?.uid ?? null];
   };
@@ -26,10 +27,12 @@ export function useSongPatterns(
     useSWRInfinite<PatternsPage>(
       getKey,
       ([url]: [string, string | null]) => fetchSongPatternsPage(url, fbUser),
-      { revalidateOnFocus: false },
+      { revalidateOnFocus: false, keepPreviousData: true },
     );
 
   const allItems: SongPatternItem[] = data?.flatMap((p) => p.items) ?? [];
+  const focusOptions = data?.[0]?.focusOptions ?? [];
+  const otherOptions = data?.[0]?.otherOptions ?? [];
   const lastPage = data?.[data.length - 1];
   const hasMore =
     lastPage !== undefined && lastPage.nextCursor !== null;
@@ -60,6 +63,8 @@ export function useSongPatterns(
 
   return {
     allItems,
+    focusOptions,
+    otherOptions,
     isLoading,
     isLoadingMore,
     hasMore,

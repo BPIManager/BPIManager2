@@ -1,15 +1,21 @@
-import { memo, useMemo, type MouseEvent, type SVGProps } from "react";
+import { memo, useMemo, type MouseEvent, type ReactNode, type SVGProps } from "react";
 import type { Chart, Hold, Note } from "@bpim/textage";
 import { ExternalLink, MessageSquare } from "lucide-react";
+import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
+import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import { cn } from "@/lib/utils";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
+import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
 const LX = LW.map((_, i) => LW.slice(0, i).reduce((a, b) => a + b, 0));
 const LANE_W = LX[7]! + LW[7]!;
+/** 2P は皿を右端に置き、鍵盤を左から詰める */
+const LX_2P = LW.map((_, i) => (i === 0 ? LANE_W - LW[0]! : LX[i]! - LW[0]!));
+const laneXs = (side: PlaySide) => (side === "2P" ? LX_2P : LX);
 const SCALE = 1.4;
 const NOTE_H = 4;
 const PER_COL = 4;
@@ -52,6 +58,12 @@ type Props = {
   markOf: (note: Note) => NoteMark | null;
   /** ノーツ → 表示するレーン */
   laneOf?: (note: Note) => number;
+  /** 鍵盤を入れ替えて見せる 1P の並び（songPatterns.pattern）。2P では左右逆の配置番号で見せる */
+  pattern?: string;
+  /** サイドによらずこの配置番号で見せる。pattern より優先する */
+  ticket?: string;
+  /** 譜面の上の行の左側に置く操作 */
+  toolbar?: ReactNode;
   /** 流れてきたレーンが分かっているか。分からないノーツは、推定のレーンに薄く描く */
   known?: (note: Note) => boolean;
   frames?: MeasureFrame[];
@@ -74,7 +86,15 @@ const NO_TEMPOS: TempoMark[] = [];
 export type ChartFocus = { kind: "note" | "measure"; id: number; at: number };
 
 /** textage 風の譜面（下から上へ 4 小節ずつの列）。ノーツの印と、小節の区間を囲む枠を重ねられる */
-function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames = NO_FRAMES, tempos = NO_TEMPOS, focus, pins = NO_PINS, spot = null, onSpot }: Props) {
+function ChartView({ chart, markOf, laneOf: laneOfProp = chartLane, pattern, ticket, toolbar, known = always, frames = NO_FRAMES, tempos = NO_TEMPOS, focus, pins = NO_PINS, spot = null, onSpot }: Props) {
+  const [side] = usePlaySide();
+  const lx = laneXs(side);
+  const laneOf = useMemo(() => {
+    const shown = ticket ?? (pattern && ticketOf(pattern, side));
+    if (!shown) return laneOfProp;
+    const lanes = screenLanes(shown);
+    return (n: Note) => lanes[n.lane] ?? n.lane;
+  }, [pattern, ticket, side, laneOfProp]);
   const columns = useMemo(() => {
     const ms = Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b);
     const cols: number[][] = [];
@@ -94,6 +114,10 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">{toolbar}</div>
+        <PlaySideToggle />
+      </div>
       <div className="overflow-x-auto rounded-lg border border-bpim-border bg-bpim-surface p-3">
         <div className="flex w-max items-end gap-3.5">
           {columns.map((cols) => {
@@ -128,11 +152,11 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
                     spans.set(m, { top, bottom });
                     const notes = byMeasure.get(m) ?? [];
                     const beats = Math.floor(chart.measureLens[m]! / 32);
-                    if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} top={top} bottom={bottom} />;
+                    if (focus && m === focusMeasure) overlay = <FocusMark key={focus.at} note={focusNote} laneOf={laneOf} lx={lx} top={top} bottom={bottom} />;
                     return (
                       <g key={m} id={`measure-${m}`}>
                         <rect x={0} y={top} width={LANE_W} height={mh} className={NOTE_FILL.lane} />
-                        {LX.slice(1).map((x) => (
+                        {lx.filter((x) => x > 0).map((x) => (
                           <line key={x} x1={x} x2={x} y1={top} y2={bottom} className="stroke-bpim-border" />
                         ))}
                         {Array.from({ length: Math.max(beats - 1, 0) }, (_, b) => (
@@ -147,7 +171,7 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
                           return (
                             <rect
                               key={`c${hold.start.abs}-${hold.lane}`}
-                              x={LX[l]! + HOLD_INSET}
+                              x={lx[l]! + HOLD_INSET}
                               y={bottom - to * SCALE - NOTE_H}
                               width={LW[l]! - HOLD_INSET * 2}
                               height={(to - from) * SCALE + NOTE_H}
@@ -164,7 +188,7 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
                           return (
                             <rect
                               key={`h${n.index}`}
-                              x={LX[l]! - 2}
+                              x={lx[l]! - 2}
                               y={y - 3}
                               width={LW[l]! + 4}
                               height={NOTE_H + 6}
@@ -176,7 +200,7 @@ function ChartView({ chart, markOf, laneOf = chartLane, known = always, frames =
                         })}
                         {notes.map((n) => {
                           const l = laneOf(n);
-                          return <rect key={n.index} id={`note-${n.index}`} x={LX[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} opacity={known(n) ? undefined : 0.35} className={noteFill(l)} />;
+                          return <rect key={n.index} id={`note-${n.index}`} x={lx[l]! + 1} y={bottom - n.pos * SCALE - NOTE_H} width={LW[l]! - 2} height={NOTE_H} opacity={known(n) ? undefined : 0.35} className={noteFill(l)} />;
                         })}
                       </g>
                     );
@@ -275,10 +299,10 @@ function TempoMarks({ marks, spans }: { marks: TempoMark[]; spans: Map<number, S
   });
 }
 
-type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; top: number; bottom: number };
+type MarkProps = { note: Note | undefined; laneOf: (note: Note) => number; lx: number[]; top: number; bottom: number };
 
 /** 押した所の印。小節なら小節全体を囲み、ノーツなら横一列の帯と、ノーツを囲む太い枠を重ねる */
-function FocusMark({ note, laneOf, top, bottom }: MarkProps) {
+function FocusMark({ note, laneOf, lx, top, bottom }: MarkProps) {
   if (!note) {
     return <rect x={1} y={top + 1} width={LANE_W - 2} height={bottom - top - 2} strokeWidth={3} fillOpacity={0.2} className="va-focus fill-bpim-primary stroke-bpim-primary" />;
   }
@@ -287,8 +311,8 @@ function FocusMark({ note, laneOf, top, bottom }: MarkProps) {
   return (
     <g className="va-focus">
       <rect x={0} y={y - 5} width={LANE_W} height={NOTE_H + 10} strokeWidth={1.5} fillOpacity={0.3} className="fill-bpim-primary stroke-bpim-primary" />
-      <rect x={LX[l]! - 5} y={y - 6} width={LW[l]! + 10} height={NOTE_H + 12} rx={3} fill="none" strokeWidth={4} className="stroke-bpim-primary" />
-      <rect x={LX[l]! - 4} y={y - 5} width={LW[l]! + 8} height={NOTE_H + 10} rx={2} fill="none" strokeWidth={2} className="stroke-bpim-text" />
+      <rect x={lx[l]! - 5} y={y - 6} width={LW[l]! + 10} height={NOTE_H + 12} rx={3} fill="none" strokeWidth={4} className="stroke-bpim-primary" />
+      <rect x={lx[l]! - 4} y={y - 5} width={LW[l]! + 8} height={NOTE_H + 10} rx={2} fill="none" strokeWidth={2} className="stroke-bpim-text" />
     </g>
   );
 }

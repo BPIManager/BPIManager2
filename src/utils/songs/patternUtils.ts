@@ -27,3 +27,11 @@ export function buildTextageUrl(
   if (!song.textage) return null;
   return `https://textage.cc/score/${song.textage.replace("?1", "?" + side)}R0${pattern}01234567`;
 }
+
+/** topRatio（0〜1）を百分率の数字にする。上位ほど小さい値なので、小さいほど桁を残す */
+export function formatTopRatio(topRatio: number): string {
+  const percent = topRatio * 100;
+  if (percent < 1) return percent.toFixed(2);
+  if (percent < 10) return percent.toFixed(1);
+  return percent.toFixed(0);
+}

@@ -4,7 +4,8 @@ import { ticketsRepo } from "@/lib/db/aggregates/tickets";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
-import type { TicketRecommendResult } from "@/types/tickets";
+import { patternForLookup } from "@/lib/tickets/songPatterns";
+import type { TicketFocus, TicketRecommendResult, TicketSide } from "@/types/tickets";
 import type { HandlerResult } from "@/types/api";
 
 const VERSION = latestVersion;
@@ -19,6 +20,18 @@ function targetOf(req: NextApiRequest): string {
   return typeof req.query.userId === "string" ? req.query.userId : "";
 }
 
+/** 省略時は 1P。それ以外の値は null（400 にする） */
+function sideOf(v: unknown): TicketSide | null {
+  if (v === undefined || v === "1P") return "1P";
+  return v === "2P" ? "2P" : null;
+}
+
+/** 省略時は main（いちばん強い要素を重視）。それ以外の値は null（400 にする） */
+function focusOf(v: unknown): TicketFocus | null {
+  if (v === undefined || v === "main") return "main";
+  return v === "all" ? "all" : null;
+}
+
 /** GET /users/[userId]/tickets/recommend （withUserApiHandler） */
 export async function handleTicketRecommendGet(
   req: NextApiRequest,
@@ -30,29 +43,24 @@ export async function handleTicketRecommendGet(
   const ticketId = req.query.ticketId as string;
   const expiresAt = (req.query.expiresAt as string) ?? "";
   const offset = parseInt((req.query.offset as string) ?? "0", 10);
-  const scoreMode = req.query.scoreMode === "raw" ? "raw" : "relative";
+  const side = sideOf(req.query.side);
+  const focus = focusOf(req.query.focus);
 
   if (!ticketId) {
-    return {
-      result: err(400, "ticketId is required"),
-      targetUserId: userId,
-      viewerId,
-    };
+    return { result: err(400, "ticketId is required"), targetUserId: userId, viewerId };
   }
+  if (!side) return { result: err(400, "side must be 1P or 2P"), targetUserId: userId, viewerId };
+  if (!focus) return { result: err(400, "focus must be main or all"), targetUserId: userId, viewerId };
 
   try {
     const totalBpi = await ticketsRepo.getLatestTotalBpi(userId, VERSION);
-    const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(
-      ticketId,
-      userId,
-      VERSION,
-      totalBpi,
-      offset,
-      scoreMode,
-    );
+    const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(ticketId, side, focus, userId, VERSION, totalBpi, offset);
     const result: TicketRecommendResult = {
       ticketId,
       expiresAt,
+      side,
+      focus,
+      pattern: patternForLookup(ticketId, side),
       items: await withElements(items),
       hasMore,
       totalBpi,
@@ -75,11 +83,14 @@ export async function handleTicketRecommendPost(
   const userId = targetOf(req);
   const viewerId = access.viewerId ?? null;
 
-  const { ticketIds, scoreMode } = req.body as {
+  const body = (req.body ?? {}) as {
     ticketIds: { ticketId: string; expiresAt: string }[];
-    scoreMode?: "relative" | "raw";
+    side?: unknown;
+    focus?: unknown;
   };
-  const resolvedMode = scoreMode === "raw" ? "raw" : "relative";
+  const { ticketIds } = body;
+  const side = sideOf(body.side);
+  const focus = focusOf(body.focus);
 
   if (!Array.isArray(ticketIds) || ticketIds.length === 0) {
     return {
@@ -95,22 +106,20 @@ export async function handleTicketRecommendPost(
       viewerId,
     };
   }
+  if (!side) return { result: err(400, "side must be 1P or 2P"), targetUserId: userId, viewerId };
+  if (!focus) return { result: err(400, "focus must be main or all"), targetUserId: userId, viewerId };
 
   try {
     const totalBpi = await ticketsRepo.getLatestTotalBpi(userId, VERSION);
     const results = await Promise.all(
       ticketIds.map(async ({ ticketId, expiresAt }) => {
-        const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(
-          ticketId,
-          userId,
-          VERSION,
-          totalBpi,
-          0,
-          resolvedMode,
-        );
+        const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(ticketId, side, focus, userId, VERSION, totalBpi, 0);
         return {
           ticketId,
           expiresAt,
+          side,
+          focus,
+          pattern: patternForLookup(ticketId, side),
           items: await withElements(items),
           hasMore,
           totalBpi,

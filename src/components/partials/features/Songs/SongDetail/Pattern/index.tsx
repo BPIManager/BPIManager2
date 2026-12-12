@@ -1,11 +1,19 @@
 ﻿import { useCallback, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import { List, type ListImperativeAPI } from "react-window";
+import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
+import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import { useUser } from "@/contexts/users/UserContext";
+import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import { useSongPatterns } from "@/hooks/songs/useSongPatterns";
 import { API_PREFIX } from "@/constants/logic/apiEndpoints";
+import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
+import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { SongListItem } from "@/types/songs/songInfo";
+import type { PatternFocus } from "@/types/songs/patterns";
+import { isTicket, patternOf } from "@/utils/songs/laneLayout";
 import {
+  FocusTabs,
   PATTERN_ROW_HEIGHT,
   PatternListRow,
   PatternSearchBar,
@@ -20,14 +28,22 @@ interface PatternTabProps {
   song: SongListItem;
 }
 
-function usePatternSearch(songId: number, input: string): PatternSearchResult {
-  const isValid = input.length === 7 && /^\d{7}$/.test(input);
+interface PatternSearchResponse {
+  score: number;
+  rank: number;
+  topRatio: number;
+  total: number;
+}
 
-  const { data, isLoading } = useSWR<
-    { score: number; rank: number; total: number } | null
-  >(
+const WHOLE_CHART = "全体";
+
+/** @param pattern 1P の並び。7 桁でないときは探さない */
+function usePatternSearch(songId: number, pattern: string, focus: PatternFocus): PatternSearchResult {
+  const isValid = pattern.length === 7 && /^\d{7}$/.test(pattern);
+
+  const { data, isLoading } = useSWR<PatternSearchResponse | null>(
     isValid
-      ? `${API_PREFIX}/songs/${songId}/patterns/search?q=${input}`
+      ? `${API_PREFIX}/songs/${songId}/patterns/search?q=${pattern}&focus=${focus}`
       : null,
     async (url: string) => {
       const res = await fetch(url);
@@ -39,57 +55,88 @@ function usePatternSearch(songId: number, input: string): PatternSearchResult {
   );
 
   return useMemo(() => {
-    if (!isValid) return { score: null, rank: null, total: null };
-    if (isLoading || data === undefined)
-      return { score: null, rank: null, total: null };
-    if (!data) return { score: null, rank: null, total: null };
-    return { score: data.score, rank: data.rank, total: data.total };
+    if (!isValid || isLoading || !data) return { topRatio: null, rank: null, total: null };
+    return { topRatio: data.topRatio, rank: data.rank, total: data.total };
   }, [isValid, isLoading, data]);
 }
 
 function PatternTab({ songId, song }: PatternTabProps) {
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
+  const [side] = usePlaySide();
 
   const [sortBy, setSortBy] = useState<"score" | "upvote">("score");
+  const [focus, setFocus] = useState<PatternFocus>("1");
+  // 閉じる動きの間も中身を残すため、開いているかは別に持つ
+  const [chart, setChart] = useState<ChartTarget | null>(null);
+  const [isChartOpen, setIsChartOpen] = useState(false);
 
-  const { allItems, isLoading, hasMore, loadMore, vote, deleteVote } =
-    useSongPatterns(songId, fbUser ?? null, sortBy);
+  const { allItems, focusOptions, otherOptions, isLoading, hasMore, loadMore, vote, deleteVote } =
+    useSongPatterns(songId, fbUser ?? null, sortBy, focus);
 
-  const [patternInput, setPatternInput] = useState("");
-  const searchResult = usePatternSearch(songId, patternInput);
+  const [ticketInput, setTicketInput] = useState("");
+  const searchResult = usePatternSearch(songId, patternOf(ticketInput, side), focus);
+  const focusChoices = [
+    ...focusOptions.map((o) => ({ value: String(o.slot) as PatternFocus, label: ELEMENT_LABELS[o.element] })),
+    { value: "0" as const, label: WHOLE_CHART },
+  ];
+  // 譜面を開いたときに枠で囲む要素（全体のときは譜面の主な要素のまま）
+  const focusElement: ElementId | undefined =
+    focusOptions.find((o) => String(o.slot) === focus)?.element ?? (focus in ELEMENT_LABELS ? (focus as ElementId) : undefined);
+  const focusLabel = focusElement ? ELEMENT_LABELS[focusElement] : WHOLE_CHART;
 
   const listRef = useRef<ListImperativeAPI>(null);
+
+  const openChart = useCallback(
+    (pattern: string) => {
+      if (!song.textage) return;
+      setChart({ songId, title: song.title, difficulty: song.difficulty, textage: song.textage, element: focusElement, pattern });
+      setIsChartOpen(true);
+    },
+    [songId, song, focusElement],
+  );
+  const canOpen = !!song.textage;
 
   const rowProps = useMemo<PatternRowProps>(
     () => ({
       items: allItems,
-      song,
+      side,
+      onOpenChart: canOpen ? openChart : undefined,
       onVote: vote,
       onDeleteVote: deleteVote,
       isLoggedIn,
       hasMore,
       onLoadMore: loadMore,
     }),
-    [allItems, song, vote, deleteVote, isLoggedIn, hasMore, loadMore],
+    [allItems, side, canOpen, openChart, vote, deleteVote, isLoggedIn, hasMore, loadMore],
   );
 
-  const handleInputChange = useCallback((v: string) => setPatternInput(v), []);
+  const handleInputChange = useCallback((v: string) => setTicketInput(v), []);
 
   if (isLoading) return <PatternTabSkeleton />;
 
   return (
     <div className="flex flex-col gap-3 mt-3">
-      <div className="rounded-md border border-blue-500/30 bg-blue-500/10 px-3 py-2.5 text-xs text-blue-300 leading-relaxed">
-        譜面傾向を分析し、BPIM独自の指標を用いて譜面全体を通して押しやすい配置が来るパターンをスコアリングして表示しています。
+      <div className="rounded-md border border-bpim-info/30 bg-bpim-info/10 px-3 py-2.5 text-xs text-bpim-info leading-relaxed">
+        RANDOM で出うる 5040 通りの配置を、押しやすさで順位づけしています。上位 % は、普通の RANDOM でその配置以上を引く確率です。
         <span className="font-bold">本機能はベータ版のため、正確ではない可能性があります。</span>
-        当たり譜面への投票もできます。
       </div>
-      <PatternSearchBar
-        value={patternInput}
-        onChange={handleInputChange}
-        result={searchResult}
-      />
+
+      <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+        {focusOptions.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-sm font-bold text-bpim-text">重視する要素</h3>
+            <FocusTabs value={focus} choices={focusChoices} others={otherOptions} onChange={setFocus} />
+          </div>
+        )}
+        <PatternSearchBar
+          value={ticketInput}
+          onChange={handleInputChange}
+          result={searchResult}
+          onOpenChart={canOpen && isTicket(ticketInput) ? () => openChart(patternOf(ticketInput, side)) : undefined}
+          actions={<PlaySideToggle className="ml-auto" />}
+        />
+      </section>
 
       {allItems.length > 0 ? (
         <div className="w-full overflow-hidden rounded-md border border-bpim-border">
@@ -105,11 +152,11 @@ function PatternTab({ songId, song }: PatternTabProps) {
                     : "border-bpim-border text-bpim-muted hover:text-bpim-text hover:border-bpim-text"
                 }`}
               >
-                {s === "score" ? "スコア" : "高評価数"}
+                {s === "score" ? "順位" : "高評価数"}
               </button>
             ))}
           </div>
-          <PatternTableHeader />
+          <PatternTableHeader focusLabel={focusLabel} />
           <List
             listRef={listRef}
             rowCount={allItems.length + (hasMore ? 1 : 0)}
@@ -131,6 +178,7 @@ function PatternTab({ songId, song }: PatternTabProps) {
           投票するにはログインが必要です
         </p>
       )}
+      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
     </div>
   );
 }

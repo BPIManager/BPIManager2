@@ -421,10 +421,10 @@ export const componentsTranslations = {
     ko: "미러",
   },
   "songPattern.colPattern": {
-    ja: "配置(1P基準)",
-    en: "Pattern (1P)",
-    "zh-TW": "配置 (1P基準)",
-    ko: "배치 (1P 기준)",
+    ja: "配置",
+    en: "Pattern",
+    "zh-TW": "配置",
+    ko: "배치",
   },
   "songPattern.colType": {
     ja: "種別",
@@ -432,11 +432,11 @@ export const componentsTranslations = {
     "zh-TW": "種類",
     ko: "종별",
   },
-  "songPattern.colScore": {
-    ja: "スコア",
-    en: "Score",
-    "zh-TW": "分數",
-    ko: "스코어",
+  "songPattern.colTopRatio": {
+    ja: "上位",
+    en: "Top",
+    "zh-TW": "前",
+    ko: "상위",
   },
   "songPattern.colVote": {
     ja: "投票",
@@ -450,11 +450,11 @@ export const componentsTranslations = {
     "zh-TW": "輸入配置（例：2345671）",
     ko: "배치 입력 (예: 2345671)",
   },
-  "songPattern.resultScore": {
-    ja: "スコア:",
-    en: "Score:",
-    "zh-TW": "分數：",
-    ko: "스코어:",
+  "songPattern.resultTopRatio": {
+    ja: "上位",
+    en: "Top",
+    "zh-TW": "前",
+    ko: "상위",
   },
   "songPattern.resultRank": {
     ja: "順位:",

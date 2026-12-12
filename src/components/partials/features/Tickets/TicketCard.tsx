@@ -10,18 +10,15 @@ import {
 import SongCard from "@/components/partials/features/Tickets/SongCard";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketCardState } from "@/hooks/tickets/useTicketSearch";
-import type { TicketSongResult, TicketSortKey, ScoreMode } from "@/types/tickets";
+import type { ChartTarget } from "@/types/songs/chartTarget";
+import type { TicketSongResult, TicketSortKey } from "@/types/tickets";
 
 function sortItems(
   items: TicketSongResult[],
   sortKey: TicketSortKey,
-  scoreMode: ScoreMode,
 ): TicketSongResult[] {
   return [...items].sort((a, b) => {
-    if (sortKey === "patternScore")
-      return scoreMode === "raw"
-        ? b.patternScore - a.patternScore
-        : b.relativeScore - a.relativeScore;
+    if (sortKey === "topRatio") return a.topRatio - b.topRatio || b.z - a.z;
     if (sortKey === "bpiGap") {
       const ag = a.bpiGap ?? -Infinity;
       const bg = b.bpiGap ?? -Infinity;
@@ -38,18 +35,18 @@ function sortItems(
 
 interface TicketCardProps {
   state: TicketCardState;
-  scoreMode: ScoreMode;
   onLoadMore: (ticketId: string) => void;
   onSortChange: (ticketId: string, sortKey: TicketSortKey) => void;
+  onOpenChart: (target: ChartTarget) => void;
 }
 
-function TicketCard({ state, scoreMode, onLoadMore, onSortChange }: TicketCardProps) {
+function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCardProps) {
   const { t } = useTranslation();
   const { result, sortKey, isLoadingMore, allItems, hasMore } = state;
-  const sorted = sortItems(allItems, sortKey, scoreMode);
+  const sorted = sortItems(allItems, sortKey);
 
   const SORT_OPTIONS: { value: TicketSortKey; label: string }[] = [
-    { value: "patternScore", label: t("tickets.sortPatternScore") },
+    { value: "topRatio", label: t("tickets.sortTopRatio") },
     { value: "bpiGap", label: t("tickets.sortBpiGap") },
     { value: "bpi", label: t("tickets.sortBpi") },
   ];
@@ -66,6 +63,7 @@ function TicketCard({ state, scoreMode, onLoadMore, onSortChange }: TicketCardPr
             <span className="font-mono text-sm font-bold text-bpim-text">
               #{result.ticketId}
             </span>
+            <span className="text-xs text-bpim-muted">{result.side}</span>
             <Badge
               variant="outline"
               className={`text-[10px] px-1.5 py-0 ${daysLeft <= 7 ? "border-red-500/50 text-red-400" : "border-bpim-border text-bpim-muted"}`}
@@ -112,8 +110,12 @@ function TicketCard({ state, scoreMode, onLoadMore, onSortChange }: TicketCardPr
               key={song.songId}
               song={song}
               totalBpi={result.totalBpi}
-              ticketId={result.ticketId}
-              scoreMode={scoreMode}
+              votePattern={result.pattern}
+              onOpenChart={
+                song.textage
+                  ? () => onOpenChart({ songId: song.songId, title: song.title, difficulty: song.difficulty, textage: song.textage!, element: song.focusElement ?? undefined, ticket: result.ticketId })
+                  : undefined
+              }
             />
           ))}
         </div>

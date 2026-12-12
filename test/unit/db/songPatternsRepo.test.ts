@@ -16,6 +16,8 @@ const { songPatternsRepo } = await import("@/lib/db/domains/songPatterns");
 const makeRow = (i: number) => ({
   pattern: `pattern-${i}`,
   score: i,
+  patternRank: i + 1,
+  topRatio: (i + 1) / 5040,
   upvoteCount: "1",
   downvoteCount: "0",
   myVote: null,
@@ -47,6 +49,8 @@ describe("songPatternsRepo.getPatterns", () => {
       {
         pattern: "1234567",
         score: "10",
+        patternRank: "4",
+        topRatio: "0.000793650793650793",
         upvoteCount: "3",
         downvoteCount: "1",
         myVote: "upvote",
@@ -56,6 +60,8 @@ describe("songPatternsRepo.getPatterns", () => {
     expect(result.items[0]).toEqual({
       pattern: "1234567",
       score: 10,
+      patternRank: 4,
+      topRatio: 0.000793650793650793,
       upvoteCount: 3,
       downvoteCount: 1,
       myVote: "upvote",
@@ -88,10 +94,10 @@ describe("songPatternsRepo.vote / deleteVote", () => {
 });
 
 describe("songPatternsRepo.searchPattern", () => {
-  it("結果を数値化して返すこと", async () => {
-    dbHolder.current = createDbSpy({ score: "10", rank: "3", total: "20" });
+  it("保存した順位・topRatio を数値化して返すこと", async () => {
+    dbHolder.current = createDbSpy({ score: "10", patternRank: "3", topRatio: "0.0005952380952380953", total: "5040" });
     const result = await songPatternsRepo.searchPattern(1, "1234567");
-    expect(result).toEqual({ score: 10, rank: 3, total: 20 });
+    expect(result).toEqual({ score: 10, rank: 3, topRatio: 0.0005952380952380953, total: 5040 });
   });
 
   it("該当パターンがない場合nullを返すこと", async () => {

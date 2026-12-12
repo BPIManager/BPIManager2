@@ -234,6 +234,20 @@ class SongMasterRepository {
   }
 
   /**
+   * 指定レベルのうち textage の譜面ページがある楽曲（配置スコアの作り直し用）。
+   */
+  async listTextageCharts(levels: number[]) {
+    return await db
+      .selectFrom("songs")
+      .select(["songId", "title", "difficulty", "difficultyLevel", "notes", "textage"])
+      .where("difficultyLevel", "in", levels)
+      .where("textage", "is not", null)
+      .where("textage", "<>", "")
+      .orderBy("songId")
+      .execute();
+  }
+
+  /**
    * 難易度レベル・難易度表記で絞り込んだ楽曲の総数を返す。
    */
   async getCount(levels: number[], difficulties: string[]): Promise<number> {

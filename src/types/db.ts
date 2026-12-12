@@ -35,6 +35,7 @@ export interface Database {
   songNotes: SongNotesTable;
   songNoteUpvotes: SongNoteUpvotesTable;
   songPatterns: SongPatternsTable;
+  songPatternFocus: SongPatternFocusTable;
   chartElements: ChartElementsTable;
   songPatternVotes: SongPatternVotesTable;
   iidxTower: IidxTowerTable;
@@ -527,10 +528,34 @@ export interface ChartElementsTable {
   updatedAt: Generated<Date>;
 }
 
+/** 譜面ごとの、7 鍵の並び 5040 通りの点（@bpim/lane-ticket、1P 基準） */
 export interface SongPatternsTable {
   songId: number;
+  /** "2641753"。i 桁目が画面 i 番目に来る譜面のレーン（チケット番号・textage と同じ向き） */
   pattern: string;
+  /** 押しやすさの点。同じ譜面の中で並びを比べる値で、譜面どうしは比べられない */
   score: number;
+  /** 1〜5040。1 が最良、同点は同じ順位 */
+  patternRank: number;
+  /** この並び以上の点になる並びの割合（自分を含む）。普通の RANDOM でこれ以上を引く確率 */
+  topRatio: number;
+  /** 5040 通りの平均・標準偏差で測った標準得点 */
+  z: number;
+  /** songPatternFocus の slot 1〜3 の要素を重視したときの順位と topRatio。その slot がなければ null */
+  focusRank1: number | null;
+  focusTopRatio1: number | null;
+  focusRank2: number | null;
+  focusTopRatio2: number | null;
+  focusRank3: number | null;
+  focusTopRatio3: number | null;
+}
+
+/** 当たり譜面で重視できる要素。slot 1 がいちばん強い要素（既定）。songId は songs.songId */
+export interface SongPatternFocusTable {
+  songId: number;
+  slot: number;
+  /** @bpim/chart-detect の ElementId */
+  element: string;
 }
 
 export type VoteType = "upvote" | "downvote";

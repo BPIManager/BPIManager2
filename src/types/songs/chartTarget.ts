@@ -10,4 +10,8 @@ export interface ChartTarget {
   /** 選んでおく要素と、見せる小節 */
   element?: ElementId;
   measure?: number;
+  /** 鍵盤を入れ替えて見せる 1P の並び（songPatterns.pattern）。2P では左右逆の配置番号で見せる */
+  pattern?: string;
+  /** サイドによらずこの配置番号で見せる（ランダムレーンチケットの番号）。pattern より優先する */
+  ticket?: string;
 }

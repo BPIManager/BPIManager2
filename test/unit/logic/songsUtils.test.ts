@@ -9,6 +9,7 @@ import { buildChartViewerUrl, buildTextageUrl } from "@/utils/songs/links";
 import {
   getPatternBadge,
   buildTextageUrl as buildPatternTextageUrl,
+  formatTopRatio,
 } from "@/utils/songs/patternUtils";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import { hasBpiData } from "@/utils/songs/songDetailMode";
@@ -253,6 +254,13 @@ describe("patternUtils", () => {
 
   it("それ以外はnullを返すこと", () => {
     expect(getPatternBadge("7162534")).toBeNull();
+  });
+
+  it("formatTopRatioは小さい割合ほど桁を残して百分率にすること", () => {
+    expect(formatTopRatio(1 / 5040)).toBe("0.02");
+    expect(formatTopRatio(0.0425)).toBe("4.3");
+    expect(formatTopRatio(0.5)).toBe("50");
+    expect(formatTopRatio(1)).toBe("100");
   });
 
   it("buildTextageUrlはtextageがない場合nullを返すこと", () => {

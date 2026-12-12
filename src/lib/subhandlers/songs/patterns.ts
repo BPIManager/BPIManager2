@@ -2,7 +2,7 @@ import type { NextApiRequest } from "next";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { num, type HandleOutcome } from "./_shared";
+import { focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
 export async function handleSongPatternsList(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {
@@ -27,14 +27,21 @@ export async function handleSongPatternsList(
   const sortByRaw = req.query.sortBy;
   const sortBy =
     sortByRaw === "upvote" || sortByRaw === "score" ? sortByRaw : "score";
+  const focus = focusOf(req.query.focus);
+  if (focus === null) {
+    return { result: err(400, "Invalid focus"), targetUserId: "", viewerId: null };
+  }
   const viewerId = (await resolveOptionalUid(req)) ?? null;
-  const page = await songPatternsRepo.getPatterns(
-    songId,
-    cursor,
-    viewerId ?? undefined,
-    sortBy,
-  );
-  return { result: ok(page), targetUserId: "", viewerId };
+  const focusOptions = await songPatternsRepo.getFocusOptions(songId);
+  const [resolved, otherOptions] = await Promise.all([resolveFocus(songId, focus, focusOptions), otherFocusOptions(songId, focusOptions)]);
+  if (resolved === null) {
+    return { result: err(404, "Chart not available"), targetUserId: "", viewerId };
+  }
+  const page =
+    "slot" in resolved
+      ? await songPatternsRepo.getPatterns(songId, cursor, viewerId ?? undefined, sortBy, resolved.slot)
+      : await songPatternsRepo.getPatternsByRanking(songId, cursor, viewerId ?? undefined, sortBy, resolved.ranking);
+  return { result: ok({ ...page, focusOptions, otherOptions }), targetUserId: "", viewerId };
 }
 
 /** GET /songs/[songId]/patterns/search */

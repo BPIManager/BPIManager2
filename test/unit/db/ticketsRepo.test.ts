@@ -31,6 +31,9 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
   const makeRow = (songId: number, patternScore: number) => ({
     songId,
     patternScore,
+    patternRank: "12",
+    topRatio: "0.0025",
+    z: "2.5",
     title: `曲${songId}`,
     difficulty: "ANOTHER",
     difficultyLevel: 12,
@@ -40,115 +43,84 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
     exScore: 1800,
     bpi: "30",
     clearState: "HARD CLEAR",
-    maxPatternScore: 100,
     upvoteCount: "2",
     downvoteCount: "1",
     myVote: null,
-    g_scratch: "10",
-    g_soflan: null,
-    g_cn: null,
-    g_chord: null,
-    g_intensity: null,
-    g_delay: null,
-    g_tateren: null,
-    g_trill_denim: null,
-    g_peak: null,
+    focusElement: "scratch",
   });
 
   it("PAGE_SIZE+1件返ってきた場合、10件に切り詰めhasMoreがtrueになること", async () => {
     const rows = Array.from({ length: 11 }, (_, i) => makeRow(i, i));
     dbHolder.current = createDbSpy(rows);
 
-    const result = await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      30,
-    );
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", 30);
 
     expect(result.items).toHaveLength(10);
     expect(result.hasMore).toBe(true);
   });
 
-  it("relativeScoreをmaxPatternScoreに対する百分率で計算すること", async () => {
+  it("順位・topRatio・z を数値にして返すこと", async () => {
     dbHolder.current = createDbSpy([makeRow(1, 50)]);
-    const result = await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      30,
-    );
-    expect(result.items[0].relativeScore).toBe(50);
-  });
-
-  it("maxPatternScoreが0の場合relativeScoreは0になること", async () => {
-    const row = { ...makeRow(1, 50), maxPatternScore: 0 };
-    dbHolder.current = createDbSpy([row]);
-    const result = await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      30,
-    );
-    expect(result.items[0].relativeScore).toBe(0);
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", 30);
+    expect(result.items[0]).toMatchObject({ patternScore: 50, patternRank: 12, topRatio: 0.0025, z: 2.5 });
   });
 
   it("bpiGapはtotalBpiと曲bpiの差になること", async () => {
     dbHolder.current = createDbSpy([makeRow(1, 50)]);
-    const result = await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      35,
-    );
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", 35);
     expect(result.items[0].bpiGap).toBe(5);
   });
 
   it("totalBpiがnullの場合bpiGapはnullになること", async () => {
     dbHolder.current = createDbSpy([makeRow(1, 50)]);
-    const result = await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      null,
-    );
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", null);
     expect(result.items[0].bpiGap).toBeNull();
   });
 
-  it("scoreMode='raw'の場合sp.scoreを直接ソート基準にすること", async () => {
+  it("1P はチケット番号の行を、2P は左右逆の並びの行を引くこと", async () => {
+    const patternWhere = () =>
+      callsFor(dbHolder.current!.calls, "where").find((c) => c.args[0] === "sp.pattern")?.args;
+
     dbHolder.current = createDbSpy([]);
-    await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      null,
-      0,
-      "raw",
-    );
-    const orderByArg = callsFor(dbHolder.current.calls, "orderBy")[0]
-      .args[0] as { toOperationNode: () => { sqlFragments: string[] } };
-    expect(orderByArg.toOperationNode().sqlFragments).toEqual(["sp.score"]);
+    await ticketsRepo.getTopSongsForTicket("2641753", "1P", "all", "user-1", "33", null);
+    expect(patternWhere()).toEqual(["sp.pattern", "=", "2641753"]);
+
+    dbHolder.current = createDbSpy([]);
+    await ticketsRepo.getTopSongsForTicket("2641753", "2P", "all", "user-1", "33", null);
+    expect(patternWhere()).toEqual(["sp.pattern", "=", "3571462"]);
   });
 
-  it("scoreMode='relative'(デフォルト)の場合maxPatternScoreに対する割合をソート基準にすること", async () => {
+  it("topRatio の小さい順、同じなら z の大きい順に並べること", async () => {
     dbHolder.current = createDbSpy([]);
-    await ticketsRepo.getTopSongsForTicket("1234567", "user-1", "33", null);
-    const orderByArg = callsFor(dbHolder.current.calls, "orderBy")[0]
-      .args[0] as { toOperationNode: () => { sqlFragments: string[] } };
-    expect(orderByArg.toOperationNode().sqlFragments[0]).toContain(
-      "CASE WHEN",
-    );
+    await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", null);
+    expect(callsFor(dbHolder.current.calls, "orderBy").map((c) => c.args)).toEqual([
+      ["sp.topRatio", "asc"],
+      ["sp.z", "desc"],
+      ["sp.songId", "asc"],
+    ]);
+  });
+
+  it("main では譜面ごとのいちばん強い要素を重視した topRatio で並べ、その要素を返すこと", async () => {
+    dbHolder.current = createDbSpy([makeRow(1, 50)]);
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "main", "user-1", "33", null);
+    const orders = callsFor(dbHolder.current.calls, "orderBy").map((c) => c.args);
+    expect(orders[0]![0]).not.toBe("sp.topRatio");
+    expect(orders.slice(1)).toEqual([
+      ["sp.z", "desc"],
+      ["sp.songId", "asc"],
+    ]);
+    expect(result.items[0]!.focusElement).toBe("scratch");
+  });
+
+  it("all では重視した要素を null にすること", async () => {
+    dbHolder.current = createDbSpy([makeRow(1, 50)]);
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", null);
+    expect(result.items[0]!.focusElement).toBeNull();
   });
 
   it("offsetが適用されること", async () => {
     dbHolder.current = createDbSpy([]);
-    await ticketsRepo.getTopSongsForTicket(
-      "1234567",
-      "user-1",
-      "33",
-      null,
-      20,
-    );
+    await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", null, 20);
     expect(callsFor(dbHolder.current.calls, "offset")[0].args).toEqual([20]);
   });
 });

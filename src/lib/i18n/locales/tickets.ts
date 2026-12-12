@@ -23,23 +23,47 @@ export const ticketsTranslations = {
     "zh-TW": "返回此頁，將票券清單貼入文字區域，並點擊「搜尋配對譜面」。",
     ko: "이 페이지로 돌아와 티켓 목록을 텍스트 영역에 붙여넣고 '당첨 채보 찾기'를 클릭하세요.",
   },
-  "tickets.scoreDisplay": {
-    ja: "スコア表示:",
-    en: "Score Display:",
-    "zh-TW": "分數顯示：",
-    ko: "점수 표시：",
+  "tickets.side": {
+    ja: "プレイサイド:",
+    en: "Side:",
+    "zh-TW": "遊玩側：",
+    ko: "플레이 사이드:",
   },
-  "tickets.scoreRelative": {
-    ja: "当たり譜面度（%）",
-    en: "Hit Rate (%)",
-    "zh-TW": "中獎譜面率（%）",
-    ko: "당첨 채보율（%）",
+  "tickets.focus": {
+    ja: "重視:",
+    en: "Focus:",
+    "zh-TW": "重視：",
+    ko: "중시:",
   },
-  "tickets.scoreRaw": {
-    ja: "配置スコア（絶対値）",
-    en: "Placement Score (abs.)",
-    "zh-TW": "配置分數（絕對值）",
-    ko: "배치 점수（절대값）",
+  "tickets.focusMain": {
+    ja: "いちばん強い要素",
+    en: "Strongest element",
+    "zh-TW": "最強的要素",
+    ko: "가장 강한 요소",
+  },
+  "tickets.focusAll": {
+    ja: "譜面全体",
+    en: "Whole chart",
+    "zh-TW": "整個譜面",
+    ko: "채보 전체",
+  },
+  "tickets.viewChart": {
+    ja: "譜面",
+    en: "Chart",
+    "zh-TW": "譜面",
+    ko: "채보",
+  },
+  "tickets.feature.focusLabel": {
+    ja: "重視",
+    en: "Focus",
+    "zh-TW": "重視",
+    ko: "중시",
+  },
+  "tickets.feature.focusDesc": {
+    ja: "「いちばん強い要素」では、譜面ごとにいちばん強い要素（皿・トリルなど）の所を、ほかの所の 4 倍の重さで見て順位を付けます。曲名の横に、重視した要素を出します。「譜面全体」では、どの所も同じ重さで見ます。",
+    en: "\"Strongest element\" ranks layouts by weighting the part of each chart with its strongest element (scratch, trills, etc.) four times as much as the rest; the element is shown next to the rank. \"Whole chart\" weighs every part equally.",
+    "zh-TW": "「最強的要素」會把每個譜面中最強要素（皿、交互等）的部分以其他部分 4 倍的比重來排名，並在名次旁顯示該要素。「整個譜面」則以相同比重看待所有部分。",
+    ko: "'가장 강한 요소'는 채보마다 가장 강한 요소(스크래치・트릴 등) 부분을 다른 부분의 4배 비중으로 보고 순위를 매기며, 순위 옆에 그 요소를 표시합니다. '채보 전체'는 모든 부분을 같은 비중으로 봅니다.",
   },
   "tickets.searchBtn": {
     ja: "当たり譜面を探す",
@@ -77,11 +101,11 @@ export const ticketsTranslations = {
     "zh-TW": "目前總合BPI：",
     ko: "현재 종합BPI：",
   },
-  "tickets.sortPatternScore": {
-    ja: "当たり譜面度順",
-    en: "By Hit Rate",
-    "zh-TW": "依中獎譜面率排序",
-    ko: "당첨 채보율순",
+  "tickets.sortTopRatio": {
+    ja: "上位％の小さい順",
+    en: "By Top %",
+    "zh-TW": "依前 % 排序",
+    ko: "상위 % 순",
   },
   "tickets.sortBpiGap": {
     ja: "BPI差が大きい順",
@@ -137,17 +161,17 @@ export const ticketsTranslations = {
     "zh-TW": "未遊玩",
     ko: "미플레이",
   },
-  "tickets.scoreRelativeShort": {
-    ja: "当たり譜面度",
-    en: "Hit Rate",
-    "zh-TW": "中獎譜面率",
-    ko: "당첨 채보율",
+  "tickets.topRatio": {
+    ja: "上位",
+    en: "Top",
+    "zh-TW": "前",
+    ko: "상위",
   },
-  "tickets.scoreRawShort": {
-    ja: "配置スコア",
-    en: "Placement",
-    "zh-TW": "配置分數",
-    ko: "배치 점수",
+  "tickets.rankOf": {
+    ja: "({rank}/5040位)",
+    en: "(#{rank} of 5040)",
+    "zh-TW": "(第 {rank}/5040 名)",
+    ko: "({rank}/5040위)",
   },
   "tickets.singleBpi": {
     ja: "単曲BPI:",
@@ -168,11 +192,10 @@ export const ticketsTranslations = {
     ko: "이 기능으로 할 수 있는 것",
   },
   "tickets.feature.whatYouCanDesc1": {
-    ja: "ランダムレーンチケットのレーン配置パターンを入力すると、そのパターンが各楽曲においてどれほど「当たり」に近いかをスコアリングし、使用先をレコメンドします。",
-    en: "Enter your Random Lane Ticket's 7-digit pattern code to score how favorable that lane layout is for each song, and get recommendations on where to use it.",
-    "zh-TW":
-      "輸入隨機道次票券的7位數配置模式，可評分該配置在各樂曲中有多接近「中獎」，並推薦使用場合。",
-    ko: "랜덤 레인 티켓의 7자리 배치 패턴을 입력하면, 해당 배치가 각 악곡에서 얼마나 '당첨'에 가까운지 스코어링하여 사용처를 추천합니다.",
+    ja: "ランダムレーンチケットの番号を入力すると、各楽曲でその並びが 5040 通りの中でどれだけ押しやすい配置かを調べ、珍しく良い配置になる楽曲から順に表示します。",
+    en: "Enter your Random Lane Ticket numbers to see, for each chart, how the ticket's arrangement ranks among all 5040 possible arrangements. Charts where it is a rare good layout come first.",
+    "zh-TW": "輸入隨機道次票券的號碼，即可查看該排列在各樂曲 5040 種排列中有多容易按，並從屬於難得好配置的樂曲開始依序顯示。",
+    ko: "랜덤 레인 티켓 번호를 입력하면, 각 악곡에서 그 배열이 5040가지 중 얼마나 누르기 쉬운 배치인지 조사하여 드물게 좋은 배치가 되는 악곡부터 순서대로 표시합니다.",
   },
   "tickets.feature.whatYouCanDesc2Pre": {
     ja: "チケットはIIDX公式サイト上でBPIMブックマークレットを実行することで一括取得できます。",
@@ -186,60 +209,65 @@ export const ticketsTranslations = {
     "zh-TW": "（詳細設定請從上方「透過書籤小工具登錄」進行。）",
     ko: "（자세한 내용은 위의 「북마클릿 경유로 등록」에서 설정해 주세요.）",
   },
-  "tickets.feature.scoreModeTitle": {
-    ja: "スコア表示モードの使い分け",
-    en: "Score Display Modes",
-    "zh-TW": "分數顯示模式說明",
-    ko: "점수 표시 모드 구분",
+  "tickets.feature.readingTitle": {
+    ja: "数値の見方",
+    en: "Reading the Numbers",
+    "zh-TW": "數值說明",
+    ko: "수치 보는 법",
   },
-  "tickets.feature.scoreRawLabel": {
-    ja: "配置スコア（絶対値）― とにかく押しやすい譜面でやりたいとき",
-    en: "Placement Score (abs.) — Find the most comfortable chart overall",
-    "zh-TW": "配置分數（絕對值）― 想找最容易按的譜面時",
-    ko: "배치 점수（절대값）― 무조건 누르기 쉬운 채보를 원할 때",
+  "tickets.feature.topRatioLabel": {
+    ja: "上位 ○%",
+    en: "Top ○%",
+    "zh-TW": "前 ○%",
+    ko: "상위 ○%",
   },
-  "tickets.feature.scoreRawDescPre": {
-    ja: "各楽曲における「この配置がどれだけ押しやすいか」の絶対的なスコアです。このモードでは",
-    en: "An absolute measure of how playable this layout is for each chart. ",
-    "zh-TW": "這是各樂曲「此配置有多容易按」的絕對分數。此模式可",
-    ko: "각 악곡에서 「이 배치가 얼마나 누르기 쉬운가」의 절대적인 점수입니다. 이 모드에서는 ",
+  "tickets.feature.topRatioDesc": {
+    ja: "その譜面で 7 つの鍵盤の並べ方 5040 通りに押しやすさの点をつけたとき、このチケットの並び以上の点になる並びの割合です。普通の RANDOM でこれ以上の配置を引く確率と同じで、小さいほど珍しく良い配置です。譜面をまたいで比べられます。",
+    en: "All 5040 ways to arrange the 7 keys on the chart are scored by how easy they are to play. This is the share of arrangements that score at least as well as your ticket, which equals the chance that a plain RANDOM gives a layout this good or better. Smaller means a rarer good layout, and it can be compared across charts.",
+    "zh-TW": "將該譜面 7 個鍵盤的 5040 種排列依易按程度評分後，分數不低於此票券排列的比例。等同於普通 RANDOM 抽到這個以上配置的機率，越小代表越難得的好配置。可跨譜面比較。",
+    ko: "해당 채보에서 7개 건반의 배열 5040가지에 누르기 쉬운 정도의 점수를 매겼을 때, 이 티켓의 배열 이상의 점수가 되는 배열의 비율입니다. 일반 RANDOM으로 이 이상의 배치를 뽑을 확률과 같으며, 작을수록 드물게 좋은 배치입니다. 채보끼리 비교할 수 있습니다.",
   },
-  "tickets.feature.scoreRawDescBold": {
-    ja: "楽曲をまたいで純粋に押しやすさで比較",
-    en: "Compare playability across songs",
-    "zh-TW": "跨樂曲純粹以易按程度比較",
-    ko: "악곡을 넘어 순수하게 누르기 쉬움으로 비교",
+  "tickets.feature.rankLabel": {
+    ja: "順位（○/5040位）",
+    en: "Rank (#○ of 5040)",
+    "zh-TW": "名次（第 ○/5040 名）",
+    ko: "순위（○/5040위）",
   },
-  "tickets.feature.scoreRawDescPost": {
-    ja: "できます。「このチケットで一番快適にプレーできる曲に使いたい」場合に向いています。",
-    en: " to find the most comfortable song to use this ticket on.",
-    "zh-TW": "。適合「想把這張票用在最舒適遊玩的曲子」的情況。",
-    ko: "할 수 있습니다. 「이 티켓으로 가장 쾌적하게 플레이할 수 있는 곡에 사용하고 싶을 때」에 적합합니다.",
+  "tickets.feature.rankDesc": {
+    ja: "5040 通りの中で、このチケットより点の高い並びの数に 1 を足したものです。同じ点の並びは同じ順位になります。",
+    en: "One plus the number of arrangements that score higher than your ticket. Arrangements with the same score share a rank.",
+    "zh-TW": "5040 種排列中，分數高於此票券的排列數加 1。同分的排列名次相同。",
+    ko: "5040가지 중 이 티켓보다 점수가 높은 배열의 수에 1을 더한 값입니다. 점수가 같은 배열은 같은 순위가 됩니다.",
   },
-  "tickets.feature.scoreRelativeLabel": {
-    ja: "当たり譜面度（%）― チケットが希少価値の高い譜面を探したいとき",
-    en: "Hit Rate (%) — Find songs where this layout is unusually favorable",
-    "zh-TW": "中獎譜面率（%）― 想找稀有高價值譜面時",
-    ko: "당첨 채보율（%）― 티켓이 희소 가치 높은 채보를 찾고 싶을 때",
+  "tickets.feature.sideLabel": {
+    ja: "1P / 2P",
+    en: "1P / 2P",
+    "zh-TW": "1P / 2P",
+    ko: "1P / 2P",
   },
-  "tickets.feature.scoreRelativeDescPre": {
-    ja: "その楽曲の最高配置を100%として、このチケットが何%に相当するかを示します。",
-    en: "Shows what percentage of the optimal layout this ticket achieves for each song (100% = best possible). ",
-    "zh-TW": "以該樂曲最佳配置為100%，顯示此票券相當於幾%。",
-    ko: "해당 악곡의 최고 배치를 100%로 하여, 이 티켓이 몇 %에 해당하는지 보여줍니다.",
+  "tickets.feature.sideDesc": {
+    ja: "2P は皿が右にあり、手の受け持ちが 1P の左右反転になります。そのため 2P で使うチケットは、並びを左右逆にした 1P の配置として測ります。プレーするサイドを選んでから検索してください。",
+    en: "On 2P the turntable is on the right and the hands swap roles, so a ticket used on 2P is measured as the mirrored arrangement on 1P. Pick your side before searching.",
+    "zh-TW": "2P 的轉盤在右側，雙手的分工與 1P 左右相反。因此 2P 使用的票券，會以左右反轉後的 1P 配置來評分。請先選擇遊玩側再搜尋。",
+    ko: "2P는 턴테이블이 오른쪽에 있어 손의 담당이 1P의 좌우 반전이 됩니다. 따라서 2P에서 쓰는 티켓은 배열을 좌우 반전한 1P 배치로 측정합니다. 플레이 사이드를 선택한 뒤 검색해 주세요.",
   },
-  "tickets.feature.scoreRelativeDescBold": {
-    ja: "「この楽曲でこのレーン配置が来ること自体が貴重」",
-    en: '"Getting this layout on this song is itself rare"',
-    "zh-TW": "「在這首曲子出現此道次配置本身就很珍貴」",
-    ko: "「이 악곡에서 이 레인 배치가 나오는 것 자체가 귀중」",
+  "tickets.feature.pointLabel": {
+    ja: "押しやすさの点",
+    en: "Playability Score",
+    "zh-TW": "易按分數",
+    ko: "누르기 쉬움 점수",
   },
-  "tickets.feature.scoreRelativeDescPost": {
-    ja: "な曲を発見するのに向いています。配置スコアの絶対値は低くても、その楽曲では珍しく良い配置という場合に高い値になります。",
-    en: " — ideal for finding songs where this layout is exceptionally good, even if the absolute placement score is low.",
-    "zh-TW":
-      "的曲子。即使配置分數絕對值低，但在該樂曲中是難得的好配置時，數值也會偏高。",
-    ko: "한 곡을 찾는 데 적합합니다. 배치 점수의 절대값이 낮아도, 해당 악곡에서는 드물게 좋은 배치인 경우 높은 값이 됩니다.",
+  "tickets.feature.pointDesc": {
+    ja: "譜面の押す瞬間ごとに、左右の手の交互や、両手にきれいに割れる同時押しを加点し、同じ手の連続、無理押し、皿の近くで皿の手に来る鍵盤を減点して合計します。点そのものは同じ譜面の中で並びを比べるための値なので、ここでは上位 % と順位で示しています。",
+    en: "For every press in the chart, alternating hands and chords that split evenly across both hands add points, while repeating the same hand, awkward chords, and keys landing on the turntable hand near scratches subtract points. The raw score only compares arrangements within one chart, so this page shows the top % and rank instead.",
+    "zh-TW": "對譜面中的每次按鍵，左右手交替、雙手平均分開的同時押會加分；同一隻手連續、無理押、轉盤附近落在轉盤手的鍵盤會減分，最後加總。分數本身只用於比較同一譜面內的排列，因此此處以前 % 與名次表示。",
+    ko: "채보의 누르는 순간마다 좌우 손의 교대나 양손으로 깔끔하게 나뉘는 동시치기는 가점, 같은 손의 연속, 무리치기, 스크래치 근처에서 스크래치 손에 오는 건반은 감점하여 합산합니다. 점수 자체는 같은 채보 안에서 배열을 비교하기 위한 값이므로, 여기서는 상위 %와 순위로 표시합니다.",
+  },
+  "tickets.feature.methodLink": {
+    ja: "計算方法の詳しい説明（GitHub）",
+    en: "How the scores are calculated (GitHub)",
+    "zh-TW": "計算方法詳細說明（GitHub）",
+    ko: "계산 방법 상세 설명（GitHub）",
   },
   "tickets.feature.sortTitle": {
     ja: "ソート順の使い分け",
@@ -247,11 +275,11 @@ export const ticketsTranslations = {
     "zh-TW": "排序順序說明",
     ko: "정렬 순서 구분",
   },
-  "tickets.feature.sortPatternScoreDesc": {
-    ja: "そのチケットで最も「良い配置」になる楽曲を優先します。純粋にパターンの良さで選びたいときに使います。",
-    en: "Prioritizes songs with the best layout for this ticket. Use when choosing purely by pattern quality.",
-    "zh-TW": "優先顯示此票券配置最好的樂曲。想純粹依模式優劣選擇時使用。",
-    ko: "이 티켓으로 가장 「좋은 배치」가 되는 악곡을 우선합니다. 순수하게 패턴의 좋음으로 선택하고 싶을 때 사용합니다.",
+  "tickets.feature.sortTopRatioDesc": {
+    ja: "このチケットの並びが、その譜面で珍しく良い配置になる楽曲（上位 % の小さい楽曲）を優先します。上位 % が同じなら、5040 通りの平均から大きく上に離れている方を先にします。",
+    en: "Prioritizes charts where this ticket's arrangement is a rare good layout (smallest top %). Ties go to the one furthest above the average of the 5040 arrangements.",
+    "zh-TW": "優先顯示此票券排列在該譜面中屬於難得好配置的樂曲（前 % 最小者）。前 % 相同時，以高出 5040 種排列平均較多者優先。",
+    ko: "이 티켓의 배열이 해당 채보에서 드물게 좋은 배치가 되는 악곡（상위 %가 작은 악곡）을 우선합니다. 상위 %가 같으면 5040가지 평균보다 크게 앞서는 쪽을 먼저 표시합니다.",
   },
   "tickets.feature.sortBpiGapDesc": {
     ja: "現在の総合BPIと単曲BPIの差が大きい（＝引き上げ余地が大きい）楽曲を優先します。総合BPIを効率よく伸ばしたいときに使います。",
@@ -292,10 +320,9 @@ export const ticketsTranslations = {
     ko: "투표에는 로그인이 필요합니다. 같은 패턴에 다시 투표하면 취소됩니다.",
   },
   "tickets.feature.disclaimer": {
-    ja: "※スコアリングは当サイトの独自アルゴリズムによるもので、実際のプレー感覚とは異なる場合があります。本機能はベータ版のため、今後スコアリング方法が変更される可能性があります。",
-    en: "Note: Scoring is based on this site's own algorithm and may differ from actual play feel. This feature is in beta — scoring methods may change.",
-    "zh-TW":
-      "※評分基於本網站的獨自演算法，可能與實際遊玩感受不同。本功能為測試版，未來評分方式可能變更。",
-    ko: "※스코어링은 본 사이트의 독자 알고리즘에 의한 것으로, 실제 플레이 감각과 다를 수 있습니다. 본 기능은 베타 버전으로, 향후 스코어링 방법이 변경될 수 있습니다.",
+    ja: "※点は公開しているモデル（@bpim/lane-ticket）による推定で、実際のプレー感覚とは異なる場合があります。本機能はベータ版のため、投票の結果なども見ながら、今後も点のつけ方を調整します。",
+    en: "Note: Scores are estimates from a published model (@bpim/lane-ticket) and may differ from actual play feel. This feature is in beta, and the scoring will keep being adjusted, taking votes into account.",
+    "zh-TW": "※分數為依公開模型（@bpim/lane-ticket）所做的推估，可能與實際遊玩感受不同。本功能為測試版，今後將參考投票結果等持續調整評分方式。",
+    ko: "※점수는 공개된 모델（@bpim/lane-ticket）에 의한 추정으로, 실제 플레이 감각과 다를 수 있습니다. 본 기능은 베타 버전으로, 투표 결과 등을 참고하여 앞으로도 채점 방식을 조정합니다.",
   },
 } as const;
