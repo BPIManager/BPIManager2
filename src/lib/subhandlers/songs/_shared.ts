@@ -3,7 +3,7 @@ import { songElementsRepo } from "@/lib/db/aggregates/songElements";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import type { ComputedRanking, PatternFocusOption, PatternFocusSlot } from "@/lib/db/domains/songPatterns";
 import { rankWithElement } from "@/lib/tickets/focusRanking";
-import { focusOrder } from "@/lib/tickets/patternFocus";
+import { focusOrder, prefersFocus } from "@/lib/tickets/patternFocus";
 import { latestVersion, IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { IIDXVersion } from "@/types/iidx/version";
 import type { HandlerResult } from "@/types/api";
@@ -32,14 +32,20 @@ export function resolveVersion(raw: unknown): string {
 
 export type { IIDXVersion };
 
-/** 当たり譜面の順位で重視するもの。保存した slot（0 = 譜面全体）か、要素 */
-export type PatternFocusParam = { slot: PatternFocusSlot } | { element: ElementId };
+/** 当たり譜面の順位で重視するもの。保存した slot（0 = 譜面全体）か、要素か、譜面ごとの既定（defaultSlot） */
+export type PatternFocusParam = { slot: PatternFocusSlot } | { element: ElementId } | { auto: true };
 
-/** focus の値（"0"〜"3" か要素の id）。省略時は slot 1（いちばん強い要素）。不正な値は null */
+/** focus の値（"0"〜"3" か要素の id）。省略時は譜面ごとの既定。不正な値は null */
 export function focusOf(raw: unknown): PatternFocusParam | null {
-  if (raw === undefined) return { slot: 1 };
+  if (raw === undefined) return { auto: true };
   if (raw === "0" || raw === "1" || raw === "2" || raw === "3") return { slot: Number(raw) as PatternFocusSlot };
   return typeof raw === "string" && Object.hasOwn(ELEMENT_LABELS, raw) ? { element: raw as ElementId } : null;
+}
+
+/** 譜面ごとに先に出す順位。いちばん強い要素が抜けていれば slot 1、まんべんなく強い譜面は譜面全体（0） */
+export function defaultSlot(options: PatternFocusOption[]): PatternFocusSlot {
+  const first = options.find((o) => o.slot === 1);
+  return first && prefersFocus(first) ? 1 : 0;
 }
 
 /**
@@ -51,6 +57,7 @@ export async function resolveFocus(
   focus: PatternFocusParam,
   options: PatternFocusOption[],
 ): Promise<{ slot: PatternFocusSlot } | { ranking: ComputedRanking } | null> {
+  if ("auto" in focus) return { slot: defaultSlot(options) };
   if ("slot" in focus) return focus;
   const saved = options.find((o) => o.element === focus.element);
   if (saved) return { slot: saved.slot as PatternFocusSlot };

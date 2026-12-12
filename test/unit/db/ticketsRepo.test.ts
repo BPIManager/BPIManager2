@@ -47,6 +47,7 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
     downvoteCount: "1",
     myVote: null,
     focusElement: "scratch",
+    usesFocus: 1,
   });
 
   it("PAGE_SIZE+1件返ってきた場合、10件に切り詰めhasMoreがtrueになること", async () => {
@@ -110,6 +111,13 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
       ["sp.songId", "asc"],
     ]);
     expect(result.items[0]!.focusElement).toBe("scratch");
+  });
+
+  it("auto では要素を重視したかどうかを譜面ごとに返すこと", async () => {
+    dbHolder.current = createDbSpy([makeRow(1, 50), { ...makeRow(2, 40), usesFocus: 0 }]);
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "auto", "user-1", "33", null);
+    expect(callsFor(dbHolder.current.calls, "orderBy")[0]!.args[0]).not.toBe("sp.topRatio");
+    expect(result.items.map((i) => i.focusElement)).toEqual(["scratch", null]);
   });
 
   it("all では重視した要素を null にすること", async () => {

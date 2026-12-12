@@ -2,7 +2,7 @@ import type { NextApiRequest } from "next";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
+import { defaultSlot, focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
 export async function handleSongPatternsList(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {
@@ -41,7 +41,16 @@ export async function handleSongPatternsList(
     "slot" in resolved
       ? await songPatternsRepo.getPatterns(songId, cursor, viewerId ?? undefined, sortBy, resolved.slot)
       : await songPatternsRepo.getPatternsByRanking(songId, cursor, viewerId ?? undefined, sortBy, resolved.ranking);
-  return { result: ok({ ...page, focusOptions, otherOptions }), targetUserId: "", viewerId };
+  return {
+    result: ok({
+      ...page,
+      focusOptions: focusOptions.map(({ slot, element }) => ({ slot, element })),
+      otherOptions,
+      defaultFocus: String(defaultSlot(focusOptions)),
+    }),
+    targetUserId: "",
+    viewerId,
+  };
 }
 
 /** GET /songs/[songId]/patterns/search */

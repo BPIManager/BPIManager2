@@ -35,6 +35,12 @@ export const ticketsTranslations = {
     "zh-TW": "重視：",
     ko: "중시:",
   },
+  "tickets.focusAuto": {
+    ja: "譜面ごとに選ぶ",
+    en: "Per chart",
+    "zh-TW": "依譜面選擇",
+    ko: "채보별로 선택",
+  },
   "tickets.focusMain": {
     ja: "いちばん強い要素",
     en: "Strongest element",
@@ -60,10 +66,10 @@ export const ticketsTranslations = {
     ko: "중시",
   },
   "tickets.feature.focusDesc": {
-    ja: "「いちばん強い要素」では、譜面ごとにいちばん強い要素（皿・トリルなど）の所を、ほかの所の 4 倍の重さで見て順位を付けます。曲名の横に、重視した要素を出します。「譜面全体」では、どの所も同じ重さで見ます。",
-    en: "\"Strongest element\" ranks layouts by weighting the part of each chart with its strongest element (scratch, trills, etc.) four times as much as the rest; the element is shown next to the rank. \"Whole chart\" weighs every part equally.",
-    "zh-TW": "「最強的要素」會把每個譜面中最強要素（皿、交互等）的部分以其他部分 4 倍的比重來排名，並在名次旁顯示該要素。「整個譜面」則以相同比重看待所有部分。",
-    ko: "'가장 강한 요소'는 채보마다 가장 강한 요소(스크래치・트릴 등) 부분을 다른 부분의 4배 비중으로 보고 순위를 매기며, 순위 옆에 그 요소를 표시합니다. '채보 전체'는 모든 부분을 같은 비중으로 봅니다.",
+    ja: "「いちばん強い要素」では、譜面ごとにいちばん強い要素（皿・トリルなど）の所を、ほかの所の 4 倍の重さで見て順位を付けます。曲名の横に、重視した要素を出します。「譜面全体」では、どの所も同じ重さで見ます。「譜面ごとに選ぶ」では、いちばん強い要素がほかの要素より抜けて強い譜面（AIR RAID のトリルなど）はその要素を重視し、要素がまんべんなく強い譜面は譜面全体で見ます。",
+    en: "\"Strongest element\" ranks layouts by weighting the part of each chart with its strongest element (scratch, trills, etc.) four times as much as the rest; the element is shown next to the rank. \"Whole chart\" weighs every part equally. \"Per chart\" focuses on the strongest element only when it clearly stands out (like the trills of AIR RAID), and uses the whole chart when the chart is strong in many elements.",
+    "zh-TW": "「最強的要素」會把每個譜面中最強要素（皿、交互等）的部分以其他部分 4 倍的比重來排名，並在名次旁顯示該要素。「整個譜面」則以相同比重看待所有部分。「依譜面選擇」只在最強要素明顯突出的譜面（如 AIR RAID 的交互）重視該要素，各要素都強的譜面則看整個譜面。",
+    ko: "'가장 강한 요소'는 채보마다 가장 강한 요소(스크래치・트릴 등) 부분을 다른 부분의 4배 비중으로 보고 순위를 매기며, 순위 옆에 그 요소를 표시합니다. '채보 전체'는 모든 부분을 같은 비중으로 봅니다. '채보별로 선택'은 가장 강한 요소가 두드러지는 채보(AIR RAID의 트릴 등)에서만 그 요소를 중시하고, 여러 요소가 고르게 강한 채보는 채보 전체로 봅니다.",
   },
   "tickets.searchBtn": {
     ja: "当たり譜面を探す",

@@ -454,6 +454,7 @@ CREATE TABLE IF NOT EXISTS `songPatternFocus` (
   `songId` int(11) NOT NULL,
   `slot` tinyint unsigned NOT NULL,
   `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）',
+  `margin` double NOT NULL COMMENT '要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか',
   PRIMARY KEY (`songId`,`slot`),
   CONSTRAINT `fk_songPatternFocus_songId_a` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

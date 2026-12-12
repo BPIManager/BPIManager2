@@ -556,6 +556,8 @@ export interface SongPatternFocusTable {
   slot: number;
   /** @bpim/chart-detect の ElementId */
   element: string;
+  /** 要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか */
+  margin: number;
 }
 
 export type VoteType = "upvote" | "downvote";
