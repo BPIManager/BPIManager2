@@ -5818,6 +5818,14 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "defaultFocus": {
+                      "type": "string",
+                      "enum": [
+                        "0",
+                        "1"
+                      ],
+                      "description": "focus を省略したときに使う順位。いちばん強い要素がほかより十分に強く、鍵盤の並びで楽になる要素なら 1、そうでなければ 0（譜面全体）"
                     }
                   }
                 }
@@ -7728,10 +7736,9 @@
             "name": "focus",
             "in": "query",
             "required": false,
-            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）",
+            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）。省略時は譜面ごとの既定（defaultFocus）",
             "schema": {
-              "type": "string",
-                            "default": "1"
+              "type": "string"
             }
           }
         ],
@@ -7809,6 +7816,14 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "defaultFocus": {
+                      "type": "string",
+                      "enum": [
+                        "0",
+                        "1"
+                      ],
+                      "description": "focus を省略したときに使う順位。いちばん強い要素がほかより十分に強く、鍵盤の並びで楽になる要素なら 1、そうでなければ 0（譜面全体）"
                     }
                   }
                 }
@@ -8042,10 +8057,9 @@
             "name": "focus",
             "in": "query",
             "required": false,
-            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）",
+            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）。省略時は譜面ごとの既定（defaultFocus）",
             "schema": {
-              "type": "string",
-                            "default": "1"
+              "type": "string"
             }
           }
         ],
@@ -13663,10 +13677,11 @@
             "name": "focus",
             "in": "query",
             "required": false,
-            "description": "順位の付け方。main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る",
+            "description": "順位の付け方。auto = 譜面ごとに、いちばん強い要素がほかより十分に強ければ main、そうでなければ all、main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る",
             "schema": {
               "type": "string",
               "enum": [
+                "auto",
                 "main",
                 "all"
               ],
@@ -13768,11 +13783,12 @@
                   "focus": {
                     "type": "string",
                     "enum": [
+                      "auto",
                       "main",
                       "all"
                     ],
-                    "default": "main",
-                    "description": "順位の付け方。main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る"
+                    "default": "auto",
+                    "description": "順位の付け方。auto = 譜面ごとに、いちばん強い要素がほかより十分に強ければ main、そうでなければ all、main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る"
                   }
                 }
               }
@@ -16197,7 +16213,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "順位を付けるときに重視した要素（@bpim/chart-detect の ElementId）。focus=all なら null"
+                  "description": "順位を付けるときに重視した要素（@bpim/chart-detect の ElementId）。譜面全体で見たとき（focus=all、または auto で全体を選んだ譜面）は null"
                 }
               }
             }
@@ -16213,6 +16229,7 @@
           "focus": {
             "type": "string",
             "enum": [
+              "auto",
               "main",
               "all"
             ]

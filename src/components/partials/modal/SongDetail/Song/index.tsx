@@ -2,6 +2,7 @@ import { useState } from "react";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
+import PatternTab from "@/components/partials/features/Songs/SongDetail/Pattern";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
@@ -16,6 +17,7 @@ const TABS = [
   { value: "tendency", label: "傾向" },
   { value: "similar", label: "類似楽曲" },
   { value: "practice", label: "練習曲" },
+  { value: "pattern", label: "当たり譜面" },
 ];
 
 interface SongTabProps {
@@ -26,7 +28,7 @@ interface SongTabProps {
   exScore: number | null;
 }
 
-/** 楽曲の予想スコアと傾向・類似楽曲・練習曲。曲や要素を押すと、モーダルの上に譜面を開く */
+/** 楽曲の予想スコアと傾向・類似楽曲・練習曲・当たり譜面。曲や要素を押すと、モーダルの上に譜面を開く */
 function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps) {
   const { songId, title, difficulty } = song;
   const level = Number(song.difficultyLevel);
@@ -67,6 +69,9 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
         </TabsContent>
         <TabsContent value="practice">
           {isLoading ? <SongTabSkeleton /> : <SongPractice practice={practice} level={level} onOpen={(s, element) => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })} />}
+        </TabsContent>
+        <TabsContent value="pattern">
+          <PatternTab songId={songId} song={{ title, difficulty, textage: textage ?? "" }} />
         </TabsContent>
       </Tabs>
       <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />

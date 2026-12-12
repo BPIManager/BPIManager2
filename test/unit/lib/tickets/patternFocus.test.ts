@@ -10,7 +10,7 @@ vi.mock("@bpim/chart-detect", async (importOriginal) => ({
   rankMeasures,
 }));
 
-import { patternFocuses } from "@/lib/tickets/patternFocus";
+import { FOCUS_MARGIN, marginOf, patternFocuses, prefersFocus } from "@/lib/tickets/patternFocus";
 
 const summary = (element: string, strength: number, average: number, share: number, main: boolean) => ({ element, strength, average, share, main, sections: [] });
 
@@ -36,8 +36,8 @@ describe("patternFocuses", () => {
       summary("jack", 99, 99, 0.5, false),
     ]);
     expect(patternFocuses(chart as never)).toEqual([
-      { element: "trill", notes: [1, 2] },
-      { element: "scratch", notes: [3] },
+      { element: "trill", notes: [1, 2], margin: 103 - 114 },
+      { element: "scratch", notes: [3], margin: 88 - 114 },
     ]);
   });
 
@@ -47,12 +47,37 @@ describe("patternFocuses", () => {
       summary("jack", 60, 50, 0, false),
       summary("trill", 40, 30, 0, false),
     ]);
-    expect(patternFocuses(chart as never)).toEqual([{ element: "jack", notes: [4] }]);
+    expect(patternFocuses(chart as never)).toEqual([{ element: "jack", notes: [4], margin: 55 - 35 }]);
   });
 
   it("物量など、ノーツに印のない要素は、その要素が強い小節のノーツを使うこと", () => {
     summarizeChart.mockReturnValue([summary("density", 95, 90, 0.3, true)]);
     rankMeasures.mockReturnValue({ density: [50, 90] });
-    expect(patternFocuses(chart as never)).toEqual([{ element: "density", notes: [3, 4] }]);
+    expect(patternFocuses(chart as never)).toEqual([{ element: "density", notes: [3, 4], margin: 101.5 }]);
+  });
+});
+
+describe("marginOf", () => {
+  it("同じ系統の要素（皿と皿複合など）とピークは比べる相手から外すこと", () => {
+    const rows = [
+      summary("scratch", 100, 100, 0, true),
+      summary("scratchMix", 99, 99, 0, true),
+      summary("peak", 100, 100, 0, false),
+      summary("trill", 80, 80, 0, false),
+    ];
+    expect(marginOf(rows[0] as never, rows as never)).toBe(20);
+  });
+});
+
+describe("prefersFocus", () => {
+  it("並びで楽になる要素で、差が FOCUS_MARGIN 以上なら要素を重視すること", () => {
+    expect(prefersFocus({ element: "trill", margin: FOCUS_MARGIN })).toBe(true);
+    expect(prefersFocus({ element: "trill", margin: FOCUS_MARGIN - 0.1 })).toBe(false);
+  });
+
+  it("物量・ソフラン・ズレ・ディレイは、差が大きくても譜面全体で見ること", () => {
+    for (const element of ["density", "soflan", "zure", "delay"] as const) {
+      expect(prefersFocus({ element, margin: 100 })).toBe(false);
+    }
   });
 });

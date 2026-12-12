@@ -22,6 +22,8 @@ export interface PatternsPage {
 export interface PatternFocusOption {
   slot: number;
   element: ElementId;
+  /** 要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか */
+  margin: number;
 }
 
 /** 0 = 譜面全体、1〜3 = songPatternFocus の slot */
@@ -177,8 +179,8 @@ class SongPatternsRepository {
 
   /** 譜面で重視できる要素（slot の順） */
   async getFocusOptions(songId: number): Promise<PatternFocusOption[]> {
-    const rows = await db.selectFrom("songPatternFocus").select(["slot", "element"]).where("songId", "=", songId).orderBy("slot").execute();
-    return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId }));
+    const rows = await db.selectFrom("songPatternFocus").select(["slot", "element", "margin"]).where("songId", "=", songId).orderBy("slot").execute();
+    return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId, margin: Number(r.margin) }));
   }
 
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */

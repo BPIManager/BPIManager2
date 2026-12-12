@@ -76,15 +76,15 @@ describe("rankChartPatterns", () => {
   it("重視する要素ごとに、その要素のノーツを重くした順位を付け、要素を slot の順に返すこと", () => {
     parseChart.mockReturnValue(stairsChart(14));
     patternFocuses.mockReturnValue([
-      { element: "trill", notes: [1, 2, 3] },
-      { element: "scratch", notes: [] },
+      { element: "trill", notes: [1, 2, 3], margin: 20 },
+      { element: "scratch", notes: [], margin: -20 },
     ]);
     const result = rankChartPatterns("<html>", { songId: 7, difficulty: "HYPER", notes: 14 });
     if (!result.ok) throw new Error(result.reason);
 
     expect(result.focus).toEqual([
-      { songId: 7, slot: 1, element: "trill" },
-      { songId: 7, slot: 2, element: "scratch" },
+      { songId: 7, slot: 1, element: "trill", margin: 20 },
+      { songId: 7, slot: 2, element: "scratch", margin: -20 },
     ]);
     expect(result.rows.every((r) => r.focusRank1 !== null && r.focusRank2 !== null && r.focusRank3 === null)).toBe(true);
     // 印のない要素（ノーツが空）は、全体と同じ順位になる

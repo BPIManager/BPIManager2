@@ -25,6 +25,8 @@ export interface SongPatternFocusRow {
   songId: number;
   slot: number;
   element: ElementId;
+  /** 要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか（patternFocus の marginOf） */
+  margin: number;
 }
 
 export type RankedChart =
@@ -66,7 +68,7 @@ export function rankChartPatterns(
       focusRank3: slot(2, p.pattern)?.rank ?? null,
       focusTopRatio3: slot(2, p.pattern)?.topRatio ?? null,
     })),
-    focus: focuses.slice(0, FOCUS_SLOTS).map((f, i) => ({ songId: song.songId, slot: i + 1, element: f.element })),
+    focus: focuses.slice(0, FOCUS_SLOTS).map((f, i) => ({ songId: song.songId, slot: i + 1, element: f.element, margin: f.margin })),
   };
 }
 

@@ -34,7 +34,7 @@ export function useTicketSearch() {
   const [csvInput, setCsvInput] = useState("");
   const [side] = usePlaySide();
   const searchedSide = useRef<TicketSide | null>(null);
-  const [focus, setFocus] = useState<TicketFocus>("main");
+  const [focus, setFocus] = useState<TicketFocus>("auto");
   const [cardStates, setCardStates] = useState<Map<string, TicketCardState>>(new Map());
   const [orderedTicketIds, setOrderedTicketIds] = useState<string[]>([]);
   const [lastTickets, setLastTickets] = useState<TicketItem[]>([]);

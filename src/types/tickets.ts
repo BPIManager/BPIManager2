@@ -9,8 +9,11 @@ export interface TicketItem {
 /** チケットを使う側。2P は並びを左右逆にした 1P の点で測る */
 export type TicketSide = "1P" | "2P";
 
-/** 並びの良し悪しの測り方。main = 譜面ごとにいちばん強い要素を重視する、all = 譜面全体を同じ重さで見る */
-export type TicketFocus = "main" | "all";
+/**
+ * 並びの良し悪しの測り方。main = 譜面ごとにいちばん強い要素を重視する、all = 譜面全体を同じ重さで見る、
+ * auto = 譜面ごとに、いちばん強い要素が抜けていれば main、そうでなければ all（patternFocus の prefersFocus）
+ */
+export type TicketFocus = "auto" | "main" | "all";
 
 export interface TicketSongResult {
   songId: number;
@@ -28,7 +31,7 @@ export interface TicketSongResult {
   topRatio: number;
   /** 5040 通りの平均から何標準偏差良いか（譜面全体で見たもの） */
   z: number;
-  /** 順位を付けるときに重視した要素。譜面全体で見たときは null */
+  /** 順位を付けるときに重視した要素。譜面全体で見たとき（auto で全体を選んだときを含む）は null */
   focusElement: ElementId | null;
   exScore: number | null;
   bpi: number | null;

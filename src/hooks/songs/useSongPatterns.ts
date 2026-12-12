@@ -10,7 +10,8 @@ export function useSongPatterns(
   songId: number,
   fbUser: FirebaseUser | null,
   sortBy: "score" | "upvote" = "score",
-  focus: PatternFocus = "1",
+  /** null は譜面ごとの既定（サーバーが defaultFocus で返す） */
+  focus: PatternFocus | null = null,
 ) {
   const getKey = (
     _pageIndex: number,
@@ -18,7 +19,7 @@ export function useSongPatterns(
   ): [string, string | null] | null => {
     if (previousPageData && previousPageData.nextCursor === null) return null;
     const cursor = previousPageData?.nextCursor ?? 0;
-    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}&focus=${focus}`;
+    const url = `${API_V2_PREFIX}/songs/${songId}/patterns?cursor=${cursor}&sortBy=${sortBy}${focus === null ? "" : `&focus=${focus}`}`;
     // キャッシュキーにはFirebase Userオブジェクト全体でなくuidのみを使う
     return [url, fbUser?.uid ?? null];
   };
@@ -33,6 +34,7 @@ export function useSongPatterns(
   const allItems: SongPatternItem[] = data?.flatMap((p) => p.items) ?? [];
   const focusOptions = data?.[0]?.focusOptions ?? [];
   const otherOptions = data?.[0]?.otherOptions ?? [];
+  const defaultFocus = data?.[0]?.defaultFocus ?? "1";
   const lastPage = data?.[data.length - 1];
   const hasMore =
     lastPage !== undefined && lastPage.nextCursor !== null;
@@ -65,6 +67,7 @@ export function useSongPatterns(
     allItems,
     focusOptions,
     otherOptions,
+    defaultFocus,
     isLoading,
     isLoadingMore,
     hasMore,

@@ -25,7 +25,7 @@ import PatternTabSkeleton from "./skeleton";
 
 interface PatternTabProps {
   songId: number;
-  song: SongListItem;
+  song: Pick<SongListItem, "title" | "difficulty" | "textage">;
 }
 
 interface PatternSearchResponse {
@@ -66,13 +66,15 @@ function PatternTab({ songId, song }: PatternTabProps) {
   const [side] = usePlaySide();
 
   const [sortBy, setSortBy] = useState<"score" | "upvote">("score");
-  const [focus, setFocus] = useState<PatternFocus>("1");
+  // 選ぶまでは譜面ごとの既定（いちばん強い要素が抜けていればその要素、そうでなければ全体）
+  const [picked, setFocus] = useState<PatternFocus | null>(null);
   // 閉じる動きの間も中身を残すため、開いているかは別に持つ
   const [chart, setChart] = useState<ChartTarget | null>(null);
   const [isChartOpen, setIsChartOpen] = useState(false);
 
-  const { allItems, focusOptions, otherOptions, isLoading, hasMore, loadMore, vote, deleteVote } =
-    useSongPatterns(songId, fbUser ?? null, sortBy, focus);
+  const { allItems, focusOptions, otherOptions, defaultFocus, isLoading, hasMore, loadMore, vote, deleteVote } =
+    useSongPatterns(songId, fbUser ?? null, sortBy, picked);
+  const focus: PatternFocus = picked ?? defaultFocus;
 
   const [ticketInput, setTicketInput] = useState("");
   const searchResult = usePatternSearch(songId, patternOf(ticketInput, side), focus);

@@ -76,6 +76,7 @@ function TicketsSection() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="auto" className="text-xs">{t("tickets.focusAuto")}</SelectItem>
                 <SelectItem value="main" className="text-xs">{t("tickets.focusMain")}</SelectItem>
                 <SelectItem value="all" className="text-xs">{t("tickets.focusAll")}</SelectItem>
               </SelectContent>

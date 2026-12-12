@@ -56,6 +56,7 @@ class SongPatternsRebuildRepository {
       songId int NOT NULL,
       slot tinyint unsigned NOT NULL,
       element varchar(16) NOT NULL,
+      margin double NOT NULL,
       PRIMARY KEY (songId, slot),
       CONSTRAINT ${focusFk} FOREIGN KEY (songId) REFERENCES songs (songId) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`.execute(db);
@@ -72,7 +73,7 @@ class SongPatternsRebuildRepository {
         VALUES ${sql.join(values)}`.execute(db);
     }
     if (focus.length > 0) {
-      await sql`INSERT INTO ${FOCUS_NEXT} (songId, slot, element) VALUES ${sql.join(focus.map((f) => sql`(${f.songId}, ${f.slot}, ${f.element})`))}`.execute(db);
+      await sql`INSERT INTO ${FOCUS_NEXT} (songId, slot, element, margin) VALUES ${sql.join(focus.map((f) => sql`(${f.songId}, ${f.slot}, ${f.element}, ${f.margin})`))}`.execute(db);
     }
   }
 
