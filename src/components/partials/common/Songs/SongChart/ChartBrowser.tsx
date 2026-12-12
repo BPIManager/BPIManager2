@@ -25,6 +25,10 @@ interface ChartBrowserProps {
   jump?: ChartFocus | null;
   /** 譜面に付けるコメント。付けられない譜面では渡さない */
   comments?: ChartComments;
+  /** 鍵盤を入れ替えて見せる 1P の並び */
+  pattern?: string;
+  /** サイドによらずこの配置番号で見せる */
+  ticket?: string;
 }
 
 /** 選んだ要素の枠の順番。外した枠は null にして、ほかの要素の色を変えない */
@@ -52,7 +56,7 @@ function toPins(notes: SongNote[]): ChartPin[] {
 }
 
 /** 要素の強弱のグラフと譜面。グラフで選んだ要素の強い区間を、譜面の上で枠で囲む */
-function ChartBrowser({ data: { chart, elements }, element, measure, jump, comments }: ChartBrowserProps) {
+function ChartBrowser({ data: { chart, elements }, element, measure, jump, comments, pattern, ticket }: ChartBrowserProps) {
   const [slots, setSlots] = useState<Slots>(() => initialSlots(elements, element));
   const [marked, setMarked] = useState(true);
   const [focus, setFocus] = useState<ChartFocus | null>(measure ? { kind: "measure", id: measure, at: 0 } : null);
@@ -118,19 +122,30 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
         <p className="rounded-xl border border-bpim-border bg-bpim-surface p-4 text-sm text-bpim-muted">BPM の情報を読み取れないため、この譜面の要素は解析できません</p>
       )}
       <section className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-bpim-text">譜面</h3>
-          {elements && (
-            <div className="flex items-center gap-2">
-              <Switch id="mark-notes" checked={marked} onCheckedChange={setMarked} />
-              <Label htmlFor="mark-notes" className="text-xs">
-                対象ノーツをハイライト
-              </Label>
-            </div>
-          )}
-        </div>
+        <h3 className="text-sm font-bold text-bpim-text">譜面</h3>
         {comments && <p className="text-xs text-bpim-muted">譜面を押すと、その場所にコメントを付けられます</p>}
-        <ChartView chart={chart} markOf={markOf} frames={frames} tempos={tempos} focus={shown} pins={pins} spot={spot} onSpot={comments && openSpot} />
+        <ChartView
+          chart={chart}
+          markOf={markOf}
+          pattern={pattern}
+          ticket={ticket}
+          frames={frames}
+          tempos={tempos}
+          focus={shown}
+          pins={pins}
+          spot={spot}
+          onSpot={comments && openSpot}
+          toolbar={
+            elements && (
+              <div className="flex items-center gap-2">
+                <Switch id="mark-notes" checked={marked} onCheckedChange={setMarked} />
+                <Label htmlFor="mark-notes" className="text-xs">
+                  対象ノーツをハイライト
+                </Label>
+              </div>
+            )
+          }
+        />
         {comments && <SpotComments spot={spot} anchor={anchor} comments={comments} onClose={() => setSpot(null)} />}
       </section>
     </div>

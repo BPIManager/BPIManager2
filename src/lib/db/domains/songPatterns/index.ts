@@ -1,10 +1,13 @@
 import { db } from "@/lib/db";
 import { sql } from "kysely";
+import type { ElementId } from "@bpim/chart-detect";
 import type { VoteType } from "@/types/db";
 
 export interface SongPatternRow {
   pattern: string;
   score: number;
+  patternRank: number;
+  topRatio: number;
   upvoteCount: number;
   downvoteCount: number;
   myVote: VoteType | null;
@@ -15,6 +18,34 @@ export interface PatternsPage {
   nextCursor: number | null;
 }
 
+/** 重視できる要素。slot 1 がいちばん強い要素 */
+export interface PatternFocusOption {
+  slot: number;
+  element: ElementId;
+}
+
+/** 0 = 譜面全体、1〜3 = songPatternFocus の slot */
+export type PatternFocusSlot = 0 | 1 | 2 | 3;
+
+/** 保存していない要素を重視した順位（@/lib/tickets/focusRanking で計算したもの） */
+export interface ComputedRanking {
+  order: string[];
+  byPattern: Map<string, { rank: number; topRatio: number }>;
+}
+
+const votesOf = (viewerId: string | undefined) =>
+  [
+    sql<number>`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'upvote')`.as("upvoteCount"),
+    sql<number>`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'downvote')`.as("downvoteCount"),
+    sql<VoteType | null>`(SELECT voteType FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND userId = ${viewerId} LIMIT 1)`.as("myVote"),
+  ] as const;
+
+/** slot の順位・topRatio の列。slot の行がない譜面は全体の値を使う */
+const rankOf = (slot: PatternFocusSlot) =>
+  slot === 0 ? sql<number>`sp.patternRank` : sql<number>`COALESCE(${sql.ref(`sp.focusRank${slot}`)}, sp.patternRank)`;
+const ratioOf = (slot: PatternFocusSlot) =>
+  slot === 0 ? sql<number>`sp.topRatio` : sql<number>`COALESCE(${sql.ref(`sp.focusTopRatio${slot}`)}, sp.topRatio)`;
+
 const PAGE_SIZE = 100;
 
 class SongPatternsRepository {
@@ -23,11 +54,14 @@ class SongPatternsRepository {
     offset: number,
     viewerId: string,
     sortBy: "score" | "upvote" = "score",
+    slot: PatternFocusSlot = 0,
   ): Promise<PatternsPage> {
     const rows = await db
       .selectFrom("songPatterns as sp")
       .select(["sp.pattern", "sp.score"])
       .select(() => [
+        rankOf(slot).as("patternRank"),
+        ratioOf(slot).as("topRatio"),
         sql<number>`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'upvote')`.as(
           "upvoteCount",
         ),
@@ -42,7 +76,7 @@ class SongPatternsRepository {
       .orderBy(
         sortBy === "upvote"
           ? sql`(SELECT COUNT(*) FROM songPatternVotes WHERE songId = sp.songId AND pattern = sp.pattern AND voteType = 'upvote')`
-          : sql`sp.score`,
+          : sql`-${rankOf(slot)}`,
         "desc",
       )
       // 同順位の行を毎回同じ順で返すため、ソートキーに pattern をタイブレーカーとして加える
@@ -58,6 +92,8 @@ class SongPatternsRepository {
       items: items.map((r) => ({
         pattern: r.pattern,
         score: Number(r.score),
+        patternRank: Number(r.patternRank),
+        topRatio: Number(r.topRatio),
         upvoteCount: Number(r.upvoteCount),
         downvoteCount: Number(r.downvoteCount),
         myVote: r.myVote ?? null,
@@ -92,15 +128,71 @@ class SongPatternsRepository {
       .execute();
   }
 
+  /** 計算した順位で並べた 1 ページ。高評価数の順のときは並びだけ保存した表の順にし、順位を差し替える */
+  async getPatternsByRanking(
+    songId: number,
+    offset: number,
+    viewerId: string | undefined,
+    sortBy: "score" | "upvote",
+    ranking: ComputedRanking,
+  ): Promise<PatternsPage> {
+    const withRank = (r: SongPatternRow): SongPatternRow => {
+      const at = ranking.byPattern.get(r.pattern);
+      return at ? { ...r, patternRank: at.rank, topRatio: at.topRatio } : r;
+    };
+    if (sortBy === "upvote") {
+      const page = await this.getPatterns(songId, offset, viewerId ?? "", "upvote", 0);
+      return { ...page, items: page.items.map(withRank) };
+    }
+    const patterns = ranking.order.slice(offset, offset + PAGE_SIZE);
+    const rows =
+      patterns.length === 0
+        ? []
+        : await db
+            .selectFrom("songPatterns as sp")
+            .select(["sp.pattern", "sp.score", "sp.patternRank", "sp.topRatio"])
+            .select(() => votesOf(viewerId))
+            .where("sp.songId", "=", songId)
+            .where("sp.pattern", "in", patterns)
+            .execute();
+    const byPattern = new Map(rows.map((r) => [r.pattern, r]));
+    const items = patterns.flatMap((p) => {
+      const r = byPattern.get(p);
+      if (!r) return [];
+      return [
+        withRank({
+          pattern: r.pattern,
+          score: Number(r.score),
+          patternRank: Number(r.patternRank),
+          topRatio: Number(r.topRatio),
+          upvoteCount: Number(r.upvoteCount),
+          downvoteCount: Number(r.downvoteCount),
+          myVote: r.myVote ?? null,
+        }),
+      ];
+    });
+    const next = offset + PAGE_SIZE;
+    return { items, nextCursor: next < ranking.order.length ? next : null };
+  }
+
+  /** 譜面で重視できる要素（slot の順） */
+  async getFocusOptions(songId: number): Promise<PatternFocusOption[]> {
+    const rows = await db.selectFrom("songPatternFocus").select(["slot", "element"]).where("songId", "=", songId).orderBy("slot").execute();
+    return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId }));
+  }
+
+  /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */
   async searchPattern(
     songId: number,
     pattern: string,
-  ): Promise<{ score: number; rank: number; total: number } | null> {
+    slot: PatternFocusSlot = 0,
+  ): Promise<{ score: number; rank: number; topRatio: number; total: number } | null> {
     const row = await db
       .selectFrom("songPatterns as sp")
+      .select(["sp.score"])
       .select(() => [
-        sql<number>`sp.score`.as("score"),
-        sql<number>`(SELECT COUNT(*) FROM songPatterns WHERE songId = ${songId} AND score > sp.score) + 1`.as("rank"),
+        rankOf(slot).as("patternRank"),
+        ratioOf(slot).as("topRatio"),
         sql<number>`(SELECT COUNT(*) FROM songPatterns WHERE songId = ${songId})`.as("total"),
       ])
       .where("sp.songId", "=", songId)
@@ -110,7 +202,8 @@ class SongPatternsRepository {
     if (!row) return null;
     return {
       score: Number(row.score),
-      rank: Number(row.rank),
+      rank: Number(row.patternRank),
+      topRatio: Number(row.topRatio),
       total: Number(row.total),
     };
   }

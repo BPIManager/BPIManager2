@@ -427,13 +427,35 @@ CREATE TABLE IF NOT EXISTS `chartElements` (
   CONSTRAINT `fk_chartElements_allSongs` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 中身は pnpm rebuild-song-patterns で作り直す。src/lib/db/domains/songPatterns/rebuild.ts が同じ定義の表を作って入れ替えるので、
+-- 列を変えるときは両方直す。外部キーの名前は、作り直すたびに fk_songPatterns_songId_a と _b を入れ替える
 CREATE TABLE IF NOT EXISTS `songPatterns` (
   `songId` int(11) NOT NULL,
   `pattern` varchar(10) NOT NULL,
   `score` double NOT NULL,
+  `patternRank` smallint unsigned NOT NULL,
+  `topRatio` double NOT NULL,
+  `z` double NOT NULL,
+  `focusRank1` smallint unsigned NULL COMMENT 'songPatternFocus の slot 1 の要素を重視したときの順位',
+  `focusTopRatio1` double NULL,
+  `focusRank2` smallint unsigned NULL,
+  `focusTopRatio2` double NULL,
+  `focusRank3` smallint unsigned NULL,
+  `focusTopRatio3` double NULL,
   PRIMARY KEY (`songId`,`pattern`),
   KEY `idx_pattern_score` (`pattern`,`score` DESC),
-  CONSTRAINT `songPatterns_ibfk_1` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
+  KEY `idx_pattern_topRatio` (`pattern`,`topRatio`,`z` DESC),
+  KEY `idx_pattern_focusTopRatio1` (`pattern`,`focusTopRatio1`,`z` DESC),
+  CONSTRAINT `fk_songPatterns_songId_a` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 当たり譜面で重視できる要素（譜面の主な要素、最大 3 つ）。slot 1 がいちばん強い要素。songPatterns と一緒に作り直す
+CREATE TABLE IF NOT EXISTS `songPatternFocus` (
+  `songId` int(11) NOT NULL,
+  `slot` tinyint unsigned NOT NULL,
+  `element` varchar(16) NOT NULL COMMENT '要素のID（@bpim/chart-detect の ElementId）',
+  PRIMARY KEY (`songId`,`slot`),
+  CONSTRAINT `fk_songPatternFocus_songId_a` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `songPatternVotes` (

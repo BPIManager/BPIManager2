@@ -15,6 +15,7 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@bpim/bpicalc"
   - "@bpim/chart-detect"
+  - "@bpim/lane-ticket"
   - "@bpim/ocr"
   - "@bpim/textage"
 onlyBuiltDependencies:

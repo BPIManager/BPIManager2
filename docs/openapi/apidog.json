@@ -5796,6 +5796,28 @@
                         }
                       ],
                       "type": "object"
+                    },
+                    "focusOptions": {
+                      "type": "array",
+                      "description": "重視できる要素。slot 1 がいちばん強い要素",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slot": {
+                            "type": "integer"
+                          },
+                          "element": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "otherOptions": {
+                      "type": "array",
+                      "description": "そのほかに重視できる要素の id。focus に渡すとその場で順位を計算する",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 }
@@ -7701,6 +7723,16 @@
               ],
               "default": "score"
             }
+          },
+          {
+            "name": "focus",
+            "in": "query",
+            "required": false,
+            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）",
+            "schema": {
+              "type": "string",
+                            "default": "1"
+            }
           }
         ],
         "responses": {
@@ -7718,12 +7750,26 @@
                         "properties": {
                           "pattern": {
                             "type": "string",
-                            "description": "7 桁の運指文字列"
+                            "description": "7 桁の並び（1P 基準）"
                           },
-                          "upvotes": {
+                          "score": {
+                            "type": "number",
+                            "description": "押しやすさの点（同じ譜面の中でだけ比べる）"
+                          },
+                          "patternRank": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 5040,
+                            "description": "5040 通り中の順位"
+                          },
+                          "topRatio": {
+                            "type": "number",
+                            "description": "この並び以上の点になる並びの割合"
+                          },
+                          "upvoteCount": {
                             "type": "integer"
                           },
-                          "downvotes": {
+                          "downvoteCount": {
                             "type": "integer"
                           },
                           "myVote": {
@@ -7741,6 +7787,28 @@
                     "nextCursor": {
                       "type": "integer",
                       "nullable": true
+                    },
+                    "focusOptions": {
+                      "type": "array",
+                      "description": "重視できる要素。slot 1 がいちばん強い要素",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slot": {
+                            "type": "integer"
+                          },
+                          "element": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "otherOptions": {
+                      "type": "array",
+                      "description": "そのほかに重視できる要素の id。focus に渡すとその場で順位を計算する",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 }
@@ -7969,6 +8037,16 @@
               "type": "string",
               "pattern": "^\\d{7}$"
             }
+          },
+          {
+            "name": "focus",
+            "in": "query",
+            "required": false,
+            "description": "重視する要素。0 = 譜面全体、1〜3 = focusOptions の slot（1 がいちばん強い要素）、または otherOptions の要素の id（その場で順位を計算する）",
+            "schema": {
+              "type": "string",
+                            "default": "1"
+            }
           }
         ],
         "responses": {
@@ -7977,24 +8055,26 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "nullable": true,
-                  "allOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "pattern": {
-                          "type": "string"
-                        },
-                        "upvotes": {
-                          "type": "integer"
-                        },
-                        "downvotes": {
-                          "type": "integer"
-                        }
-                      }
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "description": "押しやすさの点"
+                    },
+                    "rank": {
+                      "type": "integer",
+                      "description": "5040 通り中の順位（1 が最良）"
+                    },
+                    "topRatio": {
+                      "type": "number",
+                      "description": "この並び以上の点になる並びの割合"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "その譜面の並びの数（5040）"
                     }
-                  ],
-                  "type": "object"
+                  }
                 }
               }
             },
@@ -13520,7 +13600,7 @@
     },
     "/users/{userId}/tickets/recommend": {
       "get": {
-        "summary": "楽曲解禁チケットのおすすめ曲取得（単一チケット）",
+        "summary": "ランダムレーンチケットのおすすめ譜面取得（単一チケット）",
         "deprecated": false,
         "tags": [
           "Optimize"
@@ -13540,7 +13620,7 @@
             "name": "ticketId",
             "in": "query",
             "required": true,
-            "description": "チケット ID",
+            "description": "チケット番号（7 桁の並び）",
             "schema": {
               "type": "string"
             }
@@ -13566,17 +13646,31 @@
             }
           },
           {
-            "name": "scoreMode",
+            "name": "side",
             "in": "query",
             "required": false,
-            "description": "スコア表示モード",
+            "description": "チケットを使う側。2P はチケット番号を左右逆にした 1P の並びとして測る",
             "schema": {
               "type": "string",
               "enum": [
-                "relative",
-                "raw"
+                "1P",
+                "2P"
               ],
-              "default": "relative"
+              "default": "1P"
+            }
+          },
+          {
+            "name": "focus",
+            "in": "query",
+            "required": false,
+            "description": "順位の付け方。main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "main",
+                "all"
+              ],
+              "default": "main"
             }
           }
         ],
@@ -13615,7 +13709,7 @@
         ]
       },
       "post": {
-        "summary": "楽曲解禁チケットのおすすめ曲取得（複数チケット一括）",
+        "summary": "ランダムレーンチケットのおすすめ譜面取得（複数チケット一括）",
         "deprecated": false,
         "tags": [
           "Optimize"
@@ -13662,13 +13756,23 @@
                       }
                     }
                   },
-                  "scoreMode": {
+                  "side": {
                     "type": "string",
                     "enum": [
-                      "relative",
-                      "raw"
+                      "1P",
+                      "2P"
                     ],
-                    "default": "relative"
+                    "default": "1P",
+                    "description": "チケットを使う側。2P はチケット番号を左右逆にした 1P の並びとして測る"
+                  },
+                  "focus": {
+                    "type": "string",
+                    "enum": [
+                      "main",
+                      "all"
+                    ],
+                    "default": "main",
+                    "description": "順位の付け方。main = 譜面ごとにいちばん強い要素の所を 4 倍の重さで見る、all = 譜面全体を同じ重さで見る"
                   }
                 }
               }
@@ -15963,11 +16067,139 @@
           "expiresAt": {
             "type": "string"
           },
+          "side": {
+            "type": "string",
+            "enum": [
+              "1P",
+              "2P"
+            ]
+          },
+          "pattern": {
+            "type": "string",
+            "description": "1P で見た並び（2P はチケット番号を左右逆にしたもの）。投票はこの並びに付ける"
+          },
           "items": {
             "type": "array",
+            "description": "topRatio の小さい順（同じなら z の大きい順）",
             "items": {
               "type": "object",
-              "properties": {}
+              "properties": {
+                "songId": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "difficulty": {
+                  "type": "string"
+                },
+                "difficultyLevel": {
+                  "type": "integer"
+                },
+                "notes": {
+                  "type": "integer"
+                },
+                "bpm": {
+                  "type": "string"
+                },
+                "textage": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "patternScore": {
+                  "type": "number",
+                  "description": "押しやすさの点。同じ譜面の中で並びを比べる値で、譜面どうしは比べられない"
+                },
+                "patternRank": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5040,
+                  "description": "5040 通り中の順位（1 が最良。同点は同じ順位）"
+                },
+                "topRatio": {
+                  "type": "number",
+                  "description": "この並び以上の点になる並びの割合（自分を含む）。普通の RANDOM でこれ以上の配置を引く確率。譜面をまたいで比べられる"
+                },
+                "z": {
+                  "type": "number",
+                  "description": "5040 通りの平均から何標準偏差良いか"
+                },
+                "exScore": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "bpi": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "clearState": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "bpiGap": {
+                  "type": "number",
+                  "nullable": true,
+                  "description": "総合 BPI − 単曲 BPI"
+                },
+                "upvoteCount": {
+                  "type": "integer"
+                },
+                "downvoteCount": {
+                  "type": "integer"
+                },
+                "myVote": {
+                  "type": "string",
+                  "nullable": true,
+                  "enum": [
+                    "upvote",
+                    "downvote",
+                    null
+                  ]
+                },
+                "g_scratch": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_soflan": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_cn": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_chord": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_intensity": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_delay": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_tateren": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_trill_denim": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "g_peak": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "focusElement": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "順位を付けるときに重視した要素（@bpim/chart-detect の ElementId）。focus=all なら null"
+                }
+              }
             }
           },
           "hasMore": {
@@ -15975,7 +16207,15 @@
           },
           "totalBpi": {
             "type": "number",
-            "format": "float"
+            "format": "float",
+            "nullable": true
+          },
+          "focus": {
+            "type": "string",
+            "enum": [
+              "main",
+              "all"
+            ]
           }
         }
       },

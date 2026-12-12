@@ -24,6 +24,9 @@ importers:
       '@bpim/chart-detect':
         specifier: ^0.1.2
         version: 0.1.2
+      '@bpim/lane-ticket':
+        specifier: ^0.2.0
+        version: 0.2.0
       '@bpim/ocr':
         specifier: ^0.1.0
         version: 0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))
@@ -389,6 +392,9 @@ packages:
 
   '@bpim/chart-detect@0.1.2':
     resolution: {integrity: sha512-mRXA2V8EwzmXu8dGcpm4RgpRLs+GoMteR+nnkWWMvfT9n8Ui0HuLvyQwMozn9akIX+xGnakD28fUeB1oWcr5Wg==}
+
+  '@bpim/lane-ticket@0.2.0':
+    resolution: {integrity: sha512-V/R8ZMkbdfzLqx5oZ/cqMPczxJ28Kd8uvaTMlc9shQb2fIhmYJw5/dm7EaTJtK3O8j1jxYQHs1BK/cFX3rZd0A==}
 
   '@bpim/ocr@0.1.0':
     resolution: {integrity: sha512-PxeRUi42hDcrusdebNVOb7DJvV2qcf6drhE4ikmwBEPZ2X3dBVoXgF9qb89DRSkJPnxY59aY9wjydAZrxUhNIQ==}
@@ -6366,6 +6372,10 @@ snapshots:
   '@bpim/bpicalc@0.3.0': {}
 
   '@bpim/chart-detect@0.1.2': {}
+
+  '@bpim/lane-ticket@0.2.0':
+    dependencies:
+      '@bpim/textage': 0.2.2
 
   '@bpim/ocr@0.1.0(onnxruntime-web@1.31.1)(ppu-paddle-ocr@6.7.1(onnxruntime-web@1.31.1))':
     dependencies:

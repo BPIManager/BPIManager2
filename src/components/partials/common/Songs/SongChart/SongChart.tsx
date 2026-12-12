@@ -18,9 +18,13 @@ interface SongChartProps {
   measure?: number;
   /** 譜面の外から目立たせる所 */
   jump?: ChartFocus | null;
+  /** 鍵盤を入れ替えて見せる 1P の並び */
+  pattern?: string;
+  /** サイドによらずこの配置番号で見せる */
+  ticket?: string;
 }
 
-function SongChart({ songId, textage, difficulty, element, measure, jump }: SongChartProps) {
+function SongChart({ songId, textage, difficulty, element, measure, jump, pattern, ticket }: SongChartProps) {
   const { fbUser } = useUser();
   const { data, isLoading, isError, noPage } = useSongChart(textage, difficulty);
   const { notes, createNote, toggleUpvote } = useSongNotes(songId, fbUser ?? null);
@@ -36,6 +40,8 @@ function SongChart({ songId, textage, difficulty, element, measure, jump }: Song
       element={element}
       measure={measure}
       jump={jump}
+      pattern={pattern}
+      ticket={ticket}
       comments={songId === null ? undefined : { notes, isLoggedIn: !!fbUser, onCreate: createNote, onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted) }}
     />
   );

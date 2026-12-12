@@ -1,13 +1,17 @@
 import { useEffect } from "react";
-import { ExternalLink, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronDown, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
+import { appTabsListVariants, appTabsTriggerVariants } from "@/components/ui/complex/tabs";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 import type { RowComponentProps } from "react-window";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import type { SongPatternItem } from "@/types/songs/patterns";
-import type { SongListItem } from "@/types/songs/songInfo";
+import type { PatternFocus, SongPatternItem } from "@/types/songs/patterns";
 import type { VoteType } from "@/types/db";
+import { ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
 import {
-  buildTextageUrl,
+  formatTopRatio,
   getPatternBadge,
   type PatternBadge,
 } from "@/utils/songs/patternUtils";
@@ -43,7 +47,9 @@ export const PATTERN_ROW_HEIGHT = 48;
 
 export interface PatternRowProps {
   items: SongPatternItem[];
-  song: SongListItem;
+  side: PlaySide;
+  /** その並びで譜面を開く。譜面のない曲では渡さない */
+  onOpenChart?: (pattern: string) => void;
   onVote: (pattern: string, voteType: VoteType) => void;
   onDeleteVote: (pattern: string) => void;
   isLoggedIn: boolean;
@@ -69,7 +75,8 @@ export function PatternListRow({
   index,
   style,
   items,
-  song,
+  side,
+  onOpenChart,
   onVote,
   onDeleteVote,
   isLoggedIn,
@@ -83,9 +90,8 @@ export function PatternListRow({
   const item = items[index];
   if (!item) return null;
 
-  const badge = getPatternBadge(item.pattern);
-  const url1p = buildTextageUrl(song, 1, item.pattern);
-  const url2p = buildTextageUrl(song, 2, item.pattern.split("").reverse().join(""));
+  const ticket = ticketOf(item.pattern, side);
+  const badge = getPatternBadge(ticket);
 
   function handleVote(voteType: VoteType) {
     if (item.myVote === voteType) {
@@ -101,11 +107,11 @@ export function PatternListRow({
       className="flex items-center gap-2 px-3 border-b border-bpim-border text-xs"
     >
       <span className="w-7 shrink-0 text-right text-bpim-muted tabular-nums">
-        {index + 1}
+        {item.patternRank}
       </span>
 
       <span className="font-mono font-bold tracking-widest w-14.5 shrink-0">
-        {item.pattern}
+        {ticket}
       </span>
 
       <div className="w-13.5 shrink-0">
@@ -113,7 +119,7 @@ export function PatternListRow({
       </div>
 
       <span className="flex-1 text-right tabular-nums text-bpim-muted">
-        {item.score.toFixed(2)}
+        {formatTopRatio(item.topRatio)}%
       </span>
 
       <div className="flex items-center gap-1 shrink-0">
@@ -143,50 +149,90 @@ export function PatternListRow({
         </button>
       </div>
 
-      <div className="flex items-center gap-1 shrink-0">
-        {url1p && (
-          <a
-            href={url1p}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-bpim-border text-bpim-muted hover:text-bpim-text hover:border-bpim-text transition-colors"
-          >
-            1P
-            <ExternalLink className="h-2.5 w-2.5" />
-          </a>
-        )}
-        {url2p && (
-          <a
-            href={url2p}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-bpim-border text-bpim-muted hover:text-bpim-text hover:border-bpim-text transition-colors"
-          >
-            2P
-            <ExternalLink className="h-2.5 w-2.5" />
-          </a>
-        )}
+      <div className="flex w-12 shrink-0 justify-center">
+        {onOpenChart && <ChartButton onClick={() => onOpenChart(item.pattern)} />}
       </div>
     </div>
   );
 }
 
-export function PatternTableHeader() {
+interface FocusTabsProps {
+  value: PatternFocus;
+  /** 保存した順位のある選択肢（主な要素と全体） */
+  choices: { value: PatternFocus; label: string }[];
+  /** 「その他」から選べる要素 */
+  others: ElementId[];
+  onChange: (v: PatternFocus) => void;
+}
+
+/** 重視する要素のタブ。主な要素と全体のほかは「その他」から選び、選んだ要素がそのタブの名前になる */
+export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) {
+  const otherPicked = others.find((e) => e === value);
+  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
+  return (
+    <div
+      role="radiogroup"
+      aria-label="重視する要素"
+      className={appTabsListVariants({ visual: "flat" })}
+      style={{ gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))` }}
+    >
+      {choices.map((c) => (
+        <button key={c.value} type="button" role="radio" aria-checked={value === c.value} data-state={value === c.value ? "active" : "inactive"} onClick={() => onChange(c.value)} className={trigger(value === c.value)}>
+          <span className="min-w-0 truncate">{c.label}</span>
+        </button>
+      ))}
+      {others.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" role="radio" aria-checked={!!otherPicked} data-state={otherPicked ? "active" : "inactive"} className={cn(trigger(!!otherPicked), "gap-1")}>
+              <span className="min-w-0 truncate">{otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {others.map((e) => (
+              <DropdownMenuItem key={e} onSelect={() => onChange(e)} className="text-xs">
+                {ELEMENT_LABELS[e]}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </div>
+  );
+}
+
+/** その配置で譜面を開くボタン */
+export function ChartButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="shrink-0 rounded-md border border-bpim-border px-2 py-0.5 text-xs font-bold text-bpim-muted transition-colors hover:border-bpim-text hover:text-bpim-text focus-visible:outline-2 focus-visible:outline-bpim-primary"
+    >
+      譜面
+    </button>
+  );
+}
+
+export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-2 px-3 text-[10px] text-bpim-muted uppercase tracking-wide border-b border-bpim-border bg-bpim-surface-2 py-2">
+    <div className="flex items-center gap-2 px-3 text-[10px] text-bpim-muted border-b border-bpim-border bg-bpim-surface-2 py-2">
       <span className="w-7 shrink-0 text-right">#</span>
       <span className="w-14.5 shrink-0">{t("songPattern.colPattern")}</span>
       <span className="w-13.5 shrink-0">{t("songPattern.colType")}</span>
-      <span className="flex-1 text-right">{t("songPattern.colScore")}</span>
+      <span className="flex-1 text-right">
+        {t("songPattern.colTopRatio")}（{focusLabel}）
+      </span>
       <span className="w-22 shrink-0 text-center">{t("songPattern.colVote")}</span>
-      <span className="w-17 shrink-0 text-center">TEXTAGE</span>
+      <span className="w-12 shrink-0 text-center">譜面</span>
     </div>
   );
 }
 
 export interface PatternSearchResult {
-  score: number | null;
+  topRatio: number | null;
   rank: number | null;
   total: number | null;
 }
@@ -195,19 +241,25 @@ interface PatternSearchBarProps {
   value: string;
   onChange: (v: string) => void;
   result: PatternSearchResult;
+  /** 入力した配置で譜面を開く。7 桁そろうまでと、譜面のない曲では渡さない */
+  onOpenChart?: () => void;
+  /** 入力欄の右に置く操作 */
+  actions: React.ReactNode;
 }
 
 export function PatternSearchBar({
   value,
   onChange,
   result,
+  onOpenChart,
+  actions,
 }: PatternSearchBarProps) {
   const { t, tFormat } = useTranslation();
   const badge = value.length === 7 ? getPatternBadge(value) : null;
   const isReady = value.length === 7;
 
   return (
-    <div className="flex flex-col gap-2 p-3 rounded-lg border border-bpim-border bg-bpim-surface">
+    <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
         <Input
           value={value}
@@ -219,14 +271,16 @@ export function PatternSearchBar({
           maxLength={7}
         />
         {isReady && <PatternBadgeLabel badge={badge} />}
+        {onOpenChart && <ChartButton onClick={onOpenChart} />}
+        {actions}
       </div>
       {isReady && (
         <p className="text-xs text-bpim-muted">
-          {result.score !== null ? (
+          {result.topRatio !== null ? (
             <>
-              {t("songPattern.resultScore")}{" "}
+              {t("songPattern.resultTopRatio")}{" "}
               <span className="text-bpim-text font-bold tabular-nums">
-                {result.score.toFixed(2)}
+                {formatTopRatio(result.topRatio)}%
               </span>
               　{t("songPattern.resultRank")}{" "}
               <span className="text-bpim-text font-bold tabular-nums">

@@ -4,16 +4,43 @@ import {
   ArrowUpDown,
   Ticket,
   ThumbsUp,
+  ExternalLink,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
+const METHOD_URL = {
+  ja: "https://github.com/BPIManager/BPIM-lane-ticket/blob/master/README-ja.md",
+  other: "https://github.com/BPIManager/BPIM-lane-ticket/blob/master/README.md",
+};
+
+function LabeledList({ items }: { items: { label: string; desc: string }[] }) {
+  return (
+    <ul className="flex flex-col gap-2">
+      {items.map(({ label, desc }) => (
+        <li key={label} className="flex flex-col gap-0.5">
+          <span className="text-[11px] font-bold text-bpim-text">{label}</span>
+          <span className="text-[11px] leading-relaxed text-bpim-muted">{desc}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function TicketFeatureDescription() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+
+  const readingItems = [
+    { label: t("tickets.feature.topRatioLabel"), desc: t("tickets.feature.topRatioDesc") },
+    { label: t("tickets.feature.rankLabel"), desc: t("tickets.feature.rankDesc") },
+    { label: t("tickets.feature.sideLabel"), desc: t("tickets.feature.sideDesc") },
+    { label: t("tickets.feature.focusLabel"), desc: t("tickets.feature.focusDesc") },
+    { label: t("tickets.feature.pointLabel"), desc: t("tickets.feature.pointDesc") },
+  ];
 
   const sortOptions = [
     {
-      label: t("tickets.sortPatternScore"),
-      desc: t("tickets.feature.sortPatternScoreDesc"),
+      label: t("tickets.sortTopRatio"),
+      desc: t("tickets.feature.sortTopRatioDesc"),
     },
     {
       label: t("tickets.sortBpiGap"),
@@ -56,35 +83,19 @@ function TicketFeatureDescription() {
           <div className="flex items-center gap-2">
             <BarChart2 className="h-4 w-4 text-bpim-primary" />
             <h4 className="text-sm font-bold text-bpim-text">
-              {t("tickets.feature.scoreModeTitle")}
+              {t("tickets.feature.readingTitle")}
             </h4>
           </div>
-          <ul className="flex flex-col gap-3">
-            <li className="flex flex-col gap-1">
-              <span className="text-[11px] font-bold text-bpim-text">
-                {t("tickets.feature.scoreRawLabel")}
-              </span>
-              <span className="text-[11px] leading-relaxed text-bpim-muted">
-                {t("tickets.feature.scoreRawDescPre")}
-                <span className="text-bpim-text font-bold">
-                  {t("tickets.feature.scoreRawDescBold")}
-                </span>
-                {t("tickets.feature.scoreRawDescPost")}
-              </span>
-            </li>
-            <li className="flex flex-col gap-1">
-              <span className="text-[11px] font-bold text-bpim-text">
-                {t("tickets.feature.scoreRelativeLabel")}
-              </span>
-              <span className="text-[11px] leading-relaxed text-bpim-muted">
-                {t("tickets.feature.scoreRelativeDescPre")}
-                <span className="text-bpim-text font-bold">
-                  {t("tickets.feature.scoreRelativeDescBold")}
-                </span>
-                {t("tickets.feature.scoreRelativeDescPost")}
-              </span>
-            </li>
-          </ul>
+          <LabeledList items={readingItems} />
+          <a
+            href={locale === "ja" ? METHOD_URL.ja : METHOD_URL.other}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-bpim-primary hover:underline"
+          >
+            {t("tickets.feature.methodLink")}
+            <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -94,18 +105,7 @@ function TicketFeatureDescription() {
               {t("tickets.feature.sortTitle")}
             </h4>
           </div>
-          <ul className="flex flex-col gap-2">
-            {sortOptions.map(({ label, desc }) => (
-              <li key={label} className="flex flex-col gap-0.5">
-                <span className="text-[11px] font-bold text-bpim-text">
-                  {label}
-                </span>
-                <span className="text-[11px] leading-relaxed text-bpim-muted">
-                  {desc}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <LabeledList items={sortOptions} />
         </div>
 
         <div className="flex flex-col gap-3">
