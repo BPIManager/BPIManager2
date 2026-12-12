@@ -5,7 +5,6 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { SongTendency } from "@/types/songs/tendency";
-import { sharePercent } from "@/utils/songs/chartElements";
 import type { GoalCandidate } from "@/utils/goals/tendencyGoal";
 import { formatGap } from "@/utils/stats/elementTendency";
 
@@ -24,7 +23,7 @@ interface SongRowProps {
 }
 
 function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
-  const { title, difficulty, share, exScore, toExScore, gain } = song;
+  const { title, difficulty, exScore, toExScore, gain } = song;
   return (
     <li>
       <label className="flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors hover:bg-bpim-overlay/60">
@@ -37,7 +36,7 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
             <span className="h-1.5 w-20 overflow-hidden rounded-full bg-bpim-muted/20">
               <span className="block h-full rounded-full bg-bpim-primary" style={{ width: `${(tendency?.ratio ?? 0) * 100}%` }} />
             </span>
-            <span className="font-mono text-bpim-muted">{sharePercent(share)}%</span>
+            <span className="font-mono text-bpim-muted">{Math.round((tendency?.ratio ?? 0) * 100)}%</span>
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-0.5 text-xs">
@@ -69,7 +68,7 @@ interface GoalImportViewProps {
 function GoalImportView({ label, candidates, tendencies, selected, onToggle, onSelect, memos, goalId, onGoalChange, isSaving, onSave, onClose }: GoalImportViewProps) {
   const quickPicks = [
     { name: `伸びしろ上位${QUICK_COUNT}曲`, songs: candidates.slice(0, QUICK_COUNT) },
-    { name: `${label}が強い${QUICK_COUNT}曲`, songs: [...candidates].sort((a, b) => b.share - a.share).slice(0, QUICK_COUNT) },
+    { name: `${label}が強い${QUICK_COUNT}曲`, songs: [...candidates].sort((a, b) => b.weight - a.weight).slice(0, QUICK_COUNT) },
     { name: "すべて", songs: candidates },
     { name: "なし", songs: [] },
   ];

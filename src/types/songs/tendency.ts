@@ -11,9 +11,7 @@ export interface PredictedScore {
 export interface SongTendency {
   /** 要素の名前 */
   label: string;
-  /** その要素が強い小節の割合（0〜1） */
-  share: number;
-  /** 棒の長さ（0〜1）。その要素が最も強い曲を 1 とする */
+  /** 棒の長さ（0〜1）。その要素の曲としての重みが最も大きい曲を 1 とする */
   ratio: number;
   predicted: PredictedScore | null;
 }

@@ -418,6 +418,7 @@ CREATE TABLE IF NOT EXISTS `chartElements` (
   `strength` float NOT NULL COMMENT '強い8小節の平均を☆12の譜面と比べた位置（0〜100）',
   `average` float NOT NULL COMMENT '全小節の平均を☆12の譜面と比べた位置（0〜100）',
   `share` float NOT NULL COMMENT '強い小節の割合（0〜1）',
+  `scale` float NOT NULL DEFAULT 0 COMMENT '強い8小節の平均が☆12の譜面の上位10%の値の何倍か',
   `isMain` tinyint(1) NOT NULL COMMENT '譜面の主な要素か',
   `sections` json NOT NULL COMMENT '強い区間 [{from,to,strength}]（強い順）',
   `detectVersion` int(11) NOT NULL COMMENT '検出の版（@bpim/chart-detect の DETECT_VERSION）',

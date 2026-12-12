@@ -13,9 +13,14 @@ import { findPracticeForSong, findPracticeSongs, focusElements } from "@/lib/son
 import { toSongElements } from "@/lib/songElements/profiles";
 import { rankSimilar } from "@/lib/songElements/similar";
 
-const v = (share: number, strength = 50, isMain = false) => ({ share, strength, average: strength, isMain });
+const v = (share: number, strength = 50, isMain = false, scale = 1) => ({ share, strength, average: strength, scale, isMain });
 
 describe("tendencyWeight", () => {
+  it("順位が頭打ちの曲どうしは、上位 10% の値に対する倍率が大きいほど重い", () => {
+    const loud = tendencyWeight({ chord: v(0.3, 100, false, 4), density: v(0.3, 95), scratch: v(0.3, 95) }, "chord");
+    const plain = tendencyWeight({ chord: v(0.3, 100, false, 1.2) }, "chord");
+    expect(loud).toBeGreaterThan(plain);
+  });
   it("曲の中で重要で、全曲の中でも強い要素だけを数え、際立つほど重くする", () => {
     const only = tendencyWeight({ jack: v(0.2, 95), chord: v(0.2, 50) }, "jack");
     const mixed = tendencyWeight({ jack: v(0.2, 95), chord: v(0.2, 95), scratch: v(0.2, 95) }, "jack");
@@ -26,6 +31,16 @@ describe("tendencyWeight", () => {
     expect(tendencyWeight(Object.fromEntries(["jack", "chord", "scratch", "trill", "stairs", "zure", "delay", "gachi", "charge"].map((e) => [e, v(0.2, e === "jack" ? 85 : 99)])), "jack")).toBe(0);
     expect(tendencyWeight({ jack: v(0.03, 95) }, "jack")).toBe(0);
     expect(tendencyWeight(undefined, "jack")).toBe(0);
+  });
+  it("山がなくても曲全体に強く出る要素は、平均の位置で強いとみなす", () => {
+    const base = { scratch: { ...v(0.85, 90), average: 98 }, trill: v(0.13, 80) };
+    const sustained = tendencyWeight({ ...base, scratchMix: { ...v(0.79, 59), average: 100 } }, "scratchMix");
+    const peaky = tendencyWeight({ ...base, scratchMix: { ...v(0.2, 59), average: 100 } }, "scratchMix");
+    expect(sustained).toBeGreaterThan(peaky);
+  });
+  it("ほとんど出ない高速乱打・中速乱打は、ほかの要素の重みを下げない", () => {
+    const base = { scratchMix: v(0.3, 90), scratch: v(0.3, 90) };
+    expect(tendencyWeight({ ...base, midSpeed: v(0, 90), speed: v(0, 90) }, "scratchMix")).toBe(tendencyWeight(base, "scratchMix"));
   });
 });
 

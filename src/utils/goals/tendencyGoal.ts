@@ -7,7 +7,8 @@ export interface GoalCandidate {
   songId: number;
   title: string;
   difficulty: string;
-  share: number;
+  /** その要素の曲としての重み */
+  weight: number;
   exScore: number | null;
   toExScore: number;
   /** 今のスコアとの差。未プレーは null */
@@ -17,11 +18,11 @@ export interface GoalCandidate {
 /** 予想スコアにまだ届いていない曲。伸びしろが大きい順で、未プレーは最後 */
 export const goalCandidates = (songs: TendencySong[]): GoalCandidate[] =>
   songs
-    .flatMap(({ songId, title, difficulty, share, exScore, predicted }) => {
+    .flatMap(({ songId, title, difficulty, weight, exScore, predicted }) => {
       const gain = gainOf(exScore, predicted);
-      return predicted && (gain === null || gain > 0) ? [{ songId, title, difficulty, share, exScore, toExScore: predicted.exScore, gain }] : [];
+      return predicted && (gain === null || gain > 0) ? [{ songId, title, difficulty, weight, exScore, toExScore: predicted.exScore, gain }] : [];
     })
-    .sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1) || b.share - a.share);
+    .sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1) || b.weight - a.weight);
 
 type Target = Pick<OptimizationStep, "songId" | "toExScore">;
 

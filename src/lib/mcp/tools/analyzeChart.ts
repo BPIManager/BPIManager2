@@ -11,7 +11,7 @@ export function registerAnalyzeChart(server: McpServer) {
     {
       title: "譜面の要素（皿・縦連・同時押し等）を取得",
       description:
-        `1譜面について、どの要素（物量・同時押し・皿・縦連・トリル・階段・CN・ズレ・ソフラン等）がどれだけ強いか、どの小節で強いかを返す。` +
+        `1譜面について、どの要素（物量・高速乱打・中速乱打・同時押し・皿・縦連・軸・トリル・階段・CN・ズレ・ハネ・ソフラン等）がどれだけ強いか、どの小節で強いかを返す。` +
         `mainElementsはその譜面の主な要素（最大3つ、無いこともある）。elementsは全要素で、` +
         `topPercent（強い8小節の平均）とaverageTopPercent（曲全体の平均）は「☆12の全譜面の中で上位何%か」（小さいほど強い）、` +
         `strongMeasuresPercentは強い小節の割合、sectionsは強い小節の範囲。` +

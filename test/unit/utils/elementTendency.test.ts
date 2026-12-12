@@ -6,10 +6,10 @@ import { nextContributionSort, sortContributions, formatGap, gainOf, pickTendenc
 
 const predicted = (exScore: number) => ({ exScore, low: 0, high: 0, bpi: exScore / 100 });
 const tendencySongs = [
-  { songId: 1, share: 0.1, predicted: predicted(2000) },
-  { songId: 2, share: 0.4, predicted: predicted(1100) },
-  { songId: 3, share: 0.2, predicted: predicted(1500) },
-  { songId: 4, share: 0.3, predicted: null },
+  { songId: 1, weight: 1, predicted: predicted(2000) },
+  { songId: 2, weight: 4, predicted: predicted(1100) },
+  { songId: 3, weight: 2, predicted: predicted(1500) },
+  { songId: 4, weight: 3, predicted: null },
 ] as TendencySong[];
 const songs = [
   { songId: 1, title: "未プレー", exScore: null },

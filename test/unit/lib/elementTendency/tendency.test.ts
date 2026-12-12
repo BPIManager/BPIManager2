@@ -14,7 +14,7 @@ import { getElementTendency, getPredictedScore, mergeObservations } from "@/lib/
 
 const NOTES = 1500;
 const scoreAt = (z: number) => Math.round(NOTES * 2 - Math.exp(6 - 0.4 * z));
-const main = { strength: 95, average: 50, share: 0.4, isMain: true };
+const main = { strength: 95, average: 50, share: 0.4, scale: 1, isMain: true };
 
 beforeEach(() => {
   h.songs = Array.from({ length: 60 }, (_, i) => ({ songId: i, title: `曲${String(i).padStart(2, "0")}`, difficulty: "ANOTHER", difficultyLevel: i === 59 ? 11 : 12, notes: NOTES, bpm: "150", wrScore: 2950, kaidenAvg: 2500, coef: 1, mu: -6, sigma: 0.4, residualVar: 0.02 }));

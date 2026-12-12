@@ -10,7 +10,7 @@ import type { IIDXVersion } from "@/types/iidx/version";
 import type { ElementTendency, ElementTendencyResponse, PredictedScoreResponse, TendencySong } from "@/types/stats/elementTendency";
 import type { PredictedScore } from "@/types/songs/tendency";
 import { compareBpi } from "./compare";
-import { buildElementSongs, calculateElementBpis, calculateElementContributions } from "./elements";
+import { buildElementSongs, calculateElementBpis, calculateElementContributions, type Weighted } from "./elements";
 import { fitSkill, predictScore, standardize, type SkillObservation, type SkillSong } from "./skill";
 
 /** 予想を出すのに必要なスコアの数 */
@@ -65,7 +65,7 @@ function predict(song: Song, { skillSongs, features, model }: Model): PredictedS
   return { exScore: rounded, low: Math.round(low), high: Math.round(high), bpi: BpiCalculator.calc(rounded, song) };
 }
 
-const toTendencySong = (song: Song, score: Score | undefined, { strength, share }: ElementValue, predicted: PredictedScore | null): Omit<TendencySong, "contribution"> => ({
+const toTendencySong = (song: Song, score: Score | undefined, { strength, share }: ElementValue, predicted: PredictedScore | null): Omit<TendencySong, "contribution" | "weight"> => ({
   ...song,
   releasedVersion: score?.releasedVersion ?? null,
   logId: score?.logId ?? null,
@@ -156,9 +156,9 @@ export async function getElementTendency(userId: string, version: IIDXVersion, e
   });
 
   const contributions = element && calculateElementContributions(observations, master, masterSongs.get(element) ?? []);
-  const toSong = (s: Song, e: ElementId): TendencySong => {
+  const toSong = (s: Weighted<Song>, e: ElementId): TendencySong => {
     const { value, ratio } = contributions?.get(s.songId) ?? { value: 0, ratio: 0 };
-    return { ...toTendencySong(s, scoreById.get(s.songId), profiles.get(chartKey(s))![e]!, predict(s, model)), contribution: { value: scoreById.has(s.songId) ? value : null, ratio } };
+    return { ...toTendencySong(s, scoreById.get(s.songId), profiles.get(chartKey(s))![e]!, predict(s, model)), weight: s.weight, contribution: { value: scoreById.has(s.songId) ? value : null, ratio } };
   };
 
   return {
