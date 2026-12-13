@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { ChevronRight, Dumbbell, Target } from "lucide-react";
+import { ChevronDown, ChevronRight, Dumbbell, Target } from "lucide-react";
 import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
 import { Button } from "@/components/ui/button";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
@@ -53,22 +53,31 @@ interface TendencyDetailViewProps {
   element: ElementId;
   onRanking: () => void;
   onContribution: () => void;
+  onPick: () => void;
 }
 
-function TendencyDetailView({ data, element, onRanking, onContribution }: TendencyDetailViewProps) {
+function TendencyDetailView({ data, element, onRanking, onContribution, onPick }: TendencyDetailViewProps) {
   const tendency = data.elements.find((e) => e.element === element);
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
     <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
       <div className="flex flex-col @3xl:flex-row @3xl:items-stretch">
-        <div className="flex items-center gap-4 p-4">
+        <button
+          type="button"
+          onClick={onPick}
+          aria-haspopup="dialog"
+          className="element-preview-host flex items-center gap-4 rounded-t-2xl p-4 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary @3xl:rounded-l-2xl @3xl:rounded-tr-none"
+        >
           <ElementPreview element={element} className="h-20" />
           <div className="flex flex-col items-start gap-1.5">
-            <span className="text-base font-bold text-bpim-text">{ELEMENT_LABELS[element]}</span>
+            <span className="flex items-center gap-1 text-base font-bold text-bpim-text">
+              {ELEMENT_LABELS[element]}
+              <ChevronDown className="h-4 w-4 text-bpim-muted" aria-hidden="true" />
+            </span>
             <VerdictBadge verdict={verdict} />
           </div>
-        </div>
+        </button>
         <div className="grid flex-1 grid-cols-2 items-center gap-4 border-t border-bpim-border p-4 @3xl:grid-cols-3 @3xl:border-t-0 @3xl:border-l @3xl:px-6">
           {playedCount === 0 ? (
             <Stat label="eBPI">-</Stat>
