@@ -1,6 +1,6 @@
 import { DashCard } from "@/components/ui/dashcard";
 import { Skeleton } from "@/components/ui/skeleton";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip, { HelpSection } from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import dayjs from "@/lib/dayjs";
 import ArenaChart from "./chart";
@@ -50,42 +50,27 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
 const ArenaHistoryHelpContent = () => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.overviewTitle")}
-        </p>
+    <>
+      <HelpSection title={t("dashboard.arenaHistory.help.overviewTitle")}>
         <p>{t("dashboard.arenaHistory.help.overviewDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.dataTitle")}
-        </p>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.dataTitle")}>
         <p>{t("dashboard.arenaHistory.help.dataDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.chartTitle")}
-        </p>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.chartTitle")}>
         <p>{t("dashboard.arenaHistory.help.chartDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.granularityTitle")}
-        </p>
-        <ul className="space-y-1">
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.granularityTitle")}>
+        <ul className="flex flex-col gap-1">
           <li>{t("dashboard.arenaHistory.help.granularityDay")}</li>
           <li>{t("dashboard.arenaHistory.help.granularityWeek")}</li>
           <li>{t("dashboard.arenaHistory.help.granularitySeason")}</li>
         </ul>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.aggregationTitle")}
-        </p>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.aggregationTitle")}>
         <p>{t("dashboard.arenaHistory.help.aggregationDesc")}</p>
-      </section>
-    </div>
+      </HelpSection>
+    </>
   );
 };
 
@@ -139,7 +124,7 @@ const OfficialArenaHistoryCardUI = ({
   return (
     <DashCard>
       <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <p className="text-sm font-black text-bpim-text">
             {t("dashboard.arenaHistory.title")}
           </p>

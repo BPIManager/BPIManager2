@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import { DashCard } from "@/components/ui/dashcard";
 import { Switch } from "@/components/ui/switch";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -55,7 +55,7 @@ const LogRadarGrowthCard = ({
   return (
     <DashCard>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2.5">
           <h3 className="text-sm font-bold uppercase text-bpim-muted">
             {t("logs.detail.radarGrowth")}
           </h3>

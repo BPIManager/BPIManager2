@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { DashCard } from "@/components/ui/dashcard";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import InfoHint from "@/components/partials/common/InfoHint/ui";
+import HelpTooltip from "@/components/ui/help-tooltip";
 
 export interface SongParamsInfo {
   /** 現行方式の譜面係数。未設定曲は本番実装のデフォルト値。 */
@@ -39,7 +39,7 @@ const ParamItem = ({
   <div className="flex flex-col gap-0.5 rounded-md bg-bpim-surface-2 p-2">
     <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
       {label}
-      <InfoHint label={label} text={hint} />
+      <HelpTooltip label={label}>{hint}</HelpTooltip>
       {badge && (
         <Badge variant="outline" className="ml-auto text-[9px]">
           {badge}

@@ -3,7 +3,7 @@
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import InfoHint from "@/components/partials/common/InfoHint/ui";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import {
   Select,
   SelectContent,
@@ -148,10 +148,7 @@ export const StatsTabView = ({
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted uppercase">
             {t("newBpi.params.mu.label")}
-            <InfoHint
-              label={t("newBpi.params.mu.label")}
-              text={t("newBpi.params.mu.hint")}
-            />
+            <HelpTooltip label={t("newBpi.params.mu.label")}>{t("newBpi.params.mu.hint")}</HelpTooltip>
           </span>
           <span className="font-mono text-sm font-black text-bpim-text">
             {song.mu !== null && song.mu !== undefined
@@ -162,10 +159,7 @@ export const StatsTabView = ({
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted uppercase">
             {t("newBpi.params.sigma.label")}
-            <InfoHint
-              label={t("newBpi.params.sigma.label")}
-              text={t("newBpi.params.sigma.hint")}
-            />
+            <HelpTooltip label={t("newBpi.params.sigma.label")}>{t("newBpi.params.sigma.hint")}</HelpTooltip>
           </span>
           <span className="font-mono text-sm font-black text-bpim-text">
             {song.sigma !== null && song.sigma !== undefined
