@@ -15,6 +15,7 @@ A web application for tracking and analyzing **BPI (Beat Power Indicator)** scor
 | Data Fetching    | SWR                                                                   |
 | Cron Jobs        | node-cron (sitemap, Arena metrics/distribution, Radar & song ranking caches) |
 | Testing          | Vitest                                                                |
+| UI Workbench     | Storybook 11 (`@storybook/nextjs-vite`)                               |
 
 ## Features
 
@@ -116,6 +117,8 @@ Open [https://localhost:3000](https://localhost:3000) in your browser. Accept th
 | `pnpm test:unit`             | Run only unit tests (no external dependencies required)       |
 | `pnpm test:integration`      | Run integration tests (requires a running dev server etc.)    |
 | `pnpm test:ui`               | Run tests with the Vitest UI                                  |
+| `pnpm storybook`             | Start Storybook at http://localhost:6006                      |
+| `pnpm build-storybook`       | Build a static Storybook into `storybook-static/`             |
 | `pnpm fetch-arena-metadata`  | Fetch Arena metadata via `scripts/fetchArenaMetadata.ts`      |
 
 ## Project Structure
@@ -165,6 +168,7 @@ src/
 │                                #   all-scores, ranking, notifications, iidx-tower, tickets, ...
 ├── schemas/              # Zod request/response schemas, grouped by domain
 ├── services/             # SWR fetchers / Next.js API request helpers
+├── stories/              # Storybook stories not tied to one component (design tokens, ...)
 ├── styles/               # Global styles (Tailwind CSS v4)
 ├── types/                # Type definitions (db.ts is maintained by hand alongside schema changes)
 └── utils/                # Pure function utilities
@@ -176,6 +180,19 @@ test/
 ├── unit/                 # No external dependencies (day-to-day: `pnpm test:unit`)
 └── integration/          # Requires a running dev server etc.
 ```
+
+## Storybook
+
+Storybook is the workbench for building UI components on their own and checking how they look.
+
+```bash
+pnpm storybook   # http://localhost:6006
+```
+
+- Stories live next to their component as `*.stories.tsx`. Stories that cover the whole app, such as design tokens, go in `src/stories/`.
+- Storybook loads `src/styles/globals.css`. Use the **Theme** menu in the toolbar to switch between the app's themes (`data-theme`).
+- Write components so they only display data: they get it through props and do not call SWR, Firebase or the API themselves. Then a story needs no mocks.
+- Every story has its own URL (`/iframe.html?id=<story-id>&globals=theme:<theme>`), so you can open or screenshot a single state.
 
 ## Background Jobs
 
