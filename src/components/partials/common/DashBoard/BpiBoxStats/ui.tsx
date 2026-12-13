@@ -14,7 +14,7 @@ import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
 import { DashCard } from "@/components/ui/dashcard";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
 
@@ -169,7 +169,7 @@ const BpiBoxStatsChart = ({
   return (
     <DashCard className="h-105 flex flex-col">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <h3 className="text-sm font-bold uppercase text-bpim-muted">
             {TITLE_MAP[groupBy]}
           </h3>

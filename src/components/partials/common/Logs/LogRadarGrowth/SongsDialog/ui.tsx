@@ -1,4 +1,4 @@
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
@@ -84,7 +84,7 @@ export const SongsTable = ({
         <span>{t("logs.detail.radarGrowth.songs.song")}</span>
         <span className="text-right">{t("logs.detail.radarGrowth.before")}</span>
         <span className="text-right">{t("logs.detail.radarGrowth.after")}</span>
-        <span className="flex items-center justify-end gap-1">
+        <span className="flex items-center justify-end gap-2">
           {t("logs.detail.radarGrowth.songs.impact")}
           <HelpTooltip align="right">
             {t("logs.detail.radarGrowth.songs.impactHelp")}

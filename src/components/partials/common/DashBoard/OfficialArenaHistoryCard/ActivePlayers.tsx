@@ -1,7 +1,7 @@
 ﻿import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
 
 const COUNT_COLOR: [number, string][] = [
@@ -29,12 +29,12 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
   return (
     <div className="mt-3">
       <div className="mb-1.5 flex items-center justify-between">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <span className="text-[10px] font-bold text-bpim-muted">
             {t("dashboard.arenaHistory.active.title")}
           </span>
           <HelpTooltip>
-            <div className="space-y-1.5 text-[11px]">
+            <div className="flex flex-col gap-1.5">
               <p>{t("dashboard.arenaHistory.active.help.algo")}</p>
               <p>{t("dashboard.arenaHistory.active.help.scope")}</p>
             </div>

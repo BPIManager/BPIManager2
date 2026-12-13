@@ -1,6 +1,6 @@
 ﻿import { ReactNode } from "react";
 import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
 import { DashCard } from "@/components/ui/dashcard";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -29,7 +29,7 @@ export const LabelWithTooltip = ({
   }
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-2">
       <span className="text-sm font-bold text-bpim-text tracking-tighter whitespace-nowrap">
         {label}
       </span>

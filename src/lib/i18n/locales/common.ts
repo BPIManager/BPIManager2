@@ -19,6 +19,7 @@ export const commonTranslations = {
   },
   "common.save": { ja: "保存", en: "Save", "zh-TW": "儲存", ko: "저장" },
   "common.close": { ja: "閉じる", en: "Close", "zh-TW": "關閉", ko: "닫기" },
+  "common.help": { ja: "ヘルプ", en: "Help", "zh-TW": "說明", ko: "도움말" },
   "common.back": { ja: "戻る", en: "Back", "zh-TW": "返回", ko: "뒤로" },
   "common.open": { ja: "開く", en: "Open", "zh-TW": "開啟", ko: "열기" },
   "common.manage": { ja: "管理", en: "Manage", "zh-TW": "管理", ko: "관리" },

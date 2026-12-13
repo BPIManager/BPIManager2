@@ -10,7 +10,7 @@ import { DashCard } from "@/components/ui/dashcard";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { invalidateDashboardRankingCache } from "@/hooks/stats/dashboardRankingCache";
 import { Settings2 } from "lucide-react";
