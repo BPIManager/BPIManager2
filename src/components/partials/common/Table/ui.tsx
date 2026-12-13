@@ -115,6 +115,8 @@ const SongItem = ({
       className={cn(
         "relative w-full mb-2 cursor-pointer transition-colors duration-200 overflow-hidden rounded-sm",
         "bg-bpim-surface hover:bg-bpim-overlay",
+        // 傾向の一覧では、未プレーの曲を薄くしてプレー済みの曲を目立たせる
+        song.tendency && song.exScore === null && "opacity-50",
       )}
     >
       <div
