@@ -615,16 +615,16 @@ export const pagesTranslations = {
   },
 
   "page.tendency.title": {
-    ja: "得意・苦手傾向",
-    en: "Strengths & Weaknesses",
-    "zh-TW": "擅長與不擅長",
-    ko: "강점·약점",
+    ja: "譜面傾向別実力分析",
+    en: "Skill by Chart Type",
+    "zh-TW": "譜面類型別實力分析",
+    ko: "채보 유형별 실력 분석",
   },
   "page.tendency.desc": {
-    ja: "☆12の譜面の傾向ごとに、得意・苦手と総合BPIを見られます。",
-    en: "See your strengths, weaknesses and Total BPI by ☆12 chart type.",
-    "zh-TW": "依☆12譜面的類型，查看擅長、不擅長與總合BPI。",
-    ko: "☆12 채보의 유형별로 강점·약점과 종합 BPI를 볼 수 있습니다.",
+    ja: "譜面の傾向ごとの得意・苦手を分析し、練習曲を探す",
+    en: "Analyze your strengths and weaknesses by chart type and find songs to practice",
+    "zh-TW": "分析各譜面類型的擅長與不擅長，尋找練習曲",
+    ko: "채보 유형별 강점·약점을 분석하고 연습곡을 찾기",
   },
   "page.aaaTable.title": {
     ja: "AAA達成難易度表",

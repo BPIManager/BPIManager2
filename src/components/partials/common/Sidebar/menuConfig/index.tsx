@@ -15,7 +15,6 @@ import {
   BarChart2,
   Ticket,
   Clapperboard,
-  Target,
   Plug,
   LucideIcon,
 } from "lucide-react";
@@ -71,7 +70,7 @@ export const getAnalyticsMenuItems = (t: T, userId?: string) => [
     : []),
 ];
 
-export const getBetaMenuItems = (t: T, userId?: string) => [
+export const getBetaMenuItems = (t: T) => [
   { label: t("nav.songs"), icon: Music, href: "/songs" },
   {
     label: t("nav.allSongs"),
@@ -80,7 +79,6 @@ export const getBetaMenuItems = (t: T, userId?: string) => [
   },
   { label: t("nav.tickets"), icon: Ticket, href: "/tickets" },
   { label: t("nav.videoAnalysis"), icon: Clapperboard, href: "/video-analysis" },
-  ...(userId ? [{ label: t("nav.tendency"), icon: Target, href: `/users/${userId}/tendency/${latestVersion}` }] : []),
 ];
 
 export const getInfoMenuItems = (t: T) => [

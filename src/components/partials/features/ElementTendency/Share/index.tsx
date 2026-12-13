@@ -5,7 +5,7 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useUser } from "@/contexts/users/UserContext";
 
-/** ログイン中のユーザー本人の得意・苦手傾向ページへ移動する。未ログインならログイン画面を出す */
+/** ログイン中のユーザー本人の譜面傾向別実力分析ページへ移動する。未ログインならログイン画面を出す */
 function TendencyShare() {
   const router = useRouter();
   const { user, isLoading } = useUser();

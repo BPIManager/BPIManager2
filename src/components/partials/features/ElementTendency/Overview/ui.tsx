@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { ElementTendency, ElementTendencyResponse } from "@/types/stats/elementTendency";
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
+import { cn } from "@/lib/utils";
 import { GapBar, RankText, VerdictBadge } from "../parts";
 
 export function VersionSelect({ version, onChange }: { version: string; onChange: (v: string) => void }) {
@@ -67,22 +68,34 @@ function ElementRow({ tendency, max, href }: { tendency: ElementTendency; max: n
   );
 }
 
+function ListHeader({ className }: { className?: string }) {
+  return (
+    <div className={cn(ROW_GRID, "border-b border-bpim-border py-2 text-xs text-bpim-muted", className)}>
+      <span className="col-span-2">傾向</span>
+      <span className="hidden @2xl:block">☆12全体の平均BPIとの差</span>
+      <span className="text-right">eBPI</span>
+      <span />
+    </div>
+  );
+}
+
+/** 広い画面では、並び順の前半を左、後半を右の 2 列に分ける。狭い画面では 1 列につなげる */
 function TendencyOverviewView({ data, userId }: { data: ElementTendencyResponse; userId: string }) {
   const rows = sortTendencies(data.elements);
   const max = Math.max(MIN_GAP_SCALE, ...rows.map((e) => Math.abs(e.bpiGap ?? 0)));
+  const half = Math.ceil(rows.length / 2);
   return (
-    <div className="overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface">
-      <div className={`${ROW_GRID} border-b border-bpim-border py-2 text-xs text-bpim-muted`}>
-        <span className="col-span-2">傾向</span>
-        <span className="hidden @2xl:block">☆12全体の平均BPIとの差</span>
-        <span className="text-right">eBPI</span>
-        <span />
-      </div>
-      <ul className="flex flex-col divide-y divide-bpim-border">
-        {rows.map((e) => (
-          <ElementRow key={e.element} tendency={e} max={max} href={tendencyHref(userId, data.version, e.element)} />
-        ))}
-      </ul>
+    <div className="grid overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface @3xl/tendency:grid-cols-2 @3xl/tendency:divide-x @3xl/tendency:divide-bpim-border">
+      {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
+        <div key={i} className="@container min-w-0">
+          <ListHeader className={i === 1 ? "hidden @3xl/tendency:grid" : undefined} />
+          <ul className={cn("flex flex-col divide-y divide-bpim-border", i === 1 && "border-t border-bpim-border @3xl/tendency:border-t-0")}>
+            {column.map((e) => (
+              <ElementRow key={e.element} tendency={e} max={max} href={tendencyHref(userId, data.version, e.element)} />
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

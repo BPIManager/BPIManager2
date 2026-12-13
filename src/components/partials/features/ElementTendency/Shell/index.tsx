@@ -13,7 +13,7 @@ interface TendencyShellProps {
   children: ReactNode;
 }
 
-/** 得意・苦手傾向のページの殻。自分のページとほかのユーザーのページで外枠を変える */
+/** 譜面傾向別実力分析のページの殻。自分のページとほかのユーザーのページで外枠を変える */
 function TendencyShell({ userId, title, description, children }: TendencyShellProps) {
   const isOwn = useIsOwnProfile(userId);
 
@@ -30,10 +30,10 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <div className="flex flex-col gap-4">
-        <h1 className="text-xl font-bold text-bpim-text">{title}</h1>
+      <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6">
+        <h1 className="text-sm font-bold text-bpim-text">{title}</h1>
         {children}
-      </div>
+      </section>
     </UserProfileLayout>
   );
 }

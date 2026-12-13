@@ -10,7 +10,7 @@ export type ElementSortKey = `el_${ElementId}`;
 
 export const ELEMENT_SORT_OPTIONS = SONG_ELEMENTS.map((e) => ({ value: `el_${e}` as ElementSortKey, label: ELEMENT_LABELS[e], element: e }));
 
-/** 得意・苦手傾向を出すレベル */
+/** 譜面傾向別実力分析を出すレベル */
 export const TENDENCY_LEVEL = 12;
 
 /** 楽曲詳細の Song タブ（予想スコア・傾向・練習曲）を出すレベル */
