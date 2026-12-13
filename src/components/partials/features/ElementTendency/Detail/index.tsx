@@ -8,6 +8,7 @@ import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { goalCandidates } from "@/utils/goals/tendencyGoal";
 import { toSongTendencies } from "@/utils/stats/elementTendency";
 import ContributionDialog from "../ContributionDialog";
+import ElementPicker from "../ElementPicker";
 import GoalImport from "../GoalImport";
 import PracticeDialog from "../PracticeDialog";
 import RankingDialog from "../RankingDialog";
@@ -24,7 +25,7 @@ interface TendencyDetailProps {
 function TendencyDetail({ userId, version, element }: TendencyDetailProps) {
   const isOwn = useIsOwnProfile(userId);
   const { data, isLoading, isError, mutate } = useElementTendency(userId, version, element);
-  const [dialog, setDialog] = useState<"import" | "practice" | "ranking" | "contribution" | null>(null);
+  const [dialog, setDialog] = useState<"import" | "practice" | "ranking" | "contribution" | "pick" | null>(null);
   const close = () => setDialog(null);
   const label = ELEMENT_LABELS[element];
   const songs = useMemo(() => data?.songs ?? [], [data]);
@@ -37,12 +38,13 @@ function TendencyDetail({ userId, version, element }: TendencyDetailProps) {
   if (isLoading || !data) return <TendencyDetailSkeleton />;
   return (
     <div className="flex flex-col gap-4">
-      <TendencyDetailView data={data} element={element} onRanking={() => setDialog("ranking")} onContribution={() => setDialog("contribution")} />
+      <TendencyDetailView data={data} element={element} onRanking={() => setDialog("ranking")} onContribution={() => setDialog("contribution")} onPick={() => setDialog("pick")} />
       <SongListActions needsMoreScores={!songs.some((s) => s.predicted)} onPractice={() => setDialog("practice")} onImport={canImport ? () => setDialog("import") : undefined} />
       <SongsTable userId={userId} version={version} tendencies={tendencies} onScoreSaved={() => void mutate()} />
       {dialog === "import" && <GoalImport label={label} candidates={candidates} tendencies={tendencies} onClose={close} />}
       {dialog === "practice" && <PracticeDialog element={element} onClose={close} />}
       {dialog === "contribution" && <ContributionDialog element={element} songs={songs} totalBpi={data.elements.find((e) => e.element === element)!.totalBpi} onClose={close} />}
+      {dialog === "pick" && <ElementPicker userId={userId} version={version} element={element} elements={data.elements} onClose={close} />}
       {dialog === "ranking" && <RankingDialog userId={userId} version={version} element={element} onClose={close} />}
     </div>
   );

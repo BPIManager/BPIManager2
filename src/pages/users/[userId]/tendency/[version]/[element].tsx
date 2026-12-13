@@ -1,4 +1,3 @@
-import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { useRouter } from "next/router";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
@@ -13,10 +12,9 @@ export default function TendencyElementPage() {
   const { t } = useTranslation();
   if (!router.isReady || isLoading) return null;
   const { userId, version, element } = router.query as Record<string, string>;
-  const title = isSongElement(element) ? `${ELEMENT_LABELS[element]}譜面に対する実力` : t("page.tendency.title");
 
   return (
-    <TendencyShell userId={userId} title={title}>
+    <TendencyShell userId={userId} title={t("page.tendency.title")}>
       {isSongElement(element) ? <TendencyDetail key={element} userId={userId} version={version} element={element} /> : <FetchErrorState error={{ status: 404 }} className="min-h-64" />}
     </TendencyShell>
   );
