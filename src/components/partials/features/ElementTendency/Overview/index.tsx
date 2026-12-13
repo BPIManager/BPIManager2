@@ -7,13 +7,13 @@ import EbpiGuide from "../EbpiGuide";
 import TendencyOverviewSkeleton from "./skeleton";
 import TendencyOverviewView, { VersionSelect } from "./ui";
 
-/** 得意・苦手傾向。要素ごとの総合 BPI・順位・得意苦手を一覧にする */
+/** 譜面傾向別実力分析。要素ごとの総合 BPI・順位・得意苦手を一覧にする */
 function TendencyOverview({ userId, version }: { userId: string; version: string }) {
   const router = useRouter();
   const { data, isLoading, isError } = useElementTendency(userId, version);
 
   return (
-    <div className="@container flex flex-col gap-4">
+    <div className="@container/tendency flex flex-col gap-4">
       <div className="flex items-end gap-2">
         <VersionSelect version={version} onChange={(v) => router.push(tendencyHref(userId, v))} />
         <EbpiGuide />

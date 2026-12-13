@@ -12,6 +12,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Target,
+  ScanSearch,
   ListMusic,
 } from "lucide-react";
 
@@ -60,7 +61,7 @@ const SidebarContent = ({
 
   const rivalMenuItems = getRivalMenuItems(t);
   const analyticsMenuItems = getAnalyticsMenuItems(t, user?.userId);
-  const betaMenuItems = getBetaMenuItems(t, user?.userId);
+  const betaMenuItems = getBetaMenuItems(t);
   const feedback = useFeedback();
   const infoMenuItems = getInfoMenuItems(t);
 
@@ -123,6 +124,15 @@ const SidebarContent = ({
             label: t("nav.goalManagement"),
             icon: Target,
             href: "/optimizer",
+          }}
+          expanded={expanded}
+          onClose={onClose}
+        />
+        <MenuItemButton
+          item={{
+            label: t("nav.tendency"),
+            icon: ScanSearch,
+            href: user?.userId ? `/users/${user.userId}/tendency/${latestVersion}` : "/tendency",
           }}
           expanded={expanded}
           onClose={onClose}

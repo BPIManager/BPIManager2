@@ -13,7 +13,7 @@ export default function TendencyElementPage() {
   const { t } = useTranslation();
   if (!router.isReady || isLoading) return null;
   const { userId, version, element } = router.query as Record<string, string>;
-  const title = isSongElement(element) ? `${ELEMENT_LABELS[element]}の傾向` : t("page.tendency.title");
+  const title = isSongElement(element) ? `${ELEMENT_LABELS[element]}譜面に対する実力` : t("page.tendency.title");
 
   return (
     <TendencyShell userId={userId} title={title}>

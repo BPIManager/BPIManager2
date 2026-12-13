@@ -67,10 +67,10 @@ export const navTranslations = {
     ko: "내 역대 지역별",
   },
   "nav.tendency": {
-    ja: "得意・苦手傾向",
-    en: "Strengths & Weaknesses",
-    "zh-TW": "擅長與不擅長",
-    ko: "강점·약점",
+    ja: "譜面傾向別実力分析",
+    en: "Skill by Chart Type",
+    "zh-TW": "譜面類型別實力分析",
+    ko: "채보 유형별 실력 분석",
   },
   "nav.goalManagement": {
     ja: "目標管理",
