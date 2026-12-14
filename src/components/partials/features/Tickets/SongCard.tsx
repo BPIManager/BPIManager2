@@ -96,6 +96,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             {onOpenChart && (
               <Button
                 variant="unstyled"
+                radius="control"
                 type="button"
                 onClick={onOpenChart}
                 borderSide="all"

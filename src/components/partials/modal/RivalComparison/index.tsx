@@ -190,6 +190,7 @@ const RivalComparisonModal = ({
                   <RadarSectionChart
                     data={viewerRadar}
                     rivalData={compare.radar}
+                    className="h-full"
                   />
                 </Inline>
               </Stack>
@@ -233,6 +234,7 @@ const RivalComparisonModal = ({
                     data={{}}
                     rivalData={rivalRadarData}
                     rivalOnly
+                    className="h-full"
                   />
                 </Inline>
               </Stack>

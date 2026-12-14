@@ -371,6 +371,7 @@ export function ChartButton({ onClick }: { onClick: () => void }) {
   return (
     <Button
       variant="unstyled"
+      radius="control"
       type="button"
       onClick={onClick}
       borderSide="all"

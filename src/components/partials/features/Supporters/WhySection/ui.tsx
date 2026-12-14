@@ -57,6 +57,7 @@ const WhySection = () => {
               <Inline paddingTop="md" gap="lg" wrap align="stretch">
                 <Button
                   variant="unstyled"
+                  radius="control"
                   type="button"
                   onClick={() =>
                     document
@@ -82,6 +83,7 @@ const WhySection = () => {
                 </Button>
                 <Button
                   variant="unstyled"
+                  radius="control"
                   type="button"
                   onClick={() =>
                     document

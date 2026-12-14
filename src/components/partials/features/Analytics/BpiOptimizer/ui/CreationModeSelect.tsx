@@ -73,6 +73,7 @@ const CreationModeSelect = ({
         return (
           <Button
             variant="unstyled"
+            radius="control"
             key={card.key}
             disabled={isLoading}
             onClick={() => {

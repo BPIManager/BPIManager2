@@ -6,7 +6,7 @@ export const RivalHeaderSkeleton = () => (
   <Stack gap="xl" fullWidth>
     <Stack gap="xl" align="center" rowAt="md">
       <Skeleton className="h-24 w-24 rounded-full shrink-0" />
-      <Stack gap="md" align="center" grow rowAlign="start" rowAt="md">
+      <Stack gap="md" align="center" grow mdAlign="start">
         <Skeleton className="h-6 w-32" />
         <Skeleton className="h-3 w-24" />
         <Inline gap="md" align="stretch">

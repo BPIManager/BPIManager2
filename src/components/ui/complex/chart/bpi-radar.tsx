@@ -244,8 +244,12 @@ export const BpiRadarPlot = ({
   const id = useId();
 
   const chartData = useMemo(() => {
-    const categories =
-      rivalOnly && rivalData ? Object.keys(rivalData) : Object.keys(data);
+    const categories = Array.from(
+      new Set([
+        ...Object.keys(data).map((key) => key.toUpperCase()),
+        ...Object.keys(rivalData ?? {}).map((key) => key.toUpperCase()),
+      ]),
+    );
 
     const getBpiValue = (obj: RadarInput, key: string): number => {
       const val = obj[key] ?? obj[key.toUpperCase()] ?? obj[key.toLowerCase()];
@@ -275,7 +279,7 @@ export const BpiRadarPlot = ({
       isMeMax: d.value === meMax && meMax > floor,
       isRivalMax: rivalData && d.rivalValue === rivalMax && rivalMax > floor,
     }));
-  }, [data, rivalData, rivalOnly]);
+  }, [data, rivalData]);
 
   const domain = useMemo(() => {
     if (domainOverride) return domainOverride;
@@ -364,9 +368,9 @@ export const BpiRadarPlot = ({
   );
 };
 
-export default function BpiRadar(props: BpiRadarProps) {
+export default function BpiRadar({ className, ...props }: BpiRadarProps & { className?: string }) {
   return (
-    <figure aria-label="BPI レーダー" className="h-80 min-w-0">
+    <figure aria-label="BPI レーダー" className={cn("h-80 w-full min-w-0", className)}>
       <BpiRadarPlot {...props} />
     </figure>
   );

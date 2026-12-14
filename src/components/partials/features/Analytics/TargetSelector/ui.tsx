@@ -167,6 +167,7 @@ export const RivalPickList = ({
             return (
               <Button
                 variant="unstyled"
+                radius="control"
                 key={rival.userId}
                 onClick={() => onSelect(rival.userId, rival.userName)}
                 borderSide="all"

@@ -217,6 +217,7 @@ const AAATableFilter = ({
             {goal === "custom" && (
               <Button
                 variant="unstyled"
+                radius="control"
                 type="button"
                 onClick={() => setModalOpen(true)}
                 textSize="10px"

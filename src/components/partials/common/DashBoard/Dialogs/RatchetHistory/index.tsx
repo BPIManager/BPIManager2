@@ -139,6 +139,7 @@ export const RatchetHistoryDialog = ({
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
               <Button
                 variant="unstyled"
+                radius="control"
                 key={value}
                 onClick={() => onGroupByChange(value)}
                 paddingX={"md"}

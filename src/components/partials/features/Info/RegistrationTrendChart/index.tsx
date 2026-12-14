@@ -75,6 +75,7 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
           {(["day", "week", "month"] as const).map((g) => (
             <Button
               variant="unstyled"
+              radius="control"
               key={g}
               onClick={() => setGroupBy(g)}
               paddingX={"md"}

@@ -32,6 +32,7 @@ function PeriodTabs({
       {PERIODS.map((p) => (
         <Button
           variant="unstyled"
+          radius="control"
           key={p}
           onClick={() => onChange(p)}
           paddingX={"md"}

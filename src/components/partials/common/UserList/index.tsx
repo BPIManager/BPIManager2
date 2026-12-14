@@ -89,6 +89,7 @@ const UserRecommendationList = () => {
               {o === "distance" && (
                 <Button
                   variant="unstyled"
+                  radius="control"
                   onClick={handleShuffle}
                   borderSide="all"
                   borderColor="default"

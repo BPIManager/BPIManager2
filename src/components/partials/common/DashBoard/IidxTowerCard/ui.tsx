@@ -421,6 +421,7 @@ const IidxTowerCard = ({
       <Inline gap="none" align="center" justify="end" marginTop="md">
         <Button
           variant="unstyled"
+          radius="control"
           onClick={() => setIsExpanded(!isExpanded)}
           background="surface-3"
           textSize="10px"

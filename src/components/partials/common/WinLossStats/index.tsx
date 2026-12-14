@@ -372,6 +372,7 @@ const WinLossStats = ({
                 >
                   <Button
                     variant="unstyled"
+                    radius="control"
                     onClick={() => toggleLevel(lv)}
                     borderSide="all"
                     borderColor="default"

@@ -227,7 +227,7 @@ const ChartBarUnit = ({
       <PopoverContent
         side="top"
         aria-label={heading}
-        className="w-max max-w-60 gap-1 px-3 py-2 text-xs"
+        className="w-48 max-w-[calc(100vw-2rem)] gap-1 px-3 py-2 text-xs"
         onPointerEnter={() => clearTimeout(timer.current)}
         onPointerLeave={closeOnLeave}
         onOpenAutoFocus={(event) => {
@@ -250,21 +250,14 @@ const ChartBarUnit = ({
         )}
         {action && (
           <Button
-            variant="unstyled"
+            size="xs"
             type="button"
             onClick={() => {
               onOpenChange(false);
               action.onClick();
             }}
-            background="primary"
-            textSize="xs"
-            foreground="white"
-            transition="colors"
-            hoverBackground="primary-strong"
             marginTop="xs"
-            paddingX="md"
-            paddingY="xs"
-            weight="bold"
+            fullWidth
           >
             {action.label}
           </Button>

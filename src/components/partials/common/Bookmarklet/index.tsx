@@ -250,6 +250,7 @@ const CopyCodeButton = () => {
     <Button
       variant="unstyled"
       className="inline-flex"
+      radius="control"
       onClick={handleCopy}
       hoverBackground="primary"
       borderSide="all"

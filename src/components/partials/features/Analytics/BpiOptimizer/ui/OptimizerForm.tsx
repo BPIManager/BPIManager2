@@ -153,6 +153,7 @@ const DatasetSection = ({
         </Text>
         <Button
           variant="unstyled"
+          radius="control"
           type="button"
           onClick={() => setPickerOpen(true)}
           borderSide="all"

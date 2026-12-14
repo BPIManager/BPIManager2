@@ -28,29 +28,20 @@ const PieTooltipContent = ({
   const action = rawLabel !== undefined ? getAction?.(rawLabel) : undefined;
   const percent = total > 0 ? (value / total) * 100 : 0;
   return (
-    <div className="rounded-md border border-bpim-border bg-bpim-surface px-2 py-1 text-xs shadow">
+    <div className="flex w-48 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-lg bg-bpim-surface-2 px-3 py-2 text-xs text-bpim-text shadow-md ring-1 ring-bpim-border">
       <Text variant="inherit" weight="bold">
         {name}
       </Text>
-      <Text variant="inherit" color="muted" marginStart="md">
+      <Text variant="inherit" color="muted">
         {value} ({percent.toFixed(1)}%)
       </Text>
       {action && (
         <Button
-          variant="unstyled"
+          size="xs"
           type="button"
           onClick={action.onClick}
-          display="block"
-          background="primary"
-          textSize="xs"
-          foreground="white"
-          transition="colors"
-          hoverBackground="primary-strong"
           marginTop="xs"
-          paddingX="md"
-          paddingY="xs"
           fullWidth
-          weight="bold"
         >
           {action.label}
         </Button>

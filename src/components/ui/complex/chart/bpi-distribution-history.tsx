@@ -214,6 +214,7 @@ const BpiDistributionHistory = ({
             {(["day", "week", "month"] as const).map((v) => (
               <Button
                 variant="unstyled"
+                radius="control"
                 key={v}
                 type="button"
                 aria-pressed={groupBy === v}

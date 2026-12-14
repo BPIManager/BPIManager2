@@ -48,8 +48,7 @@ export const RivalHeader = ({
           align="center"
           minWidth="0"
           grow
-          rowAlign="start"
-          rowAt="md"
+          mdAlign="start"
         >
           <Inline
             mdJustify="start"

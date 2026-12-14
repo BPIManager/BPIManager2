@@ -69,6 +69,7 @@ function StatButton({
   return (
     <Button
       variant="unstyled"
+      radius="control"
       type="button"
       onClick={onClick}
       surface="raised"

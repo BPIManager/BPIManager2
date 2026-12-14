@@ -56,6 +56,7 @@ function SongNoteCard({
       {spot && onSpot && (
         <Button
           variant="unstyled"
+          radius="control"
           type="button"
           onClick={() => onSpot(spot)}
           self="start"

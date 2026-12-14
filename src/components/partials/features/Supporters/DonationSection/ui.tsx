@@ -224,6 +224,7 @@ const DonationSection = () => {
                       ).map(({ label, address }) => (
                         <Button
                           variant="unstyled"
+                          radius="control"
                           key={label}
                           type="button"
                           onClick={() => {
@@ -297,6 +298,7 @@ const DonationSection = () => {
                       </Inline>
                       <Button
                         variant="unstyled"
+                        radius="control"
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(

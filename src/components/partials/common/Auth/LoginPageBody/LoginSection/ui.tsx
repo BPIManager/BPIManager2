@@ -54,6 +54,7 @@ const LoginSection = () => {
     <div className="mx-auto w-full max-w-sm">
       <Button
         variant="unstyled"
+        radius="control"
         onClick={() => authActions.signInWithGoogle()}
         position="relative"
         background="white"
@@ -101,6 +102,7 @@ const LoginSection = () => {
       <Grid gap="lg" columns={2}>
         <Button
           variant="unstyled"
+          radius="control"
           onClick={() => authActions.signInWithTwitter()}
           borderSide="all"
           borderColor="default"
@@ -123,6 +125,7 @@ const LoginSection = () => {
         </Button>
         <Button
           variant="unstyled"
+          radius="control"
           onClick={() => authActions.signInWithLINE()}
           borderColor="line-soft"
           background="line-faint"
@@ -153,6 +156,7 @@ const LoginSection = () => {
         </Button>
         <Button
           variant="unstyled"
+          radius="control"
           onClick={() => setIsEmailModalOpen(true)}
           borderSide="all"
           borderColor="default"
