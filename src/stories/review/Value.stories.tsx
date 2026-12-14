@@ -15,7 +15,7 @@ import MatchResultBadge from "@/components/ui/complex/value/match-result-badge";
 import ScoreDelta from "@/components/ui/complex/value/score-delta";
 import StatValue from "@/components/ui/complex/value/stat-value";
 import LegacyPrivateAccountBadge from "@/components/partials/common/Badge/PrivateAccountBadge";
-import LegacyArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import LegacyArenaClassBadge from "./legacy/arena-class-badge";
 import PrivateAccountBadge from "@/components/ui/complex/value/private-account-badge";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import ReviewComparison, { type ReviewCase } from "./ReviewComparison";
@@ -29,7 +29,7 @@ const cases: ReviewCase[] = [
   },
   {
     label: "ARENA クラス",
-    sources: ["common/Badge/ArenaClassBadge/index.tsx", "common/Profile/Sidebar/index.tsx"],
+    sources: ["src/stories/review/legacy/arena-class-badge.tsx", "common/Profile/Sidebar/index.tsx"],
     current: <div className="flex items-center gap-2"><LegacyArenaClassBadge arenaClass="A1" contained /><LegacyArenaClassBadge arenaClass="B1" /></div>,
     proposal: <div className="flex items-center gap-2"><ArenaClassBadge arenaClass="A1" /><ArenaClassBadge arenaClass="B1" /></div>,
   },

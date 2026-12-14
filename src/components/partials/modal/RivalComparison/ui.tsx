@@ -6,7 +6,7 @@ import FollowSection from "@/components/partials/common/FollowSection";
 
 import { UserProfileData } from "@/types/users/profile";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface RivalHeaderProps {

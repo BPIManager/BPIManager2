@@ -9,7 +9,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import BpiHistoryTable from "./bpiTable";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import PrivateAccountBadge from "@/components/partials/common/Badge/PrivateAccountBadge";
 import {
   Tooltip,

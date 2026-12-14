@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Link from "next/link";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import PrivateAccountBadge from "@/components/partials/common/Badge/PrivateAccountBadge";
 
 interface FollowUser {
