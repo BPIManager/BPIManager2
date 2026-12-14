@@ -15,29 +15,31 @@ export interface SelectOption {
   className?: string;
 }
 
-export interface SelectControlProps
-  extends Pick<ComponentProps<typeof Select>, "value" | "onValueChange" | "disabled"> {
-  options: readonly SelectOption[];
+interface SelectMenuProps
+  extends Pick<ComponentProps<typeof Select>, "value" | "onValueChange" | "disabled" | "onOpenChange"> {
   label?: string;
   placeholder?: string;
   id?: string;
   size?: "sm" | "default";
   tone?: "background";
   className?: string;
+}
+
+export interface SelectControlProps extends SelectMenuProps {
+  options: readonly SelectOption[];
   itemClassName?: string;
 }
 
-export default function SelectControl({
-  options,
+export function SelectMenu({
   label,
   placeholder,
   id,
   size,
   tone,
   className,
-  itemClassName,
+  children,
   ...props
-}: SelectControlProps) {
+}: SelectMenuProps & { children: ReactNode }) {
   const background = tone === "background" ? "bg-bpim-bg" : undefined;
 
   return (
@@ -50,18 +52,24 @@ export default function SelectControl({
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent className={background}>
-        {options.map(({ value, label, disabled, className }) => (
-          <SelectItem
-            key={value}
-            value={value}
-            disabled={disabled}
-            className={cn(itemClassName, className)}
-          >
-            {label}
-          </SelectItem>
-        ))}
-      </SelectContent>
+      <SelectContent className={background}>{children}</SelectContent>
     </Select>
+  );
+}
+
+export default function SelectControl({ options, itemClassName, ...props }: SelectControlProps) {
+  return (
+    <SelectMenu {...props}>
+      {options.map(({ value, label, disabled, className }) => (
+        <SelectItem
+          key={value}
+          value={value}
+          disabled={disabled}
+          className={cn(itemClassName, className)}
+        >
+          {label}
+        </SelectItem>
+      ))}
+    </SelectMenu>
   );
 }

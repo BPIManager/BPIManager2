@@ -2,6 +2,7 @@ import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
 import { Switch } from "@/components/ui/switch";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ExportState } from "@/hooks/videoAnalysis/useExportVideo";
 import type {
@@ -211,47 +212,33 @@ export default function ExportPanelView({
             checked={clip.good}
             onChange={(v) => onClip({ ...clip, good: v })}
           />
-          <Inline asChild gap="md" align="center" textSize="xs">
-            <Text as="label" variant="inherit">
-              <Text variant="inherit" color="muted">
-                {t("videoAnalysis.export.clips.pad")}
-              </Text>
-              <select
-                value={clip.padMs}
-                onChange={(e) =>
-                  onClip({ ...clip, padMs: Number(e.target.value) })
-                }
-                className="h-8 rounded-lg border border-bpim-border bg-bpim-bg px-2 text-xs"
-              >
-                {[1000, 1500, 2000].map((v) => (
-                  <option key={v} value={v}>
-                    {tFormat("videoAnalysis.export.clips.padValue", {
-                      n: v / 1000,
-                    })}
-                  </option>
-                ))}
-              </select>
-            </Text>
+          <Inline gap="md" align="center">
+            <Text variant="supporting">{t("videoAnalysis.export.clips.pad")}</Text>
+            <SelectControl
+              label={t("videoAnalysis.export.clips.pad")}
+              value={String(clip.padMs)}
+              onValueChange={(value) => onClip({ ...clip, padMs: Number(value) })}
+              tone="background"
+              className="text-xs"
+              options={[1000, 1500, 2000].map((value) => ({
+                value: String(value),
+                label: tFormat("videoAnalysis.export.clips.padValue", { n: value / 1000 }),
+              }))}
+            />
           </Inline>
-          <Inline asChild gap="md" align="center" textSize="xs">
-            <Text as="label" variant="inherit">
-              <Text variant="inherit" color="muted">
-                {t("videoAnalysis.export.clips.rate")}
-              </Text>
-              <select
-                value={clip.rate}
-                onChange={(e) =>
-                  onClip({ ...clip, rate: Number(e.target.value) })
-                }
-                className="h-8 rounded-lg border border-bpim-border bg-bpim-bg px-2 text-xs"
-              >
-                {[0.5, 0.75, 1].map((v) => (
-                  <option key={v} value={v}>
-                    {tFormat("videoAnalysis.export.clips.rateValue", { n: v })}
-                  </option>
-                ))}
-              </select>
-            </Text>
+          <Inline gap="md" align="center">
+            <Text variant="supporting">{t("videoAnalysis.export.clips.rate")}</Text>
+            <SelectControl
+              label={t("videoAnalysis.export.clips.rate")}
+              value={String(clip.rate)}
+              onValueChange={(value) => onClip({ ...clip, rate: Number(value) })}
+              tone="background"
+              className="text-xs"
+              options={[0.5, 0.75, 1].map((value) => ({
+                value: String(value),
+                label: tFormat("videoAnalysis.export.clips.rateValue", { n: value }),
+              }))}
+            />
           </Inline>
         </Inline>
       </Stack>

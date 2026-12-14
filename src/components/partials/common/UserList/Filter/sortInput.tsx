@@ -2,15 +2,12 @@
 
 import * as React from "react";
 import {
-  Select,
-  SelectContent,
   SelectGroup,
   SelectItem,
   SelectLabel,
-  SelectTrigger,
-  SelectValue,
   SelectSeparator,
 } from "@/components/ui/select";
+import { SelectMenu } from "@/components/ui/complex/filter/select-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 const SortSelector = ({
@@ -49,39 +46,41 @@ const SortSelector = ({
   ];
 
   return (
-    <Select value={`${sort}_${order}`} onValueChange={onChange}>
-      <SelectTrigger className="h-9 w-full border-none bg-bpim-bg/50 text-bpim-text focus:ring-blue-500">
-        <SelectValue placeholder={t("rivals.sort.placeholder")} />
-      </SelectTrigger>
-      <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-        {GROUPS.map((group, index) => {
-          const items = SORT_ITEMS.filter((i) => i.group === group.id);
-          if (items.length === 0) return null;
+    <SelectMenu
+      label={t("filter.sort")}
+      value={`${sort}_${order}`}
+      onValueChange={onChange}
+      placeholder={t("rivals.sort.placeholder")}
+      tone="background"
+      className="h-9 w-full border-none bg-bpim-bg/50"
+    >
+      {GROUPS.map((group, index) => {
+        const items = SORT_ITEMS.filter((i) => i.group === group.id);
+        if (items.length === 0) return null;
 
-          return (
-            <React.Fragment key={group.id}>
-              {index > 0 && (
-                <SelectSeparator className="bg-bpim-surface-2/60" />
-              )}
-              <SelectGroup>
-                <SelectLabel className="px-2 py-1.5 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-                  {group.label}
-                </SelectLabel>
-                {items.map((item) => (
-                  <SelectItem
-                    key={item.value}
-                    value={item.value}
-                    className="text-xs"
-                  >
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </React.Fragment>
-          );
-        })}
-      </SelectContent>
-    </Select>
+        return (
+          <React.Fragment key={group.id}>
+            {index > 0 && (
+              <SelectSeparator className="bg-bpim-surface-2/60" />
+            )}
+            <SelectGroup>
+              <SelectLabel className="px-2 py-1.5 text-xs font-bold text-bpim-muted">
+                {group.label}
+              </SelectLabel>
+              {items.map((item) => (
+                <SelectItem
+                  key={item.value}
+                  value={item.value}
+                  className="text-xs"
+                >
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </React.Fragment>
+        );
+      })}
+    </SelectMenu>
   );
 };
 
