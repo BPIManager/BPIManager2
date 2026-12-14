@@ -1,5 +1,6 @@
 import { CircleHelp, X } from "lucide-react";
 import { Popover } from "radix-ui";
+import type { ReactNode } from "react";
 
 interface HelpTopic {
   title: string;
@@ -10,10 +11,12 @@ interface HelpTopic {
 export interface HelpTooltipProps {
   label: string;
   closeLabel: string;
-  content: string | readonly HelpTopic[];
+  content?: string | readonly HelpTopic[];
+  children?: ReactNode;
+  align?: "left" | "right";
 }
 
-export default function HelpTooltip({ label, closeLabel, content }: HelpTooltipProps) {
+export default function HelpTooltip({ label, closeLabel, content, children, align = "left" }: HelpTooltipProps) {
   return (
     <Popover.Root>
       <Popover.Trigger
@@ -26,13 +29,15 @@ export default function HelpTooltip({ label, closeLabel, content }: HelpTooltipP
       <Popover.Portal>
         <Popover.Content
           side="bottom"
+          align={align === "right" ? "end" : "start"}
+          alignOffset={-8}
           sideOffset={8}
           collisionPadding={16}
           className="relative z-1010 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-bpim-border bg-bpim-surface text-xs leading-relaxed text-bpim-text"
           aria-label={label}
         >
           <div className="flex max-h-[min(70vh,var(--radix-popover-content-available-height))] flex-col gap-3 overflow-y-auto p-4 pe-9">
-            {typeof content === "string" ? <p>{content}</p> : content.map(({ title, description, points }) => (
+            {children ?? (typeof content === "string" ? <p>{content}</p> : content?.map(({ title, description, points }) => (
               <section key={title} className="flex flex-col gap-1">
                 <h3 className="font-bold">{title}</h3>
                 {description && <p>{description}</p>}
@@ -42,7 +47,7 @@ export default function HelpTooltip({ label, closeLabel, content }: HelpTooltipP
                   </ul>
                 )}
               </section>
-            ))}
+            )))}
           </div>
           <Popover.Close
             type="button"
