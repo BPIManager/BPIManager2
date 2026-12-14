@@ -1,9 +1,9 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BPM_CONST } from "@/constants/iidx/bpmBands";
 
 const BpmBpiSkeleton = () => (
-  <DashCard>
+  <DashboardCard>
     <div className="mb-6 flex items-center justify-between">
       <Skeleton className="h-4 w-40" />
     </div>
@@ -16,7 +16,7 @@ const BpmBpiSkeleton = () => (
         </div>
       ))}
     </div>
-  </DashCard>
+  </DashboardCard>
 );
 
 export default BpmBpiSkeleton;

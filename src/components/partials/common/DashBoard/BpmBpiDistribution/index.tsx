@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
@@ -57,15 +57,15 @@ const BpmBpiDistributionSection = ({
   if (isLoading) return <BpmBpiSkeleton />;
   if (myError) {
     return (
-      <DashCard>
+      <DashboardCard>
         <FetchErrorState error={myError} />
-      </DashCard>
+      </DashboardCard>
     );
   }
   if (!myDist || myDist.length === 0) return null;
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">{t("dashboard.bpmBpi.title")}</h3>
         {effectiveRivalUserId && (
@@ -99,7 +99,7 @@ const BpmBpiDistributionSection = ({
             : undefined
         }
       />
-    </DashCard>
+    </DashboardCard>
   );
 };
 

@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface ActivityData {
@@ -133,7 +133,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
   }, [calendarDays]);
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm font-bold text-bpim-muted">
           {t("dashboard.activity.title")}
@@ -211,7 +211,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         ))}
         <span>More</span>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

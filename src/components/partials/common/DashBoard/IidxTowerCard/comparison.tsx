@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useIidxTowerCompare } from "@/hooks/iidxTower/useIidxTower";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import IidxTowerCardSkeleton from "@/components/partials/common/DashBoard/IidxTowerCard/skeleton";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import {
@@ -95,7 +95,7 @@ function IidxTowerComparisonCard({
 
   if (bothEmpty) {
     return (
-      <DashCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center">
+      <DashboardCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center">
         <div className="flex flex-col items-center">
           <div className="mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-bpim-primary/10">
             <LordiconAnimation
@@ -108,12 +108,12 @@ function IidxTowerComparisonCard({
             {t("dashboard.iidxTower.noData")}
           </h3>
         </div>
-      </DashCard>
+      </DashboardCard>
     );
   }
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-center justify-between">
         <p className="text-xs font-bold uppercase tracking-wide text-bpim-muted">
           {t("dashboard.iidxTower.strokeCompare")}
@@ -306,7 +306,7 @@ function IidxTowerComparisonCard({
           </div>
         )}
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

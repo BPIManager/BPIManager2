@@ -1,8 +1,8 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const CurrentBpiSkeleton = () => (
-  <DashCard>
+  <DashboardCard>
     <div className="flex items-start justify-between">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="size-7 rounded-lg" />
@@ -19,7 +19,7 @@ const CurrentBpiSkeleton = () => (
     <div className="mt-5">
       <Skeleton className="h-10.5 w-full rounded-lg" />
     </div>
-  </DashCard>
+  </DashboardCard>
 );
 
 export default CurrentBpiSkeleton;

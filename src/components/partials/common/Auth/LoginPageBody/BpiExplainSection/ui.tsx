@@ -1,5 +1,5 @@
 import { BarChart3 } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import {
@@ -100,7 +100,7 @@ const BpiCurveChart = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-3 flex items-start justify-between">
         <div>
           <h4 className="text-xs font-bold uppercase text-bpim-muted">
@@ -213,7 +213,7 @@ const BpiCurveChart = () => {
           {t("login.bpi.exponential")}
         </span>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

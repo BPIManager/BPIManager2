@@ -3,7 +3,7 @@ import { encodeTarget } from "@/hooks/analytics/targetCodec";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useVersionCountDistribution } from "@/hooks/stats/useVersionCountDistribution";
 import DistributionChart from "../DistributionChart/ui";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import {
   getVersionNameFromNumber,
@@ -102,9 +102,9 @@ const VersionCountDistributionSection = ({
 
   if (myError) {
     return (
-      <DashCard>
+      <DashboardCard>
         <FetchErrorState error={myError} />
-      </DashCard>
+      </DashboardCard>
     );
   }
 

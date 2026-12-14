@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -50,7 +50,7 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
   })();
 
   return (
-    <DashCard className="h-80 flex flex-col">
+    <DashboardCard className="h-80 flex flex-col">
       <div className="mb-3 flex items-center justify-between shrink-0">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.registration.title")}
@@ -151,7 +151,7 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

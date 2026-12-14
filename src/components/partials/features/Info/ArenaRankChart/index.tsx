@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -15,7 +15,7 @@ function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
   const c = useChartColors();
   const { t } = useTranslation();
   return (
-    <DashCard className="h-80 flex flex-col">
+    <DashboardCard className="h-80 flex flex-col">
       <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted shrink-0">
         {t("siteInfo.arenaRank.title")}
       </h3>
@@ -60,7 +60,7 @@ function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

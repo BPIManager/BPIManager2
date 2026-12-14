@@ -6,7 +6,7 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getDJRank } from "@/utils/songs/djRank";
 import DeltaCell from "./DeltaCell";
@@ -50,7 +50,7 @@ export default function ScoreRateTable({
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard className="p-0">
+    <DashboardCard className="p-0">
       <h3 className="p-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {t("newBpi.chart.tableTitle")}
       </h3>
@@ -99,6 +99,6 @@ export default function ScoreRateTable({
           ))}
         </TableBody>
       </Table>
-    </DashCard>
+    </DashboardCard>
   );
 }

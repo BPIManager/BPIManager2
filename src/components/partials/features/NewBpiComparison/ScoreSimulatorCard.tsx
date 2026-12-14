@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BpiV1 } from "@bpim/bpicalc";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -54,7 +54,7 @@ export default function ScoreSimulatorCard({
       : null;
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {t("newBpi.simulator.title")}
       </h3>
@@ -91,6 +91,6 @@ export default function ScoreSimulatorCard({
           </div>
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }

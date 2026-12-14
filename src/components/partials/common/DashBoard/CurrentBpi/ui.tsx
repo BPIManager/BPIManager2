@@ -16,7 +16,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import type { TotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
@@ -181,7 +181,7 @@ const CurrentBpiCard = ({
   if (isLoading) return <CurrentBpiSkeleton />;
 
   return (
-    <DashCard
+    <DashboardCard
       className={cn(
         "transition-all duration-300",
         selectedDate && "ring-1 ring-bpim-primary/30 bg-bpim-primary/5",
@@ -295,7 +295,7 @@ const CurrentBpiCard = ({
         groupBy={ratchetHistory.groupBy}
         onGroupByChange={ratchetHistory.onGroupByChange}
       />
-    </DashCard>
+    </DashboardCard>
   );
 };
 

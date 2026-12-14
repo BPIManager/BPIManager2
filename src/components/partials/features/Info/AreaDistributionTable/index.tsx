@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -38,7 +38,7 @@ function AreaDistributionTable({
   const max = entries[0]?.count ?? 1;
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.areaDist.title")}
@@ -99,7 +99,7 @@ function AreaDistributionTable({
           })}
         </Button>
       )}
-    </DashCard>
+    </DashboardCard>
   );
 }
 

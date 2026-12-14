@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { useChartColors } from "@/hooks/common/useChartColors";
@@ -120,39 +120,39 @@ export default function ListSummary({ rows }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <DashCard>
+        <DashboardCard>
           <div className="text-xs text-muted-foreground">
             {t("newBpi.listSummary.increase")}
           </div>
           <div className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
             {increaseCount}
           </div>
-        </DashCard>
-        <DashCard>
+        </DashboardCard>
+        <DashboardCard>
           <div className="text-xs text-muted-foreground">
             {t("newBpi.listSummary.decrease")}
           </div>
           <div className="mt-1 text-2xl font-bold text-rose-600 dark:text-rose-400">
             {decreaseCount}
           </div>
-        </DashCard>
-        <DashCard>
+        </DashboardCard>
+        <DashboardCard>
           <div className="text-xs text-muted-foreground">
             {t("newBpi.listSummary.unchanged")}
           </div>
           <div className="mt-1 text-2xl font-bold">{unchangedCount}</div>
-        </DashCard>
-        <DashCard>
+        </DashboardCard>
+        <DashboardCard>
           <div className="text-xs text-muted-foreground">
             {t("newBpi.listSummary.noParam")}
           </div>
           <div className="mt-1 text-2xl font-bold text-muted-foreground">
             {noParamCount}
           </div>
-        </DashCard>
+        </DashboardCard>
       </div>
 
-      <DashCard>
+      <DashboardCard>
         <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
           {t("newBpi.listSummary.deltaHistogram")}
         </h3>
@@ -191,7 +191,7 @@ export default function ListSummary({ rows }: Props) {
             {t("newBpi.empty")}
           </p>
         )}
-      </DashCard>
+      </DashboardCard>
 
       <DistributionChart
         title={t("newBpi.listSummary.bandDistribution")}

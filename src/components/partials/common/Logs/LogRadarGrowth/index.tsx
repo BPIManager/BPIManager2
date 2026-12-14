@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useBatchRadarGrowth } from "@/hooks/batches/useBatchRadarGrowth";
 import RadarSkeleton from "@/components/partials/common/DashBoard/Radar/skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import type { RadarCategory } from "@/types/stats/radar";
 import LogRadarGrowthCard from "./ui";
 import RadarGrowthSongsDialog from "./SongsDialog";
@@ -38,9 +38,9 @@ const LogRadarGrowth = ({
   if (isLoading) return <RadarSkeleton />;
   if (isError) {
     return (
-      <DashCard>
+      <DashboardCard>
         <FetchErrorState error={isError} />
-      </DashCard>
+      </DashboardCard>
     );
   }
   if (!data) return null;

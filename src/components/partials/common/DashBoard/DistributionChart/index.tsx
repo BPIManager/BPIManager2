@@ -10,7 +10,7 @@ import { useDjRankDistribution } from "@/hooks/stats/useDJRankDistribution";
 import { useBPIDistribution } from "@/hooks/stats/useBPIDistribution";
 import { useScoreRateDistribution } from "@/hooks/stats/useScoreRateDistribution";
 import DistributionChart from "./ui";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { getRankColorFromTheme } from "@/constants/theme/djRankColor";
 import { getBpiColorFromTheme } from "@/constants/theme/bpiColor";
@@ -202,9 +202,9 @@ const DistributionSection = ({
 
   if (myError) {
     return (
-      <DashCard>
+      <DashboardCard>
         <FetchErrorState error={myError} />
-      </DashCard>
+      </DashboardCard>
     );
   }
 

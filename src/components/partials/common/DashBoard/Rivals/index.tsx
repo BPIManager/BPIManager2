@@ -5,7 +5,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import RivalComparisonRow from "./ui";
 import RivalWinLossSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -29,7 +29,7 @@ const RivalWinLossSummary = ({
   const visibleItems = showAll ? rivals : rivals.slice(0, displayCount);
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
         {t("dashboard.rivals.title")}
       </h3>
@@ -63,7 +63,7 @@ const RivalWinLossSummary = ({
           )}
         </Button>
       )}
-    </DashCard>
+    </DashboardCard>
   );
 };
 

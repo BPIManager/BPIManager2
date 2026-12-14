@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import type { VersionScoreDistribution } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -17,7 +17,7 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
   const c = useChartColors();
 
   return (
-    <DashCard className="flex flex-col">
+    <DashboardCard className="flex flex-col">
       <div className="mb-3 flex items-center justify-between shrink-0">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.versionScore.title")}
@@ -80,7 +80,7 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

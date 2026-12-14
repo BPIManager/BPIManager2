@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -14,7 +14,7 @@ function SongPopulationTable({
   const { t, tFormat } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
         <span className="text-[10px] text-bpim-muted">
@@ -64,7 +64,7 @@ function SongPopulationTable({
           {isLoading ? t("common.loading") : t("siteInfo.songPop.showMore")}
         </Button>
       )}
-    </DashCard>
+    </DashboardCard>
   );
 }
 

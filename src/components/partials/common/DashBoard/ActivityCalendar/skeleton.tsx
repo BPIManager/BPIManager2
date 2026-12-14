@@ -1,9 +1,9 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const ActivityCalendarSkeleton = () => {
   return (
-    <DashCard className="p-5">
+    <DashboardCard className="p-5">
       <Skeleton className="mb-4 h-4 w-24" />
 
       <div className="flex items-start gap-2">
@@ -28,7 +28,7 @@ const ActivityCalendarSkeleton = () => {
       <div className="mt-3 flex justify-end gap-1">
         <Skeleton className="h-3 w-20" />
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

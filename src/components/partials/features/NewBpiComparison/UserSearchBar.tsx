@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,7 +27,7 @@ export default function UserSearchBar({
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <label className="mb-1 block text-xs text-muted-foreground">
         {t("newBpi.userSearch.label")}
       </label>
@@ -60,6 +60,6 @@ export default function UserSearchBar({
           </Badge>
         </div>
       )}
-    </DashCard>
+    </DashboardCard>
   );
 }

@@ -6,7 +6,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import NearLoseList from "./NearLose";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
@@ -145,7 +145,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
   };
 
   return (
-    <DashCard className="flex flex-col p-0 overflow-hidden border border-bpim-border">
+    <DashboardCard className="flex flex-col p-0 overflow-hidden border border-bpim-border">
       <Tabs value={activeTab} onValueChange={setTab} className="flex flex-col w-full">
         <div className="flex items-stretch">
           <div className="min-w-0 flex-1">
@@ -267,7 +267,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
           onSaved={() => invalidateDashboardRankingCache(userId)}
         />
       )}
-    </DashCard>
+    </DashboardCard>
   );
 };
 

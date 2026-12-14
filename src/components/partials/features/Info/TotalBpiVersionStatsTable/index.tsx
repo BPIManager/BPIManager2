@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -16,7 +16,7 @@ function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | un
   const rows = data ?? [];
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted">
         {t("siteInfo.versionStats.title")}
       </h3>
@@ -63,7 +63,7 @@ function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | un
           </tbody>
         </table>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

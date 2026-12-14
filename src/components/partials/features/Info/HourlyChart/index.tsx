@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import PeriodTabs from "../PeriodTabs";
 import type { SiteStatsPeriod, HourlyEntry } from "@/types/siteStats";
@@ -25,7 +25,7 @@ function HourlyChart({
   const [period, setPeriod] = useState<SiteStatsPeriod>("d7");
 
   return (
-    <DashCard className="h-80 flex flex-col">
+    <DashboardCard className="h-80 flex flex-col">
       <div className="mb-3 flex items-center justify-between shrink-0">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.hourly.title")}
@@ -97,7 +97,7 @@ function HourlyChart({
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

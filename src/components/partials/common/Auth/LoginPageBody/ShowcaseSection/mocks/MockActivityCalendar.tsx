@@ -1,11 +1,11 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ACTIVITY_MOCK, ACTIVITY_COLORS } from "../mocks";
 
 export const MockActivityCalendar = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashboardCard>
       <p className="mb-4 text-xs font-bold text-bpim-muted">
         {t("login.showcase.dist.calendarTitle")}
       </p>
@@ -43,6 +43,6 @@ export const MockActivityCalendar = () => {
         ))}
         <span>More</span>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

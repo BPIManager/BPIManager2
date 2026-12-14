@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPM_MOCK_DATA, CHART_ANIMS } from "../mocks";
@@ -10,7 +10,7 @@ export const MockBpmBars = () => {
   const range = scaleMax - BPI_MIN;
 
   return (
-    <DashCard>
+    <DashboardCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
       <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
         {t("login.showcase.weakness.bpmTitle")}
@@ -56,6 +56,6 @@ export const MockBpmBars = () => {
           );
         })}
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

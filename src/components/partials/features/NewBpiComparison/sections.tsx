@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import type { Props } from "./types";
@@ -13,7 +13,7 @@ const DESIGN_ISSUE_URL =
 export const NoticeCard = () => {
   const { t } = useTranslation();
   return (
-    <DashCard className="border-amber-500/40 bg-amber-500/5 text-sm text-muted-foreground">
+    <DashboardCard className="border-amber-500/40 bg-amber-500/5 text-sm text-muted-foreground">
       <p>{t("newBpi.notice")}</p>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <a
@@ -35,7 +35,7 @@ export const NoticeCard = () => {
           <ExternalLink className="h-3 w-3" />
         </a>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 
@@ -47,28 +47,28 @@ export const SummaryCards = ({
   const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <DashCard>
+      <DashboardCard>
         <div className="text-xs text-muted-foreground">
           {t("newBpi.summary.currentTotal")}
         </div>
         <div className="mt-1 text-2xl font-bold">
           {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
         </div>
-      </DashCard>
-      <DashCard>
+      </DashboardCard>
+      <DashboardCard>
         <div className="text-xs text-muted-foreground">
           {t("newBpi.summary.newTotal")}
         </div>
         <div className="mt-1 text-2xl font-bold">
           {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
         </div>
-      </DashCard>
-      <DashCard>
+      </DashboardCard>
+      <DashboardCard>
         <div className="text-xs text-muted-foreground">
           {t("newBpi.summary.songCount")}
         </div>
         <div className="mt-1 text-2xl font-bold">{comparableCount}</div>
-      </DashCard>
+      </DashboardCard>
     </div>
   );
 };
@@ -80,11 +80,11 @@ export const RadarComparisonCard = ({
   const { t } = useTranslation();
   if (!radarCurrent || !radarNew) return null;
   return (
-    <DashCard>
+    <DashboardCard>
       <p className="mb-2 text-xs text-muted-foreground">
         {t("newBpi.radar.desc")}
       </p>
       <RadarSectionChart data={radarCurrent} rivalData={radarNew} />
-    </DashCard>
+    </DashboardCard>
   );
 };

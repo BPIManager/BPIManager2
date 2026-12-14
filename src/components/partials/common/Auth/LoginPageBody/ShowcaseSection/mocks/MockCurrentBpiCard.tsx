@@ -1,11 +1,11 @@
 import { TrendingUp } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 export const MockCurrentBpiCard = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashboardCard>
       <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
         {t("login.showcase.growth.cardTitle")}
       </span>
@@ -35,6 +35,6 @@ export const MockCurrentBpiCard = () => {
           +9.62
         </span>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

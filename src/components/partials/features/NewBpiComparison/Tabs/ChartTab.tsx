@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -44,9 +44,9 @@ const ChartTab = ({
 
   if (curveEligibleRows.length === 0) {
     return (
-      <DashCard className="text-center text-sm text-muted-foreground">
+      <DashboardCard className="text-center text-sm text-muted-foreground">
         {t("newBpi.empty")}
-      </DashCard>
+      </DashboardCard>
     );
   }
 
@@ -57,7 +57,7 @@ const ChartTab = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <DashCard>
+      <DashboardCard>
         <div className="mb-4 flex flex-col gap-1">
           <p className="text-xs text-muted-foreground">{t("newBpi.chart.desc")}</p>
           <Select
@@ -99,7 +99,7 @@ const ChartTab = ({
         {curveData && (
           <CurveChart data={curveData} userPoint={selectedSongUserPoint} />
         )}
-      </DashCard>
+      </DashboardCard>
 
       {scoreRateRows && scoreRateMaxScore !== null && (
         <ScoreRateTable rows={scoreRateRows} maxScore={scoreRateMaxScore} />

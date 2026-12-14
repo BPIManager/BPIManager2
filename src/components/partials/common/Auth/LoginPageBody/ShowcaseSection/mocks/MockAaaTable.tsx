@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
@@ -17,7 +17,7 @@ export const MockAaaTable = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
         {t("login.showcase.aaa.chartTitle")}
       </h3>
@@ -59,6 +59,6 @@ export const MockAaaTable = () => {
           );
         })}
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

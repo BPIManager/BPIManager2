@@ -1,4 +1,4 @@
-﻿import { DashCard } from "@/components/ui/dashcard";
+﻿import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { UserPlus } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 const RivalWinLossSummaryNotFound = () => {
   const { t } = useTranslation();
   return (
-    <DashCard className="flex flex-col items-center justify-center gap-4 p-8">
+    <DashboardCard className="flex flex-col items-center justify-center gap-4 p-8">
       <UserPlus className="h-10 w-10 text-bpim-muted" />
       <div className="flex flex-col items-center gap-1 text-center">
         <p className="font-bold text-bpim-text">{t("dashboard.rivals.noRivals")}</p>
@@ -23,7 +23,7 @@ const RivalWinLossSummaryNotFound = () => {
       >
         <Link href="/rivals/search">{t("dashboard.rivals.findSimilar")}</Link>
       </Button>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

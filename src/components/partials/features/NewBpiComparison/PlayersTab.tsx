@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -92,19 +92,19 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   if (isError) {
     return (
-      <DashCard className="text-center text-sm text-muted-foreground">
+      <DashboardCard className="text-center text-sm text-muted-foreground">
         {t("newBpi.players.error")}
-      </DashCard>
+      </DashboardCard>
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <DashCard className="text-xs text-muted-foreground">
+      <DashboardCard className="text-xs text-muted-foreground">
         {t("newBpi.players.privacyNotice")}
-      </DashCard>
+      </DashboardCard>
 
-      <DashCard className="p-0">
+      <DashboardCard className="p-0">
         <div className="flex flex-wrap items-center gap-2 p-3">
           <p className="text-xs text-muted-foreground">
             {t("newBpi.players.desc")}
@@ -191,7 +191,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
             </TableBody>
           </Table>
         )}
-      </DashCard>
+      </DashboardCard>
 
       <div className="flex items-center justify-center gap-3">
         <Button

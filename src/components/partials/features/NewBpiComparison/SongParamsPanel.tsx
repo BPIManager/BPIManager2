@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import HelpTooltip from "@/components/ui/help-tooltip";
@@ -89,7 +89,7 @@ export default function SongParamsPanel({
   };
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {t("newBpi.params.title")}
       </h3>
@@ -151,6 +151,6 @@ export default function SongParamsPanel({
           badge={t("newBpi.params.sharedConstant")}
         />
       </Group>
-    </DashCard>
+    </DashboardCard>
   );
 }

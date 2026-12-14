@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 export function SummaryCard({
@@ -14,7 +14,7 @@ export function SummaryCard({
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashboardCard>
       <p className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted">
         {label}
       </p>
@@ -27,7 +27,7 @@ export function SummaryCard({
           +{today.toLocaleString()}
         </span>
       </p>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

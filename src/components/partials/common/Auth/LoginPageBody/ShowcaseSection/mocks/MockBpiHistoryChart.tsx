@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
   ComposedChart,
@@ -17,7 +17,7 @@ export const MockBpiHistoryChart = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard className="h-65">
+    <DashboardCard className="h-65">
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-xs font-bold uppercase text-bpim-muted">
           {t("login.showcase.growth.chartTitle")}
@@ -76,6 +76,6 @@ export const MockBpiHistoryChart = () => {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

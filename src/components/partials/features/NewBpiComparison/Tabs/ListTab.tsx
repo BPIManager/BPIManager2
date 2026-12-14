@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -113,7 +113,7 @@ const ListTab = ({
       <ListSummary rows={filtered} />
       <RadarComparisonCard radarCurrent={radarCurrent} radarNew={radarNew} />
 
-      <DashCard className="p-0">
+      <DashboardCard className="p-0">
         <div className="flex flex-wrap items-center justify-between gap-2 p-3">
           <div className="flex flex-wrap gap-2">
             <Select
@@ -295,7 +295,7 @@ const ListTab = ({
                               <SongParamsPanel {...selectedSongParams} />
                             )}
                             {curveData && (
-                              <DashCard>
+                              <DashboardCard>
                                 <p className="mb-2 text-xs text-muted-foreground">
                                   {t("newBpi.chart.desc")}
                                 </p>
@@ -303,7 +303,7 @@ const ListTab = ({
                                   data={curveData}
                                   userPoint={selectedSongUserPoint}
                                 />
-                              </DashCard>
+                              </DashboardCard>
                             )}
                             {scoreRateRows && scoreRateMaxScore !== null && (
                               <ScoreRateTable
@@ -321,7 +321,7 @@ const ListTab = ({
             </TableBody>
           </Table>
         )}
-      </DashCard>
+      </DashboardCard>
     </div>
   );
 };

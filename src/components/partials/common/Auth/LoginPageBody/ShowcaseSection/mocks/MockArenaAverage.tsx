@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import {
   Table,
   TableBody,
@@ -18,7 +18,7 @@ export const MockArenaAverage = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
         {t("login.showcase.arena.chartTitle")}
       </h3>
@@ -107,6 +107,6 @@ export const MockArenaAverage = () => {
           </TableBody>
         </Table>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

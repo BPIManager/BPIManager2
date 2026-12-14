@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { ListMusic, TrendingDown, TrendingUp, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import dayjs from "@/lib/dayjs";
 import { useChartColors } from "@/hooks/common/useChartColors";
@@ -117,9 +117,9 @@ const PerformanceView = ({
 
   if (data.plays.length === 0) {
     return (
-      <DashCard className="p-6 text-center text-sm text-bpim-muted">
+      <DashboardCard className="p-6 text-center text-sm text-bpim-muted">
         {t("logs.perf.empty")}
-      </DashCard>
+      </DashboardCard>
     );
   }
 
@@ -157,7 +157,7 @@ const PerformanceView = ({
           const down = c.diff !== null && c.diff < 0;
           const Icon = down ? TrendingDown : TrendingUp;
           return (
-            <DashCard
+            <DashboardCard
               key={m.key}
               className="flex flex-col items-start justify-center gap-1 p-3 md:p-4"
             >
@@ -196,13 +196,13 @@ const PerformanceView = ({
                   </span>
                 </div>
               )}
-            </DashCard>
+            </DashboardCard>
           );
         })}
       </div>
 
       {showTowerPrompt && (
-        <DashCard className="flex flex-col items-start justify-between gap-3 p-4 sm:flex-row sm:items-center">
+        <DashboardCard className="flex flex-col items-start justify-between gap-3 p-4 sm:flex-row sm:items-center">
           <p className="text-xs text-bpim-muted">{t("logs.perf.tower.missing")}</p>
           <Button
             size="sm"
@@ -213,10 +213,10 @@ const PerformanceView = ({
             <Upload className="mr-2 h-3.5 w-3.5" />
             {t("logs.perf.tower.import")}
           </Button>
-        </DashCard>
+        </DashboardCard>
       )}
 
-      <DashCard className="flex flex-col gap-3 p-4">
+      <DashboardCard className="flex flex-col gap-3 p-4">
         <span className="text-sm font-bold text-bpim-text">
           {t("logs.perf.chart.title")}
         </span>
@@ -272,9 +272,9 @@ const PerformanceView = ({
           </ResponsiveContainer>
         </div>
         <p className="text-[10px] text-bpim-subtle">{t("logs.perf.note")}</p>
-      </DashCard>
+      </DashboardCard>
 
-      <DashCard className="flex items-center p-4">
+      <DashboardCard className="flex items-center p-4">
         <Button
           size="sm"
           variant="outline"
@@ -284,7 +284,7 @@ const PerformanceView = ({
           <ListMusic className="mr-2 h-3.5 w-3.5" />
           {t("logs.perf.openSongs")}
         </Button>
-      </DashCard>
+      </DashboardCard>
     </div>
   );
 };

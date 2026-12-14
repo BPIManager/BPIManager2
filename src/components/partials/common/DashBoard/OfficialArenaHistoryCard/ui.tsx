@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import HelpTooltip, { HelpSection } from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -122,7 +122,7 @@ const OfficialArenaHistoryCardUI = ({
   ];
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <p className="text-sm font-black text-bpim-text">
@@ -244,7 +244,7 @@ const OfficialArenaHistoryCardUI = ({
       )}
 
       {isLive && showActivePlayers && <ActivePlayers {...activePlayers} />}
-    </DashCard>
+    </DashboardCard>
   );
 };
 

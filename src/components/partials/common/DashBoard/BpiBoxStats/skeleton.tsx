@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const BpiBoxStatsSkeleton = () => {
@@ -18,7 +18,7 @@ const BpiBoxStatsSkeleton = () => {
   );
 
   return (
-    <DashCard className="h-105">
+    <DashboardCard className="h-105">
       <Skeleton className="mb-8 h-4 w-45" />
 
       <div className="relative mb-6 flex h-65 w-full items-end justify-between px-2">
@@ -52,7 +52,7 @@ const BpiBoxStatsSkeleton = () => {
       <div className="px-2">
         <Skeleton className="h-7.5 w-full rounded-md" />
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

@@ -1,4 +1,4 @@
-﻿import { DashCard } from "@/components/ui/dashcard";
+﻿import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface BaseSkeletonProps {
@@ -13,7 +13,7 @@ const DistributionChartSkeleton = ({
   const heights = ["20%", "45%", "30%", "65%", "80%", "75%", "90%"];
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-6 flex items-center justify-between">
         <Skeleton className="h-4 w-35" />
         {hasButton && <Skeleton className="h-7 w-25 rounded-md" />}
@@ -41,7 +41,7 @@ const DistributionChartSkeleton = ({
           </div>
         ))}
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

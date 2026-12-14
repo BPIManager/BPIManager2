@@ -6,7 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useOfficialArena } from "@/hooks/siteStats/useOfficialArena";
 import { getArenaClassColor } from "@/utils/arenaClass";
 import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
@@ -44,7 +44,7 @@ function ArenaRankComparison({
   );
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.arenaRank.title")}
@@ -151,7 +151,7 @@ function ArenaRankComparison({
           {t("siteInfo.arenaCompare.note")}
         </span>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

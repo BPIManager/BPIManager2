@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import PeriodTabs from "../PeriodTabs";
 import type { SiteStatsPeriod, WeekdayEntry } from "@/types/siteStats";
@@ -36,7 +36,7 @@ function WeekdayChart({
   }));
 
   return (
-    <DashCard className="h-80 flex flex-col">
+    <DashboardCard className="h-80 flex flex-col">
       <div className="mb-3 flex items-center justify-between shrink-0">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.weekday.title")}
@@ -104,7 +104,7 @@ function WeekdayChart({
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

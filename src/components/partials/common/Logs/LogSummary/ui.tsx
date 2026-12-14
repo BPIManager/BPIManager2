@@ -2,7 +2,7 @@
 import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
@@ -117,7 +117,7 @@ export const BatchSummaryCards = ({
 
   const renderCards = (items: typeof stats | typeof recordStats) =>
     items.map((stat, i) => (
-      <DashCard
+      <DashboardCard
         key={i}
         className="p-3 md:p-5 flex flex-col items-start justify-center gap-1"
       >
@@ -147,7 +147,7 @@ export const BatchSummaryCards = ({
             </Button>
           )}
         </div>
-      </DashCard>
+      </DashboardCard>
     ));
 
   return (

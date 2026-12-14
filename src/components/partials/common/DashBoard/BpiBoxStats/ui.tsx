@@ -12,7 +12,7 @@ import {
 } from "recharts";
 import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -167,7 +167,7 @@ const BpiBoxStatsChart = ({
   if (!data || chartData.length === 0) return null;
 
   return (
-    <DashCard className="h-105 flex flex-col">
+    <DashboardCard className="h-105 flex flex-col">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="flex items-center gap-2 shrink-0">
           <h3 className="text-sm font-bold uppercase text-bpim-muted">
@@ -367,7 +367,7 @@ const BpiBoxStatsChart = ({
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

@@ -6,7 +6,7 @@ import RadarSectionChart from "./index";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -76,9 +76,9 @@ const RadarSection = ({
   if (isLoading || (isRivalMode && rivalLoading)) return <RadarSkeleton />;
   if (isError || (isRivalMode && rivalError)) {
     return (
-      <DashCard>
+      <DashboardCard>
         <FetchErrorState error={isError || rivalError} />
-      </DashCard>
+      </DashboardCard>
     );
   }
   if (!radar) return null;
@@ -90,7 +90,7 @@ const RadarSection = ({
     : undefined;
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-sm font-bold text-bpim-muted uppercase">
           {t("dashboard.radar.title")}
@@ -157,7 +157,7 @@ const RadarSection = ({
           })}
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

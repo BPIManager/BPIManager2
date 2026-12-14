@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Switch } from "@/components/ui/switch";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,7 @@ const LogRadarGrowthCard = ({
   );
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <h3 className="text-sm font-bold uppercase text-bpim-muted">
@@ -169,7 +169,7 @@ const LogRadarGrowthCard = ({
           })}
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

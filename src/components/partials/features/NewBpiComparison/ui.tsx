@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
 import PageHeading from "@/components/ui/complex/page/page-heading";
@@ -33,14 +33,14 @@ export default function NewBpiComparisonUi(props: Props) {
           />
 
           {props.accessState === "not-found" && (
-            <DashCard className="text-center text-sm text-muted-foreground">
+            <DashboardCard className="text-center text-sm text-muted-foreground">
               {t("newBpi.userSearch.notFound")}
-            </DashCard>
+            </DashboardCard>
           )}
           {props.accessState === "private" && (
-            <DashCard className="text-center text-sm text-muted-foreground">
+            <DashboardCard className="text-center text-sm text-muted-foreground">
               {t("newBpi.userSearch.private")}
-            </DashCard>
+            </DashboardCard>
           )}
           {(props.accessState === "loading" ||
             (props.accessState === "ok" && props.isDataLoading)) && (

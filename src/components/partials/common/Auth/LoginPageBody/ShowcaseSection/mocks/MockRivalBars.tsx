@@ -1,11 +1,11 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
 
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-xs font-bold uppercase text-bpim-muted">
           {t("login.showcase.rivals.chartTitle")}
@@ -77,6 +77,6 @@ export const MockRivalBars = () => {
           );
         })}
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };

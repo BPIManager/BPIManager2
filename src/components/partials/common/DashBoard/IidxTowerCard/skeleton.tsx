@@ -1,8 +1,8 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const IidxTowerCardSkeleton = () => (
-  <DashCard>
+  <DashboardCard>
     <Skeleton className="mb-4 h-4 w-32" />
     <div className="space-y-3">
       {Array.from({ length: 5 }).map((_, i) => (
@@ -13,7 +13,7 @@ const IidxTowerCardSkeleton = () => (
         </div>
       ))}
     </div>
-  </DashCard>
+  </DashboardCard>
 );
 
 export default IidxTowerCardSkeleton;

@@ -1,8 +1,8 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const OptimizerProgressSkeleton = () => (
-  <DashCard>
+  <DashboardCard>
     <div className="flex items-center justify-between">
       <Skeleton className="h-3 w-32" />
       <Skeleton className="h-3 w-12" />
@@ -15,7 +15,7 @@ const OptimizerProgressSkeleton = () => (
         </div>
       ))}
     </div>
-  </DashCard>
+  </DashboardCard>
 );
 
 export default OptimizerProgressSkeleton;

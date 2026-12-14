@@ -1,9 +1,9 @@
-﻿import { DashCard } from "@/components/ui/dashcard";
+﻿import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const RadarSkeleton = () => {
   return (
-    <DashCard>
+    <DashboardCard>
       <Skeleton className="mb-4 h-3.5 w-25" />
 
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
@@ -28,7 +28,7 @@ const RadarSkeleton = () => {
           ))}
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

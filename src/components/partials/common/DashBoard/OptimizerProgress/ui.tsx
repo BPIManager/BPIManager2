@@ -8,7 +8,7 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -109,7 +109,7 @@ const StepProgressRow = ({
 const OptimizerProgressEmpty = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashboardCard>
       <span className="text-sm font-bold text-bpim-muted">
         {t("dashboard.optimizerProgress.title")}
       </span>
@@ -132,7 +132,7 @@ const OptimizerProgressEmpty = () => {
           </Button>
         </NextLink>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 
@@ -159,7 +159,7 @@ const OptimizerProgressCard = ({
   );
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-bold text-bpim-muted">
           {t("dashboard.optimizerProgress.title")}
@@ -241,7 +241,7 @@ const OptimizerProgressCard = ({
         ))}
       </div>
 
-    </DashCard>
+    </DashboardCard>
   );
 };
 

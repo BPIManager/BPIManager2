@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
@@ -49,7 +49,7 @@ function TotalBpiHistogramChart({
   }));
 
   return (
-    <DashCard className="flex flex-col">
+    <DashboardCard className="flex flex-col">
       <div className="mb-3 flex items-center justify-between shrink-0 gap-2">
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.histogram.title")}
@@ -110,7 +110,7 @@ function TotalBpiHistogramChart({
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }
 

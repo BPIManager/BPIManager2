@@ -1,7 +1,7 @@
 ﻿import { BpiCalculator } from "@/lib/bpi";
 import { TrendingUp, TrendingDown, ChevronRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -43,7 +43,7 @@ const BatchTotalBpiCard = ({
   const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
-    <DashCard className="mb-4 p-4 md:p-6">
+    <DashboardCard className="mb-4 p-4 md:p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
         <div className="flex w-full items-center gap-4 md:w-auto">
           <div
@@ -110,7 +110,7 @@ const BatchTotalBpiCard = ({
           </div>
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
 

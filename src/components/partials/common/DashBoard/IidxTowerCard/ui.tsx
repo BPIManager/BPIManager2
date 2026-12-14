@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import type { IidxTowerEntry } from "@/hooks/iidxTower/useIidxTower";
 import {
   ChevronDown,
@@ -154,7 +154,7 @@ const IidxTowerCard = ({
 
   if (!processedData) {
     return (
-      <DashCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center transition-all hover:border-bpim-primary/50">
+      <DashboardCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center transition-all hover:border-bpim-primary/50">
         <div className="flex flex-col items-center">
           <div className="relative mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-bpim-primary/10">
             <LordiconAnimation src="/lottie/ghost.json" trigger="loop" size={36} />
@@ -175,7 +175,7 @@ const IidxTowerCard = ({
             </Link>
           )}
         </div>
-      </DashCard>
+      </DashboardCard>
     );
   }
 
@@ -194,7 +194,7 @@ const IidxTowerCard = ({
   const keyLabel = t("dashboard.iidxTower.key");
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-4 flex items-start justify-between">
         <p className="mt-1 text-[10px] font-bold text-bpim-muted">
           {t("dashboard.iidxTower.lastPlayed")}: {dayjs(latest.playDate).format("YYYY/MM/DD")}
@@ -422,7 +422,7 @@ const IidxTowerCard = ({
           </Link>
         </div>
       )}
-    </DashCard>
+    </DashboardCard>
   );
 };
 

@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 export interface FormulaSongInfo {
@@ -24,7 +24,7 @@ export default function FormulaCard({ m, kaidenAvg, wrScore, coef, mu, sigma, z0
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {t("newBpi.formula.title")}
       </h3>
@@ -74,6 +74,6 @@ BPI(s) = sign(z−z0) × 100 × |(z(s) − z0) / (z100 − z0)|^k　※下限−
           )}
         </div>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 }

@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
   ResponsiveContainer,
@@ -16,7 +16,7 @@ export const MockRadarChart = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
+    <DashboardCard>
       <div className="mb-1 flex items-center justify-between">
         <h3 className="text-xs font-bold uppercase text-bpim-muted">
           {t("login.showcase.weakness.radarTitle")}
@@ -73,6 +73,6 @@ export const MockRadarChart = () => {
           </RadarChart>
         </ResponsiveContainer>
       </div>
-    </DashCard>
+    </DashboardCard>
   );
 };
