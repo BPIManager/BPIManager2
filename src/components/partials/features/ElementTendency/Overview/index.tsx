@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";
 import { tendencyHref } from "@/utils/stats/elementTendency";
 import EbpiGuide from "../EbpiGuide";

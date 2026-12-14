@@ -18,7 +18,7 @@ import BpiHistorySection from "@/components/partials/common/DashBoard/TotalBPIHi
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useState } from "react";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import BpiChangeNotice from "@/components/partials/common/DashBoard/BpiChangeNotice";
 import MonthlyReviewNotice from "@/components/partials/common/DashBoard/MonthlyReviewNotice";
 import IidxTowerSection from "@/components/partials/common/DashBoard/IidxTowerCard";

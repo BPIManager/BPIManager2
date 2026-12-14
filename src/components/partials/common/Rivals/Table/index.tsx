@@ -9,7 +9,7 @@ import { SongWithRival, SongWithScore } from "@/types/songs/score";
 
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongListSkeleton from "@/components/partials/common/Table/skeleton";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";

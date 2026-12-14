@@ -3,7 +3,7 @@ import { useBatchesList } from "@/hooks/batches/useBatchesList";
 import type { UpdateLog } from "@/types/logs/batches";
 import LogsCard from "../LogsCard/ui";
 import { LogsGroupSkeleton } from "../LogsCard/skeleton";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import Link from "next/link";

@@ -21,7 +21,7 @@ import {
   needsUnplayedSongs,
 } from "@/utils/songs/playState";
 import { useCompareScores } from "@/hooks/table/useCompareScores";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import SongListSkeleton from "./skeleton";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";

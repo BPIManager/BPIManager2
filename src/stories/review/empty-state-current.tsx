@@ -4,7 +4,7 @@ import { History, Import, SearchX, Sparkles, Target, UserPlus } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { DashCard } from "@/components/ui/dashcard";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
+import NoDataAlert from "@/components/partials/common/DashBoard/NoData";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
 import UserRecommendationEmpty from "@/components/partials/common/UserList/Card/empty";
 import { translations, type TranslationKey } from "@/lib/i18n/translations";
@@ -32,7 +32,7 @@ export const currentEmptyStates: CurrentEmptyState[] = [
   {
     label: "スコア・プレーログが未登録",
     sources: [
-      "common/DashBoard/NoData/ui.tsx:7",
+      "common/DashBoard/NoData/index.tsx",
       "src/pages/index.tsx:147",
       "common/Logs/LogsList/index.tsx:138",
       "common/Rivals/Table/index.tsx:123",
