@@ -6,7 +6,7 @@ import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
 import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";
 import RecentNotesList from "@/components/partials/features/Songs/RecentNotesList";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AppTabsGroup, Tabs, TabsContent } from "@/components/ui/complex/tabs";
 import { useRouter } from "next/router";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
@@ -59,17 +59,16 @@ export default function SongsPage() {
         <Tabs value={view} onValueChange={handleViewChange}>
           <div className="md:grid md:grid-cols-[2fr_1fr] md:items-start md:gap-6">
             <Stack gap="xl" minWidth="0">
-              <TabsList>
-                <TabsTrigger value="songs">
-                  {t("page.songs.search")}
-                </TabsTrigger>
-                <TabsTrigger value="practice">
-                  {t("page.songs.practice")}
-                </TabsTrigger>
-                <TabsTrigger value="notes" className="md:hidden">
-                  {t("page.songs.comments")}
-                </TabsTrigger>
-              </TabsList>
+              <AppTabsGroup
+                aria-label={t("page.songs.title")}
+                visual="flat"
+                listClassName="flex"
+                tabs={[
+                  { value: "songs", label: t("page.songs.search") },
+                  { value: "practice", label: t("page.songs.practice") },
+                  { value: "notes", label: t("page.songs.comments"), className: "md:hidden" },
+                ]}
+              />
               <TabsContent value="songs">
                 <SongListContent />
               </TabsContent>

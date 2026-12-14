@@ -6,7 +6,7 @@ import ProfileLayoutShell from "@/components/partials/shell/ProfileLayoutShell";
 import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { LayoutDashboard, Music } from "lucide-react";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 const RivalProfileLayout = ({
@@ -33,26 +33,25 @@ const RivalProfileLayout = ({
     <ProfileLayoutShell userId={rivalUserId} bannerType="rival">
       {() => (
         <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={2} className="mb-6">
-            <AppTabsTrigger
-              value="overview"
-              visual="card"
-              icon={LayoutDashboard}
-              href={`/rivals/${rivalUserId}`}
-              iconOnly
-            >
-              {t("page.rival.tabOverview")}
-            </AppTabsTrigger>
-            <AppTabsTrigger
-              value="scores"
-              visual="card"
-              icon={Music}
-              href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
-              iconOnly
-            >
-              {t("page.rival.tabScores")}
-            </AppTabsTrigger>
-          </AppTabsList>
+          <AppTabsGroup
+            visual="card"
+            iconOnly
+            listClassName="mb-6"
+            tabs={[
+              {
+                value: "overview",
+                icon: LayoutDashboard,
+                href: `/rivals/${rivalUserId}`,
+                label: t("page.rival.tabOverview"),
+              },
+              {
+                value: "scores",
+                icon: Music,
+                href: `/rivals/${rivalUserId}/scores/${version}?${scoreParams}`,
+                label: t("page.rival.tabScores"),
+              },
+            ]}
+          />
           {children}
         </Tabs>
       )}

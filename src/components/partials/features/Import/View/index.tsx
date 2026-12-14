@@ -3,7 +3,7 @@ import { FileUp as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AppTabsGroup, Tabs, TabsContent } from "@/components/ui/complex/tabs";
 import ScoreImportView, { type ScoreImportProps } from "../ScoreView";
 import TowerImportView, { type TowerImportProps } from "@/components/partials/common/Import/TowerView";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -31,10 +31,15 @@ const ImportView = (props: Props) => {
           />
           <PageContainer>
             <Tabs defaultValue={defaultTab}>
-              <TabsList className="mb-4 w-full sm:w-auto">
-                <TabsTrigger value="score">{t("import.tab.score")}</TabsTrigger>
-                <TabsTrigger value="tower">{t("import.tab.tower")}</TabsTrigger>
-              </TabsList>
+              <AppTabsGroup
+                aria-label={t("import.view.title")}
+                visual="flat"
+                listClassName="w-full sm:w-fit"
+                tabs={[
+                  { value: "score", label: t("import.tab.score") },
+                  { value: "tower", label: t("import.tab.tower") },
+                ]}
+              />
 
               <TabsContent value="score">
                 <ScoreImportView {...props.score} />

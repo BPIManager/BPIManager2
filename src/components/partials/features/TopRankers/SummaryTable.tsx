@@ -6,14 +6,13 @@ import {
   TOP_RANKER_VERSIONS,
   getTopRankerAreaName,
 } from "@/constants/iidx/topRankerAreas";
-import { Tabs } from "@/components/ui/tabs";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -79,8 +78,8 @@ const BreakdownBar = ({
       {segments.length > 0 && (
         <TooltipContent side="top" className="flex-col items-stretch gap-1">
           {segments.map((seg) => (
-            <Inline asChild align="center" gap="md">
-              <Text key={seg.key} variant="inherit" family="mono">
+            <Inline key={seg.key} asChild align="center" gap="md">
+              <Text variant="inherit" family="mono">
                 <Text
                   variant="inherit"
                   as="span"
@@ -120,9 +119,8 @@ const Legend = ({
   return (
     <Inline gapX="lg" gapY="xs" wrap align="center">
       {items.map((seg) => (
-        <Inline asChild align="center" gap="xs">
+        <Inline key={seg.key} asChild align="center" gap="xs">
           <Text
-            key={seg.key}
             variant="muted-strong-small"
           >
             <Text
@@ -164,22 +162,15 @@ const SummaryTable = ({
       <Stack gap="lg">
         <Inline gap="lg" wrap align="center" justify="between">
           <Legend rows={rows} mode={mode} />
-          <Tabs
+          <SegmentedControl
+            label={t("filter.groupBy")}
             value={mode}
-            onValueChange={(v) => setMode(v as BreakdownMode)}
-            className="w-40"
-          >
-            <AppTabsGroup
-              visual="flat"
-              tabs={[
-                { value: "level", label: t("topRankers.breakdown.level") },
-                {
-                  value: "difficulty",
-                  label: t("topRankers.breakdown.difficulty"),
-                },
-              ]}
-            />
-          </Tabs>
+            onValueChange={setMode}
+            options={[
+              { value: "level", label: t("filter.level") },
+              { value: "difficulty", label: t("filter.difficulty") },
+            ]}
+          />
         </Inline>
 
         <div className="overflow-x-clip">

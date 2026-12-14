@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import SearchField from "@/components/ui/complex/filter/search-field";
 import { Tabs } from "@/components/ui/tabs";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup, TabsContent } from "@/components/ui/complex/tabs";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import {
   useFollowRequests,
@@ -120,6 +120,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
             className="flex min-h-0 flex-1 flex-col gap-3 p-4"
           >
             <AppTabsGroup
+              aria-label={t("viewPermissions.title")}
               visual="flat"
               tabs={[
                 {
@@ -140,7 +141,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
               inputClassName="bg-bpim-bg"
             />
 
-            <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-bpim-border">
+            <TabsContent value={tab} className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-bpim-border">
               {tab === "pending" ? (
                 pending.length === 0 ? (
                   search.trim() === "" ? (
@@ -206,7 +207,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                   />
                 ))
               )}
-            </div>
+            </TabsContent>
           </Tabs>
         </DialogContent>
       </Dialog>

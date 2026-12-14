@@ -18,7 +18,7 @@ import type { SongDetailSubject } from "@/utils/songs/songDetailMode";
 import type { SongWithScore } from "@/types/songs/score";
 import SongHistoryPanel from "./History";
 import RivalsRanking from "./Rivals";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import SongTab from "./Song";
 import StatsTab from "./Stats";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -292,19 +292,7 @@ const SongDetailModalView = ({
           </Grid>
 
           <Tabs value={tab} onValueChange={onTabChange} className="w-full">
-            <AppTabsList visual="card" cols={tabs.length}>
-              {tabs.map((t) => (
-                <AppTabsTrigger
-                  key={t.value}
-                  value={t.value}
-                  visual="card"
-                  icon={t.icon}
-                  iconOnly
-                >
-                  {t.label}
-                </AppTabsTrigger>
-              ))}
-            </AppTabsList>
+            <AppTabsGroup aria-label={song.title} visual="card" iconOnly tabs={tabs} />
 
             {displaySong && (
               <TabsContent value="stats" className="mt-0 outline-none">

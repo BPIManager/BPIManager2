@@ -7,7 +7,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { LayoutDashboard, Music, Table, History, Crown, Target } from "lucide-react";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { tendencyHref } from "@/utils/stats/elementTendency";
 
@@ -35,8 +35,11 @@ const UserProfileLayout = ({
     <ProfileLayoutShell userId={userId} bannerType="user">
       {() => (
         <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={6} className="mb-4 mx-auto">
-            {[
+          <AppTabsGroup
+            visual="card"
+            iconOnly
+            listClassName="mb-4 mx-auto"
+            tabs={[
               {
                 value: "overview",
                 href: `/users/${userId}`,
@@ -73,19 +76,8 @@ const UserProfileLayout = ({
                 label: t("profile.tab.tendency"),
                 icon: Target,
               },
-            ].map((tab) => (
-              <AppTabsTrigger
-                key={tab.value}
-                value={tab.value}
-                visual="card"
-                icon={tab.icon}
-                href={tab.href}
-                iconOnly
-              >
-                {tab.label}
-              </AppTabsTrigger>
-            ))}
-          </AppTabsList>
+            ]}
+          />
           {children}
         </Tabs>
       )}

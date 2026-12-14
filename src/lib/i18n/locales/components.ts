@@ -1,5 +1,10 @@
 /** 各コンポーネントに直書きされていた文言の翻訳。 */
 export const componentsTranslations = {
+  "songDetail.tab.chart": { ja: "譜面", en: "Chart", "zh-TW": "譜面", ko: "채보" },
+  "songDetail.tab.similar": { ja: "類似楽曲", en: "Similar songs", "zh-TW": "相似歌曲", ko: "유사 곡" },
+  "songDetail.tab.practice": { ja: "練習曲", en: "Practice songs", "zh-TW": "練習曲目", ko: "연습곡" },
+  "songDetail.tab.ranking": { ja: "ランキング", en: "Ranking", "zh-TW": "排行榜", ko: "랭킹" },
+  "songDetail.tab.pattern": { ja: "当たり譜面", en: "Favorable patterns", "zh-TW": "有利配置", ko: "유리한 배치" },
   "common.execute": {
     ja: "実行",
     en: "Execute",

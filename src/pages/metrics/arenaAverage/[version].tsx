@@ -17,7 +17,7 @@ import ArenaAverageFilterSkeleton from "@/components/partials/features/Metrics/A
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AppTabsGroup, Tabs, TabsContent } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { filterArenaAverages } from "@/components/partials/features/Metrics/ArenaAverage/filterAverages";
@@ -120,14 +120,14 @@ export const ArenaMetricsView = ({
 
       <PageContainer>
         <Tabs defaultValue="list" className="flex flex-col gap-6">
-          <TabsList className="w-full">
-            <TabsTrigger value="list">
-              {t("page.arenaAverage.list")}
-            </TabsTrigger>
-            <TabsTrigger value="analysis">
-              {t("page.arenaAverage.analytics")}
-            </TabsTrigger>
-          </TabsList>
+          <AppTabsGroup
+            aria-label={t("page.arenaAverage.title")}
+            visual="flat"
+            tabs={[
+              { value: "list", label: t("page.arenaAverage.list") },
+              { value: "analysis", label: t("page.arenaAverage.analytics") },
+            ]}
+          />
 
           <TabsContent value="list">
             <Stack gap="3xl">

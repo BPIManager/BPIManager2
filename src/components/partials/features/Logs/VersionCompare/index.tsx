@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useRouter } from "next/router";
 import { useVersionSummary } from "@/hooks/batches/useVersionSummary";
 import BatchSongsTable from "@/components/partials/common/Logs/LogTable";
@@ -23,7 +24,7 @@ import type {
 import BatchTotalBpiCard from "@/components/partials/common/Logs/TotalBPI/ui";
 import LogRank from "@/components/partials/common/Logs/LogRanking";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
@@ -35,6 +36,7 @@ interface Props {
 
 const VersionCompareContent = ({ userId, version }: Props) => {
   const router = useRouter();
+  const { t, tFormat } = useTranslation();
   const { data, isLoading, isError } = useVersionSummary(userId, version);
   const { bpiStep, handleStepFiner, handleStepCoarser } = useBpiStep(5);
 
@@ -177,14 +179,15 @@ const VersionCompareContent = ({ userId, version }: Props) => {
         onValueChange={handleTabChange}
         className="w-full"
       >
-        <AppTabsList visual="minimal" cols={2} className="max-w-md">
-          <AppTabsTrigger visual="minimal" value="summary">
-            サマリー
-          </AppTabsTrigger>
-          <AppTabsTrigger visual="minimal" value="songs">
-            楽曲一覧 ({songsWithCurrent.length})
-          </AppTabsTrigger>
-        </AppTabsList>
+        <AppTabsGroup
+          aria-label={t("logs.versionCompareBtn")}
+          visual="minimal"
+          listClassName="max-w-md"
+          tabs={[
+            { value: "summary", label: t("logs.detail.tab.summary") },
+            { value: "songs", label: tFormat("logs.detail.tab.songs", { count: songsWithCurrent.length }) },
+          ]}
+        />
 
         <TabsContent
           value="summary"

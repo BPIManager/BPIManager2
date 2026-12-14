@@ -15,6 +15,7 @@ export interface AppTabsTriggerItem {
   label: string;
   icon?: React.ComponentType<{ className?: string }>;
   href?: string;
+  className?: string;
 }
 
 export interface AppTabsTriggerProps
@@ -31,7 +32,7 @@ export interface AppTabsGroupProps extends Omit<
   AppTabsListProps,
   "cols" | "children"
 > {
-  tabs: AppTabsTriggerItem[];
+  tabs: readonly AppTabsTriggerItem[];
   iconOnly?: boolean;
   listClassName?: string;
   triggerClassName?: string;

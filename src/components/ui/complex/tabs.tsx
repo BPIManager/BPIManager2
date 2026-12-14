@@ -13,13 +13,13 @@ import type {
 import Text from "@/components/ui/complex/typography/text";
 
 export const appTabsListVariants = cva(
-  "grid w-full items-stretch transition-all",
+  "grid w-full items-stretch",
   {
     variants: {
       visual: {
         card: [
           "rounded-xl border border-bpim-border",
-          "bg-bpim-card/50 shadow-inner",
+          "bg-bpim-card/50",
           "p-1 h-12",
         ],
         pill: [
@@ -55,8 +55,8 @@ AppTabsList.displayName = "AppTabsList";
 export const appTabsTriggerVariants = cva(
   [
     "flex h-full min-w-0 items-center justify-center gap-2",
-    "text-xs font-bold transition-all",
-    "data-[state=active]:shadow-lg data-[state=active]:text-white",
+    "text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary",
+    "data-[state=active]:text-bpim-text",
   ],
   {
     variants: {
@@ -98,11 +98,11 @@ export const AppTabsTrigger = React.forwardRef<
   ) => {
     const inner = (
       <>
-        {Icon && <Icon className="h-4 w-4 shrink-0" />}
+        {Icon && <Icon aria-hidden className="size-4 shrink-0" />}
         <Text
           variant="inherit"
           as="span"
-          className={cn("min-w-0 truncate", iconOnly && "hidden sm:inline")}
+          className={cn("min-w-0 truncate", iconOnly && Icon && "hidden sm:inline")}
         >
           {children}
         </Text>
@@ -157,7 +157,8 @@ export const AppTabsGroup = ({
         icon={t.icon}
         href={t.href}
         iconOnly={iconOnly}
-        className={triggerClassName}
+        aria-label={t.label}
+        className={cn(triggerClassName, t.className)}
       >
         {t.label}
       </AppTabsTrigger>

@@ -26,7 +26,7 @@ import { RANK_COLORS } from "@/constants/theme/djRankColor";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useBpiStep } from "@/hooks/common/useBpiStep";
 import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanner";
 import dayjs from "@/lib/dayjs";
@@ -239,39 +239,19 @@ const LogsDetailContent = ({
           smGap="xl"
         >
           {/* タブは文字幅に合わせて並べ、狭い画面で収まらない場合は横スクロールにして重なりを防ぐ */}
-          <AppTabsList
+          <AppTabsGroup
+            aria-label={t("logs.detail.tab.summary")}
             visual="minimal"
-            className="w-full justify-start overflow-x-auto sm:max-w-md"
-            style={{
-              gridTemplateColumns: `repeat(${showPerformanceTab ? 3 : 2}, max-content)`,
-            }}
-          >
-            <AppTabsTrigger
-              visual="minimal"
-              value="summary"
-              className="whitespace-nowrap px-3"
-            >
-              {t("logs.detail.tab.summary")}
-            </AppTabsTrigger>
-            <AppTabsTrigger
-              visual="minimal"
-              value="songs"
-              className="whitespace-nowrap px-3"
-            >
-              {tFormat("logs.detail.tab.songs", {
-                count: details.songs.length,
-              })}
-            </AppTabsTrigger>
-            {showPerformanceTab && (
-              <AppTabsTrigger
-                visual="minimal"
-                value="performance"
-                className="whitespace-nowrap px-3"
-              >
-                {t("logs.detail.tab.performance")}
-              </AppTabsTrigger>
-            )}
-          </AppTabsList>
+            listClassName="flex w-full justify-start overflow-x-auto sm:max-w-md"
+            triggerClassName="flex-none whitespace-nowrap px-3"
+            tabs={[
+              { value: "summary", label: t("logs.detail.tab.summary") },
+              { value: "songs", label: tFormat("logs.detail.tab.songs", { count: details.songs.length }) },
+              ...(showPerformanceTab
+                ? [{ value: "performance", label: t("logs.detail.tab.performance") }]
+                : []),
+            ]}
+          />
 
           {!isPublicPage && (
             <div className="shrink-0 self-end sm:self-auto">

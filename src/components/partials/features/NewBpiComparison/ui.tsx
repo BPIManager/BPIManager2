@@ -1,6 +1,6 @@
 import { useState } from "react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AppTabsGroup, Tabs, TabsContent } from "@/components/ui/complex/tabs";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
 import { ChartArea as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
@@ -64,15 +64,16 @@ export default function NewBpiComparisonUi(props: Props) {
               />
 
               <Tabs value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="w-fit">
-                  <TabsTrigger value="list">{t("newBpi.tab.list")}</TabsTrigger>
-                  <TabsTrigger value="chart">
-                    {t("newBpi.tab.chart")}
-                  </TabsTrigger>
-                  <TabsTrigger value="players">
-                    {t("newBpi.tab.players")}
-                  </TabsTrigger>
-                </TabsList>
+                <AppTabsGroup
+                  aria-label={t("page.newBpi.title")}
+                  visual="flat"
+                  listClassName="w-full sm:w-fit"
+                  tabs={[
+                    { value: "list", label: t("newBpi.tab.list") },
+                    { value: "chart", label: t("newBpi.tab.chart") },
+                    { value: "players", label: t("newBpi.tab.players") },
+                  ]}
+                />
                 <TabsContent value="list">
                   <ListTab
                     rows={props.rows}

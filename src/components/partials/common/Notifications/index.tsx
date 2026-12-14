@@ -13,7 +13,7 @@ import NotificationItem, { notificationRowProps } from "./item";
 import NotificationList from "@/components/ui/complex/list/notification-list";
 import NotificationRequestItem from "./requestItem";
 import { Button } from "@/components/ui/button";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup, TabsContent } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
@@ -99,6 +99,7 @@ const NotificationBell = () => {
             className="w-full"
           >
             <AppTabsGroup
+              aria-label={t("notifications.trigger.label")}
               visual="minimal"
               listClassName="rounded-none border-b border-bpim-border bg-bpim-bg/50"
               tabs={[
@@ -114,7 +115,8 @@ const NotificationBell = () => {
                 },
               ]}
             />
-            <div
+            <TabsContent
+              value={activeTab}
               className={`max-h-100 p-2 ${activeTab === "requests" ? "overflow-y-auto overscroll-contain" : ""}`}
             >
               {activeTab === "requests" ? (
@@ -165,7 +167,7 @@ const NotificationBell = () => {
                   )}
                 />
               )}
-            </div>
+            </TabsContent>
             {canManagePermissions &&
               (activeTab === "requests" || activeTab === "follow") && (
                 <div className="border-t border-bpim-border bg-bpim-bg/50 p-1">

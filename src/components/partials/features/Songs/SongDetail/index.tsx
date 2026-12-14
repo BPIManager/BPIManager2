@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import LinkTabs from "@/components/ui/complex/navigation/link-tabs";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import {
   ChevronLeft,
   Music,
@@ -32,6 +32,7 @@ interface SongDetailContentProps {
 
 function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
   const router = useRouter();
+  const { t } = useTranslation();
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
@@ -42,9 +43,7 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
     isError: elementsError,
   } = useSongElements(songId);
 
-  function handleTabChange(tab: string) {
-    router.push(`/songs/${songId}/${tab}`);
-  }
+  const songPath = "/songs/" + songId;
 
   return (
     <Stack gap="xl">
@@ -66,56 +65,47 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
         <>
           <SongMetaCard song={song} elements={elements} />
 
-          <Tabs value={activeTab} onValueChange={handleTabChange}>
-            <AppTabsList visual="card" cols={5}>
-              {[
-                { value: "chart", label: "譜面", icon: AudioWaveform },
-                { value: "similar", label: "類似楽曲", icon: Layers },
-                { value: "practice", label: "練習曲", icon: Dumbbell },
-                { value: "ranking", label: "ランキング", icon: BarChart3 },
-                { value: "pattern", label: "当たり譜面", icon: Music },
-              ].map((t) => (
-                <AppTabsTrigger
-                  key={t.value}
-                  value={t.value}
-                  visual="card"
-                  icon={t.icon}
-                  iconOnly
-                >
-                  {t.label}
-                </AppTabsTrigger>
-              ))}
-            </AppTabsList>
+          <LinkTabs
+            label={song.title}
+            currentHref={songPath + "/" + activeTab}
+            iconOnly
+            items={[
+              { href: songPath + "/chart", label: t("songDetail.tab.chart"), icon: AudioWaveform },
+              { href: songPath + "/similar", label: t("songDetail.tab.similar"), icon: Layers },
+              { href: songPath + "/practice", label: t("songDetail.tab.practice"), icon: Dumbbell },
+              { href: songPath + "/ranking", label: t("songDetail.tab.ranking"), icon: BarChart3 },
+              { href: songPath + "/pattern", label: t("songDetail.tab.pattern"), icon: Music },
+            ]}
+          />
 
-            <TabsContent value="chart">
-              <ChartTab song={song} />
-            </TabsContent>
+          {activeTab === "chart" && (
+            <ChartTab song={song} />
+          )}
 
-            <TabsContent value="ranking">
-              <RankingTab songId={songId} />
-            </TabsContent>
+          {activeTab === "ranking" && (
+            <RankingTab songId={songId} />
+          )}
 
-            <TabsContent value="similar">
-              <SimilarSongs songId={songId} version={version} />
-            </TabsContent>
+          {activeTab === "similar" && (
+            <SimilarSongs songId={songId} version={version} />
+          )}
 
-            <TabsContent value="practice">
-              {elementsError ? (
-                <FetchErrorState error={elementsError} className="min-h-64" />
-              ) : isElementsLoading ? (
-                <SectionLoader className="py-8" />
-              ) : (
-                <SongPractice
-                  practice={practice}
-                  level={song.difficultyLevel}
-                />
-              )}
-            </TabsContent>
+          {activeTab === "practice" && (
+            elementsError ? (
+              <FetchErrorState error={elementsError} className="min-h-64" />
+            ) : isElementsLoading ? (
+              <SectionLoader className="py-8" />
+            ) : (
+              <SongPractice
+                practice={practice}
+                level={song.difficultyLevel}
+              />
+            )
+          )}
 
-            <TabsContent value="pattern">
-              <PatternTab songId={songId} song={song} />
-            </TabsContent>
-          </Tabs>
+          {activeTab === "pattern" && (
+            <PatternTab songId={songId} song={song} />
+          )}
         </>
       ) : (
         <Stack foreground="muted" gap="lg" align="center" paddingY="8xl">
