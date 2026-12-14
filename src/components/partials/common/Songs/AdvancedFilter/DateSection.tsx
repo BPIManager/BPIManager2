@@ -2,8 +2,7 @@
 
 import { FilterParamsFrontend } from "@/types/songs/score";
 import dayjs from "@/lib/dayjs";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import FilterChoiceButton from "@/components/ui/complex/filter/choice-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import SectionTitle from "./SectionTitle";
@@ -31,14 +30,10 @@ const DateSection = ({ since, until, onChange }: Props) => {
       <SectionTitle>{t("filter.lastUpdated")}</SectionTitle>
       <div className="flex flex-wrap gap-2">
         {PERIOD_OPTIONS.map((opt) => (
-          <Button
+          <FilterChoiceButton
             key={opt.value}
-            size="xs"
-            variant={since === opt.value ? "default" : "outline"}
-            className={cn(
-              "h-7 px-2 rounded-full border-bpim-border",
-              since === opt.value ? "bg-bpim-primary" : "bg-transparent text-bpim-muted",
-            )}
+            selected={since === opt.value}
+            aria-pressed={since === opt.value}
             onClick={() =>
               onChange({
                 since: since === opt.value ? undefined : (opt.value as FilterParamsFrontend["since"]),
@@ -47,15 +42,11 @@ const DateSection = ({ since, until, onChange }: Props) => {
             }
           >
             {opt.label}
-          </Button>
+          </FilterChoiceButton>
         ))}
-        <Button
-          size="xs"
-          variant={isCustomActive ? "default" : "outline"}
-          className={cn(
-            "h-7 px-2 rounded-full border-bpim-border",
-            isCustomActive ? "bg-bpim-primary" : "bg-transparent text-bpim-muted",
-          )}
+        <FilterChoiceButton
+          selected={!!isCustomActive}
+          aria-pressed={!!isCustomActive}
           onClick={() => {
             if (isCustomActive) {
               onChange({ since: undefined, until: undefined });
@@ -66,7 +57,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
           }}
         >
           {t("filter.period.custom")}
-        </Button>
+        </FilterChoiceButton>
       </div>
 
       {isCustomActive && (

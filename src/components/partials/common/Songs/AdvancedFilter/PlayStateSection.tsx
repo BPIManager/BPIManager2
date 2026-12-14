@@ -1,7 +1,7 @@
 "use client";
 
 import { FilterParamsFrontend } from "@/types/songs/score";
-import { cn } from "@/lib/utils";
+import FilterChoiceButton from "@/components/ui/complex/filter/choice-button";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SCORE_LIST_DEFAULT_PLAY_STATE } from "@/utils/songs/playState";
@@ -28,21 +28,16 @@ const PlayStateSection = ({ isMyPlayed, onChange }: Props) => {
       <SectionTitle>{t("filter.playState")}</SectionTitle>
       <div className="flex items-center gap-2" role="radiogroup">
         {OPTIONS.map((o) => (
-          <button
+          <FilterChoiceButton
             key={String(o.value)}
             type="button"
             role="radio"
             aria-checked={current === o.value}
+            selected={current === o.value}
             onClick={() => onChange({ isMyPlayed: o.value })}
-            className={cn(
-              "rounded-md border px-3 py-1.5 text-xs font-bold transition-colors",
-              current === o.value
-                ? "border-bpim-primary bg-bpim-primary/15 text-bpim-primary"
-                : "border-bpim-border text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",
-            )}
           >
             {t(o.label)}
-          </button>
+          </FilterChoiceButton>
         ))}
       </div>
     </section>
