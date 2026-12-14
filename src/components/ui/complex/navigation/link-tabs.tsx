@@ -7,6 +7,7 @@ export interface LinkTabsProps {
   items: readonly { label: string; href: string; icon?: LucideIcon }[];
   visual?: NavigationVisual;
   iconOnly?: boolean;
+  shallow?: boolean;
 }
 
 export default function LinkTabs({ currentHref, ...props }: LinkTabsProps) {

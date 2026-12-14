@@ -4,12 +4,11 @@ import { useRouter } from "next/router";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import { useFollowList } from "@/hooks/users/useFollowList";
 import UserFollowCard from "./ui";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShieldCheck, UserCheck, Users } from "lucide-react";
 import { LoadingSpinner, SectionLoader } from "@/components/ui/loading-spinner";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import LinkTabs from "@/components/ui/complex/navigation/link-tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
@@ -52,38 +51,31 @@ export default function FollowPage({
 
   if (!userId) return null;
 
-  const handleTabChange = (value: string) => {
-    router.push(`/users/${userId}/${value}`, undefined, {
-      shallow: true,
-    });
-  };
-
   return (
     <UserProfileLayout userId={userId} currentTab="">
       <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md">
-        <Tabs value={type} onValueChange={handleTabChange} className="w-full">
-          <AppTabsGroup
+        <div className="w-full">
+          <div className="mb-6"><LinkTabs
+            label={t("profile.follow.following") + " / " + t("profile.follow.followers")}
+            currentHref={`/users/${userId}/${type}`}
             visual="pill"
             iconOnly
-            listClassName="mb-6"
-            tabs={[
+            shallow
+            items={[
               {
-                value: "following",
+                href: `/users/${userId}/following`,
                 label: t("profile.follow.following"),
                 icon: UserCheck,
               },
               {
-                value: "followers",
+                href: `/users/${userId}/followers`,
                 label: t("profile.follow.followers"),
                 icon: Users,
               },
             ]}
-          />
+          /></div>
 
-          <TabsContent
-            value={type}
-            className="mt-0 flex flex-col gap-4 outline-none"
-          >
+          <div className="mt-0 flex flex-col gap-4">
             {isOwnPrivateFollowers && (
               // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-3">
@@ -156,8 +148,8 @@ export default function FollowPage({
                 )}
               </div>
             )}
-          </TabsContent>
-        </Tabs>
+          </div>
+        </div>
       </div>
       <ViewPermissionsModal
         isOpen={isPermissionsOpen}

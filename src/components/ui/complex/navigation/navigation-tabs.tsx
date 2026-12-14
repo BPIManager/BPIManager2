@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export type NavigationVisual = "pill" | "flat" | "minimal" | "card";
 type Item = { label: string; icon?: LucideIcon };
 type Props = { label: string; visual?: NavigationVisual; iconOnly?: boolean } & (
-  | { mode: "link"; value: string; items: readonly (Item & { href: string })[] }
+  | { mode: "link"; value: string; shallow?: boolean; items: readonly (Item & { href: string })[] }
   | { mode: "panel"; value: string; onValueChange: (value: string) => void; items: readonly (Item & { value: string; panel: ReactNode })[] }
 );
 
@@ -33,7 +33,7 @@ export default function NavigationTabs(props: Props) {
     <nav aria-label={label}>
       <ul className={cn("flex w-full gap-1", lists[visual])}>
         {props.items.map((item) => <li key={item.href} className="min-w-0 flex-1">
-          <Link href={item.href} aria-label={item.label} aria-current={props.value === item.href ? "page" : undefined} className={cn(itemClass, "w-full hover:bg-bpim-overlay/50 aria-[current=page]:bg-bpim-primary", shapes[visual])}>
+          <Link href={item.href} shallow={props.shallow} aria-label={item.label} aria-current={props.value === item.href ? "page" : undefined} className={cn(itemClass, "w-full hover:bg-bpim-overlay/50 aria-[current=page]:bg-bpim-primary", shapes[visual])}>
             <Content item={item} iconOnly={iconOnly} />
           </Link>
         </li>)}
