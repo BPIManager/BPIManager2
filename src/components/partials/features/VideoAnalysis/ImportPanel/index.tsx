@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { LogIn, Upload } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import FileDropField from "@/components/ui/complex/form/file-drop-field";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useLoginDialog } from "@/hooks/common/useLoginDialog";
@@ -61,49 +61,5 @@ function LoginPanel() {
 
 function FilePanel({ onFile }: Props) {
   const { t } = useTranslation();
-  const [over, setOver] = useState(false);
-  return (
-    <label
-      onDragOver={(e) => {
-        e.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setOver(false);
-        const f = e.dataTransfer.files[0];
-        if (f) onFile(f);
-      }}
-      className={cn(
-        PANEL_CN,
-        "focus-within:ring-2 focus-within:ring-bpim-primary",
-        over && "border-bpim-primary bg-bpim-primary/15",
-      )}
-    >
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-bpim-primary/15 text-bpim-primary">
-        <Upload className="h-6 w-6" aria-hidden />
-      </span>
-      <span className="text-base font-black">
-        {t("videoAnalysis.import.drop")}
-      </span>
-      <span
-        className={cn(
-          buttonVariants({ size: "lg" }),
-          "pointer-events-none px-5",
-        )}
-      >
-        {t("videoAnalysis.import.title")}
-      </span>
-      <span className="text-xs text-bpim-muted">
-        {t("videoAnalysis.import.desc")}
-      </span>
-      <input
-        type="file"
-        accept="video/*"
-        className="sr-only"
-        onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
-      />
-    </label>
-  );
+  return <FileDropField label={t("videoAnalysis.import.title")} description={t("videoAnalysis.import.desc")} accept="video/*" onFile={onFile} />;
 }
