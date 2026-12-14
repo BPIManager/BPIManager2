@@ -4,6 +4,7 @@ import { Settings2, ChevronDown, Plus, X } from "lucide-react";
 
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ChartArea as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { Button } from "@/components/ui/button";
@@ -156,7 +157,7 @@ export default function AnalyticsPage() {
       <DashboardLayout>
         <Meta title={t("page.analytics.title")} noIndex />
 
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.analytics.title")}
           description={t("page.analytics.desc")}
           rightElement={

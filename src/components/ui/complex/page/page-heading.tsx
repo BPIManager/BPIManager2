@@ -13,7 +13,7 @@ export interface PageHeadingProps {
 
 export default function PageHeading({ title, description, icon: Icon, action, rightElement }: PageHeadingProps) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-bpim-border pb-4">
+    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-bpim-border px-4 py-4 md:px-8">
       <div className="flex min-w-0 flex-col gap-2">
         <h1 className="flex items-center gap-2 text-xl font-bold text-bpim-text">
           {Icon && <Icon aria-hidden className="size-5 shrink-0 text-bpim-primary" />}

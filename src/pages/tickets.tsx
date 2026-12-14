@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Ticket as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
@@ -15,7 +16,7 @@ export default function TicketsPage() {
     <RequireAuth isLoading={isUserLoading} isAuthenticated={!!fbUser}>
       <DashboardLayout>
         <Meta title={t("page.tickets.title")} noIndex />
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.tickets.title")}
           description={t("page.tickets.desc")}
         />

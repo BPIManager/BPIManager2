@@ -1,4 +1,5 @@
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ScrollText as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import dayjs from "@/lib/dayjs";
 import LogsDetailContent from "./content";
@@ -36,7 +37,7 @@ const LogsDetailView = (props: LogsDetailViewProps) => {
 
   return (
     <div className="flex flex-col w-full min-h-screen">
-      <PageHeading title={pageTitle} description={pageDescription} />
+      <PageHeading icon={PageHeadingIcon} title={pageTitle} description={pageDescription} />
 
       <PageContainer>
         <LogsDetailContent {...props} />

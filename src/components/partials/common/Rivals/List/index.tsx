@@ -13,6 +13,7 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import { useRivalListFilter } from "@/hooks/social/useRivalListFilter";
 import { useRouter } from "next/router";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Users as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
@@ -73,7 +74,7 @@ const RivalListContainer = () => {
 
   return (
     <>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title="ライバル"
         description="フォロー中ライバルの一覧・リスト管理"
         rightElement={

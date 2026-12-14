@@ -4,6 +4,7 @@ import LogsList from "@/components/partials/common/Logs/LogsList";
 import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ScrollText as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -46,7 +47,7 @@ export default function LogsPage() {
     return (
       <DashboardLayout>
         <Meta title={t("page.logs.title")} noIndex />
-        <PageHeading title={t("page.logs.title")} description={t("page.logs.desc")} />
+        <PageHeading icon={PageHeadingIcon} title={t("page.logs.title")} description={t("page.logs.desc")} />
         <PageContainer>{logsContent}</PageContainer>
       </DashboardLayout>
     );

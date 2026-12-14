@@ -19,6 +19,7 @@ import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useUser } from "@/contexts/users/UserContext";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Trophy as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import GlobalRankingContainerSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
@@ -198,7 +199,7 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isLoading) {
     return (
       <>
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -220,7 +221,7 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isError) {
     return (
       <>
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -235,7 +236,7 @@ const GlobalRankingContainer = () => {
 
   return (
     <>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.ranking.title")}
         description={t("page.ranking.desc")}
       />

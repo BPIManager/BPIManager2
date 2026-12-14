@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { BarChart2 as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ReusableMenuItem from "@/components/partials/features/Metrics/Menu/ui";
@@ -11,7 +12,7 @@ export default function SettingsPage() {
   const { t } = useTranslation();
   return (
     <DashboardLayout>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.metrics.title")}
         description={t("page.metrics.desc")}
       />

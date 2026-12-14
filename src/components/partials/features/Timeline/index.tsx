@@ -16,6 +16,7 @@ import { useTimelineFilter } from "@/hooks/social/useTimelineFilter";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { IidxDifficulty } from "@/types/iidx/difficulty";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ChartNoAxesGantt as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
@@ -62,7 +63,7 @@ const TimelineContainer = () => {
 
   return (
     <>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.timeline.title")}
         description={t("page.timeline.desc")}
       />

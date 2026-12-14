@@ -4,6 +4,7 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ScrollText as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import VersionCompareContent from "@/components/partials/features/Logs/VersionCompare";
@@ -16,7 +17,7 @@ export default function VersionSummaryPage() {
     <LogsSummaryPageShell
       ownProfile={({ userId, version }) => (
         <DashboardLayout>
-          <PageHeading
+          <PageHeading icon={PageHeadingIcon}
             title={`${getVersionNameFromNumber(version)}${t("page.versionSummary.titleSuffix")}`}
             description={t("page.versionSummary.desc")}
           />

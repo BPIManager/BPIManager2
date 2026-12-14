@@ -1,6 +1,7 @@
 import { Clock } from "lucide-react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { BarChart2 as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import {
@@ -51,7 +52,7 @@ export default function SiteStatsPage() {
   return (
     <DashboardLayout>
       <Meta title={t("page.stats.title")} description={t("page.stats.metaDesc")} />
-      <PageHeading title={t("page.stats.title")} description={t("page.stats.desc")} />
+      <PageHeading icon={PageHeadingIcon} title={t("page.stats.title")} description={t("page.stats.desc")} />
       <PageContainer>
         {error ? (
           <FetchErrorState error={error} />

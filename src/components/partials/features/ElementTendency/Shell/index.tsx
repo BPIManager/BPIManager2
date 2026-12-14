@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ScanSearch as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
@@ -22,7 +23,7 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
     return (
       <DashboardLayout>
         <Meta title={title} noIndex />
-        <PageHeading title={title} description={description} />
+        <PageHeading icon={PageHeadingIcon} title={title} description={description} />
         <PageContainer>{children}</PageContainer>
       </DashboardLayout>
     );

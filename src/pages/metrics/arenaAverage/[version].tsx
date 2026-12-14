@@ -4,6 +4,7 @@ import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
 import ArenaAverageTable, { type DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import ArenaAnalysis from "@/components/partials/common/Charts/ArenaAverage/analysis";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Swords as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -106,7 +107,7 @@ export const ArenaMetricsView = ({
         noIndex
       />
 
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.arenaAverage.title")}
         description={t("page.arenaAverage.desc")}
       />

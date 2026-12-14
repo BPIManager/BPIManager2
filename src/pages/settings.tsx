@@ -2,6 +2,7 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Settings as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import TransferUi from "@/components/partials/features/Settings/Transfer";
 import AccountSettingsUi from "@/components/partials/features/Settings/AccountSettings/ui";
@@ -32,7 +33,7 @@ export default function SettingsPage() {
     >
       <DashboardLayout>
         <Meta noIndex title={t("page.settings.title")} />
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.settings.title")}
           description={t("page.settings.desc")}
         />

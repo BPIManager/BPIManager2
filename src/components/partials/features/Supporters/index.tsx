@@ -3,6 +3,7 @@
 import { useSupporters } from "@/hooks/users/useSupporters";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { HeartHandshake as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
@@ -15,7 +16,7 @@ const SupportersPage = () => {
 
   return (
     <div className="pb-20">
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.support.title")}
         description={t("page.support.desc")}
       />

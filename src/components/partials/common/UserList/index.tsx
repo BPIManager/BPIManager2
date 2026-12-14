@@ -17,6 +17,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useUserList } from "@/hooks/users/useUserList";
 import { useUserListParams } from "@/hooks/users/useUserListParams";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Search as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -47,7 +48,7 @@ const UserRecommendationList = () => {
 
   return (
     <>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.search.title")}
         description={t("page.search.desc")}
       />

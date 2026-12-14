@@ -2,6 +2,7 @@ import { useState } from "react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { ChartArea as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -20,7 +21,7 @@ export default function NewBpiComparisonUi(props: Props) {
 
   return (
     <>
-      <PageHeading title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
+      <PageHeading icon={PageHeadingIcon} title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
       <PageContainer>
         <div className="flex flex-col gap-4">
           <UserSearchBar

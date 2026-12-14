@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Target as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
@@ -16,7 +17,7 @@ export default function BpiOptimizerPage() {
       <DashboardLayout>
         <Meta title={t("page.optimizer.title")} noIndex />
 
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.optimizer.title")}
           description={t("page.optimizer.desc")}
         />

@@ -11,6 +11,7 @@ import VersionCountDistributionSection from "@/components/partials/common/DashBo
 import BpmBpiDistributionSection from "@/components/partials/common/DashBoard/BpmBpiDistribution";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { LayoutDashboard as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import RankingTabsCard from "@/components/partials/common/DashBoard/RecommendedCard";
 import RadarSection from "@/components/partials/common/DashBoard/Radar/RadarSection";
@@ -124,7 +125,7 @@ export default function DashboardPage() {
       )}
 
       <DashboardLayout>
-        <PageHeading
+        <PageHeading icon={PageHeadingIcon}
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
           rightElement={

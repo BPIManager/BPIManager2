@@ -1,4 +1,5 @@
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { FileUp as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
@@ -24,7 +25,7 @@ const ImportView = (props: Props) => {
         <LoginRequiredCard />
       ) : (
         <>
-          <PageHeading
+          <PageHeading icon={PageHeadingIcon}
             title={t("import.view.title")}
             description={t("import.view.desc")}
           />

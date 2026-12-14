@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { Music as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
@@ -39,7 +40,7 @@ export default function SongsPage() {
   const handleViewChange = (next: string) => router.replace({ query: { ...router.query, view: next } }, undefined, { shallow: true, scroll: false });
   return (
     <DashboardLayout>
-      <PageHeading
+      <PageHeading icon={PageHeadingIcon}
         title={t("page.songs.title")}
         description={t("page.songs.desc")}
       />
