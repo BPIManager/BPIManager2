@@ -22,7 +22,6 @@ export interface AreaRankProps {
 }
 
 export default function AreaRank({
-  area,
   rank,
   total,
   details,
@@ -56,6 +55,7 @@ export default function AreaRank({
     >
       <PopoverTrigger
         type="button"
+        aria-label={details.summary}
         className="inline-flex w-fit items-center gap-1.5 rounded-full border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-xs text-bpim-text hover:border-bpim-primary focus-visible:outline-2 focus-visible:outline-bpim-primary"
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse") return;
@@ -74,7 +74,6 @@ export default function AreaRank({
           }
         }}
       >
-        {area}
         <Text variant="inherit" weight="bold" family="mono" tabular>
           {rank} / {total}
         </Text>
