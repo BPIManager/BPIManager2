@@ -10,12 +10,23 @@ import {
 } from "recharts";
 import { Inline } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
+import { HistoryTooltip, type ChartDataPoint } from "./bpi-history-tooltip";
+import type { BpiHistoryUpdatedSong } from "@/types/stats/bpiHistory";
 
 export interface BpiHistoryChartProps {
   title: string;
   bpiLabel: string;
   countLabel: string;
-  points: readonly { date: string; bpi: number | null; count: number }[];
+  points: readonly {
+    date: string;
+    bpi: number | null;
+    count: number;
+    cumulativeCount?: number;
+    updatedSongs?: BpiHistoryUpdatedSong[];
+    rivalBpi?: number;
+  }[];
+  myName?: string;
+  rivalName?: string;
 }
 
 export default function BpiHistoryChart({
@@ -23,7 +34,16 @@ export default function BpiHistoryChart({
   bpiLabel,
   countLabel,
   points,
+  myName,
+  rivalName,
 }: BpiHistoryChartProps) {
+  const chartData = points.map((point) => ({
+    ...point,
+    myBpi: point.bpi ?? undefined,
+    updateCount: point.updatedSongs?.length ?? 0,
+    activityCount: point.count,
+    count: point.cumulativeCount,
+  }));
   return (
     <figure className="flex min-w-0 flex-col gap-3">
       <figcaption className="text-sm font-bold text-bpim-text">
@@ -63,7 +83,7 @@ export default function BpiHistoryChart({
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
-              data={points}
+              data={chartData}
               accessibilityLayer
               margin={{ top: 8, right: 0, bottom: 0, left: 0 }}
             >
@@ -103,22 +123,20 @@ export default function BpiHistoryChart({
               />
               <Tooltip
                 isAnimationActive={false}
-                formatter={(value, name) => [
-                  typeof value === "number" && name === bpiLabel
-                    ? value.toFixed(2)
-                    : value,
-                  name,
-                ]}
-                contentStyle={{
-                  background: "hsl(var(--bpim-bg))",
-                  borderColor: "hsl(var(--bpim-border))",
-                  color: "hsl(var(--bpim-text))",
-                }}
-                itemStyle={{ color: "hsl(var(--bpim-text))" }}
+                content={(props) => (
+                  <HistoryTooltip
+                    active={props.active}
+                    payload={props.payload as ReadonlyArray<{ payload: ChartDataPoint }> | undefined}
+                    label={props.label}
+                    myName={myName ?? bpiLabel}
+                    rivalName={rivalName}
+                    activityLabel={countLabel}
+                  />
+                )}
               />
               <Bar
                 yAxisId="count"
-                dataKey="count"
+                dataKey="activityCount"
                 name={countLabel}
                 barSize={8}
                 radius={[2, 2, 0, 0]}
@@ -137,6 +155,20 @@ export default function BpiHistoryChart({
                 connectNulls
                 isAnimationActive={false}
               />
+              {points.some((point) => point.rivalBpi !== undefined) && (
+                <Line
+                  yAxisId="bpi"
+                  type="monotone"
+                  dataKey="rivalBpi"
+                  name={rivalName}
+                  stroke="hsl(var(--bpim-warning))"
+                  strokeWidth={2}
+                  strokeDasharray="5 5"
+                  dot={false}
+                  connectNulls
+                  isAnimationActive={false}
+                />
+              )}
             </ComposedChart>
           </ResponsiveContainer>
         </div>
