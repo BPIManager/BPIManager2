@@ -4,7 +4,7 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Switch } from "@/components/ui/switch";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import RadarSectionChart from "@/components/ui/complex/chart/bpi-radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";

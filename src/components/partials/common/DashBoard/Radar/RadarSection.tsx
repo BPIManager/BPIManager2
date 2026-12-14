@@ -2,7 +2,7 @@ import { useRadar } from "@/hooks/stats/useRadar";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import RadarSkeleton from "./skeleton";
-import RadarSectionChart from "./index";
+import RadarSectionChart from "@/components/ui/complex/chart/bpi-radar";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";

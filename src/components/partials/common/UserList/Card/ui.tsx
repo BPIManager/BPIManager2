@@ -2,7 +2,7 @@
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import RadarSectionChart from "@/components/ui/complex/chart/mini-bpi-radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -149,7 +149,7 @@ const UserRecommendationCard = ({
         <RadarSectionChart
           data={viewerRadar}
           rivalData={user.radar}
-          isMini={true}
+         
         />
       </div>
     </button>

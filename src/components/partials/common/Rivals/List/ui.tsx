@@ -1,5 +1,5 @@
 ﻿import { formatIIDXId } from "@/utils/common/formatIidxId";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import RadarSectionChart from "@/components/ui/complex/chart/mini-bpi-radar";
 import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
@@ -132,7 +132,7 @@ const RivalSummaryCard = ({
       </div>
 
       <div className="flex h-22.5 w-22.5 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-27.5 sm:w-27.5 md:h-32.5 md:w-32.5">
-        <RadarSectionChart data={viewerRadar} rivalData={radar} isMini={true} />
+        <RadarSectionChart data={viewerRadar} rivalData={radar} />
       </div>
     </button>
   );

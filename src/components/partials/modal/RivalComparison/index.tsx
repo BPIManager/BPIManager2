@@ -11,7 +11,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { RivalBodySkeleton, RivalHeaderSkeleton } from "./skeleton";
 import { RivalHeader, SectionTitle } from "./ui";
 import { WinLossStats } from "@/components/partials/common/WinLossStats";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import RadarSectionChart from "@/components/ui/complex/chart/bpi-radar";
 import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -152,7 +152,7 @@ const RivalComparisonModal = ({
                   <RadarSectionChart
                     data={viewerRadar}
                     rivalData={compare.radar}
-                    isMini={false}
+                   
                   />
                 </div>
               </div>
@@ -183,7 +183,7 @@ const RivalComparisonModal = ({
                     data={{}}
                     rivalData={rivalRadarData}
                     rivalOnly
-                    isMini={false}
+                   
                   />
                 </div>
               </div>

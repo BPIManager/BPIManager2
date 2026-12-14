@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import RadarSectionChart from "@/components/ui/complex/chart/bpi-radar";
 import type { Props } from "./types";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
