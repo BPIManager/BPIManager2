@@ -1,8 +1,8 @@
 ﻿import { ReactNode } from "react";
-import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import HelpTooltip from "@/components/ui/help-tooltip";
-import { cn } from "@/lib/utils";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
+import StatValue from "@/components/ui/complex/value/stat-value";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
@@ -66,7 +66,6 @@ export const BatchSummaryCards = ({
         summary.batchPerformance !== null
           ? summary.batchPerformance.toFixed(2)
           : "—",
-      icon: PlusCircle,
       color: "text-bpim-primary",
       tooltip: (
         <>
@@ -93,13 +92,11 @@ export const BatchSummaryCards = ({
     {
       label: t("logs.summary.updated"),
       value: summary.updatedScores,
-      icon: PlusCircle,
       color: "text-bpim-warning",
     },
     {
       label: t("logs.summary.newRecords"),
       value: summary.newRecords,
-      icon: MusicIcon,
       color: "text-purple-300",
     },
   ];
@@ -130,20 +127,13 @@ export const BatchSummaryCards = ({
         key={i}
         className="p-3 md:p-5 flex flex-col items-start justify-center gap-1"
       >
-        <LabelWithTooltip
-          isSharing={isSharing}
-          label={stat.label}
-          tooltipText={"tooltip" in stat ? stat.tooltip : undefined}
-        />
         <Inline gap="md" align="center" justify="between" fullWidth>
-          <div
-            className={cn(
-              "text-2xl font-bold font-mono leading-tight",
-              stat.color,
-            )}
-          >
-            {stat.value}
-          </div>
+          <StatValue
+            label={stat.label}
+            value={stat.value}
+            valueClassName={stat.color}
+            help={"tooltip" in stat && stat.tooltip && !isSharing ? <HelpTooltip>{stat.tooltip}</HelpTooltip> : undefined}
+          />
           {"compareTarget" in stat && onOpenList && !isSharing && (
             <Button
               variant="outline"

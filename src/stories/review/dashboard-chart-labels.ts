@@ -29,6 +29,6 @@ export function historyLabels(locale: Locale) {
     efficiencyPct: translations["dashboard.bpiBoxStats.efficiencyPct"][locale],
     band2575: translations["dashboard.bpiBoxStats.band2575"][locale],
     minMax: translations["dashboard.bpiBoxStats.minMax"][locale],
-    songUnit: translations["dashboard.songUnit"][locale],
+    songUnit: translations["filter.songUnit"][locale],
   };
 }

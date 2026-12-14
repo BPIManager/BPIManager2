@@ -3,20 +3,19 @@ import type { UpdateLog } from "@/types/logs/batches";
 import dayjs from "@/lib/dayjs";
 import { useRouter } from "next/router";
 import { useMemo } from "react";
-import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
+import StatValue from "@/components/ui/complex/value/stat-value";
 import { Separator } from "@/components/ui/separator";
-import { Calendar, ListMusic } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 const LogsCard = ({ log }: { log: UpdateLog }) => {
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const userId = router.query.userId as string;
   const groupedBy = (router.query.groupedBy as string) || "lastPlayed";
-  const isPositive = log.diff >= 0;
 
   const linkHref = useMemo(() => {
     const basePath = `/users/${userId}/logs/${log.version}`;
@@ -32,84 +31,28 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
   }, [userId, log.version, log.batchId, groupedBy]);
 
   return (
-    <Link href={linkHref} className="block mb-4 group">
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg p-4 transition-all duration-200",
-          "hover:-translate-y-0.5 hover:border-bpim-primary hover:bg-bpim-bg hover:shadow-lg hover:shadow-bpim-primary/10",
-          "cursor-pointer",
-        )}
-      >
-        <Inline gap="none" align="start" justify="between" marginBottom="lg">
-          <Stack gap="none">
-            <Inline
-              foreground="muted"
-              gap="xs"
-              align="center"
-              marginBottom="xs"
-            >
-              <Calendar className="w-3 h-3" />
-              <Text mdSize="xs" variant="inherit" size="xs" weight="bold">
+    <Link href={linkHref} className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-bpim-primary">
+      <DashboardCard className="flex flex-col gap-3 transition-colors group-hover:bg-bpim-overlay/30">
+        <Inline gap="xl" wrap align="start" justify="between">
+          <Stack gap="md">
+            <Inline foreground="muted" gap="xs" align="center">
+              <Calendar aria-hidden className="size-3.5" />
+              <Text as="time" dateTime={log.createdAt} variant="supporting">
                 {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
               </Text>
             </Inline>
-            <Inline gap="md" align="center">
-              <Text
-                mdSize="xl"
-                variant="inherit"
-                size="lg"
-                weight="bold"
-                color="text"
-                family="mono"
-              >
-                {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
-              </Text>
-              <Badge
-                className={cn(
-                  "px-2 py-0 font-bold border-none",
-                  isPositive
-                    ? "bg-bpim-primary/10 text-bpim-primary"
-                    : "bg-bpim-danger/10 text-bpim-danger",
-                )}
-              >
-                {isPositive ? "+" : ""}
-                {log.diff.toFixed(2)}
-              </Badge>
-            </Inline>
+            <StatValue label={t("logs.totalBpiLabel")} value={log.totalBpi.toFixed(2)} change={{ value: log.diff, unit: "bpi" }} />
           </Stack>
-
-          <Inline
-            gap="md"
-            align="center"
-            paddingX="lg"
-            paddingY="xs"
-            radius="md"
-            surface="background"
-            border="default"
-          >
-            <ListMusic className="w-3.5 h-3.5 text-bpim-muted" />
-            <Text variant="strong" leading="none">
-              {log.songCount}
-            </Text>
-            <Text
-              variant="strong-small"
-              color="subtle"
-              tracking="tighter"
-            >
-              SONGS
-            </Text>
-          </Inline>
+          <StatValue label={t("logs.totalUpdates")} value={log.songCount.toLocaleString(locale)} unit={t("filter.songUnit").trim()} />
         </Inline>
-
-        <Separator className="bg-bpim-surface-2/60 mb-3" />
-
+        <Separator />
         <Stack gap="sm">
           <Text
             as="span"
             variant="strong-small"
             color="subtle"
           >
-            Top Updates
+            {t("logs.topUpdates")}
           </Text>
           <Grid gap="md" columns={1} mdColumns={2}>
             {log.topScores.map((score, i) => (
@@ -152,7 +95,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             ))}
           </Grid>
         </Stack>
-      </div>
+      </DashboardCard>
     </Link>
   );
 };

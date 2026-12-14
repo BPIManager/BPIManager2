@@ -23,6 +23,6 @@ export default function BpiBoxStatsChart({ data, isLoading, groupBy, onGroupByCh
     upper: t("dashboard.bpiBoxStats.upper"), top25: t("dashboard.bpiBoxStats.top25"), periodBpi: t("dashboard.bpiBoxStats.periodBpi"),
     top75: t("dashboard.bpiBoxStats.top75"), lower: t("dashboard.bpiBoxStats.lower"), efficiency: t("dashboard.bpiBoxStats.efficiency"),
     count: t("dashboard.bpiBoxStats.count"), efficiencyPct: t("dashboard.bpiBoxStats.efficiencyPct"), band2575: t("dashboard.bpiBoxStats.band2575"),
-    minMax: t("dashboard.bpiBoxStats.minMax"), songUnit: t("dashboard.songUnit"),
+    minMax: t("dashboard.bpiBoxStats.minMax"), songUnit: t("filter.songUnit"),
   }} /></DashboardCard>;
 }

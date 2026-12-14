@@ -49,7 +49,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           variant="muted-strong-small"
         >
           {totalCount}
-          {t("dashboard.songUnit")}
+          {t("filter.songUnit")}
         </Text>
       </Inline>
 

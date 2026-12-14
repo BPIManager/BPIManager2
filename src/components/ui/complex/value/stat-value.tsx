@@ -1,14 +1,15 @@
+import type { ReactNode } from "react";
 import ScoreDelta, { type ScoreDeltaProps } from "./score-delta";
 import Text from "@/components/ui/complex/typography/text";
-import { Stack } from "@/components/ui/complex/layout/layout";
-import { cn } from "@/lib/utils";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export interface StatValueProps {
   label: string;
-  value: string;
+  value: ReactNode;
   unit?: string;
   change?: ScoreDeltaProps;
   valueClassName?: string;
+  help?: ReactNode;
 }
 
 export default function StatValue({
@@ -17,13 +18,17 @@ export default function StatValue({
   unit,
   change,
   valueClassName,
+  help,
 }: StatValueProps) {
   return (
     <Stack asChild gap="xs">
       <dl className="min-w-0">
-        <Text as="dt" variant="inherit" size="xs" color="muted">
-          {label}
-        </Text>
+        <Inline asChild gap="sm" align="center" wrap>
+          <Text as="dt" variant="supporting">
+            {label}
+            {help}
+          </Text>
+        </Inline>
         <dd className="flex flex-wrap items-baseline gap-2">
           <Text
             variant="inherit"
@@ -32,7 +37,7 @@ export default function StatValue({
             color="text"
             family="mono"
             tabular
-            className={cn(valueClassName)}
+            className={valueClassName}
           >
             {value}
           </Text>

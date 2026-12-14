@@ -10,7 +10,9 @@ import Link from "next/link";
 import dayjs from "@/lib/dayjs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import DashboardCard from "@/components/ui/complex/card/dashboard-card";
+import StatValue from "@/components/ui/complex/value/stat-value";
+import ScoreDelta from "@/components/ui/complex/value/score-delta";
 import { ArrowRightLeft } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
@@ -72,7 +74,7 @@ function getSummaryPath(
 
 const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   const [page, setPage] = useState(1);
-  const { t } = useTranslation();
+  const { t, tFormat, locale } = useTranslation();
   const { logs, isLoading, isError } = useBatchesList(
     userId,
     version,
@@ -145,176 +147,79 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
 
         {isLoading
           ? [...new Array(3)].map((_, i) => <LogsGroupSkeleton key={i} />)
-          : displayGroups.map((group) => (
-              <div key={group.key} className="relative">
-                <Inline
-                  position="relative"
-                  zIndex="10"
-                  gap="xl"
-                  align="center"
-                  marginBottom="xl"
-                >
-                  <div
-                    className="hidden md:block h-3 w-3 shrink-0 rounded-full border-2 border-slate-950 bg-bpim-primary ml-5.25"
-                    aria-hidden="true"
+          : displayGroups.map((group) => {
+              const href = {
+                pathname: getSummaryPath(userId ?? "", version, granularity, group.representativeDate),
+                query: { groupedBy },
+              };
+              const isDay = granularity === "day";
+              const metrics = (
+                <Inline gap="xl" wrap align="stretch">
+                  <StatValue
+                    label={t("logs.totalUpdates")}
+                    value={group.totalUpdates.toLocaleString(locale)}
+                    unit={t("filter.songUnit").trim()}
                   />
-                  <Text
-                    variant="inherit"
-                    as="h2"
-                    size="xl"
-                    weight="bold"
-                    color="text"
-                    tracking="tight"
-                  >
-                    {group.label}
-                  </Text>
-                  <Badge
-                    variant="secondary"
-                    className="px-2 py-0 font-mono text-[10px]"
-                  >
-                    {group.logs.length} logs
-                  </Badge>
+                  <StatValue
+                    label={t("logs.totalBpiDelta")}
+                    value={<ScoreDelta value={group.totalBpiDelta} unit="bpi" className="text-xl" />}
+                  />
                 </Inline>
+              );
 
-                {granularity !== "day" ? (
-                  <Link
-                    href={{
-                      pathname: getSummaryPath(
-                        userId ?? "",
-                        version,
-                        granularity,
-                        group.representativeDate,
-                      ),
-                      query: { groupedBy },
-                    }}
-                    className="block md:ml-12"
+              return (
+                <div key={group.key} className="relative">
+                  <Inline
+                    position="relative"
+                    zIndex="10"
+                    gap="xl"
+                    align="center"
+                    marginBottom="xl"
                   >
                     <div
-                      className={cn(
-                        "rounded-xl border border-bpim-border bg-bpim-surface p-4",
-                        "transition-colors hover:bg-bpim-overlay/30 cursor-pointer",
-                      )}
+                      className="hidden md:block h-3 w-3 shrink-0 rounded-full border-2 border-bpim-bg bg-bpim-primary ml-5.25"
+                      aria-hidden="true"
+                    />
+                    <Text
+                      variant="inherit"
+                      as="h2"
+                      size="xl"
+                      weight="bold"
+                      color="text"
+                      tracking="tight"
                     >
-                      <Inline gap="4xl" align="stretch">
-                        <Stack gap="none">
-                          <Text variant="muted-strong-small">
-                            {t("logs.totalUpdates")}
-                          </Text>
-                          <Text
-                            variant="inherit"
-                            size="lg"
-                            weight="bold"
-                            color="text"
-                          >
-                            {group.totalUpdates}{" "}
-                            <Text
-                              variant="inherit"
-                              size="xs"
-                              weight="normal"
-                              color="muted"
-                            >
-                              songs
-                            </Text>
-                          </Text>
-                        </Stack>
-                        <Stack gap="none">
-                          <Text variant="muted-strong-small">
-                            {t("logs.totalBpiDelta")}
-                          </Text>
-                          <Text
-                            variant="inherit"
-                            as="span"
-                            className={cn(
-                              "text-lg font-bold",
-                              group.totalBpiDelta >= 0
-                                ? "text-bpim-success"
-                                : "text-bpim-danger",
-                            )}
-                          >
-                            {group.totalBpiDelta >= 0 ? "+" : ""}
-                            {group.totalBpiDelta.toFixed(2)}
-                          </Text>
-                        </Stack>
-                      </Inline>
-                    </div>
-                  </Link>
-                ) : (
-                  <>
-                    <div
-                      className={cn(
-                        "mb-4 rounded-xl border border-bpim-border bg-bpim-surface p-4",
-                        "md:ml-12",
-                      )}
+                      {group.label}
+                    </Text>
+                    <Badge
+                      variant="secondary"
+                      className="px-2 py-0 text-xs"
                     >
-                      <Inline gap="xl" wrap align="center" justify="between">
-                        <Inline gap="4xl" align="stretch">
-                          <Stack gap="none">
-                            <Text variant="muted-strong-small">
-                              {t("logs.totalUpdates")}
-                            </Text>
-                            <Text
-                              variant="inherit"
-                              size="lg"
-                              weight="bold"
-                              color="text"
-                            >
-                              {group.totalUpdates}{" "}
-                              <Text
-                                variant="inherit"
-                                size="xs"
-                                weight="normal"
-                                color="muted"
-                              >
-                                songs
-                              </Text>
-                            </Text>
-                          </Stack>
-                          <Stack gap="none">
-                            <Text variant="muted-strong-small">
-                              {t("logs.totalBpiDelta")}
-                            </Text>
-                            <Text
-                              variant="inherit"
-                              as="span"
-                              className={cn(
-                                "text-lg font-bold",
-                                group.totalBpiDelta >= 0
-                                  ? "text-bpim-success"
-                                  : "text-bpim-danger",
-                              )}
-                            >
-                              {group.totalBpiDelta >= 0 ? "+" : ""}
-                              {group.totalBpiDelta.toFixed(2)}
-                            </Text>
-                          </Stack>
+                      {tFormat("logs.group.count", { count: group.logs.length })}
+                    </Badge>
+                  </Inline>
+
+                  <Stack mdMarginLeft="6xl" gap="lg">
+                    {isDay ? (
+                      <DashboardCard>
+                        <Inline gap="xl" wrap align="center" justify="between">
+                          {metrics}
+                          <Button asChild variant="outline" size="sm">
+                            <Link href={href}>{t("logs.viewDetail")}</Link>
+                          </Button>
                         </Inline>
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          borderColor="default"
-                          hoverBackground="overlay-muted"
-                        >
-                          <Link
-                            href={{
-                              pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
-                              query: { groupedBy },
-                            }}
-                          >
-                            {t("logs.viewDetail")}
-                          </Link>
-                        </Button>
-                      </Inline>
-                    </div>
-                    <Stack mdMarginLeft="6xl" gap="lg">
-                      {group.logs.map((log) => (
-                        <LogsCard key={log.batchId} log={log} />
-                      ))}
-                    </Stack>
-                  </>
-                )}
-              </div>
-            ))}
+                      </DashboardCard>
+                    ) : (
+                      <Link href={href} className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-bpim-primary">
+                        <DashboardCard className="transition-colors group-hover:bg-bpim-overlay/30">
+                          {metrics}
+                        </DashboardCard>
+                      </Link>
+                    )}
+                    {isDay && group.logs.map((log) => <LogsCard key={log.batchId} log={log} />)}
+                  </Stack>
+                </div>
+              );
+            })}
       </Stack>
 
       {!isLoading && groupedLogs.length > PAGE_SIZE && (

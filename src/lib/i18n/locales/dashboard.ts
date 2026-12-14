@@ -44,7 +44,6 @@ export const dashboardTranslations = {
     "zh-TW": "對手",
     ko: "라이벌",
   },
-  "dashboard.songUnit": { ja: "曲", en: " songs", "zh-TW": "首", ko: "곡" },
 
   "dashboard.filter.noCompare": {
     ja: "比較なし",

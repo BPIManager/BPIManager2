@@ -2,6 +2,7 @@
 import { TrendingUp, TrendingDown, ChevronRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
+import ScoreDelta from "@/components/ui/complex/value/score-delta";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
@@ -24,7 +25,6 @@ const BatchTotalBpiCard = ({
   const currentRank = BpiCalculator.estimateRank(currentBpi);
   const rankDiff = prevRank - currentRank;
 
-  const BpiIcon = bpiDiff > 0 ? TrendingUp : bpiDiff < 0 ? TrendingDown : Minus;
   const bpiColorClass =
     bpiDiff > 0
       ? "text-bpim-primary"
@@ -38,7 +38,7 @@ const BatchTotalBpiCard = ({
       ? "bg-bpim-primary/10"
       : bpiDiff < 0
         ? "bg-bpim-danger/10"
-        : "bg-slate-500/10";
+        : "bg-bpim-overlay";
 
   const RankIcon =
     rankDiff > 0 ? TrendingUp : rankDiff < 0 ? TrendingDown : Minus;
@@ -84,19 +84,7 @@ const BatchTotalBpiCard = ({
             >
               {currentBpi.toFixed(2)}
             </Text>
-            <div
-              className={cn(
-                "flex items-center gap-1 rounded-full px-2 py-0.5",
-                bpiBgClass,
-                bpiColorClass,
-              )}
-            >
-              <BpiIcon className="h-3 w-3" />
-              <Text variant="inherit" size="xs" weight="bold" family="mono">
-                {bpiDiff >= 0 ? "+" : ""}
-                {bpiDiff.toFixed(2)}
-              </Text>
-            </div>
+            <ScoreDelta value={bpiDiff} unit="bpi" className={cn("rounded-full px-2 py-0.5", bpiBgClass)} />
           </Inline>
         </Stack>
 

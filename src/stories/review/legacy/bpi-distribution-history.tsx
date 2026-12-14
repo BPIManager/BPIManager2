@@ -123,7 +123,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           className="text-right text-[10px] text-bpim-muted"
         >
           {t("dashboard.bpiBoxStats.count")}: {d.count}
-          {t("dashboard.songUnit")}
+          {t("filter.songUnit")}
         </Text>
       </div>
     </div>

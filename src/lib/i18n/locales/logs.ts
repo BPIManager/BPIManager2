@@ -53,6 +53,18 @@ export const logsTranslations = {
     "zh-TW": "綜合BPI",
     ko: "종합BPI",
   },
+  "logs.group.count": {
+    ja: "{count}件",
+    en: "Updates: {count}",
+    "zh-TW": "{count} 筆更新",
+    ko: "업데이트 {count}건",
+  },
+  "logs.topUpdates": {
+    ja: "主な更新",
+    en: "Top updates",
+    "zh-TW": "主要更新",
+    ko: "주요 업데이트",
+  },
 
   // LogsDetail
   "logs.detail.title.default": {

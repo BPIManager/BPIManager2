@@ -106,7 +106,7 @@ export const HistoryTooltip = ({
               {data.count !== undefined && (
                 <Text variant="caption">
                   {t("dashboard.bpiHistory.cumulative")}: {data.count}
-                  {t("dashboard.songUnit")}
+                  {t("filter.songUnit")}
                 </Text>
               )}
             </Inline>

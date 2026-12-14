@@ -5,9 +5,10 @@ import Text from "@/components/ui/complex/typography/text";
 export interface ScoreDeltaProps {
   value: number;
   unit: "bpi" | "ex";
+  className?: string;
 }
 
-export default function ScoreDelta({ value, unit }: ScoreDeltaProps) {
+export default function ScoreDelta({ value, unit, className }: ScoreDeltaProps) {
   const Icon = value > 0 ? TrendingUp : value < 0 ? TrendingDown : Minus;
   const color =
     value > 0
@@ -23,6 +24,7 @@ export default function ScoreDelta({ value, unit }: ScoreDeltaProps) {
       className={cn(
         "inline-flex items-center gap-1 font-mono text-xs font-bold tabular-nums",
         color,
+        className,
       )}
     >
       <Icon aria-hidden className="size-3.5" />
