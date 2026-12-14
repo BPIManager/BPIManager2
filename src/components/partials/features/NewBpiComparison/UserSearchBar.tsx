@@ -1,5 +1,5 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -41,13 +41,14 @@ export default function UserSearchBar({
         {t("newBpi.userSearch.label")}
       </Text>
       <Stack gap="md" rowAt="sm">
-        <Input
+        <SearchField
+          label={t("newBpi.userSearch.label")}
+          placeholder={t("newBpi.userSearch.placeholder")}
           value={searchInput}
-          onChange={(e) => onSearchInputChange(e.target.value)}
+          onChange={onSearchInputChange}
           onKeyDown={(e) => {
             if (e.key === "Enter") onSearch();
           }}
-          placeholder={t("newBpi.userSearch.placeholder")}
           className="sm:max-w-md"
         />
         <Inline gap="md" align="stretch">

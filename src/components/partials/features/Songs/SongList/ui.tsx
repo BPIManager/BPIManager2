@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { List, type RowComponentProps } from "react-window";
 import Link from "next/link";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
 import FilterField from "@/components/ui/complex/filter/filter-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -61,11 +61,12 @@ export function SongFilterControls({
   const { t } = useTranslation();
   return (
     <Stack gap="lg" radius="card" border="default" surface="base" padding="xl">
-      <Input
-        placeholder="楽曲名で検索..."
+      <SearchField
+        label={t("filter.searchPlaceholder")}
+        placeholder={t("filter.searchPlaceholder")}
         value={localSearch}
-        onChange={(e) => onSearchChange(e.target.value)}
-        className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
+        onChange={onSearchChange}
+        inputClassName="bg-bpim-bg"
       />
       <FilterField label={t("filter.difficulty")}>
         <CheckboxChoices

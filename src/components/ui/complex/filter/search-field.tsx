@@ -1,11 +1,11 @@
 import { Search } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Input } from "@/components/ui/input";
-import type { Ref } from "react";
+import type { ComponentProps, Ref } from "react";
 import { cn } from "@/lib/utils";
 import Text from "@/components/ui/complex/typography/text";
 
-export interface SearchFieldProps {
+export interface SearchFieldProps extends Pick<ComponentProps<typeof Input>, "autoFocus" | "onKeyDown"> {
   label: string;
   value: string;
   placeholder?: string;
@@ -25,6 +25,8 @@ export default function SearchField({
   inputRef,
   className,
   inputClassName,
+  autoFocus,
+  onKeyDown,
 }: SearchFieldProps) {
   return (
     <Text
@@ -44,6 +46,8 @@ export default function SearchField({
         type="search"
         value={value}
         placeholder={placeholder}
+        autoFocus={autoFocus}
+        onKeyDown={onKeyDown}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
           "h-9 border-bpim-border bg-bpim-surface-2 ps-9 pe-9 text-base text-bpim-text placeholder:text-xs md:text-xs",

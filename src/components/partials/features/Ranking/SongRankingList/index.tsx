@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useMemo, useCallback, useRef, memo } from "react";
+import { useState, useMemo, useCallback, memo } from "react";
 import { List } from "react-window";
 import type { RowComponentProps } from "react-window";
 import { useUserSongRankings } from "@/hooks/stats/useUserSongRankings";
 import { useUser } from "@/contexts/users/UserContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import type { SongRankEntry } from "@/types/users/ranking";
 import type { AllDifficulties } from "@/types/songs/allSongs";
@@ -14,7 +14,8 @@ import type { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { ALL_LEVELS } from "@/constants/iidx/songLevels";
-import { Search } from "lucide-react";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import { useDebouncedSearch } from "@/hooks/common/useDebouncedSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import Text from "@/components/ui/complex/typography/text";
@@ -195,23 +196,14 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   const { data, isLoading, isError, refresh } = useUserSongRankings(version);
   const [sort, setSort] = useState<SortKey>("pct_asc");
   const [levelFilter, setLevelFilter] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [debouncedQuery, setDebouncedQuery] = useState("");
+  const { localSearch, setLocalSearch, isTyping } = useDebouncedSearch(
+    debouncedQuery,
+    setDebouncedQuery,
+    300,
+  );
   const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      setSearchQuery(value);
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
-      debounceTimer.current = setTimeout(() => {
-        setDebouncedQuery(value);
-      }, 300);
-    },
-    [],
-  );
 
   const handleRowClick = useCallback((entry: SongRankEntry) => {
     setSelectedSong(toAllSongWithScore(entry));
@@ -258,13 +250,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
     <>
       <Stack gap="lg">
         <Inline gap="md" align="stretch">
-          <Stack style={{ minWidth: 90 }} gap="xs">
-            <Text
-              as="label"
-              variant="muted-strong-small"
-            >
-              Level
-            </Text>
+          <FilterField label={t("filter.level")} className="min-w-22.5">
             <SelectControl
               value={levelFilter}
               onValueChange={setLevelFilter}
@@ -276,15 +262,9 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 ...ALL_LEVELS.map((lv) => ({ value: String(lv), label: `☆${lv}` })),
               ]}
             />
-          </Stack>
+          </FilterField>
 
-          <Stack gap="xs" grow>
-            <Text
-              as="label"
-              variant="muted-strong-small"
-            >
-              Sort
-            </Text>
+          <FilterField label={t("filter.sort")} className="flex-1">
             <SelectControl
               value={sort}
               onValueChange={(v) => setSort(v as SortKey)}
@@ -293,25 +273,18 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               className="w-full h-9"
               options={SORT_OPTIONS.map((o) => ({ value: o.value, label: t(o.labelKey) }))}
             />
-          </Stack>
+          </FilterField>
 
-          <Stack gap="xs" grow>
-            <Text
-              as="label"
-              variant="muted-strong-small"
-            >
-              Search
-            </Text>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bpim-muted pointer-events-none" />
-              <Input
-                value={searchQuery}
-                onChange={handleSearchChange}
-                placeholder={t("songRankingList.searchPlaceholder")}
-                className="h-9 pl-8 border-bpim-border bg-bpim-bg text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
-              />
-            </div>
-          </Stack>
+          <FilterField label={t("filter.search")} className="flex-1">
+            <SearchField
+              label={t("filter.searchPlaceholder")}
+              placeholder={t("filter.searchPlaceholder")}
+              value={localSearch}
+              onChange={setLocalSearch}
+              pending={isTyping}
+              inputClassName="bg-bpim-bg"
+            />
+          </FilterField>
         </Inline>
 
         <Inline gap="lg" align="center" paddingX="lg" paddingY="xs">

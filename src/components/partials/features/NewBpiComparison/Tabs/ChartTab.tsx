@@ -1,6 +1,6 @@
 import { useState } from "react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import {
   Select,
   SelectTrigger,
@@ -76,13 +76,14 @@ const ChartTab = ({
             </SelectTrigger>
             <SelectContent>
               <div className="p-1">
-                <Input
+                <SearchField
+                  label={t("filter.searchPlaceholder")}
+                  placeholder={t("filter.searchPlaceholder")}
                   value={songSearch}
-                  onChange={(e) => setSongSearch(e.target.value)}
+                  onChange={setSongSearch}
                   onKeyDown={(e) => e.stopPropagation()}
-                  placeholder={t("newBpi.chart.songSearchPlaceholder")}
-                  className="h-8"
                   autoFocus
+                  inputClassName="h-8"
                 />
               </div>
               {filteredSongOptions.length === 0 ? (

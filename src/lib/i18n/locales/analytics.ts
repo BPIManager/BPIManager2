@@ -1098,12 +1098,6 @@ export const analyticsTranslations = {
     "zh-TW": "輸入目標EX分數",
     ko: "목표 EX스코어 입력",
   },
-  "optimizer.customGoal.searchPlaceholder": {
-    ja: "曲名で検索",
-    en: "Search by song title",
-    "zh-TW": "以曲名搜尋",
-    ko: "곡명으로 검색",
-  },
   "optimizer.customGoal.noResults": {
     ja: "該当する曲が見つかりません",
     en: "No matching songs found.",
@@ -1455,12 +1449,6 @@ export const analyticsTranslations = {
     en: "Song Name",
     "zh-TW": "樂曲名稱",
     ko: "악곡명",
-  },
-  "arenaAvg.filter.search": {
-    ja: "検索...",
-    en: "Search...",
-    "zh-TW": "搜尋...",
-    ko: "검색...",
   },
   "arenaAvg.filter.label": {
     ja: "フィルタ",

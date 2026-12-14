@@ -227,12 +227,6 @@ export const newBpiTranslations = {
     "zh-TW": "選擇樂曲後，會顯示以10為單位達成各BPI所需EX分數的曲線（V1與V2）。●為目前分數的位置。",
     ko: "곡을 선택하면 BPI를 10단위로 달성하는 데 필요한 EX스코어를 V1과 V2 각각의 곡선으로 표시합니다. ●는 현재 스코어 위치입니다.",
   },
-  "newBpi.chart.songSearchPlaceholder": {
-    ja: "楽曲名で検索",
-    en: "Search by song title",
-    "zh-TW": "以樂曲名稱搜尋",
-    ko: "곡 이름으로 검색",
-  },
   "newBpi.radar.desc": {
     ja: "既存のノーツレーダーと同じカテゴリ分けで、V1（青）とV2（黄）のカテゴリ別総合BPIを比較します。",
     en: "Compares category-wise total BPI between V1 (blue) and V2 (yellow), using the same categories as the existing notes radar.",

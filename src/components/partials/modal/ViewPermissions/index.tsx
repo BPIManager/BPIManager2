@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { Tabs } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
@@ -132,11 +132,12 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 },
               ]}
             />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+            <SearchField
+              label={t("viewPermissions.search")}
               placeholder={t("viewPermissions.search")}
-              className="h-9 border-bpim-border bg-bpim-bg text-bpim-text"
+              value={search}
+              onChange={setSearch}
+              inputClassName="bg-bpim-bg"
             />
 
             <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-bpim-border">

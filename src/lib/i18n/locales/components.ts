@@ -372,12 +372,6 @@ export const componentsTranslations = {
     "zh-TW": "前 {pct}%",
     ko: "상위 {pct}%",
   },
-  "songRankingList.searchPlaceholder": {
-    ja: "楽曲名で検索",
-    en: "Search by song title",
-    "zh-TW": "以曲名搜尋",
-    ko: "곡명으로 검색",
-  },
   "songRankingList.colTitle": {
     ja: "楽曲名",
     en: "Song",

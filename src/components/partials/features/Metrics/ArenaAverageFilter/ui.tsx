@@ -6,6 +6,7 @@ import { getFilterLabels } from "@/components/ui/complex/filter/filter-labels";
 import RadioChoices from "@/components/ui/complex/filter/radio-choices";
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
 import { X, Plus } from "lucide-react";
@@ -116,12 +117,11 @@ const ArenaAverageFilter = ({
           </FilterField>
 
           <FilterField label={t("arenaAvg.filter.songName")}>
-            <Input
-              aria-label={t("arenaAvg.filter.songName")}
+            <SearchField
+              label={t("arenaAvg.filter.songName")}
+              placeholder={t("filter.search")}
               value={nameSearch}
-              onChange={(e) => onNameSearchChange(e.target.value)}
-              placeholder={t("arenaAvg.filter.search")}
-              className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text placeholder:text-bpim-muted"
+              onChange={onNameSearchChange}
             />
           </FilterField>
         </Grid>

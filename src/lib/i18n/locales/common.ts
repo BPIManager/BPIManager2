@@ -224,13 +224,14 @@ export const commonTranslations = {
   "filter.compare": { ja: "比較", en: "Compare", "zh-TW": "比較", ko: "비교" },
   "filter.groupBy": { ja: "集計基準", en: "Group by", "zh-TW": "分組依據", ko: "집계 기준" },
   "filter.period": { ja: "期間", en: "Period", "zh-TW": "期間", ko: "기간" },
+  "filter.search": { ja: "検索", en: "Search", "zh-TW": "搜尋", ko: "검색" },
   "filter.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
   "filter.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
   "filter.searchPlaceholder": {
-    ja: "曲名で検索...",
-    en: "Search songs…",
-    "zh-TW": "搜尋曲目...",
-    ko: "곡 이름으로 검색...",
+    ja: "楽曲名で検索",
+    en: "Search by song title",
+    "zh-TW": "以曲名搜尋",
+    ko: "곡명으로 검색",
   },
   "filter.compareVersion": {
     ja: "比較表示",

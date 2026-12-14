@@ -1,11 +1,11 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { Search, ChevronRight, Check } from "lucide-react";
+import { ChevronRight, Check } from "lucide-react";
 import type { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
@@ -137,15 +137,13 @@ export const RivalPickList = ({
 
   return (
     <Stack gap="lg">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-        <Input
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder={t("analytics.searchRivals")}
-          className="pl-9 bg-bpim-bg border-bpim-border text-bpim-text placeholder:text-bpim-muted focus-visible:ring-bpim-primary"
-        />
-      </div>
+      <SearchField
+        label={t("analytics.searchRivals")}
+        placeholder={t("analytics.searchRivals")}
+        value={search}
+        onChange={onSearchChange}
+        inputClassName="bg-bpim-bg"
+      />
 
       <Stack maxHeight="72" paddingRight="xs" gap="md" scrollable>
         {isLoading ? (

@@ -1,6 +1,6 @@
-import { ChevronLeft, Search } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
@@ -57,21 +57,12 @@ export default function ChartPickerView({
           )}
         </Stack>
 
-        <Inline asChild gap="none" position="relative">
-          <Text as="label" variant="inherit">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-bpim-muted"
-              aria-hidden
-            />
-            <Input
-              value={query}
-              onChange={(e) => onQuery(e.target.value)}
-              placeholder={t("videoAnalysis.picker.search")}
-              aria-label={t("videoAnalysis.picker.search")}
-              className="pl-8"
-            />
-          </Text>
-        </Inline>
+        <SearchField
+          label={t("videoAnalysis.picker.search")}
+          placeholder={t("videoAnalysis.picker.search")}
+          value={query}
+          onChange={onQuery}
+        />
 
         {song ? (
           <Stack gap="md">

@@ -1,9 +1,8 @@
-import { Search, CircleDashed } from "lucide-react";
+import { CircleDashed } from "lucide-react";
 import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 
-import { Input } from "@/components/ui/input";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 
@@ -62,6 +61,15 @@ export const SongSearchStep = ({
   setSelectedSong,
   t,
 }: SongSearchStepProps) => {
+  const titleFilter = (
+    <SearchField
+      label={t("optimizer.customGoal.filterByTitle")}
+      placeholder={t("optimizer.customGoal.filterByTitle")}
+      value={query}
+      onChange={setQuery}
+    />
+  );
+
   return (
     <Stack gap="lg" minWidth="0">
       <Inline
@@ -101,16 +109,13 @@ export const SongSearchStep = ({
       </Inline>
 
       {searchMode === "title" && (
-        <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-          <Input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("optimizer.customGoal.searchPlaceholder")}
-            className="pl-8 h-9"
-          />
-        </div>
+        <SearchField
+          label={t("filter.searchPlaceholder")}
+          placeholder={t("filter.searchPlaceholder")}
+          value={query}
+          onChange={setQuery}
+          autoFocus
+        />
       )}
 
       {searchMode === "radar" && (
@@ -128,17 +133,7 @@ export const SongSearchStep = ({
               </Button>
             ))}
           </Inline>
-          {radarCategory != null && (
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("optimizer.customGoal.filterByTitle")}
-                className="pl-8 h-9"
-              />
-            </div>
-          )}
+          {radarCategory != null && titleFilter}
         </Stack>
       )}
 
@@ -157,17 +152,7 @@ export const SongSearchStep = ({
               </Button>
             ))}
           </Inline>
-          {bpmBand != null && (
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("optimizer.customGoal.filterByTitle")}
-                className="pl-8 h-9"
-              />
-            </div>
-          )}
+          {bpmBand != null && titleFilter}
         </Stack>
       )}
 
