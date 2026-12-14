@@ -9,9 +9,12 @@ export interface TextFieldProps {
   onChange: (value: string) => void;
   error?: string;
   required?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
+  autoComplete?: string;
 }
 
-export default function TextField({ label, name, value, onChange, error, required }: TextFieldProps) {
+export default function TextField({ label, name, value, onChange, error, required, placeholder, disabled, autoComplete }: TextFieldProps) {
   const id = useId();
   const errorId = id + "-error";
   return (
@@ -22,6 +25,9 @@ export default function TextField({ label, name, value, onChange, error, require
         name={name}
         value={value}
         required={required}
+        placeholder={placeholder}
+        disabled={disabled}
+        autoComplete={autoComplete}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}

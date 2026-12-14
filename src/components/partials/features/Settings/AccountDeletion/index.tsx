@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import TextField from "@/components/ui/complex/form/text-field";
 import { BadgeX, Trash2 } from "lucide-react";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { useAccountDeletion } from "@/hooks/users/useAccountDeletion";
@@ -63,9 +63,11 @@ export default function AccountDeletionUi() {
                 {t("settings.deletion.confirmPromptSuffix")}
               </span>
             </div>
-            <Input
+            <TextField
+              label={t("settings.deletion.confirmPrompt")}
+              name="confirmUserName"
               value={confirmUserName}
-              onChange={(e) => setConfirmUserName(e.target.value)}
+              onChange={setConfirmUserName}
               placeholder={userName}
               disabled={isDeleting}
               autoComplete="off"
