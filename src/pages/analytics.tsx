@@ -21,26 +21,38 @@ import SavedComparisonsActions from "@/components/partials/features/Analytics/Sa
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center gap-6 py-24 px-6 text-center">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold text-bpim-text">
+    <Stack
+      paddingY="10xl"
+      gap="3xl"
+      align="center"
+      justify="center"
+      paddingX="3xl"
+      textAlign="center"
+    >
+      <Stack gap="md">
+        <Text variant="inherit" as="h2" size="lg" weight="bold" color="text">
           {t("page.analytics.noTarget")}
-        </h2>
-        <p className="text-sm text-bpim-muted max-w-xs">
+        </Text>
+        <Text maxWidth="xs" as="p" variant="muted">
           {t("page.analytics.targetDesc")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
       <Button
+        variant="primary"
+        size="md"
         onClick={onOpen}
-        className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80 px-8"
+        paddingX="4xl"
+        weight="bold"
       >
         {t("page.analytics.selectTarget")}
       </Button>
-    </div>
+    </Stack>
   );
 };
 
@@ -65,29 +77,49 @@ const TargetBadge = ({
         "text-sm font-bold text-bpim-text transition-all hover:border-bpim-primary/60 hover:bg-bpim-overlay",
       )}
     >
-      <button
+      <Button
         onClick={onClick}
-        className={cn(
-          "flex items-center gap-2 py-1.5 pl-4",
-          onRemove ? "pr-2" : "pr-4",
-        )}
+        display="flex"
+        align="center"
+        gap="md"
+        paddingY="sm"
+        paddingLeft="xl"
+        paddingRight="md"
       >
         {indexLabel && (
-          <span className="text-[10px] font-bold tracking-widest text-bpim-warning">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="warning"
+            tracking="widest"
+          >
             {indexLabel}
-          </span>
+          </Text>
         )}
-        <span className="text-bpim-text">{target.label}</span>
+        <Text variant="inherit" color="text">
+          {target.label}
+        </Text>
         <ChevronDown className="h-3.5 w-3.5 text-bpim-muted" />
-      </button>
+      </Button>
       {onRemove && (
-        <button
+        <Button
           onClick={onRemove}
           aria-label={t("page.analytics.removeTarget")}
-          className="mr-2 flex h-5 w-5 items-center justify-center rounded-full text-bpim-muted transition-colors duration-200 hover:bg-bpim-overlay hover:text-bpim-text"
+          foreground="muted"
+          transition="colors"
+          hoverBackground="overlay-base"
+          hoverForeground="text"
+          marginRight="md"
+          display="flex"
+          height="5"
+          width="5"
+          align="center"
+          justify="center"
+          transitionDuration="normal"
         >
           <X className="h-3 w-3" />
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -157,22 +189,29 @@ export default function AnalyticsPage() {
       <DashboardLayout>
         <Meta title={t("page.analytics.title")} noIndex />
 
-        <PageHeading icon={PageHeadingIcon}
+        <PageHeading
+          icon={PageHeadingIcon}
           title={t("page.analytics.title")}
           description={t("page.analytics.desc")}
           rightElement={
             targets.length === 0 ? (
-              <div className="flex items-center gap-2">
-                <SavedComparisonsActions targets={targets} onLoad={pushTargets} />
+              <Inline gap="md" align="center">
+                <SavedComparisonsActions
+                  targets={targets}
+                  onLoad={pushTargets}
+                />
                 <Button
                   onClick={() => setEditing("new")}
                   variant="outline"
-                  className="border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
+                  borderColor="default"
+                  surface="base"
+                  foreground="text"
+                  hoverBackground="overlay-base"
                 >
                   <Settings2 className="mr-2 h-4 w-4" />
                   {t("page.analytics.setTarget")}
                 </Button>
-              </div>
+              </Inline>
             ) : undefined
           }
         />
@@ -181,13 +220,15 @@ export default function AnalyticsPage() {
           {targets.length === 0 ? (
             <EmptyState onOpen={() => setEditing("new")} />
           ) : (
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-2">
+            <Stack gap="xl">
+              <Inline gap="md" wrap align="center">
                 {targets.map((target, i) => (
                   <TargetBadge
                     key={`${target.kind}-${target.param ?? ""}-${target.version ?? ""}-${i}`}
                     target={target}
-                    indexLabel={targets.length > 1 ? `RIVAL${i + 1}` : undefined}
+                    indexLabel={
+                      targets.length > 1 ? `RIVAL${i + 1}` : undefined
+                    }
                     onClick={() => setEditing(i)}
                     onRemove={
                       targets.length > 1
@@ -199,16 +240,24 @@ export default function AnalyticsPage() {
                 <Button
                   onClick={() => setEditing("new")}
                   disabled={!canAdd}
-                  title={canAdd ? undefined : t("page.analytics.addTargetLimit")}
+                  title={
+                    canAdd ? undefined : t("page.analytics.addTargetLimit")
+                  }
                   variant="outline"
                   size="sm"
-                  className="rounded-full border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
+                  borderColor="default"
+                  surface="base"
+                  foreground="text"
+                  hoverBackground="overlay-base"
                 >
                   <Plus className="mr-1 h-4 w-4" />
                   {t("page.analytics.addTarget")}
                 </Button>
-                <SavedComparisonsActions targets={targets} onLoad={pushTargets} />
-              </div>
+                <SavedComparisonsActions
+                  targets={targets}
+                  onLoad={pushTargets}
+                />
+              </Inline>
 
               <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-1 shadow-xl backdrop-blur-md overflow-hidden">
                 <AnalyticsComparisonTable
@@ -225,13 +274,15 @@ export default function AnalyticsPage() {
                   }
                 />
               </div>
-            </div>
+            </Stack>
           )}
         </PageContainer>
 
         <TargetSelectorModal
           isOpen={editing !== null}
-          current={typeof editing === "number" ? (targets[editing] ?? null) : null}
+          current={
+            typeof editing === "number" ? (targets[editing] ?? null) : null
+          }
           onSelect={handleTargetSelect}
           onClose={() => setEditing(null)}
         />

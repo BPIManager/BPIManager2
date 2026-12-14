@@ -4,6 +4,8 @@ import { ChevronDown } from "lucide-react";
 import type { RivalSongHighlight } from "@/types/stats/monthlyReview";
 import { SONG_PAGE } from "./constants";
 import SongRow from "./SongRow";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 function RivalSongs({
   songs,
@@ -15,9 +17,12 @@ function RivalSongs({
   const [visible, setVisible] = useState(SONG_PAGE);
   const { tFormat } = useTranslation();
   return (
-    <div
-      className="mt-4 flex flex-col gap-2 border-t pt-4"
+    <Stack
+      borderSide="top"
+      paddingTop="xl"
       style={{ borderColor: "rgba(255,255,255,0.06)" }}
+      gap="md"
+      marginTop="xl"
     >
       {songs.slice(0, visible).map((song, j) => (
         <SongRow
@@ -27,9 +32,14 @@ function RivalSongs({
         />
       ))}
       {visible < songs.length && (
-        <button
+        <Button
           onClick={() => setVisible((v) => v + SONG_PAGE)}
-          className="mt-1 flex items-center gap-1 text-[10px] font-bold transition-colors"
+          textSize="10px"
+          transition="colors"
+          marginTop="xs"
+          display="flex"
+          align="center"
+          gap="xs"
           style={{ color: "rgba(255,255,255,0.25)" }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.color = "rgba(255,255,255,0.5)")
@@ -37,12 +47,15 @@ function RivalSongs({
           onMouseLeave={(e) =>
             (e.currentTarget.style.color = "rgba(255,255,255,0.25)")
           }
+          weight="bold"
         >
           <ChevronDown className="h-3 w-3" />
-          {tFormat("monthlyReview.rivals.seeMoreSongs", { count: String(songs.length - visible) })}
-        </button>
+          {tFormat("monthlyReview.rivals.seeMoreSongs", {
+            count: String(songs.length - visible),
+          })}
+        </Button>
       )}
-    </div>
+    </Stack>
   );
 }
 

@@ -2,6 +2,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_DIST_MOCK, BPI_DIST_COUNTS, CHART_ANIMS } from "../mocks";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export const MockBpiDistribution = () => {
   const { t } = useTranslation();
@@ -10,36 +12,57 @@ export const MockBpiDistribution = () => {
   return (
     <DashboardCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="xs"
+        weight="bold"
+        color="muted"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {t("login.showcase.dist.chartTitle")}
-      </h3>
-      <div className="flex h-35 items-end justify-between gap-0.75 px-1">
-        {BPI_DIST_MOCK.map((item, i) => {
-          const color = getBpiColorStyle(item.bpi).bg;
-          const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
-          return (
-            <div key={i} className="flex flex-1 flex-col items-center">
-              <div className="relative flex h-27.5 w-full flex-col justify-end">
-                <div
-                  className="w-full origin-bottom rounded-t-xs"
-                  style={{
-                    height: `${heightPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.85,
-                    animation: `bounceGrow 0.6s ease-out ${i * 0.04}s both`,
-                  }}
-                />
-              </div>
-              <span
-                className="mt-1 truncate text-[7px] font-bold text-bpim-muted"
-                style={{ maxWidth: "100%" }}
-              >
-                {item.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      </Text>
+      <Inline asChild align="end" justify="between">
+        <div className="h-35 gap-0.75 px-1">
+          {BPI_DIST_MOCK.map((item, i) => {
+            const color = getBpiColorStyle(item.bpi).bg;
+            const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
+            return (
+              <Stack key={i} gap="none" align="center" grow>
+                <Stack
+                  position="relative"
+                  height="27.5"
+                  gap="none"
+                  justify="end"
+                  fullWidth
+                >
+                  <div
+                    className="w-full origin-bottom rounded-t-xs"
+                    style={{
+                      height: `${heightPct}%`,
+                      backgroundColor: color,
+                      opacity: 0.85,
+                      animation: `bounceGrow 0.6s ease-out ${i * 0.04}s both`,
+                    }}
+                  />
+                </Stack>
+                <Text
+                  style={{ maxWidth: "100%" }}
+                  variant="inherit"
+                  size="7px"
+                  weight="bold"
+                  color="muted"
+                  marginTop="xs"
+                  truncate
+                >
+                  {item.label}
+                </Text>
+              </Stack>
+            );
+          })}
+        </div>
+      </Inline>
     </DashboardCard>
   );
 };

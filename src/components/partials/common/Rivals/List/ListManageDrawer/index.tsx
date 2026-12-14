@@ -16,6 +16,8 @@ import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import ListManageDrawerRow from "./Row";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   userId: string;
@@ -28,9 +30,7 @@ interface Props {
  * isPublic は第三者への公開経路が無いためUIには出さない（DB・APIには温存済み）。
  */
 const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
-  const { lists, createList, renameList, deleteList } = useFollowLists(
-    userId,
-  );
+  const { lists, createList, renameList, deleteList } = useFollowLists(userId);
   const { t } = useTranslation();
   const [newName, setNewName] = useState("");
   const [isCreating, setIsCreating] = useState(false);
@@ -73,8 +73,8 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
             <DrawerDescription>{t("rivals.list.manageDesc")}</DrawerDescription>
           </DrawerHeader>
 
-          <div className="flex flex-col gap-4 overflow-y-auto p-4 pt-0">
-            <div className="flex items-center gap-2">
+          <Stack paddingTop="none" gap="xl" scrollable padding="xl">
+            <Inline gap="md" align="center">
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
@@ -93,14 +93,14 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
                 <Plus className="h-3.5 w-3.5" />
                 {t("rivals.list.create")}
               </Button>
-            </div>
+            </Inline>
 
             {lists.length === 0 ? (
-              <p className="py-6 text-center text-sm text-bpim-muted">
+              <Text paddingY="3xl" as="p" variant="muted" align="center">
                 {t("rivals.list.empty")}
-              </p>
+              </Text>
             ) : (
-              <div className="flex flex-col gap-2">
+              <Stack gap="md">
                 {lists.map((list) => (
                   <ListManageDrawerRow
                     key={list.id}
@@ -109,9 +109,9 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
                     onDelete={() => setDeleteTargetId(list.id)}
                   />
                 ))}
-              </div>
+              </Stack>
             )}
-          </div>
+          </Stack>
         </DrawerContent>
       </Drawer>
 

@@ -17,6 +17,8 @@ import {
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Grid, Stack } from "@/components/ui/complex/layout/layout";
 
 interface RadarSectionProps {
   userId?: string;
@@ -47,7 +49,12 @@ const RadarSection = ({
     ? (rivalName ?? t("dashboard.rival"))
     : getVersionNameFromNumber(compareVersion);
 
-  const { radar, isLoading, isError } = useRadar(userId, levels, diffs, version);
+  const { radar, isLoading, isError } = useRadar(
+    userId,
+    levels,
+    diffs,
+    version,
+  );
   const {
     radar: rivalRadar,
     isLoading: rivalLoading,
@@ -91,32 +98,32 @@ const RadarSection = ({
 
   return (
     <DashboardCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-bpim-muted uppercase">
+      <Inline gap="none" align="center" justify="between" marginBottom="xl">
+        <Text as="h3" variant="section-eyebrow">
           {t("dashboard.radar.title")}
-        </h3>
+        </Text>
         {isRivalMode && (
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
+          <Inline gap="xl" align="center">
+            <Inline gap="sm" align="center">
               <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary font-bold">
+              <Text variant="inherit" size="xs" weight="bold" color="primary">
                 {t("dashboard.radar.me")}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
+              </Text>
+            </Inline>
+            <Inline gap="sm" align="center">
               <div className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-              <span className="text-xs text-bpim-warning font-bold">
+              <Text variant="inherit" size="xs" weight="bold" color="warning">
                 {effectiveRivalName}
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Inline>
+          </Inline>
         )}
-      </div>
+      </Inline>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <Grid gap="4xl" align="center" columns={1} mdColumns={2}>
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
 
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {sortedData.map((key) => {
             const bpi = radar[key].totalBpi;
             const rivalBpi = rivalRadar ? rivalRadar[key]?.totalBpi : undefined;
@@ -126,7 +133,11 @@ const RadarSection = ({
               <div
                 key={key}
                 {...(showListAction ? clickableProps(() => goToList(key)) : {})}
-                title={showListAction ? t("dashboard.distribution.showList") : undefined}
+                title={
+                  showListAction
+                    ? t("dashboard.distribution.showList")
+                    : undefined
+                }
                 className={cn(
                   "flex items-center justify-between p-2.5 rounded-md",
                   "bg-bpim-surface-2/60 border border-bpim-border transition-all duration-200",
@@ -134,29 +145,45 @@ const RadarSection = ({
                     "cursor-pointer hover:bg-bpim-overlay hover:translate-x-1 hover:border-bpim-border",
                 )}
               >
-                <span className="text-xs font-bold text-bpim-text">{key}</span>
+                <Text variant="strong-small">{key}</Text>
 
-                <div className="flex items-center gap-2">
+                <Inline gap="md" align="center">
                   {isRivalMode && rivalBpi !== undefined && (
-                    <div className="inline-flex min-w-16 items-center justify-center rounded-sm border border-orange-500/50 bg-orange-500/10 px-2 py-0.5 font-mono text-sm font-bold text-bpim-warning">
-                      {rivalBpi.toFixed(2)}
-                    </div>
+                    <Inline asChild inline align="center" justify="center">
+                      <div className="min-w-16 rounded-sm border border-orange-500/50 bg-orange-500/10 px-2 py-0.5 font-mono text-sm font-bold text-bpim-warning">
+                        {rivalBpi.toFixed(2)}
+                      </div>
+                    </Inline>
                   )}
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
-                    style={{
-                      borderColor: style.bg,
-                      backgroundColor: `${style.bg}15`,
-                    }}
+                  <Inline
+                    asChild
+                    inline
+                    align="center"
+                    justify="center"
+                    radius="sm"
+                    border="default"
+                    paddingX="md"
+                    paddingY="micro"
                   >
-                    {bpi.toFixed(2)}
-                  </div>
-                </div>
+                    <Text
+                      minWidth="16"
+                      style={{
+                        borderColor: style.bg,
+                        backgroundColor: `${style.bg}15`,
+                      }}
+                      as="div"
+                      variant="strong"
+                      family="mono"
+                    >
+                      {bpi.toFixed(2)}
+                    </Text>
+                  </Inline>
+                </Inline>
               </div>
             );
           })}
-        </div>
-      </div>
+        </Stack>
+      </Grid>
     </DashboardCard>
   );
 };

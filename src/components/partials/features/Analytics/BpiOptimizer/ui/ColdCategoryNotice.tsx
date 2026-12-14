@@ -2,6 +2,8 @@ import { Info } from "lucide-react";
 import type { ColdCategoryAdvisory } from "@/types/bpi-optimizer";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface ColdCategoryNoticeProps {
   coldCategories: ColdCategoryAdvisory[];
@@ -11,37 +13,56 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
   const { t, tFormat } = useTranslation();
 
   return (
-    <div className="rounded-xl border border-bpim-primary/30 bg-bpim-primary/5 p-4 flex flex-col gap-3">
-      <div className="flex items-start gap-2">
+    <Stack
+      borderColor="primary-soft"
+      background="primary-faint"
+      gap="lg"
+      radius="card"
+      border="default"
+      padding="xl"
+    >
+      <Inline gap="md" align="start">
         <Info className="h-4 w-4 text-bpim-primary shrink-0 mt-0.5" />
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-bpim-primary">
-            {t("optimizer.coldStart.title")}
-          </p>
-          <p className="text-xs text-bpim-muted leading-snug">
-            {t("optimizer.coldStart.description")}
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        {coldCategories.map((advisory) => (
-          <div
-            key={advisory.category}
-            className="rounded-lg border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-1"
+        <Stack gap="xs">
+          <Text
+            variant="inherit"
+            as="p"
+            size="sm"
+            weight="bold"
+            color="primary"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold">
+            {t("optimizer.coldStart.title")}
+          </Text>
+          <Text as="p" variant="supporting" leading="snug">
+            {t("optimizer.coldStart.description")}
+          </Text>
+        </Stack>
+      </Inline>
+      <Stack gap="md">
+        {coldCategories.map((advisory) => (
+          <Stack
+            key={advisory.category}
+            gap="xs"
+            radius="lg"
+            border="default"
+            surface="base"
+            padding="lg"
+          >
+            <Inline gap="none" align="center" justify="between">
+              <Text variant="inherit" size="xs" weight="bold">
                 {RADAR_LABELS[advisory.category]}
-              </span>
-              <span className="text-xs text-bpim-subtle">
-                {tFormat("optimizer.coldStart.playedCount", { count: advisory.playedCount })}
-              </span>
-            </div>
+              </Text>
+              <Text variant="inherit" size="xs" color="subtle">
+                {tFormat("optimizer.coldStart.playedCount", {
+                  count: advisory.playedCount,
+                })}
+              </Text>
+            </Inline>
             {advisory.suggestions.length > 0 && (
-              <div className="flex flex-col gap-0.5">
-                <span className="text-xs text-bpim-subtle">
+              <Stack gap="micro">
+                <Text variant="inherit" size="xs" color="subtle">
                   {t("optimizer.coldStart.suggestionsLabel")}
-                </span>
+                </Text>
                 <ul className="text-xs text-bpim-text list-disc list-inside">
                   {advisory.suggestions.map((s) => (
                     <li key={s.songId}>
@@ -49,12 +70,12 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Stack>
             )}
-          </div>
+          </Stack>
         ))}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 

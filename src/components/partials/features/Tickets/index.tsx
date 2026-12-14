@@ -20,6 +20,8 @@ import { useTicketSearch } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketFocus } from "@/types/tickets";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 function TicketsSection() {
   const { t } = useTranslation();
@@ -43,31 +45,45 @@ function TicketsSection() {
   const skeletonCount = Math.max(orderedTicketIds.length, 1);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-5">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-bpim-text">{t("tickets.pasteCsv")}</p>
-          <p className="text-xs text-bpim-muted">
+    <Stack gap="3xl">
+      <Stack
+        gap="lg"
+        radius="card"
+        border="default"
+        surface="base"
+        padding="2xl"
+      >
+        <Stack gap="xs">
+          <Text as="p" variant="strong">
+            {t("tickets.pasteCsv")}
+          </Text>
+          <Text as="p" variant="supporting">
             {t("tickets.pasteCsvDesc")}
-          </p>
-        </div>
+          </Text>
+        </Stack>
         <Textarea
           placeholder={t("tickets.placeholder")}
           className="font-mono text-xs resize-y min-h-28"
           value={csvInput}
           onChange={(e) => setCsvInput(e.target.value)}
         />
-        <BookmarkletAccordion
-          lastStep={<>{t("tickets.lastStep")}</>}
-        />
-        {error && <p className="text-xs text-red-400">{error}</p>}
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-bpim-muted shrink-0">{t("tickets.side")}</span>
+        <BookmarkletAccordion lastStep={<>{t("tickets.lastStep")}</>} />
+        {error && (
+          <Text as="p" variant="inherit" size="xs" color="red-400">
+            {error}
+          </Text>
+        )}
+        <Inline gap="lg" wrap align="center">
+          <Inline gap="md" align="center">
+            <Text variant="supporting" noShrink>
+              {t("tickets.side")}
+            </Text>
             <PlaySideToggle />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-bpim-muted shrink-0">{t("tickets.focus")}</span>
+          </Inline>
+          <Inline gap="md" align="center">
+            <Text variant="supporting" noShrink>
+              {t("tickets.focus")}
+            </Text>
             <Select
               value={focus}
               onValueChange={(v) => handleFocusChange(v as TicketFocus)}
@@ -76,26 +92,35 @@ function TicketsSection() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="auto" className="text-xs">{t("tickets.focusAuto")}</SelectItem>
-                <SelectItem value="main" className="text-xs">{t("tickets.focusMain")}</SelectItem>
-                <SelectItem value="all" className="text-xs">{t("tickets.focusAll")}</SelectItem>
+                <SelectItem value="auto" className="text-xs">
+                  {t("tickets.focusAuto")}
+                </SelectItem>
+                <SelectItem value="main" className="text-xs">
+                  {t("tickets.focusMain")}
+                </SelectItem>
+                <SelectItem value="all" className="text-xs">
+                  {t("tickets.focusAll")}
+                </SelectItem>
               </SelectContent>
             </Select>
-          </div>
-          <Button onClick={handleSearch} disabled={isLoading || !csvInput.trim()}>
+          </Inline>
+          <Button
+            onClick={handleSearch}
+            disabled={isLoading || !csvInput.trim()}
+          >
             {isLoading ? t("tickets.searching") : t("tickets.searchBtn")}
           </Button>
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
       {isLoading ? (
-        <div className="flex flex-col gap-5">
+        <Stack gap="2xl">
           {Array.from({ length: skeletonCount }).map((_, i) => (
             <TicketCardSkeleton key={i} />
           ))}
-        </div>
+        </Stack>
       ) : orderedTicketIds.length > 0 ? (
-        <div className="flex flex-col gap-5">
+        <Stack gap="2xl">
           {orderedTicketIds.map((ticketId) => {
             const state = cardStates.get(ticketId);
             if (!state) return null;
@@ -112,12 +137,16 @@ function TicketsSection() {
               />
             );
           })}
-        </div>
+        </Stack>
       ) : null}
 
       <TicketFeatureDescription />
-      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
-    </div>
+      <SongChartDrawer
+        target={chart}
+        open={isChartOpen}
+        onOpenChange={setIsChartOpen}
+      />
+    </Stack>
   );
 }
 

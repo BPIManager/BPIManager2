@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { SongWithScore } from "@/types/songs/score";
 import ScoreDelta from "@/components/ui/complex/value/score-delta";
 import ScoreRowFrame from "./score-row-frame";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export interface ScoreRowProps {
   song: SongWithScore;
@@ -12,10 +14,20 @@ export interface ScoreRowProps {
   comparing?: boolean;
 }
 
-export default function ScoreRow({ song, comparison, onSelect, details, mode = "bpi", comparing = false }: ScoreRowProps) {
+export default function ScoreRow({
+  song,
+  comparison,
+  onSelect,
+  details,
+  mode = "bpi",
+  comparing = false,
+}: ScoreRowProps) {
   const { exScore, bpi, exDiff, bpiDiff, rival } = song;
   const previous = comparison && rival ? comparison : undefined;
-  const rate = exScore !== null && song.notes > 0 ? `${((exScore / (song.notes * 2)) * 100).toFixed(1)}%` : "---";
+  const rate =
+    exScore !== null && song.notes > 0
+      ? `${((exScore / (song.notes * 2)) * 100).toFixed(1)}%`
+      : "---";
 
   return (
     <ScoreRowFrame
@@ -25,26 +37,57 @@ export default function ScoreRow({ song, comparison, onSelect, details, mode = "
       unplayedTendency={mode === "bpi" && !!song.tendency && exScore === null}
       scores={
         <>
-          <div className="flex min-w-12 flex-col items-end">
-            <span className="mb-0.5 text-[10px] leading-none text-bpim-muted">EX</span>
-            <span className={mode === "bpi" ? "text-sm leading-none font-bold text-bpim-text lg:text-lg" : "text-sm leading-none font-bold text-bpim-text"}>{exScore ?? "---"}</span>
-            {mode === "bpi" ? <ScoreComparison
-              previous={previous}
-              value={rival?.exScore ?? null}
-              change={exDiff}
-              unit="ex"
-            /> : comparing && exDiff !== undefined && <ScoreDelta value={exDiff} unit="ex" />}
-          </div>
-          <div className="flex min-w-13 flex-col items-end">
-            <span className="mb-0.5 text-[10px] leading-none text-bpim-muted">{mode === "bpi" ? "BPI" : "RATE"}</span>
-            <span className={mode === "bpi" ? "text-sm leading-none font-bold text-bpim-text lg:text-lg" : "text-sm leading-none font-bold text-bpim-text"}>{mode === "bpi" ? bpi?.toFixed(2) ?? "---" : rate}</span>
-            {mode === "bpi" && <ScoreComparison
-              previous={previous}
-              value={rival?.bpi?.toFixed(2) ?? null}
-              change={bpiDiff}
-              unit="bpi"
-            />}
-          </div>
+          <Stack minWidth="12" gap="none" align="end">
+            <Text variant="caption" leading="none" marginBottom="micro">
+              EX
+            </Text>
+            <Text
+              variant="inherit"
+              as="span"
+              className={
+                mode === "bpi"
+                  ? "text-sm leading-none font-bold text-bpim-text lg:text-lg"
+                  : "text-sm leading-none font-bold text-bpim-text"
+              }
+            >
+              {exScore ?? "---"}
+            </Text>
+            {mode === "bpi" ? (
+              <ScoreComparison
+                previous={previous}
+                value={rival?.exScore ?? null}
+                change={exDiff}
+                unit="ex"
+              />
+            ) : (
+              comparing &&
+              exDiff !== undefined && <ScoreDelta value={exDiff} unit="ex" />
+            )}
+          </Stack>
+          <Stack minWidth="13" gap="none" align="end">
+            <Text variant="caption" leading="none" marginBottom="micro">
+              {mode === "bpi" ? "BPI" : "RATE"}
+            </Text>
+            <Text
+              variant="inherit"
+              as="span"
+              className={
+                mode === "bpi"
+                  ? "text-sm leading-none font-bold text-bpim-text lg:text-lg"
+                  : "text-sm leading-none font-bold text-bpim-text"
+              }
+            >
+              {mode === "bpi" ? (bpi?.toFixed(2) ?? "---") : rate}
+            </Text>
+            {mode === "bpi" && (
+              <ScoreComparison
+                previous={previous}
+                value={rival?.bpi?.toFixed(2) ?? null}
+                change={bpiDiff}
+                unit="bpi"
+              />
+            )}
+          </Stack>
         </>
       }
     />
@@ -65,18 +108,27 @@ function ScoreComparison({
   if (!previous) {
     if (change === undefined || change <= 0) return null;
     return (
-      <span className="mt-0.5 text-[10px] font-bold text-bpim-success">
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="success"
+        marginTop="micro"
+      >
         +{unit === "bpi" ? change.toFixed(2) : change}
-      </span>
+      </Text>
     );
   }
 
   return (
-    <div className="flex flex-col items-end">
-      <span className="text-[9px] leading-none text-bpim-muted">
-        {previous.previousLabel}{value ?? previous.missingLabel}
-      </span>
-      {value !== null && change !== undefined && <ScoreDelta value={change} unit={unit} />}
-    </div>
+    <Stack gap="none" align="end">
+      <Text variant="inherit" size="9px" color="muted" leading="none">
+        {previous.previousLabel}
+        {value ?? previous.missingLabel}
+      </Text>
+      {value !== null && change !== undefined && (
+        <ScoreDelta value={change} unit={unit} />
+      )}
+    </Stack>
   );
 }

@@ -1,12 +1,13 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 const ActivityCalendarSkeleton = () => {
   return (
     <DashboardCard className="p-5">
       <Skeleton className="mb-4 h-4 w-24" />
 
-      <div className="flex items-start gap-2">
+      <Inline gap="md" align="start">
         <div
           className="grid gap-0.75"
           style={{
@@ -23,11 +24,11 @@ const ActivityCalendarSkeleton = () => {
           <div className="h-2.75" />
         </div>
         <Skeleton className="h-23.75 flex-1 rounded-sm" />
-      </div>
+      </Inline>
 
-      <div className="mt-3 flex justify-end gap-1">
+      <Inline gap="xs" align="stretch" justify="end" marginTop="lg">
         <Skeleton className="h-3 w-20" />
-      </div>
+      </Inline>
     </DashboardCard>
   );
 };

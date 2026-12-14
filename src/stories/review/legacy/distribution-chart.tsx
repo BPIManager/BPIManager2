@@ -12,7 +12,10 @@ import { BarChart2, PieChartIcon, Percent, Medal } from "lucide-react";
 import type { RankDisplayMode } from "@/types/ui/distribution";
 import ChartBarUnit from "@/components/partials/common/DashBoard/DistributionChart/ChartBarUnit";
 import DistributionPie from "@/components/partials/common/DashBoard/DistributionChart/DistributionPie";
-import HistogramStepControl, { type StepControl } from "@/components/partials/common/DashBoard/DistributionChart/HistogramStepControl";
+import HistogramStepControl, {
+  type StepControl,
+} from "@/components/partials/common/DashBoard/DistributionChart/HistogramStepControl";
+import Text from "@/components/ui/complex/typography/text";
 
 const animationStyles = `
   @keyframes bounceGrow {
@@ -48,7 +51,9 @@ interface DistributionChartProps {
   /** 棒の下に出す短い表示名。指定時は全ての棒にラベルを出す */
   formatAxisLabel?: (label: string) => string;
   /** 棒・円のツールチップに出す操作ボタン（ラベルごとに生成。undefined ならボタン無し） */
-  getAction?: (label: string) => { label: string; onClick: () => void } | undefined;
+  getAction?: (
+    label: string,
+  ) => { label: string; onClick: () => void } | undefined;
 }
 
 const DistributionChart = ({
@@ -113,17 +118,35 @@ const DistributionChart = ({
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
+        <Text
+          variant="inherit"
+          as="h3"
+          className="text-sm font-bold uppercase text-bpim-muted"
+        >
+          {title}
+        </Text>
         <div className="flex items-center gap-3">
           {rivalData && chartType === "bar" && (
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1">
                 <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-                <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="text-xs text-bpim-primary"
+                >
+                  {effectiveMyName}
+                </Text>
               </div>
               <div className="flex items-center gap-1">
                 <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-                <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="text-xs text-bpim-warning"
+                >
+                  {effectiveRivalName}
+                </Text>
               </div>
             </div>
           )}
@@ -134,9 +157,12 @@ const DistributionChart = ({
                 size="icon-sm"
                 onClick={() => displayMode.onModeChange("rank")}
                 className={cn(
-                  "rounded-r-none border-r border-bpim-border",
-                  displayMode.mode === "rank" && "bg-bpim-overlay",
+                  "rounded-r-none",
+                  displayMode.mode === "rank" && "",
                 )}
+                borderSide={"end"}
+                borderColor={"default"}
+                surface={displayMode.mode === "rank" ? "overlay" : undefined}
                 aria-pressed={displayMode.mode === "rank"}
                 aria-label={t("dashboard.distribution.modeRank")}
                 title={t("dashboard.distribution.modeRank")}
@@ -147,10 +173,9 @@ const DistributionChart = ({
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => displayMode.onModeChange("scoreRate")}
-                className={cn(
-                  "rounded-l-none",
-                  displayMode.mode === "scoreRate" && "bg-bpim-overlay",
-                )}
+                surface={
+                  displayMode.mode === "scoreRate" ? "overlay" : undefined
+                }
                 aria-pressed={displayMode.mode === "scoreRate"}
                 aria-label={t("dashboard.distribution.modeScoreRate")}
                 title={t("dashboard.distribution.modeScoreRate")}
@@ -165,10 +190,10 @@ const DistributionChart = ({
               variant="ghost"
               size="icon-sm"
               onClick={() => setChartType("bar")}
-              className={cn(
-                "rounded-r-none border-r border-bpim-border",
-                chartType === "bar" && "bg-bpim-overlay",
-              )}
+              className={cn("rounded-r-none", chartType === "bar" && "")}
+              borderSide={"end"}
+              borderColor={"default"}
+              surface={chartType === "bar" ? "overlay" : undefined}
               aria-pressed={chartType === "bar"}
               aria-label={t("dashboard.distribution.chartBar")}
             >
@@ -178,10 +203,7 @@ const DistributionChart = ({
               variant="ghost"
               size="icon-sm"
               onClick={() => setChartType("pie")}
-              className={cn(
-                "rounded-l-none",
-                chartType === "pie" && "bg-bpim-overlay",
-              )}
+              surface={chartType === "pie" ? "overlay" : undefined}
               aria-pressed={chartType === "pie"}
               aria-label={t("dashboard.distribution.chartPie")}
             >
@@ -257,7 +279,7 @@ const DistributionChart = ({
               data={rivalData}
               getColor={getColor}
               formatLabel={formatLabel}
-            getAction={getAction}
+              getAction={getAction}
               label={effectiveRivalName}
               labelColor={c.warning}
             />

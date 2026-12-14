@@ -1,5 +1,10 @@
 import { cn } from "@/lib/utils";
-import { getBpiBarColor, type ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import {
+  getBpiBarColor,
+  type ArenaSongPoint,
+} from "@/hooks/metrics/useArenaAnalysis";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const BpiRankingList = ({
   title,
@@ -13,34 +18,69 @@ const BpiRankingList = ({
   reverse?: boolean;
 }) => (
   <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+    <Text
+      variant="inherit"
+      as="h3"
+      size="10px"
+      weight="black"
+      color="muted"
+      tracking="widest"
+      transform="uppercase"
+      marginBottom="xl"
+    >
       {title}
-    </h3>
-    <div className="flex flex-col gap-1.5">
+    </Text>
+    <Stack gap="sm">
       {songs.map((song, i) => {
         const pct = Math.min(100, (Math.abs(song.bpi) / maxAbsBpi) * 100);
         return (
-          <div key={i} className="flex items-center gap-2">
+          <Inline key={i} gap="md" align="center">
             {!reverse && (
-              <span className="w-4 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+              <Text
+                width="4"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="muted"
+                align="right"
+                noShrink
+              >
                 {i + 1}
-              </span>
+              </Text>
             )}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11px] font-bold text-bpim-text">
+            <Stack gap="micro" minWidth="0" grow>
+              <Inline gap="md" align="center" justify="between">
+                <Text
+                  variant="inherit"
+                  size="11px"
+                  weight="bold"
+                  color="text"
+                  truncate
+                >
                   {song.title}
-                </span>
-                <span
-                  className="shrink-0 font-mono text-[11px] font-black"
+                </Text>
+                <Text
                   style={{
                     color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
                   }}
+                  variant="inherit"
+                  size="11px"
+                  weight="black"
+                  family="mono"
+                  noShrink
                 >
                   {song.bpi.toFixed(1)}
-                </span>
-              </div>
-              <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-bpim-surface-2">
+                </Text>
+              </Inline>
+              <Inline
+                height="1.5"
+                overflow="hidden"
+                gap="none"
+                align="stretch"
+                fullWidth
+                radius="full"
+                surface="raised"
+              >
                 <div
                   className={cn(
                     "h-full rounded-full transition-all",
@@ -53,12 +93,12 @@ const BpiRankingList = ({
                       : { backgroundColor: getBpiBarColor(song.bpi) }),
                   }}
                 />
-              </div>
-            </div>
-          </div>
+              </Inline>
+            </Stack>
+          </Inline>
         );
       })}
-    </div>
+    </Stack>
   </div>
 );
 

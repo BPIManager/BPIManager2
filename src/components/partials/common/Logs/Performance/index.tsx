@@ -4,6 +4,7 @@ import TowerImportModal from "@/components/partials/modal/TowerImport";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { usePerformance } from "@/hooks/batches/usePerformance";
 import PerformanceView from "./ui";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   userId?: string;
@@ -35,9 +36,9 @@ const PerformanceTab = ({
 
   if (isLoading || (!data && !isError)) {
     return (
-      <div className="flex justify-center py-12">
+      <Inline gap="none" align="stretch" justify="center" paddingY="6xl">
         <LoadingSpinner />
-      </div>
+      </Inline>
     );
   }
   if (isError || !data) {

@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 export type DatasetSource = IIDXVersion | "self-best";
 
@@ -40,16 +43,35 @@ const DatasetPickerDrawer = ({
           <DrawerTitle>{t("optimizer.datasetLabel")}</DrawerTitle>
         </DrawerHeader>
 
-        <div className="flex min-h-0 flex-col gap-1 overflow-y-auto px-4 pb-8">
-          <button
+        <Stack
+          paddingBottom="4xl"
+          gap="xs"
+          minHeight="0"
+          scrollable
+          paddingX="xl"
+        >
+          <Button
             type="button"
             onClick={() => handlePick("self-best")}
             className={cn(
-              "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-              value === "self-best"
-                ? "border-bpim-primary/40 bg-bpim-primary/5"
-                : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
+              "",
+              value === "self-best" ? "border-bpim-primary/40" : "",
             )}
+            display={"flex"}
+            align={"center"}
+            gap={"comfortable"}
+            radius={"lg"}
+            borderSide={"all"}
+            paddingX={"lg"}
+            paddingY={"comfortable"}
+            textAlign={"left"}
+            transition={"colors"}
+            background={value === "self-best" ? "primary-faint" : undefined}
+            borderColor={!(value === "self-best") ? "default" : undefined}
+            surface={!(value === "self-best") ? "background" : undefined}
+            hoverBackground={
+              !(value === "self-best") ? "overlay-base" : undefined
+            }
           >
             <History
               className={cn(
@@ -59,37 +81,48 @@ const DatasetPickerDrawer = ({
                   : "text-bpim-subtle",
               )}
             />
-            <span className="flex-1 text-sm font-bold text-bpim-text">
+            <Text grow variant="strong">
               {t("optimizer.datasetSelfBestLabel")}
-            </span>
+            </Text>
             {value === "self-best" && (
               <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
             )}
-          </button>
+          </Button>
 
           <div className="my-2 h-px bg-bpim-border" />
 
           {REVERSED_VERSIONS.map((v) => (
-            <button
+            <Button
               key={v.num}
               type="button"
               onClick={() => handlePick(v.num)}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-                value === v.num
-                  ? "border-bpim-primary/40 bg-bpim-primary/5"
-                  : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
+                "",
+                value === v.num ? "border-bpim-primary/40" : "",
               )}
+              display={"flex"}
+              align={"center"}
+              gap={"comfortable"}
+              radius={"lg"}
+              borderSide={"all"}
+              paddingX={"lg"}
+              paddingY={"comfortable"}
+              textAlign={"left"}
+              transition={"colors"}
+              background={value === v.num ? "primary-faint" : undefined}
+              borderColor={!(value === v.num) ? "default" : undefined}
+              surface={!(value === v.num) ? "background" : undefined}
+              hoverBackground={!(value === v.num) ? "overlay-base" : undefined}
             >
-              <span className="flex-1 text-sm font-bold text-bpim-text">
+              <Text grow variant="strong">
                 {v.title}
-              </span>
+              </Text>
               {value === v.num && (
                 <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
               )}
-            </button>
+            </Button>
           ))}
-        </div>
+        </Stack>
       </DrawerContent>
     </Drawer>
   );

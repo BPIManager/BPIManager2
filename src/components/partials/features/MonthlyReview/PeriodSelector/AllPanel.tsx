@@ -1,5 +1,6 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { btnBase } from "./_shared";
+import { Button } from "@/components/ui/button";
 
 export const AllPanel = ({
   version,
@@ -16,9 +17,11 @@ export const AllPanel = ({
   const isSelected = isCurrentAllMode && version === currentVersion;
   return (
     <div>
-      <button
+      <Button
         onClick={onAllClick}
-        className="w-full rounded-md py-2 text-xs font-bold transition-all"
+        textSize="xs"
+        transition="all"
+        paddingY="md"
         style={
           isSelected
             ? {
@@ -28,11 +31,13 @@ export const AllPanel = ({
               }
             : btnBase
         }
+        fullWidth
+        weight="bold"
       >
         {tFormat("monthlyReview.period.selectAll", {
           version: version === "INF" ? "INF" : `IIDX${version}`,
         })}
-      </button>
+      </Button>
     </div>
   );
 };

@@ -14,6 +14,7 @@ import type { UserRoleInfo } from "@/types/users/profile";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import Text from "@/components/ui/complex/typography/text";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 
@@ -109,34 +110,50 @@ const RoleBadge = ({
         }}
       >
         <TooltipTrigger asChild>
-          <button
+          <Button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setOpen((v) => !v);
             }}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-full border font-bold transition-colors",
-              isFull ? "px-3 py-1 my-2" : "px-2 py-0.5 ml-1",
-              size === "small" ? "text-[10px]" : "text-sm",
+              "",
+              isFull ? "my-2" : "",
+              size === "small" ? "" : "",
               bg,
               color,
             )}
+            cursor={"pointer"}
+            align={"center"}
+            gap={"sm"}
+            radius={"full"}
+            borderSide={"all"}
+            textWeight={"bold"}
+            transition={"colors"}
+            paddingX={!isFull ? "md" : isFull ? "lg" : undefined}
+            paddingY={!isFull ? "micro" : isFull ? "xs" : undefined}
+            marginLeft={!isFull ? "xs" : undefined}
+            textSize={
+              !(size === "small") ? "sm" : size === "small" ? "10px" : undefined
+            }
           >
             <Icon className={isFull ? fullIconSize : compactIconSize} />
             {isFull && <span>{label}</span>}
-          </button>
+          </Button>
         </TooltipTrigger>
         <TooltipContent className="flex flex-col items-center gap-0.5 text-center">
-          <span className="font-bold">{t("role.supporterLevel")}{tooltipText}</span>
-          <span className="text-[10px] text-bpim-muted">
+          <Text variant="inherit" weight="bold">
+            {t("role.supporterLevel")}
+            {tooltipText}
+          </Text>
+          <Text variant="caption">
             {days} {t("role.supportingDays")}
             <br />
             {date}より
-          </span>
+          </Text>
           <Button
             size="xs"
-            className="mt-1"
+            marginTop="xs"
             onClick={() => window.open(`${SITE_URL}/support`)}
           >
             {t("role.whatIsSupporter")}

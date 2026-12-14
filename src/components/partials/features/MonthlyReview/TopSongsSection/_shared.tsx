@@ -1,6 +1,8 @@
 import type { TopSong, TopSongImproved } from "@/types/stats/monthlyReview";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getRankDetail, AAA_RATIO } from "@/constants/iidx/rankBorders";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export const styles = `
   @keyframes titleIn  { from{opacity:0;letter-spacing:0.6em} to{opacity:1;letter-spacing:0.2em} }
@@ -24,12 +26,14 @@ export const PAGE = 5;
 export function RankLabel({ rank }: { rank: number }) {
   const { tFormat } = useTranslation();
   return (
-    <span
-      className="text-[9px] tabular-nums"
+    <Text
       style={{ color: "rgba(255,255,255,0.3)" }}
+      variant="inherit"
+      size="9px"
+      tabular
     >
       {tFormat("monthlyReview.topSongs.rankLabel", { rank: String(rank) })}
-    </span>
+    </Text>
   );
 }
 
@@ -45,32 +49,45 @@ export function ScoreSubline({
   const aboveAaa = song.exScore - Math.ceil(maxEx * AAA_RATIO);
   const isAaaOrAbove = aboveAaa >= 0;
   return (
-    <div className="flex items-center gap-2 pl-7 flex-wrap">
-      <span
-        className="font-mono text-xs tabular-nums"
+    <Inline paddingLeft="7" gap="md" wrap align="center">
+      <Text
         style={{ color: "rgba(255,255,255,0.5)" }}
+        variant="inherit"
+        size="xs"
+        family="mono"
+        tabular
       >
         {song.exScore.toLocaleString()}
-      </span>
+      </Text>
       {isAaaOrAbove ? (
-        <span
-          className="rounded px-1 py-0.5 text-[9px] font-bold"
+        <Text
+          paddingX="xs"
+          paddingY="micro"
+          className="rounded"
           style={{ background: `${accent}22`, color: accent }}
+          variant="inherit"
+          size="9px"
+          weight="bold"
         >
           AAA +{aboveAaa}
-        </span>
+        </Text>
       ) : (
-        <span
-          className="rounded px-1 py-0.5 text-[9px] font-bold"
+        <Text
+          paddingX="xs"
+          paddingY="micro"
+          className="rounded"
           style={{
             background: "rgba(255,255,255,0.06)",
             color: "rgba(255,255,255,0.4)",
           }}
+          variant="inherit"
+          size="9px"
+          weight="bold"
         >
           {rd.label} +{rd.surplus}
-        </span>
+        </Text>
       )}
       {song.rank > 0 && <RankLabel rank={song.rank} />}
-    </div>
+    </Inline>
   );
 }

@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 import { LockIcon } from "lucide-react";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export const LoginRequiredCard = ({
   className,
@@ -19,9 +21,13 @@ export const LoginRequiredCard = ({
   const { t } = useTranslation();
   if (isModal) {
     const titleKey =
-      variant === "addAccount" ? "auth.addAccountTitle" : "auth.loginRequiredTitle";
+      variant === "addAccount"
+        ? "auth.addAccountTitle"
+        : "auth.loginRequiredTitle";
     const descKey =
-      variant === "addAccount" ? "auth.addAccountDesc" : "auth.loginRequiredModal";
+      variant === "addAccount"
+        ? "auth.addAccountDesc"
+        : "auth.loginRequiredModal";
     return (
       <div
         className={cn(
@@ -34,20 +40,41 @@ export const LoginRequiredCard = ({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 flex flex-col items-center gap-6">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/20 bg-bpim-primary/10 text-bpim-primary">
+        <Stack position="relative" zIndex="10" gap="3xl" align="center">
+          <Inline
+            height="16"
+            width="16"
+            borderColor="blue-soft"
+            background="primary-soft"
+            foreground="primary"
+            gap="none"
+            align="center"
+            justify="center"
+            radius="full"
+            border="default"
+          >
             <LockIcon size={32} />
-          </div>
+          </Inline>
 
-          <div className="flex flex-col gap-1">
-            <h3 className="text-lg font-bold text-bpim-text">{t(titleKey)}</h3>
-            <p className="max-w-70 text-sm text-bpim-muted">{t(descKey)}</p>
-          </div>
+          <Stack gap="xs">
+            <Text
+              variant="inherit"
+              as="h3"
+              size="lg"
+              weight="bold"
+              color="text"
+            >
+              {t(titleKey)}
+            </Text>
+            <Text className="max-w-70" as="p" variant="muted">
+              {t(descKey)}
+            </Text>
+          </Stack>
 
           <div className="w-full min-w-70">
             <LoginButtons onSuccess={onSuccess} />
           </div>
-        </div>
+        </Stack>
       </div>
     );
   }
@@ -58,10 +85,23 @@ export const LoginRequiredCard = ({
         className,
       )}
     >
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-bpim-primary/30 bg-bpim-primary/8 px-4 py-3 text-bpim-primary">
+      <Inline
+        borderColor="primary-soft"
+        background="primary-subtle"
+        foreground="primary"
+        gap="lg"
+        align="start"
+        radius="card"
+        border="default"
+        paddingX="xl"
+        paddingY="lg"
+        marginBottom="2xl"
+      >
         <LockIcon className="mt-0.5 h-4 w-4 shrink-0" />
-        <span className="text-sm font-bold">{t("auth.loginRequired")}</span>
-      </div>
+        <Text variant="inherit" size="sm" weight="bold">
+          {t("auth.loginRequired")}
+        </Text>
+      </Inline>
       <LoginPageBody />
     </div>
   );
@@ -69,8 +109,17 @@ export const LoginRequiredCard = ({
 
 export const LoginRequiredBox = () => {
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto p-4">
+    <Inline
+      position="absolute"
+      inset="0"
+      zIndex="50"
+      overflowY="auto"
+      gap="none"
+      align="center"
+      justify="center"
+      padding="xl"
+    >
       <LoginRequiredCard className="w-full max-w-sm" />
-    </div>
+    </Inline>
   );
 };

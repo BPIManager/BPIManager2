@@ -1,4 +1,3 @@
-
 import { ArrowLeft } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
@@ -11,7 +10,13 @@ import DifficultyBadge from "../../DifficultyBadge";
 import { type SongSearchResult } from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
-import { quickScoreOptions, bpiQuickOptions, scoreRate } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/quickOptions";
+import {
+  quickScoreOptions,
+  bpiQuickOptions,
+  scoreRate,
+} from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/quickOptions";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface SongEditStepProps {
   selectedSong: SongSearchResult;
@@ -44,56 +49,85 @@ export const SongEditStep = ({
   tFormat,
 }: SongEditStepProps) => {
   return (
-    <div className="flex min-w-0 flex-col gap-4">
-      <button
+    <Stack gap="xl" minWidth="0">
+      <Button
         onClick={() => setSelectedSong(null)}
-        className="flex items-center gap-1 self-start text-xs text-bpim-muted hover:text-bpim-text"
+        self="start"
+        textSize="xs"
+        foreground="muted"
+        hoverForeground="text"
+        display="flex"
+        align="center"
+        gap="xs"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         {t("optimizer.customGoal.changeSong")}
-      </button>
+      </Button>
 
-      <div className="flex min-w-0 flex-col gap-1 rounded-lg border border-bpim-border bg-bpim-surface p-3">
-        <div className="flex min-w-0 items-center gap-2">
+      <Stack
+        gap="xs"
+        minWidth="0"
+        radius="lg"
+        border="default"
+        surface="base"
+        padding="lg"
+      >
+        <Inline gap="md" align="center" minWidth="0">
           <DifficultyBadge difficulty={selectedSong.difficulty} />
-          <span className="min-w-0 flex-1 truncate text-sm font-bold text-bpim-text">
+          <Text grow variant="strong" minWidth="0" truncate>
             {selectedSong.title}
-          </span>
-        </div>
-        <span className="text-xs text-bpim-muted">
+          </Text>
+        </Inline>
+        <Text variant="supporting">
           {currentExScore != null
             ? tFormat("optimizer.customGoal.currentScore", {
                 score: currentExScore,
-                rate: scoreRate(
-                  currentExScore,
-                  selectedSong.notes,
-                ).toFixed(2),
+                rate: scoreRate(currentExScore, selectedSong.notes).toFixed(2),
               })
             : t("optimizer.customGoal.unplayed")}
-        </span>
-      </div>
+        </Text>
+      </Stack>
 
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex min-w-0 items-center justify-between gap-2">
-          <label className="text-xs font-bold text-bpim-muted">
+      <Stack gap="md" minWidth="0">
+        <Inline gap="md" align="center" justify="between" minWidth="0">
+          <Text
+            as="label"
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            color="muted"
+          >
             {t("optimizer.customGoal.targetExScore")}
-          </label>
-          <div className="flex items-center gap-1.5">
+          </Text>
+          <Inline gap="sm" align="center">
             {rankDetailText && (
-              <span className="font-mono text-xs font-bold text-bpim-primary">
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="bold"
+                color="primary"
+                family="mono"
+              >
                 {rankDetailText}
-              </span>
+              </Text>
             )}
             {enteredBpi != null && (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-bpim-subtle">
-                BPI
-                <MiniBpiChip bpi={enteredBpi} />
-              </span>
+              <Inline asChild align="center" gap="xs">
+                <Text
+                  variant="inherit"
+                  size="10px"
+                  weight="bold"
+                  color="subtle"
+                >
+                  BPI
+                  <MiniBpiChip bpi={enteredBpi} />
+                </Text>
+              </Inline>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Inline>
 
-        <div className="flex items-center gap-2">
+        <Inline gap="md" align="center">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-bpim-muted/15">
             <div
               className="h-full rounded-full bg-bpim-primary transition-all"
@@ -102,12 +136,18 @@ export const SongEditStep = ({
               }}
             />
           </div>
-          <span className="w-16 shrink-0 text-right font-mono text-xs font-bold text-bpim-muted">
+          <Text
+            width="16"
+            variant="muted-strong-small"
+            align="right"
+            family="mono"
+            noShrink
+          >
             {enteredRate != null ? `${enteredRate.toFixed(2)}%` : "-"}
-          </span>
-        </div>
+          </Text>
+        </Inline>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <Inline gap="md" wrap align="center">
           <Input
             type="number"
             inputMode="numeric"
@@ -117,72 +157,98 @@ export const SongEditStep = ({
             onChange={(e) => setExScoreInput(e.target.value)}
             className="h-9 font-mono"
           />
-          <span className="shrink-0 font-mono text-xs text-bpim-muted">
+          <Text variant="supporting" family="mono" noShrink>
             MAX {maxScore}
-          </span>
+          </Text>
           {diffFromCurrent != null && (
-            <span className="flex shrink-0 items-center gap-1 text-xs">
-              <span className="text-[10px] font-bold text-bpim-subtle">
-                {t("optimizer.customGoal.diffFromCurrent")}
-              </span>
-              <span
-                className={cn(
-                  "font-mono font-bold",
-                  diffFromCurrent > 0
-                    ? "text-bpim-primary"
-                    : diffFromCurrent < 0
-                      ? "text-bpim-danger"
-                      : "text-bpim-muted",
-                )}
-              >
-                {diffFromCurrent > 0 ? "+" : ""}
-                {diffFromCurrent}
-              </span>
-            </span>
+            <Inline asChild align="center" gap="xs">
+              <Text variant="inherit" size="xs" noShrink>
+                <Text
+                  variant="inherit"
+                  size="10px"
+                  weight="bold"
+                  color="subtle"
+                >
+                  {t("optimizer.customGoal.diffFromCurrent")}
+                </Text>
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className={cn(
+                    "font-mono font-bold",
+                    diffFromCurrent > 0
+                      ? "text-bpim-primary"
+                      : diffFromCurrent < 0
+                        ? "text-bpim-danger"
+                        : "text-bpim-muted",
+                  )}
+                >
+                  {diffFromCurrent > 0 ? "+" : ""}
+                  {diffFromCurrent}
+                </Text>
+              </Text>
+            </Inline>
           )}
-        </div>
+        </Inline>
 
-        <div className="flex flex-wrap gap-1.5">
+        <Inline gap="sm" wrap align="stretch">
           {quickScoreOptions(selectedSong).map((opt) => (
             <Button
               key={opt.label}
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto flex-col gap-0 px-2 py-1"
+              height="auto"
+              direction="column"
+              gap="none"
+              paddingX="md"
+              paddingY="xs"
               onClick={() => setExScoreInput(String(opt.score))}
             >
-              <span className="text-xs font-bold">{opt.label}</span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <Text variant="inherit" size="xs" weight="bold">
+                {opt.label}
+              </Text>
+              <Text variant="caption" family="mono">
                 {opt.score}
-              </span>
+              </Text>
               {opt.bpi != null && (
-                <span className="font-mono text-[10px] text-bpim-primary">
+                <Text
+                  variant="inherit"
+                  size="10px"
+                  color="primary"
+                  family="mono"
+                >
                   BPI {opt.bpi.toFixed(1)}
-                </span>
+                </Text>
               )}
             </Button>
           ))}
-        </div>
+        </Inline>
 
-        <div className="flex flex-wrap gap-1.5">
+        <Inline gap="sm" wrap align="stretch">
           {bpiQuickOptions(selectedSong).map((opt) => (
             <Button
               key={opt.bpi}
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto flex-col gap-0 px-2 py-1"
+              height="auto"
+              direction="column"
+              gap="none"
+              paddingX="md"
+              paddingY="xs"
               onClick={() => setExScoreInput(String(opt.score))}
             >
-              <span className="text-xs font-bold">BPI {opt.bpi}</span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <Text variant="inherit" size="xs" weight="bold">
+                BPI {opt.bpi}
+              </Text>
+              <Text variant="caption" family="mono">
                 {opt.score}
-              </span>
+              </Text>
             </Button>
           ))}
-        </div>
-      </div>
-    </div>
+        </Inline>
+      </Stack>
+    </Stack>
   );
 };

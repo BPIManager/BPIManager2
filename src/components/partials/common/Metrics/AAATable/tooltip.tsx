@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   item: AAATableItem;
@@ -23,16 +25,18 @@ const TargetSection = ({
 }) => {
   const targetRate = ((data.exScore / maxScore) * 100).toFixed(1);
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <span
+    <Stack gap="xs">
+      <Inline gap="none" align="center" justify="between">
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "text-[10px] font-black uppercase tracking-wider",
             colorClass,
           )}
         >
           {label}
-        </span>
+        </Text>
         <Badge
           className={cn(
             "h-4 px-1 text-[10px] font-bold border-none",
@@ -43,34 +47,52 @@ const TargetSection = ({
         >
           {data.diff >= 0 ? `+${data.diff}` : data.diff}
         </Badge>
-      </div>
-      <div className="grid grid-cols-3 gap-1 text-center">
-        <div className="flex flex-col">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+      </Inline>
+      <Grid gap="xs" columns={3} textAlign="center">
+        <Stack gap="none">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="muted"
+            transform="uppercase"
+          >
             BPI
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text variant="strong-small" family="mono">
             {data.targetBpi.toFixed(2)}
-          </span>
-        </div>
-        <div className="flex flex-col border-x border-bpim-border">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          </Text>
+        </Stack>
+        <Stack borderSide="x" gap="none" border="default">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="muted"
+            transform="uppercase"
+          >
             %
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text variant="strong-small" family="mono">
             {targetRate}%
-          </span>
-        </div>
-        <div className="flex flex-col">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          </Text>
+        </Stack>
+        <Stack gap="none">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="muted"
+            transform="uppercase"
+          >
             EX
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text variant="strong-small" family="mono">
             {data.exScore}
-          </span>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Stack>
+      </Grid>
+    </Stack>
   );
 };
 
@@ -81,17 +103,26 @@ const AAATableTooltip = ({ item }: Props) => {
   const scoreRate = ((item.user.exScore / maxScore) * 100).toFixed(2);
 
   return (
-    <div className="flex min-w-60 flex-col gap-3 p-1 text-bpim-text">
+    <Stack minWidth="60" foreground="text" gap="lg" padding="xs">
       <div>
-        <h4 className="text-sm font-black leading-tight tracking-tight">
+        <Text
+          variant="inherit"
+          as="h4"
+          size="sm"
+          weight="black"
+          leading="tight"
+          tracking="tight"
+        >
           {item.title}{" "}
-          <span className="text-bpim-muted font-mono">[{diffChar}]</span>
-        </h4>
+          <Text variant="inherit" color="muted" family="mono">
+            [{diffChar}]
+          </Text>
+        </Text>
       </div>
 
       <Separator className="bg-bpim-overlay/60" />
 
-      <div className="flex flex-col gap-3">
+      <Stack gap="lg">
         {item.targets.custom && (
           <>
             <TargetSection
@@ -114,41 +145,84 @@ const AAATableTooltip = ({ item }: Props) => {
           colorClass="text-bpim-warning"
           maxScore={maxScore}
         />
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-primary uppercase">
+        <Stack gap="md">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="primary"
+            tracking="widest"
+            transform="uppercase"
+          >
             {t("common.you")}
-          </span>
-          <div className="grid grid-cols-3 gap-1 text-center">
-            <div className="flex flex-col">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          </Text>
+          <Grid gap="xs" columns={3} textAlign="center">
+            <Stack gap="none">
+              <Text
+                variant="inherit"
+                size="9px"
+                weight="bold"
+                color="muted"
+                transform="uppercase"
+              >
                 BPI
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-primary">
+              </Text>
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="black"
+                color="primary"
+                family="mono"
+              >
                 {item.user.bpi.toFixed(2)}
-              </span>
-            </div>
-            <div className="flex flex-col border-x border-bpim-border">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+              </Text>
+            </Stack>
+            <Stack borderSide="x" gap="none" border="default">
+              <Text
+                variant="inherit"
+                size="9px"
+                weight="bold"
+                color="muted"
+                transform="uppercase"
+              >
                 %
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-text">
+              </Text>
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="black"
+                color="text"
+                family="mono"
+              >
                 {scoreRate}%
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+              </Text>
+            </Stack>
+            <Stack gap="none">
+              <Text
+                variant="inherit"
+                size="9px"
+                weight="bold"
+                color="muted"
+                transform="uppercase"
+              >
                 EX
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-text">
+              </Text>
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="black"
+                color="text"
+                family="mono"
+              >
                 {item.user.exScore > 0 ? item.user.exScore : "-"}
-              </span>
-            </div>
-          </div>
-        </div>
+              </Text>
+            </Stack>
+          </Grid>
+        </Stack>
 
         <Separator className="bg-bpim-overlay/60" />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 

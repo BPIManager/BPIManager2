@@ -16,6 +16,7 @@ import {
   type ImportedGoalTarget,
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({
@@ -76,9 +77,9 @@ const ImportGoalModal = ({
         <DialogHeader>
           <DialogTitle>{t("optimizer.import.title")}</DialogTitle>
         </DialogHeader>
-        <p className="text-xs leading-relaxed text-bpim-muted">
+        <Text as="p" variant="supporting-relaxed">
           {t("optimizer.import.desc")}
-        </p>
+        </Text>
         <Input
           autoFocus
           value={reportId}
@@ -93,7 +94,7 @@ const ImportGoalModal = ({
           <Button
             onClick={handleImport}
             disabled={!reportId.trim() || isLoading}
-            className="gap-2"
+            gap="md"
           >
             {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
             {t("optimizer.import.submit")}

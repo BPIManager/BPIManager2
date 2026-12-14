@@ -7,6 +7,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 interface SidebarSectionProps {
   label: string;
@@ -36,16 +37,26 @@ const SidebarSection = ({
         variant="ghost"
         size="sm"
         className={cn(
-          "w-full justify-start gap-3 px-3 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text data-[state=open]:bg-transparent",
-          !expanded && "hidden group-hover/sidebar:flex",
+          "data-[state=open]:bg-transparent",
+          !expanded && "group-hover/sidebar:flex",
         )}
+        fullWidth={true}
+        justify={"start"}
+        gap={"lg"}
+        paddingX={"lg"}
+        foreground={"muted"}
+        hoverBackground={"overlay-muted"}
+        hoverForeground={"text"}
+        display={!expanded ? "hidden" : undefined}
       >
         {isOpen ? (
           <ChevronDown className="h-5 w-5 shrink-0" />
         ) : (
           <ChevronRight className="h-5 w-5 shrink-0" />
         )}
-        <span className="text-xs font-bold tracking-wider">{label}</span>
+        <Text variant="inherit" size="xs" weight="bold" tracking="wider">
+          {label}
+        </Text>
         {badge}
       </Button>
     </CollapsibleTrigger>

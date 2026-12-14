@@ -4,16 +4,14 @@ import { Inbox } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
-import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 type EmptyStateAction = {
   label: string;
   caption?: string;
   icon?: LucideIcon;
-} & (
-  | { href: string; openInNewTab?: boolean }
-  | { onClick: () => void }
-);
+} & ({ href: string; openInNewTab?: boolean } | { onClick: () => void });
 
 export type EmptyStateProps = {
   title: string;
@@ -24,8 +22,6 @@ export type EmptyStateProps = {
   | { icon?: never; animationSrc: string }
 );
 
-const ACTION_CLASS = "h-auto min-h-8 max-w-full flex-col gap-2 whitespace-normal text-center";
-
 export default function EmptyState({
   title,
   description,
@@ -34,46 +30,101 @@ export default function EmptyState({
   actions = [],
 }: EmptyStateProps) {
   const id = useId();
-  const paragraphs = typeof description === "string" ? [description] : description;
+  const paragraphs =
+    typeof description === "string" ? [description] : description;
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-bpim-border px-4 py-10 text-center">
+    <Stack
+      borderStyle="dashed"
+      gap="xl"
+      align="center"
+      radius="prominent"
+      border="default"
+      paddingX="xl"
+      paddingY="5xl"
+      textAlign="center"
+    >
       {animationSrc ? (
-        <span aria-hidden className="grid size-12 place-items-center">
+        <Text
+          variant="inherit"
+          as="span"
+          aria-hidden
+          className="grid size-12 place-items-center"
+        >
           <LordiconAnimation src={animationSrc} size={48} />
-        </span>
+        </Text>
       ) : (
         <Icon aria-hidden className="size-12 text-bpim-subtle" />
       )}
-      <div className="flex max-w-lg flex-col gap-2">
-        <p className="text-sm font-normal text-bpim-text">{title}</p>
+      <Stack gap="md" maxWidth="lg">
+        <Text variant="inherit" as="p" size="sm" weight="normal" color="text">
+          {title}
+        </Text>
         {paragraphs?.map((paragraph, index) => (
-          <p key={index} className="text-xs leading-relaxed text-bpim-muted">{paragraph}</p>
+          <Text key={index} as="p" variant="supporting-relaxed">
+            {paragraph}
+          </Text>
         ))}
-      </div>
+      </Stack>
       {actions.length > 0 && (
-        <div className="flex w-full flex-wrap items-stretch justify-center gap-3">
+        <Inline gap="lg" wrap align="stretch" justify="center" fullWidth>
           {actions.map((action, index) => {
             const Icon = action.icon;
             const labelId = `${id}-action-${index}`;
             const captionId = action.caption ? `${labelId}-caption` : undefined;
-            const accessibleName = { "aria-labelledby": labelId, "aria-describedby": captionId };
-            const className = cn(
-              ACTION_CLASS,
-              action.caption || Icon ? "w-46 justify-start border-bpim-border bg-bpim-surface-2/40 px-1.5 py-4 hover:bg-bpim-surface-2" : "px-3 py-1.5",
-            );
+            const accessibleName = {
+              "aria-labelledby": labelId,
+              "aria-describedby": captionId,
+            };
             const content = (
               <>
-                {Icon && <Icon aria-hidden className="size-5 text-bpim-primary" />}
-                <span id={labelId} className="text-sm leading-snug font-bold">{action.label}</span>
+                {Icon && (
+                  <Icon aria-hidden className="size-5 text-bpim-primary" />
+                )}
+                <Text
+                  id={labelId}
+                  variant="inherit"
+                  size="sm"
+                  weight="bold"
+                  leading="snug"
+                >
+                  {action.label}
+                </Text>
                 {action.caption && (
-                  <span id={captionId} className="text-xs leading-relaxed font-normal text-bpim-muted">{action.caption}</span>
+                  <Text
+                    id={captionId}
+                    variant="inherit"
+                    size="xs"
+                    weight="normal"
+                    color="muted"
+                    leading="relaxed"
+                  >
+                    {action.caption}
+                  </Text>
                 )}
               </>
             );
 
             return "href" in action ? (
-              <Button key={action.label} asChild variant="outline" className={className}>
+              <Button
+                key={action.label}
+                asChild
+                variant="outline"
+                width={action.caption || Icon ? "46" : undefined}
+                height="auto"
+                minHeight="8"
+                maxWidth="full"
+                direction="column"
+                gap="md"
+                whitespace="normal"
+                textAlign="center"
+                justify={action.caption || Icon ? "start" : undefined}
+                borderColor={action.caption || Icon ? "default" : undefined}
+                background={action.caption || Icon ? "raised-soft" : undefined}
+                paddingX={action.caption || Icon ? "sm" : "lg"}
+                paddingY={action.caption || Icon ? "xl" : "sm"}
+                hoverBackground={action.caption || Icon ? "raised" : undefined}
+              >
                 <Link
                   href={action.href}
                   target={action.openInNewTab ? "_blank" : undefined}
@@ -88,7 +139,20 @@ export default function EmptyState({
                 key={action.label}
                 type="button"
                 variant="outline"
-                className={className}
+                width={action.caption || Icon ? "46" : undefined}
+                height="auto"
+                minHeight="8"
+                maxWidth="full"
+                direction="column"
+                gap="md"
+                whitespace="normal"
+                textAlign="center"
+                justify={action.caption || Icon ? "start" : undefined}
+                borderColor={action.caption || Icon ? "default" : undefined}
+                background={action.caption || Icon ? "raised-soft" : undefined}
+                paddingX={action.caption || Icon ? "sm" : "lg"}
+                paddingY={action.caption || Icon ? "xl" : "sm"}
+                hoverBackground={action.caption || Icon ? "raised" : undefined}
                 onClick={action.onClick}
                 {...accessibleName}
               >
@@ -96,8 +160,8 @@ export default function EmptyState({
               </Button>
             );
           })}
-        </div>
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 }

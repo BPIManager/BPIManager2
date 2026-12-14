@@ -1,10 +1,17 @@
 import { DIFFICULTY_BADGE_COLORS } from "@/constants/theme/difficultyColors";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
-export default function DifficultyBadge({ difficulty }: { difficulty: string }) {
+export default function DifficultyBadge({
+  difficulty,
+}: {
+  difficulty: string;
+}) {
   const code = difficulty.toUpperCase();
   return (
-    <span
+    <Text
+      variant="inherit"
+      as="span"
       title={difficulty}
       className={cn(
         "inline-flex h-4.5 w-5 shrink-0 items-center justify-center rounded-sm text-xs font-bold leading-none text-white",
@@ -12,7 +19,9 @@ export default function DifficultyBadge({ difficulty }: { difficulty: string }) 
       )}
     >
       <span aria-hidden>{code.charAt(0)}</span>
-      <span className="sr-only">{code}</span>
-    </span>
+      <Text variant="inherit" as="span" className="sr-only">
+        {code}
+      </Text>
+    </Text>
   );
 }

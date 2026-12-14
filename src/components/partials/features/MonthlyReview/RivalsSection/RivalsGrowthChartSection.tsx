@@ -1,6 +1,9 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { MonthlyReviewData } from "@/types/stats/monthlyReview";
 import GrowthChart, { PALETTE } from "../GrowthChart";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 function RivalsGrowthChartSection({
   ranking,
@@ -47,78 +50,125 @@ function RivalsGrowthChartSection({
       <div className="relative px-4 pb-4 pt-6 sm:px-10">
         {totalParticipants > 1 &&
           (viewerRateRank >= 0 || viewerAbsRank >= 0) && (
-            <div className="mb-6 flex flex-wrap justify-center gap-8">
+            <Inline
+              gap="4xl"
+              wrap
+              align="stretch"
+              justify="center"
+              marginBottom="3xl"
+            >
               {viewerAbsRank >= 0 && (
-                <div className="flex flex-col items-center text-center">
-                  <p
-                    className="mb-0.5 text-[10px] uppercase tracking-widest"
+                <Stack gap="none" align="center" textAlign="center">
+                  <Text
                     style={{ color: "rgba(255,255,255,0.3)" }}
+                    variant="inherit"
+                    as="p"
+                    size="10px"
+                    tracking="widest"
+                    transform="uppercase"
+                    marginBottom="micro"
                   >
                     {t("monthlyReview.rivals.bpiGrowthRank")}
-                  </p>
-                  <p
-                    className="font-black tabular-nums leading-none"
+                  </Text>
+                  <Text
                     style={{
                       fontSize: "clamp(2rem, 6vw, 3.5rem)",
                       color: "#34d399",
                     }}
+                    variant="inherit"
+                    as="p"
+                    weight="black"
+                    leading="none"
+                    tabular
                   >
                     {viewerAbsRank + 1}
-                    <span
-                      className="ml-1 text-base font-bold"
+                    <Text
                       style={{ color: "rgba(255,255,255,0.25)" }}
+                      variant="inherit"
+                      size="base"
+                      weight="bold"
+                      marginStart="xs"
                     >
                       / {totalParticipants}
-                    </span>
-                  </p>
-                </div>
+                    </Text>
+                  </Text>
+                </Stack>
               )}
               {viewerRateRank >= 0 && (
-                <div className="flex flex-col items-center text-center">
-                  <p
-                    className="mb-0.5 text-[10px] uppercase tracking-widest"
+                <Stack gap="none" align="center" textAlign="center">
+                  <Text
                     style={{ color: "rgba(255,255,255,0.3)" }}
+                    variant="inherit"
+                    as="p"
+                    size="10px"
+                    tracking="widest"
+                    transform="uppercase"
+                    marginBottom="micro"
                   >
                     {t("monthlyReview.rivals.growthRateRank")}
-                  </p>
-                  <p
-                    className="font-black tabular-nums leading-none"
+                  </Text>
+                  <Text
                     style={{
                       fontSize: "clamp(2rem, 6vw, 3.5rem)",
                       color: "#38bdf8",
                     }}
+                    variant="inherit"
+                    as="p"
+                    weight="black"
+                    leading="none"
+                    tabular
                   >
                     {viewerRateRank + 1}
-                    <span
-                      className="ml-1 text-base font-bold"
+                    <Text
                       style={{ color: "rgba(255,255,255,0.25)" }}
+                      variant="inherit"
+                      size="base"
+                      weight="bold"
+                      marginStart="xs"
                     >
                       / {ranking!.byGrowthRate.length}
-                    </span>
-                  </p>
-                </div>
+                    </Text>
+                  </Text>
+                </Stack>
               )}
-            </div>
+            </Inline>
           )}
 
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p
-            className="text-xs font-bold tracking-[0.3em] uppercase"
+        <Inline
+          gap="md"
+          wrap
+          align="center"
+          justify="between"
+          marginBottom="lg"
+        >
+          <Text
             style={{ color: "rgba(255,255,255,0.35)" }}
+            as="p"
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            tracking="display-widest"
+            transform="uppercase"
           >
             {t("monthlyReview.rivals.growthTimeline")}
-          </p>
-        </div>
+          </Text>
+        </Inline>
 
-        <div className="mb-4 flex flex-wrap gap-3">
+        <Inline gap="lg" wrap align="stretch" marginBottom="xl">
           {timeline.map((p, i) => {
             const color = PALETTE[i] ?? PALETTE[PALETTE.length - 1];
             const hidden = hiddenKeys.has(p.userId);
             return (
-              <button
+              <Button
                 key={p.userId}
                 onClick={() => onToggleKey(p.userId)}
-                className="flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] transition-all"
+                textSize="10px"
+                transition="all"
+                display="flex"
+                align="center"
+                gap="sm"
+                paddingX="md"
+                paddingY="micro"
                 style={{
                   color: hidden
                     ? "rgba(255,255,255,0.2)"
@@ -127,18 +177,22 @@ function RivalsGrowthChartSection({
                   border: `1px solid ${hidden ? "rgba(255,255,255,0.06)" : `${color}40`}`,
                 }}
               >
-                <span
-                  className="inline-block h-1.5 w-4 rounded-full"
+                <Text
+                  variant="inherit"
+                  as="span"
+                  display="inline-block"
+                  width="4"
+                  className="h-1.5 rounded-full"
                   style={{
                     background: hidden ? "rgba(255,255,255,0.15)" : color,
                     opacity: p.isViewer ? 1 : 0.8,
                   }}
                 />
                 {p.userName}
-              </button>
+              </Button>
             );
           })}
-        </div>
+        </Inline>
 
         <GrowthChart
           participants={timeline}

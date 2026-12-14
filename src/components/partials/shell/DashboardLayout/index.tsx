@@ -12,12 +12,9 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import AppBrand from "@/components/ui/complex/app/app-brand";
 import { useCurrentThemeId } from "@/hooks/common/useTheme";
 import { cn } from "@/lib/utils";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
-const DashboardLayout = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
   const [sidebarHovered, setSidebarHovered] = useState(false);
   const [sidebarPinned, setSidebarPinned] = useState(false);
@@ -25,7 +22,7 @@ const DashboardLayout = ({
 
   useEffect(() => {
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-     // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSidebarPinned(safeGetItem("sidebar-pinned") === "true");
   }, []);
 
@@ -38,7 +35,7 @@ const DashboardLayout = ({
   const isExpanded = sidebarPinned || sidebarHovered;
 
   return (
-    <div className="flex h-svh w-full overflow-hidden">
+    <Inline overflow="hidden" height="svh" gap="none" align="stretch" fullWidth>
       <aside
         className={cn(
           "relative hidden shrink-0 md:block",
@@ -61,17 +58,18 @@ const DashboardLayout = ({
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <Stack overflow="hidden" gap="none" grow>
         <header
           data-slot="app-header"
-          className="flex h-16 shrink-0 items-center justify-between border-b border-bpim-border bg-bpim-surface px-4">
-          <div className="flex items-center gap-4">
+          className="flex h-16 shrink-0 items-center justify-between border-b border-bpim-border bg-bpim-surface px-4"
+        >
+          <Inline gap="xl" align="center">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="md:hidden"
+                  mdDisplay="hidden"
                   aria-label="Open Menu"
                 >
                   <Menu className="h-5 w-5" />
@@ -89,20 +87,20 @@ const DashboardLayout = ({
             </Sheet>
 
             <AppBrand label="BPIM2" themeId={themeId ?? "dark-blue"} />
-          </div>
+          </Inline>
 
-          <div className="flex items-center gap-2">
+          <Inline gap="md" align="center">
             <NotificationBell />
             <AnnouncementBell />
             <UserMenu />
-          </div>
+          </Inline>
         </header>
 
         <div className="flex-1 overflow-y-auto outline-none">
           <div className="mx-auto w-full max-w-full">{children}</div>
         </div>
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   );
 };
 

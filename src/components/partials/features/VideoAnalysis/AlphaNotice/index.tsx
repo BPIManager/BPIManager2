@@ -1,7 +1,13 @@
 import { FlaskConical } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 /** α版のあいだ、使う前に知っておいてほしい制約 */
 const ALPHA_LIMITS = [
@@ -32,13 +38,19 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
   const { t } = useTranslation();
   if (folded)
     return (
-      <Accordion type="single" collapsible className="rounded-xl border border-bpim-border px-4">
+      <Accordion
+        type="single"
+        collapsible
+        className="rounded-xl border border-bpim-border px-4"
+      >
         <AccordionItem value="alpha" className="border-b-0">
           <AccordionTrigger className="gap-2 text-sm">
-            <span className="flex items-center gap-2">
-              <FlaskConical className="h-4 w-4 text-bpim-info" aria-hidden />
-              {t("videoAnalysis.alpha.title")}
-            </span>
+            <Inline asChild gap="md" align="center">
+              <span>
+                <FlaskConical className="h-4 w-4 text-bpim-info" aria-hidden />
+                {t("videoAnalysis.alpha.title")}
+              </span>
+            </Inline>
           </AccordionTrigger>
           <AccordionContent className="flex flex-col gap-2 text-sm text-bpim-muted">
             <Limits />

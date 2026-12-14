@@ -12,6 +12,9 @@ import {
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 type TrendEntry = {
   date: string;
@@ -51,20 +54,40 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
 
   return (
     <DashboardCard className="h-80 flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline
+        gap="none"
+        align="center"
+        justify="between"
+        noShrink
+        marginBottom="lg"
+      >
+        <Text as="h3" variant="section-eyebrow">
           {t("siteInfo.registration.title")}
-        </h3>
-        <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+        </Text>
+        <Inline
+          overflow="hidden"
+          radius="base"
+          textSize="10px"
+          gap="none"
+          align="stretch"
+          border="default"
+        >
           {(["day", "week", "month"] as const).map((g) => (
-            <button
+            <Button
               key={g}
               onClick={() => setGroupBy(g)}
-              className={`px-2 py-0.5 transition-colors ${
-                groupBy === g
-                  ? "bg-bpim-primary text-bpim-surface"
-                  : "text-bpim-muted hover:bg-bpim-overlay"
-              }`}
+              paddingX={"md"}
+              paddingY={"micro"}
+              transition={"colors"}
+              background={groupBy === g ? "primary" : undefined}
+              foreground={
+                !(groupBy === g)
+                  ? "muted"
+                  : groupBy === g
+                    ? "surface"
+                    : undefined
+              }
+              hoverBackground={!(groupBy === g) ? "overlay-base" : undefined}
             >
               {t(
                 g === "day"
@@ -73,10 +96,10 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
                     ? "siteInfo.registration.week"
                     : "siteInfo.registration.month",
               )}
-            </button>
+            </Button>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Inline>
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart

@@ -3,38 +3,52 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/ui/complex/chart/bpi-radar";
 import type { Props } from "./types";
+import { Inline, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
-const THEORY_URL = "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
+const THEORY_URL =
+  "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
 /** 新方式BPIの設計判断・経緯を追跡している GitHub issue。 */
-const DESIGN_ISSUE_URL =
-  "https://github.com/BPIManager/BPIManager2/issues/309";
+const DESIGN_ISSUE_URL = "https://github.com/BPIManager/BPIManager2/issues/309";
 
 export const NoticeCard = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard className="border-amber-500/40 bg-amber-500/5 text-sm text-muted-foreground">
       <p>{t("newBpi.notice")}</p>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-        <a
-          href={THEORY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-        >
-          {t("newBpi.notice.theoryLink")}
-          <ExternalLink className="h-3 w-3" />
-        </a>
-        <a
-          href={DESIGN_ISSUE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-        >
-          {t("newBpi.notice.issueLink")}
-          <ExternalLink className="h-3 w-3" />
-        </a>
-      </div>
+      <Inline gapX="xl" gapY="xs" wrap align="stretch" marginTop="md">
+        <Inline asChild inline align="center" gap="xs">
+          <Text
+            href={THEORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            hoverUnderline
+            variant="inherit"
+            as="a"
+            weight="medium"
+            color="primary"
+          >
+            {t("newBpi.notice.theoryLink")}
+            <ExternalLink className="h-3 w-3" />
+          </Text>
+        </Inline>
+        <Inline asChild inline align="center" gap="xs">
+          <Text
+            href={DESIGN_ISSUE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            hoverUnderline
+            variant="inherit"
+            as="a"
+            weight="medium"
+            color="primary"
+          >
+            {t("newBpi.notice.issueLink")}
+            <ExternalLink className="h-3 w-3" />
+          </Text>
+        </Inline>
+      </Inline>
     </DashboardCard>
   );
 };
@@ -46,30 +60,50 @@ export const SummaryCards = ({
 }: Pick<Props, "currentTotalBpi" | "newTotalBpi" | "comparableCount">) => {
   const { t } = useTranslation();
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <Grid gap="xl" columns={1} smColumns={3}>
       <DashboardCard>
-        <div className="text-xs text-muted-foreground">
+        <Text as="div" variant="inherit" size="xs" color="muted-foreground">
           {t("newBpi.summary.currentTotal")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">
+        </Text>
+        <Text
+          as="div"
+          variant="inherit"
+          marginTop="xs"
+          size="2xl"
+          weight="bold"
+        >
           {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
-        </div>
+        </Text>
       </DashboardCard>
       <DashboardCard>
-        <div className="text-xs text-muted-foreground">
+        <Text as="div" variant="inherit" size="xs" color="muted-foreground">
           {t("newBpi.summary.newTotal")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">
+        </Text>
+        <Text
+          as="div"
+          variant="inherit"
+          marginTop="xs"
+          size="2xl"
+          weight="bold"
+        >
           {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
-        </div>
+        </Text>
       </DashboardCard>
       <DashboardCard>
-        <div className="text-xs text-muted-foreground">
+        <Text as="div" variant="inherit" size="xs" color="muted-foreground">
           {t("newBpi.summary.songCount")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">{comparableCount}</div>
+        </Text>
+        <Text
+          as="div"
+          variant="inherit"
+          marginTop="xs"
+          size="2xl"
+          weight="bold"
+        >
+          {comparableCount}
+        </Text>
       </DashboardCard>
-    </div>
+    </Grid>
   );
 };
 
@@ -81,9 +115,15 @@ export const RadarComparisonCard = ({
   if (!radarCurrent || !radarNew) return null;
   return (
     <DashboardCard>
-      <p className="mb-2 text-xs text-muted-foreground">
+      <Text
+        as="p"
+        variant="inherit"
+        marginBottom="md"
+        size="xs"
+        color="muted-foreground"
+      >
         {t("newBpi.radar.desc")}
-      </p>
+      </Text>
       <RadarSectionChart data={radarCurrent} rivalData={radarNew} />
     </DashboardCard>
   );

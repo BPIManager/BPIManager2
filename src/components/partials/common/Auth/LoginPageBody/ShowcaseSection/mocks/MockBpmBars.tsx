@@ -2,6 +2,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPM_MOCK_DATA, CHART_ANIMS } from "../mocks";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export const MockBpmBars = () => {
   const { t } = useTranslation();
@@ -12,20 +14,36 @@ export const MockBpmBars = () => {
   return (
     <DashboardCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="xs"
+        weight="bold"
+        color="muted"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {t("login.showcase.weakness.bpmTitle")}
-      </h3>
-      <div className="flex flex-col gap-2.5">
+      </Text>
+      <Stack gap="comfortable">
         {BPM_MOCK_DATA.map((row, i) => {
           const myColor = getBpiColorStyle(row.myBpi).bg;
           const rivalColor = getBpiColorStyle(row.rivalBpi).bg;
           const myWidth = ((row.myBpi - BPI_MIN) / range) * 100;
           const rivalWidth = ((row.rivalBpi - BPI_MIN) / range) * 100;
           return (
-            <div key={i} className="flex items-center gap-2">
-              <span className="w-15 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+            <Inline key={i} gap="md" align="center">
+              <Text
+                width="15"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="muted"
+                align="right"
+                noShrink
+              >
                 {row.label}
-              </span>
+              </Text>
               <div className="flex flex-1 flex-col gap-0.75">
                 <div
                   className="h-2.25 rounded-r-sm"
@@ -45,17 +63,19 @@ export const MockBpmBars = () => {
                 />
               </div>
               <div className="w-10 shrink-0">
-                <span
-                  className="text-[11px] font-bold"
+                <Text
                   style={{ color: myColor }}
+                  variant="inherit"
+                  size="11px"
+                  weight="bold"
                 >
                   {row.myBpi}
-                </span>
+                </Text>
               </div>
-            </div>
+            </Inline>
           );
         })}
-      </div>
+      </Stack>
     </DashboardCard>
   );
 };

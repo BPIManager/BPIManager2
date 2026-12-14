@@ -12,7 +12,10 @@ import {
   Rectangle,
 } from "recharts";
 import { ChartSplineIcon } from "lucide-react";
-import { BpiHistoryItem, BpiHistoryUpdatedSong } from "@/types/stats/bpiHistory";
+import {
+  BpiHistoryItem,
+  BpiHistoryUpdatedSong,
+} from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import TotalBpiHistorySkeleton from "@/components/partials/common/DashBoard/TotalBPIHistory/skeleton";
 import RatchetHistoryDialog from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory";
@@ -21,6 +24,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface UpdateBarProps {
   payload?: { rivalBpi?: number; updateCount: number };
@@ -69,31 +74,47 @@ const HistoryTooltip = ({
 
   return (
     <div className="min-w-50 max-w-75 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <div className="flex flex-col gap-1">
-        <p className="text-[10px] font-bold text-bpim-muted">{label}</p>
+      <Stack gap="xs">
+        <Text variant="inherit" as="p" size="10px" weight="bold" color="muted">
+          {label}
+        </Text>
 
         {isComparison ? (
           <>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-bpim-primary">
+            <Inline gap="none" align="center" justify="between">
+              <Text variant="inherit" size="xs" weight="bold" color="primary">
                 {myName}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-primary">
+              </Text>
+              <Text
+                variant="inherit"
+                size="sm"
+                weight="bold"
+                color="primary"
+                family="mono"
+              >
                 {data.myBpi?.toFixed(2)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-bpim-warning">
+              </Text>
+            </Inline>
+            <Inline gap="none" align="center" justify="between">
+              <Text variant="inherit" size="xs" weight="bold" color="warning">
                 {rivalName}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-warning">
+              </Text>
+              <Text
+                variant="inherit"
+                size="sm"
+                weight="bold"
+                color="warning"
+                family="mono"
+              >
                 {data.rivalBpi?.toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Inline>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] text-bpim-muted">{t("dashboard.bpiHistory.diff")}</span>
-              <span
+            <Inline gap="none" align="center" justify="between">
+              <Text variant="caption">{t("dashboard.bpiHistory.diff")}</Text>
+              <Text
+                variant="inherit"
+                as="span"
                 className={cn(
                   "font-mono text-xs font-bold",
                   (data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0
@@ -103,70 +124,109 @@ const HistoryTooltip = ({
               >
                 {(data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0 ? "+" : ""}
                 {((data.myBpi ?? 0) - (data.rivalBpi ?? 0)).toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           </>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-bold text-bpim-primary">
+            <Inline gap="xl" align="center" justify="between">
+              <Text
+                variant="inherit"
+                as="p"
+                size="sm"
+                weight="bold"
+                color="primary"
+              >
                 {t("dashboard.bpiHistory.totalBpi")}: {data.myBpi?.toFixed(2)}
-              </p>
-              <span className="text-[10px] text-bpim-muted">
-                {t("dashboard.bpiHistory.cumulative")}: {data.count}{t("dashboard.songUnit")}
-              </span>
-            </div>
+              </Text>
+              <Text variant="caption">
+                {t("dashboard.bpiHistory.cumulative")}: {data.count}
+                {t("dashboard.songUnit")}
+              </Text>
+            </Inline>
             {data.updateCount > 0 && (
               <>
                 <div className="my-2 h-px w-full bg-bpim-overlay/60" />
-                <p className="text-[10px] font-bold text-bpim-success">
+                <Text
+                  variant="inherit"
+                  as="p"
+                  size="10px"
+                  weight="bold"
+                  color="success"
+                >
                   UPDATED: {data.updateCount} items
-                </p>
-                <div className="flex max-h-30 w-full flex-col gap-1 overflow-y-auto pr-1">
+                </Text>
+                <Stack
+                  maxHeight="30"
+                  paddingRight="xs"
+                  gap="xs"
+                  fullWidth
+                  scrollable
+                >
                   {data.updatedSongs?.map((song, idx) => {
                     const bpiDiff = song.newBpi - (song.prevBpi ?? song.newBpi);
                     return (
-                      <div key={idx} className="flex flex-col">
-                        <p className="text-[10px] text-bpim-text/70">
+                      <Stack key={idx} gap="none">
+                        <Text
+                          as="p"
+                          variant="inherit"
+                          size="10px"
+                          color="text-soft"
+                        >
                           • {song.title}
-                        </p>
-                        <div className="flex items-center gap-1 pl-2.5 font-mono text-[10px] text-bpim-muted">
-                          <span>
-                            {song.prevExScore ?? "-"} → {song.newExScore}
-                          </span>
-                          <span className="text-bpim-text/40">/</span>
-                          <span>
-                            {song.prevBpi?.toFixed(2) ?? "-"} → {song.newBpi.toFixed(2)}
-                          </span>
-                          {song.prevBpi !== null && (
-                            <span
-                              className={cn(
-                                "font-bold",
-                                bpiDiff > 0
-                                  ? "text-bpim-success"
-                                  : bpiDiff < 0
-                                    ? "text-bpim-danger"
-                                    : "text-bpim-muted",
-                              )}
-                            >
-                              ({bpiDiff > 0 ? "+" : ""}
-                              {bpiDiff.toFixed(2)})
+                        </Text>
+                        <Inline asChild align="center" gap="xs">
+                          <Text
+                            className="pl-2.5"
+                            as="div"
+                            variant="caption"
+                            family="mono"
+                          >
+                            <span>
+                              {song.prevExScore ?? "-"} → {song.newExScore}
                             </span>
-                          )}
-                        </div>
-                      </div>
+                            <Text
+                              as="span"
+                              variant="inherit"
+                              color="text-faint"
+                            >
+                              /
+                            </Text>
+                            <span>
+                              {song.prevBpi?.toFixed(2) ?? "-"} →{" "}
+                              {song.newBpi.toFixed(2)}
+                            </span>
+                            {song.prevBpi !== null && (
+                              <Text
+                                variant="inherit"
+                                as="span"
+                                className={cn(
+                                  "font-bold",
+                                  bpiDiff > 0
+                                    ? "text-bpim-success"
+                                    : bpiDiff < 0
+                                      ? "text-bpim-danger"
+                                      : "text-bpim-muted",
+                                )}
+                              >
+                                ({bpiDiff > 0 ? "+" : ""}
+                                {bpiDiff.toFixed(2)})
+                              </Text>
+                            )}
+                          </Text>
+                        </Inline>
+                      </Stack>
                     );
                   })}
-                </div>
+                </Stack>
               </>
             )}
           </>
         )}
-      </div>
+      </Stack>
     </div>
   );
 };
-
 
 const DEFAULT_WINDOW: Record<StatsGroupBy, number> = {
   day: 30,
@@ -284,53 +344,78 @@ const TotalBpiHistoryChart = ({
 
   return (
     <DashboardCard className="h-105 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline
+        gapX="xl"
+        gapY="lg"
+        wrap
+        align="start"
+        justify="between"
+        noShrink
+        marginBottom="xl"
+      >
+        <Text as="h3" variant="section-eyebrow">
           {TITLE_MAP[groupBy]}
-        </h3>
-        <div className="flex items-center gap-3">
+        </Text>
+        <Inline gap="lg" align="center">
           <Button
             variant="ghost"
             size="icon-sm"
-            className="transition-transform active:scale-90"
+            transition="transform"
+            activeScale="xs"
             title={t("dashboard.currentBpi.ratchetHistory.trigger")}
             onClick={() => ratchetHistory.onOpenChange(true)}
           >
             <ChartSplineIcon className="size-4" />
           </Button>
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+          <Inline
+            overflow="hidden"
+            radius="base"
+            textSize="10px"
+            gap="none"
+            align="stretch"
+            border="default"
+          >
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
+              <Button
                 key={value}
                 onClick={() => onGroupByChange(value)}
-                className={`px-2 py-0.5 transition-colors ${
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
+                paddingX={"md"}
+                paddingY={"micro"}
+                transition={"colors"}
+                background={groupBy === value ? "primary" : undefined}
+                foreground={
+                  !(groupBy === value)
+                    ? "muted"
+                    : groupBy === value
+                      ? "surface"
+                      : undefined
+                }
+                hoverBackground={
+                  !(groupBy === value) ? "overlay-base" : undefined
+                }
               >
                 {label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Inline>
           {rivalData && (
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
+            <Inline gap="xl" align="center">
+              <Inline gap="sm" align="center">
                 <div className="h-0.5 w-3 bg-bpim-primary" />
-                <span className="text-xs font-bold text-bpim-primary">
+                <Text variant="inherit" size="xs" weight="bold" color="primary">
                   {effectiveMyName}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
+                </Text>
+              </Inline>
+              <Inline gap="sm" align="center">
                 <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-                <span className="text-xs font-bold text-bpim-warning">
+                <Text variant="inherit" size="xs" weight="bold" color="warning">
                   {effectiveRivalName}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Inline>
+            </Inline>
           )}
-        </div>
-      </div>
+        </Inline>
+      </Inline>
       <div className="flex-1 w-full min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
@@ -369,8 +454,7 @@ const TotalBpiHistoryChart = ({
                   active={props.active}
                   payload={
                     props.payload as
-                      | ReadonlyArray<{ payload: ChartDataPoint }>
-                      | undefined
+                      ReadonlyArray<{ payload: ChartDataPoint }> | undefined
                   }
                   label={props.label}
                   myName={effectiveMyName}

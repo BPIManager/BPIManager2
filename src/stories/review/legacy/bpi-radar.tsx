@@ -10,6 +10,7 @@
 import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Text from "@/components/ui/complex/typography/text";
 
 const RadarDefs = ({
   primaryColor,
@@ -117,26 +118,42 @@ const RadarCustomTooltip = ({
   return (
     <div className="min-w-40 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold text-bpim-text uppercase">
+        <Text
+          variant="inherit"
+          as="p"
+          className="text-xs font-bold text-bpim-text uppercase"
+        >
           {data.category}
-        </p>
+        </Text>
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
+            <Text
+              variant="inherit"
+              as="span"
+              className="text-xs font-bold text-bpim-primary"
+            >
               {labels?.me ?? "YOU"}
-            </span>
+            </Text>
           </div>
           <div className="flex items-center gap-1">
-            <span className="font-mono text-xs font-bold text-bpim-text">
+            <Text
+              variant="inherit"
+              as="span"
+              className="font-mono text-xs font-bold text-bpim-text"
+            >
               {meVal.toFixed(digits)}
-            </span>
+            </Text>
             {data.isMeMax && (
-              <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+              <Text
+                variant="inherit"
+                as="span"
+                className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg"
+              >
                 BEST
-              </span>
+              </Text>
             )}
           </div>
         </div>
@@ -146,18 +163,30 @@ const RadarCustomTooltip = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-bpim-warning" />
-                <span className="text-xs font-bold text-bpim-warning">
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="text-xs font-bold text-bpim-warning"
+                >
                   {labels?.rival ?? "RIVAL"}
-                </span>
+                </Text>
               </div>
               <div className="flex items-center gap-1">
-                <span className="font-mono text-xs font-bold text-bpim-text">
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="font-mono text-xs font-bold text-bpim-text"
+                >
                   {rivalVal.toFixed(digits)}
-                </span>
+                </Text>
                 {data.isRivalMax && (
-                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+                  <Text
+                    variant="inherit"
+                    as="span"
+                    className="rounded bg-bpim-warning px-1 py-0.5 text-[8px] font-bold text-bpim-bg"
+                  >
                     BEST
-                  </span>
+                  </Text>
                 )}
               </div>
             </div>
@@ -168,7 +197,9 @@ const RadarCustomTooltip = ({
                 meVal >= rivalVal ? "bg-bpim-success/20" : "bg-bpim-danger/20",
               )}
             >
-              <p
+              <Text
+                variant="inherit"
+                as="p"
                 className={cn(
                   "text-[9px] font-bold",
                   meVal >= rivalVal ? "text-bpim-success" : "text-bpim-danger",
@@ -179,7 +210,7 @@ const RadarCustomTooltip = ({
                   : meVal >= rivalVal
                     ? `WIN (+${(meVal - rivalVal).toFixed(2)})`
                     : `LOSE (${(meVal - rivalVal).toFixed(2)})`}
-              </p>
+              </Text>
             </div>
           </>
         )}

@@ -2,6 +2,7 @@ import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
+import Text from "@/components/ui/complex/typography/text";
 
 function Select({
   ...props
@@ -143,11 +144,15 @@ function SelectItem({
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center text-bpim-primary">
+      <Text
+        variant="inherit"
+        as="span"
+        className="pointer-events-none absolute right-2 flex size-4 items-center justify-center text-bpim-primary"
+      >
         <SelectPrimitive.ItemIndicator>
           <CheckIcon className="pointer-events-none" />
         </SelectPrimitive.ItemIndicator>
-      </span>
+      </Text>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   );

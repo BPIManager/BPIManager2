@@ -3,6 +3,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import HelpTooltip from "@/components/ui/help-tooltip";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
 
 export interface SongParamsInfo {
   /** 現行方式の譜面係数。未設定曲は本番実装のデフォルト値。 */
@@ -36,18 +38,22 @@ const ParamItem = ({
   value: string;
   badge?: string;
 }) => (
-  <div className="flex flex-col gap-0.5 rounded-md bg-bpim-surface-2 p-2">
-    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-      {label}
-      <HelpTooltip label={label}>{hint}</HelpTooltip>
-      {badge && (
-        <Badge variant="outline" className="ml-auto text-[9px]">
-          {badge}
-        </Badge>
-      )}
-    </span>
-    <span className="font-mono text-sm tabular-nums">{value}</span>
-  </div>
+  <Stack gap="micro" radius="md" surface="raised" padding="md">
+    <Inline asChild gap="xs" align="center">
+      <Text as="span" variant="inherit" size="11px" color="muted-foreground">
+        {label}
+        <HelpTooltip label={label}>{hint}</HelpTooltip>
+        {badge && (
+          <Badge variant="outline" className="ml-auto text-[9px]">
+            {badge}
+          </Badge>
+        )}
+      </Text>
+    </Inline>
+    <Text variant="inherit" size="sm" family="mono" tabular>
+      {value}
+    </Text>
+  </Stack>
 );
 
 const Group = ({
@@ -56,14 +62,29 @@ const Group = ({
   children,
 }: {
   title: string;
-  titleClass: string;
+  titleClass: TextColor;
   children: ReactNode;
 }) => (
   <>
-    <p className={`mb-1 text-[11px] font-bold ${titleClass}`}>{title}</p>
-    <div className="mb-3 grid grid-cols-2 gap-2 last:mb-0 sm:grid-cols-3">
+    <Text
+      as="p"
+      variant="inherit"
+      marginBottom="xs"
+      size="11px"
+      weight="bold"
+      color={titleClass}
+    >
+      {title}
+    </Text>
+    <Grid
+      lastChildMarginBottom="none"
+      gap="md"
+      columns={2}
+      smColumns={3}
+      marginBottom="lg"
+    >
       {children}
-    </div>
+    </Grid>
   </>
 );
 
@@ -90,11 +111,20 @@ export default function SongParamsPanel({
 
   return (
     <DashboardCard>
-      <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+      <Text
+        as="h3"
+        variant="inherit"
+        marginBottom="md"
+        size="xs"
+        weight="bold"
+        transform="uppercase"
+        tracking="wide"
+        color="muted-foreground"
+      >
         {t("newBpi.params.title")}
-      </h3>
+      </Text>
 
-      <Group title={t("newBpi.params.group.current")} titleClass="text-bpim-primary">
+      <Group title={t("newBpi.params.group.current")} titleClass="primary">
         <ParamItem
           label={t("newBpi.params.coef.label")}
           hint={t("newBpi.params.coef.hint")}
@@ -104,7 +134,7 @@ export default function SongParamsPanel({
 
       <Group
         title={t("newBpi.params.group.common")}
-        titleClass="text-muted-foreground"
+        titleClass="muted-foreground"
       >
         <ParamItem
           label={t("newBpi.params.m.label")}
@@ -123,7 +153,7 @@ export default function SongParamsPanel({
         />
       </Group>
 
-      <Group title={t("newBpi.params.group.new")} titleClass="text-amber-500">
+      <Group title={t("newBpi.params.group.new")} titleClass="amber-500">
         <ParamItem
           label={t("newBpi.params.mu.label")}
           hint={t("newBpi.params.mu.hint")}

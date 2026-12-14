@@ -11,6 +11,11 @@ export default function ViewPermissionsSettingsUi() {
   if (user?.isPublic !== 0) return null;
 
   return (
-    <ViewPermissionsSection className="rounded-xl border border-bpim-border bg-bpim-bg p-6" />
+    <ViewPermissionsSection
+      surface="background"
+      padding="3xl"
+      radius="card"
+      border="default"
+    />
   );
 }

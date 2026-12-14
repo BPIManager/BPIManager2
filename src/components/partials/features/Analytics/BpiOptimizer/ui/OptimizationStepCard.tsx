@@ -6,6 +6,8 @@ import BpiChangeChips from "./BpiChangeChips";
 import DifficultyBadge from "./DifficultyBadge";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const OptimizationStepCard = ({
   step,
@@ -23,11 +25,19 @@ const OptimizationStepCard = ({
   const impactWidth = Math.min(100, (step.bpiGain / maxGain) * 100);
 
   return (
-    <div className="group flex flex-col gap-3 rounded-2xl border border-bpim-border bg-bpim-surface p-4 transition-all">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex gap-3 min-w-0">
+    <Stack
+      group
+      transition="all"
+      gap="lg"
+      radius="prominent"
+      border="default"
+      surface="base"
+      padding="xl"
+    >
+      <Inline gap="xl" align="start" justify="between">
+        <Inline gap="lg" align="stretch" minWidth="0">
           {onEdit || onRemove ? (
-            <div className="flex shrink-0 items-start gap-1">
+            <Inline gap="xs" align="start" noShrink>
               {onEdit && (
                 <Button
                   variant="ghost"
@@ -42,29 +52,60 @@ const OptimizationStepCard = ({
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
+                  foreground="muted"
+                  hoverForeground="danger"
+                  hoverBackground="danger-soft"
                   onClick={onRemove}
                   aria-label={t("common.delete")}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               )}
-            </div>
+            </Inline>
           ) : (
-            <div className="h-10 w-10 rounded-xl bg-bpim-bg flex items-center justify-center shrink-0 border border-bpim-border font-black text-bpim-muted transition-colors">
+            <Inline
+              height="10"
+              width="10"
+              transition="colors"
+              textWeight="black"
+              foreground="muted"
+              gap="none"
+              align="center"
+              justify="center"
+              radius="card"
+              surface="background"
+              noShrink
+              border="default"
+            >
               {step.rank}
-            </div>
+            </Inline>
           )}
-          <div className="min-w-0 flex flex-col gap-1">
-            <h3 className="text-sm font-black text-bpim-text truncate leading-tight">
+          <Stack gap="xs" minWidth="0">
+            <Text
+              variant="inherit"
+              as="h3"
+              size="sm"
+              weight="black"
+              color="text"
+              leading="tight"
+              truncate
+            >
               {step.title}
-            </h3>
-            <div className="flex items-center gap-2">
+            </Text>
+            <Inline gap="md" align="center">
               <DifficultyBadge difficulty={step.difficulty} />
               {step.radarCategory && (
-                <span className="text-xs font-bold text-bpim-subtle px-2 py-0.5 bg-bpim-bg rounded-full border border-bpim-border">
+                <Text
+                  paddingX="md"
+                  paddingY="micro"
+                  className="bg-bpim-bg rounded-full border border-bpim-border"
+                  variant="inherit"
+                  size="xs"
+                  weight="bold"
+                  color="subtle"
+                >
                   {RADAR_LABELS[step.radarCategory]}
-                </span>
+                </Text>
               )}
               {step.isRadarStrength && (
                 <Badge className="bg-bpim-warning/15 text-bpim-warning border-bpim-warning/30 text-xs h-4">
@@ -72,59 +113,118 @@ const OptimizationStepCard = ({
                   {t("optimizer.step.mightBeStrong")}
                 </Badge>
               )}
-            </div>
-          </div>
-        </div>
+            </Inline>
+          </Stack>
+        </Inline>
 
         <div className="text-right shrink-0">
-          <div className="text-xs font-black text-bpim-primary">
+          <Text
+            as="div"
+            variant="inherit"
+            size="xs"
+            weight="black"
+            color="primary"
+          >
             EX +{step.exScoreGap}
-          </div>
-          <div className="text-xs text-bpim-muted font-bold">
+          </Text>
+          <Text as="div" variant="muted-strong-small">
             {t("optimizer.step.targetLabel")}: {step.toExScore}
+          </Text>
+        </div>
+      </Inline>
+
+      <Stack asChild gap="sm">
+        <div>
+          <Inline gap="none" align="end" justify="between">
+            <Text
+              variant="inherit"
+              size="xs"
+              weight="black"
+              color="subtle"
+              tracking="widest"
+              transform="uppercase"
+            >
+              {t("optimizer.step.impact")}
+            </Text>
+            <Text
+              variant="inherit"
+              size="xs"
+              weight="bold"
+              color="primary"
+              family="mono"
+            >
+              +{step.bpiGain.toFixed(2)}
+            </Text>
+          </Inline>
+          <div className="h-1.5 w-full bg-bpim-bg rounded-full overflow-hidden border border-bpim-border/50">
+            <div
+              className="h-full bg-linear-to-r from-bpim-primary/50 to-bpim-primary transition-all duration-1000"
+              style={{ width: `${impactWidth}%` }}
+            />
           </div>
         </div>
-      </div>
-
-      <div className="space-y-1.5">
-        <div className="flex justify-between items-end">
-          <span className="text-xs font-black text-bpim-subtle uppercase tracking-widest">
-            {t("optimizer.step.impact")}
-          </span>
-          <span className="text-xs font-mono font-bold text-bpim-primary">
-            +{step.bpiGain.toFixed(2)}
-          </span>
-        </div>
-        <div className="h-1.5 w-full bg-bpim-bg rounded-full overflow-hidden border border-bpim-border/50">
-          <div
-            className="h-full bg-linear-to-r from-bpim-primary/50 to-bpim-primary transition-all duration-1000"
-            style={{ width: `${impactWidth}%` }}
-          />
-        </div>
-      </div>
-      <div className="flex items-center justify-between pt-2 border-t border-bpim-border/50">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs font-black text-bpim-subtle uppercase tracking-widest leading-none">
+      </Stack>
+      <Inline
+        borderSide="top"
+        paddingTop="md"
+        borderColor="muted"
+        gap="none"
+        align="center"
+        justify="between"
+      >
+        <Stack gap="xs">
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="black"
+            color="subtle"
+            leading="none"
+            tracking="widest"
+            transform="uppercase"
+          >
             {t("optimizer.step.bpiChange")}
-          </span>
-          <div className="flex items-center gap-2">
+          </Text>
+          <Inline gap="md" align="center">
             <BpiChangeChips fromBpi={step.fromBpi} toBpi={step.toBpi} />
-            <span className="text-xs font-bold text-bpim-primary ml-1">
+            <Text
+              variant="inherit"
+              size="xs"
+              weight="bold"
+              color="primary"
+              marginStart="xs"
+            >
               (+{(step.toBpi - step.fromBpi).toFixed(1)})
-            </span>
-          </div>
-        </div>
+            </Text>
+          </Inline>
+        </Stack>
 
-        <div className="text-right flex flex-col justify-end">
-          <span className="text-xs font-black text-bpim-subtle uppercase tracking-widest leading-none">
+        <Stack gap="none" justify="end" textAlign="right">
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="black"
+            color="subtle"
+            leading="none"
+            tracking="widest"
+            transform="uppercase"
+          >
             {t("optimizer.step.totalBpiAfter")}
-          </span>
-          <div className="text-sm font-black text-bpim-text font-mono leading-tight mt-1">
+          </Text>
+          <Text
+            as="div"
+            variant="inherit"
+            size="sm"
+            weight="black"
+            color="text"
+            family="mono"
+            leading="tight"
+            marginTop="xs"
+          >
             {step.cumulativeTotalBpi.toFixed(2)}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Stack>
+      </Inline>
+    </Stack>
   );
 };
 

@@ -1,4 +1,6 @@
 import type { RivalBpiGrowthEntry } from "@/types/stats/monthlyReview";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 function GrowthRankList({
   title,
@@ -12,21 +14,29 @@ function GrowthRankList({
   formatValue: (e: RivalBpiGrowthEntry) => string;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <p
-        className="text-[10px] font-bold tracking-[0.25em] uppercase"
+    <Stack gap="md">
+      <Text
         style={{ color: "rgba(255,255,255,0.3)" }}
+        as="p"
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        tracking="display-wide"
+        transform="uppercase"
       >
         {title}
-      </p>
+      </Text>
       {entries.map((e, i) => {
         const value = e[valueKey];
         const accent =
-          value == null ? "rgba(255,255,255,0.3)" : value >= 0 ? "#34d399" : "#f87171";
+          value == null
+            ? "rgba(255,255,255,0.3)"
+            : value >= 0
+              ? "#34d399"
+              : "#f87171";
         return (
-          <div
+          <Inline
             key={e.userId}
-            className="flex items-center gap-2 rounded-lg px-3 py-2"
             style={{
               background: e.isViewer
                 ? "rgba(255,255,255,0.06)"
@@ -35,41 +45,64 @@ function GrowthRankList({
                 ? "1px solid rgba(255,255,255,0.12)"
                 : "1px solid rgba(255,255,255,0.04)",
             }}
+            gap="md"
+            align="center"
+            radius="lg"
+            paddingX="lg"
+            paddingY="md"
           >
-            <span
-              className="w-5 shrink-0 text-right text-xs font-black tabular-nums"
+            <Text
+              width="5"
               style={{ color: i < 3 ? accent : "rgba(255,255,255,0.2)" }}
+              variant="inherit"
+              size="xs"
+              weight="black"
+              align="right"
+              noShrink
+              tabular
             >
               {i + 1}
-            </span>
-            <span
-              className="flex-1 truncate text-xs font-bold"
+            </Text>
+            <Text
+              grow
               style={{
                 color: e.isViewer
                   ? "rgba(255,255,255,0.9)"
                   : "rgba(255,255,255,0.65)",
               }}
+              variant="inherit"
+              size="xs"
+              weight="bold"
+              truncate
             >
               {e.userName}
               {e.isViewer && (
-                <span
-                  className="ml-1.5 text-[9px] font-bold"
+                <Text
                   style={{ color: "rgba(255,255,255,0.3)" }}
+                  variant="inherit"
+                  size="9px"
+                  weight="bold"
+                  marginStart="sm"
                 >
                   YOU
-                </span>
+                </Text>
               )}
-            </span>
-            <span
-              className="shrink-0 font-mono text-xs font-bold tabular-nums"
+            </Text>
+            <Text
               style={{ color: accent }}
+              variant="inherit"
+              size="xs"
+              weight="bold"
+              family="mono"
+              noShrink
+              tabular
             >
               {formatValue(e)}
-            </span>
-          </div>
+            </Text>
+          </Inline>
         );
       })}
-    </div>
+    </Stack>
   );
 }
 

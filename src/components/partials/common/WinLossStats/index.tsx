@@ -15,6 +15,9 @@ import {
 import WinLossHistoryChartSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface WinLossEntry {
   level: number;
@@ -36,18 +39,32 @@ export interface WinLossStatsProps {
 interface StatBoxProps {
   label: string;
   value: number;
-  color: string;
+  color: "success" | "muted" | "danger";
 }
 
 const StatBox = ({ label, value, color }: StatBoxProps) => (
-  <div className="flex flex-col items-center gap-0">
-    <span className={cn("text-xl font-black leading-none", color)}>
+  <Stack gap="none" align="center">
+    <Text
+      as="span"
+      variant="inherit"
+      size="xl"
+      weight="black"
+      leading="none"
+      color={color}
+    >
       {value}
-    </span>
-    <span className="text-[8px] font-bold tracking-tighter text-bpim-subtle uppercase">
+    </Text>
+    <Text
+      variant="inherit"
+      size="8px"
+      weight="bold"
+      color="subtle"
+      tracking="tighter"
+      transform="uppercase"
+    >
       {label}
-    </span>
-  </div>
+    </Text>
+  </Stack>
 );
 
 const WinLossHistoryChart = ({
@@ -127,26 +144,26 @@ const WinLossHistoryChart = ({
   if (error) return <FetchErrorState error={error} className="min-h-36" />;
 
   return (
-    <div className="mt-3 flex flex-col gap-2">
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1">
+    <Stack gap="md" marginTop="lg">
+      <Inline gap="lg" align="center">
+        <Inline gap="xs" align="center">
           <div className="h-2 w-2 rounded-sm bg-red-400/70" />
-          <span className="text-[9px] text-bpim-muted">{myName ?? t("winLoss.me")}</span>
-        </div>
-        <div className="flex items-center gap-1">
+          <Text variant="inherit" size="9px" color="muted">
+            {myName ?? t("winLoss.me")}
+          </Text>
+        </Inline>
+        <Inline gap="xs" align="center">
           <div className="h-2 w-2 rounded-sm bg-blue-400/70" />
-          <span className="text-[9px] text-bpim-muted">
+          <Text variant="inherit" size="9px" color="muted">
             {rivalName ?? t("winLoss.rival")}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </Inline>
+      </Inline>
 
       {chartData.length === 0 ? (
-        <div className="flex h-36 items-center justify-center">
-          <span className="text-[10px] text-bpim-muted">
-            {t("winLoss.noData")}
-          </span>
-        </div>
+        <Inline height="36" gap="none" align="center" justify="center">
+          <Text variant="caption">{t("winLoss.noData")}</Text>
+        </Inline>
       ) : (
         <div className="h-36 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -221,8 +238,18 @@ const WinLossHistoryChart = ({
                   };
                   return (
                     <div className="rounded-md border border-bpim-border bg-bpim-surface p-2 shadow-xl text-[10px]">
-                      <p className="font-bold text-bpim-muted mb-1">{label}</p>
-                      <p
+                      <Text
+                        variant="inherit"
+                        as="p"
+                        weight="bold"
+                        color="muted"
+                        marginBottom="xs"
+                      >
+                        {label}
+                      </Text>
+                      <Text
+                        variant="inherit"
+                        as="p"
                         className={cn(
                           "font-mono font-bold",
                           d.cumulative >= 0 ? "text-red-400" : "text-blue-400",
@@ -230,11 +257,11 @@ const WinLossHistoryChart = ({
                       >
                         {t("winLoss.cumulative")}: {d.cumulative > 0 ? "+" : ""}
                         {d.cumulative}
-                      </p>
-                      <p className="text-bpim-muted">
+                      </Text>
+                      <Text variant="inherit" as="p" color="muted">
                         {t("winLoss.daily")}: {d.delta > 0 ? "+" : ""}
                         {d.delta}
-                      </p>
+                      </Text>
                     </div>
                   );
                 }}
@@ -254,7 +281,7 @@ const WinLossHistoryChart = ({
           </ResponsiveContainer>
         </div>
       )}
-    </div>
+    </Stack>
   );
 };
 
@@ -283,15 +310,13 @@ const WinLossStats = ({
     });
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
+    <Stack gap="lg">
+      <Inline gap="md" align="center">
         <Swords className="h-3 w-3 text-bpim-muted" />
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          WIN / LOSS STATS
-        </span>
-      </div>
+        <Text variant="eyebrow">WIN / LOSS STATS</Text>
+      </Inline>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Grid gap="xl" columns={1} smColumns={2}>
         {([11, 12] as const).map((lv) => {
           const stats = winLossData.find((s) => s.level === lv) ?? {
             win: 0,
@@ -308,32 +333,30 @@ const WinLossStats = ({
               key={lv}
               className="rounded-xl border border-bpim-border bg-bpim-surface-2/40 p-4"
             >
-              <div className="mb-3 flex justify-between items-center">
-                <span className="text-xs font-bold text-bpim-primary">
+              <Inline
+                gap="none"
+                align="center"
+                justify="between"
+                marginBottom="lg"
+              >
+                <Text variant="inherit" size="xs" weight="bold" color="primary">
                   LEVEL {lv}
-                </span>
-                <span className="text-[10px] font-bold text-bpim-success">
+                </Text>
+                <Text
+                  variant="inherit"
+                  size="10px"
+                  weight="bold"
+                  color="success"
+                >
                   {winRate}%
-                </span>
-              </div>
+                </Text>
+              </Inline>
 
-              <div className="flex justify-around items-center">
-                <StatBox
-                  label="WIN"
-                  value={stats.win}
-                  color="text-bpim-success"
-                />
-                <StatBox
-                  label="DRAW"
-                  value={stats.draw}
-                  color="text-bpim-muted"
-                />
-                <StatBox
-                  label="LOSE"
-                  value={stats.lose}
-                  color="text-bpim-danger"
-                />
-              </div>
+              <Inline gap="none" align="center" justify="around">
+                <StatBox label="WIN" value={stats.win} color="success" />
+                <StatBox label="DRAW" value={stats.draw} color="muted" />
+                <StatBox label="LOSE" value={stats.lose} color="danger" />
+              </Inline>
 
               <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-bpim-overlay/60">
                 <div
@@ -343,10 +366,24 @@ const WinLossStats = ({
               </div>
 
               <>
-                <div className="mt-3 flex justify-center">
-                  <button
+                <Inline
+                  gap="none"
+                  align="stretch"
+                  justify="center"
+                  marginTop="lg"
+                >
+                  <Button
                     onClick={() => toggleLevel(lv)}
-                    className="flex items-center justify-center rounded-md border border-bpim-border bg-bpim-overlay/30 p-1 text-bpim-muted transition-colors hover:bg-bpim-overlay/60"
+                    borderSide="all"
+                    borderColor="default"
+                    background="overlay-faint"
+                    foreground="muted"
+                    transition="colors"
+                    hoverBackground="overlay"
+                    display="flex"
+                    align="center"
+                    justify="center"
+                    padding="xs"
                     aria-label={
                       isExpanded
                         ? t("winLoss.hideHistory")
@@ -358,8 +395,8 @@ const WinLossStats = ({
                     ) : (
                       <ChevronDown className="h-3.5 w-3.5" />
                     )}
-                  </button>
-                </div>
+                  </Button>
+                </Inline>
 
                 {isExpanded && (
                   <WinLossHistoryChart
@@ -374,8 +411,8 @@ const WinLossStats = ({
             </div>
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 };
 

@@ -13,6 +13,9 @@ import {
 import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import type { ReactNode } from "react";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface ExtendedBpiBoxStatsItem extends BpiBoxStatsItem {
   efficiency?: number;
@@ -23,7 +26,10 @@ interface ChartDataPoint extends ExtendedBpiBoxStatsItem {
   totalBpiBandHeight: number;
 }
 
-interface HistoryLabels extends Record<StatsGroupBy, { title: string; label: string }> {
+interface HistoryLabels extends Record<
+  StatsGroupBy,
+  { title: string; label: string }
+> {
   upper: string;
   top25: string;
   periodBpi: string;
@@ -55,12 +61,18 @@ const Row = ({
   color: string;
   bold?: boolean;
 }) => (
-  <div className="flex items-center justify-between gap-4">
-    <span className={`text-[10px] ${color}`}>{label}</span>
-    <span className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}>
+  <Inline gap="xl" align="center" justify="between">
+    <Text variant="inherit" as="span" className={`text-[10px] ${color}`}>
+      {label}
+    </Text>
+    <Text
+      variant="inherit"
+      as="span"
+      className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}
+    >
       {typeof value === "number" ? value.toFixed(2) : "0.00"}
-    </span>
-  </div>
+    </Text>
+  </Inline>
 );
 
 const BpiBoxTooltip = ({ active, payload, label, labels }: TooltipProps) => {
@@ -69,13 +81,18 @@ const BpiBoxTooltip = ({ active, payload, label, labels }: TooltipProps) => {
 
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
-      <div className="flex flex-col gap-1">
-        <Row
-          label={labels.upper}
-          value={d.max}
-          color="text-bpim-danger"
-        />
+      <Text
+        variant="inherit"
+        as="p"
+        size="10px"
+        weight="bold"
+        color="muted"
+        marginBottom="md"
+      >
+        {label}
+      </Text>
+      <Stack gap="xs">
+        <Row label={labels.upper} value={d.max} color="text-bpim-danger" />
         <Row
           label={labels.top25}
           value={d.totalBpiTop25}
@@ -92,25 +109,27 @@ const BpiBoxTooltip = ({ active, payload, label, labels }: TooltipProps) => {
           value={d.totalBpiTop75}
           color="text-bpim-warning"
         />
-        <Row
-          label={labels.lower}
-          value={d.min}
-          color="text-bpim-success"
-        />
+        <Row label={labels.lower} value={d.min} color="text-bpim-success" />
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[10px] text-bpim-warning font-bold">
+        <Inline gap="xl" align="center" justify="between">
+          <Text variant="inherit" size="10px" weight="bold" color="warning">
             {labels.efficiency}
-          </span>
-          <span className="font-mono text-xs text-bpim-warning font-bold">
+          </Text>
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            color="warning"
+            family="mono"
+          >
             {d.efficiency == null ? "—" : `${d.efficiency.toFixed(1)}%`}
-          </span>
-        </div>
-        <p className="text-right text-[10px] text-bpim-muted">
+          </Text>
+        </Inline>
+        <Text as="p" variant="caption" align="right">
           {labels.count}: {d.count}
           {labels.songUnit}
-        </p>
-      </div>
+        </Text>
+      </Stack>
     </div>
   );
 };
@@ -134,9 +153,9 @@ const BpiDistributionHistory = ({
     band: true,
     minMax: false,
   });
-  const [efficiencyOverride, setEfficiencyOverride] = useState<
-    boolean | null
-  >(null);
+  const [efficiencyOverride, setEfficiencyOverride] = useState<boolean | null>(
+    null,
+  );
 
   const hasAnyEfficiency = useMemo(
     () => data.some((d) => d.efficiency !== undefined),
@@ -145,8 +164,7 @@ const BpiDistributionHistory = ({
   const efficiencyVisible = efficiencyOverride ?? hasAnyEfficiency;
 
   const { chartData, ticks, startIndex } = useMemo(() => {
-    if (data.length === 0)
-      return { chartData: [], ticks: [], startIndex: 0 };
+    if (data.length === 0) return { chartData: [], ticks: [], startIndex: 0 };
 
     const processed: ChartDataPoint[] = data.map((d) => ({
       ...d,
@@ -172,73 +190,135 @@ const BpiDistributionHistory = ({
 
   return (
     <figure className="min-w-0">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline
+        gapX="xl"
+        gapY="lg"
+        wrap
+        align="start"
+        justify="between"
+        marginBottom="xl"
+      >
+        <Inline gap="md" align="center" minWidth="0">
+          <Text as="h3" variant="section-eyebrow">
             {labels[groupBy].title}
-          </h3>
+          </Text>
           {help}
-        </div>
+        </Inline>
 
-        <div className="ml-auto flex flex-col items-end gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border bg-bpim-surface">
+        <Stack marginLeft="auto" gap="md" align="end">
+          <Inline
+            overflow="hidden"
+            radius="base"
+            gap="none"
+            align="stretch"
+            border="default"
+            surface="base"
+          >
             {(["day", "week", "month"] as const).map((v) => (
-              <button
+              <Button
                 key={v}
                 type="button"
                 aria-pressed={groupBy === v}
                 onClick={() => onGroupByChange(v)}
-                className={`px-2 py-0.5 text-[10px] transition-colors ${
-                  groupBy === v
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
+                paddingX={"md"}
+                paddingY={"micro"}
+                textSize={"10px"}
+                transition={"colors"}
+                background={groupBy === v ? "primary" : undefined}
+                foreground={
+                  !(groupBy === v)
+                    ? "muted"
+                    : groupBy === v
+                      ? "surface"
+                      : undefined
+                }
+                hoverBackground={!(groupBy === v) ? "overlay-base" : undefined}
               >
                 {labels[v].label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Inline>
 
-          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-[10px] text-bpim-muted">
-            <button
-              type="button"
-              aria-pressed={efficiencyVisible}
-              onClick={() => setEfficiencyOverride(!efficiencyVisible)}
-              className={`flex items-center gap-1 transition-opacity ${efficiencyVisible ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-warning" />{" "}
-              {labels.efficiencyPct}
-            </button>
-            <button
-              type="button"
-              aria-pressed={visible.median}
-              onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.median ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-2 w-2 rounded-full bg-bpim-primary" />{" "}
-              {labels.periodBpi}
-            </button>
-            <button
-              type="button"
-              aria-pressed={visible.band}
-              onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.band ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-2 w-3 rounded-sm bg-bpim-primary opacity-20" />{" "}
-              {labels.band2575}
-            </button>
-            <button
-              type="button"
-              aria-pressed={visible.minMax}
-              onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.minMax ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-muted" />{" "}
-              {labels.minMax}
-            </button>
-          </div>
-        </div>
-      </div>
+          <Inline asChild wrap align="center" justify="end" gapX="lg" gapY="sm">
+            <Text as="div" variant="caption">
+              <Button
+                type="button"
+                aria-pressed={efficiencyVisible}
+                onClick={() => setEfficiencyOverride(!efficiencyVisible)}
+                display={"flex"}
+                align={"center"}
+                gap={"xs"}
+                transition={"opacity"}
+                opacity={
+                  !efficiencyVisible ? 40 : efficiencyVisible ? 100 : undefined
+                }
+              >
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="inline-block h-px w-3 border-t border-dashed border-bpim-warning"
+                />{" "}
+                {labels.efficiencyPct}
+              </Button>
+              <Button
+                type="button"
+                aria-pressed={visible.median}
+                onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
+                display={"flex"}
+                align={"center"}
+                gap={"xs"}
+                transition={"opacity"}
+                opacity={
+                  !visible.median ? 40 : visible.median ? 100 : undefined
+                }
+              >
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="inline-block h-2 w-2 rounded-full bg-bpim-primary"
+                />{" "}
+                {labels.periodBpi}
+              </Button>
+              <Button
+                type="button"
+                aria-pressed={visible.band}
+                onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
+                display={"flex"}
+                align={"center"}
+                gap={"xs"}
+                transition={"opacity"}
+                opacity={!visible.band ? 40 : visible.band ? 100 : undefined}
+              >
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="inline-block h-2 w-3 rounded-sm bg-bpim-primary opacity-20"
+                />{" "}
+                {labels.band2575}
+              </Button>
+              <Button
+                type="button"
+                aria-pressed={visible.minMax}
+                onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}
+                display={"flex"}
+                align={"center"}
+                gap={"xs"}
+                transition={"opacity"}
+                opacity={
+                  !visible.minMax ? 40 : visible.minMax ? 100 : undefined
+                }
+              >
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="inline-block h-px w-3 border-t border-dashed border-bpim-muted"
+                />{" "}
+                {labels.minMax}
+              </Button>
+            </Text>
+          </Inline>
+        </Stack>
+      </Inline>
 
       <div className="h-80 w-full overflow-clip">
         <ResponsiveContainer width="100%" height="100%">
@@ -285,7 +365,11 @@ const BpiDistributionHistory = ({
               width={40}
             />
 
-            <Tooltip content={<BpiBoxTooltip labels={labels} />} cursor={{ stroke: c.grid }} isAnimationActive={false} />
+            <Tooltip
+              content={<BpiBoxTooltip labels={labels} />}
+              cursor={{ stroke: c.grid }}
+              isAnimationActive={false}
+            />
 
             {efficiencyVisible && (
               <Line

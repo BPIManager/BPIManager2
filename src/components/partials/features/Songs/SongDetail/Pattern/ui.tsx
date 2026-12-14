@@ -1,8 +1,16 @@
 import { useEffect } from "react";
 import { ChevronDown, ThumbsDown, ThumbsUp } from "lucide-react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { appTabsListVariants, appTabsTriggerVariants } from "@/components/ui/complex/tabs";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  appTabsListVariants,
+  appTabsTriggerVariants,
+} from "@/components/ui/complex/tabs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import type { RowComponentProps } from "react-window";
 import { Badge } from "@/components/ui/badge";
@@ -18,13 +26,19 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
   normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
   mirror: "bg-sky-500/20 text-sky-400 border-sky-500/30",
   "r-ran": "bg-orange-500/20 text-orange-400 border-orange-500/30",
 };
-const BADGE_LABEL_KEY: Record<NonNullable<PatternBadge>, TranslationKey | null> = {
+const BADGE_LABEL_KEY: Record<
+  NonNullable<PatternBadge>,
+  TranslationKey | null
+> = {
   normal: "songPattern.normal",
   mirror: "songPattern.mirror",
   "r-ran": null,
@@ -58,17 +72,25 @@ export interface PatternRowProps {
   onLoadMore: () => void;
 }
 
-function PatternSentinelRow({ style, onLoadMore }: { style: React.CSSProperties; onLoadMore: () => void }) {
+function PatternSentinelRow({
+  style,
+  onLoadMore,
+}: {
+  style: React.CSSProperties;
+  onLoadMore: () => void;
+}) {
   const { t } = useTranslation();
   useEffect(() => {
     onLoadMore();
     // センチネルのマウント時にのみ読み込みを発火させるため、onLoadMore の参照変化では再実行しない（空配列）。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <div style={style} className="flex items-center justify-center text-xs text-bpim-muted">
-      {t("common.loading")}
-    </div>
+    <Inline asChild align="center" justify="center">
+      <Text style={style} as="div" variant="supporting">
+        {t("common.loading")}
+      </Text>
+    </Inline>
   );
 }
 
@@ -103,57 +125,110 @@ export function PatternListRow({
   }
 
   return (
-    <div
+    <Inline
       style={style}
-      className="flex items-center gap-2 px-3 border-b border-bpim-border text-xs"
+      borderSide="bottom"
+      textSize="xs"
+      gap="md"
+      align="center"
+      paddingX="lg"
+      border="default"
     >
-      <span className="w-7 shrink-0 text-right text-bpim-muted tabular-nums">
+      <Text
+        width="7"
+        variant="inherit"
+        color="muted"
+        align="right"
+        noShrink
+        tabular
+      >
         {item.patternRank}
-      </span>
+      </Text>
 
-      <span className="font-mono font-bold tracking-widest w-14.5 shrink-0">
+      <Text
+        className="w-14.5"
+        variant="inherit"
+        weight="bold"
+        tracking="widest"
+        family="mono"
+        noShrink
+      >
         {ticket}
-      </span>
+      </Text>
 
       <div className="w-13.5 shrink-0">
         <PatternBadgeLabel badge={badge} />
       </div>
 
-      <span className="flex-1 text-right tabular-nums text-bpim-muted">
+      <Text grow variant="inherit" color="muted" align="right" tabular>
         {formatTopRatio(item.topRatio)}%
-      </span>
+      </Text>
 
-      <div className="flex items-center gap-1 shrink-0">
-        <button
+      <Inline gap="xs" align="center" noShrink>
+        <Button
           disabled={!isLoggedIn}
           onClick={() => handleVote("upvote")}
-          className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-            item.myVote === "upvote"
-              ? "text-emerald-400"
-              : "text-bpim-muted hover:text-bpim-text"
-          } disabled:opacity-40 disabled:cursor-not-allowed`}
+          className={`${
+            item.myVote === "upvote" ? "" : ""
+          }disabled:cursor-not-allowed`}
+          display={"flex"}
+          align={"center"}
+          gap={"micro"}
+          paddingX={"sm"}
+          paddingY={"micro"}
+          radius={"base"}
+          transition={"colors"}
+          foreground={
+            !(item.myVote === "upvote")
+              ? "muted"
+              : item.myVote === "upvote"
+                ? "emerald-400"
+                : undefined
+          }
+          hoverForeground={!(item.myVote === "upvote") ? "text" : undefined}
+          disabledOpacity={40}
         >
           <ThumbsUp className="h-3 w-3" />
-          <span className="tabular-nums">{item.upvoteCount}</span>
-        </button>
-        <button
+          <Text as="span" variant="inherit" tabular>
+            {item.upvoteCount}
+          </Text>
+        </Button>
+        <Button
           disabled={!isLoggedIn}
           onClick={() => handleVote("downvote")}
-          className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-            item.myVote === "downvote"
-              ? "text-rose-400"
-              : "text-bpim-muted hover:text-bpim-text"
-          } disabled:opacity-40 disabled:cursor-not-allowed`}
+          className={`${
+            item.myVote === "downvote" ? "" : ""
+          }disabled:cursor-not-allowed`}
+          display={"flex"}
+          align={"center"}
+          gap={"micro"}
+          paddingX={"sm"}
+          paddingY={"micro"}
+          radius={"base"}
+          transition={"colors"}
+          foreground={
+            !(item.myVote === "downvote")
+              ? "muted"
+              : item.myVote === "downvote"
+                ? "rose-400"
+                : undefined
+          }
+          hoverForeground={!(item.myVote === "downvote") ? "text" : undefined}
+          disabledOpacity={40}
         >
           <ThumbsDown className="h-3 w-3" />
-          <span className="tabular-nums">{item.downvoteCount}</span>
-        </button>
-      </div>
+          <Text as="span" variant="inherit" tabular>
+            {item.downvoteCount}
+          </Text>
+        </Button>
+      </Inline>
 
-      <div className="flex w-12 shrink-0 justify-center">
-        {onOpenChart && <ChartButton onClick={() => onOpenChart(item.pattern)} />}
-      </div>
-    </div>
+      <Inline width="12" gap="none" align="stretch" justify="center" noShrink>
+        {onOpenChart && (
+          <ChartButton onClick={() => onOpenChart(item.pattern)} />
+        )}
+      </Inline>
+    </Inline>
   );
 }
 
@@ -167,32 +242,67 @@ interface FocusTabsProps {
 }
 
 /** 重視する要素のタブ。主な要素と全体のほかは「その他」から選び、選んだ要素がそのタブの名前になる */
-export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) {
+export function FocusTabs({
+  value,
+  choices,
+  others,
+  onChange,
+}: FocusTabsProps) {
   const otherPicked = others.find((e) => e === value);
-  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
+  const trigger = (active: boolean) =>
+    cn(
+      appTabsTriggerVariants({ visual: "flat" }),
+      "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+      !active && "text-bpim-muted hover:text-bpim-text",
+    );
   return (
     <div
       role="radiogroup"
       aria-label="重視する要素"
       className={appTabsListVariants({ visual: "flat" })}
-      style={{ gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))` }}
+      style={{
+        gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))`,
+      }}
     >
       {choices.map((c) => (
-        <button key={c.value} type="button" role="radio" aria-checked={value === c.value} data-state={value === c.value ? "active" : "inactive"} onClick={() => onChange(c.value)} className={trigger(value === c.value)}>
-          <span className="min-w-0 truncate">{c.label}</span>
-        </button>
+        <Button
+          key={c.value}
+          type="button"
+          role="radio"
+          aria-checked={value === c.value}
+          data-state={value === c.value ? "active" : "inactive"}
+          onClick={() => onChange(c.value)}
+          className={trigger(value === c.value)}
+        >
+          <Text as="span" variant="inherit" minWidth="0" truncate>
+            {c.label}
+          </Text>
+        </Button>
       ))}
       {others.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" role="radio" aria-checked={!!otherPicked} data-state={otherPicked ? "active" : "inactive"} className={cn(trigger(!!otherPicked), "gap-1")}>
-              <span className="min-w-0 truncate">{otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}</span>
+            <Button
+              type="button"
+              role="radio"
+              aria-checked={!!otherPicked}
+              data-state={otherPicked ? "active" : "inactive"}
+              className={cn(trigger(!!otherPicked), "")}
+              gap={"xs"}
+            >
+              <Text as="span" variant="inherit" minWidth="0" truncate>
+                {otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}
+              </Text>
               <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            </button>
+            </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {others.map((e) => (
-              <DropdownMenuItem key={e} onSelect={() => onChange(e)} className="text-xs">
+              <DropdownMenuItem
+                key={e}
+                onSelect={() => onChange(e)}
+                className="text-xs"
+              >
                 {ELEMENT_LABELS[e]}
               </DropdownMenuItem>
             ))}
@@ -203,17 +313,49 @@ export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) 
   );
 }
 
-const FILTER_LABELS: Record<PatternFilter, string> = { random: "RANDOM", regular: "正規系", rRandom: "R-RANDOM" };
+const FILTER_LABELS: Record<PatternFilter, string> = {
+  random: "RANDOM",
+  regular: "正規系",
+  rRandom: "R-RANDOM",
+};
 
 /** 当たり譜面を、オプションで出る並びに絞るタブ */
-export function OptionFilterTabs({ value, onChange }: { value: PatternFilter; onChange: (v: PatternFilter) => void }) {
-  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
+export function OptionFilterTabs({
+  value,
+  onChange,
+}: {
+  value: PatternFilter;
+  onChange: (v: PatternFilter) => void;
+}) {
+  const trigger = (active: boolean) =>
+    cn(
+      appTabsTriggerVariants({ visual: "flat" }),
+      "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+      !active && "text-bpim-muted hover:text-bpim-text",
+    );
   return (
-    <div role="radiogroup" aria-label="オプション" className={appTabsListVariants({ visual: "flat" })} style={{ gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))` }}>
+    <div
+      role="radiogroup"
+      aria-label="オプション"
+      className={appTabsListVariants({ visual: "flat" })}
+      style={{
+        gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))`,
+      }}
+    >
       {PATTERN_FILTERS.map((f) => (
-        <button key={f} type="button" role="radio" aria-checked={value === f} data-state={value === f ? "active" : "inactive"} onClick={() => onChange(f)} className={trigger(value === f)}>
-          <span className="min-w-0 truncate">{FILTER_LABELS[f]}</span>
-        </button>
+        <Button
+          key={f}
+          type="button"
+          role="radio"
+          aria-checked={value === f}
+          data-state={value === f ? "active" : "inactive"}
+          onClick={() => onChange(f)}
+          className={trigger(value === f)}
+        >
+          <Text as="span" variant="inherit" minWidth="0" truncate>
+            {FILTER_LABELS[f]}
+          </Text>
+        </Button>
       ))}
     </div>
   );
@@ -222,29 +364,60 @@ export function OptionFilterTabs({ value, onChange }: { value: PatternFilter; on
 /** その配置で譜面を開くボタン */
 export function ChartButton({ onClick }: { onClick: () => void }) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onClick}
-      className="shrink-0 rounded-md border border-bpim-border px-2 py-0.5 text-xs font-bold text-bpim-muted transition-colors hover:border-bpim-text hover:text-bpim-text focus-visible:outline-2 focus-visible:outline-bpim-primary"
+      borderSide="all"
+      borderColor="default"
+      textSize="xs"
+      foreground="muted"
+      transition="colors"
+      hoverBorderColor="text"
+      hoverForeground="text"
+      noShrink
+      paddingX="md"
+      paddingY="micro"
+      focusOutline="primary"
+      weight="bold"
     >
       譜面
-    </button>
+    </Button>
   );
 }
 
 export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-2 px-3 text-[10px] text-bpim-muted border-b border-bpim-border bg-bpim-surface-2 py-2">
-      <span className="w-7 shrink-0 text-right">#</span>
-      <span className="w-14.5 shrink-0">{t("songPattern.colPattern")}</span>
-      <span className="w-13.5 shrink-0">{t("songPattern.colType")}</span>
-      <span className="flex-1 text-right">
-        {t("songPattern.colTopRatio")}（{focusLabel}）
-      </span>
-      <span className="w-22 shrink-0 text-center">{t("songPattern.colVote")}</span>
-      <span className="w-12 shrink-0 text-center">譜面</span>
-    </div>
+    <Inline
+      asChild
+      align="center"
+      gap="md"
+      paddingX="lg"
+      border="default"
+      surface="raised"
+      paddingY="md"
+    >
+      <Text className="border-b" as="div" variant="caption">
+        <Text width="7" variant="inherit" align="right" noShrink>
+          #
+        </Text>
+        <Text variant="inherit" as="span" noShrink className="w-14.5">
+          {t("songPattern.colPattern")}
+        </Text>
+        <Text variant="inherit" as="span" noShrink className="w-13.5">
+          {t("songPattern.colType")}
+        </Text>
+        <Text grow variant="inherit" align="right">
+          {t("songPattern.colTopRatio")}（{focusLabel}）
+        </Text>
+        <Text width="22" variant="inherit" align="center" noShrink>
+          {t("songPattern.colVote")}
+        </Text>
+        <Text width="12" variant="inherit" align="center" noShrink>
+          譜面
+        </Text>
+      </Text>
+    </Inline>
   );
 }
 
@@ -276,8 +449,8 @@ export function PatternSearchBar({
   const isReady = value.length === 7;
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+    <Stack gap="md">
+      <Inline gap="md" align="center">
         <Input
           value={value}
           onChange={(e) =>
@@ -290,26 +463,31 @@ export function PatternSearchBar({
         {isReady && <PatternBadgeLabel badge={badge} />}
         {onOpenChart && <ChartButton onClick={onOpenChart} />}
         {actions}
-      </div>
+      </Inline>
       {isReady && (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" variant="supporting">
           {result.topRatio !== null ? (
             <>
               {t("songPattern.resultTopRatio")}{" "}
-              <span className="text-bpim-text font-bold tabular-nums">
+              <Text variant="inherit" weight="bold" color="text" tabular>
                 {formatTopRatio(result.topRatio)}%
-              </span>
+              </Text>
               　{t("songPattern.resultRank")}{" "}
-              <span className="text-bpim-text font-bold tabular-nums">
-                {tFormat("songPattern.resultRankValue", { rank: result.rank ?? "" })}
-              </span>
-              　{tFormat("songPattern.resultTotal", { total: result.total ?? "" })}
+              <Text variant="inherit" weight="bold" color="text" tabular>
+                {tFormat("songPattern.resultRankValue", {
+                  rank: result.rank ?? "",
+                })}
+              </Text>
+              　
+              {tFormat("songPattern.resultTotal", {
+                total: result.total ?? "",
+              })}
             </>
           ) : (
             t("songPattern.notInList")
           )}
-        </p>
+        </Text>
       )}
-    </div>
+    </Stack>
   );
 }

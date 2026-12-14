@@ -1,51 +1,67 @@
 "use client";
 
 import { useState } from "react";
+import type { ComponentProps } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 /**
  * 「閲覧権限の管理」の説明つきセクション（タイトル・説明・管理ボタン）。ボタンで管理モーダルを開く。
  * 設定ページとプロフィール設定モーダルの両方で使う。非公開アカウントのときだけ呼び出し元が表示する。
  *
- * @param className - 外枠のスタイル（設置場所ごとの見た目に合わせる）
+ * @param surface - 外枠の背景トークン
+ * @param padding - 外枠の余白スケール
  */
 export default function ViewPermissionsSection({
-  className,
-}: {
-  className?: string;
-}) {
+  surface,
+  padding,
+  radius,
+  border,
+}: Pick<
+  ComponentProps<typeof Stack>,
+  "surface" | "padding" | "radius" | "border"
+>) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
-        className,
-      )}
+    <Stack
+      gap="xl"
+      rowAt="md"
+      rowAlign="center"
+      rowJustify="between"
+      surface={surface}
+      padding={padding}
+      radius={radius}
+      border={border}
     >
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
+      <Stack gap="xs">
+        <Inline foreground="primary" gap="md" align="center">
           <ShieldCheck className="h-4 w-4" />
-          <span className="font-bold">{t("viewPermissions.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
+          <Text variant="inherit" weight="bold">
+            {t("viewPermissions.title")}
+          </Text>
+        </Inline>
+        <Text as="p" variant="muted">
           {t("viewPermissions.section.desc")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
       <Button
         type="button"
-        className="h-9 shrink-0 rounded-lg px-6 font-bold"
+        noShrink
+        paddingX="3xl"
         onClick={() => setIsOpen(true)}
+        size="lg"
+        weight="bold"
       >
         {t("common.manage")}
       </Button>
 
       <ViewPermissionsModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </div>
+    </Stack>
   );
 }

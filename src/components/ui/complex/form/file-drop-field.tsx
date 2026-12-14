@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Upload } from "lucide-react";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface FileDropFieldProps {
   label: string;
@@ -8,11 +9,18 @@ export interface FileDropFieldProps {
   onFile: (file: File) => void;
 }
 
-export default function FileDropField({ label, description, accept, onFile }: FileDropFieldProps) {
+export default function FileDropField({
+  label,
+  description,
+  accept,
+  onFile,
+}: FileDropFieldProps) {
   const descriptionId = useId();
 
   return (
-    <label
+    <Text
+      variant="inherit"
+      as="label"
       className="flex cursor-pointer flex-col items-center gap-3 rounded-2xl border border-dashed border-bpim-border px-4 py-8 text-center hover:bg-bpim-overlay/30 focus-within:outline-2 focus-within:outline-bpim-primary"
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {
@@ -22,8 +30,12 @@ export default function FileDropField({ label, description, accept, onFile }: Fi
       }}
     >
       <Upload aria-hidden className="size-6 text-bpim-primary" />
-      <span className="text-sm font-bold text-bpim-text">{label}</span>
-      {description && <span id={descriptionId} className="text-xs text-bpim-muted">{description}</span>}
+      <Text variant="strong">{label}</Text>
+      {description && (
+        <Text id={descriptionId} variant="supporting">
+          {description}
+        </Text>
+      )}
       <input
         type="file"
         className="sr-only"
@@ -36,6 +48,6 @@ export default function FileDropField({ label, description, accept, onFile }: Fi
           event.currentTarget.value = "";
         }}
       />
-    </label>
+    </Text>
   );
 }

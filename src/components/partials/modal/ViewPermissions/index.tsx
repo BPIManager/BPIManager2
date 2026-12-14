@@ -26,6 +26,8 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteSection from "@/components/partials/modal/AccountSettings/followInvite";
 import { PermissionRow } from "./ui";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 type Tab = "pending" | "approved";
 
@@ -142,16 +144,16 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 pending.length === 0 ? (
                   search.trim() === "" ? (
                     // 承認待ちが無いときは、リクエストの受け口である招待URLをその場で確認・発行できるようにする
-                    <div className="flex flex-col gap-3 p-4">
-                      <p className="text-sm text-bpim-muted">
+                    <Stack gap="lg" padding="xl">
+                      <Text as="p" variant="muted">
                         {t("viewPermissions.empty.pendingInvite")}
-                      </p>
+                      </Text>
                       <FollowInviteSection />
-                    </div>
+                    </Stack>
                   ) : (
-                    <p className="p-6 text-center text-sm text-bpim-muted">
+                    <Text padding="3xl" as="p" variant="muted" align="center">
                       {t("viewPermissions.empty.pending")}
-                    </p>
+                    </Text>
                   )
                 ) : (
                   pending.map((r) => (
@@ -164,7 +166,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                         <>
                           <Button
                             size="sm"
-                            className="h-7 px-3 text-xs"
+                            paddingX="lg"
                             onClick={() => handleApprove(r)}
                           >
                             {t("notifications.requests.approve")}
@@ -172,7 +174,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-7 px-3 text-xs"
+                            paddingX="lg"
                             onClick={() => handleReject(r)}
                           >
                             {t("notifications.requests.reject")}
@@ -183,9 +185,9 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                   ))
                 )
               ) : approvedList.length === 0 ? (
-                <p className="p-6 text-center text-sm text-bpim-muted">
+                <Text padding="3xl" as="p" variant="muted" align="center">
                   {t("viewPermissions.empty.approved")}
-                </p>
+                </Text>
               ) : (
                 approvedList.map((f) => (
                   <PermissionRow
@@ -197,7 +199,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 px-3 text-xs"
+                        paddingX="lg"
                         onClick={() => setRevokeTarget(f)}
                       >
                         {t("viewPermissions.revoke")}

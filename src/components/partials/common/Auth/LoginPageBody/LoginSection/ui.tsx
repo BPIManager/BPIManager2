@@ -4,6 +4,9 @@ import Link from "next/link";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Grid } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -49,48 +52,129 @@ const LoginSection = () => {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   return (
     <div className="mx-auto w-full max-w-sm">
-      <button
+      <Button
         onClick={() => authActions.signInWithGoogle()}
-        className="group relative flex h-14 w-full items-center gap-4 overflow-hidden rounded-xl bg-white px-6 shadow-lg transition-all duration-200 hover:brightness-95 active:scale-[0.98]"
+        position="relative"
+        background="white"
+        shadow="lg"
+        transition="all"
+        group
+        display="flex"
+        height="14"
+        align="center"
+        gap="xl"
+        overflow="hidden"
+        paddingX="3xl"
+        transitionDuration="normal"
+        hoverBrightness="subtle"
+        activeScale="subtle"
+        fullWidth
       >
         <GoogleIcon className="h-5 w-5 shrink-0 text-gray-500" />
-        <span className="flex-1 text-left text-sm font-bold text-gray-800">
+        <Text
+          as="span"
+          variant="inherit"
+          grow
+          align="left"
+          size="sm"
+          weight="bold"
+          color="gray-800"
+        >
           {t("login.btnGoogle")}
-        </span>
+        </Text>
         <ChevronRight className="h-4 w-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
-      </button>
+      </Button>
 
-      <div className="my-4 flex items-center gap-3">
+      <Inline marginY="xl" gap="lg" align="center">
         <div className="flex-1 border-t border-bpim-border" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted/50">
+        <Text
+          as="span"
+          variant="inherit"
+          size="11px"
+          weight="bold"
+          transform="uppercase"
+          tracking="wider"
+          color="muted-dim"
+        >
           {t("login.or")}
-        </span>
+        </Text>
         <div className="flex-1 border-t border-bpim-border" />
-      </div>
+      </Inline>
 
-      <div className="grid grid-cols-2 gap-3">
-        <button
+      <Grid gap="lg" columns={2}>
+        <Button
           onClick={() => authActions.signInWithTwitter()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
+          borderSide="all"
+          borderColor="default"
+          surface="base"
+          transition="all"
+          hoverBorderColor="white-soft"
+          hoverBackground="overlay-base"
+          group
+          display="flex"
+          height="12"
+          align="center"
+          justify="center"
+          gap="comfortable"
+          paddingX="xl"
+          transitionDuration="normal"
+          activeScale="subtle"
         >
           <XProviderIcon className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">X</span>
-        </button>
-        <button
+          <Text variant="strong">X</Text>
+        </Button>
+        <Button
           onClick={() => authActions.signInWithLINE()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-[#00B900]/30 bg-[#00B900]/5 px-4 transition-all duration-200 hover:border-[#00B900]/50 hover:bg-[#00B900]/10 active:scale-[0.98]"
+          borderColor="line-soft"
+          background="line-faint"
+          hoverBorderColor="line-strong"
+          hoverBackground="line-soft"
+          borderSide="all"
+          transition="all"
+          group
+          display="flex"
+          height="12"
+          align="center"
+          justify="center"
+          gap="comfortable"
+          paddingX="xl"
+          transitionDuration="normal"
+          activeScale="subtle"
         >
           <LineProviderIcon className="h-4 w-4 text-[#4ade80]" />
-          <span className="text-sm font-bold text-[#4ade80]">LINE</span>
-        </button>
-        <button
+          <Text
+            as="span"
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            color="green-400"
+          >
+            LINE
+          </Text>
+        </Button>
+        <Button
           onClick={() => setIsEmailModalOpen(true)}
-          className="group col-span-2 flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
+          borderSide="all"
+          borderColor="default"
+          surface="base"
+          transition="all"
+          hoverBorderColor="white-soft"
+          hoverBackground="overlay-base"
+          group
+          columnSpan={2}
+          display="flex"
+          height="12"
+          align="center"
+          justify="center"
+          gap="comfortable"
+          paddingX="xl"
+          transitionDuration="normal"
+          activeScale="subtle"
         >
           <Mail className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">{t("login.btnEmail")}</span>
-        </button>
-      </div>
+          <Text variant="strong">{t("login.btnEmail")}</Text>
+        </Button>
+      </Grid>
 
       <EmailLoginModal
         open={isEmailModalOpen}
@@ -98,7 +182,15 @@ const LoginSection = () => {
         mode="login"
       />
 
-      <p className="mt-5 text-center text-[11px] leading-relaxed text-bpim-muted/60">
+      <Text
+        as="p"
+        variant="inherit"
+        marginTop="2xl"
+        align="center"
+        size="11px"
+        leading="relaxed"
+        color="muted-soft"
+      >
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
         <Link
           target="_blank"
@@ -108,7 +200,7 @@ const LoginSection = () => {
           {t("login.policyLinkText")}
         </Link>
         {t("login.policyNote").split(t("login.policyLinkText"))[1]}
-      </p>
+      </Text>
     </div>
   );
 };

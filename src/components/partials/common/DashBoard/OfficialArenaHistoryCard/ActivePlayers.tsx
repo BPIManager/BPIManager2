@@ -3,13 +3,15 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
 
-const COUNT_COLOR: [number, string][] = [
-  [0, "text-bpim-muted"],
-  [1, "text-blue-400"],
-  [20, "text-yellow-400"],
-  [50, "text-orange-400"],
-  [100, "text-red-400"],
+const COUNT_COLOR: [number, TextColor][] = [
+  [0, "muted"],
+  [1, "blue-400"],
+  [20, "yellow-400"],
+  [50, "orange-400"],
+  [100, "red-400"],
 ];
 
 function countColor(n: number) {
@@ -27,51 +29,69 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="mt-3">
-      <div className="mb-1.5 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-bpim-muted">
+    <Text as="div" variant="inherit" marginTop="lg">
+      <Inline gap="none" align="center" justify="between" marginBottom="sm">
+        <Inline gap="md" align="center">
+          <Text variant="inherit" size="10px" weight="bold" color="muted">
             {t("dashboard.arenaHistory.active.title")}
-          </span>
+          </Text>
           <HelpTooltip>
-            <div className="flex flex-col gap-1.5">
+            <Stack gap="sm">
               <p>{t("dashboard.arenaHistory.active.help.algo")}</p>
               <p>{t("dashboard.arenaHistory.active.help.scope")}</p>
-            </div>
+            </Stack>
           </HelpTooltip>
-        </div>
+        </Inline>
         {data?.prevFetchedAt && (
-          <span className="text-[9px] text-bpim-muted opacity-60">
+          <Text opacity={60} variant="inherit" size="9px" color="muted">
             {t("dashboard.arenaHistory.active.interval")}
-          </span>
+          </Text>
         )}
-      </div>
+      </Inline>
 
-      <div className="grid grid-cols-5 gap-1">
+      <Grid gap="xs" columns={5}>
         {A_RANKS.map((cls) => {
           const count = data?.byClass[cls] ?? 0;
           const cc = countColor(isLoading || !data ? 0 : count);
           const { text, border } = getArenaClassColor(cls);
           return (
-            <div
+            <Inline
               key={cls}
-              className="flex items-center gap-1 rounded border px-1.5 py-0.5"
+              radius="base"
               style={{ borderColor: border }}
+              gap="xs"
+              align="center"
+              border="default"
+              paddingX="sm"
+              paddingY="micro"
             >
-              <span className="text-xs font-black" style={{ color: text }}>
+              <Text
+                style={{ color: text }}
+                variant="inherit"
+                size="xs"
+                weight="black"
+              >
                 {cls}
-              </span>
-              <span className={`ml-auto text-xs font-black tabular-nums ${cc}`}>
+              </Text>
+              <Text
+                as="span"
+                variant="inherit"
+                marginStart="auto"
+                size="xs"
+                weight="black"
+                tabular
+                color={cc}
+              >
                 {isLoading ? "…" : count}
-                <span className="text-[9px] font-normal">
+                <Text variant="inherit" size="9px" weight="normal">
                   {t("dashboard.arenaHistory.active.unit")}
-                </span>
-              </span>
-            </div>
+                </Text>
+              </Text>
+            </Inline>
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Text>
   );
 }
 

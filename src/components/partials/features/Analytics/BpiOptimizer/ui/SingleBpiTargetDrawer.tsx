@@ -9,9 +9,10 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const SingleBpiTargetDrawer = ({
   open,
@@ -46,13 +47,22 @@ const SingleBpiTargetDrawer = ({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="z-1012" overlayClassName="z-1010">
         <DrawerHeader>
-          <DrawerTitle>{t("optimizer.singleBpiTarget.drawerTitle")}</DrawerTitle>
+          <DrawerTitle>
+            {t("optimizer.singleBpiTarget.drawerTitle")}
+          </DrawerTitle>
         </DrawerHeader>
 
-        <div className="flex min-h-0 flex-col gap-2 px-4 pb-8">
-          <Label className="text-xs font-black text-bpim-muted uppercase tracking-tighter">
+        <Stack paddingBottom="4xl" gap="md" minHeight="0" paddingX="xl">
+          <Text
+            as="label"
+            size="xs"
+            weight="black"
+            color="muted"
+            tracking="tighter"
+            transform="uppercase"
+          >
             {t("optimizer.singleBpiTarget.inputLabel")}
-          </Label>
+          </Text>
           <Input
             type="number"
             autoFocus
@@ -68,17 +78,18 @@ const SingleBpiTargetDrawer = ({
             )}
           />
           {value.trim() !== "" && !isValid && (
-            <p className="text-xs text-bpim-danger">
+            <Text variant="inherit" as="p" size="xs" color="danger">
               {t("optimizer.singleBpiTarget.invalidInput")}
-            </p>
+            </Text>
           )}
-        </div>
+        </Stack>
 
         <DrawerFooter className="border-t border-bpim-border pt-4">
           <Button
             onClick={handleSubmit}
             disabled={!isValid || isLoading}
-            className="w-full gap-2"
+            gap="md"
+            fullWidth
           >
             {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
             {t("optimizer.singleBpiTarget.submit")}

@@ -12,6 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { USE_OPTION_CHOICES } from "@/schemas/scores/useOption";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 使用オプションが未設定のときの、選択肢の値 */
 const UNSET = "unset";
@@ -26,9 +28,15 @@ const UseOptionField = ({
 }) => {
   if (!onChange)
     return value ? (
-      <span className="font-mono text-[10px] font-bold text-bpim-muted">
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="muted"
+        family="mono"
+      >
         {value}
-      </span>
+      </Text>
     ) : null;
   // 読み取った値が選択肢に無い（DP の組など）ときは、その値も選べるようにする
   const choices: readonly string[] =
@@ -96,18 +104,18 @@ const HistoryRecordCard = ({
           : "border-bpim-border",
       )}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-bpim-muted">
+      <Inline gap="none" align="center" justify="between">
+        <Inline foreground="muted" gap="sm" align="center">
           <Calendar className="h-3 w-3" />
-          <span className="font-mono text-[10px] font-bold">
+          <Text variant="inherit" size="10px" weight="bold" family="mono">
             {dayjs(record.lastPlayed).tz().format("YYYY/MM/DD HH:mm")}
-          </span>
+          </Text>
           <UseOptionField
             value={record.useOption}
             onChange={onUseOptionChange}
           />
-        </div>
-        <div className="flex items-center gap-2">
+        </Inline>
+        <Inline gap="md" align="center">
           {scoreDiff !== null && scoreDiff > 0 && (
             <Badge
               variant="secondary"
@@ -122,43 +130,66 @@ const HistoryRecordCard = ({
               BEST
             </Badge>
           )}
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
-      <div className="flex items-end justify-between">
-        <div className="flex flex-col gap-0">
-          <span
+      <Inline gap="none" align="end" justify="between">
+        <Stack gap="none">
+          <Text
+            variant="inherit"
+            as="span"
             className={cn(
               "font-mono text-lg font-black leading-none tracking-tighter",
               scoreColor,
             )}
           >
             {record.exScore}
-          </span>
+          </Text>
           {notes != null ? (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted mt-0.5">
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="muted"
+              family="mono"
+              marginTop="micro"
+            >
               {((record.exScore / (notes * 2)) * 100).toFixed(1)}%{"  "}
               {record.clearState || "NO PLAY"}
-            </span>
+            </Text>
           ) : (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted">
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="muted"
+              family="mono"
+            >
               BPI: {(record.bpi || -15).toFixed(2)}
-            </span>
+            </Text>
           )}
           {maxScore != null && maxScore > 0 && (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted">
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="muted"
+              family="mono"
+            >
               {djRankText("current", record.exScore, maxScore)} /{" "}
               {djRankText("next", record.exScore, maxScore)}
-            </span>
+            </Text>
           )}
-        </div>
+        </Stack>
 
-        <div className="flex flex-col items-end gap-0.5">
+        <Stack gap="micro" align="end">
           {notes != null ? (
             record.missCount !== null && (
-              <div className="flex items-center gap-1">
+              <Inline gap="xs" align="center">
                 <AlertCircle className="h-2.5 w-2.5 text-bpim-danger" />
-                <span
+                <Text
+                  variant="inherit"
+                  as="span"
                   className={cn(
                     "font-mono text-xs font-bold",
                     record.missCount === 0
@@ -167,23 +198,36 @@ const HistoryRecordCard = ({
                   )}
                 >
                   MISS: {record.missCount}
-                </span>
-              </div>
+                </Text>
+              </Inline>
             )
           ) : (
             <>
-              <span className="text-[10px] font-black uppercase text-bpim-text">
+              <Text
+                variant="inherit"
+                size="10px"
+                weight="black"
+                color="text"
+                transform="uppercase"
+              >
                 {record.clearState || "NO PLAY"}
-              </span>
+              </Text>
               {record.missCount !== null && (
-                <span className="font-mono text-[9px] font-bold text-bpim-danger/80">
+                <Text
+                  as="span"
+                  variant="inherit"
+                  family="mono"
+                  size="9px"
+                  weight="bold"
+                  color="danger-soft"
+                >
                   MISS: {record.missCount}
-                </span>
+                </Text>
               )}
             </>
           )}
-        </div>
-      </div>
+        </Stack>
+      </Inline>
     </div>
   );
 };

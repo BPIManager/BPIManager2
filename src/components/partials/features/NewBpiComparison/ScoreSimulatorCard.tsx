@@ -4,6 +4,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface ScoreSimulatorSongInfo {
   notes: number;
@@ -50,17 +52,41 @@ export default function ScoreSimulatorCard({
     : null;
   const newBpi =
     isValid && hasNewParams
-      ? BpiCalculator.calc(exScore, { notes, kaidenAvg, wrScore, coef, mu, sigma, residualVar })
+      ? BpiCalculator.calc(exScore, {
+          notes,
+          kaidenAvg,
+          wrScore,
+          coef,
+          mu,
+          sigma,
+          residualVar,
+        })
       : null;
 
   return (
     <DashboardCard>
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+      <Text
+        as="h3"
+        variant="inherit"
+        marginBottom="lg"
+        size="xs"
+        weight="bold"
+        transform="uppercase"
+        tracking="wide"
+        color="muted-foreground"
+      >
         {t("newBpi.simulator.title")}
-      </h3>
-      <label className="mb-1 block text-xs text-muted-foreground">
+      </Text>
+      <Text
+        as="label"
+        variant="inherit"
+        marginBottom="xs"
+        display="block"
+        size="xs"
+        color="muted-foreground"
+      >
         {t("newBpi.simulator.inputLabel")}
-      </label>
+      </Text>
       <Input
         type="number"
         min={0}
@@ -69,28 +95,42 @@ export default function ScoreSimulatorCard({
         onChange={(e) => setInput(e.target.value)}
         className="mb-4 w-40"
       />
-      <div className="grid grid-cols-2 gap-4">
+      <Grid gap="xl" columns={2}>
         <div>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.table.currentBpi")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-bpim-primary">
+          </Text>
+          <Text
+            as="div"
+            variant="inherit"
+            marginTop="xs"
+            size="2xl"
+            weight="bold"
+            color="primary"
+          >
             {currentBpi !== null ? currentBpi.toFixed(2) : "—"}
-          </div>
+          </Text>
         </div>
         <div>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.table.newBpi")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-amber-500">
+          </Text>
+          <Text
+            as="div"
+            variant="inherit"
+            marginTop="xs"
+            size="2xl"
+            weight="bold"
+            color="amber-500"
+          >
             {newBpi !== null
               ? newBpi.toFixed(2)
               : hasNewParams
                 ? "—"
                 : t("newBpi.table.noParam")}
-          </div>
+          </Text>
         </div>
-      </div>
+      </Grid>
     </DashboardCard>
   );
 }

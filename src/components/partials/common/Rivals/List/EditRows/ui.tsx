@@ -1,7 +1,12 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ListMultiSelect from "./ListMultiSelect";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import type { FollowListSummary, FollowingWithLists } from "@/types/users/followList";
+import type {
+  FollowListSummary,
+  FollowingWithLists,
+} from "@/types/users/followList";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   user: FollowingWithLists;
@@ -20,16 +25,26 @@ const RivalListEditRow = ({
 }: Props) => {
   const { t } = useTranslation();
   return (
-    <div className="flex w-full items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/60 px-3 py-2">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+    <Inline
+      gap="xl"
+      align="center"
+      justify="between"
+      fullWidth
+      radius="lg"
+      border="default"
+      surface="subtle"
+      paddingX="lg"
+      paddingY="md"
+    >
+      <Inline gap="lg" align="center" minWidth="0" grow>
         <Avatar className="h-8 w-8 border border-bpim-border">
           <AvatarImage src={user.profileImage ?? ""} />
           <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
         </Avatar>
-        <span className="truncate text-sm font-bold text-bpim-text">
+        <Text variant="strong" truncate>
           {user.userName ?? t("rivals.list.unclassified")}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <ListMultiSelect
         lists={lists}
         selectedListIds={user.listIds}
@@ -37,7 +52,7 @@ const RivalListEditRow = ({
         onCreateList={onCreateList}
         disabled={pending}
       />
-    </div>
+    </Inline>
   );
 };
 

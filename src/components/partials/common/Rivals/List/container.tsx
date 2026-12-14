@@ -1,8 +1,11 @@
 ﻿import RivalSummaryCard from "./ui";
 import RivalSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
-import FetchErrorState, { type FetchError } from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState, {
+  type FetchError,
+} from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { RivalSummaryResult } from "@/types/social/rival";
+import { Grid } from "@/components/ui/complex/layout/layout";
 
 interface RivalListProps {
   results: RivalSummaryResult[];
@@ -23,18 +26,18 @@ const RivalList = ({
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <Grid gap="xl" columns={1} xlColumns={2}>
         {Array.from({ length: 6 }).map((_, i) => (
           <RivalSummarySkeleton key={i} />
         ))}
-      </div>
+      </Grid>
     );
   }
 
   if (results.length === 0) return <RivalWinLossSummaryNotFound />;
 
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+    <Grid gap="xl" columns={1} xlColumns={2}>
       {results.map((rival) => (
         <RivalSummaryCard
           key={rival.userId}
@@ -42,7 +45,7 @@ const RivalList = ({
           onClick={() => onCardClick(rival.userId)}
         />
       ))}
-    </div>
+    </Grid>
   );
 };
 

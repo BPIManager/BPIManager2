@@ -6,6 +6,7 @@ import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
+import Text from "@/components/ui/complex/typography/text";
 
 interface SongChartProps {
   /** songs の songId。楽曲ページのない譜面（☆10 など）は null で、コメントは出さない */
@@ -24,12 +25,32 @@ interface SongChartProps {
   ticket?: string;
 }
 
-function SongChart({ songId, textage, difficulty, element, measure, jump, pattern, ticket }: SongChartProps) {
+function SongChart({
+  songId,
+  textage,
+  difficulty,
+  element,
+  measure,
+  jump,
+  pattern,
+  ticket,
+}: SongChartProps) {
   const { fbUser } = useUser();
-  const { data, isLoading, isError, noPage } = useSongChart(textage, difficulty);
-  const { notes, createNote, toggleUpvote } = useSongNotes(songId, fbUser ?? null);
+  const { data, isLoading, isError, noPage } = useSongChart(
+    textage,
+    difficulty,
+  );
+  const { notes, createNote, toggleUpvote } = useSongNotes(
+    songId,
+    fbUser ?? null,
+  );
 
-  if (noPage) return <p className="py-8 text-center text-sm text-bpim-muted">この曲の譜面は、まだ textage にありません</p>;
+  if (noPage)
+    return (
+      <Text paddingY="4xl" as="p" variant="muted" align="center">
+        この曲の譜面は、まだ textage にありません
+      </Text>
+    );
   if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
   if (isLoading || !data) return <SongChartSkeleton />;
 
@@ -42,7 +63,16 @@ function SongChart({ songId, textage, difficulty, element, measure, jump, patter
       jump={jump}
       pattern={pattern}
       ticket={ticket}
-      comments={songId === null ? undefined : { notes, isLoggedIn: !!fbUser, onCreate: createNote, onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted) }}
+      comments={
+        songId === null
+          ? undefined
+          : {
+              notes,
+              isLoggedIn: !!fbUser,
+              onCreate: createNote,
+              onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted),
+            }
+      }
     />
   );
 }

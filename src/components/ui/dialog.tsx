@@ -5,6 +5,14 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { XIcon } from "lucide-react";
+import Text from "@/components/ui/complex/typography/text";
+
+const dialogContentSizeClasses = {
+  sm: "sm:max-w-sm",
+  md: "sm:max-w-md",
+  lg: "sm:max-w-lg",
+  xl: "sm:max-w-xl",
+} as const;
 
 function Dialog({
   ...props
@@ -55,11 +63,17 @@ function DialogContent({
   children,
   showCloseButton = true,
   placement = "center",
+  layout = "grid",
+  size = "sm",
+  maxHeight,
   disableScrollWrapper = false,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
   placement?: "center" | "bottom-sheet";
+  layout?: "grid" | "stack";
+  size?: "sm" | "md" | "lg" | "xl";
+  maxHeight?: "viewport";
   disableScrollWrapper?: boolean;
 }) {
   return (
@@ -75,7 +89,7 @@ function DialogContent({
 
           placement === "center" && [
             "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
-            "w-full max-w-[calc(100%-2rem)] rounded-xl p-4 sm:max-w-sm",
+            "w-full max-w-[calc(100%-2rem)] rounded-xl p-4",
             "data-open:zoom-in-95 data-closed:zoom-out-95",
           ],
 
@@ -90,6 +104,9 @@ function DialogContent({
             "md:data-open:zoom-in-95 md:data-closed:zoom-out-95",
           ],
 
+          placement === "center" && dialogContentSizeClasses[size],
+          layout === "stack" && "flex flex-col",
+          maxHeight === "viewport" && "max-h-[90svh]",
           className,
         )}
         {...props}
@@ -112,11 +129,15 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-2 right-2"
+              position="absolute"
+              top="2"
+              right="2"
               size="icon-sm"
             >
               <XIcon />
-              <span className="sr-only">Close</span>
+              <Text variant="inherit" as="span" className="sr-only">
+                Close
+              </Text>
             </Button>
           </DialogPrimitive.Close>
         )}

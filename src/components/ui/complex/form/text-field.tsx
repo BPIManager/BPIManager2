@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export interface TextFieldProps {
   label: string;
@@ -14,12 +15,24 @@ export interface TextFieldProps {
   autoComplete?: string;
 }
 
-export default function TextField({ label, name, value, onChange, error, required, placeholder, disabled, autoComplete }: TextFieldProps) {
+export default function TextField({
+  label,
+  name,
+  value,
+  onChange,
+  error,
+  required,
+  placeholder,
+  disabled,
+  autoComplete,
+}: TextFieldProps) {
   const id = useId();
   const errorId = id + "-error";
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className="text-xs text-bpim-text">{label}</Label>
+    <Stack gap="md">
+      <Text as="label" htmlFor={id} size="xs" color="text">
+        {label}
+      </Text>
       <Input
         id={id}
         name={name}
@@ -33,7 +46,11 @@ export default function TextField({ label, name, value, onChange, error, require
         aria-describedby={error ? errorId : undefined}
         className="border-bpim-border bg-bpim-surface-2 text-base text-bpim-text md:text-xs"
       />
-      {error && <p id={errorId} className="text-xs text-bpim-danger">{error}</p>}
-    </div>
+      {error && (
+        <Text id={errorId} variant="inherit" as="p" size="xs" color="danger">
+          {error}
+        </Text>
+      )}
+    </Stack>
   );
 }

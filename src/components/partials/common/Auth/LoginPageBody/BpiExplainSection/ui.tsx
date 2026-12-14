@@ -12,6 +12,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 const AA_BPI_DATA = [
   { bpi: 0, score: 3240 },
@@ -46,7 +48,14 @@ const BpiScaleBar = () => {
 
   return (
     <div className="w-full">
-      <div className="flex h-5 w-full overflow-hidden rounded-full">
+      <Inline
+        height="5"
+        overflow="hidden"
+        gap="none"
+        align="stretch"
+        fullWidth
+        radius="full"
+      >
         {BPI_SEGMENTS.map(({ from, to }, i) => {
           const width = ((to - from) / BPI_SCALE_RANGE) * 100;
           const midBpi = (from + to) / 2;
@@ -58,7 +67,7 @@ const BpiScaleBar = () => {
             />
           );
         })}
-      </div>
+      </Inline>
 
       <div className="relative mt-2 h-9">
         {BPI_MILESTONES.map(({ bpi, label, color }) => {
@@ -66,9 +75,9 @@ const BpiScaleBar = () => {
           const isRight = leftPct > 85;
           const isLeft = leftPct < 15;
           return (
-            <div
+            <Stack
               key={bpi}
-              className="absolute flex flex-col"
+              position="absolute"
               style={{
                 left: `${leftPct}%`,
                 transform: isRight
@@ -77,17 +86,22 @@ const BpiScaleBar = () => {
                     ? "translateX(0%)"
                     : "translateX(-50%)",
               }}
+              gap="none"
             >
-              <span
-                className="font-mono text-[12px] font-bold leading-none"
+              <Text
                 style={{ color }}
+                variant="inherit"
+                size="12px"
+                weight="bold"
+                leading="none"
+                family="mono"
               >
                 {bpi}
-              </span>
-              <span className="whitespace-nowrap text-[12px] text-bpim-muted">
+              </Text>
+              <Text wrap="nowrap" variant="inherit" size="12px" color="muted">
                 {label}
-              </span>
-            </div>
+              </Text>
+            </Stack>
           );
         })}
       </div>
@@ -101,16 +115,29 @@ const BpiCurveChart = () => {
 
   return (
     <DashboardCard>
-      <div className="mb-3 flex items-start justify-between">
+      <Inline gap="none" align="start" justify="between" marginBottom="lg">
         <div>
-          <h4 className="text-xs font-bold uppercase text-bpim-muted">
+          <Text
+            variant="inherit"
+            as="h4"
+            size="xs"
+            weight="bold"
+            color="muted"
+            transform="uppercase"
+          >
             {t("login.bpi.desc.title")}
-          </h4>
-          <p className="mt-0.5 text-[10px] text-bpim-muted/60">
+          </Text>
+          <Text
+            as="p"
+            variant="inherit"
+            marginTop="micro"
+            size="10px"
+            color="muted-soft"
+          >
             {t("login.bpi.desc.sub")}
-          </p>
+          </Text>
         </div>
-      </div>
+      </Inline>
 
       <div className="h-45">
         <ResponsiveContainer width="100%" height="100%">
@@ -188,31 +215,66 @@ const BpiCurveChart = () => {
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-2 flex items-center gap-4 text-[10px]">
-        <div className="flex items-center gap-1.5">
+      <Inline textSize="10px" gap="xl" align="center" marginTop="md">
+        <Inline gap="sm" align="center">
           <div className="h-px w-4 border-t-2 border-dashed border-bpim-muted/60" />
-          <span className="text-bpim-muted">{t("login.bpi.chart.kaiden")}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
+          <Text variant="inherit" color="muted">
+            {t("login.bpi.chart.kaiden")}
+          </Text>
+        </Inline>
+        <Inline gap="sm" align="center">
           <div className="h-px w-4 border-t-2 border-dashed border-bpim-warning/70" />
-          <span className="text-bpim-warning">{t("login.bpi.chart.wr")}</span>
-        </div>
-      </div>
+          <Text variant="inherit" color="warning">
+            {t("login.bpi.chart.wr")}
+          </Text>
+        </Inline>
+      </Inline>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-bpim-surface-2/60 px-3 py-2.5 text-[10px]">
+      <Inline
+        textSize="10px"
+        gapX="xl"
+        gapY="xs"
+        wrap
+        align="center"
+        radius="lg"
+        surface="subtle"
+        paddingX="lg"
+        paddingY="comfortable"
+        marginTop="lg"
+      >
         <div>
-          <span className="text-bpim-muted">{t("login.bpi.diff.low")}</span>
-          <span className="ml-1.5 font-bold text-bpim-text">+141点</span>
+          <Text variant="inherit" color="muted">
+            {t("login.bpi.diff.low")}
+          </Text>
+          <Text variant="inherit" weight="bold" color="text" marginStart="sm">
+            +141点
+          </Text>
         </div>
         <div className="text-bpim-muted/30">vs</div>
         <div>
-          <span className="text-bpim-muted">{t("login.bpi.diff.high")}</span>
-          <span className="ml-1.5 font-bold text-bpim-warning">+3点</span>
+          <Text variant="inherit" color="muted">
+            {t("login.bpi.diff.high")}
+          </Text>
+          <Text
+            variant="inherit"
+            weight="bold"
+            color="warning"
+            marginStart="sm"
+          >
+            +3点
+          </Text>
         </div>
-        <span className="ml-auto text-[9px] italic text-bpim-muted/50">
+        <Text
+          as="span"
+          variant="inherit"
+          marginStart="auto"
+          size="9px"
+          italic
+          color="muted-dim"
+        >
           {t("login.bpi.exponential")}
-        </span>
-      </div>
+        </Text>
+      </Inline>
     </DashboardCard>
   );
 };
@@ -226,60 +288,101 @@ const BpiExplainSection = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-bpim-primary">
+    <Stack gap="4xl">
+      <Text as="div" variant="inherit" align="center">
+        <Text
+          as="span"
+          variant="inherit"
+          size="xs"
+          weight="bold"
+          transform="uppercase"
+          tracking="display"
+          color="primary"
+        >
           {t("login.bpi.visualize")}
-        </span>
-        <h2 className="mt-2 text-2xl font-bold text-bpim-text md:text-3xl">
+        </Text>
+        <Text
+          mdSize="3xl"
+          variant="inherit"
+          as="h2"
+          size="2xl"
+          weight="bold"
+          color="text"
+          marginTop="md"
+        >
           {t("login.bpi.title")}
-        </h2>
-      </div>
+        </Text>
+      </Text>
 
       <BpiScaleBar />
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
-        <div className="flex flex-col gap-5 lg:col-span-2">
-          <div className="flex items-center gap-3">
-            <div className="flex shrink-0 items-center justify-center rounded-lg bg-bpim-primary/10 p-2.5 text-bpim-primary">
+      <Grid gap="4xl" align="start" columns={1} lgColumns={5} lgGap="6xl">
+        <Stack lgColumnSpan={2} gap="2xl">
+          <Inline gap="lg" align="center">
+            <Inline
+              background="primary-soft"
+              foreground="primary"
+              gap="none"
+              align="center"
+              justify="center"
+              noShrink
+              radius="lg"
+              padding="comfortable"
+            >
               <BarChart3 className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold text-bpim-text">
+            </Inline>
+            <Text
+              variant="inherit"
+              as="h3"
+              size="lg"
+              weight="bold"
+              color="text"
+            >
               BPI (Beat Power Indicator)
-            </h3>
-          </div>
-          <p className="text-sm leading-relaxed text-bpim-muted">
+            </Text>
+          </Inline>
+          <Text as="p" variant="muted" leading="relaxed">
             {t("login.bpi.explain.p1")}
-          </p>
-          <p className="text-sm leading-relaxed text-bpim-muted">
+          </Text>
+          <Text as="p" variant="muted" leading="relaxed">
             {t("login.bpi.explain.p2")}
-          </p>
+          </Text>
 
-          <div className="grid grid-cols-2 gap-2">
+          <Grid gap="md" columns={2}>
             {BPI_LANDMARKS.map(({ bpi, label, color }) => (
-              <div
+              <Inline
                 key={bpi}
-                className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2"
+                gap="md"
+                align="center"
+                radius="lg"
+                border="default"
+                surface="base"
+                paddingX="lg"
+                paddingY="md"
               >
-                <span
-                  className="shrink-0 font-mono text-sm font-bold"
+                <Text
                   style={{ color }}
+                  variant="inherit"
+                  size="sm"
+                  weight="bold"
+                  family="mono"
+                  noShrink
                 >
                   {bpi}
-                </span>
-                <span className="text-[11px] leading-tight text-bpim-muted">
+                </Text>
+                <Text variant="field-hint" leading="tight">
                   {label}
-                </span>
-              </div>
+                </Text>
+              </Inline>
             ))}
-          </div>
-        </div>
+          </Grid>
+        </Stack>
 
         <div className="lg:col-span-3">
           <BpiCurveChart />
         </div>
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 };
 

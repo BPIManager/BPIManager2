@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const BpiHistogram = ({
   songs,
@@ -32,21 +34,29 @@ const BpiHistogram = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="10px"
+        weight="black"
+        color="muted"
+        tracking="widest"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {t("arenaAnalysis.bpiDistribution")}
-      </h3>
-      <div className="flex h-32 items-end gap-1">
+      </Text>
+      <Inline height="32" gap="xs" align="end">
         {buckets.map((b) => (
-          <div
-            key={b.label}
-            className="flex flex-1 flex-col items-center gap-1"
-          >
-            <span className="text-[9px] font-bold text-bpim-muted">
+          <Stack key={b.label} gap="xs" align="center" grow>
+            <Text variant="inherit" size="9px" weight="bold" color="muted">
               {b.count > 0 ? b.count : ""}
-            </span>
-            <div
-              className="flex w-full flex-col justify-end"
+            </Text>
+            <Stack
               style={{ height: "80px" }}
+              gap="none"
+              justify="end"
+              fullWidth
             >
               <div
                 className="w-full rounded-t-sm transition-all"
@@ -57,13 +67,13 @@ const BpiHistogram = ({
                   minHeight: b.count > 0 ? "2px" : "0",
                 }}
               />
-            </div>
-            <span className="whitespace-nowrap text-[8px] text-bpim-muted">
+            </Stack>
+            <Text wrap="nowrap" variant="inherit" size="8px" color="muted">
               {b.label}
-            </span>
-          </div>
+            </Text>
+          </Stack>
         ))}
-      </div>
+      </Inline>
     </div>
   );
 };

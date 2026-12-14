@@ -11,6 +11,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import type { VersionScoreDistribution } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
   const { t, tFormat } = useTranslation();
@@ -18,16 +20,22 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
 
   return (
     <DashboardCard className="flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline
+        gap="none"
+        align="center"
+        justify="between"
+        noShrink
+        marginBottom="lg"
+      >
+        <Text as="h3" variant="section-eyebrow">
           {t("siteInfo.versionScore.title")}
-        </h3>
-        <span className="text-[10px] text-bpim-muted">
+        </Text>
+        <Text variant="caption">
           {tFormat("siteInfo.versionScore.total", {
             total: data.total.toLocaleString(),
           })}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
@@ -35,7 +43,11 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
             layout="vertical"
             margin={{ top: 0, right: 16, left: 8, bottom: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke={c.grid} horizontal={false} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={c.grid}
+              horizontal={false}
+            />
             <XAxis
               type="number"
               stroke={c.muted}
@@ -46,8 +58,8 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
                 v >= 1_000_000
                   ? `${(v / 1_000_000).toFixed(1)}M`
                   : v >= 1_000
-                  ? `${(v / 1_000).toFixed(0)}K`
-                  : String(v)
+                    ? `${(v / 1_000).toFixed(0)}K`
+                    : String(v)
               }
             />
             <YAxis

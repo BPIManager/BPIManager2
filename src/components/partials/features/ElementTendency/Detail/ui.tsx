@@ -5,46 +5,90 @@ import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
 import { Button } from "@/components/ui/button";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
 import { RankText, VerdictBadge } from "../parts";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 /** 練習曲の一覧と、目標への追加 */
-export function SongListActions({ needsMoreScores, onPractice, onImport }: { needsMoreScores: boolean; onPractice: () => void; onImport?: () => void }) {
+export function SongListActions({
+  needsMoreScores,
+  onPractice,
+  onImport,
+}: {
+  needsMoreScores: boolean;
+  onPractice: () => void;
+  onImport?: () => void;
+}) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2">
-      {needsMoreScores && <p className="mr-auto text-xs text-bpim-muted">☆12のスコアが20曲以上になると、予想スコアが出ます</p>}
-      <Button size="sm" variant="outline" className="border-bpim-border font-bold" onClick={onPractice}>
+    <Inline gap="md" wrap align="center" justify="end">
+      {needsMoreScores && (
+        <Text as="p" variant="supporting" marginEnd="auto">
+          ☆12のスコアが20曲以上になると、予想スコアが出ます
+        </Text>
+      )}
+      <Button
+        size="sm"
+        variant="outline"
+        borderColor="default"
+        onClick={onPractice}
+        weight="bold"
+      >
         <Dumbbell className="h-4 w-4" aria-hidden="true" />
         練習曲一覧
       </Button>
       {onImport && (
-        <Button size="sm" className="font-bold" onClick={onImport}>
+        <Button size="sm" onClick={onImport} weight="bold">
           <Target className="h-4 w-4" aria-hidden="true" />
           目標に追加
         </Button>
       )}
-    </div>
+    </Inline>
   );
 }
 
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="text-xs text-bpim-muted">{label}</span>
-      <span className="flex items-center gap-1.5 text-base font-bold text-bpim-text">{children}</span>
-    </div>
+    <Stack gap="micro" minWidth="0">
+      <Text variant="supporting">{label}</Text>
+      <Inline asChild align="center" gap="sm">
+        <Text variant="inherit" size="base" weight="bold" color="text">
+          {children}
+        </Text>
+      </Inline>
+    </Stack>
   );
 }
 
 /** 押すと詳しく見られる値 */
-function StatButton({ onClick, ...stat }: { label: string; children: ReactNode; onClick: () => void }) {
+function StatButton({
+  onClick,
+  ...stat
+}: {
+  label: string;
+  children: ReactNode;
+  onClick: () => void;
+}) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onClick}
-      className="flex items-center justify-between gap-2 rounded-lg bg-bpim-surface-2 px-3 py-2 text-left transition-colors hover:bg-bpim-overlay focus-visible:outline-2 focus-visible:outline-bpim-primary"
+      surface="raised"
+      transition="colors"
+      hoverBackground="overlay-base"
+      display="flex"
+      align="center"
+      justify="between"
+      gap="md"
+      paddingX="lg"
+      paddingY="md"
+      textAlign="left"
+      focusOutline="primary"
     >
       <Stat {...stat} />
-      <ChevronRight className="h-4 w-4 shrink-0 text-bpim-muted" aria-hidden="true" />
-    </button>
+      <ChevronRight
+        className="h-4 w-4 shrink-0 text-bpim-muted"
+        aria-hidden="true"
+      />
+    </Button>
   );
 }
 
@@ -56,34 +100,71 @@ interface TendencyDetailViewProps {
   onPick: () => void;
 }
 
-function TendencyDetailView({ data, element, onRanking, onContribution, onPick }: TendencyDetailViewProps) {
+function TendencyDetailView({
+  data,
+  element,
+  onRanking,
+  onContribution,
+  onPick,
+}: TendencyDetailViewProps) {
   const tendency = data.elements.find((e) => e.element === element);
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
     <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
-      <div className="flex flex-col @3xl:flex-row @3xl:items-stretch">
-        <button
+      <Stack queryDirection="row" queryAlign="stretch" queryAt="3xl" gap="none">
+        <Button
           type="button"
           onClick={onPick}
           aria-haspopup="dialog"
-          className="element-preview-host flex items-center gap-4 rounded-t-2xl p-4 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary @3xl:rounded-l-2xl @3xl:rounded-tr-none"
+          elementPreviewHost
+          radiusTop="prominent"
+          queryRadiusStart="prominent"
+          queryRadiusTopEnd="none"
+          transition="colors"
+          hoverBackground="overlay"
+          display="flex"
+          align="center"
+          gap="xl"
+          padding="xl"
+          textAlign="left"
+          focusOutline="primary"
         >
           <ElementPreview element={element} className="h-20" />
-          <div className="flex flex-col items-start gap-1.5">
-            <span className="flex items-center gap-1 text-base font-bold text-bpim-text">
-              {ELEMENT_LABELS[element]}
-              <ChevronDown className="h-4 w-4 text-bpim-muted" aria-hidden="true" />
-            </span>
+          <Stack gap="sm" align="start">
+            <Inline asChild align="center" gap="xs">
+              <Text variant="inherit" size="base" weight="bold" color="text">
+                {ELEMENT_LABELS[element]}
+                <ChevronDown
+                  className="h-4 w-4 text-bpim-muted"
+                  aria-hidden="true"
+                />
+              </Text>
+            </Inline>
             <VerdictBadge verdict={verdict} />
-          </div>
-        </button>
-        <div className="grid flex-1 grid-cols-2 items-center gap-4 border-t border-bpim-border p-4 @3xl:grid-cols-3 @3xl:border-t-0 @3xl:border-l @3xl:px-6">
+          </Stack>
+        </Button>
+        <Grid
+          borderSide="top"
+          queryColumns={3}
+          queryAt="3xl"
+          queryBorderTop="none"
+          queryBorderSide="start"
+          queryPaddingX="3xl"
+          gap="xl"
+          align="center"
+          columns={2}
+          grow
+          border="default"
+          padding="xl"
+        >
           {playedCount === 0 ? (
             <Stat label="eBPI">-</Stat>
           ) : (
             <StatButton label="eBPI" onClick={onContribution}>
-              <span className="font-mono">{totalBpi.toFixed(2)}</span>
+              <Text variant="inherit" family="mono">
+                {totalBpi.toFixed(2)}
+              </Text>
             </StatButton>
           )}
           {rank === null ? (
@@ -98,8 +179,8 @@ function TendencyDetailView({ data, element, onRanking, onContribution, onPick }
               {playedCount}/{songCount}曲
             </Stat>
           </div>
-        </div>
-      </div>
+        </Grid>
+      </Stack>
     </section>
   );
 }

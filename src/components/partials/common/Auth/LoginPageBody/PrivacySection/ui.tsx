@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import { ShieldCheck, Globe, LockIcon, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 const PrivacyStatusCard = ({
   active,
@@ -32,22 +34,26 @@ const PrivacyStatusCard = ({
     >
       {active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
     </div>
-    <div className="flex flex-col">
-      <div className="flex items-center gap-1.5 font-bold text-sm text-bpim-text">
-        <span
-          className={cn(
-            "text-xs",
-            active ? "text-bpim-primary" : "text-bpim-muted",
-          )}
-        >
-          {icon}
-        </span>
-        {label}
-      </div>
-      <span className="text-[10px] text-bpim-muted leading-none mt-1">
+    <Stack gap="none">
+      <Inline asChild align="center" gap="sm">
+        <Text as="div" variant="strong">
+          <Text
+            variant="inherit"
+            as="span"
+            className={cn(
+              "text-xs",
+              active ? "text-bpim-primary" : "text-bpim-muted",
+            )}
+          >
+            {icon}
+          </Text>
+          {label}
+        </Text>
+      </Inline>
+      <Text variant="caption" leading="none" marginTop="xs">
         {description}
-      </span>
-    </div>
+      </Text>
+    </Stack>
   </div>
 );
 
@@ -55,30 +61,72 @@ const PrivacySection = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-5 rounded-xl border border-bpim-border bg-bpim-surface-2/30 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-4">
-        <div className="flex shrink-0 items-center justify-center rounded-xl bg-bpim-primary/10 p-3 text-bpim-primary shadow-inner">
+    <Stack
+      background="raised-faint"
+      backdropBlur="sm"
+      gap="2xl"
+      radius="card"
+      border="default"
+      padding="3xl"
+    >
+      <Inline gap="xl" align="center">
+        <Inline
+          background="primary-soft"
+          shadow="inner"
+          foreground="primary"
+          gap="none"
+          align="center"
+          justify="center"
+          noShrink
+          radius="card"
+          padding="lg"
+        >
           <ShieldCheck className="h-6 w-6" />
-        </div>
+        </Inline>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <Text
+            as="span"
+            variant="inherit"
+            size="10px"
+            weight="black"
+            transform="uppercase"
+            tracking="display-wide"
+            color="primary-soft"
+          >
             {t("login.privacy.tag")}
-          </span>
-          <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
+          </Text>
+          <Text
+            mdSize="2xl"
+            variant="inherit"
+            as="h3"
+            size="xl"
+            weight="bold"
+            color="text"
+            leading="tight"
+          >
             {t("login.privacy.title")}
-          </h3>
+          </Text>
         </div>
-      </div>
+      </Inline>
 
-      <p className="text-sm leading-relaxed text-bpim-muted">
+      <Text as="p" variant="muted" leading="relaxed">
         {t("login.privacy.desc")}
-      </p>
+      </Text>
 
-      <div className="flex flex-col gap-3">
-        <div className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted/70 ml-1">
+      <Stack gap="lg">
+        <Text
+          as="div"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          transform="uppercase"
+          tracking="wider"
+          color="muted-strong-dim"
+          marginStart="xs"
+        >
           {t("login.privacy.states")}
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        </Text>
+        <Grid gap="lg" smColumns={2}>
           <PrivacyStatusCard
             active={true}
             label={t("login.privacy.public.label")}
@@ -91,9 +139,9 @@ const PrivacySection = () => {
             description={t("login.privacy.private.desc")}
             icon={<LockIcon className="h-4 w-4" />}
           />
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Stack>
+    </Stack>
   );
 };
 

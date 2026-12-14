@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ZoomIn, ZoomOut } from "lucide-react";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export interface StepControl {
   step: number;
@@ -19,31 +21,35 @@ const HistogramStepControl = ({
 }: StepControl) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center rounded-md border border-bpim-border">
+    <Inline gap="none" align="center" radius="md" border="default">
       <Button
         variant="ghost"
         size="icon-sm"
         onClick={onStepCoarser}
         disabled={!canStepCoarser}
-        className="rounded-r-none border-r border-bpim-border"
+        borderSide="end"
+        borderColor="default"
         title={t("dashboard.distribution.zoomOut")}
+        shape="joinedRight"
       >
         <ZoomOut />
       </Button>
-      <span className="px-2 text-xs font-bold text-bpim-muted tabular-nums">
+      <Text paddingX="md" variant="muted-strong-small" tabular>
         {step}
-      </span>
+      </Text>
       <Button
         variant="ghost"
         size="icon-sm"
         onClick={onStepFiner}
         disabled={!canStepFiner}
-        className="rounded-l-none border-l border-bpim-border"
+        borderSide="start"
+        borderColor="default"
         title={t("dashboard.distribution.zoomIn")}
+        shape="joinedLeft"
       >
         <ZoomIn />
       </Button>
-    </div>
+    </Inline>
   );
 };
 

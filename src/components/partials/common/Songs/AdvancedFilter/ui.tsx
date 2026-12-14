@@ -22,6 +22,7 @@ import RadarSection from "./RadarSection";
 import ScoreFilterSection from "./ScoreFilterSection";
 import MissCountSection from "./MissCountSection";
 import PlayStateSection from "./PlayStateSection";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const EMPTY_PARAMS: FilterParamsFrontend = {
   bpmMin: undefined,
@@ -74,7 +75,14 @@ const AdvancedFilterModalBody = ({
         </DialogTitle>
       </DialogHeader>
 
-      <div className="flex flex-col gap-6 py-4 overflow-y-auto max-h-[70vh] pr-2 scrollbar-thin">
+      <Stack
+        maxHeight="70vh"
+        paddingRight="md"
+        scrollbar="thin"
+        gap="3xl"
+        paddingY="xl"
+        scrollable
+      >
         {withPlayState && (
           <>
             <PlayStateSection
@@ -104,7 +112,10 @@ const AdvancedFilterModalBody = ({
           onChange={updateLocal}
         />
         <Separator className="bg-bpim-surface-2/60" />
-        <VersionSection versions={localParams.versions} onChange={updateLocal} />
+        <VersionSection
+          versions={localParams.versions}
+          onChange={updateLocal}
+        />
         <Separator className="bg-bpim-surface-2/60" />
         <RadarSection
           radarCategories={localParams.radarCategories}
@@ -121,7 +132,7 @@ const AdvancedFilterModalBody = ({
           missCountMax={localParams.missCountMax}
           onChange={updateLocal}
         />
-      </div>
+      </Stack>
 
       <DialogFooter className="gap-2 sm:gap-0">
         <Button
@@ -129,17 +140,20 @@ const AdvancedFilterModalBody = ({
           size="sm"
           onClick={() =>
             setLocalParams(
-              withPlayState ? { ...EMPTY_PARAMS, isMyPlayed: undefined } : EMPTY_PARAMS,
+              withPlayState
+                ? { ...EMPTY_PARAMS, isMyPlayed: undefined }
+                : EMPTY_PARAMS,
             )
           }
-          className="text-bpim-muted"
+          foreground="muted"
         >
           {t("filter.reset")}
         </Button>
         <Button
-          className="bg-bpim-primary font-bold hover:bg-bpim-primary"
+          variant="primary"
           size="sm"
           onClick={() => onApply(localParams)}
+          weight="bold"
         >
           {t("filter.apply")}
         </Button>

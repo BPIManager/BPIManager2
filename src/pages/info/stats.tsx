@@ -20,6 +20,8 @@ import {
 import { useSiteStats } from "@/hooks/siteStats/useSiteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
   const { t } = useTranslation();
@@ -35,13 +37,24 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
     : null;
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 text-xs text-bpim-muted">
-      <Clock size={12} className="shrink-0" />
-      <span>
-        {t("page.stats.updateNote")}
-        {formatted && <>{formatted}</>}
-      </span>
-    </div>
+    <Inline
+      asChild
+      align="center"
+      gap="md"
+      radius="lg"
+      border="default"
+      surface="base"
+      paddingX="lg"
+      paddingY="md"
+    >
+      <Text as="div" variant="supporting">
+        <Clock size={12} className="shrink-0" />
+        <span>
+          {t("page.stats.updateNote")}
+          {formatted && <>{formatted}</>}
+        </span>
+      </Text>
+    </Inline>
   );
 }
 
@@ -51,49 +64,56 @@ export default function SiteStatsPage() {
 
   return (
     <DashboardLayout>
-      <Meta title={t("page.stats.title")} description={t("page.stats.metaDesc")} />
-      <PageHeading icon={PageHeadingIcon} title={t("page.stats.title")} description={t("page.stats.desc")} />
+      <Meta
+        title={t("page.stats.title")}
+        description={t("page.stats.metaDesc")}
+      />
+      <PageHeading
+        icon={PageHeadingIcon}
+        title={t("page.stats.title")}
+        description={t("page.stats.desc")}
+      />
       <PageContainer>
         {error ? (
           <FetchErrorState error={error} />
         ) : isLoading || !data ? (
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Stack gap="xl">
+            <Grid gap="xl" columns={1} smColumns={3}>
               <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
-            </div>
+            </Grid>
             <SkeletonCard className="h-80" />
             <SkeletonCard className="h-80" />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2}>
               <SkeletonCard className="h-80" />
               <SkeletonCard className="h-80" />
-            </div>
-          </div>
+            </Grid>
+          </Stack>
         ) : (
-          <div className="flex flex-col gap-6">
+          <Stack gap="3xl">
             <UpdateNotice generatedAt={data.generatedAt} />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Grid gap="xl" columns={1} smColumns={3}>
               <SummaryCard
                 label={t("page.stats.registeredUsers")}
                 total={data.summary.totalUsers}
                 today={data.summary.newUsersToday}
-                color="text-bpim-success"
+                color="success"
               />
               <SummaryCard
                 label={t("page.stats.csvImports")}
                 total={data.summary.totalLogs}
                 today={data.summary.newLogsToday}
-                color="text-bpim-primary"
+                color="primary"
               />
               <SummaryCard
                 label={t("page.stats.registeredScores")}
                 total={data.summary.totalAllScores}
                 today={data.summary.newAllScoresToday}
-                color="text-bpim-warning"
+                color="warning"
               />
-            </div>
+            </Grid>
 
             <RegistrationTrendChart data={data.dailyRegistrations} />
             <ArenaRankComparison selfReported={data.arenaRankDistribution} />
@@ -101,12 +121,12 @@ export default function SiteStatsPage() {
             <TotalBpiHistogramChart data={data.totalBpiHistogram} />
             <TotalBpiVersionStatsTable data={data.totalBpiVersionStats} />
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2}>
               <HourlyChart data={data.hourlyDistribution} />
               <WeekdayChart data={data.weekdayDistribution} />
-            </div>
+            </Grid>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2}>
               <SongPopulationTable
                 order="top"
                 title={t("page.stats.topPlayed")}
@@ -115,10 +135,10 @@ export default function SiteStatsPage() {
                 order="bottom"
                 title={t("page.stats.leastPlayed")}
               />
-            </div>
+            </Grid>
 
             <AreaDistributionTable data={data.areaDistribution} />
-          </div>
+          </Stack>
         )}
       </PageContainer>
     </DashboardLayout>

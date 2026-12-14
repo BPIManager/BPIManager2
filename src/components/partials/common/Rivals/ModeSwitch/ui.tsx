@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface ModeSwitchBannerProps {
   type: "user" | "rival";
@@ -27,33 +29,43 @@ const ModeSwitchBanner = ({
           : "border-blue-500/30 bg-bpim-primary/10",
       )}
     >
-      <div className="flex flex-1 items-center gap-2 min-w-fit">
+      <Inline minWidth="fit" gap="md" align="center" grow>
         <Swords
           className={cn(
             "h-4 w-4",
             isRivalMode ? "text-bpim-warning" : "text-bpim-text",
           )}
         />
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "text-xs font-bold whitespace-nowrap",
             isRivalMode ? "text-bpim-warning" : "text-bpim-primary",
           )}
         >
           {isRivalMode ? "ライバル比較モード" : "スコアを比較しますか?"}
-        </span>
-      </div>
+        </Text>
+      </Inline>
 
       <Button
         asChild
         variant="outline"
         size="xs"
         className={cn(
-          "h-7 px-2 font-bold transition-all",
+          "",
           isRivalMode
-            ? "border-orange-500/50 text-bpim-warning hover:bg-orange-500/20"
-            : "border-blue-500/50 text-bpim-primary hover:bg-bpim-primary/20",
+            ? "border-orange-500/50 hover:bg-orange-500/20"
+            : "border-blue-500/50",
         )}
+        height={"7"}
+        paddingX={"md"}
+        textWeight={"bold"}
+        transition={"all"}
+        foreground={
+          !isRivalMode ? "primary" : isRivalMode ? "warning" : undefined
+        }
+        hoverBackground={!isRivalMode ? "primary-muted" : undefined}
       >
         <Link
           href={

@@ -4,6 +4,9 @@ import { AlertCircle, Lock, RefreshCcw, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { CodeBlock } from "@/components/ui/complex/typography/code-block";
 
 export type FetchError =
   | { status?: number; info?: { message?: string }; message?: string }
@@ -81,40 +84,75 @@ const FetchErrorState = ({
         {icon ?? defaults.icon}
       </div>
 
-      <div className="flex flex-col items-center gap-2">
-        <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+      <Stack gap="md" align="center">
+        <Text
+          variant="inherit"
+          as="h2"
+          size="xl"
+          weight="bold"
+          color="text"
+          tracking="tight"
+        >
           {title ?? defaults.title}
-        </h2>
-        <p className="max-w-100 text-sm leading-relaxed text-bpim-muted">
+        </Text>
+        <Text maxWidth="100" as="p" variant="muted" leading="relaxed">
           {description ?? defaults.description}
-        </p>
+        </Text>
 
         {status && (
-          <code className="mt-2 rounded bg-bpim-danger/10 px-2 py-0.5 font-mono text-[10px] font-bold text-bpim-danger">
+          <Text
+            paddingX="md"
+            paddingY="micro"
+            className="rounded bg-bpim-danger/10"
+            variant="inherit"
+            as="code"
+            size="10px"
+            weight="bold"
+            color="danger"
+            family="mono"
+            marginTop="md"
+          >
             HTTP {status}
-          </code>
+          </Text>
         )}
 
         {errorDetail && (
           <div className="mt-4 w-full text-left">
-            <label className="mb-1 ml-1 block text-[10px] font-bold uppercase tracking-wider text-bpim-subtle">
+            <Text
+              as="label"
+              variant="inherit"
+              marginBottom="xs"
+              marginStart="xs"
+              display="block"
+              size="10px"
+              weight="bold"
+              transform="uppercase"
+              tracking="wider"
+              color="subtle"
+            >
               Error Details:
-            </label>
-            <pre className="max-h-50 w-full overflow-y-auto whitespace-pre-wrap break-all rounded-md border border-bpim-border bg-bpim-bg/40 p-4 font-mono text-[10px] text-bpim-muted scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-              {errorDetail}
-            </pre>
+            </Text>
+            <CodeBlock variant="fetchError">{errorDetail}</CodeBlock>
           </div>
         )}
-      </div>
+      </Stack>
 
       {(onRetry || homeHref) && (
-        <div className="flex items-center gap-3">
+        <Inline gap="lg" align="center">
           {onRetry && (
             <Button
               onClick={onRetry}
               variant="outline"
               size="sm"
-              className="group flex items-center gap-2 rounded-full border-bpim-border px-6 transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-primary"
+              borderColor="default"
+              transition="colors"
+              hoverBackground="overlay-muted"
+              hoverForeground="primary"
+              group
+              display="flex"
+              align="center"
+              gap="md"
+              paddingX="3xl"
             >
               <RefreshCcw
                 size={14}
@@ -128,12 +166,14 @@ const FetchErrorState = ({
               asChild
               variant="outline"
               size="sm"
-              className="rounded-full border-bpim-border px-6 hover:bg-bpim-overlay/50"
+              borderColor="default"
+              hoverBackground="overlay-muted"
+              paddingX="3xl"
             >
               <Link href={homeHref}>{t("common.error.backHome")}</Link>
             </Button>
           )}
-        </div>
+        </Inline>
       )}
     </div>
   );

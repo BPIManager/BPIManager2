@@ -10,13 +10,18 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import Text from "@/components/ui/complex/typography/text";
 import { Button } from "@/components/ui/button";
 import Turnstile from "@/components/partials/common/Turnstile";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { requestEmailLink, requestMagicLink } from "@/services/swr/auth/linkedAccounts";
+import {
+  requestEmailLink,
+  requestMagicLink,
+} from "@/services/swr/auth/linkedAccounts";
 import { isValidEmail, normalizeEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 /**
  * login: 未ログインでのマジックリンク送信（サインイン兼新規登録）
@@ -119,39 +124,58 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
         <DialogHeader className="border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
+          <Inline gap="lg" align="center">
             <Mail className="h-5 w-5 text-bpim-muted" />
             <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
               {t(TITLE_KEYS[mode])}
             </DialogTitle>
-          </div>
-          <DialogDescription className="sr-only">{t(DESC_KEYS[mode])}</DialogDescription>
+          </Inline>
+          <DialogDescription className="sr-only">
+            {t(DESC_KEYS[mode])}
+          </DialogDescription>
         </DialogHeader>
 
         {status === "sent" ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
+          <Stack
+            gap="lg"
+            align="center"
+            paddingX="3xl"
+            paddingY="4xl"
+            textAlign="center"
+          >
             <Check className="h-8 w-8 text-bpim-success" />
-            <p className="text-sm font-bold text-bpim-text">{t("email.modal.sentTitle")}</p>
-            <p className="text-xs leading-relaxed text-bpim-muted">{t("email.modal.sentBody")}</p>
+            <Text as="p" variant="strong">
+              {t("email.modal.sentTitle")}
+            </Text>
+            <Text as="p" variant="supporting-relaxed">
+              {t("email.modal.sentBody")}
+            </Text>
             <Button
               variant="outline"
-              className="mt-2 h-10 rounded-xl"
+              marginTop="md"
+              height="10"
               onClick={() => handleOpenChange(false)}
             >
               OK
             </Button>
-          </div>
+          </Stack>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 px-6 py-6">
-            <p className="text-xs leading-relaxed text-bpim-muted">{t(DESC_KEYS[mode])}</p>
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-5 px-6 py-6"
+          >
+            <Text as="p" variant="supporting-relaxed">
+              {t(DESC_KEYS[mode])}
+            </Text>
 
-            <div className="flex flex-col gap-2">
-              <label
+            <Stack gap="md">
+              <Text
+                as="label"
                 htmlFor="email-login-input"
-                className="text-[11px] font-bold uppercase text-bpim-muted"
+                variant="field-label"
               >
                 {t("email.modal.label")}
-              </label>
+              </Text>
               <Input
                 id="email-login-input"
                 type="email"
@@ -161,20 +185,28 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-10 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500"
               />
-            </div>
+            </Stack>
 
             <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
 
             {errorMessage && (
-              <div role="alert" className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger">{errorMessage}</div>
+              <div
+                role="alert"
+                className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger"
+              >
+                {errorMessage}
+              </div>
             )}
 
             <Button
               type="submit"
               disabled={status === "sending"}
-              className="h-11 rounded-xl font-bold"
+              height="11"
+              weight="bold"
             >
-              {status === "sending" ? t("email.modal.sending") : t("email.modal.submit")}
+              {status === "sending"
+                ? t("email.modal.sending")
+                : t("email.modal.submit")}
             </Button>
           </form>
         )}

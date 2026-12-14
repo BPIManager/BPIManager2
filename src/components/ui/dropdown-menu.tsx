@@ -2,6 +2,7 @@ import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 function DropdownMenu({
   ...props
@@ -85,11 +86,15 @@ function DropdownMenuCheckboxItem({
       )}
       {...props}
     >
-      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+      <Text
+        variant="inherit"
+        as="span"
+        className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"
+      >
         <DropdownMenuPrimitive.ItemIndicator>
           <Check className="h-3.5 w-3.5 text-bpim-primary" />
         </DropdownMenuPrimitive.ItemIndicator>
-      </span>
+      </Text>
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
   );

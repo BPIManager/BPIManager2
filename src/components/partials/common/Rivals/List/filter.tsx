@@ -1,5 +1,5 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import {
   Select,
   SelectContent,
@@ -7,13 +7,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { IIDX_LEVELS, IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import {
+  IIDX_LEVELS,
+  IIDX_DIFFICULTIES,
+} from "@/constants/iidx/bpiDifficulties";
 import {
   type RivalSortOrder,
   RIVAL_SORT_LABELS,
 } from "@/hooks/social/useRivalListFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface RivalFilterProps {
   levels: string[];
@@ -40,15 +44,24 @@ const RivalFilter = ({
 }: RivalFilterProps) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 lg:flex-row lg:items-start lg:gap-10">
+    <Stack
+      background="background-soft"
+      gap="3xl"
+      radius="card"
+      border="default"
+      padding="xl"
+      rowAt="lg"
+      rowAlign="start"
+      lgGap="5xl"
+    >
       {lists && lists.length > 0 && onChangeListId && (
-        <div className="flex flex-col gap-2.5">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            List
-          </span>
+        <Stack gap="comfortable">
+          <Text variant="eyebrow">List</Text>
           <Select
             value={listId != null ? String(listId) : "all"}
-            onValueChange={(v) => onChangeListId(v === "all" ? null : Number(v))}
+            onValueChange={(v) =>
+              onChangeListId(v === "all" ? null : Number(v))
+            }
           >
             <SelectTrigger
               size="sm"
@@ -61,69 +74,76 @@ const RivalFilter = ({
                 {t("rivals.list.filterAll")}
               </SelectItem>
               {lists.map((list) => (
-                <SelectItem key={list.id} value={String(list.id)} className="text-xs">
+                <SelectItem
+                  key={list.id}
+                  value={String(list.id)}
+                  className="text-xs"
+                >
                   {list.name}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
       )}
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Level
-        </span>
-        <div className="flex flex-wrap gap-4">
+      <Stack gap="comfortable">
+        <Text variant="eyebrow">Level</Text>
+        <Inline gap="xl" wrap align="stretch">
           {IIDX_LEVELS.map((l) => (
-            <div key={l} className="flex items-center gap-2">
+            <Inline key={l} gap="md" align="center">
               <Checkbox
                 id={`lv-${l}`}
                 checked={levels.includes(l)}
                 onCheckedChange={() => onToggleLevel(l)}
                 className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`lv-${l}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 ☆{l}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Difficulty
-        </span>
-        <div className="flex flex-wrap gap-4">
+      <Stack gap="comfortable">
+        <Text variant="eyebrow">Difficulty</Text>
+        <Inline gap="xl" wrap align="stretch">
           {IIDX_DIFFICULTIES.map((d) => (
-            <div key={d} className="flex items-center gap-2">
+            <Inline key={d} gap="md" align="center">
               <Checkbox
                 id={`diff-${d}`}
                 checked={difficulties.includes(d)}
                 onCheckedChange={() => onToggleDifficulty(d)}
                 className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`diff-${d}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer uppercase"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                transform="uppercase"
               >
                 {d}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Sort
-        </span>
-        <div className="flex flex-wrap gap-4">
+      <Stack gap="comfortable">
+        <Text variant="eyebrow">Sort</Text>
+        <Inline gap="xl" wrap align="stretch">
           {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
-            <div key={key} className="flex items-center gap-2">
+            <Inline key={key} gap="md" align="center">
               <input
                 type="radio"
                 id={`sort-${key}`}
@@ -132,17 +152,21 @@ const RivalFilter = ({
                 onChange={() => onChangeSortOrder(key)}
                 className="accent-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`sort-${key}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 {t(RIVAL_SORT_LABELS[key])}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
-        </div>
-      </div>
-    </div>
+        </Inline>
+      </Stack>
+    </Stack>
   );
 };
 

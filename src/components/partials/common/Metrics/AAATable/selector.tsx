@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Loader, Pencil } from "lucide-react";
@@ -20,6 +20,8 @@ import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 function useDistToGoalDraft(
   maxDiffFilter: number | undefined,
@@ -92,8 +94,7 @@ const AAATableFilter = ({
   const { showAbove, onShowAboveChange, showBelow, onShowBelowChange } =
     achievement;
   const { maxDiffFilter, onMaxDiffFilterChange } = distToGoal;
-  const { value: cardDisplay, onChange: onCardDisplayChange } =
-    cardDisplayProp;
+  const { value: cardDisplay, onChange: onCardDisplayChange } = cardDisplayProp;
   const { value: radarCategories, onChange: onRadarCategoriesChange } = radar;
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
@@ -131,19 +132,23 @@ const AAATableFilter = ({
           className="flex h-8 items-center gap-4"
         >
           {[11, 12].map((lv) => (
-            <div key={lv} className="flex items-center gap-1.5">
+            <Inline key={lv} gap="sm" align="center">
               <RadioGroupItem
                 value={lv.toString()}
                 id={`level-${lv}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`level-${lv}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 ☆{lv}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
         </RadioGroup>
       ),
@@ -180,35 +185,59 @@ const AAATableFilter = ({
                 { id: "maxMinus", label: "MAX-" },
                 { id: "custom", label: t("aaa.filter.goal.custom") },
               ].map((g) => (
-                <div key={g.id} className="flex items-center gap-1.5">
+                <Inline key={g.id} gap="sm" align="center">
                   <RadioGroupItem
                     value={g.id}
                     id={`goal-${g.id}`}
                     className="border-bpim-primary text-bpim-text"
                   />
-                  <Label
+                  <Text
+                    as="label"
                     htmlFor={`goal-${g.id}`}
-                    className="text-xs font-bold text-bpim-text cursor-pointer"
+                    cursor="pointer"
+                    size="xs"
+                    weight="bold"
+                    color="text"
                   >
                     {g.label}
                     {g.id === "custom" && customLabel && (
-                      <span className="ml-1 font-mono text-bpim-muted">
+                      <Text
+                        variant="inherit"
+                        color="muted"
+                        family="mono"
+                        marginStart="xs"
+                      >
                         ({customLabel})
-                      </span>
+                      </Text>
                     )}
-                  </Label>
-                </div>
+                  </Text>
+                </Inline>
               ))}
             </RadioGroup>
             {goal === "custom" && (
-              <button
+              <Button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="ml-2 flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-bpim-muted border border-bpim-border hover:border-bpim-primary hover:text-bpim-text transition-colors whitespace-nowrap"
+                textSize="10px"
+                foreground="muted"
+                borderSide="all"
+                borderColor="default"
+                hoverBorderColor="primary"
+                hoverForeground="text"
+                transition="colors"
+                whitespace="nowrap"
+                marginLeft="md"
+                display="flex"
+                noShrink
+                align="center"
+                gap="xs"
+                paddingX="sm"
+                paddingY="micro"
+                weight="bold"
               >
                 <Pencil className="h-2.5 w-2.5" />
                 {t("common.edit")}
-              </button>
+              </Button>
             )}
             <CustomGoalModal
               open={modalOpen}
@@ -233,19 +262,23 @@ const AAATableFilter = ({
             { id: "target", label: t("aaa.filter.grouping.target") },
             { id: "self", label: t("aaa.filter.grouping.myScore") },
           ].map((m) => (
-            <div key={m.id} className="flex items-center gap-1.5">
+            <Inline key={m.id} gap="sm" align="center">
               <RadioGroupItem
                 value={m.id}
                 id={`mode-${m.id}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`mode-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 {m.label}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
         </RadioGroup>
       ),
@@ -254,7 +287,7 @@ const AAATableFilter = ({
       id: "achievement",
       label: t("aaa.filter.achievement"),
       render: () => (
-        <div className="flex h-8 items-center gap-4">
+        <Inline height="8" gap="xl" align="center">
           {[
             {
               id: "above",
@@ -269,29 +302,34 @@ const AAATableFilter = ({
               onChange: onShowBelowChange,
             },
           ].map((item) => (
-            <div key={item.id} className="flex items-center gap-1.5">
+            <Inline key={item.id} gap="sm" align="center">
               <Checkbox
                 id={`filter-${item.id}`}
                 checked={item.checked}
                 onCheckedChange={(v) => item.onChange(v === true)}
                 className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`filter-${item.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer font-mono"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                family="mono"
               >
                 {item.label}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
-        </div>
+        </Inline>
       ),
     },
     {
       id: "distToGoal",
       label: t("aaa.filter.distToGoal"),
       render: () => (
-        <div className="flex h-8 items-center gap-1.5">
+        <Inline height="8" gap="sm" align="center">
           <div className="relative">
             <Input
               type="number"
@@ -305,10 +343,10 @@ const AAATableFilter = ({
               <Loader className="absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-bpim-muted" />
             )}
           </div>
-          <span className="text-xs font-bold text-bpim-muted">
+          <Text variant="muted-strong-small">
             {t("aaa.filter.distToGoal.unit")}
-          </span>
-        </div>
+          </Text>
+        </Inline>
       ),
     },
     {
@@ -324,19 +362,23 @@ const AAATableFilter = ({
             { id: "bpi", label: "BPI" },
             { id: "exScore", label: t("sort.exScore") },
           ].map((m) => (
-            <div key={m.id} className="flex items-center gap-1.5">
+            <Inline key={m.id} gap="sm" align="center">
               <RadioGroupItem
                 value={m.id}
                 id={`card-${m.id}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`card-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 {m.label}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
         </RadioGroup>
       ),
@@ -345,7 +387,7 @@ const AAATableFilter = ({
       id: "radar",
       label: t("filter.radarCategory"),
       render: () => (
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <Inline gapX="xl" gapY="md" wrap align="stretch">
           {ALL_RADAR_CATEGORIES.map((cat) => {
             const toggle = () => {
               const next = radarCategories.includes(cat)
@@ -354,24 +396,27 @@ const AAATableFilter = ({
               onRadarCategoriesChange(next);
             };
             return (
-              <div key={cat} className="flex items-center gap-1.5">
+              <Inline key={cat} gap="sm" align="center">
                 <Checkbox
                   id={`aaa-radar-${cat}`}
                   checked={radarCategories.includes(cat)}
                   onCheckedChange={toggle}
                   className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
                 />
-                <Label
+                <Text
+                  as="label"
                   htmlFor={`aaa-radar-${cat}`}
-                  className="text-xs font-bold cursor-pointer"
+                  cursor="pointer"
                   style={{ color: RADAR_COLORS[cat] }}
+                  size="xs"
+                  weight="bold"
                 >
                   {cat}
-                </Label>
-              </div>
+                </Text>
+              </Inline>
             );
           })}
-        </div>
+        </Inline>
       ),
     },
   ];
@@ -380,10 +425,20 @@ const AAATableFilter = ({
     const section = sections.find((s) => s.id === id)!;
     return (
       <div key={id} className={cn("flex flex-col gap-2", section.className)}>
-        <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+        <Text
+          paddingX="xs"
+          variant="inherit"
+          size="10px"
+          weight="black"
+          color="muted"
+          tracking="widest"
+          transform="uppercase"
+        >
           {section.label}
-        </span>
-        <div className="flex items-center">{section.render()}</div>
+        </Text>
+        <Inline gap="none" align="center">
+          {section.render()}
+        </Inline>
       </div>
     );
   };
@@ -392,7 +447,7 @@ const AAATableFilter = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-sm backdrop-blur-md">
-      <div className="flex flex-col gap-4 md:hidden">
+      <Stack mdDisplay="hidden" gap="xl">
         <div className={row}>
           {renderSection("version")}
           {renderSection("level")}
@@ -407,17 +462,27 @@ const AAATableFilter = ({
           {renderSection("cardDisplay")}
         </div>
         <div>{renderSection("radar")}</div>
-      </div>
+      </Stack>
       <div className="hidden md:flex md:flex-wrap md:items-start md:gap-x-10 md:gap-y-6">
         {sections.map((section) => (
           <div
             key={section.label}
             className={cn("flex flex-col gap-2", section.className)}
           >
-            <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+            <Text
+              paddingX="xs"
+              variant="inherit"
+              size="10px"
+              weight="black"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+            >
               {section.label}
-            </span>
-            <div className="flex items-center">{section.render()}</div>
+            </Text>
+            <Inline gap="none" align="center">
+              {section.render()}
+            </Inline>
           </div>
         ))}
       </div>

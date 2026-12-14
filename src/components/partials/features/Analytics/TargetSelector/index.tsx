@@ -23,6 +23,8 @@ import { useScoredVersions } from "@/hooks/scores/useScoredVersions";
 import { ARENA_DATA_VERSIONS } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { versionTitles } from "@/constants/iidx/versionTitles";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface TargetSelectorModalProps {
   isOpen: boolean;
@@ -69,12 +71,16 @@ const TargetSelectorModal = ({
         className="flex flex-col p-0 overflow-hidden"
       >
         <DialogHeader className="border-b p-4 flex flex-row items-center justify-between space-y-0">
-          <div className="flex min-w-0 items-center gap-2">
+          <Inline gap="md" align="center" minWidth="0">
             {backStep[step] && (
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 shrink-0 text-bpim-muted hover:text-bpim-text"
+                foreground="muted"
+                hoverForeground="text"
+                height="8"
+                width="8"
+                noShrink
                 aria-label={t("common.back")}
                 onClick={() => setStep(backStep[step]!)}
               >
@@ -84,11 +90,17 @@ const TargetSelectorModal = ({
             <DialogTitle className="flex items-center gap-2 text-bpim-text">
               {stepTitle[step]}
             </DialogTitle>
-          </div>
+          </Inline>
         </DialogHeader>
 
-        <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
-          <div className="mt-2 flex flex-col gap-3">
+        <Stack
+          scrollbar="custom"
+          gap="none"
+          minHeight="0"
+          scrollable
+          padding="md"
+        >
+          <Stack gap="lg" marginTop="md">
             {step === "kind" && (
               <KindStep
                 kindOptions={kindOptions}
@@ -107,23 +119,38 @@ const TargetSelectorModal = ({
                   selected={selectedArenaRank}
                   onSelect={handleArenaRankPick}
                 />
-                <div className="flex gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
+                <Inline
+                  borderColor="yellow-faint"
+                  background="yellow-faint"
+                  gap="lg"
+                  align="stretch"
+                  radius="card"
+                  border="default"
+                  padding="xl"
+                >
                   <AlertCircle className="h-5 w-5 shrink-0 text-yellow-500/80" />
-                  <p className="text-[11px] leading-relaxed text-bpim-muted">
-                    <strong className="block mb-0.5 text-yellow-500/90 font-bold">
+                  <Text as="p" variant="field-hint" leading="relaxed">
+                    <Text
+                      as="strong"
+                      variant="inherit"
+                      display="block"
+                      marginBottom="micro"
+                      color="yellow-500/90"
+                      weight="bold"
+                    >
                       {t("common.note")}
-                    </strong>
+                    </Text>
                     {t("analytics.arenaWarning")}
-                  </p>
-                </div>
+                  </Text>
+                </Inline>
               </>
             )}
 
             {step === "self-version-pick" && (
               <>
-                <p className="text-xs text-bpim-muted">
+                <Text as="p" variant="supporting">
                   {t("analytics.selfVersionNote")}
-                </p>
+                </Text>
                 <SelfVersionPickStep
                   selected={selectedSelfVersion}
                   onSelect={handleSelfVersionPick}
@@ -133,12 +160,11 @@ const TargetSelectorModal = ({
 
             {step === "version-pick" && (
               <VersionPickStep
-                versions={[...versionTitles]
-                  .sort(
-                    (a, b) =>
-                      (b.num === "INF" ? -1 : Number(b.num)) -
-                      (a.num === "INF" ? -1 : Number(a.num)),
-                  )}
+                versions={[...versionTitles].sort(
+                  (a, b) =>
+                    (b.num === "INF" ? -1 : Number(b.num)) -
+                    (a.num === "INF" ? -1 : Number(a.num)),
+                )}
                 availableVersions={
                   pendingKind === "rival"
                     ? rivalVersions
@@ -160,8 +186,8 @@ const TargetSelectorModal = ({
                 />
               </>
             )}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </DialogContent>
     </Dialog>
   );

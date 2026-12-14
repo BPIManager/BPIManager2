@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface FollowInvitePreview {
   userId: string;
@@ -19,8 +21,7 @@ interface FollowInvitePreview {
 }
 
 type SubmitResult =
-  | { status: "requested" | "followed" }
-  | { status: "error"; message: string };
+  { status: "requested" | "followed" } | { status: "error"; message: string };
 
 /**
  * フォロー招待(`/invite/[token]`、`type: "follow"`)の本文。
@@ -96,35 +97,59 @@ const FollowInviteContent = ({
   };
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-6 p-6">
+    <Stack
+      minHeight="60vh"
+      gap="3xl"
+      align="center"
+      justify="center"
+      centered
+      maxWidth="md"
+      padding="3xl"
+    >
       <div className="w-full rounded-2xl border border-bpim-border p-6 text-center">
         <Avatar className="mx-auto mb-3 h-16 w-16 border-2 border-bpim-border">
-          <AvatarImage src={preview.profileImage ?? ""} alt={preview.userName} />
+          <AvatarImage
+            src={preview.profileImage ?? ""}
+            alt={preview.userName}
+          />
           <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
         </Avatar>
-        <h1 className="mb-2 text-lg font-bold text-bpim-text">
+        <Text
+          variant="inherit"
+          as="h1"
+          size="lg"
+          weight="bold"
+          color="text"
+          marginBottom="md"
+        >
           {preview.userName}
-        </h1>
-        <p className="mb-6 text-sm text-bpim-muted">{t("invite.desc")}</p>
+        </Text>
+        <Text as="p" variant="muted" marginBottom="3xl">
+          {t("invite.desc")}
+        </Text>
 
         {isSelf ? (
-          <p className="text-sm text-bpim-muted">{t("invite.self")}</p>
+          <Text as="p" variant="muted">
+            {t("invite.self")}
+          </Text>
         ) : !fbUser ? (
           <LoginButtons />
         ) : result?.status === "followed" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-bpim-success">
+          <Stack gap="lg">
+            <Text variant="inherit" as="p" size="sm" color="success">
               {t("invite.alreadyApproved")}
-            </p>
+            </Text>
             <Link href={`/users/${preview.userId}`}>
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" fullWidth>
                 {t("invite.viewProfile")}
               </Button>
             </Link>
-          </div>
+          </Stack>
         ) : result?.status === "requested" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-bpim-success">{t("invite.requested")}</p>
+          <Stack gap="lg">
+            <Text variant="inherit" as="p" size="sm" color="success">
+              {t("invite.requested")}
+            </Text>
             <Button
               variant="outline"
               onClick={handleWithdraw}
@@ -132,19 +157,21 @@ const FollowInviteContent = ({
             >
               {t("invite.withdraw")}
             </Button>
-          </div>
+          </Stack>
         ) : (
-          <div className="flex flex-col gap-3">
+          <Stack gap="lg">
             {result?.status === "error" && (
-              <p className="text-sm text-bpim-danger">{result.message}</p>
+              <Text variant="inherit" as="p" size="sm" color="danger">
+                {result.message}
+              </Text>
             )}
             <Button onClick={handleSend} disabled={isSubmitting}>
               {t("invite.send")}
             </Button>
-          </div>
+          </Stack>
         )}
       </div>
-    </div>
+    </Stack>
   );
 };
 

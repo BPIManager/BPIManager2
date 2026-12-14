@@ -3,6 +3,8 @@
 import NextLink from "next/link";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   href: string;
@@ -11,31 +13,32 @@ interface Props {
   buttonLabel: string;
 }
 
-const MonthlyReviewBannerUI = ({
-  href,
-  title,
-  desc,
-  buttonLabel,
-}: Props) => (
-  <div className="flex items-center justify-between gap-3 rounded-xl border border-bpim-border bg-linear-to-r from-bpim-surface to-bpim-surface-2 px-4 py-3">
-    <div className="flex items-center gap-2 min-w-0">
+const MonthlyReviewBannerUI = ({ href, title, desc, buttonLabel }: Props) => (
+  <Inline
+    backgroundGradient="surface"
+    gap="lg"
+    align="center"
+    justify="between"
+    radius="card"
+    border="default"
+    paddingX="xl"
+    paddingY="lg"
+  >
+    <Inline gap="md" align="center" minWidth="0">
       <Sparkles className="h-4 w-4 shrink-0 text-amber-400" />
       <div className="min-w-0">
-        <p className="text-sm font-bold text-bpim-text leading-tight">
+        <Text as="p" variant="strong" leading="tight">
           {title}
-        </p>
-        <p className="text-[11px] text-bpim-muted truncate">{desc}</p>
+        </Text>
+        <Text as="p" variant="field-hint" truncate>
+          {desc}
+        </Text>
       </div>
-    </div>
-    <Button
-      asChild
-      size="sm"
-      variant="secondary"
-      className="shrink-0 text-xs h-7"
-    >
+    </Inline>
+    <Button asChild size="sm" variant="secondary" noShrink>
       <NextLink href={href}>{buttonLabel}</NextLink>
     </Button>
-  </div>
+  </Inline>
 );
 
 export default MonthlyReviewBannerUI;

@@ -1,6 +1,8 @@
 import { Save, Sparkles, Target } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const STEPS = [
   {
@@ -33,29 +35,62 @@ const OptimizerIntro = () => {
         {t("optimizer.intro.title")}
       </AlertTitle>
       <AlertDescription className="w-full gap-5">
-        <p className="text-xs leading-relaxed text-bpim-muted">
+        <Text as="p" variant="supporting-relaxed">
           {t("optimizer.intro.desc")}
-        </p>
+        </Text>
 
-        <div className="relative flex w-full items-start justify-between">
+        <Inline
+          position="relative"
+          gap="none"
+          align="start"
+          justify="between"
+          fullWidth
+        >
           <div className="pointer-events-none absolute top-4 left-4 right-4 h-px bg-linear-to-r from-bpim-primary/40 via-bpim-primary/20 to-bpim-primary/40" />
           {STEPS.map((step) => (
-            <div
+            <Stack
               key={step.titleKey}
-              className="flex w-20 flex-col items-center gap-1.5 text-center sm:w-28"
+              width="20"
+              smWidth="28"
+              gap="sm"
+              align="center"
+              textAlign="center"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-bpim-primary/30 bg-bpim-bg text-bpim-primary">
+              <Inline
+                height="8"
+                width="8"
+                borderColor="primary-soft"
+                foreground="primary"
+                gap="none"
+                align="center"
+                justify="center"
+                noShrink
+                radius="full"
+                border="default"
+                surface="background"
+              >
                 <step.icon className="h-3.5 w-3.5" />
-              </div>
-              <span className="text-[11px] font-bold leading-tight text-bpim-text">
+              </Inline>
+              <Text
+                variant="inherit"
+                size="11px"
+                weight="bold"
+                color="text"
+                leading="tight"
+              >
                 {t(step.titleKey)}
-              </span>
-              <span className="hidden text-[10px] leading-snug text-bpim-muted sm:block">
+              </Text>
+              <Text
+                display="hidden"
+                smDisplay="block"
+                variant="caption"
+                leading="snug"
+              >
                 {t(step.descKey)}
-              </span>
-            </div>
+              </Text>
+            </Stack>
           ))}
-        </div>
+        </Inline>
       </AlertDescription>
     </Alert>
   );

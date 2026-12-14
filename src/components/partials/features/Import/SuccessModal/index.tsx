@@ -16,6 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ResultModalShell from "../ResultModalShell";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   result: {
@@ -67,7 +69,11 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       showFireworks={isImproved}
       icon={
         isImproved ? (
-          <LordiconAnimation src="/lottie/trending-up.json" trigger="loop" colorToken="primary" />
+          <LordiconAnimation
+            src="/lottie/trending-up.json"
+            trigger="loop"
+            colorToken="primary"
+          />
         ) : (
           <ScrollText size={32} />
         )
@@ -77,13 +83,17 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       actions={
         <>
           <Button
+            variant="primary"
             size="lg"
-            className="w-full bg-bpim-primary font-black text-bpim-text hover:bg-bpim-primary active:scale-95 transition-all"
+            transition="all"
+            activeScale="sm"
             onClick={() =>
               router.push(
                 `/users/${fbUser?.uid}/logs/${version}/${result.batchId}`,
               )
             }
+            fullWidth
+            weight="black"
           >
             {t("import.success.viewLog")}
           </Button>
@@ -91,15 +101,21 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
           <Button
             variant="outline"
             size="lg"
-            className="w-full border-bpim-border text-bpim-muted font-bold hover:bg-bpim-overlay/50 hover:text-bpim-text"
+            borderColor="default"
+            foreground="muted"
+            hoverBackground="overlay-muted"
+            hoverForeground="text"
             onClick={() => router.push("/my")}
+            fullWidth
+            weight="bold"
           >
             {t("import.success.viewAllScores")}
           </Button>
 
           <Button
             variant="ghost"
-            className="text-bpim-muted hover:text-bpim-text"
+            foreground="muted"
+            hoverForeground="text"
             onClick={onClose}
           >
             {t("common.close")}
@@ -108,26 +124,48 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       }
     >
       {result.newTotalBpi !== undefined && (
-        <div className="flex w-full flex-col gap-4 py-2">
-          <span className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+        <Stack gap="xl" fullWidth paddingY="md">
+          <Text
+            as="span"
+            variant="inherit"
+            size="10px"
+            weight="black"
+            tracking="display"
+            color="muted"
+            transform="uppercase"
+          >
             {t("import.success.bpiChange")}
-          </span>
+          </Text>
 
-          <div className="flex items-center justify-center gap-6">
+          <Inline gap="3xl" align="center" justify="center">
             {result.previousTotalBpi !== undefined && (
-              <span className="font-mono text-xl font-bold text-bpim-subtle">
+              <Text
+                variant="inherit"
+                size="xl"
+                weight="bold"
+                color="subtle"
+                family="mono"
+              >
                 {result.previousTotalBpi.toFixed(2)}
-              </span>
+              </Text>
             )}
 
             <ChevronRight size={20} className="text-bpim-subtle" />
 
-            <span className="font-mono text-4xl font-black text-bpim-text tabular-nums leading-none">
+            <Text
+              variant="inherit"
+              size="4xl"
+              weight="black"
+              color="text"
+              leading="none"
+              family="mono"
+              tabular
+            >
               {displayBpi.toFixed(2)}
-            </span>
-          </div>
+            </Text>
+          </Inline>
 
-          <div className="flex justify-center">
+          <Inline gap="none" align="stretch" justify="center">
             <Badge
               variant="outline"
               className={cn(
@@ -156,8 +194,8 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
                 {bpiDiff.toFixed(2)}
               </span>
             </Badge>
-          </div>
-        </div>
+          </Inline>
+        </Stack>
       )}
     </ResultModalShell>
   );

@@ -3,23 +3,34 @@ import { UserPlus } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const RivalWinLossSummaryNotFound = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard className="flex flex-col items-center justify-center gap-4 p-8">
       <UserPlus className="h-10 w-10 text-bpim-muted" />
-      <div className="flex flex-col items-center gap-1 text-center">
-        <p className="font-bold text-bpim-text">{t("dashboard.rivals.noRivals")}</p>
-        <p className="text-xs text-bpim-muted">
+      <Stack gap="xs" align="center" textAlign="center">
+        <Text variant="inherit" as="p" weight="bold" color="text">
+          {t("dashboard.rivals.noRivals")}
+        </Text>
+        <Text as="p" variant="supporting">
           {t("dashboard.rivals.noRivalsDesc")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
       <Button
         asChild
         variant="outline"
         size="sm"
-        className="mt-2 border-yellow-500/50 bg-yellow-500/10 px-4 text-yellow-500 transition-colors hover:bg-yellow-500/20 hover:text-yellow-400"
+        borderColor="yellow-strong"
+        background="yellow-alert-soft"
+        foreground="yellow-500"
+        transition="colors"
+        hoverBackground="yellow-muted"
+        hoverForeground="yellow-400"
+        marginTop="md"
+        paddingX="xl"
       >
         <Link href="/rivals/search">{t("dashboard.rivals.findSimilar")}</Link>
       </Button>

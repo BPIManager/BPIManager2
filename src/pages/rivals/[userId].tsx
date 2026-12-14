@@ -20,6 +20,7 @@ import { WinLossStats } from "@/components/partials/common/WinLossStats";
 import { WinLossStatsSkeleton } from "@/components/partials/common/WinLossStats/skeleton";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
+import { Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 function RivalOverviewTab({
   myUserId,
@@ -41,7 +42,7 @@ function RivalOverviewTab({
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       <DashBoardFilter />
 
       {isLoading ? (
@@ -60,13 +61,13 @@ function RivalOverviewTab({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Grid gap="xl" columns={1} mdColumns={2}>
         <RankDistributionSection
           myUserId={myUserId}
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
+
           showListAction
           listLink={rivalScoreListLink}
         />
@@ -75,12 +76,12 @@ function RivalOverviewTab({
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
+
           showListAction
           listLink={rivalScoreListLink}
         />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      </Grid>
+      <Grid gap="xl" columns={1} mdColumns={2}>
         <VersionCountDistributionSection
           myUserId={myUserId}
           rivalUserId={rivalUserId}
@@ -92,11 +93,11 @@ function RivalOverviewTab({
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
+
           showListAction
           listLink={rivalScoreListLink}
         />
-      </div>
+      </Grid>
 
       <BpiHistorySection
         myUserId={myUserId}
@@ -118,7 +119,7 @@ function RivalOverviewTab({
         showListAction
         listLink={rivalScoreListLink}
       />
-    </div>
+    </Stack>
   );
 }
 
@@ -157,7 +158,11 @@ export default function RivalsUserPage({
   return (
     <RivalProfileLayout rivalUserId={rivalUserId} currentTab={defaultView}>
       <Meta
-        title={rivalName ? `${rivalName} ${t("page.rival.titleSuffix")}` : t("page.rival.titleFallback")}
+        title={
+          rivalName
+            ? `${rivalName} ${t("page.rival.titleSuffix")}`
+            : t("page.rival.titleFallback")
+        }
         noIndex
       />
 

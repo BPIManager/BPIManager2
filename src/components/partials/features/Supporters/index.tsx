@@ -9,6 +9,7 @@ import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
 import SupportersListSection from "./SupportersListSection";
 import OssSection from "./OssSection";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const SupportersPage = () => {
   const supporters = useSupporters();
@@ -16,18 +17,21 @@ const SupportersPage = () => {
 
   return (
     <div className="pb-20">
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.support.title")}
         description={t("page.support.desc")}
       />
 
       <PageContainer>
-        <div className="flex flex-col gap-16">
-          <WhySection />
-          <DonationSection />
-          <SupportersListSection {...supporters} />
-          <OssSection {...supporters} />
-        </div>
+        <Stack asChild gap="8xl">
+          <div>
+            <WhySection />
+            <DonationSection />
+            <SupportersListSection {...supporters} />
+            <OssSection {...supporters} />
+          </div>
+        </Stack>
       </PageContainer>
     </div>
   );

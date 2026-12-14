@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { Activity, ListChecks, LucideIcon, Swords, UserCheck, Users } from "lucide-react";
+import {
+  Activity,
+  ListChecks,
+  LucideIcon,
+  Swords,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import TimelineList from "./TimelineList";
 import {
@@ -28,6 +35,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Text from "@/components/ui/complex/typography/text";
+import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 
 const TimelineContainer = () => {
   const { t } = useTranslation();
@@ -63,15 +72,28 @@ const TimelineContainer = () => {
 
   return (
     <>
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.timeline.title")}
         description={t("page.timeline.desc")}
       />
       <PageContainer>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr] items-start">
+        <Grid
+          lgTemplateColumns="sidebar-260"
+          gap="4xl"
+          align="start"
+          columns={1}
+        >
           <aside className="lg:sticky lg:top-20 z-10">
-            <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 backdrop-blur-sm">
-              <div className="flex flex-col gap-1">
+            <Stack
+              background="background-soft"
+              backdropBlur="sm"
+              gap="3xl"
+              radius="card"
+              border="default"
+              padding="xl"
+            >
+              <Stack gap="xs">
                 <FilterHeader label={t("timeline.version.label")} />
                 <Select value={version} onValueChange={setVersion}>
                   <SelectTrigger className="h-8 text-xs w-full">
@@ -91,10 +113,10 @@ const TimelineContainer = () => {
                       ))}
                   </SelectContent>
                 </Select>
-              </div>
+              </Stack>
 
               {lists.length > 0 && (
-                <div className="flex flex-col gap-1">
+                <Stack gap="xs">
                   <FilterHeader label={t("timeline.list.label")} />
                   <MenuButton
                     isActive={listId === null}
@@ -111,10 +133,10 @@ const TimelineContainer = () => {
                       onClick={() => setListId(list.id)}
                     />
                   ))}
-                </div>
+                </Stack>
               )}
 
-              <div className="flex flex-col gap-1">
+              <Stack gap="xs">
                 <FilterHeader label={t("timeline.mode.label")} />
                 <MenuButton
                   isActive={mode === "all"}
@@ -135,7 +157,7 @@ const TimelineContainer = () => {
                   activeVariant="destructive"
                   onClick={() => setMode("overtaken")}
                 />
-              </div>
+              </Stack>
 
               <FilterCheckboxGroup
                 label="LEVEL"
@@ -154,10 +176,10 @@ const TimelineContainer = () => {
                 }
                 getLabel={(diff: string) => diff[0]}
               />
-            </div>
+            </Stack>
           </aside>
 
-          <div className="flex flex-col gap-4 min-w-0">
+          <Stack gap="xl" minWidth="0">
             <div className="rounded-xl border border-bpim-border bg-bpim-bg p-2">
               <FilterSearchInput
                 value={filterParams.search || ""}
@@ -172,17 +194,17 @@ const TimelineContainer = () => {
               version={version}
               listId={listId}
             />
-          </div>
-        </div>
+          </Stack>
+        </Grid>
       </PageContainer>
     </>
   );
 };
 
 const FilterHeader = ({ label }: { label: string }) => (
-  <span className="mb-1 px-1 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+  <Text paddingX="xs" variant="eyebrow" marginBottom="xs">
     {label}
-  </span>
+  </Text>
 );
 
 const MenuButton = ({
@@ -202,15 +224,21 @@ const MenuButton = ({
     variant={isActive ? activeVariant : "ghost"}
     size="sm"
     onClick={onClick}
-    className={cn(
-      "w-full justify-start gap-3 px-3 transition-all",
-      isActive
-        ? "font-bold shadow-sm"
-        : "font-bold text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-    )}
+    fullWidth={true}
+    justify={"start"}
+    gap={"lg"}
+    paddingX={"lg"}
+    transition={"all"}
+    textWeight={!isActive ? "bold" : isActive ? "bold" : undefined}
+    shadow={isActive ? "sm" : undefined}
+    foreground={!isActive ? "muted" : undefined}
+    hoverBackground={!isActive ? "overlay-muted" : undefined}
+    hoverForeground={!isActive ? "text" : undefined}
   >
     <Icon className={cn("h-4 w-4", isActive ? "" : "opacity-70")} />
-    <span className="text-xs">{label}</span>
+    <Text variant="inherit" size="xs">
+      {label}
+    </Text>
   </Button>
 );
 

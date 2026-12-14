@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface AreaRankProps {
   area: string;
@@ -15,10 +21,17 @@ export interface AreaRankProps {
   };
 }
 
-export default function AreaRank({ area, rank, total, details }: AreaRankProps) {
+export default function AreaRank({
+  area,
+  rank,
+  total,
+  details,
+}: AreaRankProps) {
   const [open, setOpen] = useState(false);
   const hoverOnly = useRef(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
@@ -28,15 +41,19 @@ export default function AreaRank({ area, rank, total, details }: AreaRankProps) 
 
   function closeAfterHover() {
     cancelHoverClose();
-    if (hoverOnly.current) closeTimer.current = setTimeout(() => setOpen(false), 200);
+    if (hoverOnly.current)
+      closeTimer.current = setTimeout(() => setOpen(false), 200);
   }
 
   return (
-    <Popover open={open} onOpenChange={(next) => {
-      cancelHoverClose();
-      if (next) hoverOnly.current = false;
-      setOpen(next);
-    }}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        cancelHoverClose();
+        if (next) hoverOnly.current = false;
+        setOpen(next);
+      }}
+    >
       <PopoverTrigger
         type="button"
         className="inline-flex w-fit items-center gap-1.5 rounded-full border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-xs text-bpim-text hover:border-bpim-primary focus-visible:outline-2 focus-visible:outline-bpim-primary"
@@ -58,7 +75,9 @@ export default function AreaRank({ area, rank, total, details }: AreaRankProps) 
         }}
       >
         {area}
-        <span className="font-mono font-bold tabular-nums">{rank} / {total}</span>
+        <Text variant="inherit" weight="bold" family="mono" tabular>
+          {rank} / {total}
+        </Text>
       </PopoverTrigger>
       <PopoverContent
         side="bottom"
@@ -66,14 +85,28 @@ export default function AreaRank({ area, rank, total, details }: AreaRankProps) 
         className="max-w-[calc(100vw-2rem)] p-3"
         onPointerEnter={cancelHoverClose}
         onPointerLeave={closeAfterHover}
-        onOpenAutoFocus={(event) => { if (hoverOnly.current) event.preventDefault(); }}
-        onCloseAutoFocus={(event) => { if (hoverOnly.current) event.preventDefault(); }}
+        onOpenAutoFocus={(event) => {
+          if (hoverOnly.current) event.preventDefault();
+        }}
+        onCloseAutoFocus={(event) => {
+          if (hoverOnly.current) event.preventDefault();
+        }}
       >
-        <div className="flex flex-col gap-1 text-xs leading-relaxed">
-          <p className="font-bold">{details.summary}</p>
-          {details.notes.map((note) => <p key={note}>{note}</p>)}
-        </div>
-        <Button asChild variant="outline" size="sm" className="w-fit text-bpim-primary">
+        <Stack textLeading="relaxed" textSize="xs" gap="xs">
+          <Text variant="inherit" as="p" weight="bold">
+            {details.summary}
+          </Text>
+          {details.notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </Stack>
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          foreground="primary"
+          width="fit"
+        >
           <Link href={details.ranking.href} onClick={() => setOpen(false)}>
             <ExternalLink aria-hidden className="size-3.5" />
             {details.ranking.label}

@@ -4,6 +4,8 @@ import { FilterParamsFrontend } from "@/types/songs/score";
 import { Input } from "@/components/ui/input";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   missCountMin: number | undefined;
@@ -14,32 +16,44 @@ interface Props {
 const MissCountSection = ({ missCountMin, missCountMax, onChange }: Props) => {
   const { t } = useTranslation();
   return (
-  <section className="flex flex-col gap-3">
-    <SectionTitle>{t("filter.missCount")}</SectionTitle>
-    <div className="flex items-center gap-3">
-      <Input
-        placeholder={t("filter.missMin")}
-        type="number"
-        min={0}
-        className="h-9 border-bpim-border bg-bpim-surface-2/60"
-        value={missCountMin ?? ""}
-        onChange={(e) =>
-          onChange({ missCountMin: e.target.value ? Number(e.target.value) : undefined })
-        }
-      />
-      <span className="text-bpim-subtle">~</span>
-      <Input
-        placeholder={t("filter.missMax")}
-        type="number"
-        min={0}
-        className="h-9 border-bpim-border bg-bpim-surface-2/60"
-        value={missCountMax ?? ""}
-        onChange={(e) =>
-          onChange({ missCountMax: e.target.value ? Number(e.target.value) : undefined })
-        }
-      />
-    </div>
-  </section>
+    <Stack asChild gap="lg">
+      <section>
+        <SectionTitle>{t("filter.missCount")}</SectionTitle>
+        <Inline gap="lg" align="center">
+          <Input
+            placeholder={t("filter.missMin")}
+            type="number"
+            min={0}
+            className="h-9 border-bpim-border bg-bpim-surface-2/60"
+            value={missCountMin ?? ""}
+            onChange={(e) =>
+              onChange({
+                missCountMin: e.target.value
+                  ? Number(e.target.value)
+                  : undefined,
+              })
+            }
+          />
+          <Text variant="inherit" color="subtle">
+            ~
+          </Text>
+          <Input
+            placeholder={t("filter.missMax")}
+            type="number"
+            min={0}
+            className="h-9 border-bpim-border bg-bpim-surface-2/60"
+            value={missCountMax ?? ""}
+            onChange={(e) =>
+              onChange({
+                missCountMax: e.target.value
+                  ? Number(e.target.value)
+                  : undefined,
+              })
+            }
+          />
+        </Inline>
+      </section>
+    </Stack>
   );
 };
 

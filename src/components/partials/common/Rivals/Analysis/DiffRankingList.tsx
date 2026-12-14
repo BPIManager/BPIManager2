@@ -1,6 +1,8 @@
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalDiffPoint } from "@/hooks/social/useRivalAnalysis";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const DiffRankingList = ({
   title,
@@ -15,52 +17,91 @@ const DiffRankingList = ({
   const maxDiff = Math.max(...items.map((i) => i.diff), 1);
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="10px"
+        weight="black"
+        color="muted"
+        tracking="widest"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {title}
-      </h3>
+      </Text>
       {items.length === 0 ? (
-        <p className="text-center text-xs text-bpim-muted">
+        <Text as="p" variant="supporting" align="center">
           {t("rivals.analysis.noSongs")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-1.5">
+        <Stack gap="sm">
           {items.map((item, i) => {
             const pct = Math.min(100, (item.diff / maxDiff) * 100);
             const color = isWin ? "#4ade80" : "#ef4444";
             return (
-              <div key={i} className="flex items-center gap-2">
-                <span className="w-4 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+              <Inline key={i} gap="md" align="center">
+                <Text
+                  width="4"
+                  variant="inherit"
+                  size="10px"
+                  weight="bold"
+                  color="muted"
+                  align="right"
+                  noShrink
+                >
                   {i + 1}
-                </span>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 flex-col">
-                      <span className="truncate text-[11px] font-bold text-bpim-text">
+                </Text>
+                <Stack gap="micro" minWidth="0" grow>
+                  <Inline gap="md" align="center" justify="between">
+                    <Stack gap="none" minWidth="0">
+                      <Text
+                        variant="inherit"
+                        size="11px"
+                        weight="bold"
+                        color="text"
+                        truncate
+                      >
                         {item.title}
-                      </span>
-                      <span className="text-[9px] text-bpim-muted">
+                      </Text>
+                      <Text variant="inherit" size="9px" color="muted">
                         {item.difficulty}
                         {item.radarCategory && (
-                          <span
-                            className="ml-1"
+                          <Text
                             style={{ color: RADAR_COLORS[item.radarCategory] }}
+                            as="span"
+                            variant="inherit"
+                            marginStart="xs"
                           >
                             {item.radarCategory}
-                          </span>
+                          </Text>
                         )}
-                      </span>
-                    </div>
-                    <div className="flex shrink-0 flex-col items-end font-mono text-[10px]">
-                      <span className="font-black" style={{ color }}>
+                      </Text>
+                    </Stack>
+                    <Stack
+                      textSize="10px"
+                      textFamily="mono"
+                      gap="none"
+                      align="end"
+                      noShrink
+                    >
+                      <Text style={{ color }} variant="inherit" weight="black">
                         {isWin ? "+" : "-"}
                         {item.diff.toFixed(1)}
-                      </span>
-                      <span className="text-bpim-muted">
+                      </Text>
+                      <Text variant="inherit" color="muted">
                         {item.myBpi.toFixed(1)} / {item.rivalBpi.toFixed(1)}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-bpim-surface-2">
+                      </Text>
+                    </Stack>
+                  </Inline>
+                  <Inline
+                    height="1.5"
+                    overflow="hidden"
+                    gap="none"
+                    align="stretch"
+                    fullWidth
+                    radius="full"
+                    surface="raised"
+                  >
                     <div
                       className="h-full rounded-full transition-all"
                       style={{
@@ -69,12 +110,12 @@ const DiffRankingList = ({
                         opacity: 0.8,
                       }}
                     />
-                  </div>
-                </div>
-              </div>
+                  </Inline>
+                </Stack>
+              </Inline>
             );
           })}
-        </div>
+        </Stack>
       )}
     </div>
   );

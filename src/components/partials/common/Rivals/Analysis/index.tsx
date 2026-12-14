@@ -13,6 +13,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import SongFilter, { type DifficultyName } from "./SongFilter";
 import DiffRankingList from "./DiffRankingList";
 import CategoryBpiComparison from "./CategoryBpiComparison";
+import { Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -90,7 +91,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
   const label = rivalName ?? t("rivals.analysis.rival");
 
   return (
-    <div className="flex flex-col gap-6 p-4">
+    <Stack gap="3xl" padding="xl">
       <SongFilter
         selectedLevels={selectedLevels}
         selectedDifficulties={selectedDifficulties}
@@ -103,7 +104,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         idPrefix="rival-cat"
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Grid gap="lg" columns={1} smColumns={3}>
         <StatCard
           label={t("rivals.analysis.winCount")}
           value={songs ? String(winCount) : "-"}
@@ -129,7 +130,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
                 : "text-red-400"
           }
         />
-      </div>
+      </Grid>
 
       <BpiScatterChart
         rank={label}
@@ -143,7 +144,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         userLoading={songs === undefined}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Grid gap="3xl" columns={1} lgColumns={2}>
         <DiffRankingList
           title={tFormat("rivals.analysis.topWins", { count: topWins.length })}
           items={topWins}
@@ -157,10 +158,10 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
           items={topLosses}
           isWin={false}
         />
-      </div>
+      </Grid>
 
       <CategoryBpiComparison stats={categoryStats} rivalName={label} />
-    </div>
+    </Stack>
   );
 };
 

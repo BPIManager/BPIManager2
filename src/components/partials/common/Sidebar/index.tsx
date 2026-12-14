@@ -31,6 +31,8 @@ import {
   getBetaMenuItems,
   getInfoMenuItems,
 } from "./menuConfig";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
@@ -66,22 +68,44 @@ const SidebarContent = ({
   const infoMenuItems = getInfoMenuItems(t);
 
   return (
-    <div className="flex h-full flex-col gap-1 overflow-y-auto scrollbar-hide py-2 px-2">
+    <Stack
+      height="full"
+      scrollbar="hidden"
+      gap="xs"
+      scrollable
+      paddingY="md"
+      paddingX="md"
+    >
       {/* Support */}
       <Button
         asChild
         variant="ghost"
         size="sm"
-        className="mb-1 w-full justify-start px-3 font-bold text-pink-400 hover:bg-pink-400/10 hover:text-pink-300 border border-pink-400/20 bg-pink-600/10"
+        foreground="pink-400"
+        hoverBackground="pink-soft"
+        hoverForeground="pink-300"
+        borderSide="all"
+        borderColor="pink-soft"
+        background="pink-muted"
+        marginBottom="xs"
+        justify="start"
+        paddingX="lg"
         onClick={onClose}
+        fullWidth
+        weight="bold"
       >
         <Link href="/support">
-          <div className="flex w-full items-center gap-3">
+          <Inline gap="lg" align="center" fullWidth>
             <HeartHandshake className="h-5 w-5 shrink-0" />
-            <span className={labelCn} style={labelStyle}>
+            <Text
+              variant="inherit"
+              as="span"
+              className={labelCn}
+              style={labelStyle}
+            >
               {t("nav.support")}
-            </span>
-          </div>
+            </Text>
+          </Inline>
         </Link>
       </Button>
 
@@ -132,7 +156,9 @@ const SidebarContent = ({
           item={{
             label: t("nav.tendency"),
             icon: ScanSearch,
-            href: user?.userId ? `/users/${user.userId}/tendency/${latestVersion}` : "/tendency",
+            href: user?.userId
+              ? `/users/${user.userId}/tendency/${latestVersion}`
+              : "/tendency",
           }}
           expanded={expanded}
           onClose={onClose}
@@ -224,7 +250,12 @@ const SidebarContent = ({
 
         <Sep expanded={expanded} />
         <MenuItemButton
-          item={{ label: t("nav.reportIssue"), icon: Mail, href: "#feedback", onSelect: () => feedback.open() }}
+          item={{
+            label: t("nav.reportIssue"),
+            icon: Mail,
+            href: "#feedback",
+            onSelect: () => feedback.open(),
+          }}
           expanded={expanded}
           onClose={onClose}
         />
@@ -241,23 +272,32 @@ const SidebarContent = ({
           <Button
             variant="ghost"
             size="sm"
-            className="w-full justify-start px-3 text-bpim-muted hover:text-bpim-text"
+            foreground="muted"
+            hoverForeground="text"
+            justify="start"
+            paddingX="lg"
             onClick={onTogglePin}
+            fullWidth
           >
-            <div className="flex w-full items-center gap-3">
+            <Inline gap="lg" align="center" fullWidth>
               {pinned ? (
                 <PanelLeftClose className="h-5 w-5 shrink-0" />
               ) : (
                 <PanelLeftOpen className="h-5 w-5 shrink-0" />
               )}
-              <span className={labelCn} style={labelStyle}>
+              <Text
+                variant="inherit"
+                as="span"
+                className={labelCn}
+                style={labelStyle}
+              >
                 {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           </Button>
         </div>
       )}
-    </div>
+    </Stack>
   );
 };
 

@@ -9,6 +9,8 @@ import { authFetch } from "@/utils/common/fetch";
 import { unwrapApiResponse } from "@/services/swr/fetchV2";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteContent from "@/components/partials/features/Invite/FollowInvite";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 /**
  * 招待URL（/invite/[token]）の共通ページ。API の type によって表示を出し分ける（現時点では follow のみ）。
@@ -27,7 +29,8 @@ export default function InvitePage() {
   const router = useRouter();
   const { t } = useTranslation();
   const { fbUser, isLoading } = useUser();
-  const token = typeof router.query.token === "string" ? router.query.token : null;
+  const token =
+    typeof router.query.token === "string" ? router.query.token : null;
 
   const [preview, setPreview] = useState<InvitePreviewData | null>(null);
   const [lookupFailed, setLookupFailed] = useState(false);
@@ -59,9 +62,20 @@ export default function InvitePage() {
 
     if (lookupFailed) {
       return (
-        <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-2 p-6 text-center">
-          <p className="text-sm text-bpim-muted">{t("invite.invalid")}</p>
-        </div>
+        <Stack
+          minHeight="60vh"
+          gap="md"
+          align="center"
+          justify="center"
+          centered
+          maxWidth="md"
+          padding="3xl"
+          textAlign="center"
+        >
+          <Text as="p" variant="muted">
+            {t("invite.invalid")}
+          </Text>
+        </Stack>
       );
     }
 
@@ -74,9 +88,20 @@ export default function InvitePage() {
         return <FollowInviteContent token={token!} preview={preview} />;
       default:
         return (
-          <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-2 p-6 text-center">
-            <p className="text-sm text-bpim-muted">{t("invite.invalid")}</p>
-          </div>
+          <Stack
+            minHeight="60vh"
+            gap="md"
+            align="center"
+            justify="center"
+            centered
+            maxWidth="md"
+            padding="3xl"
+            textAlign="center"
+          >
+            <Text as="p" variant="muted">
+              {t("invite.invalid")}
+            </Text>
+          </Stack>
         );
     }
   };

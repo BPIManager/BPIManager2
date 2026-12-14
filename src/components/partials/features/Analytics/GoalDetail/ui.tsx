@@ -8,6 +8,7 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { GoalSongStep } from "@/types/songs/goal";
 import { ShareGoalModal } from "./ShareGoalModal";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const GoalSummary = ({
   memo,
@@ -22,41 +23,44 @@ const GoalSummary = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   return (
-    <section className="flex flex-col gap-4 border-b border-bpim-border p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button asChild variant="ghost" size="sm" className="gap-1 px-2">
-          <NextLink href="/optimizer">
-            <ChevronLeft className="h-4 w-4" aria-hidden />
-            {t("page.optimizer.title")}
-          </NextLink>
-        </Button>
-        <div className="flex items-center gap-3">
-          <GoalMeta memo={memo} />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="shrink-0 gap-1.5"
-            onClick={() => setIsShareOpen(true)}
-          >
-            <Share2 className="h-3.5 w-3.5" aria-hidden />
-            {t("optimizer.memo.shareShort")}
+    <Stack asChild gap="xl">
+      <section className="border-b border-bpim-border p-4">
+        <Inline gap="md" wrap align="center" justify="between">
+          <Button asChild variant="ghost" size="sm" gap="xs" paddingX="md">
+            <NextLink href="/optimizer">
+              <ChevronLeft className="h-4 w-4" aria-hidden />
+              {t("page.optimizer.title")}
+            </NextLink>
           </Button>
-        </div>
-      </div>
+          <Inline gap="lg" align="center">
+            <GoalMeta memo={memo} />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              noShrink
+              gap="sm"
+              onClick={() => setIsShareOpen(true)}
+            >
+              <Share2 className="h-3.5 w-3.5" aria-hidden />
+              {t("optimizer.memo.shareShort")}
+            </Button>
+          </Inline>
+        </Inline>
 
-      <GoalBpiJourney
-        memo={memo}
-        liveCurrentTotalBpi={liveCurrentTotalBpi}
-        steps={steps}
-      />
+        <GoalBpiJourney
+          memo={memo}
+          liveCurrentTotalBpi={liveCurrentTotalBpi}
+          steps={steps}
+        />
 
-      <ShareGoalModal
-        reportId={memo.reportId}
-        isOpen={isShareOpen}
-        onClose={() => setIsShareOpen(false)}
-      />
-    </section>
+        <ShareGoalModal
+          reportId={memo.reportId}
+          isOpen={isShareOpen}
+          onClose={() => setIsShareOpen(false)}
+        />
+      </section>
+    </Stack>
   );
 };
 

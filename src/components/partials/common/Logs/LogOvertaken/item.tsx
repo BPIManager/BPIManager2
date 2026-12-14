@@ -4,6 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 interface RankItemProps {
   item: BatchDetailItem;
@@ -22,100 +24,173 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
   const isNew = !previous;
 
   return (
-    <div
+    <Stack
       {...clickableProps(onClick)}
-      className="w-full p-4 cursor-pointer hover:bg-bpim-overlay/50 transition-colors flex flex-col gap-3 group"
+      cursor="pointer"
+      hoverBackground="overlay-muted"
+      transition="colors"
+      group
+      gap="lg"
+      fullWidth
+      padding="xl"
     >
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start gap-1 flex-1 min-w-0">
-          <span className="text-sm font-bold text-bpim-text truncate w-full">
+      <Inline gap="none" align="center" justify="between" fullWidth>
+        <Stack gap="xs" align="start" grow minWidth="0">
+          <Text width="full" variant="strong" truncate>
             {item.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="px-1 text-[9px] font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+          </Text>
+          <Inline gap="md" align="center">
+            <Text
+              paddingX="xs"
+              className="bg-bpim-overlay/60 rounded-sm"
+              variant="inherit"
+              size="9px"
+              weight="bold"
+              color="muted"
+              transform="uppercase"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-[10px] text-bpim-subtle font-bold font-mono">
+            </Text>
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="subtle"
+              family="mono"
+            >
               ☆{item.level}
-            </span>
+            </Text>
             {isNew && (
-              <span className="px-1 text-[8px] font-bold bg-purple-600 text-white rounded-sm leading-tight">
+              <Text
+                paddingX="xs"
+                className="bg-purple-600 rounded-sm"
+                variant="inherit"
+                size="8px"
+                weight="bold"
+                color="white"
+                leading="tight"
+              >
                 NEW
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Stack>
 
-        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-0.5 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-bpim-muted font-mono justify-end">
-            <span className="font-bold">{previous?.exScore || 0}</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-black text-bpim-text text-base">
-              {current.exScore}
-            </span>
-          </div>
-          <div className="flex min-w-12.5 items-center justify-center rounded-sm bg-bpim-primary px-2 text-xs font-bold text-bpim-text">
-            +{scoreDiff}
-          </div>
+        <Grid gapX="xl" gapY="micro" align="center" columns={2} noShrink>
+          <Inline asChild align="center" gap="sm" justify="end">
+            <Text as="div" variant="supporting" family="mono">
+              <Text variant="inherit" weight="bold">
+                {previous?.exScore || 0}
+              </Text>
+              <ChevronRight className="w-3 h-3" />
+              <Text variant="inherit" size="base" weight="black" color="text">
+                {current.exScore}
+              </Text>
+            </Text>
+          </Inline>
+          <Inline
+            asChild
+            align="center"
+            justify="center"
+            radius="sm"
+            paddingX="md"
+          >
+            <Text
+              className="min-w-12.5 bg-bpim-primary"
+              as="div"
+              variant="strong-small"
+            >
+              +{scoreDiff}
+            </Text>
+          </Inline>
           {rivalRankInfo && (
             <>
-              <div className="flex items-center gap-1 font-mono text-[11px] justify-end">
-                <span className="text-bpim-muted">
-                  {rivalRankInfo.myRankBefore}{t("logs.rank.rankUnit")}
-                </span>
+              <Inline
+                textSize="11px"
+                textFamily="mono"
+                gap="xs"
+                align="center"
+                justify="end"
+              >
+                <Text variant="inherit" color="muted">
+                  {rivalRankInfo.myRankBefore}
+                  {t("logs.rank.rankUnit")}
+                </Text>
                 <ChevronRight className="w-2.5 h-2.5 text-[11px] text-bpim-subtle" />
-                <span className="font-bold text-yellow-400">
-                  {rivalRankInfo.myRankAfter}{t("logs.rank.rankUnit")}
-                </span>
-              </div>
-              <span className="font-mono text-[11px] text-bpim-muted text-center">
-                {tFormat("logs.rank.totalRivalsOf", { count: rivalRankInfo.totalRivals + 1 })}
-              </span>
+                <Text
+                  as="span"
+                  variant="inherit"
+                  weight="bold"
+                  color="yellow-400"
+                >
+                  {rivalRankInfo.myRankAfter}
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Inline>
+              <Text variant="field-hint" align="center" family="mono">
+                {tFormat("logs.rank.totalRivalsOf", {
+                  count: rivalRankInfo.totalRivals + 1,
+                })}
+              </Text>
             </>
           )}
-        </div>
-      </div>
+        </Grid>
+      </Inline>
 
       {hasOvertaken && (
-        <div className="flex flex-col gap-2 pl-3 py-2 border-l-2 border-yellow-600/50 bg-yellow-950/10 rounded-r-sm">
-          <div className="flex flex-col gap-1">
+        <Stack
+          paddingLeft="lg"
+          borderColor="yellow-soft"
+          background="yellow-soft"
+          borderStartWidth={2}
+          radiusEnd="sm"
+          gap="md"
+          paddingY="md"
+        >
+          <Stack gap="xs">
             {overtaken
               .sort(
                 (a, b) =>
                   a.myNewScore - a.rivalScore - (b.myNewScore - b.rivalScore),
               )
               .map((rival: OvertakenRivalInfo) => (
-                <div
+                <Inline
                   key={rival.rivalUserId}
-                  className="flex items-center justify-between pr-2"
+                  paddingRight="md"
+                  gap="none"
+                  align="center"
+                  justify="between"
                 >
-                  <div className="flex items-center gap-2">
+                  <Inline gap="md" align="center">
                     <Avatar className="h-5 w-5 border border-bpim-border">
                       <AvatarImage src={rival.rivalProfileImage ?? undefined} />
                       <AvatarFallback className="text-[8px]">
                         {rival.rivalName.slice(0, 2)}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="text-xs font-bold text-bpim-text">
-                      {rival.rivalName}
-                    </span>
-                  </div>
+                    <Text variant="strong-small">{rival.rivalName}</Text>
+                  </Inline>
 
-                  <div className="flex items-center gap-3 font-mono">
-                    <span className="text-xs text-bpim-muted">
-                      {rival.rivalScore}
-                    </span>
+                  <Inline textFamily="mono" gap="lg" align="center">
+                    <Text variant="supporting">{rival.rivalScore}</Text>
                     <div className="text-xs font-bold text-yellow-400 min-w-10 text-right">
-                      <span className="text-[10px] mr-0.5 opacity-80">+</span>
+                      <Text
+                        opacity={80}
+                        variant="inherit"
+                        size="10px"
+                        marginEnd="micro"
+                      >
+                        +
+                      </Text>
                       {current.exScore - rival.rivalScore}
                     </div>
-                  </div>
-                </div>
+                  </Inline>
+                </Inline>
               ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 };
 

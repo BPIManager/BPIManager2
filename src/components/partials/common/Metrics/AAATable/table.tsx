@@ -11,6 +11,8 @@ import {
 import AAATableTooltip from "./tooltip";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const AAAGridItem = ({
   item,
@@ -67,36 +69,74 @@ const AAAGridItem = ({
             )}
             style={{ touchAction: "manipulation" }}
           >
-            <h5 className="truncate text-[11px] font-black leading-none tracking-tight">
+            <Text
+              variant="inherit"
+              as="h5"
+              size="11px"
+              weight="black"
+              leading="none"
+              tracking="tight"
+              truncate
+            >
               {item.title}{" "}
-              <span className="opacity-60 font-mono">[{diffChar}]</span>
-            </h5>
+              <Text opacity={60} variant="inherit" family="mono">
+                [{diffChar}]
+              </Text>
+            </Text>
 
-            <div className="flex items-end justify-between">
-              <div className="flex flex-col gap-0">
-                <span className="text-[8px] font-black uppercase leading-none opacity-60 tracking-tighter">
+            <Inline gap="none" align="end" justify="between">
+              <Stack gap="none">
+                <Text
+                  opacity={60}
+                  variant="inherit"
+                  size="8px"
+                  weight="black"
+                  leading="none"
+                  tracking="tighter"
+                  transform="uppercase"
+                >
                   Target
-                </span>
-                <span className="font-mono text-sm font-black leading-none">
+                </Text>
+                <Text
+                  variant="inherit"
+                  size="sm"
+                  weight="black"
+                  leading="none"
+                  family="mono"
+                >
                   {cardDisplay === "bpi"
                     ? targetBpi.toFixed(2)
                     : target.exScore}
-                </span>
-              </div>
+                </Text>
+              </Stack>
 
-              <div className="flex flex-col items-end gap-0">
-                <span className="text-[8px] font-black uppercase leading-none opacity-60 tracking-tighter">
+              <Stack gap="none" align="end">
+                <Text
+                  opacity={60}
+                  variant="inherit"
+                  size="8px"
+                  weight="black"
+                  leading="none"
+                  tracking="tighter"
+                  transform="uppercase"
+                >
                   {cardDisplay === "bpi" ? "My BPI" : "My EX"}
-                </span>
-                <span className="font-mono text-sm font-black leading-none">
+                </Text>
+                <Text
+                  variant="inherit"
+                  size="sm"
+                  weight="black"
+                  leading="none"
+                  family="mono"
+                >
                   {item.user.exScore > 0
                     ? cardDisplay === "bpi"
                       ? userBpi.toFixed(2)
                       : item.user.exScore
                     : "-"}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Stack>
+            </Inline>
           </div>
         </TooltipTrigger>
 

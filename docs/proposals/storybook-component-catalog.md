@@ -4,22 +4,94 @@
 
 ## 区分と決定状況
 
-| 区分 | 比較ページ | 見た目確認待ちの提案 | 追加比較が必要な主な部品 |
-| --- | --- | --- | --- |
-| app | [App](../../src/stories/review/App.stories.tsx) | アプリナビゲーション、ロゴ | アカウントメニュー、作品別背景 |
-| page | [Page](../../src/stories/review/Page.stories.tsx) | ページ見出し | パンくず、プロフィール外枠、機能別ページの本文 |
-| card | [Card](../../src/stories/review/Card.stories.tsx) | カード見出し、統計カード、ダッシュボードの共通カード枠、ライバルカード | ダッシュボードの個別カード、月次レビュー、チケット、タイムライン |
-| navigation | [Navigation](../../src/stories/review/Navigation.stories.tsx) | ページ遷移タブ、パネル切り替えタブ、ページ送り | 画面固有のリンク列 |
-| filter | [Filter](../../src/stories/review/Filter.stories.tsx) | 検索欄、セグメント切り替え、ダッシュボードと AAA 達成難易度表のフィルタラベル | 並べ替え、詳細条件 |
-| list | [List](../../src/stories/review/List.stories.tsx) | スコア一覧、通知一覧、全体・楽曲ランキングの仮想リスト | タワー、トップランカー、要素別ランキング、楽曲・譜面一覧 |
-| row | [Row](../../src/stories/review/Row.stories.tsx) | 通常・全曲のスコア行、通知行、全体・楽曲ランキング行 | ライバル、履歴、その他のランキング行 |
-| dialog | [Dialog](../../src/stories/review/Dialog.stories.tsx) | 説明ポップオーバー、削除確認 | 認証、詳細、共有、権限、ピッカー、その他の確認 |
-| form | [Form](../../src/stories/review/Form.stories.tsx) | テキスト入力、ファイル選択 | 認証、設定、フィードバック、目標編集などのフォーム |
-| status | [EmptyState](../../src/stories/review/EmptyState.stories.tsx)、[OtherStates](../../src/stories/review/OtherStates.stories.tsx) | EmptyState の適用例、取得エラー、読み込み、処理進捗、一覧スケルトン | 認証要求、画面固有のスケルトン、通知 |
-| value | [Value](../../src/stories/review/Value.stories.tsx) | 差分、勝敗、統計、エリア順位、クリアランプ、難易度、非公開、ARENA クラス | DJ ランク、ロールなどの各種バッジ、各画面固有の値 |
-| chart | [Chart](../../src/stories/review/Chart.stories.tsx) | BPM 帯の比較、BPI 履歴、DJ RANK・スコアレート・BPI・バージョン別の分布、総合 BPI 分布推移、BPI レーダー | ARENA・タワー・ラチェットの推移、散布図、カレンダー、判定タイムライン |
+| 区分       | 比較ページ                                                                                                                     | 見た目確認待ちの提案                                                                                    | 追加比較が必要な主な部品                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| app        | [App](../../src/stories/review/App.stories.tsx)                                                                                | アプリナビゲーション、ロゴ                                                                              | アカウントメニュー、作品別背景                                        |
+| page       | [Page](../../src/stories/review/Page.stories.tsx)                                                                              | ページ見出し                                                                                            | パンくず、プロフィール外枠、機能別ページの本文                        |
+| typography | [Typography](../../src/stories/review/Headings.stories.tsx)                                                                    | 本文、補足、ラベル、セクション見出し、コードブロック                                                    | 10px のチャート見出し、機能紹介の大見出し                             |
+| button     | [Buttons](../../src/stories/review/Buttons.stories.tsx)                                                                        | サイズ、BPIM テーマ色、主・補助・破壊的操作                                                             | 素の button で書かれた行操作、選択肢、メニュー、チャート操作          |
+| layout     | [Layout](../../src/stories/review/Layout.stories.tsx)                                                                          | Flex / Grid の共通gapスケール                                                                           | 軸別gapを使うチャート、画面固有の列数                                 |
+| card       | [Card](../../src/stories/review/Card.stories.tsx)                                                                              | カード見出し、統計カード、ダッシュボードの共通カード枠、ライバルカード                                  | ダッシュボードの個別カード、月次レビュー、チケット、タイムライン      |
+| navigation | [Navigation](../../src/stories/review/Navigation.stories.tsx)                                                                  | ページ遷移タブ、パネル切り替えタブ、ページ送り                                                          | 画面固有のリンク列                                                    |
+| filter     | [Filter](../../src/stories/review/Filter.stories.tsx)                                                                          | 検索欄、セグメント切り替え、ダッシュボードと AAA 達成難易度表のフィルタラベル                           | 並べ替え、詳細条件                                                    |
+| list       | [List](../../src/stories/review/List.stories.tsx)                                                                              | スコア一覧、通知一覧、全体・楽曲ランキングの仮想リスト                                                  | タワー、トップランカー、要素別ランキング、楽曲・譜面一覧              |
+| row        | [Row](../../src/stories/review/Row.stories.tsx)                                                                                | 通常・全曲のスコア行、通知行、全体・楽曲ランキング行                                                    | ライバル、履歴、その他のランキング行                                  |
+| dialog     | [Dialog](../../src/stories/review/Dialog.stories.tsx)                                                                          | 説明ポップオーバー、削除確認、Disclosure                                                                | 認証、詳細、共有、権限、ピッカー、その他の確認                        |
+| form       | [Form](../../src/stories/review/Form.stories.tsx)                                                                              | テキスト入力、ファイル選択                                                                              | 認証、設定、フィードバック、目標編集などのフォーム                    |
+| status     | [EmptyState](../../src/stories/review/EmptyState.stories.tsx)、[OtherStates](../../src/stories/review/OtherStates.stories.tsx) | EmptyState の適用例、取得エラー、読み込み、処理進捗、一覧スケルトン                                     | 認証要求、画面固有のスケルトン、通知                                  |
+| value      | [Value](../../src/stories/review/Value.stories.tsx)                                                                            | 差分、勝敗、統計、エリア順位、クリアランプ、難易度、非公開、ARENA クラス                                | DJ ランク、ロールなどの各種バッジ、各画面固有の値                     |
+| chart      | [Chart](../../src/stories/review/Chart.stories.tsx)                                                                            | BPM 帯の比較、BPI 履歴、DJ RANK・スコアレート・BPI・バージョン別の分布、総合 BPI 分布推移、BPI レーダー | ARENA・タワー・ラチェットの推移、散布図、カレンダー、判定タイムライン |
 
 [Storybook の決定状況一覧](../../src/stories/review/Overview.stories.tsx) に各区分への導線がある。データ取得と描画が同じファイルにある現行例は、比較用の固定データで描画する。
+
+## 素の見出しの調査と統合案
+
+`src/**/*.tsx` の実装（Storybook のストーリーを除く）を確認すると、見出しタグは119件・103ファイルにある。内訳は `h1` 6件、`h2` 29件、`h3` 69件、`h4` 13件、`h5` 2件、`h6` 0件。多くはすでに見出しタグを使っており、素の HTML 自体を機械的にコンポーネント化する対象ではない。タグの階層は維持し、繰り返し使われている見た目だけを統合する。
+
+| 現在の見た目                                                       | 件数 | 主な使用箇所                                                                    | 案                                                                     |
+| ------------------------------------------------------------------ | ---: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `text-sm font-bold text-bpim-text`                                 |   16 | 楽曲詳細、告知、ダッシュボード設定、機能案内。既存の `CardHeading` も同じ見た目 | `SectionHeading` の `default`。`as` で `h2`〜`h4` など意味レベルを選ぶ |
+| `text-sm font-bold uppercase text-bpim-muted`                      |   13 | ダッシュボード、ログ、統計・情報ページ、分布チャート                            | `SectionHeading` の `eyebrow`。余白は利用側に残す                      |
+| `text-[10px] font-black uppercase tracking-widest text-bpim-muted` |    6 | ARENA 比較・ランキングなどの密度が高いチャート                                  | 独立した密度の高い見出しとして維持。必要なら別途 Story で比較する      |
+| `text-xl font-bold tracking-tight text-bpim-text`                  |    6 | エラー、ログ、寄付・OSS案内、ライバル比較                                       | 画面の主見出しや案内文脈が異なるため現状は統合しない                   |
+
+実装した [SectionHeading](../../src/components/ui/complex/typography/section-heading.tsx) は、標準と控えめな2種類のスタイルを提供する。Story は [SectionHeading](../../src/components/ui/complex/typography/section-heading.stories.tsx) と [Typography 比較](../../src/stories/review/Headings.stories.tsx) に追加した。既存の `CardHeading` は標準スタイルを利用し、現在の `h2` とレイアウトを保つ。ページ見出しは既存の `PageHeading` と [Page 比較](../../src/stories/review/Page.stories.tsx) を使う。
+
+## 文字スタイルの調査と統合案
+
+導入前の JSX で静的な `className` に直接書かれていた文字関連クラスを集計した。役割ごとに同じ組み合わせが多数の画面で繰り返されている。主な例は次の通り。
+
+| 文字スタイル                                                      | 件数 | 使用ファイル数 | 統合先                                          |
+| ----------------------------------------------------------------- | ---: | -------------: | ----------------------------------------------- |
+| `text-xs text-bpim-muted`                                         |  151 |            110 | `Text` の `supporting`                          |
+| `text-sm font-bold text-bpim-text`                                |   89 |             71 | `Text` の `strong`。`SectionHeading` からも使用 |
+| `text-sm text-bpim-muted`                                         |   55 |             43 | `Text` の `muted`                               |
+| `text-[10px] text-bpim-muted`                                     |   51 |             37 | `Text` の `caption`                             |
+| `text-[10px] font-bold tracking-widest text-bpim-muted uppercase` |   40 |             20 | `Text` の `eyebrow`                             |
+| `text-xs font-bold text-bpim-text`                                |   39 |             28 | `Text` の `strong-small`                        |
+| `text-xs font-bold text-bpim-muted`                               |   29 |             25 | `Text` の `muted-strong-small`                  |
+| `text-[11px] font-bold uppercase text-bpim-muted`                 |    8 |              3 | `Text` の `field-label`                         |
+| `text-[11px] text-bpim-muted`                                     |   18 |              9 | `Text` の `field-hint`                          |
+
+Storybook の [Text](../../src/components/ui/complex/typography/text.stories.tsx) で、本文・補足・キャプション・ラベル・強調・見出し用のスタイルを一覧できるようにした。意味の階層と要素は `as` で指定し、定型の文字スタイルは `variant` に集約する。例外の文字スタイルも `Text` variant に追加し、呼び出し側へ生の文字装飾classを残さない。
+
+状態付きの補足文は `Text` variant で表す。`CodeBlock` はログ・エラー詳細・計算式・API例の整形をvariantにまとめ、`Disclosure` は詳細の開閉と見出しを共通化した。[CodeBlock Story](../../src/components/ui/complex/typography/code-block.stories.tsx)・[Disclosure Story](../../src/components/ui/complex/dialog/disclosure.stories.tsx)
+
+既存画面に残っていた共通 typography の静的 class 601箇所を、元のHTML要素とレイアウト用 class を保ったまま `Text` variant に移行した。対象は `partials`、`ui/complex`、`pages` のテキスト要素で、入力部品・ボタン・Radix の trigger のように専用コンポーネント側で文字スタイルを持つ要素や、動的 class は対象外とした。新規実装では共通 variant を使い、特殊な状態色・フォント・サイズだけ `className` で補う。
+追加対応として、静的な文字装飾だけを持つ172件のネイティブ文字要素も `Text as="p/span/label/h*"` に置き換え、サイズ・色・太さ・行間・字間・折返し・数値表記・余白を型付きpropsに移した。文字要素にFlex配置が必要な箇所は `Inline/Stack asChild` を使い、文字スタイルと配置の責務を分けた。
+
+フォーム用ラベルも Text に統合した。`Text as="label"` は内部で Radix Label を使い、`htmlFor`、`asChild`、`data-slot`、無効状態のスタイルを保つ。旧 Label の全利用箇所を Text に移し、専用コンポーネントは削除した。AccountSettings、招待設定、メールログインのラベルと補足文も variant に置き換えた。
+
+この調査は `className` に直接書かれた静的クラスを対象とする。条件分岐で組み立てる文字スタイル、`className` を受け取るコンポーネント経由の見た目、チャートやスコアに結びついた数値表示は別途分類し、共通化する役割を増やす際に Storybook の一覧へ追加する。
+
+適用は次の順で進める。
+
+1. `supporting`、`muted`、`caption` を、本文・補足・時刻など意味に合ったタグのまま置き換える。
+2. `field-label` と `field-hint` を設定・ログイン・検索フォームへ適用する。
+3. `strong`、`strong-small`、`eyebrow` をリスト項目やチャートの見出しへ適用し、強調色や配置は `className` で補う。
+4. スコアやチャート軸などフォント・数値形式にドメイン上の意味がある値は、値コンポーネント単位で整える。
+
+次の候補は、`src/components/partials/common/Songs/AdvancedFilter/SectionTitle.tsx` の10px・太字・文字間隔付きラベルと、チャートで使われる10pxの見出し群。サイズ・色・字間が標準2種と違うため、統合前に個別の見た目を Storybook で比較する。ログイン画面や動画解析の大見出し、曲名、ダイアログタイトルは目的や構造に結びつくため、それぞれの画面側で管理する。
+
+また、`common/Import/StepCard/index.tsx` は手順名を `div`、`common/Announcements/index.tsx` はポップオーバーのタイトルを `div` で描画している。見出しのまとまりが明確なので、順に `h3` と `h2` へ置き換える候補として比較 Story に追加した。現行画面への適用は比較後に行う。
+
+## ボタンの統合状況
+
+画面内の素の `<button>` 159件（104ファイル）を共通 `Button` に移行した。現在、画面側に素の `<button>` は残っていない。
+
+`Button` の `xs`〜`xl` が高さ・文字サイズ・内側余白をまとめて決める。角丸は共通で `rounded-control` を使い、通常操作と小さな送信操作の半径を揃えた。連結入力の端だけは `shape="joinedLeft"` / `shape="joinedRight"` を使う。
+
+色は `variant`、文字の強さは `weight`、全幅とブレークポイント別の幅は `fullWidth` / `responsiveWidth` で指定する。これらは [Button Story](../../src/components/ui/button.stories.tsx) に掲載した。ボタン内の配置や状態表示など、部品の種類で表現できない装飾だけを例外として残す。
+
+## Flex / Grid の統合状況
+
+配置部品は `Stack`（縦Flex）、`Inline`（横Flex）、`Grid` を使う。固定列数と `sm`〜`2xl` のレスポンシブ列数は `columns` / `smColumns` / `mdColumns` / `lgColumns` / `xlColumns` / `xxlColumns` で指定する。固定列数のclassを93箇所から型付きpropsへ移行した。
+
+間隔は同じスケールを `gap`、`gapX`、`gapY` と各ブレークポイントの `smGap`〜`xxlGapY` で指定する。 `none` 0px、`micro` 2px、`xs` 4px、`sm` 6px、`md` 8px、`comfortable` 10px、`lg` 12px、`xl` 16px、`2xl` 20px、`3xl` 24px、`4xl` 32px、`5xl` 40px、`6xl` 48px、`7xl` 56px、`8xl` 64px とする。
+
+カード背景・枠・角・内側余白も `surface` / `border` / `radius` / `padding` に定義した。画面で共通化できるFlex/Grid、配置、間隔、カード面の指定は、元のHTML要素を維持したまま `asChild` で共通部品に移行する。比率を個別に決めるグラフ・表の列定義など、内容に依存する配置値は引き続き個別指定とする。
+
+例は [Layout比較Story](../../src/stories/review/Layout.stories.tsx) と [Layout Story](../../src/components/ui/complex/layout/layout.stories.tsx) に掲載した。
 
 ## 配置と表示の決定事項
 
@@ -73,11 +145,11 @@ flowchart LR
 
 矢印は利用関係と責務の分離を表す。Pagination と SegmentedControl は NavigationTabs と別部品。
 
-| 対象 | 共通化するもの | 画面側に残すもの |
-| --- | --- | --- |
+| 対象                                                                 | 共通化するもの                                                                               | 画面側に残すもの                                                                 |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | フォロー、譜面情報、バージョン比較、通知、曲詳細、プロフィール内移動 | `NavigationTabs`。見た目は visual、アイコンは任意。`LinkTabs` / `PanelTabs` は同じ部品の窓口 | リンク先や選択値、状態更新、パネルの内容。リンクとタブの操作・意味もそれぞれ維持 |
-| ライバル検索、スコア・楽曲検索 | `SearchField` の入力欄、アイコン、任意の入力待ち表示 | 検索語、デバウンス、URL 同期、検索と結果表示 |
-| ページ送り、絞り込みの選択 | それぞれ `Pagination`、`SegmentedControl` | 件数・ページ状態、フィルタ条件 |
+| ライバル検索、スコア・楽曲検索                                       | `SearchField` の入力欄、アイコン、任意の入力待ち表示                                         | 検索語、デバウンス、URL 同期、検索と結果表示                                     |
+| ページ送り、絞り込みの選択                                           | それぞれ `Pagination`、`SegmentedControl`                                                    | 件数・ページ状態、フィルタ条件                                                   |
 
 比較ページは提案であり、既存画面への置き換えはまだ行っていない。その他の区分は上の一覧と各比較ページを参照し、追加比較が必要なものは未決定として扱う。
 
@@ -1054,7 +1126,6 @@ TSX のソースと、構文から抽出できる JSX を持つコンポーネ�
 - [help-tooltip.tsx](../../src/components/ui/help-tooltip.tsx) （[HelpTooltip](../../src/components/ui/help-tooltip.tsx#L17)、[HelpSection](../../src/components/ui/help-tooltip.tsx#L58)）
 - [input-group.tsx](../../src/components/ui/input-group.tsx) （[InputGroup](../../src/components/ui/input-group.tsx#L9)、[InputGroupAddon](../../src/components/ui/input-group.tsx#L44)、[InputGroupButton](../../src/components/ui/input-group.tsx#L84)、[InputGroupText](../../src/components/ui/input-group.tsx#L103)、[InputGroupInput](../../src/components/ui/input-group.tsx#L115)、[InputGroupTextarea](../../src/components/ui/input-group.tsx#L131)）
 - [input.tsx](../../src/components/ui/input.tsx) （[Input](../../src/components/ui/input.tsx#L5)）
-- [label.tsx](../../src/components/ui/label.tsx) （[Label](../../src/components/ui/label.tsx#L8)）
 - [loading-spinner.tsx](../../src/components/ui/loading-spinner.tsx) （[LoadingSpinner](../../src/components/ui/loading-spinner.tsx#L16)、[SectionLoader](../../src/components/ui/loading-spinner.tsx#L27)、[PageLoader](../../src/components/ui/loading-spinner.tsx#L43)）
 - [lordicon-animation.tsx](../../src/components/ui/lordicon-animation.tsx) （[LordiconAnimation](../../src/components/ui/lordicon-animation.tsx#L25)）
 - [popover.tsx](../../src/components/ui/popover.tsx) （[Popover](../../src/components/ui/popover.tsx#L5)、[PopoverTrigger](../../src/components/ui/popover.tsx#L11)、[PopoverContent](../../src/components/ui/popover.tsx#L17)、[PopoverAnchor](../../src/components/ui/popover.tsx#L46)、[PopoverHeader](../../src/components/ui/popover.tsx#L52)、[PopoverTitle](../../src/components/ui/popover.tsx#L62)、[PopoverDescription](../../src/components/ui/popover.tsx#L72)）
@@ -1068,6 +1139,7 @@ TSX のソースと、構文から抽出できる JSX を持つコンポーネ�
 - [starfield-background.tsx](../../src/components/ui/starfield-background.tsx) （[StarfieldBackground](../../src/components/ui/starfield-background.tsx#L24)）
 - [switch.tsx](../../src/components/ui/switch.tsx) （[Switch](../../src/components/ui/switch.tsx#L7)）
 - [table.tsx](../../src/components/ui/table.tsx) （[Table](../../src/components/ui/table.tsx#L5)、[TableHeader](../../src/components/ui/table.tsx#L20)、[TableBody](../../src/components/ui/table.tsx#L30)、[TableFooter](../../src/components/ui/table.tsx#L40)、[TableRow](../../src/components/ui/table.tsx#L53)、[TableHead](../../src/components/ui/table.tsx#L66)、[TableCell](../../src/components/ui/table.tsx#L79)、[TableCaption](../../src/components/ui/table.tsx#L92)）
+- [text-variants.ts](../../src/components/ui/text-variants.ts)
 - [tabs.tsx](../../src/components/ui/tabs.tsx) （[Tabs](../../src/components/ui/tabs.tsx#L7)、[TabsList](../../src/components/ui/tabs.tsx#L20)、[TabsTrigger](../../src/components/ui/tabs.tsx#L36)、[TabsContent](../../src/components/ui/tabs.tsx#L56)）
 - [textarea.tsx](../../src/components/ui/textarea.tsx) （[Textarea](../../src/components/ui/textarea.tsx#L5)）
 - [tooltip.tsx](../../src/components/ui/tooltip.tsx) （[TooltipProvider](../../src/components/ui/tooltip.tsx#L5)、[Tooltip](../../src/components/ui/tooltip.tsx#L18)、[TooltipTrigger](../../src/components/ui/tooltip.tsx#L24)、[TooltipContent](../../src/components/ui/tooltip.tsx#L30)）

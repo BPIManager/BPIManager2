@@ -1,9 +1,19 @@
 "use client";
 
+import Text from "@/components/ui/complex/typography/text";
+
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-[10px] font-bold tracking-widest text-bpim-text uppercase">
+  <Text
+    variant="inherit"
+    as="h3"
+    size="10px"
+    weight="bold"
+    color="text"
+    tracking="widest"
+    transform="uppercase"
+  >
     {children}
-  </h3>
+  </Text>
 );
 
 export default SectionTitle;

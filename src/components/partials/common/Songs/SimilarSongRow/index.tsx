@@ -2,34 +2,80 @@ import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 /** 類似楽曲の 1 行 */
-function SimilarSongRow({ song, onOpen }: { song: SimilarSongItem; /** 押したとき。渡さなければ楽曲ページへ移る */ onOpen?: () => void }) {
+function SimilarSongRow({
+  song,
+  onOpen,
+}: {
+  song: SimilarSongItem;
+  /** 押したとき。渡さなければ楽曲ページへ移る */ onOpen?: () => void;
+}) {
   const inner = (
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="truncate text-sm font-bold text-bpim-text">{song.title}</p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <DifficultyBadge difficulty={song.difficulty} level={song.difficultyLevel} />
-          <span className="font-mono text-xs text-bpim-muted">{song.notes} NOTES</span>
-          <span className="font-mono text-xs text-bpim-muted">{song.bpm} BPM</span>
-        </div>
-        {song.common.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-bpim-muted">共通</span>
-            {song.common.map((e) => (
-              <span key={e} className="rounded bg-bpim-primary/20 px-1.5 py-0.5 font-bold text-bpim-primary">
-                {ELEMENT_LABELS[e]}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+    <Stack gap="sm" minWidth="0" grow>
+      <Text as="p" variant="strong" truncate>
+        {song.title}
+      </Text>
+      <Inline gapX="lg" gapY="xs" wrap align="center">
+        <DifficultyBadge
+          difficulty={song.difficulty}
+          level={song.difficultyLevel}
+        />
+        <Text variant="supporting" family="mono">
+          {song.notes} NOTES
+        </Text>
+        <Text variant="supporting" family="mono">
+          {song.bpm} BPM
+        </Text>
+      </Inline>
+      {song.common.length > 0 && (
+        <Inline textSize="xs" gap="sm" wrap align="center">
+          <Text variant="inherit" color="muted">
+            共通
+          </Text>
+          {song.common.map((e) => (
+            <Text
+              key={e}
+              paddingX="sm"
+              paddingY="micro"
+              className="rounded bg-bpim-primary/20"
+              variant="inherit"
+              weight="bold"
+              color="primary"
+            >
+              {ELEMENT_LABELS[e]}
+            </Text>
+          ))}
+        </Inline>
+      )}
+    </Stack>
   );
-  const className = "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
+  const className =
+    "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
   return onOpen ? (
-    <button type="button" onClick={onOpen} className={className}>
+    <Button
+      type="button"
+      onClick={onOpen}
+      display={"flex"}
+      fullWidth={true}
+      align={"center"}
+      gap={"lg"}
+      radius={"lg"}
+      borderSide={"all"}
+      borderColor={"default"}
+      surface={"base"}
+      paddingX={"xl"}
+      paddingY={"lg"}
+      textAlign={"left"}
+      transition={"colors"}
+      hoverBackground={"overlay"}
+      focusOutline={"primary"}
+    >
       {inner}
-    </button>
+    </Button>
   ) : (
     <Link href={`/songs/${song.songId}/chart`} className={className}>
       {inner}

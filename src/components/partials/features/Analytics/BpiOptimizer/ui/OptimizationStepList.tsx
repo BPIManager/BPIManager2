@@ -4,6 +4,7 @@ import OptimizationSummary from "./OptimizationSummary";
 import OptimizationStepCard from "./OptimizationStepCard";
 import ColdCategoryNotice from "./ColdCategoryNotice";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 interface OptimizationStepListProps {
   result: OptimizationResult;
@@ -14,7 +15,7 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
   const maxGain = Math.max(...result.steps.map((s) => s.bpiGain), 0.01);
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <OptimizationSummary result={result} />
 
       {result.coldCategories && result.coldCategories.length > 0 && (
@@ -22,15 +23,15 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
       )}
 
       {result.steps.length > 0 && (
-        <div className="grid grid-cols-1 gap-3">
-          <div className="flex items-center gap-2 px-2">
+        <Grid gap="lg" columns={1}>
+          <Inline gap="md" align="center" paddingX="md">
             <Badge
               variant="outline"
               className="text-xs border-bpim-border text-bpim-subtle"
             >
               {t("optimizer.steps.routeLabel")}
             </Badge>
-          </div>
+          </Inline>
           {result.steps.map((step) => (
             <OptimizationStepCard
               key={`${step.songId}-${step.rank}`}
@@ -38,9 +39,9 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
               maxGain={maxGain}
             />
           ))}
-        </div>
+        </Grid>
       )}
-    </div>
+    </Stack>
   );
 };
 

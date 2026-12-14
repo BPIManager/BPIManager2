@@ -19,55 +19,92 @@ import { useRankingTabs } from "@/hooks/dashboard/useRankingTabs";
 import { isSavedTabKey } from "@/lib/dashboard/rankingTabs";
 import SavedComparisonPanel from "./SavedComparison";
 import TabSettingsDialog from "./TabSettings";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const RankingCardHelpContent = () => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.mechanismTitle")}
-        </p>
-        <p>
-          {t("dashboard.ranking.help.mechanismBefore")}
-          <span className="text-bpim-primary font-bold">{t("dashboard.ranking.help.mechanismBpiLabel")}</span>
-          {t("dashboard.ranking.help.mechanismMiddle")}
-          <span className="text-bpim-warning font-bold">{t("dashboard.ranking.help.mechanismHighlight")}</span>
-          {t("dashboard.ranking.help.mechanismAfter")}
-        </p>
-      </section>
+    <Stack asChild gap="lg">
+      <div>
+        <section>
+          <Text
+            className="border-b border-bpim-primary/30"
+            variant="inherit"
+            as="p"
+            weight="bold"
+            color="primary"
+            marginBottom="xs"
+          >
+            {t("dashboard.ranking.help.mechanismTitle")}
+          </Text>
+          <p>
+            {t("dashboard.ranking.help.mechanismBefore")}
+            <Text variant="inherit" weight="bold" color="primary">
+              {t("dashboard.ranking.help.mechanismBpiLabel")}
+            </Text>
+            {t("dashboard.ranking.help.mechanismMiddle")}
+            <Text variant="inherit" weight="bold" color="warning">
+              {t("dashboard.ranking.help.mechanismHighlight")}
+            </Text>
+            {t("dashboard.ranking.help.mechanismAfter")}
+          </p>
+        </section>
 
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.tabsTitle")}
-        </p>
-        <ul className="space-y-2">
-          <li>
-            <span className="font-bold">{t("dashboard.ranking.help.weaponsLabel")}</span>
-            ：{t("dashboard.ranking.help.weaponsDesc")}
-          </li>
-          <li>
-            <span className="font-bold">{t("dashboard.ranking.help.potentialLabel")}</span>
-            ：{t("dashboard.ranking.help.potentialDesc")}
-          </li>
-        </ul>
-      </section>
+        <section>
+          <Text
+            className="border-b border-bpim-primary/30"
+            variant="inherit"
+            as="p"
+            weight="bold"
+            color="primary"
+            marginBottom="xs"
+          >
+            {t("dashboard.ranking.help.tabsTitle")}
+          </Text>
+          <Stack asChild gap="md">
+            <ul>
+              <li>
+                <Text variant="inherit" weight="bold">
+                  {t("dashboard.ranking.help.weaponsLabel")}
+                </Text>
+                ：{t("dashboard.ranking.help.weaponsDesc")}
+              </li>
+              <li>
+                <Text variant="inherit" weight="bold">
+                  {t("dashboard.ranking.help.potentialLabel")}
+                </Text>
+                ：{t("dashboard.ranking.help.potentialDesc")}
+              </li>
+            </ul>
+          </Stack>
+        </section>
 
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.nTitle")}
-        </p>
-        <p>
-          {t("dashboard.ranking.help.nBefore")}
-          <span className="font-bold">{t("dashboard.ranking.help.nHighlight")}</span>
-          {t("dashboard.ranking.help.nAfter")}
-        </p>
-      </section>
+        <section>
+          <Text
+            className="border-b border-bpim-primary/30"
+            variant="inherit"
+            as="p"
+            weight="bold"
+            color="primary"
+            marginBottom="xs"
+          >
+            {t("dashboard.ranking.help.nTitle")}
+          </Text>
+          <p>
+            {t("dashboard.ranking.help.nBefore")}
+            <Text variant="inherit" weight="bold">
+              {t("dashboard.ranking.help.nHighlight")}
+            </Text>
+            {t("dashboard.ranking.help.nAfter")}
+          </p>
+        </section>
 
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
-        <p>{t("dashboard.ranking.help.note")}</p>
-      </section>
-    </div>
+        <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
+          <p>{t("dashboard.ranking.help.note")}</p>
+        </section>
+      </div>
+    </Stack>
   );
 };
 
@@ -146,8 +183,12 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
 
   return (
     <DashboardCard className="flex flex-col p-0 overflow-hidden border border-bpim-border">
-      <Tabs value={activeTab} onValueChange={setTab} className="flex flex-col w-full">
-        <div className="flex items-stretch">
+      <Tabs
+        value={activeTab}
+        onValueChange={setTab}
+        className="flex flex-col w-full"
+      >
+        <Inline gap="none" align="stretch">
           <div className="min-w-0 flex-1">
             {visibleTabs.length > 0 && (
               <AppTabsGroup
@@ -163,7 +204,10 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="m-1 shrink-0 text-bpim-muted hover:text-bpim-text"
+            marginY="xs"
+            foreground="muted"
+            hoverForeground="text"
+            noShrink
             onClick={() => setIsSettingsOpen(true)}
             disabled={tabsLoading}
             aria-label={t("dashboard.ranking.settings.open")}
@@ -171,30 +215,51 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
           >
             <Settings2 />
           </Button>
-        </div>
+        </Inline>
 
         {(activeTab === "weapons" || activeTab === "potential") && (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-bpim-border bg-bpim-surface-1">
-            <span className="text-[10px] font-bold text-bpim-subtle">
+          <Inline
+            borderSide="bottom"
+            background="surface-1"
+            gap="sm"
+            align="center"
+            paddingX="lg"
+            paddingY="sm"
+            border="default"
+          >
+            <Text variant="inherit" size="10px" weight="bold" color="subtle">
               {t("dashboard.ranking.neighbor")}
-            </span>
+            </Text>
             {NEIGHBOR_OPTIONS.map((opt) => (
-              <button
+              <Button
                 key={opt}
                 onClick={() => setNeighborN(opt)}
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded transition-colors ${
-                  neighborN === opt
-                    ? "bg-bpim-primary text-white"
-                    : "text-bpim-muted hover:text-bpim-text"
-                }`}
+                textSize={"10px"}
+                textWeight={"bold"}
+                paddingX={"sm"}
+                paddingY={"micro"}
+                radius={"base"}
+                transition={"colors"}
+                background={neighborN === opt ? "primary" : undefined}
+                foreground={
+                  !(neighborN === opt)
+                    ? "muted"
+                    : neighborN === opt
+                      ? "white"
+                      : undefined
+                }
+                hoverForeground={!(neighborN === opt) ? "text" : undefined}
               >
-                {opt}{t("dashboard.ranking.neighborUnit")}
-              </button>
+                {opt}
+                {t("dashboard.ranking.neighborUnit")}
+              </Button>
             ))}
-            <div className="ml-auto">
-              <HelpTooltip align="right"><RankingCardHelpContent /></HelpTooltip>
-            </div>
-          </div>
+            <Text as="div" variant="inherit" marginStart="auto">
+              <HelpTooltip align="right">
+                <RankingCardHelpContent />
+              </HelpTooltip>
+            </Text>
+          </Inline>
         )}
 
         <div className="flex-1 overflow-y-auto custom-scrollbar h-112.5">
@@ -226,22 +291,24 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
           >
             <NearLoseList userId={userId} onSelect={handleSongSelect} />
           </TabsContent>
-          {visibleTabs.filter((e) => isSavedTabKey(e.key)).map((e) => (
-            <TabsContent
-              key={e.key}
-              value={e.key}
-              className="m-0 p-0 focus-visible:outline-none"
-            >
-              <SavedComparisonPanel
-                target={e.comparison?.targets[e.targetIndex]}
-                onSelect={handleSongSelect}
-              />
-            </TabsContent>
-          ))}
+          {visibleTabs
+            .filter((e) => isSavedTabKey(e.key))
+            .map((e) => (
+              <TabsContent
+                key={e.key}
+                value={e.key}
+                className="m-0 p-0 focus-visible:outline-none"
+              >
+                <SavedComparisonPanel
+                  target={e.comparison?.targets[e.targetIndex]}
+                  onSelect={handleSongSelect}
+                />
+              </TabsContent>
+            ))}
           {visibleTabs.length === 0 && (
-            <p className="p-6 text-center text-sm text-bpim-muted">
+            <Text padding="3xl" as="p" variant="muted" align="center">
               {t("dashboard.ranking.noTabs")}
-            </p>
+            </Text>
           )}
         </div>
       </Tabs>

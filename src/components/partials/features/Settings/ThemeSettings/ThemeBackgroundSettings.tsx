@@ -7,6 +7,9 @@ import {
   BG_SPEEDS,
   type BgSettingsStore,
 } from "@/hooks/themeBackground/createBgSettingsStore";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   store: BgSettingsStore;
@@ -18,24 +21,35 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
   const { enabled, speed } = store.useSettings();
 
   return (
-    <div className="flex flex-col gap-4 border-t border-bpim-border pt-6">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
+    <Stack borderSide="top" paddingTop="3xl" gap="xl" border="default">
+      <Stack gap="xs">
+        <Inline foreground="primary" gap="md" align="center">
           <Sparkles className="h-4 w-4" />
-          <span className="text-sm font-bold">
+          <Text variant="inherit" size="sm" weight="bold">
             {t("settings.theme.bgAnim.title")}
-          </span>
-        </div>
-        <p className="text-xs text-bpim-muted">{t(descKey)}</p>
-      </div>
+          </Text>
+        </Inline>
+        <Text as="p" variant="supporting">
+          {t(descKey)}
+        </Text>
+      </Stack>
 
-      <label className="flex items-center justify-between gap-4 text-sm text-bpim-text">
-        {t("settings.theme.bgAnim.enabled")}
-        <Switch
-          checked={enabled}
-          onCheckedChange={(v) => store.setSettings({ enabled: v })}
-        />
-      </label>
+      <Inline
+        asChild
+        gap="xl"
+        align="center"
+        justify="between"
+        textSize="sm"
+        foreground="text"
+      >
+        <Text as="label" variant="inherit">
+          {t("settings.theme.bgAnim.enabled")}
+          <Switch
+            checked={enabled}
+            onCheckedChange={(v) => store.setSettings({ enabled: v })}
+          />
+        </Text>
+      </Inline>
 
       <div
         className={cn(
@@ -43,28 +57,42 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
           !enabled && "opacity-50",
         )}
       >
-        <span className="text-sm text-bpim-text">
-          {t("settings.theme.bgAnim.speed")}
-        </span>
-        <div className="flex gap-2">
+        <Text variant="body">{t("settings.theme.bgAnim.speed")}</Text>
+        <Inline gap="md" align="stretch">
           {BG_SPEEDS.map((s) => (
-            <button
+            <Button
               key={s}
               type="button"
               disabled={!enabled}
               onClick={() => store.setSettings({ speed: s })}
               className={cn(
-                "rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition-colors duration-200",
-                speed === s
-                  ? "border-bpim-primary bg-bpim-surface text-bpim-text shadow-[0_0_0_3px] shadow-bpim-primary/20"
-                  : "border-bpim-border bg-bpim-surface text-bpim-muted hover:border-bpim-primary/50",
+                "",
+                speed === s ? "shadow-[0_0_0_3px] shadow-bpim-primary/20" : "",
               )}
+              radius={"lg"}
+              borderWidth={2}
+              paddingX={"lg"}
+              paddingY={"sm"}
+              textSize={"xs"}
+              textWeight={"bold"}
+              transition={"colors"}
+              transitionDuration={"normal"}
+              borderColor={
+                !(speed === s) ? "default" : speed === s ? "primary" : undefined
+              }
+              surface={
+                !(speed === s) ? "base" : speed === s ? "base" : undefined
+              }
+              foreground={
+                !(speed === s) ? "muted" : speed === s ? "text" : undefined
+              }
+              hoverBorderColor={!(speed === s) ? "primary-muted" : undefined}
             >
               {t(`settings.theme.bgAnim.speed.${s}`)}
-            </button>
+            </Button>
           ))}
-        </div>
+        </Inline>
       </div>
-    </div>
+    </Stack>
   );
 }

@@ -16,6 +16,8 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import type { NewBpiRow } from "./ui";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 /** BPI帯の分布集計に使うバケット幅。既存のBPI分布グラフ(step=10)に合わせる。 */
 const BPI_BUCKET_STEP = 10;
@@ -40,7 +42,9 @@ const bucketByBpi = (values: number[]): ChartData[] => {
 /** 差分(新−現行)のヒストグラム用バケット幅 */
 const DELTA_BUCKET_STEP = 5;
 
-const bucketByDelta = (deltas: number[]): { label: string; count: number }[] => {
+const bucketByDelta = (
+  deltas: number[],
+): { label: string; count: number }[] => {
   if (deltas.length === 0) return [];
   const min = Math.min(...deltas);
   const max = Math.max(...deltas);
@@ -81,85 +85,113 @@ export default function ListSummary({ rows }: Props) {
   const { t } = useTranslation();
   const colors = useChartColors();
 
-  const { increaseCount, decreaseCount, unchangedCount, noParamCount, deltaBuckets, bpiCurrent, bpiNew } =
-    useMemo(() => {
-      let increaseCount = 0;
-      let decreaseCount = 0;
-      let unchangedCount = 0;
-      let noParamCount = 0;
-      const deltas: number[] = [];
-      const currentBpis: number[] = [];
-      const newBpis: number[] = [];
+  const {
+    increaseCount,
+    decreaseCount,
+    unchangedCount,
+    noParamCount,
+    deltaBuckets,
+    bpiCurrent,
+    bpiNew,
+  } = useMemo(() => {
+    let increaseCount = 0;
+    let decreaseCount = 0;
+    let unchangedCount = 0;
+    let noParamCount = 0;
+    const deltas: number[] = [];
+    const currentBpis: number[] = [];
+    const newBpis: number[] = [];
 
-      for (const row of rows) {
-        if (row.currentBpi !== null) currentBpis.push(row.currentBpi);
-        if (row.newBpi !== null) newBpis.push(row.newBpi);
-        if (row.delta === null) {
-          noParamCount++;
-          continue;
-        }
-        deltas.push(row.delta);
-        if (row.delta > 0.005) increaseCount++;
-        else if (row.delta < -0.005) decreaseCount++;
-        else unchangedCount++;
+    for (const row of rows) {
+      if (row.currentBpi !== null) currentBpis.push(row.currentBpi);
+      if (row.newBpi !== null) newBpis.push(row.newBpi);
+      if (row.delta === null) {
+        noParamCount++;
+        continue;
       }
+      deltas.push(row.delta);
+      if (row.delta > 0.005) increaseCount++;
+      else if (row.delta < -0.005) decreaseCount++;
+      else unchangedCount++;
+    }
 
-      return {
-        increaseCount,
-        decreaseCount,
-        unchangedCount,
-        noParamCount,
-        deltaBuckets: bucketByDelta(deltas),
-        bpiCurrent: bucketByBpi(currentBpis),
-        bpiNew: bucketByBpi(newBpis),
-      };
-    }, [rows]);
+    return {
+      increaseCount,
+      decreaseCount,
+      unchangedCount,
+      noParamCount,
+      deltaBuckets: bucketByDelta(deltas),
+      bpiCurrent: bucketByBpi(currentBpis),
+      bpiNew: bucketByBpi(newBpis),
+    };
+  }, [rows]);
 
   if (rows.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <Stack gap="xl">
+      <Grid gap="xl" columns={2} smColumns={4}>
         <DashboardCard>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.listSummary.increase")}
-          </div>
+          </Text>
           <div className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
             {increaseCount}
           </div>
         </DashboardCard>
         <DashboardCard>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.listSummary.decrease")}
-          </div>
+          </Text>
           <div className="mt-1 text-2xl font-bold text-rose-600 dark:text-rose-400">
             {decreaseCount}
           </div>
         </DashboardCard>
         <DashboardCard>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.listSummary.unchanged")}
-          </div>
-          <div className="mt-1 text-2xl font-bold">{unchangedCount}</div>
+          </Text>
+          <Text
+            as="div"
+            variant="inherit"
+            marginTop="xs"
+            size="2xl"
+            weight="bold"
+          >
+            {unchangedCount}
+          </Text>
         </DashboardCard>
         <DashboardCard>
-          <div className="text-xs text-muted-foreground">
+          <Text as="div" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.listSummary.noParam")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-muted-foreground">
+          </Text>
+          <Text
+            as="div"
+            variant="inherit"
+            marginTop="xs"
+            size="2xl"
+            weight="bold"
+            color="muted-foreground"
+          >
             {noParamCount}
-          </div>
+          </Text>
         </DashboardCard>
-      </div>
+      </Grid>
 
       <DashboardCard>
-        <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
+        <Text as="h3" variant="section-eyebrow" marginBottom="xl">
           {t("newBpi.listSummary.deltaHistogram")}
-        </h3>
+        </Text>
         {deltaBuckets.length > 0 ? (
           <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={deltaBuckets} margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+            <BarChart
+              data={deltaBuckets}
+              margin={{ top: 10, right: 10, bottom: 10, left: 10 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="rgba(255,255,255,0.05)"
+              />
               <XAxis
                 dataKey="label"
                 tick={{ fontSize: 10, fill: "#64748b" }}
@@ -168,7 +200,10 @@ export default function ListSummary({ rows }: Props) {
                 textAnchor="end"
                 height={60}
               />
-              <YAxis tick={{ fontSize: 10, fill: "#64748b" }} allowDecimals={false} />
+              <YAxis
+                tick={{ fontSize: 10, fill: "#64748b" }}
+                allowDecimals={false}
+              />
               <Tooltip
                 contentStyle={{
                   backgroundColor: "var(--bpim-bg)",
@@ -180,16 +215,26 @@ export default function ListSummary({ rows }: Props) {
                 {deltaBuckets.map((b, i) => (
                   <Cell
                     key={i}
-                    fill={b.label.startsWith("+") || b.label.startsWith("0") ? colors.primary : colors.warning}
+                    fill={
+                      b.label.startsWith("+") || b.label.startsWith("0")
+                        ? colors.primary
+                        : colors.warning
+                    }
                   />
                 ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <p className="text-center text-sm text-muted-foreground">
+          <Text
+            as="p"
+            variant="inherit"
+            align="center"
+            size="sm"
+            color="muted-foreground"
+          >
             {t("newBpi.empty")}
-          </p>
+          </Text>
         )}
       </DashboardCard>
 
@@ -199,8 +244,11 @@ export default function ListSummary({ rows }: Props) {
         isLoading={false}
         getColor={getBpiColor}
         myName={t("newBpi.table.currentBpi")}
-        rivalComparison={{ rivalData: bpiNew, rivalName: t("newBpi.table.newBpi") }}
+        rivalComparison={{
+          rivalData: bpiNew,
+          rivalName: t("newBpi.table.newBpi"),
+        }}
       />
-    </div>
+    </Stack>
   );
 }

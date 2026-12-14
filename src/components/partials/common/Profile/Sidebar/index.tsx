@@ -38,6 +38,9 @@ import dayjs from "@/lib/dayjs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 
@@ -112,14 +115,22 @@ const ProfileSideBar = ({
           <RoleIcon className="absolute -right-4 -bottom-4 h-28 w-28 rotate-[-15deg] opacity-[0.08]" />
         )}
       </div>
-      <div className="relative z-10 -mt-10 flex items-end justify-between px-4">
+      <Inline
+        position="relative"
+        zIndex="10"
+        negativeMarginTop="10"
+        gap="none"
+        align="end"
+        justify="between"
+        paddingX="xl"
+      >
         <Avatar className="h-20 w-20 shrink-0 border-4 border-bpim-bg shadow-lg">
           <AvatarImage src={profile.profileImage ?? undefined} />
           <AvatarFallback className="text-2xl">
             {profile.userName?.slice(0, 2)}
           </AvatarFallback>
         </Avatar>
-        <div className="flex items-center gap-2 pb-1">
+        <Inline paddingBottom="xs" gap="md" align="center">
           <FollowSection
             userId={profile.userId}
             isUpdating={isUpdating}
@@ -132,21 +143,34 @@ const ProfileSideBar = ({
             relationship={profile.relationship}
             onSuccess={onRelationshipChange}
           />
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
-      <div className="flex flex-col gap-3 px-4 pb-5 pt-3">
-        <div className="flex flex-col gap-0.5">
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-extrabold leading-tight text-bpim-text">
+      <Stack paddingBottom="2xl" paddingTop="lg" gap="lg" paddingX="xl">
+        <Stack gap="micro">
+          <Inline gap="md" align="center">
+            <Text
+              variant="inherit"
+              as="h2"
+              size="xl"
+              weight="extrabold"
+              color="text"
+              leading="tight"
+            >
               {profile.userName}
-            </h2>
+            </Text>
             {!profile.isPublic && <PrivateAccountBadge />}
             {profile.role && (
               <RoleBadge {...profile.role} variant="full" size="small" />
             )}
-          </div>
-          <div className="flex flex-row gap-4 text-[12px] lg:text-[10px]  text-bpim-muted">
+          </Inline>
+          <Inline
+            textSize="12px"
+            lgTextSize="10px"
+            foreground="muted"
+            gap="xl"
+            align="stretch"
+          >
             {profile.iidxId && (
               <form
                 method="post"
@@ -161,98 +185,167 @@ const ProfileSideBar = ({
                   value={profile.iidxId.replace(/\D/g, "")}
                 />
                 <input type="hidden" name="mode" value="1" />
-                <button
+                <Button
                   type="submit"
-                  className="flex items-center gap-1 cursor-pointer text-bpim-primary hover:underline"
+                  cursor="pointer"
+                  foreground="primary"
+                  display="flex"
+                  align="center"
+                  gap="xs"
+                  hoverUnderline
                 >
                   IIDX: {formatIIDXId(profile.iidxId)}
                   <ExternalLink className="h-3 w-3" />
-                </button>
+                </Button>
               </form>
             )}
             {profile.xId && (
-              <a
-                href={`https://x.com/${profile.xId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 text-bpim-primary hover:underline"
-              >
-                <XIcon className="h-3 w-3 fill-current" />
-                <span>@{profile.xId}</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
+              <Inline asChild align="center" gap="xs">
+                <Text
+                  href={`https://x.com/${profile.xId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hoverUnderline
+                  variant="inherit"
+                  as="a"
+                  color="primary"
+                >
+                  <XIcon className="h-3 w-3 fill-current" />
+                  <span>@{profile.xId}</span>
+                  <ExternalLink className="h-3 w-3" />
+                </Text>
+              </Inline>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Stack>
 
         {profile.profileText && (
-          <p className="whitespace-pre-wrap text-[13px] leading-normal text-bpim-text">
+          <Text
+            variant="inherit"
+            as="p"
+            size="13px"
+            color="text"
+            leading="normal"
+            wrap="pre-wrap"
+          >
             {profile.profileText}
-          </p>
+          </Text>
         )}
 
         <FollowStats userId={profile.userId} follows={profile.follows} />
 
         <Separator className="bg-bpim-surface-2/60" />
 
-        <div className="flex flex-col gap-0 rounded-xl border border-bpim-border bg-bpim-surface-2/60 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
+        <Stack
+          overflow="hidden"
+          gap="none"
+          radius="card"
+          border="default"
+          surface="subtle"
+        >
+          <Inline
+            gap="none"
+            align="center"
+            justify="between"
+            paddingX="xl"
+            paddingY="lg"
+          >
+            <Stack gap="sm">
+              <Text variant="eyebrow">
                 {t("profile.sidebar.currentArenaClass")}
-              </span>
+              </Text>
               <ArenaClassBadge arenaClass={current?.arenaClass} contained />
-            </div>
-            <div className="flex flex-col items-end gap-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
-                {t("profile.sidebar.totalBpi")}
-              </span>
-              <span className="font-mono text-2xl font-black leading-none text-bpim-primary">
+            </Stack>
+            <Stack gap="micro" align="end">
+              <Text variant="eyebrow">{t("profile.sidebar.totalBpi")}</Text>
+              <Text
+                variant="inherit"
+                size="2xl"
+                weight="black"
+                color="primary"
+                leading="none"
+                family="mono"
+              >
                 {current?.totalBpi?.toFixed(2) ?? "N/A"}
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Stack>
+          </Inline>
 
           {hasDetails && (
-            <div className="grid grid-cols-3 items-stretch divide-x divide-bpim-border border-t border-bpim-border">
+            <Grid
+              divide="x"
+              borderSide="top"
+              divideColor="default"
+              gap="none"
+              align="stretch"
+              columns={3}
+              border="default"
+            >
               {allTimeBest ? (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5 cursor-default">
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+                      <Stack
+                        height="full"
+                        cursor="default"
+                        gap="xs"
+                        align="center"
+                        justify="center"
+                        paddingX="md"
+                        paddingY="comfortable"
+                      >
+                        <Text
+                          variant="inherit"
+                          size="9px"
+                          weight="bold"
+                          color="muted"
+                          tracking="widest"
+                          transform="uppercase"
+                        >
                           {t("profile.sidebar.allTimeBest")}
-                        </span>
+                        </Text>
                         <ArenaClassBadge
                           arenaClass={allTimeBest.arenaClass}
                           size="sm"
                         />
-                      </div>
+                      </Stack>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      <span className="font-mono text-center">
+                      <Text variant="inherit" align="center" family="mono">
                         IIDX {allTimeBest.version}
                         {allTimeBest.at
                           ? ` · ${dayjs(allTimeBest.at).format("YYYY-MM-DD")}`
                           : ""}
                         <br />
-                        <small>
-                          {t("profile.sidebar.bestClassNote")}
-                        </small>
-                      </span>
+                        <small>{t("profile.sidebar.bestClassNote")}</small>
+                      </Text>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
               ) : (
                 <div />
               )}
-              <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+              <Stack
+                height="full"
+                gap="xs"
+                align="center"
+                justify="center"
+                paddingX="md"
+                paddingY="comfortable"
+              >
+                <Text
+                  variant="inherit"
+                  size="9px"
+                  weight="bold"
+                  color="muted"
+                  tracking="widest"
+                  transform="uppercase"
+                >
                   {t("profile.sidebar.area")}
-                </span>
-                <span className="text-xs leading-none text-bpim-text">
+                </Text>
+                <Text variant="inherit" size="xs" color="text" leading="none">
                   {current?.area ?? "-"}
-                </span>
+                </Text>
                 {profile.areaRank && (
                   <AreaRankBadge
                     area={profile.areaRank.area}
@@ -260,22 +353,36 @@ const ProfileSideBar = ({
                     totalInArea={profile.areaRank.totalInArea}
                   />
                 )}
-              </div>
-              <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+              </Stack>
+              <Stack
+                height="full"
+                gap="xs"
+                align="center"
+                justify="center"
+                paddingX="md"
+                paddingY="comfortable"
+              >
+                <Text
+                  variant="inherit"
+                  size="9px"
+                  weight="bold"
+                  color="muted"
+                  tracking="widest"
+                  transform="uppercase"
+                >
                   {t("profile.sidebar.grade")}
-                </span>
-                <span className="text-xs text-bpim-text">
+                </Text>
+                <Text variant="inherit" size="xs" color="text">
                   {current?.gradeSp ? `${current.gradeSp}` : "-"}
                   &nbsp;/&nbsp;
                   {current?.gradeDp && current.gradeDp !== "---"
                     ? `${current.gradeDp}`
                     : "-"}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Stack>
+            </Grid>
           )}
-        </div>
+        </Stack>
 
         <Collapsible open={historyOpen} onOpenChange={setHistoryOpen}>
           <CollapsibleTrigger className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-bpim-muted transition-colors hover:bg-bpim-overlay">
@@ -291,12 +398,19 @@ const ProfileSideBar = ({
           </CollapsibleContent>
         </Collapsible>
         {profile.stats[0]?.updatedAt && (
-          <p className="mt-3 text-center text-[11px] text-muted-foreground/60">
+          <Text
+            as="p"
+            variant="inherit"
+            marginTop="lg"
+            align="center"
+            size="11px"
+            color="muted-foreground-60"
+          >
             {t("profile.sidebar.lastUpdated")}
             {dayjs(profile.stats[0].updatedAt).format("YYYY-MM-DD HH:mm:ss")}
-          </p>
+          </Text>
         )}
-      </div>
+      </Stack>
     </div>
   );
 };

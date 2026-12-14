@@ -2,6 +2,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
+import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 実際のAAATableカード(src/components/partials/common/Metrics/AAATable/table.tsx)の色分けを踏襲 */
 const getGapColor = (my: number, target: number, maxScore: number) => {
@@ -18,10 +20,18 @@ export const MockAaaTable = () => {
 
   return (
     <DashboardCard>
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="xs"
+        weight="bold"
+        color="muted"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {t("login.showcase.aaa.chartTitle")}
-      </h3>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      </Text>
+      <Grid gap="md" columns={2} smColumns={3}>
         {AAA_TABLE_MOCK.map((item) => {
           const { bg, text } = getGapColor(item.my, item.target, item.maxScore);
           return (
@@ -33,32 +43,70 @@ export const MockAaaTable = () => {
                 text,
               )}
             >
-              <h5 className="truncate text-[10px] font-black leading-none tracking-tight">
+              <Text
+                variant="inherit"
+                as="h5"
+                size="10px"
+                weight="black"
+                leading="none"
+                tracking="tight"
+                truncate
+              >
                 {item.title}{" "}
-                <span className="font-mono opacity-60">[{item.difficulty}]</span>
-              </h5>
-              <div className="flex items-end justify-between">
-                <div className="flex flex-col gap-0">
-                  <span className="text-[7px] font-black uppercase leading-none tracking-tighter opacity-60">
+                <Text opacity={60} variant="inherit" family="mono">
+                  [{item.difficulty}]
+                </Text>
+              </Text>
+              <Inline gap="none" align="end" justify="between">
+                <Stack gap="none">
+                  <Text
+                    opacity={60}
+                    variant="inherit"
+                    size="7px"
+                    weight="black"
+                    leading="none"
+                    tracking="tighter"
+                    transform="uppercase"
+                  >
                     Target
-                  </span>
-                  <span className="font-mono text-xs font-black leading-none">
+                  </Text>
+                  <Text
+                    variant="inherit"
+                    size="xs"
+                    weight="black"
+                    leading="none"
+                    family="mono"
+                  >
                     {item.target}
-                  </span>
-                </div>
-                <div className="flex flex-col items-end gap-0">
-                  <span className="text-[7px] font-black uppercase leading-none tracking-tighter opacity-60">
+                  </Text>
+                </Stack>
+                <Stack gap="none" align="end">
+                  <Text
+                    opacity={60}
+                    variant="inherit"
+                    size="7px"
+                    weight="black"
+                    leading="none"
+                    tracking="tighter"
+                    transform="uppercase"
+                  >
                     My EX
-                  </span>
-                  <span className="font-mono text-xs font-black leading-none">
+                  </Text>
+                  <Text
+                    variant="inherit"
+                    size="xs"
+                    weight="black"
+                    leading="none"
+                    family="mono"
+                  >
                     {item.my > 0 ? item.my : "-"}
-                  </span>
-                </div>
-              </div>
+                  </Text>
+                </Stack>
+              </Inline>
             </div>
           );
         })}
-      </div>
+      </Grid>
     </DashboardCard>
   );
 };

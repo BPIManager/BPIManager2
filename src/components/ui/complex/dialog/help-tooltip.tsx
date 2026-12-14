@@ -1,6 +1,8 @@
 import { CircleHelp, X } from "lucide-react";
 import { Popover } from "radix-ui";
 import type { ReactNode } from "react";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface HelpTopic {
   title: string;
@@ -16,7 +18,13 @@ export interface HelpTooltipProps {
   align?: "left" | "right";
 }
 
-export default function HelpTooltip({ label, closeLabel, content, children, align = "left" }: HelpTooltipProps) {
+export default function HelpTooltip({
+  label,
+  closeLabel,
+  content,
+  children,
+  align = "left",
+}: HelpTooltipProps) {
   return (
     <Popover.Root>
       <Popover.Trigger
@@ -36,19 +44,38 @@ export default function HelpTooltip({ label, closeLabel, content, children, alig
           className="relative z-1010 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-bpim-border bg-bpim-surface text-xs leading-relaxed text-bpim-text"
           aria-label={label}
         >
-          <div className="flex max-h-[min(70vh,var(--radix-popover-content-available-height))] flex-col gap-3 overflow-y-auto p-4 pe-9">
-            {children ?? (typeof content === "string" ? <p>{content}</p> : content?.map(({ title, description, points }) => (
-              <section key={title} className="flex flex-col gap-1">
-                <h3 className="font-bold">{title}</h3>
-                {description && <p>{description}</p>}
-                {!!points?.length && (
-                  <ul className="flex list-disc flex-col gap-1 ps-4">
-                    {points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                )}
-              </section>
-            )))}
-          </div>
+          <Stack
+            maxHeight="popover"
+            paddingEnd="9"
+            gap="lg"
+            scrollable
+            padding="xl"
+          >
+            {children ??
+              (typeof content === "string" ? (
+                <p>{content}</p>
+              ) : (
+                content?.map(({ title, description, points }) => (
+                  <Stack asChild gap="xs">
+                    <section key={title}>
+                      <Text variant="inherit" as="h3" weight="bold">
+                        {title}
+                      </Text>
+                      {description && <p>{description}</p>}
+                      {!!points?.length && (
+                        <Stack asChild gap="xs">
+                          <ul className="list-disc ps-4">
+                            {points.map((point) => (
+                              <li key={point}>{point}</li>
+                            ))}
+                          </ul>
+                        </Stack>
+                      )}
+                    </section>
+                  </Stack>
+                ))
+              ))}
+          </Stack>
           <Popover.Close
             type="button"
             aria-label={closeLabel}

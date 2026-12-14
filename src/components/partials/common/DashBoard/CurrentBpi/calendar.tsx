@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 /** 月曜始まりの曜日ラベル（ロケールの短縮表記）。2024-01-01 は月曜日 */
 const weekdayLabels = (locale: string) =>
@@ -75,7 +77,7 @@ const CalendarPicker = ({
 
   return (
     <div className="select-none p-2">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <Inline gap="md" align="center" justify="between" marginBottom="lg">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -84,13 +86,13 @@ const CalendarPicker = ({
         >
           <ChevronLeftIcon className="size-4" />
         </Button>
-        <span className="text-xs font-bold text-bpim-text">
+        <Text variant="strong-small">
           {new Intl.DateTimeFormat(locale, {
             year: "numeric",
             month: "long",
             timeZone: "UTC",
           }).format(new Date(Date.UTC(view.year(), view.month(), 1)))}
-        </span>
+        </Text>
         <Button
           variant="ghost"
           size="icon-sm"
@@ -99,20 +101,26 @@ const CalendarPicker = ({
         >
           <ChevronRightIcon className="size-4" />
         </Button>
-      </div>
+      </Inline>
 
-      <div className="mb-1 grid grid-cols-7 gap-0.5">
+      <Grid gap="micro" columns={7} marginBottom="xs">
         {weekdayLabels(locale).map((d, i) => (
-          <div
+          <Inline
             key={i}
-            className="flex h-6 items-center justify-center text-[10px] font-bold text-bpim-muted"
+            height="6"
+            textSize="10px"
+            textWeight="bold"
+            foreground="muted"
+            gap="none"
+            align="center"
+            justify="center"
           >
             {d}
-          </div>
+          </Inline>
         ))}
-      </div>
+      </Grid>
 
-      <div className="grid grid-cols-7 gap-0.5">
+      <Grid gap="micro" columns={7}>
         {cells.map((dateStr, i) => {
           if (!dateStr) return <div key={i} />;
 
@@ -122,29 +130,43 @@ const CalendarPicker = ({
           const isSelected = dateStr === selectedDate;
 
           return (
-            <button
+            <Button
               key={dateStr}
               disabled={!isActive}
               onClick={() => onSelect(dateStr)}
               className={cn(
-                "relative flex h-7 w-full items-center justify-center rounded text-xs transition-colors",
-                isActive
-                  ? "cursor-pointer text-bpim-text hover:bg-bpim-overlay"
-                  : "cursor-default text-bpim-muted/25",
+                "",
+                isActive ? "" : "text-bpim-muted/25",
                 isSelected &&
                   "bg-bpim-primary! text-white! hover:bg-bpim-primary/90!",
-                isToday &&
-                  "ring-1 ring-bpim-primary/50 text-bpim-primary font-bold",
+                isToday && "ring-1 ring-bpim-primary/50",
               )}
+              position={"relative"}
+              display={"flex"}
+              height={"7"}
+              fullWidth={true}
+              align={"center"}
+              justify={"center"}
+              radius={"base"}
+              textSize={"xs"}
+              transition={"colors"}
+              cursor={!isActive ? "default" : isActive ? "pointer" : undefined}
+              foreground={isToday ? "primary" : isActive ? "text" : undefined}
+              hoverBackground={isActive ? "overlay-base" : undefined}
+              textWeight={isToday ? "bold" : undefined}
             >
               {cellDate.date()}
               {isToday && (
-                <span className="absolute bottom-0.5 left-1/2 h-0.5 w-0.5 -translate-x-1/2 rounded-full bg-bpim-primary" />
+                <Text
+                  variant="inherit"
+                  as="span"
+                  className="absolute bottom-0.5 left-1/2 h-0.5 w-0.5 -translate-x-1/2 rounded-full bg-bpim-primary"
+                />
               )}
-            </button>
+            </Button>
           );
         })}
-      </div>
+      </Grid>
     </div>
   );
 };

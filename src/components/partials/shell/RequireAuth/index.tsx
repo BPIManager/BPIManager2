@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface RequireAuthProps {
   /** trueの間はローディング表示をする。呼び出し側が「何を待つか」(router.isReady等)を判断し渡す */
@@ -14,9 +15,9 @@ interface RequireAuthProps {
 }
 
 const DefaultLoadingFallback = () => (
-  <div className="flex h-[90vh] items-center justify-center">
+  <Inline height="90vh" gap="none" align="center" justify="center">
     <div className="h-10 w-10 animate-spin rounded-full border-4 border-bpim-border border-t-bpim-primary" />
-  </div>
+  </Inline>
 );
 
 /**
@@ -32,7 +33,9 @@ const RequireAuth = ({
 }: RequireAuthProps) => {
   if (isLoading) {
     return (
-      <DashboardLayout>{loadingFallback ?? <DefaultLoadingFallback />}</DashboardLayout>
+      <DashboardLayout>
+        {loadingFallback ?? <DefaultLoadingFallback />}
+      </DashboardLayout>
     );
   }
 

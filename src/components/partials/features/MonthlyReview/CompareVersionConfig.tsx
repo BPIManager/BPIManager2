@@ -9,6 +9,9 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 /**
  * 「最も伸びた曲」「レーダー別成長」共通の設定UI（歯車→Popover）。比較先バージョン選択と「新規プレイを除く」を、渡されたprop に応じて出し分ける。
@@ -34,13 +37,19 @@ const CompareVersionConfig = ({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button
-          className="ml-auto flex items-center justify-center rounded-full p-1 transition-colors hover:bg-white/10"
+        <Button
+          transition="colors"
+          hoverBackground="white-soft"
+          marginLeft="auto"
+          display="flex"
+          align="center"
+          justify="center"
+          padding="xs"
           style={{ color: "rgba(255,255,255,0.4)" }}
           aria-label={t("monthlyReview.topSongs.compareVersionLabel")}
         >
           <Settings className="h-3.5 w-3.5" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
@@ -54,20 +63,24 @@ const CompareVersionConfig = ({
       >
         {onExcludeNewPlaysChange && (
           <>
-            <label className="flex items-center gap-2 px-1 py-1.5">
-              <Checkbox
-                checked={!!excludeNewPlays}
-                onCheckedChange={(checked) =>
-                  onExcludeNewPlaysChange(checked === true)
-                }
-              />
-              <span
-                className="text-xs font-bold"
-                style={{ color: "rgba(255,255,255,0.7)" }}
-              >
-                {t("monthlyReview.topSongs.excludeNewPlays")}
-              </span>
-            </label>
+            <Inline asChild gap="md" align="center" paddingX="xs" paddingY="sm">
+              <Text as="label" variant="inherit">
+                <Checkbox
+                  checked={!!excludeNewPlays}
+                  onCheckedChange={(checked) =>
+                    onExcludeNewPlaysChange(checked === true)
+                  }
+                />
+                <Text
+                  style={{ color: "rgba(255,255,255,0.7)" }}
+                  variant="inherit"
+                  size="xs"
+                  weight="bold"
+                >
+                  {t("monthlyReview.topSongs.excludeNewPlays")}
+                </Text>
+              </Text>
+            </Inline>
             {showVersionPicker && (
               <div
                 className="my-2 h-px"
@@ -78,20 +91,31 @@ const CompareVersionConfig = ({
         )}
         {showVersionPicker && (
           <>
-            <p
-              className="mb-2 px-1 text-[10px] font-bold tracking-[0.2em] uppercase"
+            <Text
+              as="p"
+              variant="inherit"
+              marginBottom="md"
+              size="10px"
+              weight="bold"
+              tracking="display"
+              transform="uppercase"
+              paddingX="xs"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.topSongs.compareVersionLabel")}
-            </p>
-            <div className="flex max-h-64 flex-col gap-1 overflow-y-auto">
+            </Text>
+            <Stack maxHeight="64" gap="xs" scrollable>
               {options.map((v) => {
                 const isSelected = v === compareVersion;
                 return (
-                  <button
+                  <Button
                     key={v}
                     onClick={() => onChange(v)}
-                    className="rounded-md px-2 py-1.5 text-left text-xs font-bold transition-all"
+                    textSize="xs"
+                    transition="all"
+                    paddingX="md"
+                    paddingY="sm"
+                    textAlign="left"
                     style={
                       isSelected
                         ? {
@@ -104,12 +128,13 @@ const CompareVersionConfig = ({
                             color: "rgba(255,255,255,0.6)",
                           }
                     }
+                    weight="bold"
                   >
                     {v === "INF" ? "INF" : `IIDX${v}`}
-                  </button>
+                  </Button>
                 );
               })}
-            </div>
+            </Stack>
           </>
         )}
       </PopoverContent>

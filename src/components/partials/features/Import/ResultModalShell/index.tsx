@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   icon: ReactNode;
@@ -19,7 +21,17 @@ const ResultModalShell = ({
   actions,
 }: Props) => {
   return (
-    <div className="fixed inset-0 z-1000 flex items-center justify-center bg-bpim-bg/80 backdrop-blur-sm p-4">
+    <Inline
+      position="fixed"
+      inset="0"
+      zIndex="1000"
+      backdropBlur="sm"
+      background="background-translucent"
+      gap="none"
+      align="center"
+      justify="center"
+      padding="xl"
+    >
       {showFireworks && (
         <Fireworks
           autorun={{ speed: 2, duration: 1500 }}
@@ -34,23 +46,52 @@ const ResultModalShell = ({
         />
       )}
 
-      <div className="relative z-1002 flex w-full max-w-100 flex-col items-center gap-7 rounded-2xl border border-bpim-border bg-bpim-surface-2 p-8 text-center shadow-2xl">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary">
-          {icon}
+      <Stack asChild align="center">
+        <div className="relative z-1002 w-full max-w-100 gap-7 rounded-2xl border border-bpim-border bg-bpim-surface-2 p-8 text-center shadow-2xl">
+          <Inline
+            height="20"
+            width="20"
+            background="primary-soft"
+            foreground="primary"
+            gap="none"
+            align="center"
+            justify="center"
+            radius="full"
+          >
+            {icon}
+          </Inline>
+
+          <Stack gap="xs">
+            <Text
+              variant="inherit"
+              as="h2"
+              size="xl"
+              weight="black"
+              color="text"
+              tracking="tight"
+              transform="uppercase"
+            >
+              {title}
+            </Text>
+            <Text
+              variant="inherit"
+              as="p"
+              size="sm"
+              weight="bold"
+              color="muted"
+            >
+              {subtitle}
+            </Text>
+          </Stack>
+
+          {children}
+
+          <Stack gap="lg" fullWidth>
+            {actions}
+          </Stack>
         </div>
-
-        <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-black tracking-tight text-bpim-text uppercase">
-            {title}
-          </h2>
-          <p className="text-sm font-bold text-bpim-muted">{subtitle}</p>
-        </div>
-
-        {children}
-
-        <div className="flex w-full flex-col gap-3">{actions}</div>
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   );
 };
 

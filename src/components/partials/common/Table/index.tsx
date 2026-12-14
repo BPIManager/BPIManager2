@@ -29,6 +29,8 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useProfile } from "@/hooks/users/useProfile";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const DEFAULT_FILTERS = { isMyPlayed: SCORE_LIST_DEFAULT_PLAY_STATE };
 const GOAL_DEFAULT_FILTERS = {
@@ -102,7 +104,14 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
-  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : tendencies ? TENDENCY_DEFAULT_FILTERS : DEFAULT_FILTERS);
+  } = useSongFilter(
+    songs,
+    goalSteps
+      ? GOAL_DEFAULT_FILTERS
+      : tendencies
+        ? TENDENCY_DEFAULT_FILTERS
+        : DEFAULT_FILTERS,
+  );
 
   const { compareData, compareError, isCompareLoading } = useCompareScores(
     userId,
@@ -132,7 +141,7 @@ const SongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <div className="flex w-full min-h-svh flex-col p-0">
+    <Stack minHeight="svh" gap="none" fullWidth padding="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -156,16 +165,35 @@ const SongsTable = ({
       )}
 
       {showCompareLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs text-bpim-muted border-b border-bpim-border">
-          <LoadingSpinner size="xs" />
-          {t("table.loadingPrevVersion")}
-        </div>
+        <Inline
+          asChild
+          align="center"
+          justify="center"
+          gap="md"
+          paddingY="md"
+          border="default"
+        >
+          <Text className="border-b" as="div" variant="supporting">
+            <LoadingSpinner size="xs" />
+            {t("table.loadingPrevVersion")}
+          </Text>
+        </Inline>
       )}
 
       {showCompareError && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs font-bold text-bpim-danger border-b border-bpim-border">
+        <Inline
+          borderSide="bottom"
+          textSize="xs"
+          textWeight="bold"
+          foreground="danger"
+          gap="md"
+          align="center"
+          justify="center"
+          paddingY="md"
+          border="default"
+        >
           {t("common.error.fetchFailed")}
-        </div>
+        </Inline>
       )}
 
       <main className="flex-1">
@@ -219,7 +247,7 @@ const SongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Stack>
   );
 };
 

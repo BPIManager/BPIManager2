@@ -21,6 +21,8 @@ import {
   type PerformanceMetric,
 } from "@/utils/logs/getPerformanceComparison";
 import type { PerformanceResponse } from "@/types/logs/performance";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 const PAST_DAYS_OPTIONS = [7, 14, 30] as const;
 const MOVING_AVERAGE_WINDOW = 5;
@@ -130,27 +132,28 @@ const PerformanceView = ({
   );
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-bold text-bpim-muted">
+    <Stack gap="xl">
+      <Inline gap="md" align="center" justify="between">
+        <Text variant="muted-strong-small">
           {tFormat("logs.perf.compare.label", { count: pastDays })}
-        </span>
-        <div className="flex items-center gap-1">
+        </Text>
+        <Inline gap="xs" align="center">
           {PAST_DAYS_OPTIONS.map((n) => (
             <Button
               key={n}
               size="sm"
               variant={pastDays === n ? "default" : "outline"}
-              className="h-7 rounded-full px-3 text-xs font-bold"
+              paddingX="lg"
               onClick={() => setPastDays(n)}
+              weight="bold"
             >
               {n}
             </Button>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+      <Grid gap="md" columns={2} mdColumns={3} lgColumns={5}>
         {visibleMetrics.map((m) => {
           const c = compareMetric(data.target, data.past, m.key, pastDays);
           const up = c.diff !== null && c.diff > 0;
@@ -161,22 +164,31 @@ const PerformanceView = ({
               key={m.key}
               className="flex flex-col items-start justify-center gap-1 p-3 md:p-4"
             >
-              <span className="text-sm font-bold tracking-tighter text-bpim-text">
+              <Text variant="strong" tracking="tighter">
                 {t(m.labelKey)}
-              </span>
-              <span className="font-mono text-2xl font-bold leading-tight text-bpim-text">
+              </Text>
+              <Text
+                variant="inherit"
+                size="2xl"
+                weight="bold"
+                color="text"
+                leading="tight"
+                family="mono"
+              >
                 {c.value === null ? "-" : m.format(c.value)}
-              </span>
+              </Text>
               {c.average === null || c.diff === null ? (
-                <span className="text-[10px] text-bpim-subtle">
+                <Text variant="inherit" size="10px" color="subtle">
                   {t("logs.perf.compare.none")}
-                </span>
+                </Text>
               ) : (
-                <div className="flex flex-col gap-0.5">
-                  <span className="font-mono text-[10px] text-bpim-muted">
+                <Stack gap="micro">
+                  <Text variant="caption" family="mono">
                     {t("logs.perf.compare.avg")} {m.format(c.average)}
-                  </span>
-                  <span
+                  </Text>
+                  <Text
+                    variant="inherit"
+                    as="span"
                     className={cn(
                       "flex items-center gap-1 font-mono text-xs font-bold",
                       up && "text-bpim-primary",
@@ -188,27 +200,31 @@ const PerformanceView = ({
                     {up ? "+" : ""}
                     {c.diff.toFixed(m.digits)}
                     {c.percent !== null && (
-                      <span className="font-normal">
+                      <Text variant="inherit" weight="normal">
                         ({up ? "+" : ""}
                         {c.percent.toFixed(0)}%)
-                      </span>
+                      </Text>
                     )}
-                  </span>
-                </div>
+                  </Text>
+                </Stack>
               )}
             </DashboardCard>
           );
         })}
-      </div>
+      </Grid>
 
       {showTowerPrompt && (
         <DashboardCard className="flex flex-col items-start justify-between gap-3 p-4 sm:flex-row sm:items-center">
-          <p className="text-xs text-bpim-muted">{t("logs.perf.tower.missing")}</p>
+          <Text as="p" variant="supporting">
+            {t("logs.perf.tower.missing")}
+          </Text>
           <Button
             size="sm"
             variant="outline"
-            className="shrink-0 rounded-full border-bpim-border text-xs font-bold"
+            borderColor="default"
+            noShrink
             onClick={onOpenTowerImport}
+            weight="bold"
           >
             <Upload className="mr-2 h-3.5 w-3.5" />
             {t("logs.perf.tower.import")}
@@ -217,9 +233,7 @@ const PerformanceView = ({
       )}
 
       <DashboardCard className="flex flex-col gap-3 p-4">
-        <span className="text-sm font-bold text-bpim-text">
-          {t("logs.perf.chart.title")}
-        </span>
+        <Text variant="strong">{t("logs.perf.chart.title")}</Text>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData}>
@@ -271,21 +285,24 @@ const PerformanceView = ({
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className="text-[10px] text-bpim-subtle">{t("logs.perf.note")}</p>
+        <Text variant="inherit" as="p" size="10px" color="subtle">
+          {t("logs.perf.note")}
+        </Text>
       </DashboardCard>
 
       <DashboardCard className="flex items-center p-4">
         <Button
           size="sm"
           variant="outline"
-          className="rounded-full border-bpim-border text-xs font-bold"
+          borderColor="default"
           onClick={onOpenSongs}
+          weight="bold"
         >
           <ListMusic className="mr-2 h-3.5 w-3.5" />
           {t("logs.perf.openSongs")}
         </Button>
       </DashboardCard>
-    </div>
+    </Stack>
   );
 };
 

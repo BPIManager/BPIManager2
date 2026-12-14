@@ -4,12 +4,20 @@ import { FilterParamsFrontend } from "@/types/songs/score";
 import dayjs from "@/lib/dayjs";
 import FilterChoiceButton from "@/components/ui/complex/filter/choice-button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { type TranslationKey } from "@/lib/i18n/translations";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
-const PERIOD_VALUES = ["today", "yesterday", "thisWeek", "thisMonth", "past7", "past30"] as const;
+const PERIOD_VALUES = [
+  "today",
+  "yesterday",
+  "thisWeek",
+  "thisMonth",
+  "past7",
+  "past30",
+] as const;
 
 interface Props {
   since: string | undefined;
@@ -23,69 +31,86 @@ const DateSection = ({ since, until, onChange }: Props) => {
     label: t(`filter.period.${value}` as TranslationKey),
     value,
   }));
-  const isCustomActive = since && !PERIOD_OPTIONS.find((v) => v.value === since);
+  const isCustomActive =
+    since && !PERIOD_OPTIONS.find((v) => v.value === since);
 
   return (
-    <section className="flex flex-col gap-3">
-      <SectionTitle>{t("filter.lastUpdated")}</SectionTitle>
-      <div className="flex flex-wrap gap-2">
-        {PERIOD_OPTIONS.map((opt) => (
+    <Stack asChild gap="lg">
+      <section>
+        <SectionTitle>{t("filter.lastUpdated")}</SectionTitle>
+        <Inline gap="md" wrap align="stretch">
+          {PERIOD_OPTIONS.map((opt) => (
+            <FilterChoiceButton
+              key={opt.value}
+              selected={since === opt.value}
+              aria-pressed={since === opt.value}
+              onClick={() =>
+                onChange({
+                  since:
+                    since === opt.value
+                      ? undefined
+                      : (opt.value as FilterParamsFrontend["since"]),
+                  until: undefined,
+                })
+              }
+            >
+              {opt.label}
+            </FilterChoiceButton>
+          ))}
           <FilterChoiceButton
-            key={opt.value}
-            selected={since === opt.value}
-            aria-pressed={since === opt.value}
-            onClick={() =>
-              onChange({
-                since: since === opt.value ? undefined : (opt.value as FilterParamsFrontend["since"]),
-                until: undefined,
-              })
-            }
+            selected={!!isCustomActive}
+            aria-pressed={!!isCustomActive}
+            onClick={() => {
+              if (isCustomActive) {
+                onChange({ since: undefined, until: undefined });
+              } else {
+                const today = dayjs().tz().format("YYYY-MM-DD");
+                onChange({ since: today, until: today });
+              }
+            }}
           >
-            {opt.label}
+            {t("filter.period.custom")}
           </FilterChoiceButton>
-        ))}
-        <FilterChoiceButton
-          selected={!!isCustomActive}
-          aria-pressed={!!isCustomActive}
-          onClick={() => {
-            if (isCustomActive) {
-              onChange({ since: undefined, until: undefined });
-            } else {
-              const today = dayjs().tz().format("YYYY-MM-DD");
-              onChange({ since: today, until: today });
-            }
-          }}
-        >
-          {t("filter.period.custom")}
-        </FilterChoiceButton>
-      </div>
+        </Inline>
 
-      {isCustomActive && (
-        <div className="flex flex-col gap-3 rounded-lg bg-bpim-surface-2/60 p-3">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-            <div className="flex flex-col gap-1.5">
-              <Label className="text-[10px] text-bpim-muted">{t("filter.startDate")}</Label>
-              <Input
-                type="date"
-                className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"
-                value={since || ""}
-                onChange={(e) => onChange({ since: e.target.value })}
-              />
-            </div>
-            <span className="mb-2 text-bpim-subtle text-xs">~</span>
-            <div className="flex flex-col gap-1.5">
-              <Label className="text-[10px] text-bpim-muted">{t("filter.endDate")}</Label>
-              <Input
-                type="date"
-                className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"
-                value={until || ""}
-                onChange={(e) => onChange({ until: e.target.value })}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
+        {isCustomActive && (
+          <Stack gap="lg" radius="lg" surface="subtle" padding="lg">
+            <Grid templateColumns="date-range" gap="md" align="end">
+              <Stack gap="sm">
+                <Text as="label" size="10px" color="muted">
+                  {t("filter.startDate")}
+                </Text>
+                <Input
+                  type="date"
+                  className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"
+                  value={since || ""}
+                  onChange={(e) => onChange({ since: e.target.value })}
+                />
+              </Stack>
+              <Text
+                variant="inherit"
+                size="xs"
+                color="subtle"
+                marginBottom="md"
+              >
+                ~
+              </Text>
+              <Stack gap="sm">
+                <Text as="label" size="10px" color="muted">
+                  {t("filter.endDate")}
+                </Text>
+                <Input
+                  type="date"
+                  className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"
+                  value={until || ""}
+                  onChange={(e) => onChange({ until: e.target.value })}
+                />
+              </Stack>
+            </Grid>
+          </Stack>
+        )}
+      </section>
+    </Stack>
   );
 };
 

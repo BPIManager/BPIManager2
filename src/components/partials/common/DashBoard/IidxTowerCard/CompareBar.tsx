@@ -1,3 +1,5 @@
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 const fmt = (n: number) => n.toLocaleString("ja-JP");
 
 function CompareBar({
@@ -23,14 +25,38 @@ function CompareBar({
 
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-bpim-muted">
+      <Inline
+        textSize="10px"
+        textWeight="bold"
+        foreground="muted"
+        gap="none"
+        align="center"
+        justify="between"
+        marginBottom="xs"
+      >
         <span>{label}</span>
-      </div>
-      <div className="flex items-center gap-2 text-[11px]">
-        <span className="tabular-nums w-16 truncate text-right font-bold text-bpim-text">
+      </Inline>
+      <Inline textSize="11px" gap="md" align="center">
+        <Text
+          width="16"
+          variant="inherit"
+          weight="bold"
+          color="text"
+          align="right"
+          tabular
+          truncate
+        >
           {fmt(myValue)}
-        </span>
-        <div className="flex h-2 flex-1 overflow-hidden rounded-full bg-bpim-surface-3">
+        </Text>
+        <Inline
+          overflow="hidden"
+          height="2"
+          background="surface-3"
+          gap="none"
+          align="stretch"
+          grow
+          radius="full"
+        >
           <div
             className="transition-all duration-500"
             style={{ width: `${myPct}%`, backgroundColor: myColor }}
@@ -39,19 +65,32 @@ function CompareBar({
             className="transition-all duration-500"
             style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }}
           />
-        </div>
-        <span className="tabular-nums w-16 truncate font-bold text-bpim-text">
+        </Inline>
+        <Text
+          width="16"
+          variant="inherit"
+          weight="bold"
+          color="text"
+          tabular
+          truncate
+        >
           {fmt(rivalValue)}
-        </span>
-      </div>
-      <div className="mt-0.5 flex items-center justify-between text-[9px]">
+        </Text>
+      </Inline>
+      <Inline
+        textSize="9px"
+        gap="none"
+        align="center"
+        justify="between"
+        marginTop="micro"
+      >
         <span style={{ color: myColor }}>
           {myName} ({myPct}%)
         </span>
         <span style={{ color: rivalColor }}>
           ({rivalPct}%) {rivalName}
         </span>
-      </div>
+      </Inline>
     </div>
   );
 }

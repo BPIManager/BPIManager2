@@ -7,6 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 type RoleKey = "pro" | "iidx" | "saba" | "developer" | "coffee";
 
@@ -75,14 +77,14 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
       <AvatarImage src={user.profileImage ?? ""} />
       <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
     </Avatar>
-    <div className="flex min-w-0 flex-1 flex-col">
-      <div className="flex items-center gap-1.5">
-        <span className="truncate text-sm font-bold text-bpim-text">
+    <Stack gap="none" minWidth="0" grow>
+      <Inline gap="sm" align="center">
+        <Text variant="strong" truncate>
           {user.userName}
-        </span>
+        </Text>
         <RoleBadge {...user.role} size="small" />
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   </Link>
 );
 
@@ -94,8 +96,14 @@ const RoleGroup = ({
   users: SupporterUser[];
 }) => {
   if (users.length === 0) return null;
-  const { label, icon: Icon, color, tint, border, divider } =
-    ROLE_CONFIG[roleKey];
+  const {
+    label,
+    icon: Icon,
+    color,
+    tint,
+    border,
+    divider,
+  } = ROLE_CONFIG[roleKey];
   return (
     <div
       className={cn(
@@ -111,20 +119,28 @@ const RoleGroup = ({
         className={cn("flex items-center gap-2 border-b px-4 py-2.5", divider)}
       >
         <Icon className={cn("h-4 w-4", color)} />
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn("text-xs font-bold tracking-wider uppercase", color)}
         >
           {label}
-        </span>
-        <span className="ml-auto text-[10px] text-bpim-muted">
+        </Text>
+        <Text variant="caption" marginStart="auto">
           {users.length}名
-        </span>
+        </Text>
       </div>
-      <div className="flex flex-col divide-y divide-bpim-border/30 px-1 py-1">
+      <Stack
+        divide="y"
+        divideColor="subtle"
+        gap="none"
+        paddingX="xs"
+        paddingY="xs"
+      >
         {users.map((user) => (
           <SupporterRow key={user.userId} user={user} />
         ))}
-      </div>
+      </Stack>
     </div>
   );
 };
@@ -138,7 +154,7 @@ export const SupporterListView = ({ users }: { users: SupporterUser[] }) => {
   }, {});
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       {SUPPORTER_ORDER.map((roleKey) => (
         <RoleGroup
           key={roleKey}
@@ -146,7 +162,7 @@ export const SupporterListView = ({ users }: { users: SupporterUser[] }) => {
           users={grouped[roleKey] ?? []}
         />
       ))}
-    </div>
+    </Stack>
   );
 };
 
@@ -154,10 +170,10 @@ export const ContributorListView = ({ users }: { users: SupporterUser[] }) => {
   const contributors = users.filter((u) => u.role.role === "developer");
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       {CONTRIBUTOR_ORDER.map((roleKey) => (
         <RoleGroup key={roleKey} roleKey={roleKey} users={contributors} />
       ))}
-    </div>
+    </Stack>
   );
 };

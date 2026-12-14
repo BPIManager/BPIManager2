@@ -10,6 +10,8 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RADAR_MOCK_DATA } from "../mocks";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export const MockRadarChart = () => {
   const c = useChartColors();
@@ -17,25 +19,32 @@ export const MockRadarChart = () => {
 
   return (
     <DashboardCard>
-      <div className="mb-1 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
+      <Inline gap="none" align="center" justify="between" marginBottom="xs">
+        <Text
+          variant="inherit"
+          as="h3"
+          size="xs"
+          weight="bold"
+          color="muted"
+          transform="uppercase"
+        >
           {t("login.showcase.weakness.radarTitle")}
-        </h3>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1">
+        </Text>
+        <Inline gap="lg" align="center">
+          <Inline gap="xs" align="center">
             <div className="h-0.5 w-3 bg-bpim-primary" />
-            <span className="text-[10px] text-bpim-primary">
+            <Text variant="inherit" size="10px" color="primary">
               {t("login.showcase.weakness.me")}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
+            </Text>
+          </Inline>
+          <Inline gap="xs" align="center">
             <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning" />
-            <span className="text-[10px] text-bpim-warning">
+            <Text variant="inherit" size="10px" color="warning">
               {t("login.showcase.weakness.rival")}
-            </span>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Inline>
+        </Inline>
+      </Inline>
       <div className="h-55">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart

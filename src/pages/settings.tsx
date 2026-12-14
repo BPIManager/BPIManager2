@@ -19,6 +19,7 @@ import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSett
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();
@@ -33,13 +34,14 @@ export default function SettingsPage() {
     >
       <DashboardLayout>
         <Meta noIndex title={t("page.settings.title")} />
-        <PageHeading icon={PageHeadingIcon}
+        <PageHeading
+          icon={PageHeadingIcon}
           title={t("page.settings.title")}
           description={t("page.settings.desc")}
         />
 
         <PageContainer>
-          <div className="flex flex-col gap-6">
+          <Stack gap="3xl">
             <AccountSettingsUi />
             <LinkedAccountsUi />
             <ViewPermissionsSettingsUi />
@@ -54,7 +56,7 @@ export default function SettingsPage() {
             <VideoAnalysisStatsUi />
             <DataExportUi />
             <AccountDeletionUi />
-          </div>
+          </Stack>
         </PageContainer>
       </DashboardLayout>
     </RequireAuth>

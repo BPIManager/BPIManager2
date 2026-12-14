@@ -13,11 +13,75 @@ import { Plus } from "lucide-react";
 
 import { useBpiOptimizerSection } from "./useBpiOptimizerSection";
 import { OptimizerCreateDrawer } from "./OptimizerCreateDrawer";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const BpiOptimizerSection = () => {
-  const { importInitialReportId, closeDrawer, considerCurrentTotalBpi, creationMode, currentBpis, currentScores, currentTotalBpi, customFooterState, datasetVersion, deleteMemo, editingLoadingId, editingMemo, fbUser, guardNavigation, handleApplyDataset, handleApplySingleBpiTarget, handleEditMemo, handleKeyDown, handleSave, handleSubmit, importedTargets, inputError, isDatasetApplying, isDatasetPickerOpen, isDeleting, isDrawerOpen, isImportModalOpen, isLoading, isSaving, isSingleBpiTargetApplying, isSingleBpiTargetOpen, maxStepsInput, memos, pendingNavigation, radarElements, resetCustomCreationState, result, resultRef, savedResult, searchMode, setConsiderCurrentTotalBpi, setCreationMode, setCustomFooterState, setDatasetVersion, setImportedTargets, setIsCustomDirty, setIsDatasetPickerOpen, setIsDrawerOpen, setIsImportModalOpen, setIsSingleBpiTargetOpen, setMaxStepsInput, setPendingNavigation, setSearchMode, setTargetBpiInput, strategies, strongRadarCategories, t, targetBpiInput, toggleRadarElement, toggleStrategy, user, weakRadarCategories } = useBpiOptimizerSection();
+  const {
+    importInitialReportId,
+    closeDrawer,
+    considerCurrentTotalBpi,
+    creationMode,
+    currentBpis,
+    currentScores,
+    currentTotalBpi,
+    customFooterState,
+    datasetVersion,
+    deleteMemo,
+    editingLoadingId,
+    editingMemo,
+    fbUser,
+    guardNavigation,
+    handleApplyDataset,
+    handleApplySingleBpiTarget,
+    handleEditMemo,
+    handleKeyDown,
+    handleSave,
+    handleSubmit,
+    importedTargets,
+    inputError,
+    isDatasetApplying,
+    isDatasetPickerOpen,
+    isDeleting,
+    isDrawerOpen,
+    isImportModalOpen,
+    isLoading,
+    isSaving,
+    isSingleBpiTargetApplying,
+    isSingleBpiTargetOpen,
+    maxStepsInput,
+    memos,
+    pendingNavigation,
+    radarElements,
+    resetCustomCreationState,
+    result,
+    resultRef,
+    savedResult,
+    searchMode,
+    setConsiderCurrentTotalBpi,
+    setCreationMode,
+    setCustomFooterState,
+    setDatasetVersion,
+    setImportedTargets,
+    setIsCustomDirty,
+    setIsDatasetPickerOpen,
+    setIsDrawerOpen,
+    setIsImportModalOpen,
+    setIsSingleBpiTargetOpen,
+    setMaxStepsInput,
+    setPendingNavigation,
+    setSearchMode,
+    setTargetBpiInput,
+    strategies,
+    strongRadarCategories,
+    t,
+    targetBpiInput,
+    toggleRadarElement,
+    toggleStrategy,
+    user,
+    weakRadarCategories,
+  } = useBpiOptimizerSection();
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       {memos && (
         <SavedMemoList
           memos={memos}
@@ -28,10 +92,7 @@ const BpiOptimizerSection = () => {
           onEdit={handleEditMemo}
           isEditLoadingId={editingLoadingId}
           headerAction={
-            <Button
-              onClick={() => setIsDrawerOpen(true)}
-              className="shrink-0 gap-1.5"
-            >
+            <Button onClick={() => setIsDrawerOpen(true)} noShrink gap="sm">
               <Plus className="h-4 w-4" />
               {t("optimizer.tabs.create")}
             </Button>
@@ -40,8 +101,54 @@ const BpiOptimizerSection = () => {
       )}
 
       <OptimizerCreateDrawer
-        state={{ considerCurrentTotalBpi, creationMode, currentScores, currentTotalBpi, customFooterState, datasetVersion, editingMemo, importedTargets, inputError, isDatasetApplying, isDrawerOpen, isLoading, isSaving, maxStepsInput, radarElements, result, resultRef, savedResult, searchMode, strategies, strongRadarCategories, t, targetBpiInput, weakRadarCategories }}
-        actions={{ closeDrawer, guardNavigation, handleKeyDown, handleSave, handleSubmit, resetCustomCreationState, setConsiderCurrentTotalBpi, setCreationMode, setCustomFooterState, setDatasetVersion, setIsCustomDirty, setIsDatasetPickerOpen, setIsDrawerOpen, setIsImportModalOpen, setIsSingleBpiTargetOpen, setMaxStepsInput, setSearchMode, setTargetBpiInput, toggleRadarElement, toggleStrategy }}
+        state={{
+          considerCurrentTotalBpi,
+          creationMode,
+          currentScores,
+          currentTotalBpi,
+          customFooterState,
+          datasetVersion,
+          editingMemo,
+          importedTargets,
+          inputError,
+          isDatasetApplying,
+          isDrawerOpen,
+          isLoading,
+          isSaving,
+          maxStepsInput,
+          radarElements,
+          result,
+          resultRef,
+          savedResult,
+          searchMode,
+          strategies,
+          strongRadarCategories,
+          t,
+          targetBpiInput,
+          weakRadarCategories,
+        }}
+        actions={{
+          closeDrawer,
+          guardNavigation,
+          handleKeyDown,
+          handleSave,
+          handleSubmit,
+          resetCustomCreationState,
+          setConsiderCurrentTotalBpi,
+          setCreationMode,
+          setCustomFooterState,
+          setDatasetVersion,
+          setIsCustomDirty,
+          setIsDatasetPickerOpen,
+          setIsDrawerOpen,
+          setIsImportModalOpen,
+          setIsSingleBpiTargetOpen,
+          setMaxStepsInput,
+          setSearchMode,
+          setTargetBpiInput,
+          toggleRadarElement,
+          toggleStrategy,
+        }}
       />
       <DatasetPickerDrawer
         open={isDatasetPickerOpen}
@@ -82,7 +189,7 @@ const BpiOptimizerSection = () => {
         confirmLabel={t("optimizer.unsavedChanges.confirm")}
         isDestructive
       />
-    </div>
+    </Stack>
   );
 };
 

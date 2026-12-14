@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { useBatchDelete } from "@/hooks/batches/useBatchDelete";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   userId: string;
@@ -21,17 +22,30 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
 
   return (
     <>
-      <div className="mt-8 flex justify-end border-t border-bpim-border pt-6">
+      <Inline
+        borderSide="top"
+        paddingTop="3xl"
+        gap="none"
+        align="stretch"
+        justify="end"
+        border="default"
+        marginTop="4xl"
+      >
         <Button
           variant="outline"
           size="sm"
-          className="rounded-full border-bpim-danger/50 bg-transparent px-4 text-xs font-bold text-bpim-danger hover:bg-bpim-danger/10"
+          borderColor="danger-muted"
+          background="transparent"
+          foreground="danger"
+          hoverBackground="danger-soft"
+          paddingX="xl"
           onClick={() => setIsOpen(true)}
+          weight="bold"
         >
           <Trash2Icon className="mr-2 h-4 w-4" />
           {t("logs.detail.delete.button")}
         </Button>
-      </div>
+      </Inline>
 
       <ActionConfirmDialog
         isOpen={isOpen}

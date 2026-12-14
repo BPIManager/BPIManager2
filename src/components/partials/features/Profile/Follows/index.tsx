@@ -16,6 +16,8 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useFollowRequests } from "@/hooks/users/useFollowRequests";
 import { useViewPermissions } from "@/hooks/users/useViewPermissions";
 import { useState } from "react";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 export default function FollowPage({
   type,
@@ -55,35 +57,48 @@ export default function FollowPage({
     <UserProfileLayout userId={userId} currentTab="">
       <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md">
         <div className="w-full">
-          <div className="mb-6"><LinkTabs
-            label={t("profile.follow.following") + " / " + t("profile.follow.followers")}
-            currentHref={`/users/${userId}/${type}`}
-            visual="pill"
-            iconOnly
-            shallow
-            items={[
-              {
-                href: `/users/${userId}/following`,
-                label: t("profile.follow.following"),
-                icon: UserCheck,
-              },
-              {
-                href: `/users/${userId}/followers`,
-                label: t("profile.follow.followers"),
-                icon: Users,
-              },
-            ]}
-          /></div>
+          <Text as="div" variant="inherit" marginBottom="3xl">
+            <LinkTabs
+              label={
+                t("profile.follow.following") +
+                " / " +
+                t("profile.follow.followers")
+              }
+              currentHref={`/users/${userId}/${type}`}
+              visual="pill"
+              iconOnly
+              shallow
+              items={[
+                {
+                  href: `/users/${userId}/following`,
+                  label: t("profile.follow.following"),
+                  icon: UserCheck,
+                },
+                {
+                  href: `/users/${userId}/followers`,
+                  label: t("profile.follow.followers"),
+                  icon: Users,
+                },
+              ]}
+            />
+          </Text>
 
-          <div className="mt-0 flex flex-col gap-4">
+          <Stack gap="xl" marginTop="none">
             {isOwnPrivateFollowers && (
               // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-3">
-                <div className="flex flex-wrap items-center gap-2">
+              <Inline
+                gap="lg"
+                wrap
+                align="center"
+                justify="between"
+                radius="card"
+                border="default"
+                surface="subtle"
+                padding="lg"
+              >
+                <Inline gap="md" wrap align="center">
                   <ShieldCheck className="h-4 w-4 text-bpim-primary" />
-                  <span className="text-sm font-bold text-bpim-text">
-                    {t("viewPermissions.title")}
-                  </span>
+                  <Text variant="strong">{t("viewPermissions.title")}</Text>
                   <Badge
                     variant="secondary"
                     className="px-1.5 text-[10px] font-bold"
@@ -96,27 +111,36 @@ export default function FollowPage({
                   >
                     {t("viewPermissions.badge.pending")} {requests.length}
                   </Badge>
-                </div>
+                </Inline>
                 <Button
                   size="sm"
-                  className="h-8 shrink-0 px-4 text-xs font-bold"
+                  height="8"
+                  noShrink
+                  paddingX="xl"
                   onClick={() => setIsPermissionsOpen(true)}
+                  weight="bold"
                 >
                   {t("common.manage")}
                 </Button>
-              </div>
+              </Inline>
             )}
             {isError ? (
               <FetchErrorState error={isError} />
             ) : users.length === 0 && !isLoading ? (
-              <div className="flex flex-col items-center justify-center py-16 gap-2">
-                <p className="text-sm font-bold text-bpim-muted">
+              <Stack gap="md" align="center" justify="center" paddingY="8xl">
+                <Text
+                  variant="inherit"
+                  as="p"
+                  size="sm"
+                  weight="bold"
+                  color="muted"
+                >
                   {t("profile.follow.noUsers")}
-                </p>
-              </div>
+                </Text>
+              </Stack>
             ) : (
-              <div className="flex flex-col gap-6">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <Stack gap="3xl">
+                <Grid gap="xl" columns={1} mdColumns={2}>
                   {users.map((followUser) => (
                     <UserFollowCard
                       key={followUser.userId}
@@ -124,31 +148,38 @@ export default function FollowPage({
                       permission={permissionOf(followUser.userId)}
                     />
                   ))}
-                </div>
+                </Grid>
 
                 {!isReachingEnd && (
-                  <div className="flex justify-center pt-4">
+                  <Inline
+                    paddingTop="xl"
+                    gap="none"
+                    align="stretch"
+                    justify="center"
+                  >
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={loadMore}
                       disabled={isLoading}
-                      className="text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text"
+                      foreground="muted"
+                      hoverBackground="overlay-muted"
+                      hoverForeground="text"
                     >
                       {isLoading ? (
                         <LoadingSpinner size="sm" className="mr-2" />
                       ) : null}
                       {t("profile.follow.loadMore")}
                     </Button>
-                  </div>
+                  </Inline>
                 )}
 
                 {isLoading && users.length === 0 && (
                   <SectionLoader className="py-10" />
                 )}
-              </div>
+              </Stack>
             )}
-          </div>
+          </Stack>
         </div>
       </div>
       <ViewPermissionsModal

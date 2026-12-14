@@ -10,6 +10,8 @@ import DifficultyBadge from "../DifficultyBadge";
 import OptimizationStepCard from "../OptimizationStepCard";
 import SongTargetModal from "./SongTargetModal";
 import type { CustomGoalTargetInput } from "./SongTargetModal/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface CustomGoalCreatorUiProps {
   targets: CustomGoalTargetInput[];
@@ -45,14 +47,22 @@ const TargetRow = ({
   const { t } = useTranslation();
   if (!step) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
-        <div className="flex min-w-0 items-center gap-2">
+      <Inline
+        gap="md"
+        align="center"
+        justify="between"
+        radius="prominent"
+        border="default"
+        surface="base"
+        padding="xl"
+      >
+        <Inline gap="md" align="center" minWidth="0">
           <DifficultyBadge difficulty={target.difficulty} />
-          <span className="truncate text-sm font-bold text-bpim-text">
+          <Text variant="strong" truncate>
             {target.title}
-          </span>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
+          </Text>
+        </Inline>
+        <Inline gap="xs" align="center" noShrink>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -64,14 +74,16 @@ const TargetRow = ({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
+            foreground="muted"
+            hoverForeground="danger"
+            hoverBackground="danger-soft"
             onClick={onRemove}
             aria-label={t("common.delete")}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
-        </div>
-      </div>
+        </Inline>
+      </Inline>
     );
   }
 
@@ -108,22 +120,36 @@ const CustomGoalCreatorUi = ({
       : 0.01;
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       {!isEditing && (
-        <button
+        <Button
           onClick={onBack}
-          className="flex items-center gap-1 self-start text-xs text-bpim-muted hover:text-bpim-text"
+          self="start"
+          textSize="xs"
+          foreground="muted"
+          hoverForeground="text"
+          display="flex"
+          align="center"
+          gap="xs"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("optimizer.customGoal.backToSelect")}
-        </button>
+        </Button>
       )}
 
-      <div className="flex flex-col gap-2">
+      <Stack gap="md">
         {targets.length === 0 && (
-          <p className="rounded-xl border border-dashed border-bpim-border py-8 text-center text-xs text-bpim-subtle">
+          <Text
+            paddingY="4xl"
+            className="rounded-xl border border-dashed border-bpim-border"
+            variant="inherit"
+            as="p"
+            size="xs"
+            color="subtle"
+            align="center"
+          >
             {t("optimizer.customGoal.empty")}
-          </p>
+          </Text>
         )}
         {targets.map((target, index) => (
           <TargetRow
@@ -135,29 +161,35 @@ const CustomGoalCreatorUi = ({
             onRemove={() => onRemove(index)}
           />
         ))}
-      </div>
+      </Stack>
 
-      <Button variant="outline" onClick={onAddClick} className="w-full gap-1.5">
+      <Button variant="outline" onClick={onAddClick} gap="sm" fullWidth>
         <Plus className="h-4 w-4" />
         {t("optimizer.customGoal.addSong")}
       </Button>
 
       {targets.length > 0 && (
-        <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
-          <p className="text-xs font-bold text-bpim-muted">
+        <Stack
+          gap="lg"
+          radius="card"
+          border="default"
+          surface="base"
+          padding="xl"
+        >
+          <Text as="p" variant="muted-strong-small">
             {t("optimizer.customGoal.bpiImpact")}
-          </p>
+          </Text>
           {previewError ? (
-            <p className="text-xs text-bpim-danger">
+            <Text variant="inherit" as="p" size="xs" color="danger">
               {t("optimizer.customGoal.previewFailed")}
-            </p>
+            </Text>
           ) : isPreviewLoading || !preview ? (
-            <div className="flex items-center gap-2 text-bpim-muted">
+            <Inline foreground="muted" gap="md" align="center">
               <CircleDashed className="h-4 w-4 animate-spin" />
-              <span className="text-xs">
+              <Text variant="inherit" size="xs">
                 {t("optimizer.customGoal.calculating")}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           ) : (
             <BpiJourneyBar
               current={preview.currentTotalBpi}
@@ -165,7 +197,7 @@ const CustomGoalCreatorUi = ({
               showAchievedState={false}
             />
           )}
-        </div>
+        </Stack>
       )}
 
       <SongTargetModal
@@ -175,7 +207,7 @@ const CustomGoalCreatorUi = ({
         initialTarget={editingTarget}
         currentScores={currentScores}
       />
-    </div>
+    </Stack>
   );
 };
 

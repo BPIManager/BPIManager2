@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import dayjs from "@/lib/dayjs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 /** 閲覧権限の管理モーダルの1行（アバター・名前・補足の日時・操作ボタン） */
 export const PermissionRow = ({
@@ -17,17 +19,26 @@ export const PermissionRow = ({
   date: string;
   actions: ReactNode;
 }) => (
-  <div className="flex items-center gap-3 border-b border-bpim-border p-3 last:border-b-0">
+  <Inline
+    borderSide="bottom"
+    lastChildBorderBottom="none"
+    gap="lg"
+    align="center"
+    border="default"
+    padding="lg"
+  >
     <Avatar className="h-9 w-9 shrink-0 border border-bpim-border">
       <AvatarImage src={image ?? ""} alt={name} />
       <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>
     </Avatar>
-    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span className="truncate text-sm font-bold text-bpim-text">{name}</span>
-      <span className="text-[10px] text-bpim-muted">
-        {dayjs(date).fromNow()}
-      </span>
-    </div>
-    <div className="flex shrink-0 gap-2">{actions}</div>
-  </div>
+    <Stack gap="micro" minWidth="0" grow>
+      <Text variant="strong" truncate>
+        {name}
+      </Text>
+      <Text variant="caption">{dayjs(date).fromNow()}</Text>
+    </Stack>
+    <Inline gap="md" align="stretch" noShrink>
+      {actions}
+    </Inline>
+  </Inline>
 );

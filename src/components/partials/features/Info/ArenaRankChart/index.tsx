@@ -10,15 +10,16 @@ import {
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
 
 function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
   const c = useChartColors();
   const { t } = useTranslation();
   return (
     <DashboardCard className="h-80 flex flex-col">
-      <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted shrink-0">
+      <Text as="h3" variant="section-eyebrow" marginBottom="lg" noShrink>
         {t("siteInfo.arenaRank.title")}
-      </h3>
+      </Text>
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
@@ -26,7 +27,11 @@ function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
             layout="vertical"
             margin={{ top: 0, right: 16, left: 8, bottom: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke={c.grid} horizontal={false} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={c.grid}
+              horizontal={false}
+            />
             <XAxis
               type="number"
               stroke={c.muted}

@@ -1,7 +1,8 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -21,57 +22,81 @@ const SongFilter = ({
   const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Inline gapX="3xl" gapY="lg" wrap align="center">
+        <Inline gapX="xl" gapY="md" wrap align="center">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="muted"
+            tracking="widest"
+            transform="uppercase"
+            noShrink
+          >
             {t("rivals.analysis.level")}
-          </span>
+          </Text>
           {LEVELS.map((level) => {
             const active = selectedLevels.has(level);
             return (
-              <div key={level} className="flex items-center gap-1.5">
+              <Inline key={level} gap="sm" align="center">
                 <Checkbox
                   id={`filter-level-${level}`}
                   checked={active}
                   onCheckedChange={() => onLevelToggle(level)}
                   className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
                 />
-                <Label
+                <Text
+                  as="label"
                   htmlFor={`filter-level-${level}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
+                  cursor="pointer"
+                  size="xs"
+                  weight="bold"
+                  color="text"
                 >
                   ☆{level}
-                </Label>
-              </div>
+                </Text>
+              </Inline>
             );
           })}
-        </div>
+        </Inline>
         <div className="h-4 w-px bg-bpim-border" />
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+        <Inline gapX="xl" gapY="md" wrap align="center">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="muted"
+            tracking="widest"
+            transform="uppercase"
+            noShrink
+          >
             {t("rivals.analysis.difficulty")}
-          </span>
+          </Text>
           {DIFFICULTIES.map((diff) => {
             const active = selectedDifficulties.has(diff);
             return (
-              <div key={diff} className="flex items-center gap-1.5">
+              <Inline key={diff} gap="sm" align="center">
                 <Checkbox
                   id={`filter-diff-${diff}`}
                   checked={active}
                   onCheckedChange={() => onDifficultyToggle(diff)}
                   className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
                 />
-                <Label
+                <Text
+                  as="label"
                   htmlFor={`filter-diff-${diff}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
+                  cursor="pointer"
+                  size="xs"
+                  weight="bold"
+                  color="text"
                 >
                   {diff}
-                </Label>
-              </div>
+                </Text>
+              </Inline>
             );
           })}
-        </div>
-      </div>
+        </Inline>
+      </Inline>
     </div>
   );
 };

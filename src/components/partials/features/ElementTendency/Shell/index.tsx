@@ -7,6 +7,8 @@ import UserProfileLayout from "@/components/partials/common/Profile/Layout/layou
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface TendencyShellProps {
   userId: string;
@@ -16,14 +18,23 @@ interface TendencyShellProps {
 }
 
 /** 譜面傾向別実力分析のページの殻。自分のページとほかのユーザーのページで外枠を変える */
-function TendencyShell({ userId, title, description, children }: TendencyShellProps) {
+function TendencyShell({
+  userId,
+  title,
+  description,
+  children,
+}: TendencyShellProps) {
   const isOwn = useIsOwnProfile(userId);
 
   if (isOwn) {
     return (
       <DashboardLayout>
         <Meta title={title} noIndex />
-        <PageHeading icon={PageHeadingIcon} title={title} description={description} />
+        <PageHeading
+          icon={PageHeadingIcon}
+          title={title}
+          description={description}
+        />
         <PageContainer>{children}</PageContainer>
       </DashboardLayout>
     );
@@ -32,10 +43,14 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6">
-        <h1 className="text-sm font-bold text-bpim-text">{title}</h1>
-        {children}
-      </section>
+      <Stack asChild gap="xl">
+        <section className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6">
+          <Text as="h1" variant="strong">
+            {title}
+          </Text>
+          {children}
+        </section>
+      </Stack>
     </UserProfileLayout>
   );
 }

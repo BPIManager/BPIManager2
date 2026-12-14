@@ -1,6 +1,9 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { btnActive, btnBase, btnDisabled } from "./_shared";
+import { Inline, Grid } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 export const MonthGrid = ({
   calendarYear,
@@ -32,11 +35,12 @@ export const MonthGrid = ({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <button
+      <Inline gap="none" align="center" justify="between" marginBottom="md">
+        <Button
           onClick={onPrevYear}
           disabled={!canPrevYear}
-          className="rounded p-1 transition-colors"
+          transition="colors"
+          padding="xs"
           style={{
             color: canPrevYear
               ? "rgba(255,255,255,0.5)"
@@ -44,17 +48,20 @@ export const MonthGrid = ({
           }}
         >
           <ChevronLeft className="h-3.5 w-3.5" />
-        </button>
-        <span
-          className="text-xs font-bold"
+        </Button>
+        <Text
           style={{ color: "rgba(255,255,255,0.7)" }}
+          variant="inherit"
+          size="xs"
+          weight="bold"
         >
           {tFormat("monthlyReview.period.yearLabel", { year: calendarYear })}
-        </span>
-        <button
+        </Text>
+        <Button
           onClick={onNextYear}
           disabled={!canNextYear}
-          className="rounded p-1 transition-colors"
+          transition="colors"
+          padding="xs"
           style={{
             color: canNextYear
               ? "rgba(255,255,255,0.5)"
@@ -62,10 +69,10 @@ export const MonthGrid = ({
           }}
         >
           <ChevronRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
+        </Button>
+      </Inline>
 
-      <div className="grid grid-cols-4 gap-1.5">
+      <Grid gap="sm" columns={4}>
         {Array.from({ length: 12 }, (_, i) => {
           const m = String(i + 1).padStart(2, "0");
           const monthStr = `${calendarYear}-${m}`;
@@ -75,11 +82,13 @@ export const MonthGrid = ({
             currentPeriod === monthStr &&
             version === currentVersion;
           return (
-            <button
+            <Button
               key={m}
               onClick={() => hasData && onMonthClick(monthStr)}
               disabled={!hasData}
-              className="rounded-md py-1.5 text-xs font-bold transition-all"
+              textSize="xs"
+              transition="all"
+              paddingY="sm"
               style={
                 isSelected
                   ? {
@@ -102,12 +111,13 @@ export const MonthGrid = ({
                 !isSelected &&
                 (e.currentTarget.style.background = "transparent")
               }
+              weight="bold"
             >
               {monthLabels[i]}
-            </button>
+            </Button>
           );
         })}
-      </div>
+      </Grid>
     </div>
   );
 };

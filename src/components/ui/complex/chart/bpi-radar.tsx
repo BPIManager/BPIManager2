@@ -10,6 +10,8 @@
 import { useId, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const RadarDefs = ({
   primaryColor,
@@ -119,51 +121,74 @@ const RadarCustomTooltip = ({
 
   return (
     <div className="min-w-40 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold text-bpim-text uppercase">
+      <Stack gap="xs">
+        <Text
+          variant="inherit"
+          as="p"
+          size="xs"
+          weight="bold"
+          color="text"
+          transform="uppercase"
+        >
           {data.category}
-        </p>
+        </Text>
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <Inline gap="none" align="center" justify="between">
+          <Inline gap="md" align="center">
             <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
+            <Text variant="inherit" size="xs" weight="bold" color="primary">
               {labels?.me ?? "YOU"}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="font-mono text-xs font-bold text-bpim-text">
+            </Text>
+          </Inline>
+          <Inline gap="xs" align="center">
+            <Text variant="strong-small" family="mono">
               {meVal.toFixed(digits)}
-            </span>
+            </Text>
             {data.isMeMax && (
-              <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+              <Text
+                paddingX="xs"
+                paddingY="micro"
+                className="rounded bg-bpim-primary"
+                variant="inherit"
+                size="8px"
+                weight="bold"
+                color="background"
+              >
                 BEST
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Inline>
 
         {hasRival && (
           <>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            <Inline gap="none" align="center" justify="between">
+              <Inline gap="md" align="center">
                 <div className="h-2 w-2 rounded-full bg-bpim-warning" />
-                <span className="text-xs font-bold text-bpim-warning">
+                <Text variant="inherit" size="xs" weight="bold" color="warning">
                   {labels?.rival ?? "RIVAL"}
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="font-mono text-xs font-bold text-bpim-text">
+                </Text>
+              </Inline>
+              <Inline gap="xs" align="center">
+                <Text variant="strong-small" family="mono">
                   {rivalVal.toFixed(digits)}
-                </span>
+                </Text>
                 {data.isRivalMax && (
-                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+                  <Text
+                    paddingX="xs"
+                    paddingY="micro"
+                    className="rounded bg-bpim-warning"
+                    variant="inherit"
+                    size="8px"
+                    weight="bold"
+                    color="background"
+                  >
                     BEST
-                  </span>
+                  </Text>
                 )}
-              </div>
-            </div>
+              </Inline>
+            </Inline>
 
             <div
               className={cn(
@@ -171,7 +196,9 @@ const RadarCustomTooltip = ({
                 meVal >= rivalVal ? "bg-bpim-success/20" : "bg-bpim-danger/20",
               )}
             >
-              <p
+              <Text
+                variant="inherit"
+                as="p"
                 className={cn(
                   "text-[9px] font-bold",
                   meVal >= rivalVal ? "text-bpim-success" : "text-bpim-danger",
@@ -182,11 +209,11 @@ const RadarCustomTooltip = ({
                   : meVal >= rivalVal
                     ? `WIN (+${(meVal - rivalVal).toFixed(2)})`
                     : `LOSE (${(meVal - rivalVal).toFixed(2)})`}
-              </p>
+              </Text>
             </div>
           </>
         )}
-      </div>
+      </Stack>
     </div>
   );
 };
@@ -270,7 +297,13 @@ export const BpiRadarPlot = ({
     <div className="relative h-full w-full overflow-clip">
       <RadarDefs id={id} primaryColor={c.primary} warningColor={c.warning} />
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart cx="50%" cy="50%" outerRadius={compact ? "86%" : "66%"} data={chartData} accessibilityLayer={!compact}>
+        <RadarChart
+          cx="50%"
+          cy="50%"
+          outerRadius={compact ? "86%" : "66%"}
+          data={chartData}
+          accessibilityLayer={!compact}
+        >
           <PolarGrid stroke={`${c.grid}`} />
           {!compact && (
             <PolarAngleAxis
@@ -280,7 +313,7 @@ export const BpiRadarPlot = ({
           )}
           <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
 
-          {(!compact) && (
+          {!compact && (
             <Tooltip
               content={<RadarCustomTooltip labels={labels} />}
               cursor={false}
@@ -297,7 +330,11 @@ export const BpiRadarPlot = ({
               fill={`url(#${id}-radarMeGradient)`}
               fillOpacity={1}
               dot={
-                <CustomDot id={id} primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  id={id}
+                  primaryColor={c.primary}
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!compact}
             />
@@ -312,7 +349,11 @@ export const BpiRadarPlot = ({
               fill={`url(#${id}-radarRivalGradient)`}
               fillOpacity={0.6}
               dot={
-                <CustomDot id={id} primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  id={id}
+                  primaryColor={c.primary}
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!compact}
             />
@@ -324,5 +365,9 @@ export const BpiRadarPlot = ({
 };
 
 export default function BpiRadar(props: BpiRadarProps) {
-  return <figure aria-label="BPI レーダー" className="h-80 min-w-0"><BpiRadarPlot {...props} /></figure>;
+  return (
+    <figure aria-label="BPI レーダー" className="h-80 min-w-0">
+      <BpiRadarPlot {...props} />
+    </figure>
+  );
 }

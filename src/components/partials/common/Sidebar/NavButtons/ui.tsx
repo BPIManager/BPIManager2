@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface SidebarMenuItem {
   label: string;
@@ -54,11 +56,11 @@ export const MenuItemButton = ({
         router.asPath.startsWith(item.href + "?"));
 
   const content = (
-    <div className="flex w-full items-center gap-3">
+    <Inline gap="lg" align="center" fullWidth>
       <item.icon className="h-5 w-5 shrink-0" />
-      <span className={labelCn} style={labelStyle}>
+      <Text variant="inherit" as="span" className={labelCn} style={labelStyle}>
         {item.label}
-      </span>
+      </Text>
       {item.isBeta && (
         <Badge
           variant="secondary"
@@ -86,7 +88,7 @@ export const MenuItemButton = ({
           className={cn("h-3 w-3 shrink-0 opacity-40", showBlock)}
         />
       )}
-    </div>
+    </Inline>
   );
 
   return (
@@ -95,25 +97,28 @@ export const MenuItemButton = ({
       variant={isActive ? "secondary" : "ghost"}
       size="sm"
       className={cn(
-        "w-full justify-start px-3 transition-all",
-        isNested
-          ? expanded
-            ? "pl-9"
-            : "pl-3 group-hover/sidebar:pl-9"
-          : "pl-3",
-        isActive
-          ? "bg-bpim-overlay/60 font-bold"
-          : "font-bold text-bpim-text",
-        item.isComingSoon && "opacity-50 cursor-not-allowed",
+        "",
+        isNested ? (expanded ? "pl-9" : "group-hover/sidebar:pl-9") : "",
+        isActive ? "" : "",
+        item.isComingSoon && "cursor-not-allowed",
       )}
+      fullWidth={true}
+      justify={"start"}
+      paddingX={"lg"}
+      transition={"all"}
+      paddingLeft={!isNested ? "lg" : isNested && !expanded ? "lg" : undefined}
+      background={isActive ? "overlay-strong" : undefined}
+      textWeight={!isActive ? "bold" : isActive ? "bold" : undefined}
+      foreground={!isActive ? "text" : undefined}
+      opacity={item.isComingSoon ? 50 : undefined}
       onClick={item.isComingSoon ? undefined : onClose}
     >
       {item.isComingSoon ? (
         content
       ) : item.onSelect ? (
-        <button type="button" onClick={item.onSelect}>
+        <Button type="button" onClick={item.onSelect}>
           {content}
-        </button>
+        </Button>
       ) : item.isExternal ? (
         <a href={item.href} target="_blank" rel="noopener noreferrer">
           {content}

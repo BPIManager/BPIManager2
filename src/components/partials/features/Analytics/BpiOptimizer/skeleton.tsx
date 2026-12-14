@@ -1,24 +1,30 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const BpiOptimizerSkeleton = () => (
-  <div className="flex flex-col gap-3">
+  <Stack gap="lg">
     {Array.from({ length: 5 }).map((_, i) => (
-      <div
+      <Inline
         key={i}
-        className="flex items-center gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-3"
+        gap="lg"
+        align="center"
+        radius="card"
+        border="default"
+        surface="base"
+        padding="lg"
       >
         <Skeleton className="h-7 w-7 rounded-full shrink-0" />
-        <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+        <Stack gap="sm" grow minWidth="0">
           <Skeleton className="h-4 w-3/5" />
           <Skeleton className="h-3 w-2/5" />
-        </div>
-        <div className="flex flex-col gap-1 items-end shrink-0">
+        </Stack>
+        <Stack gap="xs" align="end" noShrink>
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-3 w-16" />
-        </div>
-      </div>
+        </Stack>
+      </Inline>
     ))}
-  </div>
+  </Stack>
 );
 
 export default BpiOptimizerSkeleton;

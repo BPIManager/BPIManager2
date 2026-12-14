@@ -11,6 +11,9 @@ import type { UserRoleInfo } from "@/types/users/profile";
 import ArenaClassBadge from "../value/arena-class-badge";
 import MiniBpiRadar from "../chart/mini-bpi-radar";
 import type { BpiRadarProps } from "../chart/bpi-radar";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 export interface RivalCardProps {
   player: {
@@ -20,7 +23,12 @@ export interface RivalCardProps {
     arenaClass?: string | null;
     totalBpi: number;
     updatedText?: string;
-    role?: UserRoleInfo & { label: string; detail: string; href: string; linkLabel: string };
+    role?: UserRoleInfo & {
+      label: string;
+      detail: string;
+      href: string;
+      linkLabel: string;
+    };
   };
   comparison: {
     radar: BpiRadarProps["data"];
@@ -32,14 +40,27 @@ export interface RivalCardProps {
   onOpen: () => void;
 }
 
-export default function RivalCard({ player, comparison, onOpen }: RivalCardProps) {
-  const { name, profileImage, iidxId, arenaClass, totalBpi, updatedText, role } = player;
+export default function RivalCard({
+  player,
+  comparison,
+  onOpen,
+}: RivalCardProps) {
+  const {
+    name,
+    profileImage,
+    iidxId,
+    arenaClass,
+    totalBpi,
+    updatedText,
+    role,
+  } = player;
   const { radar, viewerRadar, metric, results, comment } = comparison;
   const difference = metric?.difference ?? 0;
   const DifferenceIcon = difference > 0 ? ArrowUpRight : ArrowDownRight;
   const roleIcon = role && ROLE_ICON[role.role];
   const RoleIcon = roleIcon?.icon;
-  const share = (count: number) => results?.totalCount ? (count / results.totalCount) * 100 : 0;
+  const share = (count: number) =>
+    results?.totalCount ? (count / results.totalCount) * 100 : 0;
 
   return (
     <article
@@ -48,69 +69,186 @@ export default function RivalCard({ player, comparison, onOpen }: RivalCardProps
         role && getRoleCardStyle(role),
       )}
     >
-      <span aria-hidden className="pointer-events-none absolute inset-y-2 left-0 w-0.75 rounded-r" style={{ backgroundColor: getBpiColorStyle(totalBpi).bg }} />
-      <div className="min-w-0 space-y-3">
-        <div className="flex items-start gap-2">
-          <Avatar className="size-9 shrink-0 border border-bpim-border">
-            <AvatarImage src={profileImage ?? ""} loading="lazy" />
-            <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <button type="button" onClick={onOpen} className="truncate text-left text-sm font-bold text-bpim-text before:absolute before:inset-0 before:rounded-2xl focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-bpim-primary">
-                {name}
-              </button>
-              {role && RoleIcon && (
-                <Popover.Root>
-                  <Popover.Trigger aria-label={role.label} className={cn("relative rounded-full border border-current p-0.5", roleIcon.color)}>
-                    <RoleIcon className="size-3" />
-                  </Popover.Trigger>
-                  <Popover.Portal>
-                    <Popover.Content className="z-50 flex max-w-60 flex-col gap-2 rounded-md border border-bpim-border bg-bpim-surface p-3 text-xs text-bpim-text shadow-lg" sideOffset={6}>
-                      <span className="font-bold">{role.label}</span>
-                      <span>{role.detail}</span>
-                      <a href={role.href} className="text-bpim-primary underline">{role.linkLabel}</a>
-                    </Popover.Content>
-                  </Popover.Portal>
-                </Popover.Root>
-              )}
+      <Text
+        variant="inherit"
+        as="span"
+        aria-hidden
+        className="pointer-events-none absolute inset-y-2 left-0 w-0.75 rounded-r"
+        style={{ backgroundColor: getBpiColorStyle(totalBpi).bg }}
+      />
+      <Stack asChild gap="lg">
+        <div className="min-w-0">
+          <Inline gap="md" align="start">
+            <Avatar className="size-9 shrink-0 border border-bpim-border">
+              <AvatarImage src={profileImage ?? ""} loading="lazy" />
+              <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <Inline gap="sm" align="center">
+                <Button
+                  type="button"
+                  onClick={onOpen}
+                  focusOverlay="primary"
+                  textSize="sm"
+                  foreground="text"
+                  truncate
+                  textAlign="left"
+                  weight="bold"
+                >
+                  {name}
+                </Button>
+                {role && RoleIcon && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      aria-label={role.label}
+                      className={cn(
+                        "relative rounded-full border border-current p-0.5",
+                        roleIcon.color,
+                      )}
+                    >
+                      <RoleIcon className="size-3" />
+                    </Popover.Trigger>
+                    <Popover.Portal>
+                      <Popover.Content
+                        className="z-50 flex max-w-60 flex-col gap-2 rounded-md border border-bpim-border bg-bpim-surface p-3 text-xs text-bpim-text shadow-lg"
+                        sideOffset={6}
+                      >
+                        <Text variant="inherit" weight="bold">
+                          {role.label}
+                        </Text>
+                        <span>{role.detail}</span>
+                        <Text
+                          href={role.href}
+                          underline
+                          variant="inherit"
+                          as="a"
+                          color="primary"
+                        >
+                          {role.linkLabel}
+                        </Text>
+                      </Popover.Content>
+                    </Popover.Portal>
+                  </Popover.Root>
+                )}
+              </Inline>
+              <Inline gap="sm" wrap align="center" marginTop="xs">
+                <ArenaClassBadge arenaClass={arenaClass} />
+                <Text variant="supporting" family="mono">
+                  ID {formatIIDXId(iidxId ?? "")}
+                </Text>
+              </Inline>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <ArenaClassBadge arenaClass={arenaClass} />
-              <span className="font-mono text-xs text-bpim-muted">ID {formatIIDXId(iidxId ?? "")}</span>
-            </div>
+          </Inline>
+          <div>
+            <Text
+              variant="inherit"
+              as="p"
+              size="xs"
+              weight="medium"
+              color="muted"
+              transform="uppercase"
+            >
+              {metric?.label ?? "TOTAL BPI"}
+            </Text>
+            <Inline asChild wrap align="baseline" gap="md">
+              <Text
+                variant="inherit"
+                as="p"
+                size="xl"
+                weight="bold"
+                color="text"
+                family="mono"
+              >
+                {(metric?.value ?? totalBpi).toFixed(2)}
+                {metric && (
+                  <Text
+                    variant="inherit"
+                    as="span"
+                    className={cn(
+                      "inline-flex items-center gap-0.5 text-xs",
+                      difference > 0
+                        ? "text-bpim-success"
+                        : difference < 0
+                          ? "text-bpim-danger"
+                          : "text-bpim-muted",
+                    )}
+                  >
+                    {difference !== 0 && (
+                      <DifferenceIcon aria-hidden className="size-3" />
+                    )}
+                    {difference > 0 ? "+" : ""}
+                    {difference.toFixed(2)}
+                  </Text>
+                )}
+              </Text>
+            </Inline>
           </div>
+          {results && (
+            <Stack asChild gap="xs">
+              <div>
+                <Inline
+                  textSize="xs"
+                  textWeight="medium"
+                  gapX="md"
+                  wrap
+                  align="stretch"
+                  justify="between"
+                >
+                  <Text variant="inherit" color="success">
+                    WIN {results.win}
+                  </Text>
+                  <Text variant="inherit" color="muted">
+                    LOSE {results.lose}
+                  </Text>
+                </Inline>
+                <Inline
+                  aria-hidden
+                  overflow="hidden"
+                  height="1.5"
+                  gap="none"
+                  align="stretch"
+                  radius="full"
+                  surface="raised"
+                >
+                  <div
+                    className="bg-bpim-success"
+                    style={{ width: `${share(results.win)}%` }}
+                  />
+                  <div
+                    className="bg-bpim-muted/40"
+                    style={{ width: `${share(results.draw)}%` }}
+                  />
+                  <div
+                    className="bg-bpim-danger"
+                    style={{ width: `${share(results.lose)}%` }}
+                  />
+                </Inline>
+                <Inline asChild wrap justify="between" gapX="md">
+                  <Text as="p" variant="supporting">
+                    <span>{share(results.win).toFixed(1)}% Win</span>
+                    <span>{results.totalCount} Songs</span>
+                  </Text>
+                </Inline>
+              </div>
+            </Stack>
+          )}
+          {comment !== undefined && (
+            <Text as="div" variant="supporting">
+              <Text variant="inherit" as="p" weight="medium">
+                COMMENT
+              </Text>
+              <Text as="p" variant="inherit" lineClamp={2} wrap="anywhere">
+                {comment || "-"}
+              </Text>
+            </Text>
+          )}
+          {updatedText && (
+            <Text as="p" variant="supporting">
+              {updatedText}
+            </Text>
+          )}
         </div>
-        <div>
-          <p className="text-xs font-medium uppercase text-bpim-muted">{metric?.label ?? "TOTAL BPI"}</p>
-          <p className="flex flex-wrap items-baseline gap-2 font-mono text-xl font-bold text-bpim-text">
-            {(metric?.value ?? totalBpi).toFixed(2)}
-            {metric && (
-              <span className={cn("inline-flex items-center gap-0.5 text-xs", difference > 0 ? "text-bpim-success" : difference < 0 ? "text-bpim-danger" : "text-bpim-muted")}>
-                {difference !== 0 && <DifferenceIcon aria-hidden className="size-3" />}
-                {difference > 0 ? "+" : ""}{difference.toFixed(2)}
-              </span>
-            )}
-          </p>
-        </div>
-        {results && (
-          <div className="space-y-1">
-            <div className="flex flex-wrap justify-between gap-x-2 text-xs font-medium">
-              <span className="text-bpim-success">WIN {results.win}</span><span className="text-bpim-muted">LOSE {results.lose}</span>
-            </div>
-            <div aria-hidden className="flex h-1.5 overflow-hidden rounded-full bg-bpim-surface-2">
-              <div className="bg-bpim-success" style={{ width: `${share(results.win)}%` }} />
-              <div className="bg-bpim-muted/40" style={{ width: `${share(results.draw)}%` }} />
-              <div className="bg-bpim-danger" style={{ width: `${share(results.lose)}%` }} />
-            </div>
-            <p className="flex flex-wrap justify-between gap-x-2 text-xs text-bpim-muted">
-              <span>{share(results.win).toFixed(1)}% Win</span><span>{results.totalCount} Songs</span>
-            </p>
-          </div>
-        )}
-        {comment !== undefined && <div className="text-xs text-bpim-muted"><p className="font-medium">COMMENT</p><p className="line-clamp-2 wrap-anywhere">{comment || "-"}</p></div>}
-        {updatedText && <p className="text-xs text-bpim-muted">{updatedText}</p>}
-      </div>
+      </Stack>
       <div className="size-22.5 self-center rounded-xl border border-bpim-border bg-bpim-bg/40 sm:size-27.5 md:size-30">
         <MiniBpiRadar data={viewerRadar} rivalData={radar} />
       </div>

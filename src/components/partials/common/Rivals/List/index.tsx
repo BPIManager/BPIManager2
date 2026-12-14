@@ -18,6 +18,7 @@ import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const RivalListContainer = () => {
   const { user, isLoading: isCredentialLoading } = useUser();
@@ -34,7 +35,11 @@ const RivalListContainer = () => {
     setListId,
   } = useRivalListFilter();
 
-  const { rivals, isLoading, isError: error } = useRivalSummary({
+  const {
+    rivals,
+    isLoading,
+    isError: error,
+  } = useRivalSummary({
     userId: user?.userId || false,
     levels,
     difficulties,
@@ -58,10 +63,10 @@ const RivalListContainer = () => {
     if (!rivals.length) return rivals;
     return [...rivals].sort((a, b) => {
       if (sortOrder === "win_desc") {
-        return (b.stats.win - b.stats.lose) - (a.stats.win - a.stats.lose);
+        return b.stats.win - b.stats.lose - (a.stats.win - a.stats.lose);
       }
       if (sortOrder === "lose_desc") {
-        return (b.stats.lose - b.stats.win) - (a.stats.lose - a.stats.win);
+        return b.stats.lose - b.stats.win - (a.stats.lose - a.stats.win);
       }
       // updated_desc
       const ta = a.lastUpdated ? new Date(a.lastUpdated).getTime() : 0;
@@ -74,12 +79,13 @@ const RivalListContainer = () => {
 
   return (
     <>
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title="ライバル"
         description="フォロー中ライバルの一覧・リスト管理"
         rightElement={
           user && (
-            <div className="flex items-center gap-2">
+            <Inline gap="md" align="center">
               <Button
                 variant="outline"
                 size="sm"
@@ -93,14 +99,16 @@ const RivalListContainer = () => {
                 size="sm"
                 onClick={() => setIsEditMode((v) => !v)}
               >
-                {isEditMode ? t("rivals.list.editExit") : t("rivals.list.editEnter")}
+                {isEditMode
+                  ? t("rivals.list.editExit")
+                  : t("rivals.list.editEnter")}
               </Button>
-            </div>
+            </Inline>
           )
         }
       />
       <PageContainer>
-        <div className="flex w-full flex-col gap-8">
+        <Stack gap="4xl" fullWidth>
           {isEditMode ? (
             user && <RivalListEditRows userId={user.userId} lists={lists} />
           ) : (
@@ -124,7 +132,7 @@ const RivalListContainer = () => {
               />
             </>
           )}
-        </div>
+        </Stack>
       </PageContainer>
 
       {user && (

@@ -13,6 +13,8 @@ import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SongWithScore } from "@/types/songs/score";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const TopRankersList = ({
   userId,
@@ -58,7 +60,7 @@ const TopRankersList = ({
   }
 
   return (
-    <div className="flex w-full flex-col p-0">
+    <Stack gap="none" fullWidth padding="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -71,9 +73,9 @@ const TopRankersList = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <p className="p-6 text-center text-sm text-bpim-muted">
+        <Text padding="3xl" as="p" variant="muted" align="center">
           {t("topRankers.list.empty")}
-        </p>
+        </Text>
       )}
 
       <main className="flex-1">
@@ -109,7 +111,7 @@ const TopRankersList = ({
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
       />
-    </div>
+    </Stack>
   );
 };
 

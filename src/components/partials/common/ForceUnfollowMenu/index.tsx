@@ -59,7 +59,9 @@ const ForceUnfollowMenu = ({
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 shrink-0 rounded-full"
+            height="8"
+            width="8"
+            noShrink
             aria-label={t("common.moreActions")}
           >
             <MoreVertical className="h-4 w-4" />
@@ -69,16 +71,25 @@ const ForceUnfollowMenu = ({
           align="end"
           className="w-auto border-bpim-border bg-bpim-surface-2 p-1"
         >
-          <button
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-bpim-danger hover:bg-bpim-overlay"
+          <Button
+            textSize="sm"
+            foreground="danger"
+            hoverBackground="overlay-base"
+            display="flex"
+            align="center"
+            gap="md"
+            paddingX="lg"
+            paddingY="md"
+            textAlign="left"
             onClick={() => {
               setIsPopoverOpen(false);
               setIsConfirmOpen(true);
             }}
+            fullWidth
           >
             <UserX className="h-4 w-4" />
             {t("follow.forceUnfollow.action")}
-          </button>
+          </Button>
         </PopoverContent>
       </Popover>
 

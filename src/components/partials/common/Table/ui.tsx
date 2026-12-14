@@ -7,6 +7,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
 import ScoreList from "@/components/ui/complex/list/score-list";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export const getLampClass = (clearState: string | null | undefined) => {
   if (!clearState || clearState === "NO PLAY") return "bg-bpim-overlay";
@@ -40,24 +42,48 @@ export const DiffBadge = ({
   if (diff === undefined || diff === null) return null;
   if (diff > 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] font-bold text-green-400 mt-0.5">
+      <Text
+        as="span"
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="green-400"
+        marginTop="micro"
+        className="flex items-center gap-0.5"
+      >
         <TrendingUp className="h-2.5 w-2.5" />+
         {unit === "bpi" ? diff.toFixed(2) : diff}
-      </span>
+      </Text>
     );
   }
   if (diff < 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] font-bold text-red-400 mt-0.5">
+      <Text
+        as="span"
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="red-400"
+        marginTop="micro"
+        className="flex items-center gap-0.5"
+      >
         <TrendingDown className="h-2.5 w-2.5" />
         {unit === "bpi" ? diff.toFixed(2) : diff}
-      </span>
+      </Text>
     );
   }
   return (
-    <span className="flex items-center gap-0.5 text-[10px] font-bold text-bpim-muted mt-0.5">
-      <Minus className="h-2.5 w-2.5" />0
-    </span>
+    <Inline asChild align="center" gap="micro">
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="muted"
+        marginTop="micro"
+      >
+        <Minus className="h-2.5 w-2.5" />0
+      </Text>
+    </Inline>
   );
 };
 
@@ -71,7 +97,9 @@ export const DjRankLabels = ({
 }) => (
   <>
     {(["current", "next"] as const).map((mode) => (
-      <span
+      <Text
+        variant="inherit"
+        as="span"
         key={mode}
         className={cn(
           "text-[10px] text-bpim-text whitespace-nowrap leading-none font-mono max-[380px]:text-[9px]",
@@ -80,34 +108,51 @@ export const DjRankLabels = ({
         )}
       >
         {getDJRank(exScore, maxScore, { mode, output: "label" })}
-        <span className="ml-0.5 text-bpim-muted">
+        <Text variant="inherit" color="muted" marginStart="micro">
           {getDJRank(exScore, maxScore, { mode, output: "value" })}
-        </span>
-      </span>
+        </Text>
+      </Text>
     ))}
   </>
 );
 
-const SongList = ({ songs, compareVersion, onSongSelect, listRef }: {
+const SongList = ({
+  songs,
+  compareVersion,
+  onSongSelect,
+  listRef,
+}: {
   songs: SongWithScore[];
   compareVersion?: string;
   onSongSelect: (song: SongWithScore) => void;
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
   const { t } = useTranslation();
-  const comparison = compareVersion && compareVersion !== "none"
-    ? { previousLabel: t("table.prevLabel"), missingLabel: t("table.noData") }
-    : undefined;
-  return <div ref={listRef}><ScoreList
-    caption={t("page.profile.scoreList")}
-    songs={songs}
-    comparison={comparison}
-    onSongSelect={onSongSelect}
-    renderDetails={(song) => <>
-      {song.goal && <SongGoalProgress goal={song.goal} />}
-      {song.tendency && <SongTendencyBar tendency={song.tendency} exScore={song.exScore} />}
-    </>}
-  /></div>;
+  const comparison =
+    compareVersion && compareVersion !== "none"
+      ? { previousLabel: t("table.prevLabel"), missingLabel: t("table.noData") }
+      : undefined;
+  return (
+    <div ref={listRef}>
+      <ScoreList
+        caption={t("page.profile.scoreList")}
+        songs={songs}
+        comparison={comparison}
+        onSongSelect={onSongSelect}
+        renderDetails={(song) => (
+          <>
+            {song.goal && <SongGoalProgress goal={song.goal} />}
+            {song.tendency && (
+              <SongTendencyBar
+                tendency={song.tendency}
+                exScore={song.exScore}
+              />
+            )}
+          </>
+        )}
+      />
+    </div>
+  );
 };
 
 export default SongList;

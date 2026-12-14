@@ -1,10 +1,13 @@
-
-
 import { Rectangle } from "recharts";
 
 import { cn } from "@/lib/utils";
 
-import { SKILL_COLOR, ChartPoint } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  ChartPoint,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface TooltipProps {
   active?: boolean;
@@ -31,20 +34,37 @@ export const RatchetTooltip = ({
 
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-warning">
+      <Text
+        variant="inherit"
+        as="p"
+        size="10px"
+        weight="bold"
+        color="muted"
+        marginBottom="md"
+      >
+        {label}
+      </Text>
+      <Stack gap="xs">
+        <Inline gap="xl" align="center" justify="between">
+          <Text variant="inherit" size="xs" weight="bold" color="warning">
             {rawLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-warning">
+          </Text>
+          <Text
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            color="warning"
+            family="mono"
+          >
             {raw.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Inline>
         {rawDelta !== 0 && (
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-[10px] text-bpim-muted">{rawDeltaLabel}</span>
-            <span
+          <Inline gap="xl" align="center" justify="between">
+            <Text variant="caption">{rawDeltaLabel}</Text>
+            <Text
+              variant="inherit"
+              as="span"
               className={cn(
                 "font-mono text-xs font-bold",
                 rawDelta > 0 ? "text-bpim-success" : "text-bpim-danger",
@@ -52,48 +72,65 @@ export const RatchetTooltip = ({
             >
               {rawDelta > 0 ? "+" : ""}
               {rawDelta.toFixed(2)}
-            </span>
-          </div>
+            </Text>
+          </Inline>
         )}
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-primary">
+        <Inline gap="xl" align="center" justify="between">
+          <Text variant="inherit" size="xs" weight="bold" color="primary">
             {ratchetedLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-primary">
+          </Text>
+          <Text
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            color="primary"
+            family="mono"
+          >
             {ratcheted.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Inline>
         {gap < 0 && (
           <>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-bpim-muted">gap</span>
-              <span className="font-mono text-xs font-bold text-bpim-danger">
+            <Inline gap="xl" align="center" justify="between">
+              <Text variant="caption">gap</Text>
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="bold"
+                color="danger"
+                family="mono"
+              >
                 {gap.toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           </>
         )}
         {skill != null && (
           <>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span
-                className="text-xs font-bold"
+            <Inline gap="xl" align="center" justify="between">
+              <Text
                 style={{ color: SKILL_COLOR }}
+                variant="inherit"
+                size="xs"
+                weight="bold"
               >
                 {skillLabel}
-              </span>
-              <span
-                className="font-mono text-sm font-bold"
+              </Text>
+              <Text
                 style={{ color: SKILL_COLOR }}
+                variant="inherit"
+                size="sm"
+                weight="bold"
+                family="mono"
               >
                 {skill.toFixed(3)}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           </>
         )}
-      </div>
+      </Stack>
     </div>
   );
 };

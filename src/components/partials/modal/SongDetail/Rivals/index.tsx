@@ -21,6 +21,8 @@ import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export default function RivalsRanking({
   song,
@@ -52,12 +54,20 @@ export default function RivalsRanking({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4">
-        <div className="flex flex-col gap-2">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Stack gap="md">
+          <Text
+            as="label"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="widest"
+            color="muted"
+            transform="uppercase"
+          >
             Version
-          </label>
+          </Text>
           <Select value={version} onValueChange={setVersion}>
             <SelectTrigger className="w-full h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
               <SelectValue placeholder="Select version" />
@@ -70,7 +80,7 @@ export default function RivalsRanking({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
       </div>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "rivals" | "global")}>
@@ -116,6 +126,6 @@ export default function RivalsRanking({
           viewerRadar={viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Stack>
   );
 }

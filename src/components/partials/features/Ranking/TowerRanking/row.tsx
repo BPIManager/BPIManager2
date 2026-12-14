@@ -3,6 +3,8 @@ import { Lock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import type { TowerRankingEntry } from "@/types/users/ranking";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface TowerRankingRowProps {
   entry: TowerRankingEntry;
@@ -34,14 +36,30 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
         isClickable && "cursor-pointer hover:bg-bpim-overlay/60",
       )}
     >
-      <span className="w-7 shrink-0 text-right font-mono text-xs font-bold text-bpim-muted">
+      <Text
+        width="7"
+        variant="muted-strong-small"
+        align="right"
+        family="mono"
+        noShrink
+      >
         #{entry.rank}
-      </span>
+      </Text>
 
       {isPrivate ? (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
+        <Inline
+          height="7"
+          width="7"
+          gap="none"
+          align="center"
+          justify="center"
+          noShrink
+          radius="full"
+          border="default"
+          surface="subtle"
+        >
           <Lock className="h-3 w-3 text-bpim-muted" />
-        </div>
+        </Inline>
       ) : (
         <Avatar className="h-7 w-7 shrink-0 border border-bpim-border">
           <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
@@ -52,45 +70,86 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       )}
 
       <div className="min-w-0 flex-1">
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "block truncate text-xs font-bold",
             entry.isSelf ? "text-bpim-primary" : "text-bpim-text",
           )}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
-        </span>
+        </Text>
         {!isPrivate && entry.iidxId && (
-          <span className="text-[10px] text-bpim-muted">{entry.iidxId}</span>
+          <Text variant="caption">{entry.iidxId}</Text>
         )}
       </div>
 
-      <div className="flex items-center gap-1 shrink-0">
-        <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+      <Inline gap="xs" align="center" noShrink>
+        <Stack gap="none" align="center">
+          <Text
+            variant="inherit"
+            size="9px"
+            color="muted"
+            leading="none"
+            marginBottom="micro"
+          >
             合計
-          </span>
-          <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-border bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-text">
-            {entry.totalCount.toLocaleString()}
-          </div>
-        </div>
-        <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+          </Text>
+          <Inline
+            asChild
+            inline
+            align="center"
+            justify="center"
+            radius="sm"
+            border="default"
+            paddingX="sm"
+            paddingY="micro"
+          >
+            <Text
+              minWidth="11"
+              className="bg-bpim-overlay/40"
+              as="div"
+              variant="strong-small"
+              family="mono"
+            >
+              {entry.totalCount.toLocaleString()}
+            </Text>
+          </Inline>
+        </Stack>
+        <Stack gap="none" align="center">
+          <Text
+            variant="inherit"
+            size="9px"
+            color="muted"
+            leading="none"
+            marginBottom="micro"
+          >
             鍵盤
-          </span>
-          <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-primary bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-primary">
-            {entry.keyCount.toLocaleString()}
-          </div>
-        </div>
-        <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+          </Text>
+          <Inline asChild inline align="center" justify="center">
+            <div className="min-w-11 rounded-sm border border-bpim-primary bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-primary">
+              {entry.keyCount.toLocaleString()}
+            </div>
+          </Inline>
+        </Stack>
+        <Stack gap="none" align="center">
+          <Text
+            variant="inherit"
+            size="9px"
+            color="muted"
+            leading="none"
+            marginBottom="micro"
+          >
             スクラッチ
-          </span>
-          <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-warning bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-warning">
-            {entry.scratchCount.toLocaleString()}
-          </div>
-        </div>
-      </div>
+          </Text>
+          <Inline asChild inline align="center" justify="center">
+            <div className="min-w-11 rounded-sm border border-bpim-warning bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-warning">
+              {entry.scratchCount.toLocaleString()}
+            </div>
+          </Inline>
+        </Stack>
+      </Inline>
     </div>
   );
 };

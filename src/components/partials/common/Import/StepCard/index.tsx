@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface StepCardProps {
   /** 手順番号。省略すると番号バッジを出さない */
@@ -9,17 +11,31 @@ interface StepCardProps {
 
 /** インポート画面の入力・設定・実行を手順ごとの不透明カードにまとめる殻 */
 const StepCard = ({ step, title, children }: StepCardProps) => (
-  <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-surface p-4 md:p-6">
-    <div className="flex items-center gap-3">
-      {step !== undefined && (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-xs font-black text-white">
-          {step}
-        </span>
-      )}
-      <div className="text-sm font-bold text-bpim-text">{title}</div>
-    </div>
-    <div className="flex flex-col gap-2">{children}</div>
-  </section>
+  <Stack asChild gap="xl">
+    <section className="rounded-2xl border border-bpim-border bg-bpim-surface p-4 md:p-6">
+      <Inline gap="lg" align="center">
+        {step !== undefined && (
+          <Inline asChild align="center" justify="center" radius="full">
+            <Text
+              width="6"
+              className="h-6 bg-bpim-primary"
+              variant="inherit"
+              size="xs"
+              weight="black"
+              color="white"
+              noShrink
+            >
+              {step}
+            </Text>
+          </Inline>
+        )}
+        <Text as="div" variant="strong">
+          {title}
+        </Text>
+      </Inline>
+      <Stack gap="md">{children}</Stack>
+    </section>
+  </Stack>
 );
 
 export default StepCard;

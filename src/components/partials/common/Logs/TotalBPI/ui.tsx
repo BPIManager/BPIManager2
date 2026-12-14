@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const BatchTotalBpiCard = ({
   pagination,
@@ -44,8 +46,8 @@ const BatchTotalBpiCard = ({
 
   return (
     <DashboardCard className="mb-4 p-4 md:p-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
-        <div className="flex w-full items-center gap-4 md:w-auto">
+      <Stack gap="xl" rowAt="md" rowAlign="center" mdGap="5xl">
+        <Inline mdWidth="auto" gap="xl" align="center" fullWidth>
           <div
             className={cn("rounded-xl p-3 shrink-0", bpiBgClass, bpiColorClass)}
           >
@@ -55,20 +57,33 @@ const BatchTotalBpiCard = ({
               colorToken={bpiIconToken}
             />
           </div>
-        </div>
+        </Inline>
 
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            {t("logs.totalBpi.cardLabel")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
-            <span className="font-mono text-lg font-bold text-bpim-muted md:text-2xl">
+        <Stack gap="xs" align="start" grow fullWidth>
+          <Text variant="eyebrow">{t("logs.totalBpi.cardLabel")}</Text>
+          <Inline gap="md" wrap align="baseline" mdGap="lg">
+            <Text
+              mdSize="2xl"
+              variant="inherit"
+              size="lg"
+              weight="bold"
+              color="muted"
+              family="mono"
+            >
               {prevBpi.toFixed(2)}
-            </span>
+            </Text>
             <ChevronRight className="h-3 w-3 text-bpim-subtle" />
-            <span className="font-mono text-3xl font-bold text-bpim-text leading-none md:text-4xl">
+            <Text
+              mdSize="4xl"
+              variant="inherit"
+              size="3xl"
+              weight="bold"
+              color="text"
+              leading="none"
+              family="mono"
+            >
               {currentBpi.toFixed(2)}
-            </span>
+            </Text>
             <div
               className={cn(
                 "flex items-center gap-1 rounded-full px-2 py-0.5",
@@ -77,39 +92,41 @@ const BatchTotalBpiCard = ({
               )}
             >
               <BpiIcon className="h-3 w-3" />
-              <span className="font-mono text-xs font-bold">
+              <Text variant="inherit" size="xs" weight="bold" family="mono">
                 {bpiDiff >= 0 ? "+" : ""}
                 {bpiDiff.toFixed(2)}
-              </span>
+              </Text>
             </div>
-          </div>
-        </div>
+          </Inline>
+        </Stack>
 
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            {t("logs.estimatedRank.label")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
+        <Stack gap="xs" align="start" grow fullWidth>
+          <Text variant="eyebrow">{t("logs.estimatedRank.label")}</Text>
+          <Inline gap="md" wrap align="baseline" mdGap="lg">
             <div className="font-mono text-md font-bold text-bpim-muted md:text-xl">
               {prevRank.toLocaleString()}
-              <span className="ml-0.5 text-[10px]">{t("logs.rank.rankUnit")}</span>
+              <Text variant="inherit" size="10px" marginStart="micro">
+                {t("logs.rank.rankUnit")}
+              </Text>
             </div>
             <ChevronRight className="h-3 w-3 text-bpim-subtle" />
             <div className="font-mono text-2xl font-bold text-bpim-warning leading-none md:text-3xl">
               {currentRank.toLocaleString()}
-              <span className="ml-0.5 text-xs">{t("logs.rank.rankUnit")}</span>
+              <Text variant="inherit" size="xs" marginStart="micro">
+                {t("logs.rank.rankUnit")}
+              </Text>
             </div>
             {rankDiff !== 0 && (
               <div className={cn("flex items-center gap-1", rankColorClass)}>
                 <RankIcon className="h-3 w-3" />
-                <span className="font-mono text-xs font-bold">
+                <Text variant="inherit" size="xs" weight="bold" family="mono">
                   {Math.abs(rankDiff)}
-                </span>
+                </Text>
               </div>
             )}
-          </div>
-        </div>
-      </div>
+          </Inline>
+        </Stack>
+      </Stack>
     </DashboardCard>
   );
 };

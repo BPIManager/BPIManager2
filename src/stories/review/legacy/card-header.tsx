@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface CardHeaderProps {
   title: ReactNode;
@@ -31,7 +32,13 @@ export default function CardHeader({
       )}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <h3 className="truncate text-sm font-bold text-bpim-text">{title}</h3>
+        <Text
+          variant="inherit"
+          as="h3"
+          className="truncate text-sm font-bold text-bpim-text"
+        >
+          {title}
+        </Text>
         {help && <HelpTooltip align={helpAlign}>{help}</HelpTooltip>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}

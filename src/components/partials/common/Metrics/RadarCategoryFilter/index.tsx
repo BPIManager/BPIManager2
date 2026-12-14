@@ -1,8 +1,9 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import type { RadarCategory } from "@/types/stats/radar";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface RadarCategoryFilterProps {
   selectedCategories: Set<RadarCategory>;
@@ -19,14 +20,22 @@ const RadarCategoryFilter = ({
   const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Inline gapX="2xl" gapY="md" wrap align="center">
+        <Text
+          variant="inherit"
+          size="10px"
+          weight="black"
+          color="muted"
+          tracking="widest"
+          transform="uppercase"
+          noShrink
+        >
           {t("arenaAnalysis.radarCategory")}
-        </span>
+        </Text>
         {ALL_RADAR_CATEGORIES.map((cat) => {
           const active = selectedCategories.has(cat);
           return (
-            <div key={cat} className="flex items-center gap-1.5">
+            <Inline key={cat} gap="sm" align="center">
               <Checkbox
                 id={`${idPrefix}-${cat}`}
                 checked={active}
@@ -41,17 +50,22 @@ const RadarCategoryFilter = ({
                     : {}
                 }
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`${idPrefix}-${cat}`}
-                className="cursor-pointer whitespace-nowrap text-xs font-bold text-bpim-text"
+                cursor="pointer"
+                wrap="nowrap"
                 style={{ color: active ? RADAR_COLORS[cat] : undefined }}
+                size="xs"
+                weight="bold"
+                color="text"
               >
                 {cat}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           );
         })}
-      </div>
+      </Inline>
     </div>
   );
 };

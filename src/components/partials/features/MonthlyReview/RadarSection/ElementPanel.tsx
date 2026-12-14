@@ -13,6 +13,9 @@ import {
 import { formatDate } from "../utils";
 import { ELEMENT_LABELS, ELEMENT_COLORS, PAGE } from "./constants";
 import SongRow from "./SongRow";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 function ElementPanel({
   entry,
@@ -46,40 +49,63 @@ function ElementPanel({
   const diffPositive = totalDiff >= 0;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div
-        className="flex items-center justify-between rounded-2xl px-5 py-4"
+    <Stack gap="xl">
+      <Inline
         style={{ background: `${accent}18`, border: `1px solid ${accent}44` }}
+        gap="none"
+        align="center"
+        justify="between"
+        radius="prominent"
+        paddingX="2xl"
+        paddingY="xl"
       >
-        <div className="flex flex-col gap-0.5">
-          <span
-            className="text-xs font-bold tracking-widest uppercase"
+        <Stack gap="micro">
+          <Text
             style={{ color: `${accent}99` }}
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            tracking="widest"
+            transform="uppercase"
           >
             {ELEMENT_LABELS[entry.element]}
-          </span>
-          <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-            {tFormat("monthlyReview.radar.songsImproved", { count: String(entry.songs.length) })}
-          </span>
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <div
-            className="flex items-center gap-2 font-mono text-sm tabular-nums"
+          </Text>
+          <Text
+            style={{ color: "rgba(255,255,255,0.5)" }}
+            variant="inherit"
+            size="sm"
+          >
+            {tFormat("monthlyReview.radar.songsImproved", {
+              count: String(entry.songs.length),
+            })}
+          </Text>
+        </Stack>
+        <Stack gap="xs" align="end">
+          <Inline
+            tabularNumbers
+            textFamily="mono"
+            textSize="sm"
             style={{ color: "rgba(255,255,255,0.45)" }}
+            gap="md"
+            align="center"
           >
             <span>{entry.bpiStart.toFixed(2)}</span>
             <span style={{ color: "rgba(255,255,255,0.2)" }}>→</span>
             <span style={{ color: accent }}>{entry.bpiEnd.toFixed(2)}</span>
-          </div>
-          <span
-            className="font-mono text-lg font-black tabular-nums"
+          </Inline>
+          <Text
             style={{ color: diffPositive ? accent : "#f87171" }}
+            variant="inherit"
+            size="lg"
+            weight="black"
+            family="mono"
+            tabular
           >
             {diffPositive ? "+" : ""}
             {totalDiff.toFixed(2)}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </Stack>
+      </Inline>
 
       {chartData.length > 2 && (
         <div
@@ -87,12 +113,18 @@ function ElementPanel({
             animation: inView ? "radarFade 0.6s ease-out 0.3s both" : "none",
           }}
         >
-          <p
-            className="mb-2 text-[10px] font-bold tracking-[0.3em] uppercase"
+          <Text
             style={{ color: "rgba(255,255,255,0.3)" }}
+            as="p"
+            variant="inherit"
+            marginBottom="md"
+            size="10px"
+            weight="bold"
+            tracking="display-widest"
+            transform="uppercase"
           >
             {t("monthlyReview.radar.growthTimeline")}
-          </p>
+          </Text>
           <ResponsiveContainer width="100%" height={100}>
             <LineChart
               data={chartData}
@@ -148,7 +180,7 @@ function ElementPanel({
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
+      <Stack gap="md">
         {entry.songs.slice(0, visible).map((s, i) => (
           <SongRow
             key={s.songId}
@@ -158,11 +190,17 @@ function ElementPanel({
             delay={i * 0.04}
           />
         ))}
-      </div>
+      </Stack>
       {visible < entry.songs.length && (
-        <button
+        <Button
           onClick={() => setVisible((v) => v + PAGE)}
-          className="flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-bold transition-colors"
+          textSize="xs"
+          transition="colors"
+          display="flex"
+          align="center"
+          justify="center"
+          gap="xs"
+          paddingY="md"
           style={{ color: `${accent}99`, border: `1px dashed ${accent}33` }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.background = `${accent}0d`)
@@ -170,15 +208,20 @@ function ElementPanel({
           onMouseLeave={(e) =>
             (e.currentTarget.style.background = "transparent")
           }
+          weight="bold"
         >
           <ChevronDown className="h-3.5 w-3.5" />
           {t("monthlyReview.seeMore")} ({entry.songs.length - visible})
-        </button>
+        </Button>
       )}
 
-      <p
-        className="text-center text-xs leading-relaxed"
+      <Text
         style={{ color: "rgba(255,255,255,0.3)" }}
+        variant="inherit"
+        as="p"
+        size="xs"
+        align="center"
+        leading="relaxed"
       >
         {tFormat("monthlyReview.radar.elementSummary", {
           element: ELEMENT_LABELS[entry.element] ?? entry.element,
@@ -187,8 +230,8 @@ function ElementPanel({
           end: entry.bpiEnd.toFixed(2),
           diff: `${totalDiff >= 0 ? "+" : ""}${totalDiff.toFixed(2)}`,
         })}
-      </p>
-    </div>
+      </Text>
+    </Stack>
   );
 }
 

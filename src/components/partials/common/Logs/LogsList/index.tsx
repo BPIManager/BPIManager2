@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { ArrowRightLeft } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   userId: string | undefined;
@@ -68,12 +70,7 @@ function getSummaryPath(
   return `/users/${userId}/logs/${version}/summary/${representativeDate}`;
 }
 
-const LogsList = ({
-  userId,
-  version,
-  groupedBy,
-  granularity,
-}: Props) => {
+const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   const [page, setPage] = useState(1);
   const { t } = useTranslation();
   const { logs, isLoading, isError } = useBatchesList(
@@ -118,19 +115,19 @@ const LogsList = ({
 
   if (granularity === "version") {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-12">
+      <Stack gap="xl" align="center" justify="center" paddingY="6xl">
         <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-6 text-center max-w-md w-full">
           <ArrowRightLeft className="mx-auto mb-3 h-8 w-8 text-bpim-primary" />
-          <p className="text-sm text-bpim-muted mb-4">
+          <Text as="p" variant="muted" marginBottom="xl">
             {t("logs.versionCompareDesc")}
-          </p>
-          <Button asChild variant="default" className="w-full">
+          </Text>
+          <Button asChild variant="default" fullWidth>
             <Link href={`/users/${userId}/logs/${version}/summary/version`}>
               {t("logs.versionCompareBtn")}
             </Link>
           </Button>
         </div>
-      </div>
+      </Stack>
     );
   }
 
@@ -140,7 +137,7 @@ const LogsList = ({
 
   return (
     <div className="relative min-h-[50vh] pb-24">
-      <div className="relative flex flex-col gap-10 p-4">
+      <Stack position="relative" gap="5xl" padding="xl">
         <div
           className="absolute left-10 top-10 bottom-24 w-0.5 bg-bpim-surface-2 hidden md:block"
           aria-hidden="true"
@@ -150,21 +147,34 @@ const LogsList = ({
           ? [...new Array(3)].map((_, i) => <LogsGroupSkeleton key={i} />)
           : displayGroups.map((group) => (
               <div key={group.key} className="relative">
-                <div className="relative z-10 mb-4 flex items-center gap-4">
+                <Inline
+                  position="relative"
+                  zIndex="10"
+                  gap="xl"
+                  align="center"
+                  marginBottom="xl"
+                >
                   <div
                     className="hidden md:block h-3 w-3 shrink-0 rounded-full border-2 border-slate-950 bg-bpim-primary ml-5.25"
                     aria-hidden="true"
                   />
-                  <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+                  <Text
+                    variant="inherit"
+                    as="h2"
+                    size="xl"
+                    weight="bold"
+                    color="text"
+                    tracking="tight"
+                  >
                     {group.label}
-                  </h2>
+                  </Text>
                   <Badge
                     variant="secondary"
                     className="px-2 py-0 font-mono text-[10px]"
                   >
                     {group.logs.length} logs
                   </Badge>
-                </div>
+                </Inline>
 
                 {granularity !== "day" ? (
                   <Link
@@ -185,23 +195,49 @@ const LogsList = ({
                         "transition-colors hover:bg-bpim-overlay/30 cursor-pointer",
                       )}
                     >
-                      <div className="flex gap-8">
-                        <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                      <Inline gap="4xl" align="stretch">
+                        <Stack gap="none">
+                          <Text
+                            variant="inherit"
+                            size="10px"
+                            weight="bold"
+                            color="muted"
+                            tracking="wider"
+                            transform="uppercase"
+                          >
                             {t("logs.totalUpdates")}
-                          </span>
-                          <span className="text-lg font-bold text-bpim-text">
+                          </Text>
+                          <Text
+                            variant="inherit"
+                            size="lg"
+                            weight="bold"
+                            color="text"
+                          >
                             {group.totalUpdates}{" "}
-                            <span className="text-xs font-normal text-bpim-muted">
+                            <Text
+                              variant="inherit"
+                              size="xs"
+                              weight="normal"
+                              color="muted"
+                            >
                               songs
-                            </span>
-                          </span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                            </Text>
+                          </Text>
+                        </Stack>
+                        <Stack gap="none">
+                          <Text
+                            variant="inherit"
+                            size="10px"
+                            weight="bold"
+                            color="muted"
+                            tracking="wider"
+                            transform="uppercase"
+                          >
                             {t("logs.totalBpiDelta")}
-                          </span>
-                          <span
+                          </Text>
+                          <Text
+                            variant="inherit"
+                            as="span"
                             className={cn(
                               "text-lg font-bold",
                               group.totalBpiDelta >= 0
@@ -211,9 +247,9 @@ const LogsList = ({
                           >
                             {group.totalBpiDelta >= 0 ? "+" : ""}
                             {group.totalBpiDelta.toFixed(2)}
-                          </span>
-                        </div>
-                      </div>
+                          </Text>
+                        </Stack>
+                      </Inline>
                     </div>
                   </Link>
                 ) : (
@@ -224,24 +260,50 @@ const LogsList = ({
                         "md:ml-12",
                       )}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex gap-8">
-                          <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                      <Inline gap="xl" wrap align="center" justify="between">
+                        <Inline gap="4xl" align="stretch">
+                          <Stack gap="none">
+                            <Text
+                              variant="inherit"
+                              size="10px"
+                              weight="bold"
+                              color="muted"
+                              tracking="wider"
+                              transform="uppercase"
+                            >
                               {t("logs.totalUpdates")}
-                            </span>
-                            <span className="text-lg font-bold text-bpim-text">
+                            </Text>
+                            <Text
+                              variant="inherit"
+                              size="lg"
+                              weight="bold"
+                              color="text"
+                            >
                               {group.totalUpdates}{" "}
-                              <span className="text-xs font-normal text-bpim-muted">
+                              <Text
+                                variant="inherit"
+                                size="xs"
+                                weight="normal"
+                                color="muted"
+                              >
                                 songs
-                              </span>
-                            </span>
-                          </div>
-                          <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                              </Text>
+                            </Text>
+                          </Stack>
+                          <Stack gap="none">
+                            <Text
+                              variant="inherit"
+                              size="10px"
+                              weight="bold"
+                              color="muted"
+                              tracking="wider"
+                              transform="uppercase"
+                            >
                               {t("logs.totalBpiDelta")}
-                            </span>
-                            <span
+                            </Text>
+                            <Text
+                              variant="inherit"
+                              as="span"
                               className={cn(
                                 "text-lg font-bold",
                                 group.totalBpiDelta >= 0
@@ -251,14 +313,15 @@ const LogsList = ({
                             >
                               {group.totalBpiDelta >= 0 ? "+" : ""}
                               {group.totalBpiDelta.toFixed(2)}
-                            </span>
-                          </div>
-                        </div>
+                            </Text>
+                          </Stack>
+                        </Inline>
                         <Button
                           asChild
                           variant="outline"
                           size="sm"
-                          className="rounded-full border-bpim-border hover:bg-bpim-overlay/50"
+                          borderColor="default"
+                          hoverBackground="overlay-muted"
                         >
                           <Link
                             href={{
@@ -269,28 +332,28 @@ const LogsList = ({
                             {t("logs.viewDetail")}
                           </Link>
                         </Button>
-                      </div>
+                      </Inline>
                     </div>
-                    <div className="flex flex-col gap-3 md:ml-12">
+                    <Stack mdMarginLeft="6xl" gap="lg">
                       {group.logs.map((log) => (
                         <LogsCard key={log.batchId} log={log} />
                       ))}
-                    </div>
+                    </Stack>
                   </>
                 )}
               </div>
             ))}
-      </div>
+      </Stack>
 
       {!isLoading && groupedLogs.length > PAGE_SIZE && (
-        <div className="mt-8">
+        <Text as="div" variant="inherit" marginTop="4xl">
           <CustomPagination
             count={groupedLogs.length}
             pageSize={PAGE_SIZE}
             page={page}
             onPageChange={setPage}
           />
-        </div>
+        </Text>
       )}
     </div>
   );

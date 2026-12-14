@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
@@ -11,6 +11,7 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 /** 何を送るか・送らないか（モーダルに並べる項目） */
 const POINTS = ["what", "why", "not", "where", "local"] as const;
@@ -28,11 +29,13 @@ export function StatsConsentDialog({ open, onAnswer }: DialogProps) {
       <DialogContent className="sm:max-w-lg">
         <DialogTitle>{t("videoAnalysis.stats.title")}</DialogTitle>
         <DialogDescription>{t("videoAnalysis.stats.desc")}</DialogDescription>
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
-          {POINTS.map((p) => (
-            <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
-          ))}
-        </ul>
+        <Stack asChild gap="md">
+          <ul className="list-disc pl-5 text-sm">
+            {POINTS.map((p) => (
+              <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
+            ))}
+          </ul>
+        </Stack>
         <DialogFooter>
           <Button variant="outline" onClick={() => onAnswer(false)}>
             {t("videoAnalysis.stats.decline")}
@@ -54,14 +57,26 @@ export default function PrivacyNote() {
   const { t } = useTranslation();
   const consent = useStatsConsent();
   return (
-    <div className="flex flex-col gap-2 text-xs text-bpim-muted">
-      <p>{t("videoAnalysis.privacy")}</p>
-      <div className="flex shrink-0 items-center gap-2">
-        <Switch id="video-analysis-stats-inline" checked={consent === true} onCheckedChange={setStatsConsent} />
-        <Label htmlFor="video-analysis-stats-inline" className="text-xs font-normal text-bpim-text">
-          {t("videoAnalysis.stats.toggle")}
-        </Label>
-      </div>
-    </div>
+    <Stack asChild gap="md">
+      <Text as="div" variant="supporting">
+        <p>{t("videoAnalysis.privacy")}</p>
+        <Inline gap="md" align="center" noShrink>
+          <Switch
+            id="video-analysis-stats-inline"
+            checked={consent === true}
+            onCheckedChange={setStatsConsent}
+          />
+          <Text
+            as="label"
+            htmlFor="video-analysis-stats-inline"
+            size="xs"
+            weight="normal"
+            color="text"
+          >
+            {t("videoAnalysis.stats.toggle")}
+          </Text>
+        </Inline>
+      </Text>
+    </Stack>
   );
 }

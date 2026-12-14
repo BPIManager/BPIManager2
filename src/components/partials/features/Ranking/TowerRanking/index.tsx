@@ -20,6 +20,8 @@ import type {
   TowerRankingEntry,
 } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const ITEM_SIZE = 58;
 
@@ -217,10 +219,13 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleRowClick = useCallback((userId: string) => {
-    setSelectedUserId(userId);
-    setIsModalOpen(true);
-  }, [setSelectedUserId, setIsModalOpen]);
+  const handleRowClick = useCallback(
+    (userId: string) => {
+      setSelectedUserId(userId);
+      setIsModalOpen(true);
+    },
+    [setSelectedUserId, setIsModalOpen],
+  );
 
   const rowProps: RowData = useMemo(
     () => ({ rankings: sortedRankings, onRowClick: handleRowClick }),
@@ -228,67 +233,133 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   );
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <Stack gap="lg">
+      <Stack gap="xs">
+        <Text
+          as="label"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          tracking="widest"
+          color="muted"
+          transform="uppercase"
+        >
           Period
-        </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
+        </Text>
+        <Inline
+          overflow="hidden"
+          gap="none"
+          align="stretch"
+          radius="lg"
+          border="default"
+        >
           {PERIODS.map((p, i) => (
-            <button
+            <Button
               key={p.value}
               type="button"
               onClick={() => handlePeriodChange(p.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                period === p.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
+              grow={true}
+              paddingY={"sm"}
+              textSize={"xs"}
+              textWeight={"bold"}
+              transition={"colors"}
+              borderSide={i > 0 ? "start" : undefined}
+              borderColor={i > 0 ? "default" : undefined}
+              background={
+                !(period === p.value)
+                  ? "raised-soft"
+                  : period === p.value
+                    ? "primary"
+                    : undefined
+              }
+              foreground={
+                !(period === p.value)
+                  ? "muted"
+                  : period === p.value
+                    ? "white"
+                    : undefined
+              }
+              hoverBackground={
+                !(period === p.value) ? "overlay-muted" : undefined
+              }
             >
               {translate(p.labelKey)}
-            </button>
+            </Button>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Stack gap="xs">
+        <Text
+          as="label"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          tracking="widest"
+          color="muted"
+          transform="uppercase"
+        >
           Type
-        </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
+        </Text>
+        <Inline
+          overflow="hidden"
+          gap="none"
+          align="stretch"
+          radius="lg"
+          border="default"
+        >
           {TOWER_TYPES.map((t, i) => (
-            <button
+            <Button
               key={t.value}
               type="button"
               onClick={() => handleTypeChange(t.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                towerType === t.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
+              grow={true}
+              paddingY={"sm"}
+              textSize={"xs"}
+              textWeight={"bold"}
+              transition={"colors"}
+              borderSide={i > 0 ? "start" : undefined}
+              borderColor={i > 0 ? "default" : undefined}
+              background={
+                !(towerType === t.value)
+                  ? "raised-soft"
+                  : towerType === t.value
+                    ? "primary"
+                    : undefined
+              }
+              foreground={
+                !(towerType === t.value)
+                  ? "muted"
+                  : towerType === t.value
+                    ? "white"
+                    : undefined
+              }
+              hoverBackground={
+                !(towerType === t.value) ? "overlay-muted" : undefined
+              }
             >
               {translate(t.labelKey)}
-            </button>
+            </Button>
           ))}
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
-      <div className="flex items-center gap-2">
+      <Inline gap="md" align="center">
         <Button
           variant="outline"
           size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
+          borderColor="default"
+          background="raised-soft"
+          height="8"
+          width="8"
+          noShrink
           aria-label={translate("common.pagination.prev")}
           onClick={handlePrev}
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
 
-        <div className="flex-1 flex items-center justify-center">
+        <Inline gap="none" align="center" justify="center" grow>
           {period === "day" ? (
             <input
               type="date"
@@ -298,57 +369,79 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
               className="w-full rounded-md border border-bpim-border bg-bpim-surface-2/40 px-2 py-1 text-center text-xs font-bold text-bpim-text focus:outline-none focus:ring-1 focus:ring-bpim-primary"
             />
           ) : (
-            <span className="text-xs font-bold text-bpim-text">{label}</span>
+            <Text variant="strong-small">{label}</Text>
           )}
-        </div>
+        </Inline>
 
         <Button
           variant="outline"
           size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
+          borderColor="default"
+          background="raised-soft"
+          height="8"
+          width="8"
+          noShrink
           aria-label={translate("common.pagination.next")}
           onClick={handleNext}
           disabled={isNextDisabled(period, selectedDate)}
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
-      </div>
+      </Inline>
 
       {selfRank > 0 && (
         <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-md text-bpim-muted">
+          <Inline gap="none" align="center" justify="between">
+            <Text as="p" variant="inherit" size="base" color="muted">
               {translate("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {translate("ranking.selfRank.people")}
-            </p>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            </Text>
+            <Text as="div" variant="inherit" align="right">
+              <Text variant="supporting">
                 {translate("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{selfRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Text
+                as="div"
+                variant="inherit"
+                family="mono"
+                size="xl"
+                weight="bold"
+                color="text"
+              >
+                <Text variant="inherit" color="primary">
+                  {selfRank}
+                </Text>
+                <Text variant="inherit" size="sm" marginStart="micro">
                   {translate("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
+                </Text>
+              </Text>
+            </Text>
+          </Inline>
         </div>
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-13 w-full rounded-lg" />
           ))}
-        </div>
+        </Stack>
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : sortedRankings.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-bpim-border py-12 text-sm text-bpim-muted">
-          {translate("towerRanking.noData")}
-        </div>
+        <Inline
+          asChild
+          align="center"
+          justify="center"
+          radius="card"
+          border="default"
+          paddingY="6xl"
+        >
+          <Text as="div" variant="muted">
+            {translate("towerRanking.noData")}
+          </Text>
+        </Inline>
       ) : (
         <List
           listRef={listRef}
@@ -371,7 +464,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           viewerRadar={data?.viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Stack>
   );
 };
 

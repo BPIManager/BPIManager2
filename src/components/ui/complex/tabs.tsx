@@ -5,28 +5,35 @@ import NextLink from "next/link";
 import { cva } from "class-variance-authority";
 import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import type { AppTabsListProps, AppTabsTriggerProps, AppTabsGroupProps } from "@/types/ui/tabs";
+import type {
+  AppTabsListProps,
+  AppTabsTriggerProps,
+  AppTabsGroupProps,
+} from "@/types/ui/tabs";
+import Text from "@/components/ui/complex/typography/text";
 
-export const appTabsListVariants = cva("grid w-full items-stretch transition-all", {
-  variants: {
-    visual: {
-      card: [
-        "rounded-xl border border-bpim-border",
-        "bg-bpim-card/50 shadow-inner",
-        "p-1 h-12",
-      ],
-      pill: [
-        "rounded-full border border-bpim-border",
-        "bg-bpim-card/50",
-        "p-1.5 h-11",
-      ],
-      flat: ["rounded-md border border-bpim-border", "bg-bpim-bg", "p-1 h-9"],
-      minimal: ["rounded-md", "bg-bpim-surface-2/60", "p-1 h-9"],
+export const appTabsListVariants = cva(
+  "grid w-full items-stretch transition-all",
+  {
+    variants: {
+      visual: {
+        card: [
+          "rounded-xl border border-bpim-border",
+          "bg-bpim-card/50 shadow-inner",
+          "p-1 h-12",
+        ],
+        pill: [
+          "rounded-full border border-bpim-border",
+          "bg-bpim-card/50",
+          "p-1.5 h-11",
+        ],
+        flat: ["rounded-md border border-bpim-border", "bg-bpim-bg", "p-1 h-9"],
+        minimal: ["rounded-md", "bg-bpim-surface-2/60", "p-1 h-9"],
+      },
     },
+    defaultVariants: { visual: "card" },
   },
-  defaultVariants: { visual: "card" },
-});
-
+);
 
 export const AppTabsList = React.forwardRef<
   React.ElementRef<typeof TabsList>,
@@ -92,9 +99,13 @@ export const AppTabsTrigger = React.forwardRef<
     const inner = (
       <>
         {Icon && <Icon className="h-4 w-4 shrink-0" />}
-        <span className={cn("min-w-0 truncate", iconOnly && "hidden sm:inline")}>
+        <Text
+          variant="inherit"
+          as="span"
+          className={cn("min-w-0 truncate", iconOnly && "hidden sm:inline")}
+        >
           {children}
-        </span>
+        </Text>
       </>
     );
 

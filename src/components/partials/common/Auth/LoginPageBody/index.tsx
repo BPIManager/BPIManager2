@@ -19,6 +19,8 @@ import {
 import ApiSection from "./ApiSection/ui";
 import PrivacySection from "./PrivacySection/ui";
 import AccessibleSection from "./AccessibleSection/ui";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const LoginPageBody = ({
   requiredMessage,
@@ -31,19 +33,48 @@ const LoginPageBody = ({
     <div className="min-h-screen py-16 text-bpim-text">
       <PageContainer>
         {requiredMessage && (
-          <div className="mb-10 flex items-start gap-3 rounded-xl border border-bpim-primary/30 bg-bpim-primary/8 px-4 py-3 text-bpim-primary">
+          <Inline
+            borderColor="primary-soft"
+            background="primary-subtle"
+            foreground="primary"
+            gap="lg"
+            align="start"
+            radius="card"
+            border="default"
+            paddingX="xl"
+            paddingY="lg"
+            marginBottom="5xl"
+          >
             <LockIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <span className="text-sm font-bold">{requiredMessage}</span>
-          </div>
+            <Text variant="inherit" size="sm" weight="bold">
+              {requiredMessage}
+            </Text>
+          </Inline>
         )}
-        <div className="flex flex-col items-center gap-6 text-center">
-          <h1 className="bg-linear-to-br from-bpim-text to-gray-600 bg-clip-text text-6xl font-bold tracking-tighter text-transparent leading-none md:text-8xl">
+        <Stack gap="3xl" align="center" textAlign="center">
+          <Text
+            as="h1"
+            variant="inherit"
+            size="6xl"
+            weight="bold"
+            tracking="tighter"
+            leading="none"
+            mdSize="8xl"
+            className="bg-linear-to-br from-bpim-text to-gray-600 bg-clip-text text-transparent"
+          >
             {t("login.title")}
-          </h1>
-          <p className="max-w-2xl text-base text-bpim-muted md:text-lg">
+          </Text>
+          <Text
+            mdSize="lg"
+            maxWidth="2xl"
+            variant="inherit"
+            as="p"
+            size="base"
+            color="muted"
+          >
             {t("login.subTitle")}
-          </p>
-        </div>
+          </Text>
+        </Stack>
 
         <div className="my-10">
           <LoginSection />
@@ -59,10 +90,10 @@ const LoginPageBody = ({
           tag={t("login.showcase.growth.tag")}
           title={t("login.showcase.growth.title")}
           visual={
-            <div className="flex flex-col gap-4">
+            <Stack gap="xl">
               <MockBpiHistoryChart />
               <MockCurrentBpiCard />
-            </div>
+            </Stack>
           }
         >
           {t("login.showcase.growth.desc1")
@@ -80,10 +111,10 @@ const LoginPageBody = ({
           title={t("login.showcase.weakness.title")}
           flip
           visual={
-            <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
+            <Stack mdColumns={2} mdDisplay="grid" gap="xl">
               <MockRadarChart />
               <MockBpmBars />
-            </div>
+            </Stack>
           }
         >
           <p>{t("login.showcase.weakness.desc1")}</p>
@@ -97,10 +128,10 @@ const LoginPageBody = ({
           tag={t("login.showcase.dist.tag")}
           title={t("login.showcase.dist.title")}
           visual={
-            <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
+            <Stack mdColumns={2} mdDisplay="grid" gap="xl">
               <MockBpiDistribution />
               <MockActivityCalendar />
-            </div>
+            </Stack>
           }
         >
           <p>{t("login.showcase.dist.desc1")}</p>
@@ -148,10 +179,10 @@ const LoginPageBody = ({
 
         <Separator className="my-20 bg-bpim-overlay/30" />
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <Grid gap="6xl" columns={1} mdColumns={2}>
           <ApiSection />
           <PrivacySection />
-        </div>
+        </Grid>
       </PageContainer>
     </div>
   );

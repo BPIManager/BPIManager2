@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Loader, Pencil } from "lucide-react";
@@ -94,8 +94,7 @@ const AAATableFilter = ({
   const { showAbove, onShowAboveChange, showBelow, onShowBelowChange } =
     achievement;
   const { maxDiffFilter, onMaxDiffFilterChange } = distToGoal;
-  const { value: cardDisplay, onChange: onCardDisplayChange } =
-    cardDisplayProp;
+  const { value: cardDisplay, onChange: onCardDisplayChange } = cardDisplayProp;
   const { value: radarCategories, onChange: onRadarCategoriesChange } = radar;
   const { t, locale } = useTranslation();
   const labels = getFilterLabels(locale);
@@ -141,12 +140,16 @@ const AAATableFilter = ({
                 id={`${id}-level-${lv}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`${id}-level-${lv}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                cursor="pointer"
               >
                 ☆{lv}
-              </Label>
+              </Text>
             </div>
           ))}
         </RadioGroup>
@@ -190,17 +193,25 @@ const AAATableFilter = ({
                     id={`${id}-goal-${g.id}`}
                     className="border-bpim-primary text-bpim-text"
                   />
-                  <Label
+                  <Text
+                    as="label"
                     htmlFor={`${id}-goal-${g.id}`}
-                    className="text-xs font-bold text-bpim-text cursor-pointer"
+                    size="xs"
+                    weight="bold"
+                    color="text"
+                    cursor="pointer"
                   >
                     {g.label}
                     {g.id === "custom" && customLabel && (
-                      <span className="ml-1 font-mono text-bpim-muted">
+                      <Text
+                        variant="inherit"
+                        as="span"
+                        className="ml-1 font-mono text-bpim-muted"
+                      >
                         ({customLabel})
-                      </span>
+                      </Text>
                     )}
-                  </Label>
+                  </Text>
                 </div>
               ))}
             </RadioGroup>
@@ -243,12 +254,16 @@ const AAATableFilter = ({
                 id={`${id}-mode-${m.id}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`${id}-mode-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                cursor="pointer"
               >
                 {m.label}
-              </Label>
+              </Text>
             </div>
           ))}
         </RadioGroup>
@@ -280,12 +295,17 @@ const AAATableFilter = ({
                 onCheckedChange={(v) => item.onChange(v === true)}
                 className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`${id}-filter-${item.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer font-mono"
+                size="xs"
+                weight="bold"
+                color="text"
+                cursor="pointer"
+                family="mono"
               >
                 {item.label}
-              </Label>
+              </Text>
             </div>
           ))}
         </div>
@@ -309,9 +329,13 @@ const AAATableFilter = ({
               <Loader className="absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-bpim-muted" />
             )}
           </div>
-          <span className="text-xs font-bold text-bpim-muted">
+          <Text
+            variant="inherit"
+            as="span"
+            className="text-xs font-bold text-bpim-muted"
+          >
             {t("aaa.filter.distToGoal.unit")}
-          </span>
+          </Text>
         </div>
       ),
     },
@@ -334,12 +358,16 @@ const AAATableFilter = ({
                 id={`${id}-card-${m.id}`}
                 className="border-bpim-primary text-bpim-text"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`${id}-card-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                cursor="pointer"
               >
                 {m.label}
-              </Label>
+              </Text>
             </div>
           ))}
         </RadioGroup>
@@ -365,13 +393,16 @@ const AAATableFilter = ({
                   onCheckedChange={toggle}
                   className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
                 />
-                <Label
+                <Text
+                  as="label"
                   htmlFor={`${id}-aaa-radar-${cat}`}
-                  className="text-xs font-bold cursor-pointer"
+                  size="xs"
+                  weight="bold"
+                  cursor="pointer"
                   style={{ color: RADAR_COLORS[cat] }}
                 >
                   {cat}
-                </Label>
+                </Text>
               </div>
             );
           })}

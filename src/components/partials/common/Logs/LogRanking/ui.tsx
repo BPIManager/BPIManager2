@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface FilterOption {
   value: string;
@@ -51,7 +53,11 @@ interface LogRankViewProps {
   versionFilter?: FilterSelect;
   visibleSongs: BatchDetailItem[];
   onItemClick: (item: BatchDetailItem) => void;
-  pagination: { hasMore: boolean; remainingCount: number; onLoadMore: () => void };
+  pagination: {
+    hasMore: boolean;
+    remainingCount: number;
+    onLoadMore: () => void;
+  };
   detailModal: DetailModalProps;
 }
 
@@ -98,33 +104,47 @@ const LogRankView = ({
   const Icon = config.icon;
 
   return (
-    <div className="flex w-full flex-col gap-4 mt-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+    <Stack gap="xl" fullWidth marginTop="xl">
+      <Inline gap="none" align="center" justify="between">
+        <Inline gap="md" align="center">
           <Icon className={cn("h-4 w-4", config.accentColor)} />
-          <div className="text-sm font-bold tracking-widest text-bpim-text uppercase">
+          <Text
+            as="div"
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            tracking="widest"
+            color="text"
+            transform="uppercase"
+          >
             {config.title}
-          </div>
-        </div>
+          </Text>
+        </Inline>
 
         {hideNew.visible && (
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-bpim-muted">
+          <Inline gap="md" align="center">
+            <Text variant="inherit" size="10px" weight="bold" color="muted">
               {t("logs.rank.hideNew")}
-            </span>
-            <Switch checked={hideNew.value} onCheckedChange={hideNew.onChange} />
-          </div>
+            </Text>
+            <Switch
+              checked={hideNew.value}
+              onCheckedChange={hideNew.onChange}
+            />
+          </Inline>
         )}
 
         {newOnly.visible && (
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-bpim-muted">
+          <Inline gap="md" align="center">
+            <Text variant="inherit" size="10px" weight="bold" color="muted">
               {t("logs.rank.versionOvertake.newOnly")}
-            </span>
-            <Switch checked={newOnly.value} onCheckedChange={newOnly.onChange} />
-          </div>
+            </Text>
+            <Switch
+              checked={newOnly.value}
+              onCheckedChange={newOnly.onChange}
+            />
+          </Inline>
         )}
-      </div>
+      </Inline>
 
       {rivalFilter && rivalFilter.options.length > 0 && (
         <FilterSelectField filter={rivalFilter} />
@@ -134,16 +154,31 @@ const LogRankView = ({
         <FilterSelectField filter={versionFilter} />
       )}
 
-      <div className="flex flex-col overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg">
+      <Stack
+        overflow="hidden"
+        gap="none"
+        radius="card"
+        border="default"
+        surface="background"
+      >
         {visibleSongs.length === 0 ? (
-          <div className="flex items-center justify-center p-8 bg-bpim-surface-2/60">
-            <span className="text-xs text-bpim-muted">{t("logs.rank.empty")}</span>
-          </div>
+          <Inline
+            gap="none"
+            align="center"
+            justify="center"
+            padding="4xl"
+            surface="subtle"
+          >
+            <Text variant="supporting">{t("logs.rank.empty")}</Text>
+          </Inline>
         ) : (
           visibleSongs.map((item, index) => (
             <div key={item.songId}>
               {type === "overtake" ? (
-                <OvertakeRankItem item={item} onClick={() => onItemClick(item)} />
+                <OvertakeRankItem
+                  item={item}
+                  onClick={() => onItemClick(item)}
+                />
               ) : type === "versionOvertake" ? (
                 <VersionOvertakeRankItem
                   item={item}
@@ -165,13 +200,15 @@ const LogRankView = ({
             </div>
           ))
         )}
-      </div>
+      </Stack>
 
       {pagination.hasMore && (
         <Button
           variant="ghost"
           size="sm"
-          className="text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text"
+          foreground="muted"
+          hoverBackground="overlay-muted"
+          hoverForeground="text"
           onClick={pagination.onLoadMore}
         >
           {tFormat("logs.rank.loadMore", { count: pagination.remainingCount })}
@@ -189,7 +226,7 @@ const LogRankView = ({
           onSaved={detailModal.onSaved}
         />
       )}
-    </div>
+    </Stack>
   );
 };
 

@@ -14,6 +14,8 @@ import FormulaCard from "../FormulaCard";
 import ScoreSimulatorCard from "../ScoreSimulatorCard";
 import ScoreRateTable from "../ScoreRateTable";
 import type { Props } from "../types";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const ChartTab = ({
   curveEligibleRows,
@@ -56,10 +58,12 @@ const ChartTab = ({
     : curveEligibleRows;
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <DashboardCard>
-        <div className="mb-4 flex flex-col gap-1">
-          <p className="text-xs text-muted-foreground">{t("newBpi.chart.desc")}</p>
+        <Stack gap="xs" marginBottom="xl">
+          <Text as="p" variant="inherit" size="xs" color="muted-foreground">
+            {t("newBpi.chart.desc")}
+          </Text>
           <Select
             value={selectedSongId !== null ? String(selectedSongId) : undefined}
             onValueChange={(v) => onSelectedSongIdChange(Number(v))}
@@ -94,7 +98,7 @@ const ChartTab = ({
               )}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
 
         {curveData && (
           <CurveChart data={curveData} userPoint={selectedSongUserPoint} />
@@ -113,7 +117,7 @@ const ChartTab = ({
           initialScore={selectedSongInitialScore}
         />
       )}
-    </div>
+    </Stack>
   );
 };
 

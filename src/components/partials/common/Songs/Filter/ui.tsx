@@ -30,12 +30,16 @@ import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { type TranslationKey } from "@/lib/i18n/translations";
 import { countAdvancedFilters } from "@/utils/songs/advancedFilterCount";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 /** プレイ状態: プレイ済のみ(true) → 未プレイのみ(false) → 両方(null、[-]表示) の順に切り替える */
 const nextPlayState = (v: boolean | null | undefined): boolean | null =>
   v === true ? false : v === false ? null : true;
 
-const toCheckState = (v: boolean | null | undefined): boolean | "indeterminate" =>
+const toCheckState = (
+  v: boolean | null | undefined,
+): boolean | "indeterminate" =>
   v === true ? true : v === false ? false : "indeterminate";
 
 interface SongFilterBarProps {
@@ -114,7 +118,9 @@ const SongFilterBar = ({
     ];
   }, [currentVersion, currentStoreVersion, withSelfBestCompare, t]);
 
-  const advancedCount = countAdvancedFilters(params, { playState: withPlayStateFilter });
+  const advancedCount = countAdvancedFilters(params, {
+    playState: withPlayStateFilter,
+  });
 
   const hasCompare = params.compareVersion && params.compareVersion !== "none";
 
@@ -153,8 +159,17 @@ const SongFilterBar = ({
     if (hasCompare) return [...filtered];
     return filtered;
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [withRivals, withScoreRate, withGoalSort, withTendencySort, hasCompare, excludeSortKeys, targetCount, t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    withRivals,
+    withScoreRate,
+    withGoalSort,
+    withTendencySort,
+    hasCompare,
+    excludeSortKeys,
+    targetCount,
+    t,
+  ]);
 
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";
@@ -163,7 +178,7 @@ const SongFilterBar = ({
 
   return (
     <FilterBarContainer totalCount={totalCount}>
-      <div className="flex w-full gap-2 mb-3 flex-wrap">
+      <Inline gap="md" wrap align="stretch" fullWidth marginBottom="lg">
         {!disableVersionSelect && (
           <FilterSelect
             value={String(currentStoreVersion ?? latestVersion)}
@@ -201,9 +216,9 @@ const SongFilterBar = ({
           placeholder={t("filter.order")}
           className="w-22.5 shrink-0"
         />
-      </div>
+      </Inline>
 
-      <div className="flex w-full gap-2 items-center mb-3">
+      <Inline gap="md" align="center" fullWidth marginBottom="lg">
         <FilterSearchInput
           value={params.search || ""}
           onChange={(val) => onParamsChange({ search: val })}
@@ -246,7 +261,8 @@ const SongFilterBar = ({
               value={params.compareResult || "all"}
               onValueChange={(val) =>
                 onParamsChange({
-                  compareResult: val === "all" ? undefined : (val as "plus" | "minus"),
+                  compareResult:
+                    val === "all" ? undefined : (val as "plus" | "minus"),
                 })
               }
               options={[
@@ -262,7 +278,12 @@ const SongFilterBar = ({
         <Button
           variant="outline"
           size="icon"
-          className="relative h-9 w-9 shrink-0 border-bpim-border hover:bg-bpim-overlay"
+          position="relative"
+          borderColor="default"
+          hoverBackground="overlay-base"
+          height="9"
+          width="9"
+          noShrink
           onClick={onOpenAdvancedFilter}
           aria-label={
             advancedCount > 0
@@ -272,17 +293,31 @@ const SongFilterBar = ({
         >
           <SlidersHorizontal size={18} />
           {advancedCount > 0 && (
-            <span
-              aria-hidden="true"
-              className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bpim-primary px-1 text-[10px] font-bold leading-none text-white"
+            <Inline
+              asChild
+              align="center"
+              justify="center"
+              radius="full"
+              paddingX="xs"
             >
-              {advancedCount}
-            </span>
+              <Text
+                aria-hidden="true"
+                minWidth="4"
+                className="absolute -right-1.5 -top-1.5 h-4 bg-bpim-primary"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="white"
+                leading="none"
+              >
+                {advancedCount}
+              </Text>
+            </Inline>
           )}
         </Button>
-      </div>
+      </Inline>
 
-      <div className="flex gap-6 flex-wrap items-center">
+      <Inline gap="3xl" wrap align="center">
         {levelItems.length > 1 && (
           <FilterCheckboxGroup
             label="LEVEL"
@@ -305,42 +340,62 @@ const SongFilterBar = ({
           }
           getLabel={(v) => v[0]}
         />
-      </div>
+      </Inline>
 
       {withRivals === "full" && (
-        <div className="flex gap-6 flex-wrap mt-3 pt-3 border-t border-bpim-border">
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              {t("filter.playState")}
-            </span>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 cursor-pointer group">
-                <Checkbox
-                  checked={toCheckState(params.isMyPlayed)}
-                  onCheckedChange={() =>
-                    onParamsChange({ isMyPlayed: nextPlayState(params.isMyPlayed) })
-                  }
-                />
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-text transition-colors">
-                  {t("filter.myPlayed")}
-                </span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer group">
-                <Checkbox
-                  checked={toCheckState(params.isRivalPlayed)}
-                  onCheckedChange={() =>
-                    onParamsChange({
-                      isRivalPlayed: nextPlayState(params.isRivalPlayed),
-                    })
-                  }
-                />
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-text transition-colors">
-                  {t("filter.rivalPlayed")}
-                </span>
-              </label>
-            </div>
-          </div>
-        </div>
+        <Inline
+          borderSide="top"
+          paddingTop="lg"
+          gap="3xl"
+          wrap
+          align="stretch"
+          border="default"
+          marginTop="lg"
+        >
+          <Stack gap="sm">
+            <Text variant="eyebrow">{t("filter.playState")}</Text>
+            <Inline gap="xl" align="center">
+              <Inline asChild gap="md" align="center">
+                <Text as="label" variant="inherit" cursor="pointer">
+                  <Checkbox
+                    checked={toCheckState(params.isMyPlayed)}
+                    onCheckedChange={() =>
+                      onParamsChange({
+                        isMyPlayed: nextPlayState(params.isMyPlayed),
+                      })
+                    }
+                  />
+                  <Text
+                    groupHoverColor="text"
+                    transition="colors"
+                    variant="strong-small"
+                  >
+                    {t("filter.myPlayed")}
+                  </Text>
+                </Text>
+              </Inline>
+              <Inline asChild gap="md" align="center">
+                <Text as="label" variant="inherit" cursor="pointer">
+                  <Checkbox
+                    checked={toCheckState(params.isRivalPlayed)}
+                    onCheckedChange={() =>
+                      onParamsChange({
+                        isRivalPlayed: nextPlayState(params.isRivalPlayed),
+                      })
+                    }
+                  />
+                  <Text
+                    groupHoverColor="text"
+                    transition="colors"
+                    variant="strong-small"
+                  >
+                    {t("filter.rivalPlayed")}
+                  </Text>
+                </Text>
+              </Inline>
+            </Inline>
+          </Stack>
+        </Inline>
       )}
     </FilterBarContainer>
   );

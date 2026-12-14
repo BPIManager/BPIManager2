@@ -4,6 +4,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 function tooltipHeader(
   label: string,
@@ -110,9 +113,18 @@ const ChartBarUnit = ({
                 hasRival ? "gap-0.5" : "gap-0",
               )}
             >
-              <div className="relative flex h-full flex-1 min-w-0 flex-col justify-end">
+              <Stack
+                position="relative"
+                height="full"
+                gap="none"
+                justify="end"
+                grow
+                minWidth="0"
+              >
                 {showCount && (
-                  <span
+                  <Text
+                    variant="inherit"
+                    as="span"
                     className={cn(
                       "whitespace-nowrap text-[10px] font-bold text-bpim-primary",
                       myCount > 0 ? "visible" : "hidden",
@@ -122,7 +134,7 @@ const ChartBarUnit = ({
                     )}
                   >
                     {myCount}
-                  </span>
+                  </Text>
                 )}
                 <div
                   data-capture-no-anim=""
@@ -134,10 +146,17 @@ const ChartBarUnit = ({
                     animationDelay: animDelay,
                   }}
                 />
-              </div>
+              </Stack>
 
               {hasRival && (
-                <div className="relative flex h-full flex-1 min-w-0 flex-col justify-end">
+                <Stack
+                  position="relative"
+                  height="full"
+                  gap="none"
+                  justify="end"
+                  grow
+                  minWidth="0"
+                >
                   <div
                     data-capture-no-anim=""
                     className="w-full origin-bottom rounded-t-xs opacity-45 animate-[bounceGrow_0.6s_ease-out_both]"
@@ -148,34 +167,45 @@ const ChartBarUnit = ({
                       animationDelay: animDelay,
                     }}
                   />
-                </div>
+                </Stack>
               )}
             </div>
 
             {hasRival && showCount && (
-              <span
+              <Text
+                variant="inherit"
+                as="span"
                 className={cn(
                   "absolute bottom-1.25 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-bpim-warning",
                   rivalCount! > 0 ? "visible" : "hidden",
                 )}
               >
                 {rivalCount}
-              </span>
+              </Text>
             )}
           </div>
 
           <div className="h-px w-full bg-bpim-overlay/60" />
-          <div className="flex h-7.5 justify-center">
+          <Inline height="7.5" gap="none" align="stretch" justify="center">
             {showLabel && (
-              <span className="mt-2 whitespace-nowrap text-[10px] font-bold text-bpim-muted">
+              <Text
+                wrap="nowrap"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="muted"
+                marginTop="md"
+              >
                 {axisLabel ?? label}
-              </span>
+              </Text>
             )}
-          </div>
+          </Inline>
         </div>
       </TooltipTrigger>
       <TooltipContent side="top" className="flex flex-col gap-0.5">
-        <span className="font-bold">{displayLabel ?? tooltipHeader(label, step, unit)}</span>
+        <Text variant="inherit" weight="bold">
+          {displayLabel ?? tooltipHeader(label, step, unit)}
+        </Text>
         <span style={{ color: primaryColor }}>
           {myName}: {myCount}
         </span>
@@ -185,13 +215,21 @@ const ChartBarUnit = ({
           </span>
         )}
         {action && (
-          <button
+          <Button
             type="button"
             onClick={action.onClick}
-            className="mt-1 rounded-md bg-bpim-primary px-2 py-1 text-xs font-bold text-white transition-colors hover:bg-bpim-primary/80"
+            background="primary"
+            textSize="xs"
+            foreground="white"
+            transition="colors"
+            hoverBackground="primary-strong"
+            marginTop="xs"
+            paddingX="md"
+            paddingY="xs"
+            weight="bold"
           >
             {action.label}
-          </button>
+          </Button>
         )}
       </TooltipContent>
     </Tooltip>

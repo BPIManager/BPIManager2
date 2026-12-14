@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface LevelCheckboxesProps {
   levels: readonly number[];
@@ -12,16 +13,39 @@ interface LevelCheckboxesProps {
 function LevelCheckboxes({ levels, selected, onToggle }: LevelCheckboxesProps) {
   const id = useId();
   return (
-    <div className="flex w-fit flex-wrap items-center gap-4 rounded-lg border border-bpim-border px-3 py-2.5" role="group" aria-label="レベル">
+    <Inline
+      width="fit"
+      role="group"
+      aria-label="レベル"
+      gap="xl"
+      wrap
+      align="center"
+      radius="lg"
+      border="default"
+      paddingX="lg"
+      paddingY="comfortable"
+    >
       {levels.map((l) => (
-        <div key={l} className="flex items-center gap-2">
-          <Checkbox id={`${id}-${l}`} checked={selected.includes(l)} onCheckedChange={() => onToggle(l)} className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary" />
-          <Label htmlFor={`${id}-${l}`} className="cursor-pointer text-xs font-bold text-bpim-text">
+        <Inline key={l} gap="md" align="center">
+          <Checkbox
+            id={`${id}-${l}`}
+            checked={selected.includes(l)}
+            onCheckedChange={() => onToggle(l)}
+            className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
+          />
+          <Text
+            as="label"
+            htmlFor={`${id}-${l}`}
+            cursor="pointer"
+            size="xs"
+            weight="bold"
+            color="text"
+          >
             ☆{l}
-          </Label>
-        </div>
+          </Text>
+        </Inline>
       ))}
-    </div>
+    </Inline>
   );
 }
 

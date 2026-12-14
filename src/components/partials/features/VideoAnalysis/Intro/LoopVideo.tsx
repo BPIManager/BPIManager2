@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {
@@ -80,7 +81,7 @@ export default function LoopVideo({
         aria-label={label}
         className="h-full w-full object-cover object-top"
       />
-      <button
+      <Button
         type="button"
         onClick={() => setChoice(wantPlay ? "pause" : "play")}
         aria-label={
@@ -88,14 +89,30 @@ export default function LoopVideo({
             ? t("videoAnalysis.intro.pause")
             : t("videoAnalysis.intro.play")
         }
-        className="absolute right-2 bottom-2 grid h-8 w-8 place-items-center rounded-full border border-bpim-border bg-bpim-overlay/80 text-bpim-text backdrop-blur-md transition-colors hover:bg-bpim-overlay active:bg-bpim-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bpim-primary"
+        right="2"
+        bottom="2"
+        position="absolute"
+        display="grid"
+        borderSide="all"
+        borderColor="default"
+        background="overlay-80"
+        foreground="text"
+        backdropBlur="md"
+        transition="colors"
+        hoverBackground="overlay-base"
+        width="8"
+        placeItems="center"
+        activeBackground="raised"
+        focusOutline="primary"
+        focusOutlineOffset={2}
+        size="md"
       >
         {wantPlay ? (
           <Pause className="h-3.5 w-3.5" aria-hidden />
         ) : (
           <Play className="h-3.5 w-3.5" aria-hidden />
         )}
-      </button>
+      </Button>
     </div>
   );
 }

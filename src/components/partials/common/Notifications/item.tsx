@@ -7,6 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const NotificationItem = ({ n }: { n: NotificationItemType }) => {
   const { t } = useTranslation();
@@ -27,39 +29,51 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
           <AvatarFallback>{n.senderName.slice(0, 2)}</AvatarFallback>
         </Avatar>
 
-        <div className="flex flex-1 flex-col gap-0.5 min-w-0">
-          <span className="text-[10px] text-bpim-muted">
-            {dayjs(n.timestamp).fromNow()}
-          </span>
+        <Stack gap="micro" grow minWidth="0">
+          <Text variant="caption">{dayjs(n.timestamp).fromNow()}</Text>
 
-          <div className="text-sm text-bpim-text leading-snug">
-            <span className="font-bold text-bpim-text">{n.senderName}</span>
+          <Text as="div" variant="body" leading="snug">
+            <Text variant="inherit" weight="bold" color="text">
+              {n.senderName}
+            </Text>
             {isOvertaken ? (
               <>
                 {t("notifications.overtaken.pre")}
-                <span className="font-bold text-bpim-primary">
+                <Text variant="inherit" weight="bold" color="primary">
                   {n.songTitle}[
                   {(n.songDifficulty || "").charAt(0).toUpperCase()}]
-                </span>
+                </Text>
                 {t("notifications.overtaken.post")}
-                <div className="mt-1 flex items-center gap-2 text-xs text-bpim-primary/80">
-                  <span>{t("notifications.myScore")}{n.myScore || 0}</span>
-                  <span>{t("notifications.rivalScore")}{n.rivalScore || 0}</span>
+                <Inline
+                  textSize="xs"
+                  foreground="primary-soft"
+                  gap="md"
+                  align="center"
+                  marginTop="xs"
+                >
+                  <span>
+                    {t("notifications.myScore")}
+                    {n.myScore || 0}
+                  </span>
+                  <span>
+                    {t("notifications.rivalScore")}
+                    {n.rivalScore || 0}
+                  </span>
                   <Badge
                     variant="destructive"
                     className="h-4 px-1.5 text-[10px] font-bold"
                   >
                     -{diff}
                   </Badge>
-                </div>
+                </Inline>
               </>
             ) : isFollowApproved ? (
               t("notifications.followApproved.msg")
             ) : (
               t("notifications.follow.msg")
             )}
-          </div>
-        </div>
+          </Text>
+        </Stack>
       </div>
     </Link>
   );

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import {
   Dialog,
   DialogContent,
@@ -22,6 +22,7 @@ import {
   ExportField,
 } from "@/hooks/export/useDataExport";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export default function DataExportUi() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,23 +48,38 @@ export default function DataExportUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
+      <Stack
+        gap="3xl"
+        radius="card"
+        border="default"
+        surface="background"
+        padding="3xl"
+        marginTop="xl"
+        rowAt="md"
+        rowAlign="center"
+        rowJustify="between"
+      >
+        <Stack gap="xs">
+          <Inline foreground="primary" gap="md" align="center">
             <FileArchive className="h-4 w-4" />
-            <span className="font-bold">{t("settings.export.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">{t("settings.export.desc")}</p>
-        </div>
+            <Text variant="inherit" weight="bold">
+              {t("settings.export.title")}
+            </Text>
+          </Inline>
+          <Text as="p" variant="muted">
+            {t("settings.export.desc")}
+          </Text>
+        </Stack>
         <Button
           variant="outline"
           onClick={() => setIsOpen(true)}
-          className="w-full md:w-auto gap-2"
+          gap="md"
+          responsiveWidth="md"
         >
           <Download className="h-4 w-4" />
           {t("settings.export.title")}
         </Button>
-      </div>
+      </Stack>
 
       <Dialog
         open={isOpen}
@@ -74,135 +90,170 @@ export default function DataExportUi() {
             <DialogTitle className="text-lg font-bold text-bpim-text">
               {t("settings.export.title")}
             </DialogTitle>
-            <p className="text-xs text-bpim-muted mt-1">
+            <Text as="p" variant="supporting" marginTop="xs">
               {t("settings.export.zipNote")}
-            </p>
+            </Text>
           </DialogHeader>
 
-          <div className="overflow-y-auto max-h-[65vh] p-6 flex flex-col gap-6">
-            <section className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-bpim-text">
-                  {t("settings.export.version")}
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    className="text-[11px] text-bpim-primary hover:underline"
-                    onClick={selectAll}
-                  >
-                    {t("common.selectAll")}
-                  </button>
-                  <span className="text-[11px] text-bpim-muted">/</span>
-                  <button
-                    className="text-[11px] text-bpim-muted hover:underline"
-                    onClick={clearAll}
-                  >
-                    {t("common.deselectAll")}
-                  </button>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {IIDX_VERSIONS.map((v) => {
-                  const checked = selectedVersions.has(v);
-                  const name = getVersionNameFromNumber(v);
-                  return (
-                    <label
-                      key={v}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 hover:bg-bpim-overlay transition-colors"
+          <Stack maxHeight="65vh" gap="3xl" scrollable padding="3xl">
+            <Stack asChild gap="lg">
+              <section>
+                <Inline gap="none" align="center" justify="between">
+                  <Text variant="strong">{t("settings.export.version")}</Text>
+                  <Inline gap="md" align="stretch">
+                    <Button
+                      textSize="11px"
+                      foreground="primary"
+                      hoverUnderline
+                      onClick={selectAll}
                     >
-                      <Checkbox
-                        checked={checked}
-                        onCheckedChange={() => toggleVersion(v)}
-                        className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-                        id={`ver-${v}`}
-                      />
-                      <Label
-                        htmlFor={`ver-${v}`}
-                        className="cursor-pointer text-xs font-bold"
+                      {t("common.selectAll")}
+                    </Button>
+                    <Text variant="field-hint">/</Text>
+                    <Button
+                      textSize="11px"
+                      foreground="muted"
+                      hoverUnderline
+                      onClick={clearAll}
+                    >
+                      {t("common.deselectAll")}
+                    </Button>
+                  </Inline>
+                </Inline>
+                <Inline gap="md" wrap align="stretch">
+                  {IIDX_VERSIONS.map((v) => {
+                    const checked = selectedVersions.has(v);
+                    const name = getVersionNameFromNumber(v);
+                    return (
+                      <Text
+                        variant="inherit"
+                        as="label"
+                        key={v}
+                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 hover:bg-bpim-overlay transition-colors"
                       >
-                        {name}
-                      </Label>
-                    </label>
-                  );
-                })}
-              </div>
-            </section>
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={() => toggleVersion(v)}
+                          className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
+                          id={`ver-${v}`}
+                        />
+                        <Text
+                          as="label"
+                          htmlFor={`ver-${v}`}
+                          cursor="pointer"
+                          size="xs"
+                          weight="bold"
+                        >
+                          {name}
+                        </Text>
+                      </Text>
+                    );
+                  })}
+                </Inline>
+              </section>
+            </Stack>
 
-            <section className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-bpim-text">
-                  {t("settings.export.fields")}
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    className="text-[11px] text-bpim-primary hover:underline"
-                    onClick={selectAllFields}
-                  >
-                    {t("common.selectAll")}
-                  </button>
-                  <span className="text-[11px] text-bpim-muted">/</span>
-                  <button
-                    className="text-[11px] text-bpim-muted hover:underline"
-                    onClick={clearAllFields}
-                  >
-                    {t("common.deselectAll")}
-                  </button>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {EXPORT_FIELDS.map((f) => {
-                  const checked = selectedFields.has(f as ExportField);
-                  return (
-                    <label
-                      key={f}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 hover:bg-bpim-overlay transition-colors"
+            <Stack asChild gap="lg">
+              <section>
+                <Inline gap="none" align="center" justify="between">
+                  <Text variant="strong">{t("settings.export.fields")}</Text>
+                  <Inline gap="md" align="stretch">
+                    <Button
+                      textSize="11px"
+                      foreground="primary"
+                      hoverUnderline
+                      onClick={selectAllFields}
                     >
-                      <Checkbox
-                        checked={checked}
-                        onCheckedChange={() => toggleField(f as ExportField)}
-                        className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-                        id={`field-${f}`}
-                      />
-                      <Label
-                        htmlFor={`field-${f}`}
-                        className="cursor-pointer font-mono text-xs font-bold"
+                      {t("common.selectAll")}
+                    </Button>
+                    <Text variant="field-hint">/</Text>
+                    <Button
+                      textSize="11px"
+                      foreground="muted"
+                      hoverUnderline
+                      onClick={clearAllFields}
+                    >
+                      {t("common.deselectAll")}
+                    </Button>
+                  </Inline>
+                </Inline>
+                <Inline gap="md" wrap align="stretch">
+                  {EXPORT_FIELDS.map((f) => {
+                    const checked = selectedFields.has(f as ExportField);
+                    return (
+                      <Text
+                        variant="inherit"
+                        as="label"
+                        key={f}
+                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 hover:bg-bpim-overlay transition-colors"
+                      >
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={() => toggleField(f as ExportField)}
+                          className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
+                          id={`field-${f}`}
+                        />
+                        <Text
+                          as="label"
+                          htmlFor={`field-${f}`}
+                          cursor="pointer"
+                          size="xs"
+                          weight="bold"
+                          family="mono"
+                        >
+                          {f}
+                        </Text>
+                      </Text>
+                    );
+                  })}
+                </Inline>
+                {selectedFields.size > 0 && (
+                  <Inline
+                    gap="xs"
+                    wrap
+                    align="stretch"
+                    radius="lg"
+                    border="default"
+                    surface="subtle"
+                    padding="lg"
+                  >
+                    {EXPORT_FIELDS.filter((f) =>
+                      selectedFields.has(f as ExportField),
+                    ).map((f) => (
+                      <Badge
+                        key={f}
+                        variant="secondary"
+                        className="text-[10px] font-mono py-0 bg-bpim-overlay"
                       >
                         {f}
-                      </Label>
-                    </label>
-                  );
-                })}
-              </div>
-              {selectedFields.size > 0 && (
-                <div className="rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3 flex flex-wrap gap-1">
-                  {EXPORT_FIELDS.filter((f) =>
-                    selectedFields.has(f as ExportField),
-                  ).map((f) => (
-                    <Badge
-                      key={f}
-                      variant="secondary"
-                      className="text-[10px] font-mono py-0 bg-bpim-overlay"
-                    >
-                      {f}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </section>
-          </div>
+                      </Badge>
+                    ))}
+                  </Inline>
+                )}
+              </section>
+            </Stack>
+          </Stack>
 
           <DialogFooter className="flex flex-col items-stretch gap-2 p-6 border-t border-bpim-border sm:flex-row sm:items-center sm:justify-between">
             {isExporting && progress && (
-              <p className="text-xs text-bpim-muted animate-pulse sm:flex-1">
+              <Text
+                className="animate-pulse sm:flex-1"
+                as="p"
+                variant="supporting"
+              >
                 {progress}
-              </p>
+              </Text>
             )}
-            <div className="flex gap-2 sm:ml-auto">
+            <Inline smMarginLeft="auto" gap="md" align="stretch">
               <Button
                 variant="ghost"
                 onClick={() => setIsOpen(false)}
                 disabled={isExporting}
-                className="h-9 px-4 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
+                foreground="muted"
+                hoverForeground="text"
+                hoverBackground="overlay-muted"
+                paddingX="xl"
+                size="lg"
               >
                 {t("common.cancel")}
               </Button>
@@ -213,7 +264,10 @@ export default function DataExportUi() {
                   selectedVersions.size === 0 ||
                   selectedFields.size === 0
                 }
-                className="h-9 px-6 font-bold gap-2"
+                paddingX="3xl"
+                gap="md"
+                size="lg"
+                weight="bold"
               >
                 {isExporting ? (
                   <LoadingSpinner size="sm" />
@@ -224,7 +278,7 @@ export default function DataExportUi() {
                   ? t("settings.export.exporting")
                   : t("common.download")}
               </Button>
-            </div>
+            </Inline>
           </DialogFooter>
         </DialogContent>
       </Dialog>

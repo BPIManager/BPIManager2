@@ -25,6 +25,8 @@ import { useTopRankersRanking } from "@/hooks/stats/useTopRankersRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const ITEM_SIZE = 58;
 
@@ -78,11 +80,9 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   });
 
   const pushQuery = (patch: Record<string, string | undefined>) => {
-    router.push(
-      { query: { ...router.query, ...patch } },
-      undefined,
-      { shallow: true },
-    );
+    router.push({ query: { ...router.query, ...patch } }, undefined, {
+      shallow: true,
+    });
   };
 
   const handleRowClick = useCallback((userId: string) => {
@@ -98,11 +98,19 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   const selfRank = data?.selfRank ?? 0;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <Stack gap="xl">
+      <Stack gap="xs">
+        <Text
+          as="label"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          tracking="widest"
+          color="muted"
+          transform="uppercase"
+        >
           {t("ranking.filter.area")}
-        </label>
+        </Text>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
           <SelectTrigger className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
             <SelectValue />
@@ -115,9 +123,9 @@ const TopRankersRanking = ({ version }: { version: string }) => {
             ))}
           </SelectContent>
         </Select>
-      </div>
+      </Stack>
 
-      <div className="flex flex-wrap items-center gap-6">
+      <Inline gap="3xl" wrap align="center">
         <FilterCheckboxGroup
           label="LEVEL"
           items={ALL_LEVELS}
@@ -141,43 +149,59 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           }
           getLabel={(d) => d[0]}
         />
-      </div>
+      </Inline>
 
       {selfRank > 0 && (
         <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-md text-bpim-muted">
+          <Inline gap="none" align="center" justify="between">
+            <Text as="p" variant="inherit" size="base" color="muted">
               {t("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {t("ranking.selfRank.people")}
-            </p>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
-                {t("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{selfRank}</span>
-                <span className="ml-0.5 text-sm">
+            </Text>
+            <Text as="div" variant="inherit" align="right">
+              <Text variant="supporting">{t("ranking.selfRank.label")}</Text>
+              <Text
+                as="div"
+                variant="inherit"
+                family="mono"
+                size="xl"
+                weight="bold"
+                color="text"
+              >
+                <Text variant="inherit" color="primary">
+                  {selfRank}
+                </Text>
+                <Text variant="inherit" size="sm" marginStart="micro">
                   {t("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
+                </Text>
+              </Text>
+            </Text>
+          </Inline>
         </div>
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-13 w-full rounded-lg" />
           ))}
-        </div>
+        </Stack>
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : rankings.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-bpim-border py-12 text-sm text-bpim-muted">
-          {t("ranking.topRankers.noData")}
-        </div>
+        <Inline
+          asChild
+          align="center"
+          justify="center"
+          radius="card"
+          border="default"
+          paddingY="6xl"
+        >
+          <Text as="div" variant="muted">
+            {t("ranking.topRankers.noData")}
+          </Text>
+        </Inline>
       ) : (
         <List
           rowComponent={VirtualRow}
@@ -199,7 +223,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           viewerRadar={data?.viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Stack>
   );
 };
 

@@ -1,4 +1,3 @@
-
 import { Search, CircleDashed } from "lucide-react";
 import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 
@@ -12,9 +11,20 @@ import type { RadarCategory } from "@/types/stats/radar";
 
 import { RADAR_LABELS } from "../../shared";
 import DifficultyBadge from "../../DifficultyBadge";
-import { type SongSearchResult, type BpmBand } from "@/hooks/songs/useSongSearch";
+import {
+  type SongSearchResult,
+  type BpmBand,
+} from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { SearchMode, SEARCH_MODES, BPM_BANDS, SongSortOrder, SONG_SORT_ORDERS } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
+import {
+  SearchMode,
+  SEARCH_MODES,
+  BPM_BANDS,
+  SongSortOrder,
+  SONG_SORT_ORDERS,
+} from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface SongSearchStepProps {
   query: string;
@@ -53,24 +63,41 @@ export const SongSearchStep = ({
   t,
 }: SongSearchStepProps) => {
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-w-0 gap-1 rounded-lg bg-bpim-overlay/30 p-1">
+    <Stack gap="lg" minWidth="0">
+      <Inline
+        background="overlay-faint"
+        gap="xs"
+        align="stretch"
+        minWidth="0"
+        radius="lg"
+        padding="xs"
+      >
         {SEARCH_MODES.map((mode) => (
-          <button
+          <Button
             key={mode}
             type="button"
             onClick={() => setSearchMode(mode)}
-            className={cn(
-              "flex-1 truncate rounded-md py-1.5 text-[11px] font-bold transition-colors",
-              searchMode === mode
-                ? "bg-bpim-primary text-white"
-                : "text-bpim-muted hover:text-bpim-text",
-            )}
+            grow={true}
+            truncate={true}
+            radius={"md"}
+            paddingY={"sm"}
+            textSize={"11px"}
+            textWeight={"bold"}
+            transition={"colors"}
+            background={searchMode === mode ? "primary" : undefined}
+            foreground={
+              !(searchMode === mode)
+                ? "muted"
+                : searchMode === mode
+                  ? "white"
+                  : undefined
+            }
+            hoverForeground={!(searchMode === mode) ? "text" : undefined}
           >
             {t(`optimizer.customGoal.searchMode.${mode}`)}
-          </button>
+          </Button>
         ))}
-      </div>
+      </Inline>
 
       {searchMode === "title" && (
         <div className="relative">
@@ -86,8 +113,8 @@ export const SongSearchStep = ({
       )}
 
       {searchMode === "radar" && (
-        <div className="flex min-w-0 flex-col gap-2">
-          <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Stack gap="md" minWidth="0">
+          <Inline gap="sm" wrap align="stretch" minWidth="0">
             {ALL_RADAR_CATEGORIES.map((cat) => (
               <Button
                 key={cat}
@@ -99,7 +126,7 @@ export const SongSearchStep = ({
                 {RADAR_LABELS[cat]}
               </Button>
             ))}
-          </div>
+          </Inline>
           {radarCategory != null && (
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
@@ -111,12 +138,12 @@ export const SongSearchStep = ({
               />
             </div>
           )}
-        </div>
+        </Stack>
       )}
 
       {searchMode === "bpm" && (
-        <div className="flex min-w-0 flex-col gap-2">
-          <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Stack gap="md" minWidth="0">
+          <Inline gap="sm" wrap align="stretch" minWidth="0">
             {BPM_BANDS.map((band) => (
               <Button
                 key={band}
@@ -128,7 +155,7 @@ export const SongSearchStep = ({
                 {t(`optimizer.customGoal.bpmBand.${band}`)}
               </Button>
             ))}
-          </div>
+          </Inline>
           {bpmBand != null && (
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
@@ -140,11 +167,11 @@ export const SongSearchStep = ({
               />
             </div>
           )}
-        </div>
+        </Stack>
       )}
 
       {hasBrowseSelection && (
-        <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Inline gap="sm" wrap align="stretch" minWidth="0">
           {SONG_SORT_ORDERS.map((order) => (
             <Button
               key={order}
@@ -156,43 +183,64 @@ export const SongSearchStep = ({
               {t(`optimizer.customGoal.sortOrder.${order}`)}
             </Button>
           ))}
-        </div>
+        </Inline>
       )}
 
-      <div className="flex min-w-0 max-h-72 flex-col gap-1 overflow-x-hidden overflow-y-auto custom-scrollbar">
+      <Stack
+        maxHeight="72"
+        overflowX="hidden"
+        scrollbar="custom"
+        gap="xs"
+        minWidth="0"
+        scrollable
+      >
         {isLoading && (
-          <div className="flex items-center justify-center py-8">
+          <Inline gap="none" align="center" justify="center" paddingY="4xl">
             <CircleDashed className="h-4 w-4 animate-spin text-bpim-muted" />
-          </div>
+          </Inline>
         )}
-        {!isLoading &&
-          hasBrowseSelection &&
-          displaySongRows.length === 0 && (
-            <p className="py-8 text-center text-xs text-bpim-subtle">
-              {t("optimizer.customGoal.noResults")}
-            </p>
-          )}
+        {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (
+          <Text
+            paddingY="4xl"
+            variant="inherit"
+            as="p"
+            size="xs"
+            color="subtle"
+            align="center"
+          >
+            {t("optimizer.customGoal.noResults")}
+          </Text>
+        )}
         {displaySongRows.map(({ song, currentEx, currentBpi }) => (
-          <button
+          <Button
             key={`${song.songId}`}
             onClick={() => setSelectedSong(song)}
-            className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-bpim-overlay/50 transition-colors"
+            hoverBackground="overlay-muted"
+            transition="colors"
+            display="flex"
+            minWidth="0"
+            align="center"
+            gap="md"
+            paddingX="md"
+            paddingY="md"
+            textAlign="left"
+            fullWidth
           >
             <DifficultyBadge difficulty={song.difficulty} size="xs" />
-            <span className="min-w-0 flex-1 truncate text-sm text-bpim-text">
+            <Text grow variant="body" minWidth="0" truncate>
               {song.title}
-            </span>
-            <div className="flex w-14 shrink-0 flex-col items-end gap-0.5">
-              <span className="font-mono text-xs font-bold text-bpim-text">
+            </Text>
+            <Stack width="14" gap="micro" align="end" noShrink>
+              <Text variant="strong-small" family="mono">
                 {currentEx != null ? currentEx : "-"}
-              </span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              </Text>
+              <Text variant="caption" family="mono">
                 {currentBpi != null ? `BPI ${currentBpi.toFixed(2)}` : "-"}
-              </span>
-            </div>
-          </button>
+              </Text>
+            </Stack>
+          </Button>
         ))}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };

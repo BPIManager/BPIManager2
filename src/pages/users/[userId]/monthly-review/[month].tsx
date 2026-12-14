@@ -16,12 +16,17 @@ import ShareFab from "@/components/partials/features/MonthlyReview/ShareFab";
 import { ShareDrawerProvider } from "@/components/partials/features/MonthlyReview/ShareFab/context";
 import { periodHeadingOf } from "@/lib/monthly-review/period";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { parseOgpSections, type OgpSectionKey } from "@/lib/monthly-review/ogpSections";
+import {
+  parseOgpSections,
+  type OgpSectionKey,
+} from "@/lib/monthly-review/ogpSections";
 import { buildOgpImageUrl } from "@/lib/monthly-review/ogpUrl";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { ArrowLeft, User } from "lucide-react";
 import { useState } from "react";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const orbitStyles = `
   @keyframes orbitA { 0%{transform:rotate(0deg) translateX(30px) rotate(0deg)} 100%{transform:rotate(360deg) translateX(30px) rotate(-360deg)} }
@@ -127,19 +132,35 @@ export default function MonthlyReviewPage() {
   const showFullScreenLoading = !router.isReady || loadedRouteKey !== routeKey;
 
   const BackBtn = (
-    <div className="fixed left-4 top-4 z-50 flex items-center gap-2">
-      <button
+    <Inline
+      position="fixed"
+      left="4"
+      top="4"
+      zIndex="50"
+      gap="md"
+      align="center"
+    >
+      <Button
         onClick={() => router.back()}
-        className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold backdrop-blur-sm transition-colors hover:bg-white/10"
+        textSize="xs"
+        backdropBlur="sm"
+        transition="colors"
+        hoverBackground="white-soft"
+        display="flex"
+        align="center"
+        gap="sm"
+        paddingX="lg"
+        paddingY="md"
         style={{
           background: "rgba(255,255,255,0.05)",
           border: "1px solid rgba(255,255,255,0.12)",
           color: "rgba(255,255,255,0.6)",
         }}
+        weight="bold"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back
-      </button>
+      </Button>
       {userIdStr && (
         <Link
           href={`/users/${userIdStr}`}
@@ -154,13 +175,15 @@ export default function MonthlyReviewPage() {
           {t("monthlyReview.viewThisUsersProfile")}
         </Link>
       )}
-    </div>
+    </Inline>
   );
 
   // タイトル/descriptionを対象ユーザー・期間の実態に即した内容にする
   // （「先月のまとめ」固定文言ではなく「{ユーザー名}の{期間}の振り返り」等）
   const periodHeading =
-    router.isReady && month ? periodHeadingOf(month, version, granularity) : null;
+    router.isReady && month
+      ? periodHeadingOf(month, version, granularity)
+      : null;
   const pageTitle = periodHeading
     ? profile?.userName
       ? `${profile.userName}の${periodHeading}`
@@ -215,7 +238,14 @@ export default function MonthlyReviewPage() {
         {BackBtn}
         {CalendarBtn}
         <StarfieldBackground count={600} speed={3} twinkle />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center gap-8">
+        <Stack
+          position="relative"
+          zIndex="10"
+          height="full"
+          gap="4xl"
+          align="center"
+          justify="center"
+        >
           <div style={{ position: "relative", width: 80, height: 80 }}>
             <div
               style={{
@@ -299,23 +329,27 @@ export default function MonthlyReviewPage() {
               }))}
             />
           )}
-        </div>
+        </Stack>
       </div>
     );
   }
 
   if (isAuthError) {
     return (
-      <div
-        className="fixed inset-0 flex flex-col items-center justify-center gap-3"
+      <Stack
+        position="fixed"
+        inset="0"
         style={{ background: "#0a0a0f" }}
+        gap="lg"
+        align="center"
+        justify="center"
       >
         {BackBtn}
         {CalendarBtn}
         <p style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.875rem" }}>
           このデータを閲覧する権限がありません
         </p>
-      </div>
+      </Stack>
     );
   }
 

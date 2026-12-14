@@ -9,6 +9,9 @@ import { useRememberedAccounts } from "@/hooks/auth/useRememberedAccounts";
 import { authActions } from "@/lib/firebase/auth";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RememberedAccount } from "@/types/auth/rememberedAccount";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const PROVIDER_REAUTH: Record<
   RememberedAccount["provider"],
@@ -60,32 +63,50 @@ const AccountSwitcher = ({
   };
 
   return (
-    <div className="flex flex-col p-1">
-      <button
+    <Stack gap="none" padding="xs">
+      <Button
         onClick={onBack}
-        className="flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-bold text-bpim-muted hover:bg-bpim-overlay"
+        textSize="xs"
+        foreground="muted"
+        hoverBackground="overlay-base"
+        display="flex"
+        align="center"
+        gap="xs"
+        paddingX="lg"
+        paddingY="sm"
+        weight="bold"
       >
         <ChevronLeft className="h-3 w-3" />
         {t("common.back")}
-      </button>
+      </Button>
 
-      <div className="flex max-h-60 flex-col gap-0.5 overflow-y-auto py-1">
+      <Stack maxHeight="60" gap="micro" scrollable paddingY="xs">
         {accounts.length === 0 && (
-          <p className="px-3 py-2 text-[11px] text-bpim-muted">
+          <Text paddingX="lg" paddingY="md" as="p" variant="field-hint">
             {t("nav.noRememberedAccounts")}
-          </p>
+          </Text>
         )}
         {accounts.map((account) => {
           const isCurrent = account.uid === currentUid;
           return (
-            <div
+            <Inline
               key={account.uid}
-              className="group flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-bpim-overlay"
+              hoverBackground="overlay-base"
+              group
+              gap="xs"
+              align="center"
+              radius="md"
+              paddingX="md"
+              paddingY="sm"
             >
-              <button
+              <Button
                 onClick={() => handleSwitch(account)}
                 disabled={isCurrent || switchingUid !== null}
-                className="flex flex-1 items-center gap-2 text-left disabled:opacity-50"
+                display="flex"
+                grow
+                align="center"
+                gap="md"
+                textAlign="left"
               >
                 <Avatar className="h-6 w-6 shrink-0">
                   <AvatarImage
@@ -96,38 +117,53 @@ const AccountSwitcher = ({
                     {account.displayName.slice(0, 2)}
                   </AvatarFallback>
                 </Avatar>
-                <span className="flex-1 truncate text-xs text-bpim-text">
+                <Text grow variant="inherit" size="xs" color="text" truncate>
                   {account.displayName}
                   {isCurrent && (
-                    <span className="ml-1 text-[10px] text-bpim-muted">
+                    <Text variant="caption" marginStart="xs">
                       ({t("nav.currentAccount")})
-                    </span>
+                    </Text>
                   )}
-                </span>
+                </Text>
                 {!account.isPublic && (
                   <LockIcon className="h-3 w-3 shrink-0 text-bpim-muted" />
                 )}
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => handleRemove(account)}
                 aria-label={t("common.delete")}
-                className="shrink-0 rounded p-0.5 text-bpim-muted opacity-0 transition-opacity hover:bg-bpim-danger/10 hover:text-bpim-danger group-hover:opacity-100"
+                foreground="muted"
+                hoverBackground="danger-soft"
+                hoverForeground="danger"
+                noShrink
+                padding="micro"
+                opacity={0}
+                transition="opacity"
+                groupHoverOpacity={100}
               >
                 <X className="h-3 w-3" />
-              </button>
-            </div>
+              </Button>
+            </Inline>
           );
         })}
-      </div>
+      </Stack>
 
-      <button
+      <Button
         onClick={onRequestAddAccount}
-        className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold text-bpim-primary hover:bg-bpim-primary/10"
+        textSize="xs"
+        foreground="primary"
+        hoverBackground="primary-soft"
+        display="flex"
+        align="center"
+        gap="sm"
+        paddingX="lg"
+        paddingY="sm"
+        weight="bold"
       >
         <Plus className="h-3 w-3" />
         {t("nav.addAccount")}
-      </button>
-    </div>
+      </Button>
+    </Stack>
   );
 };
 

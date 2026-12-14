@@ -14,6 +14,8 @@ import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
 import RankingTabSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface RankingTabProps {
   songId: number;
@@ -63,7 +65,7 @@ function RankingTab({ songId }: RankingTabProps) {
   }, [data, songId, version]);
 
   return (
-    <div className="flex flex-col gap-3 mt-2">
+    <Stack gap="lg" marginTop="md">
       <RankingVersionSelector
         version={version}
         onChange={handleVersionChange}
@@ -83,9 +85,9 @@ function RankingTab({ songId }: RankingTabProps) {
           )}
 
           {data.rankings.length === 0 ? (
-            <p className="py-8 text-center text-sm text-bpim-muted">
+            <Text paddingY="4xl" as="p" variant="muted" align="center">
               まだランキングデータがありません
-            </p>
+            </Text>
           ) : (
             <div className="w-full overflow-hidden rounded-md border border-bpim-border">
               <SongRankingTableHeader showDiff={showDiff} />
@@ -114,7 +116,7 @@ function RankingTab({ songId }: RankingTabProps) {
         viewerRadar={viewerRadar ?? {}}
         version={version}
       />
-    </div>
+    </Stack>
   );
 }
 

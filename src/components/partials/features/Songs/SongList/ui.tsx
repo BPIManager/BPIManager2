@@ -4,7 +4,7 @@ import { List, type RowComponentProps } from "react-window";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
@@ -14,6 +14,8 @@ import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 // ---- SortIcon ---------------------------------------------------------------
 
@@ -55,58 +57,87 @@ export function SongFilterControls({
   onSortClick,
 }: SongFilterControlsProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+    <Stack gap="lg" radius="card" border="default" surface="base" padding="xl">
       <Input
         placeholder="楽曲名で検索..."
         value={localSearch}
         onChange={(e) => onSearchChange(e.target.value)}
         className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
       />
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
+      <Inline gap="md" wrap align="center">
+        <Text width="20" variant="eyebrow" noShrink>
           Difficulty
-        </span>
-        <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">
+        </Text>
+        <Inline height="8" gapX="xl" gapY="md" wrap align="center">
           {IIDX_DIFFICULTIES.map((diff) => (
-            <div key={diff} className="flex items-center gap-2">
+            <Inline key={diff} gap="md" align="center">
               <Checkbox
                 id={`diff-${diff}`}
                 checked={difficulties.has(diff)}
                 onCheckedChange={() => onToggleDifficulty(diff)}
                 className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`diff-${diff}`}
-                className="cursor-pointer text-xs font-bold leading-none text-bpim-text"
+                cursor="pointer"
+                size="xs"
+                weight="bold"
+                color="text"
+                leading="none"
               >
                 {diff.slice(0, 1)}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
-        </div>
-      </div>
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
+        </Inline>
+      </Inline>
+      <Inline gap="md" wrap align="center">
+        <Text width="20" variant="eyebrow" noShrink>
           Sort
-        </span>
-        <div className="flex flex-wrap gap-1">
+        </Text>
+        <Inline gap="xs" wrap align="stretch">
           {SORT_OPTIONS.map((opt) => (
-            <button
+            <Button
               key={opt.value}
               onClick={() => onSortClick(opt.value)}
-              className={`flex items-center gap-0.5 rounded px-2 py-0.5 text-[10px] font-bold border transition-colors ${
+              className={`${
                 sortKey === opt.value
-                  ? "bg-bpim-primary/20 text-bpim-primary border-bpim-primary/40"
-                  : "bg-bpim-overlay text-bpim-muted border-bpim-border hover:border-bpim-primary/30"
+                  ? "border-bpim-primary/40"
+                  : "hover:border-bpim-primary/30"
               }`}
+              display={"flex"}
+              align={"center"}
+              gap={"micro"}
+              radius={"base"}
+              paddingX={"md"}
+              paddingY={"micro"}
+              textSize={"10px"}
+              textWeight={"bold"}
+              borderSide={"all"}
+              transition={"colors"}
+              background={sortKey === opt.value ? "primary-muted" : undefined}
+              foreground={
+                !(sortKey === opt.value)
+                  ? "muted"
+                  : sortKey === opt.value
+                    ? "primary"
+                    : undefined
+              }
+              surface={!(sortKey === opt.value) ? "overlay" : undefined}
+              borderColor={!(sortKey === opt.value) ? "default" : undefined}
             >
               {opt.label}
-              <SortIcon sortKey={opt.value} currentKey={sortKey} dir={sortDir} />
-            </button>
+              <SortIcon
+                sortKey={opt.value}
+                currentKey={sortKey}
+                dir={sortDir}
+              />
+            </Button>
           ))}
-        </div>
-      </div>
-    </div>
+        </Inline>
+      </Inline>
+    </Stack>
   );
 }
 
@@ -126,27 +157,37 @@ export function SongRow({ song, sortKey }: SongRowProps) {
       href={`/songs/${song.songId}/chart`}
       className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
     >
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="text-sm font-bold text-bpim-text truncate">{song.title}</p>
-        <div className="flex flex-wrap items-center gap-2">
+      <Stack gap="sm" minWidth="0" grow>
+        <Text as="p" variant="strong" truncate>
+          {song.title}
+        </Text>
+        <Inline gap="md" wrap align="center">
           <DifficultyBadge
             difficulty={song.difficulty}
             level={song.difficultyLevel}
           />
-          <span className="text-xs text-bpim-muted font-mono">
+          <Text variant="supporting" family="mono">
             {song.notes} NOTES
-          </span>
-          <span className="text-xs text-bpim-muted font-mono">
+          </Text>
+          <Text variant="supporting" family="mono">
             {song.bpm} BPM
-          </span>
+          </Text>
           {sortElement && share !== undefined && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-bpim-primary">
+            <Text
+              paddingX="sm"
+              paddingY="micro"
+              className="rounded bg-bpim-primary/20"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="primary"
+            >
               {sortElement.label} {sharePercent(share)}%
-            </span>
+            </Text>
           )}
-        </div>
+        </Inline>
         <ElementChips elements={song.elements} />
-      </div>
+      </Stack>
     </Link>
   );
 }
@@ -160,7 +201,12 @@ interface VirtualRowProps {
   sortKey: SortKey;
 }
 
-function VirtualRow({ index, style, songs, sortKey }: RowComponentProps<VirtualRowProps>) {
+function VirtualRow({
+  index,
+  style,
+  songs,
+  sortKey,
+}: RowComponentProps<VirtualRowProps>) {
   const song = songs[index];
   return (
     <div style={{ ...style, paddingBottom: 8 }}>
@@ -188,7 +234,11 @@ interface SongVirtualListProps {
   sortKey: SortKey;
 }
 
-export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListProps) {
+export function SongVirtualList({
+  songs,
+  isLoading,
+  sortKey,
+}: SongVirtualListProps) {
   const listHeight = useListHeight();
 
   if (isLoading) {
@@ -197,9 +247,9 @@ export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListPr
 
   if (songs.length === 0) {
     return (
-      <p className="py-12 text-center text-sm text-bpim-muted">
+      <Text paddingY="6xl" as="p" variant="muted" align="center">
         条件に一致する楽曲が見つかりませんでした
-      </p>
+      </Text>
     );
   }
 

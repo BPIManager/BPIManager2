@@ -1,5 +1,6 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
 
 export function SummaryCard({
   label,
@@ -10,23 +11,30 @@ export function SummaryCard({
   label: string;
   total: number;
   today: number;
-  color: string;
+  color: TextColor;
 }) {
   const { t } = useTranslation();
   return (
     <DashboardCard>
-      <p className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted">
+      <Text as="p" variant="field-label" tracking="wider">
         {label}
-      </p>
-      <p className={`mt-1 text-3xl font-bold ${color}`}>
+      </Text>
+      <Text
+        as="p"
+        variant="inherit"
+        marginTop="xs"
+        size="3xl"
+        weight="bold"
+        color={color}
+      >
         {total.toLocaleString()}
-      </p>
-      <p className="mt-1 text-xs text-bpim-muted">
+      </Text>
+      <Text as="p" variant="supporting" marginTop="xs">
         {t("siteInfo.summary.prevDay")}:{" "}
-        <span className="font-bold text-bpim-text">
+        <Text variant="inherit" weight="bold" color="text">
           +{today.toLocaleString()}
-        </span>
-      </p>
+        </Text>
+      </Text>
     </DashboardCard>
   );
 }

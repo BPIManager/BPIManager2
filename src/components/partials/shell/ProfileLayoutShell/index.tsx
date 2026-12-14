@@ -11,6 +11,7 @@ import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Grid } from "@/components/ui/complex/layout/layout";
 
 interface ProfileLayoutShellProps {
   userId: string;
@@ -96,7 +97,7 @@ const ProfileLayoutShell = ({
               />
             )}
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
+            <Grid gap="4xl" columns={1} lgColumns={4}>
               <aside className="lg:col-span-1">
                 <ProfileSideBar
                   onFollowToggle={toggleFollow}
@@ -106,7 +107,7 @@ const ProfileLayoutShell = ({
               </aside>
 
               <div className="lg:col-span-3">{children()}</div>
-            </div>
+            </Grid>
           </PageContainer>
         </DashboardLayout>
       </ProfileProvider>

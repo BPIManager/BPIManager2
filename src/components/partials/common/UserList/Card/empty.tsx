@@ -1,6 +1,8 @@
 import { SearchX, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   onReset: () => void;
@@ -10,26 +12,45 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-bpim-border bg-bpim-bg/20 py-10">
+    <Stack
+      borderStyle="dashed"
+      background="background-faint"
+      gap="xl"
+      align="center"
+      justify="center"
+      fullWidth
+      radius="prominent"
+      border="default"
+      paddingY="5xl"
+    >
       <SearchX className="h-12 w-12 text-bpim-subtle" />
-      <div className="flex flex-col items-center gap-1 text-center">
-        <p className="text-lg font-bold text-bpim-text tracking-tight">
+      <Stack gap="xs" align="center" textAlign="center">
+        <Text
+          variant="inherit"
+          as="p"
+          size="lg"
+          weight="bold"
+          color="text"
+          tracking="tight"
+        >
           {t("rivals.search.empty.title")}
-        </p>
-        <p className="text-sm text-bpim-muted">
+        </Text>
+        <Text as="p" variant="muted">
           {t("rivals.search.empty.hint")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
       <Button
         variant="ghost"
         size="sm"
         onClick={onReset}
-        className="text-bpim-primary hover:bg-bpim-primary/10 hover:text-bpim-primary"
+        foreground="primary"
+        hoverBackground="primary-soft"
+        hoverForeground="primary"
       >
         <RefreshCcw className="mr-2 h-4 w-4" />
         {t("rivals.search.empty.reset")}
       </Button>
-    </div>
+    </Stack>
   );
 };
 

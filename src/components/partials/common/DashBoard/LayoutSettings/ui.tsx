@@ -11,14 +11,17 @@ import { cn } from "@/lib/utils";
 import { WidgetConfig, WidgetId, WIDGET_META } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { WIDGET_PREVIEWS } from "./widgetPreviews";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (
-    <div className="flex gap-0.5 w-12 h-6">
+    <Inline width="12" height="6" gap="micro" align="stretch">
       {Array.from({ length: cols }).map((_, i) => (
         <div key={i} className="flex-1 rounded-sm bg-current opacity-40" />
       ))}
-    </div>
+    </Inline>
   );
 }
 
@@ -64,32 +67,51 @@ export function WidgetRow({
         !widget.visible && !isOverlay && "opacity-50",
       )}
     >
-      <button
+      <Button
         {...(isOverlay ? {} : { ...attributes, ...listeners })}
-        className="cursor-grab touch-none text-bpim-muted active:cursor-grabbing"
+        cursor="grab"
+        foreground="muted"
+        touchAction="none"
+        activeCursor="grabbing"
         aria-label={t("dashboard.layoutSettings.reorderAria")}
         tabIndex={-1}
       >
         <GripVertical className="h-4 w-4" />
-      </button>
+      </Button>
 
       {WIDGET_PREVIEWS[widget.id]}
 
-      <span className="flex-1 truncate text-sm text-bpim-text">
+      <Text grow variant="body" truncate>
         {t(meta.label)}
-      </span>
+      </Text>
 
       {widget.section === "main" && mainCols === 2 && (
-        <button
+        <Button
           onClick={onToggleWidth}
           disabled={!widget.visible}
-          className={cn(
-            "flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors",
-            widget.width === "half"
-              ? "bg-bpim-primary/20 text-bpim-primary"
-              : "bg-bpim-overlay/30 text-bpim-muted",
-            !widget.visible && "pointer-events-none",
-          )}
+          display={"flex"}
+          align={"center"}
+          gap={"xs"}
+          radius={"base"}
+          paddingX={"md"}
+          paddingY={"xs"}
+          textSize={"xs"}
+          transition={"colors"}
+          background={
+            !(widget.width === "half")
+              ? "overlay-faint"
+              : widget.width === "half"
+                ? "primary-muted"
+                : undefined
+          }
+          foreground={
+            !(widget.width === "half")
+              ? "muted"
+              : widget.width === "half"
+                ? "primary"
+                : undefined
+          }
+          pointerEvents={!widget.visible ? "none" : undefined}
           title={
             widget.width === "half"
               ? t("dashboard.layoutSettings.halfTitle")
@@ -106,12 +128,14 @@ export function WidgetRow({
               ? "1/2"
               : t("dashboard.layoutSettings.fullWidth")}
           </span>
-        </button>
+        </Button>
       )}
 
-      <button
+      <Button
         onClick={onToggleVisible}
-        className="text-bpim-muted transition-colors hover:text-bpim-text"
+        foreground="muted"
+        transition="colors"
+        hoverForeground="text"
         aria-label={
           widget.visible
             ? t("dashboard.layoutSettings.hideAria")
@@ -123,7 +147,7 @@ export function WidgetRow({
         ) : (
           <EyeOff className="h-4 w-4" />
         )}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -147,20 +171,28 @@ export function DropZone({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-2">
-      <h3
-        className={cn(
-          "text-sm font-bold text-bpim-text transition-colors",
-          isDragTarget && "text-bpim-primary",
-        )}
+    <Stack gap="md">
+      <Text
+        as="h3"
+        variant="inherit"
+        size="sm"
+        weight="bold"
+        color={isDragTarget ? "primary" : "text"}
+        transition="colors"
       >
         {label}
         {sectionId === "main" && (
-          <span className="ml-2 text-xs font-normal text-bpim-muted">
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="normal"
+            color="muted"
+            marginStart="md"
+          >
             {t("dashboard.layoutSettings.reorder")}
-          </span>
+          </Text>
         )}
-      </h3>
+      </Text>
       <SortableContext
         items={widgets.map((w) => w.id)}
         strategy={verticalListSortingStrategy}
@@ -174,9 +206,11 @@ export function DropZone({
           )}
         >
           {widgets.length === 0 && (
-            <div className="flex items-center justify-center py-3 text-xs text-bpim-muted">
-              {t("dashboard.layoutSettings.dropHere")}
-            </div>
+            <Inline asChild align="center" justify="center" paddingY="lg">
+              <Text as="div" variant="supporting">
+                {t("dashboard.layoutSettings.dropHere")}
+              </Text>
+            </Inline>
           )}
           {widgets.map((widget) => (
             <WidgetRow
@@ -189,6 +223,6 @@ export function DropZone({
           ))}
         </div>
       </SortableContext>
-    </div>
+    </Stack>
   );
 }

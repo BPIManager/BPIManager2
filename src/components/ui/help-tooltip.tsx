@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SharedHelpTooltip from "@/components/ui/complex/dialog/help-tooltip";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface HelpTooltipProps {
   children: ReactNode;
@@ -19,7 +21,15 @@ export default function HelpTooltip({
   align = "left",
 }: HelpTooltipProps) {
   const { t } = useTranslation();
-  return <SharedHelpTooltip label={label ?? t("common.help")} closeLabel={t("common.close")} align={align}>{children}</SharedHelpTooltip>;
+  return (
+    <SharedHelpTooltip
+      label={label ?? t("common.help")}
+      closeLabel={t("common.close")}
+      align={align}
+    >
+      {children}
+    </SharedHelpTooltip>
+  );
 }
 
 /** HelpTooltip の中身を項目ごとに区切る小見出し付きのまとまり */
@@ -31,11 +41,17 @@ export function HelpSection({
   children: ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-1">
-      <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-        {title}
-      </p>
-      {children}
-    </section>
+    <Stack asChild gap="xs">
+      <section>
+        <Text
+          variant="inherit"
+          as="p"
+          className="border-b border-bpim-primary/30 font-bold text-bpim-primary"
+        >
+          {title}
+        </Text>
+        {children}
+      </section>
+    </Stack>
   );
 }

@@ -2,6 +2,8 @@ import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 interface RankItemProps {
   item: BatchDetailItem;
@@ -30,55 +32,108 @@ const VersionOvertakeRankItem = ({
     .sort((a, b) => Number(a.targetVersion) - Number(b.targetVersion));
 
   return (
-    <div
+    <Stack
       {...clickableProps(onClick)}
-      className="w-full p-4 cursor-pointer hover:bg-bpim-overlay/50 transition-colors flex flex-col gap-3 group"
+      cursor="pointer"
+      hoverBackground="overlay-muted"
+      transition="colors"
+      group
+      gap="lg"
+      fullWidth
+      padding="xl"
     >
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start gap-1 flex-1 min-w-0">
-          <span className="text-sm font-bold text-bpim-text truncate w-full">
+      <Inline gap="none" align="center" justify="between" fullWidth>
+        <Stack gap="xs" align="start" grow minWidth="0">
+          <Text width="full" variant="strong" truncate>
             {item.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="px-1 text-[9px] font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+          </Text>
+          <Inline gap="md" align="center">
+            <Text
+              paddingX="xs"
+              className="bg-bpim-overlay/60 rounded-sm"
+              variant="inherit"
+              size="9px"
+              weight="bold"
+              color="muted"
+              transform="uppercase"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-[10px] text-bpim-subtle font-bold font-mono">
+            </Text>
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="subtle"
+              family="mono"
+            >
               ☆{item.level}
-            </span>
+            </Text>
             {isNew && (
-              <span className="px-1 text-[8px] font-bold bg-purple-600 text-white rounded-sm leading-tight">
+              <Text
+                paddingX="xs"
+                className="bg-purple-600 rounded-sm"
+                variant="inherit"
+                size="8px"
+                weight="bold"
+                color="white"
+                leading="tight"
+              >
                 NEW
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Stack>
 
-        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-0.5 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-bpim-muted font-mono justify-end">
-            <span className="font-bold">{previous?.exScore || 0}</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-black text-bpim-text text-base">
-              {current.exScore}
-            </span>
-          </div>
-          <div className="flex min-w-12.5 items-center justify-center rounded-sm bg-bpim-primary px-2 text-xs font-bold text-bpim-text">
-            +{scoreDiff}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1 pl-3 py-2 border-l-2 border-yellow-600/50 bg-yellow-950/10 rounded-r-sm">
-        {sortedRows.map((v) => (
-          <div
-            key={v.targetVersion}
-            className="flex items-center justify-between pr-2"
+        <Grid gapX="xl" gapY="micro" align="center" columns={2} noShrink>
+          <Inline asChild align="center" gap="sm" justify="end">
+            <Text as="div" variant="supporting" family="mono">
+              <Text variant="inherit" weight="bold">
+                {previous?.exScore || 0}
+              </Text>
+              <ChevronRight className="w-3 h-3" />
+              <Text variant="inherit" size="base" weight="black" color="text">
+                {current.exScore}
+              </Text>
+            </Text>
+          </Inline>
+          <Inline
+            asChild
+            align="center"
+            justify="center"
+            radius="sm"
+            paddingX="md"
           >
-            <span className="text-xs font-bold text-bpim-text">
-              {v.targetVersionLabel}
-            </span>
-            <div className="flex items-center gap-3 font-mono">
-              <span className="text-xs text-bpim-muted">{v.targetScore}</span>
+            <Text
+              className="min-w-12.5 bg-bpim-primary"
+              as="div"
+              variant="strong-small"
+            >
+              +{scoreDiff}
+            </Text>
+          </Inline>
+        </Grid>
+      </Inline>
+
+      <Stack
+        paddingLeft="lg"
+        borderColor="yellow-soft"
+        background="yellow-soft"
+        borderStartWidth={2}
+        radiusEnd="sm"
+        gap="xs"
+        paddingY="md"
+      >
+        {sortedRows.map((v) => (
+          <Inline
+            key={v.targetVersion}
+            paddingRight="md"
+            gap="none"
+            align="center"
+            justify="between"
+          >
+            <Text variant="strong-small">{v.targetVersionLabel}</Text>
+            <Inline textFamily="mono" gap="lg" align="center">
+              <Text variant="supporting">{v.targetScore}</Text>
               <div
                 className={cn(
                   "text-xs font-bold min-w-10 text-right",
@@ -90,15 +145,22 @@ const VersionOvertakeRankItem = ({
                 )}
               >
                 {v.diff > 0 && (
-                  <span className="text-[10px] mr-0.5 opacity-80">+</span>
+                  <Text
+                    opacity={80}
+                    variant="inherit"
+                    size="10px"
+                    marginEnd="micro"
+                  >
+                    +
+                  </Text>
                 )}
                 {v.diff}
               </div>
-            </div>
-          </div>
+            </Inline>
+          </Inline>
         ))}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 

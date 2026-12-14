@@ -12,6 +12,7 @@ import { NoticeCard, SummaryCards } from "./sections";
 import ListTab from "./Tabs/ListTab";
 import ChartTab from "./Tabs/ChartTab";
 import type { Props } from "./types";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export type { SortKey, AccessState, NewBpiRow } from "./types";
 
@@ -21,9 +22,13 @@ export default function NewBpiComparisonUi(props: Props) {
 
   return (
     <>
-      <PageHeading icon={PageHeadingIcon} title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
+      <PageHeading
+        icon={PageHeadingIcon}
+        title={t("page.newBpi.title")}
+        description={t("page.newBpi.desc")}
+      />
       <PageContainer>
-        <div className="flex flex-col gap-4">
+        <Stack gap="xl">
           <UserSearchBar
             searchInput={props.searchInput}
             onSearchInputChange={props.onSearchInputChange}
@@ -61,8 +66,12 @@ export default function NewBpiComparisonUi(props: Props) {
               <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList className="w-fit">
                   <TabsTrigger value="list">{t("newBpi.tab.list")}</TabsTrigger>
-                  <TabsTrigger value="chart">{t("newBpi.tab.chart")}</TabsTrigger>
-                  <TabsTrigger value="players">{t("newBpi.tab.players")}</TabsTrigger>
+                  <TabsTrigger value="chart">
+                    {t("newBpi.tab.chart")}
+                  </TabsTrigger>
+                  <TabsTrigger value="players">
+                    {t("newBpi.tab.players")}
+                  </TabsTrigger>
                 </TabsList>
                 <TabsContent value="list">
                   <ListTab
@@ -105,7 +114,7 @@ export default function NewBpiComparisonUi(props: Props) {
               </Tabs>
             </>
           )}
-        </div>
+        </Stack>
       </PageContainer>
     </>
   );

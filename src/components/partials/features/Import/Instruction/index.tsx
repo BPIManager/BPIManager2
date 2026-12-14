@@ -1,8 +1,7 @@
-import {
-  HelpCircle,
-  AlertTriangle,
-} from "lucide-react";
+import { HelpCircle, AlertTriangle } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const InstructionSection = () => {
   const { t } = useTranslation();
@@ -13,32 +12,56 @@ const InstructionSection = () => {
       text: (
         <>
           {t("import.instruction.infinitas.step1.official")}「
-          <a
+          <Text
             href="https://github.com/kaktuswald/inf-notebook/wiki"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            underline
+            decorationColor="primary-soft"
+            underlineOffset="4"
+            transition="colors"
+            hoverColor="primary"
+            hoverDecorationColor="primary"
+            variant="inherit"
+            as="a"
+            color="primary"
           >
             リザルト手帳
-          </a>
+          </Text>
           」「
-          <a
+          <Text
             href="https://github.com/olji/Reflux"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            underline
+            decorationColor="primary-soft"
+            underlineOffset="4"
+            transition="colors"
+            hoverColor="primary"
+            hoverDecorationColor="primary"
+            variant="inherit"
+            as="a"
+            color="primary"
           >
             Reflux
-          </a>
+          </Text>
           」「
-          <a
+          <Text
             href="https://github.com/dj-kata/inf_daken_counter_obsw"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            underline
+            decorationColor="primary-soft"
+            underlineOffset="4"
+            transition="colors"
+            hoverColor="primary"
+            hoverDecorationColor="primary"
+            variant="inherit"
+            as="a"
+            color="primary"
           >
             打鍵カウンタ
-          </a>
+          </Text>
           」{t("import.instruction.infinitas.step1.suffix")}
         </>
       ),
@@ -49,41 +72,68 @@ const InstructionSection = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-bpim-border bg-bpim-surface p-4 md:p-6">
-      <div className="flex items-center gap-3 border-b border-bpim-border pb-4">
+    <Stack
+      mdPadding="3xl"
+      gap="3xl"
+      radius="prominent"
+      border="default"
+      surface="base"
+      padding="xl"
+    >
+      <Inline
+        borderSide="bottom"
+        paddingBottom="xl"
+        gap="lg"
+        align="center"
+        border="default"
+      >
         <HelpCircle className="h-6 w-6 text-bpim-primary" />
-        <h3 className="text-xl font-bold text-bpim-text">
+        <Text variant="inherit" as="h3" size="xl" weight="bold" color="text">
           {t("import.instruction.title")}
-        </h3>
-      </div>
+        </Text>
+      </Inline>
 
-      <div className="flex flex-col gap-4">
-        <ul className="flex flex-col gap-3">
-          {infinitasSteps.map((item) => (
-            <StepItem key={item.step} step={item.step} text={item.text} />
-          ))}
-        </ul>
+      <Stack gap="xl">
+        <Stack asChild gap="lg">
+          <ul>
+            {infinitasSteps.map((item) => (
+              <StepItem key={item.step} step={item.step} text={item.text} />
+            ))}
+          </ul>
+        </Stack>
 
         <div className="rounded-lg border border-bpim-info/20 bg-bpim-info/5 p-4 text-[13px] leading-relaxed">
-          <div className="flex items-start gap-2 text-bpim-warning">
+          <Inline foreground="warning" gap="md" align="start">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <p className="text-xs text-bpim-muted">
+            <Text as="p" variant="supporting">
               {t("import.instruction.infinitas.note")}
-            </p>
-          </div>
+            </Text>
+          </Inline>
         </div>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 
 const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
-  <li className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text">
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
-      {step}
-    </span>
-    <div className="pt-0.5">{text}</div>
-  </li>
+  <Inline asChild align="start" gap="lg">
+    <li className="text-sm leading-relaxed text-bpim-text">
+      <Inline asChild align="center" justify="center" radius="full">
+        <Text
+          width="5"
+          className="h-5 bg-bpim-primary shadow-sm shadow-bpim-primary/20"
+          variant="inherit"
+          size="10px"
+          weight="black"
+          color="background"
+          noShrink
+        >
+          {step}
+        </Text>
+      </Inline>
+      <div className="pt-0.5">{text}</div>
+    </li>
+  </Inline>
 );
 
 export default InstructionSection;

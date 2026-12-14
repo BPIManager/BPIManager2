@@ -1,39 +1,80 @@
 import { StatEntry } from "@/types/users/profile";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
-  <div className="flex flex-col gap-1 w-full">
-    <div className="grid grid-cols-[1fr_2fr_2fr] gap-3 px-4 py-1">
-      <span className="text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+  <Stack gap="xs" fullWidth>
+    <Grid templateColumns="profile-stats" gap="lg" paddingX="xl" paddingY="xs">
+      <Text
+        variant="inherit"
+        size="9px"
+        weight="bold"
+        color="muted"
+        tracking="widest"
+        transform="uppercase"
+      >
         Ver
-      </span>
-      <span className="text-center text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+      </Text>
+      <Text
+        variant="inherit"
+        size="9px"
+        weight="bold"
+        color="muted"
+        align="center"
+        tracking="widest"
+        transform="uppercase"
+      >
         Arena
-      </span>
-      <span className="text-right text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+      </Text>
+      <Text
+        variant="inherit"
+        size="9px"
+        weight="bold"
+        color="muted"
+        align="right"
+        tracking="widest"
+        transform="uppercase"
+      >
         Total BPI
-      </span>
-    </div>
+      </Text>
+    </Grid>
 
-    <div className="flex flex-col gap-1.5">
+    <Stack gap="sm">
       {stats.map((stat) => (
-        <div
+        <Grid
           key={stat.version}
-          className="grid grid-cols-[1fr_2fr_2fr] items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-2 px-4 transition-colors hover:bg-bpim-overlay"
+          templateColumns="profile-stats"
+          transition="colors"
+          hoverBackground="overlay-base"
+          gap="lg"
+          align="center"
+          radius="lg"
+          border="default"
+          surface="subtle"
+          padding="md"
+          paddingX="xl"
         >
-          <span className="font-mono text-xs font-bold text-bpim-muted">
+          <Text variant="muted-strong-small" family="mono">
             {stat.version}
-          </span>
-          <div className="flex justify-center">
+          </Text>
+          <Inline gap="none" align="stretch" justify="center">
             <ArenaClassBadge arenaClass={stat.arenaClass} size="sm" />
-          </div>
-          <span className="text-right font-mono text-xs font-black text-bpim-primary">
+          </Inline>
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="black"
+            color="primary"
+            align="right"
+            family="mono"
+          >
             {stat.totalBpi != null ? stat.totalBpi.toFixed(2) : "-"}
-          </span>
-        </div>
+          </Text>
+        </Grid>
       ))}
-    </div>
-  </div>
+    </Stack>
+  </Stack>
 );
 
 export default BpiHistoryTable;

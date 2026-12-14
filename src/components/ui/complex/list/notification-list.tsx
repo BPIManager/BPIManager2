@@ -1,5 +1,10 @@
-import EmptyState, { type EmptyStateProps } from "@/components/ui/complex/status/empty-state";
-import NotificationRow, { type NotificationRowProps } from "@/components/ui/complex/row/notification-row";
+import EmptyState, {
+  type EmptyStateProps,
+} from "@/components/ui/complex/status/empty-state";
+import NotificationRow, {
+  type NotificationRowProps,
+} from "@/components/ui/complex/row/notification-row";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export interface NotificationListProps {
   label: string;
@@ -7,16 +12,22 @@ export interface NotificationListProps {
   empty: EmptyStateProps;
 }
 
-export default function NotificationList({ label, items, empty }: NotificationListProps) {
+export default function NotificationList({
+  label,
+  items,
+  empty,
+}: NotificationListProps) {
   if (items.length === 0) return <EmptyState {...empty} />;
 
   return (
-    <ul aria-label={label} className="flex flex-col gap-1">
-      {items.map(({ id, ...item }) => (
-        <li key={id} className="border-b border-bpim-border last:border-b-0">
-          <NotificationRow {...item} />
-        </li>
-      ))}
-    </ul>
+    <Stack asChild gap="xs">
+      <ul aria-label={label}>
+        {items.map(({ id, ...item }) => (
+          <li key={id} className="border-b border-bpim-border last:border-b-0">
+            <NotificationRow {...item} />
+          </li>
+        ))}
+      </ul>
+    </Stack>
   );
 }

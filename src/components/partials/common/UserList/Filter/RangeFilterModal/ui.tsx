@@ -10,11 +10,12 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Separator } from "@/components/ui/separator";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RadarFilterKey, RadarFilterRange } from "@/types/users/list";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const RADAR_KEY_BY_CATEGORY: Record<string, RadarFilterKey> = {
   NOTES: "notes",
@@ -37,10 +38,17 @@ interface RangeRowProps {
 }
 
 const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
-  <div className="flex items-center gap-3">
-    <Label className="w-20 shrink-0 text-xs font-bold" style={color ? { color } : undefined}>
+  <Inline gap="lg" align="center">
+    <Text
+      as="label"
+      width="20"
+      style={color ? { color } : undefined}
+      size="xs"
+      weight="bold"
+      noShrink
+    >
       {label}
-    </Label>
+    </Text>
     <Input
       placeholder="Min"
       type="number"
@@ -53,7 +61,9 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
         })
       }
     />
-    <span className="text-bpim-subtle">~</span>
+    <Text variant="inherit" color="subtle">
+      ~
+    </Text>
     <Input
       placeholder="Max"
       type="number"
@@ -66,7 +76,7 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
         })
       }
     />
-  </div>
+  </Inline>
 );
 
 interface RangeFilterModalBodyProps {
@@ -74,7 +84,10 @@ interface RangeFilterModalBodyProps {
   onApply: (filters: RangeFilters) => void;
 }
 
-const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyProps) => {
+const RangeFilterModalBody = ({
+  initialFilters,
+  onApply,
+}: RangeFilterModalBodyProps) => {
   const { t } = useTranslation();
   const [local, setLocal] = useState<RangeFilters>(initialFilters);
 
@@ -90,9 +103,11 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
         </DialogTitle>
       </DialogHeader>
 
-      <p className="text-xs text-bpim-muted">{t("rivals.rangeFilter.desc")}</p>
+      <Text as="p" variant="supporting">
+        {t("rivals.rangeFilter.desc")}
+      </Text>
 
-      <div className="flex flex-col gap-3 py-2">
+      <Stack gap="lg" paddingY="md">
         <RangeRow
           label={t("rivals.rangeFilter.totalBpi")}
           range={local.totalBpi}
@@ -111,21 +126,22 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
             />
           );
         })}
-      </div>
+      </Stack>
 
       <DialogFooter className="gap-2 sm:gap-0">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setLocal(EMPTY_FILTERS)}
-          className="text-bpim-muted"
+          foreground="muted"
         >
           {t("filter.reset")}
         </Button>
         <Button
-          className="bg-bpim-primary font-bold hover:bg-bpim-primary"
+          variant="primary"
           size="sm"
           onClick={() => onApply(local)}
+          weight="bold"
         >
           {t("filter.apply")}
         </Button>

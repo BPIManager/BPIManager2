@@ -1,4 +1,6 @@
 import ScoreDelta, { type ScoreDeltaProps } from "./score-delta";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export interface StatValueProps {
   label: string;
@@ -7,15 +9,33 @@ export interface StatValueProps {
   change?: ScoreDeltaProps;
 }
 
-export default function StatValue({ label, value, unit, change }: StatValueProps) {
+export default function StatValue({
+  label,
+  value,
+  unit,
+  change,
+}: StatValueProps) {
   return (
-    <dl className="flex min-w-0 flex-col gap-1">
-      <dt className="text-xs text-bpim-muted">{label}</dt>
-      <dd className="flex flex-wrap items-baseline gap-2">
-        <span className="font-mono text-xl font-bold tabular-nums text-bpim-text">{value}</span>
-        {unit && <span className="text-xs text-bpim-muted">{unit}</span>}
-        {change && <ScoreDelta {...change} />}
-      </dd>
-    </dl>
+    <Stack asChild gap="xs">
+      <dl className="min-w-0">
+        <Text as="dt" variant="inherit" size="xs" color="muted">
+          {label}
+        </Text>
+        <dd className="flex flex-wrap items-baseline gap-2">
+          <Text
+            variant="inherit"
+            size="xl"
+            weight="bold"
+            color="text"
+            family="mono"
+            tabular
+          >
+            {value}
+          </Text>
+          {unit && <Text variant="supporting">{unit}</Text>}
+          {change && <ScoreDelta {...change} />}
+        </dd>
+      </dl>
+    </Stack>
   );
 }

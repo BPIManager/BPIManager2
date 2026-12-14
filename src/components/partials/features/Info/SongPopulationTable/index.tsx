@@ -2,6 +2,8 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 function SongPopulationTable({
   order,
@@ -10,17 +12,20 @@ function SongPopulationTable({
   order: "top" | "bottom";
   title: string;
 }) {
-  const { songs, isLoading, loadMore, hasMore, total } = useSongPopulation(order);
+  const { songs, isLoading, loadMore, hasMore, total } =
+    useSongPopulation(order);
   const { t, tFormat } = useTranslation();
 
   return (
     <DashboardCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
-        <span className="text-[10px] text-bpim-muted">
+      <Inline gap="none" align="center" justify="between" marginBottom="lg">
+        <Text as="h3" variant="section-eyebrow">
+          {title}
+        </Text>
+        <Text variant="caption">
           {tFormat("siteInfo.songPop.total", { total: total.toLocaleString() })}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
@@ -57,9 +62,11 @@ function SongPopulationTable({
         <Button
           variant="ghost"
           size="sm"
-          className="mt-3 w-full text-xs text-bpim-muted"
+          foreground="muted"
+          marginTop="lg"
           onClick={loadMore}
           disabled={isLoading}
+          fullWidth
         >
           {isLoading ? t("common.loading") : t("siteInfo.songPop.showMore")}
         </Button>

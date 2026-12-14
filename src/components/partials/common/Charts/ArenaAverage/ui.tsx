@@ -16,6 +16,8 @@ import { ArrowUpDown, ChevronUp, ChevronDown } from "lucide-react";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export type DisplayMetric = "exScore" | "rate" | "bpi";
 
@@ -54,23 +56,30 @@ const SortIcon = ({
 };
 
 const ArenaRow = memo(function ArenaRow({
-    item,
-    displayMetric,
-  }: {
-    item: ArenaAverageData;
-    displayMetric: DisplayMetric;
-  }) {
+  item,
+  displayMetric,
+}: {
+  item: ArenaAverageData;
+  displayMetric: DisplayMetric;
+}) {
   return (
     <TableRow className="group border-bpim-border hover:bg-bpim-overlay/50">
       <TableCell className="sticky left-0 z-10 min-w-50 max-w-62.5 bg-bpim-bg p-3 shadow-[2px_0_5px_rgba(0,0,0,0.3)] group-hover:bg-bpim-bg transition-colors">
-        <div className="flex flex-col gap-0.5">
-          <span className="truncate text-xs font-bold text-bpim-text">
+        <Stack gap="micro">
+          <Text variant="strong-small" truncate>
             {item.title}
-          </span>
-          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-tighter">
+          </Text>
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="muted"
+            tracking="tighter"
+            transform="uppercase"
+          >
             {item.difficulty}
-          </span>
-        </div>
+          </Text>
+        </Stack>
       </TableCell>
 
       {A_RANKS.map((rankName) => {
@@ -87,7 +96,10 @@ const ArenaRow = memo(function ArenaRow({
           const bpi = stats.avgBpi;
           if (bpi === undefined) {
             return (
-              <TableCell key={rankName} className="text-center text-bpim-subtle">
+              <TableCell
+                key={rankName}
+                className="text-center text-bpim-subtle"
+              >
                 -
               </TableCell>
             );
@@ -102,9 +114,15 @@ const ArenaRow = memo(function ArenaRow({
                 text,
               )}
             >
-              <span className="font-mono text-xs font-black leading-tight">
+              <Text
+                variant="inherit"
+                size="xs"
+                weight="black"
+                leading="tight"
+                family="mono"
+              >
                 {bpi.toFixed(1)}
-              </span>
+              </Text>
             </TableCell>
           );
         }
@@ -119,34 +137,57 @@ const ArenaRow = memo(function ArenaRow({
               rankInfo.text,
             )}
           >
-            <div className="flex flex-col items-center gap-0">
+            <Stack gap="none" align="center">
               {displayMetric === "exScore" ? (
                 <>
-                  <span className="font-mono text-xs font-black leading-tight">
+                  <Text
+                    variant="inherit"
+                    size="xs"
+                    weight="black"
+                    leading="tight"
+                    family="mono"
+                  >
                     {Math.round(stats.avgExScore)}
-                  </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
+                  </Text>
+                  <Text
+                    opacity={70}
+                    variant="inherit"
+                    size="9px"
+                    weight="bold"
+                    family="mono"
+                  >
                     {stats.rate.toFixed(1)}%
-                  </span>
+                  </Text>
                 </>
               ) : (
                 <>
-                  <span className="font-mono text-xs font-black leading-tight">
+                  <Text
+                    variant="inherit"
+                    size="xs"
+                    weight="black"
+                    leading="tight"
+                    family="mono"
+                  >
                     {stats.rate.toFixed(1)}%
-                  </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
+                  </Text>
+                  <Text
+                    opacity={70}
+                    variant="inherit"
+                    size="9px"
+                    weight="bold"
+                    family="mono"
+                  >
                     {Math.round(stats.avgExScore)}
-                  </span>
+                  </Text>
                 </>
               )}
-            </div>
+            </Stack>
           </TableCell>
         );
       })}
     </TableRow>
   );
 });
-
 
 const ArenaAverageTable = ({
   data,
@@ -209,7 +250,7 @@ const ArenaAverageTable = ({
   }, [sortedData, page]);
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <Stack gap="xl" fullWidth>
       <div className="relative overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg shadow-2xl">
         <div className="overflow-x-auto custom-scrollbar">
           <Table className="border-collapse">
@@ -219,10 +260,14 @@ const ArenaAverageTable = ({
                   onClick={() => handleSort("title")}
                   className="sticky left-0 z-30 cursor-pointer bg-bpim-bg px-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text"
                 >
-                  <div className="flex items-center">
+                  <Inline gap="none" align="center">
                     {t("arenaAverage.songTitle")}{" "}
-                    <SortIcon k="title" sortKey={sortKey} sortOrder={sortOrder} />
-                  </div>
+                    <SortIcon
+                      k="title"
+                      sortKey={sortKey}
+                      sortOrder={sortOrder}
+                    />
+                  </Inline>
                 </TableHead>
 
                 {A_RANKS.map((rank) => (
@@ -231,10 +276,14 @@ const ArenaAverageTable = ({
                     onClick={() => handleSort(rank)}
                     className="min-w-21.25 cursor-pointer text-center px-2 py-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text transition-colors"
                   >
-                    <div className="flex flex-col items-center justify-center">
+                    <Stack gap="none" align="center" justify="center">
                       <span>{rank}</span>
-                      <SortIcon k={rank} sortKey={sortKey} sortOrder={sortOrder} />
-                    </div>
+                      <SortIcon
+                        k={rank}
+                        sortKey={sortKey}
+                        sortOrder={sortOrder}
+                      />
+                    </Stack>
                   </TableHead>
                 ))}
               </TableRow>
@@ -253,7 +302,7 @@ const ArenaAverageTable = ({
         </div>
       </div>
 
-      <div className="flex justify-center py-4">
+      <Inline gap="none" align="stretch" justify="center" paddingY="xl">
         <CustomPagination
           count={sortedData.length}
           pageSize={PAGE_SIZE}
@@ -264,8 +313,8 @@ const ArenaAverageTable = ({
           }}
           isSticky={true}
         />
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 };
 

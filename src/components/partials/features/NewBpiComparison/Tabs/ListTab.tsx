@@ -32,6 +32,8 @@ import DeltaCell from "../DeltaCell";
 import ListSummary from "../ListSummary";
 import { RadarComparisonCard } from "../sections";
 import type { NewBpiRow, Props, SortKey } from "../types";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 type LevelFilter = "all" | 11 | 12;
 type DifficultyFilter = "all" | (typeof IIDX_DIFFICULTIES)[number];
@@ -40,15 +42,23 @@ const sortRows = (rows: NewBpiRow[], key: SortKey): NewBpiRow[] => {
   const sorted = [...rows];
   switch (key) {
     case "deltaDesc":
-      return sorted.sort((a, b) => (b.delta ?? -Infinity) - (a.delta ?? -Infinity));
+      return sorted.sort(
+        (a, b) => (b.delta ?? -Infinity) - (a.delta ?? -Infinity),
+      );
     case "deltaAsc":
-      return sorted.sort((a, b) => (a.delta ?? Infinity) - (b.delta ?? Infinity));
+      return sorted.sort(
+        (a, b) => (a.delta ?? Infinity) - (b.delta ?? Infinity),
+      );
     case "level":
       return sorted.sort((a, b) => b.difficultyLevel - a.difficultyLevel);
     case "currentBpiDesc":
-      return sorted.sort((a, b) => (b.currentBpi ?? -Infinity) - (a.currentBpi ?? -Infinity));
+      return sorted.sort(
+        (a, b) => (b.currentBpi ?? -Infinity) - (a.currentBpi ?? -Infinity),
+      );
     case "newBpiDesc":
-      return sorted.sort((a, b) => (b.newBpi ?? -Infinity) - (a.newBpi ?? -Infinity));
+      return sorted.sort(
+        (a, b) => (b.newBpi ?? -Infinity) - (a.newBpi ?? -Infinity),
+      );
   }
 };
 
@@ -97,8 +107,10 @@ const ListTab = ({
           (difficultyFilter === "all" || row.difficulty === difficultyFilter) &&
           (radarCats.length === 0 ||
             (row.radarTop !== null && radarCats.includes(row.radarTop))) &&
-          (bpmMin === undefined || (row.bpmHi !== null && row.bpmHi >= bpmMin)) &&
-          (bpmMax === undefined || (row.bpmLo !== null && row.bpmLo <= bpmMax)) &&
+          (bpmMin === undefined ||
+            (row.bpmHi !== null && row.bpmHi >= bpmMin)) &&
+          (bpmMax === undefined ||
+            (row.bpmLo !== null && row.bpmLo <= bpmMax)) &&
           (!isSofran ||
             (row.bpmLo !== null &&
               row.bpmHi !== null &&
@@ -106,16 +118,19 @@ const ListTab = ({
       ),
     [rows, levelFilter, difficultyFilter, radarCats, bpmMin, bpmMax, isSofran],
   );
-  const sorted = useMemo(() => sortRows(filtered, sortKey), [filtered, sortKey]);
+  const sorted = useMemo(
+    () => sortRows(filtered, sortKey),
+    [filtered, sortKey],
+  );
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <ListSummary rows={filtered} />
       <RadarComparisonCard radarCurrent={radarCurrent} radarNew={radarNew} />
 
       <DashboardCard className="p-0">
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3">
-          <div className="flex flex-wrap gap-2">
+        <Inline gap="md" wrap align="center" justify="between" padding="lg">
+          <Inline gap="md" wrap align="stretch">
             <Select
               value={String(levelFilter)}
               onValueChange={(v) =>
@@ -126,7 +141,9 @@ const ListTab = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">{t("newBpi.filter.allLevels")}</SelectItem>
+                <SelectItem value="all">
+                  {t("newBpi.filter.allLevels")}
+                </SelectItem>
                 {IIDX_LEVELS.map((level) => (
                   <SelectItem key={level} value={level}>
                     ☆{level}
@@ -152,23 +169,40 @@ const ListTab = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Inline>
 
-          <Select value={sortKey} onValueChange={(v) => onSortKeyChange(v as SortKey)}>
+          <Select
+            value={sortKey}
+            onValueChange={(v) => onSortKeyChange(v as SortKey)}
+          >
             <SelectTrigger size="sm" className="w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="deltaDesc">{t("newBpi.sort.deltaDesc")}</SelectItem>
-              <SelectItem value="deltaAsc">{t("newBpi.sort.deltaAsc")}</SelectItem>
+              <SelectItem value="deltaDesc">
+                {t("newBpi.sort.deltaDesc")}
+              </SelectItem>
+              <SelectItem value="deltaAsc">
+                {t("newBpi.sort.deltaAsc")}
+              </SelectItem>
               <SelectItem value="level">{t("newBpi.sort.level")}</SelectItem>
-              <SelectItem value="currentBpiDesc">{t("newBpi.sort.currentBpiDesc")}</SelectItem>
-              <SelectItem value="newBpiDesc">{t("newBpi.sort.newBpiDesc")}</SelectItem>
+              <SelectItem value="currentBpiDesc">
+                {t("newBpi.sort.currentBpiDesc")}
+              </SelectItem>
+              <SelectItem value="newBpiDesc">
+                {t("newBpi.sort.newBpiDesc")}
+              </SelectItem>
             </SelectContent>
           </Select>
-        </div>
+        </Inline>
 
-        <div className="grid gap-4 border-t border-bpim-border/60 p-3 sm:grid-cols-2">
+        <Grid
+          borderSide="top"
+          gap="xl"
+          smColumns={2}
+          border="subtle"
+          padding="lg"
+        >
           <RadarSection
             radarCategories={radarCats}
             onChange={(v) => {
@@ -186,7 +220,7 @@ const ListTab = ({
               if ("isSofran" in v) setIsSofran(v.isSofran);
             }}
           />
-        </div>
+        </Grid>
 
         {sorted.length === 0 ? (
           <div className="p-6 text-center text-sm text-muted-foreground">
@@ -199,12 +233,24 @@ const ListTab = ({
                 <TableHead>{t("newBpi.table.song")}</TableHead>
                 <TableHead>{t("newBpi.table.radar")}</TableHead>
                 <TableHead>{t("newBpi.table.level")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.exScore")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.currentBpi")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.newBpi")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.delta")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.estimatedRank")}</TableHead>
-                <TableHead className="text-right">{t("newBpi.table.actualRank")}</TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.exScore")}
+                </TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.currentBpi")}
+                </TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.newBpi")}
+                </TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.delta")}
+                </TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.estimatedRank")}
+                </TableHead>
+                <TableHead className="text-right">
+                  {t("newBpi.table.actualRank")}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -227,30 +273,45 @@ const ListTab = ({
                       }`}
                     >
                       <TableCell className="max-w-60 truncate font-medium">
-                        <span className="mr-1 inline-flex align-middle text-muted-foreground">
+                        <Text
+                          as="span"
+                          variant="inherit"
+                          color="muted-foreground"
+                          marginEnd="xs"
+                          className="inline-flex align-middle"
+                        >
                           {isExpanded ? (
                             <ChevronDown className="h-3.5 w-3.5" />
                           ) : (
                             <ChevronRight className="h-3.5 w-3.5" />
                           )}
-                        </span>
+                        </Text>
                         {row.title}
                       </TableCell>
                       <TableCell>
                         {row.radarTop ? (
-                          <span
-                            className="text-xs font-bold"
+                          <Text
                             style={{
                               color:
                                 RADAR_COLORS[
                                   row.radarTop as keyof typeof RADAR_COLORS
                                 ],
                             }}
+                            variant="inherit"
+                            size="xs"
+                            weight="bold"
                           >
                             {row.radarTop}
-                          </span>
+                          </Text>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <Text
+                            as="span"
+                            variant="inherit"
+                            size="xs"
+                            color="muted-foreground"
+                          >
+                            —
+                          </Text>
                         )}
                       </TableCell>
                       <TableCell>
@@ -262,7 +323,9 @@ const ListTab = ({
                         {row.exScore}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        {row.currentBpi !== null ? row.currentBpi.toFixed(2) : "—"}
+                        {row.currentBpi !== null
+                          ? row.currentBpi.toFixed(2)
+                          : "—"}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
                         {row.newBpi !== null
@@ -290,15 +353,21 @@ const ListTab = ({
                     {isExpanded && (
                       <TableRow className="hover:bg-transparent">
                         <TableCell colSpan={9} className="bg-bpim-bg/40 p-3">
-                          <div className="flex flex-col gap-4">
+                          <Stack gap="xl">
                             {selectedSongParams && (
                               <SongParamsPanel {...selectedSongParams} />
                             )}
                             {curveData && (
                               <DashboardCard>
-                                <p className="mb-2 text-xs text-muted-foreground">
+                                <Text
+                                  as="p"
+                                  variant="inherit"
+                                  marginBottom="md"
+                                  size="xs"
+                                  color="muted-foreground"
+                                >
                                   {t("newBpi.chart.desc")}
-                                </p>
+                                </Text>
                                 <CurveChart
                                   data={curveData}
                                   userPoint={selectedSongUserPoint}
@@ -311,7 +380,7 @@ const ListTab = ({
                                 maxScore={scoreRateMaxScore}
                               />
                             )}
-                          </div>
+                          </Stack>
                         </TableCell>
                       </TableRow>
                     )}
@@ -322,7 +391,7 @@ const ListTab = ({
           </Table>
         )}
       </DashboardCard>
-    </div>
+    </Stack>
   );
 };
 

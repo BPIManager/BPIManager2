@@ -1,14 +1,29 @@
-
-
-import { ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Brush } from "recharts";
+import {
+  ComposedChart,
+  Line,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Brush,
+} from "recharts";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
-
-import { SKILL_COLOR, ChartPoint } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-import { RatchetTooltip, RawDeltaBar } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/tooltip";
+import {
+  SKILL_COLOR,
+  ChartPoint,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  RatchetTooltip,
+  RawDeltaBar,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/tooltip";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export interface RatchetChartProps {
   isLoading: boolean;
@@ -43,9 +58,11 @@ export const RatchetChart = ({
       {isLoading ? (
         <Skeleton className="h-full w-full" />
       ) : chartData.length === 0 ? (
-        <div className="flex h-full items-center justify-center text-xs text-bpim-muted">
-          {t("common.noData")}
-        </div>
+        <Inline asChild align="center" justify="center">
+          <Text className="h-full" as="div" variant="supporting">
+            {t("common.noData")}
+          </Text>
+        </Inline>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
@@ -94,8 +111,7 @@ export const RatchetChart = ({
                   active={props.active}
                   payload={
                     props.payload as
-                      | ReadonlyArray<{ payload: ChartPoint }>
-                      | undefined
+                      ReadonlyArray<{ payload: ChartPoint }> | undefined
                   }
                   label={props.label}
                   rawLabel={rawLabel}
@@ -111,10 +127,7 @@ export const RatchetChart = ({
               dataKey="rawDelta"
               barSize={4}
               shape={
-                <RawDeltaBar
-                  successColor={c.success}
-                  dangerColor={c.danger}
-                />
+                <RawDeltaBar successColor={c.success} dangerColor={c.danger} />
               }
             />
             <Line
@@ -165,6 +178,5 @@ export const RatchetChart = ({
         </ResponsiveContainer>
       )}
     </div>
-
   );
 };

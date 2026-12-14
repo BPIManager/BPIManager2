@@ -3,6 +3,8 @@ import { Badge } from "@/components/ui/badge";
 import type { OptimizationResult } from "@/types/bpi-optimizer";
 import BpiChip from "./BpiChip";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface OptimizationSummaryProps {
   result: OptimizationResult;
@@ -27,42 +29,82 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
 
   if (alreadyAchieved) {
     return (
-      <div className="rounded-xl border border-bpim-success/40 bg-bpim-success/10 p-4 flex items-center gap-3">
+      <Inline
+        borderColor="success-soft"
+        background="success-soft"
+        gap="lg"
+        align="center"
+        radius="card"
+        border="default"
+        padding="xl"
+      >
         <Sparkles className="h-5 w-5 text-bpim-success shrink-0" />
-        <p className="text-sm font-bold text-bpim-success">
-          {tFormat("optimizer.summary.alreadyAchieved", { bpi: targetTotalBpi })}
-        </p>
-      </div>
+        <Text variant="inherit" as="p" size="sm" weight="bold" color="success">
+          {tFormat("optimizer.summary.alreadyAchieved", {
+            bpi: targetTotalBpi,
+          })}
+        </Text>
+      </Inline>
     );
   }
 
   if (!achievable) {
     return (
-      <div className="flex flex-col gap-3">
-        <div className="rounded-xl border border-bpim-warning/40 bg-bpim-warning/5 p-4 flex flex-col gap-2">
-          <div className="flex items-start gap-3">
+      <Stack gap="lg">
+        <Stack
+          borderColor="warning-strong-soft"
+          background="warning-faint"
+          gap="md"
+          radius="card"
+          border="default"
+          padding="xl"
+        >
+          <Inline gap="lg" align="start">
             <AlertTriangle className="h-4 w-4 text-bpim-warning shrink-0 mt-0.5" />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-bold text-bpim-warning">
-                {tFormat("optimizer.summary.notAchievable", { bpi: targetTotalBpi })}
-              </p>
+            <Stack gap="xs">
+              <Text
+                variant="inherit"
+                as="p"
+                size="sm"
+                weight="bold"
+                color="warning"
+              >
+                {tFormat("optimizer.summary.notAchievable", {
+                  bpi: targetTotalBpi,
+                })}
+              </Text>
               {maxAchievableBpi !== undefined && steps.length > 0 && (
-                <p className="text-xs text-bpim-muted">
-                  {tFormat("optimizer.summary.maxAchievable", { count: steps.length, bpi: maxAchievableBpi.toFixed(2) })}
-                </p>
+                <Text as="p" variant="supporting">
+                  {tFormat("optimizer.summary.maxAchievable", {
+                    count: steps.length,
+                    bpi: maxAchievableBpi.toFixed(2),
+                  })}
+                </Text>
               )}
-              <p className="text-xs text-bpim-subtle mt-1">
+              <Text
+                variant="inherit"
+                as="p"
+                size="xs"
+                color="subtle"
+                marginTop="xs"
+              >
                 {t("optimizer.summary.tryMore")}
-              </p>
-            </div>
-          </div>
-        </div>
+              </Text>
+            </Stack>
+          </Inline>
+        </Stack>
         {steps.length > 0 && (
-          <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
-            <p className="text-xs text-bpim-muted font-bold">
+          <Stack
+            gap="lg"
+            radius="card"
+            border="default"
+            surface="base"
+            padding="xl"
+          >
+            <Text as="p" variant="muted-strong-small">
               {t("optimizer.summary.partialRoute")}
-            </p>
-            <div className="flex items-center gap-2 flex-wrap">
+            </Text>
+            <Inline gap="md" wrap align="center">
               <BpiChip bpi={currentTotalBpi} />
               <ArrowRight className="h-4 w-4 text-bpim-muted shrink-0" />
               <BpiChip bpi={finalBpi} />
@@ -70,35 +112,64 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
                 variant="outline"
                 className="border-bpim-warning/50 text-bpim-warning text-xs"
               >
-                {tFormat("optimizer.summary.remaining", { diff: (targetTotalBpi - finalBpi).toFixed(2) })}
+                {tFormat("optimizer.summary.remaining", {
+                  diff: (targetTotalBpi - finalBpi).toFixed(2),
+                })}
               </Badge>
-            </div>
-            <p className="text-xs text-bpim-muted">
-              {tFormat("optimizer.summary.bpiGain", { count: steps.length, gain: (finalBpi - currentTotalBpi).toFixed(2) })}
-            </p>
-          </div>
+            </Inline>
+            <Text as="p" variant="supporting">
+              {tFormat("optimizer.summary.bpiGain", {
+                count: steps.length,
+                gain: (finalBpi - currentTotalBpi).toFixed(2),
+              })}
+            </Text>
+          </Stack>
         )}
-      </div>
+      </Stack>
     );
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <Stack gap="lg">
       {autoAdjustmentNote && (
-        <div className="rounded-xl border border-bpim-primary/30 bg-bpim-primary/5 p-3 flex items-start gap-2">
+        <Inline
+          borderColor="primary-soft"
+          background="primary-faint"
+          gap="md"
+          align="start"
+          radius="card"
+          border="default"
+          padding="lg"
+        >
           <Info className="h-4 w-4 text-bpim-primary shrink-0 mt-0.5" />
-          <p className="text-xs text-bpim-primary leading-snug">
+          <Text
+            variant="inherit"
+            as="p"
+            size="xs"
+            color="primary"
+            leading="snug"
+          >
             {autoAdjustmentNote}
             {originalTargetTotalBpi !== undefined && (
-              <span className="text-bpim-muted ml-1">
-                （{tFormat("optimizer.summary.originalTarget", { bpi: originalTargetTotalBpi.toFixed(2) })}）
-              </span>
+              <Text variant="inherit" color="muted" marginStart="xs">
+                （
+                {tFormat("optimizer.summary.originalTarget", {
+                  bpi: originalTargetTotalBpi.toFixed(2),
+                })}
+                ）
+              </Text>
             )}
-          </p>
-        </div>
+          </Text>
+        </Inline>
       )}
-      <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4">
-        <div className="flex items-center gap-2 flex-wrap">
+      <Stack
+        gap="xl"
+        radius="card"
+        border="default"
+        surface="base"
+        padding="xl"
+      >
+        <Inline gap="md" wrap align="center">
           <BpiChip bpi={currentTotalBpi} />
           <ArrowRight className="h-4 w-4 text-bpim-muted shrink-0" />
           <BpiChip bpi={finalBpi} />
@@ -111,15 +182,20 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
               variant="outline"
               className="border-bpim-warning/50 text-bpim-warning text-xs"
             >
-              {tFormat("optimizer.summary.remaining", { diff: (targetTotalBpi - finalBpi).toFixed(2) })}
+              {tFormat("optimizer.summary.remaining", {
+                diff: (targetTotalBpi - finalBpi).toFixed(2),
+              })}
             </Badge>
           )}
-        </div>
-        <p className="text-xs text-bpim-muted">
-          {tFormat("optimizer.summary.bpiGain", { count: steps.length, gain: (finalBpi - currentTotalBpi).toFixed(2) })}
-        </p>
-      </div>
-    </div>
+        </Inline>
+        <Text as="p" variant="supporting">
+          {tFormat("optimizer.summary.bpiGain", {
+            count: steps.length,
+            gain: (finalBpi - currentTotalBpi).toFixed(2),
+          })}
+        </Text>
+      </Stack>
+    </Stack>
   );
 };
 

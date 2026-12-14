@@ -37,6 +37,8 @@ import {
   type LinkedAccount,
 } from "@/types/auth/linkedAccounts";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface SocialProvider {
   providerId: string;
@@ -66,7 +68,10 @@ const SOCIAL_PROVIDERS: SocialProvider[] = [
   },
 ];
 
-const IGNORED_ERROR_CODES = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
+const IGNORED_ERROR_CODES = [
+  "auth/popup-closed-by-user",
+  "auth/cancelled-popup-request",
+];
 
 interface Props {
   open: boolean;
@@ -84,12 +89,12 @@ export default function LinkedAccountsModal({ open, onOpenChange }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90vh] sm:max-w-lg flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
         <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
+          <Inline gap="lg" align="center">
             <Link2 className="h-5 w-5 text-bpim-muted" />
             <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
               {t("settings.linked.title")}
             </DialogTitle>
-          </div>
+          </Inline>
           <DialogDescription className="text-sm text-bpim-muted">
             {t("settings.linked.desc")}
           </DialogDescription>
@@ -166,7 +171,10 @@ function LinkedAccountsList() {
     <Button
       variant="outline"
       size="sm"
-      className="h-8 rounded-lg border-bpim-danger px-3 text-xs text-bpim-danger"
+      borderColor="danger"
+      foreground="danger"
+      height="8"
+      paddingX="lg"
       disabled={isLastMethod || busyProviderId !== null}
       title={isLastMethod ? t("settings.linked.lastMethodHint") : undefined}
       onClick={() => handleUnlink(providerId)}
@@ -177,25 +185,47 @@ function LinkedAccountsList() {
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        {errorMessage && <div role="alert" className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger">{errorMessage}</div>}
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3">
-          <div className="flex min-w-0 flex-col">
-            <span className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-              <Mail className="h-4 w-4 text-bpim-muted" />
-              {t("settings.linked.provider.email")}
-            </span>
-            {emailAccount?.email && (
-              <span className="truncate text-xs text-bpim-muted">{emailAccount.email}</span>
-            )}
+      <Stack gap="lg">
+        {errorMessage && (
+          <div
+            role="alert"
+            className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger"
+          >
+            {errorMessage}
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+        )}
+        <Inline
+          background="raised-soft"
+          gap="xl"
+          align="center"
+          justify="between"
+          radius="lg"
+          border="default"
+          paddingX="xl"
+          paddingY="lg"
+        >
+          <Stack gap="none" minWidth="0">
+            <Inline asChild align="center" gap="md">
+              <Text variant="strong">
+                <Mail className="h-4 w-4 text-bpim-muted" />
+                {t("settings.linked.provider.email")}
+              </Text>
+            </Inline>
+            {emailAccount?.email && (
+              <Text variant="supporting" truncate>
+                {emailAccount.email}
+              </Text>
+            )}
+          </Stack>
+          <Inline gap="md" align="center" noShrink>
             {emailAccount ? (
               <>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
+                  borderColor="primary"
+                  height="8"
+                  paddingX="lg"
                   disabled={busyProviderId !== null}
                   onClick={() => setEmailModal("change")}
                 >
@@ -207,53 +237,77 @@ function LinkedAccountsList() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
+                borderColor="primary"
+                height="8"
+                paddingX="lg"
                 disabled={isLoading || !fbUser}
                 onClick={() => setEmailModal("link")}
               >
                 {t("settings.linked.add")}
               </Button>
             )}
-          </div>
-        </div>
+          </Inline>
+        </Inline>
 
         {SOCIAL_PROVIDERS.map((provider) => {
           const isLinked = linkedIds.has(provider.providerId);
           return (
-            <div
+            <Inline
               key={provider.providerId}
-              className="flex items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3"
+              background="raised-soft"
+              gap="xl"
+              align="center"
+              justify="between"
+              radius="lg"
+              border="default"
+              paddingX="xl"
+              paddingY="lg"
             >
-              <span className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                <provider.Icon className="h-4 w-4 text-bpim-muted" />
-                {t(provider.labelKey)}
-              </span>
-              <div className="flex shrink-0 items-center gap-2">
+              <Inline asChild align="center" gap="md">
+                <Text variant="strong">
+                  <provider.Icon className="h-4 w-4 text-bpim-muted" />
+                  {t(provider.labelKey)}
+                </Text>
+              </Inline>
+              <Inline gap="md" align="center" noShrink>
                 {isLinked ? (
                   removeButton(provider.providerId)
                 ) : (
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
+                    borderColor="primary"
+                    height="8"
+                    paddingX="lg"
                     disabled={isLoading || busyProviderId !== null}
                     onClick={() => handleLinkSocial(provider)}
                   >
                     {t("settings.linked.add")}
                   </Button>
                 )}
-              </div>
-            </div>
+              </Inline>
+            </Inline>
           );
         })}
 
-        <div className="flex flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3">
-          <div className="flex items-center gap-2 text-bpim-primary">
+        <Stack
+          background="raised-soft"
+          gap="md"
+          radius="lg"
+          border="default"
+          paddingX="xl"
+          paddingY="lg"
+        >
+          <Inline foreground="primary" gap="md" align="center">
             <ShieldCheck className="h-4 w-4" />
-            <span className="text-sm font-bold">{t("settings.linked.security.title")}</span>
-          </div>
-          <p className="text-xs leading-relaxed text-bpim-muted">{t("settings.linked.security.body")}</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <Text variant="inherit" size="sm" weight="bold">
+              {t("settings.linked.security.title")}
+            </Text>
+          </Inline>
+          <Text as="p" variant="supporting-relaxed">
+            {t("settings.linked.security.body")}
+          </Text>
+          <Inline textSize="xs" gapX="xl" gapY="xs" wrap align="stretch">
             <Link
               href="https://app.notion.com/p/3289989ca87a80dd9a57de3c63c71e50"
               target="_blank"
@@ -268,9 +322,9 @@ function LinkedAccountsList() {
             >
               {t("settings.linked.security.privacy")}
             </Link>
-          </div>
-        </div>
-      </div>
+          </Inline>
+        </Stack>
+      </Stack>
 
       {emailModal && (
         <EmailLoginModal

@@ -1,14 +1,16 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ACTIVITY_MOCK, ACTIVITY_COLORS } from "../mocks";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export const MockActivityCalendar = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard>
-      <p className="mb-4 text-xs font-bold text-bpim-muted">
+      <Text as="p" variant="muted-strong-small" marginBottom="xl">
         {t("login.showcase.dist.calendarTitle")}
-      </p>
+      </Text>
       <div className="overflow-hidden">
         <div
           style={{
@@ -32,17 +34,19 @@ export const MockActivityCalendar = () => {
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-1 text-[10px] text-bpim-muted">
-        <span>Less</span>
-        {[0, 1, 2, 3, 4].map((v) => (
-          <div
-            key={v}
-            className="h-2.5 w-2.5 rounded-xs"
-            style={{ backgroundColor: ACTIVITY_COLORS[v] }}
-          />
-        ))}
-        <span>More</span>
-      </div>
+      <Inline asChild align="center" justify="end" gap="xs">
+        <Text as="div" variant="caption" marginTop="lg">
+          <span>Less</span>
+          {[0, 1, 2, 3, 4].map((v) => (
+            <div
+              key={v}
+              className="h-2.5 w-2.5 rounded-xs"
+              style={{ backgroundColor: ACTIVITY_COLORS[v] }}
+            />
+          ))}
+          <span>More</span>
+        </Text>
+      </Inline>
     </DashboardCard>
   );
 };

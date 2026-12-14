@@ -9,6 +9,8 @@ import { LifeBuoy } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const DeleteGuideAccordion = () => {
   const { t } = useTranslation();
@@ -28,32 +30,57 @@ const DeleteGuideAccordion = () => {
     >
       <AccordionItem value="delete-guide" className="border-none">
         <AccordionTrigger className="px-5 py-2 text-sm font-bold text-bpim-text hover:bg-bpim-danger/10 hover:no-underline [&>svg]:text-bpim-muted">
-          <div className="flex items-center gap-3">
+          <Inline gap="lg" align="center">
             <div className="rounded-full bg-bpim-danger/15 p-1.5">
               <LifeBuoy className="h-4 w-4 text-bpim-danger" />
             </div>
             <span>{t("import.deleteGuide.accordionTitle")}</span>
-          </div>
+          </Inline>
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
-          <div className="flex flex-col gap-4">
-            <p className="text-[13px] leading-relaxed text-bpim-muted">
+          <Stack gap="xl">
+            <Text
+              variant="inherit"
+              as="p"
+              size="13px"
+              color="muted"
+              leading="relaxed"
+            >
               {t("import.deleteGuide.desc")}
-            </p>
+            </Text>
 
-            <ol className="flex flex-col gap-3">
-              {steps.map((text, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 text-[13px] leading-relaxed text-bpim-text"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
-                    {i + 1}
-                  </span>
-                  <div className="pt-0.5">{text}</div>
-                </li>
-              ))}
-            </ol>
+            <Stack asChild gap="lg">
+              <ol>
+                {steps.map((text, i) => (
+                  <Inline asChild align="start" gap="lg">
+                    <li
+                      key={i}
+                      className="text-[13px] leading-relaxed text-bpim-text"
+                    >
+                      <Inline
+                        asChild
+                        align="center"
+                        justify="center"
+                        radius="full"
+                      >
+                        <Text
+                          width="5"
+                          className="h-5 bg-bpim-primary shadow-sm shadow-bpim-primary/20"
+                          variant="inherit"
+                          size="10px"
+                          weight="black"
+                          color="background"
+                          noShrink
+                        >
+                          {i + 1}
+                        </Text>
+                      </Inline>
+                      <div className="pt-0.5">{text}</div>
+                    </li>
+                  </Inline>
+                ))}
+              </ol>
+            </Stack>
 
             {user?.userId && (
               <Link
@@ -66,7 +93,7 @@ const DeleteGuideAccordion = () => {
                 {t("import.deleteGuide.linkText")}
               </Link>
             )}
-          </div>
+          </Stack>
         </AccordionContent>
       </AccordionItem>
     </Accordion>

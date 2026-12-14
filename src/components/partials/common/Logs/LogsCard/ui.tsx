@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Calendar, ListMusic } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 const LogsCard = ({ log }: { log: UpdateLog }) => {
   const router = useRouter();
@@ -38,18 +40,30 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
           "cursor-pointer",
         )}
       >
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex flex-col gap-0">
-            <div className="flex items-center gap-1 mb-1 text-bpim-muted">
+        <Inline gap="none" align="start" justify="between" marginBottom="lg">
+          <Stack gap="none">
+            <Inline
+              foreground="muted"
+              gap="xs"
+              align="center"
+              marginBottom="xs"
+            >
               <Calendar className="w-3 h-3" />
-              <span className="text-[10px] font-bold md:text-xs">
+              <Text mdSize="xs" variant="inherit" size="10px" weight="bold">
                 {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold text-bpim-text md:text-xl">
+              </Text>
+            </Inline>
+            <Inline gap="md" align="center">
+              <Text
+                mdSize="xl"
+                variant="inherit"
+                size="lg"
+                weight="bold"
+                color="text"
+                family="mono"
+              >
                 {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
-              </span>
+              </Text>
               <Badge
                 className={cn(
                   "px-2 py-0 font-bold border-none",
@@ -61,47 +75,89 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                 {isPositive ? "+" : ""}
                 {log.diff.toFixed(2)}
               </Badge>
-            </div>
-          </div>
+            </Inline>
+          </Stack>
 
-          <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-bpim-bg border border-bpim-border">
+          <Inline
+            gap="md"
+            align="center"
+            paddingX="lg"
+            paddingY="xs"
+            radius="md"
+            surface="background"
+            border="default"
+          >
             <ListMusic className="w-3.5 h-3.5 text-bpim-muted" />
-            <span className="text-sm font-bold text-bpim-text leading-none">
+            <Text variant="strong" leading="none">
               {log.songCount}
-            </span>
-            <span className="text-[10px] font-bold text-bpim-subtle tracking-tighter">
+            </Text>
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="subtle"
+              tracking="tighter"
+            >
               SONGS
-            </span>
-          </div>
-        </div>
+            </Text>
+          </Inline>
+        </Inline>
 
         <Separator className="bg-bpim-surface-2/60 mb-3" />
 
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-bold tracking-[0.15em] text-bpim-subtle uppercase">
+        <Stack gap="sm">
+          <Text
+            as="span"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="display-tight"
+            color="subtle"
+            transform="uppercase"
+          >
             Top Updates
-          </span>
-          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+          </Text>
+          <Grid gap="md" columns={1} mdColumns={2}>
             {log.topScores.map((score, i) => (
-              <div
+              <Inline
                 key={i}
-                className="flex items-center justify-between gap-3 p-2 rounded-sm bg-bpim-card/50 border border-white/[0.02]"
+                background="card-soft"
+                borderColor="white-faint"
+                gap="lg"
+                align="center"
+                justify="between"
+                padding="md"
+                radius="sm"
+                border="default"
               >
-                <span className="flex-1 text-xs font-bold text-bpim-text truncate leading-tight">
+                <Text grow variant="strong-small" leading="tight" truncate>
                   {score.title}
-                </span>
+                </Text>
                 <div className="w-11.25 shrink-0 text-right font-mono leading-none">
-                  <div className="text-[8px] font-bold text-bpim-text/60 uppercase">
+                  <Text
+                    as="div"
+                    variant="inherit"
+                    size="8px"
+                    weight="bold"
+                    color="text-dim"
+                    transform="uppercase"
+                  >
                     BPI
-                  </div>
-                  <div className="text-xs font-bold text-bpim-primary">
+                  </Text>
+                  <Text
+                    as="div"
+                    variant="inherit"
+                    size="xs"
+                    weight="bold"
+                    color="primary"
+                  >
                     {score.bpi.toFixed(1)}
-                  </div>
+                  </Text>
                 </div>
-              </div>
+              </Inline>
             ))}
-          </div>
-        </div>
+          </Grid>
+        </Stack>
       </div>
     </Link>
   );

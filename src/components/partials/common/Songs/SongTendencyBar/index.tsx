@@ -1,34 +1,99 @@
-import { cn } from "@/lib/utils";
 import type { SongTendency } from "@/types/songs/tendency";
 import { formatGap, gainOf } from "@/utils/stats/elementTendency";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 楽曲一覧の行の下に出す、要素の強さの棒と予想スコア */
-function SongTendencyBar({ tendency, exScore }: { tendency: SongTendency; exScore: number | null }) {
+function SongTendencyBar({
+  tendency,
+  exScore,
+}: {
+  tendency: SongTendency;
+  exScore: number | null;
+}) {
   const { label, ratio, predicted } = tendency;
   const gain = gainOf(exScore, predicted);
   return (
-    <div className="flex flex-col gap-x-6 gap-y-2 pt-1 pr-2 pb-2.5 pl-4 text-xs @lg:flex-row @lg:items-center lg:pr-4">
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <span className="shrink-0 text-bpim-muted">{label}</span>
+    <Stack
+      paddingTop="xs"
+      paddingRight="md"
+      paddingBottom="comfortable"
+      paddingLeft="xl"
+      lgPaddingRight="xl"
+      queryDirection="row"
+      queryAlign="center"
+      queryAt="lg"
+      textSize="xs"
+      gapX="3xl"
+      gapY="md"
+    >
+      <Inline gap="md" align="center" minWidth="0" grow>
+        <Text variant="inherit" color="muted" noShrink>
+          {label}
+        </Text>
         <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-bpim-muted/20">
-          <div className="h-full rounded-full bg-bpim-primary" style={{ width: `${ratio * 100}%` }} />
+          <div
+            className="h-full rounded-full bg-bpim-primary"
+            style={{ width: `${ratio * 100}%` }}
+          />
         </div>
-        <span className="w-9 shrink-0 text-right font-mono font-bold text-bpim-text">{Math.round(ratio * 100)}%</span>
-      </div>
+        <Text
+          width="9"
+          variant="inherit"
+          weight="bold"
+          color="text"
+          align="right"
+          family="mono"
+          noShrink
+        >
+          {Math.round(ratio * 100)}%
+        </Text>
+      </Inline>
       {predicted && (
-        <div className="flex shrink-0 items-baseline justify-between gap-4 @lg:w-68">
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-bpim-muted">予想</span>
-            <span className="font-mono font-bold text-bpim-text">{predicted.exScore}</span>
-            {predicted.bpi !== null && <span className="font-mono text-bpim-muted">BPI {predicted.bpi.toFixed(2)}</span>}
-          </span>
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-bpim-muted">伸びしろ</span>
-            <span className={cn("min-w-9 text-right font-mono font-bold", gain !== null && gain > 0 ? "text-bpim-primary" : "text-bpim-muted")}>{gain === null ? "-" : formatGap(gain)}</span>
-          </span>
-        </div>
+        <Inline
+          queryWidth="68"
+          queryAt="lg"
+          gap="xl"
+          align="baseline"
+          justify="between"
+          noShrink
+        >
+          <Inline asChild gap="sm" align="baseline">
+            <span>
+              <Text variant="inherit" color="muted">
+                予想
+              </Text>
+              <Text variant="inherit" weight="bold" color="text" family="mono">
+                {predicted.exScore}
+              </Text>
+              {predicted.bpi !== null && (
+                <Text variant="inherit" color="muted" family="mono">
+                  BPI {predicted.bpi.toFixed(2)}
+                </Text>
+              )}
+            </span>
+          </Inline>
+          <Inline asChild gap="sm" align="baseline">
+            <span>
+              <Text variant="inherit" color="muted">
+                伸びしろ
+              </Text>
+              <Text
+                as="span"
+                variant="inherit"
+                minWidth="9"
+                align="right"
+                family="mono"
+                weight="bold"
+                color={gain !== null && gain > 0 ? "primary" : "muted"}
+              >
+                {gain === null ? "-" : formatGap(gain)}
+              </Text>
+            </span>
+          </Inline>
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 }
 

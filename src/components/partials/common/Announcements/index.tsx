@@ -12,8 +12,11 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useAnnouncements } from "@/hooks/announcements/useAnnouncements";
 import { markAnnouncementsRead } from "@/services/swr/announcements/markRead";
 import type { Announcement } from "@/types/announcements";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
-const ITEM_CLASS = "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
+const ITEM_CLASS =
+  "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
 
 /**
  * お知らせのアイコン。未読件数をバッジで表示し、開いたときに一覧のお知らせを既読にする。
@@ -42,7 +45,12 @@ export default function AnnouncementBell() {
         <Button
           variant="ghost"
           size="icon"
-          className="relative h-9 w-9 cursor-pointer text-bpim-muted hover:text-bpim-text"
+          position="relative"
+          cursor="pointer"
+          foreground="muted"
+          hoverForeground="text"
+          height="9"
+          width="9"
           aria-label={
             unreadCount > 0
               ? `${t("announcements.trigger.label")} (${badge})`
@@ -51,9 +59,24 @@ export default function AnnouncementBell() {
         >
           <Newspaper size={20} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-bpim-primary px-1 font-mono text-[10px] font-bold text-bpim-text ring-2 ring-bpim-bg">
-              {badge}
-            </span>
+            <Inline
+              asChild
+              align="center"
+              justify="center"
+              radius="full"
+              paddingX="xs"
+            >
+              <Text
+                className="absolute -top-0.5 -right-0.5 h-4.5 min-w-4.5 bg-bpim-primary ring-2 ring-bpim-bg"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="text"
+                family="mono"
+              >
+                {badge}
+              </Text>
+            </Inline>
           )}
         </Button>
       </PopoverTrigger>
@@ -61,12 +84,20 @@ export default function AnnouncementBell() {
         align="end"
         className="w-87.5 overflow-hidden border-bpim-border bg-bpim-surface-2 p-0 shadow-2xl"
       >
-        <div className="border-b border-bpim-border bg-bpim-bg/50 px-4 py-3 text-sm font-bold text-bpim-text">
+        <Text
+          paddingX="xl"
+          paddingY="lg"
+          className="border-b border-bpim-border bg-bpim-bg/50"
+          as="div"
+          variant="strong"
+        >
           {t("announcements.title")}
-        </div>
-        <div className="flex max-h-100 flex-col overflow-y-auto">
+        </Text>
+        <Stack maxHeight="100" gap="none" scrollable>
           {items.length === 0 ? (
-            <p className="p-6 text-center text-sm text-bpim-muted">{t("announcements.empty")}</p>
+            <Text padding="3xl" as="p" variant="muted" align="center">
+              {t("announcements.empty")}
+            </Text>
           ) : (
             items.map((a) =>
               a.linkUrl ? (
@@ -77,7 +108,11 @@ export default function AnnouncementBell() {
                   rel="noopener noreferrer"
                   className={`${ITEM_CLASS} transition-colors hover:bg-bpim-overlay/40`}
                 >
-                  <AnnouncementBody announcement={a} locale={locale} showExternalIcon />
+                  <AnnouncementBody
+                    announcement={a}
+                    locale={locale}
+                    showExternalIcon
+                  />
                 </a>
               ) : (
                 <div key={a.id} className={ITEM_CLASS}>
@@ -86,7 +121,7 @@ export default function AnnouncementBell() {
               ),
             )
           )}
-        </div>
+        </Stack>
       </PopoverContent>
     </Popover>
   );
@@ -103,19 +138,37 @@ function AnnouncementBody({
 }) {
   return (
     <>
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-sm font-bold text-bpim-text">{a.title}</h3>
-          <time className="text-[11px] text-bpim-muted" dateTime={a.publishedAt}>
+      <Inline gap="md" align="start" justify="between">
+        <Stack gap="micro" minWidth="0">
+          <Text as="h3" variant="strong">
+            {a.title}
+          </Text>
+          <Text
+            dateTime={a.publishedAt}
+            as="time"
+            variant="inherit"
+            size="11px"
+            color="muted"
+          >
             {new Date(a.publishedAt).toLocaleDateString(locale)}
-          </time>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          {!a.isRead && <span className="h-2 w-2 rounded-full bg-bpim-primary" />}
-          {showExternalIcon && <ExternalLink className="h-3.5 w-3.5 text-bpim-muted" />}
-        </div>
-      </div>
-      <p className="whitespace-pre-line text-xs leading-relaxed text-bpim-muted">{a.body}</p>
+          </Text>
+        </Stack>
+        <Inline gap="sm" align="center" noShrink>
+          {!a.isRead && (
+            <Text
+              variant="inherit"
+              as="span"
+              className="h-2 w-2 rounded-full bg-bpim-primary"
+            />
+          )}
+          {showExternalIcon && (
+            <ExternalLink className="h-3.5 w-3.5 text-bpim-muted" />
+          )}
+        </Inline>
+      </Inline>
+      <Text wrap="pre-line" as="p" variant="supporting-relaxed">
+        {a.body}
+      </Text>
     </>
   );
 }

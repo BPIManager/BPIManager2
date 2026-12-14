@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import type { RankingEntry } from "@/types/users/ranking";
 import ArenaClassBadge from "../value/arena-class-badge";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface RankingRowProps {
   entry: RankingEntry;
@@ -26,14 +29,30 @@ const RankingRowComponent = ({ entry, onClick }: RankingRowProps) => {
         isPrivate && "opacity-50",
       )}
     >
-      <span className="w-8 shrink-0 text-right font-mono text-xs font-bold text-bpim-muted">
+      <Text
+        width="8"
+        variant="muted-strong-small"
+        align="right"
+        family="mono"
+        noShrink
+      >
         #{entry.rank}
-      </span>
+      </Text>
 
       {isPrivate ? (
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
+        <Inline
+          height="8"
+          width="8"
+          gap="none"
+          align="center"
+          justify="center"
+          noShrink
+          radius="full"
+          border="default"
+          surface="subtle"
+        >
           <Lock className="h-3.5 w-3.5 text-bpim-muted" />
-        </div>
+        </Inline>
       ) : (
         <Avatar className="h-8 w-8 shrink-0 border border-bpim-border">
           <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
@@ -44,47 +63,48 @@ const RankingRowComponent = ({ entry, onClick }: RankingRowProps) => {
       )}
 
       <div className="min-w-0 flex-1">
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "block truncate text-xs font-bold",
             entry.isSelf ? "text-bpim-primary" : "text-bpim-text",
           )}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
-        </span>
+        </Text>
         {!isPrivate && entry.arenaClass && (
           <ArenaClassBadge arenaClass={entry.arenaClass} />
         )}
       </div>
 
-      <div
-        className="inline-flex min-w-18 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
-        style={{
-          borderColor: bpiStyle.bg,
-          backgroundColor: `${bpiStyle.bg}22`,
-        }}
-      >
-        {entry.totalBpi.toFixed(2)}
-      </div>
+      <Inline asChild inline align="center" justify="center">
+        <div
+          className="min-w-18 rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
+          style={{
+            borderColor: bpiStyle.bg,
+            backgroundColor: `${bpiStyle.bg}22`,
+          }}
+        >
+          {entry.totalBpi.toFixed(2)}
+        </div>
+      </Inline>
     </div>
   );
 
   if (isPrivate) {
-    return (
-      <div className="w-full">
-        {inner}
-      </div>
-    );
+    return <div className="w-full">{inner}</div>;
   }
 
   return (
-    <button
+    <Button
       type="button"
-      className="w-full text-left"
+      textAlign="left"
       onClick={onClick ? () => onClick(entry.userId) : undefined}
+      fullWidth
     >
       {inner}
-    </button>
+    </Button>
   );
 };
 

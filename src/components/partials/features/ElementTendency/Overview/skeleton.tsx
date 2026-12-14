@@ -1,12 +1,13 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { Grid } from "@/components/ui/complex/layout/layout";
 
 function TendencyOverviewSkeleton() {
   return (
-    <div className="grid gap-2 @3xl/tendency:grid-cols-2">
+    <Grid queryColumns={2} queryName="tendency" queryAt="3xl" gap="md">
       {Array.from({ length: 10 }).map((_, i) => (
         <Skeleton key={i} className="h-22 w-full rounded-lg" />
       ))}
-    </div>
+    </Grid>
   );
 }
 

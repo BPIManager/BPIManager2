@@ -32,6 +32,8 @@ import {
 } from "@/utils/goals/sort";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface OptimizerProgressCardProps {
   isLoading: boolean;
@@ -62,21 +64,25 @@ const StepProgressRow = ({
       href={href}
       className="flex cursor-pointer flex-col gap-1 rounded-lg text-left transition-opacity hover:opacity-80"
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <span
+      <Inline gap="md" align="center" justify="between">
+        <Inline gap="sm" align="center" minWidth="0">
+          <Text
+            variant="inherit"
+            as="span"
             className={cn(
               "shrink-0 rounded px-1 py-0.5 text-[10px] font-black text-white",
               DIFF_COLORS[step.difficulty],
             )}
           >
             {step.difficulty.charAt(0)}
-          </span>
-          <span className="min-w-0 flex-1 truncate text-xs font-bold text-bpim-text">
+          </Text>
+          <Text grow variant="strong-small" minWidth="0" truncate>
             {step.title}
-          </span>
-        </div>
-        <span
+          </Text>
+        </Inline>
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "shrink-0 font-mono text-[11px] font-bold",
             isAchieved ? "text-bpim-success" : "text-bpim-muted",
@@ -91,8 +97,8 @@ const StepProgressRow = ({
               : tFormat("dashboard.optimizerProgress.remaining", {
                   diff: remaining,
                 })}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-bpim-muted/15">
         <div
           className={cn(
@@ -110,28 +116,37 @@ const OptimizerProgressEmpty = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard>
-      <span className="text-sm font-bold text-bpim-muted">
+      <Text variant="inherit" size="sm" weight="bold" color="muted">
         {t("dashboard.optimizerProgress.title")}
-      </span>
-      <div className="flex flex-col items-center gap-3 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary">
+      </Text>
+      <Stack gap="lg" align="center" paddingY="3xl" textAlign="center">
+        <Inline
+          height="12"
+          width="12"
+          background="primary-soft"
+          foreground="primary"
+          gap="none"
+          align="center"
+          justify="center"
+          radius="full"
+        >
           <Target className="h-6 w-6" />
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm font-bold text-bpim-text">
+        </Inline>
+        <Stack gap="xs">
+          <Text variant="strong">
             {t("dashboard.optimizerProgress.emptyTitle")}
-          </span>
-          <span className="max-w-xs text-xs leading-relaxed text-bpim-muted">
+          </Text>
+          <Text maxWidth="xs" variant="supporting-relaxed">
             {t("dashboard.optimizerProgress.emptyDesc")}
-          </span>
-        </div>
+          </Text>
+        </Stack>
         <NextLink href="/optimizer">
-          <Button size="sm" className="mt-1 gap-1.5">
+          <Button size="sm" marginTop="xs" gap="sm">
             <Sparkles className="h-3.5 w-3.5" />
             {t("dashboard.optimizerProgress.cta")}
           </Button>
         </NextLink>
-      </div>
+      </Stack>
     </DashboardCard>
   );
 };
@@ -160,11 +175,11 @@ const OptimizerProgressCard = ({
 
   return (
     <DashboardCard>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-bpim-muted">
+      <Inline gap="md" align="center" justify="between">
+        <Text variant="inherit" size="sm" weight="bold" color="muted">
           {t("dashboard.optimizerProgress.title")}
-        </span>
-        <div className="flex items-center gap-1">
+        </Text>
+        <Inline gap="xs" align="center">
           {memos.length > 1 && (
             <>
               <Button
@@ -176,12 +191,20 @@ const OptimizerProgressCard = ({
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <span className="min-w-11 text-center font-mono text-[11px] font-bold text-bpim-muted">
+              <Text
+                minWidth="11"
+                variant="inherit"
+                size="11px"
+                weight="bold"
+                color="muted"
+                align="center"
+                family="mono"
+              >
                 {tFormat("dashboard.optimizerProgress.pager", {
                   current: clampedIndex + 1,
                   total: memos.length,
                 })}
-              </span>
+              </Text>
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -228,10 +251,17 @@ const OptimizerProgressCard = ({
               <ArrowUpRight className="h-4 w-4" />
             </Button>
           </NextLink>
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
-      <div className="mt-4 flex max-h-56 flex-col gap-3 overflow-y-auto custom-scrollbar pr-1">
+      <Stack
+        maxHeight="56"
+        scrollbar="custom"
+        paddingRight="xs"
+        gap="lg"
+        scrollable
+        marginTop="xl"
+      >
         {steps.map((step) => (
           <StepProgressRow
             key={step.songId}
@@ -239,8 +269,7 @@ const OptimizerProgressCard = ({
             href={`/optimizer/${memo.reportId}`}
           />
         ))}
-      </div>
-
+      </Stack>
     </DashboardCard>
   );
 };

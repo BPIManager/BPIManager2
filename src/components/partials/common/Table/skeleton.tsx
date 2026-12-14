@@ -1,33 +1,40 @@
 ﻿"use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { Grid, Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const SongItemSkeleton = () => {
   return (
     <div className="mb-2 w-full border-l-4 border-bpim-border bg-bpim-surface-2/60">
-      <div className="grid grid-cols-[1fr_auto] gap-1">
-        <div className="flex flex-col gap-2 px-3 py-2">
+      <Grid templateColumns="auto-row" gap="xs">
+        <Stack gap="md" paddingX="lg" paddingY="md">
           <Skeleton className="h-3.5 w-[60%]" />
 
-          <div className="mt-1 flex items-center gap-3">
+          <Inline gap="lg" align="center" marginTop="xs">
             <Skeleton className="h-4.5 w-6 rounded-sm" />
             <Skeleton className="h-3 w-25" />
-          </div>
-        </div>
+          </Inline>
+        </Stack>
 
-        <div className="flex items-center bg-bpim-bg/20 p-2 lg:p-4">
-          <div className="flex items-center gap-4">
-            <div className="flex flex-col items-end gap-1">
+        <Inline
+          background="background-faint"
+          lgPadding="xl"
+          gap="none"
+          align="center"
+          padding="md"
+        >
+          <Inline gap="xl" align="center">
+            <Stack gap="xs" align="end">
               <Skeleton className="h-2 w-4" />
               <Skeleton className="h-5 w-10" />
-            </div>
-            <div className="flex flex-col items-end gap-1">
+            </Stack>
+            <Stack gap="xs" align="end">
               <Skeleton className="h-2 w-4" />
               <Skeleton className="h-5 w-11" />
-            </div>
-          </div>
-        </div>
-      </div>
+            </Stack>
+          </Inline>
+        </Inline>
+      </Grid>
     </div>
   );
 };

@@ -4,6 +4,8 @@ import React from "react";
 import NextLink from "next/link";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface MenuItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   icon: LucideIcon;
@@ -39,24 +41,28 @@ const ReusableMenuItem = ({
       )}
       {...props}
     >
-      <div className="flex w-full items-center gap-4">
+      <Inline gap="xl" align="center" fullWidth>
         <div className={cn("shrink-0", iconColor)}>
           <IconComponent size={24} />
         </div>
 
-        <div className="flex flex-1 flex-col items-start gap-0 text-left">
-          <span className="text-base font-bold tracking-tight text-bpim-text">
+        <Stack gap="none" align="start" grow textAlign="left">
+          <Text
+            variant="inherit"
+            size="base"
+            weight="bold"
+            color="text"
+            tracking="tight"
+          >
             {title}
-          </span>
-          {subtitle && (
-            <span className="text-xs text-bpim-muted">{subtitle}</span>
-          )}
-        </div>
+          </Text>
+          {subtitle && <Text variant="supporting">{subtitle}</Text>}
+        </Stack>
 
         <div className="text-bpim-subtle transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:text-bpim-text">
           <ChevronRight size={20} />
         </div>
-      </div>
+      </Inline>
     </Container>
   );
 };

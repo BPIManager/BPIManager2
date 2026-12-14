@@ -1,5 +1,8 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { btnActive, btnBase } from "./_shared";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 export const YearGrid = ({
   availableYears,
@@ -20,23 +23,32 @@ export const YearGrid = ({
 
   return (
     <div>
-      <p
-        className="mb-2 text-[10px] font-bold tracking-[0.2em] uppercase"
+      <Text
         style={{ color: "rgba(255,255,255,0.3)" }}
+        as="p"
+        variant="inherit"
+        marginBottom="md"
+        size="10px"
+        weight="bold"
+        tracking="display"
+        transform="uppercase"
       >
         {t("monthlyReview.period.selectYear")}
-      </p>
-      <div className="flex flex-wrap gap-1.5">
+      </Text>
+      <Inline gap="sm" wrap align="stretch">
         {availableYears.map((y) => {
           const isSelected =
             isCurrentYearMode &&
             currentPeriod === y &&
             version === currentVersion;
           return (
-            <button
+            <Button
               key={y}
               onClick={() => onYearClick(y)}
-              className="rounded-md px-3 py-1.5 text-xs font-bold transition-all"
+              textSize="xs"
+              transition="all"
+              paddingX="lg"
+              paddingY="sm"
               style={
                 isSelected
                   ? {
@@ -55,12 +67,13 @@ export const YearGrid = ({
                 !isSelected &&
                 (e.currentTarget.style.background = "transparent")
               }
+              weight="bold"
             >
               {tFormat("monthlyReview.period.yearLabel", { year: y })}
-            </button>
+            </Button>
           );
         })}
-      </div>
+      </Inline>
     </div>
   );
 };

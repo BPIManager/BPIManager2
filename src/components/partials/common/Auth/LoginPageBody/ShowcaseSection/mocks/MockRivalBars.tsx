@@ -1,58 +1,81 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
+      <Inline gap="none" align="center" justify="between" marginBottom="xl">
+        <Text
+          variant="inherit"
+          as="h3"
+          size="xs"
+          weight="bold"
+          color="muted"
+          transform="uppercase"
+        >
           {t("login.showcase.rivals.chartTitle")}
-        </h3>
-        <div className="flex items-center gap-3 text-[10px]">
-          <div className="flex items-center gap-1">
+        </Text>
+        <Inline textSize="10px" gap="lg" align="center">
+          <Inline gap="xs" align="center">
             <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
-            <span className="text-bpim-primary">WIN</span>
-          </div>
-          <div className="flex items-center gap-1">
+            <Text variant="inherit" color="primary">
+              WIN
+            </Text>
+          </Inline>
+          <Inline gap="xs" align="center">
             <div className="h-2 w-2 rounded-sm bg-bpim-overlay" />
-            <span className="text-bpim-muted">DRAW</span>
-          </div>
-          <div className="flex items-center gap-1">
+            <Text variant="inherit" color="muted">
+              DRAW
+            </Text>
+          </Inline>
+          <Inline gap="xs" align="center">
             <div className="h-2 w-2 rounded-sm bg-bpim-danger" />
-            <span className="text-bpim-danger">LOSE</span>
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4">
+            <Text variant="inherit" color="danger">
+              LOSE
+            </Text>
+          </Inline>
+        </Inline>
+      </Inline>
+      <Stack gap="xl">
         {RIVAL_ROWS.map((r, idx) => {
           const winRate = (r.win / r.total) * 100;
           const drawRate = (r.draw / r.total) * 100;
           const loseRate = (r.lose / r.total) * 100;
           return (
-            <div key={idx} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-bpim-text">
-                  {r.name}
-                </span>
-                <span className="text-[10px] text-bpim-muted">
+            <Stack key={idx} gap="xs">
+              <Inline gap="none" align="center" justify="between">
+                <Text variant="strong-small">{r.name}</Text>
+                <Text variant="caption">
                   {r.total}
                   {t("login.showcase.rivals.compareUnit")}
-                </span>
-              </div>
+                </Text>
+              </Inline>
               <div className="relative h-4.5 w-full overflow-hidden rounded-sm bg-bpim-surface-2/60">
-                <div className="flex h-full w-full">
+                <Inline height="full" gap="none" align="stretch" fullWidth>
                   <div
                     className="relative h-full bg-bpim-primary"
                     style={{ width: `${winRate}%` }}
                   >
                     {winRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                      <Inline
+                        height="full"
+                        gap="none"
+                        align="center"
+                        justify="center"
+                      >
+                        <Text
+                          variant="inherit"
+                          size="10px"
+                          weight="bold"
+                          color="white"
+                        >
                           {r.win}
-                        </span>
-                      </div>
+                        </Text>
+                      </Inline>
                     )}
                   </div>
                   <div
@@ -64,19 +87,29 @@ export const MockRivalBars = () => {
                     style={{ width: `${loseRate}%` }}
                   >
                     {loseRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                      <Inline
+                        height="full"
+                        gap="none"
+                        align="center"
+                        justify="center"
+                      >
+                        <Text
+                          variant="inherit"
+                          size="10px"
+                          weight="bold"
+                          color="white"
+                        >
                           {r.lose}
-                        </span>
-                      </div>
+                        </Text>
+                      </Inline>
                     )}
                   </div>
-                </div>
+                </Inline>
               </div>
-            </div>
+            </Stack>
           );
         })}
-      </div>
+      </Stack>
     </DashboardCard>
   );
 };

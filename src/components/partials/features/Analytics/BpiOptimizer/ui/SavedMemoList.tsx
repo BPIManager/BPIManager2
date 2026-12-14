@@ -27,6 +27,8 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerIntro from "./OptimizerIntro";
 import { clickableProps } from "@/utils/common/clickableProps";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -72,51 +74,97 @@ const SavedMemoList = ({
     );
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-w-0 gap-1 rounded-lg bg-bpim-overlay/30 p-1">
+    <Stack gap="lg" minWidth="0">
+      <Inline
+        background="overlay-faint"
+        gap="xs"
+        align="stretch"
+        minWidth="0"
+        radius="lg"
+        padding="xs"
+      >
         {STATUS_FILTERS.map((filter) => {
           const Icon = STATUS_FILTER_ICONS[filter];
           return (
-            <button
+            <Button
               key={filter}
               type="button"
               onClick={() => setStatusFilter(filter)}
-              className={cn(
-                "flex flex-1 items-center justify-center gap-1.5 truncate rounded-md py-1.5 text-xs font-bold transition-colors",
-                statusFilter === filter
-                  ? "bg-bpim-primary text-white"
-                  : "text-bpim-muted hover:text-bpim-text",
-              )}
+              display={"flex"}
+              grow={true}
+              align={"center"}
+              justify={"center"}
+              gap={"sm"}
+              truncate={true}
+              radius={"md"}
+              paddingY={"sm"}
+              textSize={"xs"}
+              textWeight={"bold"}
+              transition={"colors"}
+              background={statusFilter === filter ? "primary" : undefined}
+              foreground={
+                !(statusFilter === filter)
+                  ? "muted"
+                  : statusFilter === filter
+                    ? "white"
+                    : undefined
+              }
+              hoverForeground={!(statusFilter === filter) ? "text" : undefined}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
               {t(`optimizer.memo.statusFilter.${filter}`)}
-            </button>
+            </Button>
           );
         })}
-      </div>
-      {headerAction && <div className="flex justify-end">{headerAction}</div>}
+      </Inline>
+      {headerAction && (
+        <Inline gap="none" align="stretch" justify="end">
+          {headerAction}
+        </Inline>
+      )}
 
-      <div className="flex w-full flex-col gap-2">
+      <Stack gap="md" fullWidth>
         {memos.length > 0 && visibleGoals.length === 0 && (
-          <p className="text-xs text-center py-8 text-bpim-subtle border border-dashed border-bpim-border rounded-lg">
+          <Text
+            paddingY="4xl"
+            className="border border-dashed border-bpim-border rounded-lg"
+            variant="inherit"
+            as="p"
+            size="xs"
+            color="subtle"
+            align="center"
+          >
             {t("optimizer.memo.noMatch")}
-          </p>
+          </Text>
         )}
         {memos.length === 0 && <OptimizerIntro />}
         {visibleGoals.map(({ memo, steps, isAchieved }) => (
-          <div
+          <Stack
             key={memo.reportId}
-            {...clickableProps(() => router.push(`/optimizer/${memo.reportId}`))}
-            className="flex cursor-pointer flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-bg p-3 transition-colors hover:border-bpim-primary/40"
+            {...clickableProps(() =>
+              router.push(`/optimizer/${memo.reportId}`),
+            )}
+            cursor="pointer"
+            transition="colors"
+            hoverBorderColor="primary-soft"
+            gap="md"
+            radius="lg"
+            border="default"
+            surface="background"
+            padding="lg"
           >
-            <div className="flex items-center gap-2">
+            <Inline gap="md" align="center">
               <GoalMeta memo={memo} />
-              <div className="ml-auto flex shrink-0 items-center gap-1">
+              <Inline marginLeft="auto" gap="xs" align="center" noShrink>
                 {isAchieved && <AchievedBadge />}
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-primary hover:bg-bpim-primary/10"
+                  foreground="muted"
+                  hoverForeground="primary"
+                  hoverBackground="primary-soft"
+                  height="7"
+                  width="7"
                   onClick={(e) => {
                     e.stopPropagation();
                     onEdit(memo);
@@ -133,7 +181,11 @@ const SavedMemoList = ({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
+                  foreground="muted"
+                  hoverForeground="danger"
+                  hoverBackground="danger-soft"
+                  height="7"
+                  width="7"
                   onClick={(e) => {
                     e.stopPropagation();
                     setDeleteTargetId(memo.reportId);
@@ -148,25 +200,32 @@ const SavedMemoList = ({
                   )}
                 </Button>
                 <ChevronRight className="h-4 w-4 text-bpim-muted" />
-              </div>
-            </div>
+              </Inline>
+            </Inline>
 
             {steps.length > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="shrink-0 font-mono text-[11px] font-bold text-bpim-muted">
+              <Inline gap="md" align="center">
+                <Text
+                  variant="inherit"
+                  size="11px"
+                  weight="bold"
+                  color="muted"
+                  family="mono"
+                  noShrink
+                >
                   {tFormat("optimizer.bpiJourney.songsAchieved", {
                     achieved: countAchievedGoals(steps),
                     total: steps.length,
                   })}
-                </span>
+                </Text>
                 <div className="min-w-0 flex-1">
                   <SongStatusBar steps={steps} />
                 </div>
-              </div>
+              </Inline>
             )}
-          </div>
+          </Stack>
         ))}
-      </div>
+      </Stack>
 
       <ActionConfirmDialog
         isOpen={deleteTargetId !== null}
@@ -180,7 +239,7 @@ const SavedMemoList = ({
         confirmLabel={t("optimizer.memo.deleteConfirm")}
         isDestructive
       />
-    </div>
+    </Stack>
   );
 };
 

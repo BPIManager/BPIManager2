@@ -15,12 +15,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RANK_TABLE } from "@/constants/iidx/rankBorders";
 import { CustomGoalConfig } from "@/types/metrics/aaa";
 import { cn } from "@/lib/utils";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },
@@ -45,12 +46,7 @@ interface Props {
   onSave: (config: CustomGoalConfig) => void;
 }
 
-const CustomGoalModal = ({
-  open,
-  onOpenChange,
-  initial,
-  onSave,
-}: Props) => {
+const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
   const [selection, setSelection] = useState<Selection>(toSelection(initial));
   const [offsetDir, setOffsetDir] = useState<"+" | "-">(() =>
     initial?.type === "djRank" && initial.offset < 0 ? "-" : "+",
@@ -103,11 +99,13 @@ const CustomGoalModal = ({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-1.5 pt-1">
+        <Stack paddingTop="xs" gap="sm">
           {MODAL_RANKS.map((rank) => {
             const isSelected = selection === rank.label;
             return (
-              <label
+              <Text
+                variant="inherit"
+                as="label"
                 key={rank.label}
                 className={cn(
                   "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
@@ -124,12 +122,18 @@ const CustomGoalModal = ({
                   onChange={() => setSelection(rank.label as Selection)}
                   className="accent-bpim-primary"
                 />
-                <span className="w-12 text-sm font-black text-bpim-text">
+                <Text
+                  width="12"
+                  variant="inherit"
+                  size="sm"
+                  weight="black"
+                  color="text"
+                >
                   {rank.label}
-                </span>
-                <span className="w-12 font-mono text-[10px] text-bpim-muted">
+                </Text>
+                <Text width="12" variant="caption" family="mono">
                   {Math.round(rank.ratio * 1000) / 10}%
-                </span>
+                </Text>
                 <div
                   className={cn(
                     "ml-auto flex items-center gap-1.5 transition-opacity",
@@ -165,13 +169,15 @@ const CustomGoalModal = ({
                     }}
                     className="h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
                   />
-                  <span className="text-[10px] text-bpim-muted">pt</span>
+                  <Text variant="caption">pt</Text>
                 </div>
-              </label>
+              </Text>
             );
           })}
 
-          <label
+          <Text
+            variant="inherit"
+            as="label"
             className={cn(
               "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
               selection === "percentage"
@@ -187,9 +193,9 @@ const CustomGoalModal = ({
               onChange={() => setSelection("percentage")}
               className="accent-bpim-primary"
             />
-            <span className="flex-1 text-sm font-black text-bpim-text">
+            <Text grow variant="inherit" size="sm" weight="black" color="text">
               スコアレート
-            </span>
+            </Text>
             <div
               className={cn(
                 "flex items-center gap-1.5 transition-opacity",
@@ -216,15 +222,21 @@ const CustomGoalModal = ({
                     "border-bpim-danger",
                 )}
               />
-              <Label className="text-[10px] text-bpim-muted">%</Label>
+              <Text as="label" size="10px" color="muted">
+                %
+              </Text>
             </div>
-          </label>
-        </div>
+          </Text>
+        </Stack>
 
         <Button
+          variant="primary"
           onClick={handleSave}
           disabled={!canSave}
-          className="mt-1 w-full bg-bpim-primary font-bold text-bpim-bg hover:bg-bpim-primary/80 disabled:opacity-40"
+          marginTop="xs"
+          disabledOpacity={40}
+          fullWidth
+          weight="bold"
         >
           保存
         </Button>

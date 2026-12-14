@@ -9,13 +9,24 @@ import {
   isAllGoalsAchieved,
   journeyPct,
 } from "@/utils/goals/progress";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export const AchievedBadge = () => {
   const { t } = useTranslation();
   return (
-    <span className="shrink-0 rounded-full bg-bpim-success px-2 py-0.5 text-[11px] font-black text-white">
+    <Text
+      paddingX="md"
+      paddingY="micro"
+      className="rounded-full bg-bpim-success"
+      variant="inherit"
+      size="11px"
+      weight="black"
+      color="white"
+      noShrink
+    >
       {t("dashboard.optimizerProgress.achieved")}
-    </span>
+    </Text>
   );
 };
 
@@ -34,7 +45,7 @@ export const JourneyTrack = ({
   const position = `${Math.max(pct, 4)}%`;
   const color = achieved ? "bg-bpim-success" : "bg-bpim-primary";
   return (
-    <div className="flex flex-col gap-1">
+    <Stack gap="xs">
       <div className="relative h-2.5 w-full rounded-full bg-bpim-muted/20">
         <div
           className={cn("h-full rounded-full", color)}
@@ -49,12 +60,23 @@ export const JourneyTrack = ({
         />
       </div>
       {(auxLeft || auxRight) && (
-        <div className="flex items-center justify-between gap-2 text-[11px] font-mono font-bold">
-          <span className="text-bpim-success">{auxLeft}</span>
-          <span className="shrink-0 text-bpim-muted">{auxRight}</span>
-        </div>
+        <Inline
+          textSize="11px"
+          textFamily="mono"
+          textWeight="bold"
+          gap="md"
+          align="center"
+          justify="between"
+        >
+          <Text variant="inherit" color="success">
+            {auxLeft}
+          </Text>
+          <Text variant="inherit" color="muted" noShrink>
+            {auxRight}
+          </Text>
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 };
 
@@ -62,23 +84,27 @@ export const JourneyTrack = ({
 const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <span
+    <Text
+      variant="inherit"
+      as="span"
       className={cn(
         "inline-flex items-center gap-1 rounded-md font-mono font-black",
         size === "lg" ? "px-2.5 py-1 text-base" : "px-1.5 py-0.5 text-xs",
       )}
       style={{ backgroundColor: bg, color }}
     >
-      <span
+      <Text
+        variant="inherit"
+        as="span"
         className={cn(
           "font-bold opacity-80",
           size === "lg" ? "text-xs" : "text-[10px]",
         )}
       >
         BPI
-      </span>
+      </Text>
       {bpi.toFixed(2)}
-    </span>
+    </Text>
   );
 };
 
@@ -101,19 +127,19 @@ const JourneyColumn = ({
         ? "border-2 bg-bpim-bg"
         : "border border-bpim-border/60 bg-bpim-bg/60",
       emphasize &&
-        (achieved
-          ? "border-bpim-success"
-          : "border-bpim-primary/60"),
+        (achieved ? "border-bpim-success" : "border-bpim-primary/60"),
     )}
   >
-    <span
+    <Text
+      variant="inherit"
+      as="span"
       className={cn(
         "text-[11px] font-bold",
         emphasize ? "text-bpim-text" : "text-bpim-muted",
       )}
     >
       {label}
-    </span>
+    </Text>
     {children}
   </div>
 );
@@ -131,7 +157,15 @@ export const SongStatusBar = ({ steps }: { steps: GoalSongStep[] }) => {
   const remainingPct = (remainingCount / total) * 100;
 
   return (
-    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-bpim-muted/15">
+    <Inline
+      overflow="hidden"
+      height="2.5"
+      background="muted-soft"
+      gap="none"
+      align="stretch"
+      fullWidth
+      radius="full"
+    >
       {achievedPct > 0 && (
         <div className="bg-bpim-success" style={{ width: `${achievedPct}%` }} />
       )}
@@ -141,7 +175,7 @@ export const SongStatusBar = ({ steps }: { steps: GoalSongStep[] }) => {
           style={{ width: `${remainingPct}%` }}
         />
       )}
-    </div>
+    </Inline>
   );
 };
 
@@ -170,12 +204,19 @@ export const GoalBpiJourney = ({
     typeof targetTotalBpi !== "number"
   ) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-        <span className="text-xs font-bold text-bpim-muted">
+      <Stack
+        gap="md"
+        align="center"
+        radius="card"
+        border="default"
+        surface="base"
+        padding="xl"
+      >
+        <Text variant="muted-strong-small">
           {t("optimizer.bpiJourney.target")}
-        </span>
+        </Text>
         <BpiTag bpi={targetTotalBpi} size="lg" />
-      </div>
+      </Stack>
     );
   }
 
@@ -184,23 +225,23 @@ export const GoalBpiJourney = ({
   const isAchieved = isAllGoalsAchieved(steps);
 
   return (
-    <div className="flex flex-col gap-3">
+    <Stack gap="lg">
       {steps.length > 0 && (
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-black text-bpim-text">
+        <Stack gap="sm">
+          <Inline gap="md" align="center" justify="between">
+            <Text variant="inherit" size="xs" weight="black" color="text">
               {tFormat("optimizer.bpiJourney.songsAchieved", {
                 achieved: achievedCount,
                 total: steps.length,
               })}
-            </span>
+            </Text>
             {isAchieved && <AchievedBadge />}
-          </div>
+          </Inline>
           <SongStatusBar steps={steps} />
-        </div>
+        </Stack>
       )}
 
-      <div className="flex items-stretch gap-2">
+      <Inline gap="md" align="stretch">
         {hasCreated && (
           <JourneyColumn label={t("optimizer.bpiJourney.created")}>
             <BpiTag bpi={createdTotalBpi} />
@@ -216,9 +257,9 @@ export const GoalBpiJourney = ({
         <JourneyColumn label={t("optimizer.bpiJourney.target")}>
           <BpiTag bpi={targetTotalBpi} />
         </JourneyColumn>
-      </div>
+      </Inline>
 
       <JourneyTrack pct={pct} achieved={isAchieved} />
-    </div>
+    </Stack>
   );
 };

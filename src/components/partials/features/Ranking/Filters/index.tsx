@@ -9,6 +9,8 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface RankingFiltersProps {
   version: { value: string; onChange: (v: string) => void };
@@ -43,11 +45,19 @@ const RankingFilters = ({
 
   return (
     <>
-      <div className="flex gap-3 mb-4">
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Inline gap="lg" align="stretch" marginBottom="xl">
+        <Stack gap="xs" grow>
+          <Text
+            as="label"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="widest"
+            color="muted"
+            transform="uppercase"
+          >
             Version
-          </label>
+          </Text>
           <Select value={version.value} onValueChange={version.onChange}>
             <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
               <SelectValue />
@@ -60,12 +70,20 @@ const RankingFilters = ({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
 
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Stack gap="xs" grow>
+          <Text
+            as="label"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="widest"
+            color="muted"
+            transform="uppercase"
+          >
             Category
-          </label>
+          </Text>
           <Select value={category.value} onValueChange={category.onChange}>
             <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
               <SelectValue />
@@ -86,15 +104,23 @@ const RankingFilters = ({
                 ))}
             </SelectContent>
           </Select>
-        </div>
-      </div>
+        </Stack>
+      </Inline>
 
       {areaArenaFilter && (
-        <div className="flex gap-3 mb-4">
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Inline gap="lg" align="stretch" marginBottom="xl">
+          <Stack gap="xs" grow>
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               {t("ranking.filter.area")}
-            </label>
+            </Text>
             <Select
               value={areaArenaFilter.area || "all"}
               onValueChange={areaArenaFilter.onAreaChange}
@@ -111,12 +137,20 @@ const RankingFilters = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <Stack gap="xs" grow>
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               {t("ranking.filter.arenaClass")}
-            </label>
+            </Text>
             <Select
               value={areaArenaFilter.arenaClass || "all"}
               onValueChange={areaArenaFilter.onArenaClassChange}
@@ -133,8 +167,8 @@ const RankingFilters = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Stack>
+        </Inline>
       )}
     </>
   );

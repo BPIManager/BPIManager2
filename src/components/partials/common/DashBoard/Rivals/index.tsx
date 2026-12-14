@@ -8,12 +8,10 @@ import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorState
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
-const RivalWinLossSummary = ({
-  userId,
-}: {
-  userId?: string | undefined;
-}) => {
+const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
   const { levels, diffs, version } = useStatsFilter();
   const { rivals, isLoading } = useRivalSummary({
     userId,
@@ -30,27 +28,37 @@ const RivalWinLossSummary = ({
 
   return (
     <DashboardCard>
-      <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
+      <Text as="h3" variant="section-eyebrow" marginBottom="xl">
         {t("dashboard.rivals.title")}
-      </h3>
+      </Text>
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />
       ) : rivals.length === 0 ? (
         <RivalWinLossSummaryNotFound />
       ) : (
-        <div className="flex flex-col gap-4">
+        <Stack gap="xl">
           {visibleItems.map((rival) => (
             <RivalComparisonRow key={rival.userId} rival={rival} />
           ))}
-        </div>
+        </Stack>
       )}
 
       {hasMore && (
         <Button
           variant="ghost"
-          className="mt-4 flex w-full items-center justify-center gap-2 text-xs text-bpim-muted transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-text"
+          size="sm"
+          foreground="muted"
+          transition="colors"
+          hoverBackground="overlay-muted"
+          hoverForeground="text"
+          marginTop="xl"
+          display="flex"
+          align="center"
+          justify="center"
+          gap="md"
           onClick={() => setShowAll(!showAll)}
+          fullWidth
         >
           {showAll ? (
             <>
@@ -58,7 +66,8 @@ const RivalWinLossSummary = ({
             </>
           ) : (
             <>
-              <ChevronDown className="h-4 w-4" /> {rivals.length - displayCount} {t("dashboard.rivals.showMore")}
+              <ChevronDown className="h-4 w-4" /> {rivals.length - displayCount}{" "}
+              {t("dashboard.rivals.showMore")}
             </>
           )}
         </Button>

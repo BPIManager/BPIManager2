@@ -20,6 +20,9 @@ import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { List, BarChart2 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 type SubTab = "list" | "analysis";
 
@@ -32,27 +35,50 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-1 border-b border-bpim-border px-3 py-2">
+    <Inline
+      borderSide="bottom"
+      gap="xs"
+      align="center"
+      border="default"
+      paddingX="lg"
+      paddingY="md"
+    >
       {(["list", "analysis"] as SubTab[]).map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
-        const label = tab === "list" ? t("rivals.table.songList") : t("rivals.table.analysis");
+        const label =
+          tab === "list"
+            ? t("rivals.table.songList")
+            : t("rivals.table.analysis");
         return (
-          <button
+          <Button
             key={tab}
             onClick={() => onTabChange(tab)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-              subTab === tab
-                ? "bg-bpim-primary/15 text-bpim-primary"
-                : "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-            )}
+            className={cn("", subTab === tab ? "bg-bpim-primary/15" : "")}
+            display={"flex"}
+            align={"center"}
+            gap={"sm"}
+            radius={"lg"}
+            paddingX={"lg"}
+            paddingY={"sm"}
+            textSize={"xs"}
+            textWeight={"bold"}
+            transition={"colors"}
+            foreground={
+              !(subTab === tab)
+                ? "muted"
+                : subTab === tab
+                  ? "primary"
+                  : undefined
+            }
+            hoverBackground={!(subTab === tab) ? "overlay-muted" : undefined}
+            hoverForeground={!(subTab === tab) ? "text" : undefined}
           >
             <Icon className="h-3.5 w-3.5" />
             {label}
-          </button>
+          </Button>
         );
       })}
-    </div>
+    </Inline>
   );
 };
 
@@ -74,11 +100,8 @@ const RivalSongsTable = ({
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [subTab, setSubTab] = useState<SubTab>("list");
 
-  const { songs, error, isLoading, currentVersion, refresh } = useRivalBothScores(
-    myUserId,
-    rivalUserId,
-    version,
-  );
+  const { songs, error, isLoading, currentVersion, refresh } =
+    useRivalBothScores(myUserId, rivalUserId, version);
 
   const { params, updateParams, page, setPage, visibleSongs, totalCount } =
     useSongFilter(songs);
@@ -91,24 +114,26 @@ const RivalSongsTable = ({
 
   if (subTab === "analysis") {
     return (
-      <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+      <Stack minHeight="svh" background="theme" gap="none" centered fullWidth>
         <SubTabBar subTab={subTab} onTabChange={setSubTab} />
         {isLoading ? (
-          <div className="flex h-40 items-center justify-center text-xs text-bpim-muted">
-            {t("common.loading")}
-          </div>
+          <Inline asChild align="center" justify="center">
+            <Text className="h-40" as="div" variant="supporting">
+              {t("common.loading")}
+            </Text>
+          </Inline>
         ) : (
           <RivalAnalysis
             songs={songs as SongWithRival[] | undefined}
             rivalName={rivalName}
           />
         )}
-      </div>
+      </Stack>
     );
   }
 
   return (
-    <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+    <Stack minHeight="svh" background="theme" gap="none" centered fullWidth>
       <SubTabBar subTab={subTab} onTabChange={setSubTab} />
       <SongFilterBar
         withRivals="full"
@@ -128,7 +153,7 @@ const RivalSongsTable = ({
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <div className="w-full p-2 flex flex-col">
+          <Stack gap="none" fullWidth padding="md">
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (
@@ -142,7 +167,7 @@ const RivalSongsTable = ({
                 />
               );
             })}
-          </div>
+          </Stack>
         )}
       </main>
 
@@ -176,7 +201,7 @@ const RivalSongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Stack>
   );
 };
 

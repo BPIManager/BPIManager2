@@ -23,14 +23,12 @@ import { ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { Search } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 type SortKey =
-  | "pct_asc"
-  | "pct_desc"
-  | "rank_asc"
-  | "rank_desc"
-  | "title"
-  | "updated";
+  "pct_asc" | "pct_desc" | "rank_asc" | "rank_desc" | "title" | "updated";
 
 const ITEM_SIZE = 58;
 
@@ -112,41 +110,54 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
   const pctColor = getPctColor(p);
 
   return (
-    <button
+    <Button
       type="button"
-      className="w-full text-left"
+      textAlign="left"
       onClick={() => onClick(entry)}
+      fullWidth
     >
-      <div className="flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-3 py-2.5 hover:bg-bpim-overlay/50 transition-colors">
+      <Inline
+        background="surface-2-soft"
+        hoverBackground="overlay-muted"
+        transition="colors"
+        gap="lg"
+        align="center"
+        radius="lg"
+        border="default"
+        paddingX="lg"
+        paddingY="comfortable"
+      >
         <div className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-bold text-bpim-text">
+          <Text variant="strong-small" display="block" truncate>
             {entry.title}
-          </span>
-          <span className="text-[10px] text-bpim-muted">
+          </Text>
+          <Text variant="caption">
             ☆{entry.difficultyLevel} {entry.difficulty}
-          </span>
+          </Text>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="text-[10px] text-bpim-muted whitespace-nowrap">
+        <Inline gap="md" align="center" noShrink>
+          <Text wrap="nowrap" variant="caption">
             <b className="text-bpim-text">
               {tFormat("songRankingList.rankValue", { rank: entry.rank })}
             </b>{" "}
             {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
-          </span>
-          <div
-            className="inline-flex min-w-15 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
-            style={{
-              borderColor: pctColor.border,
-              backgroundColor: pctColor.bg,
-              color: pctColor.text,
-            }}
-          >
-            {tFormat("songRankingList.topPct", { pct: p.toFixed(1) })}
-          </div>
-        </div>
-      </div>
-    </button>
+          </Text>
+          <Inline asChild inline align="center" justify="center">
+            <div
+              className="min-w-15 rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
+              style={{
+                borderColor: pctColor.border,
+                backgroundColor: pctColor.bg,
+                color: pctColor.text,
+              }}
+            >
+              {tFormat("songRankingList.topPct", { pct: p.toFixed(1) })}
+            </div>
+          </Inline>
+        </Inline>
+      </Inline>
+    </Button>
   );
 };
 
@@ -192,9 +203,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(
-    null,
-  );
+  const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleSearchChange = useCallback(
@@ -238,11 +247,11 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
   if (isLoading) {
     return (
-      <div className="mt-2 flex flex-col gap-1.5">
+      <Stack gap="sm" marginTop="md">
         {Array.from({ length: 10 }).map((_, i) => (
           <Skeleton key={i} className="h-12 w-full rounded-lg" />
         ))}
-      </div>
+      </Stack>
     );
   }
 
@@ -252,12 +261,20 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        <div className="flex gap-2">
-          <div className="flex flex-col gap-1" style={{ minWidth: 90 }}>
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Stack gap="lg">
+        <Inline gap="md" align="stretch">
+          <Stack style={{ minWidth: 90 }} gap="xs">
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               Level
-            </label>
+            </Text>
             <Select value={levelFilter} onValueChange={setLevelFilter}>
               <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
                 <SelectValue />
@@ -271,12 +288,20 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <Stack gap="xs" grow>
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               Sort
-            </label>
+            </Text>
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
               <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
                 <SelectValue />
@@ -289,12 +314,20 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <Stack gap="xs" grow>
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               Search
-            </label>
+            </Text>
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bpim-muted pointer-events-none" />
               <Input
@@ -304,34 +337,37 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 className="h-9 pl-8 border-bpim-border bg-bpim-bg text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
               />
             </div>
-          </div>
-        </div>
+          </Stack>
+        </Inline>
 
-        <div className="flex items-center gap-3 px-3 py-1">
+        <Inline gap="lg" align="center" paddingX="lg" paddingY="xs">
           <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              {t("songRankingList.colTitle")}
-            </span>
+            <Text variant="eyebrow">{t("songRankingList.colTitle")}</Text>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase whitespace-nowrap">
+          <Inline gap="md" align="center" noShrink>
+            <Text wrap="nowrap" variant="eyebrow">
               {t("songRankingList.colRank")}
-            </span>
-            <span className="inline-flex min-w-15 items-center justify-center text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              {t("songRankingList.colPct")}
-            </span>
-          </div>
-        </div>
+            </Text>
+            <Inline asChild inline align="center" justify="center">
+              <Text minWidth="15" variant="eyebrow">
+                {t("songRankingList.colPct")}
+              </Text>
+            </Inline>
+          </Inline>
+        </Inline>
 
         {filtered.length === 0 ? (
-          <div
-            className="flex items-center justify-center text-sm text-bpim-muted"
-            style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
-          >
-            {debouncedQuery || levelFilter !== "all"
-              ? t("songRankingList.noMatch")
-              : t("songRankingList.noData")}
-          </div>
+          <Inline asChild align="center" justify="center">
+            <Text
+              style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
+              as="div"
+              variant="muted"
+            >
+              {debouncedQuery || levelFilter !== "all"
+                ? t("songRankingList.noMatch")
+                : t("songRankingList.noData")}
+            </Text>
+          </Inline>
         ) : (
           <List
             rowComponent={VirtualRow}
@@ -344,7 +380,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
             style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
           />
         )}
-      </div>
+      </Stack>
 
       <SongDetailView
         song={selectedSong}

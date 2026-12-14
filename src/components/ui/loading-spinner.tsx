@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 const sizeMap = {
   xs: "h-3 w-3",
@@ -42,8 +43,10 @@ export function SectionLoader({
 
 export function PageLoader({ size = "xl" }: Pick<LoadingSpinnerProps, "size">) {
   return (
-    <div className="flex h-[90vh] w-full items-center justify-center">
-      <LoadingSpinner size={size} className="text-bpim-text" />
-    </div>
+    <Inline asChild align="center" justify="center">
+      <div className="h-[90vh] w-full">
+        <LoadingSpinner size={size} className="text-bpim-text" />
+      </div>
+    </Inline>
   );
 }

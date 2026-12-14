@@ -1,14 +1,18 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/router";
 import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
-import ArenaAverageTable, { type DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
+import ArenaAverageTable, {
+  type DisplayMetric,
+} from "@/components/partials/common/Charts/ArenaAverage/ui";
 import ArenaAnalysis from "@/components/partials/common/Charts/ArenaAverage/analysis";
 import { PageContainer } from "@/components/partials/common/PageChrome/Header";
 import { Swords as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import ArenaAverageFilter, { type DetailFilter } from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";
+import ArenaAverageFilter, {
+  type DetailFilter,
+} from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";
 import ArenaAverageFilterSkeleton from "@/components/partials/features/Metrics/ArenaAverageFilter/skeleton";
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
@@ -18,6 +22,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { filterArenaAverages } from "@/components/partials/features/Metrics/ArenaAverage/filterAverages";
 import AnalysisControls from "@/components/partials/features/Metrics/ArenaAverage/AnalysisControls";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const ALL_DIFFICULTIES = new Set(IIDX_DIFFICULTIES);
 type RadarCat = (typeof ALL_RADAR_CATEGORIES)[number];
@@ -107,7 +112,8 @@ export const ArenaMetricsView = ({
         noIndex
       />
 
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.arenaAverage.title")}
         description={t("page.arenaAverage.desc")}
       />
@@ -124,7 +130,7 @@ export const ArenaMetricsView = ({
           </TabsList>
 
           <TabsContent value="list">
-            <div className="flex flex-col gap-6">
+            <Stack gap="3xl">
               {isInitialLoading ? (
                 <ArenaAverageFilterSkeleton />
               ) : (
@@ -145,10 +151,10 @@ export const ArenaMetricsView = ({
               )}
 
               {showLoading ? (
-                <div className="flex flex-col gap-4">
+                <Stack gap="xl">
                   <Skeleton className="h-10 w-full rounded-md" />
                   <Skeleton className="h-100 w-full rounded-xl" />
-                </div>
+                </Stack>
               ) : (
                 <div className="w-full animate-in fade-in duration-500">
                   <ArenaAverageTable
@@ -157,11 +163,11 @@ export const ArenaMetricsView = ({
                   />
                 </div>
               )}
-            </div>
+            </Stack>
           </TabsContent>
 
           <TabsContent value="analysis">
-            <div className="flex flex-col gap-6">
+            <Stack gap="3xl">
               <AnalysisControls
                 version={v}
                 onVersionChange={(newV) => handleFilterChange(newV, level)}
@@ -171,10 +177,10 @@ export const ArenaMetricsView = ({
                 onLevelChange={(newL) => handleFilterChange(v, newL)}
               />
               {showLoading ? (
-                <div className="flex flex-col gap-4">
+                <Stack gap="xl">
                   <Skeleton className="h-32 w-full rounded-xl" />
                   <Skeleton className="h-80 w-full rounded-xl" />
-                </div>
+                </Stack>
               ) : (
                 <div className="animate-in fade-in duration-500">
                   <ArenaAnalysis
@@ -188,7 +194,7 @@ export const ArenaMetricsView = ({
                   />
                 </div>
               )}
-            </div>
+            </Stack>
           </TabsContent>
         </Tabs>
       </PageContainer>

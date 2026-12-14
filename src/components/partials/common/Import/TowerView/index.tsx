@@ -1,7 +1,7 @@
 import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import {
   Select,
   SelectContent,
@@ -14,6 +14,7 @@ import { towerDownloadUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import StepCard from "../StepCard";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface TowerImportProps {
   csvData: string;
@@ -49,32 +50,42 @@ const TowerImportView = ({
   const isValid = csvData.trim() ? isValidTowerCsv(csvData) : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       <StepCard
         step={1}
         title={
-          <Label
+          <Text
+            as="label"
             htmlFor="tower-csv"
-            className="text-sm font-bold text-bpim-text"
+            size="sm"
+            weight="bold"
+            color="text"
           >
             {t("import.towerCsv.label")}(
-            <a
+            <Text
               href={towerDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+              underline
+              decorationColor="primary-soft"
+              underlineOffset="4"
+              transition="colors"
+              hoverDecorationColor="primary"
+              variant="inherit"
+              as="a"
+              color="primary"
             >
               {t("import.csv.officialDownload")}
-            </a>
+            </Text>
             )
-          </Label>
+          </Text>
         }
       >
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" variant="caption">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
-        </p>
+        </Text>
         <Textarea
           id="tower-csv"
           placeholder={
@@ -85,13 +96,15 @@ const TowerImportView = ({
           onChange={(e) => setCsvData(e.target.value)}
         />
         {csvData.trim() && (
-          <div className="flex items-center gap-1.5">
+          <Inline gap="sm" align="center">
             {isValid ? (
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-bpim-success" />
             ) : (
               <AlertCircle className="h-3.5 w-3.5 shrink-0 text-bpim-danger" />
             )}
-            <span
+            <Text
+              variant="inherit"
+              as="span"
               className={`text-xs font-bold ${
                 isValid ? "text-bpim-success" : "text-bpim-danger"
               }`}
@@ -99,16 +112,16 @@ const TowerImportView = ({
               {isValid
                 ? t("import.towerCsv.detected")
                 : t("import.towerCsv.unsupported")}
-            </span>
-          </div>
+            </Text>
+          </Inline>
         )}
         <BookmarkletAccordion />
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" variant="caption">
           {t("import.version.desc")}
-        </p>
+        </Text>
         <Select
           value={selectedVersion[0]}
           onValueChange={(value) => setSelectedVersion([value])}
@@ -127,28 +140,37 @@ const TowerImportView = ({
       </StepCard>
 
       <StepCard step={3} title={t("import.step.run.title")}>
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <Stack gap="xl" align="center" justify="between" rowAt="sm">
           <Button
-            variant="ghost"
-            className="w-full text-bpim-danger hover:bg-bpim-danger/10 hover:text-bpim-danger sm:w-auto"
+            variant="destructive"
+            size="md"
             onClick={() => setCsvData("")}
             disabled={!csvData || isProcessing}
+            responsiveWidth="sm"
           >
             <Trash2 className="mr-2 h-4 w-4" /> {t("import.button.clear")}
           </Button>
           <Button
-            className="w-full bg-bpim-primary px-8 font-bold text-white hover:bg-bpim-primary sm:w-auto"
+            variant="primary"
             size="lg"
+            paddingX="4xl"
             disabled={
               isProcessing ||
               !selectedVersion[0] ||
               (!!csvData.trim() && !isValid)
             }
             onClick={onStartImport}
+            weight="bold"
+            responsiveWidth="sm"
           >
             {isProcessing ? (
               <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-bpim-border border-t-white" />
+                <Text
+                  variant="inherit"
+                  as="span"
+                  width="4"
+                  className="mr-2 h-4 animate-spin rounded-full border-2 border-bpim-border border-t-white"
+                />
                 {processStatus}
               </>
             ) : (
@@ -157,9 +179,9 @@ const TowerImportView = ({
               </>
             )}
           </Button>
-        </div>
+        </Stack>
       </StepCard>
-    </div>
+    </Stack>
   );
 };
 

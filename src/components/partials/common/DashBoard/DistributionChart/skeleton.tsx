@@ -1,5 +1,6 @@
 ﻿import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface BaseSkeletonProps {
   count?: number;
@@ -14,33 +15,47 @@ const DistributionChartSkeleton = ({
 
   return (
     <DashboardCard>
-      <div className="mb-6 flex items-center justify-between">
+      <Inline gap="none" align="center" justify="between" marginBottom="3xl">
         <Skeleton className="h-4 w-35" />
         {hasButton && <Skeleton className="h-7 w-25 rounded-md" />}
-      </div>
+      </Inline>
 
-      <div className="flex items-end justify-between gap-1 px-1">
+      <Inline gap="xs" align="end" justify="between" paddingX="xs">
         {[...Array(count)].map((_, i) => (
-          <div
+          <Stack
             key={i}
-            className="flex h-45 min-w-0 max-w-15 flex-1 flex-col items-stretch gap-0"
+            height="45"
+            maxWidth="15"
+            gap="none"
+            align="stretch"
+            minWidth="0"
+            grow
           >
-            <div className="relative flex h-37.5 w-full flex-col items-center justify-end px-1 pb-6.25">
+            <Stack
+              position="relative"
+              height="37.5"
+              paddingBottom="6.25"
+              gap="none"
+              align="center"
+              justify="end"
+              fullWidth
+              paddingX="xs"
+            >
               <Skeleton className="mb-1 h-2.5 w-[80%]" />
               <Skeleton
                 className="w-full rounded-t-[2px]"
                 style={{ height: heights[i % heights.length] }}
               />
-            </div>
+            </Stack>
 
             <div className="h-px w-full bg-bpim-overlay/60" />
 
-            <div className="flex h-7.5 items-center justify-center">
+            <Inline height="7.5" gap="none" align="center" justify="center">
               <Skeleton className="h-2.5 w-[70%]" />
-            </div>
-          </div>
+            </Inline>
+          </Stack>
         ))}
-      </div>
+      </Inline>
     </DashboardCard>
   );
 };

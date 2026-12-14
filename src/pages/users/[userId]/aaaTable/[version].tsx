@@ -9,6 +9,7 @@ import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 export default function UserAAATablePage() {
   const router = useRouter();
@@ -35,7 +36,7 @@ export default function UserAAATablePage() {
   return (
     <UserProfileLayout userId={uid} currentTab="aaaTable">
       <ProfileMeta title={t("page.aaaTable.title")} />
-      <div className="flex flex-col gap-4">
+      <Stack gap="xl">
         <div
           className={cn(
             "rounded-2xl transition-all",
@@ -44,7 +45,7 @@ export default function UserAAATablePage() {
         >
           <AAATableContent userId={uid} defaultVersion={v} isSelf={false} />
         </div>
-      </div>
+      </Stack>
     </UserProfileLayout>
   );
 }

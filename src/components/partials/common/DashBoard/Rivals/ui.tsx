@@ -1,6 +1,8 @@
 ﻿import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface RivalComparisonRowProps {
   rival: {
@@ -26,9 +28,9 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
   const loseRate = totalCount > 0 ? (lose / totalCount) * 100 : 0;
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0">
+    <Stack gap="xs">
+      <Inline gap="none" align="center" justify="between">
+        <Inline gap="md" align="center" minWidth="0">
           <Avatar className="h-5 w-5">
             <AvatarImage src={profileImage || ""} alt={userName} />
             <AvatarFallback className="text-[8px]">
@@ -41,22 +43,31 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {userName}
           </Link>
-        </div>
-        <span className="text-[10px] font-bold text-bpim-muted whitespace-nowrap">
-          {totalCount}{t("dashboard.songUnit")}
-        </span>
-      </div>
+        </Inline>
+        <Text
+          wrap="nowrap"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          color="muted"
+        >
+          {totalCount}
+          {t("dashboard.songUnit")}
+        </Text>
+      </Inline>
 
       <div className="relative h-5 w-full overflow-hidden rounded-sm bg-bpim-surface-2/60">
-        <div className="flex h-full w-full items-center gap-0">
+        <Inline height="full" gap="none" align="center" fullWidth>
           <div
             className="relative h-full bg-bpim-primary transition-all duration-1000 ease-out"
             style={{ width: `${winRate}%` }}
           >
             {winRate > 10 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{win}</span>
-              </div>
+              <Inline height="full" gap="none" align="center" justify="center">
+                <Text variant="inherit" size="10px" weight="bold" color="white">
+                  {win}
+                </Text>
+              </Inline>
             )}
           </div>
 
@@ -65,9 +76,11 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             style={{ width: `${drawRate}%` }}
           >
             {drawRate > 15 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{draw}</span>
-              </div>
+              <Inline height="full" gap="none" align="center" justify="center">
+                <Text variant="inherit" size="10px" weight="bold" color="white">
+                  {draw}
+                </Text>
+              </Inline>
             )}
           </div>
 
@@ -76,25 +89,40 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             style={{ width: `${loseRate}%` }}
           >
             {loseRate > 10 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{lose}</span>
-              </div>
+              <Inline height="full" gap="none" align="center" justify="center">
+                <Text variant="inherit" size="10px" weight="bold" color="white">
+                  {lose}
+                </Text>
+              </Inline>
             )}
           </div>
-        </div>
+        </Inline>
 
         {winRate <= 10 && win > 0 && (
-          <span className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-yellow-400">
+          <Text
+            as="span"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="yellow-400"
+            className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2"
+          >
             {win}
-          </span>
+          </Text>
         )}
         {loseRate <= 10 && lose > 0 && (
-          <span className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-bpim-primary">
+          <Text
+            className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="primary"
+          >
             {lose}
-          </span>
+          </Text>
         )}
       </div>
-    </div>
+    </Stack>
   );
 };
 

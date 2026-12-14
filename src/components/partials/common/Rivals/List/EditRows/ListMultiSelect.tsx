@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +13,8 @@ import { Separator } from "@/components/ui/separator";
 import { ChevronDown, Plus } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   lists: FollowListSummary[];
@@ -40,7 +46,9 @@ const ListMultiSelect = ({
       : selectedListIds.length === 1
         ? (lists.find((l) => l.id === selectedListIds[0])?.name ??
           tFormat("rivals.list.selectedCount", { count: 1 }))
-        : tFormat("rivals.list.selectedCount", { count: selectedListIds.length });
+        : tFormat("rivals.list.selectedCount", {
+            count: selectedListIds.length,
+          });
 
   const handleCreate = async () => {
     const trimmed = newName.trim();
@@ -62,9 +70,17 @@ const ListMultiSelect = ({
           variant="outline"
           size="sm"
           disabled={disabled}
-          className="h-8 w-40 justify-between border-bpim-border bg-bpim-bg/20 text-xs font-normal text-bpim-text"
+          borderColor="default"
+          background="background-faint"
+          textWeight="normal"
+          foreground="text"
+          height="8"
+          width="40"
+          justify="between"
         >
-          <span className="truncate">{label}</span>
+          <Text as="span" variant="inherit" truncate>
+            {label}
+          </Text>
           <ChevronDown className="h-3.5 w-3.5 shrink-0 text-bpim-muted" />
         </Button>
       </PopoverTrigger>
@@ -73,31 +89,42 @@ const ListMultiSelect = ({
         className="w-48 border-bpim-border bg-bpim-bg p-1"
       >
         {lists.length === 0 ? (
-          <div className="px-2 py-1.5 text-xs text-bpim-muted">
+          <Text paddingX="md" paddingY="sm" as="div" variant="supporting">
             {t("rivals.list.empty")}
-          </div>
+          </Text>
         ) : (
-          <div className="flex flex-col gap-0.5">
+          <Stack gap="micro">
             {lists.map((list) => {
               const checked = selectedListIds.includes(list.id);
               return (
-                <button
+                <Button
                   key={list.id}
                   type="button"
                   onClick={() => onToggle(list.id)}
-                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-bpim-text hover:bg-bpim-overlay"
+                  textSize="xs"
+                  foreground="text"
+                  hoverBackground="overlay-base"
+                  display="flex"
+                  align="center"
+                  gap="md"
+                  paddingX="md"
+                  paddingY="sm"
+                  textAlign="left"
+                  fullWidth
                 >
                   <Checkbox checked={checked} className="pointer-events-none" />
-                  <span className="truncate">{list.name}</span>
-                </button>
+                  <Text as="span" variant="inherit" truncate>
+                    {list.name}
+                  </Text>
+                </Button>
               );
             })}
-          </div>
+          </Stack>
         )}
 
         {lists.length > 0 && <Separator className="my-1" />}
 
-        <div className="flex items-center gap-1.5 p-1">
+        <Inline gap="sm" align="center" padding="xs">
           <Input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
@@ -117,7 +144,7 @@ const ListMultiSelect = ({
           >
             <Plus className="h-3.5 w-3.5" />
           </Button>
-        </div>
+        </Inline>
       </PopoverContent>
     </Popover>
   );

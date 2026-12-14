@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { BatchRecordCounts } from "@/types/logs/batchDetail";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
 
@@ -22,19 +24,19 @@ export const LabelWithTooltip = ({
 }) => {
   if (!tooltipText) {
     return (
-      <span className="text-sm font-bold text-bpim-text leading-[1.2] tracking-tighter whitespace-nowrap">
+      <Text leading="1.2" wrap="nowrap" variant="strong" tracking="tighter">
         {label}
-      </span>
+      </Text>
     );
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-bold text-bpim-text tracking-tighter whitespace-nowrap">
+    <Inline gap="md" align="center">
+      <Text wrap="nowrap" variant="strong" tracking="tighter">
         {label}
-      </span>
+      </Text>
       {!isSharing && <HelpTooltip>{tooltipText}</HelpTooltip>}
-    </div>
+    </Inline>
   );
 };
 
@@ -69,15 +71,22 @@ export const BatchSummaryCards = ({
       tooltip: (
         <>
           <p>{t("logs.summary.batchBpi.tooltip")}</p>
-          <a
-            href={BPICALC_NPM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-          >
-            {t("common.bpicalcLink")}
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          <Inline asChild inline align="center" gap="xs">
+            <Text
+              href={BPICALC_NPM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              hoverUnderline
+              variant="inherit"
+              as="a"
+              weight="medium"
+              color="primary"
+              marginTop="xs"
+            >
+              {t("common.bpicalcLink")}
+              <ExternalLink className="h-3 w-3" />
+            </Text>
+          </Inline>
         </>
       ),
     },
@@ -126,7 +135,7 @@ export const BatchSummaryCards = ({
           label={stat.label}
           tooltipText={"tooltip" in stat ? stat.tooltip : undefined}
         />
-        <div className="flex w-full items-center justify-between gap-2">
+        <Inline gap="md" align="center" justify="between" fullWidth>
           <div
             className={cn(
               "text-2xl font-bold font-mono leading-tight",
@@ -139,21 +148,29 @@ export const BatchSummaryCards = ({
             <Button
               variant="outline"
               size="sm"
-              className="h-7 shrink-0 rounded-full border-bpim-border bg-transparent px-3 text-xs font-bold"
+              borderColor="default"
+              background="transparent"
+              noShrink
+              paddingX="lg"
               disabled={!stat.compareTarget || stat.value === "-"}
               onClick={() => onOpenList(stat.compareTarget!)}
+              weight="bold"
             >
               {t("logs.summary.openList")}
             </Button>
           )}
-        </div>
+        </Inline>
       </DashboardCard>
     ));
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-3 gap-2">{renderCards(stats)}</div>
-      <div className="grid grid-cols-2 gap-2">{renderCards(recordStats)}</div>
-    </div>
+    <Stack gap="md">
+      <Grid gap="md" columns={3}>
+        {renderCards(stats)}
+      </Grid>
+      <Grid gap="md" columns={2}>
+        {renderCards(recordStats)}
+      </Grid>
+    </Stack>
   );
 };

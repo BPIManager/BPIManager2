@@ -21,6 +21,8 @@ import { Search as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const UserRecommendationList = () => {
   const { t, tFormat } = useTranslation();
@@ -29,8 +31,17 @@ const UserRecommendationList = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
 
-  const { q, p, s, o, v, seed, filters, updateParams, handleReset } = useUserListParams();
-  const { data, isLoading, isError } = useUserList(q, p, s, o, seed, v, filters);
+  const { q, p, s, o, v, seed, filters, updateParams, handleReset } =
+    useUserListParams();
+  const { data, isLoading, isError } = useUserList(
+    q,
+    p,
+    s,
+    o,
+    seed,
+    v,
+    filters,
+  );
   const activeFilterCount = Object.values(filters).filter(Boolean).length;
 
   const handleShuffle = () => {
@@ -48,20 +59,23 @@ const UserRecommendationList = () => {
 
   return (
     <>
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.search.title")}
         description={t("page.search.desc")}
       />
       <PageContainer>
-        <div className="flex w-full flex-col gap-6">
+        <Stack gap="3xl" fullWidth>
           <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-sm">
-            <div className="mb-3">
+            <Text as="div" variant="inherit" marginBottom="lg">
               <VersionSelect
                 version={v}
-                onChange={(value) => updateParams({ v: value, p: 1, seed: null })}
+                onChange={(value) =>
+                  updateParams({ v: value, p: 1, seed: null })
+                }
               />
-            </div>
-            <div className="mb-3 flex items-center gap-2">
+            </Text>
+            <Inline gap="md" align="center" marginBottom="lg">
               <div className="flex-1 min-w-0">
                 <SortSelector
                   sort={s}
@@ -73,10 +87,22 @@ const UserRecommendationList = () => {
                 />
               </div>
               {o === "distance" && (
-                <button
+                <Button
                   onClick={handleShuffle}
-                  className="shrink-0 flex items-center gap-1.5 rounded-lg border border-bpim-border bg-bpim-bg px-3 py-1.5 text-sm font-bold transition-colors hover:bg-bpim-border"
+                  borderSide="all"
+                  borderColor="default"
+                  surface="background"
+                  textSize="sm"
+                  transition="colors"
+                  hoverBackground="border"
+                  noShrink
+                  display="flex"
+                  align="center"
+                  gap="sm"
+                  paddingX="lg"
+                  paddingY="sm"
                   title={t("rivals.search.shuffleTitle")}
+                  weight="bold"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -95,26 +121,33 @@ const UserRecommendationList = () => {
                     <line x1="15" y1="15" x2="21" y2="21" />
                   </svg>
                   {t("rivals.search.shuffle")}
-                </button>
+                </Button>
               )}
               <Button
                 variant="outline"
                 size="sm"
-                className="h-9 shrink-0 border-bpim-border bg-bpim-bg/50 text-bpim-text hover:bg-bpim-border"
+                borderColor="default"
+                background="background-soft-50"
+                foreground="text"
+                hoverBackground="border"
+                height="9"
+                noShrink
                 onClick={() => setIsFilterModalOpen(true)}
               >
                 <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" />
                 {activeFilterCount > 0
-                  ? tFormat("rivals.rangeFilter.buttonActive", { count: activeFilterCount })
+                  ? tFormat("rivals.rangeFilter.buttonActive", {
+                      count: activeFilterCount,
+                    })
                   : t("rivals.rangeFilter.button")}
               </Button>
-            </div>
-            <div className="flex gap-4">
+            </Inline>
+            <Inline gap="xl" align="stretch">
               <SearchInput
                 initialValue={q}
                 onSearch={(val) => updateParams({ q: val, p: 1 })}
               />
-            </div>
+            </Inline>
           </div>
 
           <RangeFilterModal
@@ -125,17 +158,17 @@ const UserRecommendationList = () => {
           />
 
           {isLoading ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2}>
               {Array.from({ length: 10 }).map((_, i) => (
                 <UserRecommendationCardSkeleton key={i} />
               ))}
-            </div>
+            </Grid>
           ) : isError ? (
             <FetchErrorState error={isError} />
           ) : data?.users.length === 0 ? (
             <UserRecommendationEmpty onReset={handleReset} />
           ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2}>
               {data?.users.map((u) => (
                 <UserRecommendationCard
                   key={u.userId}
@@ -146,7 +179,7 @@ const UserRecommendationList = () => {
                   onClick={() => handleCardClick(u.userId)}
                 />
               ))}
-            </div>
+            </Grid>
           )}
 
           {selectedUserId && (
@@ -159,15 +192,15 @@ const UserRecommendationList = () => {
           )}
 
           {!isLoading && data && (
-            <div className="mt-4 flex justify-center">
+            <Inline gap="none" align="stretch" justify="center" marginTop="xl">
               <Pagination
                 p={p}
                 hasMore={data.users.length === 20}
                 onPageChange={(next) => updateParams({ p: next })}
               />
-            </div>
+            </Inline>
           )}
-        </div>
+        </Stack>
       </PageContainer>
     </>
   );

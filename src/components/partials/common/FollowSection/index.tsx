@@ -13,6 +13,7 @@ import AccountSettings from "@/components/partials/modal/AccountSettings";
 import { cn } from "@/lib/utils";
 import { UserRelationship } from "@/types/users/profile";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const FollowSection = ({
   relationship,
@@ -41,7 +42,10 @@ const FollowSection = ({
         <Button
           onClick={() => setIsSettingsOpen(true)}
           variant="outline"
-          className={cn("w-full rounded-full font-bold h-9", className)}
+          className={cn("", className)}
+          fullWidth={true}
+          textWeight={"bold"}
+          height={"9"}
         >
           <Settings2 className="mr-2 h-4 w-4" />
           {t("common.edit")}
@@ -70,18 +74,17 @@ const FollowSection = ({
   );
 
   return (
-    <div className="flex flex-col items-center gap-2 w-full">
+    <Stack gap="md" align="center" fullWidth>
       {isLoggedIn ? (
         <Button
+          variant={relationship.isFollowing ? "success" : "primary"}
+          size="lg"
           onClick={onToggle}
           disabled={isUpdating}
-          className={cn(
-            "w-full rounded-full font-bold h-9 transition-all",
-            relationship.isFollowing
-              ? "bg-bpim-success text-bpim-bg hover:bg-bpim-success/80"
-              : "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-            className,
-          )}
+          className={cn("", className)}
+          fullWidth={true}
+          textWeight={"bold"}
+          transition={"all"}
         >
           {renderButtonContent()}
         </Button>
@@ -89,11 +92,11 @@ const FollowSection = ({
         <Dialog>
           <DialogTrigger asChild>
             <Button
-              className={cn(
-                "w-full rounded-full font-bold h-9",
-                "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-                className,
-              )}
+              variant="primary"
+              size="lg"
+              className={cn("", className)}
+              fullWidth={true}
+              textWeight={"bold"}
             >
               {renderButtonContent()}
             </Button>
@@ -105,7 +108,7 @@ const FollowSection = ({
       )}
 
       {!onModal && (
-        <div className="flex justify-center h-5">
+        <Inline height="5" gap="none" align="stretch" justify="center">
           {relationship.isMutual ? (
             <Badge
               variant="secondary"
@@ -121,9 +124,9 @@ const FollowSection = ({
               {t("followSection.followedBy")}
             </Badge>
           ) : null}
-        </div>
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 };
 

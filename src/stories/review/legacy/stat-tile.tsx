@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 export interface StatTileProps {
   label: ReactNode;
@@ -32,22 +33,46 @@ export default function StatTile({
 }: StatTileProps) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-0.5", className)}>
-      <span className="truncate text-2xs font-bold text-bpim-muted">{label}</span>
-      <span className="flex items-baseline gap-0.5 text-bpim-text">
-        <span
+      <Text
+        variant="inherit"
+        as="span"
+        className="truncate text-2xs font-bold text-bpim-muted"
+      >
+        {label}
+      </Text>
+      <Text
+        variant="inherit"
+        as="span"
+        className="flex items-baseline gap-0.5 text-bpim-text"
+      >
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "font-mono font-black tabular-nums",
             size === "lg" ? "text-3xl" : "text-xl",
           )}
         >
           {value}
-        </span>
-        {unit && <span className="text-xs font-bold text-bpim-muted">{unit}</span>}
-      </span>
+        </Text>
+        {unit && (
+          <Text
+            variant="inherit"
+            as="span"
+            className="text-xs font-bold text-bpim-muted"
+          >
+            {unit}
+          </Text>
+        )}
+      </Text>
       {sub && (
-        <span className={cn("text-2xs font-bold tabular-nums", TREND_CLASS[trend])}>
+        <Text
+          variant="inherit"
+          as="span"
+          className={cn("text-2xs font-bold tabular-nums", TREND_CLASS[trend])}
+        >
           {sub}
-        </span>
+        </Text>
       )}
     </div>
   );

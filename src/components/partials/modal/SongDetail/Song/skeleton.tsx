@@ -1,11 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 function SongTabSkeleton() {
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       <Skeleton className="h-30 rounded-lg" />
       <Skeleton className="h-64 rounded-lg" />
-    </div>
+    </Stack>
   );
 }
 

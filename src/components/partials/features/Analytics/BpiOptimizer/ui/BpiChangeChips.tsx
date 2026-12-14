@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import BpiChip from "./BpiChip";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 const BpiChangeChips = ({
   fromBpi,
@@ -10,11 +11,11 @@ const BpiChangeChips = ({
   toBpi: number;
   size?: "xs" | "sm";
 }) => (
-  <div className="flex items-center gap-2">
+  <Inline gap="md" align="center">
     <BpiChip bpi={fromBpi} size={size} />
     <ArrowRight className="h-3 w-3 text-bpim-primary/50" />
     <BpiChip bpi={toBpi} size={size} />
-  </div>
+  </Inline>
 );
 
 export default BpiChangeChips;

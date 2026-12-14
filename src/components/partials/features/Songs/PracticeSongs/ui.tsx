@@ -3,6 +3,9 @@ import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes"
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface PracticeFilterProps {
   element: ElementId;
@@ -11,27 +14,54 @@ interface PracticeFilterProps {
   onToggleLevel: (level: number) => void;
 }
 
-export function PracticeFilter({ element, levels, onElement, onToggleLevel }: PracticeFilterProps) {
+export function PracticeFilter({
+  element,
+  levels,
+  onElement,
+  onToggleLevel,
+}: PracticeFilterProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-      <p className="text-xs text-bpim-muted">選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています</p>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="要素">
+    <Stack gap="lg" radius="card" border="default" surface="base" padding="xl">
+      <Text as="p" variant="supporting">
+        選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています
+      </Text>
+      <Inline role="group" aria-label="要素" gap="sm" wrap align="stretch">
         {SONG_ELEMENTS.map((e) => (
-          <button
+          <Button
             key={e}
             type="button"
             aria-pressed={e === element}
             onClick={() => onElement(e)}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary",
-              e === element ? "border-bpim-primary/40 bg-bpim-primary/20 text-bpim-primary" : "border-bpim-border bg-bpim-overlay text-bpim-muted hover:border-bpim-primary/30",
+              "",
+              e === element
+                ? "border-bpim-primary/40"
+                : "hover:border-bpim-primary/30",
             )}
+            radius={"full"}
+            borderSide={"all"}
+            paddingX={"lg"}
+            paddingY={"sm"}
+            textSize={"xs"}
+            textWeight={"bold"}
+            transition={"colors"}
+            focusOutline={"primary"}
+            background={e === element ? "primary-muted" : undefined}
+            foreground={
+              !(e === element) ? "muted" : e === element ? "primary" : undefined
+            }
+            borderColor={!(e === element) ? "default" : undefined}
+            surface={!(e === element) ? "overlay" : undefined}
           >
             {ELEMENT_LABELS[e]}
-          </button>
+          </Button>
         ))}
-      </div>
-      <LevelCheckboxes levels={PRACTICE_LEVELS} selected={levels} onToggle={onToggleLevel} />
-    </div>
+      </Inline>
+      <LevelCheckboxes
+        levels={PRACTICE_LEVELS}
+        selected={levels}
+        onToggle={onToggleLevel}
+      />
+    </Stack>
   );
 }

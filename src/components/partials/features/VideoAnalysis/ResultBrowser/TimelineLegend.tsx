@@ -1,9 +1,17 @@
 import { CircleHelp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { JUDGE_FILL } from "@/constants/theme/judgeColors";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const W = 56;
 const H = 34;
@@ -14,20 +22,39 @@ const SAMPLES: Record<string, React.ReactNode> = {
     <>
       <line x1="0" x2={W} y1={H / 2} y2={H / 2} className="stroke-bpim-muted" />
       <rect x="12" y="9" width="3" height="4" className={JUDGE_FILL.gr} />
-      <rect x="24" y="15" width="3" height="4" className={JUDGE_FILL.pg} opacity={0.35} />
+      <rect
+        x="24"
+        y="15"
+        width="3"
+        height="4"
+        className={JUDGE_FILL.pg}
+        opacity={0.35}
+      />
       <rect x="38" y="23" width="3" height="4" className={JUDGE_FILL.gd} />
     </>
   ),
   average: (
     <>
       <line x1="0" x2={W} y1={H / 2} y2={H / 2} className="stroke-bpim-muted" />
-      <path d={`M4 ${H / 2 + 4} C18 ${H / 2 - 8}, 32 ${H / 2 + 8}, 52 ${H / 2 - 3}`} fill="none" strokeWidth="2" className="stroke-bpim-text" />
+      <path
+        d={`M4 ${H / 2 + 4} C18 ${H / 2 - 8}, 32 ${H / 2 + 8}, 52 ${H / 2 - 3}`}
+        fill="none"
+        strokeWidth="2"
+        className="stroke-bpim-text"
+      />
     </>
   ),
   band: (
     <>
       <rect x="0" y="9" width={W} height="16" className="fill-bpim-surface-2" />
-      <rect x="0" y="13" width={W} height="8" className="fill-bpim-border" opacity={0.5} />
+      <rect
+        x="0"
+        y="13"
+        width={W}
+        height="8"
+        className="fill-bpim-border"
+        opacity={0.5}
+      />
       <line x1="0" x2={W} y1={H / 2} y2={H / 2} className="stroke-bpim-muted" />
     </>
   ),
@@ -69,27 +96,57 @@ export default function TimelineLegend() {
       </DialogTrigger>
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogTitle>{t("videoAnalysis.timeline.legend.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.timeline.legend.desc")}</DialogDescription>
-        <div className="flex flex-col gap-6">
+        <DialogDescription>
+          {t("videoAnalysis.timeline.legend.desc")}
+        </DialogDescription>
+        <Stack gap="3xl">
           {GROUPS.map((g) => (
-            <section key={g.key} className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${g.key}`))}</h3>
-              <ul className="flex flex-col gap-3">
-                {g.rows.map((r) => (
-                  <li key={r} className="flex items-center gap-3">
-                    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-md bg-bpim-surface" aria-hidden>
-                      {SAMPLES[r]}
-                    </svg>
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-sm font-bold">{t(key(`videoAnalysis.timeline.legend.${r}.title`))}</span>
-                      <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${r}.desc`))}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Stack asChild gap="lg">
+              <section key={g.key}>
+                <Text as="h3" variant="muted-strong-small">
+                  {t(key(`videoAnalysis.timeline.legend.${g.key}`))}
+                </Text>
+                <Stack asChild gap="lg">
+                  <ul>
+                    {g.rows.map((r) => (
+                      <Inline asChild align="center" gap="lg">
+                        <li key={r}>
+                          <svg
+                            width={W}
+                            height={H}
+                            viewBox={`0 0 ${W} ${H}`}
+                            className="shrink-0 rounded-md bg-bpim-surface"
+                            aria-hidden
+                          >
+                            {SAMPLES[r]}
+                          </svg>
+                          <Stack asChild gap="micro" minWidth="0">
+                            <span>
+                              <Text variant="inherit" size="sm" weight="bold">
+                                {t(
+                                  key(
+                                    `videoAnalysis.timeline.legend.${r}.title`,
+                                  ),
+                                )}
+                              </Text>
+                              <Text variant="supporting">
+                                {t(
+                                  key(
+                                    `videoAnalysis.timeline.legend.${r}.desc`,
+                                  ),
+                                )}
+                              </Text>
+                            </span>
+                          </Stack>
+                        </li>
+                      </Inline>
+                    ))}
+                  </ul>
+                </Stack>
+              </section>
+            </Stack>
           ))}
-        </div>
+        </Stack>
       </DialogContent>
     </Dialog>
   );

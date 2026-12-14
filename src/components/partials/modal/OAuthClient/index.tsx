@@ -18,6 +18,8 @@ import {
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const MCP_ENDPOINT_URL = `${SITE_URL}/api/mcp`;
 
@@ -43,12 +45,12 @@ export default function OAuthClientModal({ open, onOpenChange }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90vh] sm:max-w-2xl flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
         <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
+          <Inline gap="lg" align="center">
             <KeyRound className="h-5 w-5 text-bpim-muted" />
             <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
               {t("settings.oauthClient.title")}
             </DialogTitle>
-          </div>
+          </Inline>
           <DialogDescription className="text-sm text-bpim-muted">
             {t("settings.oauthClient.desc")}
           </DialogDescription>
@@ -112,12 +114,12 @@ function OAuthClientContent() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-bold text-bpim-muted">
+    <Stack gap="3xl">
+      <Stack gap="md">
+        <Text variant="muted-strong-small">
           {t("settings.oauthClient.mcpEndpointLabel")}
-        </span>
-        <div className="flex w-full items-center md:w-112.5">
+        </Text>
+        <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
           <Input
             value={MCP_ENDPOINT_URL}
             readOnly
@@ -125,38 +127,43 @@ function OAuthClientContent() {
           />
           <Button
             variant="secondary"
-            className="h-9 rounded-l-none border-y border-r border-bpim-border px-3 hover:bg-bpim-overlay"
+            borderSide="y-end"
+            borderColor="default"
+            hoverBackground="overlay-base"
+            paddingX="lg"
             onClick={() =>
               copyToClipboard(
                 MCP_ENDPOINT_URL,
                 t("settings.oauthClient.copied"),
               )
             }
+            size="lg"
+            shape="joinedLeft"
           >
             <Copy className="h-4 w-4" />
           </Button>
-        </div>
-      </div>
+        </Inline>
+      </Stack>
 
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-bold text-bpim-muted">
+      <Stack gap="md">
+        <Text variant="muted-strong-small">
           {t("settings.oauthClient.redirectUriLabel")}
-        </span>
+        </Text>
         <Textarea
           value={redirectUrisInput}
           onChange={(e) => setRedirectUrisInput(e.target.value)}
           placeholder={t("settings.oauthClient.redirectUriPlaceholder")}
           className="min-h-16 w-full md:w-112.5 border-bpim-border bg-bpim-bg/40 font-mono text-xs"
         />
-      </div>
+      </Stack>
 
       {(clientInfo?.exists || issuedSecret) && (
-        <div className="flex flex-col gap-3 rounded-lg border border-bpim-border p-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-bold text-bpim-muted">
+        <Stack gap="lg" radius="lg" border="default" padding="xl">
+          <Stack gap="xs">
+            <Text variant="muted-strong-small">
               {t("settings.oauthClient.clientIdLabel")}
-            </span>
-            <div className="flex w-full items-center md:w-112.5">
+            </Text>
+            <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
               <Input
                 value={clientInfo?.clientId ?? ""}
                 readOnly
@@ -164,7 +171,10 @@ function OAuthClientContent() {
               />
               <Button
                 variant="secondary"
-                className="h-9 rounded-l-none border-y border-r border-bpim-border px-3 hover:bg-bpim-overlay"
+                borderSide="y-end"
+                borderColor="default"
+                hoverBackground="overlay-base"
+                paddingX="lg"
                 onClick={() =>
                   clientInfo?.clientId &&
                   copyToClipboard(
@@ -172,17 +182,19 @@ function OAuthClientContent() {
                     t("settings.oauthClient.copied"),
                   )
                 }
+                size="lg"
+                shape="joinedLeft"
               >
                 <Copy className="h-4 w-4" />
               </Button>
-            </div>
-          </div>
+            </Inline>
+          </Stack>
 
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-bold text-bpim-muted">
+          <Stack gap="xs">
+            <Text variant="muted-strong-small">
               {t("settings.oauthClient.clientSecretLabel")}
-            </span>
-            <div className="flex w-full items-center md:w-112.5">
+            </Text>
+            <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
               <Input
                 value={issuedSecret || clientInfo?.maskedSecret || ""}
                 readOnly
@@ -191,32 +203,45 @@ function OAuthClientContent() {
               {issuedSecret && (
                 <Button
                   variant="secondary"
-                  className="h-9 rounded-l-none border-y border-r border-bpim-border px-3 hover:bg-bpim-overlay"
+                  borderSide="y-end"
+                  borderColor="default"
+                  hoverBackground="overlay-base"
+                  paddingX="lg"
                   onClick={() =>
                     copyToClipboard(
                       issuedSecret,
                       t("settings.oauthClient.copied"),
                     )
                   }
+                  size="lg"
+                  shape="joinedLeft"
                 >
                   <Copy className="h-4 w-4" />
                 </Button>
               )}
-            </div>
+            </Inline>
             {issuedSecret && (
-              <p className="text-[10px] font-bold text-bpim-warning">
+              <Text
+                variant="inherit"
+                as="p"
+                size="10px"
+                weight="bold"
+                color="warning"
+              >
                 {t("settings.oauthClient.warning")}
-              </p>
+              </Text>
             )}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       )}
 
-      <div className="flex flex-wrap gap-2">
+      <Inline gap="md" wrap align="stretch">
         <Button
-          className="h-9 px-6 font-bold"
+          paddingX="3xl"
           disabled={isLoading}
           onClick={handleIssueClick}
+          size="lg"
+          weight="bold"
         >
           {isLoading ? (
             <LoadingSpinner size="sm" />
@@ -231,15 +256,18 @@ function OAuthClientContent() {
         {clientInfo?.exists && (
           <Button
             variant="outline"
-            className="h-9 px-6 font-bold text-bpim-danger"
+            foreground="danger"
+            paddingX="3xl"
             disabled={isLoading}
             onClick={() => setIsDeleteConfirmOpen(true)}
+            size="lg"
+            weight="bold"
           >
             <Trash2 className="mr-1 h-3 w-3" />
             {t("settings.oauthClient.delete")}
           </Button>
         )}
-      </div>
+      </Inline>
 
       <ActionConfirmDialog
         isOpen={isReissueConfirmOpen}
@@ -262,6 +290,6 @@ function OAuthClientContent() {
         confirmLabel={t("settings.oauthClient.delete")}
         isDestructive
       />
-    </div>
+    </Stack>
   );
 }

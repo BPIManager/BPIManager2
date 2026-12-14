@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  DndContext,
-  closestCenter,
-  DragOverlay,
-} from "@dnd-kit/core";
+import { DndContext, closestCenter, DragOverlay } from "@dnd-kit/core";
 import { RotateCcw } from "lucide-react";
 import {
   Dialog,
@@ -15,12 +11,12 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import {
-  DashboardLayoutConfig,
-} from "@/types/dashboard/layout";
+import { DashboardLayoutConfig } from "@/types/dashboard/layout";
 import { ColsPreview, DropZone, WidgetRow } from "./ui";
 import { useDashboardLayoutEditor } from "@/hooks/dashboard/useDashboardLayoutEditor";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   isOpen: boolean;
@@ -61,34 +57,65 @@ function DashboardLayoutSettingsModal({
           <DialogTitle className="text-lg font-bold text-bpim-text">
             {t("dashLayout.title")}
           </DialogTitle>
-          <p className="text-xs text-bpim-muted mt-1">
+          <Text as="p" variant="supporting" marginTop="xs">
             {t("dashLayout.savedOnDevice")}
-          </p>
+          </Text>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-6 min-h-0">
-          <section className="flex flex-col gap-3">
-            <h3 className="text-sm font-bold text-bpim-text">
-              {t("dashLayout.columns")}
-            </h3>
-            <div className="flex gap-2">
-              {([1, 2] as const).map((cols) => (
-                <button
-                  key={cols}
-                  onClick={() => setMainCols(cols)}
-                  className={cn(
-                    "flex flex-1 flex-col items-center gap-1.5 rounded-lg border p-3 text-sm transition-colors",
-                    draft.mainCols === cols
-                      ? "border-bpim-primary bg-bpim-primary/10 text-bpim-primary font-bold"
-                      : "border-bpim-border bg-bpim-surface text-bpim-muted hover:border-bpim-primary/50",
-                  )}
-                >
-                  <ColsPreview cols={cols} />
-                  <span>{cols}{t("dashLayout.colUnit")}</span>
-                </button>
-              ))}
-            </div>
-          </section>
+        <Stack gap="3xl" grow scrollable padding="2xl" minHeight="0">
+          <Stack asChild gap="lg">
+            <section>
+              <Text as="h3" variant="strong">
+                {t("dashLayout.columns")}
+              </Text>
+              <Inline gap="md" align="stretch">
+                {([1, 2] as const).map((cols) => (
+                  <Button
+                    key={cols}
+                    onClick={() => setMainCols(cols)}
+                    display={"flex"}
+                    grow={true}
+                    direction={"column"}
+                    align={"center"}
+                    gap={"sm"}
+                    radius={"lg"}
+                    borderSide={"all"}
+                    padding={"lg"}
+                    textSize={"sm"}
+                    transition={"colors"}
+                    borderColor={
+                      !(draft.mainCols === cols)
+                        ? "default"
+                        : draft.mainCols === cols
+                          ? "primary"
+                          : undefined
+                    }
+                    background={
+                      draft.mainCols === cols ? "primary-soft" : undefined
+                    }
+                    foreground={
+                      !(draft.mainCols === cols)
+                        ? "muted"
+                        : draft.mainCols === cols
+                          ? "primary"
+                          : undefined
+                    }
+                    textWeight={draft.mainCols === cols ? "bold" : undefined}
+                    surface={!(draft.mainCols === cols) ? "base" : undefined}
+                    hoverBorderColor={
+                      !(draft.mainCols === cols) ? "primary-muted" : undefined
+                    }
+                  >
+                    <ColsPreview cols={cols} />
+                    <span>
+                      {cols}
+                      {t("dashLayout.colUnit")}
+                    </span>
+                  </Button>
+                ))}
+              </Inline>
+            </section>
+          </Stack>
 
           <DndContext
             sensors={sensors}
@@ -97,7 +124,7 @@ function DashboardLayoutSettingsModal({
             onDragOver={handleDragOver}
             onDragEnd={handleDragEnd}
           >
-            <div className="flex flex-col gap-6">
+            <Stack gap="3xl">
               <DropZone
                 sectionId="main"
                 label={t("dashLayout.main")}
@@ -116,46 +143,58 @@ function DashboardLayoutSettingsModal({
                 onToggleVisible={toggleVisible}
                 onToggleWidth={toggleWidth}
               />
-            </div>
+            </Stack>
 
             <DragOverlay>
               {activeWidget && (
                 <WidgetRow
                   widget={activeWidget}
                   mainCols={draft.mainCols}
-                  onToggleVisible={() => { }}
-                  onToggleWidth={() => { }}
+                  onToggleVisible={() => {}}
+                  onToggleWidth={() => {}}
                   isOverlay
                 />
               )}
             </DragOverlay>
           </DndContext>
-        </div>
+        </Stack>
 
         <DialogFooter className="shrink-0 flex flex-row items-center justify-between gap-2 px-5 py-4 border-t border-bpim-border">
           <Button
             variant="ghost"
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-bpim-muted hover:text-bpim-text px-2"
+            foreground="muted"
+            hoverForeground="text"
+            display="flex"
+            align="center"
+            gap="sm"
+            paddingX="md"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {t("dashLayout.resetDefault")}
           </Button>
-          <div className="flex gap-2">
+          <Inline gap="md" align="stretch">
             <Button
               variant="ghost"
               onClick={onClose}
-              className="h-9 px-3 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
+              foreground="muted"
+              hoverForeground="text"
+              hoverBackground="overlay-muted"
+              paddingX="lg"
+              size="lg"
             >
               {t("common.cancel")}
             </Button>
             <Button
+              variant="primary"
+              size="lg"
               onClick={handleSave}
-              className="h-9 px-5 font-bold bg-bpim-primary hover:bg-bpim-primary text-bpim-text"
+              paddingX="2xl"
+              weight="bold"
             >
               {t("common.save")}
             </Button>
-          </div>
+          </Inline>
         </DialogFooter>
       </DialogContent>
     </Dialog>

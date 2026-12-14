@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const DISMISSED_KEY = "bpim2-locale-modal-dismissed";
 
@@ -32,7 +34,7 @@ function LocaleDetectionModal() {
     const primaryLang = navigator.languages?.[0] ?? navigator.language ?? "ja";
     if (!primaryLang.startsWith("ja")) {
       // navigator・localStorage は SSR で無いため、hydration 後にのみ判定してハイドレーションミスマッチを避ける。
-       // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpen(true);
     }
   }, []);
@@ -69,38 +71,46 @@ function LocaleDetectionModal() {
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
+        <Stack gap="xl">
+          <Stack gap="xs">
             {MULTILANG_DESC.map(({ lang, text }) => (
-              <p key={lang} className="text-sm text-bpim-text">
+              <Text key={lang} as="p" variant="body">
                 {text}
-              </p>
+              </Text>
             ))}
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-2">
+          <Stack gap="md">
             {options.map((opt) => (
               <Button
                 key={opt.value}
                 onClick={() => handleSelect(opt.value)}
-                className={cn(
-                  "w-full rounded-lg border font-bold transition-colors",
-                  "border-bpim-primary bg-bpim-primary/10 text-bpim-primary hover:bg-bpim-primary/20",
-                )}
+                fullWidth={true}
+                borderSide={"all"}
+                textWeight={"bold"}
+                transition={"colors"}
+                borderColor={"primary"}
+                background={"primary-soft"}
+                foreground={"primary"}
+                hoverBackground={"primary-muted"}
                 variant="ghost"
               >
                 {opt.label}
               </Button>
             ))}
-          </div>
+          </Stack>
 
-          <button
+          <Button
             onClick={handleDismiss}
-            className="text-center text-[11px] text-bpim-muted hover:text-bpim-text transition-colors"
+            textSize="11px"
+            foreground="muted"
+            hoverForeground="text"
+            transition="colors"
+            textAlign="center"
           >
             {t("common.close")} / {t("settings.language.desc")}
-          </button>
-        </div>
+          </Button>
+        </Stack>
       </DialogContent>
     </Dialog>
   );

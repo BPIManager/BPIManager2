@@ -9,6 +9,9 @@ import { buildChartViewerUrl } from "@/utils/songs/links";
 import { formatTopRatio } from "@/utils/songs/patternUtils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketSongResult } from "@/types/tickets";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 interface SongCardProps {
   song: TicketSongResult;
@@ -22,7 +25,9 @@ interface SongCardProps {
 function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
   const { fbUser } = useUser();
   const { t, tFormat } = useTranslation();
-  const [myVote, setMyVote] = useState<"upvote" | "downvote" | null>(song.myVote);
+  const [myVote, setMyVote] = useState<"upvote" | "downvote" | null>(
+    song.myVote,
+  );
   const [upvoteCount, setUpvoteCount] = useState(song.upvoteCount);
   const [downvoteCount, setDownvoteCount] = useState(song.downvoteCount);
 
@@ -69,110 +74,183 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
   );
 
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-bpim-muted font-mono">
+    <Stack gap="lg" radius="lg" border="default" surface="base" padding="xl">
+      <Inline gap="md" align="start" justify="between">
+        <Stack gap="xs" minWidth="0">
+          <Inline gap="md" wrap align="center">
+            <Text variant="supporting" family="mono">
               {song.difficulty} ☆{song.difficultyLevel}
-            </span>
+            </Text>
             {bpiGapPositive && (
               <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0">
-                {t("tickets.bpiBelowPre")}{song.bpiGap!.toFixed(1)}{t("tickets.bpiBelowSuf")}
+                {t("tickets.bpiBelowPre")}
+                {song.bpiGap!.toFixed(1)}
+                {t("tickets.bpiBelowSuf")}
               </Badge>
             )}
-          </div>
-          <p className="font-bold text-bpim-text text-sm leading-snug truncate">
+          </Inline>
+          <Text as="p" variant="strong" leading="snug" truncate>
             {song.title}
-          </p>
-          <div className="flex items-center gap-1 flex-wrap">
+          </Text>
+          <Inline gap="xs" wrap align="center">
             {onOpenChart && (
-              <button
+              <Button
                 type="button"
                 onClick={onOpenChart}
-                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-[10px] font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary"
+                borderSide="all"
+                borderColor="default"
+                textSize="10px"
+                background="overlay-soft"
+                foreground="muted"
+                hoverForeground="text"
+                hoverBackground="overlay-base"
+                transition="colors"
+                paddingX="md"
+                paddingY="micro"
+                focusOutline="primary"
+                weight="bold"
               >
                 {t("tickets.viewChart")}
-              </button>
+              </Button>
             )}
             {buildChartViewerUrl(song.textage, song.difficulty) && (
-              <a
-                href={buildChartViewerUrl(song.textage, song.difficulty)!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-[10px] font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+              <Inline
+                asChild
+                inline
+                border="default"
+                paddingX="md"
+                paddingY="micro"
               >
-                Chart Viewer
-              </a>
+                <Text
+                  href={buildChartViewerUrl(song.textage, song.difficulty)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hoverColor="text"
+                  transition="colors"
+                  className="rounded bg-bpim-overlay/40 hover:bg-bpim-overlay"
+                  variant="inherit"
+                  as="a"
+                  size="10px"
+                  weight="bold"
+                  color="muted"
+                >
+                  Chart Viewer
+                </Text>
+              </Inline>
             )}
-          </div>
-        </div>
-        <div className="flex flex-col items-end shrink-0 gap-1">
-          <span className="text-xs text-bpim-muted">{t("tickets.scoreLabel")}</span>
-          <span className="font-mono text-sm font-bold text-bpim-text">
+          </Inline>
+        </Stack>
+        <Stack gap="xs" align="end" noShrink>
+          <Text variant="supporting">{t("tickets.scoreLabel")}</Text>
+          <Text variant="strong" family="mono">
             {song.bpi != null ? song.bpi.toFixed(2) : t("tickets.notPlayed")}
-          </span>
+          </Text>
           {song.exScore != null && (
-            <span className="font-mono text-[11px] text-bpim-muted">
+            <Text variant="field-hint" family="mono">
               EX: {song.exScore}
+            </Text>
+          )}
+        </Stack>
+      </Inline>
+
+      <Inline asChild align="center" justify="between">
+        <Text as="div" variant="supporting">
+          <Inline gap="md" align="center">
+            <Inline asChild gap="xs" align="baseline">
+              <span>
+                {t("tickets.topRatio")}
+                <Text
+                  variant="inherit"
+                  weight="bold"
+                  color="text"
+                  family="mono"
+                >
+                  {formatTopRatio(song.topRatio)}%
+                </Text>
+                <Text as="span" variant="inherit" tabular>
+                  {tFormat("tickets.rankOf", { rank: song.patternRank })}
+                </Text>
+                {song.focusElement && (
+                  <span>（{ELEMENT_LABELS[song.focusElement]}）</span>
+                )}
+              </span>
+            </Inline>
+            <Inline gap="xs" align="center">
+              <Button
+                disabled={!isLoggedIn}
+                onClick={() => handleVote("upvote")}
+                className={`${
+                  myVote === "upvote" ? "" : ""
+                }disabled:cursor-not-allowed`}
+                display={"flex"}
+                align={"center"}
+                gap={"micro"}
+                paddingX={"sm"}
+                paddingY={"micro"}
+                radius={"base"}
+                transition={"colors"}
+                foreground={
+                  !(myVote === "upvote")
+                    ? "muted"
+                    : myVote === "upvote"
+                      ? "emerald-400"
+                      : undefined
+                }
+                hoverForeground={!(myVote === "upvote") ? "text" : undefined}
+                disabledOpacity={40}
+              >
+                <ThumbsUp className="h-3 w-3" />
+                <Text as="span" variant="inherit" tabular>
+                  {upvoteCount}
+                </Text>
+              </Button>
+              <Button
+                disabled={!isLoggedIn}
+                onClick={() => handleVote("downvote")}
+                className={`${
+                  myVote === "downvote" ? "" : ""
+                }disabled:cursor-not-allowed`}
+                display={"flex"}
+                align={"center"}
+                gap={"micro"}
+                paddingX={"sm"}
+                paddingY={"micro"}
+                radius={"base"}
+                transition={"colors"}
+                foreground={
+                  !(myVote === "downvote")
+                    ? "muted"
+                    : myVote === "downvote"
+                      ? "rose-400"
+                      : undefined
+                }
+                hoverForeground={!(myVote === "downvote") ? "text" : undefined}
+                disabledOpacity={40}
+              >
+                <ThumbsDown className="h-3 w-3" />
+                <Text as="span" variant="inherit" tabular>
+                  {downvoteCount}
+                </Text>
+              </Button>
+            </Inline>
+          </Inline>
+          {totalBpi != null && song.bpi != null && (
+            <span>
+              {t("tickets.singleBpi")}{" "}
+              <Text
+                variant="inherit"
+                as="span"
+                className={`font-mono font-bold ${bpiGapPositive ? "text-amber-400" : "text-bpim-text"}`}
+              >
+                {song.bpi.toFixed(2)}
+              </Text>
             </span>
           )}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between text-xs text-bpim-muted">
-        <div className="flex items-center gap-2">
-          <span className="flex items-baseline gap-1">
-            {t("tickets.topRatio")}
-            <span className="font-mono text-bpim-text font-bold">
-              {formatTopRatio(song.topRatio)}%
-            </span>
-            <span className="tabular-nums">
-              {tFormat("tickets.rankOf", { rank: song.patternRank })}
-            </span>
-            {song.focusElement && <span>（{ELEMENT_LABELS[song.focusElement]}）</span>}
-          </span>
-          <div className="flex items-center gap-1">
-            <button
-              disabled={!isLoggedIn}
-              onClick={() => handleVote("upvote")}
-              className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-                myVote === "upvote"
-                  ? "text-emerald-400"
-                  : "text-bpim-muted hover:text-bpim-text"
-              } disabled:opacity-40 disabled:cursor-not-allowed`}
-            >
-              <ThumbsUp className="h-3 w-3" />
-              <span className="tabular-nums">{upvoteCount}</span>
-            </button>
-            <button
-              disabled={!isLoggedIn}
-              onClick={() => handleVote("downvote")}
-              className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-                myVote === "downvote"
-                  ? "text-rose-400"
-                  : "text-bpim-muted hover:text-bpim-text"
-              } disabled:opacity-40 disabled:cursor-not-allowed`}
-            >
-              <ThumbsDown className="h-3 w-3" />
-              <span className="tabular-nums">{downvoteCount}</span>
-            </button>
-          </div>
-        </div>
-        {totalBpi != null && song.bpi != null && (
-          <span>
-            {t("tickets.singleBpi")}{" "}
-            <span
-              className={`font-mono font-bold ${bpiGapPositive ? "text-amber-400" : "text-bpim-text"}`}
-            >
-              {song.bpi.toFixed(2)}
-            </span>
-          </span>
-        )}
-      </div>
+        </Text>
+      </Inline>
 
       <ElementChips elements={song.elements} />
-    </div>
+    </Stack>
   );
 }
 

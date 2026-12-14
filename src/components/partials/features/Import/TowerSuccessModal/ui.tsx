@@ -6,6 +6,8 @@ import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { type TowerImportResult } from "@/hooks/import/useIidxTowerImport";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ResultModalShell from "../ResultModalShell";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   result: TowerImportResult | null;
@@ -21,22 +23,33 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
   return (
     <ResultModalShell
       showFireworks
-      icon={<LordiconAnimation src="/lottie/trending-up.json" trigger="loop" colorToken="primary" />}
+      icon={
+        <LordiconAnimation
+          src="/lottie/trending-up.json"
+          trigger="loop"
+          colorToken="primary"
+        />
+      }
       title={t("import.towerSuccess.title")}
       subtitle={`${result.upsertedCount} ${t("import.towerSuccess.updated")}`}
       actions={
         <>
           <Button
+            variant="primary"
             size="lg"
-            className="w-full bg-bpim-primary font-black text-bpim-text hover:bg-bpim-primary active:scale-95 transition-all"
+            transition="all"
+            activeScale="sm"
             onClick={() => router.push("/")}
+            fullWidth
+            weight="black"
           >
             {t("import.towerSuccess.backToDashboard")}
           </Button>
 
           <Button
             variant="ghost"
-            className="text-bpim-muted hover:text-bpim-text"
+            foreground="muted"
+            hoverForeground="text"
             onClick={onClose}
           >
             {t("common.close")}
@@ -44,31 +57,62 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
         </>
       }
     >
-      <div className="flex w-full flex-col gap-4 py-2 border-t border-b border-bpim-border/50 my-2">
-        <span className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+      <Stack
+        borderColor="muted"
+        marginY="md"
+        borderSide="y"
+        gap="xl"
+        fullWidth
+        paddingY="md"
+      >
+        <Text
+          as="span"
+          variant="inherit"
+          size="10px"
+          weight="black"
+          tracking="display"
+          color="muted"
+          transform="uppercase"
+        >
           {t("import.towerSuccess.notesImported")}
-        </span>
+        </Text>
 
-        <div className="flex items-center justify-center gap-8">
-          <div className="flex flex-col items-center gap-1">
-            <span className="text-xs font-bold text-bpim-subtle">
+        <Inline gap="4xl" align="center" justify="center">
+          <Stack gap="xs" align="center">
+            <Text variant="inherit" size="xs" weight="bold" color="subtle">
               {t("import.towerSuccess.keys")}
-            </span>
-            <span className="font-mono text-3xl font-black text-bpim-text tabular-nums leading-none">
+            </Text>
+            <Text
+              variant="inherit"
+              size="3xl"
+              weight="black"
+              color="text"
+              leading="none"
+              family="mono"
+              tabular
+            >
               +{result.addedKeyCount.toLocaleString()}
-            </span>
-          </div>
+            </Text>
+          </Stack>
 
-          <div className="flex flex-col items-center gap-1">
-            <span className="text-xs font-bold text-bpim-subtle">
+          <Stack gap="xs" align="center">
+            <Text variant="inherit" size="xs" weight="bold" color="subtle">
               {t("import.towerSuccess.scratch")}
-            </span>
-            <span className="font-mono text-3xl font-black text-bpim-text tabular-nums leading-none">
+            </Text>
+            <Text
+              variant="inherit"
+              size="3xl"
+              weight="black"
+              color="text"
+              leading="none"
+              family="mono"
+              tabular
+            >
               +{result.addedScratchCount.toLocaleString()}
-            </span>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Stack>
+        </Inline>
+      </Stack>
     </ResultModalShell>
   );
 };

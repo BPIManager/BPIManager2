@@ -3,6 +3,9 @@ import type { TopSong } from "@/types/stats/monthlyReview";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ChevronDown } from "lucide-react";
 import { DIFF_COLORS, DIFF_LABELS, PAGE, ScoreSubline } from "./_shared";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 function BpiSongRow({
   rank,
@@ -17,42 +20,66 @@ function BpiSongRow({
 }) {
   const diffColor = DIFF_COLORS[song.difficulty] ?? "#94a3b8";
   return (
-    <div
-      className="flex flex-col gap-1 rounded-xl px-4 py-3"
+    <Stack
       style={{
         background: "rgba(255,255,255,0.06)",
         border: "1px solid rgba(255,255,255,0.1)",
         animation: `rowIn 0.4s ease-out ${delay}s both`,
       }}
+      gap="xs"
+      radius="card"
+      paddingX="xl"
+      paddingY="lg"
     >
-      <div className="flex items-center gap-2">
-        <span
-          className="w-5 shrink-0 text-right text-xs font-black tabular-nums"
+      <Inline gap="md" align="center">
+        <Text
+          width="5"
           style={{ color: rank <= 3 ? accent : "rgba(255,255,255,0.3)" }}
+          variant="inherit"
+          size="xs"
+          weight="black"
+          align="right"
+          noShrink
+          tabular
         >
           {rank}
-        </span>
-        <span
-          className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black"
+        </Text>
+        <Text
+          paddingX="sm"
+          paddingY="micro"
+          className="rounded"
           style={{ background: `${diffColor}33`, color: diffColor }}
+          variant="inherit"
+          size="9px"
+          weight="black"
+          noShrink
         >
           {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-        </span>
-        <span
-          className="flex-1 text-sm font-bold leading-snug"
+        </Text>
+        <Text
+          grow
           style={{ color: "rgba(255,255,255,0.92)", wordBreak: "break-all" }}
+          variant="inherit"
+          size="sm"
+          weight="bold"
+          leading="snug"
         >
           {song.title}
-        </span>
-        <span
-          className="shrink-0 font-mono text-sm font-bold tabular-nums"
+        </Text>
+        <Text
           style={{ color: accent }}
+          variant="inherit"
+          size="sm"
+          weight="bold"
+          family="mono"
+          noShrink
+          tabular
         >
           {song.bpi.toFixed(2)}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <ScoreSubline song={song} accent={accent} />
-    </div>
+    </Stack>
   );
 }
 
@@ -74,24 +101,29 @@ export function BpiRankedList({
   const [visible, setVisible] = useState(PAGE);
   const { t } = useTranslation();
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-3">
-      <div
-        className="flex items-center gap-2"
+    <Stack gap="lg" minWidth="0" grow>
+      <Inline
         style={{
           animation: inView
             ? `titleIn 0.6s ease-out ${colDelay}s both`
             : "none",
         }}
+        gap="md"
+        align="center"
       >
         <span style={{ color: accent }}>{icon}</span>
-        <span
-          className="text-xs font-bold tracking-widest uppercase"
+        <Text
           style={{ color: accent }}
+          variant="inherit"
+          size="xs"
+          weight="bold"
+          tracking="widest"
+          transform="uppercase"
         >
           {title}
-        </span>
-      </div>
-      <div className="flex flex-col gap-2">
+        </Text>
+      </Inline>
+      <Stack gap="md">
         {songs.slice(0, visible).map((s, i) => (
           <BpiSongRow
             key={s.songId}
@@ -101,11 +133,17 @@ export function BpiRankedList({
             delay={inView ? colDelay + i * 0.04 : 0}
           />
         ))}
-      </div>
+      </Stack>
       {visible < songs.length && (
-        <button
+        <Button
           onClick={() => setVisible((v) => v + PAGE)}
-          className="flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-bold transition-colors"
+          textSize="xs"
+          transition="colors"
+          display="flex"
+          align="center"
+          justify="center"
+          gap="xs"
+          paddingY="md"
           style={{
             color: `${accent}99`,
             border: `1px dashed ${accent}33`,
@@ -119,11 +157,12 @@ export function BpiRankedList({
           onMouseLeave={(e) =>
             (e.currentTarget.style.background = "transparent")
           }
+          weight="bold"
         >
           <ChevronDown className="h-3.5 w-3.5" />
           {t("monthlyReview.seeMore")} ({songs.length - visible})
-        </button>
+        </Button>
       )}
-    </div>
+    </Stack>
   );
 }

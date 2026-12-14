@@ -6,6 +6,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface RankingVersionSelectorProps {
   version: string;
@@ -17,10 +19,8 @@ export function RankingVersionSelector({
   onChange,
 }: RankingVersionSelectorProps) {
   return (
-    <div className="flex items-center justify-end gap-2">
-      <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-        Version
-      </span>
+    <Inline gap="md" align="center" justify="end">
+      <Text variant="eyebrow">Version</Text>
       <Select value={version} onValueChange={onChange}>
         <SelectTrigger className="h-7 w-36 border-bpim-border bg-bpim-bg text-bpim-text text-xs">
           <SelectValue />
@@ -33,7 +33,7 @@ export function RankingVersionSelector({
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Inline>
   );
 }
 
@@ -48,16 +48,29 @@ export function RankingSelfRankCard({
 }: RankingSelfRankCardProps) {
   return (
     <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-bpim-muted">全 {totalCount} 人中</p>
-        <div className="text-right">
-          <span className="text-xs text-bpim-muted">あなたの順位</span>
-          <div className="font-mono text-lg font-bold text-bpim-text">
-            <span className="text-bpim-primary">{selfRank}</span>
-            <span className="ml-0.5 text-xs">位</span>
-          </div>
-        </div>
-      </div>
+      <Inline gap="none" align="center" justify="between">
+        <Text as="p" variant="muted">
+          全 {totalCount} 人中
+        </Text>
+        <Text as="div" variant="inherit" align="right">
+          <Text variant="supporting">あなたの順位</Text>
+          <Text
+            as="div"
+            variant="inherit"
+            family="mono"
+            size="lg"
+            weight="bold"
+            color="text"
+          >
+            <Text variant="inherit" color="primary">
+              {selfRank}
+            </Text>
+            <Text variant="inherit" size="xs" marginStart="micro">
+              位
+            </Text>
+          </Text>
+        </Text>
+      </Inline>
     </div>
   );
 }

@@ -9,6 +9,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { styles, ELEMENT_COLORS, ELEMENT_LABELS } from "./constants";
 import ElementPanel from "./ElementPanel";
 import RadarComparisonChart from "./RadarComparisonChart";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   inView: boolean;
@@ -46,104 +49,133 @@ const RadarSectionUI = ({
   return (
     <>
       <style>{styles}</style>
-      <section
-        ref={sectionRef}
-        className="relative flex min-h-screen w-full flex-col items-center justify-center px-5 py-24"
-      >
-        <div className="mb-4 flex items-center justify-center gap-2">
-          <h2
-            className="text-center font-black tracking-[0.2em] uppercase"
+      <Stack asChild align="center" justify="center">
+        <section
+          ref={sectionRef}
+          className="relative min-h-screen w-full px-5 py-24"
+        >
+          <Inline gap="md" align="center" justify="center" marginBottom="xl">
+            <Text
+              style={{
+                fontSize: "clamp(1.25rem, 4vw, 2rem)",
+                color: "rgba(255,255,255,0.5)",
+                animation: inView ? "titleIn 0.8s ease-out both" : "none",
+              }}
+              as="h2"
+              variant="inherit"
+              align="center"
+              weight="black"
+              tracking="display"
+              transform="uppercase"
+            >
+              {t("monthlyReview.radar.sectionTitle")}
+            </Text>
+            {compareVersion && onCompareVersionChange && (
+              <CompareVersionConfig
+                currentVersion={currentVersion}
+                compareVersion={compareVersion}
+                onChange={onCompareVersionChange}
+              />
+            )}
+          </Inline>
+          <Text
             style={{
-              fontSize: "clamp(1.25rem, 4vw, 2rem)",
-              color: "rgba(255,255,255,0.5)",
-              animation: inView ? "titleIn 0.8s ease-out both" : "none",
+              color: "rgba(255,255,255,0.25)",
+              animation: inView ? "radarFade 0.6s ease-out 0.1s both" : "none",
+            }}
+            variant="inherit"
+            as="p"
+            size="xs"
+            align="center"
+            marginBottom="4xl"
+          >
+            {usingFallbackComparison
+              ? t("monthlyReview.radar.fallbackDesc")
+              : tFormat("monthlyReview.radar.sectionDesc", { period })}
+          </Text>
+
+          <SectionCard
+            className="max-w-2xl flex flex-col items-center gap-8"
+            style={{
+              animation: inView ? "radarFade 0.6s ease-out 0.25s both" : "none",
             }}
           >
-            {t("monthlyReview.radar.sectionTitle")}
-          </h2>
-          {compareVersion && onCompareVersionChange && (
-            <CompareVersionConfig
-              currentVersion={currentVersion}
-              compareVersion={compareVersion}
-              onChange={onCompareVersionChange}
-            />
-          )}
-        </div>
-        <p
-          className="mb-8 text-center text-xs"
-          style={{
-            color: "rgba(255,255,255,0.25)",
-            animation: inView ? "radarFade 0.6s ease-out 0.1s both" : "none",
-          }}
-        >
-          {usingFallbackComparison
-            ? t("monthlyReview.radar.fallbackDesc")
-            : tFormat("monthlyReview.radar.sectionDesc", { period })}
-        </p>
+            {isComparing ? (
+              <Stack gap="xl" align="center" fullWidth>
+                <Skeleton className="h-48 w-48 rounded-full" />
+                <Skeleton className="h-6 w-full max-w-xs rounded-lg" />
+                <Skeleton className="h-24 w-full rounded-xl" />
+              </Stack>
+            ) : (
+              <>
+                <RadarComparisonChart entries={sortedAll} inView={inView} />
 
-        <SectionCard
-          className="max-w-2xl flex flex-col items-center gap-8"
-          style={{
-            animation: inView ? "radarFade 0.6s ease-out 0.25s both" : "none",
-          }}
-        >
-          {isComparing ? (
-            <div className="flex w-full flex-col items-center gap-4">
-              <Skeleton className="h-48 w-48 rounded-full" />
-              <Skeleton className="h-6 w-full max-w-xs rounded-lg" />
-              <Skeleton className="h-24 w-full rounded-xl" />
-            </div>
-          ) : (
-            <>
-              <RadarComparisonChart entries={sortedAll} inView={inView} />
+                {sortedWithSongs.length > 0 && (
+                  <>
+                    <Inline
+                      gap="md"
+                      wrap
+                      align="stretch"
+                      justify="center"
+                      fullWidth
+                    >
+                      {sortedWithSongs.map((entry, i) => {
+                        const accent =
+                          ELEMENT_COLORS[entry.element] ?? "#94a3b8";
+                        const isActive = i === activeTab;
+                        return (
+                          <Button
+                            key={entry.element}
+                            onClick={() => onTabChange(i)}
+                            textSize="xs"
+                            transition="all"
+                            paddingX="xl"
+                            paddingY="sm"
+                            style={{
+                              background: isActive
+                                ? `${accent}22`
+                                : "transparent",
+                              border: `1px solid ${isActive ? accent : `${accent}44`}`,
+                              color: isActive ? accent : `${accent}77`,
+                            }}
+                            weight="bold"
+                          >
+                            {ELEMENT_LABELS[entry.element]}
+                            {!usingFallbackComparison && (
+                              <Text
+                                as="span"
+                                variant="inherit"
+                                opacity={70}
+                                marginStart="sm"
+                              >
+                                {entry.totalDiff >= 0 ? "+" : ""}
+                                {entry.totalDiff.toFixed(1)}
+                              </Text>
+                            )}
+                          </Button>
+                        );
+                      })}
+                    </Inline>
 
-              {sortedWithSongs.length > 0 && (
-                <>
-                  <div className="flex flex-wrap justify-center gap-2 w-full">
-                    {sortedWithSongs.map((entry, i) => {
-                      const accent = ELEMENT_COLORS[entry.element] ?? "#94a3b8";
-                      const isActive = i === activeTab;
-                      return (
-                        <button
-                          key={entry.element}
-                          onClick={() => onTabChange(i)}
-                          className="rounded-full px-4 py-1.5 text-xs font-bold transition-all"
-                          style={{
-                            background: isActive ? `${accent}22` : "transparent",
-                            border: `1px solid ${isActive ? accent : `${accent}44`}`,
-                            color: isActive ? accent : `${accent}77`,
-                          }}
-                        >
-                          {ELEMENT_LABELS[entry.element]}
-                          {!usingFallbackComparison && (
-                            <span className="ml-1.5 opacity-70">
-                              {entry.totalDiff >= 0 ? "+" : ""}
-                              {entry.totalDiff.toFixed(1)}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div
-                    className="w-full border-t pt-6"
-                    style={{ borderColor: "rgba(255,255,255,0.07)" }}
-                  >
-                    {currentEntry && (
-                      <ElementPanel
-                        key={currentEntry.element}
-                        entry={currentEntry}
-                        inView={inView}
-                      />
-                    )}
-                  </div>
-                </>
-              )}
-            </>
-          )}
-        </SectionCard>
-      </section>
+                    <div
+                      className="w-full border-t pt-6"
+                      style={{ borderColor: "rgba(255,255,255,0.07)" }}
+                    >
+                      {currentEntry && (
+                        <ElementPanel
+                          key={currentEntry.element}
+                          entry={currentEntry}
+                          inView={inView}
+                        />
+                      )}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
+          </SectionCard>
+        </section>
+      </Stack>
     </>
   );
 };

@@ -15,30 +15,50 @@ import ResultView from "./ResultView";
 import SideConfirm from "./SideConfirm";
 import StageProgress from "./StageProgress";
 import PrivacyNote, { StatsConsentDialog } from "./StatsConsent";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 /** プレー動画 1 本を読み込み、どのノーツで何を出したかを見て、印付きの動画を書き出す画面 */
 export default function VideoAnalysis() {
   const { t } = useTranslation();
   const errorText = useErrorText();
-  const { state, start, confirmSide, answer, choose, reset, dismissFailure } = useVideoAnalysis();
+  const { state, start, confirmSide, answer, choose, reset, dismissFailure } =
+    useVideoAnalysis();
   const { stage, file, result } = state;
-  const judged = useMemo(() => (state.scan ? judgedNotes(state.scan) : null), [state.scan]);
-  const busy = stage === "layout" || stage === "confirm" || stage === "scan" || stage === "chart" || stage === "analyze";
+  const judged = useMemo(
+    () => (state.scan ? judgedNotes(state.scan) : null),
+    [state.scan],
+  );
+  const busy =
+    stage === "layout" ||
+    stage === "confirm" ||
+    stage === "scan" ||
+    stage === "chart" ||
+    stage === "analyze";
   // 解析中・結果の画面では、プライバシーの一文と α版の注意（畳んだもの）を作業の下に置く
   const notes = (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <PrivacyNote />
       <AlphaNotice folded />
-    </div>
+    </Stack>
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       {/* 読み込む前は、何ができるかと使い方を見せる。α版の注意・プライバシーの一文もその中に出す */}
       {stage === "idle" && <Intro onFile={start} />}
       {busy && file && (
-        <StageProgress stage={stage} progress={state.progress} fileName={file.name}>
-          {stage === "confirm" ? <SideConfirm side={state.side} preview={state.preview} onConfirm={confirmSide} /> : undefined}
+        <StageProgress
+          stage={stage}
+          progress={state.progress}
+          fileName={file.name}
+        >
+          {stage === "confirm" ? (
+            <SideConfirm
+              side={state.side}
+              preview={state.preview}
+              onConfirm={confirmSide}
+            />
+          ) : undefined}
         </StageProgress>
       )}
       {stage === "error" && state.error && (
@@ -47,22 +67,46 @@ export default function VideoAnalysis() {
         </Alert>
       )}
       {/* 譜面が見つからなかったとき（動画は読めている）は、曲と難易度を選んでもらう */}
-      {stage === "error" && state.scan && <ChartPicker candidates={state.candidates} current={null} judged={judged} onChoose={(r) => void choose(r)} />}
+      {stage === "error" && state.scan && (
+        <ChartPicker
+          candidates={state.candidates}
+          current={null}
+          judged={judged}
+          onChoose={(r) => void choose(r)}
+        />
+      )}
       {stage === "ready" && result && file && state.scan && (
-        <ResultView file={file} scan={state.scan} result={result} candidates={state.candidates} judged={judged} share={state.share} onChoose={(r) => void choose(r)} onReset={reset} notes={notes} />
+        <ResultView
+          file={file}
+          scan={state.scan}
+          result={result}
+          candidates={state.candidates}
+          judged={judged}
+          share={state.share}
+          onChoose={(r) => void choose(r)}
+          onReset={reset}
+          notes={notes}
+        />
       )}
       {/* 解析を始める前の確認（統計への協力・曲名の読み取りに使うモデルの取得） */}
-      <StatsConsentDialog open={state.ask?.kind === "stats"} onAnswer={answer} />
+      <StatsConsentDialog
+        open={state.ask?.kind === "stats"}
+        onAnswer={answer}
+      />
       <FailureDialog failure={state.failure} onClose={dismissFailure} />
-      <ModelDialog open={state.ask?.kind === "model"} progress={state.ask?.kind === "model" ? state.ask.progress : null} onAnswer={answer} />
+      <ModelDialog
+        open={state.ask?.kind === "model"}
+        progress={state.ask?.kind === "model" ? state.ask.progress : null}
+        onAnswer={answer}
+      />
       {stage === "error" && (
-        <Button variant="ghost" size="sm" className="self-start" onClick={reset}>
+        <Button variant="ghost" size="sm" self="start" onClick={reset}>
           <RotateCcw aria-hidden />
           {t("videoAnalysis.reset")}
         </Button>
       )}
       {/* 結果の画面では、下に留めたボタンの上に置くので ResultView に渡す */}
       {stage !== "idle" && stage !== "ready" && notes}
-    </div>
+    </Stack>
   );
 }

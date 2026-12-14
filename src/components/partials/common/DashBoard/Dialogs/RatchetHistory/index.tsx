@@ -3,14 +3,27 @@ import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
 import { ContributionList } from "./list";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import { SKILL_COLOR, GROUP_BY_VALUES, ListGranularity, ContributionSortOrder } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  GROUP_BY_VALUES,
+  ListGranularity,
+  ContributionSortOrder,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 export interface Props {
   isOpen: boolean;
@@ -106,78 +119,133 @@ export const RatchetHistoryDialog = ({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="shrink-0 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+        <Inline
+          paddingTop="lg"
+          gap="md"
+          wrap
+          align="center"
+          justify="between"
+          noShrink
+          paddingX="xl"
+        >
+          <Inline
+            overflow="hidden"
+            radius="base"
+            textSize="10px"
+            gap="none"
+            align="stretch"
+            border="default"
+          >
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
+              <Button
                 key={value}
                 onClick={() => onGroupByChange(value)}
-                className={cn(
-                  "px-2 py-1 transition-colors",
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay",
-                )}
+                paddingX={"md"}
+                paddingY={"xs"}
+                transition={"colors"}
+                background={groupBy === value ? "primary" : undefined}
+                foreground={
+                  !(groupBy === value)
+                    ? "muted"
+                    : groupBy === value
+                      ? "surface"
+                      : undefined
+                }
+                hoverBackground={
+                  !(groupBy === value) ? "overlay-base" : undefined
+                }
               >
                 {label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Inline>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
+          <Inline gap="xl" align="center">
+            <Inline gap="sm" align="center">
               <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-              <span className="text-xs font-bold text-bpim-warning">
+              <Text variant="inherit" size="xs" weight="bold" color="warning">
                 {rawLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
+              </Text>
+            </Inline>
+            <Inline gap="sm" align="center">
               <div className="h-0.5 w-3 bg-bpim-primary" />
-              <span className="text-xs font-bold text-bpim-primary">
+              <Text variant="inherit" size="xs" weight="bold" color="primary">
                 {ratchetedLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="flex h-2.5 w-3 items-end gap-0.5">
+              </Text>
+            </Inline>
+            <Inline gap="sm" align="center">
+              <Inline height="2.5" width="3" gap="micro" align="end">
                 <div className="h-full w-1 rounded-sm bg-bpim-success/60" />
                 <div className="h-1 w-1 rounded-sm bg-bpim-danger/60" />
-              </div>
-              <span className="text-xs font-bold text-bpim-muted">
-                {rawDeltaLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
+              </Inline>
+              <Text variant="muted-strong-small">{rawDeltaLabel}</Text>
+            </Inline>
+            <Inline gap="sm" align="center">
               <div
                 className="h-0.5 w-3 border-t-2 border-dotted"
                 style={{ borderColor: SKILL_COLOR }}
               />
-              <span
-                className="text-xs font-bold"
+              <Text
                 style={{ color: SKILL_COLOR }}
+                variant="inherit"
+                size="xs"
+                weight="bold"
               >
                 {skillLabel}
-              </span>
-            </div>
-          </div>
-        </div>
+              </Text>
+            </Inline>
+          </Inline>
+        </Inline>
 
         <div className="shrink-0 px-4 pt-3">
           {latestGap != null && latestGap < 0 ? (
-            <div className="flex items-center justify-between rounded-lg border border-bpim-danger/30 bg-bpim-danger/5 px-3 py-2">
-              <span className="text-[10px] font-bold text-bpim-muted">
+            <Inline
+              borderColor="danger-soft"
+              background="danger-faint"
+              gap="none"
+              align="center"
+              justify="between"
+              radius="lg"
+              border="default"
+              paddingX="lg"
+              paddingY="md"
+            >
+              <Text variant="inherit" size="10px" weight="bold" color="muted">
                 {t("dashboard.currentBpi.ratchetHistory.currentGap")}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-danger">
+              </Text>
+              <Text
+                variant="inherit"
+                size="sm"
+                weight="bold"
+                color="danger"
+                family="mono"
+              >
                 {latestGap.toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Inline>
           ) : (
             latestGap != null && (
-              <div className="flex items-center justify-center rounded-lg border border-dashed border-bpim-border/50 px-3 py-2">
-                <span className="text-[10px] font-bold text-bpim-muted/70">
+              <Inline
+                borderStyle="dashed"
+                borderColor="muted"
+                gap="none"
+                align="center"
+                justify="center"
+                radius="lg"
+                border="default"
+                paddingX="lg"
+                paddingY="md"
+              >
+                <Text
+                  as="span"
+                  variant="inherit"
+                  size="10px"
+                  weight="bold"
+                  color="muted-strong-dim"
+                >
                   {t("dashboard.currentBpi.ratchetHistory.noGap")}
-                </span>
-              </div>
+                </Text>
+              </Inline>
             )
           )}
         </div>

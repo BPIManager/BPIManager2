@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 function WidgetRenderer({
   id,
@@ -55,7 +56,9 @@ function WidgetRenderer({
     case "bpiDistribution":
       return <BpiDistributionSection myUserId={userId} showListAction />;
     case "versionCountDistribution":
-      return <VersionCountDistributionSection myUserId={userId} showCompareAction />;
+      return (
+        <VersionCountDistributionSection myUserId={userId} showCompareAction />
+      );
     case "bpmBpiDistribution":
       return <BpmBpiDistributionSection myUserId={userId} showListAction />;
     case "bpiHistory":
@@ -125,7 +128,8 @@ export default function DashboardPage() {
       )}
 
       <DashboardLayout>
-        <PageHeading icon={PageHeadingIcon}
+        <PageHeading
+          icon={PageHeadingIcon}
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
           rightElement={
@@ -133,7 +137,11 @@ export default function DashboardPage() {
               variant="ghost"
               size="sm"
               onClick={() => setIsLayoutSettingsOpen(true)}
-              className="flex items-center gap-1.5 text-bpim-muted hover:text-bpim-text"
+              foreground="muted"
+              hoverForeground="text"
+              display="flex"
+              align="center"
+              gap="sm"
             >
               <Settings2 className="h-4 w-4" />
               <span>{t("page.dashboard.editLayout")}</span>
@@ -142,7 +150,7 @@ export default function DashboardPage() {
         />
 
         <PageContainer>
-          <div className="flex flex-col gap-6">
+          <Stack gap="3xl">
             <MonthlyReviewNotice />
             <BpiChangeNotice />
             <DashBoardFilter withCompare />
@@ -188,19 +196,21 @@ export default function DashboardPage() {
               </div>
 
               {hasSidebar && (
-                <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:h-fit">
-                  {visibleSidebarWidgets.map((widget) => (
-                    <WidgetRenderer
-                      key={widget.id}
-                      id={widget.id}
-                      userId={fbUser.uid}
-                      setNodata={setNodata}
-                    />
-                  ))}
-                </aside>
+                <Stack asChild gap="3xl">
+                  <aside className="lg:sticky lg:top-24 lg:h-fit">
+                    {visibleSidebarWidgets.map((widget) => (
+                      <WidgetRenderer
+                        key={widget.id}
+                        id={widget.id}
+                        userId={fbUser.uid}
+                        setNodata={setNodata}
+                      />
+                    ))}
+                  </aside>
+                </Stack>
               )}
             </div>
-          </div>
+          </Stack>
         </PageContainer>
       </DashboardLayout>
     </FilterProvider>

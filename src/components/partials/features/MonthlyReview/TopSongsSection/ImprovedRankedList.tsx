@@ -4,6 +4,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { ChevronDown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIFF_COLORS, DIFF_LABELS, PAGE, ScoreSubline } from "./_shared";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
 
 function ImprovedSongRow({
   rank,
@@ -18,69 +21,101 @@ function ImprovedSongRow({
 }) {
   const diffColor = DIFF_COLORS[song.difficulty] ?? "#94a3b8";
   return (
-    <div
-      className="flex flex-col gap-1 rounded-xl px-4 py-3"
+    <Stack
       style={{
         background: "rgba(255,255,255,0.06)",
         border: "1px solid rgba(255,255,255,0.1)",
         animation: `rowIn 0.4s ease-out ${delay}s both`,
       }}
+      gap="xs"
+      radius="card"
+      paddingX="xl"
+      paddingY="lg"
     >
-      <div className="flex items-center gap-2">
-        <span
-          className="w-5 shrink-0 text-right text-xs font-black tabular-nums"
+      <Inline gap="md" align="center">
+        <Text
+          width="5"
           style={{ color: rank <= 3 ? accent : "rgba(255,255,255,0.3)" }}
+          variant="inherit"
+          size="xs"
+          weight="black"
+          align="right"
+          noShrink
+          tabular
         >
           {rank}
-        </span>
-        <span
-          className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black"
+        </Text>
+        <Text
+          paddingX="sm"
+          paddingY="micro"
+          className="rounded"
           style={{ background: `${diffColor}33`, color: diffColor }}
+          variant="inherit"
+          size="9px"
+          weight="black"
+          noShrink
         >
           {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-        </span>
-        <span
-          className="flex-1 text-sm font-bold leading-snug"
+        </Text>
+        <Text
+          grow
           style={{ color: "rgba(255,255,255,0.92)", wordBreak: "break-all" }}
+          variant="inherit"
+          size="sm"
+          weight="bold"
+          leading="snug"
         >
           {song.title}
-        </span>
-        <div className="flex flex-col items-end shrink-0">
-          <div className="flex items-center gap-1">
-            <span
-              className="font-mono text-xs tabular-nums"
+        </Text>
+        <Stack gap="none" align="end" noShrink>
+          <Inline gap="xs" align="center">
+            <Text
               style={{ color: "rgba(255,255,255,0.4)" }}
+              variant="inherit"
+              size="xs"
+              family="mono"
+              tabular
             >
               {song.bpiBefore.toFixed(2)}
+            </Text>
+            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>
+              →
             </span>
-            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>→</span>
-            <span
-              className="font-mono text-sm font-bold tabular-nums"
+            <Text
               style={{ color: accent }}
+              variant="inherit"
+              size="sm"
+              weight="bold"
+              family="mono"
+              tabular
             >
               {song.bpiAfter.toFixed(2)}
-            </span>
-          </div>
-          <span
-            className="font-mono text-xs font-bold tabular-nums"
+            </Text>
+          </Inline>
+          <Text
             style={{ color: `${accent}dd` }}
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            family="mono"
+            tabular
           >
             +{song.diff.toFixed(2)}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </Stack>
+      </Inline>
       <ScoreSubline song={song} accent={accent} />
-    </div>
+    </Stack>
   );
 }
 
 function ImprovedRankedListSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
+    <Stack gap="md">
       {Array.from({ length: 3 }, (_, i) => (
         <Skeleton key={i} className="h-16 w-full rounded-xl" />
       ))}
-    </div>
+    </Stack>
   );
 }
 
@@ -108,39 +143,51 @@ export function ImprovedRankedList({
   const [visible, setVisible] = useState(PAGE);
   const { t } = useTranslation();
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-3">
-      <div
-        className="flex items-center gap-2"
+    <Stack gap="lg" minWidth="0" grow>
+      <Inline
         style={{
           animation: inView
             ? `titleIn 0.6s ease-out ${colDelay}s both`
             : "none",
         }}
+        gap="md"
+        align="center"
       >
         <span style={{ color: accent }}>{icon}</span>
-        <span
-          className="text-xs font-bold tracking-widest uppercase"
+        <Text
           style={{ color: accent }}
+          variant="inherit"
+          size="xs"
+          weight="bold"
+          tracking="widest"
+          transform="uppercase"
         >
           {title}
-        </span>
+        </Text>
         {configSlot}
-      </div>
+      </Inline>
       {isComparing ? (
         <ImprovedRankedListSkeleton />
       ) : songs.length === 0 && emptyMessage ? (
-        <p
-          className="rounded-xl px-4 py-6 text-center text-xs leading-relaxed"
+        <Text
+          paddingX="xl"
+          paddingY="3xl"
+          className="rounded-xl"
           style={{
             background: "rgba(255,255,255,0.04)",
             border: "1px dashed rgba(255,255,255,0.12)",
             color: "rgba(255,255,255,0.4)",
           }}
+          variant="inherit"
+          as="p"
+          size="xs"
+          align="center"
+          leading="relaxed"
         >
           {emptyMessage}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {songs.slice(0, visible).map((s, i) => (
             <ImprovedSongRow
               key={s.songId}
@@ -150,12 +197,18 @@ export function ImprovedRankedList({
               delay={inView ? colDelay + i * 0.04 : 0}
             />
           ))}
-        </div>
+        </Stack>
       )}
       {!isComparing && visible < songs.length && (
-        <button
+        <Button
           onClick={() => setVisible((v) => v + PAGE)}
-          className="flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-bold transition-colors"
+          textSize="xs"
+          transition="colors"
+          display="flex"
+          align="center"
+          justify="center"
+          gap="xs"
+          paddingY="md"
           style={{
             color: `${accent}99`,
             border: `1px dashed ${accent}33`,
@@ -169,11 +222,12 @@ export function ImprovedRankedList({
           onMouseLeave={(e) =>
             (e.currentTarget.style.background = "transparent")
           }
+          weight="bold"
         >
           <ChevronDown className="h-3.5 w-3.5" />
           {t("monthlyReview.seeMore")} ({songs.length - visible})
-        </button>
+        </Button>
       )}
-    </div>
+    </Stack>
   );
 }

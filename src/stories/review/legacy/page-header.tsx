@@ -1,6 +1,7 @@
 ﻿import { LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 interface PageHeaderProps {
   title: string;
@@ -30,20 +31,26 @@ export const PageHeader = ({
                 <Icon className="h-6 w-6 text-bpim-primary" />
               </div>
             )}
-            <h1 className="text-3xl font-bold tracking-tight text-bpim-text leading-[1.1] md:text-4xl">
+            <Text
+              variant="inherit"
+              as="h1"
+              className="text-3xl font-bold tracking-tight text-bpim-text leading-[1.1] md:text-4xl"
+            >
               {title}
-            </h1>
+            </Text>
           </div>
 
           {description && (
-            <p
+            <Text
+              variant="inherit"
+              as="p"
               className={cn(
                 "hidden text-base font-bold text-bpim-text/60 sm:block max-w-2xl",
                 Icon ? "sm:pl-13" : "pl-0",
               )}
             >
               {description}
-            </p>
+            </Text>
           )}
         </div>
 

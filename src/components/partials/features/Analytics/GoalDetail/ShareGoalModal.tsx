@@ -9,6 +9,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 /** reportIdをコピーして他ユーザーに共有するためのモーダル（曲目のインポートに使う）。 */
 export const ShareGoalModal = ({
@@ -50,18 +52,36 @@ export const ShareGoalModal = ({
         <DialogHeader>
           <DialogTitle>{t("optimizer.memo.shareTitle")}</DialogTitle>
         </DialogHeader>
-        <p className="text-xs leading-relaxed text-bpim-muted">
+        <Text as="p" variant="supporting-relaxed">
           {t("optimizer.memo.shareDesc")}
-        </p>
-        <div className="flex min-w-0 items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface p-2">
-          <code className="min-w-0 flex-1 truncate font-mono text-xs text-bpim-text">
+        </Text>
+        <Inline
+          gap="md"
+          align="center"
+          minWidth="0"
+          radius="lg"
+          border="default"
+          surface="base"
+          padding="md"
+        >
+          <Text
+            grow
+            variant="inherit"
+            as="code"
+            size="xs"
+            color="text"
+            family="mono"
+            minWidth="0"
+            truncate
+          >
             {reportId}
-          </code>
+          </Text>
           <Button
             type="button"
             size="sm"
             variant="outline"
-            className="shrink-0 gap-1.5"
+            noShrink
+            gap="sm"
             onClick={() => handleCopy("id")}
           >
             {copied === "id" ? (
@@ -73,11 +93,11 @@ export const ShareGoalModal = ({
               ? t("optimizer.memo.copied")
               : t("optimizer.memo.copy")}
           </Button>
-        </div>
+        </Inline>
         <Button
           type="button"
           variant="outline"
-          className="gap-1.5"
+          gap="sm"
           onClick={() => handleCopy("link")}
         >
           {copied === "link" ? (

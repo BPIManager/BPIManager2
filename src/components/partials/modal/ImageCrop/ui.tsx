@@ -22,6 +22,8 @@ import { toast } from "sonner";
 import { Upload } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   uid: string;
@@ -30,12 +32,7 @@ interface Props {
   onSuccess: (url: string) => void;
 }
 
-const ImageUploadModal = ({
-  uid,
-  isOpen,
-  onClose,
-  onSuccess,
-}: Props) => {
+const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
   const { t } = useTranslation();
   const [imgSrc, setImgSrc] = useState("");
   const [crop, setCrop] = useState<Crop>();
@@ -131,19 +128,32 @@ const ImageUploadModal = ({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col items-center justify-center gap-4 py-4">
+        <Stack gap="xl" align="center" justify="center" paddingY="xl">
           {!imgSrc ? (
             <>
-              <button
+              <Button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-bpim-border bg-bpim-surface-2/60 p-12 transition-colors hover:bg-bpim-overlay"
+                cursor="pointer"
+                borderWidth={2}
+                borderStyle="dashed"
+                borderColor="default"
+                surface="subtle"
+                transition="colors"
+                hoverBackground="overlay-base"
+                display="flex"
+                direction="column"
+                align="center"
+                justify="center"
+                gap="lg"
+                padding="6xl"
+                fullWidth
               >
                 <Upload className="h-8 w-8 text-bpim-muted" />
-                <span className="text-sm text-bpim-muted font-bold">
+                <Text variant="inherit" size="sm" weight="bold" color="muted">
                   {t("imageCrop.clickToSelect")}
-                </span>
-              </button>
+                </Text>
+              </Button>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -172,15 +182,11 @@ const ImageUploadModal = ({
               </ReactCrop>
             </div>
           )}
-        </div>
+        </Stack>
 
         <DialogFooter className="flex flex-row justify-end gap-2 sm:gap-2">
           {imgSrc && !isUploading && (
-            <Button
-              variant="secondary"
-              onClick={clearSelection}
-              className="h-9"
-            >
+            <Button variant="secondary" onClick={clearSelection} size="lg">
               {t("imageCrop.reselect")}
             </Button>
           )}
@@ -188,15 +194,18 @@ const ImageUploadModal = ({
             variant="ghost"
             onClick={handleClose}
             disabled={isUploading}
-            className="h-9 text-bpim-muted"
+            foreground="muted"
+            size="lg"
           >
             {t("common.cancel")}
           </Button>
           {imgSrc && (
             <Button
+              variant="primary"
+              size="lg"
               onClick={handleUpload}
               disabled={isUploading}
-              className="h-9 min-w-20 bg-bpim-primary hover:bg-bpim-primary"
+              minWidth="20"
             >
               {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
             </Button>

@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalCategoryStat } from "@/hooks/social/useRivalAnalysis";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const CategoryBpiComparison = ({
   stats,
@@ -22,13 +24,22 @@ const CategoryBpiComparison = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-1 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="10px"
+        weight="black"
+        color="muted"
+        tracking="widest"
+        transform="uppercase"
+        marginBottom="xs"
+      >
         {t("arenaAnalysis.categoryComparison")}
-      </h3>
-      <p className="mb-4 text-[10px] text-bpim-muted">
+      </Text>
+      <Text as="p" variant="caption" marginBottom="xl">
         {t("arenaAnalysis.categoryDesc")}
-      </p>
-      <div className="flex flex-col gap-3">
+      </Text>
+      <Stack gap="lg">
         {stats.map(({ cat, myTotal, rivalTotal, songCount }) => {
           const color = RADAR_COLORS[cat];
           const diff =
@@ -45,35 +56,49 @@ const CategoryBpiComparison = ({
               : 0;
 
           return (
-            <div key={cat} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-block h-2 w-2 shrink-0 rounded-full"
+            <Stack key={cat} gap="xs">
+              <Inline gap="md" align="center" justify="between">
+                <Inline gap="md" align="center">
+                  <Text
+                    variant="inherit"
+                    as="span"
+                    display="inline-block"
+                    noShrink
+                    className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-xs font-bold" style={{ color }}>
+                  <Text
+                    style={{ color }}
+                    variant="inherit"
+                    size="xs"
+                    weight="bold"
+                  >
                     {cat}
-                  </span>
-                  <span className="text-[10px] text-bpim-muted">
-                    ({songCount}曲)
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 font-mono text-[11px]">
-                  <span className="text-bpim-muted">
+                  </Text>
+                  <Text variant="caption">({songCount}曲)</Text>
+                </Inline>
+                <Inline
+                  textSize="11px"
+                  textFamily="mono"
+                  gap="lg"
+                  align="center"
+                >
+                  <Text variant="inherit" color="muted">
                     {t("arenaAnalysis.mine")}:{" "}
-                    <span className="font-black text-bpim-primary">
+                    <Text variant="inherit" weight="black" color="primary">
                       {myTotal !== null ? myTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
-                  <span className="text-bpim-muted">
+                    </Text>
+                  </Text>
+                  <Text variant="inherit" color="muted">
                     {rivalName ?? t("rivals.analysis.rival")}:{" "}
-                    <span className="font-black text-bpim-warning">
+                    <Text variant="inherit" weight="black" color="warning">
                       {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
+                    </Text>
+                  </Text>
                   {diff !== null && (
-                    <span
+                    <Text
+                      variant="inherit"
+                      as="span"
                       className={cn(
                         "font-black",
                         diff >= 0 ? "text-green-400" : "text-red-400",
@@ -81,11 +106,19 @@ const CategoryBpiComparison = ({
                     >
                       {diff >= 0 ? "+" : ""}
                       {diff.toFixed(2)}
-                    </span>
+                    </Text>
                   )}
-                </div>
-              </div>
-              <div className="relative flex h-4 w-full flex-col gap-0.5 overflow-hidden rounded-sm bg-bpim-surface-2">
+                </Inline>
+              </Inline>
+              <Stack
+                position="relative"
+                height="4"
+                overflow="hidden"
+                gap="micro"
+                fullWidth
+                radius="sm"
+                surface="raised"
+              >
                 <div
                   className="absolute top-0 h-2 rounded-t-sm transition-all"
                   style={{
@@ -102,21 +135,41 @@ const CategoryBpiComparison = ({
                     opacity: 0.35,
                   }}
                 />
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           );
         })}
-      </div>
-      <div className="mt-3 flex items-center gap-4 text-[10px] text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-85" />
-          {t("arenaAnalysis.mine")}
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-35" />
-          {rivalName ?? t("rivals.analysis.rival")}
-        </span>
-      </div>
+      </Stack>
+      <Inline asChild align="center" gap="xl">
+        <Text as="div" variant="caption" marginTop="lg">
+          <Inline asChild gap="xs" align="center">
+            <span>
+              <Text
+                as="span"
+                variant="inherit"
+                display="inline-block"
+                width="4"
+                opacity={85}
+                className="h-2 rounded-sm bg-bpim-primary"
+              />
+              {t("arenaAnalysis.mine")}
+            </span>
+          </Inline>
+          <Inline asChild gap="xs" align="center">
+            <span>
+              <Text
+                as="span"
+                variant="inherit"
+                display="inline-block"
+                width="4"
+                opacity={35}
+                className="h-2 rounded-sm bg-bpim-primary"
+              />
+              {rivalName ?? t("rivals.analysis.rival")}
+            </span>
+          </Inline>
+        </Text>
+      </Inline>
     </div>
   );
 };

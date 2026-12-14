@@ -1,4 +1,6 @@
 ﻿import { cn } from "@/lib/utils";
+import { Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const TimelineHeader = () => {
   return (
@@ -9,17 +11,17 @@ const TimelineHeader = () => {
         "px-3 py-2",
       )}
     >
-      <div className="grid grid-cols-[32px_1fr] gap-3">
+      <Grid templateColumns="timeline-header" gap="lg">
         <div className="w-8" />
 
-        <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1">
+        <Grid templateColumns="timeline" gap="xs">
           <HeaderText />
           <HeaderText className="text-right">RIVAL</HeaderText>
           <HeaderText className="text-right">GROWTH</HeaderText>
           <HeaderText className="text-right">YOU</HeaderText>
           <HeaderText className="text-right">DIFF</HeaderText>
-        </div>
-      </div>
+        </Grid>
+      </Grid>
     </div>
   );
 };
@@ -31,14 +33,16 @@ const HeaderText = ({
   children?: React.ReactNode;
   className?: string;
 }) => (
-  <span
+  <Text
+    variant="inherit"
+    as="span"
     className={cn(
       "text-[9px] font-bold tracking-wider text-bpim-muted uppercase",
       className,
     )}
   >
     {children}
-  </span>
+  </Text>
 );
 
 export default TimelineHeader;

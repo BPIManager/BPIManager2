@@ -1,4 +1,8 @@
-import HelpTooltip, { type HelpTooltipProps } from "@/components/ui/complex/dialog/help-tooltip";
+import HelpTooltip, {
+  type HelpTooltipProps,
+} from "@/components/ui/complex/dialog/help-tooltip";
+import SectionHeading from "@/components/ui/complex/typography/section-heading";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export interface CardHeadingProps {
   title: string;
@@ -7,9 +11,9 @@ export interface CardHeadingProps {
 
 export default function CardHeading({ title, help }: CardHeadingProps) {
   return (
-    <div className="flex items-baseline gap-2">
-      <h2 className="text-sm font-bold text-bpim-text">{title}</h2>
+    <Inline gap="md" align="baseline">
+      <SectionHeading as="h2">{title}</SectionHeading>
       {help && <HelpTooltip {...help} />}
-    </div>
+    </Inline>
   );
 }

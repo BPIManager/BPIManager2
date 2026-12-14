@@ -10,6 +10,8 @@ import {
   BPIM2_CAMERA_SOURCE_URL,
   BPIM2_CAMERA_URL,
 } from "@/constants/site/camera";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 /** リザルト画面を撮影して1曲ずつ登録する BPIM2 Camera の案内 */
 const CameraAppAccordion = () => {
@@ -17,14 +19,21 @@ const CameraAppAccordion = () => {
 
   const steps = [
     <>
-      <a
+      <Text
         href={BPIM2_CAMERA_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+        underline
+        decorationColor="primary-soft"
+        underlineOffset="4"
+        transition="colors"
+        hoverDecorationColor="primary"
+        variant="inherit"
+        as="a"
+        color="primary"
       >
         {t("import.camera.step1.linkText")}
-      </a>
+      </Text>
       {t("import.camera.step1.suffix")}
     </>,
     <>{t("import.camera.step2")}</>,
@@ -39,60 +48,119 @@ const CameraAppAccordion = () => {
     >
       <AccordionItem value="camera-app" className="border-none">
         <AccordionTrigger className="px-5 py-2 text-sm font-bold text-bpim-text hover:bg-bpim-primary/5 hover:no-underline [&>svg]:text-bpim-muted">
-          <div className="flex items-center gap-3">
+          <Inline gap="lg" align="center">
             <div className="rounded-full bg-bpim-primary/10 p-1.5">
               <Camera className="h-4 w-4 text-bpim-primary" />
             </div>
             <span>{t("import.camera.accordionTitle")}</span>
-          </div>
+          </Inline>
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
-          <div className="flex flex-col gap-4">
-            <p className="text-[13px] leading-relaxed text-bpim-muted">
+          <Stack gap="xl">
+            <Text
+              variant="inherit"
+              as="p"
+              size="13px"
+              color="muted"
+              leading="relaxed"
+            >
               {t("import.camera.desc")}
-            </p>
+            </Text>
 
-            <ol className="flex flex-col gap-3">
-              {steps.map((text, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 text-[13px] leading-relaxed text-bpim-text"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
-                    {i + 1}
-                  </span>
-                  <div className="pt-0.5">{text}</div>
-                </li>
-              ))}
-            </ol>
+            <Stack asChild gap="lg">
+              <ol>
+                {steps.map((text, i) => (
+                  <Inline asChild align="start" gap="lg">
+                    <li
+                      key={i}
+                      className="text-[13px] leading-relaxed text-bpim-text"
+                    >
+                      <Inline
+                        asChild
+                        align="center"
+                        justify="center"
+                        radius="full"
+                      >
+                        <Text
+                          width="5"
+                          className="h-5 bg-bpim-primary shadow-sm shadow-bpim-primary/20"
+                          variant="inherit"
+                          size="10px"
+                          weight="black"
+                          color="background"
+                          noShrink
+                        >
+                          {i + 1}
+                        </Text>
+                      </Inline>
+                      <div className="pt-0.5">{text}</div>
+                    </li>
+                  </Inline>
+                ))}
+              </ol>
+            </Stack>
 
-            <div className="flex gap-3 rounded-lg border border-bpim-border bg-bpim-bg/40 p-4 text-xs leading-relaxed text-bpim-muted">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-bpim-primary" />
-              <div className="space-y-1">
-                <p>{t("import.camera.note")}</p>
-                <a
-                  href={BPIM2_CAMERA_SOURCE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-bpim-text underline decoration-bpim-text/30 hover:text-bpim-primary hover:decoration-bpim-primary"
-                >
-                  GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
+            <Inline asChild gap="lg" radius="lg" border="default" padding="xl">
+              <Text
+                className="bg-bpim-bg/40"
+                as="div"
+                variant="supporting-relaxed"
+              >
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-bpim-primary" />
+                <Stack asChild gap="xs">
+                  <div>
+                    <p>{t("import.camera.note")}</p>
+                    <Inline asChild inline align="center" gap="micro">
+                      <Text
+                        href={BPIM2_CAMERA_SOURCE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        underline
+                        decorationColor="text-soft"
+                        hoverColor="primary"
+                        hoverDecorationColor="primary"
+                        variant="inherit"
+                        as="a"
+                        color="text"
+                      >
+                        GitHub <ExternalLink className="h-3 w-3" />
+                      </Text>
+                    </Inline>
+                  </div>
+                </Stack>
+              </Text>
+            </Inline>
 
             <div className="pt-2">
-              <a
-                href={BPIM2_CAMERA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-bpim-primary bg-bpim-primary/10 px-5 py-2.5 text-sm font-bold text-bpim-primary transition-all hover:bg-bpim-primary hover:text-bpim-bg active:scale-95"
+              <Inline
+                asChild
+                inline
+                align="center"
+                gap="md"
+                radius="lg"
+                border="default"
+                paddingX="2xl"
+                paddingY="comfortable"
               >
-                <Camera className="h-4 w-4" />
-                {t("import.camera.openButton")}
-              </a>
+                <Text
+                  href={BPIM2_CAMERA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  transition="all"
+                  hoverColor="background"
+                  className="border-bpim-primary bg-bpim-primary/10 hover:bg-bpim-primary active:scale-95"
+                  variant="inherit"
+                  as="a"
+                  size="sm"
+                  weight="bold"
+                  color="primary"
+                >
+                  <Camera className="h-4 w-4" />
+                  {t("import.camera.openButton")}
+                </Text>
+              </Inline>
             </div>
-          </div>
+          </Stack>
         </AccordionContent>
       </AccordionItem>
     </Accordion>

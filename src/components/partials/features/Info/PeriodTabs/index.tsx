@@ -1,6 +1,8 @@
 import type { SiteStatsPeriod } from "@/types/siteStats";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const PERIOD_LABEL_KEYS: Record<SiteStatsPeriod, TranslationKey> = {
   all: "siteInfo.period.all",
@@ -19,21 +21,31 @@ function PeriodTabs({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+    <Inline
+      overflow="hidden"
+      radius="base"
+      textSize="10px"
+      gap="none"
+      align="stretch"
+      border="default"
+    >
       {PERIODS.map((p) => (
-        <button
+        <Button
           key={p}
           onClick={() => onChange(p)}
-          className={`px-2 py-0.5 transition-colors ${
-            value === p
-              ? "bg-bpim-primary text-bpim-surface"
-              : "text-bpim-muted hover:bg-bpim-overlay"
-          }`}
+          paddingX={"md"}
+          paddingY={"micro"}
+          transition={"colors"}
+          background={value === p ? "primary" : undefined}
+          foreground={
+            !(value === p) ? "muted" : value === p ? "surface" : undefined
+          }
+          hoverBackground={!(value === p) ? "overlay-base" : undefined}
         >
           {t(PERIOD_LABEL_KEYS[p])}
-        </button>
+        </Button>
       ))}
-    </div>
+    </Inline>
   );
 }
 

@@ -11,6 +11,9 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { relativeRadarDomain, toRelativeBpi } from "@/lib/radar/relative";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Grid, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const formatDiff = (diff: number, digits: number) =>
   `${diff > 0 ? "+" : ""}${diff.toFixed(digits)}`;
@@ -47,56 +50,64 @@ const LogRadarGrowthCard = ({
   const domain = useMemo(
     () =>
       isRelative
-        ? relativeRadarDomain(data.categories.map((c) => toRelativeBpi(c.before, c.after)))
+        ? relativeRadarDomain(
+            data.categories.map((c) => toRelativeBpi(c.before, c.after)),
+          )
         : undefined,
     [isRelative, data],
   );
 
   return (
     <DashboardCard>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline gap="md" wrap align="center" justify="between" marginBottom="xl">
+        <Inline gap="comfortable" align="center">
+          <Text as="h3" variant="section-eyebrow">
             {t("logs.detail.radarGrowth")}
-          </h3>
+          </Text>
           <HelpTooltip>{t("logs.detail.radarGrowth.mode.help")}</HelpTooltip>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <label className="flex cursor-pointer items-center gap-2">
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                !isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.absolute")}
-            </span>
-            <Switch checked={isRelative} onCheckedChange={setIsRelative} />
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.relative")}
-            </span>
-          </label>
-          <div className="flex items-center gap-1.5">
+        </Inline>
+        <Inline gapX="xl" gapY="md" wrap align="center">
+          <Inline asChild gap="md" align="center">
+            <Text as="label" variant="inherit" cursor="pointer">
+              <Text
+                variant="inherit"
+                as="span"
+                className={cn(
+                  "whitespace-nowrap text-xs font-bold",
+                  !isRelative ? "text-bpim-text" : "text-bpim-subtle",
+                )}
+              >
+                {t("logs.detail.radarGrowth.mode.absolute")}
+              </Text>
+              <Switch checked={isRelative} onCheckedChange={setIsRelative} />
+              <Text
+                variant="inherit"
+                as="span"
+                className={cn(
+                  "whitespace-nowrap text-xs font-bold",
+                  isRelative ? "text-bpim-text" : "text-bpim-subtle",
+                )}
+              >
+                {t("logs.detail.radarGrowth.mode.relative")}
+              </Text>
+            </Text>
+          </Inline>
+          <Inline gap="sm" align="center">
             <div className="h-2.5 w-2.5 rounded-full bg-bpim-warning" />
-            <span className="text-xs font-bold text-bpim-warning">
+            <Text variant="inherit" size="xs" weight="bold" color="warning">
               {t("logs.detail.radarGrowth.before")}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
+            </Text>
+          </Inline>
+          <Inline gap="sm" align="center">
             <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
+            <Text variant="inherit" size="xs" weight="bold" color="primary">
               {t("logs.detail.radarGrowth.after")}
-            </span>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Inline>
+        </Inline>
+      </Inline>
 
-      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+      <Grid gap="4xl" align="center" columns={1} mdColumns={2}>
         <RadarSectionChart
           data={chartAfter}
           rivalData={chartBefore}
@@ -108,38 +119,56 @@ const LogRadarGrowthCard = ({
             digits,
           }}
         />
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {sorted.map((c) => {
             const style = getBpiColorStyle(c.after);
             return (
               <div
                 key={c.category}
-                {...clickableProps(() => (onOpenList ?? onOpenSongs)(c.category))}
-                title={onOpenList ? t("logs.detail.radarGrowth.openList") : undefined}
+                {...clickableProps(() =>
+                  (onOpenList ?? onOpenSongs)(c.category),
+                )}
+                title={
+                  onOpenList ? t("logs.detail.radarGrowth.openList") : undefined
+                }
                 className={cn(
                   "flex cursor-pointer items-center justify-between rounded-md border border-bpim-border bg-bpim-surface-2/60 p-2.5 transition-all duration-200",
                   "hover:translate-x-1 hover:bg-bpim-overlay",
                 )}
               >
-                <span className="text-xs font-bold text-bpim-text">
-                  {c.category}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-bpim-muted">
+                <Text variant="strong-small">{c.category}</Text>
+                <Inline gap="md" align="center">
+                  <Text variant="supporting" family="mono">
                     {c.before.toFixed(2)}
-                  </span>
-                  <span className="text-xs text-bpim-subtle">→</span>
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
-                    style={{
-                      borderColor: style.bg,
-                      backgroundColor: `${style.bg}15`,
-                    }}
+                  </Text>
+                  <Text variant="inherit" size="xs" color="subtle">
+                    →
+                  </Text>
+                  <Inline
+                    asChild
+                    inline
+                    align="center"
+                    justify="center"
+                    radius="sm"
+                    border="default"
+                    paddingX="md"
+                    paddingY="micro"
                   >
-                    {c.after.toFixed(2)}
-                  </div>
+                    <Text
+                      minWidth="16"
+                      style={{
+                        borderColor: style.bg,
+                        backgroundColor: `${style.bg}15`,
+                      }}
+                      as="div"
+                      variant="strong"
+                      family="mono"
+                    >
+                      {c.after.toFixed(2)}
+                    </Text>
+                  </Inline>
                   {onOpenList && (
-                    <button
+                    <Button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -148,12 +177,19 @@ const LogRadarGrowthCard = ({
                       onKeyDown={(e) => e.stopPropagation()}
                       aria-label={t("logs.detail.radarGrowth.openSongs")}
                       title={t("logs.detail.radarGrowth.openSongs")}
-                      className="order-last rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-overlay hover:text-bpim-text"
+                      foreground="muted"
+                      transition="colors"
+                      hoverBackground="overlay-base"
+                      hoverForeground="text"
+                      order="last"
+                      padding="xs"
                     >
                       <TrendingUp className="h-3.5 w-3.5" />
-                    </button>
+                    </Button>
                   )}
-                  <span
+                  <Text
+                    variant="inherit"
+                    as="span"
                     className={cn(
                       "min-w-14 text-right font-mono text-xs font-bold",
                       c.diff > 0 && "text-bpim-success",
@@ -162,13 +198,13 @@ const LogRadarGrowthCard = ({
                     )}
                   >
                     {formatDiff(c.diff, 2)}
-                  </span>
-                </div>
+                  </Text>
+                </Inline>
               </div>
             );
           })}
-        </div>
-      </div>
+        </Stack>
+      </Grid>
     </DashboardCard>
   );
 };

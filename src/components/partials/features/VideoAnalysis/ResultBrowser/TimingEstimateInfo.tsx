@@ -1,8 +1,16 @@
 import { Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const GROUPS = [
   { key: "how", rows: ["frame", "offset", "delta"], titled: true },
@@ -25,30 +33,56 @@ export default function TimingEstimateInfo() {
       </DialogTrigger>
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogTitle>{t("videoAnalysis.timingInfo.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.timingInfo.desc")}</DialogDescription>
-        <div className="flex flex-col gap-6">
+        <DialogDescription>
+          {t("videoAnalysis.timingInfo.desc")}
+        </DialogDescription>
+        <Stack gap="3xl">
           {GROUPS.map((g) => (
-            <section key={g.key} className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.timingInfo.${g.key}`))}</h3>
-              {g.titled ? (
-                <ol className="flex flex-col gap-3">
-                  {g.rows.map((r) => (
-                    <li key={r} className="flex flex-col gap-0.5">
-                      <span className="text-sm font-bold">{t(key(`videoAnalysis.timingInfo.${g.key}.${r}.title`))}</span>
-                      <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.timingInfo.${g.key}.${r}.desc`))}</span>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <ul className="flex list-disc flex-col gap-1.5 pl-4 text-xs text-bpim-muted">
-                  {g.rows.map((r) => (
-                    <li key={r}>{t(key(`videoAnalysis.timingInfo.${g.key}.${r}`))}</li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            <Stack asChild gap="lg">
+              <section key={g.key}>
+                <Text as="h3" variant="muted-strong-small">
+                  {t(key(`videoAnalysis.timingInfo.${g.key}`))}
+                </Text>
+                {g.titled ? (
+                  <Stack asChild gap="lg">
+                    <ol>
+                      {g.rows.map((r) => (
+                        <Stack asChild gap="micro">
+                          <li key={r}>
+                            <Text variant="inherit" size="sm" weight="bold">
+                              {t(
+                                key(
+                                  `videoAnalysis.timingInfo.${g.key}.${r}.title`,
+                                ),
+                              )}
+                            </Text>
+                            <Text variant="supporting">
+                              {t(
+                                key(
+                                  `videoAnalysis.timingInfo.${g.key}.${r}.desc`,
+                                ),
+                              )}
+                            </Text>
+                          </li>
+                        </Stack>
+                      ))}
+                    </ol>
+                  </Stack>
+                ) : (
+                  <Stack asChild gap="sm">
+                    <ul className="list-disc pl-4 text-xs text-bpim-muted">
+                      {g.rows.map((r) => (
+                        <li key={r}>
+                          {t(key(`videoAnalysis.timingInfo.${g.key}.${r}`))}
+                        </li>
+                      ))}
+                    </ul>
+                  </Stack>
+                )}
+              </section>
+            </Stack>
           ))}
-        </div>
+        </Stack>
       </DialogContent>
     </Dialog>
   );

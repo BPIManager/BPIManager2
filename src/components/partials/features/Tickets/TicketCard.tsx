@@ -12,6 +12,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketCardState } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketSongResult, TicketSortKey } from "@/types/tickets";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 function sortItems(
   items: TicketSongResult[],
@@ -40,7 +42,12 @@ interface TicketCardProps {
   onOpenChart: (target: ChartTarget) => void;
 }
 
-function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCardProps) {
+function TicketCard({
+  state,
+  onLoadMore,
+  onSortChange,
+  onOpenChart,
+}: TicketCardProps) {
   const { t } = useTranslation();
   const { result, sortKey, isLoadingMore, allItems, hasMore } = state;
   const sorted = sortItems(allItems, sortKey);
@@ -53,38 +60,50 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
 
   const today = new Date();
   const expiry = new Date(result.expiresAt.replace(/\//g, "-"));
-  const daysLeft = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  const daysLeft = Math.ceil(
+    (expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
+  );
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 flex flex-col gap-4">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-sm font-bold text-bpim-text">
+    <Stack
+      gap="xl"
+      radius="card"
+      border="default"
+      surface="background"
+      padding="2xl"
+    >
+      <Inline gap="lg" wrap align="center" justify="between">
+        <Stack gap="xs">
+          <Inline gap="md" wrap align="center">
+            <Text variant="strong" family="mono">
               #{result.ticketId}
-            </span>
-            <span className="text-xs text-bpim-muted">{result.side}</span>
+            </Text>
+            <Text variant="supporting">{result.side}</Text>
             <Badge
               variant="outline"
               className={`text-[10px] px-1.5 py-0 ${daysLeft <= 7 ? "border-red-500/50 text-red-400" : "border-bpim-border text-bpim-muted"}`}
             >
               {result.expiresAt} {t("tickets.expiresUntil")}
-              {daysLeft > 0 && daysLeft <= 30 && ` (${t("tickets.daysLeftPre")}${daysLeft}${t("tickets.daysLeftSuf")})`}
+              {daysLeft > 0 &&
+                daysLeft <= 30 &&
+                ` (${t("tickets.daysLeftPre")}${daysLeft}${t("tickets.daysLeftSuf")})`}
             </Badge>
-          </div>
+          </Inline>
           {result.totalBpi != null && (
-            <span className="text-xs text-bpim-muted">
+            <Text variant="supporting">
               {t("tickets.currentTotalBpi")}{" "}
-              <span className="font-mono font-bold text-bpim-text">
+              <Text variant="inherit" weight="bold" color="text" family="mono">
                 {result.totalBpi.toFixed(2)}
-              </span>
-            </span>
+              </Text>
+            </Text>
           )}
-        </div>
+        </Stack>
 
         <Select
           value={sortKey}
-          onValueChange={(v) => onSortChange(result.ticketId, v as TicketSortKey)}
+          onValueChange={(v) =>
+            onSortChange(result.ticketId, v as TicketSortKey)
+          }
         >
           <SelectTrigger className="w-44 h-8 text-xs">
             <SelectValue />
@@ -97,14 +116,14 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
             ))}
           </SelectContent>
         </Select>
-      </div>
+      </Inline>
 
       {sorted.length === 0 ? (
-        <p className="text-sm text-bpim-muted text-center py-6">
+        <Text paddingY="3xl" as="p" variant="muted" align="center">
           {t("tickets.noSongData")}
-        </p>
+        </Text>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <Grid gap="lg" columns={1} smColumns={2} xlColumns={3}>
           {sorted.map((song) => (
             <SongCard
               key={song.songId}
@@ -113,26 +132,34 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
               votePattern={result.pattern}
               onOpenChart={
                 song.textage
-                  ? () => onOpenChart({ songId: song.songId, title: song.title, difficulty: song.difficulty, textage: song.textage!, element: song.focusElement ?? undefined, ticket: result.ticketId })
+                  ? () =>
+                      onOpenChart({
+                        songId: song.songId,
+                        title: song.title,
+                        difficulty: song.difficulty,
+                        textage: song.textage!,
+                        element: song.focusElement ?? undefined,
+                        ticket: result.ticketId,
+                      })
                   : undefined
               }
             />
           ))}
-        </div>
+        </Grid>
       )}
 
       {hasMore && (
         <Button
           variant="outline"
           size="sm"
-          className="self-center"
+          self="center"
           disabled={isLoadingMore}
           onClick={() => onLoadMore(result.ticketId)}
         >
           {isLoadingMore ? t("tickets.loadingMore") : t("tickets.loadMore")}
         </Button>
       )}
-    </div>
+    </Stack>
   );
 }
 

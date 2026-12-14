@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { getLampClass } from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 const f = (val: number | null | undefined, p?: number) => {
   if (val === null || val === undefined || !Number.isFinite(val)) return "---";
@@ -14,26 +16,32 @@ const f = (val: number | null | undefined, p?: number) => {
 };
 
 const SongInfo = ({ song }: { song: SongWithRival }) => (
-  <div className="flex flex-col items-start gap-1 min-w-0 w-full">
-    <h3 className="text-sm font-bold text-bpim-text truncate leading-tight w-full">
+  <Stack gap="xs" align="start" minWidth="0" fullWidth>
+    <Text width="full" as="h3" variant="strong" leading="tight" truncate>
       {song.title}
-    </h3>
-    <div className="flex items-center gap-2">
+    </Text>
+    <Inline gap="md" align="center">
       <div
         className={cn(
           "w-8 h-4.5 flex items-center justify-center rounded-sm",
           diffColors[song.difficulty] || "bg-bpim-surface-2",
         )}
       >
-        <span className="text-[11px] font-bold text-white leading-none">
+        <Text
+          variant="inherit"
+          size="11px"
+          weight="bold"
+          color="white"
+          leading="none"
+        >
           {song.difficultyLevel}
-        </span>
+        </Text>
       </div>
-      <span className="text-xs font-bold text-bpim-muted leading-none">
+      <Text variant="muted-strong-small" leading="none">
         {song.difficulty.charAt(0)}
-      </span>
-    </div>
-  </div>
+      </Text>
+    </Inline>
+  </Stack>
 );
 
 interface DiffBoxProps {
@@ -51,10 +59,19 @@ const DiffBox = ({ exDiff, bpiDiff, isMobile }: DiffBoxProps) => {
         !hasDiff && "opacity-10",
       )}
     >
-      <span className="text-[8px] font-bold text-bpim-subtle uppercase tracking-tighter">
+      <Text
+        variant="inherit"
+        size="8px"
+        weight="bold"
+        color="subtle"
+        tracking="tighter"
+        transform="uppercase"
+      >
         DIFF
-      </span>
-      <span
+      </Text>
+      <Text
+        variant="inherit"
+        as="span"
         className={cn(
           "font-bold leading-none",
           isMobile ? "text-[11px]" : "text-xs",
@@ -66,8 +83,10 @@ const DiffBox = ({ exDiff, bpiDiff, isMobile }: DiffBoxProps) => {
         )}
       >
         {(exDiff ?? 0) > 0 ? `+${exDiff}` : (exDiff ?? "---")}
-      </span>
-      <span
+      </Text>
+      <Text
+        variant="inherit"
+        as="span"
         className={cn(
           "text-[10px] font-bold leading-none mt-0.5",
           (bpiDiff ?? 0) > 0
@@ -80,7 +99,7 @@ const DiffBox = ({ exDiff, bpiDiff, isMobile }: DiffBoxProps) => {
         {(bpiDiff ?? 0) > 0
           ? `+${bpiDiff!.toFixed(2)}`
           : (bpiDiff?.toFixed(2) ?? "---")}
-      </span>
+      </Text>
     </div>
   );
 };
@@ -90,7 +109,7 @@ interface ScoreBoxProps {
   ex: number | null;
   bpi: number | null;
   clearState: string | null;
-  colorClass?: string;
+  colorClass?: TextColor;
   isRival?: boolean;
 }
 
@@ -118,27 +137,48 @@ const ScoreBox = ({
         )}
       />
 
-      <span className={cn("text-[9px] font-bold mb-1", colorClass)}>
+      <Text
+        as="span"
+        variant="inherit"
+        size="9px"
+        weight="bold"
+        marginBottom="xs"
+        color={colorClass}
+      >
         {label}
-      </span>
-      <div className="flex items-baseline gap-4 font-mono">
+      </Text>
+      <Inline textFamily="mono" gap="xl" align="baseline">
         <div
           className={cn("flex flex-col", isRival ? "items-start" : "items-end")}
         >
-          <span className="text-[8px] text-bpim-muted uppercase">EX</span>
-          <span className="text-sm font-bold text-bpim-text leading-none">
+          <Text
+            variant="inherit"
+            size="8px"
+            color="muted"
+            transform="uppercase"
+          >
+            EX
+          </Text>
+          <Text variant="strong" leading="none">
             {f(ex)}
-          </span>
+          </Text>
         </div>
         <div
           className={cn("flex flex-col", isRival ? "items-start" : "items-end")}
         >
-          <span className="text-[8px] text-bpim-muted uppercase">BPI</span>
-          <span className="text-sm font-bold text-bpim-text leading-none">
+          <Text
+            variant="inherit"
+            size="8px"
+            color="muted"
+            transform="uppercase"
+          >
+            BPI
+          </Text>
+          <Text variant="strong" leading="none">
             {f(bpi, 2)}
-          </span>
+          </Text>
         </div>
-      </div>
+      </Inline>
     </div>
   );
 };
@@ -166,29 +206,31 @@ const MobileScoreView = ({
         align === "end" ? "items-end" : "items-start",
       )}
     >
-      <div className="flex items-center gap-2">
+      <Inline gap="md" align="center">
         <div className={cn("w-0.75 h-2.5 rounded-full", lampClass)} />
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "text-[10px] font-bold",
             label === "YOU" ? "text-bpim-primary" : "text-bpim-warning",
           )}
         >
           {label}
-        </span>
-      </div>
+        </Text>
+      </Inline>
       <div
         className={cn(
           "flex flex-col",
           align === "end" ? "items-end" : "items-start",
         )}
       >
-        <span className="text-sm font-bold text-bpim-text leading-none font-mono">
+        <Text variant="strong" leading="none" family="mono">
           {f(ex)}
-        </span>
-        <span className="text-[10px] text-bpim-muted font-mono mt-0.5">
+        </Text>
+        <Text variant="caption" family="mono" marginTop="micro">
           {f(bpi, 1)}
-        </span>
+        </Text>
       </div>
     </div>
   );
@@ -231,15 +273,15 @@ const RivalSongItem = ({
         className="hidden lg:grid h-17 items-stretch"
         style={{ gridTemplateColumns: desktopCols }}
       >
-        <div className="flex items-center px-4 min-w-0">
+        <Inline gap="none" align="center" paddingX="xl" minWidth="0">
           <SongInfo song={song} />
-        </div>
+        </Inline>
         <ScoreBox
           label="YOU"
           ex={song.exScore}
           bpi={song.bpi ?? null}
           clearState={song.clearState}
-          colorClass="text-bpim-primary"
+          colorClass="primary"
         />
         {comparisons.map((c, i) => (
           <Fragment key={i}>
@@ -249,20 +291,21 @@ const RivalSongItem = ({
               ex={c.rival?.exScore ?? null}
               bpi={c.rival?.bpi ?? null}
               clearState={c.rival?.clearState ?? null}
-              colorClass="text-bpim-warning"
+              colorClass="warning"
               isRival
             />
           </Fragment>
         ))}
       </div>
 
-      <div className="flex flex-col gap-0 py-4 px-3 lg:hidden">
-        <div className="mb-3">
+      <Stack lgDisplay="hidden" gap="none" paddingY="xl" paddingX="lg">
+        <Text as="div" variant="inherit" marginBottom="lg">
           <SongInfo song={song} />
-        </div>
-        <div
-          className="grid items-center gap-2"
+        </Text>
+        <Grid
           style={{ gridTemplateColumns: mobileCols }}
+          gap="md"
+          align="center"
         >
           <MobileScoreView
             label="YOU"
@@ -287,8 +330,8 @@ const RivalSongItem = ({
               />
             </Fragment>
           ))}
-        </div>
-      </div>
+        </Grid>
+      </Stack>
     </div>
   );
 };

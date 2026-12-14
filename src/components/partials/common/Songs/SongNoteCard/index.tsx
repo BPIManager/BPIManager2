@@ -6,6 +6,8 @@ import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
 import { formatDate } from "@/utils/common/formatDate";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface SongNoteCardProps {
   note: SongNote;
@@ -18,7 +20,13 @@ interface SongNoteCardProps {
 }
 
 /** 攻略メモ・譜面のコメントの 1 件 */
-function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNoteCardProps) {
+function SongNoteCard({
+  note,
+  isLoggedIn,
+  edit,
+  onToggleUpvote,
+  onSpot,
+}: SongNoteCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editBody, setEditBody] = useState(note.body);
 
@@ -33,7 +41,10 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
     setIsEditing(false);
   };
 
-  const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
+  const spot =
+    note.measure !== null && note.pos !== null
+      ? { measure: note.measure, pos: note.pos }
+      : null;
 
   const bpiLabel =
     note.authorTotalBpi !== null
@@ -41,11 +52,24 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
       : "BPI ---";
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
+    <Stack gap="md" radius="card" border="default" surface="base" padding="lg">
       {spot && onSpot && (
-        <button type="button" onClick={() => onSpot(spot)} className="self-start rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info transition-colors hover:bg-bpim-info/40 focus-visible:outline-2 focus-visible:outline-bpim-primary">
+        <Button
+          type="button"
+          onClick={() => onSpot(spot)}
+          self="start"
+          background="info-muted"
+          textSize="xs"
+          foreground="info"
+          transition="colors"
+          hoverBackground="info-muted"
+          paddingX="md"
+          paddingY="micro"
+          focusOutline="primary"
+          weight="bold"
+        >
           {formatSpot(spot)}
-        </button>
+        </Button>
       )}
       {isEditing ? (
         <>
@@ -56,16 +80,15 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
             maxLength={2000}
             className="resize-none bg-bpim-bg border-bpim-border text-bpim-text text-sm focus-visible:ring-bpim-primary"
           />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-bpim-muted">
-              {editBody.length}/2000
-            </span>
-            <div className="flex gap-2">
+          <Inline gap="none" align="center" justify="between">
+            <Text variant="caption">{editBody.length}/2000</Text>
+            <Inline gap="md" align="stretch">
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => setIsEditing(false)}
-                className="h-6 text-xs text-bpim-muted"
+                foreground="muted"
+                height="6"
               >
                 キャンセル
               </Button>
@@ -73,62 +96,95 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
                 size="sm"
                 disabled={!editBody.trim()}
                 onClick={handleSave}
-                className="h-6 rounded-full bg-bpim-primary text-bpim-bg font-bold text-xs hover:bg-bpim-primary/80"
+                variant="primary"
+                weight="bold"
               >
                 保存
               </Button>
-            </div>
-          </div>
+            </Inline>
+          </Inline>
         </>
       ) : (
-        <p className="text-sm text-bpim-text whitespace-pre-wrap wrap-break-word">
+        <Text as="p" variant="body" wrap="words">
           {note.body}
-        </p>
+        </Text>
       )}
 
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-bpim-border/50">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-[10px] font-mono font-bold text-bpim-muted">
+      <Inline
+        borderSide="top"
+        paddingTop="xs"
+        borderColor="muted"
+        gap="md"
+        align="center"
+        justify="between"
+      >
+        <Inline gap="md" align="center">
+          <Text
+            paddingX="md"
+            paddingY="micro"
+            className="rounded-full bg-bpim-overlay"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="muted"
+            family="mono"
+          >
             {bpiLabel}
-          </span>
-          <span className="text-[10px] text-bpim-muted/50">
+          </Text>
+          <Text as="span" variant="inherit" size="10px" color="muted-dim">
             {formatDate(note.updatedAt)}
-          </span>
-        </div>
+          </Text>
+        </Inline>
 
-        <div className="flex items-center gap-1">
-          <button
+        <Inline gap="xs" align="center">
+          <Button
             onClick={isLoggedIn ? onToggleUpvote : undefined}
             disabled={!isLoggedIn}
-            className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
-              note.upvoted
-                ? "bg-bpim-primary/20 text-bpim-primary"
-                : "text-bpim-muted hover:text-bpim-text disabled:opacity-40"
-            }`}
+            display={"flex"}
+            align={"center"}
+            gap={"xs"}
+            radius={"full"}
+            paddingX={"md"}
+            paddingY={"micro"}
+            textSize={"11px"}
+            textWeight={"bold"}
+            transition={"colors"}
+            background={note.upvoted ? "primary-muted" : undefined}
+            foreground={
+              !note.upvoted ? "muted" : note.upvoted ? "primary" : undefined
+            }
+            hoverForeground={!note.upvoted ? "text" : undefined}
+            disabledOpacity={!note.upvoted ? 40 : undefined}
           >
             <ThumbsUp className="h-3 w-3" />
             <span>{note.upvoteCount}</span>
-          </button>
+          </Button>
 
           {edit && note.editable && !isEditing && (
             <>
-              <button
+              <Button
                 onClick={startEdit}
-                className="rounded p-1 text-bpim-muted hover:text-bpim-text transition-colors"
+                foreground="muted"
+                hoverForeground="text"
+                transition="colors"
+                padding="xs"
               >
                 <Pencil className="h-3 w-3" />
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={edit.onDelete}
-                className="rounded p-1 text-bpim-muted hover:text-red-400 transition-colors"
+                foreground="muted"
+                hoverForeground="red-400"
+                transition="colors"
+                padding="xs"
               >
                 <Trash2 className="h-3 w-3" />
-              </button>
+              </Button>
             </>
           )}
-        </div>
-      </div>
-    </div>
+        </Inline>
+      </Inline>
+    </Stack>
   );
 }
 

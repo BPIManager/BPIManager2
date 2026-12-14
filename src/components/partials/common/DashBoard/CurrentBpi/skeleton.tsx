@@ -1,24 +1,26 @@
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const CurrentBpiSkeleton = () => (
   <DashboardCard>
-    <div className="flex items-start justify-between">
+    <Inline gap="none" align="start" justify="between">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="size-7 rounded-lg" />
-    </div>
+    </Inline>
 
-    <div className="mt-4 flex flex-row items-end gap-8">
+    <Inline gap="4xl" align="end" marginTop="xl">
       <Skeleton className="h-12 w-32 md:h-14 md:w-44" />
-      <div className="flex flex-col gap-2">
+      <Stack gap="md">
         <Skeleton className="h-3 w-16" />
         <Skeleton className="h-7 w-24" />
-      </div>
-    </div>
+      </Stack>
+    </Inline>
 
-    <div className="mt-5">
+    <Text as="div" variant="inherit" marginTop="2xl">
       <Skeleton className="h-10.5 w-full rounded-lg" />
-    </div>
+    </Text>
   </DashboardCard>
 );
 

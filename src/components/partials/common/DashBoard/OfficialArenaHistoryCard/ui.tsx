@@ -15,6 +15,9 @@ import type {
   ArenaEventEntry,
   ArenaVersionMetadata,
 } from "@/lib/cron/arena/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -33,17 +36,28 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
     },
   ];
   return (
-    <div className="mb-4 grid grid-cols-3 gap-2">
+    <Grid gap="md" columns={3} marginBottom="xl">
       {items.map(({ label, value }) => (
         <div
           key={label}
           className="rounded-lg border border-bpim-border bg-bpim-surface-2 px-3 py-2 text-center"
         >
-          <p className="text-[9px] text-bpim-muted">{label}</p>
-          <p className="mt-0.5 text-sm font-black text-bpim-text">{value}</p>
+          <Text variant="inherit" as="p" size="9px" color="muted">
+            {label}
+          </Text>
+          <Text
+            variant="inherit"
+            as="p"
+            size="sm"
+            weight="black"
+            color="text"
+            marginTop="micro"
+          >
+            {value}
+          </Text>
         </div>
       ))}
-    </div>
+    </Grid>
   );
 };
 
@@ -61,11 +75,13 @@ const ArenaHistoryHelpContent = () => {
         <p>{t("dashboard.arenaHistory.help.chartDesc")}</p>
       </HelpSection>
       <HelpSection title={t("dashboard.arenaHistory.help.granularityTitle")}>
-        <ul className="flex flex-col gap-1">
-          <li>{t("dashboard.arenaHistory.help.granularityDay")}</li>
-          <li>{t("dashboard.arenaHistory.help.granularityWeek")}</li>
-          <li>{t("dashboard.arenaHistory.help.granularitySeason")}</li>
-        </ul>
+        <Stack asChild gap="xs">
+          <ul>
+            <li>{t("dashboard.arenaHistory.help.granularityDay")}</li>
+            <li>{t("dashboard.arenaHistory.help.granularityWeek")}</li>
+            <li>{t("dashboard.arenaHistory.help.granularitySeason")}</li>
+          </ul>
+        </Stack>
       </HelpSection>
       <HelpSection title={t("dashboard.arenaHistory.help.aggregationTitle")}>
         <p>{t("dashboard.arenaHistory.help.aggregationDesc")}</p>
@@ -123,15 +139,15 @@ const OfficialArenaHistoryCardUI = ({
 
   return (
     <DashboardCard>
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <p className="text-sm font-black text-bpim-text">
+      <Inline gap="none" align="center" justify="between" marginBottom="lg">
+        <Inline gap="md" align="center">
+          <Text variant="inherit" as="p" size="sm" weight="black" color="text">
             {t("dashboard.arenaHistory.title")}
-          </p>
+          </Text>
           <HelpTooltip align="right">
             <ArenaHistoryHelpContent />
           </HelpTooltip>
-        </div>
+        </Inline>
         {metaLoading ? (
           <Skeleton className="h-7 w-40 rounded-md" />
         ) : events.length > 0 ? (
@@ -150,42 +166,64 @@ const OfficialArenaHistoryCardUI = ({
             ))}
           </select>
         ) : null}
-      </div>
+      </Inline>
 
       {selectedEvent && (
-        <div className="mb-4 flex items-center justify-between">
-          <p className="text-[10px] text-bpim-muted">
+        <Inline gap="none" align="center" justify="between" marginBottom="xl">
+          <Text as="p" variant="caption">
             {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
-          </p>
-          <div className="flex gap-1">
+          </Text>
+          <Inline gap="xs" align="stretch">
             {GRANULARITY_OPTIONS.map(({ id, label }) => (
-              <button
+              <Button
                 key={id}
                 onClick={() => setGranularity(id)}
-                className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
-                  granularity === id
-                    ? "bg-bpim-primary text-white"
-                    : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-                }`}
+                radius={"base"}
+                paddingX={"md"}
+                paddingY={"xs"}
+                textSize={"10px"}
+                textWeight={"bold"}
+                transition={"colors"}
+                background={granularity === id ? "primary" : undefined}
+                foreground={
+                  !(granularity === id)
+                    ? "muted"
+                    : granularity === id
+                      ? "white"
+                      : undefined
+                }
+                surface={!(granularity === id) ? "raised" : undefined}
+                hoverBackground={
+                  !(granularity === id) ? "surface-3" : undefined
+                }
               >
                 {label}
-              </button>
+              </Button>
             ))}
-          </div>
-        </div>
+          </Inline>
+        </Inline>
       )}
 
       {isUpcoming && countdown && (
         <div className="mb-5 rounded-xl border border-bpim-primary/20 bg-bpim-primary/5 px-4 py-4 text-center">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-bpim-primary/70">
+          <Text
+            as="p"
+            variant="inherit"
+            marginBottom="md"
+            size="10px"
+            weight="bold"
+            transform="uppercase"
+            tracking="widest"
+            color="primary-dim"
+          >
             {t("dashboard.arenaHistory.countdown.until").replace(
               "{n}",
               String(selectedEvent?.round ?? ""),
             )}
-          </p>
-          <div className="flex items-end justify-center gap-1">
+          </Text>
+          <Inline gap="xs" align="end" justify="center">
             {[
               {
                 value: countdown.d,
@@ -204,28 +242,44 @@ const OfficialArenaHistoryCardUI = ({
                 key: "dashboard.arenaHistory.countdown.sec" as const,
               },
             ].map(({ value, key }, i) => (
-              <div key={key} className="flex items-end gap-0.5">
+              <Inline key={key} gap="micro" align="end">
                 {i > 0 && (
-                  <span className="mb-1 text-lg font-black text-bpim-primary/40">
+                  <Text
+                    as="span"
+                    variant="inherit"
+                    marginBottom="xs"
+                    size="lg"
+                    weight="black"
+                    color="primary-40"
+                  >
                     :
-                  </span>
+                  </Text>
                 )}
-                <div className="flex flex-col items-center">
-                  <span className="font-mono text-2xl font-black tabular-nums text-bpim-primary">
+                <Stack gap="none" align="center">
+                  <Text
+                    variant="inherit"
+                    size="2xl"
+                    weight="black"
+                    color="primary"
+                    family="mono"
+                    tabular
+                  >
                     {value}
-                  </span>
-                  <span className="text-[9px] text-bpim-muted">{t(key)}</span>
-                </div>
-              </div>
+                  </Text>
+                  <Text variant="inherit" size="9px" color="muted">
+                    {t(key)}
+                  </Text>
+                </Stack>
+              </Inline>
             ))}
-          </div>
+          </Inline>
         </div>
       )}
 
       {!isUpcoming && hasNoData && !dataLoading && (
-        <p className="py-8 text-center text-xs text-bpim-muted">
+        <Text paddingY="4xl" as="p" variant="supporting" align="center">
           {t("dashboard.arenaHistory.noData")}
-        </p>
+        </Text>
       )}
 
       {dataLoading && <Skeleton className="h-56 w-full rounded-lg" />}

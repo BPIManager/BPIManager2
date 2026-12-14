@@ -18,8 +18,13 @@ import {
 } from "@/components/ui/select";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { usePlayersList, PlayersListBpiFilter } from "@/hooks/newBpi/usePlayersList";
+import {
+  usePlayersList,
+  PlayersListBpiFilter,
+} from "@/hooks/newBpi/usePlayersList";
 import { cn } from "@/lib/utils";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const PAGE_SIZE = 20;
 
@@ -43,12 +48,19 @@ const ValueWithDeltaCell = ({
   value: number | null;
   delta: number | null;
 }) => {
-  if (value === null) return <span className="text-muted-foreground">—</span>;
+  if (value === null)
+    return (
+      <Text as="span" variant="inherit" color="muted-foreground">
+        —
+      </Text>
+    );
   return (
     <span>
       {value.toFixed(2)}
       {delta !== null && (
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "ml-1 text-xs",
             delta > 0.005 && "text-emerald-600 dark:text-emerald-400",
@@ -58,7 +70,7 @@ const ValueWithDeltaCell = ({
         >
           ({delta > 0 ? "+" : ""}
           {delta.toFixed(2)})
-        </span>
+        </Text>
       )}
     </span>
   );
@@ -80,7 +92,9 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   const bucket = BPI_BUCKETS.find((b) => b.key === bucketKey);
   const bpiFilter: PlayersListBpiFilter | undefined =
-    bucket && bucket.key !== "all" ? { min: bucket.min, max: bucket.max } : undefined;
+    bucket && bucket.key !== "all"
+      ? { min: bucket.min, max: bucket.max }
+      : undefined;
 
   const { players, totalCount, isLoading, isError } = usePlayersList(
     page,
@@ -99,16 +113,16 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <DashboardCard className="text-xs text-muted-foreground">
         {t("newBpi.players.privacyNotice")}
       </DashboardCard>
 
       <DashboardCard className="p-0">
-        <div className="flex flex-wrap items-center gap-2 p-3">
-          <p className="text-xs text-muted-foreground">
+        <Inline gap="md" wrap align="center" padding="lg">
+          <Text as="p" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.players.desc")}
-          </p>
+          </Text>
           <Select
             value={bucketKey}
             onValueChange={(v) => {
@@ -128,7 +142,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Inline>
 
         {isLoading ? (
           <SectionLoader className="h-64 w-full" />
@@ -159,13 +173,15 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
               {players.map((p) => (
                 <TableRow key={p.userId}>
                   <TableCell className="max-w-40 truncate font-medium">
-                    <button
+                    <Button
                       type="button"
                       onClick={() => onSelectUser(p.userId)}
-                      className="truncate text-left hover:underline"
+                      truncate
+                      textAlign="left"
+                      hoverUnderline
                     >
                       {p.userName}
-                    </button>
+                    </Button>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
                     {p.currentTotal.toFixed(2)}
@@ -193,7 +209,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         )}
       </DashboardCard>
 
-      <div className="flex items-center justify-center gap-3">
+      <Inline gap="lg" align="center" justify="center">
         <Button
           variant="outline"
           size="sm"
@@ -202,9 +218,9 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         >
           {t("newBpi.players.prevPage")}
         </Button>
-        <span className="text-xs text-muted-foreground">
+        <Text as="span" variant="inherit" size="xs" color="muted-foreground">
           {page} / {totalPages}
-        </span>
+        </Text>
         <Button
           variant="outline"
           size="sm"
@@ -213,7 +229,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         >
           {t("newBpi.players.nextPage")}
         </Button>
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 }

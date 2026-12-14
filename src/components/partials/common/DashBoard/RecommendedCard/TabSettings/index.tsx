@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import { TabSettingRow } from "./ui";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface TabSettingsDialogProps {
   isOpen: boolean;
@@ -97,7 +98,7 @@ const TabSettingsDialog = ({
             items={draft.map((e) => e.key)}
             strategy={verticalListSortingStrategy}
           >
-            <div className="flex max-h-96 flex-col gap-2 overflow-y-auto">
+            <Stack maxHeight="96" gap="md" scrollable>
               {draft.map((entry, i) => (
                 <TabSettingRow
                   key={entry.key}
@@ -106,7 +107,7 @@ const TabSettingsDialog = ({
                   onTargetChange={(targetIndex) => update(i, { targetIndex })}
                 />
               ))}
-            </div>
+            </Stack>
           </SortableContext>
           {/* Dialog は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
           {createPortal(
@@ -128,9 +129,10 @@ const TabSettingsDialog = ({
             {t("common.cancel")}
           </Button>
           <Button
+            variant="primary"
             disabled={isSaving}
             onClick={handleSave}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
+            weight="bold"
           >
             {t("common.save")}
           </Button>

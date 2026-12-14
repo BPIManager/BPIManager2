@@ -1,4 +1,4 @@
-﻿import {
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -6,11 +6,12 @@
   DialogFooter,
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface ShareTarget {
   elements: {
@@ -81,13 +82,15 @@ const ShareResultModal = ({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-sm border-bpim-border bg-bpim-bg text-bpim-text shadow-2xl rounded-2xl">
         <DialogHeader className="border-b border-bpim-border pb-4">
-          <DialogTitle className="text-lg font-bold">{t("share.title")}</DialogTitle>
+          <DialogTitle className="text-lg font-bold">
+            {t("share.title")}
+          </DialogTitle>
         </DialogHeader>
 
-        <div className="py-4 flex flex-col gap-4">
-          <p className="text-[11px] leading-relaxed text-bpim-muted">
+        <Stack gap="xl" paddingY="xl">
+          <Text as="p" variant="field-hint" leading="relaxed">
             {t("share.description")}
-          </p>
+          </Text>
 
           <RadioGroup
             value={shareType}
@@ -98,48 +101,54 @@ const ShareResultModal = ({
             className="flex flex-col gap-4"
           >
             {options.map((opt) => (
-              <div
+              <Inline
                 key={opt.id}
-                className="flex items-start gap-3 space-x-2 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3 transition-colors hover:bg-bpim-overlay"
+                transition="colors"
+                hoverBackground="overlay-base"
+                gap="lg"
+                gapX="md"
+                align="start"
+                radius="lg"
+                border="default"
+                surface="subtle"
+                padding="lg"
               >
                 <RadioGroupItem
                   value={opt.id}
                   id={opt.id}
                   className="mt-1 border-bpim-primary text-bpim-text"
                 />
-                <Label
-                  htmlFor={opt.id}
-                  className="flex flex-col gap-1 cursor-pointer items-start"
-                >
-                  <span className="text-sm font-bold text-bpim-text">
-                    {opt.label}
-                  </span>
-                  <span className="text-[10px] text-bpim-muted leading-tight">
-                    {opt.desc}
-                  </span>
-                </Label>
-              </div>
+                <Stack asChild gap="xs" align="start">
+                  <Text as="label" htmlFor={opt.id} cursor="pointer">
+                    <Text variant="strong">{opt.label}</Text>
+                    <Text variant="caption" leading="tight">
+                      {opt.desc}
+                    </Text>
+                  </Text>
+                </Stack>
+              </Inline>
             ))}
           </RadioGroup>
-        </div>
+        </Stack>
 
         <DialogFooter className="flex gap-2">
           <Button
             variant="ghost"
             onClick={onClose}
             disabled={isSharing}
-            className="flex-1 text-bpim-muted"
+            foreground="muted"
+            grow
           >
             {t("common.cancel")}
           </Button>
           <Button
+            variant="primary"
             disabled={isSharing}
             onClick={handleExecute}
-            className="flex-1 bg-bpim-primary font-bold hover:bg-bpim-primary"
+            grow
+            weight="bold"
           >
-            {isSharing ? (
-              <LoadingSpinner size="sm" className="mr-2" />
-            ) : null}
+            {isSharing ? <LoadingSpinner size="sm" className="mr-2" /> : null}
             {isSharing ? t("share.processing") : t("share.share")}
           </Button>
         </DialogFooter>

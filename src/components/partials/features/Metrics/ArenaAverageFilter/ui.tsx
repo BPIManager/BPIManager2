@@ -1,6 +1,6 @@
 "use client";
 
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
@@ -17,6 +17,8 @@ import type { DisplayMetric } from "@/components/partials/common/Charts/ArenaAve
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -84,12 +86,20 @@ const ArenaAverageFilter = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+      <Stack gap="xl">
+        <Grid gap="xl" columns={1} mdColumns={4}>
+          <Stack gap="md">
+            <Text
+              paddingX="xs"
+              variant="inherit"
+              size="10px"
+              weight="black"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+            >
               Version
-            </span>
+            </Text>
             <Select value={version} onValueChange={onVersionChange}>
               <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
                 <SelectValue placeholder={t("logs.versionPlaceholder")} />
@@ -102,71 +112,105 @@ const ArenaAverageFilter = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <Stack gap="md">
+            <Text
+              paddingX="xs"
+              variant="inherit"
+              size="10px"
+              weight="black"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+            >
               Level
-            </span>
+            </Text>
             <RadioGroup
               value={level}
               onValueChange={onLevelChange}
               className="flex h-9 items-center gap-8"
             >
               {["11", "12"].map((lv) => (
-                <div key={lv} className="flex items-center gap-2">
+                <Inline key={lv} gap="md" align="center">
                   <RadioGroupItem
                     value={lv}
                     id={`lv-${lv}`}
                     className="border-bpim-primary text-bpim-text"
                   />
-                  <Label
+                  <Text
+                    as="label"
                     htmlFor={`lv-${lv}`}
-                    className="text-sm font-bold text-bpim-text cursor-pointer"
+                    cursor="pointer"
+                    size="sm"
+                    weight="bold"
+                    color="text"
                   >
                     ☆{lv}
-                  </Label>
-                </div>
+                  </Text>
+                </Inline>
               ))}
             </RadioGroup>
-          </div>
+          </Stack>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <Stack gap="md">
+            <Text
+              paddingX="xs"
+              variant="inherit"
+              size="10px"
+              weight="black"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+            >
               Difficulty
-            </span>
-            <div className="flex h-9 items-center gap-x-4 gap-y-2 flex-wrap">
+            </Text>
+            <Inline height="9" gapX="xl" gapY="md" wrap align="center">
               {IIDX_DIFFICULTIES.map((str) => (
-                <div key={str} className="flex items-center gap-2">
+                <Inline key={str} gap="md" align="center">
                   <Checkbox
                     id={`diff-${str}`}
                     checked={selectedDifficulties.has(str)}
                     onCheckedChange={() => toggleDifficulty(str)}
                     className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
                   />
-                  <Label
+                  <Text
+                    as="label"
                     htmlFor={`diff-${str}`}
-                    className="cursor-pointer text-xs font-medium leading-none md:text-sm text-bpim-text"
+                    cursor="pointer"
+                    mdSize="sm"
+                    size="xs"
+                    weight="medium"
+                    color="text"
+                    leading="none"
                   >
                     {str[0]}
-                  </Label>
-                </div>
+                  </Text>
+                </Inline>
               ))}
-            </div>
-          </div>
+            </Inline>
+          </Stack>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <Stack gap="md">
+            <Text
+              paddingX="xs"
+              variant="inherit"
+              size="10px"
+              weight="black"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+            >
               {t("arenaAvg.filter.songName")}
-            </span>
+            </Text>
             <Input
               value={nameSearch}
               onChange={(e) => onNameSearchChange(e.target.value)}
               placeholder={t("arenaAvg.filter.search")}
               className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text placeholder:text-bpim-muted"
             />
-          </div>
-        </div>
+          </Stack>
+        </Grid>
 
         <DetailFilterSection
           detailFilters={detailFilters}
@@ -179,7 +223,7 @@ const ArenaAverageFilter = ({
             onDisplayMetricChange={onDisplayMetricChange}
           />
         )}
-      </div>
+      </Stack>
     </div>
   );
 };
@@ -217,22 +261,36 @@ const DetailFilterSection = ({
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3 px-1">
-        <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+    <Stack gap="md">
+      <Inline gap="lg" align="center" paddingX="xs">
+        <Text
+          variant="inherit"
+          size="10px"
+          weight="black"
+          color="muted"
+          tracking="widest"
+          transform="uppercase"
+        >
           {t("arenaAvg.filter.label")}
-        </span>
-        <button
+        </Text>
+        <Button
           onClick={addFilter}
-          className="flex items-center gap-1 text-[10px] font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
+          textSize="10px"
+          foreground="primary"
+          hoverForeground="primary-dim"
+          transition="colors"
+          display="flex"
+          align="center"
+          gap="xs"
+          weight="bold"
         >
           <Plus className="h-3 w-3" />
           {t("filter.scoreConditionAdd")}
-        </button>
-      </div>
+        </Button>
+      </Inline>
 
       {detailFilters.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           {detailFilters.map((filter) => (
             <DetailFilterRow
               key={filter.id}
@@ -241,9 +299,9 @@ const DetailFilterSection = ({
               onRemove={() => removeFilter(filter.id)}
             />
           ))}
-        </div>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 };
 
@@ -263,32 +321,46 @@ const DisplayMetricToggle = ({
 
   return (
     <div className="border-t border-bpim-border pt-3">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1 shrink-0">
+      <Inline gapX="3xl" gapY="md" wrap align="center">
+        <Text
+          paddingX="xs"
+          variant="inherit"
+          size="10px"
+          weight="black"
+          color="muted"
+          tracking="widest"
+          transform="uppercase"
+          noShrink
+        >
           {t("arenaAvg.filter.display")}
-        </span>
+        </Text>
         <RadioGroup
           value={displayMetric}
           onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
           className="flex flex-nowrap items-center gap-6"
         >
           {DISPLAY_METRICS.map((opt) => (
-            <div key={opt.value} className="flex items-center gap-1.5 shrink-0">
+            <Inline key={opt.value} gap="sm" align="center" noShrink>
               <RadioGroupItem
                 value={opt.value}
                 id={`metric-${opt.value}`}
                 className="border-bpim-primary"
               />
-              <Label
+              <Text
+                as="label"
                 htmlFor={`metric-${opt.value}`}
-                className="cursor-pointer text-xs font-medium text-bpim-text whitespace-nowrap"
+                cursor="pointer"
+                wrap="nowrap"
+                size="xs"
+                weight="medium"
+                color="text"
               >
                 {opt.label}
-              </Label>
-            </div>
+              </Text>
+            </Inline>
           ))}
         </RadioGroup>
-      </div>
+      </Inline>
     </div>
   );
 };
@@ -309,7 +381,7 @@ const DetailFilterRow = ({
     { label: "DJRANK", value: "djrank" },
   ];
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <Inline gap="md" wrap align="center">
       <Select value={filter.rank} onValueChange={(v) => onChange({ rank: v })}>
         <SelectTrigger className="h-8 w-18 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
           <SelectValue />
@@ -323,9 +395,7 @@ const DetailFilterRow = ({
         </SelectContent>
       </Select>
 
-      <span className="text-xs text-bpim-muted">
-        {t("arenaAvg.filter.rankOf")}
-      </span>
+      <Text variant="supporting">{t("arenaAvg.filter.rankOf")}</Text>
 
       <Select
         value={filter.metric}
@@ -345,9 +415,7 @@ const DetailFilterRow = ({
         </SelectContent>
       </Select>
 
-      <span className="text-xs text-bpim-muted">
-        {t("filter.scoreConditionParticle")}
-      </span>
+      <Text variant="supporting">{t("filter.scoreConditionParticle")}</Text>
 
       {filter.metric === "djrank" ? (
         <Select
@@ -397,13 +465,15 @@ const DetailFilterRow = ({
         </SelectContent>
       </Select>
 
-      <button
+      <Button
         onClick={onRemove}
-        className="text-bpim-muted hover:text-red-400 transition-colors"
+        foreground="muted"
+        hoverForeground="red-400"
+        transition="colors"
       >
         <X className="h-4 w-4" />
-      </button>
-    </div>
+      </Button>
+    </Inline>
   );
 };
 

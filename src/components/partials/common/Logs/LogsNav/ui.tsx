@@ -3,6 +3,8 @@ import dayjs from "@/lib/dayjs";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface BatchRef {
   batchId: string;
@@ -104,56 +106,90 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
 
   return (
     <nav className="mb-4 flex w-full items-center justify-between gap-0 rounded-xl border border-bpim-border bg-bpim-bg p-2">
-      <div className="flex flex-1 justify-start">
+      <Inline gap="none" align="stretch" justify="start" grow>
         <Button
           variant="ghost"
           size="sm"
-          className={cn(
-            "group flex h-auto items-center px-2 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-primary",
-            !hasPrev && "opacity-30",
-          )}
+          group={true}
+          display={"flex"}
+          height={"auto"}
+          align={"center"}
+          paddingX={"md"}
+          foreground={"muted"}
+          hoverBackground={"overlay-muted"}
+          hoverForeground={"primary"}
+          opacity={!hasPrev ? 30 : undefined}
           disabled={!hasPrev}
           onClick={() => prevVal && navigateTo(prevVal)}
         >
           <ChevronLeft className="h-5 w-5 shrink-0" />
-          <div className="ml-2 hidden flex-col items-start gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
-              {prevUnitLabel}
-            </span>
-            <span className="text-xs font-bold leading-tight">{prevLabel}</span>
-          </div>
+          <Stack asChild align="start" gap="none">
+            <div className="ml-2 hidden md:flex">
+              <Text
+                variant="inherit"
+                size="10px"
+                color="subtle"
+                tracking="tighter"
+                transform="uppercase"
+              >
+                {prevUnitLabel}
+              </Text>
+              <Text variant="inherit" size="xs" weight="bold" leading="tight">
+                {prevLabel}
+              </Text>
+            </div>
+          </Stack>
         </Button>
-      </div>
+      </Inline>
 
-      <div className="flex flex-col items-center gap-0 px-4 text-center shrink-0">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          {currentUnitLabel}
-        </span>
-        <span className="font-mono text-sm font-bold text-bpim-text whitespace-nowrap">
+      <Stack
+        gap="none"
+        align="center"
+        paddingX="xl"
+        textAlign="center"
+        noShrink
+      >
+        <Text variant="eyebrow">{currentUnitLabel}</Text>
+        <Text wrap="nowrap" variant="strong" family="mono">
           {formatCurrentLabel(pagination.current.createdAt)}
-        </span>
-      </div>
+        </Text>
+      </Stack>
 
-      <div className="flex flex-1 justify-end">
+      <Inline gap="none" align="stretch" justify="end" grow>
         <Button
           variant="ghost"
           size="sm"
-          className={cn(
-            "group flex h-auto items-center px-2 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-primary",
-            !hasNext && "opacity-30",
-          )}
+          group={true}
+          display={"flex"}
+          height={"auto"}
+          align={"center"}
+          paddingX={"md"}
+          foreground={"muted"}
+          hoverBackground={"overlay-muted"}
+          hoverForeground={"primary"}
+          opacity={!hasNext ? 30 : undefined}
           disabled={!hasNext}
           onClick={() => nextVal && navigateTo(nextVal)}
         >
-          <div className="mr-2 hidden flex-col items-end gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
-              {nextUnitLabel}
-            </span>
-            <span className="text-xs font-bold leading-tight">{nextLabel}</span>
-          </div>
+          <Stack asChild align="end" gap="none">
+            <div className="mr-2 hidden md:flex">
+              <Text
+                variant="inherit"
+                size="10px"
+                color="subtle"
+                tracking="tighter"
+                transform="uppercase"
+              >
+                {nextUnitLabel}
+              </Text>
+              <Text variant="inherit" size="xs" weight="bold" leading="tight">
+                {nextLabel}
+              </Text>
+            </div>
+          </Stack>
           <ChevronRight className="h-5 w-5 shrink-0" />
         </Button>
-      </div>
+      </Inline>
     </nav>
   );
 };

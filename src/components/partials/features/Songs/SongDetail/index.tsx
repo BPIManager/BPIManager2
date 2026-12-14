@@ -2,7 +2,14 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
-import { ChevronLeft, Music, BarChart3, Dumbbell, Layers, AudioWaveform } from "lucide-react";
+import {
+  ChevronLeft,
+  Music,
+  BarChart3,
+  Dumbbell,
+  Layers,
+  AudioWaveform,
+} from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -15,29 +22,33 @@ import FetchErrorState from "@/components/partials/common/ErrorStates/FetchError
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface SongDetailContentProps {
   songId: number;
   activeTab: string;
 }
 
-function SongDetailContent({
-  songId,
-  activeTab,
-}: SongDetailContentProps) {
+function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
   const router = useRouter();
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
-  const { elements, practice, isLoading: isElementsLoading, isError: elementsError } = useSongElements(songId);
+  const {
+    elements,
+    practice,
+    isLoading: isElementsLoading,
+    isError: elementsError,
+  } = useSongElements(songId);
 
   function handleTabChange(tab: string) {
     router.push(`/songs/${songId}/${tab}`);
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center">
+    <Stack gap="xl">
+      <Inline gap="none" align="center">
         <Link
           href="/songs"
           className="flex items-center gap-1 text-xs text-bpim-muted hover:text-bpim-text transition-colors"
@@ -45,7 +56,7 @@ function SongDetailContent({
           <ChevronLeft className="h-3 w-3" />
           楽曲一覧
         </Link>
-      </div>
+      </Inline>
 
       {isLoading ? (
         <SongDetailSkeleton />
@@ -89,7 +100,16 @@ function SongDetailContent({
             </TabsContent>
 
             <TabsContent value="practice">
-              {elementsError ? <FetchErrorState error={elementsError} className="min-h-64" /> : isElementsLoading ? <SectionLoader className="py-8" /> : <SongPractice practice={practice} level={song.difficultyLevel} />}
+              {elementsError ? (
+                <FetchErrorState error={elementsError} className="min-h-64" />
+              ) : isElementsLoading ? (
+                <SectionLoader className="py-8" />
+              ) : (
+                <SongPractice
+                  practice={practice}
+                  level={song.difficultyLevel}
+                />
+              )}
             </TabsContent>
 
             <TabsContent value="pattern">
@@ -98,12 +118,14 @@ function SongDetailContent({
           </Tabs>
         </>
       ) : (
-        <div className="flex flex-col items-center gap-3 py-16 text-bpim-muted">
+        <Stack foreground="muted" gap="lg" align="center" paddingY="8xl">
           <Music className="h-10 w-10 opacity-30" />
-          <p className="text-sm">楽曲が見つかりませんでした</p>
-        </div>
+          <Text variant="inherit" as="p" size="sm">
+            楽曲が見つかりませんでした
+          </Text>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 }
 

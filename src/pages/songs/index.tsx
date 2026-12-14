@@ -10,6 +10,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useRouter } from "next/router";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const BASE_URL = SITE_URL;
 
@@ -37,10 +38,15 @@ export default function SongsPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const view = VIEWS.find((v) => v === router.query.view) ?? "songs";
-  const handleViewChange = (next: string) => router.replace({ query: { ...router.query, view: next } }, undefined, { shallow: true, scroll: false });
+  const handleViewChange = (next: string) =>
+    router.replace({ query: { ...router.query, view: next } }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
   return (
     <DashboardLayout>
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.songs.title")}
         description={t("page.songs.desc")}
       />
@@ -52,10 +58,14 @@ export default function SongsPage() {
       <PageContainer>
         <Tabs value={view} onValueChange={handleViewChange}>
           <div className="md:grid md:grid-cols-[2fr_1fr] md:items-start md:gap-6">
-            <div className="flex min-w-0 flex-col gap-4">
+            <Stack gap="xl" minWidth="0">
               <TabsList>
-                <TabsTrigger value="songs">{t("page.songs.search")}</TabsTrigger>
-                <TabsTrigger value="practice">{t("page.songs.practice")}</TabsTrigger>
+                <TabsTrigger value="songs">
+                  {t("page.songs.search")}
+                </TabsTrigger>
+                <TabsTrigger value="practice">
+                  {t("page.songs.practice")}
+                </TabsTrigger>
                 <TabsTrigger value="notes" className="md:hidden">
                   {t("page.songs.comments")}
                 </TabsTrigger>
@@ -69,7 +79,7 @@ export default function SongsPage() {
               <TabsContent value="notes" className="md:hidden">
                 <RecentNotesList />
               </TabsContent>
-            </div>
+            </Stack>
             <div className="hidden md:block">
               <RecentNotesList />
             </div>

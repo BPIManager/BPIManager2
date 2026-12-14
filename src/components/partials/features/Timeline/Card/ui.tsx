@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
+import { Grid, Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const { t } = useTranslation();
@@ -33,7 +35,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
               : "bg-bpim-bg/60 border-bpim-border",
       )}
     >
-      <div className="grid grid-cols-[auto_1fr] gap-3">
+      <Grid templateColumns="timeline-auto" gap="lg">
         <div>
           <Link href={`/rivals/${entry.userId}`}>
             <Avatar className="h-8 w-8 border border-bpim-border">
@@ -44,9 +46,9 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
         </div>
 
         <div className="min-w-0">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs">
+          <Stack gap="sm">
+            <Inline gap="none" align="center" justify="between">
+              <Inline textSize="xs" gap="md" align="center">
                 <Link
                   href={`/rivals/${entry.userId}`}
                   className="font-bold text-bpim-text hover:underline truncate max-w-30"
@@ -67,26 +69,32 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                     <Crown className="h-2.5 w-2.5" /> {t("rivals.card.win")}
                   </Badge>
                 )}
-              </div>
-              <span className="text-[10px] text-bpim-muted">
-                {dayjs(entry.lastPlayed).fromNow()}
-              </span>
-            </div>
+              </Inline>
+              <Text variant="caption">{dayjs(entry.lastPlayed).fromNow()}</Text>
+            </Inline>
 
-            <div className="flex flex-col gap-2 rounded-md border border-bpim-border bg-bpim-bg/40 p-2">
-              <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-bold text-bpim-text">
+            <Stack
+              background="background-soft"
+              gap="md"
+              radius="md"
+              border="default"
+              padding="md"
+            >
+              <Inline gap="none" align="center" justify="between">
+                <Text variant="strong-small" truncate>
                   {entry.title}
-                </span>
-                <span
+                </Text>
+                <Text
+                  variant="inherit"
+                  as="span"
                   className={cn(
                     "px-1.5 py-0.5 rounded-sm text-[9px] font-bold text-bpim-text uppercase",
                     diffColors[entry.difficulty] || "bg-slate-700",
                   )}
                 >
                   {entry.difficulty}
-                </span>
-              </div>
+                </Text>
+              </Inline>
 
               <ComparisonRow
                 label="BPI"
@@ -94,7 +102,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 oppGrowth={opp.diffBpi}
                 viewerValue={viewer?.bpi}
                 diff={vsBpi}
-                color="text-bpim-warning"
+                color="warning"
                 isFloat
               />
 
@@ -104,12 +112,12 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 oppGrowth={opp.diffEx}
                 viewerValue={viewer?.exScore}
                 diff={vsEx}
-                color="text-bpim-text"
+                color="text"
               />
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         </div>
-      </div>
+      </Grid>
     </div>
   );
 };
@@ -128,40 +136,63 @@ const ComparisonRow = ({
   oppGrowth?: number | null;
   viewerValue?: number;
   diff?: number | null;
-  color: string;
+  color: TextColor;
   isFloat?: boolean;
 }) => {
   const format = (v: number) => (isFloat ? v.toFixed(2) : v);
   const hasViewer = viewerValue !== undefined;
 
   return (
-    <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1 items-center w-full font-mono">
-      <span className="text-[9px] font-bold text-bpim-muted">{label}</span>
+    <Grid
+      templateColumns="timeline"
+      textFamily="mono"
+      gap="xs"
+      align="center"
+      fullWidth
+    >
+      <Text variant="inherit" size="9px" weight="bold" color="muted">
+        {label}
+      </Text>
 
-      <span className={cn("text-[11px] font-bold text-right", color)}>
+      <Text
+        as="span"
+        variant="inherit"
+        size="11px"
+        weight="bold"
+        align="right"
+        color={color}
+      >
         {format(oppValue)}
-      </span>
+      </Text>
 
-      <div className="flex justify-end text-bpim-success">
+      <Inline foreground="success" gap="none" align="stretch" justify="end">
         {oppGrowth && oppGrowth > 0 ? (
-          <span className="text-[9px] font-bold">+{format(oppGrowth)}</span>
+          <Text variant="inherit" size="9px" weight="bold">
+            +{format(oppGrowth)}
+          </Text>
         ) : (
-          <span className="text-[9px] opacity-20">-</span>
+          <Text opacity={20} variant="inherit" size="9px">
+            -
+          </Text>
         )}
-      </div>
+      </Inline>
 
-      <span
+      <Text
+        variant="inherit"
+        as="span"
         className={cn(
           "text-[11px] font-bold text-right",
           hasViewer ? "text-bpim-muted" : "text-bpim-subtle",
         )}
       >
         {hasViewer ? format(viewerValue) : "---"}
-      </span>
+      </Text>
 
-      <div className="flex justify-end">
+      <Inline gap="none" align="stretch" justify="end">
         {hasViewer ? (
-          <span
+          <Text
+            variant="inherit"
+            as="span"
             className={cn(
               "inline-flex items-center justify-center h-3.5 min-w-9.5 px-1 rounded-sm text-[10px] font-bold border",
               (diff ?? 0) >= 0
@@ -171,12 +202,12 @@ const ComparisonRow = ({
           >
             {(diff ?? 0) >= 0 ? "+" : ""}
             {format(diff ?? 0)}
-          </span>
+          </Text>
         ) : (
           <div className="w-9.5" />
         )}
-      </div>
-    </div>
+      </Inline>
+    </Grid>
   );
 };
 

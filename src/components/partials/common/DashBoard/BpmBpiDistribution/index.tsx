@@ -12,6 +12,8 @@ import {
   scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 interface BpmBpiDistributionSectionProps {
   myUserId?: string;
@@ -38,7 +40,8 @@ const BpmBpiDistributionSection = ({
   const effectiveMyName = myName ?? t("dashboard.me");
 
   const isCompareMode = !rivalUserId && !!compareVersion;
-  const effectiveRivalUserId = rivalUserId ?? (isCompareMode ? myUserId : undefined);
+  const effectiveRivalUserId =
+    rivalUserId ?? (isCompareMode ? myUserId : undefined);
   const effectiveRivalVersion = rivalUserId ? version : compareVersion;
   const effectiveRivalName = rivalUserId
     ? (rivalName ?? t("dashboard.rival"))
@@ -50,7 +53,12 @@ const BpmBpiDistributionSection = ({
     isError: myError,
   } = useBpmBpiDistribution(myUserId, levels, diffs, version);
   const { distribution: rivalDist, isLoading: rivalLoading } =
-    useBpmBpiDistribution(effectiveRivalUserId, levels, diffs, effectiveRivalVersion);
+    useBpmBpiDistribution(
+      effectiveRivalUserId,
+      levels,
+      diffs,
+      effectiveRivalVersion,
+    );
 
   const isLoading = myLoading || (!!effectiveRivalUserId && rivalLoading);
 
@@ -66,21 +74,27 @@ const BpmBpiDistributionSection = ({
 
   return (
     <DashboardCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{t("dashboard.bpmBpi.title")}</h3>
+      <Inline gap="none" align="center" justify="between" marginBottom="xl">
+        <Text as="h3" variant="section-eyebrow">
+          {t("dashboard.bpmBpi.title")}
+        </Text>
         {effectiveRivalUserId && (
-          <div className="flex items-center gap-3 mb-1">
-            <div className="flex items-center gap-1">
+          <Inline gap="lg" align="center" marginBottom="xs">
+            <Inline gap="xs" align="center">
               <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
-            </div>
-            <div className="flex items-center gap-1">
+              <Text variant="inherit" size="xs" color="primary">
+                {effectiveMyName}
+              </Text>
+            </Inline>
+            <Inline gap="xs" align="center">
               <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-              <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
-            </div>
-          </div>
+              <Text variant="inherit" size="xs" color="warning">
+                {effectiveRivalName}
+              </Text>
+            </Inline>
+          </Inline>
         )}
-      </div>
+      </Inline>
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

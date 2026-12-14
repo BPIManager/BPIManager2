@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import type { RadarCategory } from "@/types/stats/radar";
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 type CategoryBpiStat = {
   cat: RadarCategory;
@@ -33,15 +35,24 @@ const CategoryBpiComparison = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-1 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="10px"
+        weight="black"
+        color="muted"
+        tracking="widest"
+        transform="uppercase"
+        marginBottom="xs"
+      >
         {t("arenaAnalysis.categoryComparison")}
-      </h3>
-      <p className="mb-4 text-[10px] text-bpim-muted">
+      </Text>
+      <Text as="p" variant="caption" marginBottom="xl">
         {t("arenaAnalysis.categoryDesc")}
         {!user && t("arenaAnalysis.loginForMine")}
         {user && userLoading && t("arenaAnalysis.loading")}
-      </p>
-      <div className="flex flex-col gap-3">
+      </Text>
+      <Stack gap="lg">
         {stats.map(({ cat, arenaTotal, userTotal, songCount }) => {
           const color = RADAR_COLORS[cat];
           const diff =
@@ -58,37 +69,54 @@ const CategoryBpiComparison = ({
               : 0;
 
           return (
-            <div key={cat} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-block h-2 w-2 shrink-0 rounded-full"
+            <Stack key={cat} gap="xs">
+              <Inline gap="md" align="center" justify="between">
+                <Inline gap="md" align="center">
+                  <Text
+                    variant="inherit"
+                    as="span"
+                    display="inline-block"
+                    noShrink
+                    className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-xs font-bold" style={{ color }}>
+                  <Text
+                    style={{ color }}
+                    variant="inherit"
+                    size="xs"
+                    weight="bold"
+                  >
                     {cat}
-                  </span>
-                  <span className="text-[10px] text-bpim-muted">
-                    ({songCount}{t("filter.songUnit")})
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 font-mono text-[11px]">
-                  <span className="text-bpim-muted">
+                  </Text>
+                  <Text variant="caption">
+                    ({songCount}
+                    {t("filter.songUnit")})
+                  </Text>
+                </Inline>
+                <Inline
+                  textSize="11px"
+                  textFamily="mono"
+                  gap="lg"
+                  align="center"
+                >
+                  <Text variant="inherit" color="muted">
                     {rank}:{" "}
-                    <span className="font-black text-bpim-text">
+                    <Text variant="inherit" weight="black" color="text">
                       {arenaTotal !== null ? arenaTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
+                    </Text>
+                  </Text>
                   {user && !userLoading && (
                     <>
-                      <span className="text-bpim-muted">
+                      <Text variant="inherit" color="muted">
                         {t("arenaAnalysis.mine")}:{" "}
-                        <span className="font-black text-bpim-primary">
+                        <Text variant="inherit" weight="black" color="primary">
                           {userTotal !== null ? userTotal.toFixed(2) : "-"}
-                        </span>
-                      </span>
+                        </Text>
+                      </Text>
                       {diff !== null && (
-                        <span
+                        <Text
+                          variant="inherit"
+                          as="span"
                           className={cn(
                             "font-black",
                             diff >= 0 ? "text-green-400" : "text-red-400",
@@ -96,13 +124,22 @@ const CategoryBpiComparison = ({
                         >
                           {diff >= 0 ? "+" : ""}
                           {diff.toFixed(2)}
-                        </span>
+                        </Text>
                       )}
                     </>
                   )}
-                </div>
-              </div>
-              <div className="relative flex h-4 w-full overflow-hidden rounded-sm bg-bpim-surface-2">
+                </Inline>
+              </Inline>
+              <Inline
+                position="relative"
+                height="4"
+                overflow="hidden"
+                gap="none"
+                align="stretch"
+                fullWidth
+                radius="sm"
+                surface="raised"
+              >
                 <div
                   className="h-full rounded-sm transition-all"
                   style={{
@@ -121,23 +158,43 @@ const CategoryBpiComparison = ({
                     }}
                   />
                 )}
-              </div>
-            </div>
+              </Inline>
+            </Stack>
           );
         })}
-      </div>
-      <div className="mt-3 flex items-center gap-4 text-[10px] text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-35" />
-          {rank} {t("arenaAnalysis.rankAvg")}
-        </span>
-        {user && (
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-85" />
-            {t("arenaAnalysis.mine")}
-          </span>
-        )}
-      </div>
+      </Stack>
+      <Inline asChild align="center" gap="xl">
+        <Text as="div" variant="caption" marginTop="lg">
+          <Inline asChild gap="xs" align="center">
+            <span>
+              <Text
+                as="span"
+                variant="inherit"
+                display="inline-block"
+                width="4"
+                opacity={35}
+                className="h-2 rounded-sm bg-bpim-primary"
+              />
+              {rank} {t("arenaAnalysis.rankAvg")}
+            </span>
+          </Inline>
+          {user && (
+            <Inline asChild gap="xs" align="center">
+              <span>
+                <Text
+                  as="span"
+                  variant="inherit"
+                  display="inline-block"
+                  width="4"
+                  opacity={85}
+                  className="h-2 rounded-sm bg-bpim-primary"
+                />
+                {t("arenaAnalysis.mine")}
+              </span>
+            </Inline>
+          )}
+        </Text>
+      </Inline>
     </div>
   );
 };

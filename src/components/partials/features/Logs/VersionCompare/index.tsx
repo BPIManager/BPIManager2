@@ -16,11 +16,16 @@ import { useBpiStep } from "@/hooks/common/useBpiStep";
 import { ArrowRightLeft } from "lucide-react";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { BpiCalculator } from "@/lib/bpi";
-import type { IBpiBasicSongData, IBpiScoreObservation } from "@/types/songs/bpi";
+import type {
+  IBpiBasicSongData,
+  IBpiScoreObservation,
+} from "@/types/songs/bpi";
 import BatchTotalBpiCard from "@/components/partials/common/Logs/TotalBPI/ui";
 import LogRank from "@/components/partials/common/Logs/LogRanking";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   userId: string | undefined;
@@ -69,8 +74,8 @@ const VersionCompareContent = ({ userId, version }: Props) => {
   );
 
   const { currentTotalBpi, prevTotalBpi } = useMemo(() => {
-    const master: (IBpiBasicSongData & { songId: number })[] = songsWithCurrent.map(
-      (s) => ({
+    const master: (IBpiBasicSongData & { songId: number })[] =
+      songsWithCurrent.map((s) => ({
         songId: s.songId,
         notes: s.notes,
         kaidenAvg: s.kaidenAvg ?? null,
@@ -79,10 +84,13 @@ const VersionCompareContent = ({ userId, version }: Props) => {
         mu: s.mu,
         sigma: s.sigma,
         residualVar: s.residualVar,
-      }),
-    );
+      }));
     const currentObservations: IBpiScoreObservation[] = songsWithCurrent.map(
-      (s) => ({ songId: s.songId, notes: s.notes, exScore: s.current!.exScore }),
+      (s) => ({
+        songId: s.songId,
+        notes: s.notes,
+        exScore: s.current!.exScore,
+      }),
     );
     const prevSongs = songsWithCurrent.filter((s) => s.previous !== null);
     const prevObservations: IBpiScoreObservation[] = prevSongs.map((s) => ({
@@ -116,12 +124,12 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
   if (!data || data.compareVersion === null) {
     return (
-      <div className="flex flex-col items-center gap-4 py-12">
+      <Stack gap="xl" align="center" paddingY="6xl">
         <NoDataAlert />
-        <p className="text-sm text-bpim-muted text-center">
+        <Text as="p" variant="muted" align="center">
           比較可能な前作データが見つかりませんでした
-        </p>
-      </div>
+        </Text>
+      </Stack>
     );
   }
 
@@ -131,21 +139,38 @@ const VersionCompareContent = ({ userId, version }: Props) => {
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full">
-      <div className="flex items-center gap-3 rounded-xl border border-bpim-border bg-bpim-bg/60 p-4">
+    <Stack gap="3xl" fullWidth>
+      <Inline
+        background="background-soft-60"
+        gap="lg"
+        align="center"
+        radius="card"
+        border="default"
+        padding="xl"
+      >
         <ArrowRightLeft className="h-5 w-5 text-bpim-primary shrink-0" />
         <div>
-          <p className="text-xs text-bpim-muted font-bold uppercase tracking-wider">
+          <Text
+            variant="inherit"
+            as="p"
+            size="xs"
+            weight="bold"
+            color="muted"
+            tracking="wider"
+            transform="uppercase"
+          >
             バージョン比較
-          </p>
-          <p className="text-sm font-bold text-bpim-text">
+          </Text>
+          <Text as="p" variant="strong">
             {getVersionNameFromNumber(data.currentVersion)}{" "}
-            <span className="text-bpim-muted font-normal">vs</span>{" "}
+            <Text variant="inherit" weight="normal" color="muted">
+              vs
+            </Text>{" "}
             {data.compareVersionLabel ??
               getVersionNameFromNumber(data.compareVersion)}
-          </p>
+          </Text>
         </div>
-      </div>
+      </Inline>
 
       <Tabs
         value={activeTab}
@@ -166,7 +191,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
           className="mt-0 py-6 focus-visible:outline-none"
         >
           <BatchTotalBpiCard pagination={fakePagination} />
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <Grid gap="xl" columns={1} lgColumns={2} marginTop="xl">
             <DistributionChart
               title="BPI分布（現バージョン）"
               myData={bpiData}
@@ -186,7 +211,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
               isLoading={false}
               getColor={(l) => RANK_COLORS[l]}
             />
-          </div>
+          </Grid>
           <LogRank details={songsWithCurrent} type="top" />
           <LogRank details={songsWithCurrent} type="growth" />
         </TabsContent>
@@ -198,7 +223,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
           <BatchSongsTable songs={songsWithCurrent} />
         </TabsContent>
       </Tabs>
-    </div>
+    </Stack>
   );
 };
 

@@ -24,6 +24,9 @@ import { List, BarChart2, Download, X } from "lucide-react";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 type SubTab = "list" | "analysis";
 
@@ -42,37 +45,70 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-1 border-b border-bpim-border px-3 py-2">
+    <Inline
+      borderSide="bottom"
+      gap="xs"
+      align="center"
+      border="default"
+      paddingX="lg"
+      paddingY="md"
+    >
       {tabs.map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
         const label =
-          tab === "list" ? t("analyticsTable.songList") : t("analyticsTable.analysis");
+          tab === "list"
+            ? t("analyticsTable.songList")
+            : t("analyticsTable.analysis");
         return (
-          <button
+          <Button
             key={tab}
             onClick={() => onTabChange(tab)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-              subTab === tab
-                ? "bg-bpim-primary/15 text-bpim-primary"
-                : "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-            )}
+            className={cn("", subTab === tab ? "bg-bpim-primary/15" : "")}
+            display={"flex"}
+            align={"center"}
+            gap={"sm"}
+            radius={"lg"}
+            paddingX={"lg"}
+            paddingY={"sm"}
+            textSize={"xs"}
+            textWeight={"bold"}
+            transition={"colors"}
+            foreground={
+              !(subTab === tab)
+                ? "muted"
+                : subTab === tab
+                  ? "primary"
+                  : undefined
+            }
+            hoverBackground={!(subTab === tab) ? "overlay-muted" : undefined}
+            hoverForeground={!(subTab === tab) ? "text" : undefined}
           >
             <Icon className="h-3.5 w-3.5" />
             {label}
-          </button>
+          </Button>
         );
       })}
       {onDownloadCsv && (
-        <button
+        <Button
           onClick={onDownloadCsv}
-          className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-bpim-muted transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-text"
+          textSize="xs"
+          foreground="muted"
+          transition="colors"
+          hoverBackground="overlay-muted"
+          hoverForeground="text"
+          marginLeft="auto"
+          display="flex"
+          align="center"
+          gap="sm"
+          paddingX="lg"
+          paddingY="sm"
+          weight="bold"
         >
           <Download className="h-3.5 w-3.5" />
           {t("analyticsTable.downloadCsv")}
-        </button>
+        </Button>
       )}
-    </div>
+    </Inline>
   );
 };
 
@@ -148,28 +184,26 @@ const AnalyticsComparisonTable = ({
 
   if (activeTab === "analysis") {
     return (
-      <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
-        <SubTabBar
-          subTab={activeTab}
-          onTabChange={setSubTab}
-          tabs={tabs}
-        />
+      <Stack minHeight="svh" background="theme" gap="none" centered fullWidth>
+        <SubTabBar subTab={activeTab} onTabChange={setSubTab} tabs={tabs} />
         {isLoading ? (
-          <div className="flex h-40 items-center justify-center text-xs text-bpim-muted">
-            {translate("common.loading")}
-          </div>
+          <Inline asChild align="center" justify="center">
+            <Text className="h-40" as="div" variant="supporting">
+              {translate("common.loading")}
+            </Text>
+          </Inline>
         ) : (
           <RivalAnalysis
             songs={songs as SongWithRival[] | undefined}
             rivalName={rivalLabel}
           />
         )}
-      </div>
+      </Stack>
     );
   }
 
   return (
-    <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+    <Stack minHeight="svh" background="theme" gap="none" centered fullWidth>
       <SubTabBar
         subTab={activeTab}
         onTabChange={setSubTab}
@@ -190,21 +224,44 @@ const AnalyticsComparisonTable = ({
       />
 
       {withBestVersionFilter && params.bestVersion && (
-        <div className="flex items-center gap-2 border-b border-bpim-border px-3 py-2">
-          <span className="rounded-full border border-bpim-primary/40 bg-bpim-primary/10 px-3 py-1 text-xs font-bold text-bpim-primary">
+        <Inline
+          borderSide="bottom"
+          gap="md"
+          align="center"
+          border="default"
+          paddingX="lg"
+          paddingY="md"
+        >
+          <Text
+            paddingX="lg"
+            paddingY="xs"
+            className="rounded-full border border-bpim-primary/40 bg-bpim-primary/10"
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            color="primary"
+          >
             {tFormat("analyticsTable.bestVersionFilter", {
               version: getVersionNameFromNumber(params.bestVersion),
             })}
-          </span>
-          <button
+          </Text>
+          <Button
             type="button"
             onClick={() => updateParams({ bestVersion: undefined })}
             aria-label={translate("common.cancel")}
-            className="flex h-5 w-5 items-center justify-center rounded-full text-bpim-muted transition-colors hover:bg-bpim-overlay hover:text-bpim-text"
+            foreground="muted"
+            transition="colors"
+            hoverBackground="overlay-base"
+            hoverForeground="text"
+            display="flex"
+            height="5"
+            width="5"
+            align="center"
+            justify="center"
           >
             <X className="h-3 w-3" />
-          </button>
-        </div>
+          </Button>
+        </Inline>
       )}
 
       {!isLoading && songs && songs.length === 0 && (
@@ -281,7 +338,7 @@ const AnalyticsComparisonTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Stack>
   );
 };
 

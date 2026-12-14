@@ -3,7 +3,11 @@ import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
 import { cn } from "@/lib/utils";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import FetchErrorState, { type FetchError } from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState, {
+  type FetchError,
+} from "@/components/partials/common/ErrorStates/FetchErrorState";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface InfiniteScrollContainerProps<T> {
   items: T[];
@@ -57,28 +61,45 @@ function InfiniteScrollContainer<T>({
         <div className="sticky top-0 z-10 bg-bpim-surface">{header}</div>
       )}
 
-      <div className="flex flex-col">
-        {items.map((item, i) => renderItem(item, i))}
-      </div>
+      <Stack gap="none">{items.map((item, i) => renderItem(item, i))}</Stack>
 
-      <div
+      <Inline
         ref={observerTarget}
-        className="flex min-h-10 items-center justify-center py-4"
+        minHeight="10"
+        gap="none"
+        align="center"
+        justify="center"
+        paddingY="xl"
       >
         {isLoadingMore && (
           <LoadingSpinner size="md" className="text-bpim-text" />
         )}
         {!isLoadingMore && isReachingEnd && items.length > 0 && (
-          <span className="text-[10px] font-bold text-bpim-subtle uppercase tracking-wider">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="subtle"
+            tracking="wider"
+            transform="uppercase"
+          >
             {t("common.allDataLoaded")}
-          </span>
+          </Text>
         )}
-      </div>
+      </Inline>
 
       {!isLoadingMore && items.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-10 text-center">
-          <p className="text-sm text-bpim-muted">{emptyMessage ?? t("common.noData")}</p>
-        </div>
+        <Stack
+          gap="none"
+          align="center"
+          justify="center"
+          paddingY="5xl"
+          textAlign="center"
+        >
+          <Text as="p" variant="muted">
+            {emptyMessage ?? t("common.noData")}
+          </Text>
+        </Stack>
       )}
     </div>
   );

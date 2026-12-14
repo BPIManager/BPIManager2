@@ -10,6 +10,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiRankingList from "./BpiRankingList";
 import BpiHistogram from "./BpiHistogram";
 import CategoryBpiComparison from "./CategoryBpiComparison";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 interface ArenaAnalysisProps {
   data: ArenaAverageData[];
@@ -45,28 +47,30 @@ const ArenaAnalysis = ({
 
   if (songsWithArenaBpi.length === 0) {
     return (
-      <div className="flex flex-col gap-6">
+      <Stack gap="3xl">
         <RadarCategoryFilter
           selectedCategories={selectedCategories}
           onToggle={onCategoryToggle}
           idPrefix="radar-cat"
         />
-        <div className="flex items-center justify-center py-20 text-sm text-bpim-muted">
-          {t("arenaAnalysis.noData")}
-        </div>
-      </div>
+        <Inline asChild align="center" justify="center">
+          <Text className="py-20" as="div" variant="muted">
+            {t("arenaAnalysis.noData")}
+          </Text>
+        </Inline>
+      </Stack>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       <RadarCategoryFilter
         selectedCategories={selectedCategories}
         onToggle={onCategoryToggle}
         idPrefix="radar-cat"
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Grid gap="lg" columns={1} smColumns={3}>
         <StatCard
           label={t("arenaAnalysis.avgTotalBpi")}
           value={totalBpi !== null ? totalBpi.toFixed(2) : "-"}
@@ -80,7 +84,7 @@ const ArenaAnalysis = ({
           label={t("arenaAnalysis.avgScoreRate")}
           value={avgRate !== null ? `${avgRate.toFixed(1)}%` : "-"}
         />
-      </div>
+      </Grid>
 
       <BpiScatterChart
         rank={rank}
@@ -92,7 +96,7 @@ const ArenaAnalysis = ({
         userLoading={userLoading}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Grid gap="3xl" columns={1} lgColumns={2}>
         <BpiRankingList
           title={t("arenaAnalysis.topSongs")}
           songs={topSongs}
@@ -104,7 +108,7 @@ const ArenaAnalysis = ({
           maxAbsBpi={maxAbsBpi}
           reverse
         />
-      </div>
+      </Grid>
 
       <BpiHistogram songs={songsWithArenaBpi} rankColor={rankColor} />
 
@@ -114,7 +118,7 @@ const ArenaAnalysis = ({
         user={user}
         userLoading={userLoading}
       />
-    </div>
+    </Stack>
   );
 };
 

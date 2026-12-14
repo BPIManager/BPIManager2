@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { PendingFollowRequest } from "@/hooks/users/useFollowRequests";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const NotificationRequestItem = ({
   request,
@@ -36,7 +38,14 @@ const NotificationRequestItem = ({
   };
 
   return (
-    <div className="flex items-center gap-3 border-b border-bpim-border p-3 last:border-b-0">
+    <Inline
+      borderSide="bottom"
+      lastChildBorderBottom="none"
+      gap="lg"
+      align="center"
+      border="default"
+      padding="lg"
+    >
       <Avatar className="h-9 w-9 border border-bpim-border">
         <AvatarImage
           src={request.requesterImage ?? ""}
@@ -45,14 +54,12 @@ const NotificationRequestItem = ({
         <AvatarFallback>{request.requesterName.slice(0, 2)}</AvatarFallback>
       </Avatar>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-[10px] text-bpim-muted">
-          {dayjs(request.createdAt).fromNow()}
-        </span>
-        <div className="text-sm leading-snug text-bpim-text">
-          <span className="font-bold text-bpim-text">
+      <Stack gap="xs" minWidth="0" grow>
+        <Text variant="caption">{dayjs(request.createdAt).fromNow()}</Text>
+        <Text as="div" variant="body" leading="snug">
+          <Text variant="inherit" weight="bold" color="text">
             {request.requesterName}
-          </span>
+          </Text>
           {request.kind === "legacy"
             ? t("notifications.requests.legacyMsg")
             : t("notifications.requests.msg")}
@@ -64,11 +71,11 @@ const NotificationRequestItem = ({
               {t("notifications.requests.legacyBadge")}
             </Badge>
           )}
-        </div>
-        <div className="mt-1 flex gap-2">
+        </Text>
+        <Inline gap="md" align="stretch" marginTop="xs">
           <Button
             size="sm"
-            className="h-7 px-3 text-xs"
+            paddingX="lg"
             disabled={isUpdating}
             onClick={() => handle(onApprove)}
           >
@@ -77,15 +84,15 @@ const NotificationRequestItem = ({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 px-3 text-xs"
+            paddingX="lg"
             disabled={isUpdating}
             onClick={() => handle(onReject)}
           >
             {t("notifications.requests.reject")}
           </Button>
-        </div>
-      </div>
-    </div>
+        </Inline>
+      </Stack>
+    </Inline>
   );
 };
 

@@ -24,6 +24,8 @@ import PageHeading from "@/components/ui/complex/page/page-heading";
 import GlobalRankingContainerSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 const ITEM_SIZE = 58;
 
@@ -82,10 +84,8 @@ const GlobalRankingContainer = () => {
     version,
   );
   // 自前でデータ取得するカテゴリ（グローバルランキングAPIは叩かない）
-  const hasOwnData =
-    isSongsCategory || isTowerCategory || isTopRankersCategory;
-  const isRadarCategory =
-    category !== "totalBpi" && !hasOwnData;
+  const hasOwnData = isSongsCategory || isTowerCategory || isTopRankersCategory;
+  const isRadarCategory = category !== "totalBpi" && !hasOwnData;
   const isLatestVersion = version === latestVersion;
   const isTotalBpiCategory = category === "totalBpi";
 
@@ -199,7 +199,8 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isLoading) {
     return (
       <>
-        <PageHeading icon={PageHeadingIcon}
+        <PageHeading
+          icon={PageHeadingIcon}
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -221,7 +222,8 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isError) {
     return (
       <>
-        <PageHeading icon={PageHeadingIcon}
+        <PageHeading
+          icon={PageHeadingIcon}
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -236,7 +238,8 @@ const GlobalRankingContainer = () => {
 
   return (
     <>
-      <PageHeading icon={PageHeadingIcon}
+      <PageHeading
+        icon={PageHeadingIcon}
         title={t("page.ranking.title")}
         description={t("page.ranking.desc")}
       />
@@ -268,37 +271,76 @@ const GlobalRankingContainer = () => {
           <TowerRanking version={version} />
         ) : isSongsCategory ? (
           <>
-            <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
+            <Inline
+              borderColor="amber-soft"
+              background="amber-soft"
+              textSize="xs"
+              foreground="amber-400"
+              gap="md"
+              align="start"
+              radius="lg"
+              border="default"
+              paddingX="lg"
+              paddingY="md"
+              marginBottom="lg"
+            >
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>{t("ranking.songs.delayNotice")}</span>
-            </div>
+            </Inline>
             <SongRankingList version={version} />
           </>
         ) : (
           <>
             {isRadarCategory && isLatestVersion && (
-              <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
+              <Inline
+                borderColor="amber-soft"
+                background="amber-soft"
+                textSize="xs"
+                foreground="amber-400"
+                gap="md"
+                align="start"
+                radius="lg"
+                border="default"
+                paddingX="lg"
+                paddingY="md"
+                marginBottom="lg"
+              >
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>{t("ranking.radar.delayNotice")}</span>
-              </div>
+              </Inline>
             )}
 
             {selfRank > 0 && (
               <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm mb-4">
-                <div className="flex items-center justify-between">
+                <Inline gap="none" align="center" justify="between">
                   <div>
-                    <p className="text-md text-bpim-muted">
-                      {t("ranking.selfRank.outOf")}{totalCount}{t("ranking.selfRank.people")}
-                    </p>
+                    <Text as="p" variant="inherit" size="base" color="muted">
+                      {t("ranking.selfRank.outOf")}
+                      {totalCount}
+                      {t("ranking.selfRank.people")}
+                    </Text>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs text-bpim-muted">{t("ranking.selfRank.label")}</span>
-                    <div className="font-mono text-xl font-bold text-bpim-text">
-                      <span className="text-bpim-primary">{selfRank}</span>
-                      <span className="ml-0.5 text-sm">{t("ranking.selfRank.suffix")}</span>
-                    </div>
-                  </div>
-                </div>
+                  <Text as="div" variant="inherit" align="right">
+                    <Text variant="supporting">
+                      {t("ranking.selfRank.label")}
+                    </Text>
+                    <Text
+                      as="div"
+                      variant="inherit"
+                      family="mono"
+                      size="xl"
+                      weight="bold"
+                      color="text"
+                    >
+                      <Text variant="inherit" color="primary">
+                        {selfRank}
+                      </Text>
+                      <Text variant="inherit" size="sm" marginStart="micro">
+                        {t("ranking.selfRank.suffix")}
+                      </Text>
+                    </Text>
+                  </Text>
+                </Inline>
               </div>
             )}
 
@@ -311,7 +353,10 @@ const GlobalRankingContainer = () => {
               defaultHeight={500}
               overscanCount={5}
               className="rounded-xl border border-bpim-border"
-              style={{ height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`, minHeight: "350px" }}
+              style={{
+                height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
+                minHeight: "350px",
+              }}
             />
 
             {selectedUserId && (

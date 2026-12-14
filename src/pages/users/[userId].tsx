@@ -22,6 +22,8 @@ import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   return { props: {} };
@@ -66,12 +68,12 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         className="mt-0 border-none p-0 outline-none"
       >
         {defaultView === "overview" && (
-          <div className="flex flex-col gap-6">
+          <Stack gap="3xl">
             <DashBoardFilter />
 
             <ActivitySection setNodata={setNodata} userId={userId} />
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Grid gap="xl" columns={1} mdColumns={2}>
               <RankDistributionSection
                 myUserId={userId}
                 showListAction
@@ -82,15 +84,15 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
                 showListAction
                 listLink={userScoreListLink}
               />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            </Grid>
+            <Grid gap="xl" columns={1} mdColumns={2}>
               <VersionCountDistributionSection myUserId={userId} />
               <BpmBpiDistributionSection
                 myUserId={userId}
                 showListAction
                 listLink={userScoreListLink}
               />
-            </div>
+            </Grid>
 
             <BpiHistorySection myUserId={userId} />
             <BpiBoxStatsSection userId={userId} />
@@ -105,7 +107,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
               listLink={userScoreListLink}
             />
             <OfficialArenaHistorySection userId={userId} />
-          </div>
+          </Stack>
         )}
       </TabsContent>
 
@@ -125,14 +127,14 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
               groupedBy={groupedBy}
               granularity={granularity}
             />
-            <div className="mt-6">
+            <Text as="div" variant="inherit" marginTop="3xl">
               <LogsList
                 userId={userId}
                 version={version}
                 groupedBy={groupedBy}
                 granularity={granularity}
               />
-            </div>
+            </Text>
           </div>
         )}
       </TabsContent>

@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Grid } from "@/components/ui/complex/layout/layout";
 
 export { MockBpiHistoryChart } from "./mocks/MockBpiHistoryChart";
 export { MockCurrentBpiCard } from "./mocks/MockCurrentBpiCard";
@@ -24,25 +26,41 @@ export const ShowcaseSection = ({
   visual: ReactNode;
   flip?: boolean;
 }) => (
-  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-5 lg:gap-14">
+  <Grid gap="4xl" align="center" columns={1} lgColumns={5} lgGap="7xl">
     <div
       className={cn(
         "flex flex-col gap-4 lg:col-span-2",
         flip && "lg:order-last",
       )}
     >
-      <span className="text-xs font-bold uppercase tracking-[0.2em] text-bpim-primary">
+      <Text
+        as="span"
+        variant="inherit"
+        size="xs"
+        weight="bold"
+        transform="uppercase"
+        tracking="display"
+        color="primary"
+      >
         {tag}
-      </span>
-      <h3 className="text-xl font-bold leading-snug text-bpim-text md:text-2xl">
+      </Text>
+      <Text
+        mdSize="2xl"
+        variant="inherit"
+        as="h3"
+        size="xl"
+        weight="bold"
+        color="text"
+        leading="snug"
+      >
         {title}
-      </h3>
-      <div className="space-y-2 text-sm leading-relaxed text-bpim-muted">
+      </Text>
+      <Text className="space-y-2" as="div" variant="muted" leading="relaxed">
         {children}
-      </div>
+      </Text>
     </div>
     <div className={cn("lg:col-span-3", flip && "lg:order-first")}>
       {visual}
     </div>
-  </div>
+  </Grid>
 );

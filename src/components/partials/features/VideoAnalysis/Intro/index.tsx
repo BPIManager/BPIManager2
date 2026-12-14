@@ -7,13 +7,21 @@ import ImportPanel from "../ImportPanel";
 import PrivacyNote from "../StatsConsent";
 import HeroAnimation from "./HeroAnimation";
 import LoopVideo from "./LoopVideo";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 const MEDIA = "/videoAnalysis/intro";
 
 /** できること。素材は実際に書き出した動画・結果画面から、同じ 4:3 で切り出したもの */
 const FEATURES = [
-  { key: "marks", video: { src: `${MEDIA}/lanes.mp4`, poster: `${MEDIA}/lanes.webp` } },
-  { key: "stats", video: { src: `${MEDIA}/stats.mp4`, poster: `${MEDIA}/stats.webp` } },
+  {
+    key: "marks",
+    video: { src: `${MEDIA}/lanes.mp4`, poster: `${MEDIA}/lanes.webp` },
+  },
+  {
+    key: "stats",
+    video: { src: `${MEDIA}/stats.mp4`, poster: `${MEDIA}/stats.webp` },
+  },
   { key: "timeline", image: `${MEDIA}/timeline.webp` },
   { key: "chart", image: `${MEDIA}/result.webp` },
 ] as const;
@@ -33,21 +41,49 @@ const LIMITS = ["frame", "pg", "chord", "miss"] as const;
 const key = (k: string) => k as TranslationKey;
 
 /** 見出しと 1 行の説明を左に、中身を右に置くセクション（狭い画面では縦に積む） */
-function Section({ id, title, lead, children }: { id: string; title: string; lead: string; children: ReactNode }) {
+function Section({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  children: ReactNode;
+}) {
   return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-6 border-t border-bpim-border pt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12"
-    >
-      <div className="flex min-w-0 flex-col gap-3">
-        <span className="h-1 w-8 rounded-full bg-bpim-primary" aria-hidden />
-        <h2 id={id} className="text-2xl font-black text-balance wrap-break-word xl:text-3xl">
-          {title}
-        </h2>
-        <p className="text-sm text-bpim-muted">{lead}</p>
-      </div>
-      <div className="min-w-0">{children}</div>
-    </section>
+    <Grid asChild gap="3xl">
+      <section
+        aria-labelledby={id}
+        className="border-t border-bpim-border pt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12"
+      >
+        <Stack gap="lg" minWidth="0">
+          <Text
+            variant="inherit"
+            as="span"
+            width="8"
+            className="h-1 rounded-full bg-bpim-primary"
+            aria-hidden
+          />
+          <Text
+            id={id}
+            as="h2"
+            variant="inherit"
+            size="2xl"
+            weight="black"
+            wrap="words"
+            xlSize="3xl"
+          >
+            {title}
+          </Text>
+          <Text as="p" variant="muted">
+            {lead}
+          </Text>
+        </Stack>
+        <div className="min-w-0">{children}</div>
+      </section>
+    </Grid>
   );
 }
 
@@ -60,113 +96,197 @@ type Props = { onFile: (file: File) => void };
 export default function Intro({ onFile }: Props) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-16 pb-8">
-      <section
-        aria-labelledby="va-intro-head"
-        className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
-      >
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <h2 id="va-intro-head" className="text-2xl font-black text-balance wrap-break-word xl:text-3xl">
-              {t("videoAnalysis.intro.head")}
-            </h2>
-            <p className="text-sm text-bpim-muted">{t("videoAnalysis.intro.lead")}</p>
-          </div>
-          <ImportPanel onFile={onFile} />
-          <PrivacyNote />
-        </div>
-        <HeroAnimation />
-      </section>
+    <Stack asChild gap="8xl">
+      <div className="pb-8">
+        <Grid asChild align="center" gap="4xl">
+          <section
+            aria-labelledby="va-intro-head"
+            className="lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
+          >
+            <Stack gap="3xl" minWidth="0">
+              <Stack gap="lg">
+                <Text
+                  id="va-intro-head"
+                  as="h2"
+                  variant="inherit"
+                  size="2xl"
+                  weight="black"
+                  wrap="words"
+                  xlSize="3xl"
+                >
+                  {t("videoAnalysis.intro.head")}
+                </Text>
+                <Text as="p" variant="muted">
+                  {t("videoAnalysis.intro.lead")}
+                </Text>
+              </Stack>
+              <ImportPanel onFile={onFile} />
+              <PrivacyNote />
+            </Stack>
+            <HeroAnimation />
+          </section>
+        </Grid>
 
-      <Section
-        id="va-intro-features"
-        title={t("videoAnalysis.intro.features")}
-        lead={t("videoAnalysis.intro.featuresLead")}
-      >
-        <ul className="flex flex-col gap-6">
-          {FEATURES.map((f) => {
-            const title = t(key(`videoAnalysis.intro.feature.${f.key}.title`));
-            return (
-              <li key={f.key} className="group flex min-w-0 items-center gap-5">
-                {"video" in f ? (
-                  <LoopVideo {...f.video} label={title} width={4} height={3} className={`w-40 shrink-0 sm:w-48 ${GRAY}`} />
-                ) : (
-                  <div className={`aspect-4/3 w-40 shrink-0 overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg sm:w-48 ${GRAY}`}>
-                    {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={f.image} width={560} height={420} alt={title} loading="lazy" className="h-full w-full object-cover" />
-                  </div>
-                )}
-                <div className="flex min-w-0 flex-col gap-1.5">
-                  <span className="text-base font-bold">{title}</span>
-                  <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.intro.feature.${f.key}.desc`))}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
+        <Section
+          id="va-intro-features"
+          title={t("videoAnalysis.intro.features")}
+          lead={t("videoAnalysis.intro.featuresLead")}
+        >
+          <Stack asChild gap="3xl">
+            <ul>
+              {FEATURES.map((f) => {
+                const title = t(
+                  key(`videoAnalysis.intro.feature.${f.key}.title`),
+                );
+                return (
+                  <Inline asChild align="center" gap="2xl">
+                    <li key={f.key} className="group min-w-0">
+                      {"video" in f ? (
+                        <LoopVideo
+                          {...f.video}
+                          label={title}
+                          width={4}
+                          height={3}
+                          className={`w-40 shrink-0 sm:w-48 ${GRAY}`}
+                        />
+                      ) : (
+                        <div
+                          className={`aspect-4/3 w-40 shrink-0 overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg sm:w-48 ${GRAY}`}
+                        >
+                          {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={f.image}
+                            width={560}
+                            height={420}
+                            alt={title}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <Stack gap="sm" minWidth="0">
+                        <Text variant="inherit" size="base" weight="bold">
+                          {title}
+                        </Text>
+                        <Text variant="muted">
+                          {t(key(`videoAnalysis.intro.feature.${f.key}.desc`))}
+                        </Text>
+                      </Stack>
+                    </li>
+                  </Inline>
+                );
+              })}
+            </ul>
+          </Stack>
+        </Section>
 
-      <Section id="va-intro-steps" title={t("videoAnalysis.intro.steps")} lead={t("videoAnalysis.intro.stepsLead")}>
-        <ol className="grid gap-6 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s} className="flex flex-col gap-3">
-              <span className="font-mono text-3xl font-black text-bpim-primary tabular-nums">{i + 1}</span>
-              <div className="flex flex-col gap-1.5">
-                <span className="text-base font-bold">{t(key(`videoAnalysis.intro.step.${s}.title`))}</span>
-                <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.intro.step.${s}.desc`))}</span>
+        <Section
+          id="va-intro-steps"
+          title={t("videoAnalysis.intro.steps")}
+          lead={t("videoAnalysis.intro.stepsLead")}
+        >
+          <Grid asChild gap="3xl" mdColumns={3}>
+            <ol>
+              {STEPS.map((s, i) => (
+                <Stack asChild gap="lg">
+                  <li key={s}>
+                    <Text
+                      variant="inherit"
+                      size="3xl"
+                      weight="black"
+                      color="primary"
+                      family="mono"
+                      tabular
+                    >
+                      {i + 1}
+                    </Text>
+                    <Stack gap="sm">
+                      <Text variant="inherit" size="base" weight="bold">
+                        {t(key(`videoAnalysis.intro.step.${s}.title`))}
+                      </Text>
+                      <Text variant="muted">
+                        {t(key(`videoAnalysis.intro.step.${s}.desc`))}
+                      </Text>
+                    </Stack>
+                  </li>
+                </Stack>
+              ))}
+            </ol>
+          </Grid>
+        </Section>
+
+        <Section
+          id="va-intro-req"
+          title={t("videoAnalysis.intro.requirements")}
+          lead={t("videoAnalysis.intro.requirementsLead")}
+        >
+          <Grid mdTemplateColumns="video-two-three" gap="4xl" align="center">
+            <figure className="group flex min-w-0 flex-col gap-3">
+              <div className="overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg px-6 py-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${MEDIA}/judge-panel.webp`}
+                  width={300}
+                  height={140}
+                  alt={t("videoAnalysis.intro.judgeAlt")}
+                  loading="lazy"
+                  className={`mx-auto h-auto w-full max-w-72 ${GRAY}`}
+                />
               </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+              <figcaption className="text-xs text-bpim-muted">
+                {t("videoAnalysis.intro.judgeCaption")}
+              </figcaption>
+            </figure>
+            <Stack asChild gap="xl">
+              <ul className="min-w-0">
+                {REQUIREMENTS.map((r) => (
+                  <Inline asChild align="start" gap="lg">
+                    <li key={r} className="text-sm">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-bpim-success"
+                        aria-hidden
+                      />
+                      <span>{t(key(`videoAnalysis.intro.req.${r}`))}</span>
+                    </li>
+                  </Inline>
+                ))}
+              </ul>
+            </Stack>
+          </Grid>
+        </Section>
 
-      <Section
-        id="va-intro-req"
-        title={t("videoAnalysis.intro.requirements")}
-        lead={t("videoAnalysis.intro.requirementsLead")}
-      >
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <figure className="group flex min-w-0 flex-col gap-3">
-            <div className="overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg px-6 py-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${MEDIA}/judge-panel.webp`}
-                width={300}
-                height={140}
-                alt={t("videoAnalysis.intro.judgeAlt")}
-                loading="lazy"
-                className={`mx-auto h-auto w-full max-w-72 ${GRAY}`}
-              />
-            </div>
-            <figcaption className="text-xs text-bpim-muted">{t("videoAnalysis.intro.judgeCaption")}</figcaption>
-          </figure>
-          <ul className="flex min-w-0 flex-col gap-4">
-            {REQUIREMENTS.map((r) => (
-              <li key={r} className="flex items-start gap-3 text-sm">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-bpim-success" aria-hidden />
-                <span>{t(key(`videoAnalysis.intro.req.${r}`))}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
+        <Section
+          id="va-intro-limits"
+          title={t("videoAnalysis.limits.title")}
+          lead={t("videoAnalysis.limits.lead")}
+        >
+          <Grid asChild gap="3xl" mdColumns={2}>
+            <ul>
+              {LIMITS.map((l) => (
+                <Inline asChild align="start" gap="lg">
+                  <li key={l}>
+                    <Info
+                      className="mt-0.5 h-4 w-4 shrink-0 text-bpim-muted"
+                      aria-hidden
+                    />
+                    <Stack gap="sm" minWidth="0">
+                      <Text variant="inherit" size="base" weight="bold">
+                        {t(key(`videoAnalysis.limits.${l}.title`))}
+                      </Text>
+                      <Text variant="muted">
+                        {t(key(`videoAnalysis.limits.${l}.desc`))}
+                      </Text>
+                    </Stack>
+                  </li>
+                </Inline>
+              ))}
+            </ul>
+          </Grid>
+        </Section>
 
-      <Section id="va-intro-limits" title={t("videoAnalysis.limits.title")} lead={t("videoAnalysis.limits.lead")}>
-        <ul className="grid gap-6 md:grid-cols-2">
-          {LIMITS.map((l) => (
-            <li key={l} className="flex items-start gap-3">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-bpim-muted" aria-hidden />
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <span className="text-base font-bold">{t(key(`videoAnalysis.limits.${l}.title`))}</span>
-                <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.limits.${l}.desc`))}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <AlphaNotice />
-    </div>
+        <AlphaNotice />
+      </div>
+    </Stack>
   );
 }

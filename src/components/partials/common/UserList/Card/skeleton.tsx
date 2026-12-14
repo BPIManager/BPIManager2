@@ -1,30 +1,44 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const UserRecommendationCardSkeleton = () => {
   return (
-    <div className="flex min-h-35 w-full items-stretch justify-between gap-3 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-3 md:min-h-45 md:gap-6 md:p-5">
-      <div className="flex flex-1 flex-col justify-start gap-3 py-1 md:gap-4">
-        <div className="flex w-full items-center gap-3">
+    <Inline
+      minHeight="35"
+      background="background-soft"
+      mdMinHeight="45"
+      mdPadding="2xl"
+      gap="lg"
+      align="stretch"
+      justify="between"
+      fullWidth
+      radius="prominent"
+      border="default"
+      padding="lg"
+      mdGap="3xl"
+    >
+      <Stack gap="lg" justify="start" grow paddingY="xs" mdGap="xl">
+        <Inline gap="lg" align="center" fullWidth>
           <Skeleton className="h-10 w-10 rounded-full md:h-12 md:w-12" />
-          <div className="flex flex-1 flex-col gap-2">
+          <Stack gap="md" grow>
             <Skeleton className="h-3.5 w-[60%]" />
             <Skeleton className="h-2.5 w-[40%]" />
-          </div>
-        </div>
+          </Stack>
+        </Inline>
         <div className="w-full">
           <Skeleton className="mb-2 h-2 w-7.5" />
-          <div className="flex items-end gap-2">
+          <Inline gap="md" align="end">
             <Skeleton className="h-6 w-15" />
             <Skeleton className="h-3 w-7.5" />
-          </div>
+          </Inline>
         </div>
         <div className="w-full">
           <Skeleton className="mb-2 h-2 w-10" />
           <Skeleton className="h-2.5 w-full" />
         </div>
-      </div>
+      </Stack>
       <Skeleton className="h-25 w-25 self-center rounded-xl sm:h-30 sm:w-30 md:h-35 md:w-35" />
-    </div>
+    </Inline>
   );
 };
 

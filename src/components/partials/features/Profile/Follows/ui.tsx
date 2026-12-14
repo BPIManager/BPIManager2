@@ -5,6 +5,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Link from "next/link";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import PrivateAccountBadge from "@/components/partials/common/Badge/PrivateAccountBadge";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface FollowUser {
   userId: string;
@@ -27,36 +29,45 @@ const UserFollowCard = ({
   const isMasked = user.userId === "";
 
   const UserInfo = (
-    <div className="flex flex-1 items-center gap-4">
+    <Inline gap="xl" align="center" grow>
       <Avatar className="h-12 w-12 border border-bpim-border">
         <AvatarImage src={user.profileImage ?? ""} />
         <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
       </Avatar>
-      <div className="flex flex-col items-start gap-0">
-        <span className="flex items-center gap-1.5 text-sm font-bold text-bpim-text">
-          {user.userName}
-          {!isMasked && !user.isPublic && <PrivateAccountBadge size="xs" />}
-          {permission && (
-            <Badge
-              variant={permission === "approved" ? "secondary" : "outline"}
-              className="h-4 px-1.5 text-[10px] font-bold"
-            >
-              {t(
-                permission === "approved"
-                  ? "viewPermissions.badge.approved"
-                  : "viewPermissions.badge.pending",
-              )}
-            </Badge>
-          )}
-        </span>
-        <div className="flex items-center gap-2">
+      <Stack gap="none" align="start">
+        <Inline asChild align="center" gap="sm">
+          <Text variant="strong">
+            {user.userName}
+            {!isMasked && !user.isPublic && <PrivateAccountBadge size="xs" />}
+            {permission && (
+              <Badge
+                variant={permission === "approved" ? "secondary" : "outline"}
+                className="h-4 px-1.5 text-[10px] font-bold"
+              >
+                {t(
+                  permission === "approved"
+                    ? "viewPermissions.badge.approved"
+                    : "viewPermissions.badge.pending",
+                )}
+              </Badge>
+            )}
+          </Text>
+        </Inline>
+        <Inline gap="md" align="center">
           <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-          <span className="font-mono text-xs font-bold text-bpim-primary uppercase">
+          <Text
+            variant="inherit"
+            size="xs"
+            weight="bold"
+            color="primary"
+            family="mono"
+            transform="uppercase"
+          >
             総合BPI: {user.totalBpi?.toFixed(2) ?? "N/A"}
-          </span>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Inline>
+      </Stack>
+    </Inline>
   );
 
   const containerClass = cn(

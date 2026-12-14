@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
 
 const FollowStats = ({
   userId,
@@ -14,30 +15,53 @@ const FollowStats = ({
   const { t } = useTranslation();
   return (
     <div
-      className={cn("flex lg:justify-center items-center gap-5 py-1", className)}
+      className={cn(
+        "flex lg:justify-center items-center gap-5 py-1",
+        className,
+      )}
     >
       <Link
         href={`/users/${userId}/following`}
         className="group flex items-baseline gap-1.5 transition-opacity hover:opacity-80"
       >
-        <span className="font-mono text-base font-bold text-bpim-text">
+        <Text
+          variant="inherit"
+          size="base"
+          weight="bold"
+          color="text"
+          family="mono"
+        >
           {follows.following}
-        </span>
-        <span className="text-xs font-bold text-bpim-muted group-hover:text-bpim-text transition-colors">
+        </Text>
+        <Text
+          groupHoverColor="text"
+          transition="colors"
+          variant="muted-strong-small"
+        >
           {t("profile.follow.following")}
-        </span>
+        </Text>
       </Link>
 
       <Link
         href={`/users/${userId}/followers`}
         className="group flex items-baseline gap-1.5 transition-opacity hover:opacity-80"
       >
-        <span className="font-mono text-base font-bold text-bpim-text">
+        <Text
+          variant="inherit"
+          size="base"
+          weight="bold"
+          color="text"
+          family="mono"
+        >
           {follows.followers}
-        </span>
-        <span className="text-xs font-bold text-bpim-muted group-hover:text-bpim-text transition-colors">
+        </Text>
+        <Text
+          groupHoverColor="text"
+          transition="colors"
+          variant="muted-strong-small"
+        >
           {t("profile.follow.followers")}
-        </span>
+        </Text>
       </Link>
     </div>
   );

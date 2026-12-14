@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SavedComparison } from "@/types/analytics/saved";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const NAME_MAX_LENGTH = 50;
 
@@ -37,7 +39,7 @@ export const SaveComparisonDialog = ({
         <DialogHeader>
           <DialogTitle>{t("analytics.saved.saveTitle")}</DialogTitle>
         </DialogHeader>
-        <div className="flex flex-col gap-2">
+        <Stack gap="md">
           <Input
             value={name}
             maxLength={NAME_MAX_LENGTH}
@@ -48,16 +50,19 @@ export const SaveComparisonDialog = ({
             }}
             autoFocus
           />
-          <p className="text-xs text-bpim-muted">{t("analytics.saved.conditionOnly")}</p>
-        </div>
+          <Text as="p" variant="supporting">
+            {t("analytics.saved.conditionOnly")}
+          </Text>
+        </Stack>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button
+            variant="primary"
             disabled={!trimmed || isSaving}
             onClick={() => onSave(trimmed)}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
+            weight="bold"
           >
             {t("analytics.saved.save")}
           </Button>
@@ -89,8 +94,8 @@ const SavedRow = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3">
-      <div className="flex items-center gap-2">
+    <Stack gap="md" radius="lg" border="default" surface="subtle" padding="lg">
+      <Inline gap="md" align="center">
         {editing ? (
           <>
             <Input
@@ -100,30 +105,52 @@ const SavedRow = ({
               onKeyDown={(e) => e.key === "Enter" && submitRename()}
               autoFocus
             />
-            <Button size="icon-sm" variant="ghost" onClick={submitRename} aria-label={t("common.save")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={submitRename}
+              aria-label={t("common.save")}
+            >
               <Check />
             </Button>
-            <Button size="icon-sm" variant="ghost" onClick={() => setEditing(false)} aria-label={t("common.cancel")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => setEditing(false)}
+              aria-label={t("common.cancel")}
+            >
               <X />
             </Button>
           </>
         ) : (
           <>
-            <span className="min-w-0 flex-1 truncate text-sm font-bold text-bpim-text">
+            <Text grow variant="strong" minWidth="0" truncate>
               {item.name}
-            </span>
-            <Button size="icon-sm" variant="ghost" onClick={() => setEditing(true)} aria-label={t("analytics.saved.rename")}>
+            </Text>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => setEditing(true)}
+              aria-label={t("analytics.saved.rename")}
+            >
               <Pencil />
             </Button>
-            <Button size="icon-sm" variant="ghost" onClick={onDelete} aria-label={t("analytics.saved.delete")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={onDelete}
+              aria-label={t("analytics.saved.delete")}
+            >
               <Trash2 />
             </Button>
           </>
         )}
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5">
+      </Inline>
+      <Inline gap="sm" wrap align="center">
         {item.targets.map((target, i) => (
-          <span
+          <Text
+            variant="inherit"
+            as="span"
             key={`${target.kind}-${target.param ?? ""}-${i}`}
             className={
               target.accessible
@@ -131,21 +158,24 @@ const SavedRow = ({
                 : "rounded-full border border-bpim-danger/40 px-2 py-0.5 text-xs text-bpim-danger"
             }
           >
-            {target.accessible ? target.label : t("analytics.saved.inaccessible")}
-          </span>
+            {target.accessible
+              ? target.label
+              : t("analytics.saved.inaccessible")}
+          </Text>
         ))}
-      </div>
-      <div className="flex justify-end">
+      </Inline>
+      <Inline gap="none" align="stretch" justify="end">
         <Button
           size="sm"
+          variant="primary"
           disabled={accessibleCount === 0}
           onClick={onLoad}
-          className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
+          weight="bold"
         >
           {t("analytics.saved.load")}
         </Button>
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 };
 
@@ -173,11 +203,11 @@ export const SavedComparisonsDialog = ({
         <DialogHeader>
           <DialogTitle>{t("analytics.saved.listTitle")}</DialogTitle>
         </DialogHeader>
-        <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
+        <Stack maxHeight="96" gap="lg" scrollable>
           {isLoading ? null : comparisons.length === 0 ? (
-            <p className="py-6 text-center text-sm text-bpim-muted">
+            <Text paddingY="3xl" as="p" variant="muted" align="center">
               {t("analytics.saved.empty")}
-            </p>
+            </Text>
           ) : (
             comparisons.map((item) => (
               <SavedRow
@@ -189,7 +219,7 @@ export const SavedComparisonsDialog = ({
               />
             ))
           )}
-        </div>
+        </Stack>
       </DialogContent>
     </Dialog>
   );

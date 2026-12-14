@@ -13,6 +13,9 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const BUILTIN_LABELS: Record<string, TranslationKey> = {
   weapons: "dashboard.ranking.weapons",
@@ -33,8 +36,14 @@ export const TabSettingRow = ({
   isOverlay?: boolean;
 }) => {
   const { t } = useTranslation();
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id: entry.key, disabled: isOverlay });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: entry.key, disabled: isOverlay });
   const style = isOverlay
     ? {}
     : { transform: CSS.Transform.toString(transform), transition };
@@ -54,29 +63,32 @@ export const TabSettingRow = ({
         !entry.visible && !isOverlay && "opacity-50",
       )}
     >
-      <div className="flex items-center gap-2">
-        <button
+      <Inline gap="md" align="center">
+        <Button
           {...(isOverlay ? {} : { ...attributes, ...listeners })}
-          className="cursor-grab touch-none text-bpim-muted active:cursor-grabbing"
+          cursor="grab"
+          foreground="muted"
+          touchAction="none"
+          activeCursor="grabbing"
           aria-label={t("dashboard.layoutSettings.reorderAria")}
           tabIndex={-1}
         >
           <GripVertical className="h-4 w-4" />
-        </button>
-        <span className="min-w-0 flex-1 truncate text-sm font-bold text-bpim-text">
+        </Button>
+        <Text grow variant="strong" minWidth="0" truncate>
           {label}
-        </span>
+        </Text>
         <Switch
           checked={entry.visible}
           onCheckedChange={onToggle}
           aria-label={t("dashboard.ranking.settings.visible")}
         />
-      </div>
+      </Inline>
       {targets.length > 1 && (
-        <div className="flex items-center gap-2">
-          <span className="shrink-0 text-xs text-bpim-muted">
+        <Inline gap="md" align="center">
+          <Text variant="supporting" noShrink>
             {t("dashboard.ranking.settings.target")}
-          </span>
+          </Text>
           <Select
             value={String(entry.targetIndex)}
             onValueChange={(v) => onTargetChange(Number(v))}
@@ -87,12 +99,14 @@ export const TabSettingRow = ({
             <SelectContent className="border-bpim-border text-bpim-text">
               {targets.map((target, i) => (
                 <SelectItem key={i} value={String(i)} className="text-xs">
-                  {target.accessible ? target.label : t("analytics.saved.inaccessible")}
+                  {target.accessible
+                    ? target.label
+                    : t("analytics.saved.inaccessible")}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Inline>
       )}
     </div>
   );

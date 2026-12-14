@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { User2, Check, X, LogOut } from "lucide-react";
@@ -14,7 +14,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+
+import Text from "@/components/ui/complex/typography/text";
+import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 import { useUser } from "@/contexts/users/UserContext";
 import { authActions } from "@/lib/firebase/auth";
@@ -72,40 +74,63 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
       >
         <DialogContent className="flex max-h-[90vh] sm:max-w-2xl flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
           <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-            <div className="flex items-center gap-3">
+            <Inline gap="lg">
               <User2 className="h-5 w-5 text-bpim-muted" />
               <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
                 {t("settings.profile.title")}
               </DialogTitle>
-            </div>
+            </Inline>
           </DialogHeader>
 
           <div className="flex-1 overflow-y-auto custom-scrollbar">
-            <div className="flex flex-col gap-6 p-6">
+            <Stack gap="3xl" padding="3xl">
               {isAutoPrompt && (
-                <div className="flex items-start gap-3 rounded-xl border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-bpim-danger">
+                <Inline
+                  gap="lg"
+                  borderColor="danger-soft"
+                  background="danger-faint-8"
+                  foreground="danger"
+                  align="start"
+                  radius="card"
+                  border="default"
+                  paddingX="xl"
+                  paddingY="lg"
+                >
                   <LogOut className="mt-0.5 h-4 w-4 shrink-0" />
-                  <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                    <p className="text-sm font-bold">
+                  <Inline gapX="xl" gapY="xs" wrap justify="between" grow>
+                    <Text variant="inherit" as="p" size="sm" weight="bold">
                       {t("settings.profile.wrongAccountAlert")}
-                    </p>
-                    <button
+                    </Text>
+                    <Button
                       onClick={() => authActions.logout()}
-                      className="shrink-0 text-xs font-bold underline hover:no-underline"
+                      textSize="xs"
+                      noShrink
+                      underline
+                      hoverNoUnderline
+                      weight="bold"
                     >
                       {t("nav.signOut")}
-                    </button>
-                  </div>
-                </div>
+                    </Button>
+                  </Inline>
+                </Inline>
               )}
 
-              <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold uppercase text-bpim-muted">
-                    {t("settings.profile.icon.label")} <span className="text-bpim-danger">*</span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-4">
+              <Stack
+                gap="lg"
+                surface="subtle"
+                padding="xl"
+                radius="card"
+                border="default"
+              >
+                <Inline gap="none" justify="between">
+                  <Text as="p" variant="field-label">
+                    {t("settings.profile.icon.label")}{" "}
+                    <Text variant="inherit" color="danger">
+                      *
+                    </Text>
+                  </Text>
+                </Inline>
+                <Inline gap="xl">
                   <AvatarSection
                     image={formData.profileImage}
                     onChange={(url) =>
@@ -113,17 +138,20 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     }
                     setIsImageModalOpen={setIsImageModalOpen}
                   />
-                </div>
-                <p className="text-[11px] text-bpim-muted">
+                </Inline>
+                <Text as="p" variant="field-hint">
                   {t("settings.profile.icon.hint")}
-                </p>
-              </div>
+                </Text>
+              </Stack>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <Label className="text-[11px] font-bold uppercase text-bpim-muted">
-                    {t("settings.profile.displayName.label")} <span className="text-bpim-danger">*</span>
-                  </Label>
+              <Grid gap="xl" columns={1} smColumns={2}>
+                <Stack gap="md">
+                  <Text as="label" variant="field-label">
+                    {t("settings.profile.displayName.label")}{" "}
+                    <Text variant="inherit" color="danger">
+                      *
+                    </Text>
+                  </Text>
                   <div className="relative">
                     <Input
                       className={cn(
@@ -148,22 +176,31 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     </div>
                   </div>
                   {nameStatus.error ? (
-                    <p className="text-[11px] font-bold text-bpim-danger">
+                    <Text
+                      variant="inherit"
+                      as="p"
+                      size="11px"
+                      weight="bold"
+                      color="danger"
+                    >
                       {nameStatus.error}
-                    </p>
+                    </Text>
                   ) : (
-                    <p className="text-[11px] text-bpim-muted">
+                    <Text as="p" variant="field-hint">
                       {nameStatus.isChecking
                         ? t("settings.profile.displayName.checking")
                         : t("settings.profile.displayName.hint")}
-                    </p>
+                    </Text>
                   )}
-                </div>
+                </Stack>
 
-                <div className="flex flex-col gap-2">
-                  <Label className="text-[11px] font-bold uppercase text-bpim-muted">
-                    IIDX ID <span className="text-bpim-danger">*</span>
-                  </Label>
+                <Stack gap="md">
+                  <Text as="label" variant="field-label">
+                    IIDX ID{" "}
+                    <Text variant="inherit" color="danger">
+                      *
+                    </Text>
+                  </Text>
                   <Input
                     className={cn(
                       "h-10 bg-bpim-surface-2/60 border-bpim-border font-mono focus-visible:ring-blue-500",
@@ -177,37 +214,58 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     placeholder="00000000"
                   />
                   {!validateIidxId(formData.iidxId) ? (
-                    <p className="text-[11px] font-bold text-bpim-danger">
+                    <Text
+                      variant="inherit"
+                      as="p"
+                      size="11px"
+                      weight="bold"
+                      color="danger"
+                    >
                       {t("settings.profile.iidxId.error")}
-                    </p>
+                    </Text>
                   ) : (
-                    <p className="text-[11px] text-bpim-muted">{t("settings.profile.iidxId.hint")}</p>
+                    <Text as="p" variant="field-hint">
+                      {t("settings.profile.iidxId.hint")}
+                    </Text>
                   )}
-                </div>
-              </div>
+                </Stack>
+              </Grid>
 
-              <div className="flex flex-col gap-2">
-                <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+              <Stack gap="md">
+                <Text as="label" variant="field-label">
                   {t("settings.profile.xId.label")}
-                </Label>
-                <div className="flex h-10 overflow-hidden rounded-md border border-bpim-border bg-bpim-surface-2/60 focus-within:ring-2 focus-within:ring-blue-500">
-                  <div className="flex items-center border-r border-bpim-border px-3 text-sm text-bpim-muted">
-                    @
-                  </div>
+                </Text>
+                <Inline
+                  gap="none"
+                  overflow="hidden"
+                  height="10"
+                  focusWithinRing="control"
+                  align="stretch"
+                  radius="md"
+                  border="default"
+                  surface="subtle"
+                >
+                  <Inline asChild align="center" border="default" paddingX="lg">
+                    <Text className="border-r" as="div" variant="muted">
+                      @
+                    </Text>
+                  </Inline>
                   <input
                     className="flex-1 bg-transparent px-3 py-2 text-sm text-bpim-text outline-none placeholder:text-bpim-subtle"
                     value={formData.xId}
                     onChange={handleXIdChange}
                     placeholder="username"
                   />
-                </div>
-                <p className="text-[11px] text-bpim-muted">{t("settings.profile.xId.hint")}</p>
-              </div>
+                </Inline>
+                <Text as="p" variant="field-hint">
+                  {t("settings.profile.xId.hint")}
+                </Text>
+              </Stack>
 
-              <div className="flex flex-col gap-2">
-                <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+              <Stack gap="md">
+                <Text as="label" variant="field-label">
                   {t("settings.profile.bio.label")}
-                </Label>
+                </Text>
                 <Textarea
                   className={cn(
                     "min-h-22 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500",
@@ -219,102 +277,142 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   }
                   placeholder={t("settings.profile.bio.placeholder")}
                 />
-                <p
-                  className={cn(
-                    "text-right text-[11px]",
-                    formData.bio.length > 1000
-                      ? "font-bold text-bpim-danger"
-                      : "text-bpim-muted",
-                  )}
+                <Text
+                  as="p"
+                  variant="inherit"
+                  align="right"
+                  size="11px"
+                  weight={formData.bio.length > 1000 ? "bold" : "normal"}
+                  color={formData.bio.length > 1000 ? "danger" : "muted"}
                 >
                   {formData.bio.length} / 1000
-                </p>
-              </div>
+                </Text>
+              </Stack>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <p className="text-[11px] font-bold uppercase text-bpim-muted">
+              <Stack
+                gap="lg"
+                surface="subtle"
+                padding="xl"
+                radius="card"
+                border="default"
+              >
+                <Text as="p" variant="field-label">
                   {t("settings.profile.privacy.title")}
-                </p>
-                <p className="text-[11px] text-bpim-muted">
+                </Text>
+                <Text as="p" variant="field-hint">
                   {t("settings.profile.privacy.desc1")}
                   <br />
                   {t("settings.profile.privacy.desc2")}
                   <br />
                   {t("settings.profile.privacy.desc3")}
-                </p>
+                </Text>
                 {(
                   [
-                    { key: "showArenaClass", labelKey: "settings.profile.privacy.arenaClass" },
-                    { key: "showArea", labelKey: "settings.profile.privacy.area" },
-                    { key: "showGrade", labelKey: "settings.profile.privacy.grade" },
+                    {
+                      key: "showArenaClass",
+                      labelKey: "settings.profile.privacy.arenaClass",
+                    },
+                    {
+                      key: "showArea",
+                      labelKey: "settings.profile.privacy.area",
+                    },
+                    {
+                      key: "showGrade",
+                      labelKey: "settings.profile.privacy.grade",
+                    },
                   ] as const
                 ).map(({ key, labelKey }) => (
-                  <div key={key} className="flex items-center justify-between">
-                    <span className="text-sm text-bpim-text">{t(labelKey)}</span>
+                  <Inline key={key} gap="none" justify="between">
+                    <Text variant="body">{t(labelKey)}</Text>
                     <Switch
                       checked={arenaPrivacy[key]}
                       onCheckedChange={(checked) =>
                         setArenaPrivacy({ ...arenaPrivacy, [key]: checked })
                       }
-                      className="shrink-0 data-[state=checked]:bg-bpim-primary"
                     />
-                  </div>
+                  </Inline>
                 ))}
-              </div>
+              </Stack>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-bold text-bpim-text">
+              <Inline
+                gap="xl"
+                surface="subtle"
+                padding="xl"
+                radius="card"
+                border="default"
+                justify="between"
+              >
+                <Stack gap="xs">
+                  <Text variant="strong">
                     {t("settings.profile.public.title")}
-                  </span>
-                  <span className="text-[11px] text-bpim-muted">
+                  </Text>
+                  <Text variant="field-hint">
                     {t("settings.profile.public.desc")}
-                  </span>
+                  </Text>
                   {!formData.isPublic && (
-                    <span className="mt-0.5 text-[11px] font-bold text-bpim-danger">
+                    <Text
+                      variant="field-hint"
+                      weight="bold"
+                      color="danger"
+                      marginTop="micro"
+                    >
                       {t("settings.profile.public.warning")}
-                    </span>
+                    </Text>
                   )}
-                </div>
+                </Stack>
                 <Switch
                   checked={formData.isPublic}
                   onCheckedChange={(checked) =>
                     setFormData({ ...formData, isPublic: checked })
                   }
-                  className="shrink-0 data-[state=checked]:bg-bpim-primary"
                 />
-              </div>
+              </Inline>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-bold text-bpim-text">
+              <Inline
+                gap="xl"
+                surface="subtle"
+                padding="xl"
+                radius="card"
+                border="default"
+                justify="between"
+              >
+                <Stack gap="xs">
+                  <Text variant="strong">
                     {t("settings.profile.optionStats.title")}
-                  </span>
-                  <span className="text-[11px] text-bpim-muted">
+                  </Text>
+                  <Text variant="field-hint">
                     {t("settings.profile.optionStats.desc")}
-                  </span>
-                </div>
+                  </Text>
+                </Stack>
                 <Switch
                   checked={formData.optionStats}
                   onCheckedChange={(checked) =>
                     setFormData({ ...formData, optionStats: checked })
                   }
-                  className="shrink-0 data-[state=checked]:bg-bpim-primary"
                 />
-              </div>
+              </Inline>
 
               {!formData.isPublic && <FollowInviteSection />}
               {!formData.isPublic && (
-                <ViewPermissionsSection className="rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4" />
+                <ViewPermissionsSection
+                  surface="subtle"
+                  padding="xl"
+                  radius="card"
+                  border="default"
+                />
               )}
-            </div>
+            </Stack>
           </div>
 
           <DialogFooter className="shrink-0 border-t border-bpim-border px-6 py-4">
             <Button
-              className="h-10 w-full rounded-xl bg-bpim-primary text-sm font-black hover:bg-bpim-primary/90 active:scale-[0.98] disabled:opacity-50"
+              variant="primary"
+              size="lg"
+              activeScale="subtle"
               disabled={!isValid || isSubmitting}
               onClick={handleSubmit}
+              fullWidth
+              weight="black"
             >
               {isSubmitting ? (
                 <>

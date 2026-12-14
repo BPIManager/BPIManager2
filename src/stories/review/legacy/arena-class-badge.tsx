@@ -1,4 +1,5 @@
 import { getArenaClassColor } from "@/utils/arenaClass";
+import Text from "@/components/ui/complex/typography/text";
 
 const SPARKLE_POSITIONS_FREE = [
   { top: "-4px", left: "20%", delay: "0s" },
@@ -29,7 +30,9 @@ const ArenaClassBadge = ({
   const fontSize = contained ? "text-sm" : "text-[9px]";
 
   const badge = (
-    <span
+    <Text
+      variant="inherit"
+      as="span"
       className={`inline-block rounded font-bold ${padding} ${fontSize} text-center`}
       style={{
         background: c.bg,
@@ -39,7 +42,7 @@ const ArenaClassBadge = ({
       }}
     >
       {arenaClass}
-    </span>
+    </Text>
   );
 
   if (!isA1) return badge;
@@ -52,7 +55,9 @@ const ArenaClassBadge = ({
           50% { opacity: 0.6; transform: scale(1); }
         }
       `}</style>
-      <span
+      <Text
+        variant="inherit"
+        as="span"
         className={`relative inline-block${contained ? " overflow-hidden" : ""}`}
       >
         {(contained ? SPARKLE_POSITIONS_CONTAINED : SPARKLE_POSITIONS_FREE).map(
@@ -77,7 +82,7 @@ const ArenaClassBadge = ({
           ),
         )}
         {badge}
-      </span>
+      </Text>
     </>
   );
 };

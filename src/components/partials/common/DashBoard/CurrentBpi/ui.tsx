@@ -27,6 +27,8 @@ import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface HistoricalComparisonData {
   stats?: TotalBpiStats;
@@ -86,22 +88,30 @@ const HistoricalComparison = ({
               : "border-bpim-border bg-bpim-surface-2/60",
           )}
         >
-          <div className="flex items-center gap-2 shrink-0">
+          <Inline gap="md" align="center" noShrink>
             <HistoryIcon className="size-3 text-bpim-muted" />
-            <span className="font-mono text-[11px] font-bold text-bpim-muted">
+            <Text
+              variant="inherit"
+              size="11px"
+              weight="bold"
+              color="muted"
+              family="mono"
+            >
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
-            </span>
-          </div>
-          <div className="flex items-center gap-3 flex-1">
+            </Text>
+          </Inline>
+          <Inline gap="lg" align="center" grow>
             {comparison.isLoading ? (
               <Skeleton className="h-4 w-24" />
             ) : (
               comparison.stats && (
                 <>
-                  <span className="font-mono text-sm text-bpim-muted">
+                  <Text variant="muted" family="mono">
                     {comparison.stats.totalBpi.toFixed(2)}
-                  </span>
-                  <span
+                  </Text>
+                  <Text
+                    variant="inherit"
+                    as="span"
                     className={cn(
                       "flex items-center gap-1 font-mono text-sm font-bold",
                       delta! > 0
@@ -118,26 +128,45 @@ const HistoricalComparison = ({
                     ) : null}
                     {delta! > 0 ? "+" : ""}
                     {delta!.toFixed(2)}
-                  </span>
+                  </Text>
                 </>
               )
             )}
-          </div>
+          </Inline>
           {selectedDate && (
-            <button
+            <Button
               onClick={() => onDateSelect(null)}
-              className="ml-auto p-1 text-bpim-muted hover:text-bpim-danger"
+              foreground="muted"
+              hoverForeground="danger"
+              marginLeft="auto"
+              padding="xs"
             >
               <XIcon className="size-3.5" />
-            </button>
+            </Button>
           )}
         </div>
       ) : (
-        <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-bpim-border/50 py-2.5">
-          <span className="text-[10px] text-bpim-muted/40 font-bold">
+        <Inline
+          height="full"
+          borderStyle="dashed"
+          borderColor="muted"
+          gap="none"
+          align="center"
+          justify="center"
+          radius="lg"
+          border="default"
+          paddingY="comfortable"
+        >
+          <Text
+            as="span"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="muted-40"
+          >
             {t("dashboard.currentBpi.setDateHint")}
-          </span>
-        </div>
+          </Text>
+        </Inline>
       )}
     </div>
   );
@@ -187,16 +216,17 @@ const CurrentBpiCard = ({
         selectedDate && "ring-1 ring-bpim-primary/30 bg-bpim-primary/5",
       )}
     >
-      <div className="flex items-start justify-between">
-        <span className="text-sm font-bold text-bpim-muted">
+      <Inline gap="none" align="start" justify="between">
+        <Text variant="inherit" size="sm" weight="bold" color="muted">
           {t("dashboard.currentBpi.label")}
-        </span>
+        </Text>
 
-        <div className="flex items-center gap-1">
+        <Inline gap="xs" align="center">
           <Button
             variant="ghost"
             size="icon-sm"
-            className="transition-transform active:scale-90"
+            transition="transform"
+            activeScale="xs"
             title={t("dashboard.currentBpi.ratchetHistory.trigger")}
             onClick={() => ratchetHistory.onOpenChange(true)}
           >
@@ -209,27 +239,48 @@ const CurrentBpiCard = ({
                 variant={selectedDate ? "default" : "ghost"}
                 size="icon-sm"
                 aria-label={t("common.openCalendar")}
-                className={cn(
-                  "transition-transform active:scale-90",
-                  selectedDate && "shadow-sm shadow-bpim-primary/20",
-                )}
+                className={cn("", selectedDate && "shadow-bpim-primary/20")}
+                transition={"transform"}
+                activeScale={"xs"}
+                shadow={selectedDate ? "sm" : undefined}
               >
                 <CalendarIcon className="size-4" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-auto p-1 shadow-xl">
               {isActiveDatesLoading ? (
-                <div className="flex h-40 items-center justify-center px-8">
+                <Inline
+                  height="40"
+                  gap="none"
+                  align="center"
+                  justify="center"
+                  paddingX="4xl"
+                >
                   <Skeleton className="h-3 w-24" />
-                </div>
+                </Inline>
               ) : (
-                <div className="flex flex-col">
-                  <div className="mb-2 flex items-center gap-1.5 border-b border-bpim-border px-1 pb-2">
+                <Stack gap="none">
+                  <Inline
+                    borderSide="bottom"
+                    paddingBottom="md"
+                    gap="sm"
+                    align="center"
+                    border="default"
+                    paddingX="xs"
+                    marginBottom="md"
+                  >
                     <HistoryIcon className="size-3 text-bpim-primary" />
-                    <span className="text-xs font-bold text-bpim-text uppercase tracking-tight">
+                    <Text
+                      variant="inherit"
+                      size="xs"
+                      weight="bold"
+                      color="text"
+                      tracking="tight"
+                      transform="uppercase"
+                    >
                       {t("dashboard.currentBpi.compareHistory")}
-                    </span>
-                  </div>
+                    </Text>
+                  </Inline>
 
                   <CalendarPicker
                     activeDates={activeDateSet}
@@ -240,45 +291,72 @@ const CurrentBpiCard = ({
                     }}
                     initialMonth={initialMonth}
                   />
-                </div>
+                </Stack>
               )}
             </PopoverContent>
           </Popover>
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
-      <div className="mt-4 flex flex-row items-start gap-4">
+      <Inline gap="xl" align="start" marginTop="xl">
         <div>
-          <span className="font-mono text-5xl font-bold tabular-nums leading-none tracking-tighter text-bpim-text">
+          <Text
+            variant="inherit"
+            size="5xl"
+            weight="bold"
+            color="text"
+            leading="none"
+            tracking="tighter"
+            family="mono"
+            tabular
+          >
             {bpi.toFixed(2)}
-          </span>
+          </Text>
         </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted">
+        <Stack gap="xs">
+          <Text
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="muted"
+            tracking="widest"
+          >
             {t("dashboard.currentBpi.estimatedRank")}
-          </span>
-          <span className="text-xl font-bold text-bpim-text">
+          </Text>
+          <Text variant="inherit" size="xl" weight="bold" color="text">
             ~{rank.toLocaleString()}
-            <span className="ml-1 text-sm font-normal text-bpim-muted">
+            <Text
+              variant="inherit"
+              size="sm"
+              weight="normal"
+              color="muted"
+              marginStart="xs"
+            >
               {t("dashboard.currentBpi.rankUnit")}
-            </span>
-          </span>
-        </div>
+            </Text>
+          </Text>
+        </Stack>
         {areaRank?.areaRank != null &&
           areaRank.area != null &&
           areaRank.totalInArea != null && (
-            <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold tracking-widest text-bpim-muted">
+            <Stack gap="xs">
+              <Text
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                color="muted"
+                tracking="widest"
+              >
                 {areaRank.area}
-              </span>
+              </Text>
               <AreaRankBadge
                 area={areaRank.area}
                 areaRank={areaRank.areaRank}
                 totalInArea={areaRank.totalInArea}
               />
-            </div>
+            </Stack>
           )}
-      </div>
+      </Inline>
 
       <HistoricalComparison
         bpi={bpi}

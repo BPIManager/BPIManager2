@@ -10,6 +10,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
 
 interface AreaRankBadgeProps {
   area: string;
@@ -95,7 +96,9 @@ export const AreaRankBadge = ({
       )}
       <Tooltip open={open} onOpenChange={setOpen} delayDuration={0}>
         <TooltipTrigger asChild>
-          <span
+          <Text
+            variant="inherit"
+            as="span"
             role="button"
             tabIndex={0}
             onClick={() => setOpen((v) => !v)}
@@ -132,13 +135,19 @@ export const AreaRankBadge = ({
               rank: areaRank,
               total: totalInArea,
             })}
-          </span>
+          </Text>
         </TooltipTrigger>
         <TooltipContent
           side="bottom"
           className="flex flex-col items-center gap-2"
         >
-          <span className="text-center text-xs leading-relaxed">
+          <Text
+            as="span"
+            variant="inherit"
+            align="center"
+            size="xs"
+            leading="relaxed"
+          >
             {tFormat("profile.areaRank.tooltip", {
               area,
               rank: areaRank,
@@ -148,7 +157,7 @@ export const AreaRankBadge = ({
             {t("profile.areaRank.officialNote")}
             <br />
             {t("profile.areaRank.exclusionNote")}
-          </span>
+          </Text>
           <Link
             href={`/ranking/global?area=${encodeURIComponent(area)}`}
             onClick={() => setOpen(false)}

@@ -19,6 +19,8 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { toSegments, type BreakdownMode } from "./breakdown";
 import type { AreaSummaryRow, CountBreakdown } from "./summary";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface SummaryTableProps {
   rows: AreaSummaryRow[];
@@ -52,9 +54,13 @@ const BreakdownBar = ({
             className,
           )}
         >
-          <div
-            className="flex h-full overflow-hidden rounded-full"
+          <Inline
+            height="full"
+            overflow="hidden"
             style={{ width: `${ratio * 100}%` }}
+            gap="none"
+            align="stretch"
+            radius="full"
           >
             {segments.map((seg) => (
               <div
@@ -67,23 +73,30 @@ const BreakdownBar = ({
                 }}
               />
             ))}
-          </div>
+          </Inline>
         </div>
       </TooltipTrigger>
       {segments.length > 0 && (
         <TooltipContent side="top" className="flex-col items-stretch gap-1">
           {segments.map((seg) => (
-            <span key={seg.key} className="flex items-center gap-2 font-mono">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: seg.color }}
-              />
-              <span className="flex-1 text-bpim-muted">{seg.name}</span>
-              <span className="font-bold text-bpim-text">
-                {seg.count}
-                {unit}
-              </span>
-            </span>
+            <Inline asChild align="center" gap="md">
+              <Text key={seg.key} variant="inherit" family="mono">
+                <Text
+                  variant="inherit"
+                  as="span"
+                  noShrink
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: seg.color }}
+                />
+                <Text grow variant="inherit" color="muted">
+                  {seg.name}
+                </Text>
+                <Text variant="inherit" weight="bold" color="text">
+                  {seg.count}
+                  {unit}
+                </Text>
+              </Text>
+            </Inline>
           ))}
         </TooltipContent>
       )}
@@ -105,20 +118,27 @@ const Legend = ({
     present.has(seg.key),
   );
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <Inline gapX="lg" gapY="xs" wrap align="center">
       {items.map((seg) => (
-        <span
-          key={seg.key}
-          className="flex items-center gap-1 text-[10px] font-bold text-bpim-muted"
-        >
-          <span
-            className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: seg.color }}
-          />
-          {seg.label}
-        </span>
+        <Inline asChild align="center" gap="xs">
+          <Text
+            key={seg.key}
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            color="muted"
+          >
+            <Text
+              variant="inherit"
+              as="span"
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: seg.color }}
+            />
+            {seg.label}
+          </Text>
+        </Inline>
       ))}
-    </div>
+    </Inline>
   );
 };
 
@@ -136,16 +156,16 @@ const SummaryTable = ({
 
   if (rows.length === 0) {
     return (
-      <p className="py-6 text-center text-sm text-bpim-muted">
+      <Text paddingY="3xl" as="p" variant="muted" align="center">
         {t("topRankers.summary.empty")}
-      </p>
+      </Text>
     );
   }
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <Stack gap="lg">
+        <Inline gap="lg" wrap align="center" justify="between">
           <Legend rows={rows} mode={mode} />
           <Tabs
             value={mode}
@@ -163,7 +183,7 @@ const SummaryTable = ({
               ]}
             />
           </Tabs>
-        </div>
+        </Inline>
 
         <div className="overflow-x-clip">
           <table className="w-full text-sm">
@@ -197,7 +217,12 @@ const SummaryTable = ({
                         {getTopRankerAreaName(row.areaId)}
                       </td>
                       <td className="py-2 pr-3">
-                        <div className="flex items-center justify-end gap-2 font-mono">
+                        <Inline
+                          textFamily="mono"
+                          gap="md"
+                          align="center"
+                          justify="end"
+                        >
                           <BreakdownBar
                             breakdown={row.breakdown}
                             mode={mode}
@@ -205,18 +230,23 @@ const SummaryTable = ({
                             unit={unit}
                             className="hidden w-24 sm:block"
                           />
-                          <span className="min-w-12 text-right text-bpim-text">
+                          <Text
+                            minWidth="12"
+                            variant="inherit"
+                            color="text"
+                            align="right"
+                          >
                             {row.total}
                             {unit}
-                          </span>
-                        </div>
+                          </Text>
+                        </Inline>
                       </td>
                       <td className="py-2 text-right font-mono text-bpim-text">
                         IIDX{row.bestVersion}
-                        <span className="ml-1 text-bpim-muted">
+                        <Text variant="inherit" color="muted" marginStart="xs">
                           ({row.bestCount}
                           {unit})
-                        </span>
+                        </Text>
                       </td>
                       <td className="py-2 pl-2">
                         <ChevronDown
@@ -230,7 +260,7 @@ const SummaryTable = ({
                     {isOpen && (
                       <tr className="border-b border-bpim-border/50 bg-bpim-surface">
                         <td colSpan={4} className="p-3">
-                          <div className="flex flex-col gap-2">
+                          <Stack gap="md">
                             {TOP_RANKER_VERSIONS.map((v) => {
                               const count = row.byVersion[v] ?? 0;
                               const isCurrent =
@@ -249,9 +279,9 @@ const SummaryTable = ({
                                       "border-bpim-primary bg-bpim-bg/40",
                                   )}
                                 >
-                                  <span className="w-8 text-xs text-bpim-muted">
+                                  <Text width="8" variant="supporting">
                                     v{v}
-                                  </span>
+                                  </Text>
                                   <BreakdownBar
                                     breakdown={
                                       row.breakdownByVersion[v] ?? {
@@ -264,14 +294,18 @@ const SummaryTable = ({
                                     unit={unit}
                                     className="flex-1"
                                   />
-                                  <span className="min-w-12 text-right text-sm font-bold text-bpim-text">
+                                  <Text
+                                    minWidth="12"
+                                    variant="strong"
+                                    align="right"
+                                  >
                                     {count}
                                     {unit}
-                                  </span>
+                                  </Text>
                                 </div>
                               );
                             })}
-                          </div>
+                          </Stack>
                         </td>
                       </tr>
                     )}
@@ -281,7 +315,7 @@ const SummaryTable = ({
             </tbody>
           </table>
         </div>
-      </div>
+      </Stack>
     </TooltipProvider>
   );
 };

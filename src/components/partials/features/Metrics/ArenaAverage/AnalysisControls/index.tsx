@@ -5,11 +5,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Grid, Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const AnalysisControls = ({
   version,
@@ -29,11 +30,19 @@ const AnalysisControls = ({
   const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+      <Grid gap="xl" columns={1} smColumns={3}>
+        <Stack gap="md">
+          <Text
+            paddingX="xs"
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="muted"
+            tracking="widest"
+            transform="uppercase"
+          >
             Version
-          </span>
+          </Text>
           <Select value={version} onValueChange={onVersionChange}>
             <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
               <SelectValue />
@@ -46,12 +55,20 @@ const AnalysisControls = ({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+        <Stack gap="md">
+          <Text
+            paddingX="xs"
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="muted"
+            tracking="widest"
+            transform="uppercase"
+          >
             {t("page.arenaAverage.rank")}
-          </span>
+          </Text>
           <Select value={rank} onValueChange={onRankChange}>
             <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-sm font-bold text-bpim-text">
               <SelectValue />
@@ -64,35 +81,47 @@ const AnalysisControls = ({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+        <Stack gap="md">
+          <Text
+            paddingX="xs"
+            variant="inherit"
+            size="10px"
+            weight="black"
+            color="muted"
+            tracking="widest"
+            transform="uppercase"
+          >
             Level
-          </span>
+          </Text>
           <RadioGroup
             value={level}
             onValueChange={onLevelChange}
             className="flex h-9 items-center gap-8"
           >
             {["11", "12"].map((lv) => (
-              <div key={lv} className="flex items-center gap-2">
+              <Inline key={lv} gap="md" align="center">
                 <RadioGroupItem
                   value={lv}
                   id={`analysis-lv-${lv}`}
                   className="border-bpim-primary"
                 />
-                <Label
+                <Text
+                  as="label"
                   htmlFor={`analysis-lv-${lv}`}
-                  className="cursor-pointer text-sm font-bold text-bpim-text"
+                  cursor="pointer"
+                  size="sm"
+                  weight="bold"
+                  color="text"
                 >
                   ☆{lv}
-                </Label>
-              </div>
+                </Text>
+              </Inline>
             ))}
           </RadioGroup>
-        </div>
-      </div>
+        </Stack>
+      </Grid>
     </div>
   );
 };

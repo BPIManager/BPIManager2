@@ -1,20 +1,35 @@
-import { ELEMENT_LABELS, type ElementId, type ElementSummary } from "@bpim/chart-detect";
+import {
+  ELEMENT_LABELS,
+  type ElementId,
+  type ElementSummary,
+} from "@bpim/chart-detect";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
 import { formatSection, rankElements } from "@/utils/songs/chartElements";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 /** 主な要素 */
 export function MainElements({ summary }: { summary: ElementSummary[] }) {
-  const main = rankElements(summary).flatMap((e) => summary.filter((s) => s.element === e && s.main));
+  const main = rankElements(summary).flatMap((e) =>
+    summary.filter((s) => s.element === e && s.main),
+  );
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-      <h3 className="text-sm font-bold text-bpim-text">主な要素</h3>
-      {main.length === 0 && <p className="text-xs text-bpim-muted">とくに多い要素はありません</p>}
+    <Inline gapX="xl" gapY="sm" wrap align="center">
+      <Text as="h3" variant="strong">
+        主な要素
+      </Text>
+      {main.length === 0 && (
+        <Text as="p" variant="supporting">
+          とくに多い要素はありません
+        </Text>
+      )}
       {main.map((s) => (
-        <p key={s.element} className="text-xs font-bold text-bpim-text">
+        <Text key={s.element} as="p" variant="strong-small">
           {ELEMENT_LABELS[s.element]}
-        </p>
+        </Text>
       ))}
-    </div>
+    </Inline>
   );
 }
 
@@ -27,32 +42,57 @@ interface SelectedSectionsProps {
 const MAX_SECTIONS = 6;
 
 /** 選んだ要素の強い区間（譜面の枠の凡例を兼ねる）。押すと譜面のその小節へ移る */
-export function SelectedSections({ summary, slots, onMeasure }: SelectedSectionsProps) {
+export function SelectedSections({
+  summary,
+  slots,
+  onMeasure,
+}: SelectedSectionsProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <Stack gap="md">
       {slots.map((e, slot) => {
         const s = e && summary.find((x) => x.element === e);
         if (!s) return null;
         return (
-          <div key={e} className="flex flex-wrap items-center gap-1.5">
+          <Inline key={e} gap="sm" wrap align="center">
             <svg width="26" height="16" aria-hidden>
-              <rect x="2" y="2" width="22" height="12" fill="none" strokeWidth="3" strokeDasharray={ELEMENT_SLOTS[slot]!.dash} className={ELEMENT_SLOTS[slot]!.stroke} />
+              <rect
+                x="2"
+                y="2"
+                width="22"
+                height="12"
+                fill="none"
+                strokeWidth="3"
+                strokeDasharray={ELEMENT_SLOTS[slot]!.dash}
+                className={ELEMENT_SLOTS[slot]!.stroke}
+              />
             </svg>
-            <span className="w-20 text-xs font-bold text-bpim-text">{ELEMENT_LABELS[e]}</span>
-            {s.sections.length === 0 && <span className="text-xs text-bpim-muted">強い区間はありません</span>}
+            <Text width="20" variant="strong-small">
+              {ELEMENT_LABELS[e]}
+            </Text>
+            {s.sections.length === 0 && (
+              <Text variant="supporting">強い区間はありません</Text>
+            )}
             {s.sections.slice(0, MAX_SECTIONS).map((section) => (
-              <button
+              <Button
                 key={section.from}
                 type="button"
                 onClick={() => onMeasure(section.from)}
-                className="rounded-md bg-bpim-overlay px-2 py-1 font-mono text-xs text-bpim-text transition-colors hover:bg-bpim-primary/20 focus-visible:outline-2 focus-visible:outline-bpim-primary"
+                textFamily="mono"
+                surface="overlay"
+                textSize="xs"
+                foreground="text"
+                transition="colors"
+                hoverBackground="primary-muted"
+                paddingX="md"
+                paddingY="xs"
+                focusOutline="primary"
               >
                 {formatSection(section)}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Inline>
         );
       })}
-    </div>
+    </Stack>
   );
 }

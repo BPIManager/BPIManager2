@@ -7,6 +7,8 @@ import {
 } from "@/components/partials/common/Songs/SongRankingListRow";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface RankingListProps {
   rankings: SongRankingEntry[];
@@ -58,36 +60,45 @@ export const GlobalRankingView = ({
 }: GlobalRankingViewProps) => {
   const { t, tFormat } = useTranslation();
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       {displayRank > 0 && (
         <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
+          <Inline gap="none" align="center" justify="between">
             <div>
-              <p className="text-md text-bpim-muted">
+              <Text as="p" variant="inherit" size="base" color="muted">
                 {t("ranking.selfRank.outOf")}
                 {totalCount}
                 {t("ranking.selfRank.people")}
-              </p>
+              </Text>
             </div>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            <Text as="div" variant="inherit" align="right">
+              <Text variant="supporting">
                 {highlightedName != null
                   ? tFormat("ranking.selfRank.userLabel", {
                       name: highlightedName,
                     })
                   : t("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{displayRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Text
+                as="div"
+                variant="inherit"
+                family="mono"
+                size="xl"
+                weight="bold"
+                color="text"
+              >
+                <Text variant="inherit" color="primary">
+                  {displayRank}
+                </Text>
+                <Text variant="inherit" size="sm" marginStart="micro">
                   {t("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
+                </Text>
+              </Text>
+            </Text>
+          </Inline>
         </div>
       )}
       <RankingList {...listProps} />
-    </div>
+    </Stack>
   );
 };

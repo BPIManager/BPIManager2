@@ -32,6 +32,8 @@ import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanne
 import dayjs from "@/lib/dayjs";
 import PerformanceTab from "../Performance";
 import LogRadarGrowth from "../LogRadarGrowth";
+import { Stack, Grid } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const LogsDetailContent = ({
   userId,
@@ -177,7 +179,7 @@ const LogsDetailContent = ({
   const rankData = getRankDistribution(details.songs);
 
   return (
-    <div className="flex flex-col gap-6 w-full">
+    <Stack gap="3xl" fullWidth>
       <LogNavigator
         pagination={details.pagination}
         type={type as "batch" | "daily" | "weekly" | "monthly"}
@@ -228,7 +230,14 @@ const LogsDetailContent = ({
         onValueChange={handleTabChange}
         className="w-full"
       >
-        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <Stack
+          gap="lg"
+          fullWidth
+          rowAt="sm"
+          rowAlign="center"
+          rowJustify="between"
+          smGap="xl"
+        >
           {/* タブは文字幅に合わせて並べ、狭い画面で収まらない場合は横スクロールにして重なりを防ぐ */}
           <AppTabsList
             visual="minimal"
@@ -237,11 +246,21 @@ const LogsDetailContent = ({
               gridTemplateColumns: `repeat(${showPerformanceTab ? 3 : 2}, max-content)`,
             }}
           >
-            <AppTabsTrigger visual="minimal" value="summary" className="whitespace-nowrap px-3">
+            <AppTabsTrigger
+              visual="minimal"
+              value="summary"
+              className="whitespace-nowrap px-3"
+            >
               {t("logs.detail.tab.summary")}
             </AppTabsTrigger>
-            <AppTabsTrigger visual="minimal" value="songs" className="whitespace-nowrap px-3">
-              {tFormat("logs.detail.tab.songs", { count: details.songs.length })}
+            <AppTabsTrigger
+              visual="minimal"
+              value="songs"
+              className="whitespace-nowrap px-3"
+            >
+              {tFormat("logs.detail.tab.songs", {
+                count: details.songs.length,
+              })}
             </AppTabsTrigger>
             {showPerformanceTab && (
               <AppTabsTrigger
@@ -259,15 +278,19 @@ const LogsDetailContent = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-full border-bpim-border bg-transparent px-4 text-xs font-bold hover:bg-bpim-overlay/50"
+                borderColor="default"
+                background="transparent"
+                hoverBackground="overlay-muted"
+                paddingX="xl"
                 onClick={() => setIsModalOpen(true)}
+                weight="bold"
               >
                 <XIcon className="mr-2 h-4 w-4" />
                 {t("logs.detail.share")}
               </Button>
             </div>
           )}
-        </div>
+        </Stack>
 
         <TabsContent
           value="summary"
@@ -284,7 +307,7 @@ const LogsDetailContent = ({
                 onOpenList={handleOpenList}
               />
             )}
-            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid gap="xl" columns={1} lgColumns={2} marginTop="xl">
               <DistributionChart
                 title={t("logs.detail.bpiDist")}
                 myData={bpiData}
@@ -304,8 +327,8 @@ const LogsDetailContent = ({
                 isLoading={isLoading}
                 getColor={(l) => RANK_COLORS[l]}
               />
-            </div>
-            <div className="mt-4">
+            </Grid>
+            <Text as="div" variant="inherit" marginTop="xl">
               <LogRadarGrowth
                 userId={userId}
                 version={version}
@@ -314,7 +337,7 @@ const LogsDetailContent = ({
                 groupedBy={groupedBy}
                 onOpenCategoryList={handleOpenRadarCategory}
               />
-            </div>
+            </Text>
           </div>
           <div
             ref={rankRef}
@@ -403,7 +426,7 @@ const LogsDetailContent = ({
           isLatest={!details.pagination.next}
         />
       )}
-    </div>
+    </Stack>
   );
 };
 

@@ -13,6 +13,8 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export interface CurvePoint {
   bpi: number;
@@ -46,8 +48,12 @@ const CurveTooltip = ({
   const d = payload[0].payload;
   return (
     <div className="rounded-lg border border-bpim-border bg-bpim-bg px-3 py-2 text-xs shadow-xl">
-      <p className="font-mono font-bold text-bpim-text">BPI {d.bpi}</p>
-      <p className="font-mono text-bpim-muted">{Math.round(d.score)}</p>
+      <Text variant="inherit" as="p" weight="bold" color="text" family="mono">
+        BPI {d.bpi}
+      </Text>
+      <Text variant="inherit" as="p" color="muted" family="mono">
+        {Math.round(d.score)}
+      </Text>
     </div>
   );
 };
@@ -97,7 +103,10 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
     <div>
       <ResponsiveContainer width="100%" height={360}>
         <LineChart margin={{ top: 10, right: 20, bottom: 30, left: 10 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="rgba(255,255,255,0.05)"
+          />
           <XAxis
             dataKey="score"
             type="number"
@@ -131,7 +140,8 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
               <CurveTooltip
                 active={props.active}
                 payload={
-                  props.payload as unknown as CurveTooltipPayloadItem[] | undefined
+                  props.payload as unknown as
+                    CurveTooltipPayloadItem[] | undefined
                 }
               />
             )}
@@ -179,21 +189,37 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
           )}
         </LineChart>
       </ResponsiveContainer>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-bpim-primary" />
-          {t("newBpi.table.currentBpi")}
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-amber-500" />
-          {t("newBpi.table.newBpi")}
-        </span>
-        {userPoint && (
-          <span className="flex items-center gap-1">
-            {t("newBpi.chart.userPoint")}
-          </span>
-        )}
-      </div>
+      <Inline asChild wrap align="center" gapX="xl" gapY="xs">
+        <Text as="div" variant="caption" marginTop="md">
+          <Inline asChild gap="xs" align="center">
+            <span>
+              <Text
+                variant="inherit"
+                as="span"
+                display="inline-block"
+                className="h-2 w-2 rounded-full bg-bpim-primary"
+              />
+              {t("newBpi.table.currentBpi")}
+            </span>
+          </Inline>
+          <Inline asChild gap="xs" align="center">
+            <span>
+              <Text
+                variant="inherit"
+                as="span"
+                display="inline-block"
+                className="h-2 w-2 rounded-full bg-amber-500"
+              />
+              {t("newBpi.table.newBpi")}
+            </span>
+          </Inline>
+          {userPoint && (
+            <Inline asChild gap="xs" align="center">
+              <span>{t("newBpi.chart.userPoint")}</span>
+            </Inline>
+          )}
+        </Text>
+      </Inline>
     </div>
   );
 }

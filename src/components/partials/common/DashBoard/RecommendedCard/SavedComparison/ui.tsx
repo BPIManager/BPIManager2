@@ -9,6 +9,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { cn } from "@/lib/utils";
 import type { SongWithScore } from "@/types/songs/score";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export const PanelMessage = ({
   icon,
@@ -17,10 +19,12 @@ export const PanelMessage = ({
   icon?: ReactNode;
   children: ReactNode;
 }) => (
-  <div className="flex items-center justify-center gap-2 p-6 text-sm text-bpim-muted">
-    {icon}
-    {children}
-  </div>
+  <Inline asChild align="center" justify="center" gap="md" padding="3xl">
+    <Text as="div" variant="muted">
+      {icon}
+      {children}
+    </Text>
+  </Inline>
 );
 
 type Row = SongWithScore & { remaining: number };
@@ -41,12 +45,17 @@ const SavedComparisonRow = ({
         "hover:bg-bpim-overlay/50",
       )}
     >
-      <div className={cn("absolute inset-y-0 left-0 z-10 w-1", getLampClass(row.clearState))} />
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-sm font-bold tracking-tight text-bpim-text">
+      <div
+        className={cn(
+          "absolute inset-y-0 left-0 z-10 w-1",
+          getLampClass(row.clearState),
+        )}
+      />
+      <Stack gap="micro" minWidth="0">
+        <Text variant="strong" tracking="tight" truncate>
           {row.title}
-        </span>
-        <div className="flex items-center gap-1.5">
+        </Text>
+        <Inline gap="sm" align="center">
           <Badge
             className={cn(
               "flex h-3.5 items-center rounded-sm border-none px-1 text-[9px] text-white",
@@ -55,28 +64,48 @@ const SavedComparisonRow = ({
           >
             {String(row.difficulty).charAt(0).toUpperCase()}
           </Badge>
-          <span className="text-[10px] font-bold text-bpim-muted">
+          <Text variant="inherit" size="10px" weight="bold" color="muted">
             ☆{row.difficultyLevel}
-          </span>
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center gap-4 font-mono">
-        <div className="flex flex-col items-end">
-          <span className="text-[9px] font-bold leading-none text-bpim-subtle">EX</span>
-          <span className="text-sm font-bold leading-tight text-bpim-text">
+          </Text>
+        </Inline>
+      </Stack>
+      <Inline textFamily="mono" gap="xl" align="center" noShrink>
+        <Stack gap="none" align="end">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="subtle"
+            leading="none"
+          >
+            EX
+          </Text>
+          <Text variant="strong" leading="tight">
             {row.exScore}
-          </span>
-        </div>
-        <div className="flex flex-col items-end">
-          <span className="text-[9px] font-bold leading-none text-bpim-warning">
+          </Text>
+        </Stack>
+        <Stack gap="none" align="end">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="warning"
+            leading="none"
+          >
             {t("dashboard.ranking.toBeat")}
-          </span>
-          <span className="text-sm font-bold leading-tight text-bpim-warning">
+          </Text>
+          <Text
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            color="warning"
+            leading="tight"
+          >
             {row.remaining}
             {t("dashboard.ranking.scoreUnit")}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </Stack>
+      </Inline>
     </div>
   );
 };
@@ -98,12 +127,37 @@ export const SavedComparisonList = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex max-h-125 flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-      <div className="sticky top-0 z-20 border-b border-bpim-border bg-bpim-surface-1/60 backdrop-blur-sm px-3 py-1.5 text-[10px] font-bold text-bpim-subtle flex items-center justify-between gap-2">
-        <span className="min-w-0 truncate">
+    <Stack
+      maxHeight="125"
+      scrollbar="thin"
+      scrollbarThumb="white-soft"
+      scrollbarTrack="transparent"
+      gap="none"
+      scrollable
+    >
+      <Inline
+        position="sticky"
+        borderSide="bottom"
+        textSize="10px"
+        top="0"
+        zIndex="20"
+        background="surface-1-faint"
+        backdropBlur="sm"
+        textWeight="bold"
+        foreground="subtle"
+        gap="md"
+        align="center"
+        justify="between"
+        border="default"
+        paddingX="lg"
+        paddingY="sm"
+      >
+        <Text as="span" variant="inherit" minWidth="0" truncate>
           {t("dashboard.ranking.savedTarget")}
-          <span className="ml-1 text-bpim-text">{label}</span>
-        </span>
+          <Text variant="inherit" color="text" marginStart="xs">
+            {label}
+          </Text>
+        </Text>
         <Link
           href={href}
           className="flex shrink-0 items-center gap-0.5 text-bpim-primary hover:underline"
@@ -111,13 +165,13 @@ export const SavedComparisonList = ({
           {t("dashboard.ranking.openCompare")}
           <ChevronRight className="h-3.5 w-3.5" />
         </Link>
-      </div>
+      </Inline>
       {isLoading ? (
-        <div className="flex flex-col gap-2 p-3">
+        <Stack gap="md" padding="lg">
           {[...Array(5)].map((_, i) => (
             <Skeleton key={i} className="h-10 w-full" />
           ))}
-        </div>
+        </Stack>
       ) : isError ? (
         <PanelMessage>{t("analytics.saved.toastError")}</PanelMessage>
       ) : rows.length === 0 ? (
@@ -131,6 +185,6 @@ export const SavedComparisonList = ({
           />
         ))
       )}
-    </div>
+    </Stack>
   );
 };

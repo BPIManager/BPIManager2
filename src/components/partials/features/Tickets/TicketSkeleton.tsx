@@ -1,47 +1,62 @@
+import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 export function SongCardSkeleton() {
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3 animate-pulse">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+    <Stack
+      animation="pulse"
+      gap="lg"
+      radius="lg"
+      border="default"
+      surface="base"
+      padding="xl"
+    >
+      <Inline gap="md" align="start" justify="between">
+        <Stack gap="sm" grow minWidth="0">
           <div className="h-3 w-20 rounded bg-bpim-overlay" />
           <div className="h-4 w-3/4 rounded bg-bpim-overlay" />
-          <div className="flex gap-1.5">
+          <Inline gap="sm" align="stretch">
             <div className="h-5 w-20 rounded bg-bpim-overlay" />
             <div className="h-5 w-20 rounded bg-bpim-overlay" />
-          </div>
-        </div>
-        <div className="flex flex-col items-end gap-1 shrink-0">
+          </Inline>
+        </Stack>
+        <Stack gap="xs" align="end" noShrink>
           <div className="h-3 w-10 rounded bg-bpim-overlay" />
           <div className="h-5 w-14 rounded bg-bpim-overlay" />
           <div className="h-3 w-16 rounded bg-bpim-overlay" />
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
+        </Stack>
+      </Inline>
+      <Inline gap="none" align="center" justify="between">
         <div className="h-3 w-32 rounded bg-bpim-overlay" />
         <div className="h-3 w-20 rounded bg-bpim-overlay" />
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 }
 
 export function TicketCardSkeleton() {
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 flex flex-col gap-4 animate-pulse">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
+    <Stack
+      animation="pulse"
+      gap="xl"
+      radius="card"
+      border="default"
+      surface="background"
+      padding="2xl"
+    >
+      <Inline gap="lg" wrap align="center" justify="between">
+        <Stack gap="md">
+          <Inline gap="md" align="center">
             <div className="h-5 w-24 rounded bg-bpim-overlay" />
             <div className="h-5 w-28 rounded bg-bpim-overlay" />
-          </div>
+          </Inline>
           <div className="h-3 w-36 rounded bg-bpim-overlay" />
-        </div>
+        </Stack>
         <div className="h-8 w-44 rounded bg-bpim-overlay" />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+      </Inline>
+      <Grid gap="lg" columns={1} smColumns={2} xlColumns={3}>
         {Array.from({ length: 6 }).map((_, i) => (
           <SongCardSkeleton key={i} />
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 }

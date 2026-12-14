@@ -14,6 +14,8 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { ArenaRankEntry } from "@/types/siteStats";
 import { AlertCircleIcon } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
 
 function ArenaRankComparison({
   selfReported,
@@ -22,8 +24,8 @@ function ArenaRankComparison({
 }) {
   const selfReportedByVersion = selfReported ?? {};
   const { t } = useTranslation();
-  const availableVersions = versionsNonDisabledCollection.filter(
-    (v) => selfReportedByVersion[v.value]?.some((e) => e.count > 0),
+  const availableVersions = versionsNonDisabledCollection.filter((v) =>
+    selfReportedByVersion[v.value]?.some((e) => e.count > 0),
   );
   const [version, setVersion] = useState<string>(
     selfReportedByVersion[arenaDataVersion]
@@ -45,10 +47,10 @@ function ArenaRankComparison({
 
   return (
     <DashboardCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
+      <Inline gap="none" align="center" justify="between" marginBottom="lg">
+        <Text as="h3" variant="section-eyebrow">
           {t("siteInfo.arenaRank.title")}
-        </h3>
+        </Text>
         <Select value={version} onValueChange={setVersion}>
           <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
             <SelectValue />
@@ -61,29 +63,62 @@ function ArenaRankComparison({
             ))}
           </SelectContent>
         </Select>
-      </div>
+      </Inline>
 
       {isError ? (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" variant="supporting">
           {t("siteInfo.arenaCompare.notGenerated")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-2">
-          <div className="grid grid-cols-[48px_1fr_52px_52px_52px] gap-x-3 px-1">
-            <span className="text-[8px] font-bold uppercase text-bpim-muted">
+        <Stack gap="md">
+          <Grid templateColumns="arena-rank" gapX="lg" paddingX="xs">
+            <Text
+              variant="inherit"
+              size="8px"
+              weight="bold"
+              color="muted"
+              transform="uppercase"
+            >
               {t("siteInfo.arenaCompare.rank")}
-            </span>
-            <span className="text-[9px] font-bold uppercase text-bpim-muted" />
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text
+              variant="inherit"
+              size="9px"
+              weight="bold"
+              color="muted"
+              transform="uppercase"
+            />
+            <Text
+              variant="inherit"
+              size="8px"
+              weight="bold"
+              color="muted"
+              align="right"
+              transform="uppercase"
+            >
               BPIM2
-            </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text
+              variant="inherit"
+              size="8px"
+              weight="bold"
+              color="muted"
+              align="right"
+              transform="uppercase"
+            >
               {t("siteInfo.arenaCompare.allPlayers")}
-            </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text
+              variant="inherit"
+              size="8px"
+              weight="bold"
+              color="muted"
+              align="right"
+              transform="uppercase"
+            >
               {t("siteInfo.arenaCompare.coverage")}
-            </span>
-          </div>
+            </Text>
+          </Grid>
           {entries.map((entry) => {
             const bpim2 = entry.count;
             const off = officialMap.get(entry.rank) ?? 0;
@@ -94,20 +129,34 @@ function ArenaRankComparison({
             const offPct = (off / maxOfficial) * 100;
 
             return (
-              <div
+              <Grid
                 key={entry.rank}
-                className="grid grid-cols-[48px_1fr_52px_52px_52px] items-center gap-x-3"
+                templateColumns="arena-rank"
+                gapX="lg"
+                align="center"
               >
-                <span
-                  className="inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-black"
-                  style={{
-                    backgroundColor: color.bg,
-                    color: color.text,
-                    border: `1px solid ${color.border}`,
-                  }}
+                <Inline
+                  asChild
+                  inline
+                  align="center"
+                  justify="center"
+                  paddingX="sm"
+                  paddingY="micro"
                 >
-                  {entry.rank}
-                </span>
+                  <Text
+                    className="rounded"
+                    style={{
+                      backgroundColor: color.bg,
+                      color: color.text,
+                      border: `1px solid ${color.border}`,
+                    }}
+                    variant="inherit"
+                    size="10px"
+                    weight="black"
+                  >
+                    {entry.rank}
+                  </Text>
+                </Inline>
 
                 <div className="relative h-4 overflow-hidden rounded-sm bg-bpim-surface-2">
                   {!isLoading && off > 0 && (
@@ -127,30 +176,39 @@ function ArenaRankComparison({
                   )}
                 </div>
 
-                <span className="text-right font-mono text-xs font-bold text-bpim-text">
+                <Text variant="strong-small" align="right" family="mono">
                   {bpim2.toLocaleString()}
-                </span>
-                <span className="text-right font-mono text-xs font-bold text-bpim-text">
+                </Text>
+                <Text variant="strong-small" align="right" family="mono">
                   {off.toLocaleString()}
-                </span>
-                <span className="text-right font-mono text-xs font-bold text-bpim-muted">
+                </Text>
+                <Text variant="muted-strong-small" align="right" family="mono">
                   {isLoading
                     ? "..."
                     : coverage != null
                       ? `${coverage.toFixed(1)}%`
                       : "-"}
-                </span>
-              </div>
+                </Text>
+              </Grid>
             );
           })}
-        </div>
+        </Stack>
       )}
-      <div className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 text-xs text-bpim-muted mt-2">
-        <AlertCircleIcon size={12} className="shrink-0" />
-        <span>
-          {t("siteInfo.arenaCompare.note")}
-        </span>
-      </div>
+      <Inline
+        asChild
+        align="center"
+        gap="md"
+        radius="lg"
+        border="default"
+        surface="base"
+        paddingX="lg"
+        paddingY="md"
+      >
+        <Text as="div" variant="supporting" marginTop="md">
+          <AlertCircleIcon size={12} className="shrink-0" />
+          <span>{t("siteInfo.arenaCompare.note")}</span>
+        </Text>
+      </Inline>
     </DashboardCard>
   );
 }

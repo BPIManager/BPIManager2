@@ -8,7 +8,9 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Copy, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import Text from "@/components/ui/complex/typography/text";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 /**
  * 非公開設定中のみ表示する、フォロー招待URLの発行・再発行セクション。プロフィール公開トグルの直下に置き、表示可否は呼び出し元が判断する。
@@ -51,17 +53,23 @@ export default function FollowInviteSection() {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-[11px] font-bold uppercase text-bpim-muted">
+    <Stack
+      surface="subtle"
+      padding="xl"
+      radius="card"
+      border="default"
+      gap="lg"
+    >
+      <Stack gap="xs">
+        <Text as="p" variant="field-label">
           {t("settings.followInvite.title")}
-        </p>
-        <p className="text-[11px] text-bpim-muted">
+        </Text>
+        <Text as="p" variant="field-hint">
           {t("settings.followInvite.desc")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
 
-      <div className="flex items-center">
+      <Inline gap="none" align="center">
         <Input
           value={inviteUrl}
           placeholder={
@@ -75,17 +83,26 @@ export default function FollowInviteSection() {
             type="button"
             variant="secondary"
             aria-label={t("settings.followInvite.copy")}
-            className="h-9 rounded-none border-y border-bpim-border px-3 hover:bg-bpim-overlay"
+            borderSide="y"
+            borderColor="default"
+            hoverBackground="overlay-base"
+            paddingX="lg"
             onClick={copyToClipboard}
+            size="lg"
           >
             <Copy className="h-4 w-4" />
           </Button>
         )}
         <Button
           type="button"
-          className="h-9 shrink-0 rounded-l-none px-4 text-xs font-bold"
+          size="sm"
+          height="9"
+          noShrink
+          paddingX="xl"
           disabled={isLoading}
           onClick={handleGenerateClick}
+          weight="bold"
+          shape="joinedLeft"
         >
           {isLoading ? (
             <LoadingSpinner size="sm" />
@@ -96,7 +113,7 @@ export default function FollowInviteSection() {
           )}
           {token && t("settings.followInvite.reissue")}
         </Button>
-      </div>
+      </Inline>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -108,6 +125,6 @@ export default function FollowInviteSection() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </div>
+    </Stack>
   );
 }

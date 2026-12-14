@@ -7,6 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
+import { Button } from "@/components/ui/button";
 
 /** 一度閉じたら対象月の間は再表示しないためのキープレフィックス。月ごとに対象期間が変わるため末尾に対象月を付与する。 */
 const DISMISSED_KEY_PREFIX = "bpim2-monthly-review-notice-dismissed-v1";
@@ -67,14 +68,21 @@ function MonthlyReviewNotice() {
           <ArrowRight className="h-3 w-3" />
         </Link>
       </AlertDescription>
-      <button
+      <Button
         type="button"
         onClick={dismiss}
         aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
-        className="absolute right-2 top-2 rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-bg/60 hover:text-bpim-text"
+        right="2"
+        top="2"
+        position="absolute"
+        foreground="muted"
+        transition="colors"
+        hoverBackground="background-soft"
+        hoverForeground="text"
+        padding="xs"
       >
         <X className="h-4 w-4" />
-      </button>
+      </Button>
     </Alert>
   );
 }

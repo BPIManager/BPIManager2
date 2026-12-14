@@ -1,9 +1,10 @@
 import { Film } from "lucide-react";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 /** 何を送り、何を送らないか */
 const POINTS = ["what", "why", "not", "where"] as const;
@@ -16,27 +17,42 @@ export default function VideoAnalysisStatsUi() {
   const consent = useStatsConsent();
   // id は、動画分析の画面の「設定で変更」から、この欄へ飛ぶのに使う
   return (
-    <section id="video-analysis-stats" className="mt-4 flex scroll-mt-20 flex-col gap-4 rounded-xl border border-bpim-border bg-bpim-bg p-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <Film className="h-4 w-4" aria-hidden />
-            <h2 className="font-bold">{t("settings.videoAnalysisStats.title")}</h2>
-          </div>
-          <p className="text-sm text-bpim-muted">{t("settings.videoAnalysisStats.desc")}</p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Switch id="video-analysis-stats-switch" checked={consent === true} onCheckedChange={setStatsConsent} />
-          <Label htmlFor="video-analysis-stats-switch" className="text-sm">
-            {t("videoAnalysis.stats.agree")}
-          </Label>
-        </div>
-      </div>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-xs text-bpim-muted">
-        {POINTS.map((p) => (
-          <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
-        ))}
-      </ul>
-    </section>
+    <Stack asChild gap="xl">
+      <section
+        id="video-analysis-stats"
+        className="mt-4 scroll-mt-20 rounded-xl border border-bpim-border bg-bpim-bg p-6"
+      >
+        <Stack gap="xl" rowAt="md" rowAlign="start" rowJustify="between">
+          <Stack gap="xs">
+            <Inline foreground="primary" gap="md" align="center">
+              <Film className="h-4 w-4" aria-hidden />
+              <Text variant="inherit" as="h2" weight="bold">
+                {t("settings.videoAnalysisStats.title")}
+              </Text>
+            </Inline>
+            <Text as="p" variant="muted">
+              {t("settings.videoAnalysisStats.desc")}
+            </Text>
+          </Stack>
+          <Inline gap="md" align="center" noShrink>
+            <Switch
+              id="video-analysis-stats-switch"
+              checked={consent === true}
+              onCheckedChange={setStatsConsent}
+            />
+            <Text as="label" htmlFor="video-analysis-stats-switch" size="sm">
+              {t("videoAnalysis.stats.agree")}
+            </Text>
+          </Inline>
+        </Stack>
+        <Stack asChild gap="xs">
+          <ul className="list-disc pl-5 text-xs text-bpim-muted">
+            {POINTS.map((p) => (
+              <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
+            ))}
+          </ul>
+        </Stack>
+      </section>
+    </Stack>
   );
 }

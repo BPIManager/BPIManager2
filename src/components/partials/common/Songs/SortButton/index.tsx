@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 interface SortButtonProps {
   active: boolean;
   icon: React.ReactNode;
@@ -7,17 +8,25 @@ interface SortButtonProps {
 
 function SortButton({ active, icon, label, onClick }: SortButtonProps) {
   return (
-    <button
+    <Button
       onClick={onClick}
-      className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
-        active
-          ? "bg-bpim-primary text-bpim-bg"
-          : "bg-bpim-overlay text-bpim-muted hover:text-bpim-text"
-      }`}
+      display={"flex"}
+      align={"center"}
+      gap={"xs"}
+      radius={"full"}
+      paddingX={"comfortable"}
+      paddingY={"xs"}
+      textSize={"11px"}
+      textWeight={"bold"}
+      transition={"colors"}
+      background={active ? "primary" : undefined}
+      foreground={!active ? "muted" : active ? "background" : undefined}
+      surface={!active ? "overlay" : undefined}
+      hoverForeground={!active ? "text" : undefined}
     >
       {icon}
       {label}
-    </button>
+    </Button>
   );
 }
 

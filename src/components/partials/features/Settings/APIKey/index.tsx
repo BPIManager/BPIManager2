@@ -9,6 +9,8 @@ import { toast } from "sonner";
 import { Key, Copy, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export default function ApiKeyUi() {
   const { keyInfo, generate, isLoading } = useApiKey();
@@ -44,38 +46,59 @@ export default function ApiKeyUi() {
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
+    <Stack
+      gap="3xl"
+      radius="card"
+      border="default"
+      surface="background"
+      padding="3xl"
+      marginTop="xl"
+      rowAt="md"
+      rowAlign="center"
+      rowJustify="between"
+    >
+      <Stack gap="xs">
+        <Inline foreground="primary" gap="md" align="center">
           <Key className="h-4 w-4" />
-          <span className="font-bold">{t("settings.apiKey.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
+          <Text variant="inherit" weight="bold">
+            {t("settings.apiKey.title")}
+          </Text>
+        </Inline>
+        <Text as="p" variant="muted">
           {t("settings.apiKey.desc")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
 
-      <div className="flex w-full flex-col gap-2 md:w-auto">
-        <div className="flex w-full items-center md:w-112.5">
+      <Stack mdWidth="auto" gap="md" fullWidth>
+        <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
           <Input
             value={rawKey || keyInfo?.key || ""}
-            placeholder={isLoading ? "Loading..." : t("settings.apiKey.notIssued")}
+            placeholder={
+              isLoading ? "Loading..." : t("settings.apiKey.notIssued")
+            }
             readOnly
             className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
           />
           {(rawKey || keyInfo?.exists) && (
             <Button
               variant="secondary"
-              className="h-9 rounded-none border-y border-bpim-border px-3 hover:bg-bpim-overlay"
+              borderSide="y"
+              borderColor="default"
+              hoverBackground="overlay-base"
+              paddingX="lg"
               onClick={copyToClipboard}
+              size="lg"
             >
               <Copy className="h-4 w-4" />
             </Button>
           )}
           <Button
-            className="h-9 rounded-l-none px-6 font-bold"
+            paddingX="3xl"
             disabled={isLoading}
             onClick={handleGenerateClick}
+            size="lg"
+            weight="bold"
+            shape="joinedLeft"
           >
             {isLoading ? (
               <LoadingSpinner size="sm" />
@@ -86,13 +109,19 @@ export default function ApiKeyUi() {
             )}
             {keyInfo?.exists && t("settings.apiKey.reissue")}
           </Button>
-        </div>
+        </Inline>
         {rawKey && (
-          <p className="text-[10px] font-bold text-bpim-warning">
+          <Text
+            variant="inherit"
+            as="p"
+            size="10px"
+            weight="bold"
+            color="warning"
+          >
             {t("settings.apiKey.warning")}
-          </p>
+          </Text>
         )}
-      </div>
+      </Stack>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -104,6 +133,6 @@ export default function ApiKeyUi() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </div>
+    </Stack>
   );
 }

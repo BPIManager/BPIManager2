@@ -1,5 +1,7 @@
 import type { TopSongImproved } from "@/types/stats/monthlyReview";
 import { DIFF_COLORS, DIFF_LABELS } from "./constants";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 function SongRow({
   rank,
@@ -14,58 +16,91 @@ function SongRow({
 }) {
   const diffColor = DIFF_COLORS[song.difficulty] ?? "#94a3b8";
   return (
-    <div
-      className="flex flex-col gap-1 rounded-xl px-4 py-3"
+    <Stack
       style={{
         background: "rgba(255,255,255,0.06)",
         border: "1px solid rgba(255,255,255,0.1)",
         animation: `radarRow 0.4s ease-out ${delay}s both`,
       }}
+      gap="xs"
+      radius="card"
+      paddingX="xl"
+      paddingY="lg"
     >
-      <div className="flex items-center gap-2">
-        <span
-          className="w-5 shrink-0 text-right text-xs font-black tabular-nums"
+      <Inline gap="md" align="center">
+        <Text
+          width="5"
           style={{ color: rank <= 3 ? accent : "rgba(255,255,255,0.3)" }}
+          variant="inherit"
+          size="xs"
+          weight="black"
+          align="right"
+          noShrink
+          tabular
         >
           {rank}
-        </span>
-        <span
-          className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black"
+        </Text>
+        <Text
+          paddingX="sm"
+          paddingY="micro"
+          className="rounded"
           style={{ background: `${diffColor}33`, color: diffColor }}
+          variant="inherit"
+          size="9px"
+          weight="black"
+          noShrink
         >
           {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-        </span>
-        <span
-          className="flex-1 text-sm font-bold leading-snug"
+        </Text>
+        <Text
+          grow
           style={{ color: "rgba(255,255,255,0.92)", wordBreak: "break-all" }}
+          variant="inherit"
+          size="sm"
+          weight="bold"
+          leading="snug"
         >
           {song.title}
-        </span>
-      </div>
-      <div className="flex items-center gap-1.5 pl-7">
-        <span
-          className="font-mono text-xs tabular-nums"
+        </Text>
+      </Inline>
+      <Inline paddingLeft="7" gap="sm" align="center">
+        <Text
           style={{ color: "rgba(255,255,255,0.45)" }}
+          variant="inherit"
+          size="xs"
+          family="mono"
+          tabular
         >
           {song.bpiBefore.toFixed(2)}
-        </span>
-        <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.25)" }}>
+        </Text>
+        <Text
+          style={{ color: "rgba(255,255,255,0.25)" }}
+          variant="inherit"
+          size="10px"
+        >
           →
-        </span>
-        <span
-          className="font-mono text-sm font-bold tabular-nums"
+        </Text>
+        <Text
           style={{ color: accent }}
+          variant="inherit"
+          size="sm"
+          weight="bold"
+          family="mono"
+          tabular
         >
           {song.bpiAfter.toFixed(2)}
-        </span>
-        <span
-          className="ml-1 text-xs font-bold"
+        </Text>
+        <Text
           style={{ color: `${accent}dd` }}
+          variant="inherit"
+          size="xs"
+          weight="bold"
+          marginStart="xs"
         >
           +{song.diff.toFixed(2)}
-        </span>
-      </div>
-    </div>
+        </Text>
+      </Inline>
+    </Stack>
   );
 }
 

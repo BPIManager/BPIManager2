@@ -1,12 +1,13 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 function NotesSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
+    <Stack gap="md">
       {Array.from({ length: 3 }).map((_, i) => (
         <Skeleton key={i} className="h-20 w-full rounded-xl" />
       ))}
-    </div>
+    </Stack>
   );
 }
 

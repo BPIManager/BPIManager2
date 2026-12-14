@@ -11,6 +11,9 @@ import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const UserRecommendationCard = ({
   user,
@@ -52,17 +55,41 @@ const UserRecommendationCard = ({
   const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <button
+    <Button
       onClick={onClick}
       className={cn(
-        "group relative flex w-full flex-row items-stretch justify-between gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        user.role
-          ? cn(
-              "bg-bpim-bg/80 hover:bg-bpim-surface-2/90",
-              getRoleCardStyle(user.role),
-            )
-          : "border-bpim-border bg-bpim-bg/80 hover:border-bpim-border hover:bg-bpim-surface-2/90",
+        "items-stretch duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
+        user.role ? cn("", getRoleCardStyle(user.role)) : "",
       )}
+      group={true}
+      position={"relative"}
+      display={"flex"}
+      fullWidth={true}
+      direction={"row"}
+      justify={"between"}
+      gap={"lg"}
+      overflow={"hidden"}
+      radius={"prominent"}
+      borderSide={"all"}
+      padding={"lg"}
+      textAlign={"left"}
+      transition={"all"}
+      background={
+        !user.role
+          ? "background-translucent"
+          : user.role
+            ? "background-translucent"
+            : undefined
+      }
+      hoverBackground={
+        !user.role
+          ? "surface-2-soft-90"
+          : user.role
+            ? "surface-2-soft-90"
+            : undefined
+      }
+      borderColor={!user.role ? "default" : undefined}
+      hoverBorderColor={!user.role ? "border" : undefined}
     >
       <div
         className="absolute left-0 top-0 bottom-0 w-1 opacity-80"
@@ -77,45 +104,61 @@ const UserRecommendationCard = ({
         />
       )}
 
-      <div className="flex flex-1 flex-col gap-2 py-1 min-w-0 md:gap-4">
-        <div className="flex w-full items-center gap-2 md:gap-3">
+      <Stack gap="md" grow paddingY="xs" minWidth="0" mdGap="xl">
+        <Inline gap="md" align="center" fullWidth mdGap="lg">
           <Avatar className="h-8 w-8 border-2 border-bpim-border md:h-12 md:w-12">
             <AvatarImage src={user.profileImage ?? ""} />
             <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
           </Avatar>
 
-          <div className="flex flex-1 flex-col gap-0 min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-xs font-bold text-bpim-text tracking-tight md:text-base">
+          <Stack gap="none" grow minWidth="0">
+            <Inline gap="sm" align="center" minWidth="0">
+              <Text
+                mdSize="base"
+                variant="strong-small"
+                tracking="tight"
+                truncate
+              >
                 {user.userName}
-              </span>
+              </Text>
               {user.role && <RoleBadge {...user.role} />}
-            </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
+            </Inline>
+            <Inline gap="sm" wrap align="center">
               <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-              <span className="font-mono text-[10px] text-bpim-muted md:text-[12px]">
+              <Text mdSize="12px" variant="caption" family="mono">
                 ID: {formatIIDXId(user.iidxId)}
-              </span>
-            </div>
-            <span className="text-[10px] text-bpim-muted md:text-[12px]">
-              {t("common.lastUpdated")}{timeAgo}
-            </span>
-          </div>
-        </div>
+              </Text>
+            </Inline>
+            <Text mdSize="12px" variant="caption">
+              {t("common.lastUpdated")}
+              {timeAgo}
+            </Text>
+          </Stack>
+        </Inline>
 
         <div>
-          <span
+          <Text
+            variant="inherit"
+            as="span"
             className={cn(
               "block text-[9px] font-bold tracking-wider mb-0.5",
               isTotalBpi ? "text-bpim-muted" : "text-bpim-primary",
             )}
           >
             {displayLabel}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-lg font-bold text-bpim-text md:text-2xl leading-none">
+          </Text>
+          <Inline gap="sm" align="baseline">
+            <Text
+              mdSize="2xl"
+              variant="inherit"
+              size="lg"
+              weight="bold"
+              color="text"
+              leading="none"
+              family="mono"
+            >
               {displayValue.toFixed(2)}
-            </span>
+            </Text>
             <div
               className={cn(
                 "flex items-center gap-0.5 pb-0.5",
@@ -127,32 +170,65 @@ const UserRecommendationCard = ({
               ) : (
                 <TrendingDown className="h-2.5 w-2.5" />
               )}
-              <span className="font-mono text-[10px] font-bold md:text-[12px]">
+              <Text
+                mdSize="12px"
+                variant="inherit"
+                size="10px"
+                weight="bold"
+                family="mono"
+              >
                 {isTarget ? "+" : ""}
                 {diff.toFixed(2)}
-              </span>
+              </Text>
             </div>
-          </div>
+          </Inline>
         </div>
 
         <div className="w-full">
-          <span className="block text-[9px] font-bold tracking-wider text-bpim-muted mb-0.5">
+          <Text
+            variant="inherit"
+            size="9px"
+            weight="bold"
+            color="muted"
+            tracking="wider"
+            display="block"
+            marginBottom="micro"
+          >
             COMMENT
-          </span>
-          <p className="line-clamp-1 text-[10px] leading-relaxed text-bpim-muted md:line-clamp-2 md:text-[11px]">
+          </Text>
+          <Text
+            lineClamp={1}
+            mdSize="11px"
+            className="md:line-clamp-2"
+            as="p"
+            variant="caption"
+            leading="relaxed"
+          >
             {user.profileText || "-"}
-          </p>
+          </Text>
         </div>
-      </div>
+      </Stack>
 
-      <div className="flex h-25 w-25 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-30 sm:w-30 md:h-35 md:w-35">
-        <RadarSectionChart
-          data={viewerRadar}
-          rivalData={user.radar}
-         
-        />
-      </div>
-    </button>
+      <Inline
+        height="25"
+        width="25"
+        self="center"
+        background="background-soft"
+        mdHeight="35"
+        mdWidth="35"
+        smHeight="30"
+        smWidth="30"
+        gap="none"
+        align="center"
+        justify="center"
+        noShrink
+        radius="card"
+        border="default"
+        padding="xs"
+      >
+        <RadarSectionChart data={viewerRadar} rivalData={user.radar} />
+      </Inline>
+    </Button>
   );
 };
 

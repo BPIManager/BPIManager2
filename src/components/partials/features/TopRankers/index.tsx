@@ -28,6 +28,9 @@ import FetchErrorState from "@/components/partials/common/ErrorStates/FetchError
 import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
 import { areasInVersion, summarizeByArea } from "./summary";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack, Grid } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const sectionClass =
   "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
@@ -73,57 +76,74 @@ const TopRankersContent = ({
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-12">
+      <Inline gap="none" align="stretch" justify="center" paddingY="6xl">
         <LoadingSpinner />
-      </div>
+      </Inline>
     );
   }
   if (error || !summary) return <FetchErrorState error={error} />;
 
   if (!summary.hasIidxId) {
     return (
-      <p className={`${sectionClass} text-center text-sm text-bpim-muted`}>
+      <Stack
+        as="p"
+        radius="prominent"
+        border="default"
+        background="background-soft"
+        padding="xl"
+        mdPadding="3xl"
+        shadow="xl"
+        backdropBlur="md"
+        textAlign="center"
+        textSize="sm"
+        foreground="muted"
+      >
         {t("topRankers.noIidxId")}
-      </p>
+      </Stack>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="xl">
       <section className={sectionClass}>
-        <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-bpim-text">
-          {t("topRankers.summary.title")}
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={t("topRankers.help.source")}
-                  className="text-bpim-muted transition-colors duration-200 hover:text-bpim-text"
+        <Inline asChild align="center" gap="sm">
+          <Text as="h2" variant="strong" marginBottom="lg">
+            {t("topRankers.summary.title")}
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    aria-label={t("topRankers.help.source")}
+                    foreground="muted"
+                    transition="colors"
+                    hoverForeground="text"
+                    transitionDuration="normal"
+                  >
+                    <HelpCircle className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent
+                  side="bottom"
+                  className="max-w-72 flex-col items-start gap-1.5 text-left font-normal"
                 >
-                  <HelpCircle className="h-4 w-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent
-                side="bottom"
-                className="max-w-72 flex-col items-start gap-1.5 text-left font-normal"
-              >
-                {(
-                  [
-                    "topRankers.help.source",
-                    "topRankers.help.matching",
-                    "topRankers.help.duplicate",
-                    "topRankers.help.notShown",
-                  ] as const
-                ).map((key) => (
-                  <span key={key} className="block">
-                    ・{t(key)}
-                  </span>
-                ))}
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </h2>
+                  {(
+                    [
+                      "topRankers.help.source",
+                      "topRankers.help.matching",
+                      "topRankers.help.duplicate",
+                      "topRankers.help.notShown",
+                    ] as const
+                  ).map((key) => (
+                    <Text key={key} as="span" variant="inherit" display="block">
+                      ・{t(key)}
+                    </Text>
+                  ))}
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </Text>
+        </Inline>
         <SummaryTable
           rows={rows}
           currentVersion={version}
@@ -136,11 +156,19 @@ const TopRankersContent = ({
       </section>
 
       <section ref={listRef} className={`${sectionClass} flex flex-col gap-4`}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Grid gap="lg" columns={1} smColumns={2}>
+          <Stack gap="xs" minWidth="0">
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               {t("topRankers.version.label")}
-            </label>
+            </Text>
             <Select value={version} onValueChange={handleVersionChange}>
               <SelectTrigger className="w-full">
                 <SelectValue />
@@ -153,11 +181,19 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          </Stack>
+          <Stack gap="xs" minWidth="0">
+            <Text
+              as="label"
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              tracking="widest"
+              color="muted"
+              transform="uppercase"
+            >
               {t("topRankers.area.label")}
-            </label>
+            </Text>
             <Select
               value={areaId === null ? "" : String(areaId)}
               onValueChange={handleAreaChange}
@@ -175,17 +211,17 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Stack>
+        </Grid>
         {areaId === null ? (
-          <p className="py-6 text-center text-sm text-bpim-muted">
+          <Text paddingY="3xl" as="p" variant="muted" align="center">
             {t("topRankers.list.empty")}
-          </p>
+          </Text>
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}
       </section>
-    </div>
+    </Stack>
   );
 };
 

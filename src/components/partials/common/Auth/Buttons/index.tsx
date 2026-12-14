@@ -8,6 +8,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -85,8 +87,8 @@ export const LoginButtons = ({
 
   return (
     <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl">
-      <div className="flex flex-col items-center gap-6 p-4">
-        <div className="flex w-full flex-col -space-y-px shadow-sm">
+      <Stack gap="3xl" align="center" padding="xl">
+        <Stack overlapY="px" shadow="sm" gap="none" fullWidth>
           {LOGIN_PROVIDERS.map((provider, index) => {
             const Icon = provider.icon;
             return (
@@ -94,19 +96,28 @@ export const LoginButtons = ({
                 key={index}
                 variant="outline"
                 onClick={() => handleClick(provider.onClick)}
-                className={`
-                  group relative flex h-13 w-full items-center justify-start gap-4 px-6 
-                  border-bpim-border bg-transparent transition-all duration-200
-                  hover:z-10 hover:bg-bpim-overlay/40
-                  active:scale-[0.98]
-                  ${index === 0 ? "rounded-t-xl! rounded-b-none" : ""}
-                  ${"rounded-none"}
-                `}
+                group={true}
+                position={"relative"}
+                display={"flex"}
+                height={"13"}
+                fullWidth={true}
+                align={"center"}
+                justify={"start"}
+                gap={"xl"}
+                paddingX={"3xl"}
+                borderColor={"default"}
+                background={"transparent"}
+                transition={"all"}
+                transitionDuration={"normal"}
+                hoverZIndex={"10"}
+                hoverBackground={"overlay-soft"}
+                activeScale={"subtle"}
+                radius={"none"}
               >
                 <Icon className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-                <span className="flex-1 text-left text-sm font-bold text-bpim-text">
+                <Text grow variant="strong" align="left">
                   {t(provider.labelKey)}
-                </span>
+                </Text>
                 <div className="opacity-0 transition-opacity group-hover:opacity-100">
                   <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
                 </div>
@@ -116,20 +127,41 @@ export const LoginButtons = ({
           <Button
             variant="outline"
             onClick={() => setIsEmailModalOpen(true)}
-            className="group relative flex h-13 w-full items-center justify-start gap-4 rounded-b-xl rounded-t-none px-6 border-bpim-border bg-transparent transition-all duration-200 hover:z-10 hover:bg-bpim-overlay/40 active:scale-[0.98]"
+            radiusBottom="card"
+            position="relative"
+            borderColor="default"
+            background="transparent"
+            transition="all"
+            hoverBackground="overlay-soft"
+            group
+            display="flex"
+            height="13"
+            align="center"
+            justify="start"
+            gap="xl"
+            paddingX="3xl"
+            transitionDuration="normal"
+            hoverZIndex="10"
+            activeScale="subtle"
+            fullWidth
+            shape="joinedTop"
           >
             <Mail className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-            <span className="flex-1 text-left text-sm font-bold text-bpim-text">
+            <Text grow variant="strong" align="left">
               {t("login.btnEmail")}
-            </span>
+            </Text>
             <div className="opacity-0 transition-opacity group-hover:opacity-100">
               <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
             </div>
           </Button>
-        </div>
-        <EmailLoginModal open={isEmailModalOpen} onOpenChange={setIsEmailModalOpen} mode="login" />
+        </Stack>
+        <EmailLoginModal
+          open={isEmailModalOpen}
+          onOpenChange={setIsEmailModalOpen}
+          mode="login"
+        />
 
-        <p className="px-4 text-center text-xs leading-relaxed text-bpim-muted">
+        <Text paddingX="xl" as="p" variant="supporting-relaxed" align="center">
           {t("loginTerms.prefix")}
           <Link
             target="_blank"
@@ -139,8 +171,8 @@ export const LoginButtons = ({
             {t("loginTerms.link")}
           </Link>
           {t("loginTerms.suffix")}
-        </p>
-      </div>
+        </Text>
+      </Stack>
     </div>
   );
 };

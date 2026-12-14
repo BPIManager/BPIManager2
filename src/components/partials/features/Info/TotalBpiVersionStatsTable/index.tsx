@@ -2,6 +2,7 @@ import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
 
 const VERSION_LABELS = new Map<string, string>(
   versionsNonDisabledCollection.map((v) => [v.value, v.label]),
@@ -9,7 +10,11 @@ const VERSION_LABELS = new Map<string, string>(
 
 const COLUMNS = ["mean", "median", "max", "min", "p25", "p75", "p90"] as const;
 
-function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | undefined }) {
+function TotalBpiVersionStatsTable({
+  data,
+}: {
+  data: TotalBpiVersionStats[] | undefined;
+}) {
   const { t } = useTranslation();
   // cronが未再生成のstats.jsonにはこのキー自体が無いことがあるため、型上は必須でも
   // 実行時は無いものとして扱う
@@ -17,9 +22,9 @@ function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | un
 
   return (
     <DashboardCard>
-      <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted">
+      <Text as="h3" variant="section-eyebrow" marginBottom="lg">
         {t("siteInfo.versionStats.title")}
-      </h3>
+      </Text>
       <div className="overflow-x-auto">
         <table className="w-full min-w-xl text-xs">
           <thead>
@@ -39,7 +44,10 @@ function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | un
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.version} className="border-b border-bpim-border-dim last:border-b-0">
+              <tr
+                key={r.version}
+                className="border-b border-bpim-border-dim last:border-b-0"
+              >
                 <td className="px-2 py-1.5 text-left text-bpim-text">
                   {VERSION_LABELS.get(r.version) ?? r.version}
                 </td>

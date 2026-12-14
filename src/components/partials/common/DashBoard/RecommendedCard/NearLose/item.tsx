@@ -3,16 +3,15 @@ import { NearLoseSongItem } from "@/types/stats/nearLose";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 interface NearLoseRankItemProps {
   item: NearLoseSongItem;
   onClick: () => void;
 }
 
-const NearLoseRankItem = ({
-  item,
-  onClick,
-}: NearLoseRankItemProps) => {
+const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
   const { t } = useTranslation();
   return (
     <div
@@ -31,7 +30,7 @@ const NearLoseRankItem = ({
         "before:absolute before:inset-y-0 before:left-0 before:z-10 before:w-1 before:bg-orange-400 before:content-['']",
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <Inline gap="lg" align="center" minWidth="0" grow>
         <Avatar className="h-8 w-8 rounded-full bg-bpim-overlay">
           <AvatarImage
             src={String(item.rival.profileImage || "")}
@@ -42,44 +41,54 @@ const NearLoseRankItem = ({
           </AvatarFallback>
         </Avatar>
 
-        <div className="flex min-w-0 flex-col gap-0">
-          <span className="truncate text-sm font-bold text-bpim-text">
+        <Stack gap="none" minWidth="0">
+          <Text variant="strong" truncate>
             {item.title}
-          </span>
-          <div className="flex items-center gap-1">
-            <span
-              className="flex h-3.5 items-center rounded-sm px-2 text-[9px] font-bold text-bpim-text uppercase"
-              style={{
-                backgroundColor: diffColors[item.difficulty] || "#1f2937",
-              }}
-            >
-              {String(item.difficulty).charAt(0)}
-            </span>
-            <span className="text-xs text-bpim-muted">
-              {item.rival.userName}
-            </span>
-          </div>
-        </div>
-      </div>
+          </Text>
+          <Inline gap="xs" align="center">
+            <Inline asChild align="center" radius="sm" paddingX="md">
+              <Text
+                className="h-3.5"
+                style={{
+                  backgroundColor: diffColors[item.difficulty] || "#1f2937",
+                }}
+                variant="inherit"
+                size="9px"
+                weight="bold"
+                color="text"
+                transform="uppercase"
+              >
+                {String(item.difficulty).charAt(0)}
+              </Text>
+            </Inline>
+            <Text variant="supporting">{item.rival.userName}</Text>
+          </Inline>
+        </Stack>
+      </Inline>
 
-      <div className="flex flex-shrink-0 items-center gap-4 font-mono">
-        <div className="flex flex-col items-end gap-0">
-          <span className="text-[12px] leading-none text-bpim-muted">
+      <Inline noShrink textFamily="mono" gap="xl" align="center">
+        <Stack gap="none" align="end">
+          <Text variant="inherit" size="12px" color="muted" leading="none">
             My EX
-          </span>
-          <span className="text-sm font-bold text-bpim-text">
-            {item.exScore}
-          </span>
-        </div>
-        <div className="flex flex-col items-end gap-0">
-          <span className="text-[12px] font-bold leading-none text-bpim-warning">
+          </Text>
+          <Text variant="strong">{item.exScore}</Text>
+        </Stack>
+        <Stack gap="none" align="end">
+          <Text
+            variant="inherit"
+            size="12px"
+            weight="bold"
+            color="warning"
+            leading="none"
+          >
             {t("dashboard.ranking.toBeat")}
-          </span>
-          <span className="text-sm font-bold text-bpim-warning">
-            {item.exDiff}{t("dashboard.ranking.scoreUnit")}
-          </span>
-        </div>
-      </div>
+          </Text>
+          <Text variant="inherit" size="sm" weight="bold" color="warning">
+            {item.exDiff}
+            {t("dashboard.ranking.scoreUnit")}
+          </Text>
+        </Stack>
+      </Inline>
     </div>
   );
 };

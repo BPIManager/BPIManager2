@@ -1,40 +1,74 @@
 import { TrendingUp } from "lucide-react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export const MockCurrentBpiCard = () => {
   const { t } = useTranslation();
   return (
     <DashboardCard>
-      <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
-        {t("login.showcase.growth.cardTitle")}
-      </span>
-      <div className="mt-4 flex flex-row items-end gap-6">
-        <span className="font-mono text-4xl font-bold tabular-nums leading-none tracking-tighter text-bpim-text">
+      <Text variant="eyebrow">{t("login.showcase.growth.cardTitle")}</Text>
+      <Inline gap="3xl" align="end" marginTop="xl">
+        <Text
+          variant="inherit"
+          size="4xl"
+          weight="bold"
+          color="text"
+          leading="none"
+          tracking="tighter"
+          family="mono"
+          tabular
+        >
           47.83
-        </span>
-        <div className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
-            {t("login.showcase.growth.rankLabel")}
-          </span>
-          <span className="text-lg font-bold text-bpim-text">
+        </Text>
+        <Stack gap="xs">
+          <Text variant="eyebrow">{t("login.showcase.growth.rankLabel")}</Text>
+          <Text variant="inherit" size="lg" weight="bold" color="text">
             ~62
-            <span className="ml-1 text-xs font-normal text-bpim-muted">
+            <Text
+              variant="inherit"
+              size="xs"
+              weight="normal"
+              color="muted"
+              marginStart="xs"
+            >
               {t("login.showcase.growth.rankUnit")}
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="mt-4 flex items-center gap-2 rounded-lg border border-bpim-primary/30 bg-bpim-primary/5 px-3 py-2">
-        <span className="font-mono text-[10px] text-bpim-muted">
+            </Text>
+          </Text>
+        </Stack>
+      </Inline>
+      <Inline
+        borderColor="primary-soft"
+        background="primary-faint"
+        gap="md"
+        align="center"
+        radius="lg"
+        border="default"
+        paddingX="lg"
+        paddingY="md"
+        marginTop="xl"
+      >
+        <Text variant="caption" family="mono">
           2025-04-01
-        </span>
-        <span className="font-mono text-sm text-bpim-muted">38.21</span>
-        <span className="ml-auto flex items-center gap-1 font-mono text-sm font-bold text-bpim-success">
-          <TrendingUp className="h-3 w-3" />
-          +9.62
-        </span>
-      </div>
+        </Text>
+        <Text variant="muted" family="mono">
+          38.21
+        </Text>
+        <Inline asChild align="center" gap="xs">
+          <Text
+            variant="inherit"
+            size="sm"
+            weight="bold"
+            color="success"
+            family="mono"
+            marginStart="auto"
+          >
+            <TrendingUp className="h-3 w-3" />
+            +9.62
+          </Text>
+        </Inline>
+      </Inline>
     </DashboardCard>
   );
 };

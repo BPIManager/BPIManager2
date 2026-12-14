@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const BpiBoxStatsSkeleton = () => {
   // スケルトンのダミー棒グラフ高さをランダム生成する(表示専用・機能に影響しないため許容)
@@ -21,12 +22,18 @@ const BpiBoxStatsSkeleton = () => {
     <DashboardCard className="h-105">
       <Skeleton className="mb-8 h-4 w-45" />
 
-      <div className="relative mb-6 flex h-65 w-full items-end justify-between px-2">
+      <Inline
+        position="relative"
+        height="65"
+        gap="none"
+        align="end"
+        justify="between"
+        fullWidth
+        paddingX="md"
+        marginBottom="3xl"
+      >
         {bars.map((bar, i) => (
-          <div
-            key={i}
-            className="flex flex-1 flex-col items-center justify-end gap-0.5"
-          >
+          <Stack key={i} gap="micro" align="center" justify="end" grow>
             <Skeleton
               className="w-2 rounded-sm opacity-20"
               style={{ height: `${bar.h1}%` }}
@@ -39,15 +46,21 @@ const BpiBoxStatsSkeleton = () => {
               className="w-2 rounded-sm opacity-20"
               style={{ height: `${bar.h3}%` }}
             />
-          </div>
+          </Stack>
         ))}
-      </div>
+      </Inline>
 
-      <div className="mb-6 flex justify-between px-10">
+      <Inline
+        gap="none"
+        align="stretch"
+        justify="between"
+        paddingX="5xl"
+        marginBottom="3xl"
+      >
         <Skeleton className="h-2.5 w-10" />
         <Skeleton className="h-2.5 w-10" />
         <Skeleton className="h-2.5 w-10" />
-      </div>
+      </Inline>
 
       <div className="px-2">
         <Skeleton className="h-7.5 w-full rounded-md" />

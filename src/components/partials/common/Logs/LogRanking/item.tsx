@@ -3,6 +3,8 @@ import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { cn } from "@/lib/utils";
 import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text, { type TextColor } from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 const ShareDataRow = ({
   label,
@@ -16,24 +18,51 @@ const ShareDataRow = ({
   prev: number;
   current: number;
   diff: number;
-  diffColor: string;
+  diffColor: TextColor;
   isBpi?: boolean;
 }) => (
-  <div className="flex w-full items-center justify-between font-mono text-sm leading-none">
-    <span className="w-7.5 text-[10px] font-bold text-bpim-subtle">
+  <Inline
+    textFamily="mono"
+    textSize="sm"
+    textLeading="none"
+    gap="none"
+    align="center"
+    justify="between"
+    fullWidth
+  >
+    <Text
+      className="w-7.5"
+      variant="inherit"
+      size="10px"
+      weight="bold"
+      color="subtle"
+    >
       {label}
-    </span>
-    <span className="w-13.75 text-right text-bpim-muted">
+    </Text>
+    <Text className="w-13.75" variant="inherit" color="muted" align="right">
       {isBpi ? prev.toFixed(2) : prev}
-    </span>
+    </Text>
     <ChevronRight className="mx-1 h-3 w-3 text-bpim-subtle" />
-    <span className="w-13.75 text-right font-bold text-bpim-text">
+    <Text
+      className="w-13.75"
+      variant="inherit"
+      weight="bold"
+      color="text"
+      align="right"
+    >
       {isBpi ? current.toFixed(2) : current}
-    </span>
-    <span className={cn("w-15 text-right font-bold", diffColor)}>
+    </Text>
+    <Text
+      as="span"
+      variant="inherit"
+      width="15"
+      align="right"
+      weight="bold"
+      color={diffColor}
+    >
       +{isBpi ? diff.toFixed(2) : diff}
-    </span>
-  </div>
+    </Text>
+  </Inline>
 );
 
 const ScoreRow = ({
@@ -49,7 +78,7 @@ const ScoreRow = ({
   prev: number;
   current: number;
   diff: number;
-  diffColor: string;
+  diffColor: TextColor;
   isBpi?: boolean;
   isGrowth: boolean;
 }) => {
@@ -61,42 +90,51 @@ const ScoreRow = ({
         isGrowth || isTopBpi ? "h-6.5" : "h-5",
       )}
     >
-      <span className="w-6.25 text-left text-[9px] font-bold text-bpim-subtle">
+      <Text
+        className="w-6.25"
+        variant="inherit"
+        size="9px"
+        weight="bold"
+        color="subtle"
+        align="left"
+      >
         {label}
-      </span>
+      </Text>
       {isGrowth ? (
         <>
-          <span className="w-11.25 text-right text-xs text-bpim-muted">
+          <Text className="w-11.25" variant="supporting" align="right">
             {isBpi ? prev.toFixed(2) : prev}
-          </span>
+          </Text>
           <ChevronRight className="h-2 w-2 text-bpim-subtle" />
-          <span className="w-11.25 text-right text-xs font-bold text-bpim-muted">
+          <Text className="w-11.25" variant="muted-strong-small" align="right">
             {isBpi ? current.toFixed(2) : current}
-          </span>
-          <span
-            className={cn(
-              "w-15 text-right font-bold",
-              isBpi ? "text-lg" : "text-sm",
-              diffColor,
-            )}
+          </Text>
+          <Text
+            as="span"
+            variant="inherit"
+            width="15"
+            align="right"
+            weight="bold"
+            size={isBpi ? "lg" : "sm"}
+            color={diffColor}
           >
             +{isBpi ? diff.toFixed(2) : diff}
-          </span>
+          </Text>
         </>
       ) : (
-        <div className="flex w-15 justify-end items-baseline">
-          <span
-            className={cn(
-              "text-right font-mono",
-              isTopBpi
-                ? "text-lg font-black"
-                : "text-xs font-bold text-bpim-text",
-              isTopBpi ? diffColor : "text-bpim-text",
-            )}
+        <Inline width="15" gap="none" align="baseline" justify="end">
+          <Text
+            as="span"
+            variant="inherit"
+            align="right"
+            family="mono"
+            size={isTopBpi ? "lg" : "xs"}
+            weight={isTopBpi ? "black" : "bold"}
+            color={isTopBpi ? diffColor : "text"}
           >
             {isBpi ? current.toFixed(2) : current}
-          </span>
-        </div>
+          </Text>
+        </Inline>
       )}
     </div>
   );
@@ -110,40 +148,34 @@ interface RankItemProps {
   isSharing?: boolean;
 }
 
-const RankItem = ({
-  item,
-  rank,
-  type,
-  onClick,
-  isSharing,
-}: RankItemProps) => {
+const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
   const { t } = useTranslation();
   const isGrowth = type === "growth";
   const isNew = !item.previous;
 
-  const getBpiColor = (val: number) => {
+  const getBpiColor = (val: number): TextColor => {
     if (isGrowth) {
-      if (val >= 10) return "text-bpim-danger";
-      if (val >= 5) return "text-bpim-warning";
-      if (val >= 3) return "text-yellow-300";
-      if (val >= 1) return "text-bpim-success";
-      return "text-cyan-400";
+      if (val >= 10) return "danger";
+      if (val >= 5) return "warning";
+      if (val >= 3) return "yellow-300";
+      if (val >= 1) return "success";
+      return "cyan-400";
     }
-    if (val >= 100) return "text-pink-400";
-    if (val >= 70) return "text-yellow-300";
-    if (val >= 40) return "text-bpim-success";
-    if (val >= 0) return "text-bpim-primary";
-    return "text-bpim-muted";
+    if (val >= 100) return "pink-400";
+    if (val >= 70) return "yellow-300";
+    if (val >= 40) return "success";
+    if (val >= 0) return "primary";
+    return "muted";
   };
 
   const rankColor =
     rank === 1
-      ? "text-yellow-400"
+      ? "yellow-400"
       : rank === 2
-        ? "text-bpim-muted"
+        ? "muted"
         : rank === 3
-          ? "text-bpim-warning"
-          : "text-bpim-subtle";
+          ? "warning"
+          : "subtle";
 
   const diffBpiColor = getBpiColor(isGrowth ? item.diff.bpi : item.current.bpi);
   const prevEx = isNew ? 0 : item.current.exScore - item.diff.exScore;
@@ -158,26 +190,38 @@ const RankItem = ({
 
     return (
       <div className="w-full border-b border-bpim-border bg-bpim-bg p-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-baseline gap-3">
-            <span
-              className={cn(
-                "font-mono text-xl font-bold leading-none",
-                rankColor,
-              )}
+        <Stack gap="md">
+          <Inline gap="lg" align="baseline">
+            <Text
+              as="span"
+              variant="inherit"
+              family="mono"
+              size="xl"
+              weight="bold"
+              leading="none"
+              color={rankColor}
             >
               {rank}
-            </span>
-            <span className="line-clamp-2 text-md font-bold text-bpim-text">
+            </Text>
+            <Text
+              as="span"
+              variant="inherit"
+              lineClamp={2}
+              size="base"
+              weight="bold"
+              color="text"
+            >
               {item.title}
-            </span>
-          </div>
+            </Text>
+          </Inline>
 
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-bpim-muted">
+          <Inline gap="md" align="center">
+            <Text variant="inherit" size="11px" weight="bold" color="muted">
               ☆{item.level}
-            </span>
-            <span
+            </Text>
+            <Text
+              variant="inherit"
+              as="span"
               className={cn(
                 "rounded-sm px-1.5 py-0.5 text-[9px] font-bold text-bpim-text uppercase",
                 fullDiff === "LEGGENDARIA"
@@ -188,21 +232,29 @@ const RankItem = ({
               )}
             >
               {fullDiff}
-            </span>
+            </Text>
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1.5 py-0.5 text-[9px] font-bold text-bpim-text">
+              <Text
+                paddingX="sm"
+                paddingY="micro"
+                className="rounded-sm bg-purple-600"
+                variant="inherit"
+                size="9px"
+                weight="bold"
+                color="text"
+              >
                 {t("logs.rank.newBadge")}
-              </span>
+              </Text>
             )}
-          </div>
+          </Inline>
 
-          <div className="mt-1 flex w-full flex-col gap-1.5">
+          <Stack gap="sm" fullWidth marginTop="xs">
             <ShareDataRow
               label="EX"
               prev={prevEx}
               current={item.current.exScore}
               diff={item.diff.exScore}
-              diffColor="text-bpim-primary"
+              diffColor="primary"
             />
             <ShareDataRow
               label="BPI"
@@ -212,8 +264,8 @@ const RankItem = ({
               diffColor={diffBpiColor}
               isBpi
             />
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </div>
     );
   }
@@ -235,51 +287,77 @@ const RankItem = ({
         "hover:bg-bpim-overlay",
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <Inline gap="lg" align="center" minWidth="0" grow>
         <div className="w-5 shrink-0 text-center">
-          <span
-            className={cn(
-              "font-mono text-lg font-bold leading-none",
-              rankColor,
-            )}
+          <Text
+            as="span"
+            variant="inherit"
+            family="mono"
+            size="lg"
+            weight="bold"
+            leading="none"
+            color={rankColor}
           >
             {rank}
-          </span>
+          </Text>
         </div>
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-bold text-bpim-text leading-tight">
+        <Stack gap="none" minWidth="0">
+          <Text variant="strong" leading="tight" truncate>
             {item.title}
-          </span>
-          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-sm bg-bpim-surface-2 px-1 text-[9px] font-bold text-bpim-muted uppercase">
+          </Text>
+          <Inline gap="sm" wrap align="center" marginTop="micro">
+            <Text
+              paddingX="xs"
+              className="rounded-sm bg-bpim-surface-2"
+              variant="inherit"
+              size="9px"
+              weight="bold"
+              color="muted"
+              transform="uppercase"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-[10px] font-bold text-bpim-subtle font-mono">
+            </Text>
+            <Text
+              variant="inherit"
+              size="10px"
+              weight="bold"
+              color="subtle"
+              family="mono"
+            >
               ☆{item.level}
-            </span>
+            </Text>
             {!isGrowth && rankDetail && (
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <Text variant="caption" family="mono">
                 {rankDetail.label === "MAX-"
                   ? `MAX - ${rankDetail.shortage}`
                   : `${rankDetail.label} + ${rankDetail.surplus}`}
-              </span>
+              </Text>
             )}
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1 text-[8px] font-bold text-white leading-none py-0.5">
+              <Text
+                paddingX="xs"
+                paddingY="micro"
+                className="rounded-sm bg-purple-600"
+                variant="inherit"
+                size="8px"
+                weight="bold"
+                color="white"
+                leading="none"
+              >
                 NEW
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
-      </div>
+          </Inline>
+        </Stack>
+      </Inline>
 
-      <div className="flex shrink-0 flex-col items-end">
+      <Stack gap="none" align="end" noShrink>
         <ScoreRow
           label="EX"
           prev={prevEx}
           current={item.current.exScore}
           diff={item.diff.exScore}
-          diffColor="text-bpim-primary"
+          diffColor="primary"
           isGrowth={isGrowth}
         />
         <ScoreRow
@@ -291,7 +369,7 @@ const RankItem = ({
           isBpi
           isGrowth={isGrowth}
         />
-      </div>
+      </Stack>
     </div>
   );
 };

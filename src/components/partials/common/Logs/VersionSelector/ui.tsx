@@ -12,6 +12,8 @@ import { Tabs } from "@/components/ui/tabs";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
   version: string;
@@ -59,12 +61,27 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-stretch gap-4">
-      <div className="flex w-full flex-col items-stretch gap-4 md:flex-row md:items-end md:gap-6">
-        <div className="flex flex-col gap-1.5 min-w-full md:min-w-60">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <Stack gap="xl" align="stretch" fullWidth>
+      <Stack
+        gap="xl"
+        align="stretch"
+        fullWidth
+        rowAt="md"
+        rowAlign="end"
+        mdGap="3xl"
+      >
+        <Stack mdMinWidth="60" gap="sm" minWidth="full">
+          <Text
+            as="label"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="widest"
+            color="muted"
+            transform="uppercase"
+          >
             Version
-          </label>
+          </Text>
           <Select value={version} onValueChange={handleVersionChange}>
             <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
               <SelectValue placeholder={t("logs.versionPlaceholder")} />
@@ -77,12 +94,20 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </Stack>
 
-        <div className="flex flex-1 flex-col gap-1.5 max-w-full md:max-w-100">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Stack maxWidth="full" mdMaxWidth="100" gap="sm" grow>
+          <Text
+            as="label"
+            variant="inherit"
+            size="10px"
+            weight="bold"
+            tracking="widest"
+            color="muted"
+            transform="uppercase"
+          >
             Group By
-          </label>
+          </Text>
           <Tabs
             value={groupedBy}
             onValueChange={handleGroupChange}
@@ -96,13 +121,21 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
               ]}
             />
           </Tabs>
-        </div>
-      </div>
+        </Stack>
+      </Stack>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Stack gap="sm">
+        <Text
+          as="label"
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          tracking="widest"
+          color="muted"
+          transform="uppercase"
+        >
           {t("logs.granularity.label")}
-        </label>
+        </Text>
         <Tabs
           value={granularity}
           onValueChange={handleGranularityChange}
@@ -118,8 +151,8 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
             ]}
           />
         </Tabs>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 

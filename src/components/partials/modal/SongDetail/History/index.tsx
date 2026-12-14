@@ -5,6 +5,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SongHistoryTab from "./SongHistoryTab";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface SongHistoryPanelProps {
   songId: number;
@@ -25,13 +26,11 @@ const SongHistoryPanel = ({
   const [tab, setTab] = useState<"subject" | "me">("subject");
 
   if (!subjectUser)
-    return (
-      <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />
-    );
+    return <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />;
 
   return (
     <Tabs value={tab} onValueChange={(v) => setTab(v as "subject" | "me")}>
-      <div className="flex flex-col gap-4">
+      <Stack gap="xl">
         <AppTabsGroup
           visual="flat"
           tabs={[
@@ -53,7 +52,7 @@ const SongHistoryPanel = ({
         <TabsContent value="me" className="mt-0">
           <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />
         </TabsContent>
-      </div>
+      </Stack>
     </Tabs>
   );
 };

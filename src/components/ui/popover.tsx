@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 function Popover({
   ...props
@@ -72,9 +73,11 @@ function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
 function PopoverDescription({
   className,
   ...props
-}: React.ComponentProps<"p">) {
+}: Omit<React.ComponentProps<"p">, "color">) {
   return (
-    <p
+    <Text
+      variant="inherit"
+      as="p"
       data-slot="popover-description"
       className={cn("text-bpim-muted", className)}
       {...props}

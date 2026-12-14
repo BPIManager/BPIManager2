@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import ArenaClassBadge from "@/components/ui/complex/value/arena-class-badge";
 import dayjs from "@/lib/dayjs";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Button } from "@/components/ui/button";
 
 const RivalSummaryCard = ({
   rival,
@@ -40,17 +43,41 @@ const RivalSummaryCard = ({
   const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <button
+    <Button
       onClick={onClick}
       className={cn(
-        "group relative flex w-full flex-row items-stretch justify-between gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        rival.role
-          ? cn(
-              "bg-bpim-bg/80 hover:bg-bpim-surface-2/90",
-              getRoleCardStyle(rival.role),
-            )
-          : "border-bpim-border bg-bpim-bg/80 hover:border-bpim-border hover:bg-bpim-surface-2/90",
+        "items-stretch duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
+        rival.role ? cn("", getRoleCardStyle(rival.role)) : "",
       )}
+      group={true}
+      position={"relative"}
+      display={"flex"}
+      fullWidth={true}
+      direction={"row"}
+      justify={"between"}
+      gap={"lg"}
+      overflow={"hidden"}
+      radius={"prominent"}
+      borderSide={"all"}
+      padding={"lg"}
+      textAlign={"left"}
+      transition={"all"}
+      background={
+        !rival.role
+          ? "background-translucent"
+          : rival.role
+            ? "background-translucent"
+            : undefined
+      }
+      hoverBackground={
+        !rival.role
+          ? "surface-2-soft-90"
+          : rival.role
+            ? "surface-2-soft-90"
+            : undefined
+      }
+      borderColor={!rival.role ? "default" : undefined}
+      hoverBorderColor={!rival.role ? "border" : undefined}
     >
       <div
         className="absolute left-0 top-0 bottom-0 w-1 opacity-80 transition-transform group-hover:scale-y-110"
@@ -65,45 +92,77 @@ const RivalSummaryCard = ({
         />
       )}
 
-      <div className="flex flex-1 flex-col gap-3 min-w-0">
-        <div className="flex w-full items-center gap-3">
+      <Stack gap="lg" grow minWidth="0">
+        <Inline gap="lg" align="center" fullWidth>
           <Avatar className="h-8 w-8 border border-bpim-border md:h-12 md:w-12">
             <AvatarImage src={profileImage ?? ""} />
             <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
           </Avatar>
-          <div className="flex flex-1 flex-col min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-sm font-bold text-bpim-text md:text-base tracking-tight">
+          <Stack gap="none" grow minWidth="0">
+            <Inline gap="sm" align="center" minWidth="0">
+              <Text mdSize="base" variant="strong" tracking="tight" truncate>
                 {userName}
-              </span>
+              </Text>
               {rival.role && <RoleBadge {...rival.role} />}
-            </div>
-            <div className="flex items-center gap-2">
+            </Inline>
+            <Inline gap="md" align="center">
               <ArenaClassBadge arenaClass={arenaClass} size="sm" />
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <Text variant="caption" family="mono">
                 {formatIIDXId(iidxId || "")}
-              </span>
-            </div>
-          </div>
-          <div className="ml-auto text-right">
-            <span className="block text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+              </Text>
+            </Inline>
+          </Stack>
+          <Text as="div" variant="inherit" marginStart="auto" align="right">
+            <Text
+              variant="inherit"
+              size="9px"
+              weight="bold"
+              color="muted"
+              tracking="widest"
+              transform="uppercase"
+              display="block"
+            >
               Total BPI
-            </span>
-            <span className="font-mono text-base font-bold md:text-xl text-bpim-text">
+            </Text>
+            <Text
+              mdSize="xl"
+              variant="inherit"
+              size="base"
+              weight="bold"
+              color="text"
+              family="mono"
+            >
               {totalBpi?.toFixed(2) ?? "-15.00"}
-            </span>
-          </div>
-        </div>
+            </Text>
+          </Text>
+        </Inline>
 
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between text-[11px] font-bold tracking-tight">
-            <span className="text-bpim-primary">WIN: {stats.win}</span>
-            <span className="text-bpim-muted uppercase">
+        <Stack gap="sm">
+          <Inline
+            textSize="11px"
+            textWeight="bold"
+            textTracking="tight"
+            gap="none"
+            align="stretch"
+            justify="between"
+          >
+            <Text variant="inherit" color="primary">
+              WIN: {stats.win}
+            </Text>
+            <Text variant="inherit" color="muted" transform="uppercase">
               LOSE: {stats.lose}
-            </span>
-          </div>
+            </Text>
+          </Inline>
 
-          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-bpim-surface-2/60">
+          <Inline
+            height="1.5"
+            overflow="hidden"
+            gap="none"
+            align="stretch"
+            fullWidth
+            radius="full"
+            surface="subtle"
+          >
             <div
               className="h-full bg-bpim-primary transition-all duration-500"
               style={{ width: `${winRate}%` }}
@@ -116,25 +175,48 @@ const RivalSummaryCard = ({
               className="h-full bg-bpim-danger transition-all duration-500"
               style={{ width: `${loseRate}%` }}
             />
-          </div>
+          </Inline>
 
-          <div className="flex justify-between text-[10px] font-bold text-bpim-muted">
+          <Inline
+            textSize="10px"
+            textWeight="bold"
+            foreground="muted"
+            gap="none"
+            align="stretch"
+            justify="between"
+          >
             <span>{winRate.toFixed(1)}% Win</span>
             <span>{stats.totalCount} Songs</span>
-          </div>
+          </Inline>
 
           {lastUpdated && (
-            <span className="text-[10px] text-bpim-muted">
+            <Text variant="caption">
               最終更新: {dayjs(lastUpdated).fromNow()}
-            </span>
+            </Text>
           )}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
 
-      <div className="flex h-22.5 w-22.5 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-27.5 sm:w-27.5 md:h-32.5 md:w-32.5">
+      <Inline
+        height="22.5"
+        width="22.5"
+        self="center"
+        background="background-soft"
+        smHeight="27.5"
+        smWidth="27.5"
+        mdHeight="32.5"
+        mdWidth="32.5"
+        gap="none"
+        align="center"
+        justify="center"
+        noShrink
+        radius="card"
+        border="default"
+        padding="xs"
+      >
         <RadarSectionChart data={viewerRadar} rivalData={radar} />
-      </div>
-    </button>
+      </Inline>
+    </Button>
   );
 };
 

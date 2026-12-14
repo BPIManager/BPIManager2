@@ -1,5 +1,10 @@
-
-import { ListMusicIcon, CalendarDaysIcon, ArrowDownWideNarrowIcon, TrendingUpIcon, TrendingDownIcon } from "lucide-react";
+import {
+  ListMusicIcon,
+  CalendarDaysIcon,
+  ArrowDownWideNarrowIcon,
+  TrendingUpIcon,
+  TrendingDownIcon,
+} from "lucide-react";
 import type { HistoryStep } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
 
 import { Button } from "@/components/ui/button";
@@ -8,8 +13,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
 
-import { SKILL_COLOR, ListGranularity, ContributionSortOrder, MAX_HISTORY_STEPS } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-
+import {
+  SKILL_COLOR,
+  ListGranularity,
+  ContributionSortOrder,
+  MAX_HISTORY_STEPS,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export interface ContributionListProps {
   displaySteps: HistoryStep[];
@@ -45,16 +56,30 @@ export const ContributionList = ({
 }: ContributionListProps) => {
   return (
     <div className="px-4 pb-4 pt-1">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-t border-bpim-border pt-3">
-        <h4 className="text-xs font-bold text-bpim-text">
+      <Inline
+        borderSide="top"
+        paddingTop="lg"
+        gap="md"
+        wrap
+        align="center"
+        justify="between"
+        border="default"
+        marginBottom="md"
+      >
+        <Text as="h4" variant="strong-small">
           {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
-        </h4>
-        <div className="flex items-center gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border">
+        </Text>
+        <Inline gap="md" align="center">
+          <Inline
+            overflow="hidden"
+            radius="base"
+            gap="none"
+            align="stretch"
+            border="default"
+          >
             <Button
               variant={sortOrder === "date" ? "default" : "ghost"}
               size="icon-sm"
-              className="rounded-none"
               title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
               onClick={() => setSortOrder("date")}
             >
@@ -63,7 +88,6 @@ export const ContributionList = ({
             <Button
               variant={sortOrder === "impactDesc" ? "default" : "ghost"}
               size="icon-sm"
-              className="rounded-none"
               title={t(
                 "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
               )}
@@ -74,7 +98,6 @@ export const ContributionList = ({
             <Button
               variant={sortOrder === "impactAsc" ? "default" : "ghost"}
               size="icon-sm"
-              className="rounded-none"
               title={t(
                 "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
               )}
@@ -82,12 +105,17 @@ export const ContributionList = ({
             >
               <TrendingDownIcon className="size-3.5" />
             </Button>
-          </div>
-          <div className="flex overflow-hidden rounded border border-bpim-border">
+          </Inline>
+          <Inline
+            overflow="hidden"
+            radius="base"
+            gap="none"
+            align="stretch"
+            border="default"
+          >
             <Button
               variant={granularity === "song" ? "default" : "ghost"}
               size="icon-sm"
-              className="rounded-none"
               title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
               onClick={() => setGranularity("song")}
             >
@@ -96,24 +124,23 @@ export const ContributionList = ({
             <Button
               variant={granularity === "date" ? "default" : "ghost"}
               size="icon-sm"
-              className="rounded-none"
               title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
               onClick={() => setGranularity("date")}
             >
               <CalendarDaysIcon className="size-3.5" />
             </Button>
-          </div>
-        </div>
-      </div>
+          </Inline>
+        </Inline>
+      </Inline>
 
       {isLoading ? (
         <Skeleton className="h-24 w-full" />
       ) : displaySteps.length === 0 ? (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" variant="supporting">
           {t("dashboard.currentBpi.ratchetHistory.contributionEmpty")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-1.5">
+        <Stack gap="sm">
           {displaySteps.map((step, i) => {
             const hasDelta = step.rawDelta !== null;
             // 線形幅だと外れ値1件に他が埋もれるため平方根スケールで圧縮する
@@ -125,19 +152,34 @@ export const ContributionList = ({
                 : 0;
             const isPositive = hasDelta && (step.rawDelta as number) > 0;
             return (
-              <div
+              <Inline
                 key={`${step.date}-${step.title}-${i}`}
-                className="flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/60 px-3 py-2"
+                gap="lg"
+                align="center"
+                radius="lg"
+                border="default"
+                surface="subtle"
+                paddingX="lg"
+                paddingY="md"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-bold text-bpim-text">
+                  <Text as="p" variant="strong-small" truncate>
                     {step.title}
-                  </p>
-                  <p className="text-xs text-bpim-muted">{step.date}</p>
-                  <p className="mt-0.5 font-mono text-xs text-bpim-muted">
+                  </Text>
+                  <Text as="p" variant="supporting">
+                    {step.date}
+                  </Text>
+                  <Text
+                    as="p"
+                    variant="supporting"
+                    family="mono"
+                    marginTop="micro"
+                  >
                     {ratchetedLabel} {step.bestAfter.toFixed(2)}
                     {step.bestDelta != null && step.bestDelta !== 0 && (
-                      <span
+                      <Text
+                        variant="inherit"
+                        as="span"
                         className={cn(
                           "ml-1 font-bold",
                           step.bestDelta > 0
@@ -147,39 +189,47 @@ export const ContributionList = ({
                       >
                         ({step.bestDelta > 0 ? "+" : ""}
                         {step.bestDelta.toFixed(2)})
-                      </span>
+                      </Text>
                     )}
-                  </p>
+                  </Text>
                   {step.skillAfter != null && (
-                    <p
-                      className="mt-0.5 font-mono text-xs"
+                    <Text
                       style={{ color: SKILL_COLOR }}
+                      variant="inherit"
+                      as="p"
+                      size="xs"
+                      family="mono"
+                      marginTop="micro"
                     >
                       {skillLabel} {step.skillAfter.toFixed(3)}
-                      {step.skillDelta != null &&
-                        step.skillDelta !== 0 && (
-                          <span
-                            className={cn(
-                              "ml-1 font-bold",
-                              step.skillDelta > 0
-                                ? "text-bpim-success"
-                                : "text-bpim-danger",
-                            )}
-                          >
-                            ({step.skillDelta > 0 ? "+" : ""}
-                            {step.skillDelta.toFixed(3)})
-                          </span>
-                        )}
-                    </p>
+                      {step.skillDelta != null && step.skillDelta !== 0 && (
+                        <Text
+                          variant="inherit"
+                          as="span"
+                          className={cn(
+                            "ml-1 font-bold",
+                            step.skillDelta > 0
+                              ? "text-bpim-success"
+                              : "text-bpim-danger",
+                          )}
+                        >
+                          ({step.skillDelta > 0 ? "+" : ""}
+                          {step.skillDelta.toFixed(3)})
+                        </Text>
+                      )}
+                    </Text>
                   )}
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
-                  {step.newExScore !== undefined && step.newBpi !== undefined && (
-                    <span className="font-mono text-[10px] text-bpim-muted">
-                      EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
-                    </span>
-                  )}
-                  <span
+                <Stack gap="xs" align="end" noShrink>
+                  {step.newExScore !== undefined &&
+                    step.newBpi !== undefined && (
+                      <Text variant="caption" family="mono">
+                        EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
+                      </Text>
+                    )}
+                  <Text
+                    variant="inherit"
+                    as="span"
                     className={cn(
                       "font-mono text-xs font-bold",
                       !hasDelta
@@ -190,52 +240,53 @@ export const ContributionList = ({
                     )}
                   >
                     {rawTotalLabel} {step.rawAfter.toFixed(2)}
-                  </span>
+                  </Text>
                   {hasDelta ? (
-                    <div className="flex items-center gap-2">
+                    <Inline gap="md" align="center">
                       <div className="h-1.5 w-16 overflow-hidden rounded-full bg-bpim-overlay/40">
                         <div
                           className={cn(
                             "h-full rounded-full",
-                            isPositive
-                              ? "bg-bpim-success"
-                              : "bg-bpim-danger",
+                            isPositive ? "bg-bpim-success" : "bg-bpim-danger",
                           )}
                           style={{ width: `${barPct}%` }}
                         />
                       </div>
-                      <span
+                      <Text
+                        variant="inherit"
+                        as="span"
                         className={cn(
                           "w-14 text-right font-mono text-xs font-bold",
-                          isPositive
-                            ? "text-bpim-success"
-                            : "text-bpim-danger",
+                          isPositive ? "text-bpim-success" : "text-bpim-danger",
                         )}
                       >
                         {isPositive ? "+" : ""}
                         {(step.rawDelta as number).toFixed(2)}
-                      </span>
-                    </div>
+                      </Text>
+                    </Inline>
                   ) : (
-                    <span className="text-[10px] font-bold text-bpim-muted">
-                      {t(
-                        "dashboard.currentBpi.ratchetHistory.initialEntry",
-                      )}
-                    </span>
+                    <Text
+                      variant="inherit"
+                      size="10px"
+                      weight="bold"
+                      color="muted"
+                    >
+                      {t("dashboard.currentBpi.ratchetHistory.initialEntry")}
+                    </Text>
                   )}
-                </div>
-              </div>
+                </Stack>
+              </Inline>
             );
           })}
           {historyStepsTruncated && (
-            <p className="pt-1 text-center text-[10px] text-bpim-muted">
+            <Text className="pt-1" as="p" variant="caption" align="center">
               {tFormat(
                 "dashboard.currentBpi.ratchetHistory.contributionTruncated",
                 { count: MAX_HISTORY_STEPS },
               )}
-            </p>
+            </Text>
           )}
-        </div>
+        </Stack>
       )}
     </div>
   );

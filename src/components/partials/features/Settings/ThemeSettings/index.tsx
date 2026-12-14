@@ -18,6 +18,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import ThemeBackgroundSettings from "./ThemeBackgroundSettings";
 import { v34BgStore } from "@/hooks/v34/useV34Background";
 import { v20BgStore } from "@/hooks/v20/useV20Background";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const GAMING_THEME_IDS: ThemeId[] = [
   "dark-abyss",
@@ -38,7 +40,7 @@ export default function ThemeSettingsUi() {
 
   useEffect(() => {
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-     // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrent(getStoredTheme());
     setCurrentFont(getStoredFont());
   }, []);
@@ -72,41 +74,61 @@ export default function ThemeSettingsUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
+      <Stack
+        gap="3xl"
+        radius="card"
+        border="default"
+        surface="background"
+        padding="3xl"
+        marginTop="xl"
+        rowAt="md"
+        rowAlign="center"
+        rowJustify="between"
+      >
+        <Stack gap="xs">
+          <Inline foreground="primary" gap="md" align="center">
             <Palette className="h-4 w-4" />
-            <span className="font-bold">{t("settings.theme.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">
+            <Text variant="inherit" weight="bold">
+              {t("settings.theme.title")}
+            </Text>
+          </Inline>
+          <Text as="p" variant="muted">
             {t("settings.theme.desc")}
-          </p>
+          </Text>
           {currentTheme && (
-            <div className="mt-1 flex items-center gap-2 text-xs text-bpim-muted">
-              <span
-                className="inline-block h-3 w-3 rounded-full border border-bpim-border"
-                style={{ background: currentTheme.preview.primary }}
-              />
-              <span>{currentTheme.label}</span>
-              {currentFontLabel && (
-                <>
-                  <span className="text-bpim-border">·</span>
-                  <Type className="h-3 w-3" />
-                  <span>{currentFontLabel}</span>
-                </>
-              )}
-            </div>
+            <Inline asChild align="center" gap="md">
+              <Text as="div" variant="supporting" marginTop="xs">
+                <Text
+                  variant="inherit"
+                  as="span"
+                  display="inline-block"
+                  className="h-3 w-3 rounded-full border border-bpim-border"
+                  style={{ background: currentTheme.preview.primary }}
+                />
+                <span>{currentTheme.label}</span>
+                {currentFontLabel && (
+                  <>
+                    <Text variant="inherit" color="border">
+                      ·
+                    </Text>
+                    <Type className="h-3 w-3" />
+                    <span>{currentFontLabel}</span>
+                  </>
+                )}
+              </Text>
+            </Inline>
           )}
-        </div>
+        </Stack>
         <Button
           variant="outline"
           onClick={() => setIsOpen(true)}
-          className="w-full md:w-auto gap-2"
+          gap="md"
+          responsiveWidth="md"
         >
           <Palette className="h-4 w-4" />
           {t("settings.theme.customize")}
         </Button>
-      </div>
+      </Stack>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-[90vw] sm:max-w-2xl border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
@@ -114,16 +136,36 @@ export default function ThemeSettingsUi() {
             <DialogTitle className="text-lg font-bold text-bpim-text">
               {t("settings.theme.title")}
             </DialogTitle>
-            <p className="text-xs text-bpim-muted mt-1">
+            <Text as="p" variant="supporting" marginTop="xs">
               {t("settings.theme.savedInBrowser")}
-            </p>
+            </Text>
           </DialogHeader>
 
-          <div className="overflow-y-auto max-h-[65vh] p-6 flex flex-col gap-6">
-            <ThemeGroup label={t("settings.theme.dark")} themes={darkStandard} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.light")} themes={lightThemes} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.gaming")} themes={darkVivid} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.homage")} themes={homageThemes} current={current} onSelect={handleSelect} />
+          <Stack maxHeight="65vh" gap="3xl" scrollable padding="3xl">
+            <ThemeGroup
+              label={t("settings.theme.dark")}
+              themes={darkStandard}
+              current={current}
+              onSelect={handleSelect}
+            />
+            <ThemeGroup
+              label={t("settings.theme.light")}
+              themes={lightThemes}
+              current={current}
+              onSelect={handleSelect}
+            />
+            <ThemeGroup
+              label={t("settings.theme.gaming")}
+              themes={darkVivid}
+              current={current}
+              onSelect={handleSelect}
+            />
+            <ThemeGroup
+              label={t("settings.theme.homage")}
+              themes={homageThemes}
+              current={current}
+              onSelect={handleSelect}
+            />
 
             {current === "dark-v34" && (
               <ThemeBackgroundSettings
@@ -138,17 +180,19 @@ export default function ThemeSettingsUi() {
               />
             )}
 
-            <div className="border-t border-bpim-border pt-6 flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 text-bpim-primary">
+            <Stack borderSide="top" paddingTop="3xl" gap="xl" border="default">
+              <Stack gap="xs">
+                <Inline foreground="primary" gap="md" align="center">
                   <Type className="h-4 w-4" />
-                  <span className="font-bold text-sm">{t("settings.theme.font")}</span>
-                </div>
-                <p className="text-xs text-bpim-muted">
+                  <Text variant="inherit" size="sm" weight="bold">
+                    {t("settings.theme.font")}
+                  </Text>
+                </Inline>
+                <Text as="p" variant="supporting">
                   {t("settings.theme.fontDesc")}
-                </p>
-              </div>
-              <div className="flex flex-col gap-2">
+                </Text>
+              </Stack>
+              <Stack gap="md">
                 {FONTS.map((font) => (
                   <FontCard
                     key={font.id}
@@ -157,9 +201,9 @@ export default function ThemeSettingsUi() {
                     onSelect={handleFontSelect}
                   />
                 ))}
-              </div>
-            </div>
-          </div>
+              </Stack>
+            </Stack>
+          </Stack>
         </DialogContent>
       </Dialog>
     </>
@@ -178,11 +222,30 @@ function ThemeGroup({
   onSelect: (id: ThemeId) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-xs font-bold uppercase tracking-widest text-bpim-subtle">
+    <Stack gap="md">
+      <Text
+        variant="inherit"
+        as="p"
+        size="xs"
+        weight="bold"
+        color="subtle"
+        tracking="widest"
+        transform="uppercase"
+      >
         {label}
-      </p>
-      <div className="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0 md:grid-cols-6 lg:grid-cols-8">
+      </Text>
+      <Inline
+        overflowX="auto"
+        smColumns={4}
+        smOverflow="visible"
+        mdColumns={6}
+        lgColumns={8}
+        paddingBottom="xs"
+        smDisplay="grid"
+        smPaddingBottom="none"
+        gap="md"
+        align="stretch"
+      >
         {themes.map((theme) => (
           <ThemeCard
             key={theme.id}
@@ -191,8 +254,8 @@ function ThemeGroup({
             onSelect={onSelect}
           />
         ))}
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 }
 
@@ -208,44 +271,86 @@ function ThemeCard({
   const { preview } = theme;
 
   return (
-    <button
+    <Button
       onClick={() => onSelect(theme.id)}
       className={cn(
-        "group relative flex flex-col gap-1.5 rounded-xl border-2 p-2 text-left",
-        "w-18 shrink-0 sm:w-auto sm:shrink",
-        "transition-all duration-200 hover:scale-[1.03]",
-        selected
-          ? "border-bpim-primary shadow-[0_0_0_3px] shadow-bpim-primary/20"
-          : "border-bpim-border hover:border-bpim-primary/50",
+        "",
+        "sm:w-auto sm:shrink",
+        "",
+        selected ? "shadow-[0_0_0_3px] shadow-bpim-primary/20" : "",
       )}
+      group={true}
+      position={"relative"}
+      display={"flex"}
+      direction={"column"}
+      gap={"sm"}
+      radius={"card"}
+      borderWidth={2}
+      padding={"md"}
+      textAlign={"left"}
+      width={"18"}
+      noShrink={true}
+      transition={"all"}
+      transitionDuration={"normal"}
+      hoverScale={"xs"}
+      borderColor={!selected ? "default" : selected ? "primary" : undefined}
+      hoverBorderColor={!selected ? "primary-muted" : undefined}
       style={{ background: preview.bg }}
     >
-      <div
-        className="flex h-10 w-full flex-col gap-1 overflow-hidden rounded-lg p-1.5"
+      <Stack
+        height="10"
+        overflow="hidden"
         style={{ background: preview.surface }}
+        gap="xs"
+        fullWidth
+        radius="lg"
+        padding="sm"
       >
-        <div className="flex items-center gap-1">
-          <div className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: preview.primary }} />
-          <div className="h-1 w-8 rounded-full opacity-40" style={{ background: preview.text }} />
-        </div>
-        <div className="h-1 w-full rounded-full opacity-15" style={{ background: preview.text }} />
-        <div className="mt-auto h-2.5 w-8 rounded" style={{ background: preview.primary, opacity: 0.85 }} />
-      </div>
-
-      <div className="flex items-center justify-between gap-1">
-        <span className="truncate text-[10px] font-bold leading-tight" style={{ color: preview.text }}>
-          {theme.label}
-        </span>
-        {selected && (
-          <span
-            className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full"
+        <Inline gap="xs" align="center">
+          <div
+            className="h-1.5 w-1.5 shrink-0 rounded-full"
             style={{ background: preview.primary }}
-          >
-            <Check className="h-2 w-2 text-white" />
-          </span>
+          />
+          <div
+            className="h-1 w-8 rounded-full opacity-40"
+            style={{ background: preview.text }}
+          />
+        </Inline>
+        <div
+          className="h-1 w-full rounded-full opacity-15"
+          style={{ background: preview.text }}
+        />
+        <div
+          className="mt-auto h-2.5 w-8 rounded"
+          style={{ background: preview.primary, opacity: 0.85 }}
+        />
+      </Stack>
+
+      <Inline gap="xs" align="center" justify="between">
+        <Text
+          style={{ color: preview.text }}
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          leading="tight"
+          truncate
+        >
+          {theme.label}
+        </Text>
+        {selected && (
+          <Inline asChild gap="none" noShrink align="center" justify="center">
+            <Text
+              variant="inherit"
+              as="span"
+              className="h-3.5 w-3.5 rounded-full"
+              style={{ background: preview.primary }}
+            >
+              <Check className="h-2 w-2 text-white" />
+            </Text>
+          </Inline>
         )}
-      </div>
-    </button>
+      </Inline>
+    </Button>
   );
 }
 
@@ -259,35 +364,58 @@ function FontCard({
   onSelect: (id: FontId) => void;
 }) {
   return (
-    <button
+    <Button
       onClick={() => onSelect(font.id)}
       className={cn(
-        "flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left",
-        "transition-all duration-200 hover:scale-[1.01]",
-        selected
-          ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-          : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
+        "",
+        "",
+        selected ? "shadow-[0_0_0_3px] shadow-bpim-primary/20" : "",
       )}
+      display={"flex"}
+      align={"center"}
+      justify={"between"}
+      radius={"card"}
+      borderWidth={2}
+      paddingX={"xl"}
+      paddingY={"lg"}
+      textAlign={"left"}
+      transition={"all"}
+      transitionDuration={"normal"}
+      hoverScale={"micro"}
+      borderColor={!selected ? "default" : selected ? "primary" : undefined}
+      surface={!selected ? "base" : selected ? "base" : undefined}
+      hoverBorderColor={!selected ? "primary-muted" : undefined}
     >
-      <div className="flex flex-col gap-0.5">
-        <span
-          className="text-sm font-bold text-bpim-text"
-          style={font.id !== "default" ? { fontFamily: font.cssFamily } : undefined}
+      <Stack gap="micro">
+        <Text
+          variant="strong"
+          style={
+            font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
+          }
         >
           {font.label}
-        </span>
-        <span
-          className="text-xs text-bpim-muted"
-          style={font.id !== "default" ? { fontFamily: font.cssFamily } : undefined}
+        </Text>
+        <Text
+          variant="supporting"
+          style={
+            font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
+          }
         >
           ABCabc あいうえお アイウエオ 漢字
-        </span>
-      </div>
+        </Text>
+      </Stack>
       {selected && (
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary">
-          <Check className="h-3 w-3 text-white" />
-        </span>
+        <Inline asChild gap="none" noShrink align="center" justify="center">
+          <Text
+            variant="inherit"
+            as="span"
+            width="5"
+            className="h-5 rounded-full bg-bpim-primary"
+          >
+            <Check className="h-3 w-3 text-white" />
+          </Text>
+        </Inline>
       )}
-    </button>
+    </Button>
   );
 }

@@ -6,6 +6,8 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useLoginDialog } from "@/hooks/common/useLoginDialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
+import { Button } from "@/components/ui/button";
 
 type Props = { onFile: (file: File) => void };
 
@@ -19,8 +21,7 @@ export default function ImportPanel({ onFile }: Props) {
   return <FilePanel onFile={onFile} />;
 }
 
-const PANEL_CN =
-  "flex w-full cursor-pointer flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-bpim-primary/40 bg-bpim-primary/5 px-6 py-10 text-center transition-colors hover:border-bpim-primary/70 hover:bg-bpim-primary/10";
+const PANEL_CN = "border-bpim-primary/40 hover:border-bpim-primary/70";
 
 /** ログインしていなければ、選ぶ欄の代わりにログインのモーダルを開くボタンを出す */
 function LoginPanel() {
@@ -28,32 +29,51 @@ function LoginPanel() {
   const { isOpen, open, close } = useLoginDialog();
   return (
     <>
-      <button
+      <Button
         type="button"
         onClick={open}
-        className={cn(
-          PANEL_CN,
-          "focus-visible:ring-2 focus-visible:ring-bpim-primary focus-visible:outline-none",
-        )}
+        className={cn(PANEL_CN, "")}
+        display={"flex"}
+        fullWidth={true}
+        cursor={"pointer"}
+        direction={"column"}
+        align={"center"}
+        gap={"xl"}
+        radius={"prominent"}
+        borderWidth={2}
+        borderStyle={"dashed"}
+        background={"primary-faint"}
+        paddingX={"3xl"}
+        paddingY={"5xl"}
+        textAlign={"center"}
+        transition={"colors"}
+        hoverBackground={"primary-soft"}
+        focusRingWidth={2}
+        focusRing={"primary"}
       >
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-bpim-primary/15 text-bpim-primary">
+        <Text
+          width="14"
+          className="grid h-14 place-items-center rounded-full bg-bpim-primary/15"
+          variant="inherit"
+          color="primary"
+        >
           <LogIn className="h-6 w-6" aria-hidden />
-        </span>
-        <span className="text-base font-black">
+        </Text>
+        <Text variant="inherit" size="base" weight="black">
           {t("videoAnalysis.import.loginDesc")}
-        </span>
-        <span
+        </Text>
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             buttonVariants({ size: "lg" }),
             "pointer-events-none px-5",
           )}
         >
           {t("videoAnalysis.import.login")}
-        </span>
-        <span className="text-xs text-bpim-muted">
-          {t("videoAnalysis.import.desc")}
-        </span>
-      </button>
+        </Text>
+        <Text variant="supporting">{t("videoAnalysis.import.desc")}</Text>
+      </Button>
       <LoginDialog isOpen={isOpen} onClose={close} />
     </>
   );
@@ -61,5 +81,12 @@ function LoginPanel() {
 
 function FilePanel({ onFile }: Props) {
   const { t } = useTranslation();
-  return <FileDropField label={t("videoAnalysis.import.title")} description={t("videoAnalysis.import.desc")} accept="video/*" onFile={onFile} />;
+  return (
+    <FileDropField
+      label={t("videoAnalysis.import.title")}
+      description={t("videoAnalysis.import.desc")}
+      accept="video/*"
+      onFile={onFile}
+    />
+  );
 }

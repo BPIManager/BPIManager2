@@ -5,7 +5,7 @@ import { Pin, PinOff } from "lucide-react";
 import SearchField from "@/components/ui/complex/filter/search-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import {
   Select,
   SelectContent,
@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useDebouncedSearch } from "@/hooks/common/useDebouncedSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export const FilterSearchInput = ({
   value,
@@ -33,15 +34,15 @@ export const FilterSearchInput = ({
   );
 
   return (
-      <SearchField
-        label={placeholder ?? t("filter.searchPlaceholder")}
-        placeholder={placeholder ?? t("filter.searchPlaceholder")}
-        className="flex-1"
-        inputClassName="bg-bpim-surface-2/60 focus-visible:ring-gray-500"
-        value={localSearch}
-        onChange={setLocalSearch}
-        pending={isTyping}
-      />
+    <SearchField
+      label={placeholder ?? t("filter.searchPlaceholder")}
+      placeholder={placeholder ?? t("filter.searchPlaceholder")}
+      className="flex-1"
+      inputClassName="bg-bpim-surface-2/60 focus-visible:ring-gray-500"
+      value={localSearch}
+      onChange={setLocalSearch}
+      pending={isTyping}
+    />
   );
 };
 
@@ -60,32 +61,35 @@ export const FilterCheckboxGroup = <T extends string | number>({
   onToggle,
   getLabel,
 }: FilterCheckboxGroupProps<T>) => (
-  <div className="flex flex-col gap-1.5">
-    <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-      {label}
-    </span>
-    <div className="flex flex-row flex-wrap items-center gap-4">
+  <Stack gap="sm">
+    <Text variant="eyebrow">{label}</Text>
+    <Inline gap="xl" wrap align="center">
       {items.map((item) => {
         const id = `filter-${label}-${item}`;
         return (
-          <div key={String(item)} className="flex items-center gap-2">
+          <Inline key={String(item)} gap="md" align="center">
             <Checkbox
               id={id}
               checked={selected?.includes(item)}
               onCheckedChange={() => onToggle(item)}
               className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
             />
-            <Label
+            <Text
+              as="label"
               htmlFor={id}
-              className="text-xs font-bold text-bpim-text cursor-pointer select-none"
+              cursor="pointer"
+              selectNone
+              size="xs"
+              weight="bold"
+              color="text"
             >
               {getLabel ? getLabel(item) : item}
-            </Label>
-          </div>
+            </Text>
+          </Inline>
         );
       })}
-    </div>
-  </div>
+    </Inline>
+  </Stack>
 );
 
 export const FilterStickyToggle = ({
@@ -97,23 +101,24 @@ export const FilterStickyToggle = ({
 }) => {
   const { t } = useTranslation();
   return (
-  <Button
-    variant="ghost"
-    size="icon"
-    className={cn(
-      "h-8 w-8 rounded-md transition-colors",
-      isSticky
-        ? "text-bpim-primary bg-bpim-primary/10"
-        : "text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50",
-    )}
-    aria-label={isSticky ? t("common.sticky.unpin") : t("common.sticky.pin")}
-    aria-pressed={isSticky}
-    onClick={() => onToggle(!isSticky)}
-  >
-    {isSticky ? <Pin size={14} /> : <PinOff size={14} />}
-  </Button>
-);
-}
+    <Button
+      variant="ghost"
+      size="icon"
+      height={"8"}
+      width={"8"}
+      transition={"colors"}
+      foreground={!isSticky ? "muted" : isSticky ? "primary" : undefined}
+      background={isSticky ? "primary-soft" : undefined}
+      hoverForeground={!isSticky ? "text" : undefined}
+      hoverBackground={!isSticky ? "overlay-muted" : undefined}
+      aria-label={isSticky ? t("common.sticky.unpin") : t("common.sticky.pin")}
+      aria-pressed={isSticky}
+      onClick={() => onToggle(!isSticky)}
+    >
+      {isSticky ? <Pin size={14} /> : <PinOff size={14} />}
+    </Button>
+  );
+};
 
 export const FilterBarContainer = ({
   totalCount,
@@ -132,12 +137,19 @@ export const FilterBarContainer = ({
       )}
     >
       {children}
-      <div className="flex items-center justify-between h-6 mt-2">
-        <span className="text-xs font-bold text-bpim-text leading-none">
-          {totalCount.toLocaleString()}{t("filter.songUnit")}
-        </span>
+      <Inline
+        height="6"
+        gap="none"
+        align="center"
+        justify="between"
+        marginTop="md"
+      >
+        <Text variant="strong-small" leading="none">
+          {totalCount.toLocaleString()}
+          {t("filter.songUnit")}
+        </Text>
         <FilterStickyToggle isSticky={isSticky} onToggle={setIsSticky} />
-      </div>
+      </Inline>
     </div>
   );
 };

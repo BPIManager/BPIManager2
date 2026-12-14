@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/typography/text";
 
 function Avatar({
   className,
@@ -58,9 +59,14 @@ function AvatarFallback({
   );
 }
 
-function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
+function AvatarBadge({
+  className,
+  ...props
+}: Omit<React.ComponentProps<"span">, "color">) {
   return (
-    <span
+    <Text
+      variant="inherit"
+      as="span"
       data-slot="avatar-badge"
       className={cn(
         "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full",

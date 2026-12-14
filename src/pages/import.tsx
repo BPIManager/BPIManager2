@@ -16,6 +16,8 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import { detectCsvType, type CsvType } from "@/utils/csv/detect";
 import TowerImportSuccessModal from "@/components/partials/features/Import/TowerSuccessModal/ui";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 /** 誤って旧バージョンCSVを取り込んでしまった場合の削除方法を案内するツイート */
 const LEGACY_IMPORT_DELETE_GUIDE_URL =
@@ -125,25 +127,30 @@ export default function ImportPage() {
         confirmLabel={t("import.legacyConfirm.confirm")}
         cancelLabel={t("import.legacyConfirm.cancel")}
         description={
-          <div className="space-y-2">
-            <p>
-              {tFormat("import.legacyConfirm.description", {
-                date: latestVersionReleaseDate,
-              })}
-            </p>
-            <p className="text-bpim-muted">
-              {t("import.legacyConfirm.deleteHintPrefix")}
-              <a
-                href={LEGACY_IMPORT_DELETE_GUIDE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-bpim-primary hover:underline"
-              >
-                {t("import.legacyConfirm.deleteHintLinkText")}
-              </a>
-              {t("import.legacyConfirm.deleteHintSuffix")}
-            </p>
-          </div>
+          <Stack asChild gap="md">
+            <div>
+              <p>
+                {tFormat("import.legacyConfirm.description", {
+                  date: latestVersionReleaseDate,
+                })}
+              </p>
+              <Text variant="inherit" as="p" color="muted">
+                {t("import.legacyConfirm.deleteHintPrefix")}
+                <Text
+                  href={LEGACY_IMPORT_DELETE_GUIDE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hoverUnderline
+                  variant="inherit"
+                  as="a"
+                  color="primary"
+                >
+                  {t("import.legacyConfirm.deleteHintLinkText")}
+                </Text>
+                {t("import.legacyConfirm.deleteHintSuffix")}
+              </Text>
+            </div>
+          </Stack>
         }
       />
     </>

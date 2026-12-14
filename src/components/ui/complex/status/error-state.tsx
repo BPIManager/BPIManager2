@@ -2,6 +2,10 @@ import type { LucideIcon } from "lucide-react";
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { CodeBlock } from "@/components/ui/complex/typography/code-block";
+import { Disclosure } from "@/components/ui/complex/dialog/disclosure";
 
 export interface ErrorStateProps {
   title: string;
@@ -14,27 +18,60 @@ export interface ErrorStateProps {
   home?: { label: string; href: string };
 }
 
-export default function ErrorState({ title, description, icon: Icon = CircleAlert, code, detail, detailLabel, retry, home }: ErrorStateProps) {
+export default function ErrorState({
+  title,
+  description,
+  icon: Icon = CircleAlert,
+  code,
+  detail,
+  detailLabel,
+  retry,
+  home,
+}: ErrorStateProps) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border border-bpim-danger/30 px-4 py-8 text-center">
+    <Stack
+      borderColor="danger-soft"
+      gap="xl"
+      align="center"
+      radius="card"
+      border="default"
+      paddingX="xl"
+      paddingY="4xl"
+      textAlign="center"
+    >
       <Icon aria-hidden className="size-8 text-bpim-danger" />
-      <div className="flex max-w-sm flex-col gap-1">
-        <p className="text-sm font-bold text-bpim-text">{title}</p>
-        <p className="text-xs text-bpim-muted">{description}</p>
-        {code !== undefined && <code className="text-xs text-bpim-danger">HTTP {code}</code>}
-      </div>
+      <Stack gap="xs" maxWidth="sm">
+        <Text as="p" variant="strong">
+          {title}
+        </Text>
+        <Text as="p" variant="supporting">
+          {description}
+        </Text>
+        {code !== undefined && (
+          <Text variant="inherit" as="code" size="xs" color="danger">
+            HTTP {code}
+          </Text>
+        )}
+      </Stack>
       {detail && (
-        <details className="w-full max-w-sm text-left text-xs text-bpim-muted">
-          <summary className="cursor-pointer focus-visible:outline-2 focus-visible:outline-bpim-primary">{detailLabel ?? title}</summary>
-          <pre className="whitespace-pre-wrap break-all p-2">{detail}</pre>
-        </details>
+        <Disclosure title={detailLabel ?? title} variant="diagnostic">
+          <CodeBlock variant="error">{detail}</CodeBlock>
+        </Disclosure>
       )}
       {(retry || home) && (
-        <div className="flex flex-wrap justify-center gap-2">
-          {retry && <Button type="button" variant="outline" onClick={retry.onClick}>{retry.label}</Button>}
-          {home && <Button asChild variant="outline"><Link href={home.href}>{home.label}</Link></Button>}
-        </div>
+        <Inline gap="md" wrap align="stretch" justify="center">
+          {retry && (
+            <Button type="button" variant="outline" onClick={retry.onClick}>
+              {retry.label}
+            </Button>
+          )}
+          {home && (
+            <Button asChild variant="outline">
+              <Link href={home.href}>{home.label}</Link>
+            </Button>
+          )}
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 }

@@ -3,6 +3,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
+import { Inline } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 /** 目標の種別（自動生成・カスタム）と作成日 */
 export const GoalMeta = ({
@@ -13,7 +15,7 @@ export const GoalMeta = ({
   const { t } = useTranslation();
   const isAuto = memo.kind !== "custom";
   return (
-    <div className="flex shrink-0 items-center gap-2">
+    <Inline gap="md" align="center" noShrink>
       <Badge
         variant="secondary"
         className={cn(
@@ -25,10 +27,12 @@ export const GoalMeta = ({
           ? t("optimizer.memo.kind.auto")
           : t("optimizer.memo.kind.custom")}
       </Badge>
-      <span className="flex shrink-0 items-center gap-1 text-xs text-bpim-subtle">
-        <Calendar className="h-3 w-3" aria-hidden />
-        {new Date(memo.createdAt).toLocaleDateString()}
-      </span>
-    </div>
+      <Inline asChild align="center" gap="xs">
+        <Text variant="inherit" size="xs" color="subtle" noShrink>
+          <Calendar className="h-3 w-3" aria-hidden />
+          {new Date(memo.createdAt).toLocaleDateString()}
+        </Text>
+      </Inline>
+    </Inline>
   );
 };

@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { getRankInfo } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ARENA_MOCK_DATA } from "../mocks";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import Text from "@/components/ui/complex/typography/text";
 
 const RANK_COLUMNS = ["A1", "A3", "A5"] as const;
 
@@ -19,9 +21,17 @@ export const MockArenaAverage = () => {
 
   return (
     <DashboardCard>
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
+      <Text
+        variant="inherit"
+        as="h3"
+        size="xs"
+        weight="bold"
+        color="muted"
+        transform="uppercase"
+        marginBottom="xl"
+      >
         {t("login.showcase.arena.chartTitle")}
-      </h3>
+      </Text>
       <div className="overflow-hidden rounded-lg border border-bpim-border">
         <Table className="border-collapse">
           <TableHeader>
@@ -52,14 +62,27 @@ export const MockArenaAverage = () => {
                   className="border-bpim-border hover:bg-bpim-overlay/50"
                 >
                   <TableCell className="p-2">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="truncate text-[11px] font-bold text-bpim-text">
+                    <Stack gap="micro">
+                      <Text
+                        variant="inherit"
+                        size="11px"
+                        weight="bold"
+                        color="text"
+                        truncate
+                      >
                         {row.title}
-                      </span>
-                      <span className="text-[9px] font-bold uppercase tracking-tighter text-bpim-muted">
+                      </Text>
+                      <Text
+                        variant="inherit"
+                        size="9px"
+                        weight="bold"
+                        color="muted"
+                        tracking="tighter"
+                        transform="uppercase"
+                      >
                         {row.difficulty}
-                      </span>
-                    </div>
+                      </Text>
+                    </Stack>
                   </TableCell>
                   {RANK_COLUMNS.map((rank) => {
                     const avgScore = row.ranks[rank];
@@ -74,14 +97,26 @@ export const MockArenaAverage = () => {
                           rankInfo.text,
                         )}
                       >
-                        <div className="flex flex-col items-center gap-0">
-                          <span className="font-mono text-[11px] font-black leading-tight">
+                        <Stack gap="none" align="center">
+                          <Text
+                            variant="inherit"
+                            size="11px"
+                            weight="black"
+                            leading="tight"
+                            family="mono"
+                          >
                             {avgScore}
-                          </span>
-                          <span className="font-mono text-[8px] font-bold opacity-70">
+                          </Text>
+                          <Text
+                            opacity={70}
+                            variant="inherit"
+                            size="8px"
+                            weight="bold"
+                            family="mono"
+                          >
                             {rate.toFixed(1)}%
-                          </span>
-                        </div>
+                          </Text>
+                        </Stack>
                       </TableCell>
                     );
                   })}
@@ -92,14 +127,26 @@ export const MockArenaAverage = () => {
                       myRankInfo.text,
                     )}
                   >
-                    <div className="flex flex-col items-center gap-0">
-                      <span className="font-mono text-[11px] font-black leading-tight">
+                    <Stack gap="none" align="center">
+                      <Text
+                        variant="inherit"
+                        size="11px"
+                        weight="black"
+                        leading="tight"
+                        family="mono"
+                      >
                         {row.you}
-                      </span>
-                      <span className="font-mono text-[8px] font-bold opacity-70">
+                      </Text>
+                      <Text
+                        opacity={70}
+                        variant="inherit"
+                        size="8px"
+                        weight="bold"
+                        family="mono"
+                      >
                         {myRate.toFixed(1)}%
-                      </span>
-                    </div>
+                      </Text>
+                    </Stack>
                   </TableCell>
                 </TableRow>
               );

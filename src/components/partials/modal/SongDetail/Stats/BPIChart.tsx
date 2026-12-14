@@ -19,6 +19,8 @@ import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface ChartDataItem {
   label: string;
@@ -190,40 +192,50 @@ const ChartTooltip = ({
 
   return (
     <div className="rounded-lg border border-bpim-border bg-bpim-surface/90 p-3 shadow-2xl backdrop-blur-md">
-      <div className="flex flex-col gap-1.5">
-        <p className="text-[10px] tracking-widest text-bpim-primary">
+      <Stack gap="sm">
+        <Text
+          variant="inherit"
+          as="p"
+          size="10px"
+          color="primary"
+          tracking="widest"
+        >
           {isYou
             ? `BPI: ${data.bpi.toFixed(2)}`
             : isTarget
               ? `${data.name ?? data.label} BPI: ${data.bpi.toFixed(2)}`
               : `TARGET BPI: ${data.label}`}
-        </p>
+        </Text>
         <Separator className="bg-bpim-overlay/60" />
-        <div className="flex flex-col gap-0.5">
-          <p className="text-sm font-bold text-bpim-text">Score: {score}</p>
-          <p className="text-[10px] text-bpim-muted">Rate: {rate}%</p>
-        </div>
+        <Stack gap="micro">
+          <Text as="p" variant="strong">
+            Score: {score}
+          </Text>
+          <Text as="p" variant="caption">
+            Rate: {rate}%
+          </Text>
+        </Stack>
         {!isYou && (
-          <p
-            className={cn(
-              "mt-1 text-[11px] font-black",
-              diff > 0 ? "text-bpim-danger" : "text-bpim-success",
-            )}
+          <Text
+            marginTop="xs"
+            size="11px"
+            weight="black"
+            color={diff > 0 ? "danger" : "success"}
           >
             {diff > 0 ? `あと ${diff} 点` : `${Math.abs(diff)} 点超過`}
-          </p>
+          </Text>
         )}
         {isYou && refDiff != null && (
-          <p
-            className={cn(
-              "mt-1 text-[11px] font-black",
-              refDiff >= 0 ? "text-bpim-success" : "text-bpim-danger",
-            )}
+          <Text
+            marginTop="xs"
+            size="11px"
+            weight="black"
+            color={refDiff >= 0 ? "success" : "danger"}
           >
             {refLabel}: {refDiff >= 0 ? `+${refDiff}` : refDiff}
-          </p>
+          </Text>
         )}
-      </div>
+      </Stack>
     </div>
   );
 };
@@ -284,7 +296,7 @@ export const BPIChart = ({
   );
 
   return (
-    <div className="flex w-full flex-col gap-2">
+    <Stack gap="md" fullWidth>
       <div className="h-85 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 36, right: 16, left: 16 }}>
@@ -375,18 +387,21 @@ export const BPIChart = ({
         </ResponsiveContainer>
       </div>
       {legend.length > 0 && (
-        <div className="flex flex-wrap gap-x-3 gap-y-1 px-1">
+        <Inline gapX="lg" gapY="xs" wrap align="stretch" paddingX="xs">
           {legend.map((d) => (
-            <span
+            <Text
               key={d.label}
-              className="text-[10px] font-bold"
+
               style={{ color: d.color }}
+              variant="inherit"
+              size="10px"
+              weight="bold"
             >
               {d.tick} {d.name ?? d.label}
-            </span>
+            </Text>
           ))}
-        </div>
+        </Inline>
       )}
-    </div>
+    </Stack>
   );
 };

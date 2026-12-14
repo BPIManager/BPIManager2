@@ -23,6 +23,8 @@ import { useMergedCompareSongs } from "@/hooks/table/useMergedCompareSongs";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const AllSongsTable = ({
   userId,
@@ -97,7 +99,9 @@ const AllSongsTable = ({
   }
 
   const showCompareLoading =
-    isCompareLoading && params.compareVersion && params.compareVersion !== "none";
+    isCompareLoading &&
+    params.compareVersion &&
+    params.compareVersion !== "none";
   const showCompareError =
     !isCompareLoading &&
     compareError &&
@@ -105,7 +109,7 @@ const AllSongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <div className="flex w-full min-h-svh flex-col p-0">
+    <Stack minHeight="svh" gap="none" fullWidth padding="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -127,16 +131,35 @@ const AllSongsTable = ({
       )}
 
       {showCompareLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs text-bpim-muted border-b border-bpim-border">
-          <LoadingSpinner size="xs" />
-          {t("table.loadingPrevVersion")}
-        </div>
+        <Inline
+          asChild
+          align="center"
+          justify="center"
+          gap="md"
+          paddingY="md"
+          border="default"
+        >
+          <Text className="border-b" as="div" variant="supporting">
+            <LoadingSpinner size="xs" />
+            {t("table.loadingPrevVersion")}
+          </Text>
+        </Inline>
       )}
 
       {showCompareError && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs font-bold text-bpim-danger border-b border-bpim-border">
+        <Inline
+          borderSide="bottom"
+          textSize="xs"
+          textWeight="bold"
+          foreground="danger"
+          gap="md"
+          align="center"
+          justify="center"
+          paddingY="md"
+          border="default"
+        >
           {t("common.error.fetchFailed")}
-        </div>
+        </Inline>
       )}
 
       <main className="flex-1">
@@ -184,7 +207,7 @@ const AllSongsTable = ({
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
       />
-    </div>
+    </Stack>
   );
 };
 

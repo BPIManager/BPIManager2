@@ -17,6 +17,7 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import HelpTooltip from "@/components/ui/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "@/components/partials/common/DashBoard/BpiBoxStats/HelpContent";
+import Text from "@/components/ui/complex/typography/text";
 
 interface ExtendedBpiBoxStatsItem extends BpiBoxStatsItem {
   efficiency?: number;
@@ -45,10 +46,16 @@ const Row = ({
   bold?: boolean;
 }) => (
   <div className="flex items-center justify-between gap-4">
-    <span className={`text-[10px] ${color}`}>{label}</span>
-    <span className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}>
+    <Text variant="inherit" as="span" className={`text-[10px] ${color}`}>
+      {label}
+    </Text>
+    <Text
+      variant="inherit"
+      as="span"
+      className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}
+    >
       {typeof value === "number" ? value.toFixed(2) : "0.00"}
-    </span>
+    </Text>
   </div>
 );
 
@@ -59,7 +66,13 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
 
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
+      <Text
+        variant="inherit"
+        as="p"
+        className="mb-2 text-[10px] font-bold text-bpim-muted"
+      >
+        {label}
+      </Text>
       <div className="flex flex-col gap-1">
         <Row
           label={t("dashboard.bpiBoxStats.upper")}
@@ -89,17 +102,29 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
         />
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[10px] text-bpim-warning font-bold">
+          <Text
+            variant="inherit"
+            as="span"
+            className="text-[10px] text-bpim-warning font-bold"
+          >
             {t("dashboard.bpiBoxStats.efficiency")}
-          </span>
-          <span className="font-mono text-xs text-bpim-warning font-bold">
+          </Text>
+          <Text
+            variant="inherit"
+            as="span"
+            className="font-mono text-xs text-bpim-warning font-bold"
+          >
             {d.efficiency?.toFixed(1)}%
-          </span>
+          </Text>
         </div>
-        <p className="text-right text-[10px] text-bpim-muted">
+        <Text
+          variant="inherit"
+          as="p"
+          className="text-right text-[10px] text-bpim-muted"
+        >
           {t("dashboard.bpiBoxStats.count")}: {d.count}
           {t("dashboard.songUnit")}
-        </p>
+        </Text>
       </div>
     </div>
   );
@@ -123,9 +148,9 @@ const BpiBoxStatsChart = ({
     band: true,
     minMax: false,
   });
-  const [efficiencyOverride, setEfficiencyOverride] = useState<
-    boolean | null
-  >(null);
+  const [efficiencyOverride, setEfficiencyOverride] = useState<boolean | null>(
+    null,
+  );
 
   const TITLE_MAP: Record<StatsGroupBy, string> = {
     day: t("dashboard.bpiBoxStats.titleDay"),
@@ -170,9 +195,13 @@ const BpiBoxStatsChart = ({
     <DashboardCard className="h-105 flex flex-col">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="flex items-center gap-2 shrink-0">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
+          <Text
+            variant="inherit"
+            as="h3"
+            className="text-sm font-bold uppercase text-bpim-muted"
+          >
             {TITLE_MAP[groupBy]}
-          </h3>
+          </Text>
           <HelpTooltip>
             <BpiBoxHelpContent />
           </HelpTooltip>
@@ -204,28 +233,44 @@ const BpiBoxStatsChart = ({
               onClick={() => setEfficiencyOverride(!efficiencyVisible)}
               className={`flex items-center gap-1 transition-opacity ${efficiencyVisible ? "opacity-100" : "opacity-40"}`}
             >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-warning" />{" "}
+              <Text
+                variant="inherit"
+                as="span"
+                className="inline-block h-px w-3 border-t border-dashed border-bpim-warning"
+              />{" "}
               {t("dashboard.bpiBoxStats.efficiencyPct")}
             </button>
             <button
               onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
               className={`flex items-center gap-1 transition-opacity ${visible.median ? "opacity-100" : "opacity-40"}`}
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-bpim-primary" />{" "}
+              <Text
+                variant="inherit"
+                as="span"
+                className="inline-block h-2 w-2 rounded-full bg-bpim-primary"
+              />{" "}
               {t("dashboard.bpiBoxStats.periodBpi")}
             </button>
             <button
               onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
               className={`flex items-center gap-1 transition-opacity ${visible.band ? "opacity-100" : "opacity-40"}`}
             >
-              <span className="inline-block h-2 w-3 rounded-sm bg-bpim-primary opacity-20" />{" "}
+              <Text
+                variant="inherit"
+                as="span"
+                className="inline-block h-2 w-3 rounded-sm bg-bpim-primary opacity-20"
+              />{" "}
               {t("dashboard.bpiBoxStats.band2575")}
             </button>
             <button
               onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}
               className={`flex items-center gap-1 transition-opacity ${visible.minMax ? "opacity-100" : "opacity-40"}`}
             >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-muted" />{" "}
+              <Text
+                variant="inherit"
+                as="span"
+                className="inline-block h-px w-3 border-t border-dashed border-bpim-muted"
+              />{" "}
               {t("dashboard.bpiBoxStats.minMax")}
             </button>
           </div>

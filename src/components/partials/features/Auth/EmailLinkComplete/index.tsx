@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { useRouter } from "next/router";
 import {
   applyActionCode,
@@ -19,6 +25,8 @@ import { PENDING_EMAIL_STORAGE_KEY } from "@/components/partials/modal/EmailLogi
 import { syncLinkedAccounts } from "@/services/swr/auth/linkedAccounts";
 import { normalizeEmail, isValidEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 type Intent = "login" | "link" | "change";
 type Phase = "processing" | "needEmail" | "done" | "error";
@@ -60,7 +68,9 @@ export default function EmailLinkComplete() {
   const startedRef = useRef(false);
   const [phase, setPhase] = useState<Phase>("processing");
   const [intent, setIntent] = useState<Intent>("login");
-  const [errorKey, setErrorKey] = useState<TranslationKey>("email.complete.error");
+  const [errorKey, setErrorKey] = useState<TranslationKey>(
+    "email.complete.error",
+  );
   const [emailInput, setEmailInput] = useState("");
 
   const fail = useCallback((key: TranslationKey) => {
@@ -96,7 +106,10 @@ export default function EmailLinkComplete() {
             try {
               await applyActionCode(auth, oobCode);
             } catch (error: unknown) {
-              if ((error as { code?: string }).code !== "auth/invalid-action-code") throw error;
+              if (
+                (error as { code?: string }).code !== "auth/invalid-action-code"
+              )
+                throw error;
             }
           }
           await auth.currentUser?.reload();
@@ -127,11 +140,17 @@ export default function EmailLinkComplete() {
         await finish();
       } catch (error: unknown) {
         const code = (error as { code?: string }).code ?? "";
-        if (code === "auth/email-already-in-use" || code === "auth/credential-already-in-use") {
+        if (
+          code === "auth/email-already-in-use" ||
+          code === "auth/credential-already-in-use"
+        ) {
           fail("email.complete.emailInUse");
         } else if (code === "auth/provider-already-linked") {
           fail("email.complete.alreadyLinked");
-        } else if (code.startsWith("auth/invalid-action-code") || code.startsWith("auth/expired-action-code")) {
+        } else if (
+          code.startsWith("auth/invalid-action-code") ||
+          code.startsWith("auth/expired-action-code")
+        ) {
           fail("email.complete.invalidLink");
         } else {
           console.error("Email link completion failed:", code);
@@ -175,18 +194,39 @@ export default function EmailLinkComplete() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 text-bpim-text">
-      <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl border border-bpim-border bg-bpim-surface p-6 text-center">
+    <Inline
+      foreground="text"
+      gap="none"
+      align="center"
+      justify="center"
+      minHeight="screen"
+      paddingX="xl"
+    >
+      <Stack
+        gap="2xl"
+        align="center"
+        fullWidth
+        maxWidth="sm"
+        radius="prominent"
+        border="default"
+        surface="base"
+        padding="3xl"
+        textAlign="center"
+      >
         {phase === "processing" && (
-          <div className="flex flex-col items-center gap-3">
+          <Stack gap="lg" align="center">
             <LoadingSpinner size="lg" className="text-bpim-text" />
-            <p className="text-sm text-bpim-muted">{t("email.complete.processing")}</p>
-          </div>
+            <Text as="p" variant="muted">
+              {t("email.complete.processing")}
+            </Text>
+          </Stack>
         )}
 
         {phase === "needEmail" && (
           <form onSubmit={handleSubmitEmail} className="flex flex-col gap-4">
-            <p className="text-xs leading-relaxed text-bpim-muted">{t("email.complete.needEmail")}</p>
+            <Text as="p" variant="supporting-relaxed">
+              {t("email.complete.needEmail")}
+            </Text>
             <Input
               type="email"
               autoComplete="email"
@@ -195,29 +235,49 @@ export default function EmailLinkComplete() {
               onChange={(e) => setEmailInput(e.target.value)}
               className="h-10 bg-bpim-surface-2/60 border-bpim-border"
             />
-            <Button type="submit" className="h-11 rounded-xl font-bold">
+            <Button type="submit" height="11" weight="bold">
               {t("email.modal.submit")}
             </Button>
           </form>
         )}
 
         {phase === "done" && (
-          <div className="flex flex-col items-center gap-3">
+          <Stack gap="lg" align="center">
             <CheckCircle2 className="h-10 w-10 text-bpim-success" />
-            <p className="text-sm font-bold text-bpim-success">{t(DONE_KEYS[intent])}</p>
-          </div>
+            <Text
+              variant="inherit"
+              as="p"
+              size="sm"
+              weight="bold"
+              color="success"
+            >
+              {t(DONE_KEYS[intent])}
+            </Text>
+          </Stack>
         )}
 
         {phase === "error" && (
-          <div className="flex flex-col items-center gap-4">
+          <Stack gap="xl" align="center">
             <XCircle className="h-10 w-10 text-bpim-danger" />
-            <p className="text-sm font-bold text-bpim-danger">{t(errorKey)}</p>
-            <Button variant="outline" className="h-10 rounded-xl" onClick={() => router.replace("/")}>
+            <Text
+              variant="inherit"
+              as="p"
+              size="sm"
+              weight="bold"
+              color="danger"
+            >
+              {t(errorKey)}
+            </Text>
+            <Button
+              variant="outline"
+              height="10"
+              onClick={() => router.replace("/")}
+            >
               {t("common.error.backHome")}
             </Button>
-          </div>
+          </Stack>
         )}
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   );
 }

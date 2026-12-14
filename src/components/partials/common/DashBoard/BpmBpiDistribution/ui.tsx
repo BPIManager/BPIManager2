@@ -5,6 +5,8 @@ import { BPM_CONST } from "@/constants/iidx/bpmBands";
 import type { BpmBandBpiItem } from "@/types/stats/distribution";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Text from "@/components/ui/complex/typography/text";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 interface BpmBpiChartProps {
   myData: BpmBandBpiItem[];
@@ -46,7 +48,12 @@ const HorizontalBar = ({
   );
 };
 
-const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiChartProps) => {
+const BpmBpiChart = ({
+  myData,
+  rivalData,
+  onShowList,
+  showListLabel,
+}: BpmBpiChartProps) => {
   const { BPI_MAX, BPI_MIN, BPM_BAND_ORDER } = BPM_CONST;
   const rivalMap = rivalData
     ? new Map(rivalData.map((d) => [d.label, d.totalBpi]))
@@ -68,7 +75,7 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
   return (
     <>
       <style>{`@keyframes growWidth { from { width: 0 } }`}</style>
-      <div className="flex flex-col gap-2">
+      <Stack gap="md">
         {ordered.map((row, i) => {
           const myColor =
             row.myBpi !== null ? getBpiColorStyle(row.myBpi).bg : "transparent";
@@ -80,16 +87,26 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
           return (
             <div
               key={row.label}
-              {...(onShowList ? clickableProps(() => onShowList(row.label)) : {})}
+              {...(onShowList
+                ? clickableProps(() => onShowList(row.label))
+                : {})}
               title={onShowList ? showListLabel : undefined}
               className={cn(
                 "flex items-center gap-2 rounded-md px-1 py-0.5 transition-colors duration-150",
                 onShowList && "cursor-pointer hover:bg-bpim-overlay",
               )}
             >
-              <span className="w-16 shrink-0 text-right text-[11px] font-bold text-bpim-muted">
+              <Text
+                width="16"
+                variant="inherit"
+                size="11px"
+                weight="bold"
+                color="muted"
+                align="right"
+                noShrink
+              >
                 {row.label}
-              </span>
+              </Text>
 
               <div className="flex flex-1 flex-col gap-0.75">
                 {row.myBpi !== null && (
@@ -113,32 +130,47 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
 
               <div className="flex w-13 shrink-0 flex-col gap-0.75">
                 {row.myBpi !== null && (
-                  <span
-                    className="text-[11px] font-bold leading-[10px]"
+                  <Text
+                    as="span"
+                    variant="inherit"
+                    size="11px"
+                    weight="bold"
+                    leading="10px"
                     style={{ color: myColor }}
                   >
                     {row.myBpi.toFixed(1)}
-                  </span>
+                  </Text>
                 )}
                 {rivalMap && row.rivalBpi !== null && (
-                  <span
-                    className="text-[11px] font-bold leading-[10px] opacity-70"
+                  <Text
+                    as="span"
+                    variant="inherit"
+                    size="11px"
+                    weight="bold"
+                    opacity={70}
+                    leading="10px"
                     style={{ color: rivalColor }}
                   >
                     {row.rivalBpi.toFixed(1)}
-                  </span>
+                  </Text>
                 )}
               </div>
             </div>
           );
         })}
 
-        <div className="mt-1 flex justify-between px-17">
-          <span className="text-[10px] text-bpim-muted">{BPI_MIN}</span>
-          <span className="text-[10px] text-bpim-muted">0</span>
-          <span className="text-[10px] text-bpim-muted">{scaleMax}</span>
-        </div>
-      </div>
+        <Inline
+          paddingX="17"
+          gap="none"
+          align="stretch"
+          justify="between"
+          marginTop="xs"
+        >
+          <Text variant="caption">{BPI_MIN}</Text>
+          <Text variant="caption">0</Text>
+          <Text variant="caption">{scaleMax}</Text>
+        </Inline>
+      </Stack>
     </>
   );
 };

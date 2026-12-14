@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/typography/text";
+import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export const RANKING_ROW_HEIGHT = 48;
 
@@ -34,19 +36,50 @@ export function SongRankingTableHeader({
           : "grid-cols-[40px_1fr_auto]",
       )}
     >
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="muted"
+        tracking="wider"
+        transform="uppercase"
+      >
         #
-      </span>
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="muted"
+        tracking="wider"
+        transform="uppercase"
+      >
         Player
-      </span>
-      <span className="mr-2 text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text
+        variant="inherit"
+        size="10px"
+        weight="bold"
+        color="muted"
+        align="right"
+        tracking="wider"
+        transform="uppercase"
+        marginEnd="md"
+      >
         {rateLabel}
-      </span>
+      </Text>
       {showDiff && (
-        <span className="text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+        <Text
+          variant="inherit"
+          size="10px"
+          weight="bold"
+          color="muted"
+          align="right"
+          tracking="wider"
+          transform="uppercase"
+        >
           Diff
-        </span>
+        </Text>
       )}
     </div>
   );
@@ -70,7 +103,8 @@ export function SongRankingListRow({
   const showDiff = selfExScore !== undefined;
   const diff = showDiff ? (row.exScore ?? 0) - (selfExScore ?? 0) : 0;
   const isClickable = !isSelf && !isPrivate && !row.isVirtual;
-  const isHighlighted = !isSelf && !!highlightUserId && row.userId === highlightUserId;
+  const isHighlighted =
+    !isSelf && !!highlightUserId && row.userId === highlightUserId;
 
   return (
     <div
@@ -104,20 +138,32 @@ export function SongRankingListRow({
                 : "cursor-pointer hover:bg-bpim-overlay/50",
       )}
     >
-      <span
+      <Text
+        variant="inherit"
+        as="span"
         className={cn(
           "font-mono text-xs font-bold",
           row.rank <= 3 ? "text-yellow-500" : "text-bpim-muted",
         )}
       >
         {row.isVirtual ? "-" : `#${row.rank}`}
-      </span>
+      </Text>
 
-      <div className="flex min-w-0 items-center gap-2">
+      <Inline gap="md" align="center" minWidth="0">
         {isPrivate ? (
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
+          <Inline
+            height="6"
+            width="6"
+            gap="none"
+            align="center"
+            justify="center"
+            noShrink
+            radius="full"
+            border="default"
+            surface="subtle"
+          >
             <Lock className="h-3 w-3 text-bpim-muted" />
-          </div>
+          </Inline>
         ) : (
           <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
             <AvatarImage src={row.profileImage ?? ""} />
@@ -127,48 +173,70 @@ export function SongRankingListRow({
           </Avatar>
         )}
         <div className="min-w-0">
-          <p
+          <Text
+            variant="inherit"
+            as="p"
             className={cn(
               "truncate text-xs tracking-tight text-bpim-text",
               isSelf ? "font-bold" : "font-bold",
             )}
           >
             {isPrivate ? t("common.privateUser") : row.userName}
-          </p>
+          </Text>
           {row.tag ? (
-            <p
-              className="text-[9px] font-bold leading-none"
+            <Text
               style={{ color: row.tag.color }}
+              variant="inherit"
+              as="p"
+              size="9px"
+              weight="bold"
+              leading="none"
             >
               {row.tag.label === row.userName
                 ? t("songDetail.compareTarget")
                 : row.tag.label}
-            </p>
+            </Text>
           ) : null}
           {isSelf && (
-            <p className="text-[9px] font-bold leading-none text-bpim-primary">
+            <Text
+              variant="inherit"
+              as="p"
+              size="9px"
+              weight="bold"
+              color="primary"
+              leading="none"
+            >
               {t("common.you")}
-            </p>
+            </Text>
           )}
           {isHighlighted && !row.tag && (
-            <p className="text-[9px] font-bold leading-none text-bpim-info">
+            <Text
+              variant="inherit"
+              as="p"
+              size="9px"
+              weight="bold"
+              color="info"
+              leading="none"
+            >
               {t("songDetail.rivals.viewing")}
-            </p>
+            </Text>
           )}
         </div>
-      </div>
+      </Inline>
 
-      <div className="mr-2 flex flex-col items-end gap-0.5">
-        <span className="font-mono text-xs font-bold text-bpim-text">
+      <Stack marginRight="md" gap="micro" align="end">
+        <Text variant="strong-small" family="mono">
           {row.exScore ?? 0}
-        </span>
-        <span className="font-mono text-[10px] text-bpim-muted">
+        </Text>
+        <Text variant="caption" family="mono">
           {formatRankingRate(row, notes)}
-        </span>
-      </div>
+        </Text>
+      </Stack>
 
       {showDiff && (
-        <span
+        <Text
+          variant="inherit"
+          as="span"
           className={cn(
             "text-right font-mono text-xs font-bold",
             diff > 0
@@ -179,7 +247,7 @@ export function SongRankingListRow({
           )}
         >
           {diff > 0 ? `+${diff}` : diff === 0 ? "-" : diff}
-        </span>
+        </Text>
       )}
     </div>
   );

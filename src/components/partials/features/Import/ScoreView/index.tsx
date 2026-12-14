@@ -1,6 +1,6 @@
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import Text from "@/components/ui/complex/typography/text";
 import {
   Select,
   SelectContent,
@@ -25,6 +25,7 @@ import {
   validateCsvTypeForVersion,
 } from "@/utils/csv/detect";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 export interface ScoreImportProps {
   csvData: string;
@@ -46,32 +47,42 @@ const ScoreImportView = (props: ScoreImportProps) => {
       : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="3xl">
       <StepCard
         step={1}
         title={
-          <Label
+          <Text
+            as="label"
             htmlFor="csv-data"
-            className="text-sm font-bold text-bpim-text"
+            size="sm"
+            weight="bold"
+            color="text"
           >
             {t("import.csv.label")}(
-            <a
+            <Text
               href={iidxUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+              underline
+              decorationColor="primary-soft"
+              underlineOffset="4"
+              transition="colors"
+              hoverDecorationColor="primary"
+              variant="inherit"
+              as="a"
+              color="primary"
             >
               {t("import.csv.officialDownload")}
-            </a>
+            </Text>
             )
-          </Label>
+          </Text>
         }
       >
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" variant="caption">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
-        </p>
+        </Text>
         <Textarea
           id="csv-data"
           placeholder={t("import.csv.placeholder")}
@@ -80,13 +91,15 @@ const ScoreImportView = (props: ScoreImportProps) => {
           onChange={(e) => props.setCsvData(e.target.value)}
         />
         {props.csvData && (
-          <div className="flex items-center gap-1.5">
+          <Inline gap="sm" align="center">
             {props.detectedType !== "unknown" ? (
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-bpim-success" />
             ) : (
               <AlertCircle className="h-3.5 w-3.5 shrink-0 text-bpim-danger" />
             )}
-            <span
+            <Text
+              variant="inherit"
+              as="span"
               className={`text-xs font-bold ${
                 props.detectedType !== "unknown"
                   ? "text-bpim-success"
@@ -96,15 +109,15 @@ const ScoreImportView = (props: ScoreImportProps) => {
               {props.detectedType !== "unknown"
                 ? `${t("import.csv.detectedPrefix")}${CSV_TYPE_LABELS[props.detectedType]}`
                 : t("import.csv.unsupported")}
-            </span>
-          </div>
+            </Text>
+          </Inline>
         )}
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" variant="caption">
           {t("import.version.desc")}
-        </p>
+        </Text>
         <Select
           value={props.selectedVersion[0]}
           onValueChange={(value) => props.setSelectedVersion([value])}
@@ -121,34 +134,58 @@ const ScoreImportView = (props: ScoreImportProps) => {
           </SelectContent>
         </Select>
         {csvVersionError && (
-          <div className="flex items-start gap-2 rounded-lg border border-bpim-danger/40 bg-bpim-danger/10 px-4 py-3">
+          <Inline
+            borderColor="danger-strong-soft"
+            background="danger-soft"
+            gap="md"
+            align="start"
+            radius="lg"
+            border="default"
+            paddingX="xl"
+            paddingY="lg"
+          >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-danger" />
-            <p className="text-xs leading-relaxed text-bpim-danger">
+            <Text
+              variant="inherit"
+              as="p"
+              size="xs"
+              color="danger"
+              leading="relaxed"
+            >
               {csvVersionError}
-            </p>
-          </div>
+            </Text>
+          </Inline>
         )}
       </StepCard>
 
       <StepCard step={3} title={t("import.step.run.title")}>
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <Stack gap="xl" align="center" justify="between" rowAt="sm">
           <Button
-            variant="ghost"
-            className="w-full text-bpim-danger hover:bg-bpim-danger/10 hover:text-bpim-danger sm:w-auto"
+            variant="destructive"
+            size="md"
             onClick={() => props.setCsvData("")}
             disabled={!props.csvData || props.isProcessing}
+            responsiveWidth="sm"
           >
             <Trash2 className="mr-2 h-4 w-4" /> {t("import.button.clear")}
           </Button>
           <Button
-            className="w-full bg-bpim-primary px-8 font-bold text-white hover:bg-bpim-primary sm:w-auto"
+            variant="primary"
             size="lg"
+            paddingX="4xl"
             disabled={props.isProcessing || !!csvVersionError}
             onClick={props.onStartImport}
+            weight="bold"
+            responsiveWidth="sm"
           >
             {props.isProcessing ? (
               <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-bpim-border border-t-white" />
+                <Text
+                  variant="inherit"
+                  as="span"
+                  width="4"
+                  className="mr-2 h-4 animate-spin rounded-full border-2 border-bpim-border border-t-white"
+                />
                 {props.processStatus}
               </>
             ) : (
@@ -157,7 +194,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
               </>
             )}
           </Button>
-        </div>
+        </Stack>
       </StepCard>
 
       <StepCard title={t("import.registrationMethods.title")}>
@@ -170,7 +207,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
       </StepCard>
 
       <InstructionSection />
-    </div>
+    </Stack>
   );
 };
 

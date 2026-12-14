@@ -14,6 +14,7 @@ import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongList from "@/components/partials/common/Table/ui";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
+import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 
 const BatchSongsTable = ({
   songs,
@@ -80,7 +81,7 @@ const BatchSongsTable = ({
     useSongFilter(comparedSongs);
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <Stack gap="xl" fullWidth>
       <SongFilterBar
         disableVersionSelect
         withSelfCompare
@@ -124,15 +125,21 @@ const BatchSongsTable = ({
         onParamsChange={updateParams}
       />
 
-      <div className="mt-4 flex justify-center pb-8">
+      <Inline
+        paddingBottom="4xl"
+        gap="none"
+        align="stretch"
+        justify="center"
+        marginTop="xl"
+      >
         <CustomPagination
           count={totalCount}
           pageSize={PAGE_SIZE}
           page={page}
           onPageChange={setPage}
         />
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 };
 
