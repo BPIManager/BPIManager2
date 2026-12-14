@@ -18,7 +18,8 @@ import TopRankersRanking from "./TopRankersRanking";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useUser } from "@/contexts/users/UserContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import GlobalRankingContainerSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -197,7 +198,7 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isLoading) {
     return (
       <>
-        <PageHeader
+        <PageHeading
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -219,7 +220,7 @@ const GlobalRankingContainer = () => {
   if (!hasOwnData && isError) {
     return (
       <>
-        <PageHeader
+        <PageHeading
           title={t("page.ranking.title")}
           description={t("page.ranking.desc")}
         />
@@ -234,7 +235,7 @@ const GlobalRankingContainer = () => {
 
   return (
     <>
-      <PageHeader
+      <PageHeading
         title={t("page.ranking.title")}
         description={t("page.ranking.desc")}
       />

@@ -2,7 +2,8 @@
 
 import { useSupporters } from "@/hooks/users/useSupporters";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
 import SupportersListSection from "./SupportersListSection";
@@ -14,7 +15,7 @@ const SupportersPage = () => {
 
   return (
     <div className="pb-20">
-      <PageHeader
+      <PageHeading
         title={t("page.support.title")}
         description={t("page.support.desc")}
       />

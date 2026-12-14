@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageHeader } from "./legacy/page-header";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Default } from "@/components/ui/complex/page/page-heading.stories";
 import ReviewComparison, { type ReviewCase } from "./ReviewComparison";

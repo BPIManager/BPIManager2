@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -21,7 +22,7 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
     return (
       <DashboardLayout>
         <Meta title={title} noIndex />
-        <PageHeader title={title} description={description} />
+        <PageHeading title={title} description={description} />
         <PageContainer>{children}</PageContainer>
       </DashboardLayout>
     );

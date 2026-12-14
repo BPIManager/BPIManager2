@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import VideoAnalysis from "@/components/partials/features/VideoAnalysis";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -10,7 +11,7 @@ export default function VideoAnalysisPage() {
   return (
     <DashboardLayout>
       <Meta title={t("page.videoAnalysis.title")} />
-      <PageHeader title={t("page.videoAnalysis.title")} description={t("page.videoAnalysis.desc")} />
+      <PageHeading title={t("page.videoAnalysis.title")} description={t("page.videoAnalysis.desc")} />
       <PageContainer>
         <VideoAnalysis />
       </PageContainer>

@@ -15,10 +15,8 @@ import { cn } from "@/lib/utils";
 import { useTimelineFilter } from "@/hooks/social/useTimelineFilter";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { IidxDifficulty } from "@/types/iidx/difficulty";
-import {
-  PageContainer,
-  PageHeader,
-} from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { versionTitles } from "@/constants/iidx/versionTitles";
@@ -64,7 +62,7 @@ const TimelineContainer = () => {
 
   return (
     <>
-      <PageHeader
+      <PageHeading
         title={t("page.timeline.title")}
         description={t("page.timeline.desc")}
       />

@@ -3,7 +3,8 @@ import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
-import { PageHeader, PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import VersionCompareContent from "@/components/partials/features/Logs/VersionCompare";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -15,7 +16,7 @@ export default function VersionSummaryPage() {
     <LogsSummaryPageShell
       ownProfile={({ userId, version }) => (
         <DashboardLayout>
-          <PageHeader
+          <PageHeading
             title={`${getVersionNameFromNumber(version)}${t("page.versionSummary.titleSuffix")}`}
             description={t("page.versionSummary.desc")}
           />

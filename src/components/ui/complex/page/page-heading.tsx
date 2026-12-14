@@ -1,15 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 
 export interface PageHeadingProps {
   title: string;
   description?: string;
   icon?: LucideIcon;
   action?: { label: string; href: string };
+  rightElement?: ReactNode;
 }
 
-export default function PageHeading({ title, description, icon: Icon, action }: PageHeadingProps) {
+export default function PageHeading({ title, description, icon: Icon, action, rightElement }: PageHeadingProps) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-4 border-b border-bpim-border pb-4">
       <div className="flex min-w-0 flex-col gap-2">
@@ -24,6 +26,7 @@ export default function PageHeading({ title, description, icon: Icon, action }: 
           <Link href={action.href}>{action.label}</Link>
         </Button>
       )}
+      {rightElement}
     </header>
   );
 }

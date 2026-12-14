@@ -7,7 +7,8 @@ import { GroupingMode, GoalType, AAATableItem, CustomGoalConfig, CardDisplay } f
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import AAATableFilter from "@/components/partials/common/Metrics/AAATable/selector";
 import AAAGridItem from "@/components/partials/common/Metrics/AAATable/table";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -186,7 +187,7 @@ const AAATableContent = ({
     <>
       {isSelf ? (
         <>
-          <PageHeader
+          <PageHeading
             title={t("aaaTable.title")}
             description={t("aaaTable.description")}
           />

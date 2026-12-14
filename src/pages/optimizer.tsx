@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import { useUser } from "@/contexts/users/UserContext";
@@ -15,7 +16,7 @@ export default function BpiOptimizerPage() {
       <DashboardLayout>
         <Meta title={t("page.optimizer.title")} noIndex />
 
-        <PageHeader
+        <PageHeading
           title={t("page.optimizer.title")}
           description={t("page.optimizer.desc")}
         />

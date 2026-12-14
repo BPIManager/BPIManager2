@@ -12,7 +12,8 @@ import ListManageDrawer from "./ListManageDrawer";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useRivalListFilter } from "@/hooks/social/useRivalListFilter";
 import { useRouter } from "next/router";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -72,7 +73,7 @@ const RivalListContainer = () => {
 
   return (
     <>
-      <PageHeader
+      <PageHeading
         title="ライバル"
         description="フォロー中ライバルの一覧・リスト管理"
         rightElement={

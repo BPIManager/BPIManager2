@@ -1,4 +1,5 @@
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import dayjs from "@/lib/dayjs";
 import LogsDetailContent from "./content";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
@@ -35,7 +36,7 @@ const LogsDetailView = (props: LogsDetailViewProps) => {
 
   return (
     <div className="flex flex-col w-full min-h-screen">
-      <PageHeader title={pageTitle} description={pageDescription} />
+      <PageHeading title={pageTitle} description={pageDescription} />
 
       <PageContainer>
         <LogsDetailContent {...props} />

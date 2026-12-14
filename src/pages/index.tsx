@@ -10,7 +10,8 @@ import { BpiDistributionSection } from "@/components/partials/common/DashBoard/B
 import VersionCountDistributionSection from "@/components/partials/common/DashBoard/VersionCountDistribution";
 import BpmBpiDistributionSection from "@/components/partials/common/DashBoard/BpmBpiDistribution";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import RankingTabsCard from "@/components/partials/common/DashBoard/RecommendedCard";
 import RadarSection from "@/components/partials/common/DashBoard/Radar/RadarSection";
 import RivalWinLossSummary from "@/components/partials/common/DashBoard/Rivals";
@@ -123,7 +124,7 @@ export default function DashboardPage() {
       )}
 
       <DashboardLayout>
-        <PageHeader
+        <PageHeading
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
           rightElement={

@@ -1,7 +1,8 @@
 ﻿import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import TransferUi from "@/components/partials/features/Settings/Transfer";
 import AccountSettingsUi from "@/components/partials/features/Settings/AccountSettings/ui";
 import LinkedAccountsUi from "@/components/partials/features/Settings/LinkedAccounts";
@@ -31,7 +32,7 @@ export default function SettingsPage() {
     >
       <DashboardLayout>
         <Meta noIndex title={t("page.settings.title")} />
-        <PageHeader
+        <PageHeading
           title={t("page.settings.title")}
           description={t("page.settings.desc")}
         />

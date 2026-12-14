@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { Settings2, ChevronDown, Plus, X } from "lucide-react";
 
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { Button } from "@/components/ui/button";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
@@ -155,7 +156,7 @@ export default function AnalyticsPage() {
       <DashboardLayout>
         <Meta title={t("page.analytics.title")} noIndex />
 
-        <PageHeader
+        <PageHeading
           title={t("page.analytics.title")}
           description={t("page.analytics.desc")}
           rightElement={

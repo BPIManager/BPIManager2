@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
 import ArenaAverageTable, { type DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import ArenaAnalysis from "@/components/partials/common/Charts/ArenaAverage/analysis";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import ArenaAverageFilter, { type DetailFilter } from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";
@@ -105,7 +106,7 @@ export const ArenaMetricsView = ({
         noIndex
       />
 
-      <PageHeader
+      <PageHeading
         title={t("page.arenaAverage.title")}
         description={t("page.arenaAverage.desc")}
       />

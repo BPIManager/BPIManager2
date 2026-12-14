@@ -16,7 +16,8 @@ import { Button } from "@/components/ui/button";
 import { useUser } from "@/contexts/users/UserContext";
 import { useUserList } from "@/hooks/users/useUserList";
 import { useUserListParams } from "@/hooks/users/useUserListParams";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -46,7 +47,7 @@ const UserRecommendationList = () => {
 
   return (
     <>
-      <PageHeader
+      <PageHeading
         title={t("page.search.title")}
         description={t("page.search.desc")}
       />

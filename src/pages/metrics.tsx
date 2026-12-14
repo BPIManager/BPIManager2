@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ReusableMenuItem from "@/components/partials/features/Metrics/Menu/ui";
 import { Swords, Table } from "lucide-react";
@@ -10,7 +11,7 @@ export default function SettingsPage() {
   const { t } = useTranslation();
   return (
     <DashboardLayout>
-      <PageHeader
+      <PageHeading
         title={t("page.metrics.title")}
         description={t("page.metrics.desc")}
       />

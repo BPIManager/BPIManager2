@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
 import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";
@@ -38,7 +39,7 @@ export default function SongsPage() {
   const handleViewChange = (next: string) => router.replace({ query: { ...router.query, view: next } }, undefined, { shallow: true, scroll: false });
   return (
     <DashboardLayout>
-      <PageHeader
+      <PageHeading
         title={t("page.songs.title")}
         description={t("page.songs.desc")}
       />

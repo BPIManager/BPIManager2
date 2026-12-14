@@ -1,6 +1,7 @@
 import { Clock } from "lucide-react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import {
   SummaryCard,
@@ -50,7 +51,7 @@ export default function SiteStatsPage() {
   return (
     <DashboardLayout>
       <Meta title={t("page.stats.title")} description={t("page.stats.metaDesc")} />
-      <PageHeader title={t("page.stats.title")} description={t("page.stats.desc")} />
+      <PageHeading title={t("page.stats.title")} description={t("page.stats.desc")} />
       <PageContainer>
         {error ? (
           <FetchErrorState error={error} />

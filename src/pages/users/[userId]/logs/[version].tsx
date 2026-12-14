@@ -3,7 +3,8 @@ import { useUser } from "@/contexts/users/UserContext";
 import LogsList from "@/components/partials/common/Logs/LogsList";
 import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageHeader, PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
@@ -45,7 +46,7 @@ export default function LogsPage() {
     return (
       <DashboardLayout>
         <Meta title={t("page.logs.title")} noIndex />
-        <PageHeader title={t("page.logs.title")} description={t("page.logs.desc")} />
+        <PageHeading title={t("page.logs.title")} description={t("page.logs.desc")} />
         <PageContainer>{logsContent}</PageContainer>
       </DashboardLayout>
     );

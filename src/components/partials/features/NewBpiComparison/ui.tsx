@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { DashCard } from "@/components/ui/dashcard";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import UserSearchBar from "./UserSearchBar";
@@ -19,7 +20,7 @@ export default function NewBpiComparisonUi(props: Props) {
 
   return (
     <>
-      <PageHeader title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
+      <PageHeading title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
       <PageContainer>
         <div className="flex flex-col gap-4">
           <UserSearchBar

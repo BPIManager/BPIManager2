@@ -1,4 +1,5 @@
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import PageHeading from "@/components/ui/complex/page/page-heading";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -23,7 +24,7 @@ const ImportView = (props: Props) => {
         <LoginRequiredCard />
       ) : (
         <>
-          <PageHeader
+          <PageHeading
             title={t("import.view.title")}
             description={t("import.view.desc")}
           />
