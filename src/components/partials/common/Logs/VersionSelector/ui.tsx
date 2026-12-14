@@ -1,7 +1,7 @@
-import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 "use client";
 
 import { useRouter } from "next/router";
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
