@@ -9,7 +9,8 @@ import AnnouncementBell from "@/components/partials/common/Announcements";
 import UserMenu from "@/components/partials/common/UserMenu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { BpimLogo } from "@/components/ui/bpim-logo";
+import AppBrand from "@/components/ui/complex/app/app-brand";
+import { useCurrentThemeId } from "@/hooks/common/useTheme";
 import { cn } from "@/lib/utils";
 
 const DashboardLayout = ({
@@ -20,6 +21,7 @@ const DashboardLayout = ({
   const [open, setOpen] = useState(false);
   const [sidebarHovered, setSidebarHovered] = useState(false);
   const [sidebarPinned, setSidebarPinned] = useState(false);
+  const themeId = useCurrentThemeId();
 
   useEffect(() => {
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
@@ -86,12 +88,7 @@ const DashboardLayout = ({
               </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-2">
-              <BpimLogo size={32} />
-              <span className="text-xl font-bold tracking-tight text-bpim-text">
-                BPIM2
-              </span>
-            </div>
+            <AppBrand label="BPIM2" themeId={themeId ?? "dark-blue"} />
           </div>
 
           <div className="flex items-center gap-2">
