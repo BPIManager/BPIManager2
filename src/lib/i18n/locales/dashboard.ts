@@ -1,4 +1,5 @@
 export const dashboardTranslations = {
+  "dashboard.playCount": { ja: "プレー数", en: "Plays", "zh-TW": "遊玩次數", ko: "플레이 횟수" },
   "dashboard.rivals.title": {
     ja: "ライバル勝敗",
     en: "Rival W/L",

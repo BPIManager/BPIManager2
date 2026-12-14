@@ -61,9 +61,8 @@ export default function ComparisonBars({
       <Stack asChild gap="md">
         <ul>
           {rows.map(({ label, first, second }) => (
-            <Grid asChild align="center" gap="md">
+            <Grid key={label} asChild align="center" gap="md">
               <li
-                key={label}
                 className="grid-cols-[minmax(4rem,auto)_1fr] text-xs text-bpim-text"
               >
                 <span>{label}</span>

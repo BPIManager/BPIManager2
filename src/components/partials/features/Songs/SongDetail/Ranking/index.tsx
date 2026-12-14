@@ -1,15 +1,12 @@
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
-import { List, type ListImperativeAPI } from "react-window";
+import type { ListImperativeAPI } from "react-window";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useUser } from "@/contexts/users/UserContext";
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useSongRanking } from "@/hooks/songs/useSongRanking";
-import {
-  RANKING_ROW_HEIGHT,
-  SongRankingListRow,
-  SongRankingTableHeader,
-} from "@/components/partials/common/Songs/SongRankingListRow";
+import SongRankingList from "@/components/ui/complex/list/song-ranking-list";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
 import RankingTabSkeleton from "./skeleton";
@@ -23,6 +20,7 @@ interface RankingTabProps {
 
 function RankingTab({ songId }: RankingTabProps) {
   const router = useRouter();
+  const { t } = useTranslation();
   const version = (router.query.version as string) || latestVersion;
 
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
@@ -36,7 +34,6 @@ function RankingTab({ songId }: RankingTabProps) {
 
   const selfEntry = data?.rankings.find((r) => r.isSelf);
   const selfExScore = selfEntry?.exScore;
-  const showDiff = selfExScore !== undefined;
 
   function handleVersionChange(v: string) {
     router.push({ query: { ...router.query, version: v } }, undefined, {
@@ -89,22 +86,13 @@ function RankingTab({ songId }: RankingTabProps) {
               まだランキングデータがありません
             </Text>
           ) : (
-            <div className="w-full overflow-hidden rounded-md border border-bpim-border">
-              <SongRankingTableHeader showDiff={showDiff} />
-              <List
-                listRef={listRef}
-                rowCount={data.rankings.length}
-                rowHeight={RANKING_ROW_HEIGHT}
-                rowComponent={SongRankingListRow}
-                rowProps={{
-                  rankings: data.rankings,
-                  selfExScore,
-                  onNavigate: handleRowClick,
-                }}
-                style={{ height: "40svh" }}
-                className="overscroll-contain custom-scrollbar"
-              />
-            </div>
+            <SongRankingList
+              entries={data.rankings}
+              onSelect={handleRowClick}
+              listRef={listRef}
+              selfExScore={selfExScore}
+              labels={{ privateUser: t("common.privateUser"), you: t("common.you"), viewing: t("songDetail.rivals.viewing"), compareTarget: t("songDetail.compareTarget") }}
+            />
           )}
         </>
       )}

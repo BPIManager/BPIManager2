@@ -197,9 +197,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                     >
                       <Inline gap="4xl" align="stretch">
                         <Stack gap="none">
-                          <Text
-                            variant="muted-strong-small"
-                          >
+                          <Text variant="muted-strong-small">
                             {t("logs.totalUpdates")}
                           </Text>
                           <Text
@@ -220,9 +218,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                           </Text>
                         </Stack>
                         <Stack gap="none">
-                          <Text
-                            variant="muted-strong-small"
-                          >
+                          <Text variant="muted-strong-small">
                             {t("logs.totalBpiDelta")}
                           </Text>
                           <Text
@@ -253,9 +249,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                       <Inline gap="xl" wrap align="center" justify="between">
                         <Inline gap="4xl" align="stretch">
                           <Stack gap="none">
-                            <Text
-                              variant="muted-strong-small"
-                            >
+                            <Text variant="muted-strong-small">
                               {t("logs.totalUpdates")}
                             </Text>
                             <Text
@@ -276,9 +270,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                             </Text>
                           </Stack>
                           <Stack gap="none">
-                            <Text
-                              variant="muted-strong-small"
-                            >
+                            <Text variant="muted-strong-small">
                               {t("logs.totalBpiDelta")}
                             </Text>
                             <Text

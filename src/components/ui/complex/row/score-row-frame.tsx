@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CLEAR_LAMP_COLORS } from "@/constants/theme/clearLampColors";
+import ClearLamp from "@/components/ui/complex/value/clear-lamp";
 import { DIFFICULTY_BADGE_COLORS } from "@/constants/theme/difficultyColors";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
@@ -31,9 +31,6 @@ export default function ScoreRowFrame({
 }) {
   const { title, difficulty, difficultyLevel, clearState, exScore, notes } =
     song;
-  const lamp =
-    CLEAR_LAMP_COLORS[clearState ?? "NO PLAY"] ?? CLEAR_LAMP_COLORS["NO PLAY"];
-
   return (
     <div
       {...clickableProps(onSelect)}
@@ -42,11 +39,7 @@ export default function ScoreRowFrame({
         unplayedTendency && "opacity-50",
       )}
     >
-      <div
-        className={cn("absolute inset-y-0 left-0 z-10 w-1", lamp)}
-        role="img"
-        aria-label={clearState ?? "NO PLAY"}
-      />
+      <ClearLamp state={clearState} variant="bar" />
       <Grid templateColumns="auto-row" gap="none">
         <Inline
           paddingRight="lg"

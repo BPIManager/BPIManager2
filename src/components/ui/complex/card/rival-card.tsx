@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { Popover } from "radix-ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -29,6 +30,8 @@ export interface RivalCardProps {
       href: string;
       linkLabel: string;
     };
+    roleInfo?: UserRoleInfo | null;
+    roleBadge?: ReactNode;
   };
   comparison: {
     radar: BpiRadarProps["data"];
@@ -53,6 +56,8 @@ export default function RivalCard({
     totalBpi,
     updatedText,
     role,
+    roleInfo,
+    roleBadge,
   } = player;
   const { radar, viewerRadar, metric, results, comment } = comparison;
   const difference = metric?.difference ?? 0;
@@ -66,9 +71,10 @@ export default function RivalCard({
     <article
       className={cn(
         "relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-2xl border border-bpim-border bg-bpim-surface p-3 pl-4 transition-colors hover:bg-bpim-surface-2 sm:gap-4 sm:p-4",
-        role && getRoleCardStyle(role),
+        (role ?? roleInfo) && getRoleCardStyle((role ?? roleInfo)!),
       )}
     >
+      <Button variant="unstyled" type="button" aria-label={name} onClick={onOpen} className="absolute inset-0 z-10 rounded-2xl" />
       <Text
         variant="inherit"
         as="span"
@@ -85,25 +91,16 @@ export default function RivalCard({
             </Avatar>
             <div className="min-w-0 flex-1">
               <Inline gap="sm" align="center">
-                <Button
-                  variant="unstyled"
-                  type="button"
-                  onClick={onOpen}
-                  focusOverlay="primary"
-                  textSize="sm"
-                  foreground="text"
-                  truncate
-                  textAlign="left"
-                  weight="bold"
-                >
+                <Text variant="strong" truncate>
                   {name}
-                </Button>
+                </Text>
+                {roleBadge && <div className="relative z-20">{roleBadge}</div>}
                 {role && RoleIcon && (
                   <Popover.Root>
                     <Popover.Trigger
                       aria-label={role.label}
                       className={cn(
-                        "relative rounded-full border border-current p-0.5",
+                        "relative z-20 rounded-full border border-current p-0.5",
                         roleIcon.color,
                       )}
                     >

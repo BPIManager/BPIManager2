@@ -74,7 +74,7 @@ const RankingRowComponent = ({ entry, onClick }: RankingRowProps) => {
           {isPrivate ? "非公開ユーザー" : entry.userName}
         </Text>
         {!isPrivate && entry.arenaClass && (
-          <ArenaClassBadge arenaClass={entry.arenaClass} />
+          <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
         )}
       </div>
 

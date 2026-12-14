@@ -1,14 +1,7 @@
-import { Skeleton } from "@/components/ui/skeleton";
-import { Stack } from "@/components/ui/complex/layout/layout";
+import ListSkeleton from "@/components/ui/complex/status/list-skeleton";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
-function SongListSkeleton() {
-  return (
-    <Stack gap="md">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <Skeleton key={i} className="h-20 w-full rounded-lg" />
-      ))}
-    </Stack>
-  );
+export default function SongListSkeleton() {
+  const { t } = useTranslation();
+  return <ListSkeleton label={t("common.loading")} rows={8} />;
 }
-
-export default SongListSkeleton;

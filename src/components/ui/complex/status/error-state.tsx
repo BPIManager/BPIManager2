@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,8 @@ export interface ErrorStateProps {
   title: string;
   description: string;
   icon?: LucideIcon;
+  iconNode?: ReactNode;
+  className?: string;
   code?: number;
   detail?: string;
   detailLabel?: string;
@@ -22,6 +25,8 @@ export default function ErrorState({
   title,
   description,
   icon: Icon = CircleAlert,
+  iconNode,
+  className,
   code,
   detail,
   detailLabel,
@@ -30,6 +35,7 @@ export default function ErrorState({
 }: ErrorStateProps) {
   return (
     <Stack
+      className={className}
       borderColor="danger-soft"
       gap="xl"
       align="center"
@@ -39,7 +45,7 @@ export default function ErrorState({
       paddingY="4xl"
       textAlign="center"
     >
-      <Icon aria-hidden className="size-8 text-bpim-danger" />
+      {iconNode ?? <Icon aria-hidden className="size-8 text-bpim-danger" />}
       <Stack gap="xs" maxWidth="sm">
         <Text as="p" variant="strong">
           {title}

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline, Stack } from "@/components/ui/complex/layout/layout";
@@ -10,6 +10,9 @@ export interface ProgressStatusProps {
   percent?: number;
   metrics?: readonly { label: string; value: string }[];
   preview?: { label: string; frame: ImageBitmap | null };
+  children?: ReactNode;
+  showProgress?: boolean;
+  progressLabel?: string;
 }
 
 export default function ProgressStatus({
@@ -19,6 +22,9 @@ export default function ProgressStatus({
   percent,
   metrics,
   preview,
+  children,
+  showProgress = true,
+  progressLabel,
 }: ProgressStatusProps) {
   const labelId = useId();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -56,9 +62,8 @@ export default function ProgressStatus({
         <Inline asChild wrap gap="md" align="stretch">
           <ol className="text-xs text-bpim-muted">
             {steps.map((step, index) => (
-              <Stack asChild gap="xs">
+              <Stack key={step.id} asChild gap="xs">
                 <li
-                  key={step.id}
                   aria-current={index === active ? "step" : undefined}
                   className="min-w-16 flex-1 aria-[current=step]:font-bold aria-[current=step]:text-bpim-text"
                 >
@@ -77,7 +82,7 @@ export default function ProgressStatus({
             ))}
           </ol>
         </Inline>
-        <Stack gap="lg" rowAt="sm" rowAlign="center">
+        {children ?? <Stack gap="lg" rowAt="sm" rowAlign="center">
           {preview && (
             <canvas
               ref={canvasRef}
@@ -90,15 +95,15 @@ export default function ProgressStatus({
           )}
           <Stack gap="md" minWidth="0" grow>
             <Text role="status" as="p" variant="supporting" tabular>
-              {steps[active]?.label}
+              {progressLabel ?? steps[active]?.label}
               {progress !== undefined && <span> {Math.round(progress)}%</span>}
             </Text>
-            <progress
+            {showProgress && <progress
               value={progress}
               max={100}
               aria-labelledby={labelId}
               className="h-2 w-full accent-bpim-primary"
-            />
+            />}
             {!!metrics?.length && (
               <Inline asChild wrap gapX="xl" gapY="md" align="stretch">
                 <dl>
@@ -122,7 +127,7 @@ export default function ProgressStatus({
               </Inline>
             )}
           </Stack>
-        </Stack>
+        </Stack>}
       </section>
     </Stack>
   );

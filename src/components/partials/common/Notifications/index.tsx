@@ -9,7 +9,8 @@ import { useFollowRequests } from "@/hooks/users/useFollowRequests";
 import { Bell, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
-import NotificationItem from "./item";
+import NotificationItem, { notificationRowProps } from "./item";
+import NotificationList from "@/components/ui/complex/list/notification-list";
 import NotificationRequestItem from "./requestItem";
 import { Button } from "@/components/ui/button";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
@@ -158,6 +159,9 @@ const NotificationBell = () => {
                   emptyMessage={t("notifications.empty")}
                   renderItem={(n, i) => (
                     <NotificationItem key={`${n.timestamp}-${i}`} n={n} />
+                  )}
+                  renderItems={(items) => (
+                    <NotificationList label={t("notifications.trigger.label")} items={items.map((item, i) => ({ id: `${item.timestamp}-${i}`, ...notificationRowProps(item, t) }))} />
                   )}
                 />
               )}

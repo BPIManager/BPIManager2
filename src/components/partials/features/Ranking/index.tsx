@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useCallback, useMemo } from "react";
-import { List, useListRef } from "react-window";
-import type { RowComponentProps } from "react-window";
+import { useEffect, useRef, useCallback } from "react";
+import { useListRef } from "react-window";
 import { useGlobalRanking } from "@/hooks/stats/useGlobalRanking";
-import RankingRow from "./row";
+import GlobalRankingList from "@/components/ui/complex/list/global-ranking-list";
 import RankingFilters from "./Filters";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { useRouter } from "next/router";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { Info } from "lucide-react";
-import type { RankingEntry } from "@/types/users/ranking";
 import { useState } from "react";
 import SongRankingList from "./SongRankingList";
 import TowerRanking from "./TowerRanking";
@@ -26,37 +24,6 @@ import FetchErrorState from "@/components/partials/common/ErrorStates/FetchError
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline } from "@/components/ui/complex/layout/layout";
-
-const ITEM_SIZE = 58;
-
-interface RowData {
-  rankings: RankingEntry[];
-  onRowClick: (userId: string) => void;
-}
-
-const VirtualRow = ({
-  index,
-  style,
-  ariaAttributes,
-  rankings,
-  onRowClick,
-}: RowComponentProps<RowData>) => {
-  const entry = rankings[index];
-  return (
-    <div
-      style={{
-        ...style,
-        paddingLeft: 8,
-        paddingRight: 8,
-        paddingTop: 3,
-        paddingBottom: 3,
-      }}
-      {...ariaAttributes}
-    >
-      <RankingRow entry={entry} onClick={onRowClick} />
-    </div>
-  );
-};
 
 const GlobalRankingContainer = () => {
   const router = useRouter();
@@ -190,11 +157,6 @@ const GlobalRankingContainer = () => {
     setSelectedUserId(userId);
     setIsModalOpen(true);
   }, []);
-
-  const rowProps: RowData = useMemo(
-    () => ({ rankings: data?.rankings ?? [], onRowClick: handleRowClick }),
-    [data?.rankings, handleRowClick],
-  );
 
   if (!hasOwnData && isLoading) {
     return (
@@ -344,19 +306,11 @@ const GlobalRankingContainer = () => {
               </div>
             )}
 
-            <List
+            <GlobalRankingList
+              entries={data?.rankings ?? []}
+              onSelect={handleRowClick}
               listRef={listRef}
-              rowComponent={VirtualRow}
-              rowCount={rowProps.rankings.length}
-              rowHeight={ITEM_SIZE}
-              rowProps={rowProps}
-              defaultHeight={500}
-              overscanCount={5}
-              className="rounded-xl border border-bpim-border"
-              style={{
-                height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
-                minHeight: "350px",
-              }}
+              heightOffset={isTotalBpiCategory ? 440 : 380}
             />
 
             {selectedUserId && (

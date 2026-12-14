@@ -1,9 +1,8 @@
-﻿import { Swords, Crown } from "lucide-react";
-import dayjs from "@/lib/dayjs";
+﻿import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import MatchResultBadge from "@/components/ui/complex/value/match-result-badge";
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -57,17 +56,10 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 </Link>
 
                 {isCurrentlyLosing && (
-                  <Badge
-                    variant="destructive"
-                    className="h-4 px-1.5 text-[9px] rounded-full gap-1"
-                  >
-                    <Swords className="h-2.5 w-2.5" /> {t("rivals.card.lose")}
-                  </Badge>
+                  <MatchResultBadge result="loss" label={t("rivals.card.lose")} />
                 )}
                 {isCurrentlyWinning && (
-                  <Badge className="h-4 px-1.5 text-[9px] rounded-full gap-1 bg-green-600 hover:bg-green-600 text-bpim-text border-none">
-                    <Crown className="h-2.5 w-2.5" /> {t("rivals.card.win")}
-                  </Badge>
+                  <MatchResultBadge result="win" label={t("rivals.card.win")} />
                 )}
               </Inline>
               <Text variant="caption">{dayjs(entry.lastPlayed).fromNow()}</Text>

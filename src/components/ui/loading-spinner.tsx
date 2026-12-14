@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Inline } from "@/components/ui/complex/layout/layout";
+import LoadingStatus from "@/components/ui/complex/status/loading-status";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 const sizeMap = {
   xs: "h-3 w-3",
@@ -34,10 +36,9 @@ export function SectionLoader({
   size?: keyof typeof sizeMap;
   color?: string;
 }) {
+  const { t } = useTranslation();
   return (
-    <div className={cn("flex items-center justify-center", className)}>
-      <LoadingSpinner size={size} className={color} />
-    </div>
+    <LoadingStatus label={t("common.loading")} className={cn(className)} iconClassName={cn(sizeMap[size], color)} />
   );
 }
 

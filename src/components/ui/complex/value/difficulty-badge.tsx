@@ -4,8 +4,12 @@ import Text from "@/components/ui/complex/typography/text";
 
 export default function DifficultyBadge({
   difficulty,
+  size = "sm",
+  className,
 }: {
   difficulty: string;
+  size?: "xs" | "sm";
+  className?: string;
 }) {
   const code = difficulty.toUpperCase();
   return (
@@ -15,7 +19,9 @@ export default function DifficultyBadge({
       title={difficulty}
       className={cn(
         "inline-flex h-4.5 w-5 shrink-0 items-center justify-center rounded-sm text-xs font-bold leading-none text-white",
+        size === "xs" && "h-4 w-4 text-[10px]",
         DIFFICULTY_BADGE_COLORS[code] ?? "bg-slate-700",
+        className,
       )}
     >
       <span aria-hidden>{code.charAt(0)}</span>

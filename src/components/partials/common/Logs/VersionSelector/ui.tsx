@@ -13,6 +13,7 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { Stack } from "@/components/ui/complex/layout/layout";
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
 import Text from "@/components/ui/complex/typography/text";
 
 interface Props {
@@ -121,21 +122,17 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
         >
           {t("logs.granularity.label")}
         </Text>
-        <Tabs
+        <SegmentedControl
+          label={t("logs.granularity.label")}
           value={granularity}
           onValueChange={handleGranularityChange}
-          className="w-full"
-        >
-          <AppTabsGroup
-            visual="flat"
-            tabs={[
-              { value: "day", label: t("logs.granularity.day") },
-              { value: "week", label: t("logs.granularity.week") },
-              { value: "month", label: t("logs.granularity.month") },
-              { value: "version", label: t("logs.granularity.version") },
-            ]}
-          />
-        </Tabs>
+          options={[
+            { value: "day", label: t("logs.granularity.day") },
+            { value: "week", label: t("logs.granularity.week") },
+            { value: "month", label: t("logs.granularity.month") },
+            { value: "version", label: t("logs.granularity.version") },
+          ]}
+        />
       </Stack>
     </Stack>
   );

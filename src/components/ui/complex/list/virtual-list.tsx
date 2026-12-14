@@ -21,6 +21,7 @@ export default function VirtualList<T>({ items, renderItem, rowHeight, listRef }
       rowCount={items.length}
       rowHeight={rowHeight}
       rowProps={{ items, renderItem }}
+      defaultHeight={500}
       overscanCount={5}
       className="custom-scrollbar overscroll-contain"
       style={{ height: "100%" }}

@@ -12,6 +12,7 @@ import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 interface InfiniteScrollContainerProps<T> {
   items: T[];
   renderItem: (item: T, index: number) => ReactNode;
+  renderItems?: (items: T[]) => ReactNode;
   isLoadingMore: boolean;
   isReachingEnd: boolean;
   isError?: FetchError;
@@ -25,6 +26,7 @@ interface InfiniteScrollContainerProps<T> {
 function InfiniteScrollContainer<T>({
   items,
   renderItem,
+  renderItems,
   isLoadingMore,
   isReachingEnd,
   isError,
@@ -61,7 +63,7 @@ function InfiniteScrollContainer<T>({
         <div className="sticky top-0 z-10 bg-bpim-surface">{header}</div>
       )}
 
-      <Stack gap="none">{items.map((item, i) => renderItem(item, i))}</Stack>
+      {renderItems ? renderItems(items) : <Stack gap="none">{items.map((item, i) => renderItem(item, i))}</Stack>}
 
       <Inline
         ref={observerTarget}

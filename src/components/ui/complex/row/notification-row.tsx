@@ -9,7 +9,7 @@ export interface NotificationRowProps {
   sender: { name: string; image?: string | null };
   time: { iso: string; label: string };
   message:
-    string | { song: { title: string; difficulty?: string }; after: string };
+    string | { before?: string; song: { title: string; difficulty?: string }; after: string };
   scores?: readonly { label: string; value: number }[];
   exDelta?: number;
 }
@@ -51,6 +51,7 @@ export default function NotificationRow({
             message
           ) : (
             <>
+              {message.before}
               <Text variant="inherit" as="strong" weight="bold" color="primary">
                 {message.song.title}
                 {message.song.difficulty &&
@@ -63,8 +64,8 @@ export default function NotificationRow({
         {scores?.length || exDelta !== undefined ? (
           <Inline textSize="xs" gap="md" wrap align="center">
             {scores?.map(({ label, value }) => (
-              <Inline asChild align="baseline" gap="xs">
-                <Text key={label} variant="inherit" color="muted">
+              <Inline key={label} asChild align="baseline" gap="xs">
+                <Text variant="inherit" color="muted">
                   {label}
                   <Text variant="inherit" color="text" family="mono" tabular>
                     {value}

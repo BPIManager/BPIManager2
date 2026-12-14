@@ -9,7 +9,7 @@ import { Stack } from "@/components/ui/complex/layout/layout";
 export interface NotificationListProps {
   label: string;
   items: readonly (NotificationRowProps & { id: string })[];
-  empty: EmptyStateProps;
+  empty?: EmptyStateProps;
 }
 
 export default function NotificationList({
@@ -17,7 +17,7 @@ export default function NotificationList({
   items,
   empty,
 }: NotificationListProps) {
-  if (items.length === 0) return <EmptyState {...empty} />;
+  if (items.length === 0) return empty ? <EmptyState {...empty} /> : null;
 
   return (
     <Stack asChild gap="xs">

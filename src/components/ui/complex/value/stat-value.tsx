@@ -1,12 +1,14 @@
 import ScoreDelta, { type ScoreDeltaProps } from "./score-delta";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack } from "@/components/ui/complex/layout/layout";
+import { cn } from "@/lib/utils";
 
 export interface StatValueProps {
   label: string;
   value: string;
   unit?: string;
   change?: ScoreDeltaProps;
+  valueClassName?: string;
 }
 
 export default function StatValue({
@@ -14,6 +16,7 @@ export default function StatValue({
   value,
   unit,
   change,
+  valueClassName,
 }: StatValueProps) {
   return (
     <Stack asChild gap="xs">
@@ -29,6 +32,7 @@ export default function StatValue({
             color="text"
             family="mono"
             tabular
+            className={cn(valueClassName)}
           >
             {value}
           </Text>

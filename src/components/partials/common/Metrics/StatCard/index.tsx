@@ -1,39 +1,5 @@
-import { cn } from "@/lib/utils";
-import { Stack } from "@/components/ui/complex/layout/layout";
-import Text from "@/components/ui/complex/typography/text";
+import MetricCard from "@/components/ui/complex/card/metric-card";
 
-interface StatCardProps {
-  label: string;
-  value: string;
-  accent?: string;
+export default function StatCard({ label, value, accent }: { label: string; value: string; accent?: string }) {
+  return <MetricCard metrics={[{ label, value, valueClassName: accent }]} />;
 }
-
-const StatCard = ({ label, value, accent }: StatCardProps) => (
-  <Stack
-    gap="xs"
-    radius="card"
-    border="default"
-    surface="subtle"
-    paddingX="2xl"
-    paddingY="xl"
-  >
-    <Text
-      variant="caption"
-      weight="black"
-    >
-      {label}
-    </Text>
-    <Text
-      variant="inherit"
-      as="span"
-      className={cn(
-        "font-mono text-2xl font-black leading-none",
-        accent ?? "text-bpim-text",
-      )}
-    >
-      {value}
-    </Text>
-  </Stack>
-);
-
-export default StatCard;
