@@ -4,13 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { List } from "react-window";
 import type { RowComponentProps } from "react-window";
 import { useRouter } from "next/router";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
 import FilterField from "@/components/ui/complex/filter/filter-field";
@@ -103,18 +97,14 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   return (
     <Stack gap="xl">
       <FilterField label={t("ranking.filter.area")}>
-        <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-          <SelectTrigger aria-label={t("ranking.filter.area")} className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-            {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
-              <SelectItem key={areaId} value={String(areaId)}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <SelectControl
+          value={area}
+          onValueChange={(v) => pushQuery({ area: v })}
+          label={t("ranking.filter.area")}
+          tone="background"
+          className="h-9 w-full"
+          options={TOP_RANKER_AREA_NAMES.map((name, areaId) => ({ value: String(areaId), label: name }))}
+        />
       </FilterField>
 
       <Inline gap="3xl" wrap align="center">

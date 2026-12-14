@@ -93,10 +93,10 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
             >
               {t(
                 g === "day"
-                  ? "siteInfo.registration.day"
+                  ? "filter.granularity.day"
                   : g === "week"
-                    ? "siteInfo.registration.week"
-                    : "siteInfo.registration.month",
+                    ? "filter.granularity.week"
+                    : "filter.granularity.month",
               )}
             </Button>
           ))}

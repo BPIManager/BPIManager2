@@ -1,16 +1,11 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import Text from "@/components/ui/complex/typography/text";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Grid, Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Grid, Inline } from "@/components/ui/complex/layout/layout";
 
 const AnalysisControls = ({
   version,
@@ -31,59 +26,33 @@ const AnalysisControls = ({
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
       <Grid gap="xl" columns={1} smColumns={3}>
-        <Stack gap="md">
-          <Text
-            paddingX="xs"
-            variant="caption"
-            weight="black"
-          >
-            Version
-          </Text>
-          <Select value={version} onValueChange={onVersionChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Stack>
+        <FilterField label={t("filter.version")}>
+          <SelectControl
+            label={t("filter.version")}
+            value={version}
+            onValueChange={onVersionChange}
+            tone="background"
+            className="h-9 text-xs"
+            itemClassName="text-xs"
+            options={versionsNonDisabledCollection}
+          />
+        </FilterField>
 
-        <Stack gap="md">
-          <Text
-            paddingX="xs"
-            variant="caption"
-            weight="black"
-          >
-            {t("page.arenaAverage.rank")}
-          </Text>
-          <Select value={rank} onValueChange={onRankChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-sm font-bold text-bpim-text">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {A_RANKS.map((r) => (
-                <SelectItem key={r} value={r} className="text-sm font-bold">
-                  {r}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Stack>
+        <FilterField label={t("page.arenaAverage.rank")}>
+          <SelectControl
+            label={t("page.arenaAverage.rank")}
+            value={rank}
+            onValueChange={onRankChange}
+            tone="background"
+            className="h-9 text-sm font-bold"
+            itemClassName="text-sm font-bold"
+            options={A_RANKS.map((r) => ({ value: r, label: r }))}
+          />
+        </FilterField>
 
-        <Stack gap="md">
-          <Text
-            paddingX="xs"
-            variant="caption"
-            weight="black"
-          >
-            Level
-          </Text>
+        <FilterField label={t("filter.level")}>
           <RadioGroup
+            aria-label={t("filter.level")}
             value={level}
             onValueChange={onLevelChange}
             className="flex h-9 items-center gap-8"
@@ -108,7 +77,7 @@ const AnalysisControls = ({
               </Inline>
             ))}
           </RadioGroup>
-        </Stack>
+        </FilterField>
       </Grid>
     </div>
   );

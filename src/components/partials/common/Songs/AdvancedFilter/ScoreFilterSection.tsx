@@ -5,13 +5,7 @@ import {
   ScoreFilterCondition,
 } from "@/types/songs/score";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Plus, X } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -92,7 +86,7 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
           <Stack gap="md">
             {filters.map((f) => (
               <Inline key={f.id} gap="md" wrap align="center">
-                <Select
+                <SelectControl
                   value={f.metric}
                   onValueChange={(v) =>
                     update(f.id, {
@@ -100,43 +94,30 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                       value: "",
                     })
                   }
-                >
-                  <SelectTrigger className="h-8 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="border-bpim-border bg-bpim-bg">
-                    <SelectItem value="scoreRate" className="text-xs">
-                      {t("filter.scoreRate")}
-                    </SelectItem>
-                    <SelectItem value="djrank" className="text-xs">
-                      DJRANK
-                    </SelectItem>
-                    <SelectItem value="bpi" className="text-xs">
-                      BPI
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
+                  tone="background"
+                  className="h-8 w-28 text-xs"
+                  itemClassName="text-xs"
+                  options={[
+                    { value: "scoreRate", label: t("filter.scoreRate") },
+                    { value: "djrank", label: "DJRANK" },
+                    { value: "bpi", label: "BPI" },
+                  ]}
+                />
 
                 <Text variant="supporting">
                   {t("filter.scoreConditionParticle")}
                 </Text>
 
                 {f.metric === "djrank" ? (
-                  <Select
+                  <SelectControl
                     value={f.value}
                     onValueChange={(v) => update(f.id, { value: v })}
-                  >
-                    <SelectTrigger className="h-8 w-20 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-                      <SelectValue placeholder={t("filter.rank")} />
-                    </SelectTrigger>
-                    <SelectContent className="border-bpim-border bg-bpim-bg">
-                      {DJRANK_OPTIONS.map((r) => (
-                        <SelectItem key={r} value={r} className="text-xs">
-                          {r}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    placeholder={t("filter.rank")}
+                    tone="background"
+                    className="h-8 w-20 text-xs"
+                    itemClassName="text-xs"
+                    options={DJRANK_OPTIONS.map((r) => ({ value: r, label: r }))}
+                  />
                 ) : (
                   <Input
                     value={f.value}
@@ -150,29 +131,22 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                   />
                 )}
 
-                <Select
+                <SelectControl
                   value={f.operator}
                   onValueChange={(v) =>
                     update(f.id, {
                       operator: v as ScoreFilterCondition["operator"],
                     })
                   }
-                >
-                  <SelectTrigger className="h-8 w-24 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="border-bpim-border bg-bpim-bg">
-                    <SelectItem value=">=" className="text-xs">
-                      {t("filter.orMore")}
-                    </SelectItem>
-                    <SelectItem value="<=" className="text-xs">
-                      {t("filter.orLess")}
-                    </SelectItem>
-                    <SelectItem value="=" className="text-xs">
-                      {t("filter.equal")}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
+                  tone="background"
+                  className="h-8 w-24 text-xs"
+                  itemClassName="text-xs"
+                  options={[
+                    { value: ">=", label: t("filter.orMore") },
+                    { value: "<=", label: t("filter.orLess") },
+                    { value: "=", label: t("filter.equal") },
+                  ]}
+                />
 
                 <Button
 

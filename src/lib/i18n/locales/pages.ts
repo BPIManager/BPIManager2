@@ -969,12 +969,6 @@ export const pagesTranslations = {
     "zh-TW": "尚未設定 IIDX ID，無法顯示歷代縣別",
     ko: "IIDX ID가 설정되지 않아 역대 지역별을 표시할 수 없습니다",
   },
-  "topRankers.version.label": {
-    ja: "バージョン",
-    en: "Version",
-    "zh-TW": "版本",
-    ko: "버전",
-  },
   "topRankers.area.label": {
     ja: "エリア",
     en: "Area",

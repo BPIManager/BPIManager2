@@ -142,12 +142,6 @@ export const importTranslations = {
     "zh-TW": "請選擇要套用資料的版本。",
     ko: "데이터를 반영할 버전을 선택하세요.",
   },
-  "import.version.placeholder": {
-    ja: "バージョンを選択",
-    en: "Select version",
-    "zh-TW": "選擇版本",
-    ko: "버전 선택",
-  },
 
   // Buttons (shared)
   "import.step.run.title": {

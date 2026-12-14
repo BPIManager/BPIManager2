@@ -2,13 +2,7 @@ import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { versionsOptions } from "@/constants/iidx/versionTitles";
 import { towerDownloadUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
@@ -122,21 +116,14 @@ const TowerImportView = ({
         <Text as="p" variant="caption">
           {t("import.version.desc")}
         </Text>
-        <Select
+        <SelectControl
           value={selectedVersion[0]}
           onValueChange={(value) => setSelectedVersion([value])}
-        >
-          <SelectTrigger className="w-full border-bpim-border bg-bpim-surface-2 text-sm md:w-75">
-            <SelectValue placeholder={t("import.version.placeholder")} />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-            {versionsOptions.map((v) => (
-              <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          placeholder={t("filter.versionPlaceholder")}
+          tone="background"
+          className="w-full bg-bpim-surface-2 text-sm md:w-75"
+          options={versionsOptions}
+        />
       </StepCard>
 
       <StepCard step={3} title={t("import.step.run.title")}>

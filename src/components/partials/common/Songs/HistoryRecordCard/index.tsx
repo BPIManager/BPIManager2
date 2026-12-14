@@ -4,13 +4,7 @@ import { cn } from "@/lib/utils";
 import { Crown, TrendingUp, Calendar, AlertCircle } from "lucide-react";
 import type { Score } from "@/types/db";
 import { getDJRank } from "@/utils/songs/djRank";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { USE_OPTION_CHOICES } from "@/schemas/scores/useOption";
 import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
@@ -41,27 +35,16 @@ const UseOptionField = ({
       ? [...USE_OPTION_CHOICES, value]
       : USE_OPTION_CHOICES;
   return (
-    <Select
+    <SelectControl
       value={value ?? UNSET}
       onValueChange={(v) => onChange(v === UNSET ? null : v)}
-    >
-      <SelectTrigger
-        aria-label="使用オプション"
-        className="h-5 w-24 px-1.5 py-0 text-[10px] font-bold"
-      >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={UNSET} className="text-xs text-bpim-muted">
-          オプション未設定
-        </SelectItem>
-        {choices.map((c) => (
-          <SelectItem key={c} value={c} className="text-xs">
-            {c}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      label={"使用オプション"}
+      className="h-5 w-24 px-1.5 py-0 text-[10px] font-bold"
+      options={[
+        { value: UNSET, label: "オプション未設定", className: "text-xs text-bpim-muted" },
+        ...choices.map((c) => ({ value: c, label: c, className: "text-xs" })),
+      ]}
+    />
   );
 };
 

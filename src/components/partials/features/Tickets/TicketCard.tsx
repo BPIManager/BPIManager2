@@ -1,12 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import SongCard from "@/components/partials/features/Tickets/SongCard";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketCardState } from "@/hooks/tickets/useTicketSearch";
@@ -99,23 +93,15 @@ function TicketCard({
           )}
         </Stack>
 
-        <Select
+        <SelectControl
           value={sortKey}
           onValueChange={(v) =>
             onSortChange(result.ticketId, v as TicketSortKey)
           }
-        >
-          <SelectTrigger className="w-44 h-8 text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {SORT_OPTIONS.map((o) => (
-              <SelectItem key={o.value} value={o.value} className="text-xs">
-                {o.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          className="w-44 h-8 text-xs"
+          itemClassName="text-xs"
+          options={SORT_OPTIONS}
+        />
       </Inline>
 
       {sorted.length === 0 ? (

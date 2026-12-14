@@ -1,13 +1,7 @@
 import { useId } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Text from "@/components/ui/complex/typography/text";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "./select-control";
 import DashboardCard from "../card/dashboard-card";
 import FilterField from "./filter-field";
 import { Inline } from "@/components/ui/complex/layout/layout";
@@ -29,18 +23,13 @@ type CheckField = {
 function FilterSelect({ label, value, options, onChange }: SelectField) {
   return (
     <FilterField label={label}>
-      <Select value={value} onValueChange={onChange}>
-        <SelectTrigger aria-label={label} className="h-8 w-full text-xs">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <SelectControl
+        label={label}
+        value={value}
+        onValueChange={onChange}
+        options={options}
+        className="w-full text-xs"
+      />
     </FilterField>
   );
 }

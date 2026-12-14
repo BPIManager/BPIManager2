@@ -1,13 +1,7 @@
 import { useState } from "react";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { AreaEntry } from "@/types/siteStats";
@@ -45,24 +39,18 @@ function AreaDistributionTable({
         <Text as="h3" variant="section-eyebrow">
           {t("siteInfo.areaDist.title")}
         </Text>
-        <Select
+        <SelectControl
           value={version}
           onValueChange={(v) => {
             setVersion(v);
             setVisibleCount(PAGE_SIZE);
           }}
-        >
-          <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {availableVersions.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          label={t("filter.version")}
+          tone="background"
+          className="h-7 w-28 text-xs hover:bg-bpim-overlay"
+          itemClassName="text-xs"
+          options={availableVersions}
+        />
       </Inline>
 
       <Stack gap="sm">

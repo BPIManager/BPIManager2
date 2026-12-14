@@ -1,10 +1,4 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
@@ -52,43 +46,34 @@ const RankingFilters = ({
         <Inline gap="lg" align="stretch">
           <div className="min-w-0 flex-1">
             <FilterField label={labels.version}>
-              <Select value={version.value} onValueChange={version.onChange}>
-                <SelectTrigger aria-label={labels.version} className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                  {versionsNonDisabledCollection.map((v) => (
-                    <SelectItem key={v.value} value={v.value}>
-                      {v.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SelectControl
+                value={version.value}
+                onValueChange={version.onChange}
+                label={labels.version}
+                tone="background"
+                className="w-full h-9"
+                options={versionsNonDisabledCollection}
+              />
             </FilterField>
           </div>
 
           <div className="min-w-0 flex-1">
             <FilterField label={t("ranking.filter.category")}>
-              <Select value={category.value} onValueChange={category.onChange}>
-                <SelectTrigger aria-label={t("ranking.filter.category")} className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                  {category.options
-                    .filter((c) =>
-                      c.value === "topRankers"
-                        ? category.hasTopRankers
-                        : category.isLatestVersion ||
-                        c.value === "totalBpi" ||
-                        c.value === "songs",
-                    )
-                    .map((c) => (
-                      <SelectItem key={c.value} value={c.value}>
-                        {c.label}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
+              <SelectControl
+                value={category.value}
+                onValueChange={category.onChange}
+                label={t("ranking.filter.category")}
+                tone="background"
+                className="w-full h-9"
+                options={category.options
+                .filter((c) =>
+                  c.value === "topRankers"
+                    ? category.hasTopRankers
+                    : category.isLatestVersion ||
+                    c.value === "totalBpi" ||
+                    c.value === "songs",
+                )}
+              />
             </FilterField>
           </div>
         </Inline>
@@ -97,43 +82,33 @@ const RankingFilters = ({
           <Inline gap="lg" align="stretch">
             <div className="min-w-0 flex-1">
               <FilterField label={t("ranking.filter.area")}>
-                <Select
+                <SelectControl
                   value={areaArenaFilter.area || "all"}
                   onValueChange={areaArenaFilter.onAreaChange}
-                >
-                  <SelectTrigger aria-label={t("ranking.filter.area")} className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                    {JAPAN_PREFECTURES.map((pref) => (
-                      <SelectItem key={pref} value={pref}>
-                        {pref}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  label={t("ranking.filter.area")}
+                  tone="background"
+                  className="w-full h-9"
+                  options={[
+                    { value: "all", label: t("ranking.filter.all") },
+                    ...JAPAN_PREFECTURES.map((pref) => ({ value: pref, label: pref })),
+                  ]}
+                />
               </FilterField>
             </div>
 
             <div className="min-w-0 flex-1">
               <FilterField label={t("ranking.filter.arenaClass")}>
-                <Select
+                <SelectControl
                   value={areaArenaFilter.arenaClass || "all"}
                   onValueChange={areaArenaFilter.onArenaClassChange}
-                >
-                  <SelectTrigger aria-label={t("ranking.filter.arenaClass")} className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                    {ARENA_RANK_ORDER.map((cls) => (
-                      <SelectItem key={cls} value={cls}>
-                        {cls}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  label={t("ranking.filter.arenaClass")}
+                  tone="background"
+                  className="w-full h-9"
+                  options={[
+                    { value: "all", label: t("ranking.filter.all") },
+                    ...ARENA_RANK_ORDER.map((cls) => ({ value: cls, label: cls })),
+                  ]}
+                />
               </FilterField>
             </div>
           </Inline>

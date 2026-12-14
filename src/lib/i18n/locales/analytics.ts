@@ -1406,18 +1406,6 @@ export const analyticsTranslations = {
   },
 
   // AAATableFilter
-  "aaa.filter.version": {
-    ja: "バージョン",
-    en: "Version",
-    "zh-TW": "版本",
-    ko: "버전",
-  },
-  "aaa.filter.level": {
-    ja: "レベル",
-    en: "Level",
-    "zh-TW": "等級",
-    ko: "레벨",
-  },
   "aaa.filter.goal": {
     ja: "目標",
     en: "Goal",
@@ -1503,12 +1491,6 @@ export const analyticsTranslations = {
     en: "",
     "zh-TW": "的",
     ko: "의",
-  },
-  "arenaAvg.filter.rankPlaceholder": {
-    ja: "ランク",
-    en: "Rank",
-    "zh-TW": "等級",
-    ko: "랭크",
   },
   "arenaAvg.filter.scorePlaceholder": {
     ja: "スコア",

@@ -624,24 +624,6 @@ export const componentsTranslations = {
     "zh-TW": "註冊數趨勢（近90天）",
     ko: "등록 수 추이 (최근 90일)",
   },
-  "siteInfo.registration.day": {
-    ja: "日",
-    en: "Day",
-    "zh-TW": "日",
-    ko: "일",
-  },
-  "siteInfo.registration.week": {
-    ja: "週",
-    en: "Week",
-    "zh-TW": "週",
-    ko: "주",
-  },
-  "siteInfo.registration.month": {
-    ja: "月",
-    en: "Month",
-    "zh-TW": "月",
-    ko: "월",
-  },
   "siteInfo.registration.allDifficultyScores": {
     ja: "全難易度スコア",
     en: "All-difficulty scores",

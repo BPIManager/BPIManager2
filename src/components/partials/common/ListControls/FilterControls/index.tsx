@@ -6,13 +6,7 @@ import SearchField from "@/components/ui/complex/filter/search-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl, { type SelectControlProps } from "@/components/ui/complex/filter/select-control";
 import { cn } from "@/lib/utils";
 import { useDebouncedSearch } from "@/hooks/common/useDebouncedSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -154,43 +148,10 @@ export const FilterBarContainer = ({
   );
 };
 
-interface FilterSelectProps {
-  value: string;
-  onValueChange: (value: string) => void;
-  options: { label: string; value: string; disabled?: boolean }[];
-  placeholder?: string;
-  className?: string;
-}
-
-export const FilterSelect = ({
-  value,
-  onValueChange,
-  options,
-  placeholder,
-  className,
-}: FilterSelectProps) => {
-  return (
-    <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger
-        className={cn(
-          "!h-9 text-xs w-full border-bpim-border bg-bpim-surface-2/60 py-0",
-          className,
-        )}
-      >
-        <SelectValue placeholder={placeholder} />
-      </SelectTrigger>
-      <SelectContent className="border-bpim-border text-bpim-text">
-        {options.map((opt) => (
-          <SelectItem
-            key={opt.value}
-            value={opt.value}
-            className="text-xs p-2"
-            disabled={opt.disabled}
-          >
-            {opt.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-};
+export const FilterSelect = ({ className, ...props }: SelectControlProps) => (
+  <SelectControl
+    {...props}
+    className={cn("!h-9 w-full py-0 text-xs", className)}
+    itemClassName="p-2 text-xs"
+  />
+);

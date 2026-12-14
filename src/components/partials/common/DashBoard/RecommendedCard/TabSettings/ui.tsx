@@ -3,13 +3,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { GripVertical } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import type { TranslationKey } from "@/lib/i18n/translations";
@@ -90,23 +84,18 @@ export const TabSettingRow = ({
           <Text variant="supporting" noShrink>
             {t("dashboard.ranking.settings.target")}
           </Text>
-          <Select
+          <SelectControl
             value={String(entry.targetIndex)}
             onValueChange={(v) => onTargetChange(Number(v))}
-          >
-            <SelectTrigger className="h-8 w-full text-xs">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border text-bpim-text">
-              {targets.map((target, i) => (
-                <SelectItem key={i} value={String(i)} className="text-xs">
-                  {target.accessible
-                    ? target.label
-                    : t("analytics.saved.inaccessible")}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            className="h-8 w-full text-xs"
+            itemClassName="text-xs"
+            options={targets.map((target, i) => ({
+              value: String(i),
+              label: target.accessible
+                                ? target.label
+                                : t("analytics.saved.inaccessible"),
+            }))}
+          />
         </Inline>
       )}
     </div>

@@ -8,13 +8,7 @@ import RivalRankingBody from "./RivalRankingBody";
 import GlobalRankingBody from "./GlobalRankingBody";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
@@ -63,18 +57,16 @@ export default function RivalsRanking({
           >
             Version
           </Text>
-          <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="w-full h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue placeholder="Select version" />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SelectControl
+            value={version}
+            onValueChange={setVersion}
+            label={t("filter.version")}
+            placeholder={t("filter.versionPlaceholder")}
+            tone="background"
+            className="w-full h-8 bg-bpim-bg/20 text-xs"
+            itemClassName="text-xs"
+            options={versionsNonDisabledCollection}
+          />
         </Stack>
       </div>
 

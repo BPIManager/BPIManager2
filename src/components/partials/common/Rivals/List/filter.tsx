@@ -1,12 +1,6 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import Text from "@/components/ui/complex/typography/text";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import {
   IIDX_LEVELS,
   IIDX_DIFFICULTIES,
@@ -57,33 +51,20 @@ const RivalFilter = ({
       {lists && lists.length > 0 && onChangeListId && (
         <Stack gap="comfortable">
           <Text variant="eyebrow">List</Text>
-          <Select
+          <SelectControl
             value={listId != null ? String(listId) : "all"}
             onValueChange={(v) =>
               onChangeListId(v === "all" ? null : Number(v))
             }
-          >
-            <SelectTrigger
-              size="sm"
-              className="h-8 min-w-32 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              <SelectItem value="all" className="text-xs">
-                {t("rivals.list.filterAll")}
-              </SelectItem>
-              {lists.map((list) => (
-                <SelectItem
-                  key={list.id}
-                  value={String(list.id)}
-                  className="text-xs"
-                >
-                  {list.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            size="sm"
+            tone="background"
+            className="h-8 min-w-32 bg-bpim-bg/20 text-xs"
+            itemClassName="text-xs"
+            options={[
+              { value: "all", label: t("rivals.list.filterAll") },
+              ...lists.map((list) => ({ value: String(list.id), label: list.name })),
+            ]}
+          />
         </Stack>
       )}
       <Stack gap="comfortable">

@@ -3,13 +3,7 @@
 import { useRouter } from "next/router";
 import { HelpCircle } from "lucide-react";
 import { useMemo, useRef } from "react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import {
   TOP_RANKER_VERSIONS,
   getTopRankerAreaName,
@@ -163,20 +157,15 @@ const TopRankersContent = ({
               as="label"
               variant="muted-strong-small"
             >
-              {t("topRankers.version.label")}
+              {t("filter.version")}
             </Text>
-            <Select value={version} onValueChange={handleVersionChange}>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {[...TOP_RANKER_VERSIONS].reverse().map((v) => (
-                  <SelectItem key={v} value={v}>
-                    {getVersionNameFromNumber(v)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectControl
+              value={version}
+              onValueChange={handleVersionChange}
+              label={t("filter.version")}
+              className="w-full"
+              options={[...TOP_RANKER_VERSIONS].reverse().map((v) => ({ value: v, label: getVersionNameFromNumber(v) }))}
+            />
           </Stack>
           <Stack gap="xs" minWidth="0">
             <Text
@@ -185,23 +174,17 @@ const TopRankersContent = ({
             >
               {t("topRankers.area.label")}
             </Text>
-            <Select
+            <SelectControl
               value={areaId === null ? "" : String(areaId)}
               onValueChange={handleAreaChange}
               disabled={versionAreas.length === 0}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {versionAreas.map((a) => (
-                  <SelectItem key={a.areaId} value={String(a.areaId)}>
-                    {getTopRankerAreaName(a.areaId)} ({a.count}
-                    {t("topRankers.summary.unit")})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              label={t("ranking.filter.area")}
+              className="w-full"
+              options={versionAreas.map((a) => ({
+                value: String(a.areaId),
+                label: `${getTopRankerAreaName(a.areaId)} (${a.count}${t("topRankers.summary.unit")})`,
+              }))}
+            />
           </Stack>
         </Grid>
         {areaId === null ? (

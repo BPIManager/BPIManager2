@@ -193,6 +193,36 @@ export const commonTranslations = {
   "format.weekRangeSep": { ja: "〜", en: " – ", "zh-TW": "～", ko: "～" },
 
   // Filter UI (shared across pages)
+  "filter.version": {
+    ja: "バージョン",
+    en: "Version",
+    "zh-TW": "版本",
+    ko: "버전",
+  },
+  "filter.level": {
+    ja: "レベル",
+    en: "Level",
+    "zh-TW": "等級",
+    ko: "레벨",
+  },
+  "filter.versionPlaceholder": {
+    ja: "バージョンを選択",
+    en: "Select version",
+    "zh-TW": "選擇版本",
+    ko: "버전 선택",
+  },
+  "filter.granularity": {
+    ja: "表示粒度",
+    en: "Granularity",
+    "zh-TW": "顯示粒度",
+    ko: "표시 단위",
+  },
+  "filter.granularity.day": { ja: "日", en: "Day", "zh-TW": "日", ko: "일" },
+  "filter.granularity.week": { ja: "週", en: "Week", "zh-TW": "週", ko: "주" },
+  "filter.granularity.month": { ja: "月", en: "Month", "zh-TW": "月", ko: "월" },
+  "filter.difficulty": { ja: "難易度", en: "Difficulty", "zh-TW": "難度", ko: "난이도" },
+  "filter.compare": { ja: "比較", en: "Compare", "zh-TW": "比較", ko: "비교" },
+  "filter.groupBy": { ja: "集計基準", en: "Group by", "zh-TW": "分組依據", ko: "집계 기준" },
   "filter.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
   "filter.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
   "filter.searchPlaceholder": {

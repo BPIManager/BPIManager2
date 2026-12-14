@@ -3,13 +3,7 @@
 import { useState, useEffect } from "react";
 import { GroupingMode } from "@/types/metrics/aaa";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Text from "@/components/ui/complex/typography/text";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -105,26 +99,24 @@ const AAATableFilter = ({
   const sections = [
     {
       id: "version",
-      label: t("aaa.filter.version"),
+      label: t("filter.version"),
       className: "min-w-40",
       render: () => (
-        <Select value={version} onValueChange={onVersionChange}>
-          <SelectTrigger className="h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
-            <SelectValue placeholder="Version" />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {versionsNonDisabledCollection.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <SelectControl
+          value={version}
+          onValueChange={onVersionChange}
+          label={t("filter.version")}
+          placeholder={t("filter.versionPlaceholder")}
+          tone="background"
+          className="h-8 bg-bpim-bg/20 text-xs"
+          itemClassName="text-xs"
+          options={versionsNonDisabledCollection}
+        />
       ),
     },
     {
       id: "level",
-      label: t("aaa.filter.level"),
+      label: t("filter.level"),
       render: () => (
         <RadioGroup
           value={level.toString()}

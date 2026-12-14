@@ -4,13 +4,7 @@ import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import HelpTooltip from "@/components/ui/help-tooltip";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import dayjs from "@/lib/dayjs";
 import type { ArenaAverages } from "@/types/songs/arenaAverages";
 import { BPIChart } from "./BPIChart";
@@ -63,35 +57,24 @@ export const StatsTabView = ({
         paddingX="xs"
       >
         <Text variant="eyebrow">比較</Text>
-        <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-          <SelectTrigger className="h-6 w-30 text-[10px] px-2 py-0">
-            <SelectValue placeholder="-" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="none" className="text-xs text-bpim-muted">
-              非表示
-            </SelectItem>
-            {["A1", "A2", "A3", "A4", "A5"].map((rank) => (
-              <SelectItem
-                key={rank}
-                value={rank}
-                className="text-xs"
-                disabled={!arenaAverages}
-              >
-                {rank}平均
-              </SelectItem>
-            ))}
-            <SelectItem value="rival-avg" className="text-xs">
-              ライバル平均
-            </SelectItem>
-            <SelectItem value="rival-top" className="text-xs">
-              ライバルトップ
-            </SelectItem>
-            <SelectItem value="personal-best" className="text-xs">
-              自己歴代
-            </SelectItem>
-          </SelectContent>
-        </Select>
+        <SelectControl
+          value={selectedRef}
+          onValueChange={onSelectedRefChange}
+          placeholder="-"
+          className="h-6 w-30 text-[10px] px-2 py-0"
+          options={[
+            { value: "none", label: "非表示", className: "text-xs text-bpim-muted" },
+            ...["A1", "A2", "A3", "A4", "A5"].map((rank) => ({
+              value: rank,
+              label: `${rank}平均`,
+              disabled: !arenaAverages,
+              className: "text-xs",
+            })),
+            { value: "rival-avg", label: "ライバル平均", className: "text-xs" },
+            { value: "rival-top", label: "ライバルトップ", className: "text-xs" },
+            { value: "personal-best", label: "自己歴代", className: "text-xs" },
+          ]}
+        />
       </Inline>
 
       <BPIChart

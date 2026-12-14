@@ -1,10 +1,4 @@
 export const logsTranslations = {
-  "logs.versionPlaceholder": {
-    ja: "バージョンを選択",
-    en: "Select version",
-    "zh-TW": "選擇版本",
-    ko: "버전 선택",
-  },
   "logs.groupBy.lastPlayed": {
     ja: "プレイ日単位",
     en: "By play date",
@@ -17,15 +11,6 @@ export const logsTranslations = {
     "zh-TW": "依匯入日期",
     ko: "가져온 날짜 기준",
   },
-  "logs.granularity.label": {
-    ja: "表示粒度",
-    en: "Granularity",
-    "zh-TW": "顯示粒度",
-    ko: "표시 단위",
-  },
-  "logs.granularity.day": { ja: "日", en: "Day", "zh-TW": "日", ko: "일" },
-  "logs.granularity.week": { ja: "週", en: "Week", "zh-TW": "週", ko: "주" },
-  "logs.granularity.month": { ja: "月", en: "Month", "zh-TW": "月", ko: "월" },
   "logs.granularity.version": {
     ja: "作品",
     en: "Version",

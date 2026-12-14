@@ -7,13 +7,7 @@ import { useUserSongRankings } from "@/hooks/stats/useUserSongRankings";
 import { useUser } from "@/contexts/users/UserContext";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import type { SongRankEntry } from "@/types/users/ranking";
 import type { AllDifficulties } from "@/types/songs/allSongs";
 import type { SongWithScore } from "@/types/songs/score";
@@ -271,19 +265,17 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
             >
               Level
             </Text>
-            <Select value={levelFilter} onValueChange={setLevelFilter}>
-              <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("common.all")}</SelectItem>
-                {ALL_LEVELS.map((lv) => (
-                  <SelectItem key={lv} value={String(lv)}>
-                    ☆{lv}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectControl
+              value={levelFilter}
+              onValueChange={setLevelFilter}
+              label={t("filter.level")}
+              tone="background"
+              className="h-9"
+              options={[
+                { value: "all", label: t("common.all") },
+                ...ALL_LEVELS.map((lv) => ({ value: String(lv), label: `☆${lv}` })),
+              ]}
+            />
           </Stack>
 
           <Stack gap="xs" grow>
@@ -293,18 +285,14 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
             >
               Sort
             </Text>
-            <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                {SORT_OPTIONS.map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {t(o.labelKey)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectControl
+              value={sort}
+              onValueChange={(v) => setSort(v as SortKey)}
+              label={t("filter.sort")}
+              tone="background"
+              className="w-full h-9"
+              options={SORT_OPTIONS.map((o) => ({ value: o.value, label: t(o.labelKey) }))}
+            />
           </Stack>
 
           <Stack gap="xs" grow>

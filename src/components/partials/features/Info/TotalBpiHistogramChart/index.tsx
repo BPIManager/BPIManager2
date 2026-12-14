@@ -8,13 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -68,18 +62,15 @@ function TotalBpiHistogramChart({
               total: total.toLocaleString(),
             })}
           </Text>
-          <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SelectControl
+            value={version}
+            onValueChange={setVersion}
+            label={t("filter.version")}
+            tone="background"
+            className="h-7 w-28 text-xs hover:bg-bpim-overlay"
+            itemClassName="text-xs"
+            options={versionsNonDisabledCollection}
+          />
         </Inline>
       </Inline>
       <div className="h-56">

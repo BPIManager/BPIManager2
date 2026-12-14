@@ -4,13 +4,7 @@ import Text from "@/components/ui/complex/typography/text";
 import FilterField from "@/components/ui/complex/filter/filter-field";
 import { getFilterLabels } from "@/components/ui/complex/filter/filter-labels";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Input } from "@/components/ui/input";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -92,18 +86,16 @@ const ArenaAverageFilter = ({
       <Stack gap="xl">
         <Grid gap="xl" columns={1} mdColumns={4}>
           <FilterField label={labels.version}>
-            <Select value={version} onValueChange={onVersionChange}>
-              <SelectTrigger aria-label={labels.version} className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
-                <SelectValue placeholder={t("logs.versionPlaceholder")} />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg">
-                {versionsNonDisabledCollection.map((v) => (
-                  <SelectItem key={v.value} value={v.value} className="text-xs">
-                    {v.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectControl
+              value={version}
+              onValueChange={onVersionChange}
+              label={labels.version}
+              placeholder={t("filter.versionPlaceholder")}
+              tone="background"
+              className="h-9 text-xs"
+              itemClassName="text-xs"
+              options={versionsNonDisabledCollection}
+            />
           </FilterField>
 
           <FilterField label={labels.level}>
@@ -321,57 +313,40 @@ const DetailFilterRow = ({
   ];
   return (
     <Inline gap="md" wrap align="center">
-      <Select value={filter.rank} onValueChange={(v) => onChange({ rank: v })}>
-        <SelectTrigger className="h-8 w-18 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          {A_RANKS.map((r) => (
-            <SelectItem key={r} value={r} className="text-xs">
-              {r}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <SelectControl
+        value={filter.rank}
+        onValueChange={(v) => onChange({ rank: v })}
+        tone="background"
+        className="h-8 w-18 text-xs"
+        itemClassName="text-xs"
+        options={A_RANKS.map((r) => ({ value: r, label: r }))}
+      />
 
       <Text variant="supporting">{t("arenaAvg.filter.rankOf")}</Text>
 
-      <Select
+      <SelectControl
         value={filter.metric}
         onValueChange={(v) =>
           onChange({ metric: v as DetailFilterMetric, value: "" })
         }
-      >
-        <SelectTrigger className="h-8 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          {METRICS.map((m) => (
-            <SelectItem key={m.value} value={m.value} className="text-xs">
-              {m.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        tone="background"
+        className="h-8 w-28 text-xs"
+        itemClassName="text-xs"
+        options={METRICS}
+      />
 
       <Text variant="supporting">{t("filter.scoreConditionParticle")}</Text>
 
       {filter.metric === "djrank" ? (
-        <Select
+        <SelectControl
           value={filter.value}
           onValueChange={(v) => onChange({ value: v })}
-        >
-          <SelectTrigger className="h-8 w-20 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-            <SelectValue placeholder={t("arenaAvg.filter.rankPlaceholder")} />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {DJRANK_OPTIONS.map((r) => (
-              <SelectItem key={r} value={r} className="text-xs">
-                {r}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          placeholder={t("filter.rank")}
+          tone="background"
+          className="h-8 w-20 text-xs"
+          itemClassName="text-xs"
+          options={DJRANK_OPTIONS.map((r) => ({ value: r, label: r }))}
+        />
       ) : (
         <Input
           value={filter.value}
@@ -387,22 +362,17 @@ const DetailFilterRow = ({
         />
       )}
 
-      <Select
+      <SelectControl
         value={filter.operator}
         onValueChange={(v) => onChange({ operator: v as DetailFilterOperator })}
-      >
-        <SelectTrigger className="h-8 w-16 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          <SelectItem value=">=" className="text-xs">
-            {t("filter.orMore")}
-          </SelectItem>
-          <SelectItem value="<=" className="text-xs">
-            {t("filter.orLess")}
-          </SelectItem>
-        </SelectContent>
-      </Select>
+        tone="background"
+        className="h-8 w-16 text-xs"
+        itemClassName="text-xs"
+        options={[
+          { value: ">=", label: t("filter.orMore") },
+          { value: "<=", label: t("filter.orLess") },
+        ]}
+      />
 
       <Button
 

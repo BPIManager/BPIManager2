@@ -3,13 +3,8 @@ import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { ChevronRight } from "lucide-react";
 import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type {
   ElementTendency,
@@ -29,6 +24,7 @@ export function VersionSelect({
   onChange: (v: string) => void;
 }) {
   const id = useId();
+  const { t } = useTranslation();
   return (
     <Stack smWidth="60" gap="sm" fullWidth minWidth="0">
       <Text
@@ -36,23 +32,16 @@ export function VersionSelect({
         as="label"
         variant="muted-strong-small"
       >
-        Version
+        {t("filter.version")}
       </Text>
-      <Select value={version} onValueChange={onChange}>
-        <SelectTrigger
-          id={id}
-          className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-          {versionsNonDisabledCollection.map((v) => (
-            <SelectItem key={v.value} value={v.value}>
-              {v.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <SelectControl
+        value={version}
+        onValueChange={onChange}
+        id={id}
+        tone="background"
+        className="h-9 w-full"
+        options={versionsNonDisabledCollection}
+      />
     </Stack>
   );
 }

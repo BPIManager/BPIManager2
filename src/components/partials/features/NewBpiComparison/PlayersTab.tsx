@@ -9,13 +9,7 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
@@ -123,25 +117,19 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
           <Text as="p" variant="inherit" size="xs" color="muted-foreground">
             {t("newBpi.players.desc")}
           </Text>
-          <Select
+          <SelectControl
             value={bucketKey}
             onValueChange={(v) => {
               setBucketKey(v);
               setPage(1);
             }}
-          >
-            <SelectTrigger size="sm" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{t("newBpi.players.allBpi")}</SelectItem>
-              {BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => (
-                <SelectItem key={b.key} value={b.key}>
-                  {b.key}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            size="sm"
+            className="w-40"
+            options={[
+              { value: "all", label: t("newBpi.players.allBpi") },
+              ...BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => ({ value: b.key, label: b.key })),
+            ]}
+          />
         </Inline>
 
         {isLoading ? (

@@ -8,13 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { SongTendency } from "@/types/songs/tendency";
 import type { GoalCandidate } from "@/utils/goals/tendencyGoal";
@@ -201,22 +195,17 @@ function GoalImportView({
         </ul>
 
         <Stack gap="lg" padding="xl">
-          <Select value={goalId} onValueChange={onGoalChange}>
-            <SelectTrigger
-              className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text"
-              aria-label="追加先"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="z-1010 border-bpim-border bg-bpim-bg text-bpim-text">
-              <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
-              {memos.map((m) => (
-                <SelectItem key={m.reportId} value={m.reportId}>
-                  {goalLabel(m)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SelectControl
+            value={goalId}
+            onValueChange={onGoalChange}
+            label={"追加先"}
+            tone="background"
+            className="h-9 w-full"
+            options={[
+              { value: NEW_GOAL, label: "新しい目標を作る" },
+              ...memos.map((m) => ({ value: m.reportId, label: goalLabel(m) })),
+            ]}
+          />
           <Button
             disabled={selected.size === 0 || isSaving}
             onClick={onSave}

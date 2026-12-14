@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
@@ -84,25 +78,17 @@ function TicketsSection() {
             <Text variant="supporting" noShrink>
               {t("tickets.focus")}
             </Text>
-            <Select
+            <SelectControl
               value={focus}
               onValueChange={(v) => handleFocusChange(v as TicketFocus)}
-            >
-              <SelectTrigger className="w-40 h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="auto" className="text-xs">
-                  {t("tickets.focusAuto")}
-                </SelectItem>
-                <SelectItem value="main" className="text-xs">
-                  {t("tickets.focusMain")}
-                </SelectItem>
-                <SelectItem value="all" className="text-xs">
-                  {t("tickets.focusAll")}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+              className="w-40 h-8 text-xs"
+              itemClassName="text-xs"
+              options={[
+                { value: "auto", label: t("tickets.focusAuto") },
+                { value: "main", label: t("tickets.focusMain") },
+                { value: "all", label: t("tickets.focusAll") },
+              ]}
+            />
           </Inline>
           <Button
             onClick={handleSearch}

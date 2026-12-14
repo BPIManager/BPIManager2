@@ -8,13 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import Text from "@/components/ui/complex/typography/text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -140,22 +134,17 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                     !isSelected && "pointer-events-none opacity-30",
                   )}
                 >
-                  <Select
+                  <SelectControl
                     value={offsetDir}
                     onValueChange={(v) => setOffsetDir(v as "+" | "-")}
-                  >
-                    <SelectTrigger className="h-7 w-14 border-bpim-border bg-bpim-bg/30 text-xs text-bpim-text focus:ring-blue-500">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="border-bpim-border bg-bpim-bg">
-                      <SelectItem value="+" className="text-xs font-mono">
-                        +
-                      </SelectItem>
-                      <SelectItem value="-" className="text-xs font-mono">
-                        -
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
+                    tone="background"
+                    className="h-7 w-14 bg-bpim-bg/30 text-xs"
+                    itemClassName="text-xs font-mono"
+                    options={[
+                      { value: "+", label: "+" },
+                      { value: "-", label: "-" },
+                    ]}
+                  />
                   <Input
                     type="number"
                     min={0}

@@ -171,14 +171,6 @@ export const rivalsTranslations = {
     ko: "정렬 선택",
   },
 
-  // Version select (find rivals page)
-  "rivals.version.label": {
-    ja: "対象バージョン",
-    en: "Version",
-    "zh-TW": "對象版本",
-    ko: "대상 버전",
-  },
-
   // Range filter modal (find rivals page)
   "rivals.rangeFilter.button": {
     ja: "詳細条件",

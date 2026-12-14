@@ -2,13 +2,7 @@
 
 import { Languages } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import type { Locale } from "@/lib/i18n/translations";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
@@ -46,18 +40,13 @@ export default function LanguageSettingsUi() {
           {t("settings.language.desc")}
         </Text>
       </Stack>
-      <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-        <SelectTrigger className="w-48">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value}>
-              {opt.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <SelectControl
+        label={t("settings.language.title")}
+        value={locale}
+        onValueChange={(v) => setLocale(v as Locale)}
+        className="w-48"
+        options={options}
+      />
     </Stack>
   );
 }

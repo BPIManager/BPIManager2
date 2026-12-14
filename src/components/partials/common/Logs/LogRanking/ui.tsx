@@ -1,13 +1,7 @@
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import RankItem from "./item";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import OvertakeRankItem from "../LogOvertaken/item";
@@ -64,26 +58,24 @@ interface LogRankViewProps {
 const FilterSelectField = ({ filter }: { filter: FilterSelect }) => {
   const { t, tFormat } = useTranslation();
   return (
-    <Select
+    <SelectControl
+      label={t("logs.rank.all")}
       value={filter.value}
-      onValueChange={(v) => filter.onChange(v === "all" ? "" : v)}
-    >
-      <SelectTrigger className="h-8 w-full text-xs bg-bpim-surface-2 border-bpim-border text-bpim-text">
-        <SelectValue placeholder={t("logs.rank.all")} />
-      </SelectTrigger>
-      <SelectContent className="bg-bpim-surface-2 border-bpim-border text-bpim-text">
-        <SelectItem value="all" className="text-xs">
-          {t("logs.rank.all")}
-          {tFormat("logs.rank.countSuffix", { count: filter.allCount })}
-        </SelectItem>
-        {filter.options.map((o) => (
-          <SelectItem key={o.value} value={o.value} className="text-xs">
-            {o.label}
-            {tFormat("logs.rank.countSuffix", { count: o.count })}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      onValueChange={(value) => filter.onChange(value === "all" ? "" : value)}
+      placeholder={t("logs.rank.all")}
+      options={[
+        {
+          value: "all",
+          label: t("logs.rank.all") + tFormat("logs.rank.countSuffix", { count: filter.allCount }),
+        },
+        ...filter.options.map(({ value, label, count }) => ({
+          value,
+          label: label + tFormat("logs.rank.countSuffix", { count }),
+        })),
+      ]}
+      className="w-full text-xs"
+      itemClassName="text-xs"
+    />
   );
 };
 

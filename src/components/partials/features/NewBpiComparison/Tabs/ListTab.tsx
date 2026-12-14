@@ -10,13 +10,7 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
   IIDX_LEVELS,
@@ -131,69 +125,43 @@ const ListTab = ({
       <DashboardCard className="p-0">
         <Inline gap="md" wrap align="center" justify="between" padding="lg">
           <Inline gap="md" wrap align="stretch">
-            <Select
+            <SelectControl
               value={String(levelFilter)}
               onValueChange={(v) =>
                 setLevelFilter(v === "all" ? "all" : (Number(v) as 11 | 12))
               }
-            >
-              <SelectTrigger size="sm" className="w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t("newBpi.filter.allLevels")}
-                </SelectItem>
-                {IIDX_LEVELS.map((level) => (
-                  <SelectItem key={level} value={level}>
-                    ☆{level}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
+              size="sm"
+              className="w-32"
+              options={[
+                { value: "all", label: t("newBpi.filter.allLevels") },
+                ...IIDX_LEVELS.map((level) => ({ value: level, label: `☆${level}` })),
+              ]}
+            />
+            <SelectControl
               value={difficultyFilter}
               onValueChange={(v) => setDifficultyFilter(v as DifficultyFilter)}
-            >
-              <SelectTrigger size="sm" className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t("newBpi.filter.allDifficulties")}
-                </SelectItem>
-                {IIDX_DIFFICULTIES.map((difficulty) => (
-                  <SelectItem key={difficulty} value={difficulty}>
-                    {difficulty}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              size="sm"
+              className="w-40"
+              options={[
+                { value: "all", label: t("newBpi.filter.allDifficulties") },
+                ...IIDX_DIFFICULTIES.map((difficulty) => ({ value: difficulty, label: difficulty })),
+              ]}
+            />
           </Inline>
 
-          <Select
+          <SelectControl
             value={sortKey}
             onValueChange={(v) => onSortKeyChange(v as SortKey)}
-          >
-            <SelectTrigger size="sm" className="w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="deltaDesc">
-                {t("newBpi.sort.deltaDesc")}
-              </SelectItem>
-              <SelectItem value="deltaAsc">
-                {t("newBpi.sort.deltaAsc")}
-              </SelectItem>
-              <SelectItem value="level">{t("newBpi.sort.level")}</SelectItem>
-              <SelectItem value="currentBpiDesc">
-                {t("newBpi.sort.currentBpiDesc")}
-              </SelectItem>
-              <SelectItem value="newBpiDesc">
-                {t("newBpi.sort.newBpiDesc")}
-              </SelectItem>
-            </SelectContent>
-          </Select>
+            size="sm"
+            className="w-48"
+            options={[
+              { value: "deltaDesc", label: t("newBpi.sort.deltaDesc") },
+              { value: "deltaAsc", label: t("newBpi.sort.deltaAsc") },
+              { value: "level", label: t("newBpi.sort.level") },
+              { value: "currentBpiDesc", label: t("newBpi.sort.currentBpiDesc") },
+              { value: "newBpiDesc", label: t("newBpi.sort.newBpiDesc") },
+            ]}
+          />
         </Inline>
 
         <Grid

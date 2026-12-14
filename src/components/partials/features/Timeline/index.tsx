@@ -27,14 +27,9 @@ import { ChartNoAxesGantt as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
-import { versionTitles } from "@/constants/iidx/versionTitles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 import Text from "@/components/ui/complex/typography/text";
 import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 
@@ -93,27 +88,16 @@ const TimelineContainer = () => {
               border="default"
               padding="xl"
             >
-              <Stack gap="xs">
-                <FilterHeader label={t("timeline.version.label")} />
-                <Select value={version} onValueChange={setVersion}>
-                  <SelectTrigger className="h-8 text-xs w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {versionTitles
-                      .filter((v) => !v.disabled)
-                      .map((v) => (
-                        <SelectItem
-                          key={v.num}
-                          value={v.num}
-                          className="text-xs"
-                        >
-                          {v.title}
-                        </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
-              </Stack>
+              <FilterField label={t("filter.version")}>
+                <SelectControl
+                  value={version}
+                  onValueChange={setVersion}
+                  label={t("filter.version")}
+                  className="h-8 text-xs w-full"
+                  itemClassName="text-xs"
+                  options={versionsNonDisabledCollection}
+                />
+              </FilterField>
 
               {lists.length > 0 && (
                 <Stack gap="xs">
@@ -160,7 +144,7 @@ const TimelineContainer = () => {
               </Stack>
 
               <FilterCheckboxGroup
-                label="LEVEL"
+                label={t("filter.level")}
                 items={[11, 12]}
                 selected={filterParams.levels || []}
                 onToggle={(lv: number) => toggleLevel(lv)}
@@ -168,7 +152,7 @@ const TimelineContainer = () => {
               />
 
               <FilterCheckboxGroup
-                label="DIFFICULTY"
+                label={t("filter.difficulty")}
                 items={IIDX_DIFFICULTIES}
                 selected={filterParams.difficulties || []}
                 onToggle={(diff: string) =>
