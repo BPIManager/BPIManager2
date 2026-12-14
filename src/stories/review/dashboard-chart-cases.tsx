@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CurrentDistribution from "./legacy/distribution-chart";
-import CurrentHistory from "@/components/partials/common/DashBoard/BpiBoxStats/ui";
+import CurrentHistory from "./legacy/bpi-distribution-history";
 import HistoryHelp from "@/components/partials/common/DashBoard/BpiBoxStats/HelpContent";
 import CurrentRadar from "./legacy/bpi-radar";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
