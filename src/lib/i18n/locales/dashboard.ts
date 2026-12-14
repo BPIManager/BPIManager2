@@ -225,24 +225,6 @@ export const dashboardTranslations = {
   },
   "dashboard.radar.me": { ja: "自分", en: "Me", "zh-TW": "自己", ko: "나" },
 
-  "dashboard.bpiHistory.day": {
-    ja: "単日",
-    en: "Daily",
-    "zh-TW": "單日",
-    ko: "일별",
-  },
-  "dashboard.bpiHistory.week": {
-    ja: "週間",
-    en: "Weekly",
-    "zh-TW": "週間",
-    ko: "주간",
-  },
-  "dashboard.bpiHistory.month": {
-    ja: "月間",
-    en: "Monthly",
-    "zh-TW": "月間",
-    ko: "월간",
-  },
   "dashboard.bpiHistory.titleDay": {
     ja: "総合BPI推移",
     en: "Total BPI History",
@@ -695,24 +677,6 @@ export const dashboardTranslations = {
     en: "Stroke Comparison",
     "zh-TW": "打鍵比較",
     ko: "타건 비교",
-  },
-  "dashboard.iidxTower.granularityDay": {
-    ja: "日次",
-    en: "Daily",
-    "zh-TW": "每日",
-    ko: "일별",
-  },
-  "dashboard.iidxTower.granularityWeek": {
-    ja: "週次",
-    en: "Weekly",
-    "zh-TW": "每週",
-    ko: "주별",
-  },
-  "dashboard.iidxTower.granularityMonth": {
-    ja: "月次",
-    en: "Monthly",
-    "zh-TW": "每月",
-    ko: "월별",
   },
 
   "dashboard.ranking.weapons": {

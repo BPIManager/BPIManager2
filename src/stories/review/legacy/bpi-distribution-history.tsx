@@ -220,10 +220,10 @@ const BpiBoxStatsChart = ({
                 }`}
               >
                 {v === "day"
-                  ? t("dashboard.bpiHistory.day")
+                  ? t("filter.granularity.day")
                   : v === "week"
-                    ? t("dashboard.bpiHistory.week")
-                    : t("dashboard.bpiHistory.month")}
+                    ? t("filter.granularity.week")
+                    : t("filter.granularity.month")}
               </button>
             ))}
           </div>

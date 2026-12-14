@@ -15,9 +15,10 @@ export function distributionLabels(locale: Locale) {
 
 export function historyLabels(locale: Locale) {
   return {
-    day: { title: translations["dashboard.bpiBoxStats.titleDay"][locale], label: translations["dashboard.bpiHistory.day"][locale] },
-    week: { title: translations["dashboard.bpiBoxStats.titleWeek"][locale], label: translations["dashboard.bpiHistory.week"][locale] },
-    month: { title: translations["dashboard.bpiBoxStats.titleMonth"][locale], label: translations["dashboard.bpiHistory.month"][locale] },
+    granularity: translations["filter.granularity"][locale],
+    day: { title: translations["dashboard.bpiBoxStats.titleDay"][locale], label: translations["filter.granularity.day"][locale] },
+    week: { title: translations["dashboard.bpiBoxStats.titleWeek"][locale], label: translations["filter.granularity.week"][locale] },
+    month: { title: translations["dashboard.bpiBoxStats.titleMonth"][locale], label: translations["filter.granularity.month"][locale] },
     upper: translations["dashboard.bpiBoxStats.upper"][locale],
     top25: translations["dashboard.bpiBoxStats.top25"][locale],
     periodBpi: translations["dashboard.bpiBoxStats.periodBpi"][locale],

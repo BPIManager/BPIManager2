@@ -1,7 +1,5 @@
 
 
-import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-
 // 潜在スキルa(実力指標)はBPIとスケールが異なるので専用の装飾色を使う(design-guidelines.md参照)
 export const SKILL_COLOR = "#a78bfa";
 
@@ -12,8 +10,6 @@ export interface ChartPoint {
   rawDelta: number;
   skill: number | null;
 }
-
-export const GROUP_BY_VALUES: StatsGroupBy[] = ["day", "week", "month"];
 
 export interface HistoryStep {
   date: string;

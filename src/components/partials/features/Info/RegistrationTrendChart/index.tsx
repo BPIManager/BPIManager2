@@ -1,3 +1,5 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 import { useState } from "react";
 import {
   LineChart,
@@ -14,7 +16,6 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline } from "@/components/ui/complex/layout/layout";
-import { Button } from "@/components/ui/button";
 
 type TrendEntry = {
   date: string;
@@ -64,43 +65,12 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
         <Text as="h3" variant="section-eyebrow">
           {t("siteInfo.registration.title")}
         </Text>
-        <Inline
-          overflow="hidden"
-          radius="base"
-          textSize="10px"
-          gap="none"
-          align="stretch"
-          border="default"
-        >
-          {(["day", "week", "month"] as const).map((g) => (
-            <Button
-              variant="unstyled"
-              radius="control"
-              key={g}
-              onClick={() => setGroupBy(g)}
-              paddingX={"md"}
-              paddingY={"micro"}
-              transition={"colors"}
-              background={groupBy === g ? "primary" : undefined}
-              foreground={
-                !(groupBy === g)
-                  ? "muted"
-                  : groupBy === g
-                    ? "surface"
-                    : undefined
-              }
-              hoverBackground={!(groupBy === g) ? "overlay-base" : undefined}
-            >
-              {t(
-                g === "day"
-                  ? "filter.granularity.day"
-                  : g === "week"
-                    ? "filter.granularity.week"
-                    : "filter.granularity.month",
-              )}
-            </Button>
-          ))}
-        </Inline>
+        <SegmentedControl
+          label={t("filter.granularity")}
+          value={groupBy}
+          onValueChange={setGroupBy}
+          options={getGranularityOptions(t)}
+        />
       </Inline>
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">

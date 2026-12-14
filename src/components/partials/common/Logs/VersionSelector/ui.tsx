@@ -1,3 +1,4 @@
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 "use client";
 
 import { useRouter } from "next/router";
@@ -95,9 +96,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
           value={granularity}
           onValueChange={handleGranularityChange}
           options={[
-            { value: "day", label: t("filter.granularity.day") },
-            { value: "week", label: t("filter.granularity.week") },
-            { value: "month", label: t("filter.granularity.month") },
+            ...getGranularityOptions(t),
             { value: "version", label: t("logs.granularity.version") },
           ]}
         />

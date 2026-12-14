@@ -1,3 +1,5 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
+import { GRANULARITY_VALUES } from "@/components/ui/complex/filter/filter-labels";
 import { useMemo, useState } from "react";
 import {
   ComposedChart,
@@ -30,6 +32,7 @@ interface HistoryLabels extends Record<
   StatsGroupBy,
   { title: string; label: string }
 > {
+  granularity: string;
   upper: string;
   top25: string;
   periodBpi: string;
@@ -203,40 +206,12 @@ const BpiDistributionHistory = ({
         </Inline>
 
         <Stack marginLeft="auto" gap="md" align="end">
-          <Inline
-            overflow="hidden"
-            radius="base"
-            gap="none"
-            align="stretch"
-            border="default"
-            surface="base"
-          >
-            {(["day", "week", "month"] as const).map((v) => (
-              <Button
-                variant="unstyled"
-                radius="control"
-                key={v}
-                type="button"
-                aria-pressed={groupBy === v}
-                onClick={() => onGroupByChange(v)}
-                paddingX={"md"}
-                paddingY={"micro"}
-                textSize={"10px"}
-                transition={"colors"}
-                background={groupBy === v ? "primary" : undefined}
-                foreground={
-                  !(groupBy === v)
-                    ? "muted"
-                    : groupBy === v
-                      ? "surface"
-                      : undefined
-                }
-                hoverBackground={!(groupBy === v) ? "overlay-base" : undefined}
-              >
-                {labels[v].label}
-              </Button>
-            ))}
-          </Inline>
+          <SegmentedControl
+            label={labels.granularity}
+            value={groupBy}
+            onValueChange={onGroupByChange}
+            options={GRANULARITY_VALUES.map((value) => ({ value, label: labels[value].label }))}
+          />
 
           <Inline asChild wrap align="center" justify="end" gapX="lg" gapY="sm">
             <Text as="div" variant="caption">

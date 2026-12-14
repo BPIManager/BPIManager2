@@ -1,3 +1,5 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 ﻿import { useMemo } from "react";
 import {
   ComposedChart,
@@ -80,11 +82,6 @@ const TotalBpiHistoryChart = ({
   const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
   const effectiveRivalName = rivalName ?? t("dashboard.rival");
-  const GROUP_BY_OPTIONS: { value: StatsGroupBy; label: string }[] = [
-    { value: "day", label: t("dashboard.bpiHistory.day") },
-    { value: "week", label: t("dashboard.bpiHistory.week") },
-    { value: "month", label: t("dashboard.bpiHistory.month") },
-  ];
   const TITLE_MAP: Record<StatsGroupBy, string> = {
     day: t("dashboard.bpiHistory.titleDay"),
     week: t("dashboard.bpiHistory.titleWeek"),
@@ -179,39 +176,12 @@ const TotalBpiHistoryChart = ({
           >
             <ChartSplineIcon className="size-4" />
           </Button>
-          <Inline
-            overflow="hidden"
-            radius="base"
-            textSize="10px"
-            gap="none"
-            align="stretch"
-            border="default"
-          >
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <Button
-                variant="unstyled"
-                radius="control"
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                paddingX={"md"}
-                paddingY={"micro"}
-                transition={"colors"}
-                background={groupBy === value ? "primary" : undefined}
-                foreground={
-                  !(groupBy === value)
-                    ? "muted"
-                    : groupBy === value
-                      ? "surface"
-                      : undefined
-                }
-                hoverBackground={
-                  !(groupBy === value) ? "overlay-base" : undefined
-                }
-              >
-                {label}
-              </Button>
-            ))}
-          </Inline>
+          <SegmentedControl
+            label={t("filter.granularity")}
+            value={groupBy}
+            onValueChange={onGroupByChange}
+            options={getGranularityOptions(t)}
+          />
           {rivalData && (
             <Inline gap="xl" align="center">
               <Inline gap="sm" align="center">

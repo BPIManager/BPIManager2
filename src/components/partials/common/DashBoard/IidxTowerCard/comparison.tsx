@@ -1,3 +1,5 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 import { useState } from "react";
 import { useIidxTowerCompare } from "@/hooks/iidxTower/useIidxTower";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
@@ -19,7 +21,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useComparisonChartData } from "./useComparisonChartData";
 import CompareBar from "./CompareBar";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
-import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
@@ -79,15 +80,6 @@ function IidxTowerComparisonCard({
     { label: t("dashboard.iidxTower.periodAll"), days: 0 },
   ] as const;
 
-  const GRANULARITIES = [
-    { label: t("dashboard.iidxTower.granularityDay"), value: "day" as const },
-    { label: t("dashboard.iidxTower.granularityWeek"), value: "week" as const },
-    {
-      label: t("dashboard.iidxTower.granularityMonth"),
-      value: "month" as const,
-    },
-  ];
-
   const keyLabel = t("dashboard.iidxTower.key");
   const scratchLabel = t("dashboard.iidxTower.scratch");
 
@@ -133,8 +125,8 @@ function IidxTowerComparisonCard({
   }
 
   return (
-    <DashboardCard>
-      <Inline gap="none" align="center" justify="between" marginBottom="xl">
+    <DashboardCard className="flex flex-col gap-4">
+      <Inline gap="md" wrap align="center" justify="between">
         <Text
           variant="inherit"
           as="p"
@@ -146,74 +138,20 @@ function IidxTowerComparisonCard({
         >
           {t("dashboard.iidxTower.strokeCompare")}
         </Text>
-        <Inline gap="xs" align="stretch">
-          {PERIODS.map((p) => (
-            <Button
-              variant="unstyled"
-              key={p.days}
-              onClick={() => setPeriodDays(p.days)}
-              radius={"base"}
-              paddingX={"md"}
-              paddingY={"xs"}
-              textSize={"10px"}
-              textWeight={"bold"}
-              transition={"colors"}
-              background={periodDays === p.days ? "primary" : undefined}
-              foreground={
-                !(periodDays === p.days)
-                  ? "muted"
-                  : periodDays === p.days
-                    ? "white"
-                    : undefined
-              }
-              surface={!(periodDays === p.days) ? "raised" : undefined}
-              hoverBackground={
-                !(periodDays === p.days) ? "surface-3" : undefined
-              }
-            >
-              {p.label}
-            </Button>
-          ))}
-        </Inline>
+        <SegmentedControl
+          label={t("filter.period")}
+          value={String(periodDays)}
+          onValueChange={(value) => setPeriodDays(Number(value))}
+          options={PERIODS.map(({ days, label }) => ({ value: String(days), label }))}
+        />
       </Inline>
 
-      <Inline gap="md" align="stretch" marginBottom="xl">
-        {GRANULARITIES.map((g) => (
-          <Button
-            variant="unstyled"
-            key={g.value}
-            onClick={() => setGranularity(g.value)}
-            className={`${
-              granularity === g.value ? "border-bpim-primary/50" : ""
-            }`}
-            radius={"md"}
-            borderSide={"all"}
-            paddingX={"md"}
-            paddingY={"micro"}
-            textSize={"10px"}
-            textWeight={"bold"}
-            transition={"all"}
-            background={
-              !(granularity === g.value)
-                ? "surface-3"
-                : granularity === g.value
-                  ? "primary-soft"
-                  : undefined
-            }
-            foreground={
-              !(granularity === g.value)
-                ? "subtle"
-                : granularity === g.value
-                  ? "primary"
-                  : undefined
-            }
-            borderColor={!(granularity === g.value) ? "transparent" : undefined}
-            hoverForeground={!(granularity === g.value) ? "text" : undefined}
-          >
-            {g.label}
-          </Button>
-        ))}
-      </Inline>
+      <SegmentedControl
+        label={t("filter.granularity")}
+        value={granularity}
+        onValueChange={setGranularity}
+        options={getGranularityOptions(t)}
+      />
 
       <div className="rounded-xl border border-bpim-border bg-bpim-surface-1/50 p-4">
         <Stack gap="lg" marginBottom="3xl">

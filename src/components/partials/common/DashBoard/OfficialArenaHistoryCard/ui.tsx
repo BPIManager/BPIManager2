@@ -1,3 +1,4 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
 import DashboardCard from "@/components/ui/complex/card/dashboard-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import HelpTooltip, { HelpSection } from "@/components/ui/help-tooltip";
@@ -17,7 +18,7 @@ import type {
 } from "@/lib/cron/arena/types";
 import Text from "@/components/ui/complex/typography/text";
 import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
-import { Button } from "@/components/ui/button";
+import SelectControl from "@/components/ui/complex/filter/select-control";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -131,10 +132,10 @@ const OfficialArenaHistoryCardUI = ({
   const events = metadata?.events ?? [];
   const selectedEvent: ArenaEventEntry | undefined = events[selectedIndex];
 
-  const GRANULARITY_OPTIONS: { id: Granularity; label: string }[] = [
-    { id: "day", label: t("dashboard.arenaHistory.granularity.day") },
-    { id: "week", label: t("dashboard.arenaHistory.granularity.week") },
-    { id: "season", label: t("dashboard.arenaHistory.granularity.season") },
+  const granularityOptions: { value: Granularity; label: string }[] = [
+    { value: "day", label: t("dashboard.arenaHistory.granularity.day") },
+    { value: "week", label: t("dashboard.arenaHistory.granularity.week") },
+    { value: "season", label: t("dashboard.arenaHistory.granularity.season") },
   ];
 
   return (
@@ -151,20 +152,17 @@ const OfficialArenaHistoryCardUI = ({
         {metaLoading ? (
           <Skeleton className="h-7 w-40 rounded-md" />
         ) : events.length > 0 ? (
-          <select
-            value={selectedIndex}
-            onChange={(e) => onSelectIndex(Number(e.target.value))}
-            className="rounded-md border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-[11px] font-bold text-bpim-text focus:outline-none"
-          >
-            {events.map((ev, i) => (
-              <option key={ev.round} value={i}>
-                {t("dashboard.arenaHistory.round").replace(
-                  "{n}",
-                  String(ev.round),
-                )}
-              </option>
-            ))}
-          </select>
+          <SelectControl
+            label={t("dashboard.arenaHistory.title")}
+            value={String(selectedIndex)}
+            onValueChange={(value) => onSelectIndex(Number(value))}
+            className="text-xs font-bold"
+            size="sm"
+            options={events.map(({ round }, index) => ({
+              value: String(index),
+              label: t("dashboard.arenaHistory.round").replace("{n}", String(round)),
+            }))}
+          />
         ) : null}
       </Inline>
 
@@ -175,35 +173,12 @@ const OfficialArenaHistoryCardUI = ({
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
           </Text>
-          <Inline gap="xs" align="stretch">
-            {GRANULARITY_OPTIONS.map(({ id, label }) => (
-              <Button
-                variant="unstyled"
-                key={id}
-                onClick={() => setGranularity(id)}
-                radius={"base"}
-                paddingX={"md"}
-                paddingY={"xs"}
-                textSize={"10px"}
-                textWeight={"bold"}
-                transition={"colors"}
-                background={granularity === id ? "primary" : undefined}
-                foreground={
-                  !(granularity === id)
-                    ? "muted"
-                    : granularity === id
-                      ? "white"
-                      : undefined
-                }
-                surface={!(granularity === id) ? "raised" : undefined}
-                hoverBackground={
-                  !(granularity === id) ? "surface-3" : undefined
-                }
-              >
-                {label}
-              </Button>
-            ))}
-          </Inline>
+          <SegmentedControl
+            label={t("filter.granularity")}
+            value={granularity}
+            onValueChange={setGranularity}
+            options={granularityOptions}
+          />
         </Inline>
       )}
 

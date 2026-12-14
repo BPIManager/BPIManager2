@@ -223,6 +223,7 @@ export const commonTranslations = {
   "filter.difficulty": { ja: "難易度", en: "Difficulty", "zh-TW": "難度", ko: "난이도" },
   "filter.compare": { ja: "比較", en: "Compare", "zh-TW": "比較", ko: "비교" },
   "filter.groupBy": { ja: "集計基準", en: "Group by", "zh-TW": "分組依據", ko: "집계 기준" },
+  "filter.period": { ja: "期間", en: "Period", "zh-TW": "期間", ko: "기간" },
   "filter.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
   "filter.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
   "filter.searchPlaceholder": {

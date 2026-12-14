@@ -16,9 +16,10 @@ export default function BpiBoxStatsChart({ data, isLoading, groupBy, onGroupByCh
   if (isLoading) return <BpiBoxStatsSkeleton />;
   if (!data?.length) return null;
   return <DashboardCard><BpiDistributionHistory data={data} groupBy={groupBy} onGroupByChange={onGroupByChange} help={<HelpTooltip><BpiBoxHelpContent /></HelpTooltip>} labels={{
-    day: { title: t("dashboard.bpiBoxStats.titleDay"), label: t("dashboard.bpiHistory.day") },
-    week: { title: t("dashboard.bpiBoxStats.titleWeek"), label: t("dashboard.bpiHistory.week") },
-    month: { title: t("dashboard.bpiBoxStats.titleMonth"), label: t("dashboard.bpiHistory.month") },
+    granularity: t("filter.granularity"),
+    day: { title: t("dashboard.bpiBoxStats.titleDay"), label: t("filter.granularity.day") },
+    week: { title: t("dashboard.bpiBoxStats.titleWeek"), label: t("filter.granularity.week") },
+    month: { title: t("dashboard.bpiBoxStats.titleMonth"), label: t("filter.granularity.month") },
     upper: t("dashboard.bpiBoxStats.upper"), top25: t("dashboard.bpiBoxStats.top25"), periodBpi: t("dashboard.bpiBoxStats.periodBpi"),
     top75: t("dashboard.bpiBoxStats.top75"), lower: t("dashboard.bpiBoxStats.lower"), efficiency: t("dashboard.bpiBoxStats.efficiency"),
     count: t("dashboard.bpiBoxStats.count"), efficiencyPct: t("dashboard.bpiBoxStats.efficiencyPct"), band2575: t("dashboard.bpiBoxStats.band2575"),

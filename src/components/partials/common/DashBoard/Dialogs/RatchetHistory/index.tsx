@@ -1,3 +1,5 @@
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
+import { getGranularityOptions } from "@/components/ui/complex/filter/filter-labels";
 import { useMemo, useState } from "react";
 import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
@@ -17,13 +19,11 @@ import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import {
   SKILL_COLOR,
-  GROUP_BY_VALUES,
   ListGranularity,
   ContributionSortOrder,
 } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline } from "@/components/ui/complex/layout/layout";
-import { Button } from "@/components/ui/button";
 
 export interface Props {
   isOpen: boolean;
@@ -52,12 +52,6 @@ export const RatchetHistoryDialog = ({
   const ratchetedLabel = t("dashboard.currentBpi.ratchetHistory.ratcheted");
   const rawDeltaLabel = t("dashboard.currentBpi.ratchetHistory.rawDelta");
   const skillLabel = t("dashboard.currentBpi.ratchetHistory.latentSkill");
-
-  const GROUP_BY_OPTIONS: { value: StatsGroupBy; label: string }[] =
-    GROUP_BY_VALUES.map((value) => ({
-      value,
-      label: t(`dashboard.bpiHistory.${value}`),
-    }));
 
   const { chartData, ticks, startIndex, latestGap } = useMemo(
     () => buildChartSeries(data),
@@ -128,39 +122,12 @@ export const RatchetHistoryDialog = ({
           noShrink
           paddingX="xl"
         >
-          <Inline
-            overflow="hidden"
-            radius="base"
-            textSize="10px"
-            gap="none"
-            align="stretch"
-            border="default"
-          >
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <Button
-                variant="unstyled"
-                radius="control"
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                paddingX={"md"}
-                paddingY={"xs"}
-                transition={"colors"}
-                background={groupBy === value ? "primary" : undefined}
-                foreground={
-                  !(groupBy === value)
-                    ? "muted"
-                    : groupBy === value
-                      ? "surface"
-                      : undefined
-                }
-                hoverBackground={
-                  !(groupBy === value) ? "overlay-base" : undefined
-                }
-              >
-                {label}
-              </Button>
-            ))}
-          </Inline>
+          <SegmentedControl
+            label={t("filter.granularity")}
+            value={groupBy}
+            onValueChange={onGroupByChange}
+            options={getGranularityOptions(t)}
+          />
 
           <Inline gap="xl" align="center">
             <Inline gap="sm" align="center">

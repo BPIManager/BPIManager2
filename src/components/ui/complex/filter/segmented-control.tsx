@@ -1,20 +1,28 @@
 import { RadioGroup } from "radix-ui";
 
-export interface SegmentedControlProps {
+export interface SegmentedControlProps<Value extends string = string> {
   label: string;
-  value: string;
-  options: readonly { value: string; label: string }[];
-  onValueChange: (value: string) => void;
+  value: Value;
+  options: readonly { value: Value; label: string }[];
+  onValueChange: (value: Value) => void;
 }
 
-export default function SegmentedControl({ label, value, options, onValueChange }: SegmentedControlProps) {
+export default function SegmentedControl<Value extends string>({
+  label,
+  value,
+  options,
+  onValueChange,
+}: SegmentedControlProps<Value>) {
   return (
     <RadioGroup.Root
       aria-label={label}
       orientation="horizontal"
       value={value}
-      onValueChange={onValueChange}
-      className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-bpim-surface-2 p-1"
+      onValueChange={(nextValue) => {
+        const option = options.find((item) => item.value === nextValue);
+        if (option) onValueChange(option.value);
+      }}
+      className="inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-bpim-surface-2 p-1"
     >
       {options.map((option) => (
         <RadioGroup.Item
