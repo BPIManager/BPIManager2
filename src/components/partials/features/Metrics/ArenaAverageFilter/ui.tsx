@@ -1,6 +1,8 @@
 "use client";
 
 import Text from "@/components/ui/complex/typography/text";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import { getFilterLabels } from "@/components/ui/complex/filter/filter-labels";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
@@ -72,7 +74,8 @@ const ArenaAverageFilter = ({
   displayMetric,
   onDisplayMetricChange,
 }: ArenaAverageFilterProps) => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const labels = getFilterLabels(locale);
 
   const toggleDifficulty = (diff: string) => {
     const next = new Set(selectedDifficulties);
@@ -88,16 +91,9 @@ const ArenaAverageFilter = ({
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
       <Stack gap="xl">
         <Grid gap="xl" columns={1} mdColumns={4}>
-          <Stack gap="md">
-            <Text
-              paddingX="xs"
-              variant="caption"
-              weight="black"
-            >
-              Version
-            </Text>
+          <FilterField label={labels.version}>
             <Select value={version} onValueChange={onVersionChange}>
-              <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
+              <SelectTrigger aria-label={labels.version} className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
                 <SelectValue placeholder={t("logs.versionPlaceholder")} />
               </SelectTrigger>
               <SelectContent className="border-bpim-border bg-bpim-bg">
@@ -108,16 +104,9 @@ const ArenaAverageFilter = ({
                 ))}
               </SelectContent>
             </Select>
-          </Stack>
+          </FilterField>
 
-          <Stack gap="md">
-            <Text
-              paddingX="xs"
-              variant="caption"
-              weight="black"
-            >
-              Level
-            </Text>
+          <FilterField label={labels.level}>
             <RadioGroup
               value={level}
               onValueChange={onLevelChange}
@@ -143,16 +132,9 @@ const ArenaAverageFilter = ({
                 </Inline>
               ))}
             </RadioGroup>
-          </Stack>
+          </FilterField>
 
-          <Stack gap="md">
-            <Text
-              paddingX="xs"
-              variant="caption"
-              weight="black"
-            >
-              Difficulty
-            </Text>
+          <FilterField label={labels.difficulty}>
             <Inline height="9" gapX="xl" gapY="md" wrap align="center">
               {IIDX_DIFFICULTIES.map((str) => (
                 <Inline key={str} gap="md" align="center">
@@ -177,23 +159,17 @@ const ArenaAverageFilter = ({
                 </Inline>
               ))}
             </Inline>
-          </Stack>
+          </FilterField>
 
-          <Stack gap="md">
-            <Text
-              paddingX="xs"
-              variant="caption"
-              weight="black"
-            >
-              {t("arenaAvg.filter.songName")}
-            </Text>
+          <FilterField label={t("arenaAvg.filter.songName")}>
             <Input
+              aria-label={t("arenaAvg.filter.songName")}
               value={nameSearch}
               onChange={(e) => onNameSearchChange(e.target.value)}
               placeholder={t("arenaAvg.filter.search")}
               className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text placeholder:text-bpim-muted"
             />
-          </Stack>
+          </FilterField>
         </Grid>
 
         <DetailFilterSection
@@ -245,14 +221,8 @@ const DetailFilterSection = ({
   };
 
   return (
-    <Stack gap="md">
-      <Inline gap="lg" align="center" paddingX="xs">
-        <Text
-          variant="caption"
-          weight="black"
-        >
-          {t("arenaAvg.filter.label")}
-        </Text>
+    <FilterField label={t("arenaAvg.filter.label")}>
+      <Inline gap="lg" align="center">
         <Button
           variant="unstyled"
           onClick={addFilter}
@@ -282,7 +252,7 @@ const DetailFilterSection = ({
           ))}
         </Stack>
       )}
-    </Stack>
+    </FilterField>
   );
 };
 
@@ -302,15 +272,7 @@ const DisplayMetricToggle = ({
 
   return (
     <div className="border-t border-bpim-border pt-3">
-      <Inline gapX="3xl" gapY="md" wrap align="center">
-        <Text
-          paddingX="xs"
-          variant="caption"
-          weight="black"
-          noShrink
-        >
-          {t("arenaAvg.filter.display")}
-        </Text>
+      <FilterField label={t("arenaAvg.filter.display")}>
         <RadioGroup
           value={displayMetric}
           onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
@@ -337,7 +299,7 @@ const DisplayMetricToggle = ({
             </Inline>
           ))}
         </RadioGroup>
-      </Inline>
+      </FilterField>
     </div>
   );
 };
