@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import { getFilterLabels } from "@/components/ui/complex/filter/filter-labels";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
@@ -64,7 +66,8 @@ const csvStrings = (v: unknown): string[] =>
 /** 県別（トップランカー）の1位保持数ランキング。エリアとレベル・難易度で数える譜面を絞れる */
 const TopRankersRanking = ({ version }: { version: string }) => {
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const labels = getFilterLabels(locale);
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -99,15 +102,9 @@ const TopRankersRanking = ({ version }: { version: string }) => {
 
   return (
     <Stack gap="xl">
-      <Stack gap="xs">
-        <Text
-          as="label"
-          variant="muted-strong-small"
-        >
-          {t("ranking.filter.area")}
-        </Text>
+      <FilterField label={t("ranking.filter.area")}>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-          <SelectTrigger className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
+          <SelectTrigger aria-label={t("ranking.filter.area")} className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
@@ -118,11 +115,11 @@ const TopRankersRanking = ({ version }: { version: string }) => {
             ))}
           </SelectContent>
         </Select>
-      </Stack>
+      </FilterField>
 
       <Inline gap="3xl" wrap align="center">
         <FilterCheckboxGroup
-          label="LEVEL"
+          label={labels.level}
           items={ALL_LEVELS}
           selected={levels}
           onToggle={(lv) =>
@@ -133,7 +130,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           getLabel={(lv) => `☆${lv}`}
         />
         <FilterCheckboxGroup
-          label="DIFFICULTY"
+          label={labels.difficulty}
           items={ALL_DIFFICULTIES}
           selected={difficulties}
           onToggle={(d) =>

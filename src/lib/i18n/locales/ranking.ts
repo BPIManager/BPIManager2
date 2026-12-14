@@ -71,6 +71,7 @@ export const rankingTranslations = {
     "zh-TW": "沒有符合條件的排名",
     ko: "조건에 맞는 랭킹이 없습니다",
   },
+  "ranking.filter.category": { ja: "カテゴリ", en: "Category", "zh-TW": "分類", ko: "카테고리" },
   "ranking.filter.area": {
     ja: "地域",
     en: "Area",
