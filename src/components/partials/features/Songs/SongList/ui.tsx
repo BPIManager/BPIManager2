@@ -3,7 +3,9 @@ import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { List, type RowComponentProps } from "react-window";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
+import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
+import FilterField from "@/components/ui/complex/filter/filter-field";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
@@ -11,7 +13,7 @@ import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge"
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
-import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import { BPI_DIFFICULTY_OPTIONS } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
@@ -56,6 +58,7 @@ export function SongFilterControls({
   sortDir,
   onSortClick,
 }: SongFilterControlsProps) {
+  const { t } = useTranslation();
   return (
     <Stack gap="lg" radius="card" border="default" surface="base" padding="xl">
       <Input
@@ -64,37 +67,16 @@ export function SongFilterControls({
         onChange={(e) => onSearchChange(e.target.value)}
         className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
       />
+      <FilterField label={t("filter.difficulty")}>
+        <CheckboxChoices
+          options={BPI_DIFFICULTY_OPTIONS}
+          selected={[...difficulties]}
+          onToggle={onToggleDifficulty}
+        />
+      </FilterField>
       <Inline gap="md" wrap align="center">
         <Text width="20" variant="eyebrow" noShrink>
-          Difficulty
-        </Text>
-        <Inline height="8" gapX="xl" gapY="md" wrap align="center">
-          {IIDX_DIFFICULTIES.map((diff) => (
-            <Inline key={diff} gap="md" align="center">
-              <Checkbox
-                id={`diff-${diff}`}
-                checked={difficulties.has(diff)}
-                onCheckedChange={() => onToggleDifficulty(diff)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Text
-                as="label"
-                htmlFor={`diff-${diff}`}
-                cursor="pointer"
-                size="xs"
-                weight="bold"
-                color="text"
-                leading="none"
-              >
-                {diff.slice(0, 1)}
-              </Text>
-            </Inline>
-          ))}
-        </Inline>
-      </Inline>
-      <Inline gap="md" wrap align="center">
-        <Text width="20" variant="eyebrow" noShrink>
-          Sort
+          {t("filter.sort")}
         </Text>
         <Inline gap="xs" wrap align="stretch">
           {SORT_OPTIONS.map((opt) => (

@@ -281,12 +281,6 @@ export const analyticsTranslations = {
   },
 
   // ArenaAnalysis
-  "arenaAnalysis.radarCategory": {
-    ja: "レーダー項目",
-    en: "Radar Category",
-    "zh-TW": "雷達項目",
-    ko: "레이더 항목",
-  },
   "arenaAnalysis.topSongs": {
     ja: "BPI 上位 15 曲",
     en: "Top 15 Songs by BPI",
@@ -1417,12 +1411,6 @@ export const analyticsTranslations = {
     en: "Custom",
     "zh-TW": "自訂",
     ko: "커스텀",
-  },
-  "aaa.filter.grouping": {
-    ja: "並び替え基準",
-    en: "Group By",
-    "zh-TW": "排序基準",
-    ko: "정렬 기준",
   },
   "aaa.filter.grouping.target": {
     ja: "目標",

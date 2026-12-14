@@ -3,16 +3,16 @@
 import Text from "@/components/ui/complex/typography/text";
 import FilterField from "@/components/ui/complex/filter/filter-field";
 import { getFilterLabels } from "@/components/ui/complex/filter/filter-labels";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import RadioChoices from "@/components/ui/complex/filter/radio-choices";
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import { Input } from "@/components/ui/input";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import { Checkbox } from "@/components/ui/checkbox";
+import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
 import { X, Plus } from "lucide-react";
 import type { DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import { IIDX_DIFFICULTIES, BPI_LEVEL_OPTIONS } from "@/constants/iidx/bpiDifficulties";
 import { Stack, Grid, Inline } from "@/components/ui/complex/layout/layout";
 import { Button } from "@/components/ui/button";
 
@@ -99,58 +99,20 @@ const ArenaAverageFilter = ({
           </FilterField>
 
           <FilterField label={labels.level}>
-            <RadioGroup
+            <RadioChoices
+              label={labels.level}
               value={level}
               onValueChange={onLevelChange}
-              className="flex h-9 items-center gap-8"
-            >
-              {["11", "12"].map((lv) => (
-                <Inline key={lv} gap="md" align="center">
-                  <RadioGroupItem
-                    value={lv}
-                    id={`lv-${lv}`}
-                    className="border-bpim-primary text-bpim-text"
-                  />
-                  <Text
-                    as="label"
-                    htmlFor={`lv-${lv}`}
-                    cursor="pointer"
-                    size="sm"
-                    weight="bold"
-                    color="text"
-                  >
-                    ☆{lv}
-                  </Text>
-                </Inline>
-              ))}
-            </RadioGroup>
+              options={BPI_LEVEL_OPTIONS}
+            />
           </FilterField>
 
           <FilterField label={labels.difficulty}>
-            <Inline height="9" gapX="xl" gapY="md" wrap align="center">
-              {IIDX_DIFFICULTIES.map((str) => (
-                <Inline key={str} gap="md" align="center">
-                  <Checkbox
-                    id={`diff-${str}`}
-                    checked={selectedDifficulties.has(str)}
-                    onCheckedChange={() => toggleDifficulty(str)}
-                    className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-                  />
-                  <Text
-                    as="label"
-                    htmlFor={`diff-${str}`}
-                    cursor="pointer"
-                    mdSize="sm"
-                    size="xs"
-                    weight="medium"
-                    color="text"
-                    leading="none"
-                  >
-                    {str[0]}
-                  </Text>
-                </Inline>
-              ))}
-            </Inline>
+            <CheckboxChoices
+              options={IIDX_DIFFICULTIES.map((value) => ({ value, label: value[0] }))}
+              selected={[...selectedDifficulties]}
+              onToggle={toggleDifficulty}
+            />
           </FilterField>
 
           <FilterField label={t("arenaAvg.filter.songName")}>
@@ -265,32 +227,12 @@ const DisplayMetricToggle = ({
   return (
     <div className="border-t border-bpim-border pt-3">
       <FilterField label={t("arenaAvg.filter.display")}>
-        <RadioGroup
+        <RadioChoices
+          label={t("arenaAvg.filter.display")}
           value={displayMetric}
-          onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
-          className="flex flex-nowrap items-center gap-6"
-        >
-          {DISPLAY_METRICS.map((opt) => (
-            <Inline key={opt.value} gap="sm" align="center" noShrink>
-              <RadioGroupItem
-                value={opt.value}
-                id={`metric-${opt.value}`}
-                className="border-bpim-primary"
-              />
-              <Text
-                as="label"
-                htmlFor={`metric-${opt.value}`}
-                cursor="pointer"
-                wrap="nowrap"
-                size="xs"
-                weight="medium"
-                color="text"
-              >
-                {opt.label}
-              </Text>
-            </Inline>
-          ))}
-        </RadioGroup>
+          onValueChange={onDisplayMetricChange}
+          options={DISPLAY_METRICS}
+        />
       </FilterField>
     </div>
   );

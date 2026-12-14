@@ -2,12 +2,12 @@
 
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { verNameArr } from "@/constants/iidx/versionTitles";
-import { Checkbox } from "@/components/ui/checkbox";
+import { CheckboxChoice } from "@/components/ui/complex/filter/checkbox-choices";
 import Text from "@/components/ui/complex/typography/text";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   versions: number[] | undefined;
@@ -24,24 +24,18 @@ const VersionSection = ({ versions, onChange }: Props) => {
           <Grid gap="md" columns={2}>
             {verNameArr.map((name, index) => {
               if (!name) return null;
-              const isChecked = versions?.includes(index);
+              const isChecked = versions?.includes(index) ?? false;
               return (
-                <Inline key={index} gap="md" align="center">
-                  <Checkbox
-                    id={`ver-${index}`}
-                    checked={isChecked}
-                    onCheckedChange={() => {
-                      const current = versions || [];
-                      const next = isChecked
-                        ? current.filter((i) => i !== index)
-                        : [...current, index];
-                      onChange({ versions: next });
-                    }}
-                  />
-                  <Text as="label" htmlFor={`ver-${index}`} size="xs" truncate>
-                    {name}
-                  </Text>
-                </Inline>
+                <CheckboxChoice
+                  key={index}
+                  label={<Text variant="body" truncate>{name}</Text>}
+                  checked={isChecked}
+                  onToggle={() => {
+                    const current = versions ?? [];
+                    const next = isChecked ? current.filter((value) => value !== index) : [...current, index];
+                    onChange({ versions: next });
+                  }}
+                />
               );
             })}
           </Grid>

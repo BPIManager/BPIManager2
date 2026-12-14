@@ -8,3 +8,6 @@ export const IIDX_DIFFICULTIES: BPI_CALCABLE_DIFFICULTIES[] = [
 
 export type BPI_CALCABLE_LEVELS = "11" | "12";
 export type BPI_CALCABLE_DIFFICULTIES = "HYPER" | "ANOTHER" | "LEGGENDARIA";
+
+export const BPI_LEVEL_OPTIONS = IIDX_LEVELS.map((value) => ({ value, label: "☆" + value }));
+export const BPI_DIFFICULTY_OPTIONS = IIDX_DIFFICULTIES.map((value) => ({ value, label: value[0] }));

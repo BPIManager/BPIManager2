@@ -51,7 +51,6 @@ const ArenaAnalysis = ({
         <RadarCategoryFilter
           selectedCategories={selectedCategories}
           onToggle={onCategoryToggle}
-          idPrefix="radar-cat"
         />
         <Inline asChild align="center" justify="center">
           <Text className="py-20" as="div" variant="muted">
@@ -67,7 +66,6 @@ const ArenaAnalysis = ({
       <RadarCategoryFilter
         selectedCategories={selectedCategories}
         onToggle={onCategoryToggle}
-        idPrefix="radar-cat"
       />
 
       <Grid gap="lg" columns={1} smColumns={3}>

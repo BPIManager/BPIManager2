@@ -101,7 +101,6 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
       <RadarCategoryFilter
         selectedCategories={selectedCategories}
         onToggle={handleToggle}
-        idPrefix="rival-cat"
       />
 
       <Grid gap="lg" columns={1} smColumns={3}>

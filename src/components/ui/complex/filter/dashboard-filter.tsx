@@ -1,6 +1,4 @@
-import { useId } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
-import Text from "@/components/ui/complex/typography/text";
+import CheckboxChoices from "./checkbox-choices";
 import SelectControl from "./select-control";
 import DashboardCard from "../card/dashboard-card";
 import FilterField from "./filter-field";
@@ -35,28 +33,9 @@ function FilterSelect({ label, value, options, onChange }: SelectField) {
 }
 
 function FilterChecks({ label, values, options, onToggle }: CheckField) {
-  const id = useId();
   return (
     <FilterField label={label}>
-      <Inline minHeight="8" gapX="xl" gapY="md" wrap align="center">
-        {options.map((option) => (
-          <Inline key={option.value} gap="md" align="center">
-            <Checkbox
-              id={`${id}-${option.value}`}
-              checked={values.includes(option.value)}
-              onCheckedChange={() => onToggle(option.value)}
-            />
-            <Text
-              as="label"
-              htmlFor={`${id}-${option.value}`}
-              cursor="pointer"
-              size="xs"
-            >
-              {option.label}
-            </Text>
-          </Inline>
-        ))}
-      </Inline>
+      <CheckboxChoices options={options} selected={values} onToggle={onToggle} className="min-h-8" />
     </FilterField>
   );
 }

@@ -1,8 +1,9 @@
-import { Checkbox } from "@/components/ui/checkbox";
-import Text from "@/components/ui/complex/typography/text";
+import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
+import RadioChoices from "@/components/ui/complex/filter/radio-choices";
+import FilterField from "@/components/ui/complex/filter/filter-field";
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import {
-  IIDX_LEVELS,
+  BPI_LEVEL_OPTIONS,
   IIDX_DIFFICULTIES,
 } from "@/constants/iidx/bpiDifficulties";
 import {
@@ -11,7 +12,7 @@ import {
 } from "@/hooks/social/useRivalListFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
-import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface RivalFilterProps {
   levels: string[];
@@ -49,9 +50,9 @@ const RivalFilter = ({
       lgGap="5xl"
     >
       {lists && lists.length > 0 && onChangeListId && (
-        <Stack gap="comfortable">
-          <Text variant="eyebrow">List</Text>
+        <FilterField label={t("timeline.list.label")}>
           <SelectControl
+            label={t("timeline.list.label")}
             value={listId != null ? String(listId) : "all"}
             onValueChange={(v) =>
               onChangeListId(v === "all" ? null : Number(v))
@@ -65,88 +66,33 @@ const RivalFilter = ({
               ...lists.map((list) => ({ value: String(list.id), label: list.name })),
             ]}
           />
-        </Stack>
+        </FilterField>
       )}
-      <Stack gap="comfortable">
-        <Text variant="eyebrow">Level</Text>
-        <Inline gap="xl" wrap align="stretch">
-          {IIDX_LEVELS.map((l) => (
-            <Inline key={l} gap="md" align="center">
-              <Checkbox
-                id={`lv-${l}`}
-                checked={levels.includes(l)}
-                onCheckedChange={() => onToggleLevel(l)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Text
-                as="label"
-                htmlFor={`lv-${l}`}
-                cursor="pointer"
-                size="xs"
-                weight="bold"
-                color="text"
-              >
-                ☆{l}
-              </Text>
-            </Inline>
-          ))}
-        </Inline>
-      </Stack>
-
-      <Stack gap="comfortable">
-        <Text variant="eyebrow">Difficulty</Text>
-        <Inline gap="xl" wrap align="stretch">
-          {IIDX_DIFFICULTIES.map((d) => (
-            <Inline key={d} gap="md" align="center">
-              <Checkbox
-                id={`diff-${d}`}
-                checked={difficulties.includes(d)}
-                onCheckedChange={() => onToggleDifficulty(d)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Text
-                as="label"
-                htmlFor={`diff-${d}`}
-                cursor="pointer"
-                size="xs"
-                weight="bold"
-                color="text"
-                transform="uppercase"
-              >
-                {d}
-              </Text>
-            </Inline>
-          ))}
-        </Inline>
-      </Stack>
-
-      <Stack gap="comfortable">
-        <Text variant="eyebrow">Sort</Text>
-        <Inline gap="xl" wrap align="stretch">
-          {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
-            <Inline key={key} gap="md" align="center">
-              <input
-                type="radio"
-                id={`sort-${key}`}
-                name="rivalSort"
-                checked={sortOrder === key}
-                onChange={() => onChangeSortOrder(key)}
-                className="accent-bpim-primary"
-              />
-              <Text
-                as="label"
-                htmlFor={`sort-${key}`}
-                cursor="pointer"
-                size="xs"
-                weight="bold"
-                color="text"
-              >
-                {t(RIVAL_SORT_LABELS[key])}
-              </Text>
-            </Inline>
-          ))}
-        </Inline>
-      </Stack>
+      <FilterField label={t("filter.level")}>
+        <CheckboxChoices
+          options={BPI_LEVEL_OPTIONS}
+          selected={levels}
+          onToggle={onToggleLevel}
+        />
+      </FilterField>
+      <FilterField label={t("filter.difficulty")}>
+        <CheckboxChoices
+          options={IIDX_DIFFICULTIES.map((value) => ({ value, label: value.toUpperCase() }))}
+          selected={difficulties}
+          onToggle={onToggleDifficulty}
+        />
+      </FilterField>
+      <FilterField label={t("filter.sort")}>
+        <RadioChoices
+          label={t("filter.sort")}
+          value={sortOrder}
+          onValueChange={onChangeSortOrder}
+          options={(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((value) => ({
+            value,
+            label: t(RIVAL_SORT_LABELS[value]),
+          }))}
+        />
+      </FilterField>
     </Stack>
   );
 };

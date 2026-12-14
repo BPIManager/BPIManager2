@@ -3,14 +3,15 @@
 import { useState, ReactNode } from "react";
 import { Pin, PinOff } from "lucide-react";
 import SearchField from "@/components/ui/complex/filter/search-field";
-import { Checkbox } from "@/components/ui/checkbox";
+import CheckboxChoices from "@/components/ui/complex/filter/checkbox-choices";
 import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
+import FilterField from "@/components/ui/complex/filter/filter-field";
 import SelectControl, { type SelectControlProps } from "@/components/ui/complex/filter/select-control";
 import { cn } from "@/lib/utils";
 import { useDebouncedSearch } from "@/hooks/common/useDebouncedSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Inline } from "@/components/ui/complex/layout/layout";
 
 export const FilterSearchInput = ({
   value,
@@ -42,8 +43,8 @@ export const FilterSearchInput = ({
 
 interface FilterCheckboxGroupProps<T> {
   label: string;
-  items: T[];
-  selected: T[] | undefined;
+  items: readonly T[];
+  selected: readonly T[] | undefined;
   onToggle: (item: T) => void;
   getLabel?: (item: T) => string | number;
 }
@@ -55,35 +56,13 @@ export const FilterCheckboxGroup = <T extends string | number>({
   onToggle,
   getLabel,
 }: FilterCheckboxGroupProps<T>) => (
-  <Stack gap="sm">
-    <Text variant="eyebrow">{label}</Text>
-    <Inline gap="xl" wrap align="center">
-      {items.map((item) => {
-        const id = `filter-${label}-${item}`;
-        return (
-          <Inline key={String(item)} gap="md" align="center">
-            <Checkbox
-              id={id}
-              checked={selected?.includes(item)}
-              onCheckedChange={() => onToggle(item)}
-              className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-            />
-            <Text
-              as="label"
-              htmlFor={id}
-              cursor="pointer"
-              selectNone
-              size="xs"
-              weight="bold"
-              color="text"
-            >
-              {getLabel ? getLabel(item) : item}
-            </Text>
-          </Inline>
-        );
-      })}
-    </Inline>
-  </Stack>
+  <FilterField label={label}>
+    <CheckboxChoices
+      options={items.map((value) => ({ value, label: getLabel ? getLabel(value) : value }))}
+      selected={selected}
+      onToggle={onToggle}
+    />
+  </FilterField>
 );
 
 export const FilterStickyToggle = ({

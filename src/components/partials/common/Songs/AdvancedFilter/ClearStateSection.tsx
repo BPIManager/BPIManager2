@@ -2,11 +2,11 @@
 
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { CLEAR_STATES } from "@/constants/iidx/clearLamps";
-import { Checkbox } from "@/components/ui/checkbox";
+import { CheckboxChoice } from "@/components/ui/complex/filter/checkbox-choices";
 import Text from "@/components/ui/complex/typography/text";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   clearStates: string[] | undefined;
@@ -29,23 +29,12 @@ const ClearStateSection = ({ clearStates, onChange }: Props) => {
         <SectionTitle>{t("filter.lampState")}</SectionTitle>
         <Grid gap="lg" columns={2}>
           {CLEAR_STATES.map((state) => (
-            <Inline key={state.value} gap="md" align="center">
-              <Checkbox
-                id={`state-${state.value}`}
-                checked={clearStates?.includes(state.value)}
-                onCheckedChange={() => toggle(state.value)}
-              />
-              <Text
-                as="label"
-                htmlFor={`state-${state.value}`}
-
-                style={{ color: state.color }}
-                size="xs"
-                weight="bold"
-              >
-                {state.label}
-              </Text>
-            </Inline>
+            <CheckboxChoice
+              key={state.value}
+              label={<Text color="text" size="xs" weight="bold" style={{ color: state.color }}>{state.label}</Text>}
+              checked={clearStates?.includes(state.value) ?? false}
+              onToggle={() => toggle(state.value)}
+            />
           ))}
         </Grid>
       </section>

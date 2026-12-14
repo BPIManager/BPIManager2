@@ -238,18 +238,6 @@ export const rivalsTranslations = {
   },
 
   // RivalAnalysis component
-  "rivals.analysis.level": {
-    ja: "レベル",
-    en: "Level",
-    "zh-TW": "等級",
-    ko: "레벨",
-  },
-  "rivals.analysis.difficulty": {
-    ja: "難易度",
-    en: "Difficulty",
-    "zh-TW": "難度",
-    ko: "난이도",
-  },
   "rivals.analysis.noSongs": {
     ja: "該当曲なし",
     en: "No songs",

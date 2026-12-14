@@ -2,11 +2,11 @@
 
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
-import { Checkbox } from "@/components/ui/checkbox";
+import { CheckboxChoice } from "@/components/ui/complex/filter/checkbox-choices";
 import Text from "@/components/ui/complex/typography/text";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Grid, Inline, Stack } from "@/components/ui/complex/layout/layout";
+import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 
 interface Props {
   radarCategories: string[] | undefined;
@@ -29,25 +29,12 @@ const RadarSection = ({ radarCategories, onChange }: Props) => {
         <SectionTitle>{t("filter.radarCategory")}</SectionTitle>
         <Grid gap="md" columns={3}>
           {ALL_RADAR_CATEGORIES.map((cat) => (
-            <Inline key={cat} gap="md" align="center">
-              <Checkbox
-                id={`radar-${cat}`}
-                checked={radarCategories?.includes(cat)}
-                onCheckedChange={() => toggle(cat)}
-              />
-              <Text
-                as="label"
-                htmlFor={`radar-${cat}`}
-
-                style={{
-                  color: RADAR_COLORS[cat as keyof typeof RADAR_COLORS],
-                }}
-                size="xs"
-                weight="bold"
-              >
-                {cat}
-              </Text>
-            </Inline>
+            <CheckboxChoice
+              key={cat}
+              label={<Text color="text" size="xs" weight="bold" style={{ color: RADAR_COLORS[cat] }}>{cat}</Text>}
+              checked={radarCategories?.includes(cat) ?? false}
+              onToggle={() => toggle(cat)}
+            />
           ))}
         </Grid>
       </section>

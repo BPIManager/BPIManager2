@@ -1,11 +1,11 @@
 import FilterField from "@/components/ui/complex/filter/filter-field";
 import SelectControl from "@/components/ui/complex/filter/select-control";
-import Text from "@/components/ui/complex/typography/text";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import RadioChoices from "@/components/ui/complex/filter/radio-choices";
+import { BPI_LEVEL_OPTIONS } from "@/constants/iidx/bpiDifficulties";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Grid, Inline } from "@/components/ui/complex/layout/layout";
+import { Grid } from "@/components/ui/complex/layout/layout";
 
 const AnalysisControls = ({
   version,
@@ -51,32 +51,12 @@ const AnalysisControls = ({
         </FilterField>
 
         <FilterField label={t("filter.level")}>
-          <RadioGroup
-            aria-label={t("filter.level")}
+          <RadioChoices
+            label={t("filter.level")}
             value={level}
             onValueChange={onLevelChange}
-            className="flex h-9 items-center gap-8"
-          >
-            {["11", "12"].map((lv) => (
-              <Inline key={lv} gap="md" align="center">
-                <RadioGroupItem
-                  value={lv}
-                  id={`analysis-lv-${lv}`}
-                  className="border-bpim-primary"
-                />
-                <Text
-                  as="label"
-                  htmlFor={`analysis-lv-${lv}`}
-                  cursor="pointer"
-                  size="sm"
-                  weight="bold"
-                  color="text"
-                >
-                  ☆{lv}
-                </Text>
-              </Inline>
-            ))}
-          </RadioGroup>
+            options={BPI_LEVEL_OPTIONS}
+          />
         </FilterField>
       </Grid>
     </div>

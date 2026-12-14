@@ -237,7 +237,7 @@ const AAATableFilter = ({
     },
     {
       id: "grouping",
-      label: t("aaa.filter.grouping"),
+      label: t("filter.groupBy"),
       render: () => (
         <RadioGroup
           value={groupingMode}
