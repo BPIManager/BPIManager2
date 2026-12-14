@@ -627,6 +627,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* 用途で選ぶ角丸。カード・オーバーレイ / ボタン・入力・行 / コントロール内の要素 */
+  --radius-card: var(--radius-xl);
+  --radius-control: var(--radius-lg);
+  --radius-inner: var(--radius-md);
+
+  /* text-xs より小さい唯一の段。8〜11px の直書きはこれに寄せる */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
 
   --color-bpim-bg: hsl(var(--bpim-bg));

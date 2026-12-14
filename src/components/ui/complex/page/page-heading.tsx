@@ -1,0 +1,29 @@
+import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+export interface PageHeadingProps {
+  title: string;
+  description?: string;
+  icon?: LucideIcon;
+  action?: { label: string; href: string };
+}
+
+export default function PageHeading({ title, description, icon: Icon, action }: PageHeadingProps) {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-bpim-border pb-4">
+      <div className="flex min-w-0 flex-col gap-2">
+        <h1 className="flex items-center gap-2 text-xl font-bold text-bpim-text">
+          {Icon && <Icon aria-hidden className="size-5 shrink-0 text-bpim-primary" />}
+          {title}
+        </h1>
+        {description && <p className="text-xs text-bpim-muted">{description}</p>}
+      </div>
+      {action && (
+        <Button asChild variant="outline">
+          <Link href={action.href}>{action.label}</Link>
+        </Button>
+      )}
+    </header>
+  );
+}

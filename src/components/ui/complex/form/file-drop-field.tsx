@@ -1,0 +1,41 @@
+import { useId } from "react";
+import { Upload } from "lucide-react";
+
+export interface FileDropFieldProps {
+  label: string;
+  description?: string;
+  accept?: string;
+  onFile: (file: File) => void;
+}
+
+export default function FileDropField({ label, description, accept, onFile }: FileDropFieldProps) {
+  const descriptionId = useId();
+
+  return (
+    <label
+      className="flex cursor-pointer flex-col items-center gap-3 rounded-2xl border border-dashed border-bpim-border px-4 py-8 text-center hover:bg-bpim-overlay/30 focus-within:outline-2 focus-within:outline-bpim-primary"
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={(event) => {
+        event.preventDefault();
+        const file = event.dataTransfer.files.item(0);
+        if (file) onFile(file);
+      }}
+    >
+      <Upload aria-hidden className="size-6 text-bpim-primary" />
+      <span className="text-sm font-bold text-bpim-text">{label}</span>
+      {description && <span id={descriptionId} className="text-xs text-bpim-muted">{description}</span>}
+      <input
+        type="file"
+        className="sr-only"
+        accept={accept}
+        aria-label={label}
+        aria-describedby={description ? descriptionId : undefined}
+        onChange={(event) => {
+          const file = event.currentTarget.files?.item(0);
+          if (file) onFile(file);
+          event.currentTarget.value = "";
+        }}
+      />
+    </label>
+  );
+}

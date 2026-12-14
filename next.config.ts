@@ -21,6 +21,7 @@ const cspHeader = [
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
+  allowedDevOrigins: ["**.ts.net"],
 
   serverExternalPackages: [
     "discord.js",

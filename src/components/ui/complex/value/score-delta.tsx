@@ -1,0 +1,19 @@
+import { Minus, TrendingDown, TrendingUp } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface ScoreDeltaProps {
+  value: number;
+  unit: "bpi" | "ex";
+}
+
+export default function ScoreDelta({ value, unit }: ScoreDeltaProps) {
+  const Icon = value > 0 ? TrendingUp : value < 0 ? TrendingDown : Minus;
+  const color = value > 0 ? "text-bpim-success" : value < 0 ? "text-bpim-danger" : "text-bpim-muted";
+
+  return (
+    <span className={cn("inline-flex items-center gap-1 font-mono text-xs font-bold tabular-nums", color)}>
+      <Icon aria-hidden className="size-3.5" />
+      {value > 0 && "+"}{unit === "bpi" ? value.toFixed(2) : value}
+    </span>
+  );
+}
