@@ -24,7 +24,7 @@ import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 import { Button } from "@/components/ui/button";
 
 const ROW_HEIGHT = 48;
-const ROW_GRID = "grid-cols-[2.5rem_minmax(0,1fr)_4rem_4rem]";
+const ROW_GRID = "grid grid-cols-[2.5rem_minmax(0,1fr)_4rem_4rem] items-center gap-2 px-3";
 
 const TABS = [
   { value: "rivals", label: "ライバル" },
@@ -120,9 +120,9 @@ function RankingRow({
   );
   const className = cn(
     ROW_GRID,
-    "",
+    "w-full border-b border-bpim-border text-left",
     isTarget && "bg-bpim-primary-dim/30",
-    isPrivate && "",
+    isPrivate && "opacity-50",
   );
   if (isPrivate || isSelf) {
     return (
@@ -137,15 +137,6 @@ function RankingRow({
       type="button"
       style={style}
       className={cn(className, "focus-visible:-outline-offset-2")}
-      display={"grid"}
-      align={"center"}
-      gap={"md"}
-      paddingX={"lg"}
-      fullWidth={true}
-      borderSide={"bottom"}
-      borderColor={"default"}
-      textAlign={"left"}
-      opacity={isPrivate ? 50 : undefined}
       transition={"colors"}
       hoverBackground={"overlay-muted"}
       focusOutline={"primary"}
