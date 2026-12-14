@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, ReactNode } from "react";
-import { Search, Pin, PinOff } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { Input } from "@/components/ui/input";
+import { Pin, PinOff } from "lucide-react";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -34,22 +33,15 @@ export const FilterSearchInput = ({
   );
 
   return (
-    <div className="relative flex-1 h-9">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-bpim-muted pointer-events-none">
-        <Search size={16} />
-      </div>
-      <Input
+      <SearchField
+        label={placeholder ?? t("filter.searchPlaceholder")}
         placeholder={placeholder ?? t("filter.searchPlaceholder")}
-        className="h-9 pl-10 pr-10 border-bpim-border bg-bpim-surface-2/60 text-[16px] md:text-xs placeholder:text-xs focus-visible:ring-gray-500"
+        className="flex-1"
+        inputClassName="bg-bpim-surface-2/60 focus-visible:ring-gray-500"
         value={localSearch}
-        onChange={(e) => setLocalSearch(e.target.value)}
+        onChange={setLocalSearch}
+        pending={isTyping}
       />
-      {isTyping && (
-        <div className="absolute right-3 top-1/2 -translate-y-1/2">
-          <LoadingSpinner size="sm" className="text-bpim-text" />
-        </div>
-      )}
-    </div>
   );
 };
 

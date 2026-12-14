@@ -1,8 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import SearchField from "@/components/ui/complex/filter/search-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 const SearchInput = ({
@@ -35,18 +34,15 @@ const SearchInput = ({
   }, [value, initialValue]);
 
   return (
-    <div className="relative flex-1">
-      <div className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-bpim-muted">
-        <Search className="h-4 w-4" />
-      </div>
-      <Input
-        ref={inputRef}
+      <SearchField
+        inputRef={inputRef}
+        label={t("rivals.search.placeholder")}
         placeholder={t("rivals.search.placeholder")}
-        className="h-10 pl-10 border-none bg-bpim-bg/40 text-bpim-text focus-visible:ring-blue-500"
+        className="flex-1"
+        inputClassName="h-10 border-none bg-bpim-bg/40 focus-visible:ring-blue-500"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={setValue}
       />
-    </div>
   );
 };
 

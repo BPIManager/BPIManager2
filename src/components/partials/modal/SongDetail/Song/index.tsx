@@ -4,8 +4,7 @@ import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer"
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import PatternTab from "@/components/partials/features/Songs/SongDetail/Pattern";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
+import PanelTabs from "@/components/ui/complex/navigation/panel-tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { useSongPlayOptions } from "@/hooks/songs/useSongPlayOptions";
@@ -15,13 +14,6 @@ import type { ChartTarget } from "@/types/songs/chartTarget";
 import { FILTER_OF_OPTION, type PatternFilter } from "@/types/songs/playOptions";
 import SongTabSkeleton from "./skeleton";
 import SongTendencyView from "./ui";
-
-const TABS = [
-  { value: "tendency", label: "傾向" },
-  { value: "similar", label: "類似楽曲" },
-  { value: "practice", label: "練習曲" },
-  { value: "pattern", label: "当たり譜面" },
-];
 
 interface SongTabProps {
   song: { songId: number; title: string; difficulty: string; difficultyLevel: number };
@@ -53,10 +45,9 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
   if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
   return (
     <div className="flex flex-col gap-4 px-2 py-4">
-      <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
-        <AppTabsGroup visual="flat" tabs={TABS} />
-        <TabsContent value="tendency">
-          {isLoading || isPredictionLoading ? (
+      <PanelTabs label="譜面情報" visual="flat" value={tab} onValueChange={setTab} items={[
+        { value: "tendency", label: "傾向", panel: (
+          isLoading || isPredictionLoading ? (
             <SongTabSkeleton />
           ) : (
             <SongTendencyView
@@ -76,18 +67,18 @@ function SongTab({ song, version = latestVersion, owner, exScore }: SongTabProps
               exScore={exScore}
               onOpen={textage ? (e) => openChart({ songId, title, difficulty, textage, element: e.element, measure: e.sections[0]?.from }) : undefined}
             />
-          )}
-        </TabsContent>
-        <TabsContent value="similar">
+          )
+        ) },
+        { value: "similar", label: "類似楽曲", panel: (
           <SimilarSongs songId={songId} version={version} onOpen={({ songId: id, title, difficulty, textage }) => openChart({ songId: id, title, difficulty, textage })} />
-        </TabsContent>
-        <TabsContent value="practice">
-          {isLoading ? <SongTabSkeleton /> : <SongPractice practice={practice} level={level} onOpen={(s, element) => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })} />}
-        </TabsContent>
-        <TabsContent value="pattern">
+        ) },
+        { value: "practice", label: "練習曲", panel: (
+          isLoading ? <SongTabSkeleton /> : <SongPractice practice={practice} level={level} onOpen={(s, element) => openChart({ songId: s.bpiSongId, title: s.title, difficulty: s.difficulty, textage: s.textage, element, measure: s.sections[0]?.from })} />
+        ) },
+        { value: "pattern", label: "当たり譜面", panel: (
           <PatternTab songId={songId} song={{ title, difficulty, textage: textage ?? "" }} filter={patternFilter} onFilterChange={setPatternFilter} />
-        </TabsContent>
-      </Tabs>
+        ) },
+      ]} />
       <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
     </div>
   );
