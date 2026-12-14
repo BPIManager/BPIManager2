@@ -40,7 +40,6 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
           hoverBackground="danger-soft"
           paddingX="xl"
           onClick={() => setIsOpen(true)}
-          weight="bold"
         >
           <Trash2Icon className="mr-2 h-4 w-4" />
           {t("logs.detail.delete.button")}

@@ -69,6 +69,7 @@ function MonthlyReviewNotice() {
         </Link>
       </AlertDescription>
       <Button
+        variant="unstyled"
         type="button"
         onClick={dismiss}
         aria-label={t("dashboard.monthlyReviewNotice.dismiss")}

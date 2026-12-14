@@ -152,6 +152,7 @@ const DatasetSection = ({
           {t("optimizer.datasetLabel")}
         </Text>
         <Button
+          variant="unstyled"
           type="button"
           onClick={() => setPickerOpen(true)}
           borderSide="all"
@@ -235,6 +236,7 @@ const AlgorithmSection = ({
             },
           ].map((mode) => (
             <Button
+              variant="unstyled"
               key={mode.id}
               onClick={() =>
                 onSearchModeChange(mode.id as "fastest" | "flexible")

@@ -76,20 +76,17 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
             paddingX="md"
             paddingY="micro"
             className="rounded-full bg-bpim-overlay"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            color="muted"
+            variant="muted-strong-small"
             family="mono"
           >
             {bpiLabel}
           </Text>
-          <Text as="span" variant="inherit" size="10px" color="muted-dim">
+          <Text as="span" variant="inherit" size="xs" color="muted-dim">
             {formatDate(note.createdAt)}
           </Text>
         </Inline>
         <Inline asChild align="center" gap="xs">
-          <Text variant="inherit" size="11px" weight="bold" color="muted">
+          <Text variant="muted-strong-small">
             <ThumbsUp className="h-3 w-3" />
             {note.upvoteCount}
           </Text>

@@ -154,7 +154,6 @@ export const BatchSummaryCards = ({
               paddingX="lg"
               disabled={!stat.compareTarget || stat.value === "-"}
               onClick={() => onOpenList(stat.compareTarget!)}
-              weight="bold"
             >
               {t("logs.summary.openList")}
             </Button>

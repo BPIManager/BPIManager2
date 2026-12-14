@@ -46,10 +46,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         </Inline>
         <Text
           wrap="nowrap"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          color="muted"
+          variant="muted-strong-small"
         >
           {totalCount}
           {t("dashboard.songUnit")}
@@ -64,7 +61,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {winRate > 10 && (
               <Inline height="full" gap="none" align="center" justify="center">
-                <Text variant="inherit" size="10px" weight="bold" color="white">
+                <Text variant="strong-small" color="white">
                   {win}
                 </Text>
               </Inline>
@@ -77,7 +74,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {drawRate > 15 && (
               <Inline height="full" gap="none" align="center" justify="center">
-                <Text variant="inherit" size="10px" weight="bold" color="white">
+                <Text variant="strong-small" color="white">
                   {draw}
                 </Text>
               </Inline>
@@ -90,7 +87,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {loseRate > 10 && (
               <Inline height="full" gap="none" align="center" justify="center">
-                <Text variant="inherit" size="10px" weight="bold" color="white">
+                <Text variant="strong-small" color="white">
                   {lose}
                 </Text>
               </Inline>
@@ -101,9 +98,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         {winRate <= 10 && win > 0 && (
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="yellow-400"
             className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2"
           >
@@ -113,9 +108,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         {loseRate <= 10 && lose > 0 && (
           <Text
             className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2"
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="primary"
           >
             {lose}

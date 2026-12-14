@@ -237,12 +237,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       <Stack gap="xs">
         <Text
           as="label"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          tracking="widest"
-          color="muted"
-          transform="uppercase"
+          variant="muted-strong-small"
         >
           Period
         </Text>
@@ -255,6 +250,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
         >
           {PERIODS.map((p, i) => (
             <Button
+              variant="unstyled"
               key={p.value}
               type="button"
               onClick={() => handlePeriodChange(p.value)}
@@ -292,12 +288,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       <Stack gap="xs">
         <Text
           as="label"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          tracking="widest"
-          color="muted"
-          transform="uppercase"
+          variant="muted-strong-small"
         >
           Type
         </Text>
@@ -310,6 +301,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
         >
           {TOWER_TYPES.map((t, i) => (
             <Button
+              variant="unstyled"
               key={t.value}
               type="button"
               onClick={() => handleTypeChange(t.value)}

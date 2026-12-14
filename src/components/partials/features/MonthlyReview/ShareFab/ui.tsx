@@ -43,7 +43,7 @@ function SectionSlotRow({
       <Text
         style={{ color: "rgba(255,255,255,0.4)" }}
         variant="inherit"
-        size="11px"
+        size="xs"
         weight="bold"
       >
         {label}
@@ -53,6 +53,7 @@ function SectionSlotRow({
           const isSelected = key === selected;
           return (
             <Button
+              variant="unstyled"
               key={key}
               onClick={() => onSelect(key)}
               textSize="xs"
@@ -122,6 +123,7 @@ const ShareFabUI = ({
   return (
     <Drawer open={open} onOpenChange={onOpenChange} direction="bottom">
       <Button
+        variant="unstyled"
         onClick={() => onOpenChange(true)}
         aria-label={t("monthlyReview.shareFab.fabLabel")}
         right="4"
@@ -272,6 +274,7 @@ const ShareFabUI = ({
               {pageUrl}
             </Text>
             <Button
+              variant="unstyled"
               onClick={handleCopy}
               aria-label={t("monthlyReview.shareFab.copyUrl")}
               textSize="xs"

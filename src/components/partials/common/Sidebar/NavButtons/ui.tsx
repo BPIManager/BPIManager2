@@ -116,7 +116,7 @@ export const MenuItemButton = ({
       {item.isComingSoon ? (
         content
       ) : item.onSelect ? (
-        <Button type="button" onClick={item.onSelect}>
+        <Button variant="unstyled" type="button" onClick={item.onSelect}>
           {content}
         </Button>
       ) : item.isExternal ? (

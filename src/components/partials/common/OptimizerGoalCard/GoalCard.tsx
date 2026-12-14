@@ -19,8 +19,7 @@ export const AchievedBadge = () => {
       paddingX="md"
       paddingY="micro"
       className="rounded-full bg-bpim-success"
-      variant="inherit"
-      size="11px"
+      variant="body"
       weight="black"
       color="white"
       noShrink

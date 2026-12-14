@@ -215,10 +215,7 @@ const ChartBarUnit = ({
             {showLabel && (
               <Text
                 wrap="nowrap"
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 marginTop="md"
               >
                 {axisLabel ?? label}
@@ -253,6 +250,7 @@ const ChartBarUnit = ({
         )}
         {action && (
           <Button
+            variant="unstyled"
             type="button"
             onClick={() => {
               onOpenChange(false);

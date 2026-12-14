@@ -92,7 +92,7 @@ const BpiOptimizerSection = () => {
           onEdit={handleEditMemo}
           isEditLoadingId={editingLoadingId}
           headerAction={
-            <Button onClick={() => setIsDrawerOpen(true)} noShrink gap="sm">
+            <Button onClick={() => setIsDrawerOpen(true)} noShrink>
               <Plus className="h-4 w-4" />
               {t("optimizer.tabs.create")}
             </Button>

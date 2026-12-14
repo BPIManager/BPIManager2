@@ -86,8 +86,7 @@ const PrivacySection = () => {
         <div>
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
+            variant="body"
             weight="black"
             transform="uppercase"
             tracking="display-wide"
@@ -116,11 +115,7 @@ const PrivacySection = () => {
       <Stack gap="lg">
         <Text
           as="div"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          transform="uppercase"
-          tracking="wider"
+          variant="strong-small"
           color="muted-strong-dim"
           marginStart="xs"
         >

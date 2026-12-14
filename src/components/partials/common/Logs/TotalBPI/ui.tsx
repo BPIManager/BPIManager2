@@ -105,7 +105,7 @@ const BatchTotalBpiCard = ({
           <Inline gap="md" wrap align="baseline" mdGap="lg">
             <div className="font-mono text-md font-bold text-bpim-muted md:text-xl">
               {prevRank.toLocaleString()}
-              <Text variant="inherit" size="10px" marginStart="micro">
+              <Text variant="inherit" size="xs" marginStart="micro">
                 {t("logs.rank.rankUnit")}
               </Text>
             </div>

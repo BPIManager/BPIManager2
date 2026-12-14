@@ -216,6 +216,7 @@ const AAATableFilter = ({
             </RadioGroup>
             {goal === "custom" && (
               <Button
+                variant="unstyled"
                 type="button"
                 onClick={() => setModalOpen(true)}
                 textSize="10px"
@@ -427,12 +428,8 @@ const AAATableFilter = ({
       <div key={id} className={cn("flex flex-col gap-2", section.className)}>
         <Text
           paddingX="xs"
-          variant="inherit"
-          size="10px"
+          variant="caption"
           weight="black"
-          color="muted"
-          tracking="widest"
-          transform="uppercase"
         >
           {section.label}
         </Text>
@@ -471,12 +468,8 @@ const AAATableFilter = ({
           >
             <Text
               paddingX="xs"
-              variant="inherit"
-              size="10px"
+              variant="caption"
               weight="black"
-              color="muted"
-              tracking="widest"
-              transform="uppercase"
             >
               {section.label}
             </Text>

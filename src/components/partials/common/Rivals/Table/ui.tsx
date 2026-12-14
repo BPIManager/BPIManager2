@@ -28,9 +28,7 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
         )}
       >
         <Text
-          variant="inherit"
-          size="11px"
-          weight="bold"
+          variant="strong-small"
           color="white"
           leading="none"
         >

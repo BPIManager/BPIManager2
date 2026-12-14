@@ -107,7 +107,6 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             hoverForeground="text"
             onClick={() => router.push("/my")}
             fullWidth
-            weight="bold"
           >
             {t("import.success.viewAllScores")}
           </Button>
@@ -127,12 +126,8 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
         <Stack gap="xl" fullWidth paddingY="md">
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            tracking="display"
-            color="muted"
-            transform="uppercase"
           >
             {t("import.success.bpiChange")}
           </Text>

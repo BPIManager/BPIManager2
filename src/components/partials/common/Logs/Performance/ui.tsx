@@ -143,9 +143,7 @@ const PerformanceView = ({
               key={n}
               size="sm"
               variant={pastDays === n ? "default" : "outline"}
-              paddingX="lg"
               onClick={() => setPastDays(n)}
-              weight="bold"
             >
               {n}
             </Button>
@@ -178,7 +176,7 @@ const PerformanceView = ({
                 {c.value === null ? "-" : m.format(c.value)}
               </Text>
               {c.average === null || c.diff === null ? (
-                <Text variant="inherit" size="10px" color="subtle">
+                <Text variant="body" color="subtle">
                   {t("logs.perf.compare.none")}
                 </Text>
               ) : (
@@ -224,7 +222,6 @@ const PerformanceView = ({
             borderColor="default"
             noShrink
             onClick={onOpenTowerImport}
-            weight="bold"
           >
             <Upload className="mr-2 h-3.5 w-3.5" />
             {t("logs.perf.tower.import")}
@@ -285,7 +282,7 @@ const PerformanceView = ({
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <Text variant="inherit" as="p" size="10px" color="subtle">
+        <Text variant="body" as="p" color="subtle">
           {t("logs.perf.note")}
         </Text>
       </DashboardCard>
@@ -296,7 +293,6 @@ const PerformanceView = ({
           variant="outline"
           borderColor="default"
           onClick={onOpenSongs}
-          weight="bold"
         >
           <ListMusic className="mr-2 h-3.5 w-3.5" />
           {t("logs.perf.openSongs")}

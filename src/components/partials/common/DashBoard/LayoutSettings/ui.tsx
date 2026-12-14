@@ -68,6 +68,7 @@ export function WidgetRow({
       )}
     >
       <Button
+        variant="unstyled"
         {...(isOverlay ? {} : { ...attributes, ...listeners })}
         cursor="grab"
         foreground="muted"
@@ -87,6 +88,7 @@ export function WidgetRow({
 
       {widget.section === "main" && mainCols === 2 && (
         <Button
+          variant="unstyled"
           onClick={onToggleWidth}
           disabled={!widget.visible}
           display={"flex"}
@@ -132,6 +134,8 @@ export function WidgetRow({
       )}
 
       <Button
+
+        variant="unstyled"
         onClick={onToggleVisible}
         foreground="muted"
         transition="colors"

@@ -86,7 +86,6 @@ export default function FollowInviteSection() {
             borderSide="y"
             borderColor="default"
             hoverBackground="overlay-base"
-            paddingX="lg"
             onClick={copyToClipboard}
             size="lg"
           >
@@ -98,10 +97,8 @@ export default function FollowInviteSection() {
           size="sm"
           height="9"
           noShrink
-          paddingX="xl"
           disabled={isLoading}
           onClick={handleGenerateClick}
-          weight="bold"
           shape="joinedLeft"
         >
           {isLoading ? (

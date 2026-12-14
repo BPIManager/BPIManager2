@@ -51,6 +51,7 @@ export const SongEditStep = ({
   return (
     <Stack gap="xl" minWidth="0">
       <Button
+        variant="unstyled"
         onClick={() => setSelectedSong(null)}
         self="start"
         textSize="xs"
@@ -115,7 +116,7 @@ export const SongEditStep = ({
               <Inline asChild align="center" gap="xs">
                 <Text
                   variant="inherit"
-                  size="10px"
+                  size="xs"
                   weight="bold"
                   color="subtle"
                 >
@@ -165,7 +166,7 @@ export const SongEditStep = ({
               <Text variant="inherit" size="xs" noShrink>
                 <Text
                   variant="inherit"
-                  size="10px"
+                  size="xs"
                   weight="bold"
                   color="subtle"
                 >
@@ -214,7 +215,7 @@ export const SongEditStep = ({
               {opt.bpi != null && (
                 <Text
                   variant="inherit"
-                  size="10px"
+                  size="xs"
                   color="primary"
                   family="mono"
                 >

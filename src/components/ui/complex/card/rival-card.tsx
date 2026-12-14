@@ -86,6 +86,7 @@ export default function RivalCard({
             <div className="min-w-0 flex-1">
               <Inline gap="sm" align="center">
                 <Button
+                  variant="unstyled"
                   type="button"
                   onClick={onOpen}
                   focusOverlay="primary"

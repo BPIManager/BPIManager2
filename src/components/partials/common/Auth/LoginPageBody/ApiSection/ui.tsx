@@ -35,8 +35,7 @@ const ApiSection = () => {
         <div>
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
+            variant="body"
             weight="black"
             transform="uppercase"
             tracking="display-wide"
@@ -121,8 +120,7 @@ const ApiSection = () => {
 
         <Text
           as="p"
-          variant="inherit"
-          size="10px"
+          variant="body"
           color="muted-soft"
           paddingX="xs"
         >

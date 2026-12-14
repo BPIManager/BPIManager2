@@ -39,10 +39,8 @@ export default function OAuthClientUi() {
       </Stack>
       <Button
         noShrink
-        paddingX="3xl"
         onClick={() => setIsOpen(true)}
         size="lg"
-        weight="bold"
       >
         {t("common.manage")}
       </Button>

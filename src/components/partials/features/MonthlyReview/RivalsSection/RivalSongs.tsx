@@ -33,6 +33,7 @@ function RivalSongs({
       ))}
       {visible < songs.length && (
         <Button
+          variant="unstyled"
           onClick={() => setVisible((v) => v + SONG_PAGE)}
           textSize="10px"
           transition="colors"

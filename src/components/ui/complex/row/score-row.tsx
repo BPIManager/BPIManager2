@@ -109,9 +109,7 @@ function ScoreComparison({
     if (change === undefined || change <= 0) return null;
     return (
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
+        variant="strong-small"
         color="success"
         marginTop="micro"
       >

@@ -91,14 +91,14 @@ const BpiScaleBar = () => {
               <Text
                 style={{ color }}
                 variant="inherit"
-                size="12px"
+                size="xs"
                 weight="bold"
                 leading="none"
                 family="mono"
               >
                 {bpi}
               </Text>
-              <Text wrap="nowrap" variant="inherit" size="12px" color="muted">
+              <Text wrap="nowrap" variant="caption">
                 {label}
               </Text>
             </Stack>
@@ -129,9 +129,8 @@ const BpiCurveChart = () => {
           </Text>
           <Text
             as="p"
-            variant="inherit"
+            variant="body"
             marginTop="micro"
-            size="10px"
             color="muted-soft"
           >
             {t("login.bpi.desc.sub")}

@@ -74,6 +74,7 @@ export const SongSearchStep = ({
       >
         {SEARCH_MODES.map((mode) => (
           <Button
+            variant="unstyled"
             key={mode}
             type="button"
             onClick={() => setSearchMode(mode)}
@@ -213,6 +214,7 @@ export const SongSearchStep = ({
         )}
         {displaySongRows.map(({ song, currentEx, currentBpi }) => (
           <Button
+            variant="unstyled"
             key={`${song.songId}`}
             onClick={() => setSelectedSong(song)}
             hoverBackground="overlay-muted"

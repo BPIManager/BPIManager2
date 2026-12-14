@@ -34,12 +34,8 @@ const AnalysisControls = ({
         <Stack gap="md">
           <Text
             paddingX="xs"
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            color="muted"
-            tracking="widest"
-            transform="uppercase"
           >
             Version
           </Text>
@@ -60,12 +56,8 @@ const AnalysisControls = ({
         <Stack gap="md">
           <Text
             paddingX="xs"
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            color="muted"
-            tracking="widest"
-            transform="uppercase"
           >
             {t("page.arenaAverage.rank")}
           </Text>
@@ -86,12 +78,8 @@ const AnalysisControls = ({
         <Stack gap="md">
           <Text
             paddingX="xs"
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            color="muted"
-            tracking="widest"
-            transform="uppercase"
           >
             Level
           </Text>

@@ -37,6 +37,7 @@ export const MonthGrid = ({
     <div>
       <Inline gap="none" align="center" justify="between" marginBottom="md">
         <Button
+          variant="unstyled"
           onClick={onPrevYear}
           disabled={!canPrevYear}
           transition="colors"
@@ -58,6 +59,7 @@ export const MonthGrid = ({
           {tFormat("monthlyReview.period.yearLabel", { year: calendarYear })}
         </Text>
         <Button
+          variant="unstyled"
           onClick={onNextYear}
           disabled={!canNextYear}
           transition="colors"
@@ -83,6 +85,7 @@ export const MonthGrid = ({
             version === currentVersion;
           return (
             <Button
+              variant="unstyled"
               key={m}
               onClick={() => hasData && onMonthClick(monthStr)}
               disabled={!hasData}

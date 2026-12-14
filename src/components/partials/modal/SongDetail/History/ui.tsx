@@ -57,12 +57,8 @@ const SongHistoryView = ({
           <Stack key={version} gap="none">
             <Inline gap="xl" align="center" paddingX="xs" marginBottom="lg">
               <Text
-                variant="inherit"
-                size="10px"
+                variant="caption"
                 weight="black"
-                color="muted"
-                tracking="widest"
-                transform="uppercase"
               >
                 {displayTitle}
               </Text>

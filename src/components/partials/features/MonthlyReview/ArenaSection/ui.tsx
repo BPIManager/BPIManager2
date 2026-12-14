@@ -146,7 +146,7 @@ const ArenaSectionUI = ({
                   <Text
                     style={{ color: "rgba(255,255,255,0.3)" }}
                     variant="inherit"
-                    size="10px"
+                    size="xs"
                     tracking="widest"
                     transform="uppercase"
                   >
@@ -200,7 +200,7 @@ const ArenaSectionUI = ({
                 style={{ color: "rgba(255,255,255,0.3)" }}
                 as="p"
                 variant="inherit"
-                size="10px"
+                size="xs"
                 weight="bold"
                 tracking="display"
                 transform="uppercase"
@@ -252,7 +252,7 @@ const ArenaSectionUI = ({
                               textAlign: "right",
                             }}
                             variant="inherit"
-                            size="10px"
+                            size="xs"
                             tabular
                           >
                             {v.arenaRank != null ? `#${v.arenaRank}` : ""}
@@ -267,7 +267,7 @@ const ArenaSectionUI = ({
                 style={{ color: "rgba(255,255,255,0.25)" }}
                 variant="inherit"
                 as="p"
-                size="10px"
+                size="xs"
                 leading="relaxed"
               >
                 {t("monthlyReview.arena.versionHistoryNote")}

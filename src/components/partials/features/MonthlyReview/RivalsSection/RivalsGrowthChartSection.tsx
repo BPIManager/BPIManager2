@@ -63,7 +63,7 @@ function RivalsGrowthChartSection({
                     style={{ color: "rgba(255,255,255,0.3)" }}
                     variant="inherit"
                     as="p"
-                    size="10px"
+                    size="xs"
                     tracking="widest"
                     transform="uppercase"
                     marginBottom="micro"
@@ -100,7 +100,7 @@ function RivalsGrowthChartSection({
                     style={{ color: "rgba(255,255,255,0.3)" }}
                     variant="inherit"
                     as="p"
-                    size="10px"
+                    size="xs"
                     tracking="widest"
                     transform="uppercase"
                     marginBottom="micro"
@@ -160,6 +160,7 @@ function RivalsGrowthChartSection({
             const hidden = hiddenKeys.has(p.userId);
             return (
               <Button
+                variant="unstyled"
                 key={p.userId}
                 onClick={() => onToggleKey(p.userId)}
                 textSize="10px"

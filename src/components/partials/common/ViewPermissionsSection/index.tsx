@@ -53,10 +53,8 @@ export default function ViewPermissionsSection({
       <Button
         type="button"
         noShrink
-        paddingX="3xl"
         onClick={() => setIsOpen(true)}
         size="lg"
-        weight="bold"
       >
         {t("common.manage")}
       </Button>

@@ -72,6 +72,7 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
         <Inline gap="lg" align="center">
           <SectionTitle>{t("filter.scoreCondition")}</SectionTitle>
           <Button
+            variant="unstyled"
             onClick={add}
             textSize="10px"
             foreground="primary"
@@ -174,6 +175,8 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                 </Select>
 
                 <Button
+
+                  variant="unstyled"
                   onClick={() => remove(f.id)}
                   foreground="muted"
                   hoverForeground="red-400"

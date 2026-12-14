@@ -72,7 +72,7 @@ const AAAGridItem = ({
             <Text
               variant="inherit"
               as="h5"
-              size="11px"
+              size="xs"
               weight="black"
               leading="none"
               tracking="tight"

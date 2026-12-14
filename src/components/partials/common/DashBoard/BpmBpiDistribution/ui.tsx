@@ -98,10 +98,7 @@ const BpmBpiChart = ({
             >
               <Text
                 width="16"
-                variant="inherit"
-                size="11px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 align="right"
                 noShrink
               >
@@ -133,7 +130,7 @@ const BpmBpiChart = ({
                   <Text
                     as="span"
                     variant="inherit"
-                    size="11px"
+                    size="xs"
                     weight="bold"
                     leading="10px"
                     style={{ color: myColor }}
@@ -145,7 +142,7 @@ const BpmBpiChart = ({
                   <Text
                     as="span"
                     variant="inherit"
-                    size="11px"
+                    size="xs"
                     weight="bold"
                     opacity={70}
                     leading="10px"

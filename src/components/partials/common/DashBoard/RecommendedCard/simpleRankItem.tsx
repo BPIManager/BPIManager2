@@ -41,9 +41,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
       <Inline gap="lg" align="center" grow minWidth="0">
         <div className="w-4 shrink-0">
           <Text
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="subtle"
             align="center"
             family="mono"
@@ -68,7 +66,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
                 .charAt(0)
                 .toUpperCase()}
             </Badge>
-            <Text variant="inherit" size="10px" weight="bold" color="muted">
+            <Text variant="muted-strong-small">
               ☆{item.difficultyLevel}
             </Text>
           </Inline>

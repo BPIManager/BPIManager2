@@ -304,9 +304,7 @@ const SongFilterBar = ({
                 aria-hidden="true"
                 minWidth="4"
                 className="absolute -right-1.5 -top-1.5 h-4 bg-bpim-primary"
-                variant="inherit"
-                size="10px"
-                weight="bold"
+                variant="strong-small"
                 color="white"
                 leading="none"
               >

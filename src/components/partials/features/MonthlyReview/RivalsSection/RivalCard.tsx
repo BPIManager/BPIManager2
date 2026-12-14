@@ -64,7 +64,7 @@ function RivalCard({
                 border: `1px solid ${rival.bpiGrowth >= 0 ? "rgba(52,211,153,0.25)" : "rgba(248,113,113,0.25)"}`,
               }}
               variant="inherit"
-              size="10px"
+              size="xs"
               weight="bold"
               tabular
             >
@@ -83,7 +83,7 @@ function RivalCard({
                 border: "1px solid rgba(52,211,153,0.3)",
               }}
               variant="inherit"
-              size="10px"
+              size="xs"
               weight="black"
             >
               ↑{rival.newWins} WIN
@@ -100,7 +100,7 @@ function RivalCard({
                 border: "1px solid rgba(248,113,113,0.3)",
               }}
               variant="inherit"
-              size="10px"
+              size="xs"
               weight="black"
             >
               ↓{rival.newLosses} LOSE

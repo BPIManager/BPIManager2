@@ -174,7 +174,6 @@ function LinkedAccountsList() {
       borderColor="danger"
       foreground="danger"
       height="8"
-      paddingX="lg"
       disabled={isLastMethod || busyProviderId !== null}
       title={isLastMethod ? t("settings.linked.lastMethodHint") : undefined}
       onClick={() => handleUnlink(providerId)}
@@ -225,7 +224,6 @@ function LinkedAccountsList() {
                   size="sm"
                   borderColor="primary"
                   height="8"
-                  paddingX="lg"
                   disabled={busyProviderId !== null}
                   onClick={() => setEmailModal("change")}
                 >
@@ -239,7 +237,6 @@ function LinkedAccountsList() {
                 size="sm"
                 borderColor="primary"
                 height="8"
-                paddingX="lg"
                 disabled={isLoading || !fbUser}
                 onClick={() => setEmailModal("link")}
               >
@@ -278,7 +275,6 @@ function LinkedAccountsList() {
                     size="sm"
                     borderColor="primary"
                     height="8"
-                    paddingX="lg"
                     disabled={isLoading || busyProviderId !== null}
                     onClick={() => handleLinkSocial(provider)}
                   >

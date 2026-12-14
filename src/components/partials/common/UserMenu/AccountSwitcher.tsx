@@ -65,6 +65,7 @@ const AccountSwitcher = ({
   return (
     <Stack gap="none" padding="xs">
       <Button
+        variant="unstyled"
         onClick={onBack}
         textSize="xs"
         foreground="muted"
@@ -100,6 +101,7 @@ const AccountSwitcher = ({
               paddingY="sm"
             >
               <Button
+                variant="unstyled"
                 onClick={() => handleSwitch(account)}
                 disabled={isCurrent || switchingUid !== null}
                 display="flex"
@@ -130,6 +132,7 @@ const AccountSwitcher = ({
                 )}
               </Button>
               <Button
+                variant="unstyled"
                 onClick={() => handleRemove(account)}
                 aria-label={t("common.delete")}
                 foreground="muted"
@@ -149,6 +152,8 @@ const AccountSwitcher = ({
       </Stack>
 
       <Button
+
+        variant="unstyled"
         onClick={onRequestAddAccount}
         textSize="xs"
         foreground="primary"

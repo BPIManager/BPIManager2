@@ -123,6 +123,7 @@ const CustomGoalCreatorUi = ({
     <Stack gap="xl">
       {!isEditing && (
         <Button
+          variant="unstyled"
           onClick={onBack}
           self="start"
           textSize="xs"
@@ -163,7 +164,7 @@ const CustomGoalCreatorUi = ({
         ))}
       </Stack>
 
-      <Button variant="outline" onClick={onAddClick} gap="sm" fullWidth>
+      <Button variant="outline" onClick={onAddClick} fullWidth>
         <Plus className="h-4 w-4" />
         {t("optimizer.customGoal.addSong")}
       </Button>

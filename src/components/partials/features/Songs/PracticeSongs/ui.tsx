@@ -28,6 +28,7 @@ export function PracticeFilter({
       <Inline role="group" aria-label="要素" gap="sm" wrap align="stretch">
         {SONG_ELEMENTS.map((e) => (
           <Button
+            variant="unstyled"
             key={e}
             type="button"
             aria-pressed={e === element}

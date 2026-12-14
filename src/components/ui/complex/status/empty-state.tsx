@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import Text from "@/components/ui/complex/typography/text";
-import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Stack } from "@/components/ui/complex/layout/layout";
+import { cn } from "@/lib/utils";
 
 type EmptyStateAction = {
   label: string;
@@ -32,6 +33,7 @@ export default function EmptyState({
   const id = useId();
   const paragraphs =
     typeof description === "string" ? [description] : description;
+  const detailedActions = actions.some((action) => action.icon || action.caption);
 
   return (
     <Stack
@@ -67,7 +69,14 @@ export default function EmptyState({
         ))}
       </Stack>
       {actions.length > 0 && (
-        <Inline gap="lg" wrap align="stretch" justify="center" fullWidth>
+        <div
+          className={cn(
+            "flex w-full gap-3",
+            detailedActions
+              ? "max-w-lg flex-col"
+              : "flex-wrap items-stretch justify-center",
+          )}
+        >
           {actions.map((action, index) => {
             const Icon = action.icon;
             const labelId = `${id}-action-${index}`;
@@ -79,10 +88,11 @@ export default function EmptyState({
             const content = (
               <>
                 {Icon && (
-                  <Icon aria-hidden className="size-5 text-bpim-primary" />
+                  <Icon aria-hidden className="size-4 shrink-0 text-bpim-primary" />
                 )}
                 <Text
                   id={labelId}
+                  className={detailedActions ? "shrink-0" : undefined}
                   variant="inherit"
                   size="sm"
                   weight="bold"
@@ -93,6 +103,7 @@ export default function EmptyState({
                 {action.caption && (
                   <Text
                     id={captionId}
+                    className={detailedActions ? "min-w-0 text-left" : undefined}
                     variant="inherit"
                     size="xs"
                     weight="normal"
@@ -110,20 +121,17 @@ export default function EmptyState({
                 key={action.label}
                 asChild
                 variant="outline"
-                width={action.caption || Icon ? "46" : undefined}
+                className={detailedActions ? "w-full justify-start text-left" : undefined}
                 height="auto"
                 minHeight="8"
                 maxWidth="full"
-                direction="column"
                 gap="md"
                 whitespace="normal"
-                textAlign="center"
-                justify={action.caption || Icon ? "start" : undefined}
-                borderColor={action.caption || Icon ? "default" : undefined}
-                background={action.caption || Icon ? "raised-soft" : undefined}
-                paddingX={action.caption || Icon ? "sm" : "lg"}
-                paddingY={action.caption || Icon ? "xl" : "sm"}
-                hoverBackground={action.caption || Icon ? "raised" : undefined}
+                borderColor={detailedActions ? "default" : undefined}
+                background={detailedActions ? "raised-soft" : undefined}
+                paddingX="lg"
+                paddingY={detailedActions ? "md" : "sm"}
+                hoverBackground={detailedActions ? "raised" : undefined}
               >
                 <Link
                   href={action.href}
@@ -139,20 +147,17 @@ export default function EmptyState({
                 key={action.label}
                 type="button"
                 variant="outline"
-                width={action.caption || Icon ? "46" : undefined}
+                className={detailedActions ? "w-full justify-start text-left" : undefined}
                 height="auto"
                 minHeight="8"
                 maxWidth="full"
-                direction="column"
                 gap="md"
                 whitespace="normal"
-                textAlign="center"
-                justify={action.caption || Icon ? "start" : undefined}
-                borderColor={action.caption || Icon ? "default" : undefined}
-                background={action.caption || Icon ? "raised-soft" : undefined}
-                paddingX={action.caption || Icon ? "sm" : "lg"}
-                paddingY={action.caption || Icon ? "xl" : "sm"}
-                hoverBackground={action.caption || Icon ? "raised" : undefined}
+                borderColor={detailedActions ? "default" : undefined}
+                background={detailedActions ? "raised-soft" : undefined}
+                paddingX="lg"
+                paddingY={detailedActions ? "md" : "sm"}
+                hoverBackground={detailedActions ? "raised" : undefined}
                 onClick={action.onClick}
                 {...accessibleName}
               >
@@ -160,7 +165,7 @@ export default function EmptyState({
               </Button>
             );
           })}
-        </Inline>
+        </div>
       )}
     </Stack>
   );

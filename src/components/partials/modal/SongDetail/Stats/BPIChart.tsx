@@ -194,9 +194,8 @@ const ChartTooltip = ({
     <div className="rounded-lg border border-bpim-border bg-bpim-surface/90 p-3 shadow-2xl backdrop-blur-md">
       <Stack gap="sm">
         <Text
-          variant="inherit"
+          variant="body"
           as="p"
-          size="10px"
           color="primary"
           tracking="widest"
         >
@@ -394,7 +393,7 @@ export const BPIChart = ({
 
               style={{ color: d.color }}
               variant="inherit"
-              size="10px"
+              size="xs"
               weight="bold"
             >
               {d.tick} {d.name ?? d.label}

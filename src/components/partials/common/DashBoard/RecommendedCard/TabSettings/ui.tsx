@@ -65,6 +65,7 @@ export const TabSettingRow = ({
     >
       <Inline gap="md" align="center">
         <Button
+          variant="unstyled"
           {...(isOverlay ? {} : { ...attributes, ...listeners })}
           cursor="grab"
           foreground="muted"

@@ -130,7 +130,6 @@ function OAuthClientContent() {
             borderSide="y-end"
             borderColor="default"
             hoverBackground="overlay-base"
-            paddingX="lg"
             onClick={() =>
               copyToClipboard(
                 MCP_ENDPOINT_URL,
@@ -174,7 +173,6 @@ function OAuthClientContent() {
                 borderSide="y-end"
                 borderColor="default"
                 hoverBackground="overlay-base"
-                paddingX="lg"
                 onClick={() =>
                   clientInfo?.clientId &&
                   copyToClipboard(
@@ -206,7 +204,6 @@ function OAuthClientContent() {
                   borderSide="y-end"
                   borderColor="default"
                   hoverBackground="overlay-base"
-                  paddingX="lg"
                   onClick={() =>
                     copyToClipboard(
                       issuedSecret,
@@ -222,10 +219,8 @@ function OAuthClientContent() {
             </Inline>
             {issuedSecret && (
               <Text
-                variant="inherit"
+                variant="strong-small"
                 as="p"
-                size="10px"
-                weight="bold"
                 color="warning"
               >
                 {t("settings.oauthClient.warning")}
@@ -237,11 +232,9 @@ function OAuthClientContent() {
 
       <Inline gap="md" wrap align="stretch">
         <Button
-          paddingX="3xl"
           disabled={isLoading}
           onClick={handleIssueClick}
           size="lg"
-          weight="bold"
         >
           {isLoading ? (
             <LoadingSpinner size="sm" />
@@ -257,11 +250,9 @@ function OAuthClientContent() {
           <Button
             variant="outline"
             foreground="danger"
-            paddingX="3xl"
             disabled={isLoading}
             onClick={() => setIsDeleteConfirmOpen(true)}
             size="lg"
-            weight="bold"
           >
             <Trash2 className="mr-1 h-3 w-3" />
             {t("settings.oauthClient.delete")}

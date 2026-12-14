@@ -30,13 +30,12 @@ export function SongListActions({
         variant="outline"
         borderColor="default"
         onClick={onPractice}
-        weight="bold"
       >
         <Dumbbell className="h-4 w-4" aria-hidden="true" />
         練習曲一覧
       </Button>
       {onImport && (
-        <Button size="sm" onClick={onImport} weight="bold">
+        <Button size="sm" onClick={onImport}>
           <Target className="h-4 w-4" aria-hidden="true" />
           目標に追加
         </Button>
@@ -69,6 +68,7 @@ function StatButton({
 }) {
   return (
     <Button
+      variant="unstyled"
       type="button"
       onClick={onClick}
       surface="raised"
@@ -114,6 +114,7 @@ function TendencyDetailView({
     <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
       <Stack queryDirection="row" queryAlign="stretch" queryAt="3xl" gap="none">
         <Button
+          variant="unstyled"
           type="button"
           onClick={onPick}
           aria-haspopup="dialog"

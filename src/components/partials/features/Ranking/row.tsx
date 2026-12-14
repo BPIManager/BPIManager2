@@ -103,6 +103,7 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
 
   return (
     <Button
+      variant="unstyled"
       type="button"
       textAlign="left"
       style={style}

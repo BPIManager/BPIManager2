@@ -35,11 +35,8 @@ export const RatchetTooltip = ({
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
       <Text
-        variant="inherit"
+        variant="muted-strong-small"
         as="p"
-        size="10px"
-        weight="bold"
-        color="muted"
         marginBottom="md"
       >
         {label}

@@ -181,6 +181,7 @@ export const OptimizerCreateDrawer = ({
           {creationMode === "auto" && (
             <Stack gap="xl">
               <Button
+                variant="unstyled"
                 onClick={() => guardNavigation(() => setCreationMode("select"))}
                 self="start"
                 textSize="xs"
@@ -270,7 +271,7 @@ export const OptimizerCreateDrawer = ({
             <Text
               variant="inherit"
               as="p"
-              size="11px"
+              size="xs"
               color="subtle"
               align="center"
             >
@@ -300,7 +301,7 @@ export const OptimizerCreateDrawer = ({
               <Text
                 variant="inherit"
                 as="p"
-                size="11px"
+                size="xs"
                 color="subtle"
                 align="center"
               >

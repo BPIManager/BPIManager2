@@ -185,12 +185,8 @@ const AAATableContent = ({
                   <div className="border-b border-bpim-border pb-1">
                     <Text
                       as="h3"
-                      variant="inherit"
-                      size="10px"
+                      variant="caption"
                       weight="black"
-                      tracking="display"
-                      color="muted"
-                      transform="uppercase"
                     >
                       BPI {bpiKey} ~ {Number(bpiKey) + 10}
                     </Text>

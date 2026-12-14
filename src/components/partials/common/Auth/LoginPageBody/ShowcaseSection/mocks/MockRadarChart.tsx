@@ -33,13 +33,13 @@ export const MockRadarChart = () => {
         <Inline gap="lg" align="center">
           <Inline gap="xs" align="center">
             <div className="h-0.5 w-3 bg-bpim-primary" />
-            <Text variant="inherit" size="10px" color="primary">
+            <Text variant="body" color="primary">
               {t("login.showcase.weakness.me")}
             </Text>
           </Inline>
           <Inline gap="xs" align="center">
             <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning" />
-            <Text variant="inherit" size="10px" color="warning">
+            <Text variant="body" color="warning">
               {t("login.showcase.weakness.rival")}
             </Text>
           </Inline>

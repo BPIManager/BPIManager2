@@ -221,7 +221,6 @@ function GoalImportView({
             disabled={selected.size === 0 || isSaving}
             onClick={onSave}
             fullWidth
-            weight="bold"
           >
             {isSaving ? (
               <LoadingSpinner size="sm" />

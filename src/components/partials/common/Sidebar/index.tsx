@@ -92,7 +92,6 @@ const SidebarContent = ({
         paddingX="lg"
         onClick={onClose}
         fullWidth
-        weight="bold"
       >
         <Link href="/support">
           <Inline gap="lg" align="center" fullWidth>
@@ -275,7 +274,6 @@ const SidebarContent = ({
             foreground="muted"
             hoverForeground="text"
             justify="start"
-            paddingX="lg"
             onClick={onTogglePin}
             fullWidth
           >

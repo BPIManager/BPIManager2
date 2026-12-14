@@ -178,6 +178,7 @@ const OfficialArenaHistoryCardUI = ({
           <Inline gap="xs" align="stretch">
             {GRANULARITY_OPTIONS.map(({ id, label }) => (
               <Button
+                variant="unstyled"
                 key={id}
                 onClick={() => setGranularity(id)}
                 radius={"base"}
@@ -210,12 +211,8 @@ const OfficialArenaHistoryCardUI = ({
         <div className="mb-5 rounded-xl border border-bpim-primary/20 bg-bpim-primary/5 px-4 py-4 text-center">
           <Text
             as="p"
-            variant="inherit"
+            variant="strong-small"
             marginBottom="md"
-            size="10px"
-            weight="bold"
-            transform="uppercase"
-            tracking="widest"
             color="primary-dim"
           >
             {t("dashboard.arenaHistory.countdown.until").replace(

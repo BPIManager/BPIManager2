@@ -95,6 +95,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
           <Inline gap="xs" wrap align="center">
             {onOpenChart && (
               <Button
+                variant="unstyled"
                 type="button"
                 onClick={onOpenChart}
                 borderSide="all"
@@ -128,11 +129,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                   hoverColor="text"
                   transition="colors"
                   className="rounded bg-bpim-overlay/40 hover:bg-bpim-overlay"
-                  variant="inherit"
+                  variant="muted-strong-small"
                   as="a"
-                  size="10px"
-                  weight="bold"
-                  color="muted"
                 >
                   Chart Viewer
                 </Text>
@@ -177,6 +175,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             </Inline>
             <Inline gap="xs" align="center">
               <Button
+                variant="unstyled"
                 disabled={!isLoggedIn}
                 onClick={() => handleVote("upvote")}
                 className={`${
@@ -205,6 +204,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 </Text>
               </Button>
               <Button
+                variant="unstyled"
                 disabled={!isLoggedIn}
                 onClick={() => handleVote("downvote")}
                 className={`${

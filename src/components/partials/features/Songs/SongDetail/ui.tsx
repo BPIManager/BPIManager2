@@ -65,13 +65,8 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                     hoverColor="text"
                     transition="colors"
                     className="bg-bpim-overlay/40 hover:bg-bpim-overlay border-r border-bpim-border"
-                    variant="inherit"
+                    variant="muted-strong-small"
                     as="a"
-                    size="10px"
-                    weight="bold"
-                    color="muted"
-                    tracking="widest"
-                    transform="uppercase"
                   >
                     textage 1P
                   </Text>
@@ -84,13 +79,8 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                     hoverColor="text"
                     transition="colors"
                     className="bg-bpim-overlay/40 hover:bg-bpim-overlay"
-                    variant="inherit"
+                    variant="muted-strong-small"
                     as="a"
-                    size="10px"
-                    weight="bold"
-                    color="muted"
-                    tracking="widest"
-                    transform="uppercase"
                   >
                     2P
                   </Text>
@@ -114,13 +104,8 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   hoverColor="text"
                   transition="colors"
                   className="rounded bg-bpim-overlay/40 hover:bg-bpim-overlay"
-                  variant="inherit"
+                  variant="muted-strong-small"
                   as="a"
-                  size="10px"
-                  weight="bold"
-                  color="muted"
-                  tracking="widest"
-                  transform="uppercase"
                 >
                   Chart Viewer
                 </Text>
@@ -142,13 +127,8 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 hoverColor="text"
                 transition="colors"
                 className="rounded bg-bpim-overlay/40 hover:bg-bpim-overlay"
-                variant="inherit"
+                variant="muted-strong-small"
                 as="a"
-                size="10px"
-                weight="bold"
-                color="muted"
-                tracking="widest"
-                transform="uppercase"
               >
                 YouTube
               </Text>

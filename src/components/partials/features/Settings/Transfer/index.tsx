@@ -155,19 +155,16 @@ export default function TransferUi() {
             </div>
 
             <Text
-              variant="inherit"
+              variant="strong-small"
               as="p"
-              size="11px"
-              weight="bold"
               color="warning"
               leading="tight"
             >
               {t("settings.transfer.overwriteWarning")}
             </Text>
             <Text
-              variant="inherit"
+              variant="body"
               as="p"
-              size="11px"
               color="danger"
               leading="tight"
             >

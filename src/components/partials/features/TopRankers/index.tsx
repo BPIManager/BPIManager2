@@ -113,6 +113,7 @@ const TopRankersContent = ({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
+                    variant="unstyled"
                     type="button"
                     aria-label={t("topRankers.help.source")}
                     foreground="muted"
@@ -160,12 +161,7 @@ const TopRankersContent = ({
           <Stack gap="xs" minWidth="0">
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               {t("topRankers.version.label")}
             </Text>
@@ -185,12 +181,7 @@ const TopRankersContent = ({
           <Stack gap="xs" minWidth="0">
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               {t("topRankers.area.label")}
             </Text>

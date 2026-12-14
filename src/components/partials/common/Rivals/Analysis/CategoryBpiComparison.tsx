@@ -25,13 +25,9 @@ const CategoryBpiComparison = ({
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
       <Text
-        variant="inherit"
+        variant="caption"
         as="h3"
-        size="10px"
         weight="black"
-        color="muted"
-        tracking="widest"
-        transform="uppercase"
         marginBottom="xs"
       >
         {t("arenaAnalysis.categoryComparison")}

@@ -198,12 +198,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                       <Inline gap="4xl" align="stretch">
                         <Stack gap="none">
                           <Text
-                            variant="inherit"
-                            size="10px"
-                            weight="bold"
-                            color="muted"
-                            tracking="wider"
-                            transform="uppercase"
+                            variant="muted-strong-small"
                           >
                             {t("logs.totalUpdates")}
                           </Text>
@@ -226,12 +221,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                         </Stack>
                         <Stack gap="none">
                           <Text
-                            variant="inherit"
-                            size="10px"
-                            weight="bold"
-                            color="muted"
-                            tracking="wider"
-                            transform="uppercase"
+                            variant="muted-strong-small"
                           >
                             {t("logs.totalBpiDelta")}
                           </Text>
@@ -264,12 +254,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                         <Inline gap="4xl" align="stretch">
                           <Stack gap="none">
                             <Text
-                              variant="inherit"
-                              size="10px"
-                              weight="bold"
-                              color="muted"
-                              tracking="wider"
-                              transform="uppercase"
+                              variant="muted-strong-small"
                             >
                               {t("logs.totalUpdates")}
                             </Text>
@@ -292,12 +277,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                           </Stack>
                           <Stack gap="none">
                             <Text
-                              variant="inherit"
-                              size="10px"
-                              weight="bold"
-                              color="muted"
-                              tracking="wider"
-                              transform="uppercase"
+                              variant="muted-strong-small"
                             >
                               {t("logs.totalBpiDelta")}
                             </Text>

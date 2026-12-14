@@ -44,9 +44,7 @@ export const DiffBadge = ({
     return (
       <Text
         as="span"
-        variant="inherit"
-        size="10px"
-        weight="bold"
+        variant="strong-small"
         color="green-400"
         marginTop="micro"
         className="flex items-center gap-0.5"
@@ -60,9 +58,7 @@ export const DiffBadge = ({
     return (
       <Text
         as="span"
-        variant="inherit"
-        size="10px"
-        weight="bold"
+        variant="strong-small"
         color="red-400"
         marginTop="micro"
         className="flex items-center gap-0.5"
@@ -75,10 +71,7 @@ export const DiffBadge = ({
   return (
     <Inline asChild align="center" gap="micro">
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        color="muted"
+        variant="muted-strong-small"
         marginTop="micro"
       >
         <Minus className="h-2.5 w-2.5" />0

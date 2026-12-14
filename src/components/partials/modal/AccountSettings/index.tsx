@@ -102,6 +102,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                       {t("settings.profile.wrongAccountAlert")}
                     </Text>
                     <Button
+                      variant="unstyled"
                       onClick={() => authActions.logout()}
                       textSize="xs"
                       noShrink
@@ -177,10 +178,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   </div>
                   {nameStatus.error ? (
                     <Text
-                      variant="inherit"
+                      variant="strong-small"
                       as="p"
-                      size="11px"
-                      weight="bold"
                       color="danger"
                     >
                       {nameStatus.error}
@@ -215,10 +214,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   />
                   {!validateIidxId(formData.iidxId) ? (
                     <Text
-                      variant="inherit"
+                      variant="strong-small"
                       as="p"
-                      size="11px"
-                      weight="bold"
                       color="danger"
                     >
                       {t("settings.profile.iidxId.error")}
@@ -281,7 +278,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   as="p"
                   variant="inherit"
                   align="right"
-                  size="11px"
+                  size="xs"
                   weight={formData.bio.length > 1000 ? "bold" : "normal"}
                   color={formData.bio.length > 1000 ? "danger" : "muted"}
                 >

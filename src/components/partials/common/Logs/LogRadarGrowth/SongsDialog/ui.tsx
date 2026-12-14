@@ -24,9 +24,7 @@ const ScoreCell = ({
   if (!score) {
     return (
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
+        variant="strong-small"
         color="subtle"
         family="mono"
       >

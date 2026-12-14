@@ -118,7 +118,7 @@ function ElementPanel({
             as="p"
             variant="inherit"
             marginBottom="md"
-            size="10px"
+            size="xs"
             weight="bold"
             tracking="display-widest"
             transform="uppercase"
@@ -193,6 +193,7 @@ function ElementPanel({
       </Stack>
       {visible < entry.songs.length && (
         <Button
+          variant="unstyled"
           onClick={() => setVisible((v) => v + PAGE)}
           textSize="xs"
           transition="colors"

@@ -71,6 +71,7 @@ function DashboardLayoutSettingsModal({
               <Inline gap="md" align="stretch">
                 {([1, 2] as const).map((cols) => (
                   <Button
+                    variant="unstyled"
                     key={cols}
                     onClick={() => setMainCols(cols)}
                     display={"flex"}
@@ -167,7 +168,6 @@ function DashboardLayoutSettingsModal({
             hoverForeground="text"
             display="flex"
             align="center"
-            gap="sm"
             paddingX="md"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -180,7 +180,6 @@ function DashboardLayoutSettingsModal({
               foreground="muted"
               hoverForeground="text"
               hoverBackground="overlay-muted"
-              paddingX="lg"
               size="lg"
             >
               {t("common.cancel")}
@@ -189,8 +188,6 @@ function DashboardLayoutSettingsModal({
               variant="primary"
               size="lg"
               onClick={handleSave}
-              paddingX="2xl"
-              weight="bold"
             >
               {t("common.save")}
             </Button>

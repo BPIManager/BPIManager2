@@ -130,8 +130,7 @@ const AndroidAppAccordion = () => {
                         <Text
                           width="5"
                           className="h-5 bg-bpim-primary shadow-sm shadow-bpim-primary/20"
-                          variant="inherit"
-                          size="10px"
+                          variant="body"
                           weight="black"
                           color="background"
                           noShrink

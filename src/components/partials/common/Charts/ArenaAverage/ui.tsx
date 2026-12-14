@@ -70,12 +70,8 @@ const ArenaRow = memo(function ArenaRow({
             {item.title}
           </Text>
           <Text
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            color="muted"
+            variant="muted-strong-small"
             tracking="tighter"
-            transform="uppercase"
           >
             {item.difficulty}
           </Text>

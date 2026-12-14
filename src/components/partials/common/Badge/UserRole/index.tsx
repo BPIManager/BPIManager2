@@ -111,6 +111,7 @@ const RoleBadge = ({
       >
         <TooltipTrigger asChild>
           <Button
+            variant="unstyled"
             type="button"
             onClick={(e) => {
               e.stopPropagation();

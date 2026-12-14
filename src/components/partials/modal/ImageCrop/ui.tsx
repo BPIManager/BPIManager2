@@ -132,6 +132,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
           {!imgSrc ? (
             <>
               <Button
+                variant="unstyled"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 cursor="pointer"

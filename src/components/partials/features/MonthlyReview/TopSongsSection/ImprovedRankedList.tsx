@@ -201,6 +201,7 @@ export function ImprovedRankedList({
       )}
       {!isComparing && visible < songs.length && (
         <Button
+          variant="unstyled"
           onClick={() => setVisible((v) => v + PAGE)}
           textSize="xs"
           transition="colors"

@@ -38,6 +38,7 @@ const CompareVersionConfig = ({
     <Popover>
       <PopoverTrigger asChild>
         <Button
+          variant="unstyled"
           transition="colors"
           hoverBackground="white-soft"
           marginLeft="auto"
@@ -95,7 +96,7 @@ const CompareVersionConfig = ({
               as="p"
               variant="inherit"
               marginBottom="md"
-              size="10px"
+              size="xs"
               weight="bold"
               tracking="display"
               transform="uppercase"
@@ -109,6 +110,7 @@ const CompareVersionConfig = ({
                 const isSelected = v === compareVersion;
                 return (
                   <Button
+                    variant="unstyled"
                     key={v}
                     onClick={() => onChange(v)}
                     textSize="xs"

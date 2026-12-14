@@ -166,6 +166,7 @@ export function PatternListRow({
 
       <Inline gap="xs" align="center" noShrink>
         <Button
+          variant="unstyled"
           disabled={!isLoggedIn}
           onClick={() => handleVote("upvote")}
           className={`${
@@ -194,6 +195,7 @@ export function PatternListRow({
           </Text>
         </Button>
         <Button
+          variant="unstyled"
           disabled={!isLoggedIn}
           onClick={() => handleVote("downvote")}
           className={`${
@@ -266,6 +268,7 @@ export function FocusTabs({
     >
       {choices.map((c) => (
         <Button
+          variant="unstyled"
           key={c.value}
           type="button"
           role="radio"
@@ -283,6 +286,7 @@ export function FocusTabs({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              variant="unstyled"
               type="button"
               role="radio"
               aria-checked={!!otherPicked}
@@ -344,6 +348,7 @@ export function OptionFilterTabs({
     >
       {PATTERN_FILTERS.map((f) => (
         <Button
+          variant="unstyled"
           key={f}
           type="button"
           role="radio"
@@ -365,6 +370,7 @@ export function OptionFilterTabs({
 export function ChartButton({ onClick }: { onClick: () => void }) {
   return (
     <Button
+      variant="unstyled"
       type="button"
       onClick={onClick}
       borderSide="all"

@@ -98,6 +98,7 @@ const RankingRowComponent = ({ entry, onClick }: RankingRowProps) => {
 
   return (
     <Button
+      variant="unstyled"
       type="button"
       textAlign="left"
       onClick={onClick ? () => onClick(entry.userId) : undefined}

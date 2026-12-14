@@ -126,8 +126,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           <Stack asChild align="start" gap="none">
             <div className="ml-2 hidden md:flex">
               <Text
-                variant="inherit"
-                size="10px"
+                variant="body"
                 color="subtle"
                 tracking="tighter"
                 transform="uppercase"
@@ -174,8 +173,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           <Stack asChild align="end" gap="none">
             <div className="mr-2 hidden md:flex">
               <Text
-                variant="inherit"
-                size="10px"
+                variant="body"
                 color="subtle"
                 tracking="tighter"
                 transform="uppercase"

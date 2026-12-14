@@ -168,8 +168,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                         <Text
                           width="5"
                           className="h-5 bg-bpim-primary shadow-sm shadow-bpim-primary/20"
-                          variant="inherit"
-                          size="10px"
+                          variant="body"
                           weight="black"
                           color="background"
                           noShrink
@@ -194,12 +193,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
               <Stack gap="md">
                 <Text
                   as="label"
-                  variant="inherit"
-                  size="10px"
-                  weight="bold"
-                  transform="uppercase"
-                  tracking="wider"
-                  color="muted"
+                  variant="muted-strong-small"
                 >
                   {t("import.bookmarklet.codeLabel")}
                 </Text>
@@ -255,6 +249,7 @@ const CopyCodeButton = () => {
 
   return (
     <Button
+      variant="unstyled"
       onClick={handleCopy}
       hoverBackground="primary"
       borderSide="all"

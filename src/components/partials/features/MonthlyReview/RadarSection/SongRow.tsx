@@ -76,7 +76,7 @@ function SongRow({
         <Text
           style={{ color: "rgba(255,255,255,0.25)" }}
           variant="inherit"
-          size="10px"
+          size="xs"
         >
           →
         </Text>

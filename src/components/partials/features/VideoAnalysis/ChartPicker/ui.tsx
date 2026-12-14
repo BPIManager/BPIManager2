@@ -116,6 +116,7 @@ export default function ChartPickerView({
                   current.difficulty === difficulty;
                 return (
                   <Button
+                    variant="unstyled"
                     key={difficulty}
                     type="button"
                     disabled={selected}
@@ -165,6 +166,7 @@ export default function ChartPickerView({
               {songs.map((s) => (
                 <li key={s.tag}>
                   <Button
+                    variant="unstyled"
                     type="button"
                     onClick={() => onSong(s)}
                     hoverBackground="overlay-muted"

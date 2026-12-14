@@ -119,7 +119,7 @@ function RadarComparisonChart({
         variant="inherit"
         marginBottom="xs"
         align="center"
-        size="10px"
+        size="xs"
         weight="bold"
         tracking="display-widest"
         transform="uppercase"

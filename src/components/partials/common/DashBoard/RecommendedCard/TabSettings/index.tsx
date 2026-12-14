@@ -132,7 +132,6 @@ const TabSettingsDialog = ({
             variant="primary"
             disabled={isSaving}
             onClick={handleSave}
-            weight="bold"
           >
             {t("common.save")}
           </Button>

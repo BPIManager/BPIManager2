@@ -33,7 +33,7 @@ const cases: ReviewCase[] = [
       </Button>
     ),
     proposal: (
-      <Button variant="primary" size="md" paddingX="4xl">
+      <Button variant="primary" size="md">
         比較する
       </Button>
     ),
@@ -94,7 +94,7 @@ export const Comparison: Story = {
           </div>
         </div>
       }
-      scope="全サイズで角丸を共通にし、サイズは高さと文字サイズを一緒に決めます。variant は BPIM のテーマ色から背景・文字・hover を選びます。幅や配置など画面固有の調整だけを className に残します。"
+      scope="通常の操作ボタンは全サイズで文字サイズ・ウェイト・アイコン間隔を揃え、高さと内側の余白でサイズを調整します。variant は操作の意味に応じた BPIM テーマ色を選びます。"
       cases={cases}
     />
   ),

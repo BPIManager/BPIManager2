@@ -61,6 +61,7 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
         <Inline gap="md" align="stretch">
           {BG_SPEEDS.map((s) => (
             <Button
+              variant="unstyled"
               key={s}
               type="button"
               disabled={!enabled}

@@ -34,6 +34,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
           <Grid asChild align="center" gap="md">
             <li key={r.option} className="grid-cols-[1fr_2.5rem] text-xs">
               <Button
+                variant="unstyled"
                 type="button"
                 disabled={!onSelect}
                 onClick={() => onSelect?.(r.option)}
@@ -87,6 +88,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                 </Text>
               </Button>
               <Button
+                variant="unstyled"
                 type="button"
                 disabled={!onVote}
                 onClick={() => onVote?.(side, r.option, !r.myVote)}

@@ -35,10 +35,7 @@ export const MockBpmBars = () => {
             <Inline key={i} gap="md" align="center">
               <Text
                 width="15"
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 align="right"
                 noShrink
               >
@@ -66,7 +63,7 @@ export const MockBpmBars = () => {
                 <Text
                   style={{ color: myColor }}
                   variant="inherit"
-                  size="11px"
+                  size="xs"
                   weight="bold"
                 >
                   {row.myBpi}

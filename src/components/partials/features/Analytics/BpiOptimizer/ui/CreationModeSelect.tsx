@@ -72,6 +72,7 @@ const CreationModeSelect = ({
         const isLoading = card.key === "selfBestSet" && isSelfBestSetLoading;
         return (
           <Button
+            variant="unstyled"
             key={card.key}
             disabled={isLoading}
             onClick={() => {

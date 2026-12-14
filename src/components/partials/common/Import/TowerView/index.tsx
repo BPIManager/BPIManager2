@@ -153,14 +153,12 @@ const TowerImportView = ({
           <Button
             variant="primary"
             size="lg"
-            paddingX="4xl"
             disabled={
               isProcessing ||
               !selectedVersion[0] ||
               (!!csvData.trim() && !isValid)
             }
             onClick={onStartImport}
-            weight="bold"
             responsiveWidth="sm"
           >
             {isProcessing ? (

@@ -169,6 +169,7 @@ const LogRadarGrowthCard = ({
                   </Inline>
                   {onOpenList && (
                     <Button
+                      variant="unstyled"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();

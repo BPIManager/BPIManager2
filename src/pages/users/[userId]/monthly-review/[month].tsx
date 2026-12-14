@@ -141,6 +141,7 @@ export default function MonthlyReviewPage() {
       align="center"
     >
       <Button
+        variant="unstyled"
         onClick={() => router.back()}
         textSize="xs"
         backdropBlur="sm"

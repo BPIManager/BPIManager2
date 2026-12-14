@@ -32,7 +32,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
     <Text as="div" variant="inherit" marginTop="lg">
       <Inline gap="none" align="center" justify="between" marginBottom="sm">
         <Inline gap="md" align="center">
-          <Text variant="inherit" size="10px" weight="bold" color="muted">
+          <Text variant="muted-strong-small">
             {t("dashboard.arenaHistory.active.title")}
           </Text>
           <HelpTooltip>

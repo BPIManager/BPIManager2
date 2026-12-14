@@ -59,7 +59,6 @@ const ModeSwitchBanner = ({
             : "border-blue-500/50",
         )}
         height={"7"}
-        paddingX={"md"}
         textWeight={"bold"}
         transition={"all"}
         foreground={

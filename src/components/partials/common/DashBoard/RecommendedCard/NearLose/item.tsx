@@ -68,16 +68,14 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
 
       <Inline noShrink textFamily="mono" gap="xl" align="center">
         <Stack gap="none" align="end">
-          <Text variant="inherit" size="12px" color="muted" leading="none">
+          <Text variant="caption" leading="none">
             My EX
           </Text>
           <Text variant="strong">{item.exScore}</Text>
         </Stack>
         <Stack gap="none" align="end">
           <Text
-            variant="inherit"
-            size="12px"
-            weight="bold"
+            variant="strong-small"
             color="warning"
             leading="none"
           >

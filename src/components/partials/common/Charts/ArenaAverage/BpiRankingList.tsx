@@ -19,13 +19,9 @@ const BpiRankingList = ({
 }) => (
   <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
     <Text
-      variant="inherit"
+      variant="caption"
       as="h3"
-      size="10px"
       weight="black"
-      color="muted"
-      tracking="widest"
-      transform="uppercase"
       marginBottom="xl"
     >
       {title}
@@ -38,10 +34,7 @@ const BpiRankingList = ({
             {!reverse && (
               <Text
                 width="4"
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 align="right"
                 noShrink
               >
@@ -51,10 +44,7 @@ const BpiRankingList = ({
             <Stack gap="micro" minWidth="0" grow>
               <Inline gap="md" align="center" justify="between">
                 <Text
-                  variant="inherit"
-                  size="11px"
-                  weight="bold"
-                  color="text"
+                  variant="strong-small"
                   truncate
                 >
                   {song.title}
@@ -64,7 +54,7 @@ const BpiRankingList = ({
                     color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
                   }}
                   variant="inherit"
-                  size="11px"
+                  size="xs"
                   weight="black"
                   family="mono"
                   noShrink

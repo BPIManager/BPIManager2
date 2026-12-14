@@ -153,7 +153,6 @@ const AdvancedFilterModalBody = ({
           variant="primary"
           size="sm"
           onClick={() => onApply(localParams)}
-          weight="bold"
         >
           {t("filter.apply")}
         </Button>

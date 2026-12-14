@@ -72,10 +72,7 @@ const OptimizerIntro = () => {
                 <step.icon className="h-3.5 w-3.5" />
               </Inline>
               <Text
-                variant="inherit"
-                size="11px"
-                weight="bold"
-                color="text"
+                variant="strong-small"
                 leading="tight"
               >
                 {t(step.titleKey)}

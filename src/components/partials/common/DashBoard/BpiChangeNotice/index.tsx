@@ -98,6 +98,7 @@ function BpiChangeNotice() {
         </Inline>
       </AlertDescription>
       <Button
+        variant="unstyled"
         type="button"
         onClick={dismiss}
         aria-label={t("dashboard.bpiChangeNotice.dismiss")}

@@ -98,6 +98,7 @@ const ListMultiSelect = ({
               const checked = selectedListIds.includes(list.id);
               return (
                 <Button
+                  variant="unstyled"
                   key={list.id}
                   type="button"
                   onClick={() => onToggle(list.id)}

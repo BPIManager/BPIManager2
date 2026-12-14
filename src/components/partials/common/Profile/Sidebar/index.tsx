@@ -186,6 +186,7 @@ const ProfileSideBar = ({
                 />
                 <input type="hidden" name="mode" value="1" />
                 <Button
+                  variant="unstyled"
                   type="submit"
                   cursor="pointer"
                   foreground="primary"
@@ -400,10 +401,9 @@ const ProfileSideBar = ({
         {profile.stats[0]?.updatedAt && (
           <Text
             as="p"
-            variant="inherit"
+            variant="body"
             marginTop="lg"
             align="center"
-            size="11px"
             color="muted-foreground-60"
           >
             {t("profile.sidebar.lastUpdated")}

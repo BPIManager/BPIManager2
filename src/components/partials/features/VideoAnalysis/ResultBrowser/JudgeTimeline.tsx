@@ -239,6 +239,7 @@ export default function JudgeTimeline({
               >
                 {parts.map(([k, label]) => (
                   <Button
+                    variant="unstyled"
                     key={k}
                     type="button"
                     aria-pressed={part === k}

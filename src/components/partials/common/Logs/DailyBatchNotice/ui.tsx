@@ -104,7 +104,6 @@ const DailyBatchNotice = ({
           hoverLift="xs"
           hoverShadow="lg"
           mdPaddingX="3xl"
-          weight="bold"
           responsiveWidth="md"
         >
           <Link

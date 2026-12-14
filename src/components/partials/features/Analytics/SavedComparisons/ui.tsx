@@ -62,7 +62,6 @@ export const SaveComparisonDialog = ({
             variant="primary"
             disabled={!trimmed || isSaving}
             onClick={() => onSave(trimmed)}
-            weight="bold"
           >
             {t("analytics.saved.save")}
           </Button>
@@ -170,7 +169,6 @@ const SavedRow = ({
           variant="primary"
           disabled={accessibleCount === 0}
           onClick={onLoad}
-          weight="bold"
         >
           {t("analytics.saved.load")}
         </Button>

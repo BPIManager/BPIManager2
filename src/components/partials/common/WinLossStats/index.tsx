@@ -343,9 +343,7 @@ const WinLossStats = ({
                   LEVEL {lv}
                 </Text>
                 <Text
-                  variant="inherit"
-                  size="10px"
-                  weight="bold"
+                  variant="strong-small"
                   color="success"
                 >
                   {winRate}%
@@ -373,6 +371,7 @@ const WinLossStats = ({
                   marginTop="lg"
                 >
                   <Button
+                    variant="unstyled"
                     onClick={() => toggleLevel(lv)}
                     borderSide="all"
                     borderColor="default"

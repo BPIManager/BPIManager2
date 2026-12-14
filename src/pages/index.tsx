@@ -141,7 +141,6 @@ export default function DashboardPage() {
               hoverForeground="text"
               display="flex"
               align="center"
-              gap="sm"
             >
               <Settings2 className="h-4 w-4" />
               <span>{t("page.dashboard.editLayout")}</span>

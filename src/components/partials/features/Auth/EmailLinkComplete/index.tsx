@@ -235,7 +235,7 @@ export default function EmailLinkComplete() {
               onChange={(e) => setEmailInput(e.target.value)}
               className="h-10 bg-bpim-surface-2/60 border-bpim-border"
             />
-            <Button type="submit" height="11" weight="bold">
+            <Button type="submit" height="11">
               {t("email.modal.submit")}
             </Button>
           </form>

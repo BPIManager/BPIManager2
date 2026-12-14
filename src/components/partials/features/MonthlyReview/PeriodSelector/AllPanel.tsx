@@ -18,6 +18,7 @@ export const AllPanel = ({
   return (
     <div>
       <Button
+        variant="unstyled"
         onClick={onAllClick}
         textSize="xs"
         transition="all"

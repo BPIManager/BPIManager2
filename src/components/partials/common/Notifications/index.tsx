@@ -79,10 +79,7 @@ const NotificationBell = () => {
               >
                 <Text
                   className="absolute -top-0.5 -right-0.5 h-4.5 min-w-4.5 bg-bpim-danger ring-2 ring-bpim-bg"
-                  variant="inherit"
-                  size="10px"
-                  weight="bold"
-                  color="text"
+                  variant="strong-small"
                   family="mono"
                 >
                   {unreadCount > 99 ? "99+" : unreadCount}
@@ -133,7 +130,6 @@ const NotificationBell = () => {
                           variant="outline"
                           size="sm"
                           height="8"
-                          paddingX="lg"
                           onClick={() => setIsPermissionsOpen(true)}
                         >
                           {t("viewPermissions.inviteLink")}
@@ -176,8 +172,6 @@ const NotificationBell = () => {
                     hoverForeground="text"
                     height="8"
                     justify="start"
-                    gap="sm"
-                    paddingX="lg"
                     onClick={() => setIsPermissionsOpen(true)}
                     fullWidth
                   >

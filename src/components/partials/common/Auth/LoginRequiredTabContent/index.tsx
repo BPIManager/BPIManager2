@@ -32,7 +32,7 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
           {feature}を利用するにはBPIMアカウントへのログインが必要です
         </Text>
       </Stack>
-      <Button onClick={open} variant="primary" size="sm" weight="bold">
+      <Button onClick={open} variant="primary" size="sm">
         ログインする
       </Button>
       <LoginDialog isOpen={isOpen} onClose={close} />

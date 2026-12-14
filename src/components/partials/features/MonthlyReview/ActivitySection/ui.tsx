@@ -227,7 +227,7 @@ const ActivitySectionUI = ({
                         style={{ color: "rgba(255,255,255,0.3)" }}
                         as="p"
                         variant="inherit"
-                        size="10px"
+                        size="xs"
                         weight="bold"
                         tracking="display-widest"
                         transform="uppercase"
@@ -245,7 +245,7 @@ const ActivitySectionUI = ({
                             border: `1px solid ${accent}44`,
                           }}
                           variant="inherit"
-                          size="10px"
+                          size="xs"
                           weight="bold"
                           tabular
                         >
@@ -324,7 +324,7 @@ const ActivitySectionUI = ({
                   <Text
                     style={{ color: "rgba(255,255,255,0.3)" }}
                     variant="inherit"
-                    size="10px"
+                    size="xs"
                     tracking="widest"
                   >
                     {label}
@@ -348,7 +348,7 @@ const ActivitySectionUI = ({
                   as="p"
                   variant="inherit"
                   marginBottom="xl"
-                  size="10px"
+                  size="xs"
                   weight="bold"
                   tracking="display-widest"
                   transform="uppercase"
@@ -425,7 +425,7 @@ const ActivitySectionUI = ({
                           <Text
                             style={{ color: accent }}
                             variant="inherit"
-                            size="10px"
+                            size="xs"
                             weight="bold"
                           >
                             {sub}
@@ -458,7 +458,7 @@ const ActivitySectionUI = ({
                 as="p"
                 variant="inherit"
                 marginBottom="lg"
-                size="10px"
+                size="xs"
                 weight="bold"
                 tracking="display-widest"
                 transform="uppercase"
@@ -524,7 +524,7 @@ const ActivitySectionUI = ({
                 as="p"
                 variant="inherit"
                 marginBottom="lg"
-                size="10px"
+                size="xs"
                 weight="bold"
                 tracking="display-widest"
                 transform="uppercase"

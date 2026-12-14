@@ -102,6 +102,7 @@ export default function DataExportUi() {
                   <Text variant="strong">{t("settings.export.version")}</Text>
                   <Inline gap="md" align="stretch">
                     <Button
+                      variant="unstyled"
                       textSize="11px"
                       foreground="primary"
                       hoverUnderline
@@ -111,6 +112,7 @@ export default function DataExportUi() {
                     </Button>
                     <Text variant="field-hint">/</Text>
                     <Button
+                      variant="unstyled"
                       textSize="11px"
                       foreground="muted"
                       hoverUnderline
@@ -159,6 +161,7 @@ export default function DataExportUi() {
                   <Text variant="strong">{t("settings.export.fields")}</Text>
                   <Inline gap="md" align="stretch">
                     <Button
+                      variant="unstyled"
                       textSize="11px"
                       foreground="primary"
                       hoverUnderline
@@ -168,6 +171,7 @@ export default function DataExportUi() {
                     </Button>
                     <Text variant="field-hint">/</Text>
                     <Button
+                      variant="unstyled"
                       textSize="11px"
                       foreground="muted"
                       hoverUnderline
@@ -252,7 +256,6 @@ export default function DataExportUi() {
                 foreground="muted"
                 hoverForeground="text"
                 hoverBackground="overlay-muted"
-                paddingX="xl"
                 size="lg"
               >
                 {t("common.cancel")}
@@ -267,7 +270,6 @@ export default function DataExportUi() {
                 paddingX="3xl"
                 gap="md"
                 size="lg"
-                weight="bold"
               >
                 {isExporting ? (
                   <LoadingSpinner size="sm" />

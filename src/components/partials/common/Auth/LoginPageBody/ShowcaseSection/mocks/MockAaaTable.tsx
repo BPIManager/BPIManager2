@@ -46,7 +46,7 @@ export const MockAaaTable = () => {
               <Text
                 variant="inherit"
                 as="h5"
-                size="10px"
+                size="xs"
                 weight="black"
                 leading="none"
                 tracking="tight"

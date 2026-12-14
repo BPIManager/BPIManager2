@@ -92,13 +92,10 @@ const PlanCard = (props: PlanCardProps) => {
         </div>
         <Text as="div" variant="inherit" align="right">
           <Text
-            variant="inherit"
+            variant="caption"
             as="p"
-            size="10px"
             weight="black"
-            color="muted"
             tracking="tighter"
-            transform="uppercase"
           >
             {t("support.perMonth")}
           </Text>
@@ -226,6 +223,7 @@ const DonationSection = () => {
                         ] as const
                       ).map(({ label, address }) => (
                         <Button
+                          variant="unstyled"
                           key={label}
                           type="button"
                           onClick={() => {
@@ -298,6 +296,7 @@ const DonationSection = () => {
                         </Text>
                       </Inline>
                       <Button
+                        variant="unstyled"
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(
@@ -350,7 +349,7 @@ const DonationSection = () => {
                     <Text
                       as="p"
                       variant="inherit"
-                      size="11px"
+                      size="xs"
                       leading="relaxed"
                       className="text-bpim-text/80"
                     >
@@ -363,10 +362,8 @@ const DonationSection = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           hoverUnderline
-                          variant="inherit"
+                          variant="strong-small"
                           as="a"
-                          size="11px"
-                          weight="bold"
                           color="primary"
                         >
                           <ExternalLink className="h-3 w-3" />{" "}
@@ -378,10 +375,8 @@ const DonationSection = () => {
                           href="https://twitter.com/BPIManager"
                           target="_blank"
                           hoverUnderline
-                          variant="inherit"
+                          variant="strong-small"
                           as="a"
-                          size="11px"
-                          weight="bold"
                           color="primary"
                         >
                           <XIcon className="h-3 w-3" /> @BPIManager
@@ -391,10 +386,8 @@ const DonationSection = () => {
                         <Text
                           href="mailto:msqkn310+bpim@gmail.com"
                           hoverUnderline
-                          variant="inherit"
+                          variant="strong-small"
                           as="a"
-                          size="11px"
-                          weight="bold"
                           color="primary"
                         >
                           <Mail className="h-3 w-3" /> Email

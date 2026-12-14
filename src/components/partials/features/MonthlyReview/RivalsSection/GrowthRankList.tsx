@@ -19,7 +19,7 @@ function GrowthRankList({
         style={{ color: "rgba(255,255,255,0.3)" }}
         as="p"
         variant="inherit"
-        size="10px"
+        size="xs"
         weight="bold"
         tracking="display-wide"
         transform="uppercase"

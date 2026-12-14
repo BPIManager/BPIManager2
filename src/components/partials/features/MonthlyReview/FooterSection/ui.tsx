@@ -146,6 +146,7 @@ const FooterSectionUI = ({
           >
             <Stack gap="xl" align="center">
               <Button
+                variant="unstyled"
                 onClick={onOpenShare}
                 textSize="sm"
                 transition="all"
@@ -196,6 +197,7 @@ const FooterSectionUI = ({
                 </Link>
               )}
               <Button
+                variant="unstyled"
                 onClick={onBack}
                 textSize="sm"
                 transition="all"

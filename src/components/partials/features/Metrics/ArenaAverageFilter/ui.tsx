@@ -91,12 +91,8 @@ const ArenaAverageFilter = ({
           <Stack gap="md">
             <Text
               paddingX="xs"
-              variant="inherit"
-              size="10px"
+              variant="caption"
               weight="black"
-              color="muted"
-              tracking="widest"
-              transform="uppercase"
             >
               Version
             </Text>
@@ -117,12 +113,8 @@ const ArenaAverageFilter = ({
           <Stack gap="md">
             <Text
               paddingX="xs"
-              variant="inherit"
-              size="10px"
+              variant="caption"
               weight="black"
-              color="muted"
-              tracking="widest"
-              transform="uppercase"
             >
               Level
             </Text>
@@ -156,12 +148,8 @@ const ArenaAverageFilter = ({
           <Stack gap="md">
             <Text
               paddingX="xs"
-              variant="inherit"
-              size="10px"
+              variant="caption"
               weight="black"
-              color="muted"
-              tracking="widest"
-              transform="uppercase"
             >
               Difficulty
             </Text>
@@ -194,12 +182,8 @@ const ArenaAverageFilter = ({
           <Stack gap="md">
             <Text
               paddingX="xs"
-              variant="inherit"
-              size="10px"
+              variant="caption"
               weight="black"
-              color="muted"
-              tracking="widest"
-              transform="uppercase"
             >
               {t("arenaAvg.filter.songName")}
             </Text>
@@ -264,16 +248,13 @@ const DetailFilterSection = ({
     <Stack gap="md">
       <Inline gap="lg" align="center" paddingX="xs">
         <Text
-          variant="inherit"
-          size="10px"
+          variant="caption"
           weight="black"
-          color="muted"
-          tracking="widest"
-          transform="uppercase"
         >
           {t("arenaAvg.filter.label")}
         </Text>
         <Button
+          variant="unstyled"
           onClick={addFilter}
           textSize="10px"
           foreground="primary"
@@ -324,12 +305,8 @@ const DisplayMetricToggle = ({
       <Inline gapX="3xl" gapY="md" wrap align="center">
         <Text
           paddingX="xs"
-          variant="inherit"
-          size="10px"
+          variant="caption"
           weight="black"
-          color="muted"
-          tracking="widest"
-          transform="uppercase"
           noShrink
         >
           {t("arenaAvg.filter.display")}
@@ -466,6 +443,8 @@ const DetailFilterRow = ({
       </Select>
 
       <Button
+
+        variant="unstyled"
         onClick={onRemove}
         foreground="muted"
         hoverForeground="red-400"

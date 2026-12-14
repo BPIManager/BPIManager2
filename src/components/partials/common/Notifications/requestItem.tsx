@@ -75,7 +75,6 @@ const NotificationRequestItem = ({
         <Inline gap="md" align="stretch" marginTop="xs">
           <Button
             size="sm"
-            paddingX="lg"
             disabled={isUpdating}
             onClick={() => handle(onApprove)}
           >
@@ -84,7 +83,6 @@ const NotificationRequestItem = ({
           <Button
             size="sm"
             variant="outline"
-            paddingX="lg"
             disabled={isUpdating}
             onClick={() => handle(onReject)}
           >

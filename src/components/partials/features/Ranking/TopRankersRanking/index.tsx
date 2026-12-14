@@ -102,12 +102,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
       <Stack gap="xs">
         <Text
           as="label"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          tracking="widest"
-          color="muted"
-          transform="uppercase"
+          variant="muted-strong-small"
         >
           {t("ranking.filter.area")}
         </Text>

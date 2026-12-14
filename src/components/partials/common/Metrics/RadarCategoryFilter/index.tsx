@@ -22,12 +22,8 @@ const RadarCategoryFilter = ({
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
       <Inline gapX="2xl" gapY="md" wrap align="center">
         <Text
-          variant="inherit"
-          size="10px"
+          variant="caption"
           weight="black"
-          color="muted"
-          tracking="widest"
-          transform="uppercase"
           noShrink
         >
           {t("arenaAnalysis.radarCategory")}

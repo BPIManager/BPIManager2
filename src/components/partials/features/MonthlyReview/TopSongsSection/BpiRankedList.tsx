@@ -136,6 +136,7 @@ export function BpiRankedList({
       </Stack>
       {visible < songs.length && (
         <Button
+          variant="unstyled"
           onClick={() => setVisible((v) => v + PAGE)}
           textSize="xs"
           transition="colors"

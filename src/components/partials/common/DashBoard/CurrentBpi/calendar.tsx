@@ -131,6 +131,7 @@ const CalendarPicker = ({
 
           return (
             <Button
+              variant="unstyled"
               key={dateStr}
               disabled={!isActive}
               onClick={() => onSelect(dateStr)}

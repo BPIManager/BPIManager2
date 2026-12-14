@@ -32,9 +32,7 @@ const ShareDataRow = ({
   >
     <Text
       className="w-7.5"
-      variant="inherit"
-      size="10px"
-      weight="bold"
+      variant="strong-small"
       color="subtle"
     >
       {label}
@@ -216,7 +214,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
           </Inline>
 
           <Inline gap="md" align="center">
-            <Text variant="inherit" size="11px" weight="bold" color="muted">
+            <Text variant="muted-strong-small">
               ☆{item.level}
             </Text>
             <Text
@@ -318,9 +316,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
               {String(item.difficulty || "").slice(0, 1)}
             </Text>
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
+              variant="strong-small"
               color="subtle"
               family="mono"
             >

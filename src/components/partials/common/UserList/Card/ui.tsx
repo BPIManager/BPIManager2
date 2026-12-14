@@ -56,10 +56,11 @@ const UserRecommendationCard = ({
 
   return (
     <Button
+      variant="unstyled"
       onClick={onClick}
       className={cn(
-        "items-stretch duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        user.role ? cn("", getRoleCardStyle(user.role)) : "",
+        "items-stretch bg-bpim-bg/80 duration-300 hover:-translate-y-1 hover:bg-bpim-surface-2/90 md:gap-6 md:p-5",
+        user.role && getRoleCardStyle(user.role),
       )}
       group={true}
       position={"relative"}
@@ -74,13 +75,6 @@ const UserRecommendationCard = ({
       padding={"lg"}
       textAlign={"left"}
       transition={"all"}
-      background={
-        !user.role
-          ? "background-translucent"
-          : user.role
-            ? "background-translucent"
-            : undefined
-      }
       hoverBackground={
         !user.role
           ? "surface-2-soft-90"
@@ -173,7 +167,7 @@ const UserRecommendationCard = ({
               <Text
                 mdSize="12px"
                 variant="inherit"
-                size="10px"
+                size="xs"
                 weight="bold"
                 family="mono"
               >

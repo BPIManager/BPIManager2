@@ -30,6 +30,7 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
   const wrap = (e: SongElement, children: ReactNode) =>
     onOpen ? (
       <Button
+        variant="unstyled"
         type="button"
         onClick={() => onOpen(e)}
         className={ROW}

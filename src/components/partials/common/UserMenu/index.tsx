@@ -33,6 +33,7 @@ type MenuItemProps = {
 
 const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
   <Button
+    variant="unstyled"
     onClick={onClick}
     className={`duration-150${danger ? "" : ""}
     `}
@@ -96,6 +97,7 @@ const UserMenu = () => {
       <Popover open={popoverOpen} onOpenChange={setPopoverOpenAndResetView}>
         <PopoverTrigger asChild>
           <Button
+            variant="unstyled"
             ringOffset="sm"
             ringOffsetColor="surface"
             cursor="pointer"
@@ -137,10 +139,8 @@ const UserMenu = () => {
               )}
             </Inline>
             <Text
-              variant="inherit"
+              variant="strong-small"
               as="p"
-              size="11px"
-              weight="bold"
               color="warning"
               family="mono"
             >
@@ -172,8 +172,7 @@ const UserMenu = () => {
                 <Text
                   groupHoverColor="text"
                   transition="colors"
-                  variant="inherit"
-                  size="10px"
+                  variant="body"
                   color="text-muted"
                 >
                   {t("nav.user.following")}
@@ -197,8 +196,7 @@ const UserMenu = () => {
                 <Text
                   groupHoverColor="text"
                   transition="colors"
-                  variant="inherit"
-                  size="10px"
+                  variant="body"
                   color="text-muted"
                 >
                   {t("nav.user.followers")}

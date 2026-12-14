@@ -125,6 +125,7 @@ const RadarSectionUI = ({
                         const isActive = i === activeTab;
                         return (
                           <Button
+                            variant="unstyled"
                             key={entry.element}
                             onClick={() => onTabChange(i)}
                             textSize="xs"

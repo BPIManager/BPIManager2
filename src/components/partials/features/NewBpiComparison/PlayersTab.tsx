@@ -174,6 +174,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                 <TableRow key={p.userId}>
                   <TableCell className="max-w-40 truncate font-medium">
                     <Button
+                      variant="unstyled"
                       type="button"
                       onClick={() => onSelectUser(p.userId)}
                       truncate

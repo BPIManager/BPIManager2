@@ -12,6 +12,7 @@ export default function FilterChoiceButton({
       type="button"
       variant="outline"
       size="sm"
+      radius="md"
       className={cn("", selected ? "bg-bpim-primary/15" : "", className)}
       height={"auto"}
       borderSide={"all"}

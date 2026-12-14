@@ -30,6 +30,7 @@ function Axis({
       </Text>
       {chips.map((c) => (
         <Button
+          variant="unstyled"
           key={c.key}
           type="button"
           aria-pressed={value[c.key]}

@@ -127,7 +127,6 @@ const SongDetailModalView = ({
                 foreground="muted"
                 hoverForeground="text"
                 height="8"
-                paddingX="md"
                 onClick={edit.onCancelEditing}
                 disabled={edit.isSaving}
               >
@@ -136,10 +135,8 @@ const SongDetailModalView = ({
               <Button
                 variant="primary"
                 size="md"
-                paddingX="xl"
                 onClick={edit.onSave}
                 disabled={!edit.canSave || edit.isSaving}
-                weight="bold"
               >
                 {edit.isSaving ? (
                   <LoadingSpinner size="sm" />
@@ -165,6 +162,7 @@ const SongDetailModalView = ({
                   EX Score
                   {edit.canEdit && !edit.isEditing && (
                     <Button
+                      variant="unstyled"
                       type="button"
                       onClick={edit.onStartEditing}
                       foreground="muted"
@@ -209,10 +207,7 @@ const SongDetailModalView = ({
                 </Text>
               )}
               <Text
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 family="mono"
                 marginTop="xs"
               >
@@ -235,10 +230,8 @@ const SongDetailModalView = ({
                 </Text>
                 <Text
                   as="span"
-                  variant="inherit"
+                  variant="strong-small"
                   marginTop="xs"
-                  size="10px"
-                  weight="bold"
                   color="primary-muted"
                 >
                   {draftBpi != null
@@ -286,10 +279,8 @@ const SongDetailModalView = ({
               </Text>
               <Text
                 as="span"
-                variant="inherit"
+                variant="strong-small"
                 marginTop="xs"
-                size="10px"
-                weight="bold"
                 color="danger-soft"
               >
                 {tFormat("songDetail.untilRank", {

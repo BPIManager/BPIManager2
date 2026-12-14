@@ -34,12 +34,7 @@ export function VersionSelect({
       <Text
         htmlFor={id}
         as="label"
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        tracking="widest"
-        color="muted"
-        transform="uppercase"
+        variant="muted-strong-small"
       >
         Version
       </Text>

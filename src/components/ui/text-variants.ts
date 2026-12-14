@@ -21,13 +21,13 @@ export type TextVariant =
 
 export const TEXT_VARIANTS: Record<TextVariant, string> = {
   inherit: "",
-  body: "text-sm text-bpim-text",
-  muted: "text-sm text-bpim-muted",
+  body: "text-xs text-bpim-text",
+  muted: "text-xs text-bpim-muted",
   supporting: "text-xs text-bpim-muted",
   "supporting-relaxed": "text-xs leading-relaxed text-bpim-muted",
-  caption: "text-[10px] text-bpim-muted",
-  "field-label": "text-[11px] font-bold uppercase text-bpim-muted",
-  "field-hint": "text-[11px] text-bpim-muted",
+  caption: "text-xs text-bpim-muted",
+  "field-label": "text-xs font-bold text-bpim-muted",
+  "field-hint": "text-xs text-bpim-muted",
   strong: "text-sm font-bold text-bpim-text",
   "strong-small": "text-xs font-bold text-bpim-text",
   "muted-strong-small": "text-xs font-bold text-bpim-muted",
@@ -38,6 +38,6 @@ export const TEXT_VARIANTS: Record<TextVariant, string> = {
     "cursor-pointer focus-visible:outline-2 focus-visible:outline-bpim-primary",
   "field-error": "text-sm text-bpim-danger",
   "danger-mark": "text-bpim-danger",
-  eyebrow: "text-[10px] font-bold tracking-widest text-bpim-muted uppercase",
-  "section-eyebrow": "text-sm font-bold uppercase text-bpim-muted",
+  eyebrow: "text-xs font-bold text-bpim-muted",
+  "section-eyebrow": "text-sm font-bold text-bpim-muted",
 };

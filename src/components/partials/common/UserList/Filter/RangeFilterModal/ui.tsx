@@ -141,7 +141,6 @@ const RangeFilterModalBody = ({
           variant="primary"
           size="sm"
           onClick={() => onApply(local)}
-          weight="bold"
         >
           {t("filter.apply")}
         </Button>

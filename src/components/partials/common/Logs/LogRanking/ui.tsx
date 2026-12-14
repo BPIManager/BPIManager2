@@ -123,7 +123,7 @@ const LogRankView = ({
 
         {hideNew.visible && (
           <Inline gap="md" align="center">
-            <Text variant="inherit" size="10px" weight="bold" color="muted">
+            <Text variant="muted-strong-small">
               {t("logs.rank.hideNew")}
             </Text>
             <Switch
@@ -135,7 +135,7 @@ const LogRankView = ({
 
         {newOnly.visible && (
           <Inline gap="md" align="center">
-            <Text variant="inherit" size="10px" weight="bold" color="muted">
+            <Text variant="muted-strong-small">
               {t("logs.rank.versionOvertake.newOnly")}
             </Text>
             <Switch

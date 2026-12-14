@@ -272,6 +272,7 @@ function ThemeCard({
 
   return (
     <Button
+      variant="unstyled"
       onClick={() => onSelect(theme.id)}
       className={cn(
         "",
@@ -330,7 +331,7 @@ function ThemeCard({
         <Text
           style={{ color: preview.text }}
           variant="inherit"
-          size="10px"
+          size="xs"
           weight="bold"
           leading="tight"
           truncate
@@ -365,6 +366,7 @@ function FontCard({
 }) {
   return (
     <Button
+      variant="unstyled"
       onClick={() => onSelect(font.id)}
       className={cn(
         "",

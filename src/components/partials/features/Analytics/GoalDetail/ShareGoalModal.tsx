@@ -81,7 +81,6 @@ export const ShareGoalModal = ({
             size="sm"
             variant="outline"
             noShrink
-            gap="sm"
             onClick={() => handleCopy("id")}
           >
             {copied === "id" ? (
@@ -97,7 +96,6 @@ export const ShareGoalModal = ({
         <Button
           type="button"
           variant="outline"
-          gap="sm"
           onClick={() => handleCopy("link")}
         >
           {copied === "link" ? (

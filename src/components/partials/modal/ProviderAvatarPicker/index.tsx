@@ -161,6 +161,7 @@ function PickerBody({
           const isActive = c.providerId === activeId;
           return (
             <Button
+              variant="unstyled"
               key={c.providerId}
               type="button"
               onClick={() => setSelectedId(c.providerId)}
@@ -196,7 +197,6 @@ function PickerBody({
           disabled={!active}
           onClick={() => active && onSelect(active.url)}
           size="lg"
-          weight="bold"
         >
           {t("settings.profile.avatar.picker.apply")}
         </Button>

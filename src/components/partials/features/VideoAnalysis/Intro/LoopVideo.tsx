@@ -82,6 +82,7 @@ export default function LoopVideo({
         className="h-full w-full object-cover object-top"
       />
       <Button
+        variant="unstyled"
         type="button"
         onClick={() => setChoice(wantPlay ? "pause" : "play")}
         aria-label={

@@ -74,6 +74,7 @@ export function SelectedSections({
             )}
             {s.sections.slice(0, MAX_SECTIONS).map((section) => (
               <Button
+                variant="unstyled"
                 key={section.from}
                 type="button"
                 onClick={() => onMeasure(section.from)}

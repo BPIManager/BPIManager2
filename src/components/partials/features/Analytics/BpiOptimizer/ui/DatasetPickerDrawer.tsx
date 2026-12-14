@@ -51,6 +51,7 @@ const DatasetPickerDrawer = ({
           paddingX="xl"
         >
           <Button
+            variant="unstyled"
             type="button"
             onClick={() => handlePick("self-best")}
             className={cn(
@@ -93,6 +94,7 @@ const DatasetPickerDrawer = ({
 
           {REVERSED_VERSIONS.map((v) => (
             <Button
+              variant="unstyled"
               key={v.num}
               type="button"
               onClick={() => handlePick(v.num)}

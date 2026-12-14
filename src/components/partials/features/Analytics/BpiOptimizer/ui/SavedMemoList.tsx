@@ -87,6 +87,7 @@ const SavedMemoList = ({
           const Icon = STATUS_FILTER_ICONS[filter];
           return (
             <Button
+              variant="unstyled"
               key={filter}
               type="button"
               onClick={() => setStatusFilter(filter)}
@@ -206,10 +207,7 @@ const SavedMemoList = ({
             {steps.length > 0 && (
               <Inline gap="md" align="center">
                 <Text
-                  variant="inherit"
-                  size="11px"
-                  weight="bold"
-                  color="muted"
+                  variant="muted-strong-small"
                   family="mono"
                   noShrink
                 >

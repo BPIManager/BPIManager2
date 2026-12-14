@@ -91,10 +91,7 @@ const HistoricalComparison = ({
           <Inline gap="md" align="center" noShrink>
             <HistoryIcon className="size-3 text-bpim-muted" />
             <Text
-              variant="inherit"
-              size="11px"
-              weight="bold"
-              color="muted"
+              variant="muted-strong-small"
               family="mono"
             >
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
@@ -135,6 +132,7 @@ const HistoricalComparison = ({
           </Inline>
           {selectedDate && (
             <Button
+              variant="unstyled"
               onClick={() => onDateSelect(null)}
               foreground="muted"
               hoverForeground="danger"
@@ -159,9 +157,7 @@ const HistoricalComparison = ({
         >
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="muted-40"
           >
             {t("dashboard.currentBpi.setDateHint")}
@@ -315,11 +311,7 @@ const CurrentBpiCard = ({
         </div>
         <Stack gap="xs">
           <Text
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            color="muted"
-            tracking="widest"
+            variant="muted-strong-small"
           >
             {t("dashboard.currentBpi.estimatedRank")}
           </Text>
@@ -341,11 +333,7 @@ const CurrentBpiCard = ({
           areaRank.totalInArea != null && (
             <Stack gap="xs">
               <Text
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="muted"
-                tracking="widest"
+                variant="muted-strong-small"
               >
                 {areaRank.area}
               </Text>

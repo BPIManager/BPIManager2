@@ -42,7 +42,7 @@ const SongRow = ({
     <Text
       style={{ color: "rgba(255,255,255,0.5)" }}
       variant="inherit"
-      size="10px"
+      size="xs"
       family="mono"
       noShrink
       tabular
@@ -60,7 +60,7 @@ const SongRow = ({
     <Text
       style={{ color: "rgba(255,255,255,0.35)" }}
       variant="inherit"
-      size="10px"
+      size="xs"
       family="mono"
       noShrink
       tabular
@@ -69,11 +69,9 @@ const SongRow = ({
     </Text>
     <Text
       as="span"
-      variant="inherit"
+      variant="strong-small"
       noShrink
       family="mono"
-      size="10px"
-      weight="bold"
       color="emerald-400"
     >
       +{song.margin}

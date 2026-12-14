@@ -9,6 +9,7 @@ interface SortButtonProps {
 function SortButton({ active, icon, label, onClick }: SortButtonProps) {
   return (
     <Button
+      variant="unstyled"
       onClick={onClick}
       display={"flex"}
       align={"center"}

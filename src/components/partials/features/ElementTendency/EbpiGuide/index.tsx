@@ -36,7 +36,6 @@ function EbpiGuide() {
           borderColor="default"
           noShrink
           size="lg"
-          weight="bold"
         >
           <CircleHelp className="h-4 w-4" aria-hidden="true" />
           eBPIとは？

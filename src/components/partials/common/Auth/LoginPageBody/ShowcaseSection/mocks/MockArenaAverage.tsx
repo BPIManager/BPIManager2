@@ -64,10 +64,7 @@ export const MockArenaAverage = () => {
                   <TableCell className="p-2">
                     <Stack gap="micro">
                       <Text
-                        variant="inherit"
-                        size="11px"
-                        weight="bold"
-                        color="text"
+                        variant="strong-small"
                         truncate
                       >
                         {row.title}
@@ -100,7 +97,7 @@ export const MockArenaAverage = () => {
                         <Stack gap="none" align="center">
                           <Text
                             variant="inherit"
-                            size="11px"
+                            size="xs"
                             weight="black"
                             leading="tight"
                             family="mono"
@@ -130,7 +127,7 @@ export const MockArenaAverage = () => {
                     <Stack gap="none" align="center">
                       <Text
                         variant="inherit"
-                        size="11px"
+                        size="xs"
                         weight="black"
                         leading="tight"
                         family="mono"

@@ -29,10 +29,7 @@ const UseOptionField = ({
   if (!onChange)
     return value ? (
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        color="muted"
+        variant="muted-strong-small"
         family="mono"
       >
         {value}
@@ -107,7 +104,7 @@ const HistoryRecordCard = ({
       <Inline gap="none" align="center" justify="between">
         <Inline foreground="muted" gap="sm" align="center">
           <Calendar className="h-3 w-3" />
-          <Text variant="inherit" size="10px" weight="bold" family="mono">
+          <Text variant="inherit" size="xs" weight="bold" family="mono">
             {dayjs(record.lastPlayed).tz().format("YYYY/MM/DD HH:mm")}
           </Text>
           <UseOptionField
@@ -147,10 +144,7 @@ const HistoryRecordCard = ({
           </Text>
           {notes != null ? (
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              color="muted"
+              variant="muted-strong-small"
               family="mono"
               marginTop="micro"
             >
@@ -159,10 +153,7 @@ const HistoryRecordCard = ({
             </Text>
           ) : (
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              color="muted"
+              variant="muted-strong-small"
               family="mono"
             >
               BPI: {(record.bpi || -15).toFixed(2)}
@@ -170,10 +161,7 @@ const HistoryRecordCard = ({
           )}
           {maxScore != null && maxScore > 0 && (
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              color="muted"
+              variant="muted-strong-small"
               family="mono"
             >
               {djRankText("current", record.exScore, maxScore)} /{" "}
@@ -204,10 +192,8 @@ const HistoryRecordCard = ({
           ) : (
             <>
               <Text
-                variant="inherit"
-                size="10px"
+                variant="body"
                 weight="black"
-                color="text"
                 transform="uppercase"
               >
                 {record.clearState || "NO PLAY"}

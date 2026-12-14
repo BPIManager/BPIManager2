@@ -151,7 +151,7 @@ function ArenaRankComparison({
                       border: `1px solid ${color.border}`,
                     }}
                     variant="inherit"
-                    size="10px"
+                    size="xs"
                     weight="black"
                   >
                     {entry.rank}

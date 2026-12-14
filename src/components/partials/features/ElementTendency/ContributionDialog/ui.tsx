@@ -102,6 +102,7 @@ function SortHeader({
         const isActive = sort.key === key;
         return (
           <Button
+            variant="unstyled"
             key={key}
             type="button"
             onClick={() => onSort(key)}

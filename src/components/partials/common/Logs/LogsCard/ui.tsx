@@ -49,7 +49,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               marginBottom="xs"
             >
               <Calendar className="w-3 h-3" />
-              <Text mdSize="xs" variant="inherit" size="10px" weight="bold">
+              <Text mdSize="xs" variant="inherit" size="xs" weight="bold">
                 {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
               </Text>
             </Inline>
@@ -92,9 +92,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               {log.songCount}
             </Text>
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
+              variant="strong-small"
               color="subtle"
               tracking="tighter"
             >
@@ -108,12 +106,8 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
         <Stack gap="sm">
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            tracking="display-tight"
+            variant="strong-small"
             color="subtle"
-            transform="uppercase"
           >
             Top Updates
           </Text>

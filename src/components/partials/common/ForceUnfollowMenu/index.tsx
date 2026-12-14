@@ -72,6 +72,7 @@ const ForceUnfollowMenu = ({
           className="w-auto border-bpim-border bg-bpim-surface-2 p-1"
         >
           <Button
+            variant="unstyled"
             textSize="sm"
             foreground="danger"
             hoverBackground="overlay-base"

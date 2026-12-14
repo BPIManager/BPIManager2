@@ -49,8 +49,6 @@ const AvatarSection = ({
             hoverBackground="overlay-muted"
             hoverForeground="primary"
             height="7"
-            paddingX="lg"
-            weight="bold"
           >
             {t("settings.profile.avatar.useService")}
           </Button>
@@ -62,8 +60,6 @@ const AvatarSection = ({
             hoverBackground="overlay-muted"
             hoverForeground="primary"
             height="7"
-            paddingX="lg"
-            weight="bold"
           >
             {t("settings.profile.avatar.random")}
           </Button>
@@ -76,7 +72,6 @@ const AvatarSection = ({
             marginLeft="auto"
             height="7"
             noShrink
-            weight="bold"
           >
             {t("settings.profile.avatar.upload")}
           </Button>

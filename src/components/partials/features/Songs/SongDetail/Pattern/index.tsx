@@ -233,6 +233,7 @@ function PatternTab({
             </Text>
             {(["score", "upvote"] as const).map((s) => (
               <Button
+                variant="unstyled"
                 key={s}
                 onClick={() => setSortBy(s)}
                 className={`${sortBy === s ? "border-bpim-text" : ""}`}

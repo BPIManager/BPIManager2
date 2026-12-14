@@ -57,6 +57,7 @@ function SimilarSongRow({
     "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
   return onOpen ? (
     <Button
+      variant="unstyled"
       type="button"
       onClick={onOpen}
       display={"flex"}

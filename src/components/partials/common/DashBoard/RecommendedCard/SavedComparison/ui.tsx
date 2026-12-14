@@ -64,7 +64,7 @@ const SavedComparisonRow = ({
           >
             {String(row.difficulty).charAt(0).toUpperCase()}
           </Badge>
-          <Text variant="inherit" size="10px" weight="bold" color="muted">
+          <Text variant="muted-strong-small">
             ☆{row.difficultyLevel}
           </Text>
         </Inline>

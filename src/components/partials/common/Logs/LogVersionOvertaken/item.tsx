@@ -60,9 +60,7 @@ const VersionOvertakeRankItem = ({
               {String(item.difficulty || "").slice(0, 1)}
             </Text>
             <Text
-              variant="inherit"
-              size="10px"
-              weight="bold"
+              variant="strong-small"
               color="subtle"
               family="mono"
             >
@@ -148,7 +146,7 @@ const VersionOvertakeRankItem = ({
                   <Text
                     opacity={80}
                     variant="inherit"
-                    size="10px"
+                    size="xs"
                     marginEnd="micro"
                   >
                     +

@@ -227,11 +227,12 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             paddingY="sm"
             border="default"
           >
-            <Text variant="inherit" size="10px" weight="bold" color="subtle">
+            <Text variant="strong-small" color="subtle">
               {t("dashboard.ranking.neighbor")}
             </Text>
             {NEIGHBOR_OPTIONS.map((opt) => (
               <Button
+                variant="unstyled"
                 key={opt}
                 onClick={() => setNeighborN(opt)}
                 textSize={"10px"}

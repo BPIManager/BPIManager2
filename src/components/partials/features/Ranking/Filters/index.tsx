@@ -49,12 +49,7 @@ const RankingFilters = ({
         <Stack gap="xs" grow>
           <Text
             as="label"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            tracking="widest"
-            color="muted"
-            transform="uppercase"
+            variant="muted-strong-small"
           >
             Version
           </Text>
@@ -75,12 +70,7 @@ const RankingFilters = ({
         <Stack gap="xs" grow>
           <Text
             as="label"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            tracking="widest"
-            color="muted"
-            transform="uppercase"
+            variant="muted-strong-small"
           >
             Category
           </Text>
@@ -112,12 +102,7 @@ const RankingFilters = ({
           <Stack gap="xs" grow>
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               {t("ranking.filter.area")}
             </Text>
@@ -142,12 +127,7 @@ const RankingFilters = ({
           <Stack gap="xs" grow>
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               {t("ranking.filter.arenaClass")}
             </Text>

@@ -51,6 +51,7 @@ const SubTabBar = ({
             : t("rivals.table.analysis");
         return (
           <Button
+            variant="unstyled"
             key={tab}
             onClick={() => onTabChange(tab)}
             className={cn("", subTab === tab ? "bg-bpim-primary/15" : "")}

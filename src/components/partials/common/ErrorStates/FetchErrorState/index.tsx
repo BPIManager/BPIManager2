@@ -104,10 +104,8 @@ const FetchErrorState = ({
             paddingX="md"
             paddingY="micro"
             className="rounded bg-bpim-danger/10"
-            variant="inherit"
+            variant="strong-small"
             as="code"
-            size="10px"
-            weight="bold"
             color="danger"
             family="mono"
             marginTop="md"
@@ -120,14 +118,10 @@ const FetchErrorState = ({
           <div className="mt-4 w-full text-left">
             <Text
               as="label"
-              variant="inherit"
+              variant="strong-small"
               marginBottom="xs"
               marginStart="xs"
               display="block"
-              size="10px"
-              weight="bold"
-              transform="uppercase"
-              tracking="wider"
               color="subtle"
             >
               Error Details:
@@ -168,7 +162,6 @@ const FetchErrorState = ({
               size="sm"
               borderColor="default"
               hoverBackground="overlay-muted"
-              paddingX="3xl"
             >
               <Link href={homeHref}>{t("common.error.backHome")}</Link>
             </Button>

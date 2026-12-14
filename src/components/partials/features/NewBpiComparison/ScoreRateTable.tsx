@@ -95,9 +95,8 @@ export default function ScoreRateTable({
                 {row.isBpi0Anchor && (
                   <Text
                     as="span"
-                    variant="inherit"
+                    variant="body"
                     marginStart="xs"
-                    size="10px"
                     color="muted-foreground"
                   >
                     ({t("newBpi.chart.table.bpi0Anchor")})

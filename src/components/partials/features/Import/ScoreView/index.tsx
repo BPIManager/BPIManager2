@@ -172,10 +172,8 @@ const ScoreImportView = (props: ScoreImportProps) => {
           <Button
             variant="primary"
             size="lg"
-            paddingX="4xl"
             disabled={props.isProcessing || !!csvVersionError}
             onClick={props.onStartImport}
-            weight="bold"
             responsiveWidth="sm"
           >
             {props.isProcessing ? (

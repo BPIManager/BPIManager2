@@ -2143,9 +2143,18 @@ export function getLayoutStyleClasses({
     background && layoutBackgroundClasses[background],
     hoverBackground && layoutHoverBackgroundClasses[hoverBackground],
     radius && layoutRadiusClasses[radius],
-    border && layoutBorderClasses[border],
+    border &&
+      (borderSide && borderSide !== "all" && border !== "none"
+        ? layoutBorderClasses[border].replace(/^border(?:-2)? /, "")
+        : layoutBorderClasses[border]),
     borderColor && layoutBorderColorClasses[borderColor],
-    borderSide && layoutBorderSideClasses[borderSide],
+    borderSide &&
+      (border === "strong" && borderSide !== "all"
+        ? layoutBorderSideClasses[borderSide]
+            .split(" ")
+            .map((side) => `${side}-2`)
+            .join(" ")
+        : layoutBorderSideClasses[borderSide]),
     borderStyle && layoutBorderStyleClasses[borderStyle],
     shadow && layoutShadowClasses[shadow],
     backdropBlur && layoutBackdropBlurClasses[backdropBlur],

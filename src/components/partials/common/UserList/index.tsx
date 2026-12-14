@@ -88,6 +88,7 @@ const UserRecommendationList = () => {
               </div>
               {o === "distance" && (
                 <Button
+                  variant="unstyled"
                   onClick={handleShuffle}
                   borderSide="all"
                   borderColor="default"

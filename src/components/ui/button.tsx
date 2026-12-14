@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/complex/typography/text";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent bg-clip-padding text-xs font-bold whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
@@ -42,12 +42,12 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 px-2 text-xs in-data-[slot=button-group]:rounded-control has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 px-2.5 text-xs in-data-[slot=button-group]:rounded-control has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        md: "h-8 gap-1.5 px-2.5 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        lg: "h-9 gap-1.5 px-3 text-base has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
-        xl: "h-12 gap-2 px-5 text-lg has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+          "h-8 gap-1.5 px-3",
+        xs: "h-6 gap-1.5 px-2 in-data-[slot=button-group]:rounded-control",
+        sm: "h-7 gap-1.5 px-3 in-data-[slot=button-group]:rounded-control",
+        md: "h-8 gap-1.5 px-3",
+        lg: "h-9 gap-1.5 px-3",
+        xl: "h-12 gap-1.5 px-4",
         icon: "size-8",
         "icon-xs":
           "size-6 in-data-[slot=button-group]:rounded-control [&_svg:not([class*='size-'])]:size-3",
@@ -374,15 +374,16 @@ function Button({
   variant = "primary",
   size = "md",
   asChild = false,
-  weight = "medium",
+  weight,
   fullWidth = false,
   responsiveWidth,
   shape,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> &
+  Omit<VariantProps<typeof buttonVariants>, "variant"> &
   ButtonLayoutProps & {
     asChild?: boolean;
+    variant?: VariantProps<typeof buttonVariants>["variant"] | "unstyled";
     weight?: keyof typeof buttonWeightClasses;
     fullWidth?: boolean;
     responsiveWidth?: keyof typeof buttonResponsiveWidthClasses;
@@ -396,16 +397,22 @@ function Button({
     Object.entries(rest).filter(([key]) => !buttonLayoutPropNames.has(key)),
   ) as React.ComponentProps<"button">;
   const Comp = asChild ? Slot.Root : "button";
+  const resolvedWeight = weight ?? (variant === "unstyled" ? undefined : "bold");
 
   return (
     <Comp
       data-slot="button"
       data-variant={variant}
-      data-size={size}
-      data-weight={weight}
+      data-size={variant === "unstyled" ? undefined : size}
+      data-weight={resolvedWeight}
       className={cn(
-        buttonVariants({ variant, size, className }),
-        buttonWeightClasses[weight],
+        variant === "unstyled"
+          ? cn(
+              "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+              className,
+            )
+          : buttonVariants({ variant, size, className }),
+        resolvedWeight && buttonWeightClasses[resolvedWeight],
         shape && buttonShapeClasses[shape],
         fullWidth && "w-full",
         responsiveWidth && buttonResponsiveWidthClasses[responsiveWidth],

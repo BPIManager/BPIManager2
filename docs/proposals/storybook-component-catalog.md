@@ -2,6 +2,8 @@
 
 `feat/storybook` の既存 UI と移行候補を追跡する。区分は UI の役割で決める。比較ページ上段に提案の見本、下段に現行実装と置き換え後を並べる。画面幅が狭い場合は同じ事例内で現行と提案を上下に表示する。すべての比較と見た目の確認を経て、既存画面へ適用する。
 
+文字とボタンの基準は `docs/design-guidelines/typography.md` と `spacing.md` を正本とする。以下の棚卸しにある旧クラスや件数は移行前の記録であり、共通variantの現在の見た目を示すものではない。
+
 ## 区分と決定状況
 
 | 区分       | 比較ページ                                                                                                                     | 見た目確認待ちの提案                                                                                    | 追加比較が必要な主な部品                                              |
@@ -109,7 +111,7 @@ Storybook の [Text](../../src/components/ui/complex/typography/text.stories.tsx
 - 全体ランキング、楽曲モーダルの全体・ライバルランキング、楽曲詳細のランキングで `VirtualList` を使う。全体の総合 BPI、楽曲ごとの EX / BPI・EX / %、スコア差、表示中のユーザーの強調、自分の順位への移動を維持する。
 - ライバル一覧と「ライバルを探す」は `RivalCard` を使う。勝敗、コメント、並べ替え対象の BPI と差は各画面のデータで表示する。
 - フィルタグループのラベルは `FilterField` にまとめ、ダッシュボードと AAA 達成難易度表の「バージョン」「レベル」は共通の翻訳を参照する。
-- スコア登録案内は、サブボタン内でアイコン・ラベル・キャプションを縦に並べる。
+- スコア登録案内は、サブボタンを1項目ずつ縦に並べ、各行にアイコン・タイトル・ラベルを横に配置する。
 - 説明ポップオーバーの候補は `complex/dialog/help-tooltip.tsx`。読み上げラベルを props で受け取り、表示位置はポップオーバーの衝突回避に任せる。[HelpTooltip](../../src/components/ui/complex/dialog/help-tooltip.tsx)
 - ルート間の移動は `LinkTabs`、ページ内のパネル切り替えは `PanelTabs`、絞り込み条件の選択は `SegmentedControl` を提案する。既存の shadcn の `ui/tabs.tsx` はプリミティブとして使う。[LinkTabs](../../src/components/ui/complex/navigation/link-tabs.tsx)・[PanelTabs](../../src/components/ui/complex/navigation/panel-tabs.tsx)・[SegmentedControl](../../src/components/ui/complex/filter/segmented-control.tsx)
 

@@ -123,10 +123,7 @@ const Legend = ({
         <Inline asChild align="center" gap="xs">
           <Text
             key={seg.key}
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            color="muted"
+            variant="muted-strong-small"
           >
             <Text
               variant="inherit"

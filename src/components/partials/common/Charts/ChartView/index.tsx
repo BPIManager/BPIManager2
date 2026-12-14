@@ -379,6 +379,7 @@ function ChartView({
                   </svg>
                   {colPins.map((p) => (
                     <Button
+                      variant="unstyled"
                       key={`${p.measure}-${p.pos}`}
                       type="button"
                       aria-label={`${formatSpot(p)}のコメント${p.count}件`}

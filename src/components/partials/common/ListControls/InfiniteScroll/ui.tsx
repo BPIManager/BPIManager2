@@ -76,12 +76,8 @@ function InfiniteScrollContainer<T>({
         )}
         {!isLoadingMore && isReachingEnd && items.length > 0 && (
           <Text
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="subtle"
-            tracking="wider"
-            transform="uppercase"
           >
             {t("common.allDataLoaded")}
           </Text>

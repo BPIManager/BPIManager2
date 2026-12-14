@@ -37,6 +37,7 @@ const PieTooltipContent = ({
       </Text>
       {action && (
         <Button
+          variant="unstyled"
           type="button"
           onClick={action.onClick}
           display="block"

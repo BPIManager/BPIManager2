@@ -30,6 +30,7 @@ function LoginPanel() {
   return (
     <>
       <Button
+        variant="unstyled"
         type="button"
         onClick={open}
         className={cn(PANEL_CN, "")}

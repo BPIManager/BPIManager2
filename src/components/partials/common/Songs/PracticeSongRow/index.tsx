@@ -85,6 +85,7 @@ function PracticeSongRow({
     <li>
       {onOpen ? (
         <Button
+          variant="unstyled"
           type="button"
           onClick={onOpen}
           display={"flex"}

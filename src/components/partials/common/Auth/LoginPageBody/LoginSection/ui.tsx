@@ -53,6 +53,7 @@ const LoginSection = () => {
   return (
     <div className="mx-auto w-full max-w-sm">
       <Button
+        variant="unstyled"
         onClick={() => authActions.signInWithGoogle()}
         position="relative"
         background="white"
@@ -89,11 +90,7 @@ const LoginSection = () => {
         <div className="flex-1 border-t border-bpim-border" />
         <Text
           as="span"
-          variant="inherit"
-          size="11px"
-          weight="bold"
-          transform="uppercase"
-          tracking="wider"
+          variant="strong-small"
           color="muted-dim"
         >
           {t("login.or")}
@@ -103,6 +100,7 @@ const LoginSection = () => {
 
       <Grid gap="lg" columns={2}>
         <Button
+          variant="unstyled"
           onClick={() => authActions.signInWithTwitter()}
           borderSide="all"
           borderColor="default"
@@ -124,6 +122,7 @@ const LoginSection = () => {
           <Text variant="strong">X</Text>
         </Button>
         <Button
+          variant="unstyled"
           onClick={() => authActions.signInWithLINE()}
           borderColor="line-soft"
           background="line-faint"
@@ -153,6 +152,7 @@ const LoginSection = () => {
           </Text>
         </Button>
         <Button
+          variant="unstyled"
           onClick={() => setIsEmailModalOpen(true)}
           borderSide="all"
           borderColor="default"
@@ -184,10 +184,9 @@ const LoginSection = () => {
 
       <Text
         as="p"
-        variant="inherit"
+        variant="body"
         marginTop="2xl"
         align="center"
-        size="11px"
         leading="relaxed"
         color="muted-soft"
       >

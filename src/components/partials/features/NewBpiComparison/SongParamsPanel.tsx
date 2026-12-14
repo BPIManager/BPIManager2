@@ -40,7 +40,7 @@ const ParamItem = ({
 }) => (
   <Stack gap="micro" radius="md" surface="raised" padding="md">
     <Inline asChild gap="xs" align="center">
-      <Text as="span" variant="inherit" size="11px" color="muted-foreground">
+      <Text as="span" variant="body" color="muted-foreground">
         {label}
         <HelpTooltip label={label}>{hint}</HelpTooltip>
         {badge && (
@@ -68,10 +68,8 @@ const Group = ({
   <>
     <Text
       as="p"
-      variant="inherit"
+      variant="strong-small"
       marginBottom="xs"
-      size="11px"
-      weight="bold"
       color={titleClass}
     >
       {title}

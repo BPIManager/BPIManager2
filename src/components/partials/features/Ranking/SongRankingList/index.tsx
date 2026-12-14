@@ -111,6 +111,7 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
 
   return (
     <Button
+      variant="unstyled"
       type="button"
       textAlign="left"
       onClick={() => onClick(entry)}
@@ -266,12 +267,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           <Stack style={{ minWidth: 90 }} gap="xs">
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               Level
             </Text>
@@ -293,12 +289,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           <Stack gap="xs" grow>
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               Sort
             </Text>
@@ -319,12 +310,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           <Stack gap="xs" grow>
             <Text
               as="label"
-              variant="inherit"
-              size="10px"
-              weight="bold"
-              tracking="widest"
-              color="muted"
-              transform="uppercase"
+              variant="muted-strong-small"
             >
               Search
             </Text>

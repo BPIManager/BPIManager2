@@ -236,7 +236,6 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
           marginTop="xs"
           disabledOpacity={40}
           fullWidth
-          weight="bold"
         >
           保存
         </Button>

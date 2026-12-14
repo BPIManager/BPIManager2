@@ -28,7 +28,7 @@ export const YearGrid = ({
         as="p"
         variant="inherit"
         marginBottom="md"
-        size="10px"
+        size="xs"
         weight="bold"
         tracking="display"
         transform="uppercase"
@@ -43,6 +43,7 @@ export const YearGrid = ({
             version === currentVersion;
           return (
             <Button
+              variant="unstyled"
               key={y}
               onClick={() => onYearClick(y)}
               textSize="xs"

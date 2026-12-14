@@ -199,7 +199,6 @@ const RivalComparisonModal = ({
                 height="12.5"
                 activeScale="sm"
                 fullWidth
-                weight="bold"
               >
                 <Link href={`/users/${rivalId}`}>
                   <Inline gap="md" align="center" justify="center">
@@ -243,7 +242,6 @@ const RivalComparisonModal = ({
                 height="12.5"
                 activeScale="sm"
                 fullWidth
-                weight="bold"
               >
                 <Link href={`/users/${rivalId}`}>
                   <Inline gap="md" align="center" justify="center">

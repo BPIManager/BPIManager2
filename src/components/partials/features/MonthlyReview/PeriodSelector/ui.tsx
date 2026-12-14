@@ -66,6 +66,7 @@ const PeriodSelectorUI = ({
     <Popover>
       <PopoverTrigger asChild>
         <Button
+          variant="unstyled"
           right="4"
           top="4"
           position="fixed"
@@ -105,7 +106,7 @@ const PeriodSelectorUI = ({
             as="p"
             variant="inherit"
             marginBottom="md"
-            size="10px"
+            size="xs"
             weight="bold"
             tracking="display"
             transform="uppercase"
@@ -115,6 +116,7 @@ const PeriodSelectorUI = ({
           <Inline gap="md" align="stretch">
             {(["month", "year", "all"] as const).map((g) => (
               <Button
+                variant="unstyled"
                 key={g}
                 onClick={() => onGranularityChange(g)}
                 textSize="xs"
@@ -140,7 +142,7 @@ const PeriodSelectorUI = ({
             as="p"
             variant="inherit"
             marginBottom="md"
-            size="10px"
+            size="xs"
             weight="bold"
             tracking="display"
             transform="uppercase"
@@ -150,6 +152,7 @@ const PeriodSelectorUI = ({
           <Inline gap="sm" wrap align="stretch">
             {([...IIDX_VERSIONS] as string[]).map((v) => (
               <Button
+                variant="unstyled"
                 key={v}
                 onClick={() => onVersionChange(v)}
                 textSize="xs"
@@ -177,7 +180,7 @@ const PeriodSelectorUI = ({
             <Text
               style={{ color: "rgba(255,255,255,0.25)" }}
               variant="inherit"
-              size="10px"
+              size="xs"
             >
               {t("monthlyReview.period.loading")}
             </Text>
@@ -187,7 +190,7 @@ const PeriodSelectorUI = ({
             <Text
               style={{ color: "rgba(255,255,255,0.25)" }}
               variant="inherit"
-              size="10px"
+              size="xs"
             >
               {t("monthlyReview.period.noData")}
             </Text>

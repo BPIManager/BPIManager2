@@ -266,10 +266,7 @@ export const ContributionList = ({
                     </Inline>
                   ) : (
                     <Text
-                      variant="inherit"
-                      size="10px"
-                      weight="bold"
-                      color="muted"
+                      variant="muted-strong-small"
                     >
                       {t("dashboard.currentBpi.ratchetHistory.initialEntry")}
                     </Text>

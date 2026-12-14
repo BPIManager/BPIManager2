@@ -166,7 +166,6 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                         <>
                           <Button
                             size="sm"
-                            paddingX="lg"
                             onClick={() => handleApprove(r)}
                           >
                             {t("notifications.requests.approve")}
@@ -174,7 +173,6 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                           <Button
                             size="sm"
                             variant="outline"
-                            paddingX="lg"
                             onClick={() => handleReject(r)}
                           >
                             {t("notifications.requests.reject")}
@@ -199,7 +197,6 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       <Button
                         size="sm"
                         variant="outline"
-                        paddingX="lg"
                         onClick={() => setRevokeTarget(f)}
                       >
                         {t("viewPermissions.revoke")}

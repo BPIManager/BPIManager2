@@ -18,12 +18,8 @@ const StatCard = ({ label, value, accent }: StatCardProps) => (
     paddingY="xl"
   >
     <Text
-      variant="inherit"
-      size="10px"
+      variant="caption"
       weight="black"
-      color="muted"
-      tracking="widest"
-      transform="uppercase"
     >
       {label}
     </Text>

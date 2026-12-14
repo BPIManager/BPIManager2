@@ -254,6 +254,7 @@ const RivalsSectionUI = ({
 
                 {visible < rivals.length && (
                   <Button
+                    variant="unstyled"
                     onClick={() => setVisible((v) => v + PAGE)}
                     textSize="xs"
                     transition="colors"

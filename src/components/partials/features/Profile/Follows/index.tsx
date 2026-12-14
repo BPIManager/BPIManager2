@@ -116,9 +116,7 @@ export default function FollowPage({
                   size="sm"
                   height="8"
                   noShrink
-                  paddingX="xl"
                   onClick={() => setIsPermissionsOpen(true)}
-                  weight="bold"
                 >
                   {t("common.manage")}
                 </Button>

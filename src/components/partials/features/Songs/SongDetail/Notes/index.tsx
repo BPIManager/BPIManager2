@@ -102,7 +102,6 @@ function Notes({ songId, onSpot }: NotesProps) {
                 disabled={!composeBody.trim() || submitting}
                 onClick={handleSubmit}
                 disabledOpacity={40}
-                weight="bold"
               >
                 投稿する
               </Button>

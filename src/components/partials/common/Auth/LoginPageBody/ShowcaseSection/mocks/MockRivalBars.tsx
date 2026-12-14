@@ -68,9 +68,7 @@ export const MockRivalBars = () => {
                         justify="center"
                       >
                         <Text
-                          variant="inherit"
-                          size="10px"
-                          weight="bold"
+                          variant="strong-small"
                           color="white"
                         >
                           {r.win}
@@ -94,9 +92,7 @@ export const MockRivalBars = () => {
                         justify="center"
                       >
                         <Text
-                          variant="inherit"
-                          size="10px"
-                          weight="bold"
+                          variant="strong-small"
                           color="white"
                         >
                           {r.lose}

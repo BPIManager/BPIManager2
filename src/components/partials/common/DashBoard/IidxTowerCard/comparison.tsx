@@ -149,6 +149,7 @@ function IidxTowerComparisonCard({
         <Inline gap="xs" align="stretch">
           {PERIODS.map((p) => (
             <Button
+              variant="unstyled"
               key={p.days}
               onClick={() => setPeriodDays(p.days)}
               radius={"base"}
@@ -179,6 +180,7 @@ function IidxTowerComparisonCard({
       <Inline gap="md" align="stretch" marginBottom="xl">
         {GRANULARITIES.map((g) => (
           <Button
+            variant="unstyled"
             key={g.value}
             onClick={() => setGranularity(g.value)}
             className={`${

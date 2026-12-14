@@ -54,10 +54,8 @@ const StatHeader = ({
       <Inline gap="none" align="end" justify="between">
         <div>
           <Text
-            variant="inherit"
+            variant="strong-small"
             as="h4"
-            size="10px"
-            weight="bold"
             color="subtle"
             marginBottom="xs"
           >
@@ -76,8 +74,7 @@ const StatHeader = ({
             </Text>
             <Text
               as="p"
-              variant="inherit"
-              size="10px"
+              variant="body"
               opacity={70}
               color={color}
             >
@@ -257,11 +254,8 @@ const IidxTowerCard = ({
     <DashboardCard>
       <Inline gap="none" align="start" justify="between" marginBottom="xl">
         <Text
-          variant="inherit"
+          variant="muted-strong-small"
           as="p"
-          size="10px"
-          weight="bold"
-          color="muted"
           marginTop="xs"
         >
           {t("dashboard.iidxTower.lastPlayed")}:{" "}
@@ -270,6 +264,7 @@ const IidxTowerCard = ({
         <Inline gap="xs" align="stretch">
           {PERIODS.map((p) => (
             <Button
+              variant="unstyled"
               key={p.days}
               onClick={() => setPeriodDays(p.days)}
               radius={"base"}
@@ -425,6 +420,7 @@ const IidxTowerCard = ({
 
       <Inline gap="none" align="center" justify="end" marginTop="md">
         <Button
+          variant="unstyled"
           onClick={() => setIsExpanded(!isExpanded)}
           background="surface-3"
           textSize="10px"

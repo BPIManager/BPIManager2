@@ -68,10 +68,7 @@ export default function AnnouncementBell() {
             >
               <Text
                 className="absolute -top-0.5 -right-0.5 h-4.5 min-w-4.5 bg-bpim-primary ring-2 ring-bpim-bg"
-                variant="inherit"
-                size="10px"
-                weight="bold"
-                color="text"
+                variant="strong-small"
                 family="mono"
               >
                 {badge}
@@ -146,9 +143,7 @@ function AnnouncementBody({
           <Text
             dateTime={a.publishedAt}
             as="time"
-            variant="inherit"
-            size="11px"
-            color="muted"
+            variant="caption"
           >
             {new Date(a.publishedAt).toLocaleDateString(locale)}
           </Text>

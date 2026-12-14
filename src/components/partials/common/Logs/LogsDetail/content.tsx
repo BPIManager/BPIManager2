@@ -283,7 +283,6 @@ const LogsDetailContent = ({
                 hoverBackground="overlay-muted"
                 paddingX="xl"
                 onClick={() => setIsModalOpen(true)}
-                weight="bold"
               >
                 <XIcon className="mr-2 h-4 w-4" />
                 {t("logs.detail.share")}

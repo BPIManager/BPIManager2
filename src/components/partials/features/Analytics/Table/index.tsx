@@ -61,6 +61,7 @@ const SubTabBar = ({
             : t("analyticsTable.analysis");
         return (
           <Button
+            variant="unstyled"
             key={tab}
             onClick={() => onTabChange(tab)}
             className={cn("", subTab === tab ? "bg-bpim-primary/15" : "")}
@@ -90,6 +91,7 @@ const SubTabBar = ({
       })}
       {onDownloadCsv && (
         <Button
+          variant="unstyled"
           onClick={onDownloadCsv}
           textSize="xs"
           foreground="muted"
@@ -246,6 +248,7 @@ const AnalyticsComparisonTable = ({
             })}
           </Text>
           <Button
+            variant="unstyled"
             type="button"
             onClick={() => updateParams({ bestVersion: undefined })}
             aria-label={translate("common.cancel")}

@@ -25,12 +25,8 @@ const SongFilter = ({
       <Inline gapX="3xl" gapY="lg" wrap align="center">
         <Inline gapX="xl" gapY="md" wrap align="center">
           <Text
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            color="muted"
-            tracking="widest"
-            transform="uppercase"
             noShrink
           >
             {t("rivals.analysis.level")}
@@ -62,12 +58,8 @@ const SongFilter = ({
         <div className="h-4 w-px bg-bpim-border" />
         <Inline gapX="xl" gapY="md" wrap align="center">
           <Text
-            variant="inherit"
-            size="10px"
+            variant="caption"
             weight="black"
-            color="muted"
-            tracking="widest"
-            transform="uppercase"
             noShrink
           >
             {t("rivals.analysis.difficulty")}

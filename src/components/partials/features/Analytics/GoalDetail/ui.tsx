@@ -39,7 +39,6 @@ const GoalSummary = ({
               variant="outline"
               size="sm"
               noShrink
-              gap="sm"
               onClick={() => setIsShareOpen(true)}
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden />

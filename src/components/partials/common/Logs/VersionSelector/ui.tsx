@@ -73,12 +73,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
         <Stack mdMinWidth="60" gap="sm" minWidth="full">
           <Text
             as="label"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            tracking="widest"
-            color="muted"
-            transform="uppercase"
+            variant="muted-strong-small"
           >
             Version
           </Text>
@@ -99,12 +94,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
         <Stack maxWidth="full" mdMaxWidth="100" gap="sm" grow>
           <Text
             as="label"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            tracking="widest"
-            color="muted"
-            transform="uppercase"
+            variant="muted-strong-small"
           >
             Group By
           </Text>
@@ -127,12 +117,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
       <Stack gap="sm">
         <Text
           as="label"
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          tracking="widest"
-          color="muted"
-          transform="uppercase"
+          variant="muted-strong-small"
         >
           {t("logs.granularity.label")}
         </Text>

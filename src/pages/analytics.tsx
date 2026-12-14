@@ -47,8 +47,6 @@ const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
         variant="primary"
         size="md"
         onClick={onOpen}
-        paddingX="4xl"
-        weight="bold"
       >
         {t("page.analytics.selectTarget")}
       </Button>
@@ -78,6 +76,7 @@ const TargetBadge = ({
       )}
     >
       <Button
+        variant="unstyled"
         onClick={onClick}
         display="flex"
         align="center"
@@ -88,11 +87,8 @@ const TargetBadge = ({
       >
         {indexLabel && (
           <Text
-            variant="inherit"
-            size="10px"
-            weight="bold"
+            variant="strong-small"
             color="warning"
-            tracking="widest"
           >
             {indexLabel}
           </Text>
@@ -104,6 +100,7 @@ const TargetBadge = ({
       </Button>
       {onRemove && (
         <Button
+          variant="unstyled"
           onClick={onRemove}
           aria-label={t("page.analytics.removeTarget")}
           foreground="muted"

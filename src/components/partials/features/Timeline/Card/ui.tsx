@@ -156,9 +156,7 @@ const ComparisonRow = ({
 
       <Text
         as="span"
-        variant="inherit"
-        size="11px"
-        weight="bold"
+        variant="strong-small"
         align="right"
         color={color}
       >

@@ -41,6 +41,7 @@ export const KindCard = ({
   onClick,
 }: KindCardProps) => (
   <Button
+    variant="unstyled"
     onClick={onClick}
     className={cn(
       "",
@@ -165,6 +166,7 @@ export const RivalPickList = ({
             const bpiStyle = getBpiColorStyle(rival.totalBpi ?? -15);
             return (
               <Button
+                variant="unstyled"
                 key={rival.userId}
                 onClick={() => onSelect(rival.userId, rival.userName)}
                 borderSide="all"
@@ -236,6 +238,7 @@ export const ArenaRankStep = ({
   <Stack gap="md">
     {ARENA_RANKS.map((r) => (
       <Button
+        variant="unstyled"
         key={r.id}
         onClick={() => onSelect(r.id)}
         className={cn(
@@ -292,6 +295,7 @@ export const SelfVersionPickStep = ({
       ) : (
         PAST_VERSIONS.map((v) => (
           <Button
+            variant="unstyled"
             key={v.num}
             onClick={() => onSelect(v.num, v.title)}
             className={cn(
@@ -359,6 +363,7 @@ const OptionButton = ({
   onClick: () => void;
 }) => (
   <Button
+    variant="unstyled"
     onClick={onClick}
     disabled={disabled}
     className={cn(

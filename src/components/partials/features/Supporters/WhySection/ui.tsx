@@ -56,6 +56,7 @@ const WhySection = () => {
               <p>{t("support.whyDesc2")}</p>
               <Inline paddingTop="md" gap="lg" wrap align="stretch">
                 <Button
+                  variant="unstyled"
                   type="button"
                   onClick={() =>
                     document
@@ -80,6 +81,7 @@ const WhySection = () => {
                   {t("support.btnDonate")}
                 </Button>
                 <Button
+                  variant="unstyled"
                   type="button"
                   onClick={() =>
                     document

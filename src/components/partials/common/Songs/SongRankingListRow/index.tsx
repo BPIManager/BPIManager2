@@ -37,46 +37,26 @@ export function SongRankingTableHeader({
       )}
     >
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        color="muted"
-        tracking="wider"
-        transform="uppercase"
+        variant="muted-strong-small"
       >
         #
       </Text>
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        color="muted"
-        tracking="wider"
-        transform="uppercase"
+        variant="muted-strong-small"
       >
         Player
       </Text>
       <Text
-        variant="inherit"
-        size="10px"
-        weight="bold"
-        color="muted"
+        variant="muted-strong-small"
         align="right"
-        tracking="wider"
-        transform="uppercase"
         marginEnd="md"
       >
         {rateLabel}
       </Text>
       {showDiff && (
         <Text
-          variant="inherit"
-          size="10px"
-          weight="bold"
-          color="muted"
+          variant="muted-strong-small"
           align="right"
-          tracking="wider"
-          transform="uppercase"
         >
           Diff
         </Text>

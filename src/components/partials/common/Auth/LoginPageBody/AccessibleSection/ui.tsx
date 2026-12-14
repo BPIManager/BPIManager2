@@ -72,8 +72,7 @@ const AccessibleSection = () => {
         <div>
           <Text
             as="span"
-            variant="inherit"
-            size="10px"
+            variant="body"
             weight="black"
             transform="uppercase"
             tracking="display-wide"

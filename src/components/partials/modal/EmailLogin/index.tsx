@@ -202,7 +202,6 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
               type="submit"
               disabled={status === "sending"}
               height="11"
-              weight="bold"
             >
               {status === "sending"
                 ? t("email.modal.sending")

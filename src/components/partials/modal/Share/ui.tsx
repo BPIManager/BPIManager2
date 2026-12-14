@@ -146,7 +146,6 @@ const ShareResultModal = ({
             disabled={isSharing}
             onClick={handleExecute}
             grow
-            weight="bold"
           >
             {isSharing ? <LoadingSpinner size="sm" className="mr-2" /> : null}
             {isSharing ? t("share.processing") : t("share.share")}

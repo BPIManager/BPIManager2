@@ -67,12 +67,8 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
       >
         <Text
           as="span"
-          variant="inherit"
-          size="10px"
+          variant="caption"
           weight="black"
-          tracking="display"
-          color="muted"
-          transform="uppercase"
         >
           {t("import.towerSuccess.notesImported")}
         </Text>

@@ -147,8 +147,7 @@ const AAATableTooltip = ({ item }: Props) => {
         />
         <Stack gap="md">
           <Text
-            variant="inherit"
-            size="10px"
+            variant="body"
             weight="black"
             color="primary"
             tracking="widest"

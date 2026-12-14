@@ -138,6 +138,7 @@ export const RatchetHistoryDialog = ({
           >
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
               <Button
+                variant="unstyled"
                 key={value}
                 onClick={() => onGroupByChange(value)}
                 paddingX={"md"}
@@ -210,7 +211,7 @@ export const RatchetHistoryDialog = ({
               paddingX="lg"
               paddingY="md"
             >
-              <Text variant="inherit" size="10px" weight="bold" color="muted">
+              <Text variant="muted-strong-small">
                 {t("dashboard.currentBpi.ratchetHistory.currentGap")}
               </Text>
               <Text
@@ -238,9 +239,7 @@ export const RatchetHistoryDialog = ({
               >
                 <Text
                   as="span"
-                  variant="inherit"
-                  size="10px"
-                  weight="bold"
+                  variant="strong-small"
                   color="muted-strong-dim"
                 >
                   {t("dashboard.currentBpi.ratchetHistory.noGap")}

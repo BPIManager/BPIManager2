@@ -19,6 +19,7 @@ function PlaySideToggle({ className }: { className?: string }) {
     >
       {SIDES.map((s) => (
         <Button
+          variant="unstyled"
           key={s}
           type="button"
           role="radio"

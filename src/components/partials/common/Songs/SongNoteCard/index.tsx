@@ -55,6 +55,7 @@ function SongNoteCard({
     <Stack gap="md" radius="card" border="default" surface="base" padding="lg">
       {spot && onSpot && (
         <Button
+          variant="unstyled"
           type="button"
           onClick={() => onSpot(spot)}
           self="start"
@@ -97,7 +98,6 @@ function SongNoteCard({
                 disabled={!editBody.trim()}
                 onClick={handleSave}
                 variant="primary"
-                weight="bold"
               >
                 保存
               </Button>
@@ -123,21 +123,19 @@ function SongNoteCard({
             paddingX="md"
             paddingY="micro"
             className="rounded-full bg-bpim-overlay"
-            variant="inherit"
-            size="10px"
-            weight="bold"
-            color="muted"
+            variant="muted-strong-small"
             family="mono"
           >
             {bpiLabel}
           </Text>
-          <Text as="span" variant="inherit" size="10px" color="muted-dim">
+          <Text as="span" variant="body" color="muted-dim">
             {formatDate(note.updatedAt)}
           </Text>
         </Inline>
 
         <Inline gap="xs" align="center">
           <Button
+            variant="unstyled"
             onClick={isLoggedIn ? onToggleUpvote : undefined}
             disabled={!isLoggedIn}
             display={"flex"}
@@ -163,6 +161,7 @@ function SongNoteCard({
           {edit && note.editable && !isEditing && (
             <>
               <Button
+                variant="unstyled"
                 onClick={startEdit}
                 foreground="muted"
                 hoverForeground="text"
@@ -172,6 +171,7 @@ function SongNoteCard({
                 <Pencil className="h-3 w-3" />
               </Button>
               <Button
+                variant="unstyled"
                 onClick={edit.onDelete}
                 foreground="muted"
                 hoverForeground="red-400"

@@ -20,9 +20,9 @@ function LabeledList({ items }: { items: { label: string; desc: string }[] }) {
     <Stack asChild gap="md">
       <ul>
         {items.map(({ label, desc }) => (
-          <Stack asChild gap="micro">
-            <li key={label}>
-              <Text variant="inherit" size="11px" weight="bold" color="text">
+          <Stack key={label} asChild gap="micro">
+            <li>
+              <Text variant="strong-small">
                 {label}
               </Text>
               <Text variant="field-hint" leading="relaxed">
@@ -134,7 +134,7 @@ function TicketFeatureDescription() {
               className="self-start"
               variant="inherit"
               as="a"
-              size="11px"
+              size="xs"
               weight="medium"
               color="primary"
             >

@@ -91,9 +91,7 @@ function RankingRow({
               </Text>
               {isSelf && (
                 <Text
-                  variant="inherit"
-                  size="10px"
-                  weight="bold"
+                  variant="strong-small"
                   color="primary"
                   leading="none"
                 >
@@ -135,6 +133,7 @@ function RankingRow({
   }
   return (
     <Button
+      variant="unstyled"
       type="button"
       style={style}
       className={cn(className, "focus-visible:-outline-offset-2")}

@@ -99,6 +99,7 @@ export function SongFilterControls({
         <Inline gap="xs" wrap align="stretch">
           {SORT_OPTIONS.map((opt) => (
             <Button
+              variant="unstyled"
               key={opt.value}
               onClick={() => onSortClick(opt.value)}
               className={`${
@@ -177,9 +178,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
               paddingX="sm"
               paddingY="micro"
               className="rounded bg-bpim-primary/20"
-              variant="inherit"
-              size="10px"
-              weight="bold"
+              variant="strong-small"
               color="primary"
             >
               {sortElement.label} {sharePercent(share)}%

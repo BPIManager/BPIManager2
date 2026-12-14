@@ -130,6 +130,7 @@ const Row = memo(function Row({
       border="default"
     >
       <Button
+        variant="unstyled"
         type="button"
         aria-pressed={slot >= 0}
         onClick={() => onToggle(element)}

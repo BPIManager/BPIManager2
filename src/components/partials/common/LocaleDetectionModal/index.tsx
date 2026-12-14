@@ -101,6 +101,8 @@ function LocaleDetectionModal() {
           </Stack>
 
           <Button
+
+            variant="unstyled"
             onClick={handleDismiss}
             textSize="11px"
             foreground="muted"

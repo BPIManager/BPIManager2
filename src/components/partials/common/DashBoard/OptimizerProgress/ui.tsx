@@ -141,7 +141,7 @@ const OptimizerProgressEmpty = () => {
           </Text>
         </Stack>
         <NextLink href="/optimizer">
-          <Button size="sm" marginTop="xs" gap="sm">
+          <Button size="sm" marginTop="xs">
             <Sparkles className="h-3.5 w-3.5" />
             {t("dashboard.optimizerProgress.cta")}
           </Button>
@@ -193,10 +193,7 @@ const OptimizerProgressCard = ({
               </Button>
               <Text
                 minWidth="11"
-                variant="inherit"
-                size="11px"
-                weight="bold"
-                color="muted"
+                variant="muted-strong-small"
                 align="center"
                 family="mono"
               >

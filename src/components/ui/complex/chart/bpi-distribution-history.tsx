@@ -82,11 +82,8 @@ const BpiBoxTooltip = ({ active, payload, label, labels }: TooltipProps) => {
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
       <Text
-        variant="inherit"
+        variant="muted-strong-small"
         as="p"
-        size="10px"
-        weight="bold"
-        color="muted"
         marginBottom="md"
       >
         {label}
@@ -112,7 +109,7 @@ const BpiBoxTooltip = ({ active, payload, label, labels }: TooltipProps) => {
         <Row label={labels.lower} value={d.min} color="text-bpim-success" />
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
         <Inline gap="xl" align="center" justify="between">
-          <Text variant="inherit" size="10px" weight="bold" color="warning">
+          <Text variant="strong-small" color="warning">
             {labels.efficiency}
           </Text>
           <Text
@@ -216,6 +213,7 @@ const BpiDistributionHistory = ({
           >
             {(["day", "week", "month"] as const).map((v) => (
               <Button
+                variant="unstyled"
                 key={v}
                 type="button"
                 aria-pressed={groupBy === v}
@@ -242,6 +240,7 @@ const BpiDistributionHistory = ({
           <Inline asChild wrap align="center" justify="end" gapX="lg" gapY="sm">
             <Text as="div" variant="caption">
               <Button
+                variant="unstyled"
                 type="button"
                 aria-pressed={efficiencyVisible}
                 onClick={() => setEfficiencyOverride(!efficiencyVisible)}
@@ -261,6 +260,7 @@ const BpiDistributionHistory = ({
                 {labels.efficiencyPct}
               </Button>
               <Button
+                variant="unstyled"
                 type="button"
                 aria-pressed={visible.median}
                 onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
@@ -280,6 +280,7 @@ const BpiDistributionHistory = ({
                 {labels.periodBpi}
               </Button>
               <Button
+                variant="unstyled"
                 type="button"
                 aria-pressed={visible.band}
                 onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
@@ -297,6 +298,7 @@ const BpiDistributionHistory = ({
                 {labels.band2575}
               </Button>
               <Button
+                variant="unstyled"
                 type="button"
                 aria-pressed={visible.minMax}
                 onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}

@@ -85,7 +85,6 @@ export default function ApiKeyUi() {
               borderSide="y"
               borderColor="default"
               hoverBackground="overlay-base"
-              paddingX="lg"
               onClick={copyToClipboard}
               size="lg"
             >
@@ -93,11 +92,9 @@ export default function ApiKeyUi() {
             </Button>
           )}
           <Button
-            paddingX="3xl"
             disabled={isLoading}
             onClick={handleGenerateClick}
             size="lg"
-            weight="bold"
             shape="joinedLeft"
           >
             {isLoading ? (
@@ -112,10 +109,8 @@ export default function ApiKeyUi() {
         </Inline>
         {rawKey && (
           <Text
-            variant="inherit"
+            variant="strong-small"
             as="p"
-            size="10px"
-            weight="bold"
             color="warning"
           >
             {t("settings.apiKey.warning")}
