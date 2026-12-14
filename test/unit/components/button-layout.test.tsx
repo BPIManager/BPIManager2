@@ -24,6 +24,16 @@ describe("button and layout styles", () => {
     expect(html).toContain("bg-bpim-primary");
   });
 
+  it("lets callers override layout props for context-specific button sizing", () => {
+    const html = renderToStaticMarkup(
+      <Button fullWidth height="9" className="h-8 w-auto">編集</Button>,
+    );
+    expect(html).toContain("h-8");
+    expect(html).toContain("w-auto");
+    expect(html).not.toContain("h-9");
+    expect(html).not.toContain("w-full");
+  });
+
   it("applies a border only to the requested side", () => {
     const classes = getLayoutStyleClasses({ border: "default", borderSide: "bottom" });
     expect(classes.split(" ")).toContain("border-b");

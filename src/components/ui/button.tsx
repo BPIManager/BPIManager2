@@ -407,11 +407,8 @@ function Button({
       data-weight={resolvedWeight}
       className={cn(
         variant === "unstyled"
-          ? cn(
-              "focus-visible:outline-2 focus-visible:outline-bpim-primary",
-              className,
-            )
-          : buttonVariants({ variant, size, className }),
+          ? "focus-visible:outline-2 focus-visible:outline-bpim-primary"
+          : buttonVariants({ variant, size }),
         resolvedWeight && buttonWeightClasses[resolvedWeight],
         shape && buttonShapeClasses[shape],
         fullWidth && "w-full",
@@ -420,6 +417,7 @@ function Button({
         getLayoutResponsiveClasses(buttonLayoutProps),
         getLayoutExtendedClasses(buttonLayoutProps),
         getButtonLayoutClasses(buttonLayoutProps),
+        className,
       )}
       {...buttonElementProps}
     />

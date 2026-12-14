@@ -35,7 +35,7 @@ function Axis({
           type="button"
           aria-pressed={value[c.key]}
           onClick={() => onChange({ ...value, [c.key]: !value[c.key] })}
-          className={cn("", value[c.key] ? cn("border-current", c.tone) : "")}
+          className={cn("inline-flex", value[c.key] ? cn("border-current", c.tone) : "")}
           align={"center"}
           gap={"xs"}
           radius={"full"}

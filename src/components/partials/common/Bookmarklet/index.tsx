@@ -154,9 +154,8 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
             <Stack asChild gap="lg">
               <ol>
                 {steps.map((text, i) => (
-                  <Inline asChild align="start" gap="lg">
+                  <Inline key={i} asChild align="start" gap="lg">
                     <li
-                      key={i}
                       className="text-[13px] leading-relaxed text-bpim-text"
                     >
                       <Inline
@@ -250,6 +249,7 @@ const CopyCodeButton = () => {
   return (
     <Button
       variant="unstyled"
+      className="inline-flex"
       onClick={handleCopy}
       hoverBackground="primary"
       borderSide="all"

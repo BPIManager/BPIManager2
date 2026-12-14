@@ -118,7 +118,7 @@ const RoleBadge = ({
               setOpen((v) => !v);
             }}
             className={cn(
-              "",
+              "inline-flex shrink-0 whitespace-nowrap",
               isFull ? "my-2" : "",
               size === "small" ? "" : "",
               bg,
@@ -134,9 +134,7 @@ const RoleBadge = ({
             paddingX={!isFull ? "md" : isFull ? "lg" : undefined}
             paddingY={!isFull ? "micro" : isFull ? "xs" : undefined}
             marginLeft={!isFull ? "xs" : undefined}
-            textSize={
-              !(size === "small") ? "sm" : size === "small" ? "10px" : undefined
-            }
+            textSize={size === "small" ? "xs" : "sm"}
           >
             <Icon className={isFull ? fullIconSize : compactIconSize} />
             {isFull && <span>{label}</span>}
