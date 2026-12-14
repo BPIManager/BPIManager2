@@ -166,6 +166,8 @@ export const commonTranslations = {
   "common.pagination.first": { ja: "最初のページ", en: "First page", "zh-TW": "第一頁", ko: "첫 페이지" },
   "common.pagination.prev": { ja: "前のページ", en: "Previous page", "zh-TW": "上一頁", ko: "이전 페이지" },
   "common.pagination.next": { ja: "次のページ", en: "Next page", "zh-TW": "下一頁", ko: "다음 페이지" },
+  "common.pagination.navigation": { ja: "ページ送り", en: "Pagination", "zh-TW": "分頁", ko: "페이지 이동" },
+  "common.pagination.pageSize": { ja: "表示件数", en: "Rows per page", "zh-TW": "每頁筆數", ko: "페이지당 항목 수" },
   "common.sticky.pin": { ja: "固定表示する", en: "Pin", "zh-TW": "固定顯示", ko: "고정 표시" },
   "common.sticky.unpin": { ja: "固定表示を解除", en: "Unpin", "zh-TW": "取消固定", ko: "고정 해제" },
   "common.prev": { ja: "前へ", en: "Prev", "zh-TW": "上一頁", ko: "이전" },
