@@ -26,7 +26,6 @@ const labelCn =
 
 interface MenuItemButtonProps {
   item: SidebarMenuItem;
-  isNested?: boolean;
   /** サイドバーが展開表示中かどうか */
   expanded: boolean;
   onClose?: () => void;
@@ -35,7 +34,6 @@ interface MenuItemButtonProps {
 /** サイドバーの通常/ネストされたメニュー項目ボタン */
 export const MenuItemButton = ({
   item,
-  isNested = false,
   expanded,
   onClose,
 }: MenuItemButtonProps) => {
@@ -98,7 +96,6 @@ export const MenuItemButton = ({
       size="sm"
       className={cn(
         "",
-        isNested ? (expanded ? "pl-9" : "group-hover/sidebar:pl-9") : "",
         isActive ? "" : "",
         item.isComingSoon && "cursor-not-allowed",
       )}
@@ -106,7 +103,6 @@ export const MenuItemButton = ({
       justify={"start"}
       paddingX={"lg"}
       transition={"all"}
-      paddingLeft={!isNested ? "lg" : isNested && !expanded ? "lg" : undefined}
       background={isActive ? "overlay-strong" : undefined}
       textWeight={!isActive ? "bold" : isActive ? "bold" : undefined}
       foreground={!isActive ? "text" : undefined}

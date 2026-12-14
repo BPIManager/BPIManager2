@@ -60,7 +60,12 @@ const SidebarSection = ({
         {badge}
       </Button>
     </CollapsibleTrigger>
-    <CollapsibleContent className="flex flex-col gap-1 mt-1">
+    <CollapsibleContent
+      className={cn(
+        "mt-1 flex flex-col gap-1",
+        expanded ? "pl-6" : "group-hover/sidebar:pl-6",
+      )}
+    >
       {children}
     </CollapsibleContent>
   </Collapsible>

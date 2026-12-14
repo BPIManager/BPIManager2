@@ -175,7 +175,6 @@ const SidebarContent = ({
             <MenuItemButton
               key={item.href}
               item={item}
-              isNested
               expanded={expanded}
               onClose={onClose}
             />
@@ -194,7 +193,6 @@ const SidebarContent = ({
             <MenuItemButton
               key={item.href}
               item={item}
-              isNested
               expanded={expanded}
               onClose={onClose}
             />
@@ -221,7 +219,6 @@ const SidebarContent = ({
             <MenuItemButton
               key={item.href}
               item={item}
-              isNested
               expanded={expanded}
               onClose={onClose}
             />
@@ -240,7 +237,6 @@ const SidebarContent = ({
             <MenuItemButton
               key={item.href}
               item={item}
-              isNested
               expanded={expanded}
               onClose={onClose}
             />
