@@ -26,6 +26,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
 import { Button } from "@/components/ui/button";
+import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
 
 interface Props {
   data: IidxTowerEntry[];
@@ -252,44 +253,16 @@ const IidxTowerCard = ({
 
   return (
     <DashboardCard>
-      <Inline gap="none" align="start" justify="between" marginBottom="xl">
-        <Text
-          variant="muted-strong-small"
-          as="p"
-          marginTop="xs"
-        >
-          {t("dashboard.iidxTower.lastPlayed")}:{" "}
-          {dayjs(latest.playDate).format("YYYY/MM/DD")}
+      <Inline gap="md" wrap align="center" justify="between" marginBottom="xl">
+        <Text variant="inherit" as="h3" size="sm" weight="black" color="text">
+          {t("dashboard.iidxTower.title")}
         </Text>
-        <Inline gap="xs" align="stretch">
-          {PERIODS.map((p) => (
-            <Button
-              variant="unstyled"
-              key={p.days}
-              onClick={() => setPeriodDays(p.days)}
-              radius={"base"}
-              paddingX={"md"}
-              paddingY={"xs"}
-              textSize={"10px"}
-              textWeight={"bold"}
-              transition={"colors"}
-              background={periodDays === p.days ? "primary" : undefined}
-              foreground={
-                !(periodDays === p.days)
-                  ? "muted"
-                  : periodDays === p.days
-                    ? "white"
-                    : undefined
-              }
-              surface={!(periodDays === p.days) ? "raised" : undefined}
-              hoverBackground={
-                !(periodDays === p.days) ? "surface-3" : undefined
-              }
-            >
-              {p.label}
-            </Button>
-          ))}
-        </Inline>
+        <SegmentedControl
+          label={t("filter.period")}
+          value={String(periodDays)}
+          onValueChange={(value) => setPeriodDays(Number(value))}
+          options={PERIODS.map(({ days, label }) => ({ value: String(days), label }))}
+        />
       </Inline>
 
       <Grid

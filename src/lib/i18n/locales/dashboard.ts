@@ -544,6 +544,12 @@ export const dashboardTranslations = {
     ko: "BPM 대역별",
   },
 
+  "dashboard.iidxTower.title": {
+    ja: "打鍵カウント",
+    en: "Key and Scratch Count",
+    "zh-TW": "打鍵與刮盤次數",
+    ko: "건반·스크래치 횟수",
+  },
   "dashboard.iidxTower.noData": {
     ja: "IIDXタワーのデータがありません",
     en: "No IIDX Tower data",
