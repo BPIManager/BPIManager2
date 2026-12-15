@@ -14,7 +14,6 @@ import {
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import {
