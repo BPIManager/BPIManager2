@@ -167,11 +167,11 @@ const OfficialArenaHistoryCardUI = ({
       </Inline>
 
       {selectedEvent && (
-        <Inline gap="none" align="center" justify="between" marginBottom="xl">
+        <Inline gap="md" wrap align="center" justify="between" marginBottom="xl">
           <Text as="p" variant="caption">
-            {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
+            {dayjs(selectedEvent.start).tz().format("MM/DD HH:mm")}
             {" 〜 "}
-            {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
+            {dayjs(selectedEvent.end).tz().format("MM/DD HH:mm")} JST
           </Text>
           <SegmentedControl
             label={t("filter.granularity")}
