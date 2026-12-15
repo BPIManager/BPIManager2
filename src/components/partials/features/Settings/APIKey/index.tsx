@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useApiKey } from "@/hooks/users/useAPIKey";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import CopyField from "@/components/ui/complex/form/copy-field";
 import { toast } from "sonner";
-import { Key, Copy, RefreshCw } from "lucide-react";
+import { Key, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
@@ -70,27 +70,13 @@ export default function ApiKeyUi() {
       </Stack>
 
       <Stack mdWidth="auto" gap="md" fullWidth>
-        <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
-          <Input
-            value={rawKey || keyInfo?.key || ""}
-            placeholder={
-              isLoading ? "Loading..." : t("settings.apiKey.notIssued")
-            }
-            readOnly
-            className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-          />
-          {(rawKey || keyInfo?.exists) && (
-            <Button
-              variant="secondary"
-              borderSide="y"
-              borderColor="default"
-              hoverBackground="overlay-base"
-              onClick={copyToClipboard}
-              size="lg"
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
-          )}
+        <CopyField
+          label={t("settings.apiKey.title")}
+          value={rawKey || keyInfo?.key || ""}
+          placeholder={t(isLoading ? "common.loading" : "settings.apiKey.notIssued")}
+          copy={(rawKey || keyInfo?.exists) ? { label: t("common.copy"), onClick: copyToClipboard } : undefined}
+          className="md:w-112.5"
+        >
           <Button
             disabled={isLoading}
             onClick={handleGenerateClick}
@@ -106,7 +92,7 @@ export default function ApiKeyUi() {
             )}
             {keyInfo?.exists && t("settings.apiKey.reissue")}
           </Button>
-        </Inline>
+        </CopyField>
         {rawKey && (
           <Text
             variant="strong-small"

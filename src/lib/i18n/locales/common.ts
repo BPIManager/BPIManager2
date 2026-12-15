@@ -1,4 +1,5 @@
 export const commonTranslations = {
+  "common.copy": { ja: "コピー", en: "Copy", "zh-TW": "複製", ko: "복사" },
   "common.difference": { ja: "差分", en: "Diff", "zh-TW": "差值", ko: "차이" },
   "common.cancel": {
     ja: "キャンセル",

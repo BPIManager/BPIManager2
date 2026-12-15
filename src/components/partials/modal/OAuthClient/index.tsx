@@ -4,10 +4,10 @@ import { useState } from "react";
 import { useOAuthClient } from "@/hooks/users/useOAuthClient";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import CopyField from "@/components/ui/complex/form/copy-field";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { KeyRound, Copy, RefreshCw, Trash2 } from "lucide-react";
+import { KeyRound, RefreshCw, Trash2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -65,6 +65,7 @@ export default function OAuthClientModal({ open, onOpenChange }: Props) {
 
 function OAuthClientContent() {
   const { clientInfo, issue, remove, isLoading } = useOAuthClient();
+  const clientId = clientInfo?.clientId;
   const [redirectUrisInput, setRedirectUrisInput] = useState("");
   const [issuedSecret, setIssuedSecret] = useState<string | null>(null);
   const [isReissueConfirmOpen, setIsReissueConfirmOpen] = useState(false);
@@ -119,29 +120,12 @@ function OAuthClientContent() {
         <Text variant="muted-strong-small">
           {t("settings.oauthClient.mcpEndpointLabel")}
         </Text>
-        <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
-          <Input
-            value={MCP_ENDPOINT_URL}
-            readOnly
-            className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-          />
-          <Button
-            variant="secondary"
-            borderSide="y-end"
-            borderColor="default"
-            hoverBackground="overlay-base"
-            onClick={() =>
-              copyToClipboard(
-                MCP_ENDPOINT_URL,
-                t("settings.oauthClient.copied"),
-              )
-            }
-            size="lg"
-            shape="joinedLeft"
-          >
-            <Copy className="h-4 w-4" />
-          </Button>
-        </Inline>
+        <CopyField
+          label={t("settings.oauthClient.mcpEndpointLabel")}
+          value={MCP_ENDPOINT_URL}
+          copy={{ label: t("common.copy"), onClick: () => copyToClipboard(MCP_ENDPOINT_URL, t("settings.oauthClient.copied")) }}
+          className="md:w-112.5"
+        />
       </Stack>
 
       <Stack gap="md">
@@ -162,61 +146,27 @@ function OAuthClientContent() {
             <Text variant="muted-strong-small">
               {t("settings.oauthClient.clientIdLabel")}
             </Text>
-            <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
-              <Input
-                value={clientInfo?.clientId ?? ""}
-                readOnly
-                className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-              />
-              <Button
-                variant="secondary"
-                borderSide="y-end"
-                borderColor="default"
-                hoverBackground="overlay-base"
-                onClick={() =>
-                  clientInfo?.clientId &&
-                  copyToClipboard(
-                    clientInfo.clientId,
-                    t("settings.oauthClient.copied"),
-                  )
-                }
-                size="lg"
-                shape="joinedLeft"
-              >
-                <Copy className="h-4 w-4" />
-              </Button>
-            </Inline>
+            <CopyField
+              label={t("settings.oauthClient.clientIdLabel")}
+              value={clientId ?? ""}
+              copy={clientId ? {
+                label: t("common.copy"),
+                onClick: () => copyToClipboard(clientId, t("settings.oauthClient.copied")),
+              } : undefined}
+              className="md:w-112.5"
+            />
           </Stack>
 
           <Stack gap="xs">
             <Text variant="muted-strong-small">
               {t("settings.oauthClient.clientSecretLabel")}
             </Text>
-            <Inline mdWidth="112.5" gap="none" align="center" fullWidth>
-              <Input
-                value={issuedSecret || clientInfo?.maskedSecret || ""}
-                readOnly
-                className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-              />
-              {issuedSecret && (
-                <Button
-                  variant="secondary"
-                  borderSide="y-end"
-                  borderColor="default"
-                  hoverBackground="overlay-base"
-                  onClick={() =>
-                    copyToClipboard(
-                      issuedSecret,
-                      t("settings.oauthClient.copied"),
-                    )
-                  }
-                  size="lg"
-                  shape="joinedLeft"
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
-              )}
-            </Inline>
+            <CopyField
+              label={t("settings.oauthClient.clientSecretLabel")}
+              value={issuedSecret || clientInfo?.maskedSecret || ""}
+              copy={issuedSecret ? { label: t("common.copy"), onClick: () => copyToClipboard(issuedSecret, t("settings.oauthClient.copied")) } : undefined}
+              className="md:w-112.5"
+            />
             {issuedSecret && (
               <Text
                 variant="strong-small"

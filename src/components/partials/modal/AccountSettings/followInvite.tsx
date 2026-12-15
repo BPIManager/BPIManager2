@@ -4,13 +4,13 @@ import { useState } from "react";
 import { useFollowInvite } from "@/hooks/users/useFollowInvite";
 import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import CopyField from "@/components/ui/complex/form/copy-field";
 import { toast } from "sonner";
-import { Copy, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import Text from "@/components/ui/complex/typography/text";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 /**
  * 非公開設定中のみ表示する、フォロー招待URLの発行・再発行セクション。プロフィール公開トグルの直下に置き、表示可否は呼び出し元が判断する。
@@ -69,29 +69,12 @@ export default function FollowInviteSection() {
         </Text>
       </Stack>
 
-      <Inline gap="none" align="center">
-        <Input
-          value={inviteUrl}
-          placeholder={
-            isLoading ? "Loading..." : t("settings.followInvite.notIssued")
-          }
-          readOnly
-          className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-        />
-        {token && (
-          <Button
-            type="button"
-            variant="secondary"
-            aria-label={t("settings.followInvite.copy")}
-            borderSide="y"
-            borderColor="default"
-            hoverBackground="overlay-base"
-            onClick={copyToClipboard}
-            size="lg"
-          >
-            <Copy className="h-4 w-4" />
-          </Button>
-        )}
+      <CopyField
+        label={t("settings.followInvite.title")}
+        value={inviteUrl}
+        placeholder={t(isLoading ? "common.loading" : "settings.followInvite.notIssued")}
+        copy={token ? { label: t("common.copy"), onClick: copyToClipboard } : undefined}
+      >
         <Button
           type="button"
           size="sm"
@@ -110,7 +93,7 @@ export default function FollowInviteSection() {
           )}
           {token && t("settings.followInvite.reissue")}
         </Button>
-      </Inline>
+      </CopyField>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
