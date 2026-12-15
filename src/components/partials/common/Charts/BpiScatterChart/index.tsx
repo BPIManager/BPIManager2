@@ -10,7 +10,6 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { cn } from "@/lib/utils";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { ScatterPoint } from "@/hooks/metrics/useArenaAnalysis";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
@@ -58,7 +57,7 @@ const ScatterTooltip = ({
         weight="bold"
         color={diff >= 0 ? "green-400" : "red-400"}
       >
-        {t("scatter.diff")}: {diff >= 0 ? "+" : ""}
+        {t("common.difference")}: {diff >= 0 ? "+" : ""}
         {diff.toFixed(2)}
       </Text>
     </div>

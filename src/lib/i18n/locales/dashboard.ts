@@ -242,12 +242,6 @@ export const dashboardTranslations = {
     "zh-TW": "月間綜合BPI推移",
     ko: "월간 종합BPI 추이",
   },
-  "dashboard.bpiHistory.diff": {
-    ja: "差分",
-    en: "Diff",
-    "zh-TW": "差異",
-    ko: "차이",
-  },
   "dashboard.bpiHistory.totalBpi": {
     ja: "総合BPI",
     en: "Total BPI",

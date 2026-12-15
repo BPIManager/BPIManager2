@@ -1,14 +1,10 @@
 import type { Ref } from "react";
-import { List, type ListImperativeAPI } from "react-window";
-import {
-  RANKING_ROW_HEIGHT,
-  SongRankingListRow,
-  SongRankingTableHeader,
-} from "@/components/partials/common/Songs/SongRankingListRow";
+import type { ListImperativeAPI } from "react-window";
+import SongRankingList from "@/components/ui/complex/list/song-ranking-list";
+import RankingSelfRankCard from "@/components/partials/common/Songs/RankingSelfRankCard";
+import { useSongRankingLabels } from "@/hooks/songs/useSongRankingLabels";
 import type { SongRankingEntry } from "@/types/users/ranking";
-import { useTranslation } from "@/hooks/common/useTranslation";
-import Text from "@/components/ui/complex/typography/text";
-import { Stack, Inline } from "@/components/ui/complex/layout/layout";
+import { Stack } from "@/components/ui/complex/layout/layout";
 
 interface RankingListProps {
   rankings: SongRankingEntry[];
@@ -26,23 +22,16 @@ export const RankingList = ({
   highlightUserId,
   notes,
 }: RankingListProps) => {
-  const selfExScore = rankings.find((r) => r.isSelf)?.exScore ?? undefined;
+  const labels = useSongRankingLabels();
   return (
-    <div className="w-full overflow-hidden rounded-md border border-bpim-border">
-      <SongRankingTableHeader
-        showDiff={selfExScore !== undefined}
-        rateLabel={notes != null ? "EX / %" : "EX / BPI"}
-      />
-      <List
-        listRef={listRef}
-        rowCount={rankings.length}
-        rowHeight={RANKING_ROW_HEIGHT}
-        rowComponent={SongRankingListRow}
-        rowProps={{ rankings, selfExScore, onNavigate, notes, highlightUserId }}
-        style={{ height: "40svh" }}
-        className="overscroll-contain custom-scrollbar"
-      />
-    </div>
+    <SongRankingList
+      entries={rankings}
+      listRef={listRef}
+      notes={notes}
+      onSelect={onNavigate}
+      highlightUserId={highlightUserId}
+      labels={labels}
+    />
   );
 };
 
@@ -58,45 +47,10 @@ export const GlobalRankingView = ({
   highlightedName,
   ...listProps
 }: GlobalRankingViewProps) => {
-  const { t, tFormat } = useTranslation();
   return (
     <Stack gap="xl">
       {displayRank > 0 && (
-        <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <Inline gap="none" align="center" justify="between">
-            <div>
-              <Text as="p" variant="inherit" size="base" color="muted">
-                {t("ranking.selfRank.outOf")}
-                {totalCount}
-                {t("ranking.selfRank.people")}
-              </Text>
-            </div>
-            <Text as="div" variant="inherit" align="right">
-              <Text variant="supporting">
-                {highlightedName != null
-                  ? tFormat("ranking.selfRank.userLabel", {
-                      name: highlightedName,
-                    })
-                  : t("ranking.selfRank.label")}
-              </Text>
-              <Text
-                as="div"
-                variant="inherit"
-                family="mono"
-                size="xl"
-                weight="bold"
-                color="text"
-              >
-                <Text variant="inherit" color="primary">
-                  {displayRank}
-                </Text>
-                <Text variant="inherit" size="sm" marginStart="micro">
-                  {t("ranking.selfRank.suffix")}
-                </Text>
-              </Text>
-            </Text>
-          </Inline>
-        </div>
+        <RankingSelfRankCard rank={displayRank} totalCount={totalCount} name={highlightedName} />
       )}
       <RankingList {...listProps} />
     </Stack>

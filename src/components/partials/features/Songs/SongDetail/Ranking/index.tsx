@@ -6,9 +6,10 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useSongRanking } from "@/hooks/songs/useSongRanking";
 import SongRankingList from "@/components/ui/complex/list/song-ranking-list";
-import { useTranslation } from "@/hooks/common/useTranslation";
+import { useSongRankingLabels } from "@/hooks/songs/useSongRankingLabels";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
+import { RankingVersionSelector } from "./ui";
+import RankingSelfRankCard from "@/components/partials/common/Songs/RankingSelfRankCard";
 import RankingTabSkeleton from "./skeleton";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import Text from "@/components/ui/complex/typography/text";
@@ -20,7 +21,7 @@ interface RankingTabProps {
 
 function RankingTab({ songId }: RankingTabProps) {
   const router = useRouter();
-  const { t } = useTranslation();
+  const labels = useSongRankingLabels();
   const version = (router.query.version as string) || latestVersion;
 
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
@@ -76,7 +77,7 @@ function RankingTab({ songId }: RankingTabProps) {
         <>
           {data.selfRank > 0 && (
             <RankingSelfRankCard
-              selfRank={data.selfRank}
+              rank={data.selfRank}
               totalCount={data.totalCount}
             />
           )}
@@ -91,7 +92,7 @@ function RankingTab({ songId }: RankingTabProps) {
               onSelect={handleRowClick}
               listRef={listRef}
               selfExScore={selfExScore}
-              labels={{ privateUser: t("common.privateUser"), you: t("common.you"), viewing: t("songDetail.rivals.viewing"), compareTarget: t("songDetail.compareTarget") }}
+              labels={labels}
             />
           )}
         </>

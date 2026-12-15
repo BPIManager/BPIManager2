@@ -1,6 +1,6 @@
-import { Lock } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import { cn } from "@/lib/utils";
+import { clickableProps } from "@/utils/common/clickableProps";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import Text from "@/components/ui/complex/typography/text";
@@ -19,15 +19,21 @@ interface SongRankingRowProps {
     you: string;
     viewing: string;
     compareTarget: string;
+    player?: string;
+    difference?: string;
   };
 }
 
 export function SongRankingTableHeader({
   showDiff = false,
   rateLabel = "EX / BPI",
+  playerLabel = "Player",
+  differenceLabel = "Diff",
 }: {
   showDiff?: boolean;
   rateLabel?: string;
+  playerLabel?: string;
+  differenceLabel?: string;
 }) {
   return (
     <div
@@ -46,7 +52,7 @@ export function SongRankingTableHeader({
       <Text
         variant="muted-strong-small"
       >
-        Player
+        {playerLabel}
       </Text>
       <Text
         variant="muted-strong-small"
@@ -60,7 +66,7 @@ export function SongRankingTableHeader({
           variant="muted-strong-small"
           align="right"
         >
-          Diff
+          {differenceLabel}
         </Text>
       )}
     </div>
@@ -85,19 +91,7 @@ export function SongRankingRow({
 
   return (
     <div
-      role={isClickable ? "button" : undefined}
-      tabIndex={isClickable ? 0 : undefined}
-      onClick={isClickable ? () => onNavigate(row.userId) : undefined}
-      onKeyDown={
-        isClickable
-          ? (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onNavigate(row.userId);
-              }
-            }
-          : undefined
-      }
+      {...(isClickable && clickableProps(() => onNavigate(row.userId)))}
       className={cn(
         "grid h-full items-center border-b border-bpim-border px-3 transition-colors",
         showDiff
@@ -126,28 +120,7 @@ export function SongRankingRow({
       </Text>
 
       <Inline gap="md" align="center" minWidth="0">
-        {isPrivate ? (
-          <Inline
-            height="6"
-            width="6"
-            gap="none"
-            align="center"
-            justify="center"
-            noShrink
-            radius="full"
-            border="default"
-            surface="subtle"
-          >
-            <Lock className="h-3 w-3 text-bpim-muted" />
-          </Inline>
-        ) : (
-          <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
-            <AvatarImage src={row.profileImage ?? ""} />
-            <AvatarFallback className="text-[9px]">
-              {row.userName?.slice(0, 2)}
-            </AvatarFallback>
-          </Avatar>
-        )}
+        <PlayerAvatar name={row.userName} image={row.profileImage} masked={isPrivate} size="xs" />
         <div className="min-w-0">
           <Text
             variant="inherit"

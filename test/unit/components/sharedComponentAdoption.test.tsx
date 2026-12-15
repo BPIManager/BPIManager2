@@ -8,6 +8,7 @@ import FetchErrorState from "@/components/partials/common/ErrorStates/FetchError
 import { songEntries } from "@/stories/review/ranking-fixtures";
 import { translations } from "@/lib/i18n/translations";
 import RivalCard from "@/components/ui/complex/card/rival-card";
+import PlayerRankingRow from "@/components/ui/complex/row/player-ranking-row";
 
 vi.mock("@/components/ui/complex/chart/mini-bpi-radar", () => ({ default: () => null }));
 
@@ -59,4 +60,27 @@ it("keeps the rival card and its role action independently usable", () => {
   expect(open).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "DJ RIVAL" }));
   expect(open).toHaveBeenCalledOnce();
+});
+
+it("masks ranking player names, profile images and detail fields without blocking self rows", () => {
+  const select = vi.fn();
+  const entry = {
+    rank: 3,
+    userId: "private-player",
+    userName: "Hidden DJ",
+    profileImage: "/avatar.png",
+    isPublic: 0,
+    isSelf: false,
+  };
+  const props = { privateLabel: "Private player", onSelect: select, details: "Player ID" };
+  const { rerender } = render(<PlayerRankingRow {...props} entry={entry}>12.50</PlayerRankingRow>);
+  expect(screen.getByText("Private player")).toBeInTheDocument();
+  expect(screen.queryByText("Hidden DJ")).toBeNull();
+  expect(screen.queryByText("Player ID")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
+
+  rerender(<PlayerRankingRow {...props} entry={{ ...entry, isSelf: true }}>12.50</PlayerRankingRow>);
+  fireEvent.keyDown(screen.getByRole("button", { name: /Hidden DJ/ }), { key: "Enter" });
+  expect(screen.getByText("Player ID")).toBeInTheDocument();
+  expect(select).toHaveBeenCalledWith("private-player");
 });

@@ -7,7 +7,7 @@ vi.mock("@/hooks/common/useTranslation", () => ({
     t: (key: string) => ({
       "dashboard.bpiHistory.totalBpi": "総合BPI",
       "dashboard.bpiHistory.cumulative": "累計",
-      "dashboard.bpiHistory.diff": "差分",
+      "common.difference": "差分",
       "filter.songUnit": "曲",
     })[key] ?? key,
   }),

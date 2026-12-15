@@ -75,7 +75,7 @@ export const HistoryTooltip = ({
             </Inline>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
             <Inline gap="none" align="center" justify="between">
-              <Text variant="caption">{t("dashboard.bpiHistory.diff")}</Text>
+              <Text variant="caption">{t("common.difference")}</Text>
               <Text
                 variant="inherit"
                 as="span"

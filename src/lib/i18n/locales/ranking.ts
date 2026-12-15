@@ -1,4 +1,5 @@
 export const rankingTranslations = {
+  "ranking.column.player": { ja: "プレイヤー", en: "Player", "zh-TW": "玩家", ko: "플레이어" },
   "ranking.category.totalBpi": {
     ja: "総合BPI",
     en: "Total BPI",

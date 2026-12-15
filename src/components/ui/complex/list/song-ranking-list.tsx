@@ -13,10 +13,15 @@ export default function SongRankingList({ entries, onSelect, listRef, notes, hig
   selfExScore?: number | null;
   labels: ComponentProps<typeof SongRankingRow>["labels"];
 }) {
-  const score = selfExScore !== undefined ? selfExScore : entries.find((entry) => entry.isSelf)?.exScore;
+  const score = selfExScore !== undefined ? selfExScore : (entries.find((entry) => entry.isSelf)?.exScore ?? undefined);
   return (
     <div className="min-w-0 overflow-hidden rounded-md border border-bpim-border">
-      <SongRankingTableHeader showDiff={score !== undefined} rateLabel={notes != null ? "EX / %" : "EX / BPI"} />
+      <SongRankingTableHeader
+        showDiff={score !== undefined}
+        rateLabel={notes != null ? "EX / %" : "EX / BPI"}
+        playerLabel={labels.player}
+        differenceLabel={labels.difference}
+      />
       <div className="h-[40svh]">
         <VirtualList items={entries} rowHeight={48} listRef={listRef} renderItem={(row) => (
           <SongRankingRow row={row} selfExScore={score} onNavigate={onSelect} notes={notes} highlightUserId={highlightUserId} labels={labels} />

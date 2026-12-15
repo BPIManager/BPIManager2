@@ -1,10 +1,7 @@
 import type { RowComponentProps } from "react-window";
 import type { SongRankingEntry } from "@/types/users/ranking";
-import { useTranslation } from "@/hooks/common/useTranslation";
+import { useSongRankingLabels } from "@/hooks/songs/useSongRankingLabels";
 import { SongRankingRow } from "@/components/ui/complex/row/song-ranking-row";
-export { SongRankingTableHeader } from "@/components/ui/complex/row/song-ranking-row";
-
-export const RANKING_ROW_HEIGHT = 48;
 
 export interface SongRankingRowProps {
   rankings: SongRankingEntry[];
@@ -15,7 +12,7 @@ export interface SongRankingRowProps {
 }
 
 export function SongRankingListRow({ index, style, ariaAttributes, rankings, selfExScore, onNavigate, notes, highlightUserId }: RowComponentProps<SongRankingRowProps>) {
-  const { t } = useTranslation();
+  const labels = useSongRankingLabels();
   const row = rankings[index];
   if (!row) return null;
   return (
@@ -26,7 +23,7 @@ export function SongRankingListRow({ index, style, ariaAttributes, rankings, sel
         onNavigate={onNavigate}
         notes={notes}
         highlightUserId={highlightUserId}
-        labels={{ privateUser: t("common.privateUser"), you: t("common.you"), viewing: t("songDetail.rivals.viewing"), compareTarget: t("songDetail.compareTarget") }}
+        labels={labels}
       />
     </div>
   );

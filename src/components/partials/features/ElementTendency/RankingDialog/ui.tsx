@@ -1,12 +1,12 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { Lock } from "lucide-react";
 import {
   List,
   type ListImperativeAPI,
   type RowComponentProps,
 } from "react-window";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import {
   Dialog,
@@ -49,6 +49,7 @@ function RankingRow({
 }: RowComponentProps<RowProps>) {
   const { rank, userId, userName, profileImage, totalBpi, isSelf, isTarget } =
     rankings[index];
+  const { t } = useTranslation();
   const isPrivate = userName === "-";
   const gap = base === null ? null : totalBpi - base;
   const inner = (
@@ -65,29 +66,11 @@ function RankingRow({
       </Text>
       <Inline asChild gap="md" minWidth="0" align="center">
         <span>
-          {isPrivate ? (
-            <Inline asChild gap="none" noShrink align="center" justify="center">
-              <Text
-                variant="inherit"
-                as="span"
-                width="6"
-                className="h-6 rounded-full border border-bpim-border bg-bpim-surface-2/60"
-              >
-                <Lock className="h-3 w-3 text-bpim-muted" aria-hidden />
-              </Text>
-            </Inline>
-          ) : (
-            <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
-              <AvatarImage src={profileImage ?? ""} />
-              <AvatarFallback className="text-[9px]">
-                {userName.slice(0, 2)}
-              </AvatarFallback>
-            </Avatar>
-          )}
+          <PlayerAvatar name={userName} image={profileImage} masked={isPrivate} size="xs" />
           <Stack asChild gap="none" minWidth="0">
             <span>
               <Text variant="strong-small" truncate>
-                {isPrivate ? "非公開ユーザー" : userName}
+                {isPrivate ? t("common.privateUser") : userName}
               </Text>
               {isSelf && (
                 <Text
@@ -95,7 +78,7 @@ function RankingRow({
                   color="primary"
                   leading="none"
                 >
-                  あなた
+                  {t("common.you")}
                 </Text>
               )}
             </span>

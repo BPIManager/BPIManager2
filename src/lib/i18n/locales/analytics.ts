@@ -1343,7 +1343,6 @@ export const analyticsTranslations = {
     "zh-TW": "自己的BPI",
     ko: "내 BPI",
   },
-  "scatter.diff": { ja: "差", en: "Diff", "zh-TW": "差", ko: "차이" },
   "scatter.diagonalDescPre": {
     ja: "対角線より上 = ",
     en: "Above diagonal = beats ",

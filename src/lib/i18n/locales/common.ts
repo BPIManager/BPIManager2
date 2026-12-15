@@ -1,4 +1,5 @@
 export const commonTranslations = {
+  "common.difference": { ja: "差分", en: "Diff", "zh-TW": "差值", ko: "차이" },
   "common.cancel": {
     ja: "キャンセル",
     en: "Cancel",
