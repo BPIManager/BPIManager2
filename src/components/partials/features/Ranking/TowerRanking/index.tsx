@@ -6,7 +6,6 @@ import type { RowComponentProps } from "react-window";
 import { useRouter } from "next/router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import dayjs from "dayjs";
 import { useIidxTowerRanking } from "@/hooks/stats/useIidxTowerRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";

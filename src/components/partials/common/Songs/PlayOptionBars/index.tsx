@@ -31,8 +31,8 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
         const hit = percent(r.hitRate);
         const miss = percent(r.missRate);
         return (
-          <Grid asChild align="center" gap="md">
-            <li key={r.option} className="grid-cols-[1fr_2.5rem] text-xs">
+          <Grid key={r.option} asChild align="center" gap="md">
+            <li className="grid-cols-[1fr_2.5rem] text-xs">
               <Button
                 variant="unstyled"
                 type="button"

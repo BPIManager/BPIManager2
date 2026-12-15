@@ -138,16 +138,16 @@ export default function ColorLegend() {
         <DialogDescription>{t("videoAnalysis.legend.desc")}</DialogDescription>
         <Stack gap="3xl">
           {GROUPS.map((g) => (
-            <Stack asChild gap="lg">
-              <section key={g.key}>
+            <Stack key={g.key} asChild gap="lg">
+              <section>
                 <Text as="h3" variant="muted-strong-small">
                   {t(key(`videoAnalysis.legend.${g.key}`))}
                 </Text>
                 <Stack asChild gap="lg">
                   <ul>
                     {g.rows.map((r) => (
-                      <Inline asChild align="center" gap="lg">
-                        <li key={r.key}>
+                      <Inline key={r.key} asChild align="center" gap="lg">
+                        <li>
                           <Inline asChild gap="sm">
                             <span>
                               {r.samples.map((s, i) => (

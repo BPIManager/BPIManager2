@@ -35,8 +35,8 @@ const LoadingChecklist = ({ items }: Props) => (
   <Stack asChild gap="md">
     <ul>
       {items.map((item) => (
-        <Inline asChild align="center" gap="comfortable">
-          <li key={item.key}>
+        <Inline key={item.key} asChild align="center" gap="comfortable">
+          <li>
             <Inline asChild gap="none" noShrink align="center" justify="center">
               <Text
                 variant="inherit"

@@ -37,6 +37,7 @@ export const useAccountDeletion = () => {
       // Firebase クライアントからもサインアウト
       await auth.signOut();
       // リロードでトップへ
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.href = "/";
     } catch {
       toast.error("削除中にエラーが発生しました");

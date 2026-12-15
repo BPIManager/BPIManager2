@@ -1,7 +1,6 @@
 import { useRouter } from "next/router";
 import dayjs from "@/lib/dayjs";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Text from "@/components/ui/complex/typography/text";
 import { Inline, Stack } from "@/components/ui/complex/layout/layout";

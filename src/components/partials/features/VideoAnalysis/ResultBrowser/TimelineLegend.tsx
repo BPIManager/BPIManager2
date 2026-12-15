@@ -101,16 +101,16 @@ export default function TimelineLegend() {
         </DialogDescription>
         <Stack gap="3xl">
           {GROUPS.map((g) => (
-            <Stack asChild gap="lg">
-              <section key={g.key}>
+            <Stack key={g.key} asChild gap="lg">
+              <section>
                 <Text as="h3" variant="muted-strong-small">
                   {t(key(`videoAnalysis.timeline.legend.${g.key}`))}
                 </Text>
                 <Stack asChild gap="lg">
                   <ul>
                     {g.rows.map((r) => (
-                      <Inline asChild align="center" gap="lg">
-                        <li key={r}>
+                      <Inline key={r} asChild align="center" gap="lg">
+                        <li>
                           <svg
                             width={W}
                             height={H}

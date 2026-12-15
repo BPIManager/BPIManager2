@@ -10,7 +10,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { DashboardLayoutConfig } from "@/types/dashboard/layout";
 import { ColsPreview, DropZone, WidgetRow } from "./ui";
 import { useDashboardLayoutEditor } from "@/hooks/dashboard/useDashboardLayoutEditor";

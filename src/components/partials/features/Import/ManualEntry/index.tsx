@@ -51,9 +51,8 @@ const ManualEntryAccordion = () => {
             <Stack asChild gap="lg">
               <ol>
                 {steps.map((text, i) => (
-                  <Inline asChild align="start" gap="lg">
+                  <Inline key={i} asChild align="start" gap="lg">
                     <li
-                      key={i}
                       className="text-[13px] leading-relaxed text-bpim-text"
                     >
                       <Inline

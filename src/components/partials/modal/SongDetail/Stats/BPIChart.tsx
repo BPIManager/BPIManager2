@@ -17,7 +17,6 @@ import {
 } from "recharts";
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";

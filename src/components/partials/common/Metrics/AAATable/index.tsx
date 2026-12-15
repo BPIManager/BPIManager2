@@ -18,7 +18,6 @@ import { Table as PageHeadingIcon } from "lucide-react";
 import PageHeading from "@/components/ui/complex/page/page-heading";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -180,8 +179,8 @@ const AAATableContent = ({
           {Object.keys(filteredGroupedData)
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
-              <Stack asChild gap="xl">
-                <section key={bpiKey}>
+              <Stack key={bpiKey} asChild gap="xl">
+                <section>
                   <div className="border-b border-bpim-border pb-1">
                     <Text
                       as="h3"

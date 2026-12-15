@@ -38,8 +38,8 @@ export default function TimingEstimateInfo() {
         </DialogDescription>
         <Stack gap="3xl">
           {GROUPS.map((g) => (
-            <Stack asChild gap="lg">
-              <section key={g.key}>
+            <Stack key={g.key} asChild gap="lg">
+              <section>
                 <Text as="h3" variant="muted-strong-small">
                   {t(key(`videoAnalysis.timingInfo.${g.key}`))}
                 </Text>
@@ -47,8 +47,8 @@ export default function TimingEstimateInfo() {
                   <Stack asChild gap="lg">
                     <ol>
                       {g.rows.map((r) => (
-                        <Stack asChild gap="micro">
-                          <li key={r}>
+                        <Stack key={r} asChild gap="micro">
+                          <li>
                             <Text variant="inherit" size="sm" weight="bold">
                               {t(
                                 key(

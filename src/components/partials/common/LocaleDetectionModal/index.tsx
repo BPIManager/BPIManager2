@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/translations";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack } from "@/components/ui/complex/layout/layout";

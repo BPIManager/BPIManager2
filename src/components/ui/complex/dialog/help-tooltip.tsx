@@ -56,8 +56,8 @@ export default function HelpTooltip({
                 <p>{content}</p>
               ) : (
                 content?.map(({ title, description, points }) => (
-                  <Stack asChild gap="xs">
-                    <section key={title}>
+                  <Stack key={title} asChild gap="xs">
+                    <section>
                       <Text variant="inherit" as="h3" weight="bold">
                         {title}
                       </Text>

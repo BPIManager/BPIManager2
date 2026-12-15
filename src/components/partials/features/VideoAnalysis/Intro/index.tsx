@@ -139,8 +139,8 @@ export default function Intro({ onFile }: Props) {
                   key(`videoAnalysis.intro.feature.${f.key}.title`),
                 );
                 return (
-                  <Inline asChild align="center" gap="2xl">
-                    <li key={f.key} className="group min-w-0">
+                  <Inline key={f.key} asChild align="center" gap="2xl">
+                    <li className="group min-w-0">
                       {"video" in f ? (
                         <LoopVideo
                           {...f.video}
@@ -189,8 +189,8 @@ export default function Intro({ onFile }: Props) {
           <Grid asChild gap="3xl" mdColumns={3}>
             <ol>
               {STEPS.map((s, i) => (
-                <Stack asChild gap="lg">
-                  <li key={s}>
+                <Stack key={s} asChild gap="lg">
+                  <li>
                     <Text
                       variant="inherit"
                       size="3xl"
@@ -241,8 +241,8 @@ export default function Intro({ onFile }: Props) {
             <Stack asChild gap="xl">
               <ul className="min-w-0">
                 {REQUIREMENTS.map((r) => (
-                  <Inline asChild align="start" gap="lg">
-                    <li key={r} className="text-sm">
+                  <Inline key={r} asChild align="start" gap="lg">
+                    <li className="text-sm">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-bpim-success"
                         aria-hidden
@@ -264,8 +264,8 @@ export default function Intro({ onFile }: Props) {
           <Grid asChild gap="3xl" mdColumns={2}>
             <ul>
               {LIMITS.map((l) => (
-                <Inline asChild align="start" gap="lg">
-                  <li key={l}>
+                <Inline key={l} asChild align="start" gap="lg">
+                  <li>
                     <Info
                       className="mt-0.5 h-4 w-4 shrink-0 text-bpim-muted"
                       aria-hidden
