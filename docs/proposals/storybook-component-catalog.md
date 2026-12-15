@@ -8,6 +8,12 @@
 
 通知一覧、全体・楽曲ランキング、ライバルカード、統計カード、サイドバーの開閉セクション、ログの集計期間、エラー・読み込み・スケルトン・動画解析の進捗、エリア順位・勝敗・難易度・クリアランプ、ログイン画面の比較グラフに共通部品を適用した。無限スクロール、ランキングの自動スクロール、ロール詳細、動画解析中の確認操作と進捗情報は画面側に残している。
 
+- 更新ログ、ランキング、ダッシュボード、楽曲一覧、AAA 達成難易度表、アリーナ平均、ライバル画面では、フィルターの見出しに `FilterField`、プルダウンに `SelectControl` または `SelectMenu` を使う。繰り返し使うバージョン、レベル、難易度、集計基準、表示粒度、楽曲名検索のラベルは共通の翻訳を参照する。[選択欄](../../src/components/ui/complex/filter/select-control.stories.tsx)
+- 更新ログと各種チャートの集計粒度、AAA 達成難易度表とアリーナ平均のラジオ選択、難易度・レーダーカテゴリなどのチェックボックス、検索欄を共通部品に揃えた。[セグメント](../../src/components/ui/complex/filter/segmented-control.stories.tsx)・[チェックボックス](../../src/components/ui/complex/filter/checkbox-choices.stories.tsx)・[検索欄](../../src/components/ui/complex/filter/search-field.stories.tsx)
+- 楽曲詳細とモーダルで楽曲ランキング一覧および順位カードを共有する。総合 BPI、タワー、県別保持数ランキングではユーザー行を共有し、非公開の行には共通の匿名表示を使う。楽曲詳細のルート移動、画面内タブ、ページ送りも共通部品を使用する。[ランキング一覧](../../src/components/ui/complex/list/song-ranking-list.stories.tsx)・[ナビゲーション](../../src/stories/review/Navigation.stories.tsx)
+- 更新ログの件数・BPI 差分、難易度とレベル、クリアランプ、通知とランキングのアバターに共通の値表示を使う。[値表示](../../src/stories/review/Value.stories.tsx)
+- メールログイン・プロフィール設定・フィードバックの入力欄、招待リンク・API キー・OAuth 設定の参照欄、動画の解析・書き出しの進捗に共通部品を適用した。[フォーム](../../src/stories/review/Form.stories.tsx)・[コピー付き参照欄](../../src/components/ui/complex/form/copy-field.stories.tsx)・[進捗表示](../../src/components/ui/complex/status/progress-status.stories.tsx)
+
 全曲用の `AllSongsScoreList` / `AllSongsScoreRow` は共通の `ScoreList` / `ScoreRow` に `mode="rate"` を渡す別名であり、実画面は共通部品を直接使っている。比較 Story には適用前の画面を参照していたものもあるため、現在の画面と提案が同じ部品になる場合がある。
 
 ## 区分と決定状況
