@@ -2,6 +2,8 @@ import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Inline } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
+import SelectControl from "@/components/ui/complex/filter/select-control";
+import { cn } from "@/lib/utils";
 
 export interface PaginationProps {
   labels: {
@@ -14,6 +16,9 @@ export interface PaginationProps {
   page: number;
   onPageChange: (page: number) => void;
   availability: { totalPages: number } | { hasNext: boolean };
+  variant?: "numbered" | "compact";
+  disabled?: boolean;
+  className?: string;
   rows?: {
     selected: number | null;
     options: readonly { value: number | null; label: string }[];
@@ -35,7 +40,11 @@ export default function Pagination({
   onPageChange,
   availability,
   rows,
+  variant = "numbered",
+  disabled = false,
+  className,
 }: PaginationProps) {
+  const compact = variant === "compact";
   const totalPages =
     "totalPages" in availability ? availability.totalPages : undefined;
   const hasNext =
@@ -43,42 +52,30 @@ export default function Pagination({
       ? availability.hasNext
       : page < availability.totalPages;
   const pages =
-    totalPages !== undefined && totalPages > 1
+    !compact && totalPages !== undefined && totalPages > 1
       ? pageWindow(page, totalPages)
       : [];
 
-  if (totalPages !== undefined && totalPages <= 1 && !rows) return null;
+  const showControls = compact || totalPages === undefined || totalPages > 1;
+  if (!showControls && !rows) return null;
 
   return (
     <nav
       aria-label={labels.navigation}
-      className="flex w-full flex-wrap items-center justify-center gap-2 py-4"
+      className={cn("flex w-full flex-wrap items-center justify-center gap-2 py-4", className)}
     >
       {rows && (
-        <label>
-          <Text variant="inherit" as="span" className="sr-only">
-            {labels.pageSize}
-          </Text>
-          <select
-            value={rows.selected ?? "all"}
-            onChange={(event) =>
-              rows.onChange(
-                event.target.value === "all"
-                  ? null
-                  : Number(event.target.value),
-              )
-            }
-            className="h-8 w-14 rounded-md border border-bpim-border bg-bpim-bg px-2 font-mono text-xs text-bpim-text focus-visible:outline-2 focus-visible:outline-bpim-primary"
-          >
-            {rows.options.map(({ value, label }) => (
-              <option key={value ?? "all"} value={value ?? "all"}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectControl
+          label={labels.pageSize}
+          value={String(rows.selected ?? "all")}
+          onValueChange={(value) => rows.onChange(value === "all" ? null : Number(value))}
+          options={rows.options.map(({ value, label }) => ({ value: String(value ?? "all"), label }))}
+          tone="background"
+          className="text-xs tabular-nums"
+          disabled={disabled}
+        />
       )}
-      {(totalPages === undefined || totalPages > 1) && (
+      {showControls && (
         <Inline maxWidth="full" gap="xs" align="center" minWidth="0" smGap="md">
           <Button
             type="button"
@@ -87,7 +84,7 @@ export default function Pagination({
             minWidth="0"
             shrink
             activeOffset="none"
-            disabled={page <= 1}
+            disabled={disabled || page <= 1}
             aria-label={labels.previous}
             onClick={() => onPageChange(page - 1)}
           >
@@ -114,6 +111,7 @@ export default function Pagination({
                   size="icon"
                   variant={number === page ? "secondary" : "ghost"}
                   aria-current={number === page ? "page" : undefined}
+                  disabled={disabled}
                   minWidth="0"
                   shrink
                   activeOffset="none"
@@ -131,13 +129,14 @@ export default function Pagination({
             )
           ) : (
             <>
-              {page > 1 && (
+              {!compact && page > 1 && (
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   activeOffset="none"
                   aria-label={labels.first}
+                  disabled={disabled}
                   onClick={() => onPageChange(1)}
                 >
                   1
@@ -152,7 +151,7 @@ export default function Pagination({
                 family="mono"
                 tabular
               >
-                {page}
+                {compact && totalPages !== undefined ? `${page} / ${totalPages}` : page}
               </Text>
             </>
           )}
@@ -163,7 +162,7 @@ export default function Pagination({
             minWidth="0"
             shrink
             activeOffset="none"
-            disabled={!hasNext}
+            disabled={disabled || !hasNext}
             aria-label={labels.next}
             onClick={() => onPageChange(page + 1)}
           >

@@ -1,7 +1,5 @@
 import NextLink from "next/link";
 import {
-  ChevronLeft,
-  ChevronRight,
   Target,
   Sparkles,
   ArrowUpRight,
@@ -17,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
+import { LocalizedPagination } from "@/components/partials/common/ListControls/Pagination/ui";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
@@ -152,7 +151,7 @@ const OptimizerProgressCard = ({
   sortOrder,
   onSortOrderChange,
 }: OptimizerProgressCardProps) => {
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
 
   if (isLoading) return <OptimizerProgressSkeleton />;
   if (!memos || memos.length === 0) return <OptimizerProgressEmpty />;
@@ -172,37 +171,13 @@ const OptimizerProgressCard = ({
         </Text>
         <Inline gap="xs" align="center">
           {memos.length > 1 && (
-            <>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                disabled={clampedIndex === 0}
-                onClick={() => onSelectIndex(clampedIndex - 1)}
-                aria-label={t("common.prev")}
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <Text
-                minWidth="11"
-                variant="muted-strong-small"
-                align="center"
-                family="mono"
-              >
-                {tFormat("dashboard.optimizerProgress.pager", {
-                  current: clampedIndex + 1,
-                  total: memos.length,
-                })}
-              </Text>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                disabled={clampedIndex === memos.length - 1}
-                onClick={() => onSelectIndex(clampedIndex + 1)}
-                aria-label={t("common.next")}
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </>
+            <LocalizedPagination
+              variant="compact"
+              page={clampedIndex + 1}
+              availability={{ totalPages: memos.length }}
+              onPageChange={(page) => onSelectIndex(page - 1)}
+              className="w-auto p-0"
+            />
           )}
           {steps.length > 1 && (
             <DropdownMenu>

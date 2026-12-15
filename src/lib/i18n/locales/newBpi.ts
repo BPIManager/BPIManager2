@@ -203,18 +203,6 @@ export const newBpiTranslations = {
     "zh-TW": "下降曲數",
     ko: "하락 곡 수",
   },
-  "newBpi.players.prevPage": {
-    ja: "前へ",
-    en: "Previous",
-    "zh-TW": "上一頁",
-    ko: "이전",
-  },
-  "newBpi.players.nextPage": {
-    ja: "次へ",
-    en: "Next",
-    "zh-TW": "下一頁",
-    ko: "다음",
-  },
   "newBpi.players.error": {
     ja: "取得に失敗しました。",
     en: "Failed to load.",

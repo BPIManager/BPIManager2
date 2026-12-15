@@ -10,6 +10,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import SelectControl from "@/components/ui/complex/filter/select-control";
+import { LocalizedPagination } from "@/components/partials/common/ListControls/Pagination/ui";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
@@ -198,27 +199,14 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         )}
       </DashboardCard>
 
-      <Inline gap="lg" align="center" justify="center">
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page <= 1 || isLoading}
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-        >
-          {t("newBpi.players.prevPage")}
-        </Button>
-        <Text as="span" variant="inherit" size="xs" color="muted-foreground">
-          {page} / {totalPages}
-        </Text>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page >= totalPages || isLoading}
-          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-        >
-          {t("newBpi.players.nextPage")}
-        </Button>
-      </Inline>
+      <LocalizedPagination
+        variant="compact"
+        page={page}
+        availability={{ totalPages }}
+        onPageChange={setPage}
+        disabled={isLoading}
+        className="p-0"
+      />
     </Stack>
   );
 }

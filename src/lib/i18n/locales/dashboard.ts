@@ -1316,10 +1316,4 @@ export const dashboardTranslations = {
     "zh-TW": "已達成",
     ko: "달성",
   },
-  "dashboard.optimizerProgress.pager": {
-    ja: "{current} / {total}",
-    en: "{current} of {total}",
-    "zh-TW": "{current} / {total}",
-    ko: "{current} / {total}",
-  },
 } as const;
