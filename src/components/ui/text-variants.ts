@@ -31,7 +31,7 @@ export const TEXT_VARIANTS: Record<TextVariant, string> = {
   strong: "text-sm font-bold text-bpim-text",
   "strong-small": "text-xs font-bold text-bpim-text",
   "muted-strong-small": "text-xs font-bold text-bpim-muted",
-  "choice-label": "cursor-pointer text-sm font-normal",
+  "choice-label": "inline-flex cursor-pointer items-center gap-2 text-sm font-normal",
   "inline-link": "underline underline-offset-4 hover:text-bpim-text",
   "disclosure-summary": "cursor-pointer text-bpim-muted",
   "disclosure-summary-focus":
