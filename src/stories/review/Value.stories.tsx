@@ -2,10 +2,8 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Crown } from "lucide-react";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
 import LegacyStatTile from "./legacy/stat-tile";
-import { DiffBadge, getLampClass } from "@/components/partials/common/Table/ui";
 import { Badge } from "@/components/ui/badge";
 import { CLEAR_STATES } from "@/constants/iidx/clearLamps";
-import { cn } from "@/lib/utils";
 import AreaRank from "@/components/ui/complex/value/area-rank";
 import { Default as AreaRankExample } from "@/components/ui/complex/value/area-rank.stories";
 import ClearLamp from "@/components/ui/complex/value/clear-lamp";
@@ -78,12 +76,7 @@ const cases: ReviewCase[] = [
         {["NO PLAY", ...CLEAR_STATES.map((state) => state.value)].map(
           (state) => (
             <li key={state} className="flex items-center gap-1.5 text-xs">
-              <Text
-                variant="inherit"
-                as="span"
-                aria-hidden
-                className={cn("h-3 w-1", getLampClass(state))}
-              />
+              <ClearLamp state={state} variant="marker" />
               {state}
             </li>
           ),
@@ -132,7 +125,7 @@ const cases: ReviewCase[] = [
     current: (
       <div className="flex flex-wrap gap-3">
         {[1.24, 0, -0.75].map((value) => (
-          <DiffBadge key={value} diff={value} unit="bpi" />
+          <ScoreDelta key={value} value={value} unit="bpi" className="text-[10px]" />
         ))}
       </div>
     ),

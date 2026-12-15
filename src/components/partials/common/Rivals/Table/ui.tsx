@@ -4,7 +4,7 @@ import { Fragment } from "react";
 
 import { SongWithRival, TargetComparison } from "@/types/songs/score";
 import { cn } from "@/lib/utils";
-import { getLampClass } from "@/components/partials/common/Table/ui";
+import ClearLamp from "@/components/ui/complex/value/clear-lamp";
 import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Text, { type TextColor } from "@/components/ui/complex/typography/text";
@@ -106,7 +106,6 @@ const ScoreBox = ({
   colorClass,
   isRival,
 }: ScoreBoxProps) => {
-  const lampClass = getLampClass(clearState);
   return (
     <div
       className={cn(
@@ -114,12 +113,10 @@ const ScoreBox = ({
         isRival ? "bg-bpim-bg/40 items-start" : "items-end",
       )}
     >
-      <div
-        className={cn(
-          "absolute top-0 bottom-0 w-0.75",
-          isRival ? "left-0" : "right-0",
-          lampClass,
-        )}
+      <ClearLamp
+        state={clearState}
+        variant="bar"
+        className={cn("w-0.75", !isRival && "right-0 left-auto")}
       />
 
       <Text
@@ -183,7 +180,6 @@ const MobileScoreView = ({
   clearState,
   align,
 }: MobileScoreViewProps) => {
-  const lampClass = getLampClass(clearState);
   return (
     <div
       className={cn(
@@ -192,7 +188,7 @@ const MobileScoreView = ({
       )}
     >
       <Inline gap="md" align="center">
-        <div className={cn("w-0.75 h-2.5 rounded-full", lampClass)} />
+        <ClearLamp state={clearState} variant="marker" className="h-2.5 w-0.75" />
         <Text
           variant="inherit"
           as="span"

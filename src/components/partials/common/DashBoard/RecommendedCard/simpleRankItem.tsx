@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { cn } from "@/lib/utils";
-import { getLampClass } from "@/components/partials/common/Table/ui";
+import ClearLamp from "@/components/ui/complex/value/clear-lamp";
 import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { RecommendedItem } from "@/types/stats/recommended";
 import { clickableProps } from "@/utils/common/clickableProps";
@@ -15,9 +15,6 @@ interface SimpleRankItemProps {
 }
 
 const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
-  const lampClass = getLampClass(item.clearState);
-  const isFullCombo = item.clearState === "FULLCOMBO CLEAR";
-
   return (
     <div
       {...clickableProps(onClick)}
@@ -26,14 +23,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
         "border-b border-bpim-border cursor-pointer hover:bg-bpim-overlay/50",
       )}
     >
-      <div
-        className={cn(
-          "absolute inset-y-0 left-0 w-1 z-10",
-          isFullCombo
-            ? "bg-gradient-to-b from-yellow-300 to-yellow-500"
-            : lampClass,
-        )}
-      />
+      <ClearLamp state={item.clearState} variant="bar" />
 
       <Inline gap="lg" align="center" grow minWidth="0">
         <div className="w-4 shrink-0">

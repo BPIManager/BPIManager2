@@ -3,7 +3,7 @@ import Link, { type LinkProps } from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
-import { getLampClass } from "@/components/partials/common/Table/ui";
+import ClearLamp from "@/components/ui/complex/value/clear-lamp";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { cn } from "@/lib/utils";
@@ -44,12 +44,7 @@ const SavedComparisonRow = ({
         "hover:bg-bpim-overlay/50",
       )}
     >
-      <div
-        className={cn(
-          "absolute inset-y-0 left-0 z-10 w-1",
-          getLampClass(row.clearState),
-        )}
-      />
+      <ClearLamp state={row.clearState} variant="bar" />
       <Stack gap="micro" minWidth="0">
         <Text variant="strong" tracking="tight" truncate>
           {row.title}
