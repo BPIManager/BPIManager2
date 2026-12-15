@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import TextField from "@/components/ui/complex/form/text-field";
 import Text from "@/components/ui/complex/typography/text";
 import { CodeBlock } from "@/components/ui/complex/typography/code-block";
 import { Disclosure } from "@/components/ui/complex/dialog/disclosure";
@@ -176,21 +177,16 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
               onChange={(e) => setDetail(e.target.value)}
             />
           </Stack>
-          <Stack gap="md">
-            <Text as="label" htmlFor="feedback-contact" variant="strong">
-              {t("feedback.contact")}
-            </Text>
-            <Input
-              id="feedback-contact"
-              value={contact}
-              maxLength={FEEDBACK_LIMITS.contact}
-              placeholder={t("feedback.contactPlaceholder")}
-              onChange={(e) => setContact(e.target.value)}
-            />
-            <Text as="p" variant="supporting">
-              {t("feedback.contactHint")}
-            </Text>
-          </Stack>
+          <TextField
+            id="feedback-contact"
+            name="contact"
+            label={t("feedback.contact")}
+            value={contact}
+            maxLength={FEEDBACK_LIMITS.contact}
+            placeholder={t("feedback.contactPlaceholder")}
+            onChange={setContact}
+            hint={t("feedback.contactHint")}
+          />
           <Stack gap="md">
             <Text as="label" variant="choice-label">
               <Checkbox

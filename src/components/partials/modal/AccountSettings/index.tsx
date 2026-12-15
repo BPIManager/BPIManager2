@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import TextField from "@/components/ui/complex/form/text-field";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -146,86 +146,35 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               </Stack>
 
               <Grid gap="xl" columns={1} smColumns={2}>
-                <Stack gap="md">
-                  <Text as="label" variant="field-label">
-                    {t("settings.profile.displayName.label")}{" "}
-                    <Text variant="inherit" color="danger">
-                      *
-                    </Text>
-                  </Text>
-                  <div className="relative">
-                    <Input
-                      className={cn(
-                        "h-10 bg-bpim-surface-2/60 border-bpim-border pr-9 focus-visible:ring-blue-500",
-                        nameStatus.error &&
-                          "border-bpim-danger focus-visible:ring-bpim-danger",
-                      )}
-                      value={formData.userName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, userName: e.target.value })
-                      }
-                      placeholder="Player Name"
-                    />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      {nameStatus.isChecking ? (
-                        <LoadingSpinner size="sm" className="text-bpim-muted" />
-                      ) : formData.userName && !nameStatus.error ? (
-                        <Check className="h-4 w-4 text-bpim-success" />
-                      ) : nameStatus.error ? (
-                        <X className="h-4 w-4 text-bpim-danger" />
-                      ) : null}
-                    </div>
-                  </div>
-                  {nameStatus.error ? (
-                    <Text
-                      variant="strong-small"
-                      as="p"
-                      color="danger"
-                    >
-                      {nameStatus.error}
-                    </Text>
-                  ) : (
-                    <Text as="p" variant="field-hint">
-                      {nameStatus.isChecking
-                        ? t("settings.profile.displayName.checking")
-                        : t("settings.profile.displayName.hint")}
-                    </Text>
-                  )}
-                </Stack>
-
-                <Stack gap="md">
-                  <Text as="label" variant="field-label">
-                    IIDX ID{" "}
-                    <Text variant="inherit" color="danger">
-                      *
-                    </Text>
-                  </Text>
-                  <Input
-                    className={cn(
-                      "h-10 bg-bpim-surface-2/60 border-bpim-border font-mono focus-visible:ring-blue-500",
-                      !validateIidxId(formData.iidxId) &&
-                        "border-bpim-danger focus-visible:ring-bpim-danger",
-                    )}
-                    value={formData.iidxId}
-                    onChange={(e) =>
-                      setFormData({ ...formData, iidxId: e.target.value })
-                    }
-                    placeholder="00000000"
-                  />
-                  {!validateIidxId(formData.iidxId) ? (
-                    <Text
-                      variant="strong-small"
-                      as="p"
-                      color="danger"
-                    >
-                      {t("settings.profile.iidxId.error")}
-                    </Text>
-                  ) : (
-                    <Text as="p" variant="field-hint">
-                      {t("settings.profile.iidxId.hint")}
-                    </Text>
-                  )}
-                </Stack>
+                <TextField
+                  name="userName"
+                  label={t("settings.profile.displayName.label")}
+                  required
+                  value={formData.userName}
+                  onChange={(userName) => setFormData({ ...formData, userName })}
+                  placeholder="Player Name"
+                  className="h-10"
+                  error={nameStatus.error || undefined}
+                  hint={t(nameStatus.isChecking ? "settings.profile.displayName.checking" : "settings.profile.displayName.hint")}
+                  trailing={nameStatus.isChecking ? (
+                    <LoadingSpinner size="sm" className="text-bpim-muted" />
+                  ) : nameStatus.error ? (
+                    <X className="size-3.5 text-bpim-danger" />
+                  ) : formData.userName ? (
+                    <Check className="size-3.5 text-bpim-success" />
+                  ) : null}
+                />
+                <TextField
+                  name="iidxId"
+                  label="IIDX ID"
+                  required
+                  value={formData.iidxId}
+                  onChange={(iidxId) => setFormData({ ...formData, iidxId })}
+                  placeholder="00000000"
+                  className="h-10 font-mono"
+                  error={validateIidxId(formData.iidxId) ? undefined : t("settings.profile.iidxId.error")}
+                  hint={t("settings.profile.iidxId.hint")}
+                />
               </Grid>
 
               <Stack gap="md">

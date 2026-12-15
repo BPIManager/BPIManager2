@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import TextField from "@/components/ui/complex/form/text-field";
 import Text from "@/components/ui/complex/typography/text";
 import { Button } from "@/components/ui/button";
 import Turnstile from "@/components/partials/common/Turnstile";
@@ -168,24 +168,17 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
               {t(DESC_KEYS[mode])}
             </Text>
 
-            <Stack gap="md">
-              <Text
-                as="label"
-                htmlFor="email-login-input"
-                variant="field-label"
-              >
-                {t("email.modal.label")}
-              </Text>
-              <Input
-                id="email-login-input"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-10 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500"
-              />
-            </Stack>
+            <TextField
+              id="email-login-input"
+              name="email"
+              label={t("email.modal.label")}
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={setEmail}
+              className="h-10"
+            />
 
             <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
 
