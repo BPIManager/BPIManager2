@@ -5,8 +5,8 @@ import { Inline, Stack } from "@/components/ui/complex/layout/layout";
 
 export interface ProgressStatusProps {
   title: string;
-  steps: readonly { id: string; label: string }[];
-  currentStep: string;
+  steps?: readonly { id: string; label: string }[];
+  currentStep?: string;
   percent?: number;
   metrics?: readonly { label: string; value: string }[];
   preview?: { label: string; frame: ImageBitmap | null };
@@ -17,7 +17,7 @@ export interface ProgressStatusProps {
 
 export default function ProgressStatus({
   title,
-  steps,
+  steps = [],
   currentStep,
   percent,
   metrics,
@@ -35,6 +35,7 @@ export default function ProgressStatus({
     percent === undefined || !Number.isFinite(percent)
       ? undefined
       : Math.min(100, Math.max(0, percent));
+  const statusLabel = progressLabel ?? steps[active]?.label;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -59,29 +60,31 @@ export default function ProgressStatus({
             </Text>
           )}
         </Inline>
-        <Inline asChild wrap gap="md" align="stretch">
-          <ol className="text-xs text-bpim-muted">
-            {steps.map((step, index) => (
-              <Stack key={step.id} asChild gap="xs">
-                <li
-                  aria-current={index === active ? "step" : undefined}
-                  className="min-w-16 flex-1 aria-[current=step]:font-bold aria-[current=step]:text-bpim-text"
-                >
-                  <Text
-                    variant="inherit"
-                    as="span"
-                    aria-hidden
-                    className={cn(
-                      "h-1 rounded-full",
-                      index <= active ? "bg-bpim-primary" : "bg-bpim-surface-2",
-                    )}
-                  />
-                  {step.label}
-                </li>
-              </Stack>
-            ))}
-          </ol>
-        </Inline>
+        {steps.length > 0 && (
+          <Inline asChild wrap gap="md" align="stretch">
+            <ol className="text-xs text-bpim-muted">
+              {steps.map((step, index) => (
+                <Stack key={step.id} asChild gap="xs">
+                  <li
+                    aria-current={index === active ? "step" : undefined}
+                    className="min-w-16 flex-1 aria-[current=step]:font-bold aria-[current=step]:text-bpim-text"
+                  >
+                    <Text
+                      variant="inherit"
+                      as="span"
+                      aria-hidden
+                      className={cn(
+                        "h-1 rounded-full",
+                        index <= active ? "bg-bpim-primary" : "bg-bpim-surface-2",
+                      )}
+                    />
+                    {step.label}
+                  </li>
+                </Stack>
+              ))}
+            </ol>
+          </Inline>
+        )}
         {children ?? <Stack gap="lg" rowAt="sm" rowAlign="center">
           {preview && (
             <canvas
@@ -94,10 +97,12 @@ export default function ProgressStatus({
             />
           )}
           <Stack gap="md" minWidth="0" grow>
-            <Text role="status" as="p" variant="supporting" tabular>
-              {progressLabel ?? steps[active]?.label}
-              {progress !== undefined && <span> {Math.round(progress)}%</span>}
-            </Text>
+            {(statusLabel || progress !== undefined) && (
+              <Text role="status" as="p" variant="supporting" tabular>
+                {statusLabel}
+                {progress !== undefined && <span> {Math.round(progress)}%</span>}
+              </Text>
+            )}
             {showProgress && <progress
               value={progress}
               max={100}

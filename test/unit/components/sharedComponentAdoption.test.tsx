@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import NotificationItem from "@/components/partials/common/Notifications/item";
 import { SongRankingListRow } from "@/components/partials/common/Songs/SongRankingListRow";
 import StageProgress from "@/components/partials/features/VideoAnalysis/StageProgress";
+import ProgressView from "@/components/partials/features/VideoAnalysis/ProgressView";
 import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
 import { songEntries } from "@/stories/review/ranking-fixtures";
 import { translations } from "@/lib/i18n/translations";
@@ -40,6 +41,13 @@ it("shows scan progress and keeps the confirmation controls", () => {
   rerender(<StageProgress stage="confirm" fileName="video.mp4" progress={null}><button>confirm side</button></StageProgress>);
   expect(screen.getByRole("button", { name: "confirm side" })).toBeInTheDocument();
   expect(screen.queryByRole("progressbar")).toBeNull();
+});
+
+it("shows video export progress with the shared frame count and no stage list", () => {
+  render(<ProgressView label="Export" progress={{ done: 30, total: 60, thumb: null }} />);
+  expect(screen.getByRole("progressbar", { name: "Export" })).toHaveValue(50);
+  expect(screen.getByText("30 / 60")).toBeInTheDocument();
+  expect(screen.queryByRole("list")).toBeNull();
 });
 
 it("retains status-specific error text and retry", () => {
