@@ -96,7 +96,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
           </Inline>
         </header>
 
-        <div className="flex-1 overflow-y-auto outline-none">
+        <div className="relative flex-1 overflow-y-auto outline-none">
           <div className="mx-auto w-full max-w-full">{children}</div>
         </div>
       </Stack>

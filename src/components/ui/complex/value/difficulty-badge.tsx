@@ -35,7 +35,7 @@ export default function DifficultyBadge({
       title={variant === "level" ? `${code} ☆${level}` : code}
       style={variant === "tinted" ? { backgroundColor: `${accent}33`, color: accent } : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-sm text-xs font-bold leading-none text-white",
+        "relative inline-flex shrink-0 items-center justify-center rounded-sm text-xs font-bold leading-none text-white",
         variant !== "tinted" && background,
         variant === "compact" && (size === "xs" ? "h-4 w-4 text-[10px]" : "h-4.5 w-5"),
         variant === "level" && "h-4.5 w-8 tabular-nums",
