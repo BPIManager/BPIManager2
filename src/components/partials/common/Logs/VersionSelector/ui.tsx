@@ -5,7 +5,7 @@ import { getGranularityOptions } from "@/components/ui/complex/filter/filter-lab
 import SelectControl from "@/components/ui/complex/filter/select-control";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Stack } from "@/components/ui/complex/layout/layout";
+import { Grid, Stack } from "@/components/ui/complex/layout/layout";
 import SegmentedControl from "@/components/ui/complex/filter/segmented-control";
 import FilterField from "@/components/ui/complex/filter/filter-field";
 
@@ -56,29 +56,20 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
 
   return (
     <Stack gap="xl" align="stretch" fullWidth>
-      <Stack
-        gap="xl"
-        align="stretch"
-        fullWidth
-        rowAt="md"
-        rowAlign="end"
-        mdGap="3xl"
-      >
-        <div className="min-w-0 md:min-w-60">
-          <FilterField label={t("filter.version")}>
-            <SelectControl
-              label={t("filter.version")}
-              value={version}
-              onValueChange={handleVersionChange}
-              placeholder={t("filter.versionPlaceholder")}
-              options={versionsNonDisabledCollection}
-              tone="background"
-              className="w-full"
-            />
-          </FilterField>
-        </div>
+      <Grid gap="xl" mdGap="3xl" align="start" columns={1} mdColumns={2} className="md:max-w-lg">
+        <FilterField label={t("filter.version")}>
+          <SelectControl
+            label={t("filter.version")}
+            value={version}
+            onValueChange={handleVersionChange}
+            placeholder={t("filter.versionPlaceholder")}
+            options={versionsNonDisabledCollection}
+            className="w-full"
+          />
+        </FilterField>
         <FilterField label={t("filter.groupBy")}>
           <SegmentedControl
+            fullWidth
             label={t("filter.groupBy")}
             value={groupedBy}
             onValueChange={handleGroupChange}
@@ -88,7 +79,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
             ]}
           />
         </FilterField>
-      </Stack>
+      </Grid>
 
       <FilterField label={t("filter.granularity")}>
         <SegmentedControl

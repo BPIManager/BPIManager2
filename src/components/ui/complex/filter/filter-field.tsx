@@ -13,7 +13,7 @@ export default function FilterField({
 }) {
   return (
     <fieldset className={cn("flex min-w-0 flex-col", layoutGapClasses.md, className)}>
-      <legend className="text-xs font-bold text-bpim-muted">{label}</legend>
+      <legend className="pb-2 text-xs font-bold leading-4 text-bpim-muted">{label}</legend>
       {children}
     </fieldset>
   );

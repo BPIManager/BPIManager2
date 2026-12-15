@@ -3,6 +3,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 import Text from "@/components/ui/complex/typography/text";
+import { filterControlFrame, filterControlText } from "@/components/ui/complex/filter/control-style";
 
 function Select({
   ...props
@@ -42,17 +43,16 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-lg",
-        "border border-bpim-border bg-bpim-surface-2/60",
-        "py-2 pr-2 pl-2.5 text-sm text-bpim-text",
+        filterControlFrame,
+        filterControlText,
+        "flex w-fit items-center justify-between gap-1.5 px-3 text-bpim-text",
+        size === "sm" && "h-7 rounded-md",
         "whitespace-nowrap transition-colors outline-none select-none",
         "hover:bg-bpim-overlay/50",
         "focus-visible:border-bpim-primary focus-visible:ring-3 focus-visible:ring-bpim-primary/30",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "aria-invalid:border-bpim-danger aria-invalid:ring-3 aria-invalid:ring-bpim-danger/20",
         "data-placeholder:text-bpim-subtle",
-        "data-[size=default]:h-8 data-[size=sm]:h-7",
-        "data-[size=sm]:rounded-[min(var(--radius-md),10px)]",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex",
         "*:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -62,7 +62,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="pointer-events-none size-4 text-bpim-muted" />
+        <ChevronDownIcon aria-hidden className="pointer-events-none size-3.5 text-bpim-muted" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
