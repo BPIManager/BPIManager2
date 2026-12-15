@@ -1,7 +1,7 @@
 ﻿import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import MatchResultBadge from "@/components/ui/complex/value/match-result-badge";
 import { cn } from "@/lib/utils";
 import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
@@ -36,11 +36,8 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
     >
       <Grid templateColumns="timeline-auto" gap="lg">
         <div>
-          <Link href={`/rivals/${entry.userId}`}>
-            <Avatar className="h-8 w-8 border border-bpim-border">
-              <AvatarImage src={entry.profileImage ?? ""} />
-              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
+          <Link href={`/rivals/${entry.userId}`} aria-label={entry.userName}>
+            <PlayerAvatar name={entry.userName} image={entry.profileImage} />
           </Link>
         </div>
 

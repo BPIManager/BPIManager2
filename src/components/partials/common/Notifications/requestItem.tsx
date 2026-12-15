@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dayjs from "@/lib/dayjs";
 import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -46,13 +46,7 @@ const NotificationRequestItem = ({
       border="default"
       padding="lg"
     >
-      <Avatar className="h-9 w-9 border border-bpim-border">
-        <AvatarImage
-          src={request.requesterImage ?? ""}
-          alt={request.requesterName}
-        />
-        <AvatarFallback>{request.requesterName.slice(0, 2)}</AvatarFallback>
-      </Avatar>
+      <PlayerAvatar name={request.requesterName} image={request.requesterImage} className="size-9" />
 
       <Stack gap="xs" minWidth="0" grow>
         <Text variant="caption">{dayjs(request.createdAt).fromNow()}</Text>

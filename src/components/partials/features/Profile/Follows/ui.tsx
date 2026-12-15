@@ -1,4 +1,4 @@
-﻿import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+﻿import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -30,10 +30,7 @@ const UserFollowCard = ({
 
   const UserInfo = (
     <Inline gap="xl" align="center" grow>
-      <Avatar className="h-12 w-12 border border-bpim-border">
-        <AvatarImage src={user.profileImage ?? ""} />
-        <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
-      </Avatar>
+      <PlayerAvatar name={user.userName} image={user.profileImage} masked={isMasked} className="size-12" />
       <Stack gap="none" align="start">
         <Inline asChild align="center" gap="sm">
           <Text variant="strong">

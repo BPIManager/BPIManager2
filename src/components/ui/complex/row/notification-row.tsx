@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import ScoreDelta from "@/components/ui/complex/value/score-delta";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
@@ -27,10 +27,7 @@ export default function NotificationRow({
       href={href}
       className="flex items-start gap-3 rounded-lg p-3 text-bpim-text hover:bg-bpim-overlay/50 focus-visible:outline-2 focus-visible:outline-bpim-primary"
     >
-      <Avatar className="size-8 shrink-0">
-        {sender.image && <AvatarImage src={sender.image} alt="" />}
-        <AvatarFallback aria-hidden>{sender.name.slice(0, 2)}</AvatarFallback>
-      </Avatar>
+      <PlayerAvatar name={sender.name} image={sender.image} />
       <Stack gap="xs" minWidth="0" grow>
         <Inline gapX="md" gapY="xs" wrap align="baseline" justify="between">
           <Text variant="inherit" size="sm" weight="bold" wrap="anywhere">

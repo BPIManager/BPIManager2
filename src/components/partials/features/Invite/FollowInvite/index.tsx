@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useUser } from "@/contexts/users/UserContext";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PlayerAvatar from "@/components/ui/complex/value/player-avatar";
 import { Button } from "@/components/ui/button";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
@@ -107,13 +107,7 @@ const FollowInviteContent = ({
       padding="3xl"
     >
       <div className="w-full rounded-2xl border border-bpim-border p-6 text-center">
-        <Avatar className="mx-auto mb-3 h-16 w-16 border-2 border-bpim-border">
-          <AvatarImage
-            src={preview.profileImage ?? ""}
-            alt={preview.userName}
-          />
-          <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
-        </Avatar>
+        <PlayerAvatar name={preview.userName} image={preview.profileImage} className="mx-auto mb-3 size-16 border-2" />
         <Text
           variant="inherit"
           as="h1"
