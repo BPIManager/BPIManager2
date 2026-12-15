@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import Link, { type LinkProps } from "next/link";
 import { ChevronRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { getLampClass } from "@/components/partials/common/Table/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
@@ -56,14 +55,7 @@ const SavedComparisonRow = ({
           {row.title}
         </Text>
         <Inline gap="sm" align="center">
-          <Badge
-            className={cn(
-              "flex h-3.5 items-center rounded-sm border-none px-1 text-[9px] text-white",
-              diffColors[row.difficulty] || "bg-bpim-surface-2",
-            )}
-          >
-            {String(row.difficulty).charAt(0).toUpperCase()}
-          </Badge>
+          <DifficultyBadge difficulty={row.difficulty} size="xs" />
           <Text variant="muted-strong-small">
             ☆{row.difficultyLevel}
           </Text>

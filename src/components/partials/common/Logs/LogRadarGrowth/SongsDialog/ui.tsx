@@ -1,7 +1,6 @@
 import HelpTooltip from "@/components/ui/help-tooltip";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
 import type {
@@ -58,16 +57,7 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
       <Text variant="strong" tracking="tight" truncate>
         {song.title}
       </Text>
-      <Badge
-        className={cn(
-          "flex h-3.5 w-fit items-center rounded-sm border-none px-1 text-[9px] text-white",
-          diffColors[song.difficulty ?? ""] || "bg-bpim-surface-2",
-        )}
-      >
-        {String(song.difficulty ?? "")
-          .charAt(0)
-          .toUpperCase()}
-      </Badge>
+      <DifficultyBadge difficulty={song.difficulty ?? ""} size="xs" />
     </Stack>
     <Inline gap="none" align="stretch" justify="end">
       <ScoreCell score={song.before} isNew />

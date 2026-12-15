@@ -9,7 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/typography/text";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";

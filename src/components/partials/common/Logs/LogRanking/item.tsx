@@ -1,3 +1,4 @@
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { ChevronRight } from "lucide-react";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { cn } from "@/lib/utils";
@@ -217,20 +218,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             <Text variant="muted-strong-small">
               ☆{item.level}
             </Text>
-            <Text
-              variant="inherit"
-              as="span"
-              className={cn(
-                "rounded-sm px-1.5 py-0.5 text-[9px] font-bold text-bpim-text uppercase",
-                fullDiff === "LEGGENDARIA"
-                  ? "bg-bpim-danger"
-                  : fullDiff === "ANOTHER"
-                    ? "bg-purple-600"
-                    : "bg-bpim-primary",
-              )}
-            >
-              {fullDiff}
-            </Text>
+            <DifficultyBadge difficulty={fullDiff} variant="name" />
             {isNew && (
               <Text
                 paddingX="sm"
@@ -304,17 +292,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             {item.title}
           </Text>
           <Inline gap="sm" wrap align="center" marginTop="micro">
-            <Text
-              paddingX="xs"
-              className="rounded-sm bg-bpim-surface-2"
-              variant="inherit"
-              size="9px"
-              weight="bold"
-              color="muted"
-              transform="uppercase"
-            >
-              {String(item.difficulty || "").slice(0, 1)}
-            </Text>
+            <DifficultyBadge difficulty={item.difficulty ?? ""} size="xs" />
             <Text
               variant="strong-small"
               color="subtle"
@@ -340,7 +318,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
                 color="white"
                 leading="none"
               >
-                NEW
+                {t("logs.rank.newBadge")}
               </Text>
             )}
           </Inline>

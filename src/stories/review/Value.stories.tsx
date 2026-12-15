@@ -3,7 +3,6 @@ import { Crown } from "lucide-react";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
 import LegacyStatTile from "./legacy/stat-tile";
 import { DiffBadge, getLampClass } from "@/components/partials/common/Table/ui";
-import LegacyDifficultyBadge from "@/components/partials/features/Analytics/BpiOptimizer/ui/DifficultyBadge";
 import { Badge } from "@/components/ui/badge";
 import { CLEAR_STATES } from "@/constants/iidx/clearLamps";
 import { cn } from "@/lib/utils";
@@ -106,14 +105,14 @@ const cases: ReviewCase[] = [
   {
     label: "難易度",
     sources: [
-      "features/Analytics/BpiOptimizer/ui/DifficultyBadge.tsx",
+      "features/Analytics/BpiOptimizer/ui/OptimizationStepCard.tsx",
       "common/Table/ui.tsx",
       "features/Timeline/Card/ui.tsx",
     ],
     current: (
       <div className="flex flex-wrap gap-2">
         {["HYPER", "ANOTHER", "LEGGENDARIA"].map((difficulty) => (
-          <LegacyDifficultyBadge key={difficulty} difficulty={difficulty} />
+          <DifficultyBadge key={difficulty} difficulty={difficulty} variant="name" />
         ))}
       </div>
     ),

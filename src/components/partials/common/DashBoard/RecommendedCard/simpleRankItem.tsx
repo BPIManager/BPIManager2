@@ -1,9 +1,8 @@
 ﻿"use client";
 
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { getLampClass } from "@/components/partials/common/Table/ui";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { RecommendedItem } from "@/types/stats/recommended";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Text from "@/components/ui/complex/typography/text";
@@ -18,8 +17,6 @@ interface SimpleRankItemProps {
 const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
   const lampClass = getLampClass(item.clearState);
   const isFullCombo = item.clearState === "FULLCOMBO CLEAR";
-
-  const difficultyBg = diffColors[item.difficulty] || "bg-bpim-surface-2";
 
   return (
     <div
@@ -56,16 +53,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
             {item.title}
           </Text>
           <Inline gap="sm" align="center">
-            <Badge
-              className={cn(
-                "h-3.5 px-1 text-[9px] border-none rounded-sm text-white flex items-center",
-                difficultyBg,
-              )}
-            >
-              {String(item.difficulty || "")
-                .charAt(0)
-                .toUpperCase()}
-            </Badge>
+            <DifficultyBadge difficulty={item.difficulty} size="xs" />
             <Text variant="muted-strong-small">
               ☆{item.difficultyLevel}
             </Text>

@@ -3,7 +3,8 @@ import type { TopSongImproved } from "@/types/stats/monthlyReview";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ChevronDown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DIFF_COLORS, DIFF_LABELS, PAGE, ScoreSubline } from "./_shared";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
+import { PAGE, ScoreSubline } from "./_shared";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 import { Button } from "@/components/ui/button";
 import Text from "@/components/ui/complex/typography/text";
@@ -19,7 +20,6 @@ function ImprovedSongRow({
   accent: string;
   delay: number;
 }) {
-  const diffColor = DIFF_COLORS[song.difficulty] ?? "#94a3b8";
   return (
     <Stack
       style={{
@@ -45,18 +45,7 @@ function ImprovedSongRow({
         >
           {rank}
         </Text>
-        <Text
-          paddingX="sm"
-          paddingY="micro"
-          className="rounded"
-          style={{ background: `${diffColor}33`, color: diffColor }}
-          variant="inherit"
-          size="9px"
-          weight="black"
-          noShrink
-        >
-          {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-        </Text>
+        <DifficultyBadge difficulty={song.difficulty} variant="tinted" />
         <Text
           grow
           style={{ color: "rgba(255,255,255,0.92)", wordBreak: "break-all" }}

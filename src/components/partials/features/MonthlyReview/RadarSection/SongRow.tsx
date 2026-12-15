@@ -1,5 +1,5 @@
 import type { TopSongImproved } from "@/types/stats/monthlyReview";
-import { DIFF_COLORS, DIFF_LABELS } from "./constants";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
 
@@ -14,7 +14,6 @@ function SongRow({
   accent: string;
   delay: number;
 }) {
-  const diffColor = DIFF_COLORS[song.difficulty] ?? "#94a3b8";
   return (
     <Stack
       style={{
@@ -40,18 +39,7 @@ function SongRow({
         >
           {rank}
         </Text>
-        <Text
-          paddingX="sm"
-          paddingY="micro"
-          className="rounded"
-          style={{ background: `${diffColor}33`, color: diffColor }}
-          variant="inherit"
-          size="9px"
-          weight="black"
-          noShrink
-        >
-          {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-        </Text>
+        <DifficultyBadge difficulty={song.difficulty} variant="tinted" />
         <Text
           grow
           style={{ color: "rgba(255,255,255,0.92)", wordBreak: "break-all" }}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ElementId } from "@bpim/chart-detect";
 import { ExternalLink } from "lucide-react";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import type { PracticeSong } from "@/types/songs/practice";
 import { formatSection } from "@/utils/songs/chartElements";
 import { buildTextageUrl } from "@/utils/songs/links";

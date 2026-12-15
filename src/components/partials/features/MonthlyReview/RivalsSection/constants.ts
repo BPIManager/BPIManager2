@@ -5,16 +5,5 @@ export const styles = `
   @keyframes chartFade { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
 `;
 
-export const DIFF_COLORS: Record<string, string> = {
-  HYPER: "#f59e0b",
-  ANOTHER: "#ef4444",
-  LEGGENDARIA: "#a855f7",
-};
-export const DIFF_LABELS: Record<string, string> = {
-  HYPER: "H",
-  ANOTHER: "A",
-  LEGGENDARIA: "L",
-};
-
 export const SONG_PAGE = 3;
 export const PAGE = 3;

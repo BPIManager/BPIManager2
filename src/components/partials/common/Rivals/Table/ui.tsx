@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import { SongWithRival, TargetComparison } from "@/types/songs/score";
 import { cn } from "@/lib/utils";
 import { getLampClass } from "@/components/partials/common/Table/ui";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Text, { type TextColor } from "@/components/ui/complex/typography/text";
 import { Stack, Inline, Grid } from "@/components/ui/complex/layout/layout";
@@ -21,20 +21,7 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
       {song.title}
     </Text>
     <Inline gap="md" align="center">
-      <div
-        className={cn(
-          "w-8 h-4.5 flex items-center justify-center rounded-sm",
-          diffColors[song.difficulty] || "bg-bpim-surface-2",
-        )}
-      >
-        <Text
-          variant="strong-small"
-          color="white"
-          leading="none"
-        >
-          {song.difficultyLevel}
-        </Text>
-      </div>
+      <DifficultyBadge difficulty={song.difficulty} level={song.difficultyLevel} variant="level" />
       <Text variant="muted-strong-small" leading="none">
         {song.difficulty.charAt(0)}
       </Text>

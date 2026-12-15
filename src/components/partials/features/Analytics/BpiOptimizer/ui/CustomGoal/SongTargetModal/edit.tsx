@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { MiniBpiChip } from "@/components/partials/common/OptimizerGoalCard";
 
-import DifficultyBadge from "../../DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { type SongSearchResult } from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 

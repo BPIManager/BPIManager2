@@ -1,6 +1,6 @@
 ﻿import { useMemo } from "react";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";

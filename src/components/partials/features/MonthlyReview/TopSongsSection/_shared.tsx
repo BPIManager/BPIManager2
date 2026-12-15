@@ -10,17 +10,6 @@ export const styles = `
   @keyframes moreIn   { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
 `;
 
-export const DIFF_COLORS: Record<string, string> = {
-  HYPER: "#f59e0b",
-  ANOTHER: "#ef4444",
-  LEGGENDARIA: "#a855f7",
-};
-export const DIFF_LABELS: Record<string, string> = {
-  HYPER: "H",
-  ANOTHER: "A",
-  LEGGENDARIA: "L",
-};
-
 export const PAGE = 5;
 
 export function RankLabel({ rank }: { rank: number }) {

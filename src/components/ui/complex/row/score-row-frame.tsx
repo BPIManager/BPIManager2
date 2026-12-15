@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import ClearLamp from "@/components/ui/complex/value/clear-lamp";
-import { DIFFICULTY_BADGE_COLORS } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { getDJRank } from "@/utils/songs/djRank";
@@ -60,17 +60,7 @@ export default function ScoreRowFrame({
               align="center"
               smGap="md"
             >
-              <Text
-                variant="inherit"
-                as="span"
-                className={cn(
-                  "flex h-4.5 w-8 shrink-0 items-center justify-center rounded-sm text-[11px] leading-none font-bold text-white",
-                  DIFFICULTY_BADGE_COLORS[difficulty.toUpperCase()] ??
-                    "bg-bpim-surface-2",
-                )}
-              >
-                {difficultyLevel}
-              </Text>
+              <DifficultyBadge difficulty={difficulty} level={difficultyLevel} variant="level" />
               <Text
                 title={difficulty}
                 className="sm:text-center"

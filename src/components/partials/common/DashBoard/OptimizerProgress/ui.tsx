@@ -16,7 +16,7 @@ import {
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
@@ -66,16 +66,7 @@ const StepProgressRow = ({
     >
       <Inline gap="md" align="center" justify="between">
         <Inline gap="sm" align="center" minWidth="0">
-          <Text
-            variant="inherit"
-            as="span"
-            className={cn(
-              "shrink-0 rounded px-1 py-0.5 text-[10px] font-black text-white",
-              DIFF_COLORS[step.difficulty],
-            )}
-          >
-            {step.difficulty.charAt(0)}
-          </Text>
+          <DifficultyBadge difficulty={step.difficulty} size="xs" />
           <Text grow variant="strong-small" minWidth="0" truncate>
             {step.title}
           </Text>

@@ -1,4 +1,4 @@
-﻿import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+﻿import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { NearLoseSongItem } from "@/types/stats/nearLose";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -46,21 +46,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
             {item.title}
           </Text>
           <Inline gap="xs" align="center">
-            <Inline asChild align="center" radius="sm" paddingX="md">
-              <Text
-                className="h-3.5"
-                style={{
-                  backgroundColor: diffColors[item.difficulty] || "#1f2937",
-                }}
-                variant="inherit"
-                size="9px"
-                weight="bold"
-                color="text"
-                transform="uppercase"
-              >
-                {String(item.difficulty).charAt(0)}
-              </Text>
-            </Inline>
+            <DifficultyBadge difficulty={item.difficulty} size="xs" />
             <Text variant="supporting">{item.rival.userName}</Text>
           </Inline>
         </Stack>

@@ -1,5 +1,5 @@
 import type { RivalSongHighlight } from "@/types/stats/monthlyReview";
-import { DIFF_COLORS, DIFF_LABELS } from "./constants";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { Inline } from "@/components/ui/complex/layout/layout";
 import Text from "@/components/ui/complex/typography/text";
 
@@ -15,21 +15,7 @@ const SongRow = ({
     gap="md"
     align="center"
   >
-    <Text
-      paddingX="xs"
-      paddingY="micro"
-      className="rounded"
-      style={{
-        background: `${DIFF_COLORS[song.difficulty] ?? "#94a3b8"}22`,
-        color: DIFF_COLORS[song.difficulty] ?? "#94a3b8",
-      }}
-      variant="inherit"
-      size="9px"
-      weight="black"
-      noShrink
-    >
-      {DIFF_LABELS[song.difficulty] ?? song.difficulty}
-    </Text>
+    <DifficultyBadge difficulty={song.difficulty} variant="tinted" />
     <Text
       grow
       style={{ color: "rgba(255,255,255,0.6)" }}

@@ -9,7 +9,7 @@ import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import type { RadarCategory } from "@/types/stats/radar";
 
 import { RADAR_LABELS } from "../../shared";
-import DifficultyBadge from "../../DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import {
   type SongSearchResult,
   type BpmBand,

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import MatchResultBadge from "@/components/ui/complex/value/match-result-badge";
 import { cn } from "@/lib/utils";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Text, { type TextColor } from "@/components/ui/complex/typography/text";
 import { Grid, Stack, Inline } from "@/components/ui/complex/layout/layout";
@@ -76,16 +76,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 <Text variant="strong-small" truncate>
                   {entry.title}
                 </Text>
-                <Text
-                  variant="inherit"
-                  as="span"
-                  className={cn(
-                    "px-1.5 py-0.5 rounded-sm text-[9px] font-bold text-bpim-text uppercase",
-                    diffColors[entry.difficulty] || "bg-slate-700",
-                  )}
-                >
-                  {entry.difficulty}
-                </Text>
+                <DifficultyBadge difficulty={entry.difficulty} variant="name" />
               </Inline>
 
               <ComparisonRow

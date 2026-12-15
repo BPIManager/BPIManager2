@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/value/difficulty-badge";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import Text from "@/components/ui/complex/typography/text";
 import { Stack, Inline } from "@/components/ui/complex/layout/layout";
