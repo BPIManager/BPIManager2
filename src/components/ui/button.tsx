@@ -212,7 +212,6 @@ const buttonLayoutPropNames = new Set([
   "radiusTop",
   "radiusBottom",
   "radiusEnd",
-  "direction",
   "borderTopWidth",
   "borderBottomWidth",
   "borderStartWidth",
@@ -322,7 +321,6 @@ function getButtonLayoutClasses(props: ButtonLayoutProps) {
     props.gapY && layoutGapYClasses[props.gapY],
     props.align && buttonAlignClasses[props.align],
     props.justify && buttonJustifyClasses[props.justify],
-    props.direction && `flex-${props.direction}`,
     props.wrap && "flex-wrap",
     props.hoverForeground &&
       `hover:${TEXT_COLOR_CLASSES[props.hoverForeground]}`,

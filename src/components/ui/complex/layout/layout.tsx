@@ -1880,7 +1880,8 @@ export function getLayoutExtendedClasses(props: Partial<LayoutProps>) {
     : undefined;
   return cn(
     props.display && layoutDisplayClasses[props.display],
-    props.direction && `flex-${props.direction}`,
+    props.direction === "column" && "flex-col",
+    props.direction === "row" && "flex-row",
     props.templateColumns && layoutGridTemplateClasses[props.templateColumns],
     props.columns && gridColumnClasses[props.columns],
     getResponsiveGridColumnClasses(props),

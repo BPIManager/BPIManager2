@@ -24,6 +24,22 @@ describe("button and layout styles", () => {
     expect(html).toContain("bg-bpim-primary");
   });
 
+  it.each([
+    ["column", "flex-col"],
+    ["row", "flex-row"],
+  ] as const)("sets the button flex direction to %s", (direction, className) => {
+    const html = renderToStaticMarkup(
+      <Button variant="unstyled" display="flex" direction={direction}>
+        <span>Title</span>
+        <span>Description</span>
+      </Button>,
+    );
+
+    const classes = html.match(/class="([^"]+)"/)?.[1].split(" ");
+    expect(classes).toContain("flex");
+    expect(classes).toContain(className);
+  });
+
   it("lets callers override layout props for context-specific button sizing", () => {
     const html = renderToStaticMarkup(
       <Button fullWidth height="9" className="h-8 w-auto">編集</Button>,
