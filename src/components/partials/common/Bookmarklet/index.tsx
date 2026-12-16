@@ -5,17 +5,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  AlertTriangle,
-  Bookmark,
-  Copy,
-  ExternalLink,
-  MousePointer2,
-} from "lucide-react";
+import { Bookmark, Copy, ExternalLink, MousePointer2 } from "lucide-react";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import Notice from "@/components/ui/complex/notice";
 
 const BOOKMARKLET_CODE = `javascript:(function(){var s=document.createElement('script');s.src='${SITE_URL}/bookmarklet.js?t='+Date.now();document.body.appendChild(s);})();`;
 
@@ -80,9 +75,8 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
           <div className="flex flex-col gap-4">
-            <div className="flex gap-3 rounded-lg border border-bpim-warning/30 bg-bpim-warning/10 p-4 text-sm leading-relaxed text-bpim-text">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-warning" />
-              <div className="space-y-2">
+            <Notice tone="warning">
+              <div className="flex flex-col gap-2">
                 <p>{t("import.bookmarklet.warning.main")}</p>
                 <p className="text-bpim-muted text-xs">
                   {t("import.bookmarklet.warning.detailPrefix")}{" "}
@@ -99,7 +93,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                   {t("import.bookmarklet.warning.proxyNote")}
                 </p>
               </div>
-            </div>
+            </Notice>
 
             <p className="text-sm leading-relaxed text-bpim-muted">
               {t("import.bookmarklet.desc")}

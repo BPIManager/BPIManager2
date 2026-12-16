@@ -25,6 +25,7 @@ import {
   validateCsvTypeForVersion,
 } from "@/utils/csv/detect";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Notice from "@/components/ui/complex/notice";
 
 export interface ScoreImportProps {
   csvData: string;
@@ -121,12 +122,9 @@ const ScoreImportView = (props: ScoreImportProps) => {
           </SelectContent>
         </Select>
         {csvVersionError && (
-          <div className="flex items-start gap-2 rounded-lg border border-bpim-danger/40 bg-bpim-danger/10 px-4 py-3">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-danger" />
-            <p className="text-xs leading-relaxed text-bpim-danger">
-              {csvVersionError}
-            </p>
-          </div>
+          <Notice tone="danger">
+            {csvVersionError}
+          </Notice>
         )}
       </StepCard>
 

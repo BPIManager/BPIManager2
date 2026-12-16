@@ -25,6 +25,7 @@ import {
 } from "./ui";
 import PatternTabSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
+import Notice from "@/components/ui/complex/notice";
 
 interface PatternTabProps {
   songId: number;
@@ -128,10 +129,12 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
 
   return (
     <div className="flex flex-col gap-3 mt-3">
-      <div className="rounded-md border border-bpim-info/30 bg-bpim-info/10 px-3 py-2.5 text-xs text-bpim-info leading-relaxed">
+      <Notice tone="info" icon={null} className="px-3 py-2.5">
+        <p>
         RANDOM で出うる 5040 通りの配置を、押しやすさで順位づけしています。上位 % は、普通の RANDOM でその配置以上を引く確率です。
         <span className="font-bold">本機能はベータ版のため、正確ではない可能性があります。</span>
-      </div>
+        </p>
+      </Notice>
 
       <DashCard as="section" className="flex flex-col gap-3 p-4">
         <div className="flex flex-col gap-2">

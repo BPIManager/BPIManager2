@@ -1,9 +1,7 @@
-import {
-  HelpCircle,
-  AlertTriangle,
-} from "lucide-react";
+import { HelpCircle } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Notice from "@/components/ui/complex/notice";
 
 const InstructionSection = () => {
   const { t } = useTranslation();
@@ -65,14 +63,9 @@ const InstructionSection = () => {
           ))}
         </ul>
 
-        <div className="rounded-lg border border-bpim-info/20 bg-bpim-info/5 p-4 text-sm leading-relaxed">
-          <div className="flex items-start gap-2 text-bpim-warning">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <p className="text-xs text-bpim-muted">
-              {t("import.instruction.infinitas.note")}
-            </p>
-          </div>
-        </div>
+        <Notice tone="warning">
+          <p className="text-bpim-muted">{t("import.instruction.infinitas.note")}</p>
+        </Notice>
       </div>
     </DashCard>
   );

@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import DashCard from "@/components/ui/complex/dash-card";
+import Notice from "@/components/ui/complex/notice";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -223,15 +224,11 @@ const DonationSection = () => {
                 </button>
               </div>
 
-              <div className="rounded-xl border border-bpim-warning/30 bg-bpim-warning/5 p-4 shadow-sm">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold text-bpim-warning">
-                  <AlertCircle className="h-4 w-4" />
-                  {t("support.roleTitle")}
-                </div>
+              <Notice tone="warning" icon={AlertCircle} title={t("support.roleTitle")}>
                 <p className="text-xs leading-relaxed text-bpim-text/80">
                   {t("support.roleDesc")}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-4">
                   <a
                     href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                     target="_blank"
@@ -254,7 +251,7 @@ const DonationSection = () => {
                     <Mail className="h-3 w-3" /> Email
                   </a>
                 </div>
-              </div>
+              </Notice>
             </div>
           </div>
         </DashCard>

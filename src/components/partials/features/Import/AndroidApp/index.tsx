@@ -4,8 +4,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Smartphone, AlertTriangle, ExternalLink } from "lucide-react";
+import { Smartphone, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Notice from "@/components/ui/complex/notice";
 
 const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
 
@@ -45,9 +46,8 @@ const AndroidAppAccordion = () => {
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
           <div className="flex flex-col gap-4">
-            <div className="flex gap-3 rounded-lg border border-bpim-warning/30 bg-bpim-warning/10 p-4 text-sm leading-relaxed text-bpim-text">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-warning" />
-              <div className="space-y-2">
+            <Notice tone="warning">
+              <div className="flex flex-col gap-2">
                 <p>{t("import.android.warning.main")}</p>
                 <p className="text-bpim-muted text-xs">
                   {t("import.android.warning.sourcePrefix")}{" "}
@@ -62,7 +62,7 @@ const AndroidAppAccordion = () => {
                   {t("import.android.warning.sourceSuffix")}
                 </p>
               </div>
-            </div>
+            </Notice>
 
             <p className="text-sm leading-relaxed text-bpim-muted">
               {t("import.android.desc")}

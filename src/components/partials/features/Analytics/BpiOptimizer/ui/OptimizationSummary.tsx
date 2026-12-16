@@ -1,9 +1,10 @@
-import { ArrowRight, Sparkles, AlertTriangle, Info } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { OptimizationResult } from "@/types/bpi-optimizer";
 import BpiChip from "./BpiChip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Notice from "@/components/ui/complex/notice";
 
 interface OptimizationSummaryProps {
   result: OptimizationResult;
@@ -28,36 +29,28 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
 
   if (alreadyAchieved) {
     return (
-      <div className="rounded-xl border border-bpim-success/40 bg-bpim-success/10 p-4 flex items-center gap-3">
-        <Sparkles className="h-5 w-5 text-bpim-success shrink-0" />
-        <p className="text-sm font-bold text-bpim-success">
-          {tFormat("optimizer.summary.alreadyAchieved", { bpi: targetTotalBpi })}
-        </p>
-      </div>
+      <Notice
+        tone="success"
+        icon={Sparkles}
+        title={tFormat("optimizer.summary.alreadyAchieved", { bpi: targetTotalBpi })}
+      />
     );
   }
 
   if (!achievable) {
     return (
       <div className="flex flex-col gap-3">
-        <div className="rounded-xl border border-bpim-warning/40 bg-bpim-warning/5 p-4 flex flex-col gap-2">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="h-4 w-4 text-bpim-warning shrink-0 mt-0.5" />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-bold text-bpim-warning">
-                {tFormat("optimizer.summary.notAchievable", { bpi: targetTotalBpi })}
-              </p>
-              {maxAchievableBpi !== undefined && steps.length > 0 && (
-                <p className="text-xs text-bpim-muted">
-                  {tFormat("optimizer.summary.maxAchievable", { count: steps.length, bpi: maxAchievableBpi.toFixed(2) })}
-                </p>
-              )}
-              <p className="text-xs text-bpim-subtle mt-1">
-                {t("optimizer.summary.tryMore")}
-              </p>
-            </div>
-          </div>
-        </div>
+        <Notice
+          tone="warning"
+          title={tFormat("optimizer.summary.notAchievable", { bpi: targetTotalBpi })}
+        >
+          {maxAchievableBpi !== undefined && steps.length > 0 && (
+            <p className="text-bpim-muted">
+              {tFormat("optimizer.summary.maxAchievable", { count: steps.length, bpi: maxAchievableBpi.toFixed(2) })}
+            </p>
+          )}
+          <p className="text-bpim-subtle">{t("optimizer.summary.tryMore")}</p>
+        </Notice>
         {steps.length > 0 && (
           <DashCard className="p-4 flex flex-col gap-3">
             <p className="text-xs text-bpim-muted font-bold">
@@ -86,17 +79,16 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
   return (
     <div className="flex flex-col gap-3">
       {autoAdjustmentNote && (
-        <div className="rounded-xl border border-bpim-primary/30 bg-bpim-primary/5 p-3 flex items-start gap-2">
-          <Info className="h-4 w-4 text-bpim-primary shrink-0 mt-0.5" />
-          <p className="text-xs text-bpim-primary leading-snug">
+        <Notice tone="primary" className="p-3">
+          <p className="text-bpim-primary">
             {autoAdjustmentNote}
             {originalTargetTotalBpi !== undefined && (
-              <span className="text-bpim-muted ml-1">
+              <span className="ml-1 text-bpim-muted">
                 （{tFormat("optimizer.summary.originalTarget", { bpi: originalTargetTotalBpi.toFixed(2) })}）
               </span>
             )}
           </p>
-        </div>
+        </Notice>
       )}
       <DashCard className="p-4 flex flex-col gap-4">
         <div className="flex items-center gap-2 flex-wrap">
