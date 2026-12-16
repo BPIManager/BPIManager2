@@ -76,15 +76,9 @@ const FollowSection = ({
   return (
     <Flex direction="col" align="center" gap={2} w="full">
       {isLoggedIn ? (
-        <Box
-          asChild
-          w="full"
-          textStyle="strong"
-          tone="inverse"
-          h={9}
-          bg={relationship.isFollowing ? "bpim-success" : "bpim-primary"}
-        >
+        <Box asChild w="full" textStyle="strong" h={9}>
           <Button
+            variant={relationship.isFollowing ? "success" : "default"}
             shape="pill"
             onClick={onToggle}
             disabled={isUpdating}
@@ -95,7 +89,7 @@ const FollowSection = ({
         </Box>
       ) : (
         <>
-          <Box asChild w="full" textStyle="strong" tone="inverse" h={9}>
+          <Box asChild w="full" textStyle="strong" h={9}>
             <Button
               shape="pill"
               onClick={() => setIsLoginOpen(true)}
@@ -114,29 +108,9 @@ const FollowSection = ({
       {!onModal && (
         <Flex justify="center" h={5}>
           {relationship.isMutual ? (
-            <Box
-              asChild
-              bg="bpim-primary/10"
-              textStyle="caption"
-              tone="primary"
-              borderColor="bpim-border"
-              padX="sm"
-              padY="none"
-            >
-              <Badge variant="secondary">{t("followSection.mutual")}</Badge>
-            </Box>
+            <Badge variant="accent">{t("followSection.mutual")}</Badge>
           ) : relationship.isFollowedBy ? (
-            <Box
-              asChild
-              bg="bpim-primary/10"
-              textStyle="caption"
-              tone="primary"
-              borderColor="bpim-border"
-              padX="sm"
-              padY="none"
-            >
-              <Badge variant="secondary">{t("followSection.followedBy")}</Badge>
-            </Box>
+            <Badge variant="accent">{t("followSection.followedBy")}</Badge>
           ) : null}
         </Flex>
       )}

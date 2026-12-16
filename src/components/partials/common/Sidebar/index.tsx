@@ -75,18 +75,8 @@ const SidebarContent = ({
   return (
     <Flex h="full" direction="col" gap={1} overflowY="auto" pad="sm">
       {/* Support */}
-      <Box
-        asChild
-        mb={1}
-        w="full"
-        justify="start"
-        textStyle="strong"
-        tone="danger"
-        border
-        borderColor="pink-400/20"
-        bg="pink-600/10"
-      >
-        <Button asChild variant="ghost" size="sm" onClick={onClose}>
+      <Box asChild mb={1} w="full" justify="start" textStyle="strong">
+        <Button asChild variant="cheer" size="sm" onClick={onClose}>
           <Link href="/support">
             <Flex w="full" align="center" gap={3}>
               <Box as={HeartHandshake} h={5} w={5} shrink={0} />
@@ -199,17 +189,9 @@ const SidebarContent = ({
           onOpenChange={setIsBetaOpen}
           expanded={expanded}
           badge={
-            <Box
-              asChild
-              textStyle="label"
-              tone="info"
-              padX="sm"
-              padY="none"
-              bg="blue-500/10"
-              borderColor="blue-500/20"
-            >
-              <Badge variant="secondary">BETA</Badge>
-            </Box>
+            <Badge variant="info" size="sm">
+              BETA
+            </Badge>
           }
         >
           {betaMenuItems.map((item) => (

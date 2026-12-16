@@ -1,3 +1,4 @@
+import CanvasFrame from "@/components/ui/complex/media/canvas-frame/canvas-frame";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { posToMs } from "@bpim/textage";
@@ -153,16 +154,7 @@ export default function StatsPlacer({
         gap={4}
         cols={{ sm: "[minmax(0,2fr)_minmax(0,1fr)]" }}
       >
-        <Box
-          asChild
-          w="full"
-          touch="none"
-          rounded="lg"
-          bg="black"
-          outline="none"
-          opacity={disabled ? 60 : undefined}
-          _focusVisible={{ ring: 2, ringColor: "bpim-primary" }}
-        >
+        <CanvasFrame disabled={disabled}>
           <canvas
             ref={canvasRef}
             width={width}
@@ -230,7 +222,7 @@ export default function StatsPlacer({
               );
             }}
           />
-        </Box>
+        </CanvasFrame>
         <Flex minW={0} direction="col" gap={4}>
           <Flex as="label" direction="col" gap={2} textStyle="body">
             <Flex as="span" align="center" justify="between" gap={2}>

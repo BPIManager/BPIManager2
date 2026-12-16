@@ -1,3 +1,4 @@
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { useCallback, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import { List, type ListImperativeAPI } from "react-window";
@@ -243,25 +244,14 @@ function PatternTab({
               並び替え:
             </Text>
             {(["score", "upvote"] as const).map((s) => (
-              <Box
-                as="button"
+              <ToggleChip
                 key={s}
+                appearance="outline"
+                pressed={sortBy === s}
                 onClick={() => setSortBy(s)}
-                textStyle="caption"
-                tone={sortBy === s ? "default" : "muted"}
-                padX="sm"
-                padY="xs"
-                rounded
-                border
-                transition="colors"
-                borderColor={sortBy === s ? "bpim-text" : "bpim-border"}
-                _hover={{
-                  color: sortBy === s ? undefined : "bpim-text",
-                  borderColor: sortBy === s ? undefined : "bpim-text",
-                }}
               >
                 {s === "score" ? "順位" : "高評価数"}
-              </Box>
+              </ToggleChip>
             ))}
           </Surface>
           <PatternTableHeader focusLabel={focusLabel} />

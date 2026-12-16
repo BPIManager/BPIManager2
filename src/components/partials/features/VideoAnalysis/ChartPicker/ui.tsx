@@ -101,25 +101,22 @@ export default function ChartPickerView({
                   current?.song.tag === song.tag &&
                   current.difficulty === difficulty;
                 return (
-                  <Box
+                  <Surface
                     as="button"
                     key={difficulty}
                     type="button"
                     disabled={selected}
                     onClick={() => onChart(difficulty, level)}
-                    rounded="lg"
-                    border
+                    variant="outline"
+                    interactive
                     padX="md"
                     padY="sm"
                     textStyle="heading"
-                    transition="opacity"
-                    _hover={{ opacity: 80 }}
-                    _disabled={{ opacity: 50 }}
                     className={DIFFICULTY_TONE[difficulty]}
                   >
                     SP{DIFFICULTY_INITIAL[difficulty]}
                     {level > 0 && ` ☆${level}`}
-                  </Box>
+                  </Surface>
                 );
               })}
             </Flex>

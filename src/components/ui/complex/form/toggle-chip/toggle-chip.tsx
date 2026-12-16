@@ -8,6 +8,12 @@ const APPEARANCE = {
     on: "border-current bg-bpim-overlay",
     off: "border-dashed border-bpim-border text-bpim-muted",
   },
+  /** 並べ替え等の小さな切り替え。選んだものは文字色の枠 */
+  outline: {
+    base: "px-2 py-1 text-2xs",
+    on: "border-bpim-text text-bpim-text",
+    off: "border-bpim-border text-bpim-muted hover:border-bpim-text hover:text-bpim-text",
+  },
   /** 一つを選ぶ選択肢 */
   choice: {
     base: "px-3 py-2 text-xs font-bold",
@@ -16,8 +22,10 @@ const APPEARANCE = {
   },
 } as const;
 
-export interface ToggleChipProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
+export interface ToggleChipProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "color"
+> {
   pressed: boolean;
   appearance?: keyof typeof APPEARANCE;
   /** 入りのときの文字色のクラス（判定色等） */

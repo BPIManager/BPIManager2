@@ -1,28 +1,27 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { journeyPct } from "@/utils/goals/progress";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <Flex
+    <Surface
       as="span"
-      inline
+      variant="ghost"
+      padding="xs"
+      display="inline-flex"
       align="center"
       justify="center"
-      rounded
-      padX="sm"
-      padY="xs"
       textStyle="bodyStrong"
       numeric
       style={{ backgroundColor: bg, color }}
     >
       {bpi.toFixed(2)}
-    </Flex>
+    </Surface>
   );
 };
 
@@ -43,22 +42,11 @@ export const BpiJourneyBar = ({
 
   return (
     <Flex w="full" direction="col" gap={1.5}>
-      <Swatch
-        paint="track"
-        position="relative"
-        h={2}
-        w="full"
-        overflow="hidden"
-      >
-        <Box
-          h="full"
-          rounded="full"
-          transition="all"
-          duration={500}
-          bg={isAchieved ? "bpim-success" : "bpim-primary"}
-          style={{ width: `${pct}%` }}
-        />
-      </Swatch>
+      <ProgressBar
+        ratio={pct / 100}
+        size="md"
+        tone={isAchieved ? "success" : "primary"}
+      />
       <Flex align="center" justify="between" gap={2}>
         {from !== undefined && (
           <Flex direction="col" align="start" gap={0.5}>

@@ -12,14 +12,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Toggle: Story = {
-  render: () => {
-    const [open, setOpen] = useState(false);
-    return (
-      <Button variant="ghost" onClick={() => setOpen(!open)}>
-        詳しく
-        <DisclosureChevron open={open} />
-      </Button>
-    );
-  },
-};
+function ToggleDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Button variant="ghost" onClick={() => setOpen(!open)}>
+      詳しく
+      <DisclosureChevron open={open} />
+    </Button>
+  );
+}
+
+export const Toggle: Story = { render: () => <ToggleDemo /> };

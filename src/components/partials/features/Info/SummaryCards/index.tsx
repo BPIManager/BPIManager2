@@ -36,20 +36,9 @@ export function SummaryCard({
 
 export function SkeletonCard({ className = "" }: { className?: string }) {
   return (
-    <Flex
-      direction="col"
-      gap={3}
-      w="full"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      pad="lg"
-      animate="pulse"
-      className={className}
-    >
+    <DashCard padding="md" gap={3} pulse className={className}>
       <Swatch paint="track" shape="bar" h={4} w={24} />
       <Swatch paint="track" shape="bar" h={8} w={32} />
-    </Flex>
+    </DashCard>
   );
 }

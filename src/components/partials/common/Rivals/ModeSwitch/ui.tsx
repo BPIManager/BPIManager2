@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface ModeSwitchBannerProps {
   type: "user" | "rival";
@@ -21,15 +22,13 @@ const ModeSwitchBanner = ({
   const isRivalMode = type === "rival";
 
   return (
-    <Flex
+    <Surface
+      variant={isRivalMode ? "warning" : "accent"}
+      padding="md"
+      display="flex"
       wrap="wrap"
       align="center"
       gap={4}
-      rounded="lg"
-      border
-      pad="md"
-      borderColor={isRivalMode ? "orange-500/30" : "blue-500/30"}
-      bg={isRivalMode ? "orange-500/10" : "bpim-primary/10"}
     >
       <Flex flex={1} align="center" gap={2} minW="fit">
         <Box
@@ -52,7 +51,6 @@ const ModeSwitchBanner = ({
         h={7}
         textStyle="strong"
         tone={isRivalMode ? "warning" : "primary"}
-        borderColor={isRivalMode ? "orange-500/50" : "blue-500/50"}
       >
         <Button asChild variant="outline" size="xs">
           <Link
@@ -72,7 +70,7 @@ const ModeSwitchBanner = ({
           </Link>
         </Button>
       </Box>
-    </Flex>
+    </Surface>
   );
 };
 

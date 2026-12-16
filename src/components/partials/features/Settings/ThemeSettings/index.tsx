@@ -256,13 +256,14 @@ function ThemeCard({
       shrink={{ base: 0, sm: true }}
       style={{ background: preview.bg }}
     >
-      <Flex
+      <Surface
+        variant="ghost"
+        display="flex"
         h={10}
         w="full"
         direction="col"
         gap={1}
         overflow="hidden"
-        rounded="lg"
         pad="sm"
         style={{ background: preview.surface }}
       >
@@ -276,20 +277,22 @@ function ThemeCard({
             shrink={0}
             style={{ background: preview.primary }}
           />
-          <Box
+          <Swatch
+            paint="data"
+            as="div"
+            display="block"
             h={1}
             w={8}
-            rounded="full"
-            opacity={40}
-            style={{ background: preview.text }}
+            style={{ background: preview.text, opacity: 0.4 }}
           />
         </Flex>
-        <Box
+        <Swatch
+          paint="data"
+          as="div"
+          display="block"
           h={1}
           w="full"
-          rounded="full"
-          opacity={15}
-          style={{ background: preview.text }}
+          style={{ background: preview.text, opacity: 0.15 }}
         />
         <Swatch
           paint="data"
@@ -301,7 +304,7 @@ function ThemeCard({
           w={8}
           style={{ background: preview.primary, opacity: 0.85 }}
         />
-      </Flex>
+      </Surface>
 
       <Flex align="center" justify="between" gap={1}>
         <Text truncate textStyle="label" style={{ color: preview.text }}>

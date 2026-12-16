@@ -18,3 +18,6 @@ export const Choice: Story = {
 export const ChoiceOff: Story = {
   args: { appearance: "choice", pressed: false, children: "縦連" },
 };
+export const Outline: Story = {
+  args: { appearance: "outline", children: "順位" },
+};

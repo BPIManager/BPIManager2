@@ -1,5 +1,7 @@
 "use client";
 
+import HeatCell from "@/components/ui/complex/data/heat-cell/heat-cell";
+import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
 import { useEffect, useMemo, useRef } from "react";
 import dayjs from "@/lib/dayjs";
 import NextLink from "next/link";
@@ -75,20 +77,9 @@ const ActivityCell = ({
   return (
     <Tooltip open={open} onOpenChange={onOpenChange}>
       <TooltipTrigger asChild>
-        <Box
-          h={2.75}
-          w={2.75}
-          rounded="xs"
-          transition="all"
-          duration={200}
-          cursor={day.isFuture ? "default" : "pointer"}
-          _hover={{
-            scale: !day.isFuture ? 125 : undefined,
-            brightness: !day.isFuture ? 125 : undefined,
-          }}
-          style={{
-            backgroundColor: getActivityColor(day.count, day.isFuture),
-          }}
+        <HeatCell
+          color={getActivityColor(day.count, day.isFuture)}
+          inert={day.isFuture}
           onMouseEnter={() => {
             if (!day.isFuture) onOpenChange(true);
           }}
@@ -174,7 +165,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         </Box>
       </Flex>
 
-      <Box ref={scrollRef} fx="scrollbar-slim" overflowX="auto" padB="sm">
+      <ScrollStrip ref={scrollRef}>
         <Flex align="start" gap={3} style={{ minWidth: "720px" }}>
           <Grid
             textStyle="caption"
@@ -224,7 +215,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
             </TooltipProvider>
           </Box>
         </Flex>
-      </Box>
+      </ScrollStrip>
 
       <Flex
         align="center"

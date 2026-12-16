@@ -141,19 +141,16 @@ export function SongRow({ song, sortKey }: SongRowProps) {
   const share = sortElement && song.elements?.[sortElement.element];
 
   return (
-    <Flex
+    <Surface
       asChild
+      variant="raised"
+      interactive
+      display="flex"
       h="full"
       align="center"
       gap={3}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
       padX="lg"
       padY="md"
-      transition="colors"
-      _hover={{ bg: "bpim-overlay/60" }}
     >
       <Link href={`/songs/${song.songId}/chart`}>
         <Flex minW={0} flex={1} direction="col" gap={1.5}>
@@ -186,7 +183,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
           <ElementChips elements={song.elements} />
         </Flex>
       </Link>
-    </Flex>
+    </Surface>
   );
 }
 

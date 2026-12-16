@@ -1,3 +1,4 @@
+import CanvasFrame from "@/components/ui/complex/media/canvas-frame/canvas-frame";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -205,17 +206,7 @@ export default function FrameTuner({
         gap={4}
         cols={{ sm: "[minmax(0,240px)_minmax(0,1fr)]" }}
       >
-        <Box
-          asChild
-          w="full"
-          touch="none"
-          rounded="lg"
-          bg="black"
-          outline="none"
-          opacity={disabled ? 60 : undefined}
-          cursor={disabled ? undefined : "ns-resize"}
-          _focusVisible={{ ring: 2, ringColor: "bpim-primary" }}
-        >
+        <CanvasFrame disabled={disabled} drag="vertical">
           <canvas
             ref={canvasRef}
             width={Math.round(crop.w)}
@@ -259,7 +250,7 @@ export default function FrameTuner({
               }
             }}
           />
-        </Box>
+        </CanvasFrame>
         <Flex minW={0} direction="col" gap={4}>
           <Flex as="label" direction="col" gap={2} textStyle="body">
             <Flex as="span" align="center" justify="between" gap={2}>

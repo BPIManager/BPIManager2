@@ -61,25 +61,24 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   variant="outline"
                   overflow="hidden"
                 >
-                  <Box
+                  <Surface
+                    variant="tint"
+                    shape="square"
+                    padding="sm"
+                    interactive
+                    rule="right"
                     as="a"
                     href={textage1pUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    padX="sm"
-                    padY="xs"
                     textStyle="label"
                     tone="muted"
-                    bg="bpim-overlay/40"
-                    transition="colors"
-                    borderR
-                    borderColor="bpim-border"
-                    _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                   >
                     textage 1P
-                  </Box>
+                  </Surface>
                   <Surface
                     variant="tint"
+                    shape="square"
                     padding="sm"
                     interactive
                     as="a"

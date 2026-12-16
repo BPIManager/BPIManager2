@@ -5,9 +5,9 @@ import {
 } from "@bpim/chart-detect";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
 import { formatSection, rankElements } from "@/utils/songs/chartElements";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 主な要素 */
 export function MainElements({ summary }: { summary: ElementSummary[] }) {
@@ -75,24 +75,20 @@ export function SelectedSections({
               </Text>
             )}
             {s.sections.slice(0, MAX_SECTIONS).map((section) => (
-              <Box
+              <Surface
                 as="button"
                 key={section.from}
                 type="button"
                 onClick={() => onMeasure(section.from)}
-                rounded="md"
-                bg="bpim-overlay"
-                padX="sm"
-                padY="xs"
+                variant="tint"
+                interactive
+                padding="xs"
                 textStyle="body"
                 numeric
                 tone="default"
-                transition="colors"
-                _hover={{ bg: "bpim-primary/20" }}
-                _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
               >
                 {formatSection(section)}
-              </Box>
+              </Surface>
             ))}
           </Flex>
         );

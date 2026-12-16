@@ -63,17 +63,7 @@ export const RivalHeader = ({
             </Text>
             {profile?.role && <RoleBadge {...profile.role} />}
             {profile?.relationship?.isMutual && (
-              <Box
-                asChild
-                bg="bpim-primary/10"
-                textStyle="caption"
-                tone="primary"
-                borderColor="bpim-border"
-                padX="sm"
-                padY="none"
-              >
-                <Badge variant="secondary">{t("rivals.mutual")}</Badge>
-              </Box>
+              <Badge variant="accent">{t("rivals.mutual")}</Badge>
             )}
           </Flex>
           <Text as="p" textStyle="body" numeric tone="muted">
@@ -83,18 +73,9 @@ export const RivalHeader = ({
             <ArenaClassBadge
               arenaClass={profile?.stats[0]?.arenaClass || "N/A"}
             />
-            <Box
-              asChild
-              bg="bpim-primary/10"
-              tone="primary"
-              borderColor="bpim-border"
-              rounded="sm"
-              padX="sm"
-            >
-              <Badge variant="secondary">
-                ☆12 BPI: {profile?.stats[0]?.totalBpi?.toFixed(2) || "N/A"}
-              </Badge>
-            </Box>
+            <Badge variant="accent">
+              ☆12 BPI: {profile?.stats[0]?.totalBpi?.toFixed(2) || "N/A"}
+            </Badge>
           </Flex>
         </Flex>
 

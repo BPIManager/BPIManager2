@@ -7,6 +7,7 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface SimpleRankItemProps {
   item: RecommendedItem;
@@ -18,8 +19,11 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
   const lampClass = getLampClass(item.clearState);
 
   return (
-    <Flex
+    <Surface
       {...clickableProps(onClick)}
+      variant="divided"
+      interactive
+      display="flex"
       group
       position="relative"
       align="center"
@@ -27,12 +31,6 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
       gap={3}
       pad="md"
       padL="lg"
-      transition="colors"
-      duration={200}
-      borderB
-      borderColor="bpim-border"
-      cursor="pointer"
-      _hover={{ bg: "bpim-overlay/50" }}
     >
       <Box
         position="absolute"
@@ -91,7 +89,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
           </Text>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

@@ -1,3 +1,4 @@
+import FadeIn from "@/components/ui/complex/media/fade-in/fade-in";
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/router";
 import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
@@ -164,12 +165,12 @@ export const ArenaMetricsView = ({
                     </Box>
                   </Flex>
                 ) : (
-                  <Box w="full" animateIn fadeIn duration={500}>
+                  <FadeIn>
                     <ArenaAverageTable
                       data={filteredAverages}
                       displayMetric={displayMetric}
                     />
-                  </Box>
+                  </FadeIn>
                 )}
               </Flex>
             </TabsContent>
@@ -194,7 +195,7 @@ export const ArenaMetricsView = ({
                     </Box>
                   </Flex>
                 ) : (
-                  <Box animateIn fadeIn duration={500}>
+                  <FadeIn>
                     <ArenaAnalysis
                       data={
                         averages as import("@/types/metrics/arena").ArenaAverageData[]
@@ -204,7 +205,7 @@ export const ArenaMetricsView = ({
                       selectedCategories={selectedCategories}
                       onCategoryToggle={handleCategoryToggle}
                     />
-                  </Box>
+                  </FadeIn>
                 )}
               </Flex>
             </TabsContent>

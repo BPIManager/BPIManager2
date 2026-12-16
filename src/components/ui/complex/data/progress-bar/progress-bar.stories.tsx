@@ -19,3 +19,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Done: Story = { args: { ratio: 1 } };
+export const Achieved: Story = {
+  args: { ratio: 1, size: "md", tone: "success" },
+};

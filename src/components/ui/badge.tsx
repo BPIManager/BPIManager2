@@ -30,6 +30,8 @@ const badgeVariants = cva(
         danger: "bg-bpim-danger/10 text-bpim-danger",
         /** 注意 */
         warning: "bg-bpim-warning/15 text-bpim-warning",
+        /** 主色の札（相互フォロー等の関係） */
+        accent: "bg-bpim-primary/10 text-bpim-primary",
         /** 得意・情報 */
         info: "bg-bpim-info/15 text-bpim-info",
         /** 変化なし・補足 */
