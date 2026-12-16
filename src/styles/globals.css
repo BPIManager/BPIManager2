@@ -627,6 +627,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* text-xs より小さい唯一の段。バッジ・チャート軸など密な表示に限って使う */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
 
   --color-bpim-bg: hsl(var(--bpim-bg));
