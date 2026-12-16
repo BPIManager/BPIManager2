@@ -60,8 +60,8 @@ const ProfileStatsSection = () => {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Box cursor="default">
-            <ArenaClassBadge arenaClass={allTimeBest.arenaClass} size="sm" />
+          <Box cursor="default" display="flex">
+            <ArenaClassBadge arenaClass={allTimeBest.arenaClass} />
           </Box>
         </TooltipTrigger>
         <TooltipContent side="bottom">
@@ -84,9 +84,10 @@ const ProfileStatsSection = () => {
     {
       key: "arena",
       label: t("profile.sidebar.arenaClass"),
+      shortLabel: t("profile.sidebar.arenaClassShort"),
       value: (
         <>
-          <ArenaClassBadge arenaClass={current?.arenaClass} contained />
+          <ArenaClassBadge arenaClass={current?.arenaClass} />
           <Text tone="muted">/</Text>
           {bestBadge}
         </>
@@ -106,6 +107,7 @@ const ProfileStatsSection = () => {
                 area={profile.areaRank.area}
                 areaRank={profile.areaRank.areaRank}
                 totalInArea={profile.areaRank.totalInArea}
+                showTotal={false}
               />
             )}
           </>
@@ -114,6 +116,7 @@ const ProfileStatsSection = () => {
       {
         key: "grade",
         label: t("profile.sidebar.grade"),
+        shortLabel: t("profile.sidebar.gradeShort"),
         value: `${current.gradeSp || "-"} / ${
           current.gradeDp && current.gradeDp !== "---" ? current.gradeDp : "-"
         }`,

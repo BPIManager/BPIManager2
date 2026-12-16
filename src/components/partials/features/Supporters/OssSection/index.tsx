@@ -43,6 +43,17 @@ const OSS_ITEMS = [
   },
 ] as const;
 
+const OSS_REPOS = [
+  { name: "BPIManager2", descKey: "support.repo.main" },
+  { name: "BPIM-bpicalc", descKey: "support.repo.bpicalc" },
+  { name: "BPIM-textage", descKey: "support.repo.textage" },
+  { name: "BPIM-chart-detect", descKey: "support.repo.chartDetect" },
+  { name: "BPIM-lane-ticket", descKey: "support.repo.laneTicket" },
+  { name: "BPIM-ocr", descKey: "support.repo.ocr" },
+  { name: "BPIM2-Camera", descKey: "support.repo.camera" },
+  { name: "BPIM2-Flutter", descKey: "support.repo.flutter" },
+] as const;
+
 const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
   const { t } = useTranslation();
 
@@ -113,18 +124,30 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   <Box as={Mail} h={3} w={3} /> Email
                 </TextLink>
               </Flex>
-              <TextLink
-                href="https://github.com/BPIManager/BPIManager2"
-                target="_blank"
-                rel="noopener noreferrer"
-                align="center"
-                gap={1.5}
-                textStyle="strong"
-                tone="success"
-              >
-                github.com/BPIManager/BPIManager2
-                <Box as={ExternalLink} h={3} w={3} />
-              </TextLink>
+              <Flex direction="col" gap={2}>
+                <Text as="h3" textStyle="heading" tone="default">
+                  {t("support.ossReposTitle")}
+                </Text>
+                {OSS_REPOS.map(({ name, descKey }) => (
+                  <Flex key={name} direction="col" gap={0.5}>
+                    <TextLink
+                      href={`https://github.com/BPIManager/${name}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      align="center"
+                      gap={1.5}
+                      textStyle="strong"
+                      tone="success"
+                    >
+                      {name}
+                      <Box as={ExternalLink} h={3} w={3} />
+                    </TextLink>
+                    <Text as="p" textStyle="body" tone="muted">
+                      {t(descKey)}
+                    </Text>
+                  </Flex>
+                ))}
+              </Flex>
             </Flex>
 
             <Surface

@@ -12,13 +12,20 @@ import FollowListSheet, {
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
-import { XIcon } from "@/components/partials/common/Auth/Buttons";
+import XMark from "@/components/ui/complex/user/profile-link/x-mark";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { useStaticProfile } from "@/contexts/profile/ProfileContext";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, NotebookPen, Youtube } from "lucide-react";
+import { TrophyTitle } from "@/components/ui/complex/user/trophy/trophy";
+import { PROFILE_LINK_RULES } from "@/constants/profile/settings";
+import { trophyLabel } from "@/utils/profile/settings";
+import { HIDDEN_PROFILE_SECTIONS } from "@/constants/profile/settings";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import Box from "@/components/ui/complex/layout/box/box";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import ProfileLink from "@/components/ui/complex/user/profile-link/profile-link";
+
+const LINK_ICONS = { youtube: Youtube, note: NotebookPen } as const;
 
 const ProfileHeaderSection = ({
   onFollowToggle,
@@ -30,6 +37,13 @@ const ProfileHeaderSection = ({
   onRelationshipChange?: () => void;
 }) => {
   const { profile } = useStaticProfile();
+  const { t } = useTranslation();
+  const links = profile.settings?.links ?? [];
+  const title = HIDDEN_PROFILE_SECTIONS.includes("trophies")
+    ? undefined
+    : profile.trophies?.find(
+        (tr) => tr.category === profile.settings?.titleKey,
+      );
   const router = useRouter();
   // 開閉は ?follows= に持たせ、戻る操作で閉じられるようにする
   const queried = router.query.follows;
@@ -72,17 +86,26 @@ const ProfileHeaderSection = ({
           </Box>
         }
         name={profile.userName}
-        background={profile.headerBackground}
+        background={profile.settings?.headerBackground}
         badges={
           <>
             {!profile.isPublic && <PrivateAccountBadge />}
             {profile.role && (
               <RoleBadge {...profile.role} variant="full" size="small" />
             )}
+            {title?.tier && (
+              <TrophyTitle
+                label={trophyLabel(
+                  title.category,
+                  t("profile.sidebar.totalBpi"),
+                )}
+                tier={title.tier}
+              />
+            )}
           </>
         }
         links={
-          (profile.iidxId || profile.xId) && (
+          (profile.iidxId || links.length > 0) && (
             <>
               {profile.iidxId && (
                 <Box
@@ -99,35 +122,35 @@ const ProfileHeaderSection = ({
                     value={profile.iidxId.replace(/\D/g, "")}
                   />
                   <input type="hidden" name="mode" value="1" />
-                  <TextLink
+                  <ProfileLink
                     as="button"
                     type="submit"
-                    align="center"
-                    gap={1}
-                    cursor="pointer"
-                    tone="primary"
-                  >
-                    IIDX: {formatIIDXId(profile.iidxId)}
-                    <Box as={ExternalLink} h={3} w={3} />
-                  </TextLink>
+                    label={`IIDX: ${formatIIDXId(profile.iidxId)}`}
+                    trailing={<ExternalLink aria-hidden />}
+                  />
                 </Box>
               )}
-              {profile.xId && (
-                <TextLink
-                  href={`https://x.com/${profile.xId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  align="center"
-                  gap={1}
-                  tone="primary"
-                >
-                  <Box asChild h={3} w={3} fill="current">
-                    <XIcon />
-                  </Box>
-                  <span>@{profile.xId}</span>
-                  <Box as={ExternalLink} h={3} w={3} />
-                </TextLink>
-              )}
+              {links.map((link) => {
+                const rule = PROFILE_LINK_RULES[link.kind];
+                return (
+                  <ProfileLink
+                    key={`${link.kind}:${link.value}`}
+                    href={rule.url(link.value)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    label={`${rule.prefix}${link.value}`}
+                    icon={
+                      link.kind === "x" ? (
+                        <XMark />
+                      ) : (
+                        <Box as={LINK_ICONS[link.kind]} aria-hidden />
+                      )
+                    }
+                    trailing={<ExternalLink aria-hidden />}
+                    compact
+                  />
+                );
+              })}
             </>
           )
         }

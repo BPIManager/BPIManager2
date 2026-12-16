@@ -1,4 +1,9 @@
 import { z } from "zod";
+import { TROPHY_CATEGORIES } from "@/constants/profile/settings";
+import {
+  profileLinksSchema,
+  profileSectionsSchema,
+} from "@/utils/profile/settings";
 import {
   HEADER_GRADIENT_KEYS,
   HEADER_IMAGE_URL_PREFIX,
@@ -47,6 +52,15 @@ export const headerBackgroundSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+export const profileSettingsPatchSchema = z
+  .object({
+    headerBackground: headerBackgroundSchema.nullable(),
+    links: profileLinksSchema,
+    sections: profileSectionsSchema,
+    titleKey: z.enum(TROPHY_CATEGORIES).nullable(),
+  })
+  .partial();
+
 export const profileUpsertSchema = z.object({
   userName: userNameSchema,
   // 8桁（ハイフン有無どちらも可。DBは varchar(12)）。未設定は空文字またはnull
@@ -68,10 +82,9 @@ export const profileUpsertSchema = z.object({
   isPublic: z.number().int().min(0).max(1),
   // オプション統計への参加（1: 提供する、0: 提供しない）。省略時は今の値を変えない（新規作成なら 1）
   optionStats: z.number().int().min(0).max(1).optional(),
-  xId: z.string().max(20).nullable().default(null),
   arenaPrivacy: arenaPrivacySchema.optional(),
-  // ユーザーページ上部の背景。null で消す、省略時は今の値を変えない
-  headerBackground: headerBackgroundSchema.nullable().optional(),
+  // 見た目・並びの設定。省略した項目は今の値を変えない（背景・称号は null で消す）
+  settings: profileSettingsPatchSchema.optional(),
 });
 
 export type ProfileUpsertInput = z.infer<typeof profileUpsertSchema>;

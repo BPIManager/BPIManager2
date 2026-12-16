@@ -1,11 +1,12 @@
 import { db } from "@/lib/db";
-import type { HeaderBackground } from "@/types/users/headerBackground";
+import type { ProfileSettings } from "@/types/users/profileSettings";
+import { profileSettingsRepo } from "@/lib/db/domains/profileSettings";
 import { usersRepo } from "@/lib/db/domains/users";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { userStatusLogsWriteRepo } from "@/lib/db/domains/userStatusLogs/write";
 
 /**
- * ユーザープロフィールを作成・更新し、userStatusLogs に新規ログを追加する。users と userStatusLogs の書き込みを1トランザクションで束ねる。
+ * ユーザープロフィールを作成・更新し、userStatusLogs に新規ログを追加する。users・userProfileSettings・userStatusLogs の書き込みを1トランザクションで束ねる。
  *
  * @param params.userId - ユーザー ID
  * @param params.userName - ユーザー名（他ユーザーと重複不可）
@@ -25,15 +26,14 @@ export async function upsertUserProfile(params: {
   profileText: string | null;
   profileImage: string | null;
   isPublic: number;
-  xId: string | null;
   /** オプション統計への参加（1: 提供する、0: 提供しない）。省略時は今の値を残す */
   optionStats?: number;
-  /** ユーザーページ上部の背景。null で消し、省略時は今の値を残す */
-  headerBackground?: HeaderBackground | null;
+  /** 見た目・並びの設定。省略した項目は今の値を残す */
+  settings?: Partial<ProfileSettings>;
   version: string;
   batchId: string;
 }) {
-  const { userId, version, batchId, ...profileFields } = params;
+  const { userId, version, batchId, settings, ...profileFields } = params;
 
   return await db.transaction().execute(async (trx) => {
     const lastStatus = await userStatusLogsReadRepo.getLatestTotalBpi(
@@ -43,6 +43,7 @@ export async function upsertUserProfile(params: {
     );
 
     await usersRepo.upsertUserProfile(trx, { userId, ...profileFields });
+    if (settings) await profileSettingsRepo.upsert(trx, userId, settings);
 
     await userStatusLogsWriteRepo.insert(trx, {
       userId,

@@ -12,16 +12,33 @@ const meta = {
       {
         key: "arena",
         label: "アリーナクラス 現在 / 最高",
+        shortLabel: "アリーナ 現在/最高",
         value: (
           <>
-            <ArenaClassBadge arenaClass="A2" contained />
+            <ArenaClassBadge arenaClass="A2" />
             <span className="text-bpim-muted">/</span>
-            <ArenaClassBadge arenaClass="A1" size="sm" />
+            <ArenaClassBadge arenaClass="A1" />
           </>
         ),
       },
-      { key: "area", label: "エリア", value: "大阪府" },
-      { key: "grade", label: "段位 SP/DP", value: "中伝 / -" },
+      {
+        key: "area",
+        label: "エリア",
+        value: (
+          <>
+            大阪府
+            <span className="rounded-full border border-bpim-border px-1.5 py-0.5 text-2xs">
+              6位
+            </span>
+          </>
+        ),
+      },
+      {
+        key: "grade",
+        label: "段位 SP/DP",
+        shortLabel: "段位",
+        value: "中伝 / -",
+      },
     ],
     footer: (
       <div className="flex justify-between px-3 py-2 text-xs text-bpim-muted">
@@ -37,3 +54,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const WithoutFooter: Story = { args: { footer: undefined } };
+export const Phone: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};

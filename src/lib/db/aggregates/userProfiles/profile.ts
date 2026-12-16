@@ -1,5 +1,11 @@
 import { db } from "@/lib/db";
-import { toHeaderBackground } from "@/utils/profile/headerBackground";
+import {
+  buildTrophies,
+  trophyThresholds,
+  withReachedAt,
+} from "@/utils/profile/settings";
+import { profileSettingsRepo } from "@/lib/db/domains/profileSettings";
+import { logRadarRepo } from "@/lib/db/domains/logs/radar";
 import {
   getLatestArenaStatsPerVersion,
   getBestArenaClassPerVersion,
@@ -30,10 +36,7 @@ class UserProfileRepository {
         "u.userName",
         "u.profileText",
         "u.profileImage",
-        "u.headerBgType",
-        "u.headerBgValue",
         "u.iidxId",
-        "u.xId",
         "u.isPublic",
         "ur.role",
         "ur.description",
@@ -54,13 +57,30 @@ class UserProfileRepository {
 
     const isSelf = userBase.userId === myId;
 
-    const [bpiHistory, rawArenaStats, bestArenaStats, privacy] =
-      await Promise.all([
-        userStatusLogsReadRepo.getBpiHistoryByVersion(userId),
-        getLatestArenaStatsPerVersion(userId),
-        getBestArenaClassPerVersion(userId),
-        getStatsPrivacy(userId),
-      ]);
+    const [
+      bpiHistory,
+      rawArenaStats,
+      bestArenaStats,
+      privacy,
+      settings,
+      bestByVersion,
+    ] = await Promise.all([
+      userStatusLogsReadRepo.getBpiHistoryByVersion(userId),
+      getLatestArenaStatsPerVersion(userId),
+      getBestArenaClassPerVersion(userId),
+      getStatsPrivacy(userId),
+      profileSettingsRepo.get(userId),
+      logRadarRepo.getBestByVersion(userId),
+    ]);
+
+    const baseTrophies = buildTrophies(bestByVersion);
+    const trophies = withReachedAt(
+      baseTrophies,
+      await logRadarRepo.getFirstReachedAt(
+        userId,
+        trophyThresholds(baseTrophies),
+      ),
+    );
 
     const bpiMap = new Map(
       bpiHistory.map((h) => [h.version, Number(h.totalBpi)]),
@@ -98,12 +118,9 @@ class UserProfileRepository {
       userName: userBase.userName,
       profileText: userBase.profileText,
       profileImage: userBase.profileImage,
-      headerBackground: toHeaderBackground(
-        userBase.headerBgType,
-        userBase.headerBgValue,
-      ),
+      settings,
+      trophies,
       iidxId: userBase.iidxId,
-      xId: userBase.xId,
       isPublic: userBase.isPublic,
       follows: {
         followers: Number(userBase.followerCount ?? 0),
@@ -147,10 +164,7 @@ class UserProfileRepository {
         "u.userName",
         "u.profileText",
         "u.profileImage",
-        "u.headerBgType",
-        "u.headerBgValue",
         "u.iidxId",
-        "u.xId",
         "u.isPublic",
         "u.optionStats",
         "u.createdAt",
@@ -168,10 +182,10 @@ class UserProfileRepository {
 
     if (!user) return null;
 
-    const { headerBgType, headerBgValue, ...rest } = user;
+    const settings = await profileSettingsRepo.get(userId);
     return {
-      ...rest,
-      headerBackground: toHeaderBackground(headerBgType, headerBgValue),
+      ...user,
+      settings,
       followingCount: Number(user.followingCount || 0),
       followerCount: Number(user.followerCount || 0),
       role: user.role

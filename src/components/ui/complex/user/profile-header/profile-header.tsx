@@ -101,37 +101,25 @@ export default function ProfileHeader({
       )}
     >
       <HeaderBackdrop resolved={resolved} />
-      <div className="mx-auto flex w-full max-w-480 gap-4 px-3 py-5 md:px-8 md:py-6 lg:px-16">
-        <div className="h-16 w-16 shrink-0 md:h-20 md:w-20">{avatar}</div>
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="flex min-w-0 flex-col gap-1">
-              <div className={cn("flex flex-wrap items-center gap-2", ink)}>
-                <h1 className="truncate text-xl font-black text-bpim-text md:text-2xl">
-                  {name}
-                </h1>
-                {badges}
-              </div>
-              {links && (
-                <div
-                  className={cn(
-                    "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs",
-                    ink,
-                  )}
-                >
-                  {links}
-                </div>
-              )}
+      {/* スマホでは操作を帯の下に横いっぱいで置き、名前の横を詰まらせない */}
+      <div className="mx-auto grid w-full max-w-480 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-4 px-3 py-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:px-8 md:py-6 lg:px-16">
+        <div className="h-16 w-16 md:h-20 md:w-20">{avatar}</div>
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-1">
+            <div className={cn("flex flex-wrap items-center gap-2", ink)}>
+              <h1 className="truncate text-xl font-black text-bpim-text md:text-2xl">
+                {name}
+              </h1>
+              {badges}
             </div>
-            {actions && (
+            {links && (
               <div
                 className={cn(
-                  "flex shrink-0 items-center gap-2",
-                  // 背景の色に関係なくボタンが沈まないよう、面の色の台に載せる
-                  resolved && "rounded-full bg-bpim-surface p-1 shadow-md",
+                  "flex flex-wrap items-center gap-x-4 gap-y-2 text-xs max-md:gap-x-2",
+                  ink,
                 )}
               >
-                {actions}
+                {links}
               </div>
             )}
           </div>
@@ -144,6 +132,17 @@ export default function ProfileHeader({
           )}
           {follows && <div className={ink}>{follows}</div>}
         </div>
+        {actions && (
+          <div
+            className={cn(
+              "col-span-2 flex items-center gap-2 *:first:flex-1 md:col-span-1 md:self-start md:*:first:flex-none",
+              // 背景の色に関係なくボタンが沈まないよう、面の色の台に載せる
+              resolved && "rounded-full bg-bpim-surface p-1 shadow-md",
+            )}
+          >
+            {actions}
+          </div>
+        )}
       </div>
     </header>
   );

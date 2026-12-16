@@ -13,6 +13,7 @@ import {
   History,
   Crown,
   Target,
+  Images,
 } from "lucide-react";
 import {
   AppTabsList,
@@ -25,7 +26,14 @@ import Box from "@/components/ui/complex/layout/box/box";
 interface UserProfileLayoutProps {
   userId: string;
   currentTab:
-    "overview" | "songs" | "logs" | "aaaTable" | "topRankers" | "tendency" | "";
+    | "overview"
+    | "songs"
+    | "logs"
+    | "aaaTable"
+    | "topRankers"
+    | "tendency"
+    | "gallery"
+    | "";
   children: ReactNode;
 }
 
@@ -49,7 +57,7 @@ const UserProfileLayout = ({
         <Box asChild w="full">
           <Tabs value={currentTab}>
             <Box asChild mx="auto">
-              <AppTabsList visual="underline" cols={6}>
+              <AppTabsList visual="underline" cols={7}>
                 {[
                   {
                     value: "overview",
@@ -86,6 +94,12 @@ const UserProfileLayout = ({
                     href: tendencyHref(userId, latestVersion),
                     label: t("profile.tab.tendency"),
                     icon: Target,
+                  },
+                  {
+                    value: "gallery",
+                    href: `/users/${userId}/gallery`,
+                    label: t("gallery.title"),
+                    icon: Images,
                   },
                 ].map((tab) => (
                   <AppTabsTrigger

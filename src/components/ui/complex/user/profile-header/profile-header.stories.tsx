@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ExternalLink, NotebookPen, Youtube } from "lucide-react";
+import ProfileLink from "@/components/ui/complex/user/profile-link/profile-link";
+import XMark from "@/components/ui/complex/user/profile-link/x-mark";
 import ProfileHeader from "@/components/ui/complex/user/profile-header/profile-header";
 
 const meta = {
@@ -16,12 +19,32 @@ const meta = {
     name: "森亜るるか",
     links: (
       <>
-        <a className="text-bpim-primary" href="#">
-          IIDX: 6196-0282
-        </a>
-        <a className="text-bpim-primary" href="#">
-          @sigeyukiy1998
-        </a>
+        <ProfileLink
+          href="#"
+          label="IIDX: 6196-0282"
+          trailing={<ExternalLink aria-hidden />}
+        />
+        <ProfileLink
+          href="#"
+          label="@bpim2"
+          icon={<XMark />}
+          trailing={<ExternalLink aria-hidden />}
+          compact
+        />
+        <ProfileLink
+          href="#"
+          label="@bpim_channel"
+          icon={<Youtube aria-hidden />}
+          trailing={<ExternalLink aria-hidden />}
+          compact
+        />
+        <ProfileLink
+          href="#"
+          label="bpim_note"
+          icon={<NotebookPen aria-hidden />}
+          trailing={<ExternalLink aria-hidden />}
+          compact
+        />
       </>
     ),
     bio: "このサイト作ってます",
@@ -48,6 +71,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const WithoutBio: Story = { args: { bio: undefined } };
+export const Phone: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
 
 // 明るい色が混ざった写真の代わり。暗くする幕の効き具合を見る
 const BUSY_IMAGE = `data:image/svg+xml,${encodeURIComponent(

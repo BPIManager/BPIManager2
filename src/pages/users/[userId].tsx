@@ -21,6 +21,9 @@ import { TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
+import ProfileOverviewSections from "@/components/partials/common/Profile/Overview";
+import ProfileTrophiesSection from "@/components/partials/common/Profile/Trophies";
+import GallerySummary from "@/components/partials/common/Profile/GallerySummary";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -70,42 +73,56 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
           <Flex direction="col" gap={6}>
             <DashBoardFilter />
 
-            <ActivitySection setNodata={setNodata} userId={userId} />
-
-            <Grid cols={{ base: 1, md: 2 }} gap={4}>
-              <RankDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-              <BpiDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-            </Grid>
-            <Grid cols={{ base: 1, md: 2 }} gap={4}>
-              <VersionCountDistributionSection myUserId={userId} />
-              <BpmBpiDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-            </Grid>
-
-            <BpiHistorySection myUserId={userId} />
-            <BpiBoxStatsSection userId={userId} />
-            <IidxTowerSection
-              userId={userId}
-              showImportAlert={false}
-              defaultPeriod={0}
+            <ProfileOverviewSections
+              sections={{
+                trophies: <ProfileTrophiesSection />,
+                gallery: <GallerySummary userId={userId} />,
+                activity: (
+                  <ActivitySection setNodata={setNodata} userId={userId} />
+                ),
+                distribution: (
+                  <Grid cols={{ base: 1, md: 2 }} gap={4}>
+                    <RankDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                    <BpiDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                  </Grid>
+                ),
+                versionBpm: (
+                  <Grid cols={{ base: 1, md: 2 }} gap={4}>
+                    <VersionCountDistributionSection myUserId={userId} />
+                    <BpmBpiDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                  </Grid>
+                ),
+                bpiHistory: <BpiHistorySection myUserId={userId} />,
+                bpiBox: <BpiBoxStatsSection userId={userId} />,
+                tower: (
+                  <IidxTowerSection
+                    userId={userId}
+                    showImportAlert={false}
+                    defaultPeriod={0}
+                  />
+                ),
+                radar: (
+                  <RadarSection
+                    userId={userId}
+                    showListAction
+                    listLink={userScoreListLink}
+                  />
+                ),
+                arenaHistory: <OfficialArenaHistorySection userId={userId} />,
+              }}
             />
-            <RadarSection
-              userId={userId}
-              showListAction
-              listLink={userScoreListLink}
-            />
-            <OfficialArenaHistorySection userId={userId} />
           </Flex>
         )}
       </TabsContent>

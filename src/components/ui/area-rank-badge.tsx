@@ -15,6 +15,8 @@ interface AreaRankBadgeProps {
   area: string;
   areaRank: number;
   totalInArea: number;
+  /** false なら順位だけを出し、人数は吹き出しに回す */
+  showTotal?: boolean;
 }
 
 type RankTier = "first" | "top10" | "top25" | "top50" | "default";
@@ -75,6 +77,7 @@ export const AreaRankBadge = ({
   area,
   areaRank,
   totalInArea,
+  showTotal = true,
 }: AreaRankBadgeProps) => {
   const { t, tFormat } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -100,7 +103,7 @@ export const AreaRankBadge = ({
             tabIndex={0}
             onClick={() => setOpen((v) => !v)}
             onKeyDown={(e) => e.key === "Enter" && setOpen((v) => !v)}
-            className="relative mt-1 inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-2xs font-bold tabular-nums select-none"
+            className="relative inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-2xs font-bold tabular-nums select-none"
             style={{
               background: s.bg,
               color: s.text,
@@ -128,10 +131,12 @@ export const AreaRankBadge = ({
                   }}
                 />
               ))}
-            {tFormat("profile.areaRank.badge", {
-              rank: areaRank,
-              total: totalInArea,
-            })}
+            {showTotal
+              ? tFormat("profile.areaRank.badge", {
+                  rank: areaRank,
+                  total: totalInArea,
+                })
+              : tFormat("profile.areaRank.badgeRank", { rank: areaRank })}
           </span>
         </TooltipTrigger>
         <TooltipContent

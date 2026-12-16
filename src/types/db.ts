@@ -43,6 +43,8 @@ export interface Database {
   topRankers: TopRankersTable;
   officialArenaStats: OfficialArenaStats;
   statsPrivacy: StatsPrivacy;
+  userProfileSettings: UserProfileSettings;
+  resultImages: ResultImages;
   oauthClients: OauthClients;
   oauthAuthorizationCodes: OauthAuthorizationCodes;
   oauthAccessTokens: OauthAccessTokens;
@@ -339,8 +341,6 @@ export interface UserRoles {
 
 export interface Users {
   createdAt: Generated<Date | null>;
-  headerBgType: Generated<string | null>;
-  headerBgValue: Generated<string | null>;
   iidxId: Generated<string | null>;
   isPublic: number;
   /** オプション統計への参加（1: 提供する、0: 提供しない）。既定は 1 */
@@ -626,6 +626,34 @@ export interface OfficialArenaStats {
   a1continue: string | null;
   fetchedAt: Date;
   createdAt: Generated<Date>;
+}
+
+export interface ResultImages {
+  id: string;
+  userId: string;
+  songId: number | null;
+  exScore: number | null;
+  caption: string | null;
+  r2Key: string;
+  contentType: string;
+  bytes: number;
+  width: number;
+  height: number;
+  status: Generated<"pending" | "ready">;
+  createdAt: Generated<Date>;
+}
+
+export interface UserProfileSettings {
+  userId: string;
+  headerBgType: string | null;
+  headerBgValue: string | null;
+  /** ProfileLink[] の JSON */
+  links: string | null;
+  /** ProfileSection[] の JSON（並び順どおり） */
+  sections: string | null;
+  /** 名前の横に出す称号（トロフィーの部門） */
+  titleKey: string | null;
+  updatedAt: Generated<Date>;
 }
 
 export interface StatsPrivacy {

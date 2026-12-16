@@ -25,7 +25,7 @@ const existingUser = {
   iidxId: "1234-5678",
   profileText: "hi",
   isPublic: 1,
-  xId: "",
+
   profileImage: "https://img/alice.png",
 };
 
@@ -47,9 +47,15 @@ describe("useEditProfile: 画像の初期値", () => {
   });
 
   it("アイコンが無ければ identicon を使う", () => {
-    ctx.value = { user: null, fbUser: { uid: "f1", photoURL: null }, refresh: vi.fn() };
+    ctx.value = {
+      user: null,
+      fbUser: { uid: "f1", photoURL: null },
+      refresh: vi.fn(),
+    };
     const { result } = renderHook(() => useEditProfile());
-    expect(result.current.formData.profileImage).toContain("identicon/svg?seed=f1");
+    expect(result.current.formData.profileImage).toContain(
+      "identicon/svg?seed=f1",
+    );
   });
 
   it("入力済みの画像は初期値で上書きしない", () => {
@@ -59,12 +65,21 @@ describe("useEditProfile: 画像の初期値", () => {
       refresh: vi.fn(),
     };
     const { result } = renderHook(() => useEditProfile());
-    act(() => result.current.setFormData((p) => ({ ...p, profileImage: "https://mine" })));
+    act(() =>
+      result.current.setFormData((p) => ({
+        ...p,
+        profileImage: "https://mine",
+      })),
+    );
     expect(result.current.formData.profileImage).toBe("https://mine");
   });
 
   it("登録済みユーザーは自分の画像で初期化される", () => {
-    ctx.value = { user: existingUser, fbUser: { uid: "f1", photoURL: "https://p/x.jpg" }, refresh: vi.fn() };
+    ctx.value = {
+      user: existingUser,
+      fbUser: { uid: "f1", photoURL: "https://p/x.jpg" },
+      refresh: vi.fn(),
+    };
     const { result } = renderHook(() => useEditProfile());
     expect(result.current.formData.profileImage).toBe("https://img/alice.png");
     expect(result.current.formData.userName).toBe("alice");
@@ -88,7 +103,11 @@ describe("useEditProfile: ユーザー名の検証状態", () => {
     ctx.value = { user: existingUser, fbUser: { uid: "f1" }, refresh: vi.fn() };
     const { result } = renderHook(() => useEditProfile());
     act(() => vi.advanceTimersByTime(1000));
-    expect(result.current.nameStatus).toEqual({ isChecking: false, error: null, available: true });
+    expect(result.current.nameStatus).toEqual({
+      isChecking: false,
+      error: null,
+      available: true,
+    });
     expect(checkMock).not.toHaveBeenCalled();
   });
 
