@@ -12,11 +12,18 @@ import {
 } from "recharts";
 import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ExtendedBpiBoxStatsItem extends BpiBoxStatsItem {
   efficiency?: number;
@@ -44,12 +51,14 @@ const Row = ({
   color: string;
   bold?: boolean;
 }) => (
-  <div className="flex items-center justify-between gap-4">
-    <span className={`text-[10px] ${color}`}>{label}</span>
-    <span className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}>
+  <Flex align="center" justify="between" gap={4}>
+    <Text textStyle="caption" className={color}>
+      {label}
+    </Text>
+    <Text numeric textStyle={bold ? "bodyStrong" : "body"} className={color}>
       {typeof value === "number" ? value.toFixed(2) : "0.00"}
-    </span>
-  </div>
+    </Text>
+  </Flex>
 );
 
 const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
@@ -58,9 +67,18 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
   const d = payload[0].payload as ChartDataPoint;
 
   return (
-    <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
-      <div className="flex flex-col gap-1">
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="md"
+      direction="col"
+      gap={2}
+      minW={45}
+    >
+      <Text as="p" textStyle="label" tone="muted">
+        {label}
+      </Text>
+      <Flex direction="col" gap={1}>
         <Row
           label={t("dashboard.bpiBoxStats.upper")}
           value={d.max}
@@ -87,21 +105,21 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           value={d.min}
           color="text-bpim-success"
         />
-        <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[10px] text-bpim-warning font-bold">
+        <Swatch paint="track" shape="square" h="px" w="full" />
+        <Flex align="center" justify="between" gap={4}>
+          <Text textStyle="label" tone="warning">
             {t("dashboard.bpiBoxStats.efficiency")}
-          </span>
-          <span className="font-mono text-xs text-bpim-warning font-bold">
+          </Text>
+          <Text textStyle="bodyStrong" numeric tone="warning">
             {d.efficiency?.toFixed(1)}%
-          </span>
-        </div>
-        <p className="text-right text-[10px] text-bpim-muted">
+          </Text>
+        </Flex>
+        <Text as="p" textAlign="right" textStyle="caption" tone="muted">
           {t("dashboard.bpiBoxStats.count")}: {d.count}
           {t("dashboard.songUnit")}
-        </p>
-      </div>
-    </div>
+        </Text>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -123,9 +141,9 @@ const BpiBoxStatsChart = ({
     band: true,
     minMax: false,
   });
-  const [efficiencyOverride, setEfficiencyOverride] = useState<
-    boolean | null
-  >(null);
+  const [efficiencyOverride, setEfficiencyOverride] = useState<boolean | null>(
+    null,
+  );
 
   const TITLE_MAP: Record<StatsGroupBy, string> = {
     day: t("dashboard.bpiBoxStats.titleDay"),
@@ -167,207 +185,225 @@ const BpiBoxStatsChart = ({
   if (!data || chartData.length === 0) return null;
 
   return (
-    <DashCard className="h-105 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="flex items-center gap-1 shrink-0">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
-            {TITLE_MAP[groupBy]}
-          </h3>
-          <HelpTooltip>
-            <BpiBoxHelpContent />
-          </HelpTooltip>
-        </div>
+    <Flex asChild h={105} direction="col">
+      <DashCard gap={4}>
+        <Box asChild align="start">
+          <CardHeader
+            title={TITLE_MAP[groupBy]}
+            help={<BpiBoxHelpContent />}
+            actions={
+              <Flex direction="col" align="end" gap={2}>
+                <SegmentedControl
+                  size="sm"
+                  label={TITLE_MAP[groupBy]}
+                  value={groupBy}
+                  onChange={onGroupByChange}
+                  options={[
+                    { value: "day", label: t("dashboard.bpiHistory.day") },
+                    { value: "week", label: t("dashboard.bpiHistory.week") },
+                    { value: "month", label: t("dashboard.bpiHistory.month") },
+                  ]}
+                />
 
-        <div className="ml-auto flex flex-col items-end gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border bg-bpim-surface">
-            {(["day", "week", "month"] as const).map((v) => (
-              <button
-                key={v}
-                onClick={() => onGroupByChange(v)}
-                className={`px-2 py-0.5 text-[10px] transition-colors ${
-                  groupBy === v
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
-              >
-                {v === "day"
-                  ? t("dashboard.bpiHistory.day")
-                  : v === "week"
-                    ? t("dashboard.bpiHistory.week")
-                    : t("dashboard.bpiHistory.month")}
-              </button>
-            ))}
-          </div>
+                <Flex
+                  wrap="wrap"
+                  align="center"
+                  justify="end"
+                  gapX={3}
+                  gapY={1.5}
+                  textStyle="caption"
+                  tone="muted"
+                >
+                  <Flex
+                    as="button"
+                    onClick={() => setEfficiencyOverride(!efficiencyVisible)}
+                    align="center"
+                    gap={1}
+                    dim={efficiencyVisible ? undefined : "strong"}
+                  >
+                    <LegendMark kind="dash" tone="warning" />{" "}
+                    {t("dashboard.bpiBoxStats.efficiencyPct")}
+                  </Flex>
+                  <Flex
+                    as="button"
+                    onClick={() =>
+                      setVisible((v) => ({ ...v, median: !v.median }))
+                    }
+                    align="center"
+                    gap={1}
+                    dim={visible.median ? undefined : "strong"}
+                  >
+                    <LegendMark kind="dot" />{" "}
+                    {t("dashboard.bpiBoxStats.periodBpi")}
+                  </Flex>
+                  <Flex
+                    as="button"
+                    onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
+                    align="center"
+                    gap={1}
+                    dim={visible.band ? undefined : "strong"}
+                  >
+                    <LegendMark kind="band" />{" "}
+                    {t("dashboard.bpiBoxStats.band2575")}
+                  </Flex>
+                  <Flex
+                    as="button"
+                    onClick={() =>
+                      setVisible((v) => ({ ...v, minMax: !v.minMax }))
+                    }
+                    align="center"
+                    gap={1}
+                    dim={visible.minMax ? undefined : "strong"}
+                  >
+                    <LegendMark kind="dash" tone="muted" />{" "}
+                    {t("dashboard.bpiBoxStats.minMax")}
+                  </Flex>
+                </Flex>
+              </Flex>
+            }
+          />
+        </Box>
 
-          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-[10px] text-bpim-muted">
-            <button
-              onClick={() => setEfficiencyOverride(!efficiencyVisible)}
-              className={`flex items-center gap-1 transition-opacity ${efficiencyVisible ? "opacity-100" : "opacity-40"}`}
+        <Box flex={1} w="full" minH={0}>
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              data={chartData}
+              margin={{ top: 10, right: -10, left: -10, bottom: 0 }}
             >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-warning" />{" "}
-              {t("dashboard.bpiBoxStats.efficiencyPct")}
-            </button>
-            <button
-              onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.median ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-2 w-2 rounded-full bg-bpim-primary" />{" "}
-              {t("dashboard.bpiBoxStats.periodBpi")}
-            </button>
-            <button
-              onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.band ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-2 w-3 rounded-sm bg-bpim-primary opacity-20" />{" "}
-              {t("dashboard.bpiBoxStats.band2575")}
-            </button>
-            <button
-              onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}
-              className={`flex items-center gap-1 transition-opacity ${visible.minMax ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="inline-block h-px w-3 border-t border-dashed border-bpim-muted" />{" "}
-              {t("dashboard.bpiBoxStats.minMax")}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex-1 w-full min-h-0">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={chartData}
-            margin={{ top: 10, right: -10, left: -10, bottom: 0 }}
-          >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke={c.grid}
-              vertical={false}
-            />
-            <XAxis
-              dataKey="date"
-              ticks={ticks}
-              tickFormatter={(v) => v.split("-").slice(1).join("/")}
-              stroke={c.muted}
-              fontSize={10}
-              tickLine={false}
-              axisLine={false}
-            />
-
-            <YAxis
-              yAxisId="left"
-              domain={["auto", "auto"]}
-              stroke={c.muted}
-              fontSize={10}
-              tickFormatter={(v) => v.toFixed(0)}
-              axisLine={false}
-              tickLine={false}
-              width={35}
-            />
-
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              domain={[0, 100]}
-              stroke={c.warning}
-              fontSize={9}
-              tickFormatter={(v) => `${v}%`}
-              axisLine={false}
-              tickLine={false}
-              hide={!efficiencyVisible}
-              width={40}
-            />
-
-            <Tooltip content={<BpiBoxTooltip />} cursor={{ stroke: c.grid }} />
-
-            {efficiencyVisible && (
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="efficiency"
-                stroke={c.warning}
-                strokeWidth={1.5}
+              <CartesianGrid
                 strokeDasharray="3 3"
-                dot={{ r: 2, fill: c.warning }}
-                connectNulls
-                animationDuration={1000}
+                stroke={c.grid}
+                vertical={false}
               />
-            )}
-
-            {visible.band && (
-              <Area
-                yAxisId="left"
-                type="monotone"
-                dataKey="totalBpiBandBase"
-                fill="transparent"
-                stroke="none"
-                stackId="band"
-                connectNulls
-                isAnimationActive={false}
-              />
-            )}
-            {visible.band && (
-              <Area
-                yAxisId="left"
-                type="monotone"
-                dataKey="totalBpiBandHeight"
-                fill={c.primary}
-                fillOpacity={0.15}
-                stroke="none"
-                stackId="band"
-                connectNulls
-              />
-            )}
-
-            {visible.minMax && (
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="max"
+              <XAxis
+                dataKey="date"
+                ticks={ticks}
+                tickFormatter={(v) => v.split("-").slice(1).join("/")}
                 stroke={c.muted}
-                strokeWidth={1.5}
-                strokeDasharray="5 5"
-                dot={false}
-                connectNulls
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
               />
-            )}
-            {visible.minMax && (
-              <Line
+
+              <YAxis
                 yAxisId="left"
-                type="monotone"
-                dataKey="min"
+                domain={["auto", "auto"]}
                 stroke={c.muted}
-                strokeWidth={1.5}
-                strokeDasharray="5 5"
-                dot={false}
-                connectNulls
+                fontSize={10}
+                tickFormatter={(v) => v.toFixed(0)}
+                axisLine={false}
+                tickLine={false}
+                width={35}
               />
-            )}
 
-            {visible.median && (
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="totalBpi"
-                stroke={c.primary}
-                strokeWidth={2}
-                dot={false}
-                activeDot={{ r: 4, strokeWidth: 0 }}
-                connectNulls
+              <YAxis
+                yAxisId="right"
+                orientation="right"
+                domain={[0, 100]}
+                stroke={c.warning}
+                fontSize={9}
+                tickFormatter={(v) => `${v}%`}
+                axisLine={false}
+                tickLine={false}
+                hide={!efficiencyVisible}
+                width={40}
               />
-            )}
 
-            <Brush
-              dataKey="date"
-              height={20}
-              stroke={c.grid}
-              fill={c.surface}
-              startIndex={startIndex}
-              tickFormatter={() => ""}
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
-      </div>
-    </DashCard>
+              <Tooltip
+                content={<BpiBoxTooltip />}
+                cursor={{ stroke: c.grid }}
+              />
+
+              {efficiencyVisible && (
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey="efficiency"
+                  stroke={c.warning}
+                  strokeWidth={1.5}
+                  strokeDasharray="3 3"
+                  dot={{ r: 2, fill: c.warning }}
+                  connectNulls
+                  animationDuration={1000}
+                />
+              )}
+
+              {visible.band && (
+                <Area
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="totalBpiBandBase"
+                  fill="transparent"
+                  stroke="none"
+                  stackId="band"
+                  connectNulls
+                  isAnimationActive={false}
+                />
+              )}
+              {visible.band && (
+                <Area
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="totalBpiBandHeight"
+                  fill={c.primary}
+                  fillOpacity={0.15}
+                  stroke="none"
+                  stackId="band"
+                  connectNulls
+                />
+              )}
+
+              {visible.minMax && (
+                <Line
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="max"
+                  stroke={c.muted}
+                  strokeWidth={1.5}
+                  strokeDasharray="5 5"
+                  dot={false}
+                  connectNulls
+                />
+              )}
+              {visible.minMax && (
+                <Line
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="min"
+                  stroke={c.muted}
+                  strokeWidth={1.5}
+                  strokeDasharray="5 5"
+                  dot={false}
+                  connectNulls
+                />
+              )}
+
+              {visible.median && (
+                <Line
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="totalBpi"
+                  stroke={c.primary}
+                  strokeWidth={2}
+                  dot={false}
+                  activeDot={{ r: 4, strokeWidth: 0 }}
+                  connectNulls
+                />
+              )}
+
+              <Brush
+                dataKey="date"
+                height={20}
+                stroke={c.grid}
+                fill={c.surface}
+                startIndex={startIndex}
+                tickFormatter={() => ""}
+              />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </Box>
+      </DashCard>
+    </Flex>
   );
 };
 

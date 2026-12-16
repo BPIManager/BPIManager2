@@ -197,21 +197,24 @@ const ActivitySectionUI = ({
                 <div key={label} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
                     <p
-                      className="text-[10px] font-bold tracking-[0.3em] uppercase"
+                      className="text-2xs font-bold tracking-[0.3em] uppercase"
                       style={{ color: "rgba(255,255,255,0.3)" }}
                     >
                       {label}
                     </p>
                     {rank != null && towerRanking && (
                       <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums"
+                        className="rounded-full px-2 py-0.5 text-2xs font-bold tabular-nums"
                         style={{
                           background: `${accent}18`,
                           color: accent,
                           border: `1px solid ${accent}44`,
                         }}
                       >
-                        {tFormat("monthlyReview.activity.rankOf", { rank: String(rank), total: String(towerRanking.totalUsers) })}
+                        {tFormat("monthlyReview.activity.rankOf", {
+                          rank: String(rank),
+                          total: String(towerRanking.totalUsers),
+                        })}
                       </span>
                     )}
                   </div>
@@ -253,8 +256,16 @@ const ActivitySectionUI = ({
             style={{ borderColor: "rgba(255,255,255,0.07)" }}
           >
             {[
-              { label: t("monthlyReview.activity.playDays"), delay: 0.5, value: playDays },
-              { label: t("monthlyReview.activity.updatedSongs"), delay: 0.6, value: updatedSongs },
+              {
+                label: t("monthlyReview.activity.playDays"),
+                delay: 0.5,
+                value: playDays,
+              },
+              {
+                label: t("monthlyReview.activity.updatedSongs"),
+                delay: 0.6,
+                value: updatedSongs,
+              },
             ].map(({ label, delay, value }) => (
               <div key={label} className="flex flex-col items-center gap-1">
                 <AnimatedStat
@@ -268,7 +279,7 @@ const ActivitySectionUI = ({
                   }}
                 />
                 <span
-                  className="text-[10px] tracking-widest"
+                  className="text-2xs tracking-widest"
                   style={{ color: "rgba(255,255,255,0.3)" }}
                 >
                   {label}
@@ -286,7 +297,7 @@ const ActivitySectionUI = ({
               }}
             >
               <p
-                className="mb-4 text-[10px] font-bold tracking-[0.3em] uppercase"
+                className="mb-4 text-2xs font-bold tracking-[0.3em] uppercase"
                 style={{ color: "rgba(255,255,255,0.3)" }}
               >
                 {tFormat("monthlyReview.activity.bestDaysTitle", { period })}
@@ -305,7 +316,9 @@ const ActivitySectionUI = ({
                     label: t("monthlyReview.activity.bestKeysDay"),
                     date: bestDays.bestKeysDay?.date ?? null,
                     sub: bestDays.bestKeysDay
-                      ? tFormat("monthlyReview.activity.keysCount", { count: bestDays.bestKeysDay.keyCount.toLocaleString() })
+                      ? tFormat("monthlyReview.activity.keysCount", {
+                          count: bestDays.bestKeysDay.keyCount.toLocaleString(),
+                        })
                       : null,
                     accent: "#38bdf8",
                   },
@@ -313,7 +326,10 @@ const ActivitySectionUI = ({
                     label: t("monthlyReview.activity.bestScratchDay"),
                     date: bestDays.bestScratchDay?.date ?? null,
                     sub: bestDays.bestScratchDay
-                      ? tFormat("monthlyReview.activity.scratchCount", { count: bestDays.bestScratchDay.scratchCount.toLocaleString() })
+                      ? tFormat("monthlyReview.activity.scratchCount", {
+                          count:
+                            bestDays.bestScratchDay.scratchCount.toLocaleString(),
+                        })
                       : null,
                     accent: "#a78bfa",
                   },
@@ -327,7 +343,7 @@ const ActivitySectionUI = ({
                     }}
                   >
                     <span
-                      className="text-center text-[9px] font-bold tracking-widest"
+                      className="text-center text-2xs font-bold tracking-widest"
                       style={{ color: `${accent}99` }}
                     >
                       {label}
@@ -341,7 +357,7 @@ const ActivitySectionUI = ({
                           {formatDate(date)}
                         </span>
                         <span
-                          className="text-[10px] font-bold"
+                          className="text-2xs font-bold"
                           style={{ color: accent }}
                         >
                           {sub}
@@ -369,7 +385,7 @@ const ActivitySectionUI = ({
             }}
           >
             <p
-              className="mb-3 text-[10px] font-bold tracking-[0.3em] uppercase"
+              className="mb-3 text-2xs font-bold tracking-[0.3em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.activity.byDayOfWeek")}
@@ -404,7 +420,7 @@ const ActivitySectionUI = ({
                       />
                     </div>
                     <span
-                      className="text-[9px]"
+                      className="text-2xs"
                       style={{
                         color: isSun
                           ? "#f87171"
@@ -429,7 +445,7 @@ const ActivitySectionUI = ({
             }}
           >
             <p
-              className="mb-3 text-[10px] font-bold tracking-[0.3em] uppercase"
+              className="mb-3 text-2xs font-bold tracking-[0.3em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.activity.byHour")}
@@ -455,7 +471,12 @@ const ActivitySectionUI = ({
                   contentStyle={tooltipStyle}
                   wrapperStyle={{ zIndex: 50 }}
                   cursor={{ fill: "rgba(255,255,255,0.04)" }}
-                  formatter={(v) => [String(v), t("monthlyReview.updatedSongsUnit")] as [string, string]}
+                  formatter={(v) =>
+                    [String(v), t("monthlyReview.updatedSongsUnit")] as [
+                      string,
+                      string,
+                    ]
+                  }
                   labelFormatter={formatHourLabel}
                 />
                 <Bar dataKey="count" radius={[2, 2, 0, 0]}>

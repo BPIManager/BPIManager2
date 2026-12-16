@@ -16,6 +16,7 @@ export default async function handler(
     return;
   }
 
-  const { result, targetUserId, viewerId } = await handleBatchRadarGrowthSongs(req);
+  const { result, targetUserId, viewerId } =
+    await handleBatchRadarGrowthSongs(req);
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }

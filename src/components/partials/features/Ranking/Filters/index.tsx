@@ -9,6 +9,10 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 interface RankingFiltersProps {
   version: { value: string; onChange: (v: string) => void };
@@ -42,101 +46,125 @@ const RankingFilters = ({
   const { t } = useTranslation();
 
   return (
-    <>
-      <div className="flex gap-3 mb-4">
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            Version
-          </label>
-          <Select value={version.value} onValueChange={version.onChange}>
-            <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+    <DashCard padding="md" gap={3}>
+      <Flex gap={3}>
+        <Box asChild flex={1}>
+          <FilterField
+            label={t("filter.label.version")}
+            htmlFor="ranking-version"
+          >
+            <Select value={version.value} onValueChange={version.onChange}>
+              <Box asChild w="full" h={9} tone="default">
+                <SelectTrigger id="ranking-version">
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box asChild tone="default">
+                <SelectContent>
+                  {versionsNonDisabledCollection.map((v) => (
+                    <SelectItem key={v.value} value={v.value}>
+                      {v.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Box>
+            </Select>
+          </FilterField>
+        </Box>
 
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            Category
-          </label>
-          <Select value={category.value} onValueChange={category.onChange}>
-            <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {category.options
-                .filter((c) =>
-                  c.value === "topRankers"
-                    ? category.hasTopRankers
-                    : category.isLatestVersion ||
-                      c.value === "totalBpi" ||
-                      c.value === "songs",
-                )
-                .map((c) => (
-                  <SelectItem key={c.value} value={c.value}>
-                    {c.label}
-                  </SelectItem>
-                ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+        <Box asChild flex={1}>
+          <FilterField
+            label={t("filter.label.category")}
+            htmlFor="ranking-category"
+          >
+            <Select value={category.value} onValueChange={category.onChange}>
+              <Box asChild w="full" h={9} tone="default">
+                <SelectTrigger id="ranking-category">
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box asChild tone="default">
+                <SelectContent>
+                  {category.options
+                    .filter((c) =>
+                      c.value === "topRankers"
+                        ? category.hasTopRankers
+                        : category.isLatestVersion ||
+                          c.value === "totalBpi" ||
+                          c.value === "songs",
+                    )
+                    .map((c) => (
+                      <SelectItem key={c.value} value={c.value}>
+                        {c.label}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Box>
+            </Select>
+          </FilterField>
+        </Box>
+      </Flex>
 
       {areaArenaFilter && (
-        <div className="flex gap-3 mb-4">
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              {t("ranking.filter.area")}
-            </label>
-            <Select
-              value={areaArenaFilter.area || "all"}
-              onValueChange={areaArenaFilter.onAreaChange}
+        <Flex gap={3}>
+          <Box asChild flex={1}>
+            <FilterField
+              label={t("ranking.filter.area")}
+              htmlFor="ranking-area"
             >
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                {JAPAN_PREFECTURES.map((pref) => (
-                  <SelectItem key={pref} value={pref}>
-                    {pref}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+              <Select
+                value={areaArenaFilter.area || "all"}
+                onValueChange={areaArenaFilter.onAreaChange}
+              >
+                <Box asChild w="full" h={9} tone="default">
+                  <SelectTrigger id="ranking-area">
+                    <SelectValue />
+                  </SelectTrigger>
+                </Box>
+                <Box asChild tone="default">
+                  <SelectContent>
+                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
+                    {JAPAN_PREFECTURES.map((pref) => (
+                      <SelectItem key={pref} value={pref}>
+                        {pref}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Box>
+              </Select>
+            </FilterField>
+          </Box>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              {t("ranking.filter.arenaClass")}
-            </label>
-            <Select
-              value={areaArenaFilter.arenaClass || "all"}
-              onValueChange={areaArenaFilter.onArenaClassChange}
+          <Box asChild flex={1}>
+            <FilterField
+              label={t("ranking.filter.arenaClass")}
+              htmlFor="ranking-arena-class"
             >
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                {ARENA_RANK_ORDER.map((cls) => (
-                  <SelectItem key={cls} value={cls}>
-                    {cls}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+              <Select
+                value={areaArenaFilter.arenaClass || "all"}
+                onValueChange={areaArenaFilter.onArenaClassChange}
+              >
+                <Box asChild w="full" h={9} tone="default">
+                  <SelectTrigger id="ranking-arena-class">
+                    <SelectValue />
+                  </SelectTrigger>
+                </Box>
+                <Box asChild tone="default">
+                  <SelectContent>
+                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
+                    {ARENA_RANK_ORDER.map((cls) => (
+                      <SelectItem key={cls} value={cls}>
+                        {cls}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Box>
+              </Select>
+            </FilterField>
+          </Box>
+        </Flex>
       )}
-    </>
+    </DashCard>
   );
 };
 

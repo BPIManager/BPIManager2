@@ -17,7 +17,10 @@ export default withUserApiHandler(
     return { userId: userId as string };
   },
   async (req, res, _query, access) => {
-    const { result, targetUserId, viewerId } = await handleUserSongSimilar(req, access);
+    const { result, targetUserId, viewerId } = await handleUserSongSimilar(
+      req,
+      access,
+    );
     writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
   },
   {

@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface PublicLogsCardProps {
   /** 本人が閲覧している場合はtrue。カード枠を出さず素の表示にする */
@@ -14,17 +15,15 @@ interface PublicLogsCardProps {
 const PublicLogsCard = ({
   isOwnProfile = false,
   children,
-}: PublicLogsCardProps) => (
-  <div
-    className={cn(
-      "rounded-2xl transition-all",
-      isOwnProfile
-        ? "bg-transparent p-0"
-        : "border border-bpim-border bg-bpim-bg/40 p-4 shadow-xl backdrop-blur-md md:p-6",
-    )}
-  >
-    {children}
-  </div>
-);
+}: PublicLogsCardProps) =>
+  isOwnProfile ? (
+    <Flex direction="col" gap={6}>
+      {children}
+    </Flex>
+  ) : (
+    <DashCard padding="lg" gap={6}>
+      {children}
+    </DashCard>
+  );
 
 export default PublicLogsCard;

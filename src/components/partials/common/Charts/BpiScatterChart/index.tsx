@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import {
   ScatterChart,
   Scatter,
@@ -10,11 +11,16 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { cn } from "@/lib/utils";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { ScatterPoint } from "@/hooks/metrics/useArenaAnalysis";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ScatterTooltip = ({
   active,
@@ -30,27 +36,36 @@ const ScatterTooltip = ({
   const d = payload[0].payload;
   const diff = d.userBpi - d.bpi;
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-bg px-3 py-2 text-xs shadow-xl">
-      <p className="font-bold text-bpim-text">{d.title}</p>
-      <p className="text-bpim-muted">{d.difficulty}</p>
-      <p className="mt-1 font-mono text-bpim-muted">
-        {xLabel}:{" "}
-        <span className="text-bpim-text">{d.bpi.toFixed(2)}</span>
-      </p>
-      <p className="font-mono text-bpim-muted">
-        {t("scatter.myBpi")}:{" "}
-        <span className="text-bpim-primary">{d.userBpi.toFixed(2)}</span>
-      </p>
-      <p
-        className={cn(
-          "font-mono font-bold",
-          diff >= 0 ? "text-green-400" : "text-red-400",
-        )}
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="sm"
+      direction="col"
+      gap={1}
+      textStyle="body"
+    >
+      <Text as="p" textStyle="strong" tone="default">
+        {d.title}
+      </Text>
+      <Text as="p" tone="muted">
+        {d.difficulty}
+      </Text>
+      <Text as="p" numeric tone="muted">
+        {xLabel}: <Text tone="default">{d.bpi.toFixed(2)}</Text>
+      </Text>
+      <Text as="p" numeric tone="muted">
+        {t("scatter.myBpi")}: <Text tone="primary">{d.userBpi.toFixed(2)}</Text>
+      </Text>
+      <Text
+        as="p"
+        textStyle="strong"
+        numeric
+        tone={diff >= 0 ? "success" : "danger"}
       >
         {t("scatter.diff")}: {diff >= 0 ? "+" : ""}
         {diff.toFixed(2)}
-      </p>
-    </div>
+      </Text>
+    </Surface>
   );
 };
 
@@ -84,127 +99,165 @@ const BpiScatterChart = ({
   const resolvedTitle = title ?? `${rank} 平均BPI vs ${t("scatter.myBpi")}`;
   const myBpiLabel = t("scatter.myBpi");
   return (
-  <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-1 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
-      {resolvedTitle}
-    </h3>
-    <p className="mb-4 text-[10px] text-bpim-muted">
-      {t("scatter.diagonalDescPre")}{resolvedXLabel}{t("scatter.diagonalDescMid")}
-      {!user && t("scatter.loginToCompare")}
-      {user && userLoading && t("arenaAnalysis.loading")}
-      {user && !userLoading && scatterPoints.length === 0 && t("scatter.noVersionData")}
-    </p>
+    <Flex asChild direction="col" gap={4}>
+      <DashCard>
+        <CardHeader
+          title={resolvedTitle}
+          description={
+            <>
+              {t("scatter.diagonalDescPre")}
+              {resolvedXLabel}
+              {t("scatter.diagonalDescMid")}
+              {!user && t("scatter.loginToCompare")}
+              {user && userLoading && t("arenaAnalysis.loading")}
+              {user &&
+                !userLoading &&
+                scatterPoints.length === 0 &&
+                t("scatter.noVersionData")}
+            </>
+          }
+        />
 
-    {scatterPoints.length > 0 ? (
-      <>
-        <ResponsiveContainer width="100%" height={360}>
-          <ScatterChart margin={{ top: 10, right: 20, bottom: 30, left: 10 }}>
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="rgba(255,255,255,0.05)"
-            />
-            <XAxis
-              dataKey="bpi"
-              type="number"
-              name={resolvedXLabel}
-              domain={axisDomain}
-              tick={{ fontSize: 10, fill: "#64748b" }}
-              label={{
-                value: resolvedXLabel,
-                position: "insideBottom",
-                offset: -15,
-                fontSize: 10,
-                fill: "#64748b",
-              }}
-            />
-            <YAxis
-              dataKey="userBpi"
-              type="number"
-              name={myBpiLabel}
-              domain={axisDomain}
-              tick={{ fontSize: 10, fill: "#64748b" }}
-              label={{
-                value: myBpiLabel,
-                angle: -90,
-                position: "insideLeft",
-                offset: 15,
-                fontSize: 10,
-                fill: "#64748b",
-              }}
-            />
-            <ReferenceLine
-              segment={[
-                { x: axisDomain[0], y: axisDomain[0] },
-                { x: axisDomain[1], y: axisDomain[1] },
-              ]}
-              stroke="rgba(255,255,255,0.2)"
-              strokeDasharray="4 4"
-            />
-            <ReferenceLine x={0} stroke="rgba(255,255,255,0.1)" />
-            <ReferenceLine y={0} stroke="rgba(255,255,255,0.1)" />
-            <Tooltip
-              content={(props) => (
-                <ScatterTooltip
-                  active={props.active}
-                  payload={
-                    props.payload as unknown as { payload: ScatterPoint }[] | undefined
-                  }
-                  xLabel={resolvedXLabel}
+        {scatterPoints.length > 0 ? (
+          <Flex direction="col" gap={2}>
+            <ResponsiveContainer width="100%" height={360}>
+              <ScatterChart
+                margin={{ top: 10, right: 20, bottom: 30, left: 10 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255,255,255,0.05)"
                 />
-              )}
-            />
-            <Scatter
-              data={scatterPoints}
-              shape={(props: { cx?: number; cy?: number; payload?: ScatterPoint }) => {
-                const entry = props.payload;
-                if (!entry || props.cx == null || props.cy == null) return <g />;
-                const above = entry.userBpi >= entry.bpi;
-                const fill = above
-                  ? (entry.radarCategory ? RADAR_COLORS[entry.radarCategory] : rankColor)
-                  : "#ef4444";
-                return (
-                  <circle
-                    cx={props.cx}
-                    cy={props.cy}
-                    r={4}
-                    fill={fill}
-                    fillOpacity={above ? 0.85 : 0.55}
-                    stroke="none"
+                <XAxis
+                  dataKey="bpi"
+                  type="number"
+                  name={resolvedXLabel}
+                  domain={axisDomain}
+                  tick={{ fontSize: 10, fill: "#64748b" }}
+                  label={{
+                    value: resolvedXLabel,
+                    position: "insideBottom",
+                    offset: -15,
+                    fontSize: 10,
+                    fill: "#64748b",
+                  }}
+                />
+                <YAxis
+                  dataKey="userBpi"
+                  type="number"
+                  name={myBpiLabel}
+                  domain={axisDomain}
+                  tick={{ fontSize: 10, fill: "#64748b" }}
+                  label={{
+                    value: myBpiLabel,
+                    angle: -90,
+                    position: "insideLeft",
+                    offset: 15,
+                    fontSize: 10,
+                    fill: "#64748b",
+                  }}
+                />
+                <ReferenceLine
+                  segment={[
+                    { x: axisDomain[0], y: axisDomain[0] },
+                    { x: axisDomain[1], y: axisDomain[1] },
+                  ]}
+                  stroke="rgba(255,255,255,0.2)"
+                  strokeDasharray="4 4"
+                />
+                <ReferenceLine x={0} stroke="rgba(255,255,255,0.1)" />
+                <ReferenceLine y={0} stroke="rgba(255,255,255,0.1)" />
+                <Tooltip
+                  content={(props) => (
+                    <ScatterTooltip
+                      active={props.active}
+                      payload={
+                        props.payload as unknown as
+                          | { payload: ScatterPoint }[]
+                          | undefined
+                      }
+                      xLabel={resolvedXLabel}
+                    />
+                  )}
+                />
+                <Scatter
+                  data={scatterPoints}
+                  shape={(props: {
+                    cx?: number;
+                    cy?: number;
+                    payload?: ScatterPoint;
+                  }) => {
+                    const entry = props.payload;
+                    if (!entry || props.cx == null || props.cy == null)
+                      return <g />;
+                    const above = entry.userBpi >= entry.bpi;
+                    const fill = above
+                      ? entry.radarCategory
+                        ? RADAR_COLORS[entry.radarCategory]
+                        : rankColor
+                      : "#ef4444";
+                    return (
+                      <circle
+                        cx={props.cx}
+                        cy={props.cy}
+                        r={4}
+                        fill={fill}
+                        fillOpacity={above ? 0.85 : 0.55}
+                        stroke="none"
+                      />
+                    );
+                  }}
+                />
+              </ScatterChart>
+            </ResponsiveContainer>
+
+            <Flex
+              wrap="wrap"
+              align="center"
+              gapX={4}
+              gapY={1}
+              textStyle="caption"
+              tone="muted"
+            >
+              <Flex as="span" align="center" gap={1}>
+                <LegendMark kind="dot" tone="success" />
+                {t("scatter.aboveAvg")}
+              </Flex>
+              <Flex as="span" align="center" gap={1}>
+                <LegendMark kind="dot" tone="danger" />
+                {t("scatter.belowAvg")}
+              </Flex>
+              {ALL_RADAR_CATEGORIES.filter((c) =>
+                selectedCategories.has(c),
+              ).map((c) => (
+                <Flex as="span" key={c} align="center" gap={1}>
+                  <Swatch
+                    paint="data"
+                    display="inline-block"
+                    h={2}
+                    w={2}
+                    style={{ backgroundColor: RADAR_COLORS[c] }}
                   />
-                );
-              }}
-            />
-          </ScatterChart>
-        </ResponsiveContainer>
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-bpim-muted">
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2 w-2 rounded-full bg-green-400 opacity-80" />
-            {t("scatter.aboveAvg")}
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2 w-2 rounded-full bg-red-500 opacity-60" />
-            {t("scatter.belowAvg")}
-          </span>
-          {ALL_RADAR_CATEGORIES.filter((c) => selectedCategories.has(c)).map(
-            (c) => (
-              <span key={c} className="flex items-center gap-1">
-                <span
-                  className="inline-block h-2 w-2 rounded-full"
-                  style={{ backgroundColor: RADAR_COLORS[c] }}
-                />
-                {c}
-              </span>
-            ),
-          )}
-        </div>
-      </>
-    ) : (
-      <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-bpim-border text-xs text-bpim-muted">
-        {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
-      </div>
-    )}
-  </div>
+                  {c}
+                </Flex>
+              ))}
+            </Flex>
+          </Flex>
+        ) : (
+          <Surface
+            variant="dashed"
+            display="flex"
+            h={40}
+            align="center"
+            justify="center"
+            textStyle="body"
+            tone="muted"
+          >
+            {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
+          </Surface>
+        )}
+      </DashCard>
+    </Flex>
   );
 };
 

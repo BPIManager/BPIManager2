@@ -5,9 +5,15 @@ import { useRouter } from "next/router";
 import ProfileLayoutShell from "@/components/partials/shell/ProfileLayoutShell";
 import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { LayoutDashboard, Music } from "lucide-react";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import { LayoutDashboard, Music, Target } from "lucide-react";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+
+export type RivalTab = "overview" | "scores" | "tendency";
 
 const RivalProfileLayout = ({
   rivalUserId,
@@ -15,7 +21,7 @@ const RivalProfileLayout = ({
   children,
 }: {
   rivalUserId: string;
-  currentTab: "overview" | "scores";
+  currentTab: RivalTab;
   children: ReactNode;
 }) => {
   const router = useRouter();
@@ -32,29 +38,40 @@ const RivalProfileLayout = ({
   return (
     <ProfileLayoutShell userId={rivalUserId} bannerType="rival">
       {() => (
-        <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={2} className="mb-6">
-            <AppTabsTrigger
-              value="overview"
-              visual="card"
-              icon={LayoutDashboard}
-              href={`/rivals/${rivalUserId}`}
-              iconOnly
-            >
-              {t("page.rival.tabOverview")}
-            </AppTabsTrigger>
-            <AppTabsTrigger
-              value="scores"
-              visual="card"
-              icon={Music}
-              href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
-              iconOnly
-            >
-              {t("page.rival.tabScores")}
-            </AppTabsTrigger>
-          </AppTabsList>
-          {children}
-        </Tabs>
+        <Box asChild w="full">
+          <Tabs value={currentTab}>
+            <AppTabsList visual="underline" cols={3}>
+              <AppTabsTrigger
+                value="overview"
+                visual="underline"
+                icon={LayoutDashboard}
+                href={`/rivals/${rivalUserId}`}
+                iconOnly
+              >
+                {t("page.rival.tabOverview")}
+              </AppTabsTrigger>
+              <AppTabsTrigger
+                value="scores"
+                visual="underline"
+                icon={Music}
+                href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
+                iconOnly
+              >
+                {t("page.rival.tabScores")}
+              </AppTabsTrigger>
+              <AppTabsTrigger
+                value="tendency"
+                visual="underline"
+                icon={Target}
+                href={`/rivals/${rivalUserId}/tendency/${version}`}
+                iconOnly
+              >
+                {t("page.rival.tabTendency")}
+              </AppTabsTrigger>
+            </AppTabsList>
+            {children}
+          </Tabs>
+        </Box>
       )}
     </ProfileLayoutShell>
   );

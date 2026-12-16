@@ -13,10 +13,7 @@ import {
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET" && req.method !== "POST") {
     res.setHeader("Allow", ["GET", "POST"]);
     res.status(405).end();

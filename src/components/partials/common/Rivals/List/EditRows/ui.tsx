@@ -1,7 +1,13 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import ListMultiSelect from "./ListMultiSelect";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import type { FollowListSummary, FollowingWithLists } from "@/types/users/followList";
+import type {
+  FollowListSummary,
+  FollowingWithLists,
+} from "@/types/users/followList";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   user: FollowingWithLists;
@@ -20,16 +26,20 @@ const RivalListEditRow = ({
 }: Props) => {
   const { t } = useTranslation();
   return (
-    <div className="flex w-full items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/60 px-3 py-2">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <Avatar className="h-8 w-8 border border-bpim-border">
-          <AvatarImage src={user.profileImage ?? ""} />
-          <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-        <span className="truncate text-sm font-bold text-bpim-text">
+    <Surface
+      display="flex"
+      padding="sm"
+      w="full"
+      align="center"
+      justify="between"
+      gap={4}
+    >
+      <Flex minW={0} flex={1} align="center" gap={3}>
+        <UserAvatar name={user.userName} src={user.profileImage} size={8} />
+        <Text truncate textStyle="heading" tone="default">
           {user.userName ?? t("rivals.list.unclassified")}
-        </span>
-      </div>
+        </Text>
+      </Flex>
       <ListMultiSelect
         lists={lists}
         selectedListIds={user.listIds}
@@ -37,7 +47,7 @@ const RivalListEditRow = ({
         onCreateList={onCreateList}
         disabled={pending}
       />
-    </div>
+    </Surface>
   );
 };
 

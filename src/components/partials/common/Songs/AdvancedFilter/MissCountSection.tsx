@@ -4,6 +4,9 @@ import { FilterParamsFrontend } from "@/types/songs/score";
 import { Input } from "@/components/ui/input";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   missCountMin: number | undefined;
@@ -14,32 +17,42 @@ interface Props {
 const MissCountSection = ({ missCountMin, missCountMax, onChange }: Props) => {
   const { t } = useTranslation();
   return (
-  <section className="flex flex-col gap-3">
-    <SectionTitle>{t("filter.missCount")}</SectionTitle>
-    <div className="flex items-center gap-3">
-      <Input
-        placeholder={t("filter.missMin")}
-        type="number"
-        min={0}
-        className="h-9 border-bpim-border bg-bpim-surface-2/60"
-        value={missCountMin ?? ""}
-        onChange={(e) =>
-          onChange({ missCountMin: e.target.value ? Number(e.target.value) : undefined })
-        }
-      />
-      <span className="text-bpim-subtle">~</span>
-      <Input
-        placeholder={t("filter.missMax")}
-        type="number"
-        min={0}
-        className="h-9 border-bpim-border bg-bpim-surface-2/60"
-        value={missCountMax ?? ""}
-        onChange={(e) =>
-          onChange({ missCountMax: e.target.value ? Number(e.target.value) : undefined })
-        }
-      />
-    </div>
-  </section>
+    <Flex as="section" direction="col" gap={3}>
+      <SectionTitle>{t("filter.missCount")}</SectionTitle>
+      <Flex align="center" gap={3}>
+        <Box asChild h={9}>
+          <Input
+            placeholder={t("filter.missMin")}
+            type="number"
+            min={0}
+            value={missCountMin ?? ""}
+            onChange={(e) =>
+              onChange({
+                missCountMin: e.target.value
+                  ? Number(e.target.value)
+                  : undefined,
+              })
+            }
+          />
+        </Box>
+        <Text tone="subtle">~</Text>
+        <Box asChild h={9}>
+          <Input
+            placeholder={t("filter.missMax")}
+            type="number"
+            min={0}
+            value={missCountMax ?? ""}
+            onChange={(e) =>
+              onChange({
+                missCountMax: e.target.value
+                  ? Number(e.target.value)
+                  : undefined,
+              })
+            }
+          />
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 

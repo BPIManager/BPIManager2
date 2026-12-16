@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -12,6 +12,11 @@ import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { AreaEntry } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const PAGE_SIZE = 10;
 
@@ -23,8 +28,8 @@ function AreaDistributionTable({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const { t, tFormat } = useTranslation();
   const areaByVersion = data ?? {};
-  const availableVersions = versionsNonDisabledCollection.filter(
-    (v) => areaByVersion[v.value]?.some((e) => e.count > 0),
+  const availableVersions = versionsNonDisabledCollection.filter((v) =>
+    areaByVersion[v.value]?.some((e) => e.count > 0),
   );
   const [version, setVersion] = useState<string>(
     areaByVersion[arenaDataVersion]
@@ -38,66 +43,95 @@ function AreaDistributionTable({
   const max = entries[0]?.count ?? 1;
 
   return (
-    <DashCard>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.areaDist.title")}
-        </h3>
-        <Select
-          value={version}
-          onValueChange={(v) => {
-            setVersion(v);
-            setVisibleCount(PAGE_SIZE);
-          }}
-        >
-          <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {availableVersions.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <DashCard gap={3}>
+      <CardHeader
+        title={t("siteInfo.areaDist.title")}
+        actions={
+          <>
+            <Select
+              value={version}
+              onValueChange={(v) => {
+                setVersion(v);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              <Box asChild h={7} w={28} textStyle="body">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                {availableVersions.map((v) => (
+                  <Box asChild key={v.value} textStyle="body">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        }
+      />
 
-      <div className="flex flex-col gap-1.5">
+      <Flex direction="col" gap={1.5}>
         {visible.map((entry, i) => (
-          <div key={entry.area} className="flex items-center gap-3">
-            <span className="w-5 shrink-0 text-right font-mono text-[10px] text-bpim-muted">
+          <Flex key={entry.area} align="center" gap={3}>
+            <Text
+              w={5}
+              shrink={0}
+              textAlign="right"
+              textStyle="caption"
+              numeric
+              tone="muted"
+            >
               {i + 1}
-            </span>
-            <span className="w-24 shrink-0 truncate text-xs text-bpim-text">
+            </Text>
+            <Text w={24} shrink={0} truncate textStyle="body" tone="default">
               {entry.area}
-            </span>
-            <div className="flex flex-1 items-center gap-2">
-              <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-bpim-surface-2">
-                <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-bpim-primary"
+            </Text>
+            <Flex flex={1} align="center" gap={2}>
+              <Swatch
+                paint="track"
+                position="relative"
+                h={2}
+                flex={1}
+                overflow="hidden"
+              >
+                <Swatch
+                  as="div"
+                  paint="primary"
+                  position="absolute"
+                  insetY={0}
+                  left={0}
                   style={{ width: `${(entry.count / max) * 100}%` }}
                 />
-              </div>
-              <span className="w-10 shrink-0 text-right font-mono text-xs font-bold text-bpim-text">
+              </Swatch>
+              <Text
+                w={10}
+                shrink={0}
+                textAlign="right"
+                textStyle="bodyStrong"
+                numeric
+                tone="default"
+              >
                 {entry.count.toLocaleString()}
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Flex>
+          </Flex>
         ))}
-      </div>
+      </Flex>
 
       {hasMore && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mt-3 w-full text-xs text-bpim-muted hover:text-bpim-text"
-          onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-        >
-          {tFormat("siteInfo.areaDist.showMore", {
-            count: entries.length - visibleCount,
-          })}
-        </Button>
+        <Box asChild w="full" textStyle="body" tone="muted">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+          >
+            {tFormat("siteInfo.areaDist.showMore", {
+              count: entries.length - visibleCount,
+            })}
+          </Button>
+        </Box>
       )}
     </DashCard>
   );

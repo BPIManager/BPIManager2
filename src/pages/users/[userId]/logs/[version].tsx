@@ -3,7 +3,10 @@ import { useUser } from "@/contexts/users/UserContext";
 import LogsList from "@/components/partials/common/Logs/LogsList";
 import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageHeader, PageContainer } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageHeader,
+  PageContainer,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
@@ -12,6 +15,7 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import LogFilterSection from "@/components/partials/common/Logs/VersionSelector/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export default function LogsPage() {
   const router = useRouter();
@@ -28,15 +32,12 @@ export default function LogsPage() {
   const isOwnedByMe = !isUserLoading && isOwnProfile;
 
   const logsContent = (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
+      <LogFilterSection version={v} groupedBy={g} granularity={gr} />
       <PublicLogsCard isOwnProfile={isOwnedByMe}>
-        <LogFilterSection version={v} groupedBy={g} granularity={gr} />
-
-        <div className="mt-6">
-          <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
-        </div>
+        <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
       </PublicLogsCard>
-    </div>
+    </Flex>
   );
 
   if (isUserLoading) return null;
@@ -45,7 +46,10 @@ export default function LogsPage() {
     return (
       <DashboardLayout>
         <Meta title={t("page.logs.title")} noIndex />
-        <PageHeader title={t("page.logs.title")} description={t("page.logs.desc")} />
+        <PageHeader
+          title={t("page.logs.title")}
+          description={t("page.logs.desc")}
+        />
         <PageContainer>{logsContent}</PageContainer>
       </DashboardLayout>
     );

@@ -1,5 +1,8 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
 import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";
@@ -8,6 +11,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useRouter } from "next/router";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BASE_URL = SITE_URL;
 
@@ -35,7 +40,11 @@ export default function SongsPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const view = VIEWS.find((v) => v === router.query.view) ?? "songs";
-  const handleViewChange = (next: string) => router.replace({ query: { ...router.query, view: next } }, undefined, { shallow: true, scroll: false });
+  const handleViewChange = (next: string) =>
+    router.replace({ query: { ...router.query, view: next } }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
   return (
     <DashboardLayout>
       <PageHeader
@@ -49,14 +58,25 @@ export default function SongsPage() {
       <JsonLd data={SONGS_JSONLD} />
       <PageContainer>
         <Tabs value={view} onValueChange={handleViewChange}>
-          <div className="md:grid md:grid-cols-[2fr_1fr] md:items-start md:gap-6">
-            <div className="flex min-w-0 flex-col gap-4">
+          <Box
+            display={{ md: "grid" }}
+            cols={{ md: "[2fr_1fr]" }}
+            align={{ md: "start" }}
+            gap={{ md: 6 }}
+          >
+            <Flex minW={0} direction="col" gap={4}>
               <TabsList>
-                <TabsTrigger value="songs">{t("page.songs.search")}</TabsTrigger>
-                <TabsTrigger value="practice">{t("page.songs.practice")}</TabsTrigger>
-                <TabsTrigger value="notes" className="md:hidden">
-                  {t("page.songs.comments")}
+                <TabsTrigger value="songs">
+                  {t("page.songs.search")}
                 </TabsTrigger>
+                <TabsTrigger value="practice">
+                  {t("page.songs.practice")}
+                </TabsTrigger>
+                <Box asChild display={{ md: "hidden" }}>
+                  <TabsTrigger value="notes">
+                    {t("page.songs.comments")}
+                  </TabsTrigger>
+                </Box>
               </TabsList>
               <TabsContent value="songs">
                 <SongListContent />
@@ -64,14 +84,16 @@ export default function SongsPage() {
               <TabsContent value="practice">
                 <PracticeSongs />
               </TabsContent>
-              <TabsContent value="notes" className="md:hidden">
-                <RecentNotesList />
-              </TabsContent>
-            </div>
-            <div className="hidden md:block">
+              <Box asChild display={{ md: "hidden" }}>
+                <TabsContent value="notes">
+                  <RecentNotesList />
+                </TabsContent>
+              </Box>
+            </Flex>
+            <Box display={{ base: "hidden", md: "block" }}>
               <RecentNotesList />
-            </div>
-          </div>
+            </Box>
+          </Box>
         </Tabs>
       </PageContainer>
     </DashboardLayout>

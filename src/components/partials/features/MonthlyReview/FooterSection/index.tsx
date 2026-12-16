@@ -25,7 +25,10 @@ const FooterSection = ({ version }: Props) => {
     version,
   });
 
-  const { data: monthlySummary } = useMonthlyReviewMonthlySummary(userId, version);
+  const { data: monthlySummary } = useMonthlyReviewMonthlySummary(
+    userId,
+    version,
+  );
   const monthlyLinks = (monthlySummary?.months ?? []).filter(
     (m) => m.month !== routeMonth,
   );

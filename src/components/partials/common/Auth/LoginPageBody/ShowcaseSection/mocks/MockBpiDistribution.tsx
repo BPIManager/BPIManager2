@@ -1,45 +1,51 @@
-import { DashCard } from "@/components/ui/dashcard";
+import GrowBar from "@/components/ui/complex/data/grow-bar/grow-bar";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_DIST_MOCK, BPI_DIST_COUNTS, CHART_ANIMS } from "../mocks";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export const MockBpiDistribution = () => {
   const { t } = useTranslation();
   const maxCount = Math.max(...BPI_DIST_COUNTS);
 
   return (
-    <DashCard>
+    <DashCard gap={4}>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
-        {t("login.showcase.dist.chartTitle")}
-      </h3>
-      <div className="flex h-35 items-end justify-between gap-0.75 px-1">
+      <CardHeader title={t("login.showcase.dist.chartTitle")} />
+      <Flex h={35} align="end" justify="between" gap={0.5} padX="xs">
         {BPI_DIST_MOCK.map((item, i) => {
           const color = getBpiColorStyle(item.bpi).bg;
           const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
           return (
-            <div key={i} className="flex flex-1 flex-col items-center">
-              <div className="relative flex h-27.5 w-full flex-col justify-end">
-                <div
-                  className="w-full origin-bottom rounded-t-xs"
-                  style={{
-                    height: `${heightPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.85,
-                    animation: `bounceGrow 0.6s ease-out ${i * 0.04}s both`,
-                  }}
+            <Flex gap={1} key={i} flex={1} direction="col" align="center">
+              <Flex
+                position="relative"
+                h={27.5}
+                w="full"
+                direction="col"
+                justify="end"
+              >
+                <GrowBar
+                  height={`${heightPct}%`}
+                  color={color}
+                  delay={`${i * 0.04}s`}
                 />
-              </div>
-              <span
-                className="mt-1 truncate text-[7px] font-bold text-bpim-muted"
+              </Flex>
+              <Text
+                truncate
+                textStyle="label"
+                tone="muted"
                 style={{ maxWidth: "100%" }}
               >
                 {item.label}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

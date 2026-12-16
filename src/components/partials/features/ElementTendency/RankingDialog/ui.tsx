@@ -1,17 +1,23 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { Lock } from "lucide-react";
-import { List, type ListImperativeAPI, type RowComponentProps } from "react-window";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  List,
+  type ListImperativeAPI,
+  type RowComponentProps,
+} from "react-window";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
 import type { ElementRankingEntry } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ROW_HEIGHT = 48;
-const ROW_GRID = "grid grid-cols-[2.5rem_minmax(0,1fr)_4rem_4rem] items-center gap-2 px-3";
+const ROW_TEMPLATE = "2.5rem minmax(0,1fr) 4rem 4rem";
 
 const TABS = [
   { value: "rivals", label: "ライバル" },
@@ -27,84 +33,159 @@ interface RowProps {
   onOpen: (userId: string) => void;
 }
 
-function RankingRow({ index, style, rankings, base, onOpen }: RowComponentProps<RowProps>) {
-  const { rank, userId, userName, profileImage, totalBpi, isSelf, isTarget } = rankings[index];
+function RankingRow({
+  index,
+  style,
+  rankings,
+  base,
+  onOpen,
+}: RowComponentProps<RowProps>) {
+  const { rank, userId, userName, profileImage, totalBpi, isSelf, isTarget } =
+    rankings[index];
   const isPrivate = userName === "-";
   const gap = base === null ? null : totalBpi - base;
   const inner = (
     <>
-      <span className={cn("font-mono text-xs font-bold", rank <= 3 ? "text-yellow-500" : "text-bpim-muted")}>#{rank}</span>
-      <span className="flex min-w-0 items-center gap-2">
-        {isPrivate ? (
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
-            <Lock className="h-3 w-3 text-bpim-muted" aria-hidden />
-          </span>
-        ) : (
-          <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
-            <AvatarImage src={profileImage ?? ""} />
-            <AvatarFallback className="text-[9px]">{userName.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-        )}
-        <span className="flex min-w-0 flex-col">
-          <span className="truncate text-xs font-bold text-bpim-text">{isPrivate ? "非公開ユーザー" : userName}</span>
-          {isSelf && <span className="text-[10px] leading-none font-bold text-bpim-primary">あなた</span>}
-        </span>
-      </span>
-      <span className="text-right font-mono text-xs font-bold text-bpim-text">{totalBpi.toFixed(2)}</span>
-      <span className={cn("text-right font-mono text-xs font-bold", !gap ? "text-bpim-muted" : gap > 0 ? "text-bpim-danger" : "text-bpim-success")}>{!gap ? "-" : formatBpiGap(gap)}</span>
+      <Text
+        textStyle="bodyStrong"
+        numeric
+        tone={rank <= 3 ? "warning" : "muted"}
+      >
+        #{rank}
+      </Text>
+      <Flex as="span" minW={0} align="center" gap={2}>
+        <UserAvatar
+          name={userName}
+          src={profileImage}
+          size={6}
+          locked={isPrivate}
+        />
+        <Flex as="span" minW={0} direction="col">
+          <Text truncate textStyle="bodyStrong" tone="default">
+            {isPrivate ? "非公開ユーザー" : userName}
+          </Text>
+          {isSelf && (
+            <Text textStyle="label" tone="primary">
+              あなた
+            </Text>
+          )}
+        </Flex>
+      </Flex>
+      <Text textAlign="right" textStyle="bodyStrong" numeric tone="default">
+        {totalBpi.toFixed(2)}
+      </Text>
+      <Text
+        textAlign="right"
+        textStyle="bodyStrong"
+        numeric
+        tone={!gap ? "muted" : gap > 0 ? "danger" : "success"}
+      >
+        {!gap ? "-" : formatBpiGap(gap)}
+      </Text>
     </>
   );
-  const className = cn(ROW_GRID, "w-full border-b border-bpim-border text-left", isTarget && "bg-bpim-primary-dim/30", isPrivate && "opacity-50");
-  if (isPrivate || isSelf) {
-    return (
-      <div style={style} className={className}>
-        {inner}
-      </div>
-    );
-  }
+  const row = {
+    variant: "divided",
+    shape: "square",
+    display: "grid",
+    template: ROW_TEMPLATE,
+    align: "center",
+    gap: 2,
+    padX: "md",
+    w: "full",
+    textAlign: "left",
+    tint: isTarget ? "self" : undefined,
+    dim: isPrivate ? "medium" : undefined,
+    style,
+  } as const;
+  if (isPrivate || isSelf) return <Surface {...row}>{inner}</Surface>;
   return (
-    <button type="button" style={style} className={cn(className, "transition-colors hover:bg-bpim-overlay/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bpim-primary")} onClick={() => onOpen(userId)}>
+    <Surface
+      {...row}
+      interactive
+      as="button"
+      type="button"
+      onClick={() => onOpen(userId)}
+    >
       {inner}
-    </button>
+    </Surface>
   );
 }
 
 /** 表示している相手の順位と、その前後が見える一覧 */
-export function RankingPanel({ rankings, onOpen }: { rankings: ElementRankingEntry[]; onOpen: (userId: string) => void }) {
+export function RankingPanel({
+  rankings,
+  onOpen,
+}: {
+  rankings: ElementRankingEntry[];
+  onOpen: (userId: string) => void;
+}) {
   const listRef = useRef<ListImperativeAPI>(null);
   const at = rankings.findIndex((r) => r.isTarget);
   const target = at >= 0 ? rankings[at] : null;
 
   useEffect(() => {
     if (at < 0) return;
-    const timer = setTimeout(() => listRef.current?.scrollToRow({ align: "center", index: at }), 50);
+    const timer = setTimeout(
+      () => listRef.current?.scrollToRow({ align: "center", index: at }),
+      50,
+    );
     return () => clearTimeout(timer);
   }, [at]);
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {target && (
-        <div className="flex items-center justify-between rounded-xl bg-bpim-overlay/40 p-4">
-          <span className="text-sm text-bpim-muted">{rankings.length}人中</span>
-          <span className="flex flex-col items-end">
-            <span className="text-xs text-bpim-muted">{target.isSelf ? "あなた" : `${target.userName}さん`}の順位</span>
-            <span className="font-mono text-xl font-bold text-bpim-text">
-              <span className="text-bpim-primary">{target.rank}</span>
-              <span className="text-sm">位</span>
-            </span>
-          </span>
-        </div>
+        <Surface
+          display="flex"
+          variant="tint"
+          padding="lg"
+          align="center"
+          justify="between"
+        >
+          <Text textStyle="lead" tone="muted">
+            {rankings.length}人中
+          </Text>
+          <Flex as="span" direction="col" align="end">
+            <Text textStyle="body" tone="muted">
+              {target.isSelf ? "あなた" : `${target.userName}さん`}の順位
+            </Text>
+            <Text textStyle="display" numeric tone="default">
+              <Text tone="primary">{target.rank}</Text>
+              <Text textStyle="lead">位</Text>
+            </Text>
+          </Flex>
+        </Surface>
       )}
-      <div className="overflow-hidden rounded-md border border-bpim-border">
-        <div className={cn(ROW_GRID, "border-b border-bpim-border bg-bpim-surface-2 py-2 text-xs font-bold text-bpim-muted")}>
+      <Surface variant="outline" overflow="hidden">
+        <Surface
+          variant="listHeader"
+          padY="sm"
+          textStyle="bodyStrong"
+          tone="muted"
+          display="grid"
+          template={ROW_TEMPLATE}
+          align="center"
+          gap={2}
+          padX="md"
+        >
           <span>#</span>
           <span>プレイヤー</span>
-          <span className="text-right">eBPI</span>
-          <span className="text-right">差</span>
-        </div>
-        <List listRef={listRef} rowCount={rankings.length} rowHeight={ROW_HEIGHT} rowComponent={RankingRow} rowProps={{ rankings, base: target?.totalBpi ?? null, onOpen }} style={{ height: "40svh" }} className="custom-scrollbar overscroll-contain" />
-      </div>
-    </div>
+          <Text textAlign="right">eBPI</Text>
+          <Text textAlign="right">差</Text>
+        </Surface>
+        <Box asChild overscroll="contain">
+          <List
+            listRef={listRef}
+            rowCount={rankings.length}
+            rowHeight={ROW_HEIGHT}
+            rowComponent={RankingRow}
+            rowProps={{ rankings, base: target?.totalBpi ?? null, onOpen }}
+            style={{ height: "40svh" }}
+          />
+        </Box>
+      </Surface>
+    </Flex>
   );
 }
 
@@ -117,31 +198,37 @@ interface RankingDialogViewProps {
   children?: ReactNode;
 }
 
-function RankingDialogView({ element, hasRivals, onClose, render, children }: RankingDialogViewProps) {
+function RankingDialogView({
+  element,
+  hasRivals,
+  onClose,
+  render,
+  children,
+}: RankingDialogViewProps) {
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent placement="bottom-sheet" className="md:max-w-lg">
-        <div className="flex flex-col gap-4 p-4">
-          <DialogHeader className="pr-8">
-            <DialogTitle className="font-bold">{ELEMENT_LABELS[element]}のランキング</DialogTitle>
-            <DialogDescription className="sr-only">eBPIの順位</DialogDescription>
-          </DialogHeader>
-          {hasRivals ? (
-            <Tabs defaultValue="rivals" className="flex flex-col gap-4">
-              <AppTabsGroup visual="flat" tabs={[...TABS]} />
-              {TABS.map(({ value }) => (
-                <TabsContent key={value} value={value}>
-                  {render(value)}
-                </TabsContent>
-              ))}
-            </Tabs>
-          ) : (
-            render("global")
-          )}
-        </div>
-        {children}
-      </DialogContent>
-    </Dialog>
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={`${ELEMENT_LABELS[element]}のランキング`}
+      description="eBPIの順位"
+      size="lg"
+    >
+      {hasRivals ? (
+        <Flex asChild direction="col" gap={4}>
+          <Tabs defaultValue="rivals">
+            <AppTabsGroup visual="flat" tabs={[...TABS]} />
+            {TABS.map(({ value }) => (
+              <TabsContent key={value} value={value}>
+                {render(value)}
+              </TabsContent>
+            ))}
+          </Tabs>
+        </Flex>
+      ) : (
+        render("global")
+      )}
+      {children}
+    </ResponsiveSheet>
   );
 }
 

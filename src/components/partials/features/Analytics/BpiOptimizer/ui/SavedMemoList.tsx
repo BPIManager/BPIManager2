@@ -11,8 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import {
   AchievedBadge,
   SongStatusBar,
@@ -27,6 +26,12 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerIntro from "./OptimizerIntro";
 import { clickableProps } from "@/utils/common/clickableProps";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -72,101 +77,108 @@ const SavedMemoList = ({
     );
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-w-0 gap-1 rounded-lg bg-bpim-overlay/30 p-1">
-        {STATUS_FILTERS.map((filter) => {
-          const Icon = STATUS_FILTER_ICONS[filter];
-          return (
-            <button
-              key={filter}
-              type="button"
-              onClick={() => setStatusFilter(filter)}
-              className={cn(
-                "flex flex-1 items-center justify-center gap-1.5 truncate rounded-md py-1.5 text-xs font-bold transition-colors",
-                statusFilter === filter
-                  ? "bg-bpim-primary text-white"
-                  : "text-bpim-muted hover:text-bpim-text",
-              )}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              {t(`optimizer.memo.statusFilter.${filter}`)}
-            </button>
-          );
-        })}
-      </div>
-      {headerAction && <div className="flex justify-end">{headerAction}</div>}
+    <Flex minW={0} direction="col" gap={3}>
+      <SegmentedControl
+        fullWidth
+        label={t("optimizer.memo.statusFilter.all")}
+        value={statusFilter}
+        onChange={setStatusFilter}
+        options={STATUS_FILTERS.map((filter) => ({
+          value: filter,
+          label: t(`optimizer.memo.statusFilter.${filter}`),
+          icon: STATUS_FILTER_ICONS[filter],
+        }))}
+      />
+      {headerAction && <Flex justify="end">{headerAction}</Flex>}
 
-      <div className="flex w-full flex-col gap-2">
+      <Flex w="full" direction="col" gap={2}>
         {memos.length > 0 && visibleGoals.length === 0 && (
-          <p className="text-xs text-center py-8 text-bpim-subtle border border-dashed border-bpim-border rounded-lg">
+          <Surface
+            textStyle="body"
+            tone="subtle"
+            textAlign="center"
+            as="p"
+            variant="dashed"
+            padding="xl"
+          >
             {t("optimizer.memo.noMatch")}
-          </p>
+          </Surface>
         )}
         {memos.length === 0 && <OptimizerIntro />}
         {visibleGoals.map(({ memo, steps, isAchieved }) => (
-          <div
+          <Surface
             key={memo.reportId}
-            {...clickableProps(() => router.push(`/optimizer/${memo.reportId}`))}
-            className="flex cursor-pointer flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-bg p-3 transition-colors hover:border-bpim-primary/40"
+            {...clickableProps(() =>
+              router.push(`/optimizer/${memo.reportId}`),
+            )}
+            cursor="pointer"
+            direction="col"
+            gap={2}
+            variant="sunken"
+            padding="md"
+            interactive
+            display="flex"
           >
-            <div className="flex items-center gap-2">
+            <Flex align="center" gap={2}>
               <GoalMeta memo={memo} />
-              <div className="ml-auto flex shrink-0 items-center gap-1">
+              <Flex ml="auto" shrink={0} align="center" gap={1}>
                 {isAchieved && <AchievedBadge />}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-primary hover:bg-bpim-primary/10"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit(memo);
-                  }}
-                  aria-label={t("common.edit")}
-                  disabled={isEditLoadingId === memo.reportId}
-                >
-                  {isEditLoadingId === memo.reportId ? (
-                    <CircleDashed className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Pencil className="h-3.5 w-3.5" />
-                  )}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setDeleteTargetId(memo.reportId);
-                  }}
-                  aria-label={t("common.delete")}
-                  disabled={isDeletingId === memo.reportId}
-                >
-                  {isDeletingId === memo.reportId ? (
-                    <CircleDashed className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-3.5 w-3.5" />
-                  )}
-                </Button>
-                <ChevronRight className="h-4 w-4 text-bpim-muted" />
-              </div>
-            </div>
+                <Box asChild h={7} w={7} tone="muted">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEdit(memo);
+                    }}
+                    aria-label={t("common.edit")}
+                    disabled={isEditLoadingId === memo.reportId}
+                  >
+                    {isEditLoadingId === memo.reportId ? (
+                      <InlineSpinner icon={CircleDashed} size="sm" />
+                    ) : (
+                      <Box as={Pencil} h={3.5} w={3.5} />
+                    )}
+                  </Button>
+                </Box>
+                <Box asChild h={7} w={7}>
+                  <Button
+                    variant="ghostDanger"
+                    size="icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeleteTargetId(memo.reportId);
+                    }}
+                    aria-label={t("common.delete")}
+                    disabled={isDeletingId === memo.reportId}
+                  >
+                    {isDeletingId === memo.reportId ? (
+                      <InlineSpinner icon={CircleDashed} size="sm" />
+                    ) : (
+                      <Box as={Trash2} h={3.5} w={3.5} />
+                    )}
+                  </Button>
+                </Box>
+                <Box as={ChevronRight} h={4} w={4} tone="muted" />
+              </Flex>
+            </Flex>
 
             {steps.length > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="shrink-0 font-mono text-[11px] font-bold text-bpim-muted">
+              <Flex align="center" gap={2}>
+                <Text shrink={0} textStyle="bodyStrong" numeric tone="muted">
                   {tFormat("optimizer.bpiJourney.songsAchieved", {
                     achieved: countAchievedGoals(steps),
                     total: steps.length,
                   })}
-                </span>
-                <div className="min-w-0 flex-1">
+                </Text>
+                <Box minW={0} flex={1}>
                   <SongStatusBar steps={steps} />
-                </div>
-              </div>
+                </Box>
+              </Flex>
             )}
-          </div>
+          </Surface>
         ))}
-      </div>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={deleteTargetId !== null}
@@ -180,7 +192,7 @@ const SavedMemoList = ({
         confirmLabel={t("optimizer.memo.deleteConfirm")}
         isDestructive
       />
-    </div>
+    </Flex>
   );
 };
 

@@ -6,10 +6,7 @@ import {
 import { handleWithdrawFollowRequest } from "@/lib/subhandlers/auth";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "DELETE") {
     res.setHeader("Allow", ["DELETE"]);
     return res.status(405).json({ message: "Method Not Allowed" });

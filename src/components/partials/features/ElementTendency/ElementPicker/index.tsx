@@ -1,52 +1,100 @@
 import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import type { ElementTendency } from "@/types/stats/elementTendency";
-import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
-import { VerdictBadge } from "../parts";
+import {
+  sortTendencies,
+  type TendencyHrefOf,
+} from "@/utils/stats/elementTendency";
+import { VerdictBadges } from "../parts";
+import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ElementPickerProps {
-  userId: string;
+  hrefOf: TendencyHrefOf;
   version: string;
   element: ElementId;
   elements: ElementTendency[];
+  /** 比べる相手の傾向。渡すと相手の判定も並べる */
+  rival?: { elements: ElementTendency[]; name: string };
   onClose: () => void;
 }
 
-/** ほかの傾向へ移る。並びは一覧と同じ、得意な順 */
-function ElementPicker({ userId, version, element, elements, onClose }: ElementPickerProps) {
+/** ほかの傾向へ移る。並びは一覧と同じ、得意な順（比べる相手がいれば相手の得意な順） */
+function ElementPicker({
+  hrefOf,
+  version,
+  element,
+  elements,
+  rival,
+  onClose,
+}: ElementPickerProps) {
+  const mine = new Map(elements.map((e) => [e.element, e]));
+  const rivals = new Map(rival?.elements.map((e) => [e.element, e]));
+  const order = sortTendencies(rival?.elements ?? elements);
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[85vh] flex-col gap-4 border-bpim-border bg-bpim-bg sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">傾向を選ぶ</DialogTitle>
-          <DialogDescription className="sr-only">表示する譜面の傾向を選びます</DialogDescription>
-        </DialogHeader>
-        <ul className="grid grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
-          {sortTendencies(elements).map((e) => (
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="傾向を選ぶ"
+      description="表示する譜面の傾向を選びます"
+      size="xl"
+    >
+      <Grid as="ul" cols={{ base: 2, sm: 3 }} gap={2}>
+        {order
+          .map(({ element: id }) => mine.get(id))
+          .filter((e) => !!e)
+          .map((e) => (
             <li key={e.element}>
-              <Link
-                href={tendencyHref(userId, version, e.element)}
-                onClick={onClose}
-                aria-current={e.element === element ? "page" : undefined}
-                className={cn(
-                  "element-preview-host flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface p-2 transition-colors hover:bg-bpim-overlay focus-visible:outline-2 focus-visible:outline-bpim-primary",
-                  e.element === element && "border-bpim-primary shadow-[0_0_0_3px] shadow-bpim-primary/20",
-                )}
+              <Surface
+                asChild
+                variant="raised"
+                padding="sm"
+                interactive
+                selected={e.element === element}
+                display="flex"
+                align="center"
+                gap={3}
               >
-                <ElementPreview element={e.element} className="h-12" />
-                <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                  <span className="text-sm leading-tight font-bold text-bpim-text">{ELEMENT_LABELS[e.element]}</span>
-                  <VerdictBadge verdict={e.verdict} />
-                </span>
-              </Link>
+                <Link
+                  href={hrefOf(version, e.element)}
+                  onClick={onClose}
+                  aria-current={e.element === element ? "page" : undefined}
+                >
+                  <Box asChild h={12}>
+                    <ElementPreview element={e.element} />
+                  </Box>
+                  <Flex
+                    as="span"
+                    minW={0}
+                    flex={1}
+                    direction="col"
+                    align="start"
+                    gap={1}
+                  >
+                    <Text textStyle="heading" tone="default">
+                      {ELEMENT_LABELS[e.element]}
+                    </Text>
+                    <VerdictBadges
+                      verdict={e.verdict}
+                      rival={
+                        rival && {
+                          verdict: rivals.get(e.element)?.verdict ?? null,
+                          name: rival.name,
+                        }
+                      }
+                    />
+                  </Flex>
+                </Link>
+              </Surface>
             </li>
           ))}
-        </ul>
-      </DialogContent>
-    </Dialog>
+      </Grid>
+    </ResponsiveSheet>
   );
 }
 

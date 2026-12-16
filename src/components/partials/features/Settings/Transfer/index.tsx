@@ -5,13 +5,18 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useFirestoreDataCheck } from "@/hooks/firestore/checkData";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Database, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export default function TransferUi() {
   const { fbUser } = useUser();
@@ -53,30 +58,31 @@ export default function TransferUi() {
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Database className="h-4 w-4" />
-          <span className="font-bold">{t("settings.transfer.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
+    <SettingRow
+      icon={Database}
+      title={t("settings.transfer.title")}
+      description={
+        <>
           {t("settings.transfer.desc")}
-        </p>
-        <div className="mt-1 flex flex-col gap-0.5 text-[10px] text-bpim-warning leading-relaxed">
-          <span>{t("settings.transfer.warning1")}</span>
-          <span>{t("settings.transfer.warning2")}</span>
-        </div>
-      </div>
-
-      <Button
-        variant="outline"
-        onClick={handleOpenConfirm}
-        disabled={isSyncing}
-        className="w-full md:w-auto min-w-25 gap-2"
-      >
-        {isSyncing ? <LoadingSpinner size="sm" /> : <RefreshCw />}
-        {isSyncing ? t("settings.transfer.syncing") : t("settings.transfer.sync")}
-      </Button>
+          <Flex as="span" direction="col" gap={0.5} padT="xs" tone="warning">
+            <span>{t("settings.transfer.warning1")}</span>
+            <span>{t("settings.transfer.warning2")}</span>
+          </Flex>
+        </>
+      }
+    >
+      <Box asChild w={{ base: "full", md: "auto" }} minW={25} gap={2}>
+        <Button
+          variant="outline"
+          onClick={handleOpenConfirm}
+          disabled={isSyncing}
+        >
+          {isSyncing ? <LoadingSpinner size="sm" /> : <RefreshCw />}
+          {isSyncing
+            ? t("settings.transfer.syncing")
+            : t("settings.transfer.sync")}
+        </Button>
+      </Box>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -86,50 +92,50 @@ export default function TransferUi() {
         isDestructive
         isLoading={isSyncing}
         description={
-          <div className="flex flex-col gap-4 text-left">
-            <p className="text-sm text-bpim-text">
+          <Flex direction="col" gap={4} textAlign="left">
+            <Text as="p" textStyle="lead" tone="default">
               {t("settings.transfer.dialogDesc")}
-            </p>
+            </Text>
 
-            <div className="rounded-md border border-bpim-border bg-bpim-surface-2/60 p-3">
-              <span className="mb-2 block text-xs font-bold text-bpim-muted">
+            <Surface display="flex" padding="md" direction="col" gap={2}>
+              <Text display="block" textStyle="bodyStrong" tone="muted">
                 {t("settings.transfer.migratableData")}
-              </span>
+              </Text>
               {isChecking ? (
-                <div className="flex items-center gap-2 text-xs text-bpim-text">
+                <Flex align="center" gap={2} textStyle="body" tone="default">
                   <LoadingSpinner size="xs" />
                   <span>{t("common.scanning")}</span>
-                </div>
+                </Flex>
               ) : foundVersions.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
+                <Flex wrap="wrap" gap={2}>
                   {foundVersions.map((v) => (
-                    <Badge
-                      key={v}
-                      variant="secondary"
-                      className="bg-bpim-primary/10 text-bpim-primary hover:bg-bpim-primary/20"
-                    >
+                    <Badge key={v} variant="accent">
                       {versionTitles.find((item) => item.num === String(v))
                         ?.title || `Ver.${v}`}
                     </Badge>
                   ))}
-                </div>
+                </Flex>
               ) : (
-                <p className="text-xs text-bpim-danger font-bold">
+                <Text as="p" textStyle="bodyStrong" tone="danger">
                   {t("settings.transfer.noData")}
-                </p>
+                </Text>
               )}
-            </div>
+            </Surface>
 
-            <p className="text-[11px] text-bpim-warning font-bold leading-tight">
+            <Text as="p" textStyle="bodyStrong" tone="warning">
               {t("settings.transfer.overwriteWarning")}
-            </p>
-            <p className="text-[11px] text-bpim-danger leading-tight">
+            </Text>
+            <Text as="p" textStyle="body" tone="danger">
               {t("settings.transfer.timeWarning")}
-            </p>
-          </div>
+            </Text>
+          </Flex>
         }
-        confirmLabel={foundVersions.length > 0 ? t("settings.transfer.sync") : t("settings.transfer.cannotProceed")}
+        confirmLabel={
+          foundVersions.length > 0
+            ? t("settings.transfer.sync")
+            : t("settings.transfer.cannotProceed")
+        }
       />
-    </div>
+    </SettingRow>
   );
 }

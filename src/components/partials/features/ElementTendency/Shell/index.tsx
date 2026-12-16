@@ -1,10 +1,16 @@
 import type { ReactNode } from "react";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface TendencyShellProps {
   userId: string;
@@ -14,7 +20,12 @@ interface TendencyShellProps {
 }
 
 /** 譜面傾向別実力分析のページの殻。自分のページとほかのユーザーのページで外枠を変える */
-function TendencyShell({ userId, title, description, children }: TendencyShellProps) {
+function TendencyShell({
+  userId,
+  title,
+  description,
+  children,
+}: TendencyShellProps) {
   const isOwn = useIsOwnProfile(userId);
 
   if (isOwn) {
@@ -30,10 +41,14 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6">
-        <h1 className="text-sm font-bold text-bpim-text">{title}</h1>
-        {children}
-      </section>
+      <Flex asChild direction="col" gap={4}>
+        <DashCard padding="lg" as="section">
+          <Text as="h1" textStyle="heading" tone="default">
+            {title}
+          </Text>
+          {children}
+        </DashCard>
+      </Flex>
     </UserProfileLayout>
   );
 }

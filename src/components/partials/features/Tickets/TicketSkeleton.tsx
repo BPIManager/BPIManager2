@@ -1,47 +1,55 @@
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Grid from "@/components/ui/complex/layout/box/grid";
 export function SongCardSkeleton() {
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3 animate-pulse">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-          <div className="h-3 w-20 rounded bg-bpim-overlay" />
-          <div className="h-4 w-3/4 rounded bg-bpim-overlay" />
-          <div className="flex gap-1.5">
-            <div className="h-5 w-20 rounded bg-bpim-overlay" />
-            <div className="h-5 w-20 rounded bg-bpim-overlay" />
-          </div>
-        </div>
-        <div className="flex flex-col items-end gap-1 shrink-0">
-          <div className="h-3 w-10 rounded bg-bpim-overlay" />
-          <div className="h-5 w-14 rounded bg-bpim-overlay" />
-          <div className="h-3 w-16 rounded bg-bpim-overlay" />
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
-        <div className="h-3 w-32 rounded bg-bpim-overlay" />
-        <div className="h-3 w-20 rounded bg-bpim-overlay" />
-      </div>
-    </div>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md" pulse>
+        <Flex align="start" justify="between" gap={2}>
+          <Flex direction="col" gap={1.5} flex={1} minW={0}>
+            <Swatch paint="track" shape="bar" h={3} w={20} />
+            <Swatch paint="track" shape="bar" h={4} w="3/4" />
+            <Flex gap={1.5}>
+              <Swatch paint="track" shape="bar" h={5} w={20} />
+              <Swatch paint="track" shape="bar" h={5} w={20} />
+            </Flex>
+          </Flex>
+          <Flex direction="col" align="end" gap={1} shrink={0}>
+            <Swatch paint="track" shape="bar" h={3} w={10} />
+            <Swatch paint="track" shape="bar" h={5} w={14} />
+            <Swatch paint="track" shape="bar" h={3} w={16} />
+          </Flex>
+        </Flex>
+        <Flex align="center" justify="between">
+          <Swatch paint="track" shape="bar" h={3} w={32} />
+          <Swatch paint="track" shape="bar" h={3} w={20} />
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }
 
 export function TicketCardSkeleton() {
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 flex flex-col gap-4 animate-pulse">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <div className="h-5 w-24 rounded bg-bpim-overlay" />
-            <div className="h-5 w-28 rounded bg-bpim-overlay" />
-          </div>
-          <div className="h-3 w-36 rounded bg-bpim-overlay" />
-        </div>
-        <div className="h-8 w-44 rounded bg-bpim-overlay" />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <SongCardSkeleton key={i} />
-        ))}
-      </div>
-    </div>
+    <Flex asChild direction="col" gap={4}>
+      <DashCard pulse>
+        <Flex align="center" justify="between" wrap="wrap" gap={3}>
+          <Flex direction="col" gap={2}>
+            <Flex align="center" gap={2}>
+              <Swatch paint="track" shape="bar" h={5} w={24} />
+              <Swatch paint="track" shape="bar" h={5} w={28} />
+            </Flex>
+            <Swatch paint="track" shape="bar" h={3} w={36} />
+          </Flex>
+          <Swatch paint="track" shape="bar" h={8} w={44} />
+        </Flex>
+        <Grid cols={{ base: 1, sm: 2, xl: 3 }} gap={3}>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <SongCardSkeleton key={i} />
+          ))}
+        </Grid>
+      </DashCard>
+    </Flex>
   );
 }

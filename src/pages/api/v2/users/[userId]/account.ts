@@ -19,7 +19,10 @@ const handler = async (
     res.setHeader("Allow", ["DELETE"]);
     return writeV2Result(res, err(405, "Method Not Allowed"));
   }
-  const { result, targetUserId, viewerId } = await deleteAccount(req, req.authUid);
+  const { result, targetUserId, viewerId } = await deleteAccount(
+    req,
+    req.authUid,
+  );
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 };
 

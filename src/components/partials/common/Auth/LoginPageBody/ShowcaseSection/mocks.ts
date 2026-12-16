@@ -64,7 +64,6 @@ export const ACTIVITY_COLORS = [
 ];
 
 export const CHART_ANIMS = `
-  @keyframes growWidth { from { width: 0 } }
   @keyframes bounceGrow {
     0%   { transform: scaleY(0); }
     60%  { transform: scaleY(1.1); }

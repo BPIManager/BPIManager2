@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { BpiV1 } from "@bpim/bpicalc";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ScoreSimulatorSongInfo {
   notes: number;
@@ -50,47 +55,54 @@ export default function ScoreSimulatorCard({
     : null;
   const newBpi =
     isValid && hasNewParams
-      ? BpiCalculator.calc(exScore, { notes, kaidenAvg, wrScore, coef, mu, sigma, residualVar })
+      ? BpiCalculator.calc(exScore, {
+          notes,
+          kaidenAvg,
+          wrScore,
+          coef,
+          mu,
+          sigma,
+          residualVar,
+        })
       : null;
 
   return (
-    <DashCard>
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        {t("newBpi.simulator.title")}
-      </h3>
-      <label className="mb-1 block text-xs text-muted-foreground">
+    <DashCard gap={4}>
+      <CardHeader title={t("newBpi.simulator.title")} />
+      <Text as="label" display="block" textStyle="body" tone="muted">
         {t("newBpi.simulator.inputLabel")}
-      </label>
-      <Input
-        type="number"
-        min={0}
-        max={notes * 2}
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        className="mb-4 w-40"
-      />
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <div className="text-xs text-muted-foreground">
+      </Text>
+      <Box asChild w={40}>
+        <Input
+          type="number"
+          min={0}
+          max={notes * 2}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+      </Box>
+      <Grid cols={2} gap={4}>
+        <Flex direction="col" gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.table.currentBpi")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-bpim-primary">
+          </Box>
+          <Box textStyle="display" tone="primary">
             {currentBpi !== null ? currentBpi.toFixed(2) : "—"}
-          </div>
-        </div>
-        <div>
-          <div className="text-xs text-muted-foreground">
+          </Box>
+        </Flex>
+        <Flex direction="col" gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.table.newBpi")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-amber-500">
+          </Box>
+          <Box textStyle="display" tone="warning">
             {newBpi !== null
               ? newBpi.toFixed(2)
               : hasNewParams
                 ? "—"
                 : t("newBpi.table.noParam")}
-          </div>
-        </div>
-      </div>
+          </Box>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 }

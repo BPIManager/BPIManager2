@@ -70,7 +70,9 @@ const MonthlyReviewViewUI = ({
         bpiDiff={data.bpi?.diff}
         granularity={data.granularity}
       />
-      {data.bpi && <HeroSection bpi={data.bpi} granularity={data.granularity} />}
+      {data.bpi && (
+        <HeroSection bpi={data.bpi} granularity={data.granularity} />
+      )}
       {data.topSongs && (
         <TopSongsSection
           topSongs={data.topSongs}

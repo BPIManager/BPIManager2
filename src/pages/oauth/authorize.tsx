@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { isSafeRedirectUri } from "@/schemas/oauth";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function getStringParam(value: string | string[] | undefined) {
   return typeof value === "string" ? value : undefined;
@@ -73,25 +77,45 @@ export default function OAuthAuthorizePage() {
 
   if (!paramsAreValid) {
     return (
-      <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-2 p-6 text-center">
+      <Flex
+        mx="auto"
+        minH="[60vh]"
+        maxW="md"
+        direction="col"
+        align="center"
+        justify="center"
+        gap={2}
+        pad="xl"
+        textAlign="center"
+      >
         <Meta noIndex title="接続の許可" />
-        <p className="text-sm text-bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           リクエストされた接続情報が不正です。接続元のアプリケーションから
           やり直してください。
-        </p>
-      </div>
+        </Text>
+      </Flex>
     );
   }
 
   if (clientLookupFailed) {
     return (
-      <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-2 p-6 text-center">
+      <Flex
+        mx="auto"
+        minH="[60vh]"
+        maxW="md"
+        direction="col"
+        align="center"
+        justify="center"
+        gap={2}
+        pad="xl"
+        textAlign="center"
+      >
         <Meta noIndex title="接続の許可" />
-        <p className="text-sm text-bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           接続元のアプリケーションが見つかりませんでした。
           リクエストされたclient_idが登録されていません。
-        </p>
-      </div>
+        </Text>
+      </Flex>
     );
   }
 
@@ -160,46 +184,69 @@ export default function OAuthAuthorizePage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-6 p-6">
+    <Flex
+      mx="auto"
+      minH="[60vh]"
+      maxW="md"
+      direction="col"
+      align="center"
+      justify="center"
+      gap={6}
+      pad="xl"
+    >
       <Meta noIndex title="接続の許可" />
 
-      <div className="w-full rounded-2xl border border-bpim-border p-6 text-center">
-        <h1 className="mb-2 text-lg font-bold text-bpim-text">
+      <Surface
+        display="flex"
+        variant="outline"
+        padding="xl"
+        direction="col"
+        gap={6}
+        w="full"
+        textAlign="center"
+      >
+        <Text as="h1" textStyle="title" tone="default">
           {clientIdentity.clientName ?? "名称未設定のアプリケーション"}
           からの接続
-        </h1>
-        <p className="mb-1 text-sm text-bpim-muted">
+        </Text>
+        <Text as="p" textStyle="lead" tone="muted">
           上記のアプリケーションが、あなたのBPIM2データの読み取りと
           スコアの更新をリクエストしています。許可すると、そのアプリケーションは
           あなた自身のスコア情報を取得・更新できるようになります。
-        </p>
+        </Text>
         {clientIdentity.redirectHosts.length > 0 && (
-          <p className="mb-6 text-xs text-bpim-muted">
+          <Text as="p" textStyle="body" tone="muted">
             接続先: {clientIdentity.redirectHosts.join(", ")}
-          </p>
+          </Text>
         )}
 
         {!fbUser ? (
           <LoginButtons />
         ) : (
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3 rounded-lg bg-bpim-bg-secondary p-3 text-left">
-              <Avatar className="h-10 w-10 border-2 border-bpim-border">
-                <AvatarImage src={user?.profileImage ?? ""} />
-                <AvatarFallback>
-                  {(user?.userName ?? fbUser.uid).slice(0, 2)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col min-w-0">
-                <span className="text-xs text-bpim-muted">
+          <Flex direction="col" gap={3}>
+            <Flex align="center" gap={3} pad="md" textAlign="left">
+              <Box asChild h={10} w={10}>
+                <Avatar frame="thick">
+                  <AvatarImage src={user?.profileImage ?? ""} />
+                  <AvatarFallback>
+                    {(user?.userName ?? fbUser.uid).slice(0, 2)}
+                  </AvatarFallback>
+                </Avatar>
+              </Box>
+              <Flex direction="col" minW={0}>
+                <Text textStyle="body" tone="muted">
                   ログイン中のアカウント
-                </span>
-                <span className="truncate text-sm font-bold text-bpim-text">
+                </Text>
+                <Text truncate textStyle="heading" tone="default">
                   {user?.userName ?? fbUser.uid}
-                </span>
-              </div>
-            </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
+                </Text>
+              </Flex>
+            </Flex>
+            {error && (
+              <Text as="p" textStyle="lead" tone="danger">
+                {error}
+              </Text>
+            )}
             <Button onClick={handleAllow} disabled={isSubmitting}>
               許可する
             </Button>
@@ -210,9 +257,9 @@ export default function OAuthAuthorizePage() {
             >
               拒否する
             </Button>
-          </div>
+          </Flex>
         )}
-      </div>
-    </div>
+      </Surface>
+    </Flex>
   );
 }

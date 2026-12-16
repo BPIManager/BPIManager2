@@ -15,6 +15,7 @@ import {
   MAX_CLASS_NUM,
   type ProcessedPoint,
 } from "@/hooks/arena/useArenaHistory";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const CHART_STYLE = {
   contentStyle: {
@@ -40,12 +41,7 @@ export interface ArenaChartProps {
   hasWins: boolean;
 }
 
-function ArenaChart({
-  data,
-  maxWinsDelta,
-  hasRank,
-  hasWins,
-}: ArenaChartProps) {
+function ArenaChart({ data, maxWinsDelta, hasRank, hasWins }: ArenaChartProps) {
   const { t } = useTranslation();
 
   const fmtTooltip = (v: unknown, name: unknown) => {
@@ -79,7 +75,7 @@ function ArenaChart({
   };
 
   return (
-    <div className="h-56 -mx-1">
+    <Box h={56} mx={-1}>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
           data={data}
@@ -181,7 +177,7 @@ function ArenaChart({
           )}
         </ComposedChart>
       </ResponsiveContainer>
-    </div>
+    </Box>
   );
 }
 

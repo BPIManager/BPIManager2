@@ -1,19 +1,18 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useRivalSummary } from "@/hooks/social/useRivalSummary";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import RivalComparisonRow from "./ui";
 import RivalWinLossSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
-const RivalWinLossSummary = ({
-  userId,
-}: {
-  userId?: string | undefined;
-}) => {
+const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
   const { levels, diffs, version } = useStatsFilter();
   const { rivals, isLoading } = useRivalSummary({
     userId,
@@ -29,39 +28,45 @@ const RivalWinLossSummary = ({
   const visibleItems = showAll ? rivals : rivals.slice(0, displayCount);
 
   return (
-    <DashCard>
-      <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
-        {t("dashboard.rivals.title")}
-      </h3>
+    <DashCard gap={4}>
+      <CardHeader title={t("dashboard.rivals.title")} />
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />
       ) : rivals.length === 0 ? (
         <RivalWinLossSummaryNotFound />
       ) : (
-        <div className="flex flex-col gap-4">
+        <Flex direction="col" gap={4}>
           {visibleItems.map((rival) => (
             <RivalComparisonRow key={rival.userId} rival={rival} />
           ))}
-        </div>
+        </Flex>
       )}
 
       {hasMore && (
-        <Button
-          variant="ghost"
-          className="mt-4 flex w-full items-center justify-center gap-2 text-xs text-bpim-muted transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-text"
-          onClick={() => setShowAll(!showAll)}
+        <Flex
+          asChild
+          w="full"
+          align="center"
+          justify="center"
+          gap={2}
+          textStyle="body"
+          tone="muted"
         >
-          {showAll ? (
-            <>
-              <ChevronUp className="h-4 w-4" /> {t("dashboard.rivals.collapse")}
-            </>
-          ) : (
-            <>
-              <ChevronDown className="h-4 w-4" /> {rivals.length - displayCount} {t("dashboard.rivals.showMore")}
-            </>
-          )}
-        </Button>
+          <Button variant="ghost" onClick={() => setShowAll(!showAll)}>
+            {showAll ? (
+              <>
+                <Box as={ChevronUp} h={4} w={4} />{" "}
+                {t("dashboard.rivals.collapse")}
+              </>
+            ) : (
+              <>
+                <Box as={ChevronDown} h={4} w={4} />{" "}
+                {rivals.length - displayCount} {t("dashboard.rivals.showMore")}
+              </>
+            )}
+          </Button>
+        </Flex>
       )}
     </DashCard>
   );

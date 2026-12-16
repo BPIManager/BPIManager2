@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BadgeX, Trash2 } from "lucide-react";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useAccountDeletion } from "@/hooks/users/useAccountDeletion";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export default function AccountDeletionUi() {
   const {
@@ -21,28 +25,34 @@ export default function AccountDeletionUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-red-900/30 bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-danger">
-            <BadgeX className="h-4 w-4" />
-            <span className="font-bold">{t("settings.deletion.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">
+      <Surface
+        display="flex"
+        variant="danger"
+        padding="xl"
+        direction={{ base: "col", md: "row" }}
+        gap={6}
+        align={{ md: "center" }}
+        justify={{ md: "between" }}
+      >
+        <Flex direction="col" gap={1}>
+          <Flex align="center" gap={2} tone="danger">
+            <Box as={BadgeX} h={4} w={4} />
+            <Text textStyle="strong">{t("settings.deletion.title")}</Text>
+          </Flex>
+          <Text as="p" textStyle="lead" tone="muted">
             {t("settings.deletion.desc")}
-          </p>
-          <p className="text-[10px] text-bpim-muted italic">
+          </Text>
+          <Text as="p" textStyle="caption" tone="muted">
             {t("settings.deletion.irreversible")}
-          </p>
-        </div>
-        <Button
-          variant="destructive"
-          onClick={handleOpen}
-          className="w-full md:w-auto gap-2"
-        >
-          <Trash2 className="h-4 w-4" />
-          {t("common.confirm")}
-        </Button>
-      </div>
+          </Text>
+        </Flex>
+        <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
+          <Button variant="destructive" onClick={handleOpen}>
+            <Box as={Trash2} h={4} w={4} />
+            {t("common.confirm")}
+          </Button>
+        </Box>
+      </Surface>
 
       <ActionConfirmDialog
         isOpen={isOpen}
@@ -54,15 +64,17 @@ export default function AccountDeletionUi() {
         title={t("settings.deletion.dialogTitle")}
         confirmLabel={t("common.delete")}
         description={
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2 text-sm text-bpim-muted">
+          <Flex direction="col" gap={4}>
+            <Flex direction="col" gap={2} textStyle="lead" tone="muted">
               <span>{t("settings.deletion.warning")}</span>
               <span>
                 {t("settings.deletion.confirmPrompt")}
-                <strong className="text-bpim-text font-mono">{userName}</strong>
+                <Text as="strong" numeric tone="default">
+                  {userName}
+                </Text>
                 {t("settings.deletion.confirmPromptSuffix")}
               </span>
-            </div>
+            </Flex>
             <Input
               value={confirmUserName}
               onChange={(e) => setConfirmUserName(e.target.value)}
@@ -70,7 +82,7 @@ export default function AccountDeletionUi() {
               disabled={isDeleting}
               autoComplete="off"
             />
-          </div>
+          </Flex>
         }
       />
     </>

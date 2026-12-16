@@ -1,12 +1,20 @@
+import FadeIn from "@/components/ui/complex/media/fade-in/fade-in";
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/router";
 import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
-import ArenaAverageTable, { type DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
+import ArenaAverageTable, {
+  type DisplayMetric,
+} from "@/components/partials/common/Charts/ArenaAverage/ui";
 import ArenaAnalysis from "@/components/partials/common/Charts/ArenaAverage/analysis";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import ArenaAverageFilter, { type DetailFilter } from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";
+import ArenaAverageFilter, {
+  type DetailFilter,
+} from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";
 import ArenaAverageFilterSkeleton from "@/components/partials/features/Metrics/ArenaAverageFilter/skeleton";
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
@@ -16,6 +24,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { filterArenaAverages } from "@/components/partials/features/Metrics/ArenaAverage/filterAverages";
 import AnalysisControls from "@/components/partials/features/Metrics/ArenaAverage/AnalysisControls";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const ALL_DIFFICULTIES = new Set(IIDX_DIFFICULTIES);
 type RadarCat = (typeof ALL_RADAR_CATEGORIES)[number];
@@ -111,84 +121,96 @@ export const ArenaMetricsView = ({
       />
 
       <PageContainer>
-        <Tabs defaultValue="list" className="flex flex-col gap-6">
-          <TabsList className="w-full">
-            <TabsTrigger value="list">
-              {t("page.arenaAverage.list")}
-            </TabsTrigger>
-            <TabsTrigger value="analysis">
-              {t("page.arenaAverage.analytics")}
-            </TabsTrigger>
-          </TabsList>
+        <Flex asChild direction="col" gap={6}>
+          <Tabs defaultValue="list">
+            <Box asChild w="full">
+              <TabsList>
+                <TabsTrigger value="list">
+                  {t("page.arenaAverage.list")}
+                </TabsTrigger>
+                <TabsTrigger value="analysis">
+                  {t("page.arenaAverage.analytics")}
+                </TabsTrigger>
+              </TabsList>
+            </Box>
 
-          <TabsContent value="list">
-            <div className="flex flex-col gap-6">
-              {isInitialLoading ? (
-                <ArenaAverageFilterSkeleton />
-              ) : (
-                <ArenaAverageFilter
+            <TabsContent value="list">
+              <Flex direction="col" gap={6}>
+                {isInitialLoading ? (
+                  <ArenaAverageFilterSkeleton />
+                ) : (
+                  <ArenaAverageFilter
+                    version={v}
+                    onVersionChange={(newV) => handleFilterChange(newV, level)}
+                    level={level}
+                    onLevelChange={(newL) => handleFilterChange(v, newL)}
+                    selectedDifficulties={selectedDifficulties}
+                    onDifficultiesChange={setSelectedDifficulties}
+                    nameSearch={nameSearch}
+                    onNameSearchChange={setNameSearch}
+                    detailFilters={detailFilters}
+                    onDetailFiltersChange={setDetailFilters}
+                    displayMetric={displayMetric}
+                    onDisplayMetricChange={setDisplayMetric}
+                  />
+                )}
+
+                {showLoading ? (
+                  <Flex direction="col" gap={4}>
+                    <Box asChild h={10} w="full">
+                      <Skeleton />
+                    </Box>
+                    <Box asChild h={100} w="full">
+                      <Skeleton shape="card" />
+                    </Box>
+                  </Flex>
+                ) : (
+                  <FadeIn>
+                    <ArenaAverageTable
+                      data={filteredAverages}
+                      displayMetric={displayMetric}
+                    />
+                  </FadeIn>
+                )}
+              </Flex>
+            </TabsContent>
+
+            <TabsContent value="analysis">
+              <Flex direction="col" gap={6}>
+                <AnalysisControls
                   version={v}
                   onVersionChange={(newV) => handleFilterChange(newV, level)}
+                  rank={analysisRank}
+                  onRankChange={setAnalysisRank}
                   level={level}
                   onLevelChange={(newL) => handleFilterChange(v, newL)}
-                  selectedDifficulties={selectedDifficulties}
-                  onDifficultiesChange={setSelectedDifficulties}
-                  nameSearch={nameSearch}
-                  onNameSearchChange={setNameSearch}
-                  detailFilters={detailFilters}
-                  onDetailFiltersChange={setDetailFilters}
-                  displayMetric={displayMetric}
-                  onDisplayMetricChange={setDisplayMetric}
                 />
-              )}
-
-              {showLoading ? (
-                <div className="flex flex-col gap-4">
-                  <Skeleton className="h-10 w-full rounded-md" />
-                  <Skeleton className="h-100 w-full rounded-xl" />
-                </div>
-              ) : (
-                <div className="w-full animate-in fade-in duration-500">
-                  <ArenaAverageTable
-                    data={filteredAverages}
-                    displayMetric={displayMetric}
-                  />
-                </div>
-              )}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="analysis">
-            <div className="flex flex-col gap-6">
-              <AnalysisControls
-                version={v}
-                onVersionChange={(newV) => handleFilterChange(newV, level)}
-                rank={analysisRank}
-                onRankChange={setAnalysisRank}
-                level={level}
-                onLevelChange={(newL) => handleFilterChange(v, newL)}
-              />
-              {showLoading ? (
-                <div className="flex flex-col gap-4">
-                  <Skeleton className="h-32 w-full rounded-xl" />
-                  <Skeleton className="h-80 w-full rounded-xl" />
-                </div>
-              ) : (
-                <div className="animate-in fade-in duration-500">
-                  <ArenaAnalysis
-                    data={
-                      averages as import("@/types/metrics/arena").ArenaAverageData[]
-                    }
-                    rank={analysisRank}
-                    version={v}
-                    selectedCategories={selectedCategories}
-                    onCategoryToggle={handleCategoryToggle}
-                  />
-                </div>
-              )}
-            </div>
-          </TabsContent>
-        </Tabs>
+                {showLoading ? (
+                  <Flex direction="col" gap={4}>
+                    <Box asChild h={32} w="full">
+                      <Skeleton shape="card" />
+                    </Box>
+                    <Box asChild h={80} w="full">
+                      <Skeleton shape="card" />
+                    </Box>
+                  </Flex>
+                ) : (
+                  <FadeIn>
+                    <ArenaAnalysis
+                      data={
+                        averages as import("@/types/metrics/arena").ArenaAverageData[]
+                      }
+                      rank={analysisRank}
+                      version={v}
+                      selectedCategories={selectedCategories}
+                      onCategoryToggle={handleCategoryToggle}
+                    />
+                  </FadeIn>
+                )}
+              </Flex>
+            </TabsContent>
+          </Tabs>
+        </Flex>
       </PageContainer>
     </DashboardLayout>
   );

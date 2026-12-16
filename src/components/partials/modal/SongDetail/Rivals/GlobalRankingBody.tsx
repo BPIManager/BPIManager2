@@ -3,10 +3,11 @@ import type { ListImperativeAPI } from "react-window";
 import { useSongRanking } from "@/hooks/stats/useSongRanking";
 import { useAllSongRanking } from "@/hooks/allScores/useAllSongRanking";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { withCompareTargets } from "@/utils/songs/rankingRows";
 import { GlobalRankingView } from "./ui";
 import type { RankingBodyProps } from "./types";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function GlobalRankingBody({
   version,
@@ -57,10 +58,18 @@ export default function GlobalRankingBody({
   }, [data, rankings, songId, version, isAllScores, highlightUserId]);
 
   if (isLoading) {
-    return <SectionLoader className="py-8" color="text-bpim-info" />;
+    return (
+      <Box asChild padY="2xl">
+        <SectionLoader color="text-bpim-info" />
+      </Box>
+    );
   }
   if (isError) {
-    return <FetchErrorState error={isError} className="min-h-64" />;
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
   }
   if (!data) return null;
 

@@ -22,7 +22,10 @@ export default withUserApiHandler(
     return { userId };
   },
   async (req, res, _query, access) => {
-    const { result, targetUserId, viewerId } = await handleScoredVersions(req, access);
+    const { result, targetUserId, viewerId } = await handleScoredVersions(
+      req,
+      access,
+    );
     writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
   },
   {

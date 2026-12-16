@@ -1,5 +1,7 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export function SummaryCard({
   label,
@@ -14,30 +16,28 @@ export function SummaryCard({
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard>
-      <p className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted">
+    <DashCard gap={1}>
+      <Text as="p" textStyle="bodyStrong" tone="muted">
         {label}
-      </p>
-      <p className={`mt-1 text-3xl font-bold ${color}`}>
+      </Text>
+      <Text as="p" textStyle="hero" className={color}>
         {total.toLocaleString()}
-      </p>
-      <p className="mt-1 text-xs text-bpim-muted">
+      </Text>
+      <Text as="p" textStyle="body" tone="muted">
         {t("siteInfo.summary.prevDay")}:{" "}
-        <span className="font-bold text-bpim-text">
+        <Text textStyle="strong" tone="default">
           +{today.toLocaleString()}
-        </span>
-      </p>
+        </Text>
+      </Text>
     </DashCard>
   );
 }
 
 export function SkeletonCard({ className = "" }: { className?: string }) {
   return (
-    <div
-      className={`w-full rounded-xl border border-bpim-border bg-bpim-surface p-5 animate-pulse ${className}`}
-    >
-      <div className="h-4 w-24 rounded bg-bpim-overlay mb-3" />
-      <div className="h-8 w-32 rounded bg-bpim-overlay" />
-    </div>
+    <DashCard padding="md" gap={3} pulse className={className}>
+      <Swatch paint="track" shape="bar" h={4} w={24} />
+      <Swatch paint="track" shape="bar" h={8} w={32} />
+    </DashCard>
   );
 }

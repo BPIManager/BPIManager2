@@ -6,19 +6,25 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { Button } from "@/components/ui/button";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import { GripVertical, Eye, EyeOff, Columns, Square } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { WidgetConfig, WidgetId, WIDGET_META } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { WIDGET_PREVIEWS } from "./widgetPreviews";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (
-    <div className="flex gap-0.5 w-12 h-6">
+    <Flex gap={0.5} w={12} h={6}>
       {Array.from({ length: cols }).map((_, i) => (
-        <div key={i} className="flex-1 rounded-sm bg-current opacity-40" />
+        <Swatch key={i} paint="current" shape="bar" flex={1} dim="strong" />
       ))}
-    </div>
+    </Flex>
   );
 }
 
@@ -54,42 +60,48 @@ export function WidgetRow({
   const meta = WIDGET_META[widget.id];
 
   return (
-    <div
+    <Surface
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
-      className={cn(
-        "flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 transition-shadow select-none",
-        isDragging && !isOverlay && "opacity-40",
-        isOverlay && "shadow-xl ring-1 ring-bpim-primary/40",
-        !widget.visible && !isOverlay && "opacity-50",
-      )}
+      display="flex"
+      variant={isOverlay ? "floating" : "raised"}
+      selected={isOverlay}
+      padding="sm"
+      align="center"
+      gap={3}
+      select="none"
+      dim={
+        !widget.visible && !isOverlay
+          ? "medium"
+          : isDragging && !isOverlay
+            ? "strong"
+            : undefined
+      }
     >
-      <button
+      <Box
+        as="button"
         {...(isOverlay ? {} : { ...attributes, ...listeners })}
-        className="cursor-grab touch-none text-bpim-muted active:cursor-grabbing"
+        cursor="grab"
+        touch="none"
+        tone="muted"
         aria-label={t("dashboard.layoutSettings.reorderAria")}
         tabIndex={-1}
       >
-        <GripVertical className="h-4 w-4" />
-      </button>
+        <Box as={GripVertical} h={4} w={4} />
+      </Box>
 
       {WIDGET_PREVIEWS[widget.id]}
 
-      <span className="flex-1 truncate text-sm text-bpim-text">
+      <Text flex={1} truncate textStyle="lead" tone="default">
         {t(meta.label)}
-      </span>
+      </Text>
 
       {widget.section === "main" && mainCols === 2 && (
-        <button
+        <Button
+          size="xs"
+          variant={widget.width === "half" ? "soft" : "secondary"}
           onClick={onToggleWidth}
           disabled={!widget.visible}
-          className={cn(
-            "flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors",
-            widget.width === "half"
-              ? "bg-bpim-primary/20 text-bpim-primary"
-              : "bg-bpim-overlay/30 text-bpim-muted",
-            !widget.visible && "pointer-events-none",
-          )}
           title={
             widget.width === "half"
               ? t("dashboard.layoutSettings.halfTitle")
@@ -97,21 +109,23 @@ export function WidgetRow({
           }
         >
           {widget.width === "half" ? (
-            <Columns className="h-3 w-3" />
+            <Box as={Columns} h={3} w={3} />
           ) : (
-            <Square className="h-3 w-3" />
+            <Box as={Square} h={3} w={3} />
           )}
           <span>
             {widget.width === "half"
               ? "1/2"
               : t("dashboard.layoutSettings.fullWidth")}
           </span>
-        </button>
+        </Button>
       )}
 
-      <button
+      <TextLink
+        variant="quiet"
+        as="button"
         onClick={onToggleVisible}
-        className="text-bpim-muted transition-colors hover:text-bpim-text"
+        tone="muted"
         aria-label={
           widget.visible
             ? t("dashboard.layoutSettings.hideAria")
@@ -119,12 +133,12 @@ export function WidgetRow({
         }
       >
         {widget.visible ? (
-          <Eye className="h-4 w-4" />
+          <Box as={Eye} h={4} w={4} />
         ) : (
-          <EyeOff className="h-4 w-4" />
+          <Box as={EyeOff} h={4} w={4} />
         )}
-      </button>
-    </div>
+      </TextLink>
+    </Surface>
   );
 }
 
@@ -147,36 +161,44 @@ export function DropZone({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-2">
-      <h3
-        className={cn(
-          "text-sm font-bold text-bpim-text transition-colors",
-          isDragTarget && "text-bpim-primary",
-        )}
+    <Flex direction="col" gap={2}>
+      <Flex
+        as="h3"
+        align="baseline"
+        gap={2}
+        textStyle="heading"
+        tone={isDragTarget ? "primary" : "default"}
       >
         {label}
         {sectionId === "main" && (
-          <span className="ml-2 text-xs font-normal text-bpim-muted">
+          <Text textStyle="body" tone="muted">
             {t("dashboard.layoutSettings.reorder")}
-          </span>
+          </Text>
         )}
-      </h3>
+      </Flex>
       <SortableContext
         items={widgets.map((w) => w.id)}
         strategy={verticalListSortingStrategy}
       >
-        <div
-          className={cn(
-            "flex min-h-14 flex-col gap-2 rounded-lg border-2 border-dashed p-2 transition-colors",
-            isDragTarget
-              ? "border-bpim-primary/60 bg-bpim-primary/5"
-              : "border-bpim-border/40 bg-transparent",
-          )}
+        <Surface
+          variant="dashed"
+          selected={isDragTarget}
+          display="flex"
+          minH={14}
+          direction="col"
+          gap={2}
+          pad="sm"
         >
           {widgets.length === 0 && (
-            <div className="flex items-center justify-center py-3 text-xs text-bpim-muted">
+            <Flex
+              align="center"
+              justify="center"
+              padY="md"
+              textStyle="body"
+              tone="muted"
+            >
               {t("dashboard.layoutSettings.dropHere")}
-            </div>
+            </Flex>
           )}
           {widgets.map((widget) => (
             <WidgetRow
@@ -187,8 +209,8 @@ export function DropZone({
               onToggleWidth={() => onToggleWidth(widget.id)}
             />
           ))}
-        </div>
+        </Surface>
       </SortableContext>
-    </div>
+    </Flex>
   );
 }

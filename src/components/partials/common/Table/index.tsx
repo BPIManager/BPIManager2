@@ -22,13 +22,16 @@ import {
 } from "@/utils/songs/playState";
 import { useCompareScores } from "@/hooks/table/useCompareScores";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SongListSkeleton from "./skeleton";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useProfile } from "@/hooks/users/useProfile";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const DEFAULT_FILTERS = { isMyPlayed: SCORE_LIST_DEFAULT_PLAY_STATE };
 const GOAL_DEFAULT_FILTERS = {
@@ -102,7 +105,14 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
-  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : tendencies ? TENDENCY_DEFAULT_FILTERS : DEFAULT_FILTERS);
+  } = useSongFilter(
+    songs,
+    goalSteps
+      ? GOAL_DEFAULT_FILTERS
+      : tendencies
+        ? TENDENCY_DEFAULT_FILTERS
+        : DEFAULT_FILTERS,
+  );
 
   const { compareData, compareError, isCompareLoading } = useCompareScores(
     userId,
@@ -132,7 +142,7 @@ const SongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <div className="flex w-full min-h-svh flex-col p-0">
+    <Flex w="full" minH="svh" direction="col" pad="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -150,25 +160,43 @@ const SongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box pad="lg">
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
       {showCompareLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs text-bpim-muted border-b border-bpim-border">
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
+          align="center"
+          justify="center"
+          gap={2}
+          textStyle="body"
+          tone="muted"
+        >
           <LoadingSpinner size="xs" />
           {t("table.loadingPrevVersion")}
-        </div>
+        </Surface>
       )}
 
       {showCompareError && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs font-bold text-bpim-danger border-b border-bpim-border">
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
+          align="center"
+          justify="center"
+          gap={2}
+          textStyle="bodyStrong"
+          tone="danger"
+        >
           {t("common.error.fetchFailed")}
-        </div>
+        </Surface>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
@@ -181,7 +209,7 @@ const SongsTable = ({
             }}
           />
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -219,7 +247,7 @@ const SongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Flex>
   );
 };
 

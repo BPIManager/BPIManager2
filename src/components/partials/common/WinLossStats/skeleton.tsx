@@ -1,48 +1,73 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const WinLossHistoryChartSkeleton = () => (
-  <div className="mt-3 flex flex-col gap-2">
-    <div className="flex items-center gap-3">
-      <Skeleton className="h-2 w-2 rounded-sm" />
-      <Skeleton className="h-2 w-12" />
-      <Skeleton className="h-2 w-2 rounded-sm" />
-      <Skeleton className="h-2 w-12" />
-    </div>
-    <Skeleton className="h-36 w-full rounded-md" />
-  </div>
+  <Flex direction="col" gap={2}>
+    <Flex align="center" gap={3}>
+      <Box asChild h={2} w={2}>
+        <Skeleton />
+      </Box>
+      <Box asChild h={2} w={12}>
+        <Skeleton />
+      </Box>
+      <Box asChild h={2} w={2}>
+        <Skeleton />
+      </Box>
+      <Box asChild h={2} w={12}>
+        <Skeleton />
+      </Box>
+    </Flex>
+    <Box asChild h={36} w="full">
+      <Skeleton />
+    </Box>
+  </Flex>
 );
 
 /** WIN / LOSS STATS 全体（見出し + LEVEL 11/12 のカード）の読み込み中表示 */
 export const WinLossStatsSkeleton = () => (
-  <div className="flex flex-col gap-3">
-    <div className="flex items-center gap-2">
-      <Skeleton className="h-3 w-3 rounded-sm" />
-      <Skeleton className="h-2.5 w-28" />
-    </div>
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <Flex direction="col" gap={3}>
+    <Flex align="center" gap={2}>
+      <Box asChild h={3} w={3}>
+        <Skeleton />
+      </Box>
+      <Box asChild h={2.5} w={28}>
+        <Skeleton />
+      </Box>
+    </Flex>
+    <Grid cols={{ base: 1, sm: 2 }} gap={4}>
       {[11, 12].map((lv) => (
-        <div
-          key={lv}
-          className="rounded-xl border border-bpim-border bg-bpim-surface-2/40 p-4"
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <Skeleton className="h-3 w-16" />
-            <Skeleton className="h-2.5 w-10" />
-          </div>
-          <div className="flex items-center justify-around">
+        <Surface display="flex" padding="lg" direction="col" gap={3} key={lv}>
+          <Flex align="center" justify="between">
+            <Box asChild h={3} w={16}>
+              <Skeleton />
+            </Box>
+            <Box asChild h={2.5} w={10}>
+              <Skeleton />
+            </Box>
+          </Flex>
+          <Flex align="center" justify="around">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <Skeleton className="h-5 w-8" />
-                <Skeleton className="h-2 w-6" />
-              </div>
+              <Flex key={i} direction="col" align="center" gap={1}>
+                <Box asChild h={5} w={8}>
+                  <Skeleton />
+                </Box>
+                <Box asChild h={2} w={6}>
+                  <Skeleton />
+                </Box>
+              </Flex>
             ))}
-          </div>
-          <Skeleton className="mt-3 h-0.5 w-full rounded-full" />
+          </Flex>
+          <Box asChild h={0.5} w="full">
+            <Skeleton shape="circle" />
+          </Box>
           <WinLossHistoryChartSkeleton />
-        </div>
+        </Surface>
       ))}
-    </div>
-  </div>
+    </Grid>
+  </Flex>
 );
 
 export default WinLossHistoryChartSkeleton;

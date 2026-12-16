@@ -1,9 +1,11 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
 import BpmBpiChart from "./ui";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useRouter } from "next/router";
@@ -38,7 +40,8 @@ const BpmBpiDistributionSection = ({
   const effectiveMyName = myName ?? t("dashboard.me");
 
   const isCompareMode = !rivalUserId && !!compareVersion;
-  const effectiveRivalUserId = rivalUserId ?? (isCompareMode ? myUserId : undefined);
+  const effectiveRivalUserId =
+    rivalUserId ?? (isCompareMode ? myUserId : undefined);
   const effectiveRivalVersion = rivalUserId ? version : compareVersion;
   const effectiveRivalName = rivalUserId
     ? (rivalName ?? t("dashboard.rival"))
@@ -50,7 +53,12 @@ const BpmBpiDistributionSection = ({
     isError: myError,
   } = useBpmBpiDistribution(myUserId, levels, diffs, version);
   const { distribution: rivalDist, isLoading: rivalLoading } =
-    useBpmBpiDistribution(effectiveRivalUserId, levels, diffs, effectiveRivalVersion);
+    useBpmBpiDistribution(
+      effectiveRivalUserId,
+      levels,
+      diffs,
+      effectiveRivalVersion,
+    );
 
   const isLoading = myLoading || (!!effectiveRivalUserId && rivalLoading);
 
@@ -65,22 +73,18 @@ const BpmBpiDistributionSection = ({
   if (!myDist || myDist.length === 0) return null;
 
   return (
-    <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{t("dashboard.bpmBpi.title")}</h3>
-        {effectiveRivalUserId && (
-          <div className="flex items-center gap-3 mb-1">
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-              <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
-            </div>
-          </div>
-        )}
-      </div>
+    <DashCard gap={4}>
+      <CardHeader
+        title={t("dashboard.bpmBpi.title")}
+        actions={
+          effectiveRivalUserId && (
+            <RivalLegend
+              myName={effectiveMyName}
+              rivalName={effectiveRivalName}
+            />
+          )
+        }
+      />
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

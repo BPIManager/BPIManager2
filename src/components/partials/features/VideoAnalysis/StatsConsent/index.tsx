@@ -1,16 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** 何を送るか・送らないか（モーダルに並べる項目） */
 const POINTS = ["what", "why", "not", "where", "local"] as const;
@@ -24,25 +20,36 @@ type DialogProps = { open: boolean; onAnswer: (agree: boolean | null) => void };
 export function StatsConsentDialog({ open, onAnswer }: DialogProps) {
   const { t } = useTranslation();
   return (
-    <Dialog open={open} onOpenChange={(v) => !v && onAnswer(null)}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogTitle>{t("videoAnalysis.stats.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.stats.desc")}</DialogDescription>
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
-          {POINTS.map((p) => (
-            <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
-          ))}
-        </ul>
-        <DialogFooter>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={(v) => !v && onAnswer(null)}
+      title={t("videoAnalysis.stats.title")}
+      description={t("videoAnalysis.stats.desc")}
+      size="lg"
+      footer={
+        <>
           <Button variant="outline" onClick={() => onAnswer(false)}>
             {t("videoAnalysis.stats.decline")}
           </Button>
           <Button onClick={() => onAnswer(true)}>
             {t("videoAnalysis.stats.agree")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <Flex
+        as="ul"
+        listStyle="disc"
+        direction="col"
+        gap={2}
+        padL="lg"
+        textStyle="lead"
+      >
+        {POINTS.map((p) => (
+          <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
+        ))}
+      </Flex>
+    </ResponsiveSheet>
   );
 }
 
@@ -54,14 +61,20 @@ export default function PrivacyNote() {
   const { t } = useTranslation();
   const consent = useStatsConsent();
   return (
-    <div className="flex flex-col gap-2 text-xs text-bpim-muted">
+    <Flex direction="col" gap={2} textStyle="body" tone="muted">
       <p>{t("videoAnalysis.privacy")}</p>
-      <div className="flex shrink-0 items-center gap-2">
-        <Switch id="video-analysis-stats-inline" checked={consent === true} onCheckedChange={setStatsConsent} />
-        <Label htmlFor="video-analysis-stats-inline" className="text-xs font-normal text-bpim-text">
-          {t("videoAnalysis.stats.toggle")}
-        </Label>
-      </div>
-    </div>
+      <Flex shrink={0} align="center" gap={2}>
+        <Switch
+          id="video-analysis-stats-inline"
+          checked={consent === true}
+          onCheckedChange={setStatsConsent}
+        />
+        <Box asChild textStyle="body" tone="default">
+          <Label htmlFor="video-analysis-stats-inline">
+            {t("videoAnalysis.stats.toggle")}
+          </Label>
+        </Box>
+      </Flex>
+    </Flex>
   );
 }

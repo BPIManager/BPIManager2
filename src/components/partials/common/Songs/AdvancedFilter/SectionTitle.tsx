@@ -1,9 +1,11 @@
 "use client";
 
+import Text from "@/components/ui/complex/layout/box/text";
+
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-[10px] font-bold tracking-widest text-bpim-text uppercase">
+  <Text as="h3" textStyle="bodyStrong" tone="default">
     {children}
-  </h3>
+  </Text>
 );
 
 export default SectionTitle;

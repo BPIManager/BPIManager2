@@ -59,7 +59,9 @@ function ElementPanel({
             {ELEMENT_LABELS[entry.element]}
           </span>
           <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-            {tFormat("monthlyReview.radar.songsImproved", { count: String(entry.songs.length) })}
+            {tFormat("monthlyReview.radar.songsImproved", {
+              count: String(entry.songs.length),
+            })}
           </span>
         </div>
         <div className="flex flex-col items-end gap-1">
@@ -88,7 +90,7 @@ function ElementPanel({
           }}
         >
           <p
-            className="mb-2 text-[10px] font-bold tracking-[0.3em] uppercase"
+            className="mb-2 text-2xs font-bold tracking-[0.3em] uppercase"
             style={{ color: "rgba(255,255,255,0.3)" }}
           >
             {t("monthlyReview.radar.growthTimeline")}

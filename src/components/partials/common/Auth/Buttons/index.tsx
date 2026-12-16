@@ -1,13 +1,16 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Mail } from "lucide-react";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Button } from "@/components/ui/button";
-import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import ProviderButton from "@/components/ui/complex/user/provider-button/provider-button";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -84,63 +87,56 @@ export const LoginButtons = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl">
-      <div className="flex flex-col items-center gap-6 p-4">
-        <div className="flex w-full flex-col -space-y-px shadow-sm">
+    <Box mx="auto" w="full" maxW="2xl">
+      <Flex direction="col" align="center" gap={6} pad="lg">
+        <Flex w="full" direction="col" gap={2}>
           {LOGIN_PROVIDERS.map((provider, index) => {
             const Icon = provider.icon;
             return (
-              <Button
+              <ProviderButton
                 key={index}
-                variant="outline"
+                layout="row"
+                size="lg"
+                icon={<Icon />}
+                label={t(provider.labelKey)}
                 onClick={() => handleClick(provider.onClick)}
-                className={`
-                  group relative flex h-13 w-full items-center justify-start gap-4 px-6 
-                  border-bpim-border bg-transparent transition-all duration-200
-                  hover:z-10 hover:bg-bpim-overlay/40
-                  active:scale-[0.98]
-                  ${index === 0 ? "rounded-t-xl! rounded-b-none" : ""}
-                  ${"rounded-none"}
-                `}
-              >
-                <Icon className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-                <span className="flex-1 text-left text-sm font-bold text-bpim-text">
-                  {t(provider.labelKey)}
-                </span>
-                <div className="opacity-0 transition-opacity group-hover:opacity-100">
-                  <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
-                </div>
-              </Button>
+              />
             );
           })}
-          <Button
-            variant="outline"
+          <ProviderButton
+            layout="row"
+            size="lg"
+            icon={<Mail />}
+            label={t("login.btnEmail")}
             onClick={() => setIsEmailModalOpen(true)}
-            className="group relative flex h-13 w-full items-center justify-start gap-4 rounded-b-xl rounded-t-none px-6 border-bpim-border bg-transparent transition-all duration-200 hover:z-10 hover:bg-bpim-overlay/40 active:scale-[0.98]"
-          >
-            <Mail className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-            <span className="flex-1 text-left text-sm font-bold text-bpim-text">
-              {t("login.btnEmail")}
-            </span>
-            <div className="opacity-0 transition-opacity group-hover:opacity-100">
-              <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
-            </div>
-          </Button>
-        </div>
-        <EmailLoginModal open={isEmailModalOpen} onOpenChange={setIsEmailModalOpen} mode="login" />
+          />
+        </Flex>
+        <EmailLoginModal
+          open={isEmailModalOpen}
+          onOpenChange={setIsEmailModalOpen}
+          mode="login"
+        />
 
-        <p className="px-4 text-center text-xs leading-relaxed text-bpim-muted">
+        <Text
+          as="p"
+          padX="lg"
+          textAlign="center"
+          textStyle="body"
+          prose
+          tone="muted"
+        >
           {t("loginTerms.prefix")}
-          <Link
-            target="_blank"
-            className="underline"
-            href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
-          >
-            {t("loginTerms.link")}
-          </Link>
+          <TextLink variant="inline" asChild>
+            <Link
+              target="_blank"
+              href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
+            >
+              {t("loginTerms.link")}
+            </Link>
+          </TextLink>
           {t("loginTerms.suffix")}
-        </p>
-      </div>
-    </div>
+        </Text>
+      </Flex>
+    </Box>
   );
 };

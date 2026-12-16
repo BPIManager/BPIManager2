@@ -1,9 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const SearchInput = ({
   initialValue,
@@ -35,18 +37,26 @@ const SearchInput = ({
   }, [value, initialValue]);
 
   return (
-    <div className="relative flex-1">
-      <div className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-bpim-muted">
-        <Search className="h-4 w-4" />
-      </div>
-      <Input
-        ref={inputRef}
-        placeholder={t("rivals.search.placeholder")}
-        className="h-10 pl-10 border-none bg-bpim-bg/40 text-bpim-text focus-visible:ring-blue-500"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-    </div>
+    <Box position="relative" flex={1}>
+      <Flex
+        pointerEvents="none"
+        position="absolute"
+        insetY={0}
+        left={3}
+        align="center"
+        tone="muted"
+      >
+        <Box as={Search} h={4} w={4} />
+      </Flex>
+      <Box asChild h={10} padL="2xl" tone="default">
+        <Input
+          ref={inputRef}
+          placeholder={t("rivals.search.placeholder")}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+      </Box>
+    </Box>
   );
 };
 

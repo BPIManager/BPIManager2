@@ -2,6 +2,10 @@ import { Info } from "lucide-react";
 import type { ColdCategoryAdvisory } from "@/types/bpi-optimizer";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ColdCategoryNoticeProps {
   coldCategories: ColdCategoryAdvisory[];
@@ -11,50 +15,61 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
   const { t, tFormat } = useTranslation();
 
   return (
-    <div className="rounded-xl border border-bpim-primary/30 bg-bpim-primary/5 p-4 flex flex-col gap-3">
-      <div className="flex items-start gap-2">
-        <Info className="h-4 w-4 text-bpim-primary shrink-0 mt-0.5" />
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-bpim-primary">
+    <Surface
+      display="flex"
+      variant="accent"
+      padding="lg"
+      direction="col"
+      gap={3}
+    >
+      <Flex align="start" gap={2}>
+        <Box as={Info} h={4} w={4} tone="primary" shrink={0} mt={0.5} />
+        <Flex direction="col" gap={1}>
+          <Text as="p" textStyle="heading" tone="primary">
             {t("optimizer.coldStart.title")}
-          </p>
-          <p className="text-xs text-bpim-muted leading-snug">
+          </Text>
+          <Text as="p" textStyle="body" tone="muted">
             {t("optimizer.coldStart.description")}
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
+          </Text>
+        </Flex>
+      </Flex>
+      <Flex direction="col" gap={2}>
         {coldCategories.map((advisory) => (
-          <div
+          <Surface
+            display="flex"
+            padding="md"
             key={advisory.category}
-            className="rounded-lg border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-1"
+            direction="col"
+            gap={1}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold">
+            <Flex align="center" justify="between">
+              <Text textStyle="bodyStrong">
                 {RADAR_LABELS[advisory.category]}
-              </span>
-              <span className="text-xs text-bpim-subtle">
-                {tFormat("optimizer.coldStart.playedCount", { count: advisory.playedCount })}
-              </span>
-            </div>
+              </Text>
+              <Text textStyle="body" tone="subtle">
+                {tFormat("optimizer.coldStart.playedCount", {
+                  count: advisory.playedCount,
+                })}
+              </Text>
+            </Flex>
             {advisory.suggestions.length > 0 && (
-              <div className="flex flex-col gap-0.5">
-                <span className="text-xs text-bpim-subtle">
+              <Flex direction="col" gap={0.5}>
+                <Text textStyle="body" tone="subtle">
                   {t("optimizer.coldStart.suggestionsLabel")}
-                </span>
-                <ul className="text-xs text-bpim-text list-disc list-inside">
+                </Text>
+                <Box as="ul" textStyle="body" tone="default" listStyle="inside">
                   {advisory.suggestions.map((s) => (
                     <li key={s.songId}>
                       {s.title} [{s.difficulty}]
                     </li>
                   ))}
-                </ul>
-              </div>
+                </Box>
+              </Flex>
             )}
-          </div>
+          </Surface>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
 

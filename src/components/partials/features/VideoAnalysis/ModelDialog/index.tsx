@@ -1,8 +1,11 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { DownloadProgress } from "@/types/videoAnalysis/playback";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   open: boolean;
@@ -24,35 +27,25 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
   const { t, tFormat } = useTranslation();
   const downloading = progress !== null;
   // 全体が分からなければ、おおよその大きさで進める（終わる前に満ちないよう、少し手前で止める）
-  const ratio = !progress ? null : progress.total ? Math.min(1, progress.done / progress.total) : Math.min(0.95, progress.done / APPROX_BYTES);
+  const ratio = !progress
+    ? null
+    : progress.total
+      ? Math.min(1, progress.done / progress.total)
+      : Math.min(0.95, progress.done / APPROX_BYTES);
   return (
-    <Dialog open={open} onOpenChange={(v) => !v && !downloading && onAnswer(null)}>
-      <DialogContent
-        className="sm:max-w-md"
-        showCloseButton={!downloading}
-        onInteractOutside={(e) => downloading && e.preventDefault()}
-        onEscapeKeyDown={(e) => downloading && e.preventDefault()}
-      >
-        <DialogTitle>{t(downloading ? "videoAnalysis.model.downloading" : "videoAnalysis.model.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.model.desc")}</DialogDescription>
-        {downloading ? (
-          <div className="flex flex-col gap-2" role="status" aria-live="polite">
-            <div
-              className="h-2 overflow-hidden rounded-full bg-bpim-surface-2"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={ratio !== null ? Math.round(ratio * 100) : undefined}
-              aria-label={t("videoAnalysis.model.downloading")}
-            >
-              <div className="h-full origin-left bg-bpim-primary transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleX(${ratio ?? 0})` }} />
-            </div>
-            <p className="font-mono text-xs text-bpim-muted tabular-nums">
-              {progress.total ? tFormat("videoAnalysis.model.progress", { done: mb(progress.done), total: mb(progress.total) }) : tFormat("videoAnalysis.model.progressUnknown", { done: mb(progress.done) })}
-            </p>
-          </div>
-        ) : (
-          <DialogFooter>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={(v) => !v && !downloading && onAnswer(null)}
+      dismissible={!downloading}
+      title={t(
+        downloading
+          ? "videoAnalysis.model.downloading"
+          : "videoAnalysis.model.title",
+      )}
+      description={t("videoAnalysis.model.desc")}
+      footer={
+        !downloading && (
+          <>
             <Button variant="outline" onClick={() => onAnswer(false)}>
               {t("videoAnalysis.model.cancel")}
             </Button>
@@ -60,9 +53,29 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
               <Download aria-hidden />
               {t("videoAnalysis.model.ok")}
             </Button>
-          </DialogFooter>
-        )}
-      </DialogContent>
-    </Dialog>
+          </>
+        )
+      }
+    >
+      {downloading && (
+        <Flex direction="col" gap={2} role="status" aria-live="polite">
+          <ProgressBar
+            ratio={ratio}
+            size="md"
+            aria-label={t("videoAnalysis.model.downloading")}
+          />
+          <Text as="p" textStyle="body" numeric tone="muted">
+            {progress.total
+              ? tFormat("videoAnalysis.model.progress", {
+                  done: mb(progress.done),
+                  total: mb(progress.total),
+                })
+              : tFormat("videoAnalysis.model.progressUnknown", {
+                  done: mb(progress.done),
+                })}
+          </Text>
+        </Flex>
+      )}
+    </ResponsiveSheet>
   );
 }

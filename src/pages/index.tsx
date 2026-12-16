@@ -10,7 +10,10 @@ import { BpiDistributionSection } from "@/components/partials/common/DashBoard/B
 import VersionCountDistributionSection from "@/components/partials/common/DashBoard/VersionCountDistribution";
 import BpmBpiDistributionSection from "@/components/partials/common/DashBoard/BpmBpiDistribution";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import RankingTabsCard from "@/components/partials/common/DashBoard/RecommendedCard";
 import RadarSection from "@/components/partials/common/DashBoard/Radar/RadarSection";
 import RivalWinLossSummary from "@/components/partials/common/DashBoard/Rivals";
@@ -29,10 +32,12 @@ import { Button } from "@/components/ui/button";
 import DashboardLayoutSettingsModal from "@/components/partials/common/DashBoard/LayoutSettings";
 import { useLayoutConfig } from "@/hooks/dashboard/useLayoutConfig";
 import { WidgetId } from "@/types/dashboard/layout";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 function WidgetRenderer({
   id,
@@ -53,7 +58,9 @@ function WidgetRenderer({
     case "bpiDistribution":
       return <BpiDistributionSection myUserId={userId} showListAction />;
     case "versionCountDistribution":
-      return <VersionCountDistributionSection myUserId={userId} showCompareAction />;
+      return (
+        <VersionCountDistributionSection myUserId={userId} showCompareAction />
+      );
     case "bpmBpiDistribution":
       return <BpmBpiDistributionSection myUserId={userId} showListAction />;
     case "bpiHistory":
@@ -127,66 +134,73 @@ export default function DashboardPage() {
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
           rightElement={
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsLayoutSettingsOpen(true)}
-              className="flex items-center gap-1.5 text-bpim-muted hover:text-bpim-text"
-            >
-              <Settings2 className="h-4 w-4" />
-              <span>{t("page.dashboard.editLayout")}</span>
-            </Button>
+            <Flex asChild align="center" gap={1.5} tone="muted">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsLayoutSettingsOpen(true)}
+              >
+                <Box as={Settings2} h={4} w={4} />
+                <span>{t("page.dashboard.editLayout")}</span>
+              </Button>
+            </Flex>
           }
         />
 
         <PageContainer>
-          <div className="flex flex-col gap-6">
+          <Flex direction="col" gap={6}>
             <MonthlyReviewNotice />
             <BpiChangeNotice />
             <DashBoardFilter withCompare />
             {nodata && <NoDataAlert />}
 
-            <div
-              className={cn(
-                "grid grid-cols-1 items-start gap-6",
-                hasSidebar && "lg:grid-cols-2 2xl:grid-cols-3",
-              )}
+            <Grid
+              cols={{
+                base: 1,
+                lg: hasSidebar ? 2 : undefined,
+                "2xl": hasSidebar ? 3 : undefined,
+              }}
+              align="start"
+              gap={6}
             >
-              <div
-                className={cn(
-                  "flex flex-col gap-4",
-                  hasSidebar && "2xl:col-span-2",
-                )}
+              <Flex
+                direction="col"
+                gap={4}
+                colSpan={{ "2xl": hasSidebar ? 2 : undefined }}
               >
-                <div
-                  className={cn(
-                    "grid gap-4",
-                    config.mainCols === 2
-                      ? "grid-cols-1 sm:grid-cols-2"
-                      : "grid-cols-1",
-                  )}
+                <Grid
+                  gap={4}
+                  cols={{ base: 1, sm: config.mainCols === 2 ? 2 : undefined }}
                 >
                   {visibleMainWidgets.map((widget) => (
-                    <div
+                    <Box
                       key={widget.id}
-                      className={cn(
-                        config.mainCols === 2 && widget.width === "full"
-                          ? "sm:col-span-2"
-                          : "",
-                      )}
+                      colSpan={{
+                        sm:
+                          config.mainCols === 2 && widget.width === "full"
+                            ? 2
+                            : undefined,
+                      }}
                     >
                       <WidgetRenderer
                         id={widget.id}
                         userId={fbUser.uid}
                         setNodata={setNodata}
                       />
-                    </div>
+                    </Box>
                   ))}
-                </div>
-              </div>
+                </Grid>
+              </Flex>
 
               {hasSidebar && (
-                <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:h-fit">
+                <Flex
+                  as="aside"
+                  direction="col"
+                  gap={6}
+                  position={{ lg: "sticky" }}
+                  top={{ lg: 24 }}
+                  h={{ lg: "fit" }}
+                >
                   {visibleSidebarWidgets.map((widget) => (
                     <WidgetRenderer
                       key={widget.id}
@@ -195,10 +209,10 @@ export default function DashboardPage() {
                       setNodata={setNodata}
                     />
                   ))}
-                </aside>
+                </Flex>
               )}
-            </div>
-          </div>
+            </Grid>
+          </Flex>
         </PageContainer>
       </DashboardLayout>
     </FilterProvider>

@@ -1,11 +1,9 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import { Search, ChevronRight, Check } from "lucide-react";
+import { ChevronRight, Check } from "lucide-react";
 import type { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
@@ -16,6 +14,12 @@ import {
   type KindOption,
 } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_AREA_NAMES } from "@/constants/iidx/topRankerAreas";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 // KindCard: 目標種別を選ぶボタン
 
@@ -37,40 +41,46 @@ export const KindCard = ({
   hasNext,
   onClick,
 }: KindCardProps) => (
-  <button
+  <Surface
+    display="flex"
+    padding="lg"
+    selected={selected}
+    interactive
+    as="button"
     onClick={onClick}
-    className={cn(
-      "flex w-full items-center gap-4 rounded-xl border-2 p-4 text-left transition-all duration-200",
-      selected
-        ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-        : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
-    )}
+    w="full"
+    align="center"
+    gap={4}
+    textAlign="left"
   >
-    <div
-      className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border",
-        selected
-          ? "border-bpim-primary bg-bpim-primary/10"
-          : "border-bpim-border bg-bpim-bg",
-      )}
+    <Surface
+      display="flex"
+      variant="sunken"
+      selected={selected}
+      h={10}
+      w={10}
+      shrink={0}
+      align="center"
+      justify="center"
     >
-      <Icon
-        className={cn(
-          "h-5 w-5",
-          selected ? "text-bpim-primary" : "text-bpim-muted",
-        )}
-      />
-    </div>
-    <div className="flex-1 min-w-0">
-      <p className="font-bold text-bpim-text text-sm">{label}</p>
-      <p className="text-xs text-bpim-muted mt-0.5">{description}</p>
-    </div>
+      <Box asChild h={5} w={5} tone={selected ? "primary" : "muted"}>
+        <Icon />
+      </Box>
+    </Surface>
+    <Flex direction="col" gap={0.5} flex={1} minW={0}>
+      <Text as="p" textStyle="heading" tone="default">
+        {label}
+      </Text>
+      <Text as="p" textStyle="body" tone="muted">
+        {description}
+      </Text>
+    </Flex>
     {hasNext ? (
-      <ChevronRight className="h-4 w-4 shrink-0 text-bpim-muted" />
+      <Box as={ChevronRight} h={4} w={4} shrink={0} tone="muted" />
     ) : (
-      selected && <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
+      selected && <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
     )}
-  </button>
+  </Surface>
 );
 
 // KindStep: 目標種別カードの一覧
@@ -117,72 +127,92 @@ export const RivalPickList = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-        <Input
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder={t("analytics.searchRivals")}
-          className="pl-9 bg-bpim-bg border-bpim-border text-bpim-text placeholder:text-bpim-muted focus-visible:ring-bpim-primary"
-        />
-      </div>
+    <Flex flex={1} minH={0} direction="col" gap={3}>
+      <SearchField
+        value={search}
+        onChange={onSearchChange}
+        label={t("analytics.searchRivals")}
+      />
 
-      <div className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">
+      <Flex
+        flex={1}
+        minH={0}
+        direction="col"
+        gap={2}
+        overflowY="auto"
+        padR="xs"
+      >
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton
-              key={i}
-              className="h-16 w-full rounded-xl bg-bpim-surface"
-            />
+            <Box asChild key={i} h={16} w="full">
+              <Skeleton shape="card" />
+            </Box>
           ))
         ) : rivals.length === 0 ? (
-          <div className="flex h-24 items-center justify-center text-sm text-bpim-muted">
+          <Flex
+            h={24}
+            align="center"
+            justify="center"
+            textStyle="lead"
+            tone="muted"
+          >
             {t("analytics.noRivalsFound")}
-          </div>
+          </Flex>
         ) : (
           rivals.map((rival) => {
             const bpiStyle = getBpiColorStyle(rival.totalBpi ?? -15);
             return (
-              <button
+              <Surface
+                display="flex"
+                padding="md"
+                interactive
+                as="button"
                 key={rival.userId}
                 onClick={() => onSelect(rival.userId, rival.userName)}
-                className="flex items-center gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-3 text-left transition-all hover:bg-bpim-overlay/50 hover:border-bpim-primary/50"
+                align="center"
+                gap={3}
+                textAlign="left"
               >
-                <div
-                  className="h-10 w-1 rounded-full shrink-0"
+                <Swatch
+                  paint="data"
+                  as="div"
+                  display="block"
+                  h={10}
+                  w={1}
+                  shrink={0}
                   style={{ backgroundColor: bpiStyle.bg }}
                 />
-                <Avatar className="h-8 w-8 border border-bpim-border shrink-0">
-                  <AvatarImage src={rival.profileImage ?? ""} />
-                  <AvatarFallback>{rival.userName.slice(0, 2)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-sm text-bpim-text truncate">
+                <UserAvatar
+                  name={rival.userName}
+                  src={rival.profileImage}
+                  size={8}
+                />
+                <Flex direction="col" gap={0.5} flex={1} minW={0}>
+                  <Text as="p" textStyle="heading" tone="default" truncate>
                     {rival.userName}
-                  </p>
-                  <div className="flex items-center gap-2 mt-0.5">
+                  </Text>
+                  <Flex align="center" gap={2}>
                     <ArenaClassBadge arenaClass={rival.arenaClass} size="sm" />
-                    <span className="font-mono text-[10px] text-bpim-muted">
+                    <Text textStyle="caption" numeric tone="muted">
                       {formatIIDXId(rival.iidxId || "")}
-                    </span>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="block text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+                    </Text>
+                  </Flex>
+                </Flex>
+                <Box textAlign="right" shrink={0}>
+                  <Text display="block" textStyle="label" tone="muted">
                     BPI
-                  </span>
-                  <span className="font-mono text-sm font-bold text-bpim-text">
+                  </Text>
+                  <Text textStyle="heading" numeric tone="default">
                     {rival.totalBpi?.toFixed(1) ?? "-15.0"}
-                  </span>
-                </div>
-                <ChevronRight className="h-4 w-4 text-bpim-muted shrink-0" />
-              </button>
+                  </Text>
+                </Box>
+                <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
+              </Surface>
             );
           })
         )}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 
@@ -195,23 +225,27 @@ export const ArenaRankStep = ({
   selected: string;
   onSelect: (rank: string) => void;
 }) => (
-  <div className="flex flex-col gap-2">
+  <Flex direction="col" gap={2}>
     {ARENA_RANKS.map((r) => (
-      <button
+      <Surface
+        display="flex"
+        padding="lg"
+        selected={selected === r.id}
+        interactive
+        as="button"
         key={r.id}
         onClick={() => onSelect(r.id)}
-        className={cn(
-          "flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left transition-all hover:scale-[1.01]",
-          selected === r.id
-            ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-            : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
-        )}
+        align="center"
+        justify="between"
+        textAlign="left"
       >
-        <span className="font-bold text-sm text-bpim-text">{r.label}</span>
-        <ChevronRight className="h-4 w-4 text-bpim-muted" />
-      </button>
+        <Text textStyle="heading" tone="default">
+          {r.label}
+        </Text>
+        <Box as={ChevronRight} h={4} w={4} tone="muted" />
+      </Surface>
     ))}
-  </div>
+  </Flex>
 );
 
 // SelfVersionPickStep: 過去バージョンの選択
@@ -225,35 +259,43 @@ export const SelfVersionPickStep = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1">
+    <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
       {PAST_VERSIONS.length === 0 ? (
-        <div className="flex h-24 items-center justify-center text-sm text-bpim-muted">
+        <Flex
+          h={24}
+          align="center"
+          justify="center"
+          textStyle="lead"
+          tone="muted"
+        >
           {t("analytics.noPastVersions")}
-        </div>
+        </Flex>
       ) : (
         PAST_VERSIONS.map((v) => (
-          <button
+          <Surface
+            display="flex"
+            padding="lg"
+            selected={selected === v.num}
+            interactive
+            as="button"
             key={v.num}
             onClick={() => onSelect(v.num, v.title)}
-            className={cn(
-              "flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left transition-all hover:scale-[1.01]",
-              selected === v.num
-                ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-                : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
-            )}
+            align="center"
+            justify="between"
+            textAlign="left"
           >
             <div>
-              <span className="font-bold text-sm text-bpim-text">
+              <Text textStyle="heading" tone="default">
                 {v.title}
-              </span>
+              </Text>
             </div>
             {selected === v.num && (
-              <Check className="h-4 w-4 text-bpim-primary shrink-0" />
+              <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
             )}
-          </button>
+          </Surface>
         ))
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -274,32 +316,36 @@ const OptionButton = ({
   disabled?: boolean;
   onClick: () => void;
 }) => (
-  <button
+  <Surface
+    as="button"
     onClick={onClick}
     disabled={disabled}
-    className={cn(
-      "flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left transition-all hover:scale-[1.01]",
-      disabled &&
-        "pointer-events-none cursor-not-allowed border-bpim-border opacity-40 hover:scale-100",
-      selected
-        ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-        : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
-    )}
+    align="center"
+    justify="between"
+    padX="lg"
+    padY="md"
+    textAlign="left"
+    variant="raised"
+    interactive
+    selected={selected}
+    display="flex"
   >
-    <div>
-      <span className="font-bold text-sm text-bpim-text">{label}</span>
+    <Flex align="baseline" gap={2}>
+      <Text textStyle="heading" tone="default">
+        {label}
+      </Text>
       {sub && (
-        <span className="ml-2 text-[10px] font-mono text-bpim-muted">
+        <Text textStyle="caption" numeric tone="muted">
           {sub}
-        </span>
+        </Text>
       )}
-    </div>
+    </Flex>
     {hasNext ? (
-      <ChevronRight className="h-4 w-4 text-bpim-muted shrink-0" />
+      <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
     ) : (
-      selected && <Check className="h-4 w-4 text-bpim-primary shrink-0" />
+      selected && <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
     )}
-  </button>
+  </Surface>
 );
 
 export const TopRankerAreaStep = ({
@@ -309,7 +355,7 @@ export const TopRankerAreaStep = ({
   selected: number | null;
   onSelect: (areaId: number) => void;
 }) => (
-  <div className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1">
+  <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
     {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
       <OptionButton
         key={areaId}
@@ -319,7 +365,7 @@ export const TopRankerAreaStep = ({
         onClick={() => onSelect(areaId)}
       />
     ))}
-  </div>
+  </Flex>
 );
 
 // VersionPickStep: 比較先データのバージョン選択
@@ -335,7 +381,7 @@ export const VersionPickStep = ({
   onSelect: (version: string) => void;
 }) => {
   return (
-    <div className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1">
+    <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
       {versions.map((v) => (
         <OptionButton
           key={v.num}
@@ -345,6 +391,6 @@ export const VersionPickStep = ({
           onClick={() => onSelect(v.num)}
         />
       ))}
-    </div>
+    </Flex>
   );
 };

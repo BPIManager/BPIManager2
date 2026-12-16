@@ -12,7 +12,7 @@ import { RivalBodySkeleton, RivalHeaderSkeleton } from "./skeleton";
 import { RivalHeader, SectionTitle } from "./ui";
 import { WinLossStats } from "@/components/partials/common/WinLossStats";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
-import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { fetcher } from "@/utils/common/fetch";
@@ -20,6 +20,10 @@ import { API_PREFIX, API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalComparisonModal = ({
   rivalId,
@@ -46,9 +50,8 @@ const RivalComparisonModal = ({
   } = useRivalComparison(rivalId);
 
   // ゲスト時のみ: plain profile エンドポイントで表示用データを取得
-  const { profile: guestProfile, isLoading: isGuestProfileLoading } = useProfile(
-    !fbUser ? (rivalId ?? undefined) : undefined,
-  );
+  const { profile: guestProfile, isLoading: isGuestProfileLoading } =
+    useProfile(!fbUser ? (rivalId ?? undefined) : undefined);
 
   // ログイン時のフォロートグル (compare キャッシュを直接更新)
   const { requestFollow, isUpdating } = useFollow(
@@ -71,7 +74,8 @@ const RivalComparisonModal = ({
         ...currentProfile,
         follows: {
           ...currentProfile.follows,
-          followers: currentProfile.follows.followers + (currentStatus ? -1 : 1),
+          followers:
+            currentProfile.follows.followers + (currentStatus ? -1 : 1),
         },
         relationship: updatedRelationship,
       },
@@ -80,21 +84,46 @@ const RivalComparisonModal = ({
       const followPromise = requestFollow(currentStatus);
       await mutateCompare(
         followPromise.then(() => optimisticData),
-        { optimisticData, rollbackOnError: true, populateCache: true, revalidate: true },
+        {
+          optimisticData,
+          rollbackOnError: true,
+          populateCache: true,
+          revalidate: true,
+        },
       );
       // plain profile キャッシュも同期
       const plainKey = [
         `${API_V2_PREFIX}/users/${rivalId}/profile`,
         fbUser?.uid ?? null,
       ];
-      globalMutate(plainKey, (cur: typeof optimisticData | undefined) => {
-        if (!cur) return cur;
-        return { ...cur, profile: { ...cur.profile, follows: optimisticData.profile.follows, relationship: updatedRelationship } };
-      }, { revalidate: true });
+      globalMutate(
+        plainKey,
+        (cur: typeof optimisticData | undefined) => {
+          if (!cur) return cur;
+          return {
+            ...cur,
+            profile: {
+              ...cur.profile,
+              follows: optimisticData.profile.follows,
+              relationship: updatedRelationship,
+            },
+          };
+        },
+        { revalidate: true },
+      );
     } catch {
       toast.error(t("common.actionFailed"));
     }
-  }, [data, isUpdating, requestFollow, mutateCompare, globalMutate, rivalId, fbUser, t]);
+  }, [
+    data,
+    isUpdating,
+    requestFollow,
+    mutateCompare,
+    globalMutate,
+    rivalId,
+    fbUser,
+    t,
+  ]);
 
   // 未ログイン時にライバルのレーダーを公開エンドポイントで取得
   const v = version ?? latestVersion;
@@ -113,102 +142,116 @@ const RivalComparisonModal = ({
   const isLoading = fbUser ? isRivalLoading : isGuestProfileLoading;
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        placement="bottom-sheet"
-        className="gap-0 p-0 shadow-2xl overflow-hidden"
-      >
-        <DialogHeader className="p-6 pb-2">
-          {isLoading ? (
-            <RivalHeaderSkeleton />
-          ) : (
-            <RivalHeader
-              profile={profile}
-              isUpdating={isUpdating || isValidating}
-              onToggleFollow={toggleFollow}
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={profile?.userName ?? ""}
+      hideTitle
+      size="xl"
+      height="tall"
+      padded={false}
+      headerExtra={
+        isLoading ? (
+          <RivalHeaderSkeleton />
+        ) : (
+          <RivalHeader
+            profile={profile}
+            isUpdating={isUpdating || isValidating}
+            onToggleFollow={toggleFollow}
+          />
+        )
+      }
+    >
+      <Box pad="xl" padT="none">
+        {isLoading ? (
+          <RivalBodySkeleton />
+        ) : compare ? (
+          <Flex direction="col" gap={6}>
+            <Separator />
+
+            <WinLossStats
+              winLossData={compare.winLoss}
+              viewerId={user?.userId}
+              rivalId={rivalId ?? undefined}
+              myName={user?.userName}
+              rivalName={profile?.userName}
+              defaultExpanded={false}
             />
-          )}
-        </DialogHeader>
 
-        <div className="p-6 pt-0">
-          {isLoading ? (
-            <RivalBodySkeleton />
-          ) : compare ? (
-            <div className="flex flex-col gap-6">
-              <Separator />
-
-              <WinLossStats
-                winLossData={compare.winLoss}
-                viewerId={user?.userId}
-                rivalId={rivalId ?? undefined}
-                myName={user?.userName}
-                rivalName={profile?.userName}
-                defaultExpanded={false}
-              />
-
-              <div className="flex flex-col gap-3">
-                <SectionTitle icon={Activity} label="RADAR COMPARISON" />
-                <div className="flex h-62.5 w-full items-center justify-center rounded-xl border bg-bpim-surface-2/40 p-4 md:h-75">
-                  <RadarSectionChart
-                    data={viewerRadar}
-                    rivalData={compare.radar}
-                    isMini={false}
-                  />
-                </div>
-              </div>
-
-              <Button
-                asChild
-                className="h-12.5 w-full rounded-xl font-bold active:scale-95"
+            <Flex direction="col" gap={3}>
+              <SectionTitle icon={Activity} label="RADAR COMPARISON" />
+              <Surface
+                display="flex"
+                padding="lg"
+                h={{ base: 62.5, md: 75 }}
+                w="full"
+                align="center"
+                justify="center"
               >
+                <RadarSectionChart
+                  data={viewerRadar}
+                  rivalData={compare.radar}
+                  isMini={false}
+                />
+              </Surface>
+            </Flex>
+
+            <Box asChild h={12.5} w="full" textStyle="strong">
+              <Button asChild>
                 <Link href={`/users/${rivalId}`}>
-                  <div className="flex items-center justify-center gap-2">
-                    <User className="h-5 w-5" />
-                    <span className="text-sm">
+                  <Flex align="center" justify="center" gap={2}>
+                    <Box as={User} h={5} w={5} />
+                    <Text textStyle="lead">
                       {t("rivalComparison.viewProfile")}
-                    </span>
-                    <ChevronRight className="h-5 w-5" />
-                  </div>
+                    </Text>
+                    <Box as={ChevronRight} h={5} w={5} />
+                  </Flex>
                 </Link>
               </Button>
-            </div>
-          ) : !fbUser && rivalRadarData ? (
-            <div className="flex flex-col gap-6">
-              <Separator />
+            </Box>
+          </Flex>
+        ) : !fbUser && rivalRadarData ? (
+          <Flex direction="col" gap={6}>
+            <Separator />
 
-              <div className="flex flex-col gap-3">
-                <SectionTitle icon={Activity} label="RADAR" />
-                <div className="flex h-62.5 w-full items-center justify-center rounded-xl border bg-bpim-surface-2/40 p-4 md:h-75">
-                  <RadarSectionChart
-                    data={{}}
-                    rivalData={rivalRadarData}
-                    rivalOnly
-                    isMini={false}
-                  />
-                </div>
-              </div>
-
-              <Button
-                asChild
-                className="h-12.5 w-full rounded-xl font-bold active:scale-95"
+            <Flex direction="col" gap={3}>
+              <SectionTitle icon={Activity} label="RADAR" />
+              <Surface
+                display="flex"
+                padding="lg"
+                h={{ base: 62.5, md: 75 }}
+                w="full"
+                align="center"
+                justify="center"
               >
+                <RadarSectionChart
+                  data={{}}
+                  rivalData={rivalRadarData}
+                  rivalOnly
+                  isMini={false}
+                />
+              </Surface>
+            </Flex>
+
+            <Box asChild h={12.5} w="full" textStyle="strong">
+              <Button asChild>
                 <Link href={`/users/${rivalId}`}>
-                  <div className="flex items-center justify-center gap-2">
-                    <User className="h-5 w-5" />
-                    <span className="text-sm">
+                  <Flex align="center" justify="center" gap={2}>
+                    <Box as={User} h={5} w={5} />
+                    <Text textStyle="lead">
                       {t("rivalComparison.viewProfile")}
-                    </span>
-                    <ChevronRight className="h-5 w-5" />
-                  </div>
+                    </Text>
+                    <Box as={ChevronRight} h={5} w={5} />
+                  </Flex>
                 </Link>
               </Button>
-            </div>
-          ) : !fbUser && isRivalRadarLoading ? (
-            <RivalBodySkeleton />
-          ) : null}
-        </div>
-      </DialogContent>
-    </Dialog>
+            </Box>
+          </Flex>
+        ) : !fbUser && isRivalRadarLoading ? (
+          <RivalBodySkeleton />
+        ) : null}
+      </Box>
+    </ResponsiveSheet>
   );
 };
 

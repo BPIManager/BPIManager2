@@ -1,23 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
 import { THEMES, applyTheme, getStoredTheme } from "@/hooks/common/useTheme";
 import { FONTS, applyFont, getStoredFont } from "@/hooks/common/useFont";
 import { Check, Palette, Type } from "lucide-react";
 import { ThemeId } from "@/types/ui/theme";
 import { FontId } from "@/types/ui/font";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ThemeBackgroundSettings from "./ThemeBackgroundSettings";
 import { v34BgStore } from "@/hooks/v34/useV34Background";
 import { v20BgStore } from "@/hooks/v20/useV20Background";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const GAMING_THEME_IDS: ThemeId[] = [
   "dark-abyss",
@@ -38,7 +38,7 @@ export default function ThemeSettingsUi() {
 
   useEffect(() => {
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-     // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrent(getStoredTheme());
     setCurrentFont(getStoredFont());
   }, []);
@@ -72,96 +72,120 @@ export default function ThemeSettingsUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <Palette className="h-4 w-4" />
-            <span className="font-bold">{t("settings.theme.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">
+      <SettingRow
+        icon={Palette}
+        title={t("settings.theme.title")}
+        description={
+          <>
             {t("settings.theme.desc")}
-          </p>
-          {currentTheme && (
-            <div className="mt-1 flex items-center gap-2 text-xs text-bpim-muted">
-              <span
-                className="inline-block h-3 w-3 rounded-full border border-bpim-border"
-                style={{ background: currentTheme.preview.primary }}
-              />
-              <span>{currentTheme.label}</span>
-              {currentFontLabel && (
-                <>
-                  <span className="text-bpim-border">·</span>
-                  <Type className="h-3 w-3" />
-                  <span>{currentFontLabel}</span>
-                </>
-              )}
-            </div>
+            {currentTheme && (
+              <Flex
+                as="span"
+                padT="xs"
+                align="center"
+                gap={2}
+                textStyle="body"
+                tone="muted"
+              >
+                <Surface
+                  as="span"
+                  variant="outline"
+                  shape="pill"
+                  display="inline-block"
+                  h={3}
+                  w={3}
+                  style={{ background: currentTheme.preview.primary }}
+                />
+                <span>{currentTheme.label}</span>
+                {currentFontLabel && (
+                  <>
+                    <Text tone="subtle">·</Text>
+                    <Box as={Type} h={3} w={3} />
+                    <span>{currentFontLabel}</span>
+                  </>
+                )}
+              </Flex>
+            )}
+          </>
+        }
+      >
+        <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
+          <Button variant="outline" onClick={() => setIsOpen(true)}>
+            <Box as={Palette} h={4} w={4} />
+            {t("settings.theme.customize")}
+          </Button>
+        </Box>
+      </SettingRow>
+
+      <ResponsiveSheet
+        size="xl"
+        open={isOpen}
+        onOpenChange={setIsOpen}
+        title={t("settings.theme.title")}
+        description={t("settings.theme.savedInBrowser")}
+      >
+        <Flex overflowY="auto" maxH="[65vh]" pad="xl" direction="col" gap={6}>
+          <ThemeGroup
+            label={t("settings.theme.dark")}
+            themes={darkStandard}
+            current={current}
+            onSelect={handleSelect}
+          />
+          <ThemeGroup
+            label={t("settings.theme.light")}
+            themes={lightThemes}
+            current={current}
+            onSelect={handleSelect}
+          />
+          <ThemeGroup
+            label={t("settings.theme.gaming")}
+            themes={darkVivid}
+            current={current}
+            onSelect={handleSelect}
+          />
+          <ThemeGroup
+            label={t("settings.theme.homage")}
+            themes={homageThemes}
+            current={current}
+            onSelect={handleSelect}
+          />
+
+          {current === "dark-v34" && (
+            <ThemeBackgroundSettings
+              store={v34BgStore}
+              descKey="settings.theme.v34Bg.desc"
+            />
           )}
-        </div>
-        <Button
-          variant="outline"
-          onClick={() => setIsOpen(true)}
-          className="w-full md:w-auto gap-2"
-        >
-          <Palette className="h-4 w-4" />
-          {t("settings.theme.customize")}
-        </Button>
-      </div>
+          {current === "light-v20" && (
+            <ThemeBackgroundSettings
+              store={v20BgStore}
+              descKey="settings.theme.v20Bg.desc"
+            />
+          )}
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-[90vw] sm:max-w-2xl border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
-          <DialogHeader className="p-6 pb-4 border-b border-bpim-border">
-            <DialogTitle className="text-lg font-bold text-bpim-text">
-              {t("settings.theme.title")}
-            </DialogTitle>
-            <p className="text-xs text-bpim-muted mt-1">
-              {t("settings.theme.savedInBrowser")}
-            </p>
-          </DialogHeader>
-
-          <div className="overflow-y-auto max-h-[65vh] p-6 flex flex-col gap-6">
-            <ThemeGroup label={t("settings.theme.dark")} themes={darkStandard} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.light")} themes={lightThemes} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.gaming")} themes={darkVivid} current={current} onSelect={handleSelect} />
-            <ThemeGroup label={t("settings.theme.homage")} themes={homageThemes} current={current} onSelect={handleSelect} />
-
-            {current === "dark-v34" && (
-              <ThemeBackgroundSettings
-                store={v34BgStore}
-                descKey="settings.theme.v34Bg.desc"
-              />
-            )}
-            {current === "light-v20" && (
-              <ThemeBackgroundSettings
-                store={v20BgStore}
-                descKey="settings.theme.v20Bg.desc"
-              />
-            )}
-
-            <div className="border-t border-bpim-border pt-6 flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 text-bpim-primary">
-                  <Type className="h-4 w-4" />
-                  <span className="font-bold text-sm">{t("settings.theme.font")}</span>
-                </div>
-                <p className="text-xs text-bpim-muted">
-                  {t("settings.theme.fontDesc")}
-                </p>
-              </div>
-              <div className="flex flex-col gap-2">
-                {FONTS.map((font) => (
-                  <FontCard
-                    key={font.id}
-                    font={font}
-                    selected={currentFont === font.id}
-                    onSelect={handleFontSelect}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
+          <Flex rule="top" padT="xl" direction="col" gap={4}>
+            <Flex direction="col" gap={1}>
+              <Flex align="center" gap={2} tone="primary">
+                <Box as={Type} h={4} w={4} />
+                <Text textStyle="heading">{t("settings.theme.font")}</Text>
+              </Flex>
+              <Text as="p" textStyle="body" tone="muted">
+                {t("settings.theme.fontDesc")}
+              </Text>
+            </Flex>
+            <Flex direction="col" gap={2}>
+              {FONTS.map((font) => (
+                <FontCard
+                  key={font.id}
+                  font={font}
+                  selected={currentFont === font.id}
+                  onSelect={handleFontSelect}
+                />
+              ))}
+            </Flex>
+          </Flex>
+        </Flex>
+      </ResponsiveSheet>
     </>
   );
 }
@@ -178,11 +202,18 @@ function ThemeGroup({
   onSelect: (id: ThemeId) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-xs font-bold uppercase tracking-widest text-bpim-subtle">
+    <Flex direction="col" gap={2}>
+      <Text as="p" textStyle="bodyStrong" tone="subtle">
         {label}
-      </p>
-      <div className="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0 md:grid-cols-6 lg:grid-cols-8">
+      </Text>
+      <Box
+        display={{ base: "flex", sm: "grid" }}
+        gap={2}
+        overflowX="auto"
+        padB={{ base: "xs", md: "none" }}
+        cols={{ sm: 4, md: 6, lg: 8 }}
+        overflow={{ sm: "visible" }}
+      >
         {themes.map((theme) => (
           <ThemeCard
             key={theme.id}
@@ -191,8 +222,8 @@ function ThemeGroup({
             onSelect={onSelect}
           />
         ))}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   );
 }
 
@@ -208,44 +239,94 @@ function ThemeCard({
   const { preview } = theme;
 
   return (
-    <button
+    <Surface
+      display="flex"
+      variant="outline"
+      padding="md"
+      selected={selected}
+      interactive
+      as="button"
       onClick={() => onSelect(theme.id)}
-      className={cn(
-        "group relative flex flex-col gap-1.5 rounded-xl border-2 p-2 text-left",
-        "w-18 shrink-0 sm:w-auto sm:shrink",
-        "transition-all duration-200 hover:scale-[1.03]",
-        selected
-          ? "border-bpim-primary shadow-[0_0_0_3px] shadow-bpim-primary/20"
-          : "border-bpim-border hover:border-bpim-primary/50",
-      )}
+      group
+      position="relative"
+      direction="col"
+      gap={1.5}
+      textAlign="left"
+      w={{ base: 18, sm: "auto" }}
+      shrink={{ base: 0, sm: true }}
       style={{ background: preview.bg }}
     >
-      <div
-        className="flex h-10 w-full flex-col gap-1 overflow-hidden rounded-lg p-1.5"
+      <Surface
+        variant="ghost"
+        display="flex"
+        h={10}
+        w="full"
+        direction="col"
+        gap={1}
+        overflow="hidden"
+        pad="sm"
         style={{ background: preview.surface }}
       >
-        <div className="flex items-center gap-1">
-          <div className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: preview.primary }} />
-          <div className="h-1 w-8 rounded-full opacity-40" style={{ background: preview.text }} />
-        </div>
-        <div className="h-1 w-full rounded-full opacity-15" style={{ background: preview.text }} />
-        <div className="mt-auto h-2.5 w-8 rounded" style={{ background: preview.primary, opacity: 0.85 }} />
-      </div>
+        <Flex align="center" gap={1}>
+          <Swatch
+            paint="data"
+            as="div"
+            display="block"
+            h={1.5}
+            w={1.5}
+            shrink={0}
+            style={{ background: preview.primary }}
+          />
+          <Swatch
+            paint="data"
+            as="div"
+            display="block"
+            h={1}
+            w={8}
+            style={{ background: preview.text, opacity: 0.4 }}
+          />
+        </Flex>
+        <Swatch
+          paint="data"
+          as="div"
+          display="block"
+          h={1}
+          w="full"
+          style={{ background: preview.text, opacity: 0.15 }}
+        />
+        <Swatch
+          paint="data"
+          shape="bar"
+          as="div"
+          display="block"
+          mt="auto"
+          h={2.5}
+          w={8}
+          style={{ background: preview.primary, opacity: 0.85 }}
+        />
+      </Surface>
 
-      <div className="flex items-center justify-between gap-1">
-        <span className="truncate text-[10px] font-bold leading-tight" style={{ color: preview.text }}>
+      <Flex align="center" justify="between" gap={1}>
+        <Text truncate textStyle="label" style={{ color: preview.text }}>
           {theme.label}
-        </span>
+        </Text>
         {selected && (
-          <span
-            className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full"
+          <Swatch
+            paint="data"
+            display="flex"
+            as="span"
+            h={3.5}
+            w={3.5}
+            shrink={0}
+            align="center"
+            justify="center"
             style={{ background: preview.primary }}
           >
-            <Check className="h-2 w-2 text-white" />
-          </span>
+            <Box as={Check} h={2} w={2} tone="onAccent" />
+          </Swatch>
         )}
-      </div>
-    </button>
+      </Flex>
+    </Surface>
   );
 }
 
@@ -259,35 +340,51 @@ function FontCard({
   onSelect: (id: FontId) => void;
 }) {
   return (
-    <button
+    <Surface
+      display="flex"
+      padding="lg"
+      selected={selected}
+      interactive
+      as="button"
       onClick={() => onSelect(font.id)}
-      className={cn(
-        "flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left",
-        "transition-all duration-200 hover:scale-[1.01]",
-        selected
-          ? "border-bpim-primary bg-bpim-surface shadow-[0_0_0_3px] shadow-bpim-primary/20"
-          : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/50",
-      )}
+      align="center"
+      justify="between"
+      textAlign="left"
     >
-      <div className="flex flex-col gap-0.5">
-        <span
-          className="text-sm font-bold text-bpim-text"
-          style={font.id !== "default" ? { fontFamily: font.cssFamily } : undefined}
+      <Flex direction="col" gap={0.5}>
+        <Text
+          textStyle="heading"
+          tone="default"
+          style={
+            font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
+          }
         >
           {font.label}
-        </span>
-        <span
-          className="text-xs text-bpim-muted"
-          style={font.id !== "default" ? { fontFamily: font.cssFamily } : undefined}
+        </Text>
+        <Text
+          textStyle="body"
+          tone="muted"
+          style={
+            font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
+          }
         >
           ABCabc あいうえお アイウエオ 漢字
-        </span>
-      </div>
+        </Text>
+      </Flex>
       {selected && (
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary">
-          <Check className="h-3 w-3 text-white" />
-        </span>
+        <Swatch
+          display="flex"
+          paint="primary"
+          as="span"
+          h={5}
+          w={5}
+          shrink={0}
+          align="center"
+          justify="center"
+        >
+          <Box as={Check} h={3} w={3} tone="onAccent" />
+        </Swatch>
       )}
-    </button>
+    </Surface>
   );
 }

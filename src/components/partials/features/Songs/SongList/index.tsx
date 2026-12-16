@@ -2,7 +2,9 @@
 
 import { useSongListFilter } from "@/hooks/songs/useSongListFilter";
 import { SongFilterControls, SongVirtualList } from "./ui";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function SongListContent() {
   const {
@@ -23,7 +25,7 @@ function SongListContent() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       <SongFilterControls
         localSearch={localSearch}
         onSearchChange={setLocalSearch}
@@ -34,16 +36,16 @@ function SongListContent() {
         onSortClick={handleSortClick}
       />
 
-      <p className="text-xs text-bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         {isLoading ? "読み込み中..." : `${filteredSongs.length} 曲`}
-      </p>
+      </Text>
 
       <SongVirtualList
         songs={filteredSongs}
         isLoading={isLoading}
         sortKey={sortKey}
       />
-    </div>
+    </Flex>
   );
 }
 

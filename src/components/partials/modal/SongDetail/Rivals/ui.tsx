@@ -7,6 +7,10 @@ import {
 } from "@/components/partials/common/Songs/SongRankingListRow";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingListProps {
   rankings: SongRankingEntry[];
@@ -26,21 +30,28 @@ export const RankingList = ({
 }: RankingListProps) => {
   const selfExScore = rankings.find((r) => r.isSelf)?.exScore ?? undefined;
   return (
-    <div className="w-full overflow-hidden rounded-md border border-bpim-border">
+    <Surface variant="outline" w="full" overflow="hidden">
       <SongRankingTableHeader
         showDiff={selfExScore !== undefined}
         rateLabel={notes != null ? "EX / %" : "EX / BPI"}
       />
-      <List
-        listRef={listRef}
-        rowCount={rankings.length}
-        rowHeight={RANKING_ROW_HEIGHT}
-        rowComponent={SongRankingListRow}
-        rowProps={{ rankings, selfExScore, onNavigate, notes, highlightUserId }}
-        style={{ height: "40svh" }}
-        className="overscroll-contain custom-scrollbar"
-      />
-    </div>
+      <Box asChild overscroll="contain">
+        <List
+          listRef={listRef}
+          rowCount={rankings.length}
+          rowHeight={RANKING_ROW_HEIGHT}
+          rowComponent={SongRankingListRow}
+          rowProps={{
+            rankings,
+            selfExScore,
+            onNavigate,
+            notes,
+            highlightUserId,
+          }}
+          style={{ height: "40svh" }}
+        />
+      </Box>
+    </Surface>
   );
 };
 
@@ -58,36 +69,36 @@ export const GlobalRankingView = ({
 }: GlobalRankingViewProps) => {
   const { t, tFormat } = useTranslation();
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {displayRank > 0 && (
-        <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
+        <Surface padding="lg">
+          <Flex align="center" justify="between">
             <div>
-              <p className="text-md text-bpim-muted">
+              <Text as="p" tone="muted">
                 {t("ranking.selfRank.outOf")}
                 {totalCount}
                 {t("ranking.selfRank.people")}
-              </p>
+              </Text>
             </div>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            <Box textAlign="right">
+              <Text textStyle="body" tone="muted">
                 {highlightedName != null
                   ? tFormat("ranking.selfRank.userLabel", {
                       name: highlightedName,
                     })
                   : t("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{displayRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Box textStyle="display" numeric tone="default">
+                <Text tone="primary">{displayRank}</Text>
+                <Text ml={0.5} textStyle="lead">
                   {t("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Text>
+              </Box>
+            </Box>
+          </Flex>
+        </Surface>
       )}
       <RankingList {...listProps} />
-    </div>
+    </Flex>
   );
 };

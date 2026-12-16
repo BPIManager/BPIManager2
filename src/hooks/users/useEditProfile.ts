@@ -1,11 +1,24 @@
 ﻿import { useState, useEffect, useMemo, useRef } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { toast } from "sonner";
+import type { ProfileSettings, Trophy } from "@/types/users/profileSettings";
+import {
+  isValidProfileLink,
+  normalizeProfileSections,
+} from "@/utils/profile/settings";
+
+const DEFAULT_SETTINGS: ProfileSettings = {
+  headerBackground: null,
+  links: [],
+  sections: normalizeProfileSections(null),
+  titleKey: null,
+};
 import {
   fetchStatsPrivacy,
   checkUserNameAvailability,
   saveProfile,
 } from "@/services/swr/profile/editProfile";
+import { invalidateProfileCache } from "./profileCache";
 
 /**
  * プロフィール編集フォームの状態管理・バリデーション・保存処理を行うフック。
@@ -26,9 +39,11 @@ export const useEditProfile = (onClose?: () => void) => {
     isPublic: true,
     // オプション統計への参加。既定は「提供する」
     optionStats: true,
-    xId: "",
     profileImage: "",
+    settings: DEFAULT_SETTINGS,
   });
+  // 称号に選べるトロフィー（プロフィールの応答から取る）
+  const [trophies, setTrophies] = useState<Trophy[]>([]);
 
   const [arenaPrivacy, setArenaPrivacy] = useState({
     showArenaClass: true,
@@ -57,8 +72,9 @@ export const useEditProfile = (onClose?: () => void) => {
       isPublic: !!user.isPublic,
       // 列を足す前の応答（値がない）では「提供する」
       optionStats: user.optionStats !== 0,
-      xId: user.xId || "",
       profileImage: user.profileImage || "",
+      // 設定を足す前の応答（値がない）では既定
+      settings: user.settings ?? DEFAULT_SETTINGS,
     });
   }, [user]);
 
@@ -68,7 +84,10 @@ export const useEditProfile = (onClose?: () => void) => {
       try {
         const data = await fetchStatsPrivacy(fbUid, fbUser);
         if (data?.statsPrivacy) setArenaPrivacy(data.statsPrivacy);
-      } catch { /* ignore */ }
+        if (data?.profile?.trophies) setTrophies(data.profile.trophies);
+      } catch {
+        /* ignore */
+      }
     })();
   }, [fbUid, fbUser]);
 
@@ -104,10 +123,18 @@ export const useEditProfile = (onClose?: () => void) => {
 
   const nameStatus = useMemo(() => {
     if (!userName) {
-      return { isChecking: false, error: "ユーザー名は必須です", available: false };
+      return {
+        isChecking: false,
+        error: "ユーザー名は必須です",
+        available: false,
+      };
     }
     if (!needsNameCheck) {
-      return { isChecking: false, error: null as string | null, available: true };
+      return {
+        isChecking: false,
+        error: null as string | null,
+        available: true,
+      };
     }
     if (nameCheck?.name === userName) {
       return {
@@ -116,7 +143,11 @@ export const useEditProfile = (onClose?: () => void) => {
         available: nameCheck.available,
       };
     }
-    return { isChecking: true, error: null, available: nameCheck?.available ?? true };
+    return {
+      isChecking: true,
+      error: null,
+      available: nameCheck?.available ?? true,
+    };
   }, [userName, needsNameCheck, nameCheck]);
 
   // 新規登録時は、連携プロバイダのアイコン（なければidenticon）を画像の初期値として使う。
@@ -137,7 +168,7 @@ export const useEditProfile = (onClose?: () => void) => {
     try {
       const method = user ? "PATCH" : "POST";
       await saveProfile(fbUid, fbUser, method, effectiveFormData, arenaPrivacy);
-      await refresh?.();
+      await Promise.all([refresh?.(), invalidateProfileCache(fbUid)]);
       toast.success("保存しました");
       onClose?.();
     } catch (e) {
@@ -157,10 +188,14 @@ export const useEditProfile = (onClose?: () => void) => {
     fbUid,
     isSubmitting,
     handleSubmit,
+    trophies,
     isValid:
       userName &&
       !nameStatus.error &&
       !nameStatus.isChecking &&
-      /^\d{8}$/.test(formData.iidxId.replace(/-/g, "")),
+      /^\d{8}$/.test(formData.iidxId.replace(/-/g, "")) &&
+      formData.settings.links.every(
+        (l) => l.value === "" || isValidProfileLink(l),
+      ),
   };
 };

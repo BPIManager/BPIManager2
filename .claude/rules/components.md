@@ -5,6 +5,13 @@ paths:
 
 # コンポーネント（`src/components/`）の規約
 
+## 見た目を書く場所
+
+- 見た目（色・余白・角丸・文字サイズ・影）は `src/components/ui/` の部品に書く。汎用の部品と、props だけで描けるドメインの表示部品は `ui/complex/<ドメイン>/<部品>/<部品>.tsx` に置き、story を隣に `<部品>.stories.tsx` で置く（story は `ui/complex/` にだけ置く。ドメインの一覧は `docs/design-guidelines/components.md`）
+- `partials/`・`pages/` は部品を組み合わせて画面を作る場所。`className` にクラスを直書きしない。並べ方は `ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書き（`<Flex direction="col" gap={4}>`。新しい値を使ったら `pnpm gen-box-safelist`）、文字は `textStyle`・`tone`・`numeric` で、枠のない入れ物の内側の余白は `pad`・`padX`・`padY` 等に段の名前（`sm`・`lg` 等）で選ぶ。`p`・`bg`・`border`・`rounded`・`fontSize`・`color`・`_hover` 等の見た目の props は画面では渡さない（決定記録 0018、lint の `bpim/no-box-visual-props`）
+- 足りない見た目は画面側で手書きせず、`ui/complex/` に部品を作るか既存の部品を直す。部品の一覧は `docs/design-guidelines/components.md`
+- lint の `bpim/no-classname-style`・`bpim/no-box-visual-props`（warn）が `partials/`・`pages/` の直書きを指摘する。警告は 0 件を保つ。月間レビューは例外
+
 ## `components/partials/` ディレクトリ構成
 
 `partials/` 直下は役割ごとに4つのカテゴリに分かれている。新しいコンポーネントを追加するときは、まずどのカテゴリに属するかを判断してから配置する。

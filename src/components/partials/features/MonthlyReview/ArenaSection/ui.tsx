@@ -91,7 +91,11 @@ const ArenaSectionUI = ({
               </span>
               {arena.bestRank != null && (
                 <span
-                  style={{ color: `${s.text}88`, fontSize: "0.9rem", marginTop: 4 }}
+                  style={{
+                    color: `${s.text}88`,
+                    fontSize: "0.9rem",
+                    marginTop: 4,
+                  }}
                 >
                   #{arena.bestRank}
                 </span>
@@ -117,7 +121,7 @@ const ArenaSectionUI = ({
                   0
                 </span>
                 <span
-                  className="text-[10px] tracking-widest uppercase"
+                  className="text-2xs tracking-widest uppercase"
                   style={{ color: "rgba(255,255,255,0.3)" }}
                 >
                   {t("monthlyReview.arena.maxA1Continue")}
@@ -133,10 +137,19 @@ const ArenaSectionUI = ({
               }}
             >
               {[
-                tFormat("monthlyReview.arena.summaryText", { period, class: arena.bestClass }),
-                arena.bestRank != null ? tFormat("monthlyReview.arena.summaryRank", { rank: String(arena.bestRank) }) : null,
+                tFormat("monthlyReview.arena.summaryText", {
+                  period,
+                  class: arena.bestClass,
+                }),
+                arena.bestRank != null
+                  ? tFormat("monthlyReview.arena.summaryRank", {
+                      rank: String(arena.bestRank),
+                    })
+                  : null,
                 arena.maxA1Continue != null && arena.maxA1Continue > 0
-                  ? tFormat("monthlyReview.arena.summaryA1", { count: String(arena.maxA1Continue) })
+                  ? tFormat("monthlyReview.arena.summaryA1", {
+                      count: String(arena.maxA1Continue),
+                    })
                   : null,
               ]
                 .filter(Boolean)
@@ -153,7 +166,7 @@ const ArenaSectionUI = ({
             }}
           >
             <p
-              className="text-[10px] font-bold tracking-[0.2em] uppercase"
+              className="text-2xs font-bold tracking-[0.2em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.arena.versionHistoryTitle")}
@@ -171,18 +184,28 @@ const ArenaSectionUI = ({
                       className="text-xs font-bold"
                       style={{ color: "rgba(255,255,255,0.55)" }}
                     >
-                      {v.version === "INF" ? "INF" : `IIDX ${getVersionNameFromNumber(v.version)}`}
+                      {v.version === "INF"
+                        ? "INF"
+                        : `IIDX ${getVersionNameFromNumber(v.version)}`}
                     </span>
                     <span className="flex items-center gap-1.5">
                       <span
                         className="text-xs font-black"
-                        style={{ color: vs.text, width: 28, textAlign: "right" }}
+                        style={{
+                          color: vs.text,
+                          width: 28,
+                          textAlign: "right",
+                        }}
                       >
                         {v.arenaClass}
                       </span>
                       <span
-                        className="text-[10px] tabular-nums"
-                        style={{ color: "rgba(255,255,255,0.3)", width: 48, textAlign: "right" }}
+                        className="text-2xs tabular-nums"
+                        style={{
+                          color: "rgba(255,255,255,0.3)",
+                          width: 48,
+                          textAlign: "right",
+                        }}
                       >
                         {v.arenaRank != null ? `#${v.arenaRank}` : ""}
                       </span>
@@ -192,7 +215,7 @@ const ArenaSectionUI = ({
               })}
             </div>
             <p
-              className="text-[10px] leading-relaxed"
+              className="text-2xs leading-relaxed"
               style={{ color: "rgba(255,255,255,0.25)" }}
             >
               {t("monthlyReview.arena.versionHistoryNote")}

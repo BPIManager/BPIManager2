@@ -2,13 +2,7 @@ import { useState } from "react";
 import { User as FirebaseUser } from "firebase/auth";
 import { CircleDashed } from "lucide-react";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +10,8 @@ import {
   type ImportedGoalTarget,
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({
@@ -63,7 +59,7 @@ const ImportGoalModal = ({
   };
 
   return (
-    <Dialog
+    <ResponsiveSheet
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -71,36 +67,32 @@ const ImportGoalModal = ({
           onClose();
         }
       }}
-    >
-      <DialogContent className="max-w-[90vw] sm:max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle>{t("optimizer.import.title")}</DialogTitle>
-        </DialogHeader>
-        <p className="text-xs leading-relaxed text-bpim-muted">
-          {t("optimizer.import.desc")}
-        </p>
-        <Input
-          autoFocus
-          value={reportId}
-          onChange={(e) => setReportId(e.target.value)}
-          placeholder={t("optimizer.import.placeholder")}
-          className="h-9 font-mono"
-        />
-        <DialogFooter>
+      title={t("optimizer.import.title")}
+      description={t("optimizer.import.desc")}
+      footer={
+        <>
           <Button variant="ghost" onClick={onClose}>
             {t("optimizer.customGoal.cancel")}
           </Button>
           <Button
             onClick={handleImport}
             disabled={!reportId.trim() || isLoading}
-            className="gap-2"
           >
-            {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
+            {isLoading && <InlineSpinner icon={CircleDashed} />}
             {t("optimizer.import.submit")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <Box asChild h={9} numeric>
+        <Input
+          autoFocus
+          value={reportId}
+          onChange={(e) => setReportId(e.target.value)}
+          placeholder={t("optimizer.import.placeholder")}
+        />
+      </Box>
+    </ResponsiveSheet>
   );
 };
 

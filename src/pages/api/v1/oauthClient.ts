@@ -10,10 +10,7 @@ import {
 } from "@/lib/subhandlers/auth";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   switch (req.method) {
     case "GET": {
       const { result } = await handleGetOauthClient(req);

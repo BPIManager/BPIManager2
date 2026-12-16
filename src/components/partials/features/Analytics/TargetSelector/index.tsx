@@ -1,13 +1,7 @@
 "use client";
 
-import { AlertCircle, ChevronLeft } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { AlertCircle } from "lucide-react";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { AnalyticsTarget } from "@/types/analytics";
 import { useTargetSelector } from "@/hooks/analytics/useTargetSelector";
@@ -23,6 +17,10 @@ import { useScoredVersions } from "@/hooks/scores/useScoredVersions";
 import { ARENA_DATA_VERSIONS } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { versionTitles } from "@/constants/iidx/versionTitles";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface TargetSelectorModalProps {
   isOpen: boolean;
@@ -62,108 +60,96 @@ const TargetSelectorModal = ({
   );
 
   return (
-    <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden"
-      >
-        <DialogHeader className="border-b p-4 flex flex-row items-center justify-between space-y-0">
-          <div className="flex min-w-0 items-center gap-2">
-            {backStep[step] && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0 text-bpim-muted hover:text-bpim-text"
-                aria-label={t("common.back")}
-                onClick={() => setStep(backStep[step]!)}
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-            )}
-            <DialogTitle className="flex items-center gap-2 text-bpim-text">
-              {stepTitle[step]}
-            </DialogTitle>
-          </div>
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(o) => !o && onClose()}
+      title={stepTitle[step]}
+      onBack={backStep[step] ? () => setStep(backStep[step]!) : undefined}
+      size="lg"
+      height="tall"
+      padded={false}
+    >
+      <Flex flex={1} minH={0} direction="col" overflowY="auto" pad="sm">
+        <Flex flex={1} minH={0} direction="col" gap={3}>
+          {step === "kind" && (
+            <KindStep
+              kindOptions={kindOptions}
+              selectedKind={selectedKind}
+              onKindClick={handleKindClick}
+            />
+          )}
 
-        <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
-          <div className="mt-2 flex flex-col gap-3">
-            {step === "kind" && (
-              <KindStep
-                kindOptions={kindOptions}
-                selectedKind={selectedKind}
-                onKindClick={handleKindClick}
+          {step === "rival-pick" && (
+            <RivalPickStep onSelect={handleRivalPick} />
+          )}
+
+          {step === "arena-rank" && (
+            <>
+              <ArenaRankStep
+                selected={selectedArenaRank}
+                onSelect={handleArenaRankPick}
               />
-            )}
+              <Surface display="flex" variant="warning" padding="lg" gap={3}>
+                <Box as={AlertCircle} h={5} w={5} shrink={0} tone="warning" />
+                <Text as="p" textStyle="body" prose tone="muted">
+                  <Text
+                    as="strong"
+                    display="block"
+                    mb={0.5}
+                    textStyle="strong"
+                    tone="warning"
+                  >
+                    {t("common.note")}
+                  </Text>
+                  {t("analytics.arenaWarning")}
+                </Text>
+              </Surface>
+            </>
+          )}
 
-            {step === "rival-pick" && (
-              <RivalPickStep onSelect={handleRivalPick} />
-            )}
-
-            {step === "arena-rank" && (
-              <>
-                <ArenaRankStep
-                  selected={selectedArenaRank}
-                  onSelect={handleArenaRankPick}
-                />
-                <div className="flex gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-yellow-500/80" />
-                  <p className="text-[11px] leading-relaxed text-bpim-muted">
-                    <strong className="block mb-0.5 text-yellow-500/90 font-bold">
-                      {t("common.note")}
-                    </strong>
-                    {t("analytics.arenaWarning")}
-                  </p>
-                </div>
-              </>
-            )}
-
-            {step === "self-version-pick" && (
-              <>
-                <p className="text-xs text-bpim-muted">
-                  {t("analytics.selfVersionNote")}
-                </p>
-                <SelfVersionPickStep
-                  selected={selectedSelfVersion}
-                  onSelect={handleSelfVersionPick}
-                />
-              </>
-            )}
-
-            {step === "version-pick" && (
-              <VersionPickStep
-                versions={[...versionTitles]
-                  .sort(
-                    (a, b) =>
-                      (b.num === "INF" ? -1 : Number(b.num)) -
-                      (a.num === "INF" ? -1 : Number(a.num)),
-                  )}
-                availableVersions={
-                  pendingKind === "rival"
-                    ? rivalVersions
-                    : pendingKind === "arena"
-                      ? ARENA_DATA_VERSIONS
-                      : pendingKind === "top-ranker"
-                        ? [...TOP_RANKER_VERSIONS]
-                        : undefined
-                }
-                onSelect={handleVersionPick}
+          {step === "self-version-pick" && (
+            <>
+              <Text as="p" textStyle="body" tone="muted">
+                {t("analytics.selfVersionNote")}
+              </Text>
+              <SelfVersionPickStep
+                selected={selectedSelfVersion}
+                onSelect={handleSelfVersionPick}
               />
-            )}
+            </>
+          )}
 
-            {step === "top-ranker-area" && (
-              <>
-                <TopRankerAreaStep
-                  selected={selectedTopRankerArea}
-                  onSelect={handleTopRankerAreaPick}
-                />
-              </>
-            )}
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+          {step === "version-pick" && (
+            <VersionPickStep
+              versions={[...versionTitles].sort(
+                (a, b) =>
+                  (b.num === "INF" ? -1 : Number(b.num)) -
+                  (a.num === "INF" ? -1 : Number(a.num)),
+              )}
+              availableVersions={
+                pendingKind === "rival"
+                  ? rivalVersions
+                  : pendingKind === "arena"
+                    ? ARENA_DATA_VERSIONS
+                    : pendingKind === "top-ranker"
+                      ? [...TOP_RANKER_VERSIONS]
+                      : undefined
+              }
+              onSelect={handleVersionPick}
+            />
+          )}
+
+          {step === "top-ranker-area" && (
+            <>
+              <TopRankerAreaStep
+                selected={selectedTopRankerArea}
+                onSelect={handleTopRankerAreaPick}
+              />
+            </>
+          )}
+        </Flex>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

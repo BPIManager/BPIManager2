@@ -1,82 +1,105 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
-          {t("login.showcase.rivals.chartTitle")}
-        </h3>
-        <div className="flex items-center gap-3 text-[10px]">
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
-            <span className="text-bpim-primary">WIN</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-overlay" />
-            <span className="text-bpim-muted">DRAW</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-danger" />
-            <span className="text-bpim-danger">LOSE</span>
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4">
+    <DashCard gap={4}>
+      <CardHeader
+        title={t("login.showcase.rivals.chartTitle")}
+        actions={
+          <>
+            <Flex align="center" gap={3} textStyle="caption">
+              <Flex align="center" gap={1}>
+                <Swatch paint="primary" shape="bar" h={2} w={2} />
+                <Text tone="primary">WIN</Text>
+              </Flex>
+              <Flex align="center" gap={1}>
+                <Swatch paint="track" shape="bar" h={2} w={2} />
+                <Text tone="muted">DRAW</Text>
+              </Flex>
+              <Flex align="center" gap={1}>
+                <Swatch paint="danger" shape="bar" h={2} w={2} />
+                <Text tone="danger">LOSE</Text>
+              </Flex>
+            </Flex>
+          </>
+        }
+      />
+      <Flex direction="col" gap={4}>
         {RIVAL_ROWS.map((r, idx) => {
           const winRate = (r.win / r.total) * 100;
           const drawRate = (r.draw / r.total) * 100;
           const loseRate = (r.lose / r.total) * 100;
           return (
-            <div key={idx} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-bpim-text">
+            <Flex key={idx} direction="col" gap={1}>
+              <Flex align="center" justify="between">
+                <Text textStyle="bodyStrong" tone="default">
                   {r.name}
-                </span>
-                <span className="text-[10px] text-bpim-muted">
+                </Text>
+                <Text textStyle="caption" tone="muted">
                   {r.total}
                   {t("login.showcase.rivals.compareUnit")}
-                </span>
-              </div>
-              <div className="relative h-4.5 w-full overflow-hidden rounded-sm bg-bpim-surface-2/60">
-                <div className="flex h-full w-full">
-                  <div
-                    className="relative h-full bg-bpim-primary"
+                </Text>
+              </Flex>
+              <Swatch
+                paint="track"
+                shape="bar"
+                position="relative"
+                h={4.5}
+                w="full"
+                overflow="hidden"
+              >
+                <Flex h="full" w="full">
+                  <Swatch
+                    paint="primary"
+                    shape="square"
+                    position="relative"
+                    h="full"
                     style={{ width: `${winRate}%` }}
                   >
                     {winRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                      <Flex h="full" align="center" justify="center">
+                        <Text textStyle="label" tone="onAccent">
                           {r.win}
-                        </span>
-                      </div>
+                        </Text>
+                      </Flex>
                     )}
-                  </div>
-                  <div
-                    className="relative h-full bg-bpim-overlay"
+                  </Swatch>
+                  <Swatch
+                    paint="track"
+                    shape="square"
+                    position="relative"
+                    h="full"
                     style={{ width: `${drawRate}%` }}
                   />
-                  <div
-                    className="relative h-full flex-1 bg-bpim-danger"
+                  <Swatch
+                    paint="danger"
+                    shape="square"
+                    position="relative"
+                    h="full"
+                    flex={1}
                     style={{ width: `${loseRate}%` }}
                   >
                     {loseRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                      <Flex h="full" align="center" justify="center">
+                        <Text textStyle="label" tone="onAccent">
                           {r.lose}
-                        </span>
-                      </div>
+                        </Text>
+                      </Flex>
                     )}
-                  </div>
-                </div>
-              </div>
-            </div>
+                  </Swatch>
+                </Flex>
+              </Swatch>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

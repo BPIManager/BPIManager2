@@ -1,7 +1,10 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Analysis } from "@/types/videoAnalysis/analysis";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
-import { cn } from "@/lib/utils";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { analysis: Analysis };
 
@@ -12,51 +15,97 @@ type Props = { analysis: Analysis };
 export default function JudgeSummary({ analysis }: Props) {
   const { t } = useTranslation();
   const f = analysis.final;
-  const miss = [...analysis.judged.values()].filter((j) => j.judge === "poor").length;
+  const miss = [...analysis.judged.values()].filter(
+    (j) => j.judge === "poor",
+  ).length;
   const items: { label: string; value: number; tone?: string }[] = [
     { label: "PGREAT", value: f.pg },
     { label: "GREAT", value: f.gr, tone: JUDGE_TEXT.gr },
     { label: "GOOD", value: f.gd, tone: JUDGE_TEXT.gd },
     { label: "BAD", value: f.bd, tone: JUDGE_TEXT.bd },
-    { label: t("videoAnalysis.summary.missPoor"), value: miss, tone: JUDGE_TEXT.poor },
-    { label: t("videoAnalysis.summary.emptyPoor"), value: analysis.emptyPoor.length },
+    {
+      label: t("videoAnalysis.summary.missPoor"),
+      value: miss,
+      tone: JUDGE_TEXT.poor,
+    },
+    {
+      label: t("videoAnalysis.summary.emptyPoor"),
+      value: analysis.emptyPoor.length,
+    },
     { label: t("videoAnalysis.summary.missCount"), value: f.bd + f.pr },
   ];
   const timed = f.fast + f.slow;
   return (
-    <section className="flex flex-col gap-5">
-      <dl className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-        <div className="flex flex-col gap-1">
-          <dt className="text-sm text-bpim-muted">{t("videoAnalysis.summary.ex")}</dt>
-          <dd className="font-mono text-5xl font-black tabular-nums">{f.pg * 2 + f.gr}</dd>
-        </div>
-        <div className="grid grid-cols-4 gap-y-4 sm:grid-cols-7">
+    <Flex as="section" direction="col" gap={4}>
+      <Grid
+        as="dl"
+        gap={{ base: 6, lg: 8 }}
+        cols={{ lg: "[auto_minmax(0,1fr)]" }}
+        align={{ lg: "end" }}
+      >
+        <Flex direction="col" gap={1}>
+          <Text as="dt" textStyle="lead" tone="muted">
+            {t("videoAnalysis.summary.ex")}
+          </Text>
+          <Text as="dd" textStyle="hero" numeric>
+            {f.pg * 2 + f.gr}
+          </Text>
+        </Flex>
+        <Grid cols={{ base: 4, sm: 7 }} gapY={4}>
           {items.map((it) => (
-            <div key={it.label} className="flex min-w-0 flex-col gap-1 border-l border-bpim-border pl-3">
-              <dt className="truncate text-xs text-bpim-muted">{it.label}</dt>
-              <dd className={cn("font-mono text-xl font-bold tabular-nums", it.tone)}>{it.value}</dd>
-            </div>
+            <Flex
+              key={it.label}
+              minW={0}
+              direction="col"
+              gap={1}
+              rule="left"
+              padL="md"
+            >
+              <Text as="dt" truncate textStyle="body" tone="muted">
+                {it.label}
+              </Text>
+              <Text as="dd" textStyle="display" numeric className={it.tone}>
+                {it.value}
+              </Text>
+            </Flex>
           ))}
-        </div>
-      </dl>
-      <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between text-sm font-bold">
+        </Grid>
+      </Grid>
+      <Flex direction="col" gap={2}>
+        <Flex align="baseline" justify="between" textStyle="heading">
           <span className={TIMING_TEXT.fast}>
-            FAST <span className="font-mono tabular-nums">{f.fast}</span>
+            FAST <Text numeric>{f.fast}</Text>
           </span>
           <span className={TIMING_TEXT.slow}>
-            SLOW <span className="font-mono tabular-nums">{f.slow}</span>
+            SLOW <Text numeric>{f.slow}</Text>
           </span>
-        </div>
-        <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-bpim-surface-2" aria-hidden>
+        </Flex>
+        <Swatch
+          display="flex"
+          paint="track"
+          h={1.5}
+          gap={0.5}
+          overflow="hidden"
+          aria-hidden
+        >
           {timed > 0 && (
             <>
-              <span className={cn("bg-current", TIMING_TEXT.fast)} style={{ flexGrow: f.fast }} />
-              <span className={cn("bg-current", TIMING_TEXT.slow)} style={{ flexGrow: f.slow }} />
+              <Swatch
+                paint="current"
+                shape="square"
+                className={TIMING_TEXT.fast}
+                style={{ flexGrow: f.fast }}
+              />
+              <Swatch
+                paint="current"
+                shape="square"
+                className={TIMING_TEXT.slow}
+                style={{ flexGrow: f.slow }}
+              />
             </>
           )}
-        </div>
-      </div>
-    </section>
+        </Swatch>
+      </Flex>
+    </Flex>
   );
 }

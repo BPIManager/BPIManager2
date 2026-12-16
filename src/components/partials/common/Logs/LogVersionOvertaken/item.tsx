@@ -1,7 +1,12 @@
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import { Badge } from "@/components/ui/badge";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankItemProps {
   item: BatchDetailItem;
@@ -30,75 +35,102 @@ const VersionOvertakeRankItem = ({
     .sort((a, b) => Number(a.targetVersion) - Number(b.targetVersion));
 
   return (
-    <div
+    <Surface
       {...clickableProps(onClick)}
-      className="w-full p-4 cursor-pointer hover:bg-bpim-overlay/50 transition-colors flex flex-col gap-3 group"
+      variant="ghost"
+      interactive
+      shape="square"
+      display="flex"
+      w="full"
+      pad="lg"
+      cursor="pointer"
+      direction="col"
+      gap={3}
+      group
     >
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start gap-1 flex-1 min-w-0">
-          <span className="text-sm font-bold text-bpim-text truncate w-full">
+      <Flex align="center" justify="between" w="full">
+        <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
+          <Text textStyle="heading" tone="default" truncate w="full">
             {item.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="px-1 text-[9px] font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+          </Text>
+          <Flex align="center" gap={2}>
+            <Surface
+              as="span"
+              variant="tint"
+              padding="xs"
+              textStyle="label"
+              tone="muted"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-[10px] text-bpim-subtle font-bold font-mono">
+            </Surface>
+            <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
-            </span>
-            {isNew && (
-              <span className="px-1 text-[8px] font-bold bg-purple-600 text-white rounded-sm leading-tight">
-                NEW
-              </span>
-            )}
-          </div>
-        </div>
+            </Text>
+            {isNew && <Badge size="sm">NEW</Badge>}
+          </Flex>
+        </Flex>
 
-        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-0.5 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-bpim-muted font-mono justify-end">
-            <span className="font-bold">{previous?.exScore || 0}</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-black text-bpim-text text-base">
-              {current.exScore}
-            </span>
-          </div>
-          <div className="flex min-w-12.5 items-center justify-center rounded-sm bg-bpim-primary px-2 text-xs font-bold text-bpim-text">
-            +{scoreDiff}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1 pl-3 py-2 border-l-2 border-yellow-600/50 bg-yellow-950/10 rounded-r-sm">
-        {sortedRows.map((v) => (
-          <div
-            key={v.targetVersion}
-            className="flex items-center justify-between pr-2"
+        <Grid cols={2} align="center" gapX={4} gapY={0.5} shrink={0}>
+          <Flex
+            align="center"
+            gap={1.5}
+            textStyle="body"
+            numeric
+            tone="muted"
+            justify="end"
           >
-            <span className="text-xs font-bold text-bpim-text">
+            <Text textStyle="strong">{previous?.exScore || 0}</Text>
+            <Box as={ChevronRight} w={3} h={3} />
+            <Text textStyle="title" tone="default">
+              {current.exScore}
+            </Text>
+          </Flex>
+          <Box asChild minW={12.5}>
+            <Badge>+{scoreDiff}</Badge>
+          </Box>
+        </Grid>
+      </Flex>
+
+      <Surface
+        variant="callout"
+        display="flex"
+        direction="col"
+        gap={1}
+        padL="md"
+        padY="sm"
+      >
+        {sortedRows.map((v) => (
+          <Flex
+            key={v.targetVersion}
+            align="center"
+            justify="between"
+            padR="sm"
+          >
+            <Text textStyle="bodyStrong" tone="default">
               {v.targetVersionLabel}
-            </span>
-            <div className="flex items-center gap-3 font-mono">
-              <span className="text-xs text-bpim-muted">{v.targetScore}</span>
-              <div
-                className={cn(
-                  "text-xs font-bold min-w-10 text-right",
-                  v.diff > 0
-                    ? "text-yellow-400"
-                    : v.diff < 0
-                      ? "text-bpim-danger"
-                      : "text-bpim-muted",
-                )}
+            </Text>
+            <Flex align="center" gap={3} numeric>
+              <Text textStyle="body" tone="muted">
+                {v.targetScore}
+              </Text>
+              <Box
+                textStyle="bodyStrong"
+                tone={v.diff > 0 ? "warning" : v.diff < 0 ? "danger" : "muted"}
+                minW={10}
+                textAlign="right"
               >
                 {v.diff > 0 && (
-                  <span className="text-[10px] mr-0.5 opacity-80">+</span>
+                  <Text textStyle="caption" mr={0.5} dim="light">
+                    +
+                  </Text>
                 )}
                 {v.diff}
-              </div>
-            </div>
-          </div>
+              </Box>
+            </Flex>
+          </Flex>
         ))}
-      </div>
-    </div>
+      </Surface>
+    </Surface>
   );
 };
 

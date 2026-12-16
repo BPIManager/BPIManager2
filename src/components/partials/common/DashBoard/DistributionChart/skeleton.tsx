@@ -1,5 +1,8 @@
-﻿import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface BaseSkeletonProps {
   count?: number;
@@ -13,34 +16,59 @@ const DistributionChartSkeleton = ({
   const heights = ["20%", "45%", "30%", "65%", "80%", "75%", "90%"];
 
   return (
-    <DashCard>
-      <div className="mb-6 flex items-center justify-between">
-        <Skeleton className="h-4 w-35" />
-        {hasButton && <Skeleton className="h-7 w-25 rounded-md" />}
-      </div>
+    <DashCard gap={6}>
+      <Flex align="center" justify="between">
+        <Box asChild h={4} w={35}>
+          <Skeleton />
+        </Box>
+        {hasButton && (
+          <Box asChild h={7} w={25}>
+            <Skeleton />
+          </Box>
+        )}
+      </Flex>
 
-      <div className="flex items-end justify-between gap-1 px-1">
+      <Flex align="end" justify="between" gap={1} padX="xs">
         {[...Array(count)].map((_, i) => (
-          <div
+          <Flex
             key={i}
-            className="flex h-45 min-w-0 max-w-15 flex-1 flex-col items-stretch gap-0"
+            h={45}
+            minW={0}
+            maxW={15}
+            flex={1}
+            direction="col"
+            align="stretch"
+            gap={0}
           >
-            <div className="relative flex h-37.5 w-full flex-col items-center justify-end px-1 pb-6.25">
-              <Skeleton className="mb-1 h-2.5 w-[80%]" />
-              <Skeleton
-                className="w-full rounded-t-[2px]"
-                style={{ height: heights[i % heights.length] }}
-              />
-            </div>
+            <Flex
+              gap={1}
+              position="relative"
+              h={37.5}
+              w="full"
+              direction="col"
+              align="center"
+              justify="end"
+              padX="xs"
+              padB="2xl"
+            >
+              <Box asChild h={2.5} w="[80%]">
+                <Skeleton />
+              </Box>
+              <Box asChild w="full">
+                <Skeleton style={{ height: heights[i % heights.length] }} />
+              </Box>
+            </Flex>
 
-            <div className="h-px w-full bg-bpim-overlay/60" />
+            <Swatch paint="track" shape="square" h="px" w="full" />
 
-            <div className="flex h-7.5 items-center justify-center">
-              <Skeleton className="h-2.5 w-[70%]" />
-            </div>
-          </div>
+            <Flex h={7.5} align="center" justify="center">
+              <Box asChild h={2.5} w="[70%]">
+                <Skeleton />
+              </Box>
+            </Flex>
+          </Flex>
         ))}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

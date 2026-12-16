@@ -23,8 +23,7 @@ export default withUserApiHandler(
   {
     onError: (error, res) => {
       console.error("Scores API Error:", error);
-      const errorMessage =
-        "Internal Server Error";
+      const errorMessage = "Internal Server Error";
       return res.status(500).json({ message: errorMessage });
     },
   },

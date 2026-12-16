@@ -5,6 +5,12 @@ export const logsTranslations = {
     "zh-TW": "選擇版本",
     ko: "버전 선택",
   },
+  "logs.groupBy.label": {
+    ja: "日付の基準",
+    en: "Group By",
+    "zh-TW": "日期基準",
+    ko: "날짜 기준",
+  },
   "logs.groupBy.lastPlayed": {
     ja: "プレイ日単位",
     en: "By play date",

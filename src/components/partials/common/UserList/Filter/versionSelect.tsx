@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const VersionSelect = ({
   version,
@@ -21,16 +22,20 @@ const VersionSelect = ({
 
   return (
     <Select value={version} onValueChange={onChange}>
-      <SelectTrigger className="h-9 w-full border-none bg-bpim-bg/50 text-bpim-text focus:ring-blue-500">
-        <SelectValue placeholder={t("rivals.version.label")} />
-      </SelectTrigger>
-      <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-        {versionsNonDisabledCollection.map((v) => (
-          <SelectItem key={v.value} value={v.value} className="text-xs">
-            {v.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
+      <Box asChild h={9} w="full" tone="default">
+        <SelectTrigger>
+          <SelectValue placeholder={t("rivals.version.label")} />
+        </SelectTrigger>
+      </Box>
+      <Box asChild tone="default">
+        <SelectContent>
+          {versionsNonDisabledCollection.map((v) => (
+            <Box asChild key={v.value} textStyle="body">
+              <SelectItem value={v.value}>{v.label}</SelectItem>
+            </Box>
+          ))}
+        </SelectContent>
+      </Box>
     </Select>
   );
 };

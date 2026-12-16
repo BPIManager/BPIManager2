@@ -1,7 +1,15 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import dayjs from "@/lib/dayjs";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import type { IidxTowerEntry } from "@/hooks/iidxTower/useIidxTower";
 import {
   ChevronDown,
@@ -23,6 +31,14 @@ import {
 } from "recharts";
 import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import { Button } from "@/components/ui/button";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   data: IidxTowerEntry[];
@@ -47,27 +63,36 @@ const StatHeader = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col justify-between">
-      <div className="flex items-end justify-between">
-        <div>
-          <h4 className="mb-1 text-[10px] font-bold text-bpim-subtle">
+    <Flex direction="col" justify="between">
+      <Flex align="end" justify="between">
+        <Flex direction="col" gap={1}>
+          <Text as="h4" textStyle="label" tone="subtle">
             {title}
-          </h4>
-          <div className="flex items-baseline gap-2">
-            <p className={`text-xl font-black leading-none ${textColorClass}`}>
+          </Text>
+          <Flex align="baseline" gap={2}>
+            <Text as="p" textStyle="display" className={textColorClass}>
               {fmt(latestCount)}
-            </p>
-            <p className={`text-[10px] opacity-70 ${textColorClass}`}>
+            </Text>
+            <Text
+              as="p"
+              textStyle="caption"
+              dim="medium"
+              className={textColorClass}
+            >
               #{rank}
-            </p>
-          </div>
-        </div>
-        <div className="text-right">
-          <p className="text-[9px] uppercase text-bpim-subtle">{t("dashboard.iidxTower.periodTotal")}</p>
-          <p className="text-sm font-bold text-bpim-text">{fmt(totalCount)}</p>
-        </div>
-      </div>
-    </div>
+            </Text>
+          </Flex>
+        </Flex>
+        <Box textAlign="right">
+          <Text as="p" textStyle="caption" tone="subtle">
+            {t("dashboard.iidxTower.periodTotal")}
+          </Text>
+          <Text as="p" textStyle="heading" tone="default">
+            {fmt(totalCount)}
+          </Text>
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 
@@ -154,27 +179,39 @@ const IidxTowerCard = ({
 
   if (!processedData) {
     return (
-      <DashCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center transition-all hover:border-bpim-primary/50">
-        <div className="flex flex-col items-center">
-          <div className="relative mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-bpim-primary/10">
-            <LordiconAnimation src="/lottie/ghost.json" trigger="loop" size={36} />
-          </div>
-          <h3 className="text-base font-black tracking-tight text-bpim-text">
+      <DashCard padding="lg" variant="dashed">
+        <Flex gap={4} direction="col" align="center">
+          <Swatch
+            display="flex"
+            paint="primarySoft"
+            position="relative"
+            h={14}
+            w={14}
+            align="center"
+            justify="center"
+            overflow="hidden"
+          >
+            <LordiconAnimation
+              src="/lottie/ghost.json"
+              trigger="loop"
+              size={36}
+            />
+          </Swatch>
+          <Text as="h3" textStyle="title" tone="default">
             {t("dashboard.iidxTower.noData")}
-          </h3>
-          <p className="mt-2 max-w-full text-xs leading-relaxed text-bpim-muted">
+          </Text>
+          <Text as="p" maxW="full" textStyle="body" prose tone="muted">
             {t("dashboard.iidxTower.noDataDesc")}
-          </p>
+          </Text>
           {showImportAlert && (
-            <Link
-              href="/import?tab=tower"
-              className="mt-5 flex items-center gap-2 rounded-lg bg-bpim-primary/10 px-2 py-2 text-xs font-bold text-bpim-primary transition-all hover:bg-bpim-primary/20"
-            >
-              <Import className="h-4 w-4" />
-              {t("dashboard.iidxTower.import")}
-            </Link>
+            <Button variant="soft" asChild>
+              <Link href="/import?tab=tower">
+                <Box as={Import} h={4} w={4} />
+                {t("dashboard.iidxTower.import")}
+              </Link>
+            </Button>
           )}
-        </div>
+        </Flex>
       </DashCard>
     );
   }
@@ -194,30 +231,23 @@ const IidxTowerCard = ({
   const keyLabel = t("dashboard.iidxTower.key");
 
   return (
-    <DashCard>
-      <div className="mb-4 flex items-start justify-between">
-        <p className="mt-1 text-[10px] font-bold text-bpim-muted">
-          {t("dashboard.iidxTower.lastPlayed")}: {dayjs(latest.playDate).format("YYYY/MM/DD")}
-        </p>
-        <div className="flex gap-1">
-          {PERIODS.map((p) => (
-            <button
-              key={p.days}
-              onClick={() => setPeriodDays(p.days)}
-              className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
-                periodDays === p.days
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <DashCard gap={4}>
+      <Flex align="start" justify="between">
+        <Text as="p" mt={1} textStyle="label" tone="muted">
+          {t("dashboard.iidxTower.lastPlayed")}:{" "}
+          {dayjs(latest.playDate).format("YYYY/MM/DD")}
+        </Text>
+        <SegmentedControl
+          size="sm"
+          label={t("dashboard.iidxTower.strokeCompare")}
+          value={periodDays}
+          onChange={setPeriodDays}
+          options={PERIODS.map((p) => ({ value: p.days, label: p.label }))}
+        />
+      </Flex>
 
-      <div className="mb-6 grid grid-cols-2 gap-4 divide-x divide-bpim-border">
-        <div className="pr-2">
+      <Grid cols={2} gap={4} rule="betweenX">
+        <Box padR="sm">
           <StatHeader
             title={keyLabel}
             latestCount={latest.keyCount}
@@ -225,8 +255,8 @@ const IidxTowerCard = ({
             totalCount={totals.key}
             textColorClass="text-bpim-primary"
           />
-        </div>
-        <div className="pl-4">
+        </Box>
+        <Box padL="lg">
           <StatHeader
             title={scratchLabel}
             latestCount={latest.scratchCount}
@@ -234,11 +264,11 @@ const IidxTowerCard = ({
             totalCount={totals.scratch}
             textColorClass="text-bpim-warning"
           />
-        </div>
-      </div>
+        </Box>
+      </Grid>
 
       {chartData.length > 0 && (
-        <div className="h-48 -mx-3">
+        <Box h={48}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
@@ -293,24 +323,26 @@ const IidxTowerCard = ({
                   fontWeight: "bold",
                   marginBottom: "4px",
                 }}
-                formatter={((v, name, props) => {
-                  const nameStr = String(name);
-                  if (nameStr === scratchLabel) {
-                    const payload = props.payload as { rawScr: number };
+                formatter={
+                  ((v, name, props) => {
+                    const nameStr = String(name);
+                    if (nameStr === scratchLabel) {
+                      const payload = props.payload as { rawScr: number };
+                      return [
+                        <Text key="v" textStyle="strong" numeric>
+                          {fmt(payload.rawScr)}
+                        </Text>,
+                        nameStr,
+                      ];
+                    }
                     return [
-                      <span key="v" className="tabular-nums font-bold">
-                        {fmt(payload.rawScr)}
-                      </span>,
+                      <Text key="v" textStyle="strong" numeric>
+                        {fmt(Number(v))}
+                      </Text>,
                       nameStr,
                     ];
-                  }
-                  return [
-                    <span key="v" className="tabular-nums font-bold">
-                      {fmt(Number(v))}
-                    </span>,
-                    nameStr,
-                  ];
-                }) as Formatter}
+                  }) as Formatter
+                }
                 cursor={{ fill: "var(--color-bpim-border)", opacity: 0.1 }}
               />
               <Bar
@@ -331,96 +363,131 @@ const IidxTowerCard = ({
               />
             </BarChart>
           </ResponsiveContainer>
-        </div>
+        </Box>
       )}
 
-      <div className="mt-2 flex items-center justify-end">
-        <button
+      <Flex align="center" justify="end">
+        <Button
+          variant="ghost"
+          size="xs"
+          shape="pill"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-1 rounded-full bg-bpim-surface-3 px-3 py-1 text-[10px] text-bpim-text transition-all hover:brightness-110"
         >
-          {isExpanded ? t("dashboard.iidxTower.hideDetail") : t("dashboard.iidxTower.showRanking")}
+          {isExpanded
+            ? t("dashboard.iidxTower.hideDetail")
+            : t("dashboard.iidxTower.showRanking")}
           {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-        </button>
-      </div>
+        </Button>
+      </Flex>
 
       {isExpanded && (
-        <div className="mt-4 overflow-hidden rounded-lg border border-bpim-border">
-          <table className="w-full text-left text-[11px]">
-            <thead className="bg-bpim-surface-3 text-[9px] uppercase text-bpim-subtle">
-              <tr>
-                <th className="px-3 py-2 font-medium">{t("dashboard.iidxTower.date")}</th>
-                <th className="px-3 py-2 text-right font-medium">
-                  {t("dashboard.iidxTower.keyRank")}
-                </th>
-                <th className="px-3 py-2 text-right font-medium">
-                  {t("dashboard.iidxTower.scratchRank")}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-bpim-border bg-bpim-surface-1">
-              {[...filtered].reverse().map((day) => (
-                <tr
-                  key={day.playDate}
-                  className="transition-colors hover:bg-white/5"
-                >
-                  <td className="px-3 py-2 font-mono text-bpim-muted">
-                    {dayjs(day.playDate).format("MM/DD")}
-                  </td>
+        <Surface variant="outline" overflow="hidden">
+          <Box asChild w="full" textAlign="left" textStyle="body">
+            <Table>
+              <Box asChild textStyle="caption" tone="subtle">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("dashboard.iidxTower.date")}</TableHead>
+                    <Box asChild textAlign="right">
+                      <TableHead>{t("dashboard.iidxTower.keyRank")}</TableHead>
+                    </Box>
+                    <Box asChild textAlign="right">
+                      <TableHead>
+                        {t("dashboard.iidxTower.scratchRank")}
+                      </TableHead>
+                    </Box>
+                  </TableRow>
+                </TableHeader>
+              </Box>
+              <TableBody>
+                {[...filtered].reverse().map((day) => (
+                  <Box asChild key={day.playDate}>
+                    <TableRow>
+                      <Box asChild numeric tone="muted">
+                        <TableCell>
+                          {dayjs(day.playDate).format("MM/DD")}
+                        </TableCell>
+                      </Box>
 
-                  <td
-                    className="px-3 py-2 text-right"
-                    style={getIntensityStyle(day.keyCount, max.key, "key")}
-                  >
-                    <div className="inline-flex items-baseline gap-1">
-                      <span className="tabular-nums font-bold">
-                        {fmt(day.keyCount)}
-                      </span>
-                      <span className="w-7 text-left text-[9px] font-normal opacity-60">
-                        #{keyRanks.get(day.playDate)}
-                      </span>
-                    </div>
-                  </td>
+                      <Box asChild textAlign="right">
+                        <TableCell
+                          style={getIntensityStyle(
+                            day.keyCount,
+                            max.key,
+                            "key",
+                          )}
+                        >
+                          <Flex inline align="baseline" gap={1}>
+                            <Text textStyle="strong" numeric>
+                              {fmt(day.keyCount)}
+                            </Text>
+                            <Text
+                              w={7}
+                              textAlign="left"
+                              textStyle="caption"
+                              dim="medium"
+                            >
+                              #{keyRanks.get(day.playDate)}
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
 
-                  <td
-                    className="px-3 py-2 text-right"
-                    style={getIntensityStyle(day.scratchCount, max.scr, "scr")}
-                  >
-                    <div className="inline-flex items-baseline gap-1">
-                      <span className="tabular-nums font-bold">
-                        {fmt(day.scratchCount)}
-                      </span>
-                      <span className="w-7 text-left text-[9px] font-normal opacity-60">
-                        #{scrRanks.get(day.playDate)}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                      <Box asChild textAlign="right">
+                        <TableCell
+                          style={getIntensityStyle(
+                            day.scratchCount,
+                            max.scr,
+                            "scr",
+                          )}
+                        >
+                          <Flex inline align="baseline" gap={1}>
+                            <Text textStyle="strong" numeric>
+                              {fmt(day.scratchCount)}
+                            </Text>
+                            <Text
+                              w={7}
+                              textAlign="left"
+                              textStyle="caption"
+                              dim="medium"
+                            >
+                              #{scrRanks.get(day.playDate)}
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
+                    </TableRow>
+                  </Box>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
+        </Surface>
       )}
 
       {showImportAlert && (
-        <div className="mt-4 flex gap-2">
-          <Link
-            href={`/ranking/global?category=iidxTower&towerPeriod=month&towerDate=${dayjs().format(
-              "YYYY-MM-DD",
-            )}`}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-[11px] font-bold text-bpim-text transition-all hover:brightness-110"
-          >
-            <BarChart2 size={13} />
-            {t("dashboard.iidxTower.viewRanking")}
-          </Link>
-          <Link
-            href="/import?tab=tower"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-[11px] font-bold text-bpim-text transition-all hover:brightness-110"
-          >
-            <Download size={13} />
-            {t("dashboard.iidxTower.importData")}
-          </Link>
-        </div>
+        <Flex gap={2}>
+          <Box asChild flex={1}>
+            <Button variant="secondary" asChild>
+              <Link
+                href={`/ranking/global?category=iidxTower&towerPeriod=month&towerDate=${dayjs().format(
+                  "YYYY-MM-DD",
+                )}`}
+              >
+                <BarChart2 size={13} />
+                {t("dashboard.iidxTower.viewRanking")}
+              </Link>
+            </Button>
+          </Box>
+          <Box asChild flex={1}>
+            <Button variant="secondary" asChild>
+              <Link href="/import?tab=tower">
+                <Download size={13} />
+                {t("dashboard.iidxTower.importData")}
+              </Link>
+            </Button>
+          </Box>
+        </Flex>
       )}
     </DashCard>
   );

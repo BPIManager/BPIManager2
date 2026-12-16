@@ -1,7 +1,17 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const VERSION_LABELS = new Map<string, string>(
   versionsNonDisabledCollection.map((v) => [v.value, v.label]),
@@ -9,60 +19,72 @@ const VERSION_LABELS = new Map<string, string>(
 
 const COLUMNS = ["mean", "median", "max", "min", "p25", "p75", "p90"] as const;
 
-function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | undefined }) {
+function TotalBpiVersionStatsTable({
+  data,
+}: {
+  data: TotalBpiVersionStats[] | undefined;
+}) {
   const { t } = useTranslation();
   // cronが未再生成のstats.jsonにはこのキー自体が無いことがあるため、型上は必須でも
   // 実行時は無いものとして扱う
   const rows = data ?? [];
 
   return (
-    <DashCard>
-      <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted">
-        {t("siteInfo.versionStats.title")}
-      </h3>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-xl text-xs">
-          <thead>
-            <tr className="border-b border-bpim-border text-bpim-muted">
-              <th className="px-2 py-1.5 text-left font-bold">
-                {t("siteInfo.versionStats.version")}
-              </th>
-              <th className="px-2 py-1.5 text-right font-bold">
-                {t("siteInfo.versionStats.users")}
-              </th>
-              {COLUMNS.map((c) => (
-                <th key={c} className="px-2 py-1.5 text-right font-bold">
-                  {t(`siteInfo.versionStats.${c}`)}
-                </th>
+    <DashCard gap={3}>
+      <CardHeader title={t("siteInfo.versionStats.title")} />
+      <Box overflowX="auto">
+        <Box asChild w="full" minW="xl" textStyle="body">
+          <Table>
+            <TableHeader>
+              <Box asChild tone="muted">
+                <TableRow>
+                  <Box asChild textAlign="left" textStyle="strong">
+                    <TableHead>{t("siteInfo.versionStats.version")}</TableHead>
+                  </Box>
+                  <Box asChild textAlign="right" textStyle="strong">
+                    <TableHead>{t("siteInfo.versionStats.users")}</TableHead>
+                  </Box>
+                  {COLUMNS.map((c) => (
+                    <Box asChild key={c} textAlign="right" textStyle="strong">
+                      <TableHead>{t(`siteInfo.versionStats.${c}`)}</TableHead>
+                    </Box>
+                  ))}
+                </TableRow>
+              </Box>
+            </TableHeader>
+            <TableBody>
+              {rows.map((r) => (
+                <TableRow key={r.version}>
+                  <Box asChild textAlign="left" tone="default">
+                    <TableCell>
+                      {VERSION_LABELS.get(r.version) ?? r.version}
+                    </TableCell>
+                  </Box>
+                  <Box asChild textAlign="right" numeric tone="default">
+                    <TableCell>{r.userCount.toLocaleString()}</TableCell>
+                  </Box>
+                  {COLUMNS.map((c) => (
+                    <Box
+                      asChild
+                      key={c}
+                      textAlign="right"
+                      numeric
+                      textStyle={
+                        c === "mean" || c === "median" ? "strong" : undefined
+                      }
+                      tone={
+                        c === "mean" || c === "median" ? "default" : "muted"
+                      }
+                    >
+                      <TableCell>{r[c].toFixed(2)}</TableCell>
+                    </Box>
+                  ))}
+                </TableRow>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.version} className="border-b border-bpim-border-dim last:border-b-0">
-                <td className="px-2 py-1.5 text-left text-bpim-text">
-                  {VERSION_LABELS.get(r.version) ?? r.version}
-                </td>
-                <td className="px-2 py-1.5 text-right font-mono text-bpim-text">
-                  {r.userCount.toLocaleString()}
-                </td>
-                {COLUMNS.map((c) => (
-                  <td
-                    key={c}
-                    className={`px-2 py-1.5 text-right font-mono ${
-                      c === "mean" || c === "median"
-                        ? "font-bold text-bpim-text"
-                        : "text-bpim-muted"
-                    }`}
-                  >
-                    {r[c].toFixed(2)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </TableBody>
+          </Table>
+        </Box>
+      </Box>
     </DashCard>
   );
 }

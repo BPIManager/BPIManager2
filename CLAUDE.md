@@ -49,7 +49,7 @@ beatmania IIDXのスコア管理Webアプリ。技術スタック・セットア
 - `iidx-domain-knowledge.md` — beatmania IIDX特有のドメイン知識（BPI・皆伝・アリーナ・レーダーチャート等、常時読み込み）
 - `db-layer.md` — `src/lib/db/`・`src/pages/api/`・`src/lib/mcp/tools/`・`src/lib/cron/` を触るとき
 - `components.md` — `src/components/` を触るとき
-- `design-guidelines.md` — `src/components/` を触るとき（余白・角丸・アイコンサイズ・タイポグラフィ等のビジュアル規約）
+- `design-guidelines.md` — `src/components/` を触るとき（ビジュアル規約の目次と要点。詳細は `docs/design-guidelines/` の要素別ファイルを必要なときに読む）
 - `git-workflow.md` — commit作成・issueとの紐付けのとき（常時読み込み）
 - `issue-driven-development.md` — issue駆動開発の運用（`spec-ready`ラベル等、常時読み込み）
 - `spec-documentation.md` — 仕様提案書・設計判断を書く/参照するとき（`docs/proposals/`・`docs/decisions/`、常時読み込み）

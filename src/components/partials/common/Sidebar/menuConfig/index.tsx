@@ -78,7 +78,11 @@ export const getBetaMenuItems = (t: T) => [
     href: `/my/all/${latestVersion}`,
   },
   { label: t("nav.tickets"), icon: Ticket, href: "/tickets" },
-  { label: t("nav.videoAnalysis"), icon: Clapperboard, href: "/video-analysis" },
+  {
+    label: t("nav.videoAnalysis"),
+    icon: Clapperboard,
+    href: "/video-analysis",
+  },
 ];
 
 export const getInfoMenuItems = (t: T) => [

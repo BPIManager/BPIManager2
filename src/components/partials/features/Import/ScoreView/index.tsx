@@ -1,5 +1,6 @@
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -25,6 +26,11 @@ import {
   validateCsvTypeForVersion,
 } from "@/utils/csv/detect";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface ScoreImportProps {
   csvData: string;
@@ -46,118 +52,131 @@ const ScoreImportView = (props: ScoreImportProps) => {
       : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <Flex direction="col" gap={6}>
       <StepCard
         step={1}
         title={
-          <Label
-            htmlFor="csv-data"
-            className="text-sm font-bold text-bpim-text"
-          >
-            {t("import.csv.label")}(
-            <a
-              href={iidxUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
-            >
-              {t("import.csv.officialDownload")}
-            </a>
-            )
-          </Label>
+          <Box asChild textStyle="heading" tone="default">
+            <Label htmlFor="csv-data">
+              {t("import.csv.label")}(
+              <TextLink
+                variant="inline"
+                href={iidxUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tone="primary"
+              >
+                {t("import.csv.officialDownload")}
+              </TextLink>
+              )
+            </Label>
+          </Box>
         }
       >
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
-        </p>
-        <Textarea
-          id="csv-data"
-          placeholder={t("import.csv.placeholder")}
-          className="max-h-12.5 border-bpim-border bg-bpim-surface-2 p-4 font-mono text-sm transition-colors focus:border-bpim-primary focus:ring-0"
-          value={props.csvData}
-          onChange={(e) => props.setCsvData(e.target.value)}
-        />
+        </Text>
+        <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
+          <Textarea
+            id="csv-data"
+            placeholder={t("import.csv.placeholder")}
+            value={props.csvData}
+            onChange={(e) => props.setCsvData(e.target.value)}
+          />
+        </Box>
         {props.csvData && (
-          <div className="flex items-center gap-1.5">
+          <Flex align="center" gap={1.5}>
             {props.detectedType !== "unknown" ? (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-bpim-success" />
+              <Box
+                as={CheckCircle2}
+                h={3.5}
+                w={3.5}
+                shrink={0}
+                tone="success"
+              />
             ) : (
-              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-bpim-danger" />
+              <Box as={AlertCircle} h={3.5} w={3.5} shrink={0} tone="danger" />
             )}
-            <span
-              className={`text-xs font-bold ${
-                props.detectedType !== "unknown"
-                  ? "text-bpim-success"
-                  : "text-bpim-danger"
-              }`}
+            <Text
+              textStyle="bodyStrong"
+              tone={props.detectedType !== "unknown" ? "success" : "danger"}
             >
               {props.detectedType !== "unknown"
                 ? `${t("import.csv.detectedPrefix")}${CSV_TYPE_LABELS[props.detectedType]}`
                 : t("import.csv.unsupported")}
-            </span>
-          </div>
+            </Text>
+          </Flex>
         )}
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.version.desc")}
-        </p>
+        </Text>
         <Select
           value={props.selectedVersion[0]}
           onValueChange={(value) => props.setSelectedVersion([value])}
         >
-          <SelectTrigger className="w-full border-bpim-border bg-bpim-surface-2 text-sm md:w-75">
-            <SelectValue placeholder={t("import.version.placeholder")} />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-            {versionsOptions.map((v) => (
-              <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
+          <Box asChild w={{ base: "full", md: 75 }} textStyle="lead">
+            <SelectTrigger>
+              <SelectValue placeholder={t("import.version.placeholder")} />
+            </SelectTrigger>
+          </Box>
+          <Box asChild tone="default">
+            <SelectContent>
+              {versionsOptions.map((v) => (
+                <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Box>
         </Select>
-        {csvVersionError && (
-          <div className="flex items-start gap-2 rounded-lg border border-bpim-danger/40 bg-bpim-danger/10 px-4 py-3">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-danger" />
-            <p className="text-xs leading-relaxed text-bpim-danger">
-              {csvVersionError}
-            </p>
-          </div>
-        )}
+        {csvVersionError && <Notice tone="danger">{csvVersionError}</Notice>}
       </StepCard>
 
       <StepCard step={3} title={t("import.step.run.title")}>
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <Button
-            variant="ghost"
-            className="w-full text-bpim-danger hover:bg-bpim-danger/10 hover:text-bpim-danger sm:w-auto"
-            onClick={() => props.setCsvData("")}
-            disabled={!props.csvData || props.isProcessing}
+        <Flex
+          direction={{ base: "col", sm: "row" }}
+          align="center"
+          justify="between"
+          gap={4}
+        >
+          <Box asChild w={{ base: "full", sm: "auto" }}>
+            <Button
+              variant="ghostDanger"
+              onClick={() => props.setCsvData("")}
+              disabled={!props.csvData || props.isProcessing}
+            >
+              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
+            </Button>
+          </Box>
+          <Box
+            asChild
+            w={{ base: "full", sm: "auto" }}
+            textStyle="strong"
+            tone="onAccent"
           >
-            <Trash2 className="mr-2 h-4 w-4" /> {t("import.button.clear")}
-          </Button>
-          <Button
-            className="w-full bg-bpim-primary px-8 font-bold text-white hover:bg-bpim-primary sm:w-auto"
-            size="lg"
-            disabled={props.isProcessing || !!csvVersionError}
-            onClick={props.onStartImport}
-          >
-            {props.isProcessing ? (
-              <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-bpim-border border-t-white" />
-                {props.processStatus}
-              </>
-            ) : (
-              <>
-                <Upload className="mr-2 h-4 w-4" /> {t("import.button.start")}
-              </>
-            )}
-          </Button>
-        </div>
+            <Button
+              size="lg"
+              disabled={props.isProcessing || !!csvVersionError}
+              onClick={props.onStartImport}
+            >
+              {props.isProcessing ? (
+                <>
+                  <InlineSpinner />
+                  {props.processStatus}
+                </>
+              ) : (
+                <>
+                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
+                </>
+              )}
+            </Button>
+          </Box>
+        </Flex>
       </StepCard>
 
       <StepCard title={t("import.registrationMethods.title")}>
@@ -170,7 +189,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
       </StepCard>
 
       <InstructionSection />
-    </div>
+    </Flex>
   );
 };
 

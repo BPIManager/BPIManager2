@@ -26,13 +26,7 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
     );
   } catch (error: unknown) {
     console.error(error);
-    writeV2Result(
-      res,
-      err(
-        500,
-        "Internal Server Error",
-      ),
-    );
+    writeV2Result(res, err(500, "Internal Server Error"));
   }
 }
 

@@ -18,7 +18,8 @@ export function useCountUp(
       }
       const p = Math.min((now - startTime) / duration, 1);
       const e = 1 - Math.pow(1 - p, 3);
-      if (ref.current) ref.current.textContent = Math.round(e * target).toLocaleString();
+      if (ref.current)
+        ref.current.textContent = Math.round(e * target).toLocaleString();
       if (p < 1) rafRef.current = requestAnimationFrame(step);
     };
     rafRef.current = requestAnimationFrame(step);

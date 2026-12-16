@@ -9,12 +9,14 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { useForceUnfollow } from "@/hooks/users/useForceUnfollow";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { UserRelationship } from "@/types/users/profile";
+import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /**
  * 「強制フォロー解除」の三点メニュー。相手が自分をフォローしている場合のみ表示する（解除対象の follows が無ければ出さない）。
@@ -56,30 +58,41 @@ const ForceUnfollowMenu = ({
     <>
       <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-8 w-8 shrink-0 rounded-full"
-            aria-label={t("common.moreActions")}
-          >
-            <MoreVertical className="h-4 w-4" />
-          </Button>
+          <Box asChild h={8} w={8} shrink={0}>
+            <Button
+              shape="pill"
+              variant="outline"
+              size="icon"
+              aria-label={t("common.moreActions")}
+            >
+              <Box as={MoreVertical} h={4} w={4} />
+            </Button>
+          </Box>
         </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-auto border-bpim-border bg-bpim-surface-2 p-1"
-        >
-          <button
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-bpim-danger hover:bg-bpim-overlay"
-            onClick={() => {
-              setIsPopoverOpen(false);
-              setIsConfirmOpen(true);
-            }}
-          >
-            <UserX className="h-4 w-4" />
-            {t("follow.forceUnfollow.action")}
-          </button>
-        </PopoverContent>
+        <Box asChild w="auto" pad="xs">
+          <PopoverContent align="end">
+            <Surface
+              display="flex"
+              variant="ghost"
+              padding="sm"
+              interactive
+              as="button"
+              w="full"
+              align="center"
+              gap={2}
+              textAlign="left"
+              textStyle="lead"
+              tone="danger"
+              onClick={() => {
+                setIsPopoverOpen(false);
+                setIsConfirmOpen(true);
+              }}
+            >
+              <Box as={UserX} h={4} w={4} />
+              {t("follow.forceUnfollow.action")}
+            </Surface>
+          </PopoverContent>
+        </Box>
       </Popover>
 
       <ActionConfirmDialog

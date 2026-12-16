@@ -6,20 +6,25 @@ import type { RowComponentProps } from "react-window";
 import { useRouter } from "next/router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import dayjs from "dayjs";
 import { useIidxTowerRanking } from "@/hooks/stats/useIidxTowerRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import TowerRankingRow from "./row";
 import { Skeleton } from "@/components/ui/skeleton";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type {
   TowerPeriod,
   TowerType,
   TowerRankingEntry,
 } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 const ITEM_SIZE = 58;
 
@@ -217,10 +222,13 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleRowClick = useCallback((userId: string) => {
-    setSelectedUserId(userId);
-    setIsModalOpen(true);
-  }, [setSelectedUserId, setIsModalOpen]);
+  const handleRowClick = useCallback(
+    (userId: string) => {
+      setSelectedUserId(userId);
+      setIsModalOpen(true);
+    },
+    [setSelectedUserId, setIsModalOpen],
+  );
 
   const rowProps: RowData = useMemo(
     () => ({ rankings: sortedRankings, onRowClick: handleRowClick }),
@@ -228,139 +236,139 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   );
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <Flex direction="col" gap={3}>
+      <Flex direction="col" gap={1}>
+        <Text as="label" textStyle="bodyStrong" tone="muted">
           Period
-        </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
-          {PERIODS.map((p, i) => (
-            <button
-              key={p.value}
-              type="button"
-              onClick={() => handlePeriodChange(p.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                period === p.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
-            >
-              {translate(p.labelKey)}
-            </button>
-          ))}
-        </div>
-      </div>
+        </Text>
+        <SegmentedControl
+          fullWidth
+          label="Period"
+          value={period}
+          onChange={handlePeriodChange}
+          options={PERIODS.map((p) => ({
+            value: p.value,
+            label: translate(p.labelKey),
+          }))}
+        />
+      </Flex>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Flex direction="col" gap={1}>
+        <Text as="label" textStyle="bodyStrong" tone="muted">
           Type
-        </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
-          {TOWER_TYPES.map((t, i) => (
-            <button
-              key={t.value}
-              type="button"
-              onClick={() => handleTypeChange(t.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                towerType === t.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
-            >
-              {translate(t.labelKey)}
-            </button>
-          ))}
-        </div>
-      </div>
+        </Text>
+        <SegmentedControl
+          fullWidth
+          label="Type"
+          value={towerType}
+          onChange={handleTypeChange}
+          options={TOWER_TYPES.map((t) => ({
+            value: t.value,
+            label: translate(t.labelKey),
+          }))}
+        />
+      </Flex>
 
-      <div className="flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
-          aria-label={translate("common.pagination.prev")}
-          onClick={handlePrev}
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </Button>
+      <Flex align="center" gap={2}>
+        <Box asChild h={8} w={8} shrink={0}>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={translate("common.pagination.prev")}
+            onClick={handlePrev}
+          >
+            <Box as={ChevronLeft} h={4} w={4} />
+          </Button>
+        </Box>
 
-        <div className="flex-1 flex items-center justify-center">
+        <Flex flex={1} align="center" justify="center">
           {period === "day" ? (
-            <input
-              type="date"
-              value={selectedDate}
-              max={today}
-              onChange={(e) => handleDateChange(e.target.value)}
-              className="w-full rounded-md border border-bpim-border bg-bpim-surface-2/40 px-2 py-1 text-center text-xs font-bold text-bpim-text focus:outline-none focus:ring-1 focus:ring-bpim-primary"
-            />
+            <Box asChild w="full">
+              <NativeInput
+                type="date"
+                value={selectedDate}
+                max={today}
+                onChange={(e) => handleDateChange(e.target.value)}
+              />
+            </Box>
           ) : (
-            <span className="text-xs font-bold text-bpim-text">{label}</span>
+            <Text textStyle="bodyStrong" tone="default">
+              {label}
+            </Text>
           )}
-        </div>
+        </Flex>
 
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
-          aria-label={translate("common.pagination.next")}
-          onClick={handleNext}
-          disabled={isNextDisabled(period, selectedDate)}
-        >
-          <ChevronRight className="h-4 w-4" />
-        </Button>
-      </div>
+        <Box asChild h={8} w={8} shrink={0}>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={translate("common.pagination.next")}
+            onClick={handleNext}
+            disabled={isNextDisabled(period, selectedDate)}
+          >
+            <Box as={ChevronRight} h={4} w={4} />
+          </Button>
+        </Box>
+      </Flex>
 
       {selfRank > 0 && (
-        <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-md text-bpim-muted">
+        <Surface padding="lg">
+          <Flex align="center" justify="between">
+            <Text as="p" tone="muted">
               {translate("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {translate("ranking.selfRank.people")}
-            </p>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            </Text>
+            <Box textAlign="right">
+              <Text textStyle="body" tone="muted">
                 {translate("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{selfRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Box textStyle="display" numeric tone="default">
+                <Text tone="primary">{selfRank}</Text>
+                <Text ml={0.5} textStyle="lead">
                   {translate("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Text>
+              </Box>
+            </Box>
+          </Flex>
+        </Surface>
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-13 w-full rounded-lg" />
+            <Box asChild key={i} h={13} w="full">
+              <Skeleton shape="control" />
+            </Box>
           ))}
-        </div>
+        </Flex>
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : sortedRankings.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-bpim-border py-12 text-sm text-bpim-muted">
+        <Surface
+          display="flex"
+          variant="outline"
+          padding="xl"
+          align="center"
+          justify="center"
+          textStyle="lead"
+          tone="muted"
+        >
           {translate("towerRanking.noData")}
-        </div>
+        </Surface>
       ) : (
-        <List
-          listRef={listRef}
-          rowComponent={VirtualRow}
-          rowCount={sortedRankings.length}
-          rowHeight={ITEM_SIZE}
-          rowProps={rowProps}
-          defaultHeight={500}
-          overscanCount={5}
-          className="rounded-xl border border-bpim-border"
-          style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
-        />
+        <Surface asChild variant="outline" shape="card">
+          <List
+            listRef={listRef}
+            rowComponent={VirtualRow}
+            rowCount={sortedRankings.length}
+            rowHeight={ITEM_SIZE}
+            rowProps={rowProps}
+            defaultHeight={500}
+            overscanCount={5}
+            style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
+          />
+        </Surface>
       )}
 
       {selectedUserId && (
@@ -371,7 +379,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           viewerRadar={data?.viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

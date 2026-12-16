@@ -12,16 +12,20 @@ import { useMonthlyReviewArena } from "@/hooks/stats/useMonthlyReviewArena";
 import { useMonthlyReviewRadarGrowth } from "@/hooks/stats/useMonthlyReviewRadarGrowth";
 import { useProfile } from "@/hooks/users/useProfile";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import PageNav from "@/components/partials/features/MonthlyReview/PageNav";
 import ShareFab from "@/components/partials/features/MonthlyReview/ShareFab";
 import { ShareDrawerProvider } from "@/components/partials/features/MonthlyReview/ShareFab/context";
 import { periodHeadingOf } from "@/lib/monthly-review/period";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { parseOgpSections, type OgpSectionKey } from "@/lib/monthly-review/ogpSections";
+import {
+  parseOgpSections,
+  type OgpSectionKey,
+} from "@/lib/monthly-review/ogpSections";
 import { buildOgpImageUrl } from "@/lib/monthly-review/ogpUrl";
 import { useRouter } from "next/router";
-import Link from "next/link";
-import { ArrowLeft, User } from "lucide-react";
 import { useState } from "react";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const orbitStyles = `
   @keyframes orbitA { 0%{transform:rotate(0deg) translateX(30px) rotate(0deg)} 100%{transform:rotate(360deg) translateX(30px) rotate(-360deg)} }
@@ -127,40 +131,18 @@ export default function MonthlyReviewPage() {
   const showFullScreenLoading = !router.isReady || loadedRouteKey !== routeKey;
 
   const BackBtn = (
-    <div className="fixed left-4 top-4 z-50 flex items-center gap-2">
-      <button
-        onClick={() => router.back()}
-        className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold backdrop-blur-sm transition-colors hover:bg-white/10"
-        style={{
-          background: "rgba(255,255,255,0.05)",
-          border: "1px solid rgba(255,255,255,0.12)",
-          color: "rgba(255,255,255,0.6)",
-        }}
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back
-      </button>
-      {userIdStr && (
-        <Link
-          href={`/users/${userIdStr}`}
-          className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold backdrop-blur-sm transition-colors hover:bg-white/10"
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            color: "rgba(255,255,255,0.6)",
-          }}
-        >
-          <User className="h-3.5 w-3.5" />
-          {t("monthlyReview.viewThisUsersProfile")}
-        </Link>
-      )}
-    </div>
+    <PageNav
+      onBack={() => router.back()}
+      profileHref={userIdStr ? `/users/${userIdStr}` : undefined}
+    />
   );
 
   // タイトル/descriptionを対象ユーザー・期間の実態に即した内容にする
   // （「先月のまとめ」固定文言ではなく「{ユーザー名}の{期間}の振り返り」等）
   const periodHeading =
-    router.isReady && month ? periodHeadingOf(month, version, granularity) : null;
+    router.isReady && month
+      ? periodHeadingOf(month, version, granularity)
+      : null;
   const pageTitle = periodHeading
     ? profile?.userName
       ? `${profile.userName}の${periodHeading}`
@@ -209,13 +191,21 @@ export default function MonthlyReviewPage() {
 
   if (showFullScreenLoading) {
     return (
-      <div className="fixed inset-0" style={{ background: "#0a0a0f" }}>
+      <Box position="fixed" inset={0} style={{ background: "#0a0a0f" }}>
         {MetaTag}
         <style>{orbitStyles}</style>
         {BackBtn}
         {CalendarBtn}
         <StarfieldBackground count={600} speed={3} twinkle />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center gap-8">
+        <Flex
+          position="relative"
+          z={10}
+          h="full"
+          direction="col"
+          align="center"
+          justify="center"
+          gap={8}
+        >
           <div style={{ position: "relative", width: 80, height: 80 }}>
             <div
               style={{
@@ -299,15 +289,20 @@ export default function MonthlyReviewPage() {
               }))}
             />
           )}
-        </div>
-      </div>
+        </Flex>
+      </Box>
     );
   }
 
   if (isAuthError) {
     return (
-      <div
-        className="fixed inset-0 flex flex-col items-center justify-center gap-3"
+      <Flex
+        position="fixed"
+        inset={0}
+        direction="col"
+        align="center"
+        justify="center"
+        gap={3}
         style={{ background: "#0a0a0f" }}
       >
         {BackBtn}
@@ -315,7 +310,7 @@ export default function MonthlyReviewPage() {
         <p style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.875rem" }}>
           このデータを閲覧する権限がありません
         </p>
-      </div>
+      </Flex>
     );
   }
 

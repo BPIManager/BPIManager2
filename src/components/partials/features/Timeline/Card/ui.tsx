@@ -1,12 +1,17 @@
-﻿import { Swords, Crown } from "lucide-react";
+import { Swords, Crown } from "lucide-react";
 import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const { t } = useTranslation();
@@ -21,72 +26,75 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const isCurrentlyLosing = hasViewerScore && vsEx < 0;
 
   return (
-    <div
-      className={cn(
-        "p-3 border-b transition-all duration-200",
+    <Surface
+      variant="divided"
+      padding="md"
+      tint={
         isOvertaken
-          ? "bg-bpim-danger/10 border-red-900/50"
+          ? "alert"
           : isCurrentlyLosing
-            ? "bg-bpim-danger/5 border-red-900/30"
+            ? "danger"
             : isCurrentlyWinning
-              ? "bg-green-500/5 border-green-900/30"
-              : "bg-bpim-bg/60 border-bpim-border",
-      )}
+              ? "success"
+              : "none"
+      }
     >
-      <div className="grid grid-cols-[auto_1fr] gap-3">
+      <Grid cols="[auto_1fr]" gap={3}>
         <div>
           <Link href={`/rivals/${entry.userId}`}>
-            <Avatar className="h-8 w-8 border border-bpim-border">
-              <AvatarImage src={entry.profileImage ?? ""} />
-              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              name={entry.userName}
+              src={entry.profileImage}
+              size={8}
+            />
           </Link>
         </div>
 
-        <div className="min-w-0">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs">
-                <Link
-                  href={`/rivals/${entry.userId}`}
-                  className="font-bold text-bpim-text hover:underline truncate max-w-30"
+        <Box minW={0}>
+          <Flex direction="col" gap={1.5}>
+            <Flex align="center" justify="between">
+              <Flex align="center" gap={2} textStyle="body">
+                <TextLink
+                  asChild
+                  textStyle="strong"
+                  tone="default"
+                  truncate
+                  maxW={30}
                 >
-                  {entry.userName}
-                </Link>
+                  <Link href={`/rivals/${entry.userId}`}>{entry.userName}</Link>
+                </TextLink>
 
                 {isCurrentlyLosing && (
-                  <Badge
-                    variant="destructive"
-                    className="h-4 px-1.5 text-[9px] rounded-full gap-1"
-                  >
-                    <Swords className="h-2.5 w-2.5" /> {t("rivals.card.lose")}
+                  <Badge variant="danger">
+                    <Swords aria-hidden /> {t("rivals.card.lose")}
                   </Badge>
                 )}
                 {isCurrentlyWinning && (
-                  <Badge className="h-4 px-1.5 text-[9px] rounded-full gap-1 bg-green-600 hover:bg-green-600 text-bpim-text border-none">
-                    <Crown className="h-2.5 w-2.5" /> {t("rivals.card.win")}
+                  <Badge variant="success">
+                    <Crown aria-hidden /> {t("rivals.card.win")}
                   </Badge>
                 )}
-              </div>
-              <span className="text-[10px] text-bpim-muted">
+              </Flex>
+              <Text textStyle="caption" tone="muted">
                 {dayjs(entry.lastPlayed).fromNow()}
-              </span>
-            </div>
+              </Text>
+            </Flex>
 
-            <div className="flex flex-col gap-2 rounded-md border border-bpim-border bg-bpim-bg/40 p-2">
-              <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-bold text-bpim-text">
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="md"
+              direction="col"
+              gap={2}
+            >
+              <Flex align="center" justify="between">
+                <Text truncate textStyle="bodyStrong" tone="default">
                   {entry.title}
-                </span>
-                <span
-                  className={cn(
-                    "px-1.5 py-0.5 rounded-sm text-[9px] font-bold text-bpim-text uppercase",
-                    diffColors[entry.difficulty] || "bg-slate-700",
-                  )}
-                >
+                </Text>
+                <DifficultyChip difficulty={entry.difficulty} shape="label">
                   {entry.difficulty}
-                </span>
-              </div>
+                </DifficultyChip>
+              </Flex>
 
               <ComparisonRow
                 label="BPI"
@@ -106,11 +114,11 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 diff={vsEx}
                 color="text-bpim-text"
               />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Surface>
+          </Flex>
+        </Box>
+      </Grid>
+    </Surface>
   );
 };
 
@@ -135,48 +143,50 @@ const ComparisonRow = ({
   const hasViewer = viewerValue !== undefined;
 
   return (
-    <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1 items-center w-full font-mono">
-      <span className="text-[9px] font-bold text-bpim-muted">{label}</span>
+    <Grid
+      cols="[28px_1.5fr_1fr_1fr_1.2fr]"
+      gap={1}
+      align="center"
+      w="full"
+      numeric
+    >
+      <Text textStyle="label" tone="muted">
+        {label}
+      </Text>
 
-      <span className={cn("text-[11px] font-bold text-right", color)}>
+      <Text textStyle="bodyStrong" textAlign="right" className={color}>
         {format(oppValue)}
-      </span>
+      </Text>
 
-      <div className="flex justify-end text-bpim-success">
+      <Flex justify="end" tone="success">
         {oppGrowth && oppGrowth > 0 ? (
-          <span className="text-[9px] font-bold">+{format(oppGrowth)}</span>
+          <Text textStyle="label">+{format(oppGrowth)}</Text>
         ) : (
-          <span className="text-[9px] opacity-20">-</span>
+          <Text textStyle="caption" dim="max">
+            -
+          </Text>
         )}
-      </div>
+      </Flex>
 
-      <span
-        className={cn(
-          "text-[11px] font-bold text-right",
-          hasViewer ? "text-bpim-muted" : "text-bpim-subtle",
-        )}
+      <Text
+        textStyle="bodyStrong"
+        tone={hasViewer ? "muted" : "subtle"}
+        textAlign="right"
       >
         {hasViewer ? format(viewerValue) : "---"}
-      </span>
+      </Text>
 
-      <div className="flex justify-end">
+      <Flex justify="end">
         {hasViewer ? (
-          <span
-            className={cn(
-              "inline-flex items-center justify-center h-3.5 min-w-9.5 px-1 rounded-sm text-[10px] font-bold border",
-              (diff ?? 0) >= 0
-                ? "border-green-900 text-bpim-success bg-green-500/5"
-                : "border-red-900 text-bpim-danger bg-bpim-danger/5",
-            )}
-          >
+          <Badge variant={(diff ?? 0) >= 0 ? "success" : "danger"}>
             {(diff ?? 0) >= 0 ? "+" : ""}
             {format(diff ?? 0)}
-          </span>
+          </Badge>
         ) : (
-          <div className="w-9.5" />
+          <Box w={9.5} />
         )}
-      </div>
-    </div>
+      </Flex>
+    </Grid>
   );
 };
 

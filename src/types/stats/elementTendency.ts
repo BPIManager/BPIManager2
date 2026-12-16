@@ -41,6 +41,12 @@ export interface TendencySong extends SongWithScore {
   contribution: SongContribution;
 }
 
+/** 傾向を比べる相手のユーザー */
+export interface TendencyCompareTarget {
+  userId: string;
+  name?: string;
+}
+
 export interface ElementTendencyResponse {
   version: string;
   elements: ElementTendency[];

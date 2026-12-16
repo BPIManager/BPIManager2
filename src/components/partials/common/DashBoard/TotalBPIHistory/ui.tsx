@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import {
   ComposedChart,
   Line,
@@ -12,15 +12,25 @@ import {
   Rectangle,
 } from "recharts";
 import { ChartSplineIcon } from "lucide-react";
-import { BpiHistoryItem, BpiHistoryUpdatedSong } from "@/types/stats/bpiHistory";
+import {
+  BpiHistoryItem,
+  BpiHistoryUpdatedSong,
+} from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import TotalBpiHistorySkeleton from "@/components/partials/common/DashBoard/TotalBPIHistory/skeleton";
 import RatchetHistoryDialog from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
-import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface UpdateBarProps {
   payload?: { rivalBpi?: number; updateCount: number };
@@ -68,105 +78,125 @@ const HistoryTooltip = ({
   const isComparison = data.rivalBpi !== undefined;
 
   return (
-    <div className="min-w-50 max-w-75 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <div className="flex flex-col gap-1">
-        <p className="text-[10px] font-bold text-bpim-muted">{label}</p>
+    <Surface variant="floating" padding="md" minW={50} maxW={75}>
+      <Flex direction="col" gap={1}>
+        <Text as="p" textStyle="label" tone="muted">
+          {label}
+        </Text>
 
         {isComparison ? (
           <>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-bpim-primary">
+            <Flex align="center" justify="between">
+              <Text textStyle="bodyStrong" tone="primary">
                 {myName}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-primary">
+              </Text>
+              <Text textStyle="heading" numeric tone="primary">
                 {data.myBpi?.toFixed(2)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-bpim-warning">
+              </Text>
+            </Flex>
+            <Flex align="center" justify="between">
+              <Text textStyle="bodyStrong" tone="warning">
                 {rivalName}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-warning">
+              </Text>
+              <Text textStyle="heading" numeric tone="warning">
                 {data.rivalBpi?.toFixed(2)}
-              </span>
-            </div>
-            <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] text-bpim-muted">{t("dashboard.bpiHistory.diff")}</span>
-              <span
-                className={cn(
-                  "font-mono text-xs font-bold",
+              </Text>
+            </Flex>
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
+            <Flex align="center" justify="between">
+              <Text textStyle="caption" tone="muted">
+                {t("dashboard.bpiHistory.diff")}
+              </Text>
+              <Text
+                textStyle="bodyStrong"
+                numeric
+                tone={
                   (data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0
-                    ? "text-bpim-success"
-                    : "text-bpim-danger",
-                )}
+                    ? "success"
+                    : "danger"
+                }
               >
                 {(data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0 ? "+" : ""}
                 {((data.myBpi ?? 0) - (data.rivalBpi ?? 0)).toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           </>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-bold text-bpim-primary">
+            <Flex align="center" justify="between" gap={4}>
+              <Text as="p" textStyle="heading" tone="primary">
                 {t("dashboard.bpiHistory.totalBpi")}: {data.myBpi?.toFixed(2)}
-              </p>
-              <span className="text-[10px] text-bpim-muted">
-                {t("dashboard.bpiHistory.cumulative")}: {data.count}{t("dashboard.songUnit")}
-              </span>
-            </div>
+              </Text>
+              <Text textStyle="caption" tone="muted">
+                {t("dashboard.bpiHistory.cumulative")}: {data.count}
+                {t("dashboard.songUnit")}
+              </Text>
+            </Flex>
             {data.updateCount > 0 && (
               <>
-                <div className="my-2 h-px w-full bg-bpim-overlay/60" />
-                <p className="text-[10px] font-bold text-bpim-success">
+                <Swatch paint="track" shape="square" h="px" w="full" />
+                <Text as="p" textStyle="label" tone="success">
                   UPDATED: {data.updateCount} items
-                </p>
-                <div className="flex max-h-30 w-full flex-col gap-1 overflow-y-auto pr-1">
+                </Text>
+                <Flex
+                  maxH={30}
+                  w="full"
+                  direction="col"
+                  gap={1}
+                  overflowY="auto"
+                  padR="xs"
+                >
                   {data.updatedSongs?.map((song, idx) => {
                     const bpiDiff = song.newBpi - (song.prevBpi ?? song.newBpi);
                     return (
-                      <div key={idx} className="flex flex-col">
-                        <p className="text-[10px] text-bpim-text/70">
+                      <Flex key={idx} direction="col">
+                        <Text as="p" textStyle="caption" tone="default">
                           • {song.title}
-                        </p>
-                        <div className="flex items-center gap-1 pl-2.5 font-mono text-[10px] text-bpim-muted">
+                        </Text>
+                        <Flex
+                          align="center"
+                          gap={1}
+                          padL="sm"
+                          textStyle="caption"
+                          numeric
+                          tone="muted"
+                        >
                           <span>
                             {song.prevExScore ?? "-"} → {song.newExScore}
                           </span>
-                          <span className="text-bpim-text/40">/</span>
+                          <Text tone="muted">/</Text>
                           <span>
-                            {song.prevBpi?.toFixed(2) ?? "-"} → {song.newBpi.toFixed(2)}
+                            {song.prevBpi?.toFixed(2) ?? "-"} →{" "}
+                            {song.newBpi.toFixed(2)}
                           </span>
                           {song.prevBpi !== null && (
-                            <span
-                              className={cn(
-                                "font-bold",
+                            <Text
+                              textStyle="strong"
+                              tone={
                                 bpiDiff > 0
-                                  ? "text-bpim-success"
+                                  ? "success"
                                   : bpiDiff < 0
-                                    ? "text-bpim-danger"
-                                    : "text-bpim-muted",
-                              )}
+                                    ? "danger"
+                                    : "muted"
+                              }
                             >
                               ({bpiDiff > 0 ? "+" : ""}
                               {bpiDiff.toFixed(2)})
-                            </span>
+                            </Text>
                           )}
-                        </div>
-                      </div>
+                        </Flex>
+                      </Flex>
                     );
                   })}
-                </div>
+                </Flex>
               </>
             )}
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
-
 
 const DEFAULT_WINDOW: Record<StatsGroupBy, number> = {
   day: 30,
@@ -283,162 +313,148 @@ const TotalBpiHistoryChart = ({
   };
 
   return (
-    <DashCard className="h-105 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {TITLE_MAP[groupBy]}
-        </h3>
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="transition-transform active:scale-90"
-            title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-            onClick={() => ratchetHistory.onOpenChange(true)}
-          >
-            <ChartSplineIcon className="size-4" />
-          </Button>
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                className={`px-2 py-0.5 transition-colors ${
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {rivalData && (
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <div className="h-0.5 w-3 bg-bpim-primary" />
-                <span className="text-xs font-bold text-bpim-primary">
-                  {effectiveMyName}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-                <span className="text-xs font-bold text-bpim-warning">
-                  {effectiveRivalName}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-      <div className="flex-1 w-full min-h-0">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={chartData}
-            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
-          >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke={c.grid}
-              vertical={false}
-            />
-            <XAxis
-              dataKey="date"
-              ticks={ticks}
-              tickFormatter={formatDate}
-              stroke={c.muted}
-              fontSize={10}
-              tickLine={false}
-              axisLine={false}
-              minTickGap={20}
-            />
-            <YAxis
-              domain={["dataMin - 1", "dataMax + 1"]}
-              stroke={c.muted}
-              fontSize={10}
-              tickFormatter={(v) => v.toFixed(1)}
-              axisLine={false}
-              tickLine={false}
-              width={40}
-            />
-            <YAxis yAxisId="right" hide />
+    <Flex asChild h={105} direction="col">
+      <DashCard gap={4}>
+        <Box asChild shrink={0} align="start">
+          <CardHeader
+            title={TITLE_MAP[groupBy]}
+            actions={
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+                  onClick={() => ratchetHistory.onOpenChange(true)}
+                >
+                  <Box as={ChartSplineIcon} size={4} />
+                </Button>
+                <SegmentedControl
+                  size="sm"
+                  label={TITLE_MAP[groupBy]}
+                  value={groupBy}
+                  onChange={onGroupByChange}
+                  options={GROUP_BY_OPTIONS}
+                />
+                {rivalData && (
+                  <RivalLegend
+                    marker="line"
+                    myName={effectiveMyName}
+                    rivalName={effectiveRivalName}
+                  />
+                )}
+              </>
+            }
+          />
+        </Box>
+        <Box flex={1} w="full" minH={0}>
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              data={chartData}
+              margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={c.grid}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="date"
+                ticks={ticks}
+                tickFormatter={formatDate}
+                stroke={c.muted}
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                minTickGap={20}
+              />
+              <YAxis
+                domain={["dataMin - 1", "dataMax + 1"]}
+                stroke={c.muted}
+                fontSize={10}
+                tickFormatter={(v) => v.toFixed(1)}
+                axisLine={false}
+                tickLine={false}
+                width={40}
+              />
+              <YAxis yAxisId="right" hide />
 
-            <Tooltip
-              content={(props) => (
-                <HistoryTooltip
-                  active={props.active}
-                  payload={
-                    props.payload as
-                      | ReadonlyArray<{ payload: ChartDataPoint }>
-                      | undefined
-                  }
-                  label={props.label}
-                  myName={effectiveMyName}
-                  rivalName={effectiveRivalName}
+              <Tooltip
+                content={(props) => (
+                  <HistoryTooltip
+                    active={props.active}
+                    payload={
+                      props.payload as
+                        | ReadonlyArray<{ payload: ChartDataPoint }>
+                        | undefined
+                    }
+                    label={props.label}
+                    myName={effectiveMyName}
+                    rivalName={effectiveRivalName}
+                  />
+                )}
+                cursor={{ stroke: c.grid }}
+              />
+
+              {!rivalData && (
+                <Bar
+                  yAxisId="right"
+                  dataKey="updateCount"
+                  barSize={4}
+                  shape={<UpdateBar primaryColor={c.primary} />}
                 />
               )}
-              cursor={{ stroke: c.grid }}
-            />
 
-            {!rivalData && (
-              <Bar
-                yAxisId="right"
-                dataKey="updateCount"
-                barSize={4}
-                shape={<UpdateBar primaryColor={c.primary} />}
-              />
-            )}
-
-            <Line
-              type="monotone"
-              dataKey="myBpi"
-              stroke={c.primary}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{
-                r: 4,
-                fill: c.surface,
-                stroke: c.primary,
-                strokeWidth: 2,
-              }}
-              connectNulls
-              animationDuration={1000}
-            />
-
-            {rivalData && (
               <Line
                 type="monotone"
-                dataKey="rivalBpi"
-                stroke={c.warning}
+                dataKey="myBpi"
+                stroke={c.primary}
                 strokeWidth={2}
                 dot={false}
-                strokeDasharray="5 5"
+                activeDot={{
+                  r: 4,
+                  fill: c.surface,
+                  stroke: c.primary,
+                  strokeWidth: 2,
+                }}
                 connectNulls
-                animationDuration={1200}
+                animationDuration={1000}
               />
-            )}
 
-            <Brush
-              dataKey="date"
-              height={20}
-              stroke={c.grid}
-              fill={c.surface}
-              startIndex={startIndex}
-              tickFormatter={() => ""}
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
-      </div>
+              {rivalData && (
+                <Line
+                  type="monotone"
+                  dataKey="rivalBpi"
+                  stroke={c.warning}
+                  strokeWidth={2}
+                  dot={false}
+                  strokeDasharray="5 5"
+                  connectNulls
+                  animationDuration={1200}
+                />
+              )}
 
-      <RatchetHistoryDialog
-        isOpen={ratchetHistory.isOpen}
-        onOpenChange={ratchetHistory.onOpenChange}
-        data={ratchetHistory.data}
-        isLoading={ratchetHistory.isLoading}
-        groupBy={ratchetHistory.groupBy}
-        onGroupByChange={ratchetHistory.onGroupByChange}
-      />
-    </DashCard>
+              <Brush
+                dataKey="date"
+                height={20}
+                stroke={c.grid}
+                fill={c.surface}
+                startIndex={startIndex}
+                tickFormatter={() => ""}
+              />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </Box>
+
+        <RatchetHistoryDialog
+          isOpen={ratchetHistory.isOpen}
+          onOpenChange={ratchetHistory.onOpenChange}
+          data={ratchetHistory.data}
+          isLoading={ratchetHistory.isLoading}
+          groupBy={ratchetHistory.groupBy}
+          onGroupByChange={ratchetHistory.onGroupByChange}
+        />
+      </DashCard>
+    </Flex>
   );
 };
 

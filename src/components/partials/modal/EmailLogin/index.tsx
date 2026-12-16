@@ -2,21 +2,22 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, Mail } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Turnstile from "@/components/partials/common/Turnstile";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { requestEmailLink, requestMagicLink } from "@/services/swr/auth/linkedAccounts";
+import {
+  requestEmailLink,
+  requestMagicLink,
+} from "@/services/swr/auth/linkedAccounts";
 import { isValidEmail, normalizeEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /**
  * login: 未ログインでのマジックリンク送信（サインイン兼新規登録）
@@ -116,42 +117,57 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-        <DialogHeader className="border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-bpim-muted" />
-            <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-              {t(TITLE_KEYS[mode])}
-            </DialogTitle>
-          </div>
-          <DialogDescription className="sr-only">{t(DESC_KEYS[mode])}</DialogDescription>
-        </DialogHeader>
-
-        {status === "sent" ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
-            <Check className="h-8 w-8 text-bpim-success" />
-            <p className="text-sm font-bold text-bpim-text">{t("email.modal.sentTitle")}</p>
-            <p className="text-xs leading-relaxed text-bpim-muted">{t("email.modal.sentBody")}</p>
-            <Button
-              variant="outline"
-              className="mt-2 h-10 rounded-xl"
-              onClick={() => handleOpenChange(false)}
-            >
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={handleOpenChange}
+      icon={<Box as={Mail} h={5} w={5} tone="muted" />}
+      title={t(TITLE_KEYS[mode])}
+      description={t(DESC_KEYS[mode])}
+    >
+      {status === "sent" ? (
+        <Flex
+          direction="col"
+          align="center"
+          gap={3}
+          padX="xl"
+          padY="2xl"
+          textAlign="center"
+        >
+          <Box as={Check} h={8} w={8} tone="success" />
+          <Text as="p" textStyle="heading" tone="default">
+            {t("email.modal.sentTitle")}
+          </Text>
+          <Text as="p" textStyle="body" prose tone="muted">
+            {t("email.modal.sentBody")}
+          </Text>
+          <Box asChild h={10}>
+            <Button variant="outline" onClick={() => handleOpenChange(false)}>
               OK
             </Button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 px-6 py-6">
-            <p className="text-xs leading-relaxed text-bpim-muted">{t(DESC_KEYS[mode])}</p>
+          </Box>
+        </Flex>
+      ) : (
+        <Flex
+          as="form"
+          onSubmit={handleSubmit}
+          direction="col"
+          gap={4}
+          pad="xl"
+        >
+          <Text as="p" textStyle="body" prose tone="muted">
+            {t(DESC_KEYS[mode])}
+          </Text>
 
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="email-login-input"
-                className="text-[11px] font-bold uppercase text-bpim-muted"
-              >
-                {t("email.modal.label")}
-              </label>
+          <Flex direction="col" gap={2}>
+            <Text
+              as="label"
+              htmlFor="email-login-input"
+              textStyle="bodyStrong"
+              tone="muted"
+            >
+              {t("email.modal.label")}
+            </Text>
+            <Box asChild h={10}>
               <Input
                 id="email-login-input"
                 type="email"
@@ -159,26 +175,33 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-10 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500"
               />
-            </div>
+            </Box>
+          </Flex>
 
-            <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
+          <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
 
-            {errorMessage && (
-              <div role="alert" className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger">{errorMessage}</div>
-            )}
-
-            <Button
-              type="submit"
-              disabled={status === "sending"}
-              className="h-11 rounded-xl font-bold"
+          {errorMessage && (
+            <Surface
+              variant="danger"
+              padding="lg"
+              role="alert"
+              textStyle="bodyStrong"
+              tone="danger"
             >
-              {status === "sending" ? t("email.modal.sending") : t("email.modal.submit")}
+              {errorMessage}
+            </Surface>
+          )}
+
+          <Box asChild h={11} textStyle="strong">
+            <Button type="submit" disabled={status === "sending"}>
+              {status === "sending"
+                ? t("email.modal.sending")
+                : t("email.modal.submit")}
             </Button>
-          </form>
-        )}
-      </DialogContent>
-    </Dialog>
+          </Box>
+        </Flex>
+      )}
+    </ResponsiveSheet>
   );
 }

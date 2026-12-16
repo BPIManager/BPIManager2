@@ -1,6 +1,12 @@
 import { ReactNode } from "react";
 import { Sparkles, Swords, ListMusic, Shuffle } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const FeatureRow = ({
   icon,
@@ -11,60 +17,80 @@ const FeatureRow = ({
   title: string;
   description: string;
 }) => (
-  <div className="flex items-start gap-3 rounded-lg border border-bpim-border bg-bpim-surface/50 p-3">
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-bpim-primary/10 text-bpim-primary">
+  <Surface display="flex" padding="md" align="start" gap={3}>
+    <Swatch
+      display="flex"
+      paint="primarySoft"
+      shape="bar"
+      h={8}
+      w={8}
+      shrink={0}
+      align="center"
+      justify="center"
+      tone="primary"
+    >
       {icon}
-    </div>
-    <div className="flex flex-col">
-      <span className="text-sm font-bold text-bpim-text">{title}</span>
-      <span className="mt-0.5 text-xs leading-relaxed text-bpim-muted">
+    </Swatch>
+    <Flex gap={0.5} direction="col">
+      <Text textStyle="heading" tone="default">
+        {title}
+      </Text>
+      <Text textStyle="body" prose tone="muted">
         {description}
-      </span>
-    </div>
-  </div>
+      </Text>
+    </Flex>
+  </Surface>
 );
 
 const AccessibleSection = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-5 rounded-xl border border-bpim-border bg-bpim-surface-2/30 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-4">
-        <div className="flex shrink-0 items-center justify-center rounded-xl bg-bpim-primary/10 p-3 text-bpim-primary shadow-inner">
-          <Sparkles className="h-6 w-6" />
-        </div>
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
+      <Flex align="center" gap={4}>
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="md"
+          shrink={0}
+          align="center"
+          justify="center"
+          tone="primary"
+        >
+          <Box as={Sparkles} h={6} w={6} />
+        </Surface>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <Text textStyle="label" tone="primary">
             {t("login.accessible.tag")}
-          </span>
-          <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
+          </Text>
+          <Text as="h3" textStyle="display" tone="default">
             {t("login.accessible.title")}
-          </h3>
+          </Text>
         </div>
-      </div>
+      </Flex>
 
-      <p className="text-sm leading-relaxed text-bpim-muted">
+      <Text as="p" textStyle="lead" prose tone="muted">
         {t("login.accessible.desc")}
-      </p>
+      </Text>
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <Grid gap={3} cols={{ md: 3 }}>
         <FeatureRow
-          icon={<Swords className="h-4 w-4" />}
+          icon={<Box as={Swords} h={4} w={4} />}
           title={t("login.accessible.feature1.title")}
           description={t("login.accessible.feature1.desc")}
         />
         <FeatureRow
-          icon={<ListMusic className="h-4 w-4" />}
+          icon={<Box as={ListMusic} h={4} w={4} />}
           title={t("login.accessible.feature2.title")}
           description={t("login.accessible.feature2.desc")}
         />
         <FeatureRow
-          icon={<Shuffle className="h-4 w-4" />}
+          icon={<Box as={Shuffle} h={4} w={4} />}
           title={t("login.accessible.feature3.title")}
           description={t("login.accessible.feature3.desc")}
         />
-      </div>
-    </div>
+      </Grid>
+    </Surface>
   );
 };
 

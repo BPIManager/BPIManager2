@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Check, Plus, Settings2 } from "lucide-react";
@@ -7,12 +7,12 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
+import LoginDialog from "@/components/partials/modal/LoginDialog";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
-import { cn } from "@/lib/utils";
 import { UserRelationship } from "@/types/users/profile";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const FollowSection = ({
   relationship,
@@ -32,20 +32,24 @@ const FollowSection = ({
   const { fbUser } = useUser();
   const { t } = useTranslation();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const isLoggedIn = !!fbUser?.uid;
   const isMe = useIsOwnProfile(userId);
 
   if (isMe) {
     return (
       <>
-        <Button
-          onClick={() => setIsSettingsOpen(true)}
-          variant="outline"
-          className={cn("w-full rounded-full font-bold h-9", className)}
-        >
-          <Settings2 className="mr-2 h-4 w-4" />
-          {t("common.edit")}
-        </Button>
+        <Box asChild w="full" textStyle="strong" h={9}>
+          <Button
+            shape="pill"
+            onClick={() => setIsSettingsOpen(true)}
+            variant="outline"
+            className={className}
+          >
+            <Box as={Settings2} h={4} w={4} />
+            {t("common.edit")}
+          </Button>
+        </Box>
         <AccountSettings
           isOpen={isSettingsOpen}
           onClose={() => setIsSettingsOpen(false)}
@@ -57,11 +61,11 @@ const FollowSection = ({
   const renderButtonContent = () => (
     <>
       {isUpdating ? (
-        <LoadingSpinner size="sm" className="mr-2" />
+        <LoadingSpinner size="sm" />
       ) : relationship.isFollowing ? (
-        <Check className="mr-2 h-4 w-4" />
+        <Box as={Check} h={4} w={4} />
       ) : (
-        <Plus className="mr-2 h-4 w-4" />
+        <Box as={Plus} h={4} w={4} />
       )}
       {relationship.isFollowing
         ? t("followSection.following")
@@ -70,60 +74,47 @@ const FollowSection = ({
   );
 
   return (
-    <div className="flex flex-col items-center gap-2 w-full">
+    <Flex direction="col" align="center" gap={2} w="full">
       {isLoggedIn ? (
-        <Button
-          onClick={onToggle}
-          disabled={isUpdating}
-          className={cn(
-            "w-full rounded-full font-bold h-9 transition-all",
-            relationship.isFollowing
-              ? "bg-bpim-success text-bpim-bg hover:bg-bpim-success/80"
-              : "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-            className,
-          )}
-        >
-          {renderButtonContent()}
-        </Button>
+        <Box asChild w="full" textStyle="strong" h={9}>
+          <Button
+            variant={relationship.isFollowing ? "success" : "default"}
+            shape="pill"
+            onClick={onToggle}
+            disabled={isUpdating}
+            className={className}
+          >
+            {renderButtonContent()}
+          </Button>
+        </Box>
       ) : (
-        <Dialog>
-          <DialogTrigger asChild>
+        <>
+          <Box asChild w="full" textStyle="strong" h={9}>
             <Button
-              className={cn(
-                "w-full rounded-full font-bold h-9",
-                "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-                className,
-              )}
+              shape="pill"
+              onClick={() => setIsLoginOpen(true)}
+              className={className}
             >
               {renderButtonContent()}
             </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-md border-none bg-transparent p-0 shadow-none outline-none">
-            <LoginRequiredCard isModal />
-          </DialogContent>
-        </Dialog>
+          </Box>
+          <LoginDialog
+            isOpen={isLoginOpen}
+            onClose={() => setIsLoginOpen(false)}
+          />
+        </>
       )}
 
       {!onModal && (
-        <div className="flex justify-center h-5">
+        <Flex justify="center" h={5}>
           {relationship.isMutual ? (
-            <Badge
-              variant="secondary"
-              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-[10px]"
-            >
-              {t("followSection.mutual")}
-            </Badge>
+            <Badge variant="accent">{t("followSection.mutual")}</Badge>
           ) : relationship.isFollowedBy ? (
-            <Badge
-              variant="secondary"
-              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-[10px]"
-            >
-              {t("followSection.followedBy")}
-            </Badge>
+            <Badge variant="accent">{t("followSection.followedBy")}</Badge>
           ) : null}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 

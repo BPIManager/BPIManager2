@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ZoomIn, ZoomOut } from "lucide-react";
+import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface StepControl {
   step: number;
@@ -19,31 +22,35 @@ const HistogramStepControl = ({
 }: StepControl) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center rounded-md border border-bpim-border">
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={onStepCoarser}
-        disabled={!canStepCoarser}
-        className="rounded-r-none border-r border-bpim-border"
-        title={t("dashboard.distribution.zoomOut")}
-      >
-        <ZoomOut />
-      </Button>
-      <span className="px-2 text-xs font-bold text-bpim-muted tabular-nums">
+    <Surface display="flex" variant="outline" align="center">
+      <Box asChild rule="right">
+        <Button
+          shape="square"
+          variant="ghost"
+          size="icon-sm"
+          onClick={onStepCoarser}
+          disabled={!canStepCoarser}
+          title={t("dashboard.distribution.zoomOut")}
+        >
+          <ZoomOut />
+        </Button>
+      </Box>
+      <Text padX="sm" textStyle="bodyStrong" numeric tone="muted">
         {step}
-      </span>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={onStepFiner}
-        disabled={!canStepFiner}
-        className="rounded-l-none border-l border-bpim-border"
-        title={t("dashboard.distribution.zoomIn")}
-      >
-        <ZoomIn />
-      </Button>
-    </div>
+      </Text>
+      <Box asChild rule="left">
+        <Button
+          shape="square"
+          variant="ghost"
+          size="icon-sm"
+          onClick={onStepFiner}
+          disabled={!canStepFiner}
+          title={t("dashboard.distribution.zoomIn")}
+        >
+          <ZoomIn />
+        </Button>
+      </Box>
+    </Surface>
   );
 };
 

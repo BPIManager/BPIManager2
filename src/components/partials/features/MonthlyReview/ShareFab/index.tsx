@@ -48,11 +48,13 @@ const ShareFab = ({
   const { t } = useTranslation();
   const { open, setOpen } = useShareDrawer();
   // 新しい組み合わせのPNGを取りに行くたびスケルトンに戻さないよう、読み込み完了したURLを state にしてレンダー中に比較する。
-   // useEffect+setState は無駄な再レンダーを招くため避ける。
+  // useEffect+setState は無駄な再レンダーを招くため避ける。
   const [loadedPreviewUrl, setLoadedPreviewUrl] = useState<string | null>(null);
 
   const pageUrl =
-    typeof window !== "undefined" ? `${window.location.origin}${router.asPath}` : "";
+    typeof window !== "undefined"
+      ? `${window.location.origin}${router.asPath}`
+      : "";
 
   // OGP画像の見出しと同じ文言にして、ツイート本文と添付画像で表現が食い違わないようにする
   const heading = periodHeadingOf(month, version, granularity);
@@ -63,7 +65,9 @@ const ShareFab = ({
     switch (key) {
       case "topSongs": {
         const top = topSongs?.topBpiSongs[0];
-        return top ? `🎵 BPIトップ: ${top.title}（BPI ${top.bpi.toFixed(2)}）` : null;
+        return top
+          ? `🎵 BPIトップ: ${top.title}（BPI ${top.bpi.toFixed(2)}）`
+          : null;
       }
       case "radar": {
         if (!radarGrowth || radarGrowth.length === 0) return null;

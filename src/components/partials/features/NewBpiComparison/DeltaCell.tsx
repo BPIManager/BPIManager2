@@ -1,22 +1,19 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 新方式BPI−現行BPIの差分を色付きで表示する。値はBPIそのものの差分。 */
 export default function DeltaCell({ delta }: { delta: number | null }) {
   const { t } = useTranslation();
   if (delta === null) {
-    return <span className="text-muted-foreground">{t("newBpi.table.noParam")}</span>;
+    return <Text tone="muted">{t("newBpi.table.noParam")}</Text>;
   }
   return (
-    <span
-      className={cn(
-        "font-bold",
-        delta > 0 && "text-emerald-600 dark:text-emerald-400",
-        delta < 0 && "text-rose-600 dark:text-rose-400",
-      )}
+    <Text
+      textStyle="strong"
+      tone={delta < 0 ? "danger" : delta > 0 ? "success" : undefined}
     >
       {delta > 0 ? "+" : ""}
       {delta.toFixed(2)}
-    </span>
+    </Text>
   );
 }

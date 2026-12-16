@@ -1,16 +1,27 @@
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import { useMemo, useState } from "react";
 import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
 import { ContributionList } from "./list";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import { SKILL_COLOR, GROUP_BY_VALUES, ListGranularity, ContributionSortOrder } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  GROUP_BY_VALUES,
+  ListGranularity,
+  ContributionSortOrder,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface Props {
   isOpen: boolean;
@@ -94,126 +105,127 @@ export const RatchetHistoryDialog = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden md:max-w-2xl md:max-h-[85svh]"
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      title={t("dashboard.currentBpi.ratchetHistory.title")}
+      size="xl"
+      height="tall"
+      gap={0}
+      padded={false}
+    >
+      <Flex
+        wrap="wrap"
+        align="center"
+        justify="between"
+        gap={2}
+        padX="lg"
+        padT="md"
       >
-        <DialogHeader className="shrink-0 border-b border-bpim-border px-4 pt-4 pb-3">
-          <DialogTitle>
-            {t("dashboard.currentBpi.ratchetHistory.title")}
-          </DialogTitle>
-        </DialogHeader>
+        <SegmentedControl
+          size="sm"
+          label={t("dashboard.bpiHistory.day")}
+          value={groupBy}
+          onChange={onGroupByChange}
+          options={GROUP_BY_OPTIONS}
+        />
 
-        <div className="shrink-0 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                className={cn(
-                  "px-2 py-1 transition-colors",
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <Flex align="center" gap={4}>
+          <Flex align="center" gap={1.5}>
+            <LegendMark kind="dash" tone="warning" />
+            <Text textStyle="bodyStrong" tone="warning">
+              {rawLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <Swatch paint="primary" shape="square" h={0.5} w={3} />
+            <Text textStyle="bodyStrong" tone="primary">
+              {ratchetedLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <Flex h={2.5} w={3} align="end" gap={0.5}>
+              <Swatch paint="success" shape="bar" h="full" w={1} />
+              <Swatch paint="danger" shape="bar" h={1} w={1} />
+            </Flex>
+            <Text textStyle="bodyStrong" tone="muted">
+              {rawDeltaLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <LegendMark kind="dotted" color={SKILL_COLOR} />
+            <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
+              {skillLabel}
+            </Text>
+          </Flex>
+        </Flex>
+      </Flex>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-              <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-              <span className="text-xs font-bold text-bpim-warning">
-                {rawLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="h-0.5 w-3 bg-bpim-primary" />
-              <span className="text-xs font-bold text-bpim-primary">
-                {ratchetedLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="flex h-2.5 w-3 items-end gap-0.5">
-                <div className="h-full w-1 rounded-sm bg-bpim-success/60" />
-                <div className="h-1 w-1 rounded-sm bg-bpim-danger/60" />
-              </div>
-              <span className="text-xs font-bold text-bpim-muted">
-                {rawDeltaLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div
-                className="h-0.5 w-3 border-t-2 border-dotted"
-                style={{ borderColor: SKILL_COLOR }}
-              />
-              <span
-                className="text-xs font-bold"
-                style={{ color: SKILL_COLOR }}
-              >
-                {skillLabel}
-              </span>
-            </div>
-          </div>
-        </div>
+      <Box padX="lg" padT="md">
+        {latestGap != null && latestGap < 0 ? (
+          <Surface
+            display="flex"
+            variant="danger"
+            padding="sm"
+            align="center"
+            justify="between"
+          >
+            <Text textStyle="label" tone="muted">
+              {t("dashboard.currentBpi.ratchetHistory.currentGap")}
+            </Text>
+            <Text textStyle="heading" numeric tone="danger">
+              {latestGap.toFixed(2)}
+            </Text>
+          </Surface>
+        ) : (
+          latestGap != null && (
+            <Surface
+              variant="dashed"
+              display="flex"
+              align="center"
+              justify="center"
+              padX="md"
+              padY="sm"
+            >
+              <Text textStyle="label" tone="muted">
+                {t("dashboard.currentBpi.ratchetHistory.noGap")}
+              </Text>
+            </Surface>
+          )
+        )}
+      </Box>
 
-        <div className="shrink-0 px-4 pt-3">
-          {latestGap != null && latestGap < 0 ? (
-            <div className="flex items-center justify-between rounded-lg border border-bpim-danger/30 bg-bpim-danger/5 px-3 py-2">
-              <span className="text-[10px] font-bold text-bpim-muted">
-                {t("dashboard.currentBpi.ratchetHistory.currentGap")}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-danger">
-                {latestGap.toFixed(2)}
-              </span>
-            </div>
-          ) : (
-            latestGap != null && (
-              <div className="flex items-center justify-center rounded-lg border border-dashed border-bpim-border/50 px-3 py-2">
-                <span className="text-[10px] font-bold text-bpim-muted/70">
-                  {t("dashboard.currentBpi.ratchetHistory.noGap")}
-                </span>
-              </div>
-            )
-          )}
-        </div>
-
-        <div className="flex-1 overflow-y-auto overscroll-contain">
-          <RatchetChart
-            isLoading={isLoading}
-            chartData={chartData}
-            ticks={ticks}
-            startIndex={startIndex}
-            formatDate={formatDate}
-            rawLabel={rawLabel}
-            ratchetedLabel={ratchetedLabel}
-            rawDeltaLabel={rawDeltaLabel}
-            skillLabel={skillLabel}
-            c={c}
-            t={t}
-          />
-          <ContributionList
-            displaySteps={displaySteps}
-            granularity={granularity}
-            sortOrder={sortOrder}
-            historyStepsTruncated={historyStepsTruncated}
-            maxAbsRawDelta={maxAbsRawDelta}
-            isLoading={isLoading}
-            ratchetedLabel={ratchetedLabel}
-            rawTotalLabel={rawTotalLabel}
-            skillLabel={skillLabel}
-            setGranularity={setGranularity}
-            setSortOrder={setSortOrder}
-            t={t}
-            tFormat={tFormat}
-          />
-        </div>
-      </DialogContent>
-    </Dialog>
+      <div>
+        <RatchetChart
+          isLoading={isLoading}
+          chartData={chartData}
+          ticks={ticks}
+          startIndex={startIndex}
+          formatDate={formatDate}
+          rawLabel={rawLabel}
+          ratchetedLabel={ratchetedLabel}
+          rawDeltaLabel={rawDeltaLabel}
+          skillLabel={skillLabel}
+          c={c}
+          t={t}
+        />
+        <ContributionList
+          displaySteps={displaySteps}
+          granularity={granularity}
+          sortOrder={sortOrder}
+          historyStepsTruncated={historyStepsTruncated}
+          maxAbsRawDelta={maxAbsRawDelta}
+          isLoading={isLoading}
+          ratchetedLabel={ratchetedLabel}
+          rawTotalLabel={rawTotalLabel}
+          skillLabel={skillLabel}
+          setGranularity={setGranularity}
+          setSortOrder={setSortOrder}
+          t={t}
+          tFormat={tFormat}
+        />
+      </div>
+    </ResponsiveSheet>
   );
 };
 

@@ -58,7 +58,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   }
 
   const { clientId: client_id, clientSecret: client_secret } =
-    extractClientCredentials(req, parsed.data.client_id, parsed.data.client_secret);
+    extractClientCredentials(
+      req,
+      parsed.data.client_id,
+      parsed.data.client_secret,
+    );
 
   try {
     const authCode = await oauthRepo.consumeAuthorizationCode(code);

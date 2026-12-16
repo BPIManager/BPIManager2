@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { FilterParamsFrontend } from "@/types/songs/score";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -50,12 +44,14 @@ interface Props {
 interface AdvancedFilterModalBodyProps {
   initialParams: FilterParamsFrontend;
   onApply: (params: FilterParamsFrontend) => void;
+  onClose: () => void;
   withPlayState: boolean;
 }
 
 const AdvancedFilterModalBody = ({
   initialParams,
   onApply,
+  onClose,
   withPlayState,
 }: AdvancedFilterModalBodyProps) => {
   const { t } = useTranslation();
@@ -67,84 +63,81 @@ const AdvancedFilterModalBody = ({
   };
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle className="text-base font-bold">
-          {t("filter.advancedFilter")}
-        </DialogTitle>
-      </DialogHeader>
-
-      <div className="flex flex-col gap-6 py-4 overflow-y-auto max-h-[70vh] pr-2 scrollbar-thin">
-        {withPlayState && (
-          <>
-            <PlayStateSection
-              isMyPlayed={localParams.isMyPlayed}
-              onChange={updateLocal}
-            />
-            <Separator className="bg-bpim-surface-2/60" />
-          </>
-        )}
-        <BpmSection
-          bpmMin={localParams.bpmMin}
-          bpmMax={localParams.bpmMax}
-          isSofran={localParams.isSofran}
-          excludeSofran={localParams.excludeSofran}
-          withExcludeSofran
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <ClearStateSection
-          clearStates={localParams.clearStates}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <DateSection
-          since={localParams.since}
-          until={localParams.until}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <VersionSection versions={localParams.versions} onChange={updateLocal} />
-        <Separator className="bg-bpim-surface-2/60" />
-        <RadarSection
-          radarCategories={localParams.radarCategories}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <ScoreFilterSection
-          scoreFilters={localParams.scoreFilters}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <MissCountSection
-          missCountMin={localParams.missCountMin}
-          missCountMax={localParams.missCountMax}
-          onChange={updateLocal}
-        />
-      </div>
-
-      <DialogFooter className="gap-2 sm:gap-0">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() =>
-            setLocalParams(
-              withPlayState ? { ...EMPTY_PARAMS, isMyPlayed: undefined } : EMPTY_PARAMS,
-            )
-          }
-          className="text-bpim-muted"
-        >
-          {t("filter.reset")}
-        </Button>
-        <Button
-          className="bg-bpim-primary font-bold hover:bg-bpim-primary"
-          size="sm"
-          onClick={() => onApply(localParams)}
-        >
-          {t("filter.apply")}
-        </Button>
-      </DialogFooter>
-    </>
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("filter.advancedFilter")}
+      size="xl"
+      height="tall"
+      gap={6}
+      footer={
+        <>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() =>
+              setLocalParams(
+                withPlayState
+                  ? { ...EMPTY_PARAMS, isMyPlayed: undefined }
+                  : EMPTY_PARAMS,
+              )
+            }
+          >
+            {t("filter.reset")}
+          </Button>
+          <Button size="sm" onClick={() => onApply(localParams)}>
+            {t("filter.apply")}
+          </Button>
+        </>
+      }
+    >
+      {withPlayState && (
+        <>
+          <PlayStateSection
+            isMyPlayed={localParams.isMyPlayed}
+            onChange={updateLocal}
+          />
+          <Separator />
+        </>
+      )}
+      <BpmSection
+        bpmMin={localParams.bpmMin}
+        bpmMax={localParams.bpmMax}
+        isSofran={localParams.isSofran}
+        excludeSofran={localParams.excludeSofran}
+        withExcludeSofran
+        onChange={updateLocal}
+      />
+      <Separator />
+      <ClearStateSection
+        clearStates={localParams.clearStates}
+        onChange={updateLocal}
+      />
+      <Separator />
+      <DateSection
+        since={localParams.since}
+        until={localParams.until}
+        onChange={updateLocal}
+      />
+      <Separator />
+      <VersionSection versions={localParams.versions} onChange={updateLocal} />
+      <Separator />
+      <RadarSection
+        radarCategories={localParams.radarCategories}
+        onChange={updateLocal}
+      />
+      <Separator />
+      <ScoreFilterSection
+        scoreFilters={localParams.scoreFilters}
+        onChange={updateLocal}
+      />
+      <Separator />
+      <MissCountSection
+        missCountMin={localParams.missCountMin}
+        missCountMax={localParams.missCountMax}
+        onChange={updateLocal}
+      />
+    </ResponsiveSheet>
   );
 };
 
@@ -155,20 +148,18 @@ const AdvancedFilterModal = ({
   onParamsChange,
   withPlayState = false,
 }: Props) => {
+  if (!isOpen) return null;
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl border-bpim-border p-6 text-bpim-text">
-        <AdvancedFilterModalBody
-          key={isOpen ? JSON.stringify(params) : "closed"}
-          initialParams={params}
-          withPlayState={withPlayState}
-          onApply={(next) => {
-            onParamsChange(next);
-            onClose();
-          }}
-        />
-      </DialogContent>
-    </Dialog>
+    <AdvancedFilterModalBody
+      key={JSON.stringify(params)}
+      initialParams={params}
+      withPlayState={withPlayState}
+      onClose={onClose}
+      onApply={(next) => {
+        onParamsChange(next);
+        onClose();
+      }}
+    />
   );
 };
 

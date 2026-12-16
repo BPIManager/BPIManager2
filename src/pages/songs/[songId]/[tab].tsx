@@ -1,15 +1,25 @@
 import type { GetServerSideProps } from "next";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongDetailContent from "@/components/partials/features/Songs/SongDetail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { SITE_URL } from "@/constants/site/url";
+import Box from "@/components/ui/complex/layout/box/box";
 
-const VALID_TABS = ["chart", "similar", "practice", "ranking", "pattern"] as const;
+const VALID_TABS = [
+  "chart",
+  "similar",
+  "practice",
+  "ranking",
+  "pattern",
+] as const;
 type Tab = (typeof VALID_TABS)[number];
 
-const TAB_META: Record<Tab, { label: string; descSuffix: string; schemaType: string }> = {
+const TAB_META: Record<
+  Tab,
+  { label: string; descSuffix: string; schemaType: string }
+> = {
   chart: {
     label: "譜面",
     descSuffix: "の譜面と攻略メモ、皿・縦連・同時押しなど要素ごとの強い区間。",
@@ -57,7 +67,7 @@ export default function SongDetailPage({ tab, songId, songMeta }: Props) {
   const { label, descSuffix, schemaType } = TAB_META[tab];
 
   const songLabel = songMeta
-    ? `\u2606${songMeta.difficultyLevel} ${songMeta.title}(SP${songMeta.difficulty.slice(0,1)})`
+    ? `\u2606${songMeta.difficultyLevel} ${songMeta.title}(SP${songMeta.difficulty.slice(0, 1)})`
     : "楽曲詳細";
 
   const pageTitle = `${songLabel} - ${label}`;
@@ -109,16 +119,18 @@ export default function SongDetailPage({ tab, songId, songMeta }: Props) {
         {!isNaN(songId) ? (
           <SongDetailContent songId={songId} activeTab={tab} />
         ) : (
-          <div className="py-16 text-center text-sm text-bpim-muted">
+          <Box padY="4xl" textAlign="center" textStyle="lead" tone="muted">
             楽曲が見つかりませんでした
-          </div>
+          </Box>
         )}
       </PageContainer>
     </DashboardLayout>
   );
 }
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  params,
+}) => {
   const rawSongId = params?.songId;
   const tab = params?.tab;
 

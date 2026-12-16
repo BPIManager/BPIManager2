@@ -8,15 +8,13 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
-import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
@@ -32,6 +30,12 @@ import {
 } from "@/utils/goals/sort";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 
 interface OptimizerProgressCardProps {
   isLoading: boolean;
@@ -58,51 +62,59 @@ const StepProgressRow = ({
   const remaining = remainingScoreToGoal(step);
 
   return (
-    <NextLink
-      href={href}
-      className="flex cursor-pointer flex-col gap-1 rounded-lg text-left transition-opacity hover:opacity-80"
+    <Surface
+      asChild
+      cursor="pointer"
+      direction="col"
+      gap={1}
+      textAlign="left"
+      variant="ghost"
+      interactive
+      display="flex"
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <span
-            className={cn(
-              "shrink-0 rounded px-1 py-0.5 text-[10px] font-black text-white",
-              DIFF_COLORS[step.difficulty],
-            )}
+      <NextLink href={href}>
+        <Flex align="center" justify="between" gap={2}>
+          <Flex minW={0} align="center" gap={1.5}>
+            <DifficultyChip difficulty={step.difficulty}>
+              {step.difficulty.charAt(0)}
+            </DifficultyChip>
+            <Text
+              minW={0}
+              flex={1}
+              truncate
+              textStyle="bodyStrong"
+              tone="default"
+            >
+              {step.title}
+            </Text>
+          </Flex>
+          <Text
+            shrink={0}
+            textStyle="bodyStrong"
+            numeric
+            tone={isAchieved ? "success" : "muted"}
           >
-            {step.difficulty.charAt(0)}
-          </span>
-          <span className="min-w-0 flex-1 truncate text-xs font-bold text-bpim-text">
-            {step.title}
-          </span>
-        </div>
-        <span
-          className={cn(
-            "shrink-0 font-mono text-[11px] font-bold",
-            isAchieved ? "text-bpim-success" : "text-bpim-muted",
-          )}
-        >
-          {isAchieved
-            ? t("dashboard.optimizerProgress.achieved")
-            : current == null
-              ? tFormat("dashboard.optimizerProgress.remainingUnplayed", {
-                  diff: remaining,
-                })
-              : tFormat("dashboard.optimizerProgress.remaining", {
-                  diff: remaining,
-                })}
-        </span>
-      </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-bpim-muted/15">
-        <div
-          className={cn(
-            "h-full rounded-full transition-all duration-500",
-            isAchieved ? "bg-bpim-success" : "bg-bpim-primary",
-          )}
-          style={{ width: `${Math.max(pct, 3)}%` }}
-        />
-      </div>
-    </NextLink>
+            {isAchieved
+              ? t("dashboard.optimizerProgress.achieved")
+              : current == null
+                ? tFormat("dashboard.optimizerProgress.remainingUnplayed", {
+                    diff: remaining,
+                  })
+                : tFormat("dashboard.optimizerProgress.remaining", {
+                    diff: remaining,
+                  })}
+          </Text>
+        </Flex>
+        <Swatch paint="track" h={1.5} w="full" overflow="hidden">
+          <Swatch
+            h="full"
+            style={{ width: `${Math.max(pct, 3)}%` }}
+            paint={isAchieved ? "success" : "primary"}
+            shape="round"
+          />
+        </Swatch>
+      </NextLink>
+    </Surface>
   );
 };
 
@@ -110,28 +122,38 @@ const OptimizerProgressEmpty = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <span className="text-sm font-bold text-bpim-muted">
+      <Text textStyle="heading" tone="muted">
         {t("dashboard.optimizerProgress.title")}
-      </span>
-      <div className="flex flex-col items-center gap-3 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary">
-          <Target className="h-6 w-6" />
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm font-bold text-bpim-text">
+      </Text>
+      <Flex direction="col" align="center" gap={3} padY="xl" textAlign="center">
+        <Swatch
+          display="flex"
+          paint="primarySoft"
+          h={12}
+          w={12}
+          align="center"
+          justify="center"
+          tone="primary"
+        >
+          <Box as={Target} h={6} w={6} />
+        </Swatch>
+        <Flex direction="col" gap={1}>
+          <Text textStyle="heading" tone="default">
             {t("dashboard.optimizerProgress.emptyTitle")}
-          </span>
-          <span className="max-w-xs text-xs leading-relaxed text-bpim-muted">
+          </Text>
+          <Text maxW="xs" textStyle="body" prose tone="muted">
             {t("dashboard.optimizerProgress.emptyDesc")}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         <NextLink href="/optimizer">
-          <Button size="sm" className="mt-1 gap-1.5">
-            <Sparkles className="h-3.5 w-3.5" />
-            {t("dashboard.optimizerProgress.cta")}
-          </Button>
+          <Box asChild mt={1} gap={1.5}>
+            <Button size="sm">
+              <Box as={Sparkles} h={3.5} w={3.5} />
+              {t("dashboard.optimizerProgress.cta")}
+            </Button>
+          </Box>
         </NextLink>
-      </div>
+      </Flex>
     </DashCard>
   );
 };
@@ -159,12 +181,12 @@ const OptimizerProgressCard = ({
   );
 
   return (
-    <DashCard>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-bpim-muted">
+    <DashCard gap={4}>
+      <Flex align="center" justify="between" gap={2}>
+        <Text textStyle="heading" tone="muted">
           {t("dashboard.optimizerProgress.title")}
-        </span>
-        <div className="flex items-center gap-1">
+        </Text>
+        <Flex align="center" gap={1}>
           {memos.length > 1 && (
             <>
               <Button
@@ -174,14 +196,20 @@ const OptimizerProgressCard = ({
                 onClick={() => onSelectIndex(clampedIndex - 1)}
                 aria-label={t("common.prev")}
               >
-                <ChevronLeft className="h-4 w-4" />
+                <Box as={ChevronLeft} h={4} w={4} />
               </Button>
-              <span className="min-w-11 text-center font-mono text-[11px] font-bold text-bpim-muted">
+              <Text
+                minW={11}
+                textAlign="center"
+                textStyle="bodyStrong"
+                numeric
+                tone="muted"
+              >
                 {tFormat("dashboard.optimizerProgress.pager", {
                   current: clampedIndex + 1,
                   total: memos.length,
                 })}
-              </span>
+              </Text>
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -189,7 +217,7 @@ const OptimizerProgressCard = ({
                 onClick={() => onSelectIndex(clampedIndex + 1)}
                 aria-label={t("common.next")}
               >
-                <ChevronRight className="h-4 w-4" />
+                <Box as={ChevronRight} h={4} w={4} />
               </Button>
             </>
           )}
@@ -202,7 +230,7 @@ const OptimizerProgressCard = ({
                   title={t(`optimizer.memo.stepSort.${sortOrder}`)}
                   aria-label={t(`optimizer.memo.stepSort.${sortOrder}`)}
                 >
-                  <ArrowUpDown className="h-4 w-4" />
+                  <Box as={ArrowUpDown} h={4} w={4} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -225,13 +253,13 @@ const OptimizerProgressCard = ({
               title={t("dashboard.optimizerProgress.cta")}
               aria-label={t("dashboard.optimizerProgress.cta")}
             >
-              <ArrowUpRight className="h-4 w-4" />
+              <Box as={ArrowUpRight} h={4} w={4} />
             </Button>
           </NextLink>
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
-      <div className="mt-4 flex max-h-56 flex-col gap-3 overflow-y-auto custom-scrollbar pr-1">
+      <Flex maxH={56} direction="col" gap={3} overflowY="auto" padR="xs">
         {steps.map((step) => (
           <StepProgressRow
             key={step.songId}
@@ -239,8 +267,7 @@ const OptimizerProgressCard = ({
             href={`/optimizer/${memo.reportId}`}
           />
         ))}
-      </div>
-
+      </Flex>
     </DashCard>
   );
 };

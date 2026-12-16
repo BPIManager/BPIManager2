@@ -16,17 +16,12 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import { TabSettingRow } from "./ui";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface TabSettingsDialogProps {
   isOpen: boolean;
@@ -81,62 +76,60 @@ const TabSettingsDialog = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("dashboard.ranking.settings.title")}</DialogTitle>
-        </DialogHeader>
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onDragCancel={() => setActiveKey(null)}
-        >
-          <SortableContext
-            items={draft.map((e) => e.key)}
-            strategy={verticalListSortingStrategy}
-          >
-            <div className="flex max-h-96 flex-col gap-2 overflow-y-auto">
-              {draft.map((entry, i) => (
-                <TabSettingRow
-                  key={entry.key}
-                  entry={entry}
-                  onToggle={(visible) => update(i, { visible })}
-                  onTargetChange={(targetIndex) => update(i, { targetIndex })}
-                />
-              ))}
-            </div>
-          </SortableContext>
-          {/* Dialog は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
-          {createPortal(
-            <DragOverlay zIndex={1010}>
-              {activeEntry && (
-                <TabSettingRow
-                  isOverlay
-                  entry={activeEntry}
-                  onToggle={() => {}}
-                  onTargetChange={() => {}}
-                />
-              )}
-            </DragOverlay>,
-            document.body,
-          )}
-        </DndContext>
-        <DialogFooter>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("dashboard.ranking.settings.title")}
+      footer={
+        <>
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            disabled={isSaving}
-            onClick={handleSave}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
-          >
+          <Button disabled={isSaving} onClick={handleSave}>
             {t("common.save")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        onDragCancel={() => setActiveKey(null)}
+      >
+        <SortableContext
+          items={draft.map((e) => e.key)}
+          strategy={verticalListSortingStrategy}
+        >
+          {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
+          <Flex data-vaul-no-drag direction="col" gap={2}>
+            {draft.map((entry, i) => (
+              <TabSettingRow
+                key={entry.key}
+                entry={entry}
+                onToggle={(visible) => update(i, { visible })}
+                onTargetChange={(targetIndex) => update(i, { targetIndex })}
+              />
+            ))}
+          </Flex>
+        </SortableContext>
+        {/* 面は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
+        {createPortal(
+          <DragOverlay zIndex={1010}>
+            {activeEntry && (
+              <TabSettingRow
+                isOverlay
+                entry={activeEntry}
+                onToggle={() => {}}
+                onTargetChange={() => {}}
+              />
+            )}
+          </DragOverlay>,
+          document.body,
+        )}
+      </DndContext>
+    </ResponsiveSheet>
   );
 };
 

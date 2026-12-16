@@ -10,6 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { Locale } from "@/lib/i18n/translations";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function LanguageSettingsUi() {
   const { t, locale, setLocale } = useTranslation();
@@ -22,18 +24,17 @@ export default function LanguageSettingsUi() {
   ];
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Languages className="h-4 w-4" />
-          <span className="font-bold">{t("settings.language.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">{t("settings.language.desc")}</p>
-      </div>
+    <SettingRow
+      icon={Languages}
+      title={t("settings.language.title")}
+      description={t("settings.language.desc")}
+    >
       <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-        <SelectTrigger className="w-48">
-          <SelectValue />
-        </SelectTrigger>
+        <Box asChild w={48}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
         <SelectContent>
           {options.map((opt) => (
             <SelectItem key={opt.value} value={opt.value}>
@@ -42,6 +43,6 @@ export default function LanguageSettingsUi() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </SettingRow>
   );
 }

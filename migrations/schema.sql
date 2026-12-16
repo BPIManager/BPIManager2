@@ -635,6 +635,36 @@ CREATE TABLE IF NOT EXISTS `officialArenaStats` (
   CONSTRAINT `fk_oas_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `resultImages` (
+  `id` char(36) NOT NULL,
+  `userId` varchar(128) NOT NULL,
+  `songId` int(11) DEFAULT NULL COMMENT '写っている譜面（allSongs.songId、任意）',
+  `exScore` int(11) DEFAULT NULL COMMENT '写っている EX スコア（任意）',
+  `caption` varchar(200) DEFAULT NULL,
+  `r2Key` varchar(255) NOT NULL COMMENT 'R2 上の置き場所（gallery/{userId}/{id}.webp 等）',
+  `contentType` varchar(32) NOT NULL,
+  `bytes` int(11) NOT NULL,
+  `width` int(11) NOT NULL,
+  `height` int(11) NOT NULL,
+  `status` enum('pending','ready') NOT NULL DEFAULT 'pending' COMMENT 'アップロードの完了を確かめたら ready',
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_result_images_user` (`userId`,`status`,`createdAt`),
+  CONSTRAINT `fk_result_images_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='リザルトギャラリーの画像（本体は R2）';
+
+CREATE TABLE IF NOT EXISTS `userProfileSettings` (
+  `userId` varchar(128) NOT NULL,
+  `headerBgType` varchar(16) DEFAULT NULL COMMENT 'ユーザーページ上部の背景の種類（color / gradient / image）',
+  `headerBgValue` varchar(2048) DEFAULT NULL COMMENT '色（#rrggbb）・グラデーションのプリセットのキー・画像の URL',
+  `links` text DEFAULT NULL COMMENT '外部リンク [{kind, value}] の JSON',
+  `sections` text DEFAULT NULL COMMENT '概要ページのセクションの並びと表示 [{key, visible}] の JSON',
+  `titleKey` varchar(16) DEFAULT NULL COMMENT '名前の横に出す称号（トロフィーの部門）',
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`userId`),
+  CONSTRAINT `fk_ups_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `statsPrivacy` (
   `userId` varchar(128) NOT NULL,
   `showArenaClass` tinyint(1) NOT NULL DEFAULT 1,

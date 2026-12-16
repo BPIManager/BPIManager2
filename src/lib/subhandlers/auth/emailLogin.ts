@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { isValidEmail, normalizeEmail } from "@/utils/common/email";
 import { verifyTurnstileToken } from "@/lib/turnstile/verify";
+import { clientIp } from "@/lib/turnstile/clientIp";
 import { sendEmailSignInLink } from "@/lib/firebase/identityToolkit";
 import { mapIdentityToolkitError } from "./_errors";
 import type { HandleOutcome } from "./_shared";
@@ -45,12 +46,6 @@ export function externalContinueUrl(
   const returnTo = url.searchParams.get("returnTo") ?? "/";
   const safeReturnTo = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
   return `${url.origin}${EXTERNAL_CONTINUE_PATH}?returnTo=${encodeURIComponent(safeReturnTo)}`;
-}
-
-function clientIp(req: NextApiRequest): string | undefined {
-  const forwarded = req.headers["x-forwarded-for"];
-  const first = Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0];
-  return first?.trim() || req.socket.remoteAddress || undefined;
 }
 
 /**

@@ -9,6 +9,7 @@ const getUserNameMock = vi.fn();
 const upsertUserProfileMock = vi.fn();
 const backupAndDeleteUserMock = vi.fn();
 const deleteUserMock = vi.fn();
+const r2DeleteMock = vi.fn();
 
 vi.mock("@/lib/db/aggregates/userProfiles/profile", () => ({
   userProfileRepo: {
@@ -31,7 +32,17 @@ vi.mock("@/lib/db/orchestrators/userProfileUpsert", () => ({
 vi.mock("@/lib/db/orchestrators/userDeletion", () => ({
   backupAndDeleteUser: (...a: unknown[]) => backupAndDeleteUserMock(...a),
 }));
-vi.mock("@/lib/db/domains/arenaPrivacy", () => ({ upsertStatsPrivacy: vi.fn() }));
+vi.mock("@/lib/db/domains/arenaPrivacy", () => ({
+  upsertStatsPrivacy: vi.fn(),
+}));
+vi.mock("@/lib/db/domains/resultImages", () => ({
+  resultImagesRepo: {
+    getKeysByUser: vi.fn().mockResolvedValue(["gallery/u1/a.webp"]),
+  },
+}));
+vi.mock("@/lib/storage/r2", () => ({
+  deleteR2Object: (...a: unknown[]) => r2DeleteMock(...a),
+}));
 vi.mock("@/lib/firebase/admin", () => ({
   adminAuth: { deleteUser: (...a: unknown[]) => deleteUserMock(...a) },
 }));
@@ -84,11 +95,16 @@ describe("getProfile", () => {
     });
     const { result } = await getProfile("them", grant("me"), false);
     if (!result.ok) throw new Error();
-    expect((result.body as { statsPrivacy?: unknown }).statsPrivacy).toBeUndefined();
+    expect(
+      (result.body as { statsPrivacy?: unknown }).statsPrivacy,
+    ).toBeUndefined();
   });
 
   it("compare=true で compare を含める", async () => {
-    getUserProfileSummaryMock.mockResolvedValue({ iidxId: "1", statsPrivacy: {} });
+    getUserProfileSummaryMock.mockResolvedValue({
+      iidxId: "1",
+      statsPrivacy: {},
+    });
     getWinLossStatsMock.mockResolvedValue({ win: 1 });
     getUserRadarMock.mockResolvedValue(null);
     const { result } = await getProfile("them", grant("me"), true);
@@ -159,6 +175,7 @@ describe("deleteAccount", () => {
     expect(result.ok).toBe(true);
     expect(backupAndDeleteUserMock).toHaveBeenCalledWith("u1");
     expect(deleteUserMock).toHaveBeenCalledWith("u1");
+    expect(r2DeleteMock).toHaveBeenCalledWith("gallery/u1/a.webp");
   });
 
   it("削除中の例外は err(500)", async () => {

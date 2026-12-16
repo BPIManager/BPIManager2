@@ -2,7 +2,7 @@ import * as React from "react";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 /** AppTabsList / AppTabsTrigger の visual バリアント */
-export type AppTabsVisual = "card" | "pill" | "flat" | "minimal";
+export type AppTabsVisual = "card" | "flat" | "minimal" | "underline";
 
 export interface AppTabsListProps
   extends Omit<React.ComponentProps<typeof TabsList>, "variant"> {

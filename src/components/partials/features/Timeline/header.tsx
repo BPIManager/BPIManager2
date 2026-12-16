@@ -1,26 +1,41 @@
-﻿import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const TimelineHeader = () => {
   return (
-    <div
-      className={cn(
-        "sticky top-0 z-20 flex w-full flex-col",
-        "border-b border-bpim-border bg-bpim-bg/80 backdrop-blur-md",
-        "px-3 py-2",
-      )}
+    <Surface
+      variant="frosted"
+      display="flex"
+      position="sticky"
+      top={0}
+      z={20}
+      w="full"
+      direction="col"
+      padX="md"
+      padY="sm"
     >
-      <div className="grid grid-cols-[32px_1fr] gap-3">
-        <div className="w-8" />
+      <Grid cols="[32px_1fr]" gap={3}>
+        <Box w={8} />
 
-        <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1">
+        <Grid cols="[28px_1.5fr_1fr_1fr_1.2fr]" gap={1}>
           <HeaderText />
-          <HeaderText className="text-right">RIVAL</HeaderText>
-          <HeaderText className="text-right">GROWTH</HeaderText>
-          <HeaderText className="text-right">YOU</HeaderText>
-          <HeaderText className="text-right">DIFF</HeaderText>
-        </div>
-      </div>
-    </div>
+          <Box asChild textAlign="right">
+            <HeaderText>RIVAL</HeaderText>
+          </Box>
+          <Box asChild textAlign="right">
+            <HeaderText>GROWTH</HeaderText>
+          </Box>
+          <Box asChild textAlign="right">
+            <HeaderText>YOU</HeaderText>
+          </Box>
+          <Box asChild textAlign="right">
+            <HeaderText>DIFF</HeaderText>
+          </Box>
+        </Grid>
+      </Grid>
+    </Surface>
   );
 };
 
@@ -31,14 +46,9 @@ const HeaderText = ({
   children?: React.ReactNode;
   className?: string;
 }) => (
-  <span
-    className={cn(
-      "text-[9px] font-bold tracking-wider text-bpim-muted uppercase",
-      className,
-    )}
-  >
+  <Text textStyle="label" tone="muted" className={className}>
     {children}
-  </span>
+  </Text>
 );
 
 export default TimelineHeader;

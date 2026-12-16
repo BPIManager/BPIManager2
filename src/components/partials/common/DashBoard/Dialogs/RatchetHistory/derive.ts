@@ -72,7 +72,10 @@ export function buildSongSteps(data: BpiHistoryItem[] | undefined) {
 }
 
 /** 日付（groupBy粒度）単位の変化履歴（新しい順、上限件数で打ち切り）を組み立てる。 */
-export function buildDateSteps(data: BpiHistoryItem[] | undefined, tFormat: TFormat) {
+export function buildDateSteps(
+  data: BpiHistoryItem[] | undefined,
+  tFormat: TFormat,
+) {
   if (!data || data.length === 0)
     return {
       steps: [] as HistoryStep[],

@@ -10,7 +10,10 @@ export default withUserApiHandler(
       res.setHeader("Content-Type", "image/png");
       // OGPクローラー・CDNでのキャッシュを許容しつつ、月次データの更新は
       // 反映されるよう短めのs-maxageにする
-      res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+      res.setHeader(
+        "Cache-Control",
+        "public, s-maxage=3600, stale-while-revalidate=86400",
+      );
       if (req.method === "HEAD") {
         res.status(200).end();
         return;
@@ -24,7 +27,7 @@ export default withUserApiHandler(
       });
       res.status(200).send(png);
     } catch (error) {
-    console.error(error);
+      console.error(error);
       const message = "Internal Server Error";
       res.status(500).json({ message });
     }

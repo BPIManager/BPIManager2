@@ -3,13 +3,18 @@ import { Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequiredTabContent";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import NotesSkeleton from "./skeleton";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface NotesProps {
   songId: number;
@@ -22,8 +27,16 @@ function Notes({ songId, onSpot }: NotesProps) {
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
 
-  const { notes, isLoading, sort, setSort, createNote, updateNote, deleteNote, toggleUpvote } =
-    useSongNotes(songId, fbUser ?? null);
+  const {
+    notes,
+    isLoading,
+    sort,
+    setSort,
+    createNote,
+    updateNote,
+    deleteNote,
+    toggleUpvote,
+  } = useSongNotes(songId, fbUser ?? null);
 
   const [composeBody, setComposeBody] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -47,48 +60,57 @@ function Notes({ songId, onSpot }: NotesProps) {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <h3 className="text-sm font-bold text-bpim-text">攻略メモ</h3>
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-bpim-muted">並び替え</span>
+    <Flex as="section" direction="col" gap={4}>
+      <Text as="h3" textStyle="heading" tone="default">
+        攻略メモ
+      </Text>
+      <Flex align="center" gap={2}>
+        <Text textStyle="bodyStrong" tone="muted">
+          並び替え
+        </Text>
         <SortButton
           active={sort === "latest"}
-          icon={<Clock className="h-3 w-3" />}
+          icon={<Box as={Clock} h={3} w={3} />}
           label="最新順"
           onClick={() => setSort("latest")}
         />
         <SortButton
           active={sort === "bpi"}
-          icon={<TrendingUp className="h-3 w-3" />}
+          icon={<Box as={TrendingUp} h={3} w={3} />}
           label="投稿者の総合BPIが高い順"
           onClick={() => setSort("bpi")}
         />
-      </div>
+      </Flex>
 
       {isLoggedIn ? (
-        <div className="rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
-          <Textarea
-            value={composeBody}
-            onChange={(e) => setComposeBody(e.target.value)}
-            placeholder="楽曲の攻略メモを投稿しましょう。当たり譜面の判別方法、ギアチェンのタイミングなどを自由に残すことができます。(最大2000文字)"
-            maxLength={2000}
-            rows={3}
-            className="resize-none bg-bpim-bg border-bpim-border text-bpim-text text-sm placeholder:text-bpim-muted/50 focus-visible:ring-bpim-primary"
-          />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-bpim-muted">
-              {composeBody.length}/2000
-            </span>
-            <Button
-              size="sm"
-              disabled={!composeBody.trim() || submitting}
-              onClick={handleSubmit}
-              className="h-7 rounded-full bg-bpim-primary text-bpim-bg font-bold text-xs hover:bg-bpim-primary/80 disabled:opacity-40"
-            >
-              投稿する
-            </Button>
-          </div>
-        </div>
+        <Flex asChild direction="col" gap={2}>
+          <DashCard padding="sm">
+            <Box asChild resize="none" textStyle="lead" tone="default">
+              <Textarea
+                value={composeBody}
+                onChange={(e) => setComposeBody(e.target.value)}
+                placeholder="楽曲の攻略メモを投稿しましょう。当たり譜面の判別方法、ギアチェンのタイミングなどを自由に残すことができます。(最大2000文字)"
+                maxLength={2000}
+                rows={3}
+              />
+            </Box>
+            <Flex align="center" justify="between">
+              <Text textStyle="caption" tone="muted">
+                {composeBody.length}/2000
+              </Text>
+              <Box asChild h={7} textStyle="bodyStrong" tone="inverse">
+                <Button
+                  shape="pill"
+                  size="sm"
+                  disabled={!composeBody.trim() || submitting}
+                  onClick={handleSubmit}
+                >
+                  投稿する
+                </Button>
+              </Box>
+            </Flex>
+          </DashCard>
+        </Flex>
       ) : (
         <LoginRequiredTabContent feature="攻略メモ" />
       )}
@@ -96,22 +118,23 @@ function Notes({ songId, onSpot }: NotesProps) {
       {isLoading ? (
         <NotesSkeleton />
       ) : notes.length === 0 ? (
-        <p className="py-8 text-center text-sm text-bpim-muted">
-          まだ攻略メモがありません
-        </p>
+        <EmptyState size="compact" title={<>まだ攻略メモがありません</>} />
       ) : (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {notes.map((note) => (
             <SongNoteCard
               key={note.id}
               note={note}
               isLoggedIn={isLoggedIn}
-              edit={{ onSave: (newBody) => updateNote(note.id, newBody), onDelete: () => setDeletingId(note.id) }}
+              edit={{
+                onSave: (newBody) => updateNote(note.id, newBody),
+                onDelete: () => setDeletingId(note.id),
+              }}
               onToggleUpvote={() => toggleUpvote(note.id, note.upvoted)}
               onSpot={onSpot}
             />
           ))}
-        </div>
+        </Flex>
       )}
 
       <ActionConfirmDialog
@@ -123,7 +146,7 @@ function Notes({ songId, onSpot }: NotesProps) {
         confirmLabel="削除"
         isDestructive
       />
-    </section>
+    </Flex>
   );
 }
 

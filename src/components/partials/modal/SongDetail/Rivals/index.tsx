@@ -16,11 +16,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 export default function RivalsRanking({
   song,
@@ -52,26 +56,28 @@ export default function RivalsRanking({
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4">
-        <div className="flex flex-col gap-2">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            Version
-          </label>
+    <Flex direction="col" gap={4}>
+      <Surface variant="sunken" padding="lg">
+        <FilterField
+          label={t("filter.label.version")}
+          htmlFor="song-rivals-version"
+        >
           <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="w-full h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue placeholder="Select version" />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
+            <Box asChild w="full" h={9} textStyle="body" tone="default">
+              <SelectTrigger id="song-rivals-version">
+                <SelectValue placeholder={t("logs.versionPlaceholder")} />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
               {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
+                <Box asChild key={v.value} textStyle="body">
+                  <SelectItem value={v.value}>{v.label}</SelectItem>
+                </Box>
               ))}
             </SelectContent>
           </Select>
-        </div>
-      </div>
+        </FilterField>
+      </Surface>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "rivals" | "global")}>
         <AppTabsGroup
@@ -82,7 +88,7 @@ export default function RivalsRanking({
           ]}
         />
 
-        <TabsContent value="rivals" className="mt-4">
+        <TabsContent value="rivals">
           <RivalRankingBody
             songId={song.songId}
             version={version}
@@ -95,7 +101,7 @@ export default function RivalsRanking({
           />
         </TabsContent>
 
-        <TabsContent value="global" className="mt-4">
+        <TabsContent value="global">
           <GlobalRankingBody
             songId={song.songId}
             version={version}
@@ -116,6 +122,6 @@ export default function RivalsRanking({
           viewerRadar={viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Flex>
   );
 }

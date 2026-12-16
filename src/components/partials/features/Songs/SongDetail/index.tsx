@@ -1,8 +1,18 @@
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
-import { ChevronLeft, Music, BarChart3, Dumbbell, Layers, AudioWaveform } from "lucide-react";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
+import {
+  ChevronLeft,
+  Music,
+  BarChart3,
+  Dumbbell,
+  Layers,
+  AudioWaveform,
+} from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -11,41 +21,53 @@ import ChartTab from "./Chart";
 import PatternTab from "./Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface SongDetailContentProps {
   songId: number;
   activeTab: string;
 }
 
-function SongDetailContent({
-  songId,
-  activeTab,
-}: SongDetailContentProps) {
+function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
   const router = useRouter();
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
-  const { elements, practice, isLoading: isElementsLoading, isError: elementsError } = useSongElements(songId);
+  const {
+    elements,
+    practice,
+    isLoading: isElementsLoading,
+    isError: elementsError,
+  } = useSongElements(songId);
 
   function handleTabChange(tab: string) {
     router.push(`/songs/${songId}/${tab}`);
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center">
-        <Link
-          href="/songs"
-          className="flex items-center gap-1 text-xs text-bpim-muted hover:text-bpim-text transition-colors"
+    <Flex direction="col" gap={4}>
+      <Flex align="center">
+        <TextLink
+          variant="quiet"
+          asChild
+          align="center"
+          gap={1}
+          textStyle="body"
+          tone="muted"
         >
-          <ChevronLeft className="h-3 w-3" />
-          楽曲一覧
-        </Link>
-      </div>
+          <Link href="/songs">
+            <Box as={ChevronLeft} h={3} w={3} />
+            楽曲一覧
+          </Link>
+        </TextLink>
+      </Flex>
 
       {isLoading ? (
         <SongDetailSkeleton />
@@ -89,7 +111,20 @@ function SongDetailContent({
             </TabsContent>
 
             <TabsContent value="practice">
-              {elementsError ? <FetchErrorState error={elementsError} className="min-h-64" /> : isElementsLoading ? <SectionLoader className="py-8" /> : <SongPractice practice={practice} level={song.difficultyLevel} />}
+              {elementsError ? (
+                <Box asChild minH={64}>
+                  <FetchErrorState error={elementsError} />
+                </Box>
+              ) : isElementsLoading ? (
+                <Box asChild padY="2xl">
+                  <SectionLoader />
+                </Box>
+              ) : (
+                <SongPractice
+                  practice={practice}
+                  level={song.difficultyLevel}
+                />
+              )}
             </TabsContent>
 
             <TabsContent value="pattern">
@@ -98,12 +133,14 @@ function SongDetailContent({
           </Tabs>
         </>
       ) : (
-        <div className="flex flex-col items-center gap-3 py-16 text-bpim-muted">
-          <Music className="h-10 w-10 opacity-30" />
-          <p className="text-sm">楽曲が見つかりませんでした</p>
-        </div>
+        <Flex direction="col" align="center" gap={3} padY="4xl" tone="muted">
+          <Box as={Music} h={10} w={10} dim="strong" />
+          <Text as="p" textStyle="lead">
+            楽曲が見つかりませんでした
+          </Text>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 }
 

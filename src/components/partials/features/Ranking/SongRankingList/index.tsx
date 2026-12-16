@@ -6,7 +6,6 @@ import type { RowComponentProps } from "react-window";
 import { useUserSongRankings } from "@/hooks/stats/useUserSongRankings";
 import { useUser } from "@/contexts/users/UserContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -18,11 +17,17 @@ import type { SongRankEntry } from "@/types/users/ranking";
 import type { AllDifficulties } from "@/types/songs/allSongs";
 import type { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { ALL_LEVELS } from "@/constants/iidx/songLevels";
-import { Search } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 type SortKey =
   | "pct_asc"
@@ -112,30 +117,39 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
   const pctColor = getPctColor(p);
 
   return (
-    <button
+    <Box
+      as="button"
       type="button"
-      className="w-full text-left"
+      w="full"
+      textAlign="left"
       onClick={() => onClick(entry)}
     >
-      <div className="flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-3 py-2.5 hover:bg-bpim-overlay/50 transition-colors">
-        <div className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-bold text-bpim-text">
+      <Surface display="flex" padding="sm" interactive align="center" gap={3}>
+        <Box minW={0} flex={1}>
+          <Text display="block" truncate textStyle="bodyStrong" tone="default">
             {entry.title}
-          </span>
-          <span className="text-[10px] text-bpim-muted">
+          </Text>
+          <Text textStyle="caption" tone="muted">
             ☆{entry.difficultyLevel} {entry.difficulty}
-          </span>
-        </div>
+          </Text>
+        </Box>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="text-[10px] text-bpim-muted whitespace-nowrap">
-            <b className="text-bpim-text">
+        <Flex shrink={0} align="center" gap={2}>
+          <Text textStyle="caption" tone="muted" whitespace="nowrap">
+            <Text as="b" tone="default">
               {tFormat("songRankingList.rankValue", { rank: entry.rank })}
-            </b>{" "}
+            </Text>{" "}
             {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
-          </span>
-          <div
-            className="inline-flex min-w-15 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
+          </Text>
+          <Surface
+            display="inline-flex"
+            variant="outline"
+            padding="sm"
+            minW={15}
+            align="center"
+            justify="center"
+            textStyle="bodyStrong"
+            numeric
             style={{
               borderColor: pctColor.border,
               backgroundColor: pctColor.bg,
@@ -143,10 +157,10 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
             }}
           >
             {tFormat("songRankingList.topPct", { pct: p.toFixed(1) })}
-          </div>
-        </div>
-      </div>
-    </button>
+          </Surface>
+        </Flex>
+      </Surface>
+    </Box>
   );
 };
 
@@ -192,22 +206,16 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(
-    null,
-  );
+  const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      setSearchQuery(value);
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
-      debounceTimer.current = setTimeout(() => {
-        setDebouncedQuery(value);
-      }, 300);
-    },
-    [],
-  );
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      setDebouncedQuery(value);
+    }, 300);
+  }, []);
 
   const handleRowClick = useCallback((entry: SongRankEntry) => {
     setSelectedSong(toAllSongWithScore(entry));
@@ -238,11 +246,13 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
   if (isLoading) {
     return (
-      <div className="mt-2 flex flex-col gap-1.5">
+      <Flex direction="col" gap={1.5}>
         {Array.from({ length: 10 }).map((_, i) => (
-          <Skeleton key={i} className="h-12 w-full rounded-lg" />
+          <Box asChild key={i} h={12} w="full">
+            <Skeleton shape="control" />
+          </Box>
         ))}
-      </div>
+      </Flex>
     );
   }
 
@@ -252,99 +262,120 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        <div className="flex gap-2">
-          <div className="flex flex-col gap-1" style={{ minWidth: 90 }}>
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              Level
-            </label>
-            <Select value={levelFilter} onValueChange={setLevelFilter}>
-              <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("common.all")}</SelectItem>
-                {ALL_LEVELS.map((lv) => (
-                  <SelectItem key={lv} value={String(lv)}>
-                    ☆{lv}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+      <Flex direction="col" gap={3}>
+        <DashCard padding="md">
+          <Flex gap={2}>
+            <Box asChild minW={22.5}>
+              <FilterField
+                label={t("filter.label.level")}
+                htmlFor="song-ranking-level"
+              >
+                <Select value={levelFilter} onValueChange={setLevelFilter}>
+                  <Box asChild h={9} tone="default">
+                    <SelectTrigger id="song-ranking-level">
+                      <SelectValue />
+                    </SelectTrigger>
+                  </Box>
+                  <Box asChild tone="default">
+                    <SelectContent>
+                      <SelectItem value="all">{t("common.all")}</SelectItem>
+                      {ALL_LEVELS.map((lv) => (
+                        <SelectItem key={lv} value={String(lv)}>
+                          ☆{lv}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Box>
+                </Select>
+              </FilterField>
+            </Box>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              Sort
-            </label>
-            <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                {SORT_OPTIONS.map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {t(o.labelKey)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+            <Box asChild flex={1}>
+              <FilterField
+                label={t("filter.label.sort")}
+                htmlFor="song-ranking-sort"
+              >
+                <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+                  <Box asChild w="full" h={9} tone="default">
+                    <SelectTrigger id="song-ranking-sort">
+                      <SelectValue />
+                    </SelectTrigger>
+                  </Box>
+                  <Box asChild tone="default">
+                    <SelectContent>
+                      {SORT_OPTIONS.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {t(o.labelKey)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Box>
+                </Select>
+              </FilterField>
+            </Box>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-              Search
-            </label>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bpim-muted pointer-events-none" />
-              <Input
-                value={searchQuery}
-                onChange={handleSearchChange}
-                placeholder={t("songRankingList.searchPlaceholder")}
-                className="h-9 pl-8 border-bpim-border bg-bpim-bg text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
-              />
-            </div>
-          </div>
-        </div>
+            <Box asChild flex={1}>
+              <FilterField label={t("filter.label.search")}>
+                <SearchField
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  label={t("songRankingList.searchPlaceholder")}
+                />
+              </FilterField>
+            </Box>
+          </Flex>
+        </DashCard>
 
-        <div className="flex items-center gap-3 px-3 py-1">
-          <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex align="center" gap={3} padX="md" padY="xs">
+          <Box minW={0} flex={1}>
+            <Text textStyle="label" tone="muted">
               {t("songRankingList.colTitle")}
-            </span>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase whitespace-nowrap">
+            </Text>
+          </Box>
+          <Flex shrink={0} align="center" gap={2}>
+            <Text textStyle="label" tone="muted" whitespace="nowrap">
               {t("songRankingList.colRank")}
-            </span>
-            <span className="inline-flex min-w-15 items-center justify-center text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            </Text>
+            <Flex
+              as="span"
+              inline
+              minW={15}
+              align="center"
+              justify="center"
+              textStyle="label"
+              tone="muted"
+            >
               {t("songRankingList.colPct")}
-            </span>
-          </div>
-        </div>
+            </Flex>
+          </Flex>
+        </Flex>
 
         {filtered.length === 0 ? (
-          <div
-            className="flex items-center justify-center text-sm text-bpim-muted"
+          <Flex
+            align="center"
+            justify="center"
+            textStyle="lead"
+            tone="muted"
             style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
           >
             {debouncedQuery || levelFilter !== "all"
               ? t("songRankingList.noMatch")
               : t("songRankingList.noData")}
-          </div>
+          </Flex>
         ) : (
-          <List
-            rowComponent={VirtualRow}
-            rowCount={filtered.length}
-            rowHeight={ITEM_SIZE}
-            rowProps={rowProps}
-            defaultHeight={500}
-            overscanCount={5}
-            className="rounded-xl border border-bpim-border"
-            style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
-          />
+          <Surface asChild variant="outline" shape="card">
+            <List
+              rowComponent={VirtualRow}
+              rowCount={filtered.length}
+              rowHeight={ITEM_SIZE}
+              rowProps={rowProps}
+              defaultHeight={500}
+              overscanCount={5}
+              style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
+            />
+          </Surface>
         )}
-      </div>
+      </Flex>
 
       <SongDetailView
         song={selectedSong}

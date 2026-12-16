@@ -1,16 +1,16 @@
+import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { Check, Pencil, Trash2, X } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SavedComparison } from "@/types/analytics/saved";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const NAME_MAX_LENGTH = 50;
 
@@ -32,38 +32,43 @@ export const SaveComparisonDialog = ({
   const trimmed = name.trim();
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle>{t("analytics.saved.saveTitle")}</DialogTitle>
-        </DialogHeader>
-        <div className="flex flex-col gap-2">
-          <Input
-            value={name}
-            maxLength={NAME_MAX_LENGTH}
-            placeholder={t("analytics.saved.namePlaceholder")}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && trimmed && !isSaving) onSave(trimmed);
-            }}
-            autoFocus
-          />
-          <p className="text-xs text-bpim-muted">{t("analytics.saved.conditionOnly")}</p>
-        </div>
-        <DialogFooter>
+    <ResponsiveSheet
+      size="sm"
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("analytics.saved.saveTitle")}
+      footer={
+        <>
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            disabled={!trimmed || isSaving}
-            onClick={() => onSave(trimmed)}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
-          >
-            {t("analytics.saved.save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <Box asChild textStyle="strong" tone="onAccent">
+            <Button
+              disabled={!trimmed || isSaving}
+              onClick={() => onSave(trimmed)}
+            >
+              {t("analytics.saved.save")}
+            </Button>
+          </Box>
+        </>
+      }
+    >
+      <Flex direction="col" gap={2}>
+        <Input
+          value={name}
+          maxLength={NAME_MAX_LENGTH}
+          placeholder={t("analytics.saved.namePlaceholder")}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && trimmed && !isSaving) onSave(trimmed);
+          }}
+          autoFocus
+        />
+        <Text as="p" textStyle="body" tone="muted">
+          {t("analytics.saved.conditionOnly")}
+        </Text>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 
@@ -89,8 +94,8 @@ const SavedRow = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3">
-      <div className="flex items-center gap-2">
+    <Surface display="flex" padding="md" direction="col" gap={2}>
+      <Flex align="center" gap={2}>
         {editing ? (
           <>
             <Input
@@ -100,52 +105,67 @@ const SavedRow = ({
               onKeyDown={(e) => e.key === "Enter" && submitRename()}
               autoFocus
             />
-            <Button size="icon-sm" variant="ghost" onClick={submitRename} aria-label={t("common.save")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={submitRename}
+              aria-label={t("common.save")}
+            >
               <Check />
             </Button>
-            <Button size="icon-sm" variant="ghost" onClick={() => setEditing(false)} aria-label={t("common.cancel")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => setEditing(false)}
+              aria-label={t("common.cancel")}
+            >
               <X />
             </Button>
           </>
         ) : (
           <>
-            <span className="min-w-0 flex-1 truncate text-sm font-bold text-bpim-text">
+            <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
               {item.name}
-            </span>
-            <Button size="icon-sm" variant="ghost" onClick={() => setEditing(true)} aria-label={t("analytics.saved.rename")}>
+            </Text>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => setEditing(true)}
+              aria-label={t("analytics.saved.rename")}
+            >
               <Pencil />
             </Button>
-            <Button size="icon-sm" variant="ghost" onClick={onDelete} aria-label={t("analytics.saved.delete")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={onDelete}
+              aria-label={t("analytics.saved.delete")}
+            >
               <Trash2 />
             </Button>
           </>
         )}
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5">
+      </Flex>
+      <Flex wrap="wrap" align="center" gap={1.5}>
         {item.targets.map((target, i) => (
-          <span
+          <Badge
             key={`${target.kind}-${target.param ?? ""}-${i}`}
-            className={
-              target.accessible
-                ? "rounded-full border border-bpim-border px-2 py-0.5 text-xs text-bpim-text"
-                : "rounded-full border border-bpim-danger/40 px-2 py-0.5 text-xs text-bpim-danger"
-            }
+            variant={target.accessible ? "outline" : "danger"}
           >
-            {target.accessible ? target.label : t("analytics.saved.inaccessible")}
-          </span>
+            {target.accessible
+              ? target.label
+              : t("analytics.saved.inaccessible")}
+          </Badge>
         ))}
-      </div>
-      <div className="flex justify-end">
-        <Button
-          size="sm"
-          disabled={accessibleCount === 0}
-          onClick={onLoad}
-          className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
-        >
-          {t("analytics.saved.load")}
-        </Button>
-      </div>
-    </div>
+      </Flex>
+      <Flex justify="end">
+        <Box asChild textStyle="strong" tone="onAccent">
+          <Button size="sm" disabled={accessibleCount === 0} onClick={onLoad}>
+            {t("analytics.saved.load")}
+          </Button>
+        </Box>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -168,29 +188,26 @@ export const SavedComparisonsDialog = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("analytics.saved.listTitle")}</DialogTitle>
-        </DialogHeader>
-        <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
-          {isLoading ? null : comparisons.length === 0 ? (
-            <p className="py-6 text-center text-sm text-bpim-muted">
-              {t("analytics.saved.empty")}
-            </p>
-          ) : (
-            comparisons.map((item) => (
-              <SavedRow
-                key={item.id}
-                item={item}
-                onLoad={() => onLoad(item)}
-                onRename={(name) => onRename(item.id, name)}
-                onDelete={() => onDelete(item.id)}
-              />
-            ))
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("analytics.saved.listTitle")}
+    >
+      <Flex maxH={96} direction="col" gap={3} overflowY="auto">
+        {isLoading ? null : comparisons.length === 0 ? (
+          <EmptyState size="compact" title={t("analytics.saved.empty")} />
+        ) : (
+          comparisons.map((item) => (
+            <SavedRow
+              key={item.id}
+              item={item}
+              onLoad={() => onLoad(item)}
+              onRename={(name) => onRename(item.id, name)}
+              onDelete={() => onDelete(item.id)}
+            />
+          ))
+        )}
+      </Flex>
+    </ResponsiveSheet>
   );
 };

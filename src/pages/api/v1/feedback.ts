@@ -14,4 +14,8 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   writeV1Result(res, await submitFeedback(req.body, uid));
 };
 
-export default withRateLimit(handler, { windowMs: 10 * 60 * 1000, max: 5, name: "feedback" });
+export default withRateLimit(handler, {
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  name: "feedback",
+});

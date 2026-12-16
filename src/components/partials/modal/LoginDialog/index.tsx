@@ -1,5 +1,6 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface LoginDialogProps {
   isOpen: boolean;
@@ -10,9 +11,11 @@ interface LoginDialogProps {
 function LoginDialog({ isOpen, onClose, variant }: LoginDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md border-none bg-transparent p-0 shadow-none outline-none">
-        <LoginRequiredCard isModal variant={variant} onSuccess={onClose} />
-      </DialogContent>
+      <Box asChild maxW="md">
+        <DialogContent bare>
+          <LoginRequiredCard isModal variant={variant} onSuccess={onClose} />
+        </DialogContent>
+      </Box>
     </Dialog>
   );
 }

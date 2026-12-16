@@ -1,12 +1,16 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 function NotesSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
+    <Flex direction="col" gap={2}>
       {Array.from({ length: 3 }).map((_, i) => (
-        <Skeleton key={i} className="h-20 w-full rounded-xl" />
+        <Box asChild key={i} h={20} w="full">
+          <Skeleton shape="card" />
+        </Box>
       ))}
-    </div>
+    </Flex>
   );
 }
 

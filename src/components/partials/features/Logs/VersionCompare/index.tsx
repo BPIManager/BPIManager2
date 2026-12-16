@@ -4,7 +4,7 @@ import { useVersionSummary } from "@/hooks/batches/useVersionSummary";
 import BatchSongsTable from "@/components/partials/common/Logs/LogTable";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import LogsDetailContentSkeleton from "@/components/partials/common/Logs/LogsDetail/skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import {
   getBpiDistribution,
   getRankDistribution,
@@ -16,11 +16,22 @@ import { useBpiStep } from "@/hooks/common/useBpiStep";
 import { ArrowRightLeft } from "lucide-react";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { BpiCalculator } from "@/lib/bpi";
-import type { IBpiBasicSongData, IBpiScoreObservation } from "@/types/songs/bpi";
+import type {
+  IBpiBasicSongData,
+  IBpiScoreObservation,
+} from "@/types/songs/bpi";
 import BatchTotalBpiCard from "@/components/partials/common/Logs/TotalBPI/ui";
 import LogRank from "@/components/partials/common/Logs/LogRanking";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   userId: string | undefined;
@@ -69,8 +80,8 @@ const VersionCompareContent = ({ userId, version }: Props) => {
   );
 
   const { currentTotalBpi, prevTotalBpi } = useMemo(() => {
-    const master: (IBpiBasicSongData & { songId: number })[] = songsWithCurrent.map(
-      (s) => ({
+    const master: (IBpiBasicSongData & { songId: number })[] =
+      songsWithCurrent.map((s) => ({
         songId: s.songId,
         notes: s.notes,
         kaidenAvg: s.kaidenAvg ?? null,
@@ -79,10 +90,13 @@ const VersionCompareContent = ({ userId, version }: Props) => {
         mu: s.mu,
         sigma: s.sigma,
         residualVar: s.residualVar,
-      }),
-    );
+      }));
     const currentObservations: IBpiScoreObservation[] = songsWithCurrent.map(
-      (s) => ({ songId: s.songId, notes: s.notes, exScore: s.current!.exScore }),
+      (s) => ({
+        songId: s.songId,
+        notes: s.notes,
+        exScore: s.current!.exScore,
+      }),
     );
     const prevSongs = songsWithCurrent.filter((s) => s.previous !== null);
     const prevObservations: IBpiScoreObservation[] = prevSongs.map((s) => ({
@@ -116,12 +130,12 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
   if (!data || data.compareVersion === null) {
     return (
-      <div className="flex flex-col items-center gap-4 py-12">
+      <Flex direction="col" align="center" gap={4} padY="3xl">
         <NoDataAlert />
-        <p className="text-sm text-bpim-muted text-center">
+        <Text as="p" textStyle="lead" tone="muted" textAlign="center">
           比較可能な前作データが見つかりませんでした
-        </p>
-      </div>
+        </Text>
+      </Flex>
     );
   }
 
@@ -131,74 +145,74 @@ const VersionCompareContent = ({ userId, version }: Props) => {
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full">
-      <div className="flex items-center gap-3 rounded-xl border border-bpim-border bg-bpim-bg/60 p-4">
-        <ArrowRightLeft className="h-5 w-5 text-bpim-primary shrink-0" />
-        <div>
-          <p className="text-xs text-bpim-muted font-bold uppercase tracking-wider">
-            バージョン比較
-          </p>
-          <p className="text-sm font-bold text-bpim-text">
-            {getVersionNameFromNumber(data.currentVersion)}{" "}
-            <span className="text-bpim-muted font-normal">vs</span>{" "}
-            {data.compareVersionLabel ??
-              getVersionNameFromNumber(data.compareVersion)}
-          </p>
-        </div>
-      </div>
-
-      <Tabs
-        value={activeTab}
-        onValueChange={handleTabChange}
-        className="w-full"
-      >
-        <AppTabsList visual="minimal" cols={2} className="max-w-md">
-          <AppTabsTrigger visual="minimal" value="summary">
-            サマリー
-          </AppTabsTrigger>
-          <AppTabsTrigger visual="minimal" value="songs">
-            楽曲一覧 ({songsWithCurrent.length})
-          </AppTabsTrigger>
-        </AppTabsList>
-
-        <TabsContent
-          value="summary"
-          className="mt-0 py-6 focus-visible:outline-none"
-        >
-          <BatchTotalBpiCard pagination={fakePagination} />
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <DistributionChart
-              title="BPI分布（現バージョン）"
-              myData={bpiData}
-              isLoading={false}
-              getColor={getBpiColor}
-              stepControl={{
-                step: bpiStep,
-                onStepFiner: handleStepFiner,
-                onStepCoarser: handleStepCoarser,
-                canStepFiner: true,
-                canStepCoarser: true,
-              }}
-            />
-            <DistributionChart
-              title="ランク分布（現バージョン）"
-              myData={rankData}
-              isLoading={false}
-              getColor={(l) => RANK_COLORS[l]}
-            />
+    <Flex direction="col" gap={6} w="full">
+      <Flex asChild align="center" gap={3}>
+        <DashCard padding="md">
+          <Box as={ArrowRightLeft} h={5} w={5} tone="primary" shrink={0} />
+          <div>
+            <Text as="p" textStyle="bodyStrong" tone="muted">
+              バージョン比較
+            </Text>
+            <Text as="p" textStyle="heading" tone="default">
+              {getVersionNameFromNumber(data.currentVersion)}{" "}
+              <Text tone="muted">vs</Text>{" "}
+              {data.compareVersionLabel ??
+                getVersionNameFromNumber(data.compareVersion)}
+            </Text>
           </div>
-          <LogRank details={songsWithCurrent} type="top" />
-          <LogRank details={songsWithCurrent} type="growth" />
-        </TabsContent>
+        </DashCard>
+      </Flex>
 
-        <TabsContent
-          value="songs"
-          className="mt-4 p-0 focus-visible:outline-none"
-        >
-          <BatchSongsTable songs={songsWithCurrent} />
-        </TabsContent>
-      </Tabs>
-    </div>
+      <Box asChild w="full">
+        <Tabs value={activeTab} onValueChange={handleTabChange}>
+          <Box asChild maxW="md">
+            <AppTabsList visual="minimal" cols={2}>
+              <AppTabsTrigger visual="minimal" value="summary">
+                サマリー
+              </AppTabsTrigger>
+              <AppTabsTrigger visual="minimal" value="songs">
+                楽曲一覧 ({songsWithCurrent.length})
+              </AppTabsTrigger>
+            </AppTabsList>
+          </Box>
+
+          <Box asChild padY="xl">
+            <TabsContent value="summary">
+              <Flex direction="col" gap={4}>
+                <BatchTotalBpiCard pagination={fakePagination} />
+                <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+                  <DistributionChart
+                    title="BPI分布（現バージョン）"
+                    myData={bpiData}
+                    isLoading={false}
+                    getColor={getBpiColor}
+                    stepControl={{
+                      step: bpiStep,
+                      onStepFiner: handleStepFiner,
+                      onStepCoarser: handleStepCoarser,
+                      canStepFiner: true,
+                      canStepCoarser: true,
+                    }}
+                  />
+                  <DistributionChart
+                    title="ランク分布（現バージョン）"
+                    myData={rankData}
+                    isLoading={false}
+                    getColor={(l) => RANK_COLORS[l]}
+                  />
+                </Grid>
+                <LogRank details={songsWithCurrent} type="top" />
+                <LogRank details={songsWithCurrent} type="growth" />
+              </Flex>
+            </TabsContent>
+          </Box>
+
+          <TabsContent value="songs">
+            <BatchSongsTable songs={songsWithCurrent} />
+          </TabsContent>
+        </Tabs>
+      </Box>
+    </Flex>
   );
 };
 

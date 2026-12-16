@@ -1,13 +1,7 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import {
   ReactCrop,
@@ -22,20 +16,33 @@ import { toast } from "sonner";
 import { Upload } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   uid: string;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: (url: string) => void;
+  /** 切り抜く形。既定はアイコン（正方形・円で表示） */
+  kind?: "avatar" | "header";
 }
+
+const CROP_KIND = {
+  avatar: { aspect: 1, width: 256, height: 256, file: "profile.jpg" },
+  header: { aspect: 4, width: 1600, height: 400, file: "header.jpg" },
+} as const;
 
 const ImageUploadModal = ({
   uid,
   isOpen,
   onClose,
   onSuccess,
+  kind = "avatar",
 }: Props) => {
+  const spec = CROP_KIND[kind];
   const { t } = useTranslation();
   const [imgSrc, setImgSrc] = useState("");
   const [crop, setCrop] = useState<Crop>();
@@ -67,7 +74,7 @@ const ImageUploadModal = ({
   const onImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const { width, height } = e.currentTarget;
     const initialCrop = centerCrop(
-      makeAspectCrop({ unit: "%", width: 90 }, 1, width, height),
+      makeAspectCrop({ unit: "%", width: 90 }, spec.aspect, width, height),
       width,
       height,
     );
@@ -83,8 +90,8 @@ const ImageUploadModal = ({
       const scaleX = imgRef.current.naturalWidth / imgRef.current.width;
       const scaleY = imgRef.current.naturalHeight / imgRef.current.height;
 
-      canvas.width = 256;
-      canvas.height = 256;
+      canvas.width = spec.width;
+      canvas.height = spec.height;
       const ctx = canvas.getContext("2d");
 
       if (ctx) {
@@ -97,8 +104,8 @@ const ImageUploadModal = ({
           crop.height * scaleY,
           0,
           0,
-          256,
-          256,
+          spec.width,
+          spec.height,
         );
       }
 
@@ -107,7 +114,7 @@ const ImageUploadModal = ({
       );
       if (!blob) throw new Error("Canvas error");
 
-      const storageRef = ref(storage, `users/${uid}/profile.jpg`);
+      const storageRef = ref(storage, `users/${uid}/${spec.file}`);
       await uploadBytes(storageRef, blob);
       const downloadURL = await getDownloadURL(storageRef);
 
@@ -123,87 +130,101 @@ const ImageUploadModal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="sm:max-w-md border-bpim-border bg-bpim-bg p-4">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">
-            {t("imageCrop.title")}
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="flex flex-col items-center justify-center gap-4 py-4">
-          {!imgSrc ? (
-            <>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-bpim-border bg-bpim-surface-2/60 p-12 transition-colors hover:bg-bpim-overlay"
-              >
-                <Upload className="h-8 w-8 text-bpim-muted" />
-                <span className="text-sm text-bpim-muted font-bold">
-                  {t("imageCrop.clickToSelect")}
-                </span>
-              </button>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && handleClose()}
+      title={t("imageCrop.title")}
+      footer={
+        <>
+          {imgSrc && !isUploading && (
+            <Box asChild h={9}>
+              <Button variant="secondary" onClick={clearSelection}>
+                {t("imageCrop.reselect")}
+              </Button>
+            </Box>
+          )}
+          <Box asChild h={9} tone="muted">
+            <Button
+              variant="ghost"
+              onClick={handleClose}
+              disabled={isUploading}
+            >
+              {t("common.cancel")}
+            </Button>
+          </Box>
+          {imgSrc && (
+            <Box asChild h={9} minW={20}>
+              <Button onClick={handleUpload} disabled={isUploading}>
+                {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
+              </Button>
+            </Box>
+          )}
+        </>
+      }
+    >
+      <Flex direction="col" align="center" justify="center" gap={4} padY="lg">
+        {!imgSrc ? (
+          <>
+            <Surface
+              as="button"
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              w="full"
+              cursor="pointer"
+              direction="col"
+              align="center"
+              justify="center"
+              gap={3}
+              pad="3xl"
+              variant="dashed"
+              interactive
+              display="flex"
+            >
+              <Box as={Upload} h={8} w={8} tone="muted" />
+              <Text textStyle="heading" tone="muted">
+                {t("imageCrop.clickToSelect")}
+              </Text>
+            </Surface>
+            <Box asChild display="hidden">
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 onChange={onSelectFile}
-                className="hidden"
               />
-            </>
-          ) : (
-            <div className="relative max-h-100 w-full overflow-hidden rounded-lg bg-bpim-bg/50 border border-bpim-border">
+            </Box>
+          </>
+        ) : (
+          <Surface
+            variant="sunken"
+            position="relative"
+            maxH={100}
+            w="full"
+            overflow="hidden"
+          >
+            <Box asChild mx="auto">
               <ReactCrop
+                data-vaul-no-drag
                 crop={crop}
                 onChange={(c) => setCrop(c)}
-                aspect={1}
-                circularCrop
-                className="mx-auto"
+                aspect={spec.aspect}
+                circularCrop={kind === "avatar"}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
-                <img
-                  ref={imgRef}
-                  alt="Crop preview"
-                  src={imgSrc}
-                  onLoad={onImageLoad}
-                  className="max-h-100 object-contain"
-                />
+                <Box asChild maxH={100} objectFit="contain">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
+                  <img
+                    ref={imgRef}
+                    alt="Crop preview"
+                    src={imgSrc}
+                    onLoad={onImageLoad}
+                  />
+                </Box>
               </ReactCrop>
-            </div>
-          )}
-        </div>
-
-        <DialogFooter className="flex flex-row justify-end gap-2 sm:gap-2">
-          {imgSrc && !isUploading && (
-            <Button
-              variant="secondary"
-              onClick={clearSelection}
-              className="h-9"
-            >
-              {t("imageCrop.reselect")}
-            </Button>
-          )}
-          <Button
-            variant="ghost"
-            onClick={handleClose}
-            disabled={isUploading}
-            className="h-9 text-bpim-muted"
-          >
-            {t("common.cancel")}
-          </Button>
-          {imgSrc && (
-            <Button
-              onClick={handleUpload}
-              disabled={isUploading}
-              className="h-9 min-w-20 bg-bpim-primary hover:bg-bpim-primary"
-            >
-              {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
-            </Button>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+            </Box>
+          </Surface>
+        )}
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

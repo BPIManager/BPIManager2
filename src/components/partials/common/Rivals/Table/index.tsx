@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
+import { useMemo, useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { PAGE_SIZE } from "@/constants/logic/pagination";
 import { useRivalBothScores } from "@/hooks/social/useRivalAllScores";
 import { SongWithRival, SongWithScore } from "@/types/songs/score";
+import type { SongTendency } from "@/types/songs/tendency";
+import { pickTendencySongs } from "@/utils/stats/elementTendency";
+import { TENDENCY_LEVEL } from "@/constants/iidx/songElements";
 
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongListSkeleton from "@/components/partials/common/Table/skeleton";
@@ -14,14 +18,26 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalSongItem from "./ui";
 import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { List, BarChart2 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type SubTab = "list" | "analysis";
+
+const TENDENCY_DEFAULT_FILTERS: Parameters<typeof useSongFilter>[1] = {
+  sortKey: "tendencyStrength",
+  sortOrder: "desc",
+  levels: [TENDENCY_LEVEL],
+  difficulties: ["HYPER", "ANOTHER", "LEGGENDARIA"],
+};
+const TENDENCY_LEVELS = [TENDENCY_LEVEL];
+/** 予想スコアは自分の分しかないので、比較では予想に基づく並べ替えを出さない */
+const TENDENCY_EXCLUDED_SORTS = ["tendencyGain", "tendencyPredictedBpi"];
 
 const SubTabBar = ({
   subTab,
@@ -32,27 +48,34 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-1 border-b border-bpim-border px-3 py-2">
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
+      align="center"
+      gap={1}
+    >
       {(["list", "analysis"] as SubTab[]).map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
-        const label = tab === "list" ? t("rivals.table.songList") : t("rivals.table.analysis");
+        const label =
+          tab === "list"
+            ? t("rivals.table.songList")
+            : t("rivals.table.analysis");
         return (
-          <button
+          <ToggleChip
             key={tab}
+            appearance="tab"
+            pressed={subTab === tab}
             onClick={() => onTabChange(tab)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-              subTab === tab
-                ? "bg-bpim-primary/15 text-bpim-primary"
-                : "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-            )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Box asChild h={3.5} w={3.5}>
+              <Icon />
+            </Box>
             {label}
-          </button>
+          </ToggleChip>
         );
       })}
-    </div>
+    </Surface>
   );
 };
 
@@ -61,11 +84,14 @@ const RivalSongsTable = ({
   rivalUserId,
   version,
   rivalName,
+  tendencies,
 }: {
   myUserId: string | undefined;
   rivalUserId: string | undefined;
   version?: string;
   rivalName?: string;
+  /** 指定すると含まれる曲だけを出し、各曲に要素の強さと自分の予想スコアを表示する（songId → 値） */
+  tendencies?: Map<number, SongTendency>;
 }) => {
   const { fbUser } = useUser();
   const { t } = useTranslation();
@@ -74,14 +100,23 @@ const RivalSongsTable = ({
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [subTab, setSubTab] = useState<SubTab>("list");
 
-  const { songs, error, isLoading, currentVersion, refresh } = useRivalBothScores(
-    myUserId,
-    rivalUserId,
-    version,
+  const {
+    songs: bothSongs,
+    error,
+    isLoading,
+    currentVersion,
+    refresh,
+  } = useRivalBothScores(myUserId, rivalUserId, version);
+  const songs = useMemo(
+    () =>
+      bothSongs && tendencies
+        ? pickTendencySongs(bothSongs, tendencies)
+        : bothSongs,
+    [bothSongs, tendencies],
   );
 
   const { params, updateParams, page, setPage, visibleSongs, totalCount } =
-    useSongFilter(songs);
+    useSongFilter(songs, tendencies ? TENDENCY_DEFAULT_FILTERS : undefined);
 
   if (!fbUser) return <LoginRequiredCard />;
 
@@ -91,24 +126,30 @@ const RivalSongsTable = ({
 
   if (subTab === "analysis") {
     return (
-      <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+      <Flex mx="auto" w="full" minH="svh" direction="col">
         <SubTabBar subTab={subTab} onTabChange={setSubTab} />
         {isLoading ? (
-          <div className="flex h-40 items-center justify-center text-xs text-bpim-muted">
+          <Flex
+            h={40}
+            align="center"
+            justify="center"
+            textStyle="body"
+            tone="muted"
+          >
             {t("common.loading")}
-          </div>
+          </Flex>
         ) : (
           <RivalAnalysis
             songs={songs as SongWithRival[] | undefined}
             rivalName={rivalName}
           />
         )}
-      </div>
+      </Flex>
     );
   }
 
   return (
-    <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+    <Flex mx="auto" w="full" minH="svh" direction="col">
       <SubTabBar subTab={subTab} onTabChange={setSubTab} />
       <SongFilterBar
         withRivals="full"
@@ -116,19 +157,23 @@ const RivalSongsTable = ({
         onParamsChange={updateParams}
         totalCount={totalCount}
         onOpenAdvancedFilter={() => setIsAdvancedOpen(true)}
+        withTendencySort={!!tendencies}
+        excludeSortKeys={tendencies ? TENDENCY_EXCLUDED_SORTS : undefined}
+        levelItems={tendencies ? TENDENCY_LEVELS : undefined}
+        disableVersionSelect={!!tendencies}
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box pad="lg">
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <div className="w-full p-2 flex flex-col">
+          <Flex w="full" pad="sm" direction="col">
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (
@@ -142,9 +187,9 @@ const RivalSongsTable = ({
                 />
               );
             })}
-          </div>
+          </Flex>
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -176,7 +221,7 @@ const RivalSongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Flex>
   );
 };
 

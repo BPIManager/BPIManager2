@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo, memo } from "react";
 import { ArenaAverageData } from "@/types/metrics/arena";
@@ -16,6 +16,10 @@ import { ArrowUpDown, ChevronUp, ChevronDown } from "lucide-react";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export type DisplayMetric = "exScore" | "rate" | "bpi";
 
@@ -45,41 +49,44 @@ const SortIcon = ({
   sortKey: SortKey;
   sortOrder: SortOrder;
 }) => {
-  if (sortKey !== k) return <ArrowUpDown className="ml-1 h-3 w-3 opacity-30" />;
+  if (sortKey !== k)
+    return <Box as={ArrowUpDown} ml={1} h={3} w={3} dim="strong" />;
   return sortOrder === "asc" ? (
-    <ChevronUp className="ml-1 h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronUp} ml={1} h={3} w={3} tone="primary" />
   ) : (
-    <ChevronDown className="ml-1 h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronDown} ml={1} h={3} w={3} tone="primary" />
   );
 };
 
 const ArenaRow = memo(function ArenaRow({
-    item,
-    displayMetric,
-  }: {
-    item: ArenaAverageData;
-    displayMetric: DisplayMetric;
-  }) {
+  item,
+  displayMetric,
+}: {
+  item: ArenaAverageData;
+  displayMetric: DisplayMetric;
+}) {
   return (
-    <TableRow className="group border-bpim-border hover:bg-bpim-overlay/50">
-      <TableCell className="sticky left-0 z-10 min-w-50 max-w-62.5 bg-bpim-bg p-3 shadow-[2px_0_5px_rgba(0,0,0,0.3)] group-hover:bg-bpim-bg transition-colors">
-        <div className="flex flex-col gap-0.5">
-          <span className="truncate text-xs font-bold text-bpim-text">
-            {item.title}
-          </span>
-          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-tighter">
-            {item.difficulty}
-          </span>
-        </div>
-      </TableCell>
+    <TableRow>
+      <Box asChild minW={50} maxW={62.5}>
+        <TableCell sticky>
+          <Flex direction="col" gap={0.5}>
+            <Text truncate textStyle="bodyStrong" tone="default">
+              {item.title}
+            </Text>
+            <Text textStyle="label" tone="muted">
+              {item.difficulty}
+            </Text>
+          </Flex>
+        </TableCell>
+      </Box>
 
       {A_RANKS.map((rankName) => {
         const stats = item.averages[rankName];
         if (!stats) {
           return (
-            <TableCell key={rankName} className="text-center text-bpim-subtle">
-              -
-            </TableCell>
+            <Box asChild key={rankName} textAlign="center" tone="subtle">
+              <TableCell>-</TableCell>
+            </Box>
           );
         }
 
@@ -87,66 +94,55 @@ const ArenaRow = memo(function ArenaRow({
           const bpi = stats.avgBpi;
           if (bpi === undefined) {
             return (
-              <TableCell key={rankName} className="text-center text-bpim-subtle">
-                -
-              </TableCell>
+              <Box asChild key={rankName} textAlign="center" tone="subtle">
+                <TableCell>-</TableCell>
+              </Box>
             );
           }
           const { bg, text } = getBpiColor(bpi);
           return (
-            <TableCell
-              key={rankName}
-              className={cn(
-                "text-center py-2 px-1 transition-opacity hover:opacity-80",
-                bg,
-                text,
-              )}
-            >
-              <span className="font-mono text-xs font-black leading-tight">
-                {bpi.toFixed(1)}
-              </span>
-            </TableCell>
+            <Box asChild key={rankName} textAlign="center">
+              <TableCell className={cn(bg, text)}>
+                <Text textStyle="bodyStrong" numeric>
+                  {bpi.toFixed(1)}
+                </Text>
+              </TableCell>
+            </Box>
           );
         }
 
         const rankInfo = getRankInfo(stats.rate);
         return (
-          <TableCell
-            key={rankName}
-            className={cn(
-              "text-center py-2 px-1 transition-opacity hover:opacity-80",
-              rankInfo.bg,
-              rankInfo.text,
-            )}
-          >
-            <div className="flex flex-col items-center gap-0">
-              {displayMetric === "exScore" ? (
-                <>
-                  <span className="font-mono text-xs font-black leading-tight">
-                    {Math.round(stats.avgExScore)}
-                  </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
-                    {stats.rate.toFixed(1)}%
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="font-mono text-xs font-black leading-tight">
-                    {stats.rate.toFixed(1)}%
-                  </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
-                    {Math.round(stats.avgExScore)}
-                  </span>
-                </>
-              )}
-            </div>
-          </TableCell>
+          <Box asChild key={rankName} textAlign="center">
+            <TableCell className={cn(rankInfo.bg, rankInfo.text)}>
+              <Flex direction="col" align="center" gap={0}>
+                {displayMetric === "exScore" ? (
+                  <>
+                    <Text textStyle="bodyStrong" numeric>
+                      {Math.round(stats.avgExScore)}
+                    </Text>
+                    <Text textStyle="label" numeric dim="medium">
+                      {stats.rate.toFixed(1)}%
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text textStyle="bodyStrong" numeric>
+                      {stats.rate.toFixed(1)}%
+                    </Text>
+                    <Text textStyle="label" numeric dim="medium">
+                      {Math.round(stats.avgExScore)}
+                    </Text>
+                  </>
+                )}
+              </Flex>
+            </TableCell>
+          </Box>
         );
       })}
     </TableRow>
   );
 });
-
 
 const ArenaAverageTable = ({
   data,
@@ -209,33 +205,36 @@ const ArenaAverageTable = ({
   }, [sortedData, page]);
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="relative overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg shadow-2xl">
-        <div className="overflow-x-auto custom-scrollbar">
-          <Table className="border-collapse">
-            <TableHeader className="bg-bpim-bg/80 sticky top-0 z-20 backdrop-blur-md">
-              <TableRow className="hover:bg-transparent border-bpim-border">
-                <TableHead
-                  onClick={() => handleSort("title")}
-                  className="sticky left-0 z-30 cursor-pointer bg-bpim-bg px-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text"
-                >
-                  <div className="flex items-center">
+    <Flex w="full" direction="col" gap={4}>
+      <Surface variant="floating" position="relative" overflow="hidden">
+        <Box overflowX="auto">
+          <Table>
+            <TableHeader sticky>
+              <TableRow>
+                <TableHead sticky sortable onClick={() => handleSort("title")}>
+                  <Flex align="center">
                     {t("arenaAverage.songTitle")}{" "}
-                    <SortIcon k="title" sortKey={sortKey} sortOrder={sortOrder} />
-                  </div>
+                    <SortIcon
+                      k="title"
+                      sortKey={sortKey}
+                      sortOrder={sortOrder}
+                    />
+                  </Flex>
                 </TableHead>
 
                 {A_RANKS.map((rank) => (
-                  <TableHead
-                    key={rank}
-                    onClick={() => handleSort(rank)}
-                    className="min-w-21.25 cursor-pointer text-center px-2 py-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text transition-colors"
-                  >
-                    <div className="flex flex-col items-center justify-center">
-                      <span>{rank}</span>
-                      <SortIcon k={rank} sortKey={sortKey} sortOrder={sortOrder} />
-                    </div>
-                  </TableHead>
+                  <Box asChild key={rank} minW={21.25} textAlign="center">
+                    <TableHead sortable onClick={() => handleSort(rank)}>
+                      <Flex direction="col" align="center" justify="center">
+                        <span>{rank}</span>
+                        <SortIcon
+                          k={rank}
+                          sortKey={sortKey}
+                          sortOrder={sortOrder}
+                        />
+                      </Flex>
+                    </TableHead>
+                  </Box>
                 ))}
               </TableRow>
             </TableHeader>
@@ -250,10 +249,10 @@ const ArenaAverageTable = ({
               ))}
             </TableBody>
           </Table>
-        </div>
-      </div>
+        </Box>
+      </Surface>
 
-      <div className="flex justify-center py-4">
+      <Flex justify="center" padY="lg">
         <CustomPagination
           count={sortedData.length}
           pageSize={PAGE_SIZE}
@@ -264,8 +263,8 @@ const ArenaAverageTable = ({
           }}
           isSticky={true}
         />
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

@@ -3,9 +3,13 @@
 import { useState, useMemo } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CalendarDay from "@/components/ui/complex/navigation/calendar-day/calendar-day";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 月曜始まりの曜日ラベル（ロケールの短縮表記）。2024-01-01 は月曜日 */
 const weekdayLabels = (locale: string) =>
@@ -74,45 +78,49 @@ const CalendarPicker = ({
   }, [view]);
 
   return (
-    <div className="select-none p-2">
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <Flex direction="col" gap={3} select="none" pad="sm">
+      <Flex align="center" justify="between" gap={2}>
         <Button
           variant="ghost"
           size="icon-sm"
           onClick={prevMonth}
           aria-label={t("common.prev")}
         >
-          <ChevronLeftIcon className="size-4" />
+          <Box as={ChevronLeftIcon} size={4} />
         </Button>
-        <span className="text-xs font-bold text-bpim-text">
+        <Text textStyle="bodyStrong" tone="default">
           {new Intl.DateTimeFormat(locale, {
             year: "numeric",
             month: "long",
             timeZone: "UTC",
           }).format(new Date(Date.UTC(view.year(), view.month(), 1)))}
-        </span>
+        </Text>
         <Button
           variant="ghost"
           size="icon-sm"
           onClick={nextMonth}
           aria-label={t("common.next")}
         >
-          <ChevronRightIcon className="size-4" />
+          <Box as={ChevronRightIcon} size={4} />
         </Button>
-      </div>
+      </Flex>
 
-      <div className="mb-1 grid grid-cols-7 gap-0.5">
+      <Grid cols={7} gap={0.5}>
         {weekdayLabels(locale).map((d, i) => (
-          <div
+          <Flex
             key={i}
-            className="flex h-6 items-center justify-center text-[10px] font-bold text-bpim-muted"
+            h={6}
+            align="center"
+            justify="center"
+            textStyle="label"
+            tone="muted"
           >
             {d}
-          </div>
+          </Flex>
         ))}
-      </div>
+      </Grid>
 
-      <div className="grid grid-cols-7 gap-0.5">
+      <Grid cols={7} gap={0.5}>
         {cells.map((dateStr, i) => {
           if (!dateStr) return <div key={i} />;
 
@@ -122,30 +130,18 @@ const CalendarPicker = ({
           const isSelected = dateStr === selectedDate;
 
           return (
-            <button
+            <CalendarDay
               key={dateStr}
-              disabled={!isActive}
+              day={cellDate.date()}
+              active={isActive}
+              selected={isSelected}
+              today={isToday}
               onClick={() => onSelect(dateStr)}
-              className={cn(
-                "relative flex h-7 w-full items-center justify-center rounded text-xs transition-colors",
-                isActive
-                  ? "cursor-pointer text-bpim-text hover:bg-bpim-overlay"
-                  : "cursor-default text-bpim-muted/25",
-                isSelected &&
-                  "bg-bpim-primary! text-white! hover:bg-bpim-primary/90!",
-                isToday &&
-                  "ring-1 ring-bpim-primary/50 text-bpim-primary font-bold",
-              )}
-            >
-              {cellDate.date()}
-              {isToday && (
-                <span className="absolute bottom-0.5 left-1/2 h-0.5 w-0.5 -translate-x-1/2 rounded-full bg-bpim-primary" />
-              )}
-            </button>
+            />
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Flex>
   );
 };
 

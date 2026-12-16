@@ -25,13 +25,7 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
     writeV1Result(res, err(405, `Method ${req.method} Not Allowed`));
   } catch (error: unknown) {
     console.error(error);
-    writeV1Result(
-      res,
-      err(
-        500,
-        "Internal Server Error",
-      ),
-    );
+    writeV1Result(res, err(500, "Internal Server Error"));
   }
 }
 

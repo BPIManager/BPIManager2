@@ -1,6 +1,8 @@
 import { useMemo } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const TotalBpiHistorySkeleton = () => {
   // スケルトンのダミー棒グラフ高さをランダム生成する(表示専用・機能に影響しないため許容)
@@ -11,34 +13,54 @@ const TotalBpiHistorySkeleton = () => {
   );
 
   return (
-    <DashCard className="h-105">
-      <Skeleton className="mb-8 h-4 w-35" />
+    <Box asChild h={105}>
+      <DashCard gap={6}>
+        <Box asChild h={4} w={35}>
+          <Skeleton />
+        </Box>
 
-      <div className="relative mb-6 flex h-60 w-full items-end justify-between px-2">
-        {barHeights.map((h, i) => (
-          <div key={i} className="flex flex-1 flex-col items-center">
-            <Skeleton
-              className="w-1 rounded-t-sm opacity-30"
-              style={{ height: `${h}%` }}
-            />
-          </div>
-        ))}
+        <Flex
+          position="relative"
+          h={60}
+          w="full"
+          align="end"
+          justify="between"
+          padX="sm"
+        >
+          {barHeights.map((h, i) => (
+            <Flex key={i} flex={1} direction="col" align="center">
+              <Box asChild w={1} dim="strong">
+                <Skeleton style={{ height: `${h}%` }} />
+              </Box>
+            </Flex>
+          ))}
 
-        <div className="absolute left-10 right-10 top-30">
-          <Skeleton className="h-0.5 w-full opacity-20" />
-        </div>
-      </div>
+          <Box position="absolute" left={10} right={10} top={30}>
+            <Box asChild h={0.5} w="full" dim="max">
+              <Skeleton />
+            </Box>
+          </Box>
+        </Flex>
 
-      <div className="mb-6 flex justify-between px-10">
-        <Skeleton className="h-2.5 w-10" />
-        <Skeleton className="h-2.5 w-10" />
-        <Skeleton className="h-2.5 w-10" />
-      </div>
+        <Flex justify="between" padX="2xl">
+          <Box asChild h={2.5} w={10}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={2.5} w={10}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={2.5} w={10}>
+            <Skeleton />
+          </Box>
+        </Flex>
 
-      <div className="px-2">
-        <Skeleton className="h-7.5 w-full rounded-md" />
-      </div>
-    </DashCard>
+        <Box padX="sm">
+          <Box asChild h={7.5} w="full">
+            <Skeleton />
+          </Box>
+        </Box>
+      </DashCard>
+    </Box>
   );
 };
 

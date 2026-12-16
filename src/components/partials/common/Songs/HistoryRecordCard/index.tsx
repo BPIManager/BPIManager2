@@ -1,6 +1,5 @@
 import dayjs from "@/lib/dayjs";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { Crown, TrendingUp, Calendar, AlertCircle } from "lucide-react";
 import type { Score } from "@/types/db";
 import { getDJRank } from "@/utils/songs/djRank";
@@ -12,6 +11,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { USE_OPTION_CHOICES } from "@/schemas/scores/useOption";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 使用オプションが未設定のときの、選択肢の値 */
 const UNSET = "unset";
@@ -26,9 +29,9 @@ const UseOptionField = ({
 }) => {
   if (!onChange)
     return value ? (
-      <span className="font-mono text-[10px] font-bold text-bpim-muted">
+      <Text textStyle="label" numeric tone="muted">
         {value}
-      </span>
+      </Text>
     ) : null;
   // 読み取った値が選択肢に無い（DP の組など）ときは、その値も選べるようにする
   const choices: readonly string[] =
@@ -40,20 +43,19 @@ const UseOptionField = ({
       value={value ?? UNSET}
       onValueChange={(v) => onChange(v === UNSET ? null : v)}
     >
-      <SelectTrigger
-        aria-label="使用オプション"
-        className="h-5 w-24 px-1.5 py-0 text-[10px] font-bold"
-      >
-        <SelectValue />
-      </SelectTrigger>
+      <Box asChild h={5} w={24} padX="sm" textStyle="label">
+        <SelectTrigger aria-label="使用オプション">
+          <SelectValue />
+        </SelectTrigger>
+      </Box>
       <SelectContent>
-        <SelectItem value={UNSET} className="text-xs text-bpim-muted">
-          オプション未設定
-        </SelectItem>
+        <Box asChild textStyle="body" tone="muted">
+          <SelectItem value={UNSET}>オプション未設定</SelectItem>
+        </Box>
         {choices.map((c) => (
-          <SelectItem key={c} value={c} className="text-xs">
-            {c}
-          </SelectItem>
+          <Box asChild key={c} textStyle="body">
+            <SelectItem value={c}>{c}</SelectItem>
+          </Box>
         ))}
       </SelectContent>
     </Select>
@@ -85,106 +87,97 @@ const HistoryRecordCard = ({
   /** 全難易度スコア(BPI未計算)の場合に渡す。渡された場合はBPIの代わりにnotes基準の%を表示する */
   notes?: number;
 }) => {
-  const scoreColor = isGlobalBest ? "text-bpim-warning" : "text-bpim-text";
-
   return (
-    <div
-      className={cn(
-        "group relative flex flex-col gap-2 rounded-lg border-l-3 bg-bpim-surface-2/60 p-3 transition-colors hover:bg-bpim-overlay",
-        isGlobalBest
-          ? "border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.1)]"
-          : "border-bpim-border",
-      )}
+    <Surface
+      position="relative"
+      direction="col"
+      gap={2}
+      variant={isGlobalBest ? "warning" : "inset"}
+      padding="md"
+      display="flex"
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-bpim-muted">
-          <Calendar className="h-3 w-3" />
-          <span className="font-mono text-[10px] font-bold">
+      <Flex align="center" justify="between">
+        <Flex align="center" gap={1.5} tone="muted">
+          <Box as={Calendar} h={3} w={3} />
+          <Text textStyle="label" numeric>
             {dayjs(record.lastPlayed).tz().format("YYYY/MM/DD HH:mm")}
-          </span>
+          </Text>
           <UseOptionField
             value={record.useOption}
             onChange={onUseOptionChange}
           />
-        </div>
-        <div className="flex items-center gap-2">
+        </Flex>
+        <Flex align="center" gap={2}>
           {scoreDiff !== null && scoreDiff > 0 && (
-            <Badge
-              variant="secondary"
-              className="h-4 bg-green-500/10 text-bpim-success border-green-500/20 px-1.5 text-[9px] font-bold"
-            >
-              <TrendingUp className="mr-0.5 h-2.5 w-2.5" />+{scoreDiff}
+            <Badge variant="success" size="sm">
+              <TrendingUp aria-hidden />+{scoreDiff}
             </Badge>
           )}
           {isGlobalBest && (
-            <Badge className="h-4 bg-bpim-warning px-1.5 text-[9px] font-black border-none">
-              <Crown className="mr-0.5 h-2.5 w-2.5" />
+            <Badge variant="warning" size="sm">
+              <Crown aria-hidden />
               BEST
             </Badge>
           )}
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
-      <div className="flex items-end justify-between">
-        <div className="flex flex-col gap-0">
-          <span
-            className={cn(
-              "font-mono text-lg font-black leading-none tracking-tighter",
-              scoreColor,
-            )}
+      <Flex align="end" justify="between">
+        <Flex direction="col" gap={0}>
+          <Text
+            textStyle="title"
+            numeric
+            tone={isGlobalBest ? "warning" : "default"}
           >
             {record.exScore}
-          </span>
+          </Text>
           {notes != null ? (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted mt-0.5">
+            <Text textStyle="label" numeric tone="muted" mt={0.5}>
               {((record.exScore / (notes * 2)) * 100).toFixed(1)}%{"  "}
               {record.clearState || "NO PLAY"}
-            </span>
+            </Text>
           ) : (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted">
+            <Text textStyle="label" numeric tone="muted">
               BPI: {(record.bpi || -15).toFixed(2)}
-            </span>
+            </Text>
           )}
           {maxScore != null && maxScore > 0 && (
-            <span className="font-mono text-[10px] font-bold text-bpim-muted">
+            <Text textStyle="label" numeric tone="muted">
               {djRankText("current", record.exScore, maxScore)} /{" "}
               {djRankText("next", record.exScore, maxScore)}
-            </span>
+            </Text>
           )}
-        </div>
+        </Flex>
 
-        <div className="flex flex-col items-end gap-0.5">
+        <Flex direction="col" align="end" gap={0.5}>
           {notes != null ? (
             record.missCount !== null && (
-              <div className="flex items-center gap-1">
-                <AlertCircle className="h-2.5 w-2.5 text-bpim-danger" />
-                <span
-                  className={cn(
-                    "font-mono text-xs font-bold",
-                    record.missCount === 0
-                      ? "text-bpim-success"
-                      : "text-bpim-danger",
-                  )}
+              <Flex align="center" gap={1}>
+                <Box as={AlertCircle} h={2.5} w={2.5} tone="danger" />
+                <Text
+                  textStyle="bodyStrong"
+                  numeric
+                  tone={record.missCount === 0 ? "success" : "danger"}
                 >
                   MISS: {record.missCount}
-                </span>
-              </div>
+                </Text>
+              </Flex>
             )
           ) : (
             <>
-              <span className="text-[10px] font-black uppercase text-bpim-text">
+              <Text textStyle="label" tone="default">
                 {record.clearState || "NO PLAY"}
-              </span>
+              </Text>
               {record.missCount !== null && (
-                <span className="font-mono text-[9px] font-bold text-bpim-danger/80">
+                <Text textStyle="label" numeric tone="danger">
                   MISS: {record.missCount}
-                </span>
+                </Text>
               )}
             </>
           )}
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Flex>
+    </Surface>
   );
 };
 

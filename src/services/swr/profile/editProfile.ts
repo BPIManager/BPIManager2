@@ -1,4 +1,5 @@
 import { User as FirebaseUser } from "firebase/auth";
+import type { ProfileSettings, Trophy } from "@/types/users/profileSettings";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { fetcherV2, unwrapApiResponse } from "@/services/swr/fetchV2";
@@ -13,7 +14,10 @@ export interface ArenaPrivacySettings {
 export async function fetchStatsPrivacy(
   fbUid: string,
   fbUser: FirebaseUser,
-): Promise<{ statsPrivacy?: ArenaPrivacySettings }> {
+): Promise<{
+  statsPrivacy?: ArenaPrivacySettings;
+  profile?: { trophies?: Trophy[] } | null;
+}> {
   return fetcherV2([`${API_V2_PREFIX}/users/${fbUid}/profile`, fbUser]);
 }
 
@@ -40,8 +44,8 @@ export interface EditProfileFormData {
   isPublic: boolean;
   /** オプション統計への参加 */
   optionStats: boolean;
-  xId: string;
   profileImage: string;
+  settings: ProfileSettings;
 }
 
 export async function saveProfile(
@@ -61,6 +65,11 @@ export async function saveProfile(
       profileText: formData.bio || null,
       isPublic: formData.isPublic ? 1 : 0,
       optionStats: formData.optionStats ? 1 : 0,
+      // 空欄のリンク行は送らない
+      settings: {
+        ...formData.settings,
+        links: formData.settings.links.filter((l) => l.value !== ""),
+      },
       arenaPrivacy,
     },
   );

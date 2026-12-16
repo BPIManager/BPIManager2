@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import {
   Select,
   SelectContent,
@@ -20,7 +14,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RANK_TABLE } from "@/constants/iidx/rankBorders";
 import { CustomGoalConfig } from "@/types/metrics/aaa";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },
@@ -45,12 +43,7 @@ interface Props {
   onSave: (config: CustomGoalConfig) => void;
 }
 
-const CustomGoalModal = ({
-  open,
-  onOpenChange,
-  initial,
-  onSave,
-}: Props) => {
+const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
   const [selection, setSelection] = useState<Selection>(toSelection(initial));
   const [offsetDir, setOffsetDir] = useState<"+" | "-">(() =>
     initial?.type === "djRank" && initial.offset < 0 ? "-" : "+",
@@ -92,66 +85,72 @@ const CustomGoalModal = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm border-bpim-border bg-bpim-bg text-bpim-text">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">
-            カスタム目標を設定
-          </DialogTitle>
-          <DialogDescription className="text-[11px] text-bpim-muted">
-            設定はこの端末にのみ保存されます
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-1.5 pt-1">
-          {MODAL_RANKS.map((rank) => {
-            const isSelected = selection === rank.label;
-            return (
-              <label
-                key={rank.label}
-                className={cn(
-                  "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-                  isSelected
-                    ? "border-bpim-primary bg-bpim-primary/10"
-                    : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/40",
-                )}
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title="カスタム目標を設定"
+      description="設定はこの端末にのみ保存されます"
+      size="sm"
+      footer={
+        <Button onClick={handleSave} disabled={!canSave}>
+          保存
+        </Button>
+      }
+    >
+      <Flex direction="col" gap={1.5}>
+        {MODAL_RANKS.map((rank) => {
+          const isSelected = selection === rank.label;
+          return (
+            <Surface
+              display="flex"
+              padding="sm"
+              selected={isSelected}
+              interactive
+              as="label"
+              key={rank.label}
+              cursor="pointer"
+              align="center"
+              gap={3}
+            >
+              <NativeInput
+                type="radio"
+                name="custom-goal"
+                value={rank.label}
+                checked={isSelected}
+                onChange={() => setSelection(rank.label as Selection)}
+              />
+              <Text w={12} textStyle="heading" tone="default">
+                {rank.label}
+              </Text>
+              <Text w={12} textStyle="caption" numeric tone="muted">
+                {Math.round(rank.ratio * 1000) / 10}%
+              </Text>
+              <Flex
+                ml="auto"
+                align="center"
+                gap={1.5}
+                dim={!isSelected ? "strong" : undefined}
+                pointerEvents={!isSelected ? "none" : undefined}
               >
-                <input
-                  type="radio"
-                  name="custom-goal"
-                  value={rank.label}
-                  checked={isSelected}
-                  onChange={() => setSelection(rank.label as Selection)}
-                  className="accent-bpim-primary"
-                />
-                <span className="w-12 text-sm font-black text-bpim-text">
-                  {rank.label}
-                </span>
-                <span className="w-12 font-mono text-[10px] text-bpim-muted">
-                  {Math.round(rank.ratio * 1000) / 10}%
-                </span>
-                <div
-                  className={cn(
-                    "ml-auto flex items-center gap-1.5 transition-opacity",
-                    !isSelected && "pointer-events-none opacity-30",
-                  )}
+                <Select
+                  value={offsetDir}
+                  onValueChange={(v) => setOffsetDir(v as "+" | "-")}
                 >
-                  <Select
-                    value={offsetDir}
-                    onValueChange={(v) => setOffsetDir(v as "+" | "-")}
-                  >
-                    <SelectTrigger className="h-7 w-14 border-bpim-border bg-bpim-bg/30 text-xs text-bpim-text focus:ring-blue-500">
+                  <Box asChild h={7} w={14} textStyle="body" tone="default">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="border-bpim-border bg-bpim-bg">
-                      <SelectItem value="+" className="text-xs font-mono">
-                        +
-                      </SelectItem>
-                      <SelectItem value="-" className="text-xs font-mono">
-                        -
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
+                  </Box>
+                  <SelectContent>
+                    <Box asChild textStyle="body" numeric>
+                      <SelectItem value="+">+</SelectItem>
+                    </Box>
+                    <Box asChild textStyle="body" numeric>
+                      <SelectItem value="-">-</SelectItem>
+                    </Box>
+                  </SelectContent>
+                </Select>
+                <Box asChild h={7} w={20} textStyle="body" tone="default">
                   <Input
                     type="number"
                     min={0}
@@ -163,40 +162,49 @@ const CustomGoalModal = ({
                       setSelection(rank.label as Selection);
                       setOffsetInput(e.target.value);
                     }}
-                    className="h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
                   />
-                  <span className="text-[10px] text-bpim-muted">pt</span>
-                </div>
-              </label>
-            );
-          })}
+                </Box>
+                <Text textStyle="caption" tone="muted">
+                  pt
+                </Text>
+              </Flex>
+            </Surface>
+          );
+        })}
 
-          <label
-            className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-              selection === "percentage"
-                ? "border-bpim-primary bg-bpim-primary/10"
-                : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/40",
-            )}
+        <Surface
+          display="flex"
+          padding="sm"
+          selected={selection === "percentage"}
+          interactive
+          as="label"
+          cursor="pointer"
+          align="center"
+          gap={3}
+        >
+          <NativeInput
+            type="radio"
+            name="custom-goal"
+            value="percentage"
+            checked={selection === "percentage"}
+            onChange={() => setSelection("percentage")}
+          />
+          <Text flex={1} textStyle="heading" tone="default">
+            スコアレート
+          </Text>
+          <Flex
+            align="center"
+            gap={1.5}
+            dim={selection !== "percentage" ? "strong" : undefined}
+            pointerEvents={selection !== "percentage" ? "none" : undefined}
           >
-            <input
-              type="radio"
-              name="custom-goal"
-              value="percentage"
-              checked={selection === "percentage"}
-              onChange={() => setSelection("percentage")}
-              className="accent-bpim-primary"
-            />
-            <span className="flex-1 text-sm font-black text-bpim-text">
-              スコアレート
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-1.5 transition-opacity",
-                selection !== "percentage" && "pointer-events-none opacity-30",
-              )}
-            >
+            <Box asChild h={7} w={20} textStyle="body" tone="default">
               <Input
+                aria-invalid={
+                  selection === "percentage" &&
+                  !percentageValid &&
+                  percentageInput !== ""
+                }
                 type="number"
                 min={0.1}
                 max={100}
@@ -208,28 +216,15 @@ const CustomGoalModal = ({
                   setSelection("percentage");
                   setPercentageInput(e.target.value);
                 }}
-                className={cn(
-                  "h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500",
-                  selection === "percentage" &&
-                    !percentageValid &&
-                    percentageInput !== "" &&
-                    "border-bpim-danger",
-                )}
               />
-              <Label className="text-[10px] text-bpim-muted">%</Label>
-            </div>
-          </label>
-        </div>
-
-        <Button
-          onClick={handleSave}
-          disabled={!canSave}
-          className="mt-1 w-full bg-bpim-primary font-bold text-bpim-bg hover:bg-bpim-primary/80 disabled:opacity-40"
-        >
-          保存
-        </Button>
-      </DialogContent>
-    </Dialog>
+            </Box>
+            <Box asChild textStyle="caption" tone="muted">
+              <Label>%</Label>
+            </Box>
+          </Flex>
+        </Surface>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

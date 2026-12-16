@@ -19,7 +19,9 @@ export const commonTranslations = {
   },
   "common.save": { ja: "保存", en: "Save", "zh-TW": "儲存", ko: "저장" },
   "common.close": { ja: "閉じる", en: "Close", "zh-TW": "關閉", ko: "닫기" },
+  "common.help": { ja: "ヘルプ", en: "Help", "zh-TW": "說明", ko: "도움말" },
   "common.back": { ja: "戻る", en: "Back", "zh-TW": "返回", ko: "뒤로" },
+  "common.clear": { ja: "消去", en: "Clear", "zh-TW": "清除", ko: "지우기" },
   "common.open": { ja: "開く", en: "Open", "zh-TW": "開啟", ko: "열기" },
   "common.manage": { ja: "管理", en: "Manage", "zh-TW": "管理", ko: "관리" },
   "common.confirm": { ja: "確認", en: "Confirm", "zh-TW": "確認", ko: "확인" },
@@ -190,8 +192,36 @@ export const commonTranslations = {
   "format.weekRangeSep": { ja: "〜", en: " – ", "zh-TW": "～", ko: "～" },
 
   // Filter UI (shared across pages)
-  "filter.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
-  "filter.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
+  // 絞り込みの項目見出し（FilterField）。同じ項目はどの画面でもこの表記にする
+  "filter.label.version": {
+    ja: "バージョン",
+    en: "Version",
+    "zh-TW": "版本",
+    ko: "버전",
+  },
+  "filter.label.level": { ja: "レベル", en: "Level", "zh-TW": "等級", ko: "레벨" },
+  "filter.label.difficulty": {
+    ja: "難易度",
+    en: "Difficulty",
+    "zh-TW": "難度",
+    ko: "난이도",
+  },
+  "filter.label.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
+  "filter.label.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
+  "filter.label.compare": {
+    ja: "比較",
+    en: "Compare",
+    "zh-TW": "比較",
+    ko: "비교",
+  },
+  "filter.label.category": {
+    ja: "カテゴリ",
+    en: "Category",
+    "zh-TW": "類別",
+    ko: "카테고리",
+  },
+  "filter.label.list": { ja: "リスト", en: "List", "zh-TW": "清單", ko: "리스트" },
+  "filter.label.search": { ja: "検索", en: "Search", "zh-TW": "搜尋", ko: "검색" },
   "filter.searchPlaceholder": {
     ja: "曲名で検索...",
     en: "Search songs…",

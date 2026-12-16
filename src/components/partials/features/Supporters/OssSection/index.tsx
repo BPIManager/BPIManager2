@@ -1,3 +1,4 @@
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 import {
   ExternalLink,
   Sparkles,
@@ -7,13 +8,20 @@ import {
   Code2,
   Globe,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import { ContributorListView } from "@/components/partials/common/UserList/Supporters/ui";
 import UserRecommendationCardSkeleton from "@/components/partials/common/UserList/Card/skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useSupporters } from "@/hooks/users/useSupporters";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
 
@@ -35,100 +43,173 @@ const OSS_ITEMS = [
   },
 ] as const;
 
+const OSS_REPOS = [
+  { name: "BPIManager2", descKey: "support.repo.main" },
+  { name: "BPIM-bpicalc", descKey: "support.repo.bpicalc" },
+  { name: "BPIM-textage", descKey: "support.repo.textage" },
+  { name: "BPIM-chart-detect", descKey: "support.repo.chartDetect" },
+  { name: "BPIM-lane-ticket", descKey: "support.repo.laneTicket" },
+  { name: "BPIM-ocr", descKey: "support.repo.ocr" },
+  { name: "BPIM2-Camera", descKey: "support.repo.camera" },
+  { name: "BPIM2-Flutter", descKey: "support.repo.flutter" },
+] as const;
+
 const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
   const { t } = useTranslation();
 
   return (
-    <section id="section-oss" className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400 shadow-inner">
-          <GitPullRequest className="h-6 w-6" />
-        </div>
-        <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+    <Flex as="section" id="section-oss" direction="col" gap={6}>
+      <Flex align="center" gap={3}>
+        <Surface
+          display="flex"
+          variant="success"
+          h={10}
+          w={10}
+          align="center"
+          justify="center"
+          tone="success"
+        >
+          <Box as={GitPullRequest} h={6} w={6} />
+        </Surface>
+        <Text as="h2" textStyle="display" tone="default">
           {t("support.ossSectionTitle")}
-        </h2>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="relative overflow-hidden rounded-2xl border border-bpim-border bg-bpim-surface p-6 md:p-8">
-        <Sparkles className="absolute -right-4 -top-4 h-24 w-24 opacity-[0.03] text-emerald-400" />
+      <Box asChild position="relative" overflow="hidden">
+        <DashCard padding="xl">
+          <RoleWatermark
+            icon={Sparkles}
+            color="text-bpim-success"
+            size="corner"
+          />
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="space-y-4 text-sm leading-relaxed text-bpim-muted">
-            <p>{t("support.ossDesc1")}</p>
-            <p>{t("support.ossDesc2")}</p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://forms.gle/VfMJpFrKfSJqRYLA8"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
-              >
-                <ExternalLink className="h-3 w-3" /> {t("support.form")}
-              </a>
-              <a
-                href="https://twitter.com/BPIManager"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
-              >
-                <XIcon className="h-3 w-3" /> @BPIManager
-              </a>
-              <a
-                href="mailto:msqkn310+bpim@gmail.com"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
-              >
-                <Mail className="h-3 w-3" /> Email
-              </a>
-            </div>
-            <a
-              href="https://github.com/BPIManager/BPIManager2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:underline"
+          <Grid gap={8} cols={{ lg: 2 }}>
+            <Flex textStyle="lead" prose tone="muted" direction="col" gap={4}>
+              <p>{t("support.ossDesc1")}</p>
+              <p>{t("support.ossDesc2")}</p>
+              <Flex wrap="wrap" gap={4}>
+                <TextLink
+                  href="https://forms.gle/VfMJpFrKfSJqRYLA8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  align="center"
+                  gap={1.5}
+                  textStyle="bodyStrong"
+                  tone="success"
+                >
+                  <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
+                </TextLink>
+                <TextLink
+                  href="https://twitter.com/BPIManager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  align="center"
+                  gap={1.5}
+                  textStyle="bodyStrong"
+                  tone="success"
+                >
+                  <Box asChild h={3} w={3}>
+                    <XIcon />
+                  </Box>{" "}
+                  @BPIManager
+                </TextLink>
+                <TextLink
+                  href="mailto:msqkn310+bpim@gmail.com"
+                  align="center"
+                  gap={1.5}
+                  textStyle="bodyStrong"
+                  tone="success"
+                >
+                  <Box as={Mail} h={3} w={3} /> Email
+                </TextLink>
+              </Flex>
+              <Flex direction="col" gap={2}>
+                <Text as="h3" textStyle="heading" tone="default">
+                  {t("support.ossReposTitle")}
+                </Text>
+                {OSS_REPOS.map(({ name, descKey }) => (
+                  <Flex key={name} direction="col" gap={0.5}>
+                    <TextLink
+                      href={`https://github.com/BPIManager/${name}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      align="center"
+                      gap={1.5}
+                      textStyle="strong"
+                      tone="success"
+                    >
+                      {name}
+                      <Box as={ExternalLink} h={3} w={3} />
+                    </TextLink>
+                    <Text as="p" textStyle="body" tone="muted">
+                      {t(descKey)}
+                    </Text>
+                  </Flex>
+                ))}
+              </Flex>
+            </Flex>
+
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="lg"
+              direction="col"
+              justify="center"
+              gap={4}
             >
-              github.com/BPIManager/BPIManager2
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
+              {OSS_ITEMS.map(({ icon: Icon, titleKey, descKey }, i) => (
+                <Flex
+                  key={titleKey}
+                  align="start"
+                  gap={3}
+                  rule={i > 0 ? "top" : undefined}
+                  padT={i > 0 ? "lg" : undefined}
+                >
+                  <Swatch
+                    display="flex"
+                    paint="success"
+                    mt={1}
+                    h={5}
+                    w={5}
+                    shrink={0}
+                    align="center"
+                    justify="center"
+                    tone="inverse"
+                  >
+                    <Box asChild h={3} w={3}>
+                      <Icon />
+                    </Box>
+                  </Swatch>
+                  <Flex direction="col" gap={1}>
+                    <Text as="p" textStyle="heading" tone="default">
+                      {t(titleKey)}
+                    </Text>
+                    <Text as="p" textStyle="lead" tone="muted">
+                      {t(descKey)}
+                    </Text>
+                  </Flex>
+                </Flex>
+              ))}
+            </Surface>
+          </Grid>
+        </DashCard>
+      </Box>
 
-          <div className="flex flex-col justify-center gap-4 rounded-xl bg-bpim-bg/40 p-5 border border-bpim-border/50">
-            {OSS_ITEMS.map(({ icon: Icon, titleKey, descKey }, i) => (
-              <div
-                key={titleKey}
-                className={cn(
-                  "flex items-start gap-3",
-                  i > 0 && "border-t border-bpim-border pt-4",
-                )}
-              >
-                <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-bpim-bg">
-                  <Icon className="h-3 w-3" />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[13px] font-bold text-bpim-text">
-                    {t(titleKey)}
-                  </p>
-                  <p className="text-sm text-bpim-muted">{t(descKey)}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="py-1">
+      <Box padY="xs">
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Grid cols={{ base: 1, sm: 2 }} gap={4}>
             {Array.from({ length: 2 }).map((_, i) => (
               <UserRecommendationCardSkeleton key={i} />
             ))}
-          </div>
+          </Grid>
         ) : isError ? (
           <FetchErrorState error={isError} />
         ) : (
           <ContributorListView users={data?.supporters ?? []} />
         )}
-      </div>
-    </section>
+      </Box>
+    </Flex>
   );
 };
 

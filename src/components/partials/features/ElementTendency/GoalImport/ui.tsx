@@ -1,19 +1,31 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { SongTendency } from "@/types/songs/tendency";
 import type { GoalCandidate } from "@/utils/goals/tendencyGoal";
 import { formatGap } from "@/utils/stats/elementTendency";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 追加先の選択肢で「新しい目標」を表す値 */
 export const NEW_GOAL = "new";
 
 const QUICK_COUNT = 10;
 
-const goalLabel = (m: OptimizeMemoResponse) => `${new Date(m.createdAt).toLocaleDateString()}に作った${m.kind === "custom" ? "カスタム目標" : "自動生成の目標"}（${m.reportData.steps.length}曲）`;
+const goalLabel = (m: OptimizeMemoResponse) =>
+  `${new Date(m.createdAt).toLocaleDateString()}に作った${m.kind === "custom" ? "カスタム目標" : "自動生成の目標"}（${m.reportData.steps.length}曲）`;
 
 interface SongRowProps {
   song: GoalCandidate;
@@ -26,26 +38,62 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
   const { title, difficulty, exScore, toExScore, gain } = song;
   return (
     <li>
-      <label className="flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors hover:bg-bpim-overlay/60">
-        <Checkbox checked={isSelected} onCheckedChange={onToggle} className="shrink-0 border-bpim-border data-[state=checked]:bg-bpim-primary" />
-        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="truncate text-sm font-bold text-bpim-text">
-            {title} <span className="text-xs text-bpim-muted">{difficulty.charAt(0)}</span>
-          </span>
-          <span className="flex items-center gap-2 text-xs">
-            <span className="h-1.5 w-20 overflow-hidden rounded-full bg-bpim-muted/20">
-              <span className="block h-full rounded-full bg-bpim-primary" style={{ width: `${(tendency?.ratio ?? 0) * 100}%` }} />
-            </span>
-            <span className="font-mono text-bpim-muted">{Math.round((tendency?.ratio ?? 0) * 100)}%</span>
-          </span>
-        </span>
-        <span className="flex shrink-0 flex-col items-end gap-0.5 text-xs">
-          <span className="font-mono text-bpim-muted">
-            {exScore ?? "未プレー"} → <span className="text-sm font-bold text-bpim-text">{toExScore}</span>
-          </span>
-          {gain !== null && <span className="font-mono font-bold text-bpim-primary">{formatGap(gain)}</span>}
-        </span>
-      </label>
+      <Surface
+        display="flex"
+        variant="ghost"
+        padding="sm"
+        interactive
+        as="label"
+        cursor="pointer"
+        align="center"
+        gap={3}
+      >
+        <Box asChild shrink={0}>
+          <Checkbox checked={isSelected} onCheckedChange={onToggle} />
+        </Box>
+        <Flex as="span" minW={0} flex={1} direction="col" gap={1.5}>
+          <Text truncate textStyle="heading" tone="default">
+            {title}{" "}
+            <Text textStyle="body" tone="muted">
+              {difficulty.charAt(0)}
+            </Text>
+          </Text>
+          <Flex as="span" align="center" gap={2} textStyle="body">
+            <Swatch as="span" paint="track" h={1.5} w={20} overflow="hidden">
+              <Swatch
+                as="span"
+                paint="primary"
+                display="block"
+                h="full"
+                style={{ width: `${(tendency?.ratio ?? 0) * 100}%` }}
+              />
+            </Swatch>
+            <Text numeric tone="muted">
+              {Math.round((tendency?.ratio ?? 0) * 100)}%
+            </Text>
+          </Flex>
+        </Flex>
+        <Flex
+          as="span"
+          shrink={0}
+          direction="col"
+          align="end"
+          gap={0.5}
+          textStyle="body"
+        >
+          <Text numeric tone="muted">
+            {exScore ?? "未プレー"} →{" "}
+            <Text textStyle="heading" tone="default">
+              {toExScore}
+            </Text>
+          </Text>
+          {gain !== null && (
+            <Text textStyle="strong" numeric tone="primary">
+              {formatGap(gain)}
+            </Text>
+          )}
+        </Flex>
+      </Surface>
     </li>
   );
 }
@@ -65,55 +113,104 @@ interface GoalImportViewProps {
   onClose: () => void;
 }
 
-function GoalImportView({ label, candidates, tendencies, selected, onToggle, onSelect, memos, goalId, onGoalChange, isSaving, onSave, onClose }: GoalImportViewProps) {
+function GoalImportView({
+  label,
+  candidates,
+  tendencies,
+  selected,
+  onToggle,
+  onSelect,
+  memos,
+  goalId,
+  onGoalChange,
+  isSaving,
+  onSave,
+  onClose,
+}: GoalImportViewProps) {
   const quickPicks = [
-    { name: `伸びしろ上位${QUICK_COUNT}曲`, songs: candidates.slice(0, QUICK_COUNT) },
-    { name: `${label}が強い${QUICK_COUNT}曲`, songs: [...candidates].sort((a, b) => b.weight - a.weight).slice(0, QUICK_COUNT) },
+    {
+      name: `伸びしろ上位${QUICK_COUNT}曲`,
+      songs: candidates.slice(0, QUICK_COUNT),
+    },
+    {
+      name: `${label}が強い${QUICK_COUNT}曲`,
+      songs: [...candidates]
+        .sort((a, b) => b.weight - a.weight)
+        .slice(0, QUICK_COUNT),
+    },
     { name: "すべて", songs: candidates },
     { name: "なし", songs: [] },
   ];
   return (
-    <Dialog open onOpenChange={(open) => !open && !isSaving && onClose()}>
-      <DialogContent placement="bottom-sheet" disableScrollWrapper className="flex flex-col gap-0 overflow-hidden p-0">
-        <DialogHeader className="border-b border-bpim-border p-4 pr-12">
-          <DialogTitle className="font-bold">{label}の曲を目標に追加</DialogTitle>
-          <DialogDescription className="text-xs leading-relaxed">予想スコアを目標にします。まだ予想に届いていない曲を出しています</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-wrap gap-1.5 px-4 pt-3 pb-3">
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && !isSaving && onClose()}
+      dismissible={!isSaving}
+      title={`${label}の曲を目標に追加`}
+      description="予想スコアを目標にします。まだ予想に届いていない曲を出しています"
+      size="lg"
+      height="tall"
+      gap={0}
+      padded={false}
+      headerExtra={
+        <Flex wrap="wrap" gap={1.5} padT="sm">
           {quickPicks.map(({ name, songs }) => (
-            <Button key={name} type="button" variant="outline" size="sm" className="border-bpim-border text-xs" onClick={() => onSelect(songs)}>
-              {name}
-            </Button>
+            <Box asChild key={name} textStyle="body">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => onSelect(songs)}
+              >
+                {name}
+              </Button>
+            </Box>
           ))}
-        </div>
-
-        <ul className="flex min-h-0 flex-1 flex-col divide-y divide-bpim-border overflow-y-auto border-y border-bpim-border">
-          {candidates.map((song) => (
-            <SongRow key={song.songId} song={song} tendency={tendencies.get(song.songId)} isSelected={selected.has(song.songId)} onToggle={() => onToggle(song.songId)} />
-          ))}
-        </ul>
-
-        <div className="flex flex-col gap-3 p-4">
+        </Flex>
+      }
+      footer={
+        <Flex w="full" direction="col" gap={3}>
           <Select value={goalId} onValueChange={onGoalChange}>
-            <SelectTrigger className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text" aria-label="追加先">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="z-1010 border-bpim-border bg-bpim-bg text-bpim-text">
-              <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
-              {memos.map((m) => (
-                <SelectItem key={m.reportId} value={m.reportId}>
-                  {goalLabel(m)}
-                </SelectItem>
-              ))}
-            </SelectContent>
+            <Box asChild h={9} w="full" tone="default">
+              <SelectTrigger aria-label="追加先">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <Box asChild z={1010} tone="default">
+              <SelectContent>
+                <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
+                {memos.map((m) => (
+                  <SelectItem key={m.reportId} value={m.reportId}>
+                    {goalLabel(m)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Box>
           </Select>
-          <Button className="w-full font-bold" disabled={selected.size === 0 || isSaving} onClick={onSave}>
-            {isSaving ? <LoadingSpinner size="sm" /> : `${selected.size}曲を追加`}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+          <Box asChild w="full" textStyle="strong">
+            <Button disabled={selected.size === 0 || isSaving} onClick={onSave}>
+              {isSaving ? (
+                <LoadingSpinner size="sm" />
+              ) : (
+                `${selected.size}曲を追加`
+              )}
+            </Button>
+          </Box>
+        </Flex>
+      }
+    >
+      <Flex as="ul" direction="col" rule="betweenY">
+        {candidates.map((song) => (
+          <SongRow
+            key={song.songId}
+            song={song}
+            tendency={tendencies.get(song.songId)}
+            isSelected={selected.has(song.songId)}
+            onToggle={() => onToggle(song.songId)}
+          />
+        ))}
+      </Flex>
+    </ResponsiveSheet>
   );
 }
 

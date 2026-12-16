@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useIidxTowerCompare } from "@/hooks/iidxTower/useIidxTower";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import IidxTowerCardSkeleton from "@/components/partials/common/DashBoard/IidxTowerCard/skeleton";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import {
@@ -18,6 +18,12 @@ import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useComparisonChartData } from "./useComparisonChartData";
 import CompareBar from "./CompareBar";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
 
@@ -95,64 +101,73 @@ function IidxTowerComparisonCard({
 
   if (bothEmpty) {
     return (
-      <DashCard className="border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-6 text-center">
-        <div className="flex flex-col items-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-bpim-primary/10">
-            <LordiconAnimation
-              src="/lottie/ghost.json"
-              trigger="loop"
-              size={36}
-            />
-          </div>
-          <h3 className="tracking-tight text-base font-black text-bpim-text">
-            {t("dashboard.iidxTower.noData")}
-          </h3>
-        </div>
-      </DashCard>
+      <Box asChild textAlign="center">
+        <DashCard variant="dashed" padding="lg">
+          <Flex gap={3} direction="col" align="center">
+            <Swatch
+              display="flex"
+              paint="primarySoft"
+              h={14}
+              w={14}
+              align="center"
+              justify="center"
+              overflow="hidden"
+            >
+              <LordiconAnimation
+                src="/lottie/ghost.json"
+                trigger="loop"
+                size={36}
+              />
+            </Swatch>
+            <Text as="h3" textStyle="title" tone="default">
+              {t("dashboard.iidxTower.noData")}
+            </Text>
+          </Flex>
+        </DashCard>
+      </Box>
     );
   }
 
   return (
-    <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <p className="text-xs font-bold uppercase tracking-wide text-bpim-muted">
+    <DashCard gap={4}>
+      <Flex align="center" justify="between">
+        <Text as="p" textStyle="bodyStrong" tone="muted">
           {t("dashboard.iidxTower.strokeCompare")}
-        </p>
-        <div className="flex gap-1">
-          {PERIODS.map((p) => (
-            <button
-              key={p.days}
-              onClick={() => setPeriodDays(p.days)}
-              className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
-                periodDays === p.days
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-      </div>
+        </Text>
+        <SegmentedControl
+          size="sm"
+          label={t("dashboard.iidxTower.strokeCompare")}
+          value={periodDays}
+          onChange={setPeriodDays}
+          options={PERIODS.map((p) => ({ value: p.days, label: p.label }))}
+        />
+      </Flex>
 
-      <div className="mb-4 flex gap-2">
+      <Flex gap={2}>
         {GRANULARITIES.map((g) => (
-          <button
+          <Surface
+            padding="sm"
+            selected={granularity === g.value}
+            interactive
+            as="button"
             key={g.value}
             onClick={() => setGranularity(g.value)}
-            className={`rounded-md border px-2 py-0.5 text-[10px] font-bold transition-all ${
-              granularity === g.value
-                ? "border-bpim-primary/50 bg-bpim-primary/10 text-bpim-primary"
-                : "border-transparent bg-bpim-surface-3 text-bpim-subtle hover:text-bpim-text"
-            }`}
+            textStyle="label"
+            tone={granularity === g.value ? "primary" : "subtle"}
           >
             {g.label}
-          </button>
+          </Surface>
         ))}
-      </div>
+      </Flex>
 
-      <div className="rounded-xl border border-bpim-border bg-bpim-surface-1/50 p-4">
-        <div className="mb-6 flex flex-col gap-3">
+      <Surface
+        display="flex"
+        variant="outline"
+        padding="lg"
+        direction="col"
+        gap={6}
+      >
+        <Flex direction="col" gap={3}>
           <CompareBar
             label={t("dashboard.iidxTower.keyTotal")}
             myValue={myTotals.key}
@@ -171,10 +186,10 @@ function IidxTowerComparisonCard({
             myColor="var(--color-bpim-warning)"
             rivalColor="var(--color-bpim-danger)"
           />
-        </div>
+        </Flex>
 
         {chartData.length > 0 && (
-          <div className="h-64 -mx-3">
+          <Box h={64}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}
@@ -248,16 +263,16 @@ function IidxTowerComparisonCard({
                           ? payload.rawMyScr
                           : payload.rawRivalScr;
                         return [
-                          <span key="v" className="tabular-nums font-bold">
+                          <Text key="v" textStyle="strong" numeric>
                             {fmt(rawVal)}
-                          </span>,
+                          </Text>,
                           name,
                         ];
                       }
                       return [
-                        <span key="v" className="tabular-nums font-bold">
+                        <Text key="v" textStyle="strong" numeric>
                           {fmt(Number(v))}
-                        </span>,
+                        </Text>,
                         nameStr,
                       ];
                     }) as Formatter
@@ -303,9 +318,9 @@ function IidxTowerComparisonCard({
                 />
               </BarChart>
             </ResponsiveContainer>
-          </div>
+          </Box>
         )}
-      </div>
+      </Surface>
     </DashCard>
   );
 }
