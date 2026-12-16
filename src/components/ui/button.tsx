@@ -25,6 +25,9 @@ const buttonVariants = cva(
         /** 動画・画像の上に重ねて置くボタン */
         overlay:
           "border-bpim-border bg-bpim-overlay/80 text-bpim-text backdrop-blur-md hover:bg-bpim-overlay active:bg-bpim-surface-2",
+        /** 注意を促す次の操作（相手を探しに行く等） */
+        caution:
+          "border-bpim-warning/50 bg-bpim-warning/10 text-bpim-warning hover:bg-bpim-warning/20",
         /** 支援・応援への導線 */
         cheer:
           "border-bpim-danger/20 bg-bpim-danger/10 text-bpim-danger hover:bg-bpim-danger/15",

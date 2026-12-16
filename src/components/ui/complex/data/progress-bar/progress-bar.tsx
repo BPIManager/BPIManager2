@@ -5,8 +5,8 @@ export interface ProgressBarProps {
   ratio: number | null;
   /** xs は行の下に添える細線、md は少し太い（ダウンロード等、主な表示のとき） */
   size?: "xs" | "sm" | "md";
-  /** success は達成したとき */
-  tone?: "primary" | "success";
+  /** success は達成・勝ち、danger は負け */
+  tone?: "primary" | "success" | "danger";
   "aria-label"?: string;
   className?: string;
 }
@@ -36,7 +36,11 @@ export default function ProgressBar({
       <div
         className={cn(
           "h-full origin-left transition-transform duration-200 motion-reduce:transition-none",
-          tone === "primary" ? "bg-bpim-primary" : "bg-bpim-success",
+          {
+            primary: "bg-bpim-primary",
+            success: "bg-bpim-success",
+            danger: "bg-bpim-danger",
+          }[tone],
         )}
         style={{ transform: `scaleX(${r})` }}
       />

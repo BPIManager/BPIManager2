@@ -1,3 +1,4 @@
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 import LoginPageBody from "@/components/partials/common/Auth/LoginPageBody";
 import { LockIcon } from "lucide-react";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
@@ -41,17 +42,7 @@ export const LoginRequiredCard = ({
         textAlign="center"
         className={className}
       >
-        <Box
-          as={LockIcon}
-          pointerEvents="none"
-          position="absolute"
-          right={-2}
-          top={-2}
-          rotate={12}
-          textStyle="hero"
-          tone="subtle"
-          aria-hidden="true"
-        />
+        <RoleWatermark icon={LockIcon} color="text-bpim-subtle" size="tilted" />
 
         <Flex position="relative" z={10} direction="col" align="center" gap={6}>
           <Surface

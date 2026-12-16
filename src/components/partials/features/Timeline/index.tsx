@@ -222,7 +222,6 @@ const MenuButton = ({
     gap={3}
     textStyle="strong"
     tone={isActive ? undefined : "muted"}
-    shadow={isActive ? "sm" : undefined}
   >
     <Button
       variant={isActive ? activeVariant : "ghost"}

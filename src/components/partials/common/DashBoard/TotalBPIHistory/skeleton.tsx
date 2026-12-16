@@ -29,7 +29,7 @@ const TotalBpiHistorySkeleton = () => {
         >
           {barHeights.map((h, i) => (
             <Flex key={i} flex={1} direction="col" align="center">
-              <Box asChild w={1} roundedT="sm" opacity={30}>
+              <Box asChild w={1} dim="strong">
                 <Skeleton style={{ height: `${h}%` }} />
               </Box>
             </Flex>

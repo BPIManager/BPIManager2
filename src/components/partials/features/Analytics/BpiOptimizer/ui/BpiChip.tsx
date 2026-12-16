@@ -1,15 +1,16 @@
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <Flex
+    <Surface
       as="span"
-      inline
+      variant="ghost"
+      shape="chip"
+      display="inline-flex"
       align="center"
       justify="center"
-      rounded
       textStyle="bodyStrong"
       numeric
       padX={size === "xs" ? "xs" : "sm"}
@@ -17,7 +18,7 @@ const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => {
       style={{ backgroundColor: bg, color }}
     >
       {bpi <= -15 ? "未" : bpi.toFixed(1)}
-    </Flex>
+    </Surface>
   );
 };
 

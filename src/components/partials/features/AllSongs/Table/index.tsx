@@ -98,12 +98,7 @@ export const AllSongItem = ({
           </Flex>
         </Flex>
 
-        <Flex
-          align="center"
-          bg="bpim-bg/30"
-          pad={{ base: "sm", lg: "lg" }}
-          shrink={0}
-        >
+        <Flex align="center" pad={{ base: "sm", lg: "lg" }} shrink={0}>
           <Flex align="end" gap={3} numeric>
             <Flex gap={0.5} direction="col" align="end" minW={12}>
               <Text textStyle="caption" tone="muted">

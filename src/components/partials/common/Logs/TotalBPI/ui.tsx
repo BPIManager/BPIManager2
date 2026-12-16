@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const BatchTotalBpiCard = ({
   pagination,
@@ -53,9 +54,10 @@ const BatchTotalBpiCard = ({
         align={{ md: "center" }}
       >
         <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
-          <Box
-            rounded="xl"
-            pad="md"
+          <Surface
+            variant="ghost"
+            shape="card"
+            padding="md"
             shrink={0}
             className={cn(bpiBgClass, bpiColorClass)}
           >
@@ -64,7 +66,7 @@ const BatchTotalBpiCard = ({
               trigger="once"
               colorToken={bpiIconToken}
             />
-          </Box>
+          </Surface>
         </Flex>
 
         <Flex flex={1} direction="col" align="start" gap={1} w="full">
@@ -79,12 +81,13 @@ const BatchTotalBpiCard = ({
             <Text textStyle="hero" numeric tone="default">
               {currentBpi.toFixed(2)}
             </Text>
-            <Flex
+            <Surface
+              variant="ghost"
+              shape="pill"
+              padding="xs"
+              display="flex"
               align="center"
               gap={1}
-              rounded="full"
-              padX="sm"
-              padY="xs"
               className={cn(bpiBgClass, bpiColorClass)}
             >
               <Box asChild h={3} w={3}>
@@ -94,7 +97,7 @@ const BatchTotalBpiCard = ({
                 {bpiDiff >= 0 ? "+" : ""}
                 {bpiDiff.toFixed(2)}
               </Text>
-            </Flex>
+            </Surface>
           </Flex>
         </Flex>
 

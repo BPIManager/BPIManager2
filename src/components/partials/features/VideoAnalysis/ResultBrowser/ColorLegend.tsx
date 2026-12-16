@@ -6,9 +6,9 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import { NOTE_FILL } from "@/constants/theme/judgeColors";
 import { noteFill } from "@/constants/theme/judgeColors";
 import { markStyle, type MarkInput } from "./markStyle";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 見本の大きさ（譜面と同じ縮尺を少し大きくしたもの） */
 const W = 56;
@@ -21,7 +21,7 @@ function Sample({ mark, lane = 1 }: { mark: MarkInput | null; lane?: number }) {
   const x = (W - NOTE_W) / 2;
   const y = (H - NOTE_H) / 2;
   return (
-    <Box asChild shrink={0} rounded="md">
+    <Surface asChild variant="ghost" shrink={0}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden>
         <rect width={W} height={H} className={NOTE_FILL.lane} />
         {mark && (
@@ -42,7 +42,7 @@ function Sample({ mark, lane = 1 }: { mark: MarkInput | null; lane?: number }) {
           className={noteFill(lane)}
         />
       </svg>
-    </Box>
+    </Surface>
   );
 }
 

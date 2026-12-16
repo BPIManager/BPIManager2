@@ -87,7 +87,7 @@ const SortSelector = ({
 
   return (
     <Select value={`${sort}_${order}`} onValueChange={onChange}>
-      <Box asChild h={9} w="full" borderStyle="none" tone="default">
+      <Box asChild h={9} w="full" tone="default">
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.sort.placeholder")} />
         </SelectTrigger>
@@ -100,11 +100,7 @@ const SortSelector = ({
 
             return (
               <React.Fragment key={group.id}>
-                {index > 0 && (
-                  <Box asChild bg="bpim-surface-2/60">
-                    <SelectSeparator />
-                  </Box>
-                )}
+                {index > 0 && <SelectSeparator />}
                 <SelectGroup>
                   <Box asChild pad="sm" textStyle="label" tone="muted">
                     <SelectLabel>{group.label}</SelectLabel>

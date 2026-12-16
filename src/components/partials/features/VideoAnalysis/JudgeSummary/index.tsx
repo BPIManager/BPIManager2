@@ -90,13 +90,15 @@ export default function JudgeSummary({ analysis }: Props) {
         >
           {timed > 0 && (
             <>
-              <Text
-                bg="current"
+              <Swatch
+                paint="current"
+                shape="square"
                 className={TIMING_TEXT.fast}
                 style={{ flexGrow: f.fast }}
               />
-              <Text
-                bg="current"
+              <Swatch
+                paint="current"
+                shape="square"
                 className={TIMING_TEXT.slow}
                 style={{ flexGrow: f.slow }}
               />

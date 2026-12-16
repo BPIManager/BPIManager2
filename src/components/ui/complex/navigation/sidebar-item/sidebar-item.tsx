@@ -10,13 +10,19 @@ const INDENT = {
   nestedCollapsed: "pl-3 group-hover/sidebar:pl-9",
 } as const;
 
-export interface SidebarItemProps
-  extends Omit<ComponentProps<typeof Button>, "variant" | "size"> {
+export interface SidebarItemProps extends Omit<
+  ComponentProps<typeof Button>,
+  "variant" | "size"
+> {
   /** 今いるページの項目 */
   active?: boolean;
   indent?: keyof typeof INDENT;
   /** 準備中で押せない項目 */
   unavailable?: boolean;
+  /** 項目のまとまりを開け閉めする見出し（控えめな色、開いても塗らない） */
+  section?: boolean;
+  /** 畳んだサイドバーでは隠し、触れて開いたときだけ出す */
+  revealOnHover?: boolean;
 }
 
 /** サイドバーのメニューの 1 行。中身（アイコン・文字）は children、リンクは asChild で渡す */
@@ -24,6 +30,8 @@ export default function SidebarItem({
   active = false,
   indent = "none",
   unavailable = false,
+  section = false,
+  revealOnHover = false,
   className,
   ...props
 }: SidebarItemProps) {
@@ -36,7 +44,12 @@ export default function SidebarItem({
       className={cn(
         "w-full justify-start font-bold",
         INDENT[indent],
-        active ? "bg-bpim-overlay/60" : "text-bpim-text",
+        section
+          ? "gap-3 text-bpim-muted data-[state=open]:bg-transparent"
+          : active
+            ? "bg-bpim-overlay/60"
+            : "text-bpim-text",
+        revealOnHover && "hidden group-hover/sidebar:flex",
         unavailable && "cursor-not-allowed opacity-50",
         className,
       )}

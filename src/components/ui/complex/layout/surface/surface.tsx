@@ -31,6 +31,8 @@ const VARIANT = {
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
   divided: "border-b border-bpim-border last:border-b-0",
+  /** 左に主色の太い線を引いた見出しのまとまり */
+  marked: "border-l-4 border-bpim-primary",
   /** 左に線を引いた補足の欄（抜かれた相手の一覧等） */
   callout: "border-l-2 border-bpim-warning/50 bg-bpim-warning/5",
   /** 動画・キャンバスを載せる黒い面 */
@@ -57,6 +59,8 @@ const SHAPE = {
   card: "rounded-xl",
   pill: "rounded-full",
   circle: "rounded-full",
+  /** 数値・頭文字の小さな札 */
+  chip: "rounded-sm",
   square: "rounded-none",
 } as const;
 
@@ -118,7 +122,8 @@ export default function Surface<T extends ElementType = "div">({
           : variant === "divided" ||
               variant === "listHeader" ||
               variant === "toolbar" ||
-              variant === "frosted"
+              variant === "frosted" ||
+              variant === "marked"
             ? "rounded-none"
             : variant === "callout"
               ? "rounded-r-sm"

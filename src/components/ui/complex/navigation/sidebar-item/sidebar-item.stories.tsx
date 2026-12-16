@@ -29,3 +29,4 @@ export const Default: Story = {};
 export const Active: Story = { args: { active: true } };
 export const Nested: Story = { args: { indent: "nested" } };
 export const Unavailable: Story = { args: { unavailable: true } };
+export const Section: Story = { args: { section: true } };

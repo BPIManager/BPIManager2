@@ -21,9 +21,9 @@ const SupportersListSection = ({
 
   return (
     <Flex as="section" direction="col" gap={8}>
-      <Flex
-        borderL={4}
-        borderColor="bpim-primary"
+      <Surface
+        variant="marked"
+        display="flex"
         padL="lg"
         direction="col"
         gap={1}
@@ -31,7 +31,7 @@ const SupportersListSection = ({
         <Text as="p" textStyle="strong" tone="muted">
           {t("support.supportersTitle")}
         </Text>
-      </Flex>
+      </Surface>
       <Surface
         display="flex"
         variant="floating"

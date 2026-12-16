@@ -90,15 +90,8 @@ const OptimizationStepCard = ({
                   </Surface>
                 )}
                 {step.isRadarStrength && (
-                  <Box
-                    asChild
-                    bg="bpim-warning/15"
-                    textStyle="body"
-                    tone="warning"
-                    borderColor="bpim-warning/30"
-                    h={4}
-                  >
-                    <Badge>
+                  <Box asChild h={4}>
+                    <Badge variant="warning">
                       <Box as={Star} h={2} w={2} fill="bpim-warning" />{" "}
                       {t("optimizer.step.mightBeStrong")}
                     </Badge>

@@ -224,7 +224,7 @@ export default function OAuthAuthorizePage() {
           <LoginButtons />
         ) : (
           <Flex direction="col" gap={3}>
-            <Flex align="center" gap={3} rounded="lg" pad="md" textAlign="left">
+            <Flex align="center" gap={3} pad="md" textAlign="left">
               <Box asChild h={10} w={10}>
                 <Avatar frame="thick">
                   <AvatarImage src={user?.profileImage ?? ""} />

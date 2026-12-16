@@ -15,14 +15,8 @@ export const GoalMeta = ({
   const isAuto = memo.kind !== "custom";
   return (
     <Flex shrink={0} align="center" gap={2}>
-      <Box
-        asChild
-        shrink={0}
-        textStyle="body"
-        tone={isAuto ? undefined : "primary"}
-        bg={isAuto ? "bpim-overlay" : "bpim-primary/15"}
-      >
-        <Badge variant="secondary">
+      <Box asChild shrink={0} textStyle="body">
+        <Badge variant={isAuto ? "muted" : "accent"}>
           {isAuto
             ? t("optimizer.memo.kind.auto")
             : t("optimizer.memo.kind.custom")}

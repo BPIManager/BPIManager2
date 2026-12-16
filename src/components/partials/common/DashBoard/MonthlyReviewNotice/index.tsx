@@ -8,7 +8,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import { Button } from "@/components/ui/button";
 

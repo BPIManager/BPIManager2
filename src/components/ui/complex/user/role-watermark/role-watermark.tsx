@@ -8,6 +8,8 @@ const SIZE = {
   lg: "-right-4 -bottom-4 h-28 w-28 -rotate-15 opacity-[0.08]",
   /** カードの右上に、はみ出させてごく薄く置く */
   corner: "-top-4 -right-4 h-24 w-24 opacity-[0.03]",
+  /** 小さなアイコンを右上に傾けて添える（鍵のかかった欄等） */
+  tilted: "-top-2 -right-2 h-6 w-6 rotate-12",
 } as const;
 
 export interface RoleWatermarkProps {

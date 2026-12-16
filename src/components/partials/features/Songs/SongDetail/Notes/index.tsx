@@ -98,13 +98,7 @@ function Notes({ songId, onSpot }: NotesProps) {
               <Text textStyle="caption" tone="muted">
                 {composeBody.length}/2000
               </Text>
-              <Box
-                asChild
-                h={7}
-                textStyle="bodyStrong"
-                tone="inverse"
-                _disabled={{ opacity: 40 }}
-              >
+              <Box asChild h={7} textStyle="bodyStrong" tone="inverse">
                 <Button
                   shape="pill"
                   size="sm"

@@ -69,13 +69,7 @@ export default function DataExportUi() {
         footer={
           <>
             {isExporting && progress && (
-              <Text
-                as="p"
-                textStyle="body"
-                tone="muted"
-                animate="pulse"
-                flex={{ sm: 1 }}
-              >
+              <Text as="p" textStyle="body" tone="muted" flex={{ sm: 1 }}>
                 {progress}
               </Text>
             )}
@@ -236,16 +230,9 @@ export default function DataExportUi() {
                 {EXPORT_FIELDS.filter((f) =>
                   selectedFields.has(f as ExportField),
                 ).map((f) => (
-                  <Box
-                    asChild
-                    key={f}
-                    textStyle="caption"
-                    numeric
-                    padY="none"
-                    bg="bpim-overlay"
-                  >
-                    <Badge variant="secondary">{f}</Badge>
-                  </Box>
+                  <Badge key={f} variant="muted" size="sm">
+                    {f}
+                  </Badge>
                 ))}
               </Surface>
             )}

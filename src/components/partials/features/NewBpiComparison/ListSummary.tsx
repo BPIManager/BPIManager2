@@ -138,11 +138,7 @@ export default function ListSummary({ rows }: Props) {
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.increase")}
           </Box>
-          <Box
-            textStyle="display"
-            tone="success"
-            _dark={{ color: "emerald-400" }}
-          >
+          <Box textStyle="display" tone="success">
             {increaseCount}
           </Box>
         </DashCard>
@@ -150,7 +146,7 @@ export default function ListSummary({ rows }: Props) {
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.decrease")}
           </Box>
-          <Box textStyle="display" tone="danger" _dark={{ color: "rose-400" }}>
+          <Box textStyle="display" tone="danger">
             {decreaseCount}
           </Box>
         </DashCard>

@@ -109,18 +109,10 @@ export default function TransferUi() {
               ) : foundVersions.length > 0 ? (
                 <Flex wrap="wrap" gap={2}>
                   {foundVersions.map((v) => (
-                    <Box
-                      asChild
-                      key={v}
-                      bg="bpim-primary/10"
-                      tone="primary"
-                      _hover={{ bg: "bpim-primary/20" }}
-                    >
-                      <Badge variant="secondary">
-                        {versionTitles.find((item) => item.num === String(v))
-                          ?.title || `Ver.${v}`}
-                      </Badge>
-                    </Box>
+                    <Badge key={v} variant="accent">
+                      {versionTitles.find((item) => item.num === String(v))
+                        ?.title || `Ver.${v}`}
+                    </Badge>
                   ))}
                 </Flex>
               ) : (

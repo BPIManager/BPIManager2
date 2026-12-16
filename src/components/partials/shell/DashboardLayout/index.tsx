@@ -53,13 +53,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                   </Button>
                 </Box>
               </SheetTrigger>
-              <Box
-                asChild
-                w={70}
-                borderRColor="bpim-border"
-                bg="bpim-surface"
-                pad="none"
-              >
+              <Box asChild w={70}>
                 <SheetContent side="left">
                   <SidebarContent
                     onClose={() => setOpen(false)}

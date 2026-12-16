@@ -99,7 +99,7 @@ const BpiBoxHelpContent = () => {
           <Text textStyle="strong" tone="danger">
             ※
           </Text>
-          <Text textStyle="strong" borderB borderColor="bpim-danger/50">
+          <Text textStyle="strong" tone="danger">
             {t("dashboard.bpiBoxStats.help.warningLabel")}
           </Text>
         </Flex>

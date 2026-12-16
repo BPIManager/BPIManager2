@@ -21,18 +21,9 @@ const RivalWinLossSummaryNotFound = () => {
             {t("dashboard.rivals.noRivalsDesc")}
           </Text>
         </Flex>
-        <Box
-          asChild
-          borderColor="yellow-500/50"
-          bg="yellow-500/10"
-          tone="warning"
-        >
-          <Button asChild variant="outline" size="sm">
-            <Link href="/rivals/search">
-              {t("dashboard.rivals.findSimilar")}
-            </Link>
-          </Button>
-        </Box>
+        <Button asChild variant="caution" size="sm">
+          <Link href="/rivals/search">{t("dashboard.rivals.findSimilar")}</Link>
+        </Button>
       </DashCard>
     </Flex>
   );

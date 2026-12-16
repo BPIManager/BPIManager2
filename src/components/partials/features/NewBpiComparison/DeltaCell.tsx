@@ -11,9 +11,6 @@ export default function DeltaCell({ delta }: { delta: number | null }) {
     <Text
       textStyle="strong"
       tone={delta < 0 ? "danger" : delta > 0 ? "success" : undefined}
-      _dark={{
-        color: delta < 0 ? "rose-400" : delta > 0 ? "emerald-400" : undefined,
-      }}
     >
       {delta > 0 ? "+" : ""}
       {delta.toFixed(2)}

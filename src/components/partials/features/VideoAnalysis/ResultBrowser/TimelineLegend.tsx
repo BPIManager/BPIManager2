@@ -7,6 +7,7 @@ import { JUDGE_FILL } from "@/constants/theme/judgeColors";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const W = 56;
 const H = 34;
@@ -116,7 +117,7 @@ export default function TimelineLegend() {
             <Flex as="ul" direction="col" gap={3}>
               {g.rows.map((r) => (
                 <Flex as="li" key={r} align="center" gap={3}>
-                  <Box asChild shrink={0} rounded="md" bg="bpim-surface">
+                  <Surface asChild variant="plain" shrink={0}>
                     <svg
                       width={W}
                       height={H}
@@ -125,7 +126,7 @@ export default function TimelineLegend() {
                     >
                       {SAMPLES[r]}
                     </svg>
-                  </Box>
+                  </Surface>
                   <Flex as="span" minW={0} direction="col" gap={0.5}>
                     <Text textStyle="heading">
                       {t(key(`videoAnalysis.timeline.legend.${r}.title`))}

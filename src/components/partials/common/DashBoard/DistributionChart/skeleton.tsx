@@ -54,7 +54,7 @@ const DistributionChartSkeleton = ({
               <Box asChild h={2.5} w="[80%]">
                 <Skeleton />
               </Box>
-              <Box asChild w="full" roundedT="[2px]">
+              <Box asChild w="full">
                 <Skeleton style={{ height: heights[i % heights.length] }} />
               </Box>
             </Flex>

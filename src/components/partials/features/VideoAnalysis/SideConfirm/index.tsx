@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Side } from "@/types/videoAnalysis/playback";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type Props = {
   side: Side | null;
@@ -25,14 +25,14 @@ export default function SideConfirm({ side, preview, onConfirm }: Props) {
 
   return (
     <Grid align="center" gap={6} cols={{ md: "[minmax(0,3fr)_minmax(0,2fr)]" }}>
-      <Box asChild aspect="video" w="full" rounded="lg" bg="black">
+      <Surface asChild variant="media" aspect="video" w="full">
         <canvas
           ref={canvas}
           width={640}
           height={360}
           aria-label={t("videoAnalysis.side.frame")}
         />
-      </Box>
+      </Surface>
       <Flex minW={0} direction="col" gap={4}>
         <Flex direction="col" gap={1.5}>
           <Text as="h3" textStyle="title">

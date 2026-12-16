@@ -98,7 +98,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
               <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.startDate")}</Label>
               </Box>
-              <Box asChild h={8} textStyle="body" scheme="dark">
+              <Box asChild h={8} textStyle="body">
                 <Input
                   type="date"
                   value={since || ""}
@@ -113,7 +113,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
               <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.endDate")}</Label>
               </Box>
-              <Box asChild h={8} textStyle="body" scheme="dark">
+              <Box asChild h={8} textStyle="body">
                 <Input
                   type="date"
                   value={until || ""}

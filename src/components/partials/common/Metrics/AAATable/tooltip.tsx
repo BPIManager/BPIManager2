@@ -4,7 +4,6 @@ import { AAATableItem } from "@/types/metrics/aaa";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -31,17 +30,9 @@ const TargetSection = ({
         <Text textStyle="label" className={colorClass}>
           {label}
         </Text>
-        <Box
-          asChild
-          h={4}
-          padX="xs"
-          textStyle="label"
-          tone="default"
-          borderStyle="none"
-          bg={data.diff >= 0 ? "bpim-primary" : "bpim-danger"}
-        >
-          <Badge>{data.diff >= 0 ? `+${data.diff}` : data.diff}</Badge>
-        </Box>
+        <Badge size="sm" variant={data.diff >= 0 ? "accent" : "danger"}>
+          {data.diff >= 0 ? `+${data.diff}` : data.diff}
+        </Badge>
       </Flex>
       <Grid cols={3} gap={1} textAlign="center">
         <Flex direction="col">

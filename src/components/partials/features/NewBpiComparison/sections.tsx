@@ -18,14 +18,8 @@ const DESIGN_ISSUE_URL = "https://github.com/BPIManager/BPIManager2/issues/309";
 export const NoticeCard = () => {
   const { t } = useTranslation();
   return (
-    <Box
-      asChild
-      borderColor="amber-500/40"
-      bg="amber-500/5"
-      textStyle="lead"
-      tone="muted"
-    >
-      <DashCard gap={2}>
+    <Box asChild textStyle="lead" tone="muted">
+      <DashCard variant="warning" gap={2}>
         <p>{t("newBpi.notice")}</p>
         <Flex wrap="wrap" gapX={4} gapY={1}>
           <TextLink

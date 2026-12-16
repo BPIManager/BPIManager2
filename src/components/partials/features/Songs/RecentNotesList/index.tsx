@@ -1,3 +1,4 @@
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import { Clock, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
@@ -27,13 +28,13 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
   return (
     <Flex asChild direction="col" gap={2}>
       <DashCard padding="sm">
-        <Flex
+        <TextLink
           asChild
+          variant="fade"
+          tone="default"
           align="center"
           gap={2}
           wrap="wrap"
-          transition="opacity"
-          _hover={{ opacity: 80 }}
         >
           <Link
             href={{
@@ -60,7 +61,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
               </Surface>
             )}
           </Link>
-        </Flex>
+        </TextLink>
 
         <Text
           as="p"

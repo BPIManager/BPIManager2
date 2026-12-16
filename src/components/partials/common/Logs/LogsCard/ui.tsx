@@ -59,20 +59,10 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                 <Text textStyle="title" numeric tone="default">
                   {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
                 </Text>
-                <Box
-                  asChild
-                  padX="sm"
-                  padY="none"
-                  textStyle="strong"
-                  tone={isPositive ? "primary" : "danger"}
-                  borderStyle="none"
-                  bg={isPositive ? "bpim-primary/10" : "bpim-danger/10"}
-                >
-                  <Badge>
-                    {isPositive ? "+" : ""}
-                    {log.diff.toFixed(2)}
-                  </Badge>
-                </Box>
+                <Badge variant={isPositive ? "accent" : "danger"}>
+                  {isPositive ? "+" : ""}
+                  {log.diff.toFixed(2)}
+                </Badge>
               </Flex>
             </Flex>
 

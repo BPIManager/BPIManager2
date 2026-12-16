@@ -1,3 +1,4 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import {
   ListMusicIcon,
   CalendarDaysIcon,
@@ -21,7 +22,6 @@ import {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ContributionListProps {
@@ -213,14 +213,12 @@ export const ContributionList = ({
                   </Text>
                   {hasDelta ? (
                     <Flex align="center" gap={2}>
-                      <Swatch paint="track" h={1.5} w={16} overflow="hidden">
-                        <Box
-                          h="full"
-                          rounded="full"
-                          bg={isPositive ? "bpim-success" : "bpim-danger"}
-                          style={{ width: `${barPct}%` }}
+                      <Box w={16}>
+                        <ProgressBar
+                          ratio={barPct / 100}
+                          tone={isPositive ? "success" : "danger"}
                         />
-                      </Swatch>
+                      </Box>
                       <Text
                         w={14}
                         textAlign="right"

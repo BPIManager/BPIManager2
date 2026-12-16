@@ -63,11 +63,11 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
                 {ELEMENT_LABELS[e.element]}
               </Text>
               <Swatch as="span" paint="track" h={2} overflow="hidden">
-                <Text
+                <Swatch
+                  as="span"
+                  paint={e.isMain ? "primary" : "primarySoft"}
                   display="block"
                   h="full"
-                  rounded="full"
-                  bg={e.isMain ? "bpim-primary" : "bpim-primary/40"}
                   style={{ width: `${sharePercent(e.share)}%` }}
                 />
               </Swatch>

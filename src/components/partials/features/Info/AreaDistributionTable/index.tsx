@@ -96,12 +96,12 @@ function AreaDistributionTable({
                 flex={1}
                 overflow="hidden"
               >
-                <Box
+                <Swatch
+                  as="div"
+                  paint="primary"
                   position="absolute"
                   insetY={0}
                   left={0}
-                  rounded="full"
-                  bg="bpim-primary"
                   style={{ width: `${(entry.count / max) * 100}%` }}
                 />
               </Swatch>

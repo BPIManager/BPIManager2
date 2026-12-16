@@ -3,7 +3,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalDiffPoint } from "@/hooks/social/useRivalAnalysis";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -86,10 +85,11 @@ const DiffRankingList = ({
                       w="full"
                       overflow="hidden"
                     >
-                      <Box
+                      <Swatch
+                        as="div"
+                        paint="data"
+                        display="block"
                         h="full"
-                        rounded="full"
-                        transition="all"
                         style={{
                           width: `${pct}%`,
                           backgroundColor: color,

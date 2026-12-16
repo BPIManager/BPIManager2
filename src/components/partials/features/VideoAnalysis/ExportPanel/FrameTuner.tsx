@@ -24,7 +24,6 @@ import { laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";

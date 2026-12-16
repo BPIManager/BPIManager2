@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
-import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const DifficultyBadge = ({
   difficulty,
@@ -11,9 +11,11 @@ const DifficultyBadge = ({
   size?: "xs" | "sm";
   className?: string;
 }) => (
-  <Text
+  <Surface
+    as="span"
+    variant="ghost"
+    shape="chip"
     shrink={0}
-    rounded
     textStyle={size === "xs" ? "label" : "bodyStrong"}
     tone="onAccent"
     padX={size === "xs" ? "xs" : "sm"}
@@ -21,7 +23,7 @@ const DifficultyBadge = ({
     className={cn(DIFF_COLORS[difficulty], className)}
   >
     {difficulty.charAt(0)}
-  </Text>
+  </Surface>
 );
 
 export default DifficultyBadge;

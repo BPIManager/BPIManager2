@@ -71,7 +71,7 @@ const Group = ({
     <Text as="p" mb={1} textStyle="bodyStrong" className={titleClass}>
       {title}
     </Text>
-    <Grid cols={{ base: 2, sm: 3 }} gap={2} _last={{ mb: 0 }}>
+    <Grid cols={{ base: 2, sm: 3 }} gap={2}>
       {children}
     </Grid>
   </>

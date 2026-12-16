@@ -82,12 +82,9 @@ function TicketCard({
               <Box
                 asChild
                 textStyle="caption"
-                tone={daysLeft <= 7 ? "danger" : "muted"}
-                padX="sm"
-                padY="none"
-                borderColor={daysLeft <= 7 ? "red-500/50" : "bpim-border"}
+                tone={daysLeft <= 7 ? undefined : "muted"}
               >
-                <Badge variant="outline">
+                <Badge variant={daysLeft <= 7 ? "danger" : "outline"}>
                   {result.expiresAt} {t("tickets.expiresUntil")}
                   {daysLeft > 0 &&
                     daysLeft <= 30 &&

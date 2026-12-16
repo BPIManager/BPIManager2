@@ -1,5 +1,6 @@
 "use client";
 
+import CountBadge from "@/components/ui/complex/feedback/count-badge/count-badge";
 import { useMemo } from "react";
 import { useRouter } from "next/router";
 import { Button } from "@/components/ui/button";
@@ -296,26 +297,7 @@ const SongFilterBar = ({
             }
           >
             <SlidersHorizontal size={18} />
-            {advancedCount > 0 && (
-              <Flex
-                as="span"
-                aria-hidden="true"
-                position="absolute"
-                right={-1.5}
-                top={-1.5}
-                h={4}
-                minW={4}
-                align="center"
-                justify="center"
-                rounded="full"
-                bg="bpim-primary"
-                padX="xs"
-                textStyle="label"
-                tone="onAccent"
-              >
-                {advancedCount}
-              </Flex>
-            )}
+            <CountBadge count={advancedCount} />
           </Button>
         </Box>
       </Flex>

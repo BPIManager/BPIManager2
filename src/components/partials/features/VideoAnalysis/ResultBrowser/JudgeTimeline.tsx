@@ -248,13 +248,12 @@ export default function JudgeTimeline({
           <span>SLOW</span>
         </Flex>
         <Box position="relative">
-          <Box
+          <Surface
             asChild
+            variant="plain"
             display="block"
             h={36}
             w="full"
-            rounded="md"
-            bg="bpim-surface"
             cursor={noteTip ? "pointer" : undefined}
           >
             <svg
@@ -328,7 +327,7 @@ export default function JudgeTimeline({
                 </Box>
               )}
             </svg>
-          </Box>
+          </Surface>
           {noteTip && (
             <Tooltip
               left={(noteTip.hit.x / VIEW_W) * 100}

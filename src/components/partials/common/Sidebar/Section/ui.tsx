@@ -1,6 +1,6 @@
+import SidebarItem from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 import { ReactNode } from "react";
 import { ChevronRight, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
@@ -35,26 +35,15 @@ const SidebarSection = ({
   <Box asChild w="full">
     <Collapsible open={isOpen} onOpenChange={onOpenChange}>
       <CollapsibleTrigger asChild>
-        <Box
-          asChild
-          w="full"
-          justify="start"
-          gap={3}
-          tone="muted"
-          display={!expanded ? "hidden" : undefined}
-          _open={{ bg: "transparent" }}
-          _sidebarHover={{ display: !expanded ? "flex" : undefined }}
-        >
-          <Button variant="ghost" size="sm">
-            {isOpen ? (
-              <Box as={ChevronDown} h={5} w={5} shrink={0} />
-            ) : (
-              <Box as={ChevronRight} h={5} w={5} shrink={0} />
-            )}
-            <Text textStyle="bodyStrong">{label}</Text>
-            {badge}
-          </Button>
-        </Box>
+        <SidebarItem section revealOnHover={!expanded}>
+          {isOpen ? (
+            <Box as={ChevronDown} h={5} w={5} shrink={0} />
+          ) : (
+            <Box as={ChevronRight} h={5} w={5} shrink={0} />
+          )}
+          <Text textStyle="bodyStrong">{label}</Text>
+          {badge}
+        </SidebarItem>
       </CollapsibleTrigger>
       <Flex asChild direction="col" gap={1} mt={1}>
         <CollapsibleContent>{children}</CollapsibleContent>

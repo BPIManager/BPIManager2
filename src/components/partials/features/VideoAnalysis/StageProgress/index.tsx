@@ -7,6 +7,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const STEPS = [
   "layout",
@@ -59,16 +60,10 @@ export default function StageProgress({
                 gap={2}
                 aria-current={active ? "step" : undefined}
               >
-                <Text
+                <Swatch
+                  paint={done ? "primary" : active ? "primarySoft" : "track"}
+                  display="block"
                   h={1}
-                  rounded="full"
-                  bg={
-                    done
-                      ? "bpim-primary"
-                      : active
-                        ? "bpim-primary/60"
-                        : "bpim-surface-2"
-                  }
                 />
                 <Text
                   display={{ base: "hidden", sm: "block" }}
