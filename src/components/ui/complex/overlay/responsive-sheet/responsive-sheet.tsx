@@ -43,7 +43,7 @@ export interface ResponsiveSheetProps {
   dismissible?: boolean;
   /** 閉じる前に確かめたいとき（未保存の確認等）。閉じる操作はすべてこれを呼び、閉じるかは呼び出し側が決める */
   onRequestClose?: () => void;
-  /** tall は中身の量にかかわらず高さを 85svh に固定する（一覧・検索結果向け） */
+  /** tall は中身の量にかかわらず高さを固定する（PC 85svh・スマホ 92svh。一覧・検索結果向け） */
   height?: "auto" | "tall";
   /** 別の面（ドロワー・ダイアログ）の上に重ねて開くとき */
   stacked?: boolean;
@@ -205,11 +205,8 @@ export default function ResponsiveSheet({
     >
       {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
       <DrawerContent
-        className={cn(
-          "max-h-[85svh]",
-          tall && "h-[85svh]",
-          stacked && "z-1012",
-        )}
+        tall={tall}
+        className={cn(stacked && "z-1012")}
         overlayClassName={stacked ? "z-1010" : undefined}
       >
         {header}

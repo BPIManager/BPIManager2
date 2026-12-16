@@ -105,14 +105,12 @@ const FollowSection = ({
         </>
       )}
 
-      {!onModal && (
-        <Flex justify="center" h={5}>
-          {relationship.isMutual ? (
-            <Badge variant="accent">{t("followSection.mutual")}</Badge>
-          ) : relationship.isFollowedBy ? (
-            <Badge variant="accent">{t("followSection.followedBy")}</Badge>
-          ) : null}
-        </Flex>
+      {!onModal && relationship.isFollowedBy && (
+        <Badge variant="accent">
+          {relationship.isMutual
+            ? t("followSection.mutual")
+            : t("followSection.followedBy")}
+        </Badge>
       )}
     </Flex>
   );

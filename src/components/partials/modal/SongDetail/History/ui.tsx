@@ -41,7 +41,7 @@ const SongHistoryView = ({
   );
 
   return (
-    <Flex direction="col" gap={6} maxH="[45svh]" overflowY="auto" padR="sm">
+    <Flex direction="col" gap={6}>
       {sortedVersions.map((version) => {
         const records = historyGroups[version];
         const displayTitle =
