@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BpiV1 } from "@bpim/bpicalc";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";

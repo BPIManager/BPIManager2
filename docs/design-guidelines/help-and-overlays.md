@@ -5,7 +5,7 @@
 ## 説明（ヘルプ）の出し方
 
 - 機能・数値・用語の説明は画面に地の文で書かない。ラベルや見出しの直後に ？アイコンを置き、開いたときだけ見せる。間隔は親の`gap-2`で取る
-- **文章と箇条書きで足りる説明**: `HelpTooltip`（`@/components/ui/help-tooltip`）で出す。項目が複数あるときは`HelpSection`で小見出しを付けて区切る。見本は ARENAモード戦績カード（`OfficialArenaHistoryCard`）
+- **文章と箇条書きで足りる説明**: `HelpTooltip`（`@/components/ui/complex/help-tooltip`）で出す。項目が複数あるときは`HelpSection`で小見出しを付けて区切る。見本は ARENAモード戦績カード（`OfficialArenaHistoryCard`）
 - **図・表・グラフ・画像が要る説明**: 入口は同じ ？アイコンにし、モーダルで開く（下記「オーバーレイの使い分け」に従う）
 - ？アイコンやパネルを自前の`Popover`・`useState`で組まない。見た目を変えたいときは`HelpTooltip`本体を直す
 - 対象外: 入力エラー・警告・空状態のメッセージは、その場に表示してよい

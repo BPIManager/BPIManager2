@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import StatTile from "./stat-tile";
 
 const meta = {

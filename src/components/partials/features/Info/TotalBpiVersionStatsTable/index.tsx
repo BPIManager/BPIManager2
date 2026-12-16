@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";

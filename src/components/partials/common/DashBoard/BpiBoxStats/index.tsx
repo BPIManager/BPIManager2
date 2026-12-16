@@ -3,7 +3,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpiBoxStats } from "@/hooks/stats/useBpiBoxStats";
 import BpiBoxStatsChart from "./ui";
 import { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 
 const BpiBoxStatsSection = ({ userId }: { userId: string }) => {

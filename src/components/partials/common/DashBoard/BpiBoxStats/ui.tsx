@@ -12,9 +12,9 @@ import {
 } from "recharts";
 import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
 

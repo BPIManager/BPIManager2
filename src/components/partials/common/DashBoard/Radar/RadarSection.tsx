@@ -6,7 +6,7 @@ import RadarSectionChart from "./index";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { cn } from "@/lib/utils";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";

@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPM_MOCK_DATA, CHART_ANIMS } from "../mocks";

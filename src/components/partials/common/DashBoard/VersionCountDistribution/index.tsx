@@ -3,7 +3,7 @@ import { encodeTarget } from "@/hooks/analytics/targetCodec";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useVersionCountDistribution } from "@/hooks/stats/useVersionCountDistribution";
 import DistributionChart from "../DistributionChart/ui";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import {
   getVersionNameFromNumber,

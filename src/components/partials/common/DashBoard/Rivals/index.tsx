@@ -5,7 +5,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import RivalComparisonRow from "./ui";
 import RivalWinLossSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 

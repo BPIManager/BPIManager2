@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Import, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import EmptyState from "./empty-state";
 
 const meta = {

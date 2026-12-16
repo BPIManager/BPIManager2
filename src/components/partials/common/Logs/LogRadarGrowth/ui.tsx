@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { Switch } from "@/components/ui/switch";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import { cn } from "@/lib/utils";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";

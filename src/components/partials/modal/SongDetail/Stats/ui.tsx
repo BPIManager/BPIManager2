@@ -3,7 +3,7 @@
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import {
   Select,
   SelectContent,

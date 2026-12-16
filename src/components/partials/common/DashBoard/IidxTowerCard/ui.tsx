@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import type { IidxTowerEntry } from "@/hooks/iidxTower/useIidxTower";
 import {
   ChevronDown,

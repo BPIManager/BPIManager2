@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useIidxTowerCompare } from "@/hooks/iidxTower/useIidxTower";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import IidxTowerCardSkeleton from "@/components/partials/common/DashBoard/IidxTowerCard/skeleton";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import {

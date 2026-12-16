@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import type { Props } from "./types";

@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { useChartColors } from "@/hooks/common/useChartColors";

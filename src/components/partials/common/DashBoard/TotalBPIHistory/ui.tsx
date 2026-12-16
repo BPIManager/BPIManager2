@@ -17,7 +17,7 @@ import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import TotalBpiHistorySkeleton from "@/components/partials/common/DashBoard/TotalBPIHistory/skeleton";
 import RatchetHistoryDialog from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory";
 import { Button } from "@/components/ui/button";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";

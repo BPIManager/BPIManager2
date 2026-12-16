@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 
 export interface CardHeaderProps {
   title: ReactNode;

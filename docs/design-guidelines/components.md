@@ -13,7 +13,7 @@
 | `StatTile` | `ui/complex/stat-tile.tsx` | カード内のラベル＋大きい数値 |
 | `EmptyState` | `ui/complex/empty-state.tsx` | 表示するデータが無いとき。取得失敗は `FetchErrorState` |
 | `SearchField` | `ui/complex/search-field.tsx` | 虫眼鏡・消去ボタン付きの検索欄 |
-| `HelpTooltip` / `HelpSection` | `ui/help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
+| `HelpTooltip` / `HelpSection` | `ui/complex/help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
 | `AppTabs` | `ui/complex/tabs.tsx` | ページ・パネルの切り替えタブ |
 | `ActionConfirmDialog` | `ui/complex/action-confirm-dialog.tsx` | はい/いいえの確認 |
 | `FetchErrorState` | `ui/complex/fetch-error-state.tsx` | データ取得の失敗（403/404/その他） |

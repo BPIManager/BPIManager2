@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import NextLink from "next/link";
 import { Import, Settings, BookOpenText } from "lucide-react";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";

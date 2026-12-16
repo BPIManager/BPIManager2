@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";

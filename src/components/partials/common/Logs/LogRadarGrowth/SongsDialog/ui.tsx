@@ -1,4 +1,4 @@
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";

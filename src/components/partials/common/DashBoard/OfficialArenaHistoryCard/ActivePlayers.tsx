@@ -1,7 +1,7 @@
 ﻿import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
 
 const COUNT_COLOR: [number, string][] = [

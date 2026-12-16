@@ -1,8 +1,8 @@
 ﻿import { ReactNode } from "react";
 import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
-import HelpTooltip from "@/components/ui/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import { cn } from "@/lib/utils";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";

@@ -4,7 +4,7 @@ import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
 import TotalBpiHistoryChart from "./ui";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 
 const BpiHistorySection = ({

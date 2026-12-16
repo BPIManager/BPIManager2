@@ -1,6 +1,6 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import HelpTooltip, { HelpSection } from "@/components/ui/help-tooltip";
+import HelpTooltip, { HelpSection } from "@/components/ui/complex/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import dayjs from "@/lib/dayjs";
 import ArenaChart from "./chart";

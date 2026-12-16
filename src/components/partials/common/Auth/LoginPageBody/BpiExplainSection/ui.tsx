@@ -1,5 +1,5 @@
 import { BarChart3 } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import {
