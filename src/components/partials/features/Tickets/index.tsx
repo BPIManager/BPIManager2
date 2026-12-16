@@ -20,6 +20,7 @@ import { useTicketSearch } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketFocus } from "@/types/tickets";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function TicketsSection() {
   const { t } = useTranslation();
@@ -44,7 +45,7 @@ function TicketsSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-5">
+      <DashCard className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <p className="text-sm font-bold text-bpim-text">{t("tickets.pasteCsv")}</p>
           <p className="text-xs text-bpim-muted">
@@ -86,7 +87,7 @@ function TicketsSection() {
             {isLoading ? t("tickets.searching") : t("tickets.searchBtn")}
           </Button>
         </div>
-      </div>
+      </DashCard>
 
       {isLoading ? (
         <div className="flex flex-col gap-5">

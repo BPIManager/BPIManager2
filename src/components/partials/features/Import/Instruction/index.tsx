@@ -3,6 +3,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const InstructionSection = () => {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ const InstructionSection = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-bpim-border bg-bpim-surface p-4 md:p-6">
+    <DashCard className="flex flex-col gap-6 p-4 md:p-6">
       <div className="flex items-center gap-3 border-b border-bpim-border pb-4">
         <HelpCircle className="h-6 w-6 text-bpim-primary" />
         <h3 className="text-xl font-bold text-bpim-text">
@@ -73,7 +74,7 @@ const InstructionSection = () => {
           </div>
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

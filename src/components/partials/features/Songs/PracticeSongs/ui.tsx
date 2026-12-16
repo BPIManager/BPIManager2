@@ -3,6 +3,7 @@ import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes"
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface PracticeFilterProps {
   element: ElementId;
@@ -13,7 +14,7 @@ interface PracticeFilterProps {
 
 export function PracticeFilter({ element, levels, onElement, onToggleLevel }: PracticeFilterProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+    <DashCard className="flex flex-col gap-3 p-4">
       <p className="text-xs text-bpim-muted">選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています</p>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="要素">
         {SONG_ELEMENTS.map((e) => (
@@ -32,6 +33,6 @@ export function PracticeFilter({ element, levels, onElement, onToggleLevel }: Pr
         ))}
       </div>
       <LevelCheckboxes levels={PRACTICE_LEVELS} selected={levels} onToggle={onToggleLevel} />
-    </div>
+    </DashCard>
   );
 }

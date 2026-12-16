@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import type { OptimizationResult } from "@/types/bpi-optimizer";
 import BpiChip from "./BpiChip";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface OptimizationSummaryProps {
   result: OptimizationResult;
@@ -58,7 +59,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
           </div>
         </div>
         {steps.length > 0 && (
-          <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
+          <DashCard className="p-4 flex flex-col gap-3">
             <p className="text-xs text-bpim-muted font-bold">
               {t("optimizer.summary.partialRoute")}
             </p>
@@ -76,7 +77,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
             <p className="text-xs text-bpim-muted">
               {tFormat("optimizer.summary.bpiGain", { count: steps.length, gain: (finalBpi - currentTotalBpi).toFixed(2) })}
             </p>
-          </div>
+          </DashCard>
         )}
       </div>
     );
@@ -97,7 +98,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
           </p>
         </div>
       )}
-      <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4">
+      <DashCard className="p-4 flex flex-col gap-4">
         <div className="flex items-center gap-2 flex-wrap">
           <BpiChip bpi={currentTotalBpi} />
           <ArrowRight className="h-4 w-4 text-bpim-muted shrink-0" />
@@ -118,7 +119,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
         <p className="text-xs text-bpim-muted">
           {tFormat("optimizer.summary.bpiGain", { count: steps.length, gain: (finalBpi - currentTotalBpi).toFixed(2) })}
         </p>
-      </div>
+      </DashCard>
     </div>
   );
 };

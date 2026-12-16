@@ -10,6 +10,7 @@ import DifficultyBadge from "../DifficultyBadge";
 import OptimizationStepCard from "../OptimizationStepCard";
 import SongTargetModal from "./SongTargetModal";
 import type { CustomGoalTargetInput } from "./SongTargetModal/types";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface CustomGoalCreatorUiProps {
   targets: CustomGoalTargetInput[];
@@ -45,7 +46,7 @@ const TargetRow = ({
   const { t } = useTranslation();
   if (!step) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
+      <DashCard className="flex items-center justify-between gap-2 p-4">
         <div className="flex min-w-0 items-center gap-2">
           <DifficultyBadge difficulty={target.difficulty} />
           <span className="truncate text-sm font-bold text-bpim-text">
@@ -71,7 +72,7 @@ const TargetRow = ({
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
         </div>
-      </div>
+      </DashCard>
     );
   }
 
@@ -143,7 +144,7 @@ const CustomGoalCreatorUi = ({
       </Button>
 
       {targets.length > 0 && (
-        <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
+        <DashCard className="p-4 flex flex-col gap-3">
           <p className="text-xs font-bold text-bpim-muted">
             {t("optimizer.customGoal.bpiImpact")}
           </p>
@@ -165,7 +166,7 @@ const CustomGoalCreatorUi = ({
               showAchievedState={false}
             />
           )}
-        </div>
+        </DashCard>
       )}
 
       <SongTargetModal

@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -138,7 +139,7 @@ const DonationSection = () => {
           </a>
         </div>
 
-        <div className="rounded-2xl border border-bpim-border bg-bpim-surface p-6 md:p-8">
+        <DashCard className="p-6 md:p-8">
           <p className="mb-6 text-xs text-bpim-muted text-center">
             {t("support.otherMethods")}
           </p>
@@ -256,7 +257,7 @@ const DonationSection = () => {
               </div>
             </div>
           </div>
-        </div>
+        </DashCard>
       </div>
     </section>
   );

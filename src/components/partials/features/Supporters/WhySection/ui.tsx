@@ -1,5 +1,6 @@
 import { Heart, Sparkles, ShieldCheck, GitPullRequest, HandHeart } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const WhySection = () => {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ const WhySection = () => {
         </h2>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-bpim-border bg-bpim-surface p-6 md:p-8">
+      <DashCard className="relative overflow-hidden p-6 md:p-8">
         <Sparkles className="absolute -right-4 -top-4 h-24 w-24 opacity-[0.03] text-bpim-primary" />
 
         <div className="grid gap-8 lg:grid-cols-2">
@@ -82,7 +83,7 @@ const WhySection = () => {
             </div>
           </div>
         </div>
-      </div>
+      </DashCard>
     </section>
   );
 };

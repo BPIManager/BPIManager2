@@ -6,6 +6,7 @@ import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
 import { DIFFICULTY_INITIAL, DIFFICULTY_TONE } from "@/constants/videoAnalysis/difficulty";
 import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/dash-card";
 
 type Props = {
   query: string;
@@ -26,7 +27,7 @@ type Props = {
 export default function ChartPickerView({ query, onQuery, searching, loading, error, songs, song, onSong, charts, current, judged, onChart }: Props) {
   const { t, tFormat } = useTranslation();
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
+    <DashCard as="section" className="flex flex-col gap-3 p-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-bold">{t("videoAnalysis.picker.title")}</h2>
         {judged !== null && <p className="text-xs text-bpim-muted">{tFormat("videoAnalysis.picker.judged", { n: judged })}</p>}
@@ -91,6 +92,6 @@ export default function ChartPickerView({ query, onQuery, searching, loading, er
           </ul>
         </div>
       )}
-    </section>
+    </DashCard>
   );
 }

@@ -9,6 +9,7 @@ import { buildChartViewerUrl } from "@/utils/songs/links";
 import { formatTopRatio } from "@/utils/songs/patternUtils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketSongResult } from "@/types/tickets";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface SongCardProps {
   song: TicketSongResult;
@@ -69,7 +70,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
   );
 
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3">
+    <DashCard className="p-4 flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -172,7 +173,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
       </div>
 
       <ElementChips elements={song.elements} />
-    </div>
+    </DashCard>
   );
 }
 

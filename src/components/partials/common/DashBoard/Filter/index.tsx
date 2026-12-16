@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   const { t } = useTranslation();
@@ -26,7 +27,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   } = useStatsFilter();
 
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4">
+    <DashCard className="p-4">
       <div className="flex flex-col items-start gap-2 lg:flex-row lg:items-center">
         <div className="flex w-full flex-col gap-2 lg:min-w-60 lg:w-auto">
           <span className="text-2xs font-bold uppercase text-bpim-muted md:text-xs">
@@ -128,7 +129,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
           </div>
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

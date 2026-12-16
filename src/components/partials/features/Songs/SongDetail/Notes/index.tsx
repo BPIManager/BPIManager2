@@ -10,6 +10,7 @@ import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import NotesSkeleton from "./skeleton";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface NotesProps {
   songId: number;
@@ -66,7 +67,7 @@ function Notes({ songId, onSpot }: NotesProps) {
       </div>
 
       {isLoggedIn ? (
-        <div className="rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
+        <DashCard className="p-3 flex flex-col gap-2">
           <Textarea
             value={composeBody}
             onChange={(e) => setComposeBody(e.target.value)}
@@ -88,7 +89,7 @@ function Notes({ songId, onSpot }: NotesProps) {
               投稿する
             </Button>
           </div>
-        </div>
+        </DashCard>
       ) : (
         <LoginRequiredTabContent feature="攻略メモ" />
       )}

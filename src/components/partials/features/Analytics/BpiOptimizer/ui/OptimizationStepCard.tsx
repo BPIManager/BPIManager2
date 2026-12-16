@@ -6,6 +6,7 @@ import BpiChangeChips from "./BpiChangeChips";
 import DifficultyBadge from "./DifficultyBadge";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const OptimizationStepCard = ({
   step,
@@ -23,7 +24,7 @@ const OptimizationStepCard = ({
   const impactWidth = Math.min(100, (step.bpiGain / maxGain) * 100);
 
   return (
-    <div className="group flex flex-col gap-3 rounded-2xl border border-bpim-border bg-bpim-surface p-4 transition-all">
+    <DashCard className="group flex flex-col gap-3 p-4 transition-all">
       <div className="flex items-start justify-between gap-4">
         <div className="flex gap-3 min-w-0">
           {onEdit || onRemove ? (
@@ -124,7 +125,7 @@ const OptimizationStepCard = ({
           </div>
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

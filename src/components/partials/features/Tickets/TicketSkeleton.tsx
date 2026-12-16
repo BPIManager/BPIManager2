@@ -1,6 +1,7 @@
+import DashCard from "@/components/ui/complex/dash-card";
 export function SongCardSkeleton() {
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-3 animate-pulse">
+    <DashCard className="p-4 flex flex-col gap-3 animate-pulse">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1.5 flex-1 min-w-0">
           <div className="h-3 w-20 rounded bg-bpim-overlay" />
@@ -20,7 +21,7 @@ export function SongCardSkeleton() {
         <div className="h-3 w-32 rounded bg-bpim-overlay" />
         <div className="h-3 w-20 rounded bg-bpim-overlay" />
       </div>
-    </div>
+    </DashCard>
   );
 }
 

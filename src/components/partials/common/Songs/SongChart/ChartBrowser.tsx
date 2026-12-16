@@ -14,6 +14,7 @@ import { tempoChanges } from "@/utils/songs/tempoChanges";
 import ElementGraph from "./ElementGraph";
 import SpotComments, { type ChartComments } from "./SpotComments";
 import { MainElements, SelectedSections } from "./ui";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface ChartBrowserProps {
   data: SongChart;
@@ -113,11 +114,11 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
   return (
     <div className="flex flex-col gap-4">
       {elements ? (
-        <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+        <DashCard as="section" className="flex flex-col gap-3 p-4">
           <MainElements summary={elements.summary} />
           <ElementGraph elements={elements} order={order} picked={element} slots={slots} onToggle={toggle} onMeasure={show} />
           <SelectedSections summary={elements.summary} slots={slots} onMeasure={show} />
-        </section>
+        </DashCard>
       ) : (
         <p className="rounded-xl border border-bpim-border bg-bpim-surface p-4 text-sm text-bpim-muted">BPM の情報を読み取れないため、この譜面の要素は解析できません</p>
       )}

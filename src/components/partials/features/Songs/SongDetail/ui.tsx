@@ -4,6 +4,7 @@ import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";
+import DashCard from "@/components/ui/complex/dash-card";
 
 // ---- helpers ----------------------------------------------------------------
 
@@ -28,7 +29,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
   const youtubeUrl = useMemo(() => buildYouTubeUrl(song), [song]);
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
+    <DashCard className="p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
       <div className="flex-1 flex flex-col gap-3">
         <div>
           <p className="text-lg font-bold text-bpim-text">{song.title}</p>
@@ -123,7 +124,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
         <h3 className="text-xs font-bold text-bpim-text">楽曲内評価</h3>
         {song.elements ? <ElementBars elements={elements} songId={song.songId} /> : <p className="text-xs text-bpim-muted">この譜面はまだ解析していません</p>}
       </section>
-    </div>
+    </DashCard>
   );
 }
 

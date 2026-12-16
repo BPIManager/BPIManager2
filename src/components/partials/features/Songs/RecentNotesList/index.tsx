@@ -8,6 +8,7 @@ import { formatSpot } from "@/utils/songs/chartElements";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RecentNote } from "@/hooks/songs/useRecentNotes";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
   const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
@@ -17,7 +18,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
       : "BPI ---";
 
   return (
-    <div className="mb-2 rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
+    <DashCard className="mb-2 p-3 flex flex-col gap-2">
       <Link
         href={{ pathname: `/songs/${note.songId}/chart`, query: spot ? { measure: spot.measure } : {} }}
         className="flex items-center gap-2 flex-wrap hover:opacity-80 transition-opacity"
@@ -45,7 +46,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
           {note.upvoteCount}
         </span>
       </div>
-    </div>
+    </DashCard>
   );
 }
 
@@ -95,7 +96,7 @@ function RecentNotesList() {
   );
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-surface overflow-hidden">
+    <DashCard className="overflow-hidden p-0">
       {isLoading ? (
         <>
           <div className="p-3 flex flex-col gap-2 border-b border-bpim-border">
@@ -117,7 +118,7 @@ function RecentNotesList() {
           className="p-2"
         />
       )}
-    </div>
+    </DashCard>
   );
 }
 

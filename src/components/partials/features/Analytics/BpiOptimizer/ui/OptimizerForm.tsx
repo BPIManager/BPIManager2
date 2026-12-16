@@ -15,6 +15,7 @@ import OptimizerGuide from "./OptimizerGuide";
 import DatasetPickerDrawer from "./DatasetPickerDrawer";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const ALL_RADAR_ELEMENTS: RadarCategory[] = [
   "NOTES",
@@ -356,7 +357,7 @@ const OptimizerForm = ({
 }: OptimizerFormProps) => {
   const { t } = useTranslation();
   return (
-  <div className="rounded-2xl border border-bpim-border bg-bpim-surface p-5 flex flex-col gap-6 shadow-lg">
+  <DashCard className="flex flex-col gap-6">
     <div className="flex items-center justify-between border-b border-bpim-border pb-2">
       <h2 className="text-sm font-bold flex items-center gap-2">{t("optimizer.form.settings")}</h2>
       {currentTotalBpi !== null && (
@@ -405,7 +406,7 @@ const OptimizerForm = ({
     >
       {isLoading ? <CircleDashed className="animate-spin" /> : t("optimizer.submit")}
     </Button>
-  </div>
+  </DashCard>
   );
 };
 

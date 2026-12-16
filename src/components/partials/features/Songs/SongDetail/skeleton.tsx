@@ -1,9 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function SongDetailSkeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
+      <DashCard className="p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex-1 flex flex-col gap-3">
           <div className="flex flex-col gap-2">
             <Skeleton className="h-6 w-56" />
@@ -28,7 +29,7 @@ function SongDetailSkeleton() {
             <Skeleton key={i} className="h-5 w-full" />
           ))}
         </div>
-      </div>
+      </DashCard>
 
       <div className="flex flex-col gap-2">
         <div className="flex gap-1 rounded-lg border border-bpim-border bg-bpim-surface p-1">

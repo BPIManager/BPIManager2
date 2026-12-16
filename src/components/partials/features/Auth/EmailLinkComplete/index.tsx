@@ -19,6 +19,7 @@ import { PENDING_EMAIL_STORAGE_KEY } from "@/components/partials/modal/EmailLogi
 import { syncLinkedAccounts } from "@/services/swr/auth/linkedAccounts";
 import { normalizeEmail, isValidEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import DashCard from "@/components/ui/complex/dash-card";
 
 type Intent = "login" | "link" | "change";
 type Phase = "processing" | "needEmail" | "done" | "error";
@@ -176,7 +177,7 @@ export default function EmailLinkComplete() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 text-bpim-text">
-      <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl border border-bpim-border bg-bpim-surface p-6 text-center">
+      <DashCard className="flex max-w-sm flex-col items-center gap-5 p-6 text-center">
         {phase === "processing" && (
           <div className="flex flex-col items-center gap-3">
             <LoadingSpinner size="lg" className="text-bpim-text" />
@@ -217,7 +218,7 @@ export default function EmailLinkComplete() {
             </Button>
           </div>
         )}
-      </div>
+      </DashCard>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
+import DashCard from "@/components/ui/complex/dash-card";
 
 // ---- SortIcon ---------------------------------------------------------------
 
@@ -55,7 +56,7 @@ export function SongFilterControls({
   onSortClick,
 }: SongFilterControlsProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+    <DashCard className="flex flex-col gap-3 p-4">
       <Input
         placeholder="楽曲名で検索..."
         value={localSearch}
@@ -106,7 +107,7 @@ export function SongFilterControls({
           ))}
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 }
 

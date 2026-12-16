@@ -9,6 +9,7 @@ import type { ElementTendency, ElementTendencyResponse } from "@/types/stats/ele
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
 import { cn } from "@/lib/utils";
 import { GapBar, RankText, VerdictBadge } from "../parts";
+import DashCard from "@/components/ui/complex/dash-card";
 
 export function VersionSelect({ version, onChange }: { version: string; onChange: (v: string) => void }) {
   const id = useId();
@@ -85,7 +86,7 @@ function TendencyOverviewView({ data, userId }: { data: ElementTendencyResponse;
   const max = Math.max(MIN_GAP_SCALE, ...rows.map((e) => Math.abs(e.bpiGap ?? 0)));
   const half = Math.ceil(rows.length / 2);
   return (
-    <div className="grid overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface @3xl/tendency:grid-cols-2 @3xl/tendency:divide-x @3xl/tendency:divide-bpim-border">
+    <DashCard className="grid overflow-hidden p-0 @3xl/tendency:grid-cols-2 @3xl/tendency:divide-x @3xl/tendency:divide-bpim-border">
       {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
         <div key={i} className="@container min-w-0">
           <ListHeader className={i === 1 ? "hidden @3xl/tendency:grid" : undefined} />
@@ -96,7 +97,7 @@ function TendencyOverviewView({ data, userId }: { data: ElementTendencyResponse;
           </ul>
         </div>
       ))}
-    </div>
+    </DashCard>
   );
 }
 

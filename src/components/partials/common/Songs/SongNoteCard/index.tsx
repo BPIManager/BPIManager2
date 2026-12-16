@@ -6,6 +6,7 @@ import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
 import { formatDate } from "@/utils/common/formatDate";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface SongNoteCardProps {
   note: SongNote;
@@ -41,7 +42,7 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
       : "BPI ---";
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-surface p-3 flex flex-col gap-2">
+    <DashCard className="p-3 flex flex-col gap-2">
       {spot && onSpot && (
         <button type="button" onClick={() => onSpot(spot)} className="self-start rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info transition-colors hover:bg-bpim-info/40 focus-visible:outline-2 focus-visible:outline-bpim-primary">
           {formatSpot(spot)}
@@ -128,7 +129,7 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
           )}
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 }
 

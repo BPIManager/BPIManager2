@@ -14,6 +14,7 @@ import { ContributorListView } from "@/components/partials/common/UserList/Suppo
 import UserRecommendationCardSkeleton from "@/components/partials/common/UserList/Card/skeleton";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useSupporters } from "@/hooks/users/useSupporters";
+import DashCard from "@/components/ui/complex/dash-card";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
 
@@ -49,7 +50,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
         </h2>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-bpim-border bg-bpim-surface p-6 md:p-8">
+      <DashCard className="relative overflow-hidden p-6 md:p-8">
         <Sparkles className="absolute -right-4 -top-4 h-24 w-24 opacity-[0.03] text-emerald-400" />
 
         <div className="grid gap-8 lg:grid-cols-2">
@@ -113,7 +114,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
             ))}
           </div>
         </div>
-      </div>
+      </DashCard>
 
       <div className="py-1">
         {isLoading ? (

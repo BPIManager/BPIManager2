@@ -24,6 +24,7 @@ import {
   type PatternSearchResult,
 } from "./ui";
 import PatternTabSkeleton from "./skeleton";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface PatternTabProps {
   songId: number;
@@ -132,7 +133,7 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
         <span className="font-bold">本機能はベータ版のため、正確ではない可能性があります。</span>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
+      <DashCard as="section" className="flex flex-col gap-3 p-4">
         <div className="flex flex-col gap-2">
           <h3 className="text-sm font-bold text-bpim-text">オプション</h3>
           <OptionFilterTabs value={filter} onChange={setFilter} />
@@ -150,7 +151,7 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
           onOpenChart={canOpen && isTicket(ticketInput) ? () => openChart(patternOf(ticketInput, side)) : undefined}
           actions={<PlaySideToggle className="ml-auto" />}
         />
-      </section>
+      </DashCard>
 
       {allItems.length > 0 ? (
         <div className="w-full overflow-hidden rounded-md border border-bpim-border">

@@ -5,6 +5,7 @@ import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
 import { Button } from "@/components/ui/button";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
 import { RankText, VerdictBadge } from "../parts";
+import DashCard from "@/components/ui/complex/dash-card";
 
 /** 練習曲の一覧と、目標への追加 */
 export function SongListActions({ needsMoreScores, onPractice, onImport }: { needsMoreScores: boolean; onPractice: () => void; onImport?: () => void }) {
@@ -61,7 +62,7 @@ function TendencyDetailView({ data, element, onRanking, onContribution, onPick }
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
-    <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
+    <DashCard as="section" className="@container p-0">
       <div className="flex flex-col @3xl:flex-row @3xl:items-stretch">
         <button
           type="button"
@@ -100,7 +101,7 @@ function TendencyDetailView({ data, element, onRanking, onContribution, onPick }
           </div>
         </div>
       </div>
-    </section>
+    </DashCard>
   );
 }
 

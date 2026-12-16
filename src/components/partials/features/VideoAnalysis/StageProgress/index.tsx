@@ -4,6 +4,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Progress, Stage } from "@/types/videoAnalysis/playback";
 import { cn } from "@/lib/utils";
 import ProgressView from "../ProgressView";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const STEPS = ["layout", "confirm", "scan", "chart", "analyze"] as const satisfies readonly Stage[];
 
@@ -17,7 +18,7 @@ export default function StageProgress({ stage, progress, fileName, children }: P
   const { t } = useTranslation();
   const current = STEPS.findIndex((s) => s === stage);
   return (
-    <section className="flex flex-col gap-6 rounded-2xl border border-bpim-border bg-bpim-surface p-4 sm:p-6" aria-live="polite">
+    <DashCard as="section" className="flex flex-col gap-6 p-4 sm:p-6" aria-live="polite">
       <div className="flex min-w-0 items-baseline justify-between gap-4">
         <h2 className="min-w-0 truncate text-base font-bold">{fileName}</h2>
         <span className="shrink-0 font-mono text-xs text-bpim-muted tabular-nums">
@@ -47,6 +48,6 @@ export default function StageProgress({ stage, progress, fileName, children }: P
           {stage === "scan" && <ProgressView progress={progress} label={t("videoAnalysis.progress.scan")} />}
         </div>
       )}
-    </section>
+    </DashCard>
   );
 }
