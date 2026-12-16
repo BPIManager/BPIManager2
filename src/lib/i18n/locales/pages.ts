@@ -1109,6 +1109,12 @@ export const pagesTranslations = {
     "zh-TW": "成績比較",
     ko: "점수 비교",
   },
+  "page.rival.tabTendency": {
+    ja: "得意傾向比較",
+    en: "Strengths",
+    "zh-TW": "擅長傾向比較",
+    ko: "강점 비교",
+  },
 
   // AAA Table
   "aaaTable.whatIsThis": {

@@ -8,9 +8,12 @@ import Text from "@/components/ui/complex/layout/box/text";
 function SongTendencyBar({
   tendency,
   exScore,
+  withPredicted = true,
 }: {
   tendency: SongTendency;
   exScore: number | null;
+  /** false にすると予想スコアと伸びしろを出さない */
+  withPredicted?: boolean;
 }) {
   const { label, ratio, predicted } = tendency;
   const gain = gainOf(exScore, predicted);
@@ -48,7 +51,7 @@ function SongTendencyBar({
           {Math.round(ratio * 100)}%
         </Text>
       </Flex>
-      {predicted && (
+      {withPredicted && predicted && (
         <Flex
           shrink={0}
           align="baseline"

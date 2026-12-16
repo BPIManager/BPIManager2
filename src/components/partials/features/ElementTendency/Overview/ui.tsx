@@ -15,9 +15,13 @@ import type {
   ElementTendency,
   ElementTendencyResponse,
 } from "@/types/stats/elementTendency";
-import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
+import {
+  sortTendencies,
+  type TendencyHrefOf,
+} from "@/utils/stats/elementTendency";
 import { cn } from "@/lib/utils";
 import { GapBar, RankText, VerdictBadge } from "../parts";
+import { CompareHeader, CompareRow } from "./compare";
 import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -143,20 +147,50 @@ function ListHeader({ className }: { className?: string }) {
   );
 }
 
+/** 比べる相手。渡すと各傾向に相手の BPI 差と eBPI を並べ、相手の得意な順に並べる */
+export interface TendencyRival {
+  data: ElementTendencyResponse;
+  name: string;
+}
+
+interface OverviewRow {
+  tendency: ElementTendency;
+  rival?: ElementTendency;
+}
+
+/** 相手がいれば相手の得意な順、いなければ自分の得意な順 */
+function toRows(
+  data: ElementTendencyResponse,
+  rival?: TendencyRival,
+): OverviewRow[] {
+  if (!rival)
+    return sortTendencies(data.elements).map((tendency) => ({ tendency }));
+  const mine = new Map(data.elements.map((e) => [e.element, e]));
+  return sortTendencies(rival.data.elements).flatMap((r) => {
+    const tendency = mine.get(r.element);
+    return tendency ? [{ tendency, rival: r }] : [];
+  });
+}
+
 /** 広い画面では、並び順の前半を左、後半を右の 2 列に分ける。狭い画面では 1 列につなげる */
 function TendencyOverviewView({
   data,
-  userId,
+  hrefOf,
+  rival,
 }: {
   data: ElementTendencyResponse;
-  userId: string;
+  hrefOf: TendencyHrefOf;
+  rival?: TendencyRival;
 }) {
-  const rows = sortTendencies(data.elements);
+  const rows = toRows(data, rival);
   const max = Math.max(
     MIN_GAP_SCALE,
-    ...rows.map((e) => Math.abs(e.bpiGap ?? 0)),
+    ...rows.flatMap((r) =>
+      [r.tendency, r.rival].map((e) => Math.abs(e?.bpiGap ?? 0)),
+    ),
   );
   const half = Math.ceil(rows.length / 2);
+  const Header = rival ? CompareHeader : ListHeader;
   return (
     <Grid
       asChild
@@ -174,17 +208,29 @@ function TendencyOverviewView({
                 "@3xl/tendency": i === 1 ? "grid" : undefined,
               }}
             >
-              <ListHeader />
+              <Header />
             </Box>
             <Flex as="ul" direction="col" rule="betweenY">
-              {column.map((e) => (
-                <ElementRow
-                  key={e.element}
-                  tendency={e}
-                  max={max}
-                  href={tendencyHref(userId, data.version, e.element)}
-                />
-              ))}
+              {column.map(({ tendency, rival: r }) => {
+                const href = hrefOf(data.version, tendency.element);
+                return r && rival ? (
+                  <CompareRow
+                    key={tendency.element}
+                    tendency={tendency}
+                    rival={r}
+                    rivalName={rival.name}
+                    max={max}
+                    href={href}
+                  />
+                ) : (
+                  <ElementRow
+                    key={tendency.element}
+                    tendency={tendency}
+                    max={max}
+                    href={href}
+                  />
+                );
+              })}
             </Flex>
           </Box>
         ))}

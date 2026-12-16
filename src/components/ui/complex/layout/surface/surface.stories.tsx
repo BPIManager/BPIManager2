@@ -26,6 +26,7 @@ const VARIANTS: SurfaceVariant[] = [
   "ghost",
   "listHeader",
   "divided",
+  "striped",
   "callout",
   "media",
   "accent",

@@ -12,6 +12,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
 
 const f = (val: number | null | undefined, p?: number) => {
   if (val === null || val === undefined || !Number.isFinite(val)) return "---";
@@ -98,7 +99,7 @@ const ScoreBox = ({
   const lampClass = getLampClass(clearState);
   return (
     <Surface
-      variant={isRival ? "tint" : "ghost"}
+      variant="ghost"
       shape="square"
       display="flex"
       gap={1}
@@ -223,7 +224,7 @@ const RivalSongItem = ({
   return (
     <Surface
       {...clickableProps(onClick)}
-      variant="divided"
+      variant="striped"
       interactive
       group
       position="relative"
@@ -296,6 +297,15 @@ const RivalSongItem = ({
           ))}
         </Grid>
       </Box>
+      {song.tendency && (
+        <Box container>
+          <SongTendencyBar
+            tendency={song.tendency}
+            exScore={song.exScore}
+            withPredicted={false}
+          />
+        </Box>
+      )}
     </Surface>
   );
 };

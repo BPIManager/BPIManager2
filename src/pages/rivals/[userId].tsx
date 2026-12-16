@@ -3,7 +3,18 @@ import { useUser } from "@/contexts/users/UserContext";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useProfile } from "@/hooks/users/useProfile";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import RivalProfileLayout from "@/components/partials/features/Rivals/Layout/layout";
+import RivalProfileLayout, {
+  type RivalTab,
+} from "@/components/partials/features/Rivals/Layout/layout";
+import TendencyOverview from "@/components/partials/features/ElementTendency/Overview";
+import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import { isSongElement } from "@/constants/iidx/songElements";
+import type { TendencyCompareTarget } from "@/types/stats/elementTendency";
+import {
+  rivalTendencyHref,
+  type TendencyHrefOf,
+} from "@/utils/stats/elementTendency";
 import RivalSongsTable from "@/components/partials/common/Rivals/Table";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { DashBoardFilter } from "@/components/partials/common/DashBoard/Filter";
@@ -123,10 +134,51 @@ function RivalOverviewTab({
   );
 }
 
+/** 得意傾向比較。URL に傾向があればその傾向の詳細、なければ一覧 */
+function RivalTendencyTab({
+  myUserId,
+  rival,
+  version,
+  element,
+}: {
+  myUserId: string;
+  rival: TendencyCompareTarget;
+  version: string;
+  element?: string;
+}) {
+  const hrefOf: TendencyHrefOf = (v, e) =>
+    rivalTendencyHref(rival.userId, v, e);
+  if (element === undefined)
+    return (
+      <TendencyOverview
+        userId={myUserId}
+        version={version}
+        rival={rival}
+        hrefOf={hrefOf}
+      />
+    );
+  if (!isSongElement(element))
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={{ status: 404 }} />
+      </Box>
+    );
+  return (
+    <TendencyDetail
+      key={element}
+      userId={myUserId}
+      version={version}
+      element={element}
+      rival={rival}
+      hrefOf={hrefOf}
+    />
+  );
+}
+
 export default function RivalsUserPage({
   defaultView = "overview",
 }: {
-  defaultView: "overview" | "scores";
+  defaultView: RivalTab;
 }) {
   const router = useRouter();
   const rivalUserId = router.query.userId as string;
@@ -146,6 +198,9 @@ export default function RivalsUserPage({
           <LoginRequiredCard />
         </TabsContent>
         <TabsContent value="scores">
+          <LoginRequiredCard />
+        </TabsContent>
+        <TabsContent value="tendency">
           <LoginRequiredCard />
         </TabsContent>
       </RivalProfileLayout>
@@ -186,6 +241,15 @@ export default function RivalsUserPage({
             />
           </DashCard>
         </Box>
+      </TabsContent>
+
+      <TabsContent value="tendency">
+        <RivalTendencyTab
+          myUserId={myUserId}
+          rival={{ userId: rivalUserId, name: rivalName }}
+          version={version}
+          element={router.query.element as string | undefined}
+        />
       </TabsContent>
     </RivalProfileLayout>
   );

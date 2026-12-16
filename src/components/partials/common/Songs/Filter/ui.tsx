@@ -145,6 +145,7 @@ const SongFilterBar = ({
   const combinedSortOptions = useMemo(() => {
     const base = withRivals
       ? [
+          ...(withTendencySort ? translateOpts(tendencySortOptions) : []),
           ...translateOpts(sortOptions),
           ...expandRivalSortOptions(translateOpts(rivalSortOptions)),
         ]

@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import ProfileLayoutShell from "@/components/partials/shell/ProfileLayoutShell";
 import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { LayoutDashboard, Music } from "lucide-react";
+import { LayoutDashboard, Music, Target } from "lucide-react";
 import {
   AppTabsList,
   AppTabsTrigger,
@@ -13,13 +13,15 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 
+export type RivalTab = "overview" | "scores" | "tendency";
+
 const RivalProfileLayout = ({
   rivalUserId,
   currentTab,
   children,
 }: {
   rivalUserId: string;
-  currentTab: "overview" | "scores";
+  currentTab: RivalTab;
   children: ReactNode;
 }) => {
   const router = useRouter();
@@ -38,7 +40,7 @@ const RivalProfileLayout = ({
       {() => (
         <Box asChild w="full">
           <Tabs value={currentTab}>
-            <AppTabsList visual="card" cols={2}>
+            <AppTabsList visual="card" cols={3}>
               <AppTabsTrigger
                 value="overview"
                 visual="card"
@@ -56,6 +58,15 @@ const RivalProfileLayout = ({
                 iconOnly
               >
                 {t("page.rival.tabScores")}
+              </AppTabsTrigger>
+              <AppTabsTrigger
+                value="tendency"
+                visual="card"
+                icon={Target}
+                href={`/rivals/${rivalUserId}/tendency/${version}`}
+                iconOnly
+              >
+                {t("page.rival.tabTendency")}
               </AppTabsTrigger>
             </AppTabsList>
             {children}

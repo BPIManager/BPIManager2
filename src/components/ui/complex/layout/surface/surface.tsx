@@ -31,6 +31,8 @@ const VARIANT = {
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
   divided: "border-b border-bpim-border last:border-b-0",
+  /** 一覧の行。区切り線を引かず、1 行おきに塗って横に長い行を追いやすくする */
+  striped: "even:bg-bpim-surface-2/60",
   /** 左に主色の太い線を引いた見出しのまとまり */
   marked: "border-l-4 border-bpim-primary",
   /** 左に線を引いた補足の欄（抜かれた相手の一覧等） */
@@ -120,6 +122,7 @@ export default function Surface<T extends ElementType = "div">({
         shape !== "default"
           ? SHAPE[shape]
           : variant === "divided" ||
+              variant === "striped" ||
               variant === "listHeader" ||
               variant === "toolbar" ||
               variant === "frosted" ||
@@ -131,7 +134,7 @@ export default function Surface<T extends ElementType = "div">({
         interactive &&
           "cursor-pointer focus-visible:outline-2 focus-visible:outline-bpim-primary disabled:pointer-events-none disabled:opacity-50",
         interactive &&
-          (variant === "ghost" || variant === "divided"
+          (variant === "ghost" || variant === "divided" || variant === "striped"
             ? "transition-colors hover:bg-bpim-overlay/50"
             : "transition-colors hover:border-bpim-primary/50 hover:bg-bpim-overlay/60"),
         selected &&

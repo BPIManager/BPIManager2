@@ -3,8 +3,11 @@ import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import type { ElementTendency } from "@/types/stats/elementTendency";
-import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
-import { VerdictBadge } from "../parts";
+import {
+  sortTendencies,
+  type TendencyHrefOf,
+} from "@/utils/stats/elementTendency";
+import { VerdictBadges } from "../parts";
 import Box from "@/components/ui/complex/layout/box/box";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -12,21 +15,27 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ElementPickerProps {
-  userId: string;
+  hrefOf: TendencyHrefOf;
   version: string;
   element: ElementId;
   elements: ElementTendency[];
+  /** 比べる相手の傾向。渡すと相手の判定も並べる */
+  rival?: { elements: ElementTendency[]; name: string };
   onClose: () => void;
 }
 
-/** ほかの傾向へ移る。並びは一覧と同じ、得意な順 */
+/** ほかの傾向へ移る。並びは一覧と同じ、得意な順（比べる相手がいれば相手の得意な順） */
 function ElementPicker({
-  userId,
+  hrefOf,
   version,
   element,
   elements,
+  rival,
   onClose,
 }: ElementPickerProps) {
+  const mine = new Map(elements.map((e) => [e.element, e]));
+  const rivals = new Map(rival?.elements.map((e) => [e.element, e]));
+  const order = sortTendencies(rival?.elements ?? elements);
   return (
     <ResponsiveSheet
       open
@@ -36,43 +45,54 @@ function ElementPicker({
       size="xl"
     >
       <Grid as="ul" cols={{ base: 2, sm: 3 }} gap={2}>
-        {sortTendencies(elements).map((e) => (
-          <li key={e.element}>
-            <Surface
-              asChild
-              variant="raised"
-              padding="sm"
-              interactive
-              selected={e.element === element}
-              display="flex"
-              align="center"
-              gap={3}
-            >
-              <Link
-                href={tendencyHref(userId, version, e.element)}
-                onClick={onClose}
-                aria-current={e.element === element ? "page" : undefined}
+        {order
+          .map(({ element: id }) => mine.get(id))
+          .filter((e) => !!e)
+          .map((e) => (
+            <li key={e.element}>
+              <Surface
+                asChild
+                variant="raised"
+                padding="sm"
+                interactive
+                selected={e.element === element}
+                display="flex"
+                align="center"
+                gap={3}
               >
-                <Box asChild h={12}>
-                  <ElementPreview element={e.element} />
-                </Box>
-                <Flex
-                  as="span"
-                  minW={0}
-                  flex={1}
-                  direction="col"
-                  align="start"
-                  gap={1}
+                <Link
+                  href={hrefOf(version, e.element)}
+                  onClick={onClose}
+                  aria-current={e.element === element ? "page" : undefined}
                 >
-                  <Text textStyle="heading" tone="default">
-                    {ELEMENT_LABELS[e.element]}
-                  </Text>
-                  <VerdictBadge verdict={e.verdict} />
-                </Flex>
-              </Link>
-            </Surface>
-          </li>
-        ))}
+                  <Box asChild h={12}>
+                    <ElementPreview element={e.element} />
+                  </Box>
+                  <Flex
+                    as="span"
+                    minW={0}
+                    flex={1}
+                    direction="col"
+                    align="start"
+                    gap={1}
+                  >
+                    <Text textStyle="heading" tone="default">
+                      {ELEMENT_LABELS[e.element]}
+                    </Text>
+                    <VerdictBadges
+                      verdict={e.verdict}
+                      rival={
+                        rival && {
+                          verdict: rivals.get(e.element)?.verdict ?? null,
+                          name: rival.name,
+                        }
+                      }
+                    />
+                  </Flex>
+                </Link>
+              </Surface>
+            </li>
+          ))}
       </Grid>
     </ResponsiveSheet>
   );
