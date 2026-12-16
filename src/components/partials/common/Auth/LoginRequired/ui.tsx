@@ -4,6 +4,7 @@ import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const LoginRequiredCard = ({
@@ -29,16 +30,14 @@ export const LoginRequiredCard = ({
         ? "auth.addAccountDesc"
         : "auth.loginRequiredModal";
     return (
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="xl"
         position="relative"
         direction="col"
         align="center"
         overflow="hidden"
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg"
-        p={8}
         textAlign="center"
         className={className}
       >
@@ -55,19 +54,18 @@ export const LoginRequiredCard = ({
         />
 
         <Flex position="relative" z={10} direction="col" align="center" gap={6}>
-          <Flex
+          <Surface
+            display="flex"
+            variant="accent"
+            shape="pill"
             h={16}
             w={16}
             align="center"
             justify="center"
-            rounded="full"
-            border
-            borderColor="blue-500/20"
-            bg="bpim-primary/10"
             tone="primary"
           >
             <LockIcon size={32} />
-          </Flex>
+          </Surface>
 
           <Flex direction="col" gap={1}>
             <Text as="h3" textStyle="title" tone="default">
@@ -82,37 +80,31 @@ export const LoginRequiredCard = ({
             <LoginButtons onSuccess={onSuccess} />
           </Box>
         </Flex>
-      </Flex>
+      </Surface>
     );
   }
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="xl"
       direction="col"
       gap={4}
-      rounded="2xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      p={6}
-      shadow="xl"
       className={className}
     >
-      <Flex
+      <Surface
+        display="flex"
+        variant="accent"
+        padding="lg"
         align="start"
         gap={3}
-        rounded="xl"
-        border
-        borderColor="bpim-primary/30"
-        bg="bpim-primary/8"
-        px={4}
-        py={3}
         tone="primary"
       >
         <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
         <Text textStyle="heading">{t("auth.loginRequired")}</Text>
-      </Flex>
+      </Surface>
       <LoginPageBody />
-    </Flex>
+    </Surface>
   );
 };
 

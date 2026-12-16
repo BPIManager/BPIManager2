@@ -19,6 +19,7 @@ import { sendFeedback } from "@/services/swr/feedback";
 import type { FeedbackKind, FeedbackOpenOptions } from "@/types/feedback";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
@@ -229,14 +230,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             </Label>
           </Flex>
           {withLog && (
-            <Box
-              as="details"
-              rounded="lg"
-              bg="bpim-surface-2"
-              px={3}
-              py={2}
-              textStyle="body"
-            >
+            <Surface variant="tint" padding="sm" as="details" textStyle="body">
               <Box as="summary" cursor="pointer" tone="muted">
                 {t("feedback.showLog")}
               </Box>
@@ -252,7 +246,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
               >
                 {log}
               </Text>
-            </Box>
+            </Surface>
           )}
         </Flex>
         {error && (

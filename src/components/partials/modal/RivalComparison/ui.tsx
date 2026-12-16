@@ -10,6 +10,7 @@ import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/aren
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RivalHeaderProps {
@@ -117,7 +118,7 @@ export const RivalHeader = ({
       </Flex>
 
       {profile?.profileText && (
-        <Box w="full" rounded="lg" bg="bpim-surface-2/60" p={3}>
+        <Surface variant="tint" padding="md" w="full">
           <Text
             as="p"
             whitespace="pre-wrap"
@@ -127,7 +128,7 @@ export const RivalHeader = ({
           >
             {profile.profileText}
           </Text>
-        </Box>
+        </Surface>
       )}
     </Flex>
   );

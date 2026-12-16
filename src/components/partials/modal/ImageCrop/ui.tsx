@@ -18,6 +18,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -184,15 +185,12 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
             </Box>
           </>
         ) : (
-          <Box
+          <Surface
+            variant="sunken"
             position="relative"
             maxH={100}
             w="full"
             overflow="hidden"
-            rounded="lg"
-            bg="bpim-bg/50"
-            border
-            borderColor="bpim-border"
           >
             <Box asChild mx="auto">
               <ReactCrop
@@ -213,7 +211,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
                 </Box>
               </ReactCrop>
             </Box>
-          </Box>
+          </Surface>
         )}
       </Flex>
     </ResponsiveSheet>

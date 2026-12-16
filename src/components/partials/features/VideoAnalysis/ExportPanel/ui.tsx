@@ -15,6 +15,7 @@ import ProgressView from "../ProgressView";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MARKS: (keyof MarkFilter)[] = ["miss", "good", "great", "timing"];
@@ -199,7 +200,13 @@ export default function ExportPanelView({
         </Flex>
       </Grid>
 
-      <Flex direction="col" gap={2} rounded="xl" bg="bpim-surface-2" p={3}>
+      <Surface
+        display="flex"
+        variant="tint"
+        padding="md"
+        direction="col"
+        gap={2}
+      >
         <Text as="p" textStyle="bodyStrong">
           {t("videoAnalysis.export.clips.title")}
         </Text>
@@ -268,7 +275,7 @@ export default function ExportPanelView({
             </Box>
           </Flex>
         </Flex>
-      </Flex>
+      </Surface>
 
       <Flex wrap="wrap" align="center" gap={3}>
         {running ? (

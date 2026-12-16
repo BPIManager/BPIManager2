@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** reportIdをコピーして他ユーザーに共有するためのモーダル（曲目のインポートに使う）。 */
@@ -50,16 +50,7 @@ export const ShareGoalModal = ({
         </Button>
       }
     >
-      <Flex
-        minW={0}
-        align="center"
-        gap={2}
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={2}
-      >
+      <Surface display="flex" padding="md" minW={0} align="center" gap={2}>
         <Text
           as="code"
           minW={0}
@@ -88,7 +79,7 @@ export const ShareGoalModal = ({
               : t("optimizer.memo.copy")}
           </Button>
         </Box>
-      </Flex>
+      </Surface>
       <Box asChild gap={1.5}>
         <Button
           type="button"

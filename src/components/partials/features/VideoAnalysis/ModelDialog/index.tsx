@@ -5,6 +5,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { DownloadProgress } from "@/types/videoAnalysis/playback";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
@@ -59,11 +60,10 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
     >
       {downloading && (
         <Flex direction="col" gap={2} role="status" aria-live="polite">
-          <Box
+          <Swatch
+            paint="track"
             h={2}
             overflow="hidden"
-            rounded="full"
-            bg="bpim-surface-2"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
@@ -79,7 +79,7 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
               _motionReduce={{ transition: "none" }}
               style={{ transform: `scaleX(${ratio ?? 0})` }}
             />
-          </Box>
+          </Swatch>
           <Text as="p" textStyle="body" numeric tone="muted">
             {progress.total
               ? tFormat("videoAnalysis.model.progress", {

@@ -12,6 +12,7 @@ import {
 } from "@/constants/site/camera";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** リザルト画面を撮影して1曲ずつ登録する BPIM2 Camera の案内 */
@@ -65,9 +66,9 @@ const CameraAppAccordion = () => {
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
-                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                  <Surface variant="accent" padding="xs" shape="pill">
                     <Box as={Camera} h={4} w={4} tone="primary" />
-                  </Box>
+                  </Surface>
                   <span>{t("import.camera.accordionTitle")}</span>
                 </Flex>
               </AccordionTrigger>
@@ -111,13 +112,11 @@ const CameraAppAccordion = () => {
                     ))}
                   </Flex>
 
-                  <Flex
+                  <Surface
+                    display="flex"
+                    variant="sunken"
+                    padding="lg"
                     gap={3}
-                    rounded="lg"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-bg/40"
-                    p={4}
                     textStyle="body"
                     prose
                     tone="muted"
@@ -151,7 +150,7 @@ const CameraAppAccordion = () => {
                         GitHub <Box as={ExternalLink} h={3} w={3} />
                       </Flex>
                     </Flex>
-                  </Flex>
+                  </Surface>
 
                   <Box pt={2}>
                     <Flex

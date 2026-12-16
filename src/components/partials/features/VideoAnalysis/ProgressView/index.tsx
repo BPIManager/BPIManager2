@@ -5,6 +5,7 @@ import { useRate } from "./useRate";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { progress: Progress | null; label: string };
@@ -58,7 +59,7 @@ export default function ProgressView({ progress, label }: Props) {
         <Text as="p" textStyle="body" tone="muted">
           {label}
         </Text>
-        <Box h={1.5} overflow="hidden" rounded="full" bg="bpim-surface-2">
+        <Swatch paint="track" h={1.5} overflow="hidden">
           <Box
             h="full"
             origin="left"
@@ -68,7 +69,7 @@ export default function ProgressView({ progress, label }: Props) {
             _motionReduce={{ transition: "none" }}
             style={{ transform: `scaleX(${ratio})` }}
           />
-        </Box>
+        </Swatch>
         <Grid as="dl" cols={3} gap={2}>
           <Flex direction="col" gap={0.5}>
             <Text as="dt" textStyle="body" tone="muted">

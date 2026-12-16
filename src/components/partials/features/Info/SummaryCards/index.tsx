@@ -1,7 +1,7 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export function SummaryCard({
@@ -48,8 +48,8 @@ export function SkeletonCard({ className = "" }: { className?: string }) {
       animate="pulse"
       className={className}
     >
-      <Box h={4} w={24} rounded bg="bpim-overlay" />
-      <Box h={8} w={32} rounded bg="bpim-overlay" />
+      <Swatch paint="track" shape="bar" h={4} w={24} />
+      <Swatch paint="track" shape="bar" h={8} w={32} />
     </Flex>
   );
 }

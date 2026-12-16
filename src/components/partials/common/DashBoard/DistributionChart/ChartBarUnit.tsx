@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/tooltip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function tooltipHeader(
@@ -206,7 +207,7 @@ const ChartBarUnit = ({
             )}
           </Box>
 
-          <Box h="px" w="full" bg="bpim-overlay/60" />
+          <Swatch paint="track" shape="square" h="px" w="full" />
           <Flex h={7.5} justify="center">
             {showLabel && (
               <Text mt={2} whitespace="nowrap" textStyle="label" tone="muted">

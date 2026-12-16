@@ -14,6 +14,7 @@ import { ARENA_MOCK_DATA } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const RANK_COLUMNS = ["A1", "A3", "A5"] as const;
@@ -26,7 +27,7 @@ export const MockArenaAverage = () => {
       <Box asChild>
         <CardHeader title={t("login.showcase.arena.chartTitle")} />
       </Box>
-      <Box overflow="hidden" rounded="lg" border borderColor="bpim-border">
+      <Surface variant="outline" overflow="hidden">
         <Box asChild borderCollapse="collapse">
           <Table>
             <TableHeader>
@@ -158,7 +159,7 @@ export const MockArenaAverage = () => {
             </TableBody>
           </Table>
         </Box>
-      </Box>
+      </Surface>
     </DashCard>
   );
 };

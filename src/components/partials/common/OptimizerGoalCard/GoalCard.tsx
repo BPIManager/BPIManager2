@@ -10,22 +10,24 @@ import {
 } from "@/utils/goals/progress";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const AchievedBadge = () => {
   const { t } = useTranslation();
   return (
-    <Text
+    <Surface
+      as="span"
+      variant="success"
+      padding="sm"
+      shape="pill"
       shrink={0}
-      rounded="full"
-      bg="bpim-success"
-      px={2}
-      py={0.5}
       textStyle="bodyStrong"
       tone="onAccent"
     >
       {t("dashboard.optimizerProgress.achieved")}
-    </Text>
+    </Surface>
   );
 };
 
@@ -45,13 +47,7 @@ export const JourneyTrack = ({
   const color = achieved ? "bg-bpim-success" : "bg-bpim-primary";
   return (
     <Flex direction="col" gap={1}>
-      <Box
-        position="relative"
-        h={2.5}
-        w="full"
-        rounded="full"
-        bg="bpim-muted/20"
-      >
+      <Swatch paint="track" position="relative" h={2.5} w="full">
         <Box
           h="full"
           rounded="full"
@@ -72,7 +68,7 @@ export const JourneyTrack = ({
           className={color}
           style={{ left: position }}
         />
-      </Box>
+      </Swatch>
       {(auxLeft || auxRight) && (
         <Flex
           align="center"
@@ -159,14 +155,14 @@ export const SongStatusBar = ({ steps }: { steps: GoalSongStep[] }) => {
   const remainingPct = (remainingCount / total) * 100;
 
   return (
-    <Flex h={2.5} w="full" overflow="hidden" rounded="full" bg="bpim-muted/15">
+    <Swatch display="flex" paint="track" h={2.5} w="full" overflow="hidden">
       {achievedPct > 0 && (
-        <Box bg="bpim-success" style={{ width: `${achievedPct}%` }} />
+        <Surface variant="success" style={{ width: `${achievedPct}%` }} />
       )}
       {remainingPct > 0 && (
-        <Box bg="bpim-muted/30" style={{ width: `${remainingPct}%` }} />
+        <Surface variant="tint" style={{ width: `${remainingPct}%` }} />
       )}
-    </Flex>
+    </Swatch>
   );
 };
 
@@ -195,21 +191,18 @@ export const GoalBpiJourney = ({
     typeof targetTotalBpi !== "number"
   ) {
     return (
-      <Flex
+      <Surface
+        display="flex"
+        padding="lg"
         direction="col"
         align="center"
         gap={2}
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={4}
       >
         <Text textStyle="bodyStrong" tone="muted">
           {t("optimizer.bpiJourney.target")}
         </Text>
         <BpiTag bpi={targetTotalBpi} size="lg" />
-      </Flex>
+      </Surface>
     );
   }
 

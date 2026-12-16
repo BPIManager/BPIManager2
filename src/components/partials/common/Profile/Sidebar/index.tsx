@@ -41,6 +41,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
@@ -98,14 +99,9 @@ const ProfileSideBar = ({
   }, [profile.stats]);
 
   return (
-    <Box
+    <Surface
+      variant="floating"
       overflow="hidden"
-      rounded="2xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg/60"
-      shadow="xl"
-      backdropBlur="md"
       position={{ lg: "sticky" }}
       top={{ lg: 20 }}
     >
@@ -122,7 +118,7 @@ const ProfileSideBar = ({
         }
       >
         {!roleHeader && (
-          <Box position="absolute" inset={0} bg="bpim-primary/20" />
+          <Surface variant="accent" position="absolute" inset={0} />
         )}
         {RoleIcon && (
           <Box
@@ -244,15 +240,7 @@ const ProfileSideBar = ({
 
         <Separator />
 
-        <Flex
-          direction="col"
-          gap={0}
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
-          overflow="hidden"
-        >
+        <Surface display="flex" direction="col" gap={0} overflow="hidden">
           <Flex align="center" justify="between" px={4} py={3}>
             <Flex direction="col" gap={1.5}>
               <Text textStyle="label" tone="muted">
@@ -362,7 +350,7 @@ const ProfileSideBar = ({
               </Flex>
             </Grid>
           )}
-        </Flex>
+        </Surface>
 
         <Collapsible open={historyOpen} onOpenChange={setHistoryOpen}>
           <Flex
@@ -403,7 +391,7 @@ const ProfileSideBar = ({
           </Text>
         )}
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

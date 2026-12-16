@@ -15,6 +15,7 @@ import { formatSpot } from "@/utils/songs/chartElements";
 import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
@@ -170,14 +171,7 @@ function ChartView({
         </Flex>
         <PlaySideToggle />
       </Flex>
-      <Box
-        overflowX="auto"
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={3}
-      >
+      <Surface padding="md" overflowX="auto">
         <Flex w="max" align="end" gap={3}>
           {columns.map((cols) => {
             const h = cols.reduce(
@@ -436,7 +430,7 @@ function ChartView({
             );
           })}
         </Flex>
-      </Box>
+      </Surface>
       <Flex
         as="a"
         inline

@@ -15,6 +15,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
@@ -69,7 +70,9 @@ function Tooltip({
   children: ReactNode;
 }) {
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="sm"
       pointerEvents="none"
       position="absolute"
       z={10}
@@ -77,14 +80,7 @@ function Tooltip({
       maxW={60}
       direction="col"
       gap={0.5}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-overlay"
-      px={2.5}
-      py={1.5}
       textStyle="body"
-      shadow="lg"
       style={{
         left: `clamp(4.5rem, ${left}%, calc(100% - 4.5rem))`,
         top,
@@ -92,7 +88,7 @@ function Tooltip({
       }}
     >
       {children}
-    </Flex>
+    </Surface>
   );
 }
 

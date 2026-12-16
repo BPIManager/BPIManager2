@@ -24,6 +24,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
@@ -68,16 +69,13 @@ const TargetBadge = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      shape="pill"
+      interactive
       align="center"
-      rounded="full"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
       textStyle="heading"
       tone="default"
-      transition="all"
-      _hover={{ borderColor: "bpim-primary/60", bg: "bpim-overlay" }}
     >
       <Flex
         as="button"
@@ -115,7 +113,7 @@ const TargetBadge = ({
           <Box as={X} h={3} w={3} />
         </Flex>
       )}
-    </Flex>
+    </Surface>
   );
 };
 

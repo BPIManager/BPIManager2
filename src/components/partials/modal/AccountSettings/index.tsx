@@ -21,6 +21,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -100,15 +101,12 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         <Box flex={1} overflowY="auto">
           <Flex direction="col" gap={6} p={6}>
             {isAutoPrompt && (
-              <Flex
+              <Surface
+                display="flex"
+                variant="danger"
+                padding="lg"
                 align="start"
                 gap={3}
-                rounded="xl"
-                border
-                borderColor="bpim-danger/30"
-                bg="bpim-danger/8"
-                px={4}
-                py={3}
                 tone="danger"
               >
                 <Box as={LogOut} mt={0.5} h={4} w={4} shrink={0} />
@@ -134,18 +132,10 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     {t("nav.signOut")}
                   </Box>
                 </Flex>
-              </Flex>
+              </Surface>
             )}
 
-            <Flex
-              direction="col"
-              gap={3}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
-              p={4}
-            >
+            <Surface display="flex" padding="lg" direction="col" gap={3}>
               <Flex align="center" justify="between">
                 <Text as="p" textStyle="bodyStrong" tone="muted">
                   {t("settings.profile.icon.label")}{" "}
@@ -164,7 +154,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.icon.hint")}
               </Text>
-            </Flex>
+            </Surface>
 
             <Grid cols={{ base: 1, sm: 2 }} gap={4}>
               <Flex direction="col" gap={2}>
@@ -313,15 +303,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               </Text>
             </Flex>
 
-            <Flex
-              direction="col"
-              gap={3}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
-              p={4}
-            >
+            <Surface display="flex" padding="lg" direction="col" gap={3}>
               <Text as="p" textStyle="bodyStrong" tone="muted">
                 {t("settings.profile.privacy.title")}
               </Text>
@@ -362,17 +344,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   </Box>
                 </Flex>
               ))}
-            </Flex>
+            </Surface>
 
-            <Flex
+            <Surface
+              display="flex"
+              padding="lg"
               align="center"
               justify="between"
               gap={4}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
-              p={4}
             >
               <Flex direction="col" gap={1}>
                 <Text textStyle="heading" tone="default">
@@ -395,17 +374,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   }
                 />
               </Box>
-            </Flex>
+            </Surface>
 
-            <Flex
+            <Surface
+              display="flex"
+              padding="lg"
               align="center"
               justify="between"
               gap={4}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
-              p={4}
             >
               <Flex direction="col" gap={1}>
                 <Text textStyle="heading" tone="default">
@@ -423,7 +399,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   }
                 />
               </Box>
-            </Flex>
+            </Surface>
 
             {!formData.isPublic && <FollowInviteSection />}
             {!formData.isPublic && (

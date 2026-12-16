@@ -4,6 +4,7 @@ import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import type { ViewFilter } from "./filters";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { value: ViewFilter; onChange: (v: ViewFilter) => void };
@@ -86,11 +87,13 @@ export default function FilterChips({ value, onChange }: Props) {
           },
         ]}
       />
-      <Text
+      <Swatch
+        as="span"
+        paint="rule"
+        shape="square"
         display={{ base: "hidden", sm: "block" }}
         h={4}
         w="px"
-        bg="bpim-border"
         aria-hidden
       />
       <Axis

@@ -23,6 +23,7 @@ import { PermissionRow } from "./ui";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Tab = "pending" | "approved";
@@ -129,14 +130,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
               />
             </Box>
 
-            <Box
-              minH={0}
-              flex={1}
-              overflowY="auto"
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-            >
+            <Surface variant="outline" minH={0} flex={1} overflowY="auto">
               {tab === "pending" ? (
                 pending.length === 0 ? (
                   search.trim() === "" ? (
@@ -207,7 +201,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                   />
                 ))
               )}
-            </Box>
+            </Surface>
           </Tabs>
         </Flex>
       </ResponsiveSheet>

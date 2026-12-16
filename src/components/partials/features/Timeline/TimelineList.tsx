@@ -6,7 +6,7 @@ import { FilterParamsFrontend } from "@/types/songs/score";
 import TimelineHeader from "./header";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface TimelineListProps {
   mode: "all" | "played" | "overtaken";
@@ -20,18 +20,13 @@ const TimelineList = ({ mode, params, version, listId }: TimelineListProps) => {
   const res = useTimeline(mode, params, version, listId);
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
       w="full"
       direction="col"
       gap={0}
       overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg/30"
-      transition="all"
-      duration={300}
-      shadow="xl"
     >
       <InfiniteScrollContainer
         items={res.timeline}
@@ -43,7 +38,7 @@ const TimelineList = ({ mode, params, version, listId }: TimelineListProps) => {
         renderItem={(entry) => <TimelineItem key={entry.logId} entry={entry} />}
         maxH="full"
       />
-    </Flex>
+    </Surface>
   );
 };
 

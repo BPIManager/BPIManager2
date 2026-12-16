@@ -5,6 +5,7 @@ import type {
 import { formatBpiGap } from "@/utils/stats/elementTendency";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const VERDICTS: Partial<
@@ -47,7 +48,7 @@ export function GapBar({
       <Text textStyle="body" tone="muted" display={{ "@2xl": "hidden" }}>
         BPI差
       </Text>
-      <Box position="relative" h={2} flex={1} rounded="full" bg="bpim-overlay">
+      <Swatch paint="track" position="relative" h={2} flex={1}>
         <Box
           position="absolute"
           insetY={0}
@@ -64,14 +65,15 @@ export function GapBar({
           }
           style={{ width: `${width}%` }}
         />
-        <Box
+        <Swatch
+          paint="muted"
+          shape="square"
           position="absolute"
           insetY={-1}
           left="1/2"
           w="px"
-          bg="bpim-muted"
         />
-      </Box>
+      </Swatch>
       <Text
         w={12}
         shrink={0}

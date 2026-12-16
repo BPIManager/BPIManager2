@@ -13,8 +13,9 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface CurvePoint {
@@ -48,23 +49,14 @@ const CurveTooltip = ({
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <Box
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      px={3}
-      py={2}
-      textStyle="body"
-      shadow="xl"
-    >
+    <Surface variant="floating" padding="sm" textStyle="body">
       <Text as="p" textStyle="strong" numeric tone="default">
         BPI {d.bpi}
       </Text>
       <Text as="p" numeric tone="muted">
         {Math.round(d.score)}
       </Text>
-    </Box>
+    </Surface>
   );
 };
 
@@ -209,22 +201,22 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
         tone="muted"
       >
         <Flex as="span" align="center" gap={1}>
-          <Text
+          <Swatch
+            as="span"
+            paint="primary"
             display="inline-block"
             h={2}
             w={2}
-            rounded="full"
-            bg="bpim-primary"
           />
           {t("newBpi.table.currentBpi")}
         </Flex>
         <Flex as="span" align="center" gap={1}>
-          <Text
+          <Swatch
+            as="span"
+            paint="warning"
             display="inline-block"
             h={2}
             w={2}
-            rounded="full"
-            bg="amber-500"
           />
           {t("newBpi.table.newBpi")}
         </Flex>

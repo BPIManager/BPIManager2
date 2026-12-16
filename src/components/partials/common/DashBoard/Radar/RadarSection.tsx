@@ -21,6 +21,7 @@ import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend"
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RadarSectionProps {
@@ -155,33 +156,27 @@ const RadarSection = ({
 
                 <Flex align="center" gap={2}>
                   {isRivalMode && rivalBpi !== undefined && (
-                    <Flex
-                      inline
+                    <Surface
+                      display="inline-flex"
+                      variant="warning"
+                      padding="sm"
                       minW={16}
                       align="center"
                       justify="center"
-                      rounded="sm"
-                      border
-                      borderColor="orange-500/50"
-                      bg="orange-500/10"
-                      px={2}
-                      py={0.5}
                       textStyle="heading"
                       numeric
                       tone="warning"
                     >
                       {rivalBpi.toFixed(2)}
-                    </Flex>
+                    </Surface>
                   )}
-                  <Flex
-                    inline
+                  <Surface
+                    display="inline-flex"
+                    variant="outline"
+                    padding="sm"
                     minW={16}
                     align="center"
                     justify="center"
-                    rounded="sm"
-                    border
-                    px={2}
-                    py={0.5}
                     textStyle="heading"
                     numeric
                     tone="default"
@@ -191,7 +186,7 @@ const RadarSection = ({
                     }}
                   >
                     {bpi.toFixed(2)}
-                  </Flex>
+                  </Surface>
                 </Flex>
               </Flex>
             );

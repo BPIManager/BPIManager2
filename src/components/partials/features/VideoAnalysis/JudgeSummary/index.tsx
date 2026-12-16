@@ -3,6 +3,7 @@ import type { Analysis } from "@/types/videoAnalysis/analysis";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { analysis: Analysis };
@@ -80,12 +81,12 @@ export default function JudgeSummary({ analysis }: Props) {
             SLOW <Text numeric>{f.slow}</Text>
           </span>
         </Flex>
-        <Flex
+        <Swatch
+          display="flex"
+          paint="track"
           h={1.5}
           gap={0.5}
           overflow="hidden"
-          rounded="full"
-          bg="bpim-surface-2"
           aria-hidden
         >
           {timed > 0 && (
@@ -102,7 +103,7 @@ export default function JudgeSummary({ analysis }: Props) {
               />
             </>
           )}
-        </Flex>
+        </Swatch>
       </Flex>
     </Flex>
   );

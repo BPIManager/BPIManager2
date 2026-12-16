@@ -8,6 +8,7 @@ import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type RoleKey = "pro" | "iidx" | "saba" | "developer" | "coffee";
@@ -117,15 +118,7 @@ const RoleGroup = ({
     divider,
   } = ROLE_CONFIG[roleKey];
   return (
-    <Box
-      position="relative"
-      isolate
-      overflow="hidden"
-      rounded="xl"
-      border
-      bg="bpim-surface"
-      className={border}
-    >
+    <Surface position="relative" isolate overflow="hidden" className={border}>
       <Box
         aria-hidden="true"
         pointerEvents="none"
@@ -150,7 +143,7 @@ const RoleGroup = ({
           <SupporterRow key={user.userId} user={user} />
         ))}
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

@@ -10,6 +10,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const METHOD_URL = {
@@ -76,16 +77,7 @@ function TicketFeatureDescription() {
   ];
 
   return (
-    <Flex
-      direction="col"
-      gap={4}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface/40"
-      p={6}
-      backdropBlur="sm"
-    >
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
       <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
         <Box as={HelpCircle} h={5} w={5} tone="primary" />
         <Text as="h3" textStyle="title" tone="default">
@@ -175,7 +167,7 @@ function TicketFeatureDescription() {
       >
         {t("tickets.feature.disclaimer")}
       </Text>
-    </Flex>
+    </Surface>
   );
 }
 

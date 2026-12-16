@@ -23,6 +23,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const RankingCardHelpContent = () => {
@@ -97,9 +98,9 @@ const RankingCardHelpContent = () => {
         </p>
       </Flex>
 
-      <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
+      <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.ranking.help.note")}</p>
-      </Box>
+      </Surface>
     </Flex>
   );
 };

@@ -24,6 +24,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface AAATableContentProps {
@@ -116,16 +117,7 @@ const AAATableContent = ({
     <Flex w="full" direction="col" gap={8}>
       {!userId && (
         <>
-          <Box
-            as="section"
-            mb={8}
-            rounded="xl"
-            bg="bpim-surface"
-            p={6}
-            shadow="sm"
-            border
-            borderColor="bpim-border"
-          >
+          <Surface variant="floating" padding="xl" as="section" mb={8}>
             <Text as="h2" mb={4} textStyle="display" tone="default">
               {t("aaaTable.whatIsThis")}
             </Text>
@@ -144,7 +136,7 @@ const AAATableContent = ({
               isOpen={isLoginOpen}
               onClose={() => setIsLoginOpen(false)}
             />
-          </Box>
+          </Surface>
         </>
       )}
       <AAATableFilter

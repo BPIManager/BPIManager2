@@ -4,6 +4,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const PrivacyStatusCard = ({
@@ -60,29 +61,19 @@ const PrivacySection = () => {
   const { t } = useTranslation();
 
   return (
-    <Flex
-      direction="col"
-      gap={4}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/30"
-      p={6}
-      backdropBlur="sm"
-    >
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
       <Flex align="center" gap={4}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="md"
           shrink={0}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="bpim-primary/10"
-          p={3}
           tone="primary"
-          shadow="inner"
         >
           <Box as={ShieldCheck} h={6} w={6} />
-        </Flex>
+        </Surface>
         <div>
           <Text textStyle="label" tone="primary">
             {t("login.privacy.tag")}
@@ -116,7 +107,7 @@ const PrivacySection = () => {
           />
         </Grid>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

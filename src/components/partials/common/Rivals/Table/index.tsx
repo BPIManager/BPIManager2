@@ -20,6 +20,7 @@ import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { List, BarChart2 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 type SubTab = "list" | "analysis";
@@ -109,7 +110,15 @@ const RivalSongsTable = ({
 
   if (subTab === "analysis") {
     return (
-      <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
+      <Swatch
+        display="flex"
+        paint="track"
+        shape="square"
+        mx="auto"
+        w="full"
+        minH="svh"
+        direction="col"
+      >
         <SubTabBar subTab={subTab} onTabChange={setSubTab} />
         {isLoading ? (
           <Flex
@@ -127,12 +136,20 @@ const RivalSongsTable = ({
             rivalName={rivalName}
           />
         )}
-      </Flex>
+      </Swatch>
     );
   }
 
   return (
-    <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
+    <Swatch
+      display="flex"
+      paint="track"
+      shape="square"
+      mx="auto"
+      w="full"
+      minH="svh"
+      direction="col"
+    >
       <SubTabBar subTab={subTab} onTabChange={setSubTab} />
       <SongFilterBar
         withRivals="full"
@@ -200,7 +217,7 @@ const RivalSongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </Flex>
+    </Swatch>
   );
 };
 

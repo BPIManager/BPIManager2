@@ -7,6 +7,7 @@ import FetchErrorState, {
 } from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface InfiniteScrollContainerProps<T> {
@@ -61,9 +62,9 @@ function InfiniteScrollContainer<T>({
       style={{ maxHeight: maxH }}
     >
       {header && (
-        <Box position="sticky" top={0} z={10} bg="bpim-surface">
+        <Surface variant="tint" position="sticky" top={0} z={10}>
           {header}
-        </Box>
+        </Surface>
       )}
 
       <Flex direction="col">{items.map((item, i) => renderItem(item, i))}</Flex>

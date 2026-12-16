@@ -16,6 +16,8 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -143,13 +145,14 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   return (
     <Flex direction="col" gap={8} position="relative" minH="[50vh]" pb={24}>
       <Flex position="relative" direction="col" gap={8} p={4}>
-        <Box
+        <Swatch
+          paint="track"
+          shape="square"
           position="absolute"
           left={10}
           top={10}
           bottom={24}
           w={0.5}
-          bg="bpim-surface-2"
           display={{ base: "hidden", md: "block" }}
           aria-hidden="true"
         />
@@ -192,16 +195,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                         query: { groupedBy },
                       }}
                     >
-                      <Box
-                        rounded="xl"
-                        border
-                        borderColor="bpim-border"
-                        bg="bpim-surface"
-                        p={4}
-                        transition="colors"
-                        cursor="pointer"
-                        _hover={{ bg: "bpim-overlay/30" }}
-                      >
+                      <Surface padding="lg" interactive cursor="pointer">
                         <Flex gap={8}>
                           <Flex direction="col">
                             <Text textStyle="label" tone="muted">
@@ -229,20 +223,12 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                             </Text>
                           </Flex>
                         </Flex>
-                      </Box>
+                      </Surface>
                     </Link>
                   </Box>
                 ) : (
                   <>
-                    <Box
-                      mb={4}
-                      rounded="xl"
-                      border
-                      borderColor="bpim-border"
-                      bg="bpim-surface"
-                      p={4}
-                      ml={{ md: 12 }}
-                    >
+                    <Surface padding="lg" mb={4} ml={{ md: 12 }}>
                       <Flex
                         wrap="wrap"
                         align="center"
@@ -292,7 +278,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                           </Link>
                         </Button>
                       </Flex>
-                    </Box>
+                    </Surface>
                     <Flex direction="col" gap={3} ml={{ md: 12 }}>
                       {group.logs.map((log) => (
                         <LogsCard key={log.batchId} log={log} />

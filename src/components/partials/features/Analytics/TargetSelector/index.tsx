@@ -19,6 +19,7 @@ import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface TargetSelectorModalProps {
@@ -88,14 +89,7 @@ const TargetSelectorModal = ({
                 selected={selectedArenaRank}
                 onSelect={handleArenaRankPick}
               />
-              <Flex
-                gap={3}
-                rounded="xl"
-                border
-                borderColor="yellow-500/20"
-                bg="yellow-500/5"
-                p={4}
-              >
+              <Surface display="flex" variant="warning" padding="lg" gap={3}>
                 <Box as={AlertCircle} h={5} w={5} shrink={0} tone="warning" />
                 <Text as="p" textStyle="body" prose tone="muted">
                   <Text
@@ -109,7 +103,7 @@ const TargetSelectorModal = ({
                   </Text>
                   {t("analytics.arenaWarning")}
                 </Text>
-              </Flex>
+              </Surface>
             </>
           )}
 

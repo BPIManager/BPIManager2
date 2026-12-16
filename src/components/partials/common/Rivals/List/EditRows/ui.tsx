@@ -7,6 +7,7 @@ import type {
 } from "@/types/users/followList";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -26,17 +27,13 @@ const RivalListEditRow = ({
 }: Props) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="sm"
       w="full"
       align="center"
       justify="between"
       gap={4}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/60"
-      px={3}
-      py={2}
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
         <Box asChild h={8} w={8}>
@@ -56,7 +53,7 @@ const RivalListEditRow = ({
         onCreateList={onCreateList}
         disabled={pending}
       />
-    </Flex>
+    </Surface>
   );
 };
 

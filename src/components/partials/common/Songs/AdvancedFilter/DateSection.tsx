@@ -11,6 +11,7 @@ import { type TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const PERIOD_VALUES = [
@@ -86,7 +87,13 @@ const DateSection = ({ since, until, onChange }: Props) => {
       </Flex>
 
       {isCustomActive && (
-        <Flex direction="col" gap={3} rounded="lg" bg="bpim-surface-2/60" p={3}>
+        <Surface
+          display="flex"
+          variant="tint"
+          padding="md"
+          direction="col"
+          gap={3}
+        >
           <Grid cols="[1fr_auto_1fr]" align="end" gap={2}>
             <Flex direction="col" gap={1.5}>
               <Box asChild textStyle="caption" tone="muted">
@@ -116,7 +123,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
               </Box>
             </Flex>
           </Grid>
-        </Flex>
+        </Surface>
       )}
     </Flex>
   );

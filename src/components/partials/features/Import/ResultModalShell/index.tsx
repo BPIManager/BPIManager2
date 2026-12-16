@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -21,15 +23,15 @@ const ResultModalShell = ({
   actions,
 }: Props) => {
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="tint"
+      padding="lg"
       position="fixed"
       inset={0}
       z={1000}
       align="center"
       justify="center"
-      bg="bpim-bg/80"
-      backdropBlur="sm"
-      p={4}
     >
       {showFireworks && (
         <Fireworks
@@ -45,7 +47,10 @@ const ResultModalShell = ({
         />
       )}
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="floating"
+        padding="xl"
         position="relative"
         z={1002}
         w="full"
@@ -53,25 +58,19 @@ const ResultModalShell = ({
         direction="col"
         align="center"
         gap={6}
-        rounded="2xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface-2"
-        p={8}
         textAlign="center"
-        shadow="2xl"
       >
-        <Flex
+        <Swatch
+          display="flex"
+          paint="primarySoft"
           h={20}
           w={20}
           align="center"
           justify="center"
-          rounded="full"
-          bg="bpim-primary/10"
           tone="primary"
         >
           {icon}
-        </Flex>
+        </Swatch>
 
         <Flex direction="col" gap={1}>
           <Text as="h2" textStyle="display" tone="default">
@@ -87,8 +86,8 @@ const ResultModalShell = ({
         <Flex w="full" direction="col" gap={3}>
           {actions}
         </Flex>
-      </Flex>
-    </Flex>
+      </Surface>
+    </Surface>
   );
 };
 

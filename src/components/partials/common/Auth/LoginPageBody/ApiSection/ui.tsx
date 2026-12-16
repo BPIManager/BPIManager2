@@ -3,6 +3,7 @@ import { SITE_URL } from "@/constants/site/url";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ApiSection = () => {
@@ -10,29 +11,19 @@ const ApiSection = () => {
   const API_DOCS_URL = "https://bpim2.apidog.io/";
 
   return (
-    <Flex
-      direction="col"
-      gap={4}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/30"
-      p={6}
-      backdropBlur="sm"
-    >
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
       <Flex align="center" gap={4}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="md"
           shrink={0}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="bpim-primary/10"
-          p={3}
           tone="primary"
-          shadow="inner"
         >
           <Box as={Wrench} h={6} w={6} />
-        </Flex>
+        </Surface>
         <div>
           <Text textStyle="label" tone="primary">
             {t("login.api.tag")}
@@ -47,17 +38,13 @@ const ApiSection = () => {
         {t("login.api.desc")}
       </Text>
 
-      <Box
+      <Surface
+        variant="floating"
+        padding="lg"
         overflow="hidden"
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={4}
         textStyle="body"
         numeric
         prose
-        shadow="inner"
       >
         <Flex direction="col" gap={1}>
           <Flex gap={2}>
@@ -106,7 +93,7 @@ const ApiSection = () => {
         <Text as="p" px={1} textStyle="caption" tone="muted">
           {t("login.api.note")}
         </Text>
-      </Box>
+      </Surface>
 
       <Box pt={2}>
         <Flex
@@ -136,7 +123,7 @@ const ApiSection = () => {
           <Box as={ExternalLink} ml={1} h={3.5} w={3.5} opacity={60} />
         </Flex>
       </Box>
-    </Flex>
+    </Surface>
   );
 };
 

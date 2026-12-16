@@ -11,6 +11,7 @@ import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const formatImpact = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
@@ -115,13 +116,12 @@ export const SongsTable = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="outline"
       maxH="[60dvh]"
       direction="col"
       overflowY="auto"
-      rounded="lg"
-      border
-      borderColor="bpim-border"
     >
       <Grid
         position="sticky"
@@ -166,6 +166,6 @@ export const SongsTable = ({
           <SongRow key={`${song.songId}-${song.difficulty}`} song={song} />
         ))
       )}
-    </Flex>
+    </Surface>
   );
 };

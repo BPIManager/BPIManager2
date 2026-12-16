@@ -23,6 +23,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
@@ -39,15 +40,11 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
     : null;
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="sm"
       align="center"
       gap={2}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      px={3}
-      py={2}
       textStyle="body"
       tone="muted"
     >
@@ -58,7 +55,7 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
         {t("page.stats.updateNote")}
         {formatted && <>{formatted}</>}
       </span>
-    </Flex>
+    </Surface>
   );
 }
 

@@ -17,6 +17,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface WinLossEntry {
@@ -138,13 +140,13 @@ const WinLossHistoryChart = ({
     <Flex mt={3} direction="col" gap={2}>
       <Flex align="center" gap={3}>
         <Flex align="center" gap={1}>
-          <Box h={2} w={2} rounded="sm" bg="red-400/70" />
+          <Swatch paint="danger" shape="bar" h={2} w={2} />
           <Text textStyle="caption" tone="muted">
             {myName ?? t("winLoss.me")}
           </Text>
         </Flex>
         <Flex align="center" gap={1}>
-          <Box h={2} w={2} rounded="sm" bg="blue-400/70" />
+          <Swatch paint="info" shape="bar" h={2} w={2} />
           <Text textStyle="caption" tone="muted">
             {rivalName ?? t("winLoss.rival")}
           </Text>
@@ -230,15 +232,12 @@ const WinLossHistoryChart = ({
                     cumulative: number;
                   };
                   return (
-                    <Flex
+                    <Surface
+                      display="flex"
+                      variant="floating"
+                      padding="md"
                       direction="col"
                       gap={1}
-                      rounded="md"
-                      border
-                      borderColor="bpim-border"
-                      bg="bpim-surface"
-                      p={2}
-                      shadow="xl"
                       textStyle="caption"
                     >
                       <Text as="p" textStyle="strong" tone="muted">
@@ -257,7 +256,7 @@ const WinLossHistoryChart = ({
                         {t("winLoss.daily")}: {d.delta > 0 ? "+" : ""}
                         {d.delta}
                       </Text>
-                    </Flex>
+                    </Surface>
                   );
                 }}
                 cursor={{ stroke: "var(--bpim-overlay)" }}
@@ -326,15 +325,12 @@ const WinLossStats = ({
           const isExpanded = expandedLevels.has(lv);
 
           return (
-            <Flex
+            <Surface
+              display="flex"
+              padding="lg"
               direction="col"
               gap={3}
               key={lv}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/40"
-              p={4}
             >
               <Flex justify="between" align="center">
                 <Text textStyle="bodyStrong" tone="primary">
@@ -363,13 +359,7 @@ const WinLossStats = ({
                 />
               </Flex>
 
-              <Box
-                h={0.5}
-                w="full"
-                overflow="hidden"
-                rounded="full"
-                bg="bpim-overlay/60"
-              >
+              <Swatch paint="track" h={0.5} w="full" overflow="hidden">
                 <Box
                   h="full"
                   bg="bpim-success"
@@ -378,23 +368,19 @@ const WinLossStats = ({
                   ease="in-out"
                   style={{ width: `${winRate}%` }}
                 />
-              </Box>
+              </Swatch>
 
               <>
                 <Flex mt={3} justify="center">
-                  <Flex
+                  <Surface
+                    display="flex"
+                    padding="xs"
+                    interactive
                     as="button"
                     onClick={() => toggleLevel(lv)}
                     align="center"
                     justify="center"
-                    rounded="md"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-overlay/30"
-                    p={1}
                     tone="muted"
-                    transition="colors"
-                    _hover={{ bg: "bpim-overlay/60" }}
                     aria-label={
                       isExpanded
                         ? t("winLoss.hideHistory")
@@ -406,7 +392,7 @@ const WinLossStats = ({
                     ) : (
                       <Box as={ChevronDown} h={3.5} w={3.5} />
                     )}
-                  </Flex>
+                  </Surface>
                 </Flex>
 
                 {isExpanded && (
@@ -419,7 +405,7 @@ const WinLossStats = ({
                   />
                 )}
               </>
-            </Flex>
+            </Surface>
           );
         })}
       </Grid>

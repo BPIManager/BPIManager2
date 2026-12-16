@@ -9,6 +9,7 @@ import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingListProps {
@@ -29,13 +30,7 @@ export const RankingList = ({
 }: RankingListProps) => {
   const selfExScore = rankings.find((r) => r.isSelf)?.exScore ?? undefined;
   return (
-    <Box
-      w="full"
-      overflow="hidden"
-      rounded="md"
-      border
-      borderColor="bpim-border"
-    >
+    <Surface variant="outline" w="full" overflow="hidden">
       <SongRankingTableHeader
         showDiff={selfExScore !== undefined}
         rateLabel={notes != null ? "EX / %" : "EX / BPI"}
@@ -56,7 +51,7 @@ export const RankingList = ({
           style={{ height: "40svh" }}
         />
       </Box>
-    </Box>
+    </Surface>
   );
 };
 
@@ -76,14 +71,7 @@ export const GlobalRankingView = ({
   return (
     <Flex direction="col" gap={4}>
       {displayRank > 0 && (
-        <Box
-          rounded="xl"
-          border
-          borderColor="bpim-muted/20"
-          bg="bpim-overlay/40"
-          p={4}
-          shadow="sm"
-        >
+        <Surface padding="lg">
           <Flex align="center" justify="between">
             <div>
               <Text as="p" tone="muted">
@@ -108,7 +96,7 @@ export const GlobalRankingView = ({
               </Box>
             </Box>
           </Flex>
-        </Box>
+        </Surface>
       )}
       <RankingList {...listProps} />
     </Flex>

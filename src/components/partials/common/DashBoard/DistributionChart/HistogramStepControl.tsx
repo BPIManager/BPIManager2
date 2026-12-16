@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ZoomIn, ZoomOut } from "lucide-react";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface StepControl {
@@ -22,7 +22,7 @@ const HistogramStepControl = ({
 }: StepControl) => {
   const { t } = useTranslation();
   return (
-    <Flex align="center" rounded="md" border borderColor="bpim-border">
+    <Surface display="flex" variant="outline" align="center">
       <Box asChild roundedR="none" borderR>
         <Button
           variant="ghost"
@@ -48,7 +48,7 @@ const HistogramStepControl = ({
           <ZoomIn />
         </Button>
       </Box>
-    </Flex>
+    </Surface>
   );
 };
 

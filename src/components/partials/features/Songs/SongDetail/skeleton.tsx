@@ -2,6 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 function SongDetailSkeleton() {
@@ -27,14 +28,10 @@ function SongDetailSkeleton() {
 
             <Grid cols={2} gap={2}>
               {[...Array(4)].map((_, i) => (
-                <Flex
+                <Surface
+                  display="flex"
+                  padding="sm"
                   key={i}
-                  rounded="lg"
-                  border
-                  borderColor="bpim-border"
-                  bg="bpim-overlay/40"
-                  px={3}
-                  py={2}
                   direction="col"
                   gap={1}
                 >
@@ -44,7 +41,7 @@ function SongDetailSkeleton() {
                   <Box asChild h={4} w={16}>
                     <Skeleton />
                   </Box>
-                </Flex>
+                </Surface>
               ))}
             </Grid>
           </Flex>
@@ -60,20 +57,13 @@ function SongDetailSkeleton() {
       </Flex>
 
       <Flex direction="col" gap={2}>
-        <Flex
-          gap={1}
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface"
-          p={1}
-        >
+        <Surface display="flex" padding="xs" gap={1}>
           {[...Array(4)].map((_, i) => (
             <Box asChild key={i} flex={1} h={8}>
               <Skeleton />
             </Box>
           ))}
-        </Flex>
+        </Surface>
         <Box asChild h={48} w="full">
           <Skeleton shape="card" />
         </Box>

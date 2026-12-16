@@ -10,6 +10,8 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const WhySection = () => {
@@ -18,18 +20,17 @@ const WhySection = () => {
   return (
     <Flex as="section" direction="col" gap={6}>
       <Flex align="center" gap={3}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
           h={10}
           w={10}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="bpim-primary/10"
           tone="primary"
-          shadow="inner"
         >
           <Box as={HandHeart} h={6} w={6} />
-        </Flex>
+        </Surface>
         <Text as="h2" textStyle="display" tone="default">
           {t("support.whyTitle")}
         </Text>
@@ -104,30 +105,28 @@ const WhySection = () => {
               </Flex>
             </Flex>
 
-            <Flex
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="lg"
               direction="col"
               justify="center"
               gap={4}
-              rounded="xl"
-              bg="bpim-bg/40"
-              p={5}
-              border
-              borderColor="bpim-border/50"
             >
               <Flex align="start" gap={3}>
-                <Flex
+                <Swatch
+                  display="flex"
+                  paint="primary"
                   mt={1}
                   h={5}
                   w={5}
                   shrink={0}
                   align="center"
                   justify="center"
-                  rounded="full"
-                  bg="bpim-primary"
                   tone="inverse"
                 >
                   <Box as={ShieldCheck} h={3} w={3} />
-                </Flex>
+                </Swatch>
                 <Flex direction="col" gap={1}>
                   <Text as="p" textStyle="heading" tone="default">
                     {t("support.fairnessTitle")}
@@ -149,19 +148,19 @@ const WhySection = () => {
                 borderColor="bpim-border"
                 pt={4}
               >
-                <Flex
+                <Swatch
+                  display="flex"
+                  paint="primary"
                   mt={1}
                   h={5}
                   w={5}
                   shrink={0}
                   align="center"
                   justify="center"
-                  rounded="full"
-                  bg="bpim-primary"
                   tone="inverse"
                 >
                   <Box as={Heart} h={3} w={3} />
-                </Flex>
+                </Swatch>
                 <Flex direction="col" gap={1}>
                   <Text as="p" textStyle="heading" tone="default">
                     {t("support.howTitle")}
@@ -171,7 +170,7 @@ const WhySection = () => {
                   </Text>
                 </Flex>
               </Flex>
-            </Flex>
+            </Surface>
           </Grid>
         </DashCard>
       </Box>

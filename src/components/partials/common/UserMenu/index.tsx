@@ -23,6 +23,7 @@ import LoginDialog from "@/components/partials/modal/LoginDialog";
 import AccountSwitcher from "./AccountSwitcher";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type MenuItemProps = {
@@ -126,7 +127,13 @@ const UserMenu = () => {
 
         <Box asChild p={0} overflow="hidden" w={view === "accounts" ? 64 : 52}>
           <PopoverContent align="end" sideOffset={8}>
-            <Flex bg="bpim-overlay/60" px={4} py={3} direction="col" gap={1}>
+            <Surface
+              display="flex"
+              variant="tint"
+              padding="lg"
+              direction="col"
+              gap={1}
+            >
               <Flex align="center" justify="between" gap={2}>
                 <Text as="p" truncate textStyle="heading" tone="default">
                   {user?.userName || "Guest"}
@@ -138,7 +145,7 @@ const UserMenu = () => {
               <Text as="p" textStyle="bodyStrong" numeric tone="warning">
                 ☆12 BPI {user?.totalBpi ?? -15}
               </Text>
-            </Flex>
+            </Surface>
 
             {user?.userId && (
               <Flex

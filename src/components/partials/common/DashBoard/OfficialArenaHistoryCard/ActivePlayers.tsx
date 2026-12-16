@@ -3,9 +3,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const COUNT_COLOR: [number, string][] = [
@@ -57,14 +57,13 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           const cc = countColor(isLoading || !data ? 0 : count);
           const { text, border } = getArenaClassColor(cls);
           return (
-            <Flex
+            <Surface
+              display="flex"
+              variant="outline"
+              padding="xs"
               key={cls}
               align="center"
               gap={1}
-              rounded
-              border
-              px={1.5}
-              py={0.5}
               style={{ borderColor: border }}
             >
               <Text textStyle="bodyStrong" style={{ color: text }}>
@@ -76,7 +75,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
                   {t("dashboard.arenaHistory.active.unit")}
                 </Text>
               </Text>
-            </Flex>
+            </Surface>
           );
         })}
       </Grid>

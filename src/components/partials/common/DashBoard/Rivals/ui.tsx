@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RivalComparisonRowProps {
@@ -57,13 +58,13 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         </Text>
       </Flex>
 
-      <Box
+      <Swatch
+        paint="track"
+        shape="bar"
         position="relative"
         h={5}
         w="full"
         overflow="hidden"
-        rounded="sm"
-        bg="bpim-surface-2/60"
       >
         <Flex h="full" w="full" align="center" gap={0}>
           <Box
@@ -147,7 +148,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             {lose}
           </Text>
         )}
-      </Box>
+      </Swatch>
     </Flex>
   );
 };

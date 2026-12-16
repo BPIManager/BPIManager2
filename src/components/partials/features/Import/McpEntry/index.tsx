@@ -9,6 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MCP_INFO_URL = `${SITE_URL}/api/mcp`;
@@ -48,9 +49,9 @@ const McpEntryAccordion = () => {
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
-                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                  <Surface variant="accent" padding="xs" shape="pill">
                     <Box as={Sparkles} h={4} w={4} tone="primary" />
-                  </Box>
+                  </Surface>
                   <span>{t("import.mcp.accordionTitle")}</span>
                 </Flex>
               </AccordionTrigger>

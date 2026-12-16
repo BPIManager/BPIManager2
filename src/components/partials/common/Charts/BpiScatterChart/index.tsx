@@ -16,8 +16,8 @@ import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ScatterTooltip = ({
@@ -34,17 +34,13 @@ const ScatterTooltip = ({
   const d = payload[0].payload;
   const diff = d.userBpi - d.bpi;
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="sm"
       direction="col"
       gap={1}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      px={3}
-      py={2}
       textStyle="body"
-      shadow="xl"
     >
       <Text as="p" textStyle="strong" tone="default">
         {d.title}
@@ -67,7 +63,7 @@ const ScatterTooltip = ({
         {t("scatter.diff")}: {diff >= 0 ? "+" : ""}
         {diff.toFixed(2)}
       </Text>
-    </Flex>
+    </Surface>
   );
 };
 

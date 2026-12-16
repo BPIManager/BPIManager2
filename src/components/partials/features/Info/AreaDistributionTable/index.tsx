@@ -15,6 +15,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const PAGE_SIZE = 10;
@@ -96,13 +97,12 @@ function AreaDistributionTable({
               {entry.area}
             </Text>
             <Flex flex={1} align="center" gap={2}>
-              <Box
+              <Swatch
+                paint="track"
                 position="relative"
                 h={2}
                 flex={1}
                 overflow="hidden"
-                rounded="full"
-                bg="bpim-surface-2"
               >
                 <Box
                   position="absolute"
@@ -112,7 +112,7 @@ function AreaDistributionTable({
                   bg="bpim-primary"
                   style={{ width: `${(entry.count / max) * 100}%` }}
                 />
-              </Box>
+              </Swatch>
               <Text
                 w={10}
                 shrink={0}

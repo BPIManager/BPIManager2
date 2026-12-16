@@ -15,6 +15,7 @@ import type { GoalCandidate } from "@/utils/goals/tendencyGoal";
 import { formatGap } from "@/utils/stats/elementTendency";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 追加先の選択肢で「新しい目標」を表す値 */
@@ -57,21 +58,15 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
             </Text>
           </Text>
           <Flex as="span" align="center" gap={2} textStyle="body">
-            <Text
-              h={1.5}
-              w={20}
-              overflow="hidden"
-              rounded="full"
-              bg="bpim-muted/20"
-            >
-              <Text
+            <Swatch as="span" paint="track" h={1.5} w={20} overflow="hidden">
+              <Swatch
+                as="span"
+                paint="primary"
                 display="block"
                 h="full"
-                rounded="full"
-                bg="bpim-primary"
                 style={{ width: `${(tendency?.ratio ?? 0) * 100}%` }}
               />
-            </Text>
+            </Swatch>
             <Text numeric tone="muted">
               {Math.round((tendency?.ratio ?? 0) * 100)}%
             </Text>

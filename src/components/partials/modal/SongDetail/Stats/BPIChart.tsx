@@ -20,6 +20,7 @@ import { Separator } from "@/components/ui/separator";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ChartDataItem {
@@ -193,15 +194,7 @@ const ChartTooltip = ({
   const refDiff = isYou && refScore != null ? score - refScore : null;
 
   return (
-    <Box
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface/90"
-      p={3}
-      shadow="2xl"
-      backdropBlur="md"
-    >
+    <Surface variant="floating" padding="md">
       <Flex direction="col" gap={1.5}>
         <Text as="p" textStyle="caption" tone="primary">
           {isYou
@@ -238,7 +231,7 @@ const ChartTooltip = ({
           </Text>
         )}
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

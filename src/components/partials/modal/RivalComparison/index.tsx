@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalComparisonModal = ({
@@ -179,22 +180,20 @@ const RivalComparisonModal = ({
 
             <Flex direction="col" gap={3}>
               <SectionTitle icon={Activity} label="RADAR COMPARISON" />
-              <Flex
+              <Surface
+                display="flex"
+                padding="lg"
                 h={{ base: 62.5, md: 75 }}
                 w="full"
                 align="center"
                 justify="center"
-                rounded="xl"
-                border
-                bg="bpim-surface-2/40"
-                p={4}
               >
                 <RadarSectionChart
                   data={viewerRadar}
                   rivalData={compare.radar}
                   isMini={false}
                 />
-              </Flex>
+              </Surface>
             </Flex>
 
             <Box asChild h={12.5} w="full" textStyle="strong">
@@ -217,15 +216,13 @@ const RivalComparisonModal = ({
 
             <Flex direction="col" gap={3}>
               <SectionTitle icon={Activity} label="RADAR" />
-              <Flex
+              <Surface
+                display="flex"
+                padding="lg"
                 h={{ base: 62.5, md: 75 }}
                 w="full"
                 align="center"
                 justify="center"
-                rounded="xl"
-                border
-                bg="bpim-surface-2/40"
-                p={4}
               >
                 <RadarSectionChart
                   data={{}}
@@ -233,7 +230,7 @@ const RivalComparisonModal = ({
                   rivalOnly
                   isMini={false}
                 />
-              </Flex>
+              </Surface>
             </Flex>
 
             <Box asChild h={12.5} w="full" textStyle="strong">

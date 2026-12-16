@@ -7,6 +7,7 @@ import { formatSection } from "@/utils/songs/chartElements";
 import { buildTextageUrl } from "@/utils/songs/links";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MAX_SECTIONS = 3;
@@ -67,17 +68,16 @@ function PracticeSongRow({
         )}
       </Flex>
       {song.isMain && (
-        <Text
+        <Surface
+          as="span"
+          variant="accent"
+          padding="xs"
           shrink={0}
-          rounded
-          bg="bpim-primary/20"
-          px={1.5}
-          py={0.5}
           textStyle="bodyStrong"
           tone="primary"
         >
           主な要素
-        </Text>
+        </Surface>
       )}
     </>
   );

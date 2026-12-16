@@ -4,8 +4,9 @@ import {
   SKILL_COLOR,
   ChartPoint,
 } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface TooltipProps {
@@ -32,16 +33,13 @@ export const RatchetTooltip = ({
   const gap = raw - ratcheted;
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="md"
       direction="col"
       gap={2}
       minW={45}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      p={3}
-      shadow="xl"
     >
       <Text as="p" textStyle="label" tone="muted">
         {label}
@@ -80,7 +78,7 @@ export const RatchetTooltip = ({
         </Flex>
         {gap < 0 && (
           <>
-            <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
             <Flex align="center" justify="between" gap={4}>
               <Text textStyle="caption" tone="muted">
                 gap
@@ -93,7 +91,7 @@ export const RatchetTooltip = ({
         )}
         {skill != null && (
           <>
-            <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
             <Flex align="center" justify="between" gap={4}>
               <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
                 {skillLabel}
@@ -105,7 +103,7 @@ export const RatchetTooltip = ({
           </>
         )}
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

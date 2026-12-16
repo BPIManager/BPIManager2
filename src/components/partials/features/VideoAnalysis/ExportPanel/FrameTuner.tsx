@@ -26,6 +26,7 @@ import type { ScanResult } from "@/types/videoAnalysis/video";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
@@ -189,7 +190,7 @@ export default function FrameTuner({
     setTime((v) => Math.min(range.to, Math.max(range.from, v + d)));
 
   return (
-    <Flex direction="col" gap={3} rounded="xl" bg="bpim-surface-2" p={3}>
+    <Surface display="flex" variant="tint" padding="md" direction="col" gap={3}>
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="bodyStrong">
           {tr("videoAnalysis.export.tune.title")}
@@ -360,6 +361,6 @@ export default function FrameTuner({
           </Flex>
         </Flex>
       </Grid>
-    </Flex>
+    </Surface>
   );
 }

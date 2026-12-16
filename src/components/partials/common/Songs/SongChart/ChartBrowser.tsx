@@ -22,6 +22,7 @@ import { MainElements, SelectedSections } from "./ui";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ChartBrowserProps {
@@ -177,18 +178,9 @@ function ChartBrowser({
           </DashCard>
         </Flex>
       ) : (
-        <Text
-          as="p"
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface"
-          p={4}
-          textStyle="lead"
-          tone="muted"
-        >
+        <Surface padding="lg" as="p" textStyle="lead" tone="muted">
           BPM の情報を読み取れないため、この譜面の要素は解析できません
-        </Text>
+        </Surface>
       )}
       <Flex as="section" direction="col" gap={3}>
         <Text as="h3" textStyle="heading" tone="default">

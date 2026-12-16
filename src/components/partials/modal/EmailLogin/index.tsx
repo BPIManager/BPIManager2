@@ -16,6 +16,7 @@ import { isValidEmail, normalizeEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /**
@@ -182,19 +183,15 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
 
           {errorMessage && (
-            <Box
+            <Surface
+              variant="danger"
+              padding="lg"
               role="alert"
-              rounded="lg"
-              border
-              borderColor="bpim-danger/30"
-              bg="bpim-danger/8"
-              px={4}
-              py={3}
               textStyle="bodyStrong"
               tone="danger"
             >
               {errorMessage}
-            </Box>
+            </Surface>
           )}
 
           <Box asChild h={11} textStyle="strong">

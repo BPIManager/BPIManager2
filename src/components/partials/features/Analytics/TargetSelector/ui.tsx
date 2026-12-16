@@ -17,6 +17,7 @@ import { TOP_RANKER_AREA_NAMES } from "@/constants/iidx/topRankerAreas";
 import SearchField from "@/components/ui/complex/form/search-field/search-field";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 // KindCard: 目標種別を選ぶボタン
@@ -160,23 +161,16 @@ export const RivalPickList = ({
           rivals.map((rival) => {
             const bpiStyle = getBpiColorStyle(rival.totalBpi ?? -15);
             return (
-              <Flex
+              <Surface
+                display="flex"
+                padding="md"
+                interactive
                 as="button"
                 key={rival.userId}
                 onClick={() => onSelect(rival.userId, rival.userName)}
                 align="center"
                 gap={3}
-                rounded="xl"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface"
-                p={3}
                 textAlign="left"
-                transition="all"
-                _hover={{
-                  bg: "bpim-overlay/50",
-                  borderColor: "bpim-primary/50",
-                }}
               >
                 <Box
                   h={10}
@@ -213,7 +207,7 @@ export const RivalPickList = ({
                   </Text>
                 </Box>
                 <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
-              </Flex>
+              </Surface>
             );
           })
         )}

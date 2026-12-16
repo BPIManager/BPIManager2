@@ -25,7 +25,8 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type SubTab = "list" | "analysis";
 
@@ -179,7 +180,15 @@ const AnalyticsComparisonTable = ({
 
   if (activeTab === "analysis") {
     return (
-      <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
+      <Swatch
+        display="flex"
+        paint="track"
+        shape="square"
+        mx="auto"
+        w="full"
+        minH="svh"
+        direction="col"
+      >
         <SubTabBar subTab={activeTab} onTabChange={setSubTab} tabs={tabs} />
         {isLoading ? (
           <Flex
@@ -197,12 +206,20 @@ const AnalyticsComparisonTable = ({
             rivalName={rivalLabel}
           />
         )}
-      </Flex>
+      </Swatch>
     );
   }
 
   return (
-    <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
+    <Swatch
+      display="flex"
+      paint="track"
+      shape="square"
+      mx="auto"
+      w="full"
+      minH="svh"
+      direction="col"
+    >
       <SubTabBar
         subTab={activeTab}
         onTabChange={setSubTab}
@@ -231,20 +248,18 @@ const AnalyticsComparisonTable = ({
           px={3}
           py={2}
         >
-          <Text
-            rounded="full"
-            border
-            borderColor="bpim-primary/40"
-            bg="bpim-primary/10"
-            px={3}
-            py={1}
+          <Surface
+            as="span"
+            variant="accent"
+            padding="sm"
+            shape="pill"
             textStyle="bodyStrong"
             tone="primary"
           >
             {tFormat("analyticsTable.bestVersionFilter", {
               version: getVersionNameFromNumber(params.bestVersion),
             })}
-          </Text>
+          </Surface>
           <Flex
             as="button"
             type="button"
@@ -341,7 +356,7 @@ const AnalyticsComparisonTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </Flex>
+    </Swatch>
   );
 };
 

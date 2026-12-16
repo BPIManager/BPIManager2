@@ -7,6 +7,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ShareTarget {
@@ -114,17 +115,13 @@ const ShareResultModal = ({
             }}
           >
             {options.map((opt) => (
-              <Flex
+              <Surface
+                display="flex"
+                padding="md"
+                interactive
                 key={opt.id}
                 align="start"
                 gap={4}
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                p={3}
-                transition="colors"
-                _hover={{ bg: "bpim-overlay" }}
               >
                 <Box asChild mt={1} borderColor="bpim-primary" tone="default">
                   <RadioGroupItem value={opt.id} id={opt.id} />
@@ -145,7 +142,7 @@ const ShareResultModal = ({
                     </Text>
                   </Label>
                 </Flex>
-              </Flex>
+              </Surface>
             ))}
           </RadioGroup>
         </Flex>

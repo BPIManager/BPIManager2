@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
@@ -103,14 +104,14 @@ const BpiBoxHelpContent = () => {
         </Flex>
       </Flex>
 
-      <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
+      <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>
-      </Box>
-      <Flex
+      </Surface>
+      <Surface
+        display="flex"
+        variant="tint"
+        padding="md"
         as="section"
-        bg="bpim-overlay/40"
-        p={2}
-        rounded
         textStyle="caption"
         direction="col"
         gap={1.5}
@@ -126,7 +127,7 @@ const BpiBoxHelpContent = () => {
         <Text as="p" tone="muted" italic>
           {t("dashboard.bpiBoxStats.help.note2")}
         </Text>
-      </Flex>
+      </Surface>
     </Flex>
   );
 };

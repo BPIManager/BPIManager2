@@ -8,6 +8,7 @@ import {
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingVersionSelectorProps {
@@ -54,13 +55,7 @@ export function RankingSelfRankCard({
   totalCount,
 }: RankingSelfRankCardProps) {
   return (
-    <Box
-      rounded="xl"
-      border
-      borderColor="bpim-muted/20"
-      bg="bpim-overlay/40"
-      p={3}
-    >
+    <Surface padding="md">
       <Flex align="center" justify="between">
         <Text as="p" textStyle="lead" tone="muted">
           全 {totalCount} 人中
@@ -77,6 +72,6 @@ export function RankingSelfRankCard({
           </Box>
         </Box>
       </Flex>
-    </Box>
+    </Surface>
   );
 }

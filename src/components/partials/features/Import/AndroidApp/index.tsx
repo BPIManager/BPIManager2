@@ -9,6 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
@@ -63,9 +64,9 @@ const AndroidAppAccordion = () => {
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
-                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                  <Surface variant="accent" padding="xs" shape="pill">
                     <Box as={Smartphone} h={4} w={4} tone="primary" />
-                  </Box>
+                  </Surface>
                   <span>{t("import.android.accordionTitle")}</span>
                 </Flex>
               </AccordionTrigger>

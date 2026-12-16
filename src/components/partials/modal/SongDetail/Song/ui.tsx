@@ -15,6 +15,7 @@ import { formatGap } from "@/utils/stats/elementTendency";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function Section({
@@ -82,16 +83,7 @@ function Prediction({
 }) {
   const gap = exScore === null ? null : predicted.exScore - exScore;
   return (
-    <Flex
-      direction="col"
-      gap={3}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      px={4}
-      py={3}
-    >
+    <Surface display="flex" padding="lg" direction="col" gap={3}>
       <Grid cols={3} gap={3}>
         <Value
           label="予想"
@@ -112,7 +104,7 @@ function Prediction({
         同じ譜面傾向の曲から予測した、到達可能なスコア範囲は{predicted.low}〜
         {predicted.high}です（確度70%）
       </Text>
-    </Flex>
+    </Surface>
   );
 }
 

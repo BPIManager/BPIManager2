@@ -28,6 +28,8 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface UpdateBarProps {
@@ -76,16 +78,7 @@ const HistoryTooltip = ({
   const isComparison = data.rivalBpi !== undefined;
 
   return (
-    <Box
-      minW={50}
-      maxW={75}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      p={3}
-      shadow="xl"
-    >
+    <Surface variant="floating" padding="md" minW={50} maxW={75}>
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="label" tone="muted">
           {label}
@@ -109,7 +102,7 @@ const HistoryTooltip = ({
                 {data.rivalBpi?.toFixed(2)}
               </Text>
             </Flex>
-            <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
             <Flex align="center" justify="between">
               <Text textStyle="caption" tone="muted">
                 {t("dashboard.bpiHistory.diff")}
@@ -141,7 +134,7 @@ const HistoryTooltip = ({
             </Flex>
             {data.updateCount > 0 && (
               <>
-                <Box my={2} h="px" w="full" bg="bpim-overlay/60" />
+                <Swatch paint="track" shape="square" my={2} h="px" w="full" />
                 <Text as="p" textStyle="label" tone="success">
                   UPDATED: {data.updateCount} items
                 </Text>
@@ -201,7 +194,7 @@ const HistoryTooltip = ({
           </>
         )}
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

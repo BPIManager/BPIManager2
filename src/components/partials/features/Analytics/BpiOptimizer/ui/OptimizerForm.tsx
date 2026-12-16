@@ -18,6 +18,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ALL_RADAR_ELEMENTS: RadarCategory[] = [
@@ -126,7 +127,11 @@ const DatasetSection = ({
       <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.datasetLabel")}</Label>
       </Box>
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="sm"
+        interactive
         as="button"
         type="button"
         onClick={() => setPickerOpen(true)}
@@ -134,15 +139,7 @@ const DatasetSection = ({
         align="center"
         justify="between"
         gap={2}
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg"
-        px={3}
-        py={2.5}
         textAlign="left"
-        transition="colors"
-        _hover={{ bg: "bpim-overlay" }}
       >
         <Flex
           as="span"
@@ -155,7 +152,7 @@ const DatasetSection = ({
           {label}
         </Flex>
         <Box as={ChevronRight} h={4} w={4} shrink={0} tone="subtle" />
-      </Flex>
+      </Surface>
       <DatasetPickerDrawer
         open={pickerOpen}
         onOpenChange={setPickerOpen}
@@ -183,7 +180,7 @@ const AlgorithmSection = ({
       <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.algorithmLabel")}</Label>
       </Box>
-      <Flex p={1} bg="bpim-bg" rounded="xl" border borderColor="bpim-border">
+      <Surface display="flex" variant="sunken" padding="xs">
         {[
           {
             id: "fastest",
@@ -223,7 +220,7 @@ const AlgorithmSection = ({
             </Text>
           </Flex>
         ))}
-      </Flex>
+      </Surface>
       <Flex
         as="label"
         align="center"
@@ -467,19 +464,19 @@ const OptimizerForm = ({
             {t("optimizer.form.settings")}
           </Flex>
           {currentTotalBpi !== null && (
-            <Flex
+            <Surface
+              display="flex"
+              variant="tint"
+              padding="md"
+              shape="pill"
               align="center"
               gap={2}
               textStyle="bodyStrong"
               tone="muted"
-              bg="bpim-bg"
-              px={2}
-              py={2}
-              rounded="full"
             >
               {t("optimizer.currentBpiLabel")}:{" "}
               <BpiChip bpi={currentTotalBpi} size="xs" />
-            </Flex>
+            </Surface>
           )}
         </Flex>
 

@@ -6,6 +6,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const BpiRankingList = ({
@@ -54,12 +55,12 @@ const BpiRankingList = ({
                     {song.bpi.toFixed(1)}
                   </Text>
                 </Flex>
-                <Flex
+                <Swatch
+                  display="flex"
+                  paint="track"
                   h={1.5}
                   w="full"
                   overflow="hidden"
-                  rounded="full"
-                  bg="bpim-surface-2"
                 >
                   <Box
                     h="full"
@@ -74,7 +75,7 @@ const BpiRankingList = ({
                         : { backgroundColor: getBpiBarColor(song.bpi) }),
                     }}
                   />
-                </Flex>
+                </Swatch>
               </Flex>
             </Flex>
           );

@@ -4,6 +4,7 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface FormulaSongInfo {
@@ -48,12 +49,11 @@ export default function FormulaCard({
           <Text as="p" textStyle="bodyStrong" tone="primary">
             {t("newBpi.formula.currentTitle")}
           </Text>
-          <Text
+          <Surface
+            variant="tint"
+            padding="md"
             as="pre"
             overflowX="auto"
-            rounded="md"
-            bg="bpim-surface-2"
-            p={3}
             textStyle="body"
             prose
             whitespace="pre-wrap"
@@ -65,7 +65,7 @@ coef = ${coef}
 
 PGF(j) = 1 + (j/m − 0.5) / (1 − j/m)
 BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
-          </Text>
+          </Surface>
         </Flex>
         <Flex direction="col" gap={1}>
           <Text as="p" textStyle="bodyStrong" tone="warning">
@@ -76,12 +76,11 @@ BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
           z0 !== null &&
           z100 !== null &&
           k !== null ? (
-            <Text
+            <Surface
+              variant="tint"
+              padding="md"
               as="pre"
               overflowX="auto"
-              rounded="md"
-              bg="bpim-surface-2"
-              p={3}
               textStyle="body"
               prose
               whitespace="pre-wrap"
@@ -99,7 +98,7 @@ BPI(s) = sign(z−z0) × 100 × |(z(s) − z0) / (z100 − z0)|^k　※下限−
 　 (アリーナA帯在籍者の実力を基準にした潜在能力の中央値)を使うハイブリッド。
 　 kは gamma(全一が曲間で極端に遠い/近い曲の歪み補正、全曲同じ式で算出)と
 　 coef(BPI定義 BpiCalculator の per-song カーブ指数)の積`}
-            </Text>
+            </Surface>
           ) : (
             <Text as="p" textStyle="body" tone="muted">
               {t("newBpi.formula.noParam")}

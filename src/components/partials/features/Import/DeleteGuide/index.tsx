@@ -11,6 +11,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const DeleteGuideAccordion = () => {
@@ -47,9 +48,9 @@ const DeleteGuideAccordion = () => {
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
-                  <Box rounded="full" bg="bpim-danger/15" p={1.5}>
+                  <Surface variant="danger" padding="xs" shape="pill">
                     <Box as={LifeBuoy} h={4} w={4} tone="danger" />
-                  </Box>
+                  </Surface>
                   <span>{t("import.deleteGuide.accordionTitle")}</span>
                 </Flex>
               </AccordionTrigger>

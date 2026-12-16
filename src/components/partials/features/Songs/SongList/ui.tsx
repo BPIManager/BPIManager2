@@ -17,6 +17,7 @@ import type { SortDir, SortKey } from "@/types/songs/songList";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 // ---- SortIcon ---------------------------------------------------------------
@@ -180,16 +181,15 @@ export function SongRow({ song, sortKey }: SongRowProps) {
               {song.bpm} BPM
             </Text>
             {sortElement && share !== undefined && (
-              <Text
-                rounded
-                bg="bpim-primary/20"
-                px={1.5}
-                py={0.5}
+              <Surface
+                as="span"
+                variant="accent"
+                padding="xs"
                 textStyle="label"
                 tone="primary"
               >
                 {sortElement.label} {sharePercent(share)}%
-              </Text>
+              </Surface>
             )}
           </Flex>
           <ElementChips elements={song.elements} />

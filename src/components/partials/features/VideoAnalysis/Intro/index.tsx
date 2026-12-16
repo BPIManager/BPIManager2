@@ -10,6 +10,8 @@ import LoopVideo from "./LoopVideo";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MEDIA = "/videoAnalysis/intro";
@@ -65,7 +67,7 @@ function Section({
       cols={{ lg: "[minmax(0,4fr)_minmax(0,8fr)]" }}
     >
       <Flex minW={0} direction="col" gap={3}>
-        <Text h={1} w={8} rounded="full" bg="bpim-primary" aria-hidden />
+        <Swatch as="span" paint="primary" h={1} w={8} aria-hidden />
         <Text
           as="h2"
           id={id}
@@ -143,15 +145,12 @@ export default function Intro({ onFile }: Props) {
                     />
                   </Box>
                 ) : (
-                  <Box
+                  <Surface
+                    variant="sunken"
                     aspect="4/3"
                     w={{ base: 40, sm: 48 }}
                     shrink={0}
                     overflow="hidden"
-                    rounded="xl"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-bg"
                     className={GRAY}
                   >
                     {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
@@ -165,7 +164,7 @@ export default function Intro({ onFile }: Props) {
                         loading="lazy"
                       />
                     </Box>
-                  </Box>
+                  </Surface>
                 )}
                 <Flex minW={0} direction="col" gap={1.5}>
                   <Text textStyle="title">{title}</Text>
@@ -214,15 +213,7 @@ export default function Intro({ onFile }: Props) {
           cols={{ md: "[minmax(0,2fr)_minmax(0,3fr)]" }}
         >
           <Flex as="figure" group minW={0} direction="col" gap={3}>
-            <Box
-              overflow="hidden"
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              px={6}
-              py={5}
-            >
+            <Surface variant="sunken" padding="xl" overflow="hidden">
               <Box asChild mx="auto" h="auto" w="full" maxW={72}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -234,7 +225,7 @@ export default function Intro({ onFile }: Props) {
                   className={GRAY}
                 />
               </Box>
-            </Box>
+            </Surface>
             <Text as="figcaption" textStyle="body" tone="muted">
               {t("videoAnalysis.intro.judgeCaption")}
             </Text>

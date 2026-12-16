@@ -4,6 +4,7 @@ import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ShareDataRow = ({
@@ -251,15 +252,15 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             {item.title}
           </Text>
           <Flex wrap="wrap" align="center" gap={1.5}>
-            <Text
-              rounded="sm"
-              bg="bpim-surface-2"
-              px={1}
+            <Surface
+              as="span"
+              variant="tint"
+              padding="xs"
               textStyle="label"
               tone="muted"
             >
               {String(item.difficulty || "").slice(0, 1)}
-            </Text>
+            </Surface>
             <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>

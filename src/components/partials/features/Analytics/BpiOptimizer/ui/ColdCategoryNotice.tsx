@@ -4,6 +4,7 @@ import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ColdCategoryNoticeProps {
@@ -14,12 +15,10 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
   const { t, tFormat } = useTranslation();
 
   return (
-    <Flex
-      rounded="xl"
-      border
-      borderColor="bpim-primary/30"
-      bg="bpim-primary/5"
-      p={4}
+    <Surface
+      display="flex"
+      variant="accent"
+      padding="lg"
       direction="col"
       gap={3}
     >
@@ -36,13 +35,10 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
       </Flex>
       <Flex direction="col" gap={2}>
         {coldCategories.map((advisory) => (
-          <Flex
+          <Surface
+            display="flex"
+            padding="md"
             key={advisory.category}
-            rounded="lg"
-            border
-            borderColor="bpim-border"
-            bg="bpim-surface"
-            p={3}
             direction="col"
             gap={1}
           >
@@ -70,10 +66,10 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
                 </Box>
               </Flex>
             )}
-          </Flex>
+          </Surface>
         ))}
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

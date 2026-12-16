@@ -7,6 +7,7 @@ import { useSupporters } from "@/hooks/users/useSupporters";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
@@ -31,18 +32,15 @@ const SupportersListSection = ({
           {t("support.supportersTitle")}
         </Text>
       </Flex>
-      <Flex
+      <Surface
+        display="flex"
+        variant="floating"
+        padding="lg"
         align="start"
         gap={3}
-        rounded="xl"
-        border
-        borderColor="bpim-info/30"
-        bg="bpim-surface"
-        p={4}
         textStyle="lead"
         prose
         tone="muted"
-        shadow="sm"
       >
         <Box as={Info} mt={0.5} h={4} w={4} shrink={0} tone="info" />
         <p>
@@ -50,7 +48,7 @@ const SupportersListSection = ({
           <Box as="br" display={{ base: "hidden", md: "block" }} />
           {t("support.supportersInfoPart2")}
         </p>
-      </Flex>
+      </Surface>
 
       <Box py={1}>
         {isLoading ? (

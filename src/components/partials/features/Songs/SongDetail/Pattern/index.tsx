@@ -28,6 +28,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface PatternTabProps {
@@ -229,13 +230,7 @@ function PatternTab({
       </Flex>
 
       {allItems.length > 0 ? (
-        <Box
-          w="full"
-          overflow="hidden"
-          rounded="md"
-          border
-          borderColor="bpim-border"
-        >
+        <Surface variant="outline" w="full" overflow="hidden">
           <Flex
             align="center"
             gap={1}
@@ -281,7 +276,7 @@ function PatternTab({
               style={{ height: "40svh" }}
             />
           </Box>
-        </Box>
+        </Surface>
       ) : (
         <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
           データがありません

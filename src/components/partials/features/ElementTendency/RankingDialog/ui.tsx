@@ -15,6 +15,7 @@ import type { ElementRankingEntry } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ROW_HEIGHT = 48;
@@ -57,20 +58,18 @@ function RankingRow({
       </Text>
       <Flex as="span" minW={0} align="center" gap={2}>
         {isPrivate ? (
-          <Flex
+          <Surface
+            display="flex"
+            shape="pill"
             as="span"
             h={6}
             w={6}
             shrink={0}
             align="center"
             justify="center"
-            rounded="full"
-            border
-            borderColor="bpim-border"
-            bg="bpim-surface-2/60"
           >
             <Box as={Lock} h={3} w={3} tone="muted" aria-hidden />
-          </Flex>
+          </Surface>
         ) : (
           <Box asChild h={6} w={6} shrink={0}>
             <Avatar frame="bordered">
@@ -162,12 +161,12 @@ export function RankingPanel({
   return (
     <Flex direction="col" gap={4}>
       {target && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="tint"
+          padding="lg"
           align="center"
           justify="between"
-          rounded="xl"
-          bg="bpim-overlay/40"
-          p={4}
         >
           <Text textStyle="lead" tone="muted">
             {rankings.length}人中
@@ -181,9 +180,9 @@ export function RankingPanel({
               <Text textStyle="lead">位</Text>
             </Text>
           </Flex>
-        </Flex>
+        </Surface>
       )}
-      <Box overflow="hidden" rounded="md" border borderColor="bpim-border">
+      <Surface variant="outline" overflow="hidden">
         <Box
           borderB
           borderColor="bpim-border"
@@ -208,7 +207,7 @@ export function RankingPanel({
             style={{ height: "40svh" }}
           />
         </Box>
-      </Box>
+      </Surface>
     </Flex>
   );
 }

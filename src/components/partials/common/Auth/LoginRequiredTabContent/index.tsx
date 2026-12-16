@@ -4,6 +4,7 @@ import { useLoginDialog } from "@/hooks/common/useLoginDialog";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface LoginRequiredTabContentProps {
@@ -14,16 +15,13 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
   const { isOpen, open, close } = useLoginDialog();
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="xl"
       mt={4}
       direction="col"
       align="center"
       gap={4}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface/50"
-      p={10}
       textAlign="center"
     >
       <Box as={Lock} h={8} w={8} tone="muted" opacity={40} />
@@ -41,7 +39,7 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
         </Button>
       </Box>
       <LoginDialog isOpen={isOpen} onClose={close} />
-    </Flex>
+    </Surface>
   );
 }
 

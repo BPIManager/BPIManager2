@@ -1,4 +1,4 @@
-import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const P = "hsl(var(--bpim-primary))";
 export const M = "hsl(var(--bpim-text-muted))";
@@ -7,18 +7,9 @@ export const D = "hsl(var(--bpim-danger))";
 
 export function MiniPreview({ children }: { children: React.ReactNode }) {
   return (
-    <Box
-      w={14}
-      h={9}
-      shrink={0}
-      overflow="hidden"
-      rounded="sm"
-      border
-      borderColor="bpim-border/40"
-      bg="bpim-overlay/10"
-    >
+    <Surface w={14} h={9} shrink={0} overflow="hidden">
       {children}
-    </Box>
+    </Surface>
   );
 }
 

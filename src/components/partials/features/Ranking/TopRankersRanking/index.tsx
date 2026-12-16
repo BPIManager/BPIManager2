@@ -27,6 +27,7 @@ import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
@@ -149,14 +150,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
       </Flex>
 
       {selfRank > 0 && (
-        <Box
-          rounded="xl"
-          border
-          borderColor="bpim-muted/20"
-          bg="bpim-overlay/40"
-          p={4}
-          shadow="sm"
-        >
+        <Surface padding="lg">
           <Flex align="center" justify="between">
             <Text as="p" tone="muted">
               {t("ranking.selfRank.outOf")}
@@ -175,7 +169,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
               </Box>
             </Box>
           </Flex>
-        </Box>
+        </Surface>
       )}
 
       {isLoading ? (
@@ -189,18 +183,17 @@ const TopRankersRanking = ({ version }: { version: string }) => {
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : rankings.length === 0 ? (
-        <Flex
+        <Surface
+          display="flex"
+          variant="outline"
+          padding="xl"
           align="center"
           justify="center"
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          py={12}
           textStyle="lead"
           tone="muted"
         >
           {t("ranking.topRankers.noData")}
-        </Flex>
+        </Surface>
       ) : (
         <Box asChild rounded="xl" border borderColor="bpim-border">
           <List

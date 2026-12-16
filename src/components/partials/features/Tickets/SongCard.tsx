@@ -12,6 +12,7 @@ import type { TicketSongResult } from "@/types/tickets";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface SongCardProps {
@@ -127,25 +128,19 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 </Flex>
               )}
               {buildChartViewerUrl(song.textage, song.difficulty) && (
-                <Flex
+                <Surface
+                  display="inline-flex"
+                  padding="sm"
+                  interactive
                   as="a"
-                  inline
                   href={buildChartViewerUrl(song.textage, song.difficulty)!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  rounded
-                  border
-                  borderColor="bpim-border"
-                  px={2}
-                  py={0.5}
                   textStyle="label"
                   tone="muted"
-                  bg="bpim-overlay/40"
-                  transition="colors"
-                  _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                 >
                   Chart Viewer
-                </Flex>
+                </Surface>
               )}
             </Flex>
           </Flex>

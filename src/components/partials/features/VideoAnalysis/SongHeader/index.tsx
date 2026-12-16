@@ -13,6 +13,7 @@ import {
 import ChartPicker from "../ChartPicker";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
@@ -44,26 +45,23 @@ export default function SongHeader({
       <Flex wrap="wrap" align="end" justify="between" gapX={6} gapY={4}>
         <Flex minW={0} direction="col" gap={2}>
           <Flex wrap="wrap" align="center" gap={2}>
-            <Text
-              rounded="sm"
-              border
-              px={1.5}
-              py={0.5}
+            <Surface
+              as="span"
+              variant="outline"
+              padding="xs"
               textStyle="bodyStrong"
               className={DIFFICULTY_TONE[ref.difficulty]}
             >
               SP{DIFFICULTY_INITIAL[ref.difficulty]} ☆{ref.level}
-            </Text>
-            <Text
-              rounded="sm"
-              border
-              borderColor="bpim-border"
-              px={1.5}
-              py={0.5}
+            </Surface>
+            <Surface
+              as="span"
+              variant="outline"
+              padding="xs"
               textStyle="bodyStrong"
             >
               {lanes}
-            </Text>
+            </Surface>
           </Flex>
           <Text
             as="h2"

@@ -33,6 +33,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface OptimizerProgressCardProps {
@@ -111,13 +112,7 @@ const StepProgressRow = ({
                   })}
           </Text>
         </Flex>
-        <Box
-          h={1.5}
-          w="full"
-          overflow="hidden"
-          rounded="full"
-          bg="bpim-muted/15"
-        >
+        <Swatch paint="track" h={1.5} w="full" overflow="hidden">
           <Box
             h="full"
             rounded="full"
@@ -126,7 +121,7 @@ const StepProgressRow = ({
             bg={isAchieved ? "bpim-success" : "bpim-primary"}
             style={{ width: `${Math.max(pct, 3)}%` }}
           />
-        </Box>
+        </Swatch>
       </NextLink>
     </Flex>
   );
@@ -140,17 +135,17 @@ const OptimizerProgressEmpty = () => {
         {t("dashboard.optimizerProgress.title")}
       </Text>
       <Flex direction="col" align="center" gap={3} py={6} textAlign="center">
-        <Flex
+        <Swatch
+          display="flex"
+          paint="primarySoft"
           h={12}
           w={12}
           align="center"
           justify="center"
-          rounded="full"
-          bg="bpim-primary/10"
           tone="primary"
         >
           <Box as={Target} h={6} w={6} />
-        </Flex>
+        </Swatch>
         <Flex direction="col" gap={1}>
           <Text textStyle="heading" tone="default">
             {t("dashboard.optimizerProgress.emptyTitle")}

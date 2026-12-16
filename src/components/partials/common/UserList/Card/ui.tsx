@@ -12,6 +12,7 @@ import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const UserRecommendationCard = ({
@@ -180,25 +181,23 @@ const UserRecommendationCard = ({
         </Flex>
       </Flex>
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="xs"
         h={{ base: 25, sm: 30, md: 35 }}
         w={{ base: 25, sm: 30, md: 35 }}
         shrink={0}
         self="center"
         align="center"
         justify="center"
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg/40"
-        p={1}
       >
         <RadarSectionChart
           data={viewerRadar}
           rivalData={user.radar}
           isMini={true}
         />
-      </Flex>
+      </Surface>
     </Flex>
   );
 };

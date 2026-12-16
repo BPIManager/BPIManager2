@@ -10,6 +10,8 @@ import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/aren
 import dayjs from "@/lib/dayjs";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalSummaryCard = ({
@@ -132,35 +134,32 @@ const RivalSummaryCard = ({
             <Text tone="muted">LOSE: {stats.lose}</Text>
           </Flex>
 
-          <Flex
+          <Swatch
+            display="flex"
+            paint="track"
             h={1.5}
             w="full"
             overflow="hidden"
-            rounded="full"
-            bg="bpim-surface-2/60"
           >
-            <Box
+            <Swatch
+              paint="primary"
+              shape="square"
               h="full"
-              bg="bpim-primary"
-              transition="all"
-              duration={500}
               style={{ width: `${winRate}%` }}
             />
-            <Box
+            <Swatch
+              paint="track"
+              shape="square"
               h="full"
-              bg="bpim-overlay"
-              transition="all"
-              duration={500}
               style={{ width: `${drawRate}%` }}
             />
-            <Box
+            <Swatch
+              paint="danger"
+              shape="square"
               h="full"
-              bg="bpim-danger"
-              transition="all"
-              duration={500}
               style={{ width: `${loseRate}%` }}
             />
-          </Flex>
+          </Swatch>
 
           <Flex justify="between" textStyle="label" tone="muted">
             <span>{winRate.toFixed(1)}% Win</span>
@@ -175,21 +174,19 @@ const RivalSummaryCard = ({
         </Flex>
       </Flex>
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="xs"
         h={{ base: 22.5, sm: 27.5, md: 32.5 }}
         w={{ base: 22.5, sm: 27.5, md: 32.5 }}
         shrink={0}
         self="center"
         align="center"
         justify="center"
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg/40"
-        p={1}
       >
         <RadarSectionChart data={viewerRadar} rivalData={radar} isMini={true} />
-      </Flex>
+      </Surface>
     </Flex>
   );
 };

@@ -11,6 +11,8 @@ import { useMemo } from "react";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const RadarDefs = ({
@@ -117,24 +119,16 @@ const RadarCustomTooltip = ({
   const hasRival = rivalVal !== undefined;
 
   return (
-    <Box
-      minW={40}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      p={3}
-      shadow="xl"
-    >
+    <Surface variant="floating" padding="md" minW={40}>
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="bodyStrong" tone="default">
           {data.category}
         </Text>
-        <Box h="px" w="full" bg="bpim-overlay/60" />
+        <Swatch paint="track" shape="square" h="px" w="full" />
 
         <Flex align="center" justify="between">
           <Flex align="center" gap={2}>
-            <Box h={2} w={2} rounded="full" bg="bpim-primary" />
+            <Swatch paint="primary" h={2} w={2} />
             <Text textStyle="bodyStrong" tone="primary">
               {labels?.me ?? "YOU"}
             </Text>
@@ -162,7 +156,7 @@ const RadarCustomTooltip = ({
           <>
             <Flex align="center" justify="between">
               <Flex align="center" gap={2}>
-                <Box h={2} w={2} rounded="full" bg="bpim-warning" />
+                <Swatch paint="warning" h={2} w={2} />
                 <Text textStyle="bodyStrong" tone="warning">
                   {labels?.rival ?? "RIVAL"}
                 </Text>
@@ -172,16 +166,15 @@ const RadarCustomTooltip = ({
                   {rivalVal.toFixed(digits)}
                 </Text>
                 {data.isRivalMax && (
-                  <Text
-                    rounded
-                    bg="bpim-warning"
-                    px={1}
-                    py={0.5}
+                  <Surface
+                    as="span"
+                    variant="warning"
+                    padding="xs"
                     textStyle="label"
                     tone="inverse"
                   >
                     BEST
-                  </Text>
+                  </Surface>
                 )}
               </Flex>
             </Flex>
@@ -209,7 +202,7 @@ const RadarCustomTooltip = ({
           </>
         )}
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

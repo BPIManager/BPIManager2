@@ -27,6 +27,8 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -179,22 +181,22 @@ const IidxTowerCard = ({
       >
         <DashCard padding="lg">
           <Flex gap={4} direction="col" align="center">
-            <Flex
+            <Swatch
+              display="flex"
+              paint="primarySoft"
               position="relative"
               h={14}
               w={14}
               align="center"
               justify="center"
               overflow="hidden"
-              rounded="full"
-              bg="bpim-primary/10"
             >
               <LordiconAnimation
                 src="/lottie/ghost.json"
                 trigger="loop"
                 size={36}
               />
-            </Flex>
+            </Swatch>
             <Text as="h3" textStyle="title" tone="default">
               {t("dashboard.iidxTower.noData")}
             </Text>
@@ -399,7 +401,7 @@ const IidxTowerCard = ({
       </Flex>
 
       {isExpanded && (
-        <Box overflow="hidden" rounded="lg" border borderColor="bpim-border">
+        <Surface variant="outline" overflow="hidden">
           <Box asChild w="full" textAlign="left" textStyle="body">
             <table>
               <Box asChild textStyle="caption" tone="subtle">
@@ -485,7 +487,7 @@ const IidxTowerCard = ({
               </Box>
             </table>
           </Box>
-        </Box>
+        </Surface>
       )}
 
       {showImportAlert && (

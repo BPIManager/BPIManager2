@@ -19,6 +19,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface FilterOption {
@@ -156,20 +157,24 @@ const LogRankView = ({
         <FilterSelectField filter={versionFilter} />
       )}
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
         direction="col"
         overflow="hidden"
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg"
       >
         {visibleSongs.length === 0 ? (
-          <Flex align="center" justify="center" p={8} bg="bpim-surface-2/60">
+          <Surface
+            display="flex"
+            variant="tint"
+            padding="xl"
+            align="center"
+            justify="center"
+          >
             <Text textStyle="body" tone="muted">
               {t("logs.rank.empty")}
             </Text>
-          </Flex>
+          </Surface>
         ) : (
           visibleSongs.map((item, index) => (
             <div key={item.songId}>
@@ -197,7 +202,7 @@ const LogRankView = ({
             </div>
           ))
         )}
-      </Flex>
+      </Surface>
 
       {pagination.hasMore && (
         <Box asChild tone="muted">

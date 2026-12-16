@@ -11,6 +11,7 @@ import { authFetch } from "@/utils/common/fetch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface FollowInvitePreview {
@@ -109,14 +110,13 @@ const FollowInviteContent = ({
       gap={6}
       p={6}
     >
-      <Flex
+      <Surface
+        display="flex"
+        variant="outline"
+        padding="xl"
         direction="col"
         gap={6}
         w="full"
-        rounded="2xl"
-        border
-        borderColor="bpim-border"
-        p={6}
         textAlign="center"
       >
         <Box asChild mx="auto" h={16} w={16}>
@@ -177,7 +177,7 @@ const FollowInviteContent = ({
             </Button>
           </Flex>
         )}
-      </Flex>
+      </Surface>
     </Flex>
   );
 };

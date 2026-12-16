@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface StepCardProps {
@@ -16,20 +17,20 @@ const StepCard = ({ step, title, children }: StepCardProps) => (
     <DashCard as="section">
       <Flex align="center" gap={3}>
         {step !== undefined && (
-          <Flex
+          <Swatch
+            display="flex"
+            paint="primary"
             as="span"
             h={6}
             w={6}
             shrink={0}
             align="center"
             justify="center"
-            rounded="full"
-            bg="bpim-primary"
             textStyle="bodyStrong"
             tone="onAccent"
           >
             {step}
-          </Flex>
+          </Swatch>
         )}
         <Box textStyle="heading" tone="default">
           {title}

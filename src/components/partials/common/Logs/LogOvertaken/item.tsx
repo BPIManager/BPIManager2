@@ -7,6 +7,7 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankItemProps {
@@ -43,15 +44,15 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
             {item.title}
           </Text>
           <Flex align="center" gap={2}>
-            <Text
-              px={1}
+            <Surface
+              as="span"
+              variant="tint"
+              padding="xs"
               textStyle="label"
               tone="muted"
-              bg="bpim-overlay/60"
-              rounded="sm"
             >
               {String(item.difficulty || "").slice(0, 1)}
-            </Text>
+            </Surface>
             <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>

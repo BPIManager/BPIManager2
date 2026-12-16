@@ -11,6 +11,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /**
@@ -54,15 +55,7 @@ export default function FollowInviteSection() {
   };
 
   return (
-    <Flex
-      direction="col"
-      gap={3}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/60"
-      p={4}
-    >
+    <Surface display="flex" padding="lg" direction="col" gap={3}>
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="bodyStrong" tone="muted">
           {t("settings.followInvite.title")}
@@ -123,6 +116,6 @@ export default function FollowInviteSection() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </Flex>
+    </Surface>
   );
 }

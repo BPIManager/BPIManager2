@@ -22,6 +22,7 @@ import AccessibleSection from "./AccessibleSection/ui";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const LoginPageBody = ({
@@ -35,21 +36,18 @@ const LoginPageBody = ({
     <Box minH="screen" py={16} tone="default">
       <PageContainer>
         {requiredMessage && (
-          <Flex
+          <Surface
+            display="flex"
+            variant="accent"
+            padding="lg"
             mb={10}
             align="start"
             gap={3}
-            rounded="xl"
-            border
-            borderColor="bpim-primary/30"
-            bg="bpim-primary/8"
-            px={4}
-            py={3}
             tone="primary"
           >
             <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
             <Text textStyle="heading">{requiredMessage}</Text>
-          </Flex>
+          </Surface>
         )}
         <Flex direction="col" align="center" gap={6} textAlign="center">
           <Text as="h1" textStyle="hero" tone="default">

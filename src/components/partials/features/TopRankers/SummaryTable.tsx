@@ -21,6 +21,7 @@ import type { AreaSummaryRow, CountBreakdown } from "./summary";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface SummaryTableProps {
@@ -49,13 +50,7 @@ const BreakdownBar = ({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Box
-          h={2}
-          overflow="hidden"
-          rounded="full"
-          bg="bpim-overlay"
-          className={className}
-        >
+        <Swatch paint="track" h={2} overflow="hidden" className={className}>
           <Flex
             h="full"
             overflow="hidden"
@@ -74,7 +69,7 @@ const BreakdownBar = ({
               />
             ))}
           </Flex>
-        </Box>
+        </Swatch>
       </TooltipTrigger>
       {segments.length > 0 && (
         <Box asChild direction="col" align="stretch" gap={1}>

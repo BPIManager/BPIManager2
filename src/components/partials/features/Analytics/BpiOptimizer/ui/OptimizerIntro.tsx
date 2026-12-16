@@ -3,6 +3,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const STEPS = [
@@ -39,14 +41,15 @@ const OptimizerIntro = () => {
           </Text>
 
           <Flex position="relative" w="full" align="start" justify="between">
-            <Box
+            <Swatch
+              paint="primarySoft"
+              shape="square"
               pointerEvents="none"
               position="absolute"
               top={4}
               left={4}
               right={4}
               h="px"
-              bg="bpim-primary/30"
             />
             {STEPS.map((step) => (
               <Flex
@@ -57,22 +60,21 @@ const OptimizerIntro = () => {
                 gap={1.5}
                 textAlign="center"
               >
-                <Flex
+                <Surface
+                  display="flex"
+                  variant="accent"
+                  shape="pill"
                   h={8}
                   w={8}
                   shrink={0}
                   align="center"
                   justify="center"
-                  rounded="full"
-                  border
-                  borderColor="bpim-primary/30"
-                  bg="bpim-bg"
                   tone="primary"
                 >
                   <Box asChild h={3.5} w={3.5}>
                     <step.icon />
                   </Box>
-                </Flex>
+                </Surface>
                 <Text textStyle="bodyStrong" tone="default">
                   {t(step.titleKey)}
                 </Text>

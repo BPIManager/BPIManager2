@@ -6,6 +6,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const NoDataAlert = () => {
@@ -26,22 +28,22 @@ const NoDataAlert = () => {
     >
       <DashCard padding="xl">
         <Flex gap={3} direction="col" align="center">
-          <Flex
+          <Swatch
+            display="flex"
+            paint="primarySoft"
             position="relative"
             h={18}
             w={18}
             align="center"
             justify="center"
             overflow="hidden"
-            rounded="full"
-            bg="bpim-primary/10"
           >
             <LordiconAnimation
               src="/lottie/ghost.json"
               trigger="loop"
               size={40}
             />
-          </Flex>
+          </Swatch>
 
           <Text as="h3" textStyle="display" tone="default">
             {t("dashboard.noData.title")}
@@ -68,7 +70,10 @@ const NoDataAlert = () => {
               title={t("dashboard.noData.migrate")}
               description={t("dashboard.noData.migrateDesc")}
             />
-            <Flex
+            <Surface
+              display="flex"
+              padding="lg"
+              interactive
               as="a"
               href={DOCS_URL}
               target="_blank"
@@ -77,17 +82,6 @@ const NoDataAlert = () => {
               direction="col"
               align="center"
               gap={2}
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/40"
-              p={4}
-              transition="all"
-              _hover={{
-                bg: "bpim-surface-2",
-                ring: 2,
-                ringColor: "bpim-info/50",
-              }}
             >
               <Box
                 tone="info"
@@ -102,7 +96,7 @@ const NoDataAlert = () => {
               <Text textStyle="caption" tone="muted">
                 {t("dashboard.noData.docsDesc")}
               </Text>
-            </Flex>
+            </Surface>
           </Grid>
         </Flex>
       </DashCard>

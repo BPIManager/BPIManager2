@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -63,13 +64,10 @@ export default function LoopVideo({
   }, [wantPlay]);
 
   return (
-    <Box
+    <Surface
+      variant="sunken"
       position="relative"
       overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
       className={className}
       style={{ aspectRatio: aspect }}
     >
@@ -121,6 +119,6 @@ export default function LoopVideo({
           <Box as={Play} h={3.5} w={3.5} aria-hidden />
         )}
       </Grid>
-    </Box>
+    </Surface>
   );
 }

@@ -18,6 +18,8 @@ import {
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface Props {
@@ -135,15 +137,15 @@ export const RatchetHistoryDialog = ({
             </Text>
           </Flex>
           <Flex align="center" gap={1.5}>
-            <Box h={0.5} w={3} bg="bpim-primary" />
+            <Swatch paint="primary" shape="square" h={0.5} w={3} />
             <Text textStyle="bodyStrong" tone="primary">
               {ratchetedLabel}
             </Text>
           </Flex>
           <Flex align="center" gap={1.5}>
             <Flex h={2.5} w={3} align="end" gap={0.5}>
-              <Box h="full" w={1} rounded="sm" bg="bpim-success/60" />
-              <Box h={1} w={1} rounded="sm" bg="bpim-danger/60" />
+              <Swatch paint="success" shape="bar" h="full" w={1} />
+              <Swatch paint="danger" shape="bar" h={1} w={1} />
             </Flex>
             <Text textStyle="bodyStrong" tone="muted">
               {rawDeltaLabel}
@@ -166,15 +168,12 @@ export const RatchetHistoryDialog = ({
 
       <Box px={4} pt={3}>
         {latestGap != null && latestGap < 0 ? (
-          <Flex
+          <Surface
+            display="flex"
+            variant="danger"
+            padding="sm"
             align="center"
             justify="between"
-            rounded="lg"
-            border
-            borderColor="bpim-danger/30"
-            bg="bpim-danger/5"
-            px={3}
-            py={2}
           >
             <Text textStyle="label" tone="muted">
               {t("dashboard.currentBpi.ratchetHistory.currentGap")}
@@ -182,7 +181,7 @@ export const RatchetHistoryDialog = ({
             <Text textStyle="heading" numeric tone="danger">
               {latestGap.toFixed(2)}
             </Text>
-          </Flex>
+          </Surface>
         ) : (
           latestGap != null && (
             <Flex

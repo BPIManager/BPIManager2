@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { TowerRankingEntry } from "@/types/users/ranking";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface TowerRankingRowProps {
@@ -52,19 +53,17 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       </Text>
 
       {isPrivate ? (
-        <Flex
+        <Surface
+          display="flex"
+          shape="pill"
           h={7}
           w={7}
           shrink={0}
           align="center"
           justify="center"
-          rounded="full"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
         >
           <Box as={Lock} h={3} w={3} tone="muted" />
-        </Flex>
+        </Surface>
       ) : (
         <Box asChild h={7} w={7} shrink={0}>
           <Avatar frame="bordered">
@@ -97,67 +96,54 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
           <Text textStyle="caption" tone="muted">
             合計
           </Text>
-          <Flex
-            inline
+          <Surface
+            display="inline-flex"
+            padding="xs"
             minW={11}
             align="center"
             justify="center"
-            rounded="sm"
-            border
-            borderColor="bpim-border"
-            bg="bpim-overlay/40"
-            px={1.5}
-            py={0.5}
             textStyle="bodyStrong"
             numeric
             tone="default"
           >
             {entry.totalCount.toLocaleString()}
-          </Flex>
+          </Surface>
         </Flex>
         <Flex gap={0.5} direction="col" align="center">
           <Text textStyle="caption" tone="muted">
             鍵盤
           </Text>
-          <Flex
-            inline
+          <Surface
+            display="inline-flex"
+            variant="accent"
+            padding="xs"
             minW={11}
             align="center"
             justify="center"
-            rounded="sm"
-            border
-            borderColor="bpim-primary"
-            bg="bpim-overlay/40"
-            px={1.5}
-            py={0.5}
             textStyle="bodyStrong"
             numeric
             tone="primary"
           >
             {entry.keyCount.toLocaleString()}
-          </Flex>
+          </Surface>
         </Flex>
         <Flex gap={0.5} direction="col" align="center">
           <Text textStyle="caption" tone="muted">
             スクラッチ
           </Text>
-          <Flex
-            inline
+          <Surface
+            display="inline-flex"
+            variant="warning"
+            padding="xs"
             minW={11}
             align="center"
             justify="center"
-            rounded="sm"
-            border
-            borderColor="bpim-warning"
-            bg="bpim-overlay/40"
-            px={1.5}
-            py={0.5}
             textStyle="bodyStrong"
             numeric
             tone="warning"
           >
             {entry.scratchCount.toLocaleString()}
-          </Flex>
+          </Surface>
         </Flex>
       </Flex>
     </Flex>

@@ -39,6 +39,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const TimelineContainer = () => {
@@ -174,19 +175,13 @@ const TimelineContainer = () => {
           </Box>
 
           <Flex direction="col" gap={4} minW={0}>
-            <Box
-              rounded="xl"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              p={2}
-            >
+            <Surface variant="sunken" padding="md">
               <FilterSearchInput
                 value={filterParams.search || ""}
                 onChange={(search: string) => updateParams({ search })}
                 placeholder={t("timeline.search.placeholder")}
               />
-            </Box>
+            </Surface>
 
             <TimelineList
               mode={mode}

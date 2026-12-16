@@ -21,6 +21,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export default function FollowPage({
@@ -90,16 +91,13 @@ export default function FollowPage({
               <TabsContent value={type}>
                 {isOwnPrivateFollowers && (
                   // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す
-                  <Flex
+                  <Surface
+                    display="flex"
+                    padding="md"
                     wrap="wrap"
                     align="center"
                     justify="between"
                     gap={3}
-                    rounded="xl"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-surface-2/60"
-                    p={3}
                   >
                     <Flex wrap="wrap" align="center" gap={2}>
                       <Box as={ShieldCheck} h={4} w={4} tone="primary" />
@@ -126,7 +124,7 @@ export default function FollowPage({
                         {t("common.manage")}
                       </Button>
                     </Box>
-                  </Flex>
+                  </Surface>
                 )}
                 {isError ? (
                   <FetchErrorState error={isError} />

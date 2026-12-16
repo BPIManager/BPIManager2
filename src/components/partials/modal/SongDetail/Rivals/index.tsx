@@ -23,6 +23,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export default function RivalsRanking({
@@ -56,7 +57,7 @@ export default function RivalsRanking({
 
   return (
     <Flex direction="col" gap={4}>
-      <Box rounded="xl" border borderColor="bpim-border" bg="bpim-bg/40" p={4}>
+      <Surface variant="sunken" padding="lg">
         <Flex direction="col" gap={2}>
           <Text as="label" textStyle="label" tone="muted">
             Version
@@ -76,7 +77,7 @@ export default function RivalsRanking({
             </SelectContent>
           </Select>
         </Flex>
-      </Box>
+      </Surface>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "rivals" | "global")}>
         <AppTabsGroup

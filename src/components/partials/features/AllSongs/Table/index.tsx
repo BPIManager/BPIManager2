@@ -10,6 +10,7 @@ import { SongWithScore } from "@/types/songs/score";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const diffShort: Record<string, string> = {
@@ -42,7 +43,9 @@ export const AllSongItem = ({
       : null;
 
   return (
-    <Box
+    <Swatch
+      paint="track"
+      shape="bar"
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -57,11 +60,6 @@ export const AllSongItem = ({
       mb={2}
       cursor="pointer"
       overflow="hidden"
-      rounded="sm"
-      bg="bpim-surface"
-      transition="colors"
-      duration={200}
-      _hover={{ bg: "bpim-overlay" }}
     >
       <Box
         position="absolute"
@@ -152,7 +150,7 @@ export const AllSongItem = ({
           </Flex>
         </Flex>
       </Grid>
-    </Box>
+    </Swatch>
   );
 };
 

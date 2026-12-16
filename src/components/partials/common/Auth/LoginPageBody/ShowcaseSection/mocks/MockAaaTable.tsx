@@ -6,6 +6,7 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 実際のAAATableカード(src/components/partials/common/Metrics/AAATable/table.tsx)の色分けを踏襲 */
@@ -30,14 +31,13 @@ export const MockAaaTable = () => {
         {AAA_TABLE_MOCK.map((item) => {
           const { bg, text } = getGapColor(item.my, item.target, item.maxScore);
           return (
-            <Flex
+            <Surface
+              display="flex"
+              variant="outline"
+              padding="md"
               key={item.title}
               direction="col"
               gap={2}
-              rounded="md"
-              border
-              borderColor="bpim-border"
-              p={2.5}
               className={cn(bg, text)}
             >
               <Text as="h5" truncate textStyle="label">
@@ -64,7 +64,7 @@ export const MockAaaTable = () => {
                   </Text>
                 </Flex>
               </Flex>
-            </Flex>
+            </Surface>
           );
         })}
       </Grid>

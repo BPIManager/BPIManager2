@@ -8,6 +8,8 @@ import type {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const percent = (rate: number) => Math.round(rate * 100);
@@ -61,12 +63,12 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               >
                 {r.option}
               </Text>
-              <Text
+              <Swatch
+                as="span"
+                paint="track"
                 position="relative"
                 h={2}
                 overflow="hidden"
-                rounded="full"
-                bg="bpim-overlay"
               >
                 <Text
                   position="absolute"
@@ -76,15 +78,16 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                   bg={isBest ? "bpim-primary" : "bpim-primary/40"}
                   style={{ width: `${hit}%` }}
                 />
-                <Text
+                <Surface
+                  as="span"
+                  variant="danger"
+                  shape="pill"
                   position="absolute"
                   insetY={0}
                   right={0}
-                  rounded="full"
-                  bg="bpim-danger/40"
                   style={{ width: `${miss}%` }}
                 />
-              </Text>
+              </Swatch>
               <Text textAlign="right" numeric tone="default">
                 当たり {hit}%
               </Text>

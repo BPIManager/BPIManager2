@@ -1,7 +1,7 @@
 import type { SongTendency } from "@/types/songs/tendency";
 import { formatGap, gainOf } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 楽曲一覧の行の下に出す、要素の強さの棒と予想スコア */
@@ -30,21 +30,13 @@ function SongTendencyBar({
         <Text shrink={0} tone="muted">
           {label}
         </Text>
-        <Box
-          h={2}
-          minW={0}
-          flex={1}
-          overflow="hidden"
-          rounded="full"
-          bg="bpim-muted/20"
-        >
-          <Box
+        <Swatch paint="track" h={2} minW={0} flex={1} overflow="hidden">
+          <Swatch
+            paint="primary"
             h="full"
-            rounded="full"
-            bg="bpim-primary"
             style={{ width: `${ratio * 100}%` }}
           />
-        </Box>
+        </Swatch>
         <Text
           w={9}
           shrink={0}

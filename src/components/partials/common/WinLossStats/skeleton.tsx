@@ -1,6 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 const WinLossHistoryChartSkeleton = () => (
@@ -38,16 +39,7 @@ export const WinLossStatsSkeleton = () => (
     </Flex>
     <Grid cols={{ base: 1, sm: 2 }} gap={4}>
       {[11, 12].map((lv) => (
-        <Flex
-          direction="col"
-          gap={3}
-          key={lv}
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/40"
-          p={4}
-        >
+        <Surface display="flex" padding="lg" direction="col" gap={3} key={lv}>
           <Flex align="center" justify="between">
             <Box asChild h={3} w={16}>
               <Skeleton />
@@ -72,7 +64,7 @@ export const WinLossStatsSkeleton = () => (
             <Skeleton shape="circle" />
           </Box>
           <WinLossHistoryChartSkeleton />
-        </Flex>
+        </Surface>
       ))}
     </Grid>
   </Flex>

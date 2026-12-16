@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface BatchRef {
@@ -105,18 +106,16 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           : "対象日";
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="sunken"
+      padding="md"
       as="nav"
       mb={4}
       w="full"
       align="center"
       justify="between"
       gap={0}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      p={2}
     >
       <Flex flex={1} justify="start">
         <Flex
@@ -199,7 +198,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           </Button>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

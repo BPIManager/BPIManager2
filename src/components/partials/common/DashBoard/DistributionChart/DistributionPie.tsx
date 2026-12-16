@@ -7,6 +7,7 @@ import {
 import type { ChartData } from "@/types/ui/chart";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const PieTooltipContent = ({
@@ -28,17 +29,13 @@ const PieTooltipContent = ({
   const action = rawLabel !== undefined ? getAction?.(rawLabel) : undefined;
   const percent = total > 0 ? (value / total) * 100 : 0;
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="sm"
       direction="col"
       gap={1}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      px={2}
-      py={1}
       textStyle="body"
-      shadow
     >
       <Text textStyle="strong">{name}</Text>
       <Text ml={2} tone="muted">
@@ -63,7 +60,7 @@ const PieTooltipContent = ({
           {action.label}
         </Box>
       )}
-    </Flex>
+    </Surface>
   );
 };
 

@@ -18,6 +18,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const OptimizerGuide = () => {
@@ -122,25 +124,27 @@ const OptimizerGuide = () => {
                     <Text as="h4" textStyle="bodyStrong" tone="subtle">
                       {t("optimizer.guide.resultsTitle")}
                     </Text>
-                    <Flex
-                      bg="bpim-bg"
-                      p={3}
-                      rounded="lg"
-                      border
-                      borderColor="bpim-border"
+                    <Surface
+                      display="flex"
+                      variant="sunken"
+                      padding="md"
                       direction="col"
                       gap={2}
                     >
                       <Flex align="center" gap={2}>
-                        <Box
+                        <Swatch
+                          paint="primarySoft"
                           h={2}
                           w="full"
-                          bg="bpim-primary/20"
-                          rounded="full"
                           overflow="hidden"
                         >
-                          <Box h="full" bg="bpim-primary" w="2/3" />
-                        </Box>
+                          <Swatch
+                            paint="primary"
+                            shape="square"
+                            h="full"
+                            w="2/3"
+                          />
+                        </Swatch>
                         <Text textStyle="bodyStrong" shrink={0}>
                           Impact
                         </Text>
@@ -148,7 +152,7 @@ const OptimizerGuide = () => {
                       <Text as="p" textStyle="body" tone="muted">
                         {t("optimizer.guide.impactDesc")}
                       </Text>
-                    </Flex>
+                    </Surface>
                   </Flex>
                 </Grid>
 
@@ -166,12 +170,10 @@ const OptimizerGuide = () => {
                   <Text as="p" textStyle="body" prose tone="muted">
                     {t("optimizer.guide.saveDesc")}
                   </Text>
-                  <Flex
-                    bg="bpim-bg"
-                    border
-                    borderColor="bpim-border"
-                    rounded="lg"
-                    p={3}
+                  <Surface
+                    display="flex"
+                    variant="sunken"
+                    padding="md"
                     align="start"
                     gap={2}
                   >
@@ -186,17 +188,10 @@ const OptimizerGuide = () => {
                     <Text as="p" textStyle="body" tone="muted">
                       {t("optimizer.guide.multiPlanNote")}
                     </Text>
-                  </Flex>
+                  </Surface>
                 </Flex>
 
-                <Flex
-                  bg="bpim-primary/5"
-                  border
-                  borderColor="bpim-primary/20"
-                  rounded="lg"
-                  p={4}
-                  gap={3}
-                >
+                <Surface display="flex" variant="accent" padding="lg" gap={3}>
                   <Box as={Lightbulb} h={5} w={5} tone="primary" shrink={0} />
                   <Flex direction="col" gap={1}>
                     <Text as="p" textStyle="bodyStrong" tone="primary">
@@ -206,7 +201,7 @@ const OptimizerGuide = () => {
                       {t("optimizer.guide.tipDesc")}
                     </Text>
                   </Flex>
-                </Flex>
+                </Surface>
               </AccordionContent>
             </Flex>
           </AccordionItem>

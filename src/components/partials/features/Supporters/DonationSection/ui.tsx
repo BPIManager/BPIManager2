@@ -19,6 +19,7 @@ import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
@@ -76,29 +77,21 @@ const PlanCard = (props: PlanCardProps) => {
     glow,
   } = props;
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="outline"
+      padding="xl"
       position="relative"
       direction="col"
       gap={4}
-      rounded="2xl"
-      border
-      p={6}
-      transition="all"
       className={cn(border, bg, glow)}
     >
       <Flex align="start" justify="between">
-        <Box
-          rounded="xl"
-          p={3}
-          bg="bpim-bg/50"
-          border
-          borderColor="current/10"
-          className={color}
-        >
+        <Surface variant="sunken" padding="md" className={color}>
           <Box asChild h={6} w={6}>
             <Icon />
           </Box>
-        </Box>
+        </Surface>
         <Box textAlign="right">
           <Text as="p" textStyle="label" tone="muted">
             {t("support.perMonth")}
@@ -124,7 +117,7 @@ const PlanCard = (props: PlanCardProps) => {
           {description}
         </Text>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 
@@ -134,18 +127,17 @@ const DonationSection = () => {
   return (
     <Flex as="section" id="section-donation" direction="col" gap={6}>
       <Flex align="center" gap={3}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
           h={10}
           w={10}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="bpim-primary/10"
           tone="primary"
-          shadow="inner"
         >
           <Box as={Heart} h={6} w={6} />
-        </Flex>
+        </Surface>
         <Text as="h2" textStyle="display" tone="default">
           {t("support.donationSectionTitle")}
         </Text>
@@ -214,7 +206,10 @@ const DonationSection = () => {
                     },
                   ] as const
                 ).map(({ label, address }) => (
-                  <Box
+                  <Surface
+                    variant="sunken"
+                    padding="md"
+                    interactive
                     as="button"
                     key={label}
                     type="button"
@@ -227,17 +222,7 @@ const DonationSection = () => {
                     cursor="pointer"
                     w="full"
                     textAlign="left"
-                    rounded="lg"
-                    bg="bpim-bg/50"
-                    p={3}
-                    border
-                    borderColor="bpim-border"
-                    transition="colors"
                     group
-                    _hover={{
-                      borderColor: "bpim-primary/50",
-                      bg: "bpim-primary/5",
-                    }}
                   >
                     <Flex align="center" justify="between" mb={1}>
                       <Text as="p" textStyle="heading" tone="muted">
@@ -255,7 +240,7 @@ const DonationSection = () => {
                     <Text as="p" wordBreak="all" tone="default">
                       {address}
                     </Text>
-                  </Box>
+                  </Surface>
                 ))}
               </Flex>
             </Flex>
@@ -277,7 +262,10 @@ const DonationSection = () => {
                     <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
                   </Flex>
                 </Flex>
-                <Box
+                <Surface
+                  variant="sunken"
+                  padding="lg"
+                  interactive
                   as="button"
                   type="button"
                   onClick={() => {
@@ -287,17 +275,7 @@ const DonationSection = () => {
                   cursor="pointer"
                   w="full"
                   textAlign="left"
-                  rounded="lg"
-                  bg="bpim-bg/50"
-                  p={4}
-                  border
-                  borderColor="bpim-border"
-                  transition="colors"
                   group
-                  _hover={{
-                    borderColor: "bpim-primary/50",
-                    bg: "bpim-primary/5",
-                  }}
                 >
                   <Flex align="center" justify="between" mb={1}>
                     <Text as="p" textStyle="bodyStrong" tone="muted">
@@ -315,7 +293,7 @@ const DonationSection = () => {
                   <Text as="p" textStyle="heading" tone="default">
                     msqkn310+bpim@gmail.com
                   </Text>
-                </Box>
+                </Surface>
               </Flex>
 
               <Notice

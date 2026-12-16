@@ -1,6 +1,7 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface BaseSkeletonProps {
@@ -58,7 +59,7 @@ const DistributionChartSkeleton = ({
               </Box>
             </Flex>
 
-            <Box h="px" w="full" bg="bpim-overlay/60" />
+            <Swatch paint="track" shape="square" h="px" w="full" />
 
             <Flex h={7.5} align="center" justify="center">
               <Box asChild h={2.5} w="[70%]">

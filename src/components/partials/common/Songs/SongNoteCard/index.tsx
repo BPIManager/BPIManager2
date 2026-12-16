@@ -9,6 +9,7 @@ import { formatDate } from "@/utils/common/formatDate";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface SongNoteCardProps {
@@ -133,17 +134,17 @@ function SongNoteCard({
           borderColor="bpim-border/50"
         >
           <Flex align="center" gap={2}>
-            <Text
-              rounded="full"
-              bg="bpim-overlay"
-              px={2}
-              py={0.5}
+            <Surface
+              as="span"
+              variant="tint"
+              padding="sm"
+              shape="pill"
               textStyle="label"
               numeric
               tone="muted"
             >
               {bpiLabel}
-            </Text>
+            </Surface>
             <Text textStyle="caption" tone="subtle">
               {formatDate(note.updatedAt)}
             </Text>

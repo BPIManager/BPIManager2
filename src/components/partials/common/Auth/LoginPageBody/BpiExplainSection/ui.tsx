@@ -15,6 +15,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const AA_BPI_DATA = [
@@ -213,15 +214,14 @@ const BpiCurveChart = () => {
         </Flex>
       </Flex>
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="tint"
+        padding="sm"
         wrap="wrap"
         align="center"
         gapX={4}
         gapY={1}
-        rounded="lg"
-        bg="bpim-surface-2/60"
-        px={3}
-        py={2.5}
         textStyle="caption"
       >
         <div>
@@ -240,7 +240,7 @@ const BpiCurveChart = () => {
         <Text ml="auto" textStyle="caption" tone="subtle" italic>
           {t("login.bpi.exponential")}
         </Text>
-      </Flex>
+      </Surface>
     </DashCard>
   );
 };
@@ -269,17 +269,17 @@ const BpiExplainSection = () => {
       <Grid cols={{ base: 1, lg: 5 }} align="start" gap={{ base: 8, lg: 8 }}>
         <Flex direction="col" gap={4} colSpan={{ lg: 2 }}>
           <Flex align="center" gap={3}>
-            <Flex
+            <Surface
+              display="flex"
+              variant="accent"
+              padding="md"
               shrink={0}
               align="center"
               justify="center"
-              rounded="lg"
-              bg="bpim-primary/10"
-              p={2.5}
               tone="primary"
             >
               <Box as={BarChart3} h={5} w={5} />
-            </Flex>
+            </Surface>
             <Text as="h3" textStyle="title" tone="default">
               BPI (Beat Power Indicator)
             </Text>
@@ -293,16 +293,12 @@ const BpiExplainSection = () => {
 
           <Grid cols={2} gap={2}>
             {BPI_LANDMARKS.map(({ bpi, label, color }) => (
-              <Flex
+              <Surface
+                display="flex"
+                padding="sm"
                 key={bpi}
                 align="center"
                 gap={2}
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface"
-                px={3}
-                py={2}
               >
                 <Text shrink={0} textStyle="heading" numeric style={{ color }}>
                   {bpi}
@@ -310,7 +306,7 @@ const BpiExplainSection = () => {
                 <Text textStyle="body" tone="muted">
                   {label}
                 </Text>
-              </Flex>
+              </Surface>
             ))}
           </Grid>
         </Flex>

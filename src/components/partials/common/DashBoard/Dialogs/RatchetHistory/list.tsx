@@ -20,6 +20,8 @@ import {
 } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ContributionListProps {
@@ -69,7 +71,7 @@ export const ContributionList = ({
           {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
         </Text>
         <Flex align="center" gap={2}>
-          <Flex overflow="hidden" rounded border borderColor="bpim-border">
+          <Surface display="flex" variant="outline" overflow="hidden">
             <Button
               shape="square"
               variant={sortOrder === "date" ? "default" : "ghost"}
@@ -101,8 +103,8 @@ export const ContributionList = ({
             >
               <Box as={TrendingDownIcon} size={3.5} />
             </Button>
-          </Flex>
-          <Flex overflow="hidden" rounded border borderColor="bpim-border">
+          </Surface>
+          <Surface display="flex" variant="outline" overflow="hidden">
             <Button
               shape="square"
               variant={granularity === "song" ? "default" : "ghost"}
@@ -121,7 +123,7 @@ export const ContributionList = ({
             >
               <Box as={CalendarDaysIcon} size={3.5} />
             </Button>
-          </Flex>
+          </Surface>
         </Flex>
       </Flex>
 
@@ -146,16 +148,12 @@ export const ContributionList = ({
                 : 0;
             const isPositive = hasDelta && (step.rawDelta as number) > 0;
             return (
-              <Flex
+              <Surface
+                display="flex"
+                padding="sm"
                 key={`${step.date}-${step.title}-${i}`}
                 align="center"
                 gap={3}
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                px={3}
-                py={2}
               >
                 <Flex direction="col" gap={0.5} minW={0} flex={1}>
                   <Text as="p" truncate textStyle="bodyStrong" tone="default">
@@ -216,20 +214,14 @@ export const ContributionList = ({
                   </Text>
                   {hasDelta ? (
                     <Flex align="center" gap={2}>
-                      <Box
-                        h={1.5}
-                        w={16}
-                        overflow="hidden"
-                        rounded="full"
-                        bg="bpim-overlay/40"
-                      >
+                      <Swatch paint="track" h={1.5} w={16} overflow="hidden">
                         <Box
                           h="full"
                           rounded="full"
                           bg={isPositive ? "bpim-success" : "bpim-danger"}
                           style={{ width: `${barPct}%` }}
                         />
-                      </Box>
+                      </Swatch>
                       <Text
                         w={14}
                         textAlign="right"
@@ -247,7 +239,7 @@ export const ContributionList = ({
                     </Text>
                   )}
                 </Flex>
-              </Flex>
+              </Surface>
             );
           })}
           {historyStepsTruncated && (

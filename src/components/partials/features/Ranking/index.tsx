@@ -27,6 +27,7 @@ import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
@@ -270,55 +271,41 @@ const GlobalRankingContainer = () => {
           <TowerRanking version={version} />
         ) : isSongsCategory ? (
           <>
-            <Flex
+            <Surface
+              display="flex"
+              variant="warning"
+              padding="sm"
               mb={3}
               align="start"
               gap={2}
-              rounded="lg"
-              border
-              borderColor="amber-500/30"
-              bg="amber-500/10"
-              px={3}
-              py={2}
               textStyle="body"
               tone="warning"
             >
               <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
               <span>{t("ranking.songs.delayNotice")}</span>
-            </Flex>
+            </Surface>
             <SongRankingList version={version} />
           </>
         ) : (
           <>
             {isRadarCategory && isLatestVersion && (
-              <Flex
+              <Surface
+                display="flex"
+                variant="warning"
+                padding="sm"
                 mb={3}
                 align="start"
                 gap={2}
-                rounded="lg"
-                border
-                borderColor="amber-500/30"
-                bg="amber-500/10"
-                px={3}
-                py={2}
                 textStyle="body"
                 tone="warning"
               >
                 <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
                 <span>{t("ranking.radar.delayNotice")}</span>
-              </Flex>
+              </Surface>
             )}
 
             {selfRank > 0 && (
-              <Box
-                rounded="xl"
-                border
-                borderColor="bpim-muted/20"
-                bg="bpim-overlay/40"
-                p={4}
-                shadow="sm"
-                mb={4}
-              >
+              <Surface padding="lg" mb={4}>
                 <Flex align="center" justify="between">
                   <div>
                     <Text as="p" tone="muted">
@@ -339,7 +326,7 @@ const GlobalRankingContainer = () => {
                     </Box>
                   </Box>
                 </Flex>
-              </Box>
+              </Surface>
             )}
 
             <Box asChild rounded="xl" border borderColor="bpim-border">

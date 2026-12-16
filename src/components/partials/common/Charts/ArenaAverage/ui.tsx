@@ -18,6 +18,7 @@ import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export type DisplayMetric = "exScore" | "rate" | "bpi";
@@ -240,15 +241,7 @@ const ArenaAverageTable = ({
 
   return (
     <Flex w="full" direction="col" gap={4}>
-      <Box
-        position="relative"
-        overflow="hidden"
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-bg"
-        shadow="2xl"
-      >
+      <Surface variant="floating" position="relative" overflow="hidden">
         <Box overflowX="auto">
           <Box asChild borderCollapse="collapse">
             <Table>
@@ -338,7 +331,7 @@ const ArenaAverageTable = ({
             </Table>
           </Box>
         </Box>
-      </Box>
+      </Surface>
 
       <Flex justify="center" py={4}>
         <CustomPagination

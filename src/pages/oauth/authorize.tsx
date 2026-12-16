@@ -9,6 +9,7 @@ import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { isSafeRedirectUri } from "@/schemas/oauth";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function getStringParam(value: string | string[] | undefined) {
@@ -195,14 +196,13 @@ export default function OAuthAuthorizePage() {
     >
       <Meta noIndex title="接続の許可" />
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="outline"
+        padding="xl"
         direction="col"
         gap={6}
         w="full"
-        rounded="2xl"
-        border
-        borderColor="bpim-border"
-        p={6}
         textAlign="center"
       >
         <Text as="h1" textStyle="title" tone="default">
@@ -259,7 +259,7 @@ export default function OAuthAuthorizePage() {
             </Button>
           </Flex>
         )}
-      </Flex>
+      </Surface>
     </Flex>
   );
 }

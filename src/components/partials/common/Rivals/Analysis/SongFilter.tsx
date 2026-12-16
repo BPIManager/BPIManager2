@@ -5,6 +5,7 @@ import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const LEVELS = [11, 12] as const;
@@ -53,7 +54,7 @@ const SongFilter = ({
             );
           })}
         </Flex>
-        <Box h={4} w="px" bg="bpim-border" />
+        <Swatch paint="rule" shape="square" h={4} w="px" />
         <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
           <Text shrink={0} textStyle="label" tone="muted">
             {t("rivals.analysis.difficulty")}

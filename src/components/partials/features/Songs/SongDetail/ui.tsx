@@ -8,6 +8,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 // ---- helpers ----------------------------------------------------------------
@@ -56,11 +57,9 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 size="md"
               />
               {textage1pUrl && textage2pUrl && (
-                <Flex
-                  inline
-                  rounded
-                  border
-                  borderColor="bpim-border"
+                <Surface
+                  display="inline-flex"
+                  variant="outline"
                   overflow="hidden"
                 >
                   <Box
@@ -80,142 +79,92 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   >
                     textage 1P
                   </Box>
-                  <Box
+                  <Surface
+                    variant="tint"
+                    padding="sm"
+                    interactive
                     as="a"
                     href={textage2pUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    px={2}
-                    py={0.5}
                     textStyle="label"
                     tone="muted"
-                    bg="bpim-overlay/40"
-                    transition="colors"
-                    _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                   >
                     2P
-                  </Box>
-                </Flex>
+                  </Surface>
+                </Surface>
               )}
               {chartViewerUrl && (
-                <Flex
+                <Surface
+                  display="inline-flex"
+                  padding="sm"
+                  interactive
                   as="a"
-                  inline
                   href={chartViewerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   align="center"
                   gap={1}
-                  rounded
-                  px={2}
-                  py={0.5}
                   textStyle="label"
                   tone="muted"
-                  border
-                  borderColor="bpim-border"
-                  bg="bpim-overlay/40"
-                  transition="colors"
-                  _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                 >
                   Chart Viewer
-                </Flex>
+                </Surface>
               )}
-              <Flex
+              <Surface
+                display="inline-flex"
+                padding="sm"
+                interactive
                 as="a"
-                inline
                 href={youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 align="center"
                 gap={1}
-                rounded
-                px={2}
-                py={0.5}
                 textStyle="label"
                 tone="muted"
-                border
-                borderColor="bpim-border"
-                bg="bpim-overlay/40"
-                transition="colors"
-                _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
               >
                 YouTube
-              </Flex>
+              </Surface>
             </Flex>
           </Flex>
 
           <Grid cols={2} gap={2} textStyle="body">
-            <Flex
-              direction="col"
-              gap={0.5}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-overlay/40"
-              px={3}
-              py={2}
-            >
+            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
               <Text as="p" textStyle="label" tone="muted">
                 Notes
               </Text>
               <Text as="p" textStyle="strong" numeric tone="default">
                 {song.notes}
               </Text>
-            </Flex>
-            <Flex
-              direction="col"
-              gap={0.5}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-overlay/40"
-              px={3}
-              py={2}
-            >
+            </Surface>
+            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
               <Text as="p" textStyle="label" tone="muted">
                 BPM
               </Text>
               <Text as="p" textStyle="strong" numeric tone="default">
                 {song.bpm}
               </Text>
-            </Flex>
+            </Surface>
             {song.wrScore && (
-              <Flex
-                direction="col"
-                gap={0.5}
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-overlay/40"
-                px={3}
-                py={2}
-              >
+              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
                 <Text as="p" textStyle="label" tone="muted">
                   WR Score
                 </Text>
                 <Text as="p" textStyle="strong" numeric tone="default">
                   {song.wrScore}
                 </Text>
-              </Flex>
+              </Surface>
             )}
             {song.kaidenAvg && (
-              <Flex
-                direction="col"
-                gap={0.5}
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-overlay/40"
-                px={3}
-                py={2}
-              >
+              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
                 <Text as="p" textStyle="label" tone="muted">
                   皆伝平均
                 </Text>
                 <Text as="p" textStyle="strong" numeric tone="default">
                   {song.kaidenAvg}
                 </Text>
-              </Flex>
+              </Surface>
             )}
           </Grid>
         </Flex>

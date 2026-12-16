@@ -5,6 +5,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type CategoryBpiStat = {
@@ -112,13 +113,14 @@ const CategoryBpiComparison = ({
                     )}
                   </Flex>
                 </Flex>
-                <Flex
+                <Swatch
+                  display="flex"
+                  paint="track"
+                  shape="bar"
                   position="relative"
                   h={4}
                   w="full"
                   overflow="hidden"
-                  rounded="sm"
-                  bg="bpim-surface-2"
                 >
                   <Box
                     h="full"
@@ -144,7 +146,7 @@ const CategoryBpiComparison = ({
                       }}
                     />
                   )}
-                </Flex>
+                </Swatch>
               </Flex>
             );
           })}

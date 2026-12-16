@@ -3,6 +3,7 @@ import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 類似楽曲の 1 行 */
@@ -34,17 +35,16 @@ function SimilarSongRow({
         <Flex wrap="wrap" align="center" gap={1.5} textStyle="body">
           <Text tone="muted">共通</Text>
           {song.common.map((e) => (
-            <Text
+            <Surface
+              as="span"
+              variant="accent"
+              padding="xs"
               key={e}
-              rounded
-              bg="bpim-primary/20"
-              px={1.5}
-              py={0.5}
               textStyle="strong"
               tone="primary"
             >
               {ELEMENT_LABELS[e]}
-            </Text>
+            </Surface>
           ))}
         </Flex>
       )}

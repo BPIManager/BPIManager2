@@ -6,6 +6,7 @@ import type { RankingEntry } from "@/types/users/ranking";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingRowProps {
@@ -46,19 +47,17 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
       </Text>
 
       {isPrivate ? (
-        <Flex
+        <Surface
+          display="flex"
+          shape="pill"
           h={8}
           w={8}
           shrink={0}
           align="center"
           justify="center"
-          rounded="full"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
         >
           <Box as={Lock} h={3.5} w={3.5} tone="muted" />
-        </Flex>
+        </Surface>
       ) : (
         <Box asChild h={8} w={8} shrink={0}>
           <Avatar frame="bordered">
@@ -84,15 +83,13 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
         )}
       </Box>
 
-      <Flex
-        inline
+      <Surface
+        display="inline-flex"
+        variant="outline"
+        padding="sm"
         minW={18}
         align="center"
         justify="center"
-        rounded="sm"
-        border
-        px={2}
-        py={0.5}
         textStyle="bodyStrong"
         numeric
         style={{
@@ -101,7 +98,7 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
         }}
       >
         {entry.totalBpi.toFixed(2)}
-      </Flex>
+      </Surface>
     </Flex>
   );
 

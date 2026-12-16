@@ -22,6 +22,7 @@ import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function useDistToGoalDraft(
@@ -209,7 +210,11 @@ const AAATableFilter = ({
               </RadioGroup>
             </Flex>
             {goal === "custom" && (
-              <Flex
+              <Surface
+                display="flex"
+                variant="outline"
+                padding="xs"
+                interactive
                 as="button"
                 type="button"
                 onClick={() => setModalOpen(true)}
@@ -217,20 +222,13 @@ const AAATableFilter = ({
                 shrink={0}
                 align="center"
                 gap={1}
-                rounded
-                px={1.5}
-                py={0.5}
                 textStyle="label"
                 tone="muted"
-                border
-                borderColor="bpim-border"
-                transition="colors"
                 whitespace="nowrap"
-                _hover={{ borderColor: "bpim-primary", color: "bpim-text" }}
               >
                 <Box as={Pencil} h={2.5} w={2.5} />
                 {t("common.edit")}
-              </Flex>
+              </Surface>
             )}
             <CustomGoalModal
               open={modalOpen}

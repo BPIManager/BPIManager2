@@ -9,6 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
@@ -114,14 +115,12 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
               </Text>
             </Flex>
 
-            <Flex
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="md"
               direction="col"
               gap={2}
-              rounded="md"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg/40"
-              p={2}
             >
               <Flex align="center" justify="between">
                 <Text truncate textStyle="bodyStrong" tone="default">
@@ -158,7 +157,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 diff={vsEx}
                 color="text-bpim-text"
               />
-            </Flex>
+            </Surface>
           </Flex>
         </Box>
       </Grid>

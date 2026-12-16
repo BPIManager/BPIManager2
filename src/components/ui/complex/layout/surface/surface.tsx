@@ -1,0 +1,83 @@
+import type { ElementType } from "react";
+import { cn } from "@/lib/utils";
+import Box, { type BoxProps } from "@/components/ui/complex/layout/box/box";
+
+const VARIANT = {
+  /** カードの中で区切る面（薄い塗り＋枠） */
+  inset: "border border-bpim-border bg-bpim-surface-2/60",
+  /** 枠だけ */
+  outline: "border border-bpim-border",
+  /** 枠なしの薄い塗り */
+  tint: "bg-bpim-overlay/40",
+  /** 背景色まで沈めた面（入力欄の周り・コード・プレビュー） */
+  sunken: "border border-bpim-border bg-bpim-bg",
+  /** 浮かせて重ねる面（グラフのツールチップ等） */
+  floating: "border border-bpim-border bg-bpim-surface shadow-lg",
+  /** 主色で目立たせる面 */
+  accent: "border border-bpim-primary/30 bg-bpim-primary/10",
+  success: "border border-bpim-success/30 bg-bpim-success/10",
+  warning: "border border-bpim-warning/30 bg-bpim-warning/10",
+  danger: "border border-bpim-danger/30 bg-bpim-danger/10",
+} as const;
+
+const PADDING = {
+  none: "",
+  /** チップ・小さなラベル */
+  xs: "px-2 py-0.5",
+  /** 行・ボタン状の面 */
+  sm: "px-3 py-2",
+  md: "p-3",
+  lg: "p-4",
+  xl: "p-6",
+} as const;
+
+const SHAPE = {
+  default: "rounded-lg",
+  pill: "rounded-full",
+  circle: "rounded-full",
+  square: "rounded-none",
+} as const;
+
+export type SurfaceVariant = keyof typeof VARIANT;
+export type SurfacePadding = keyof typeof PADDING;
+export type SurfaceProps<T extends ElementType = "div"> = BoxProps<T> & {
+  variant?: SurfaceVariant;
+  /** 内側の余白 */
+  padding?: SurfacePadding;
+  /** 角の形。既定は rounded-lg（カードの内側なのでカードより小さい） */
+  shape?: keyof typeof SHAPE;
+  /** 触れたときに少し明るくする（押せる面） */
+  interactive?: boolean;
+  /** 選んでいる状態（標準の選択中の枠） */
+  selected?: boolean;
+};
+
+/**
+ * カードの内側に置く面。塗り・枠・角丸・余白の組み合わせを variant と padding で選ぶ。
+ * 並べ方は Box と同じ props で渡す（display="flex" direction="col" gap={2} 等）
+ */
+export default function Surface<T extends ElementType = "div">({
+  variant = "inset",
+  padding = "none",
+  shape = "default",
+  interactive,
+  selected,
+  className,
+  ...props
+}: SurfaceProps<T>) {
+  return (
+    <Box
+      {...(props as BoxProps<T>)}
+      className={cn(
+        VARIANT[variant],
+        PADDING[padding],
+        SHAPE[shape],
+        interactive &&
+          "transition-colors hover:border-bpim-primary/50 hover:bg-bpim-overlay/60",
+        selected &&
+          "border-bpim-primary bg-bpim-primary/10 shadow-sm shadow-bpim-primary/20 hover:border-bpim-primary hover:bg-bpim-primary/10",
+        className,
+      )}
+    />
+  );
+}

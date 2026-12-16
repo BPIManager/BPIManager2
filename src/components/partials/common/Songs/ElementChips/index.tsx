@@ -2,7 +2,7 @@ import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import type { SongElements } from "@/types/songs/songElements";
 import { sharePercent, topElements } from "@/utils/songs/chartElements";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 譜面の目立つ要素と、強い小節の割合 */
 function ElementChips({ elements }: { elements: SongElements }) {
@@ -11,17 +11,16 @@ function ElementChips({ elements }: { elements: SongElements }) {
   return (
     <Flex wrap="wrap" gap={1.5}>
       {top.map(({ element, share }) => (
-        <Text
+        <Surface
+          as="span"
+          variant="tint"
+          padding="xs"
           key={element}
-          rounded
-          bg="bpim-overlay"
-          px={1.5}
-          py={0.5}
           textStyle="body"
           tone="muted"
         >
           {ELEMENT_LABELS[element]} {sharePercent(share)}%
-        </Text>
+        </Surface>
       ))}
     </Flex>
   );

@@ -22,6 +22,7 @@ import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
@@ -43,16 +44,12 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   return (
     <Grid mb={4} cols={3} gap={2}>
       {items.map(({ label, value }) => (
-        <Flex
+        <Surface
+          display="flex"
+          padding="sm"
           direction="col"
           gap={0.5}
           key={label}
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2"
-          px={3}
-          py={2}
           textAlign="center"
         >
           <Text as="p" textStyle="caption" tone="muted">
@@ -61,7 +58,7 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
           <Text as="p" textStyle="heading" tone="default">
             {value}
           </Text>
-        </Flex>
+        </Surface>
       ))}
     </Grid>
   );
@@ -207,15 +204,12 @@ const OfficialArenaHistoryCardUI = ({
       )}
 
       {isUpcoming && countdown && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="lg"
           direction="col"
           gap={2}
-          rounded="xl"
-          border
-          borderColor="bpim-primary/20"
-          bg="bpim-primary/5"
-          px={4}
-          py={4}
           textAlign="center"
         >
           <Text as="p" textStyle="label" tone="primary">
@@ -260,7 +254,7 @@ const OfficialArenaHistoryCardUI = ({
               </Flex>
             ))}
           </Flex>
-        </Flex>
+        </Surface>
       )}
 
       {!isUpcoming && hasNoData && !dataLoading && (

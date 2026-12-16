@@ -16,6 +16,7 @@ import type { ArenaAverages } from "@/types/songs/arenaAverages";
 import { BPIChart } from "./BPIChart";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ChartDataPoint {
@@ -99,14 +100,7 @@ export const StatsTabView = ({
         refLabel={refLabel}
       />
 
-      <Box
-        mt={4}
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface-2/60"
-        p={4}
-      >
+      <Surface padding="lg" mt={4}>
         <Flex direction="col" gap={3}>
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
@@ -231,7 +225,7 @@ export const StatsTabView = ({
             </Flex>
           )}
         </Flex>
-      </Box>
+      </Surface>
     </>
   );
 };

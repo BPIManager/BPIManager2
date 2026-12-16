@@ -6,7 +6,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useLoginDialog } from "@/hooks/common/useLoginDialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
-import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { onFile: (file: File) => void };
@@ -37,17 +37,17 @@ function LoginPanel() {
         _focusVisible={{ ring: 2, ringColor: "bpim-primary", outline: "none" }}
         className={PANEL_CN}
       >
-        <Grid
+        <Swatch
+          display="grid"
+          paint="primarySoft"
           as="span"
           h={14}
           w={14}
           placeItems="center"
-          rounded="full"
-          bg="bpim-primary/15"
           tone="primary"
         >
           <Box as={LogIn} h={6} w={6} aria-hidden />
-        </Grid>
+        </Swatch>
         <Text textStyle="title">{t("videoAnalysis.import.loginDesc")}</Text>
         <Text
           pointerEvents="none"
@@ -87,17 +87,17 @@ function FilePanel({ onFile }: Props) {
       _focusWithin={{ ring: 2, ringColor: "bpim-primary" }}
       className={PANEL_CN}
     >
-      <Grid
+      <Swatch
+        display="grid"
+        paint="primarySoft"
         as="span"
         h={14}
         w={14}
         placeItems="center"
-        rounded="full"
-        bg="bpim-primary/15"
         tone="primary"
       >
         <Box as={Upload} h={6} w={6} aria-hidden />
-      </Grid>
+      </Swatch>
       <Text textStyle="title">{t("videoAnalysis.import.drop")}</Text>
       <Text
         pointerEvents="none"

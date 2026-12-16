@@ -19,6 +19,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export default function DataExportUi() {
@@ -145,20 +146,15 @@ export default function DataExportUi() {
                 const checked = selectedVersions.has(v);
                 const name = getVersionNameFromNumber(v);
                 return (
-                  <Flex
+                  <Surface
+                    display="flex"
+                    padding="sm"
+                    interactive
                     as="label"
                     key={v}
                     cursor="pointer"
                     align="center"
                     gap={2}
-                    rounded="lg"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-surface"
-                    px={3}
-                    py={2}
-                    transition="colors"
-                    _hover={{ bg: "bpim-overlay" }}
                   >
                     <Box asChild h={4} w={4}>
                       <Checkbox
@@ -170,7 +166,7 @@ export default function DataExportUi() {
                     <Box asChild cursor="pointer" textStyle="bodyStrong">
                       <Label htmlFor={`ver-${v}`}>{name}</Label>
                     </Box>
-                  </Flex>
+                  </Surface>
                 );
               })}
             </Flex>
@@ -209,20 +205,15 @@ export default function DataExportUi() {
               {EXPORT_FIELDS.map((f) => {
                 const checked = selectedFields.has(f as ExportField);
                 return (
-                  <Flex
+                  <Surface
+                    display="flex"
+                    padding="sm"
+                    interactive
                     as="label"
                     key={f}
                     cursor="pointer"
                     align="center"
                     gap={2}
-                    rounded="lg"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-surface"
-                    px={3}
-                    py={2}
-                    transition="colors"
-                    _hover={{ bg: "bpim-overlay" }}
                   >
                     <Box asChild h={4} w={4}>
                       <Checkbox
@@ -239,20 +230,12 @@ export default function DataExportUi() {
                     >
                       <Label htmlFor={`field-${f}`}>{f}</Label>
                     </Box>
-                  </Flex>
+                  </Surface>
                 );
               })}
             </Flex>
             {selectedFields.size > 0 && (
-              <Flex
-                rounded="lg"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                p={3}
-                wrap="wrap"
-                gap={1}
-              >
+              <Surface display="flex" padding="md" wrap="wrap" gap={1}>
                 {EXPORT_FIELDS.filter((f) =>
                   selectedFields.has(f as ExportField),
                 ).map((f) => (
@@ -267,7 +250,7 @@ export default function DataExportUi() {
                     <Badge variant="secondary">{f}</Badge>
                   </Box>
                 ))}
-              </Flex>
+              </Surface>
             )}
           </Flex>
         </Flex>

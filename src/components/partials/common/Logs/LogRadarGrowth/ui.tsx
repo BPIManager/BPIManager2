@@ -13,6 +13,8 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const formatDiff = (diff: number, digits: number) =>
@@ -83,13 +85,13 @@ const LogRadarGrowthCard = ({
                 </Text>
               </Flex>
               <Flex align="center" gap={1.5}>
-                <Box h={2.5} w={2.5} rounded="full" bg="bpim-warning" />
+                <Swatch paint="warning" h={2.5} w={2.5} />
                 <Text textStyle="bodyStrong" tone="warning">
                   {t("logs.detail.radarGrowth.before")}
                 </Text>
               </Flex>
               <Flex align="center" gap={1.5}>
-                <Box h={2.5} w={2.5} rounded="full" bg="bpim-primary" />
+                <Swatch paint="primary" h={2.5} w={2.5} />
                 <Text textStyle="bodyStrong" tone="primary">
                   {t("logs.detail.radarGrowth.after")}
                 </Text>
@@ -145,15 +147,13 @@ const LogRadarGrowthCard = ({
                   <Text textStyle="body" tone="subtle">
                     →
                   </Text>
-                  <Flex
-                    inline
+                  <Surface
+                    display="inline-flex"
+                    variant="outline"
+                    padding="sm"
                     minW={16}
                     align="center"
                     justify="center"
-                    rounded="sm"
-                    border
-                    px={2}
-                    py={0.5}
                     textStyle="heading"
                     numeric
                     tone="default"
@@ -163,7 +163,7 @@ const LogRadarGrowthCard = ({
                     }}
                   >
                     {c.after.toFixed(2)}
-                  </Flex>
+                  </Surface>
                   {onOpenList && (
                     <Box
                       as="button"

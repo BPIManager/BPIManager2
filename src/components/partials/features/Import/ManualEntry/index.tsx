@@ -8,6 +8,7 @@ import { PencilLine, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MANUAL_ENTRY_GUIDE_URL =
@@ -47,9 +48,9 @@ const ManualEntryAccordion = () => {
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
-                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                  <Surface variant="accent" padding="xs" shape="pill">
                     <Box as={PencilLine} h={4} w={4} tone="primary" />
-                  </Box>
+                  </Surface>
                   <span>{t("import.manualEntry.accordionTitle")}</span>
                 </Flex>
               </AccordionTrigger>

@@ -24,6 +24,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import SearchField from "@/components/ui/complex/form/search-field/search-field";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type SortKey =
@@ -121,18 +122,7 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
       textAlign="left"
       onClick={() => onClick(entry)}
     >
-      <Flex
-        align="center"
-        gap={3}
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface-2/40"
-        px={3}
-        py={2.5}
-        transition="colors"
-        _hover={{ bg: "bpim-overlay/50" }}
-      >
+      <Surface display="flex" padding="sm" interactive align="center" gap={3}>
         <Box minW={0} flex={1}>
           <Text display="block" truncate textStyle="bodyStrong" tone="default">
             {entry.title}
@@ -149,15 +139,13 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
             </Text>{" "}
             {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
           </Text>
-          <Flex
-            inline
+          <Surface
+            display="inline-flex"
+            variant="outline"
+            padding="sm"
             minW={15}
             align="center"
             justify="center"
-            rounded="sm"
-            border
-            px={2}
-            py={0.5}
             textStyle="bodyStrong"
             numeric
             style={{
@@ -167,9 +155,9 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
             }}
           >
             {tFormat("songRankingList.topPct", { pct: p.toFixed(1) })}
-          </Flex>
+          </Surface>
         </Flex>
-      </Flex>
+      </Surface>
     </Box>
   );
 };

@@ -6,6 +6,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface TopRankersRankingRowProps {
@@ -58,19 +59,17 @@ const TopRankersRankingRowComponent = ({
       </Text>
 
       {isPrivate ? (
-        <Flex
+        <Surface
+          display="flex"
+          shape="pill"
           h={7}
           w={7}
           shrink={0}
           align="center"
           justify="center"
-          rounded="full"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
         >
           <Box as={Lock} h={3} w={3} tone="muted" />
-        </Flex>
+        </Surface>
       ) : (
         <Box asChild h={7} w={7} shrink={0}>
           <Avatar frame="bordered">
@@ -100,23 +99,18 @@ const TopRankersRankingRowComponent = ({
         <Text textStyle="caption" tone="muted">
           {t("ranking.topRankers.holdCount")}
         </Text>
-        <Flex
-          inline
+        <Surface
+          display="inline-flex"
+          padding="xs"
           minW={11}
           align="center"
           justify="center"
-          rounded="sm"
-          border
-          borderColor="bpim-border"
-          bg="bpim-overlay/40"
-          px={1.5}
-          py={0.5}
           textStyle="bodyStrong"
           numeric
           tone="default"
         >
           {entry.holdCount.toLocaleString()}
-        </Flex>
+        </Surface>
       </Flex>
     </Flex>
   );

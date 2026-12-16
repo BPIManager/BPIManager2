@@ -22,6 +22,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
@@ -323,14 +324,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       </Flex>
 
       {selfRank > 0 && (
-        <Box
-          rounded="xl"
-          border
-          borderColor="bpim-muted/20"
-          bg="bpim-overlay/40"
-          p={4}
-          shadow="sm"
-        >
+        <Surface padding="lg">
           <Flex align="center" justify="between">
             <Text as="p" tone="muted">
               {translate("ranking.selfRank.outOf")}
@@ -349,7 +343,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
               </Box>
             </Box>
           </Flex>
-        </Box>
+        </Surface>
       )}
 
       {isLoading ? (
@@ -363,18 +357,17 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : sortedRankings.length === 0 ? (
-        <Flex
+        <Surface
+          display="flex"
+          variant="outline"
+          padding="xl"
           align="center"
           justify="center"
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          py={12}
           textStyle="lead"
           tone="muted"
         >
           {translate("towerRanking.noData")}
-        </Flex>
+        </Surface>
       ) : (
         <Box asChild rounded="xl" border borderColor="bpim-border">
           <List

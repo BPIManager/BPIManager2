@@ -4,6 +4,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface SimilarSongsViewProps {
@@ -38,11 +39,25 @@ function SimilarSongsView({
       {possible.length > 0 && (
         <>
           <Flex align="center" gap={3} py={2}>
-            <Text h={0.5} flex={1} bg="bpim-muted/40" aria-hidden />
+            <Swatch
+              as="span"
+              paint="track"
+              shape="square"
+              h={0.5}
+              flex={1}
+              aria-hidden
+            />
             <Text as="h4" shrink={0} textStyle="bodyStrong" tone="muted">
               ここから下は、似ているかもしれない曲
             </Text>
-            <Text h={0.5} flex={1} bg="bpim-muted/40" aria-hidden />
+            <Swatch
+              as="span"
+              paint="track"
+              shape="square"
+              h={0.5}
+              flex={1}
+              aria-hidden
+            />
           </Flex>
           {list(possible)}
         </>

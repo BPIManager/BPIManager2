@@ -15,6 +15,7 @@ import type { Announcement } from "@/types/announcements";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_CLASS =
@@ -170,7 +171,7 @@ function AnnouncementBody({
           </Text>
         </Flex>
         <Flex shrink={0} align="center" gap={1.5}>
-          {!a.isRead && <Text h={2} w={2} rounded="full" bg="bpim-primary" />}
+          {!a.isRead && <Swatch as="span" paint="primary" h={2} w={2} />}
           {showExternalIcon && (
             <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
           )}

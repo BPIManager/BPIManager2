@@ -15,6 +15,8 @@ import { v20BgStore } from "@/hooks/v20/useV20Background";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const GAMING_THEME_IDS: ThemeId[] = [
@@ -85,13 +87,13 @@ export default function ThemeSettingsUi() {
                 textStyle="body"
                 tone="muted"
               >
-                <Text
+                <Surface
+                  as="span"
+                  variant="outline"
+                  shape="pill"
                   display="inline-block"
                   h={3}
                   w={3}
-                  rounded="full"
-                  border
-                  borderColor="bpim-border"
                   style={{ background: currentTheme.preview.primary }}
                 />
                 <span>{currentTheme.label}</span>
@@ -384,18 +386,18 @@ function FontCard({
         </Text>
       </Flex>
       {selected && (
-        <Flex
+        <Swatch
+          display="flex"
+          paint="primary"
           as="span"
           h={5}
           w={5}
           shrink={0}
           align="center"
           justify="center"
-          rounded="full"
-          bg="bpim-primary"
         >
           <Box as={Check} h={3} w={3} tone="onAccent" />
-        </Flex>
+        </Swatch>
       )}
     </Flex>
   );

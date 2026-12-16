@@ -16,6 +16,8 @@ import {
 } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/quickOptions";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface SongEditStepProps {
@@ -64,16 +66,7 @@ export const SongEditStep = ({
         {t("optimizer.customGoal.changeSong")}
       </Flex>
 
-      <Flex
-        minW={0}
-        direction="col"
-        gap={1}
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={3}
-      >
+      <Surface display="flex" padding="md" minW={0} direction="col" gap={1}>
         <Flex minW={0} align="center" gap={2}>
           <DifficultyBadge difficulty={selectedSong.difficulty} />
           <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
@@ -88,7 +81,7 @@ export const SongEditStep = ({
               })
             : t("optimizer.customGoal.unplayed")}
         </Text>
-      </Flex>
+      </Surface>
 
       <Flex minW={0} direction="col" gap={2}>
         <Flex minW={0} align="center" justify="between" gap={2}>
@@ -117,23 +110,15 @@ export const SongEditStep = ({
         </Flex>
 
         <Flex align="center" gap={2}>
-          <Box
-            h={2}
-            flex={1}
-            overflow="hidden"
-            rounded="full"
-            bg="bpim-muted/15"
-          >
-            <Box
+          <Swatch paint="track" h={2} flex={1} overflow="hidden">
+            <Swatch
+              paint="primary"
               h="full"
-              rounded="full"
-              bg="bpim-primary"
-              transition="all"
               style={{
                 width: `${Math.min(100, Math.max(0, enteredRate ?? 0))}%`,
               }}
             />
-          </Box>
+          </Swatch>
           <Text
             w={16}
             shrink={0}

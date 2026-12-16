@@ -3,6 +3,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const MockCurrentBpiCard = () => {
@@ -28,15 +29,12 @@ export const MockCurrentBpiCard = () => {
           </Text>
         </Flex>
       </Flex>
-      <Flex
+      <Surface
+        display="flex"
+        variant="accent"
+        padding="sm"
         align="center"
         gap={2}
-        rounded="lg"
-        border
-        borderColor="bpim-primary/30"
-        bg="bpim-primary/5"
-        px={3}
-        py={2}
       >
         <Text textStyle="caption" numeric tone="muted">
           2025-04-01
@@ -56,7 +54,7 @@ export const MockCurrentBpiCard = () => {
           <Box as={TrendingUp} h={3} w={3} />
           +9.62
         </Flex>
-      </Flex>
+      </Surface>
     </DashCard>
   );
 };

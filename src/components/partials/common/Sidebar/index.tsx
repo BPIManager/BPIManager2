@@ -32,11 +32,14 @@ import {
   getInfoMenuItems,
 } from "./menuConfig";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
-  expanded ? <Box mx={3} my={0.5} h="px" bg="bpim-border/50" /> : null;
+  expanded ? (
+    <Swatch paint="rule" shape="square" mx={3} my={0.5} h="px" />
+  ) : null;
 
 const SidebarContent = ({
   onClose,

@@ -4,6 +4,7 @@ import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import type { SongElement } from "@/types/songs/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ElementBarsProps {
@@ -61,7 +62,7 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
               >
                 {ELEMENT_LABELS[e.element]}
               </Text>
-              <Text h={2} overflow="hidden" rounded="full" bg="bpim-overlay">
+              <Swatch as="span" paint="track" h={2} overflow="hidden">
                 <Text
                   display="block"
                   h="full"
@@ -69,7 +70,7 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
                   bg={e.isMain ? "bpim-primary" : "bpim-primary/40"}
                   style={{ width: `${sharePercent(e.share)}%` }}
                 />
-              </Text>
+              </Swatch>
               <Text textAlign="right" numeric tone="default">
                 {sharePercent(e.share)}%
               </Text>

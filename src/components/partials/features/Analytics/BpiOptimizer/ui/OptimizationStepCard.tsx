@@ -9,6 +9,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const OptimizationStepCard = ({
@@ -55,22 +57,19 @@ const OptimizationStepCard = ({
                 )}
               </Flex>
             ) : (
-              <Flex
+              <Surface
+                display="flex"
+                variant="sunken"
                 h={10}
                 w={10}
-                rounded="xl"
-                bg="bpim-bg"
                 align="center"
                 justify="center"
                 shrink={0}
-                border
-                borderColor="bpim-border"
                 textStyle="strong"
                 tone="muted"
-                transition="colors"
               >
                 {step.rank}
-              </Flex>
+              </Surface>
             )}
             <Flex minW={0} direction="col" gap={1}>
               <Text as="h3" textStyle="heading" tone="default" truncate>
@@ -79,18 +78,16 @@ const OptimizationStepCard = ({
               <Flex align="center" gap={2}>
                 <DifficultyBadge difficulty={step.difficulty} />
                 {step.radarCategory && (
-                  <Text
+                  <Surface
+                    as="span"
+                    variant="sunken"
+                    padding="sm"
+                    shape="pill"
                     textStyle="bodyStrong"
                     tone="subtle"
-                    px={2}
-                    py={0.5}
-                    bg="bpim-bg"
-                    rounded="full"
-                    border
-                    borderColor="bpim-border"
                   >
                     {RADAR_LABELS[step.radarCategory]}
-                  </Text>
+                  </Surface>
                 )}
                 {step.isRadarStrength && (
                   <Box
@@ -130,23 +127,20 @@ const OptimizationStepCard = ({
               +{step.bpiGain.toFixed(2)}
             </Text>
           </Flex>
-          <Box
+          <Surface
+            variant="sunken"
+            shape="pill"
             h={1.5}
             w="full"
-            bg="bpim-bg"
-            rounded="full"
             overflow="hidden"
-            border
-            borderColor="bpim-border/50"
           >
-            <Box
+            <Swatch
+              paint="primary"
+              shape="square"
               h="full"
-              bg="bpim-primary"
-              transition="all"
-              duration={1000}
               style={{ width: `${impactWidth}%` }}
             />
-          </Box>
+          </Surface>
         </Flex>
         <Flex
           align="center"

@@ -1,19 +1,18 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 export const LogsCardSkeleton = () => {
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="sunken"
+      padding="lg"
       direction="col"
       gap={4}
       w="full"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      p={4}
     >
       <Flex align="start" justify="between">
         <Flex direction="col" gap={2}>
@@ -42,7 +41,7 @@ export const LogsCardSkeleton = () => {
           </Box>
         </Grid>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 
@@ -67,14 +66,7 @@ export const LogsGroupSkeleton = () => {
         </Box>
       </Flex>
 
-      <Box
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={4}
-        ml={{ md: 8 }}
-      >
+      <Surface padding="lg" ml={{ md: 8 }}>
         <Flex
           direction={{ base: "col", sm: "row" }}
           gap={4}
@@ -103,7 +95,7 @@ export const LogsGroupSkeleton = () => {
             <Skeleton />
           </Box>
         </Flex>
-      </Box>
+      </Surface>
 
       <Flex direction="col" gap={3} ml={{ md: 8 }}>
         <LogsCardSkeleton />

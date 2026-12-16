@@ -2,6 +2,8 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 const RadarSkeleton = () => {
@@ -14,31 +16,29 @@ const RadarSkeleton = () => {
       <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
         <Flex h={75} align="center" justify="center">
           <Box position="relative" h={50} w={50}>
-            <Box
+            <Surface
+              variant="outline"
+              shape="pill"
               position="absolute"
               inset={0}
-              rounded="full"
-              border
-              borderColor="bpim-border"
             />
-            <Box
+            <Surface
+              variant="outline"
+              shape="pill"
               position="absolute"
               inset={7.5}
-              rounded="full"
-              border
-              borderColor="bpim-border"
             />
-            <Box
+            <Surface
+              variant="outline"
+              shape="pill"
               position="absolute"
               inset={15}
-              rounded="full"
-              border
-              borderColor="bpim-border"
             />
-            <Box
+            <Swatch
+              paint="primarySoft"
+              shape="square"
               h="full"
               w="full"
-              bg="bpim-primary/10"
               style={{
                 clipPath:
                   "polygon(50% 10%, 90% 40%, 80% 80%, 30% 90%, 10% 50%)",

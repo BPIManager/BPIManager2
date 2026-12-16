@@ -4,6 +4,8 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 1 枚あたりの秒数。globals.css の va-hero-* は 4 枚 × この秒数を 1 周として組んである */
@@ -432,28 +434,20 @@ const SCENES = {
 export default function HeroAnimation() {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="sunken"
+      padding="lg"
       as="figure"
       aria-label={t("videoAnalysis.intro.illustration")}
       minW={0}
       direction="col"
       gap={3}
       overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg"
-      p={4}
     >
       <Grid fx="va-hero-progress" cols={4} gap={1.5} aria-hidden>
         {SLIDES.map((s, i) => (
-          <Text
-            key={s}
-            h={0.5}
-            overflow="hidden"
-            rounded="full"
-            bg="bpim-border"
-          >
+          <Swatch as="span" paint="rule" key={s} h={0.5} overflow="hidden">
             <Text
               fx="va-hero-progress-bar"
               display="block"
@@ -462,7 +456,7 @@ export default function HeroAnimation() {
               bg="bpim-primary"
               style={{ animationDelay: `${i * SLIDE}s` }}
             />
-          </Text>
+          </Swatch>
         ))}
       </Grid>
       <Box fx="va-hero-slides">
@@ -498,6 +492,6 @@ export default function HeroAnimation() {
           );
         })}
       </Box>
-    </Flex>
+    </Surface>
   );
 }

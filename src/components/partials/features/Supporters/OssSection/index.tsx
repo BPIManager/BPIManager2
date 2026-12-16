@@ -17,6 +17,8 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
@@ -45,18 +47,17 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
   return (
     <Flex as="section" id="section-oss" direction="col" gap={6}>
       <Flex align="center" gap={3}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="success"
           h={10}
           w={10}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="emerald-400/10"
           tone="success"
-          shadow="inner"
         >
           <Box as={GitPullRequest} h={6} w={6} />
-        </Flex>
+        </Surface>
         <Text as="h2" textStyle="display" tone="default">
           {t("support.ossSectionTitle")}
         </Text>
@@ -138,15 +139,13 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
               </Flex>
             </Flex>
 
-            <Flex
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="lg"
               direction="col"
               justify="center"
               gap={4}
-              rounded="xl"
-              bg="bpim-bg/40"
-              p={5}
-              border
-              borderColor="bpim-border/50"
             >
               {OSS_ITEMS.map(({ icon: Icon, titleKey, descKey }, i) => (
                 <Flex
@@ -157,21 +156,21 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   borderColor={i > 0 ? "bpim-border" : undefined}
                   pt={i > 0 ? 4 : undefined}
                 >
-                  <Flex
+                  <Swatch
+                    display="flex"
+                    paint="success"
                     mt={1}
                     h={5}
                     w={5}
                     shrink={0}
                     align="center"
                     justify="center"
-                    rounded="full"
-                    bg="emerald-400"
                     tone="inverse"
                   >
                     <Box asChild h={3} w={3}>
                       <Icon />
                     </Box>
-                  </Flex>
+                  </Swatch>
                   <Flex direction="col" gap={1}>
                     <Text as="p" textStyle="heading" tone="default">
                       {t(titleKey)}
@@ -182,7 +181,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   </Flex>
                 </Flex>
               ))}
-            </Flex>
+            </Surface>
           </Grid>
         </DashCard>
       </Box>

@@ -33,6 +33,7 @@ import {
 import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface SocialProvider {
@@ -174,30 +175,22 @@ function LinkedAccountsList() {
     <>
       <Flex direction="col" gap={3}>
         {errorMessage && (
-          <Box
+          <Surface
+            variant="danger"
+            padding="lg"
             role="alert"
-            rounded="lg"
-            border
-            borderColor="bpim-danger/30"
-            bg="bpim-danger/8"
-            px={4}
-            py={3}
             textStyle="bodyStrong"
             tone="danger"
           >
             {errorMessage}
-          </Box>
+          </Surface>
         )}
-        <Flex
+        <Surface
+          display="flex"
+          padding="lg"
           align="center"
           justify="between"
           gap={4}
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/40"
-          px={4}
-          py={3}
         >
           <Flex minW={0} direction="col">
             <Flex
@@ -244,22 +237,18 @@ function LinkedAccountsList() {
               </Box>
             )}
           </Flex>
-        </Flex>
+        </Surface>
 
         {SOCIAL_PROVIDERS.map((provider) => {
           const isLinked = linkedIds.has(provider.providerId);
           return (
-            <Flex
+            <Surface
+              display="flex"
+              padding="lg"
               key={provider.providerId}
               align="center"
               justify="between"
               gap={4}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/40"
-              px={4}
-              py={3}
             >
               <Flex
                 as="span"
@@ -294,20 +283,11 @@ function LinkedAccountsList() {
                   </Box>
                 )}
               </Flex>
-            </Flex>
+            </Surface>
           );
         })}
 
-        <Flex
-          direction="col"
-          gap={2}
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface-2/40"
-          px={4}
-          py={3}
-        >
+        <Surface display="flex" padding="lg" direction="col" gap={2}>
           <Flex align="center" gap={2} tone="primary">
             <Box as={ShieldCheck} h={4} w={4} />
             <Text textStyle="heading">
@@ -347,7 +327,7 @@ function LinkedAccountsList() {
               </Link>
             </Box>
           </Flex>
-        </Flex>
+        </Surface>
       </Flex>
 
       {emailModal && (

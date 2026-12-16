@@ -9,6 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
@@ -42,16 +43,12 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
   };
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="sm"
       align="center"
       justify="between"
       gap={3}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/60"
-      px={3}
-      py={2}
     >
       <Flex minW={0} flex={1} align="center" gap={2}>
         {isEditingName ? (
@@ -116,7 +113,7 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
           <Box as={Trash2} h={3.5} w={3.5} />
         </Button>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

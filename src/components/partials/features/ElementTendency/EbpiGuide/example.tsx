@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 /** 説明用の譜面。share は難しさのうち皿が占める割合、weight は eBPI での重み（0 は対象外） */
@@ -18,12 +20,12 @@ const ROW =
 /** 譜面ごとの、皿が占める割合と、それで決まる重み */
 export function ShareChart() {
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="tint"
+      padding="md"
       direction="col"
       gap={2}
-      rounded="lg"
-      bg="bpim-surface-2"
-      p={3}
       textStyle="body"
     >
       <Box tone="muted" className={ROW}>
@@ -38,20 +40,23 @@ export function ShareChart() {
             譜面{name}
           </Text>
           <Flex as="span" align="center" gap={2}>
-            <Text
+            <Swatch
+              as="span"
+              paint="track"
+              shape="bar"
               h={3}
               flex={1}
               overflow="hidden"
-              rounded="sm"
-              bg="bpim-overlay"
             >
-              <Text
+              <Swatch
+                as="span"
+                paint="primary"
+                shape="square"
                 display="block"
                 h="full"
-                bg="bpim-primary"
                 style={{ width: `${share}%` }}
               />
-            </Text>
+            </Swatch>
             <Text w={8} textAlign="right" numeric tone="default">
               {share}%
             </Text>
@@ -69,7 +74,7 @@ export function ShareChart() {
           </Text>
         </div>
       ))}
-    </Flex>
+    </Surface>
   );
 }
 
@@ -126,7 +131,7 @@ function AverageBar({
 /** 同じスコアでも、曲の数え方で総合 BPI と eBPI が変わることを見せる */
 export function AverageComparison() {
   return (
-    <Flex direction="col" gap={4} rounded="lg" bg="bpim-surface-2" p={3}>
+    <Surface display="flex" variant="tint" padding="md" direction="col" gap={4}>
       <AverageBar
         label="総合BPI"
         note="どの譜面も同じ重み"
@@ -137,6 +142,6 @@ export function AverageComparison() {
         note="皿の割合が大きい譜面ほど重い"
         weightOf={(c) => c.weight}
       />
-    </Flex>
+    </Surface>
   );
 }

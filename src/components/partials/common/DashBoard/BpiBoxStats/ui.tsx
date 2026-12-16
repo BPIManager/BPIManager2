@@ -20,6 +20,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ExtendedBpiBoxStatsItem extends BpiBoxStatsItem {
@@ -64,16 +66,13 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
   const d = payload[0].payload as ChartDataPoint;
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="md"
       direction="col"
       gap={2}
       minW={45}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      p={3}
-      shadow="xl"
     >
       <Text as="p" textStyle="label" tone="muted">
         {label}
@@ -105,7 +104,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           value={d.min}
           color="text-bpim-success"
         />
-        <Box h="px" w="full" bg="bpim-overlay/60" />
+        <Swatch paint="track" shape="square" h="px" w="full" />
         <Flex align="center" justify="between" gap={4}>
           <Text textStyle="label" tone="warning">
             {t("dashboard.bpiBoxStats.efficiency")}
@@ -119,7 +118,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           {t("dashboard.songUnit")}
         </Text>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 
@@ -242,12 +241,12 @@ const BpiBoxStatsChart = ({
                     transition="opacity"
                     opacity={visible.median ? 100 : 40}
                   >
-                    <Text
+                    <Swatch
+                      as="span"
+                      paint="primary"
                       display="inline-block"
                       h={2}
                       w={2}
-                      rounded="full"
-                      bg="bpim-primary"
                     />{" "}
                     {t("dashboard.bpiBoxStats.periodBpi")}
                   </Flex>

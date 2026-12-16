@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface DailyBatchNoticeProps {
@@ -60,20 +61,19 @@ const DailyBatchNotice = ({
         gap={{ base: 4, md: 8 }}
       >
         <Flex flex={1} align="center" gap={4}>
-          <Flex
+          <Surface
+            display="flex"
+            variant="accent"
+            shape="pill"
             h={{ base: 10, md: 12 }}
             w={{ base: 10, md: 12 }}
             shrink={0}
             align="center"
             justify="center"
-            rounded="full"
-            border
-            borderColor="blue-700/50"
-            bg="bpim-primary-dim/60"
             tone="primary"
           >
             <Box as={Info} h={{ base: 5, md: 6 }} w={{ base: 5, md: 6 }} />
-          </Flex>
+          </Surface>
 
           <Flex direction="col" gap={1} flex={1}>
             <Flex wrap="wrap" align="center" gap={3}>

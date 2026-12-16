@@ -4,6 +4,7 @@ import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Row = { note: Note; judged: JudgedNote; screenLane: number | null };
@@ -34,13 +35,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
     t("videoAnalysis.browser.offset"),
   ];
   return (
-    <Box
-      maxH="[70vh]"
-      overflow="auto"
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-    >
+    <Surface variant="outline" maxH="[70vh]" overflow="auto">
       <Box asChild w="full" borderCollapse="collapse" textStyle="body" numeric>
         <table>
           <Box asChild position="sticky" top={0} bg="bpim-surface" tone="muted">
@@ -178,6 +173,6 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
           </tbody>
         </table>
       </Box>
-    </Box>
+    </Surface>
   );
 }

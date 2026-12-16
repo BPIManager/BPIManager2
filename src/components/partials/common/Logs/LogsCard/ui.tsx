@@ -10,6 +10,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const LogsCard = ({ log }: { log: UpdateLog }) => {
@@ -35,26 +36,16 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
   return (
     <Box asChild display="block" mb={4} group>
       <Link href={linkHref}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="sunken"
+          padding="lg"
+          interactive
           direction="col"
           gap={3}
           position="relative"
           overflow="hidden"
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-bg"
-          p={4}
-          transition="all"
-          duration={200}
           cursor="pointer"
-          _hover={{
-            translateY: -0.5,
-            borderColor: "bpim-primary",
-            bg: "bpim-bg",
-            shadow: "lg",
-            shadowColor: "bpim-primary/10",
-          }}
         >
           <Flex align="start" justify="between">
             <Flex direction="col" gap={0}>
@@ -85,15 +76,12 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               </Flex>
             </Flex>
 
-            <Flex
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="sm"
               align="center"
               gap={2}
-              px={3}
-              py={1}
-              rounded="md"
-              bg="bpim-bg"
-              border
-              borderColor="bpim-border"
             >
               <Box as={ListMusic} w={3.5} h={3.5} tone="muted" />
               <Text textStyle="heading" tone="default">
@@ -102,7 +90,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               <Text textStyle="label" tone="subtle">
                 SONGS
               </Text>
-            </Flex>
+            </Surface>
           </Flex>
 
           <Box asChild>
@@ -115,15 +103,14 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             </Text>
             <Grid cols={{ base: 1, md: 2 }} gap={2}>
               {log.topScores.map((score, i) => (
-                <Flex
+                <Surface
+                  display="flex"
+                  variant="outline"
+                  padding="md"
                   key={i}
                   align="center"
                   justify="between"
                   gap={3}
-                  p={2}
-                  rounded="sm"
-                  border
-                  borderColor="white/[0.02]"
                 >
                   <Text flex={1} textStyle="bodyStrong" tone="default" truncate>
                     {score.title}
@@ -136,11 +123,11 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                       {score.bpi.toFixed(1)}
                     </Box>
                   </Box>
-                </Flex>
+                </Surface>
               ))}
             </Grid>
           </Flex>
-        </Flex>
+        </Surface>
       </Link>
     </Box>
   );

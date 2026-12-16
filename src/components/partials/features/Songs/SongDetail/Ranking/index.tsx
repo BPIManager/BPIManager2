@@ -16,6 +16,7 @@ import RankingTabSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface RankingTabProps {
@@ -93,13 +94,7 @@ function RankingTab({ songId }: RankingTabProps) {
               title={<>まだランキングデータがありません</>}
             />
           ) : (
-            <Box
-              w="full"
-              overflow="hidden"
-              rounded="md"
-              border
-              borderColor="bpim-border"
-            >
+            <Surface variant="outline" w="full" overflow="hidden">
               <SongRankingTableHeader showDiff={showDiff} />
               <Box asChild overscroll="contain">
                 <List
@@ -115,7 +110,7 @@ function RankingTab({ songId }: RankingTabProps) {
                   style={{ height: "40svh" }}
                 />
               </Box>
-            </Box>
+            </Surface>
           )}
         </>
       )}

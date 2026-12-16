@@ -13,6 +13,7 @@ import {
 } from "@/lib/videoAnalysis/analysis/summary";
 import { knownScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 type Props = { result: PlaybackResult };
@@ -121,7 +122,7 @@ export default function TallySection({ result }: Props) {
           ))}
         </Flex>
       )}
-      <Box overflowX="auto" rounded="lg" border borderColor="bpim-border">
+      <Surface variant="outline" overflowX="auto">
         <Box
           asChild
           w="full"
@@ -201,7 +202,7 @@ export default function TallySection({ result }: Props) {
             </tbody>
           </table>
         </Box>
-      </Box>
+      </Surface>
     </Flex>
   );
 }

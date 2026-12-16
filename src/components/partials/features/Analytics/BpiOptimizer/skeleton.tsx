@@ -1,20 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BpiOptimizerSkeleton = () => (
   <Flex direction="col" gap={3}>
     {Array.from({ length: 5 }).map((_, i) => (
-      <Flex
-        key={i}
-        align="center"
-        gap={3}
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        p={3}
-      >
+      <Surface display="flex" padding="md" key={i} align="center" gap={3}>
         <Box asChild h={7} w={7} shrink={0}>
           <Skeleton shape="circle" />
         </Box>
@@ -34,7 +26,7 @@ const BpiOptimizerSkeleton = () => (
             <Skeleton />
           </Box>
         </Flex>
-      </Flex>
+      </Surface>
     ))}
   </Flex>
 );

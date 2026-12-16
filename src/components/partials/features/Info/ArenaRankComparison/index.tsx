@@ -18,6 +18,8 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function ArenaRankComparison({
@@ -135,20 +137,19 @@ function ArenaRankComparison({
                   {entry.rank}
                 </Flex>
 
-                <Box
+                <Swatch
+                  paint="track"
+                  shape="bar"
                   position="relative"
                   h={4}
                   overflow="hidden"
-                  rounded="sm"
-                  bg="bpim-surface-2"
                 >
                   {!isLoading && off > 0 && (
-                    <Box
+                    <Surface
+                      variant="tint"
                       position="absolute"
                       insetY={0}
                       left={0}
-                      rounded="sm"
-                      bg="bpim-muted/30"
                       style={{ width: `${offPct}%` }}
                     />
                   )}
@@ -166,7 +167,7 @@ function ArenaRankComparison({
                       }}
                     />
                   )}
-                </Box>
+                </Swatch>
 
                 <Text
                   textAlign="right"
@@ -201,15 +202,11 @@ function ArenaRankComparison({
           })}
         </Flex>
       )}
-      <Flex
+      <Surface
+        display="flex"
+        padding="sm"
         align="center"
         gap={2}
-        rounded="lg"
-        border
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        px={3}
-        py={2}
         textStyle="body"
         tone="muted"
       >
@@ -217,7 +214,7 @@ function ArenaRankComparison({
           <AlertCircleIcon size={12} />
         </Box>
         <span>{t("siteInfo.arenaCompare.note")}</span>
-      </Flex>
+      </Surface>
     </DashCard>
   );
 }

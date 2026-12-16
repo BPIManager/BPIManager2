@@ -14,6 +14,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const MCP_ENDPOINT_URL = `${SITE_URL}/api/mcp`;
@@ -148,13 +149,12 @@ function OAuthClientContent() {
       </Flex>
 
       {(clientInfo?.exists || issuedSecret) && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="outline"
+          padding="lg"
           direction="col"
           gap={3}
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-          p={4}
         >
           <Flex direction="col" gap={1}>
             <Text textStyle="bodyStrong" tone="muted">
@@ -228,7 +228,7 @@ function OAuthClientContent() {
               </Text>
             )}
           </Flex>
-        </Flex>
+        </Surface>
       )}
 
       <Flex wrap="wrap" gap={2}>

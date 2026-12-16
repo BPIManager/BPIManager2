@@ -4,6 +4,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const FeatureRow = ({
@@ -15,27 +17,20 @@ const FeatureRow = ({
   title: string;
   description: string;
 }) => (
-  <Flex
-    align="start"
-    gap={3}
-    rounded="lg"
-    border
-    borderColor="bpim-border"
-    bg="bpim-surface/50"
-    p={3}
-  >
-    <Flex
+  <Surface display="flex" padding="md" align="start" gap={3}>
+    <Swatch
+      display="flex"
+      paint="primarySoft"
+      shape="bar"
       h={8}
       w={8}
       shrink={0}
       align="center"
       justify="center"
-      rounded="md"
-      bg="bpim-primary/10"
       tone="primary"
     >
       {icon}
-    </Flex>
+    </Swatch>
     <Flex gap={0.5} direction="col">
       <Text textStyle="heading" tone="default">
         {title}
@@ -44,36 +39,26 @@ const FeatureRow = ({
         {description}
       </Text>
     </Flex>
-  </Flex>
+  </Surface>
 );
 
 const AccessibleSection = () => {
   const { t } = useTranslation();
 
   return (
-    <Flex
-      direction="col"
-      gap={4}
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/30"
-      p={6}
-      backdropBlur="sm"
-    >
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
       <Flex align="center" gap={4}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="md"
           shrink={0}
           align="center"
           justify="center"
-          rounded="xl"
-          bg="bpim-primary/10"
-          p={3}
           tone="primary"
-          shadow="inner"
         >
           <Box as={Sparkles} h={6} w={6} />
-        </Flex>
+        </Surface>
         <div>
           <Text textStyle="label" tone="primary">
             {t("login.accessible.tag")}
@@ -105,7 +90,7 @@ const AccessibleSection = () => {
           description={t("login.accessible.feature3.desc")}
         />
       </Grid>
-    </Flex>
+    </Surface>
   );
 };
 

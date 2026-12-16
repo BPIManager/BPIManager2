@@ -8,6 +8,7 @@ import type { SavedComparison } from "@/types/analytics/saved";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const NAME_MAX_LENGTH = 50;
@@ -92,15 +93,7 @@ const SavedRow = ({
   };
 
   return (
-    <Flex
-      direction="col"
-      gap={2}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/60"
-      p={3}
-    >
+    <Surface display="flex" padding="md" direction="col" gap={2}>
       <Flex align="center" gap={2}>
         {editing ? (
           <>
@@ -177,7 +170,7 @@ const SavedRow = ({
           </Button>
         </Box>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

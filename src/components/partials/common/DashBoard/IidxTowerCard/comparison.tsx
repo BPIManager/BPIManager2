@@ -21,6 +21,8 @@ import CompareBar from "./CompareBar";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
@@ -109,21 +111,21 @@ function IidxTowerComparisonCard({
       >
         <DashCard padding="lg">
           <Flex gap={3} direction="col" align="center">
-            <Flex
+            <Swatch
+              display="flex"
+              paint="primarySoft"
               h={14}
               w={14}
               align="center"
               justify="center"
               overflow="hidden"
-              rounded="full"
-              bg="bpim-primary/10"
             >
               <LordiconAnimation
                 src="/lottie/ghost.json"
                 trigger="loop"
                 size={36}
               />
-            </Flex>
+            </Swatch>
             <Text as="h3" textStyle="title" tone="default">
               {t("dashboard.iidxTower.noData")}
             </Text>
@@ -174,13 +176,12 @@ function IidxTowerComparisonCard({
         ))}
       </Flex>
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="outline"
+        padding="lg"
         direction="col"
         gap={6}
-        rounded="xl"
-        border
-        borderColor="bpim-border"
-        p={4}
       >
         <Flex direction="col" gap={3}>
           <CompareBar
@@ -335,7 +336,7 @@ function IidxTowerComparisonCard({
             </ResponsiveContainer>
           </Box>
         )}
-      </Flex>
+      </Surface>
     </DashCard>
   );
 }

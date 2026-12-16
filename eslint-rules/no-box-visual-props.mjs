@@ -2,7 +2,7 @@
  * partials・pages で Box・Flex・Grid・Text に見た目の props を渡したら警告する（決定記録 0018）。
  * 画面側は並べ方と、文字の textStyle・tone・numeric・prose だけを選ぶ。面・余白・状態は部品に持たせる。
  */
-const BOX_MODULE = /\/ui\/complex\/layout\/box\/(box|flex|grid|text)$/;
+const BOX_MODULE = /\/ui\/complex\/(layout\/box\/(box|flex|grid|text)|layout\/surface\/surface|data\/swatch\/swatch)$/;
 
 const VISUAL = new Set(
   `p px py pt pr pb pl divideX divideY divideColor fontSize fontWeight fontFamily color leading italic

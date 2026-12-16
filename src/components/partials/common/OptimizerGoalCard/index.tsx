@@ -3,6 +3,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { journeyPct } from "@/utils/goals/progress";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
@@ -42,13 +43,12 @@ export const BpiJourneyBar = ({
 
   return (
     <Flex w="full" direction="col" gap={1.5}>
-      <Box
+      <Swatch
+        paint="track"
         position="relative"
         h={2}
         w="full"
         overflow="hidden"
-        rounded="full"
-        bg="bpim-muted/15"
       >
         <Box
           h="full"
@@ -58,7 +58,7 @@ export const BpiJourneyBar = ({
           bg={isAchieved ? "bpim-success" : "bpim-primary"}
           style={{ width: `${pct}%` }}
         />
-      </Box>
+      </Swatch>
       <Flex align="center" justify="between" gap={2}>
         {from !== undefined && (
           <Flex direction="col" align="start" gap={0.5}>

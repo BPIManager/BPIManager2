@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const RANKING_ROW_HEIGHT = 48;
@@ -155,19 +156,17 @@ export function SongRankingListRow({
 
       <Flex minW={0} align="center" gap={2}>
         {isPrivate ? (
-          <Flex
+          <Surface
+            display="flex"
+            shape="pill"
             h={6}
             w={6}
             shrink={0}
             align="center"
             justify="center"
-            rounded="full"
-            border
-            borderColor="bpim-border"
-            bg="bpim-surface-2/60"
           >
             <Box as={Lock} h={3} w={3} tone="muted" />
-          </Flex>
+          </Surface>
         ) : (
           <Box asChild h={6} w={6} shrink={0}>
             <Avatar frame="bordered">

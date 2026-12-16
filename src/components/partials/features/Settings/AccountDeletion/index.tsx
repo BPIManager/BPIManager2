@@ -6,6 +6,7 @@ import { useAccountDeletion } from "@/hooks/users/useAccountDeletion";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export default function AccountDeletionUi() {
@@ -24,15 +25,13 @@ export default function AccountDeletionUi() {
 
   return (
     <>
-      <Flex
+      <Surface
+        display="flex"
+        variant="danger"
+        padding="xl"
         mt={4}
         direction={{ base: "col", md: "row" }}
         gap={6}
-        rounded="xl"
-        border
-        borderColor="red-900/30"
-        bg="bpim-bg"
-        p={6}
         align={{ md: "center" }}
         justify={{ md: "between" }}
       >
@@ -54,7 +53,7 @@ export default function AccountDeletionUi() {
             {t("common.confirm")}
           </Button>
         </Box>
-      </Flex>
+      </Surface>
 
       <ActionConfirmDialog
         isOpen={isOpen}

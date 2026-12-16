@@ -7,6 +7,7 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface SongParamsInfo {
@@ -41,7 +42,7 @@ const ParamItem = ({
   value: string;
   badge?: string;
 }) => (
-  <Flex direction="col" gap={0.5} rounded="md" bg="bpim-surface-2" p={2}>
+  <Surface display="flex" variant="tint" padding="md" direction="col" gap={0.5}>
     <Flex as="span" align="center" gap={1} textStyle="body" tone="muted">
       {label}
       <HelpTooltip label={label}>{hint}</HelpTooltip>
@@ -54,7 +55,7 @@ const ParamItem = ({
     <Text textStyle="lead" numeric>
       {value}
     </Text>
-  </Flex>
+  </Surface>
 );
 
 const Group = ({

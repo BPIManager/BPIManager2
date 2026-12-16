@@ -5,6 +5,7 @@ import type { IIDXVersion } from "@/types/iidx/version";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export type DatasetSource = IIDXVersion | "self-best";
@@ -72,7 +73,7 @@ const DatasetPickerDrawer = ({
           )}
         </Flex>
 
-        <Box h="px" bg="bpim-border" />
+        <Swatch paint="rule" shape="square" h="px" />
 
         {REVERSED_VERSIONS.map((v) => (
           <Flex

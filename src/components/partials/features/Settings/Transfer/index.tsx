@@ -15,6 +15,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export default function TransferUi() {
@@ -96,15 +97,7 @@ export default function TransferUi() {
               {t("settings.transfer.dialogDesc")}
             </Text>
 
-            <Flex
-              direction="col"
-              gap={2}
-              rounded="md"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
-              p={3}
-            >
+            <Surface display="flex" padding="md" direction="col" gap={2}>
               <Text display="block" textStyle="bodyStrong" tone="muted">
                 {t("settings.transfer.migratableData")}
               </Text>
@@ -135,7 +128,7 @@ export default function TransferUi() {
                   {t("settings.transfer.noData")}
                 </Text>
               )}
-            </Flex>
+            </Surface>
 
             <Text as="p" textStyle="bodyStrong" tone="warning">
               {t("settings.transfer.overwriteWarning")}
