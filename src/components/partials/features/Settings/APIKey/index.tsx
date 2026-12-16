@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Key, Copy, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/setting-row";
 
 export default function ApiKeyUi() {
   const { keyInfo, generate, isLoading } = useApiKey();
@@ -44,16 +45,11 @@ export default function ApiKeyUi() {
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Key className="h-4 w-4" />
-          <span className="font-bold">{t("settings.apiKey.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
-          {t("settings.apiKey.desc")}
-        </p>
-      </div>
+    <SettingRow
+      icon={Key}
+      title={t("settings.apiKey.title")}
+      description={t("settings.apiKey.desc")}
+    >
 
       <div className="flex w-full flex-col gap-2 md:w-auto">
         <div className="flex w-full items-center md:w-112.5">
@@ -104,6 +100,6 @@ export default function ApiKeyUi() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </div>
+    </SettingRow>
   );
 }

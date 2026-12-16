@@ -5,6 +5,7 @@ import { Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LinkedAccountsModal from "@/components/partials/modal/LinkedAccounts";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/setting-row";
 
 /**
  * 設定画面の「連携アカウント」入口。一覧と操作は管理モーダルに置く。
@@ -14,19 +15,16 @@ export default function LinkedAccountsUi() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Link2 className="h-4 w-4" />
-          <span className="font-bold">{t("settings.linked.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">{t("settings.linked.desc")}</p>
-      </div>
+    <SettingRow
+      icon={Link2}
+      title={t("settings.linked.title")}
+      description={t("settings.linked.desc")}
+    >
       <Button className="h-9 shrink-0 rounded-lg px-6 font-bold" onClick={() => setIsOpen(true)}>
         {t("common.manage")}
       </Button>
 
       <LinkedAccountsModal open={isOpen} onOpenChange={setIsOpen} />
-    </div>
+    </SettingRow>
   );
 }

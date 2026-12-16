@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { Database, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/setting-row";
 
 export default function TransferUi() {
   const { fbUser } = useUser();
@@ -53,20 +54,19 @@ export default function TransferUi() {
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Database className="h-4 w-4" />
-          <span className="font-bold">{t("settings.transfer.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
+    <SettingRow
+      icon={Database}
+      title={t("settings.transfer.title")}
+      description={
+        <>
           {t("settings.transfer.desc")}
-        </p>
-        <div className="mt-1 flex flex-col gap-0.5 text-2xs text-bpim-warning leading-relaxed">
-          <span>{t("settings.transfer.warning1")}</span>
-          <span>{t("settings.transfer.warning2")}</span>
-        </div>
-      </div>
+          <span className="flex flex-col gap-0.5 pt-1 text-bpim-warning">
+            <span>{t("settings.transfer.warning1")}</span>
+            <span>{t("settings.transfer.warning2")}</span>
+          </span>
+        </>
+      }
+    >
 
       <Button
         variant="outline"
@@ -130,6 +130,6 @@ export default function TransferUi() {
         }
         confirmLabel={foundVersions.length > 0 ? t("settings.transfer.sync") : t("settings.transfer.cannotProceed")}
       />
-    </div>
+    </SettingRow>
   );
 }

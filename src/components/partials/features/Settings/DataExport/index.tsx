@@ -22,6 +22,7 @@ import {
   ExportField,
 } from "@/hooks/export/useDataExport";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/setting-row";
 
 export default function DataExportUi() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,14 +48,11 @@ export default function DataExportUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <FileArchive className="h-4 w-4" />
-            <span className="font-bold">{t("settings.export.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">{t("settings.export.desc")}</p>
-        </div>
+      <SettingRow
+        icon={FileArchive}
+        title={t("settings.export.title")}
+        description={t("settings.export.desc")}
+      >
         <Button
           variant="outline"
           onClick={() => setIsOpen(true)}
@@ -63,7 +61,7 @@ export default function DataExportUi() {
           <Download className="h-4 w-4" />
           {t("settings.export.title")}
         </Button>
-      </div>
+      </SettingRow>
 
       <Dialog
         open={isOpen}

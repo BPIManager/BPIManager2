@@ -18,6 +18,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import ThemeBackgroundSettings from "./ThemeBackgroundSettings";
 import { v34BgStore } from "@/hooks/v34/useV34Background";
 import { v20BgStore } from "@/hooks/v20/useV20Background";
+import SettingRow from "@/components/ui/complex/setting-row";
 
 const GAMING_THEME_IDS: ThemeId[] = [
   "dark-abyss",
@@ -72,32 +73,31 @@ export default function ThemeSettingsUi() {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <Palette className="h-4 w-4" />
-            <span className="font-bold">{t("settings.theme.title")}</span>
-          </div>
-          <p className="text-sm text-bpim-muted">
+      <SettingRow
+        icon={Palette}
+        title={t("settings.theme.title")}
+        description={
+          <>
             {t("settings.theme.desc")}
-          </p>
-          {currentTheme && (
-            <div className="mt-1 flex items-center gap-2 text-xs text-bpim-muted">
-              <span
-                className="inline-block h-3 w-3 rounded-full border border-bpim-border"
-                style={{ background: currentTheme.preview.primary }}
-              />
-              <span>{currentTheme.label}</span>
-              {currentFontLabel && (
-                <>
-                  <span className="text-bpim-border">·</span>
-                  <Type className="h-3 w-3" />
-                  <span>{currentFontLabel}</span>
-                </>
-              )}
-            </div>
-          )}
-        </div>
+            {currentTheme && (
+              <span className="pt-1 flex items-center gap-2 text-xs text-bpim-muted">
+                <span
+                  className="inline-block h-3 w-3 rounded-full border border-bpim-border"
+                  style={{ background: currentTheme.preview.primary }}
+                />
+                <span>{currentTheme.label}</span>
+                {currentFontLabel && (
+                  <>
+                    <span className="text-bpim-border">·</span>
+                    <Type className="h-3 w-3" />
+                    <span>{currentFontLabel}</span>
+                  </>
+                )}
+              </span>
+            )}
+          </>
+        }
+      >
         <Button
           variant="outline"
           onClick={() => setIsOpen(true)}
@@ -106,7 +106,7 @@ export default function ThemeSettingsUi() {
           <Palette className="h-4 w-4" />
           {t("settings.theme.customize")}
         </Button>
-      </div>
+      </SettingRow>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-[90vw] sm:max-w-2xl border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
