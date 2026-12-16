@@ -202,24 +202,26 @@ const ImageUploadModal = ({
             w="full"
             overflow="hidden"
           >
-            <Box asChild mx="auto">
-              <ReactCrop
-                data-vaul-no-drag
-                crop={crop}
-                onChange={(c) => setCrop(c)}
-                aspect={spec.aspect}
-                circularCrop={kind === "avatar"}
-              >
-                <Box asChild maxH={100} objectFit="contain">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
-                  <img
-                    ref={imgRef}
-                    alt="Crop preview"
-                    src={imgSrc}
-                    onLoad={onImageLoad}
-                  />
-                </Box>
-              </ReactCrop>
+            {/* ReactCrop は data 属性を DOM に出さないので、包む要素でドロワーのスワイプを止める */}
+            <Box data-vaul-no-drag>
+              <Box asChild mx="auto">
+                <ReactCrop
+                  crop={crop}
+                  onChange={(c) => setCrop(c)}
+                  aspect={spec.aspect}
+                  circularCrop={kind === "avatar"}
+                >
+                  <Box asChild maxH={100} objectFit="contain">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
+                    <img
+                      ref={imgRef}
+                      alt="Crop preview"
+                      src={imgSrc}
+                      onLoad={onImageLoad}
+                    />
+                  </Box>
+                </ReactCrop>
+              </Box>
             </Box>
           </Surface>
         )}
