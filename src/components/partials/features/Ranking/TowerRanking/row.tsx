@@ -45,7 +45,7 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       ) : (
         <Avatar className="h-7 w-7 shrink-0 border border-bpim-border">
           <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-          <AvatarFallback className="text-[10px]">
+          <AvatarFallback className="text-2xs">
             {entry.userName.slice(0, 2)}
           </AvatarFallback>
         </Avatar>
@@ -61,13 +61,13 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
           {isPrivate ? "非公開ユーザー" : entry.userName}
         </span>
         {!isPrivate && entry.iidxId && (
-          <span className="text-[10px] text-bpim-muted">{entry.iidxId}</span>
+          <span className="text-2xs text-bpim-muted">{entry.iidxId}</span>
         )}
       </div>
 
       <div className="flex items-center gap-1 shrink-0">
         <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+          <span className="text-2xs text-bpim-muted leading-none mb-0.5">
             合計
           </span>
           <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-border bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-text">
@@ -75,7 +75,7 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
           </div>
         </div>
         <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+          <span className="text-2xs text-bpim-muted leading-none mb-0.5">
             鍵盤
           </span>
           <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-primary bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-primary">
@@ -83,7 +83,7 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
           </div>
         </div>
         <div className="flex flex-col items-center">
-          <span className="text-[9px] text-bpim-muted leading-none mb-0.5">
+          <span className="text-2xs text-bpim-muted leading-none mb-0.5">
             スクラッチ
           </span>
           <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-warning bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-warning">

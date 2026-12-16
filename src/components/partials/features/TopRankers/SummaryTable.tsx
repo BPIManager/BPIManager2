@@ -109,7 +109,7 @@ const Legend = ({
       {items.map((seg) => (
         <span
           key={seg.key}
-          className="flex items-center gap-1 text-[10px] font-bold text-bpim-muted"
+          className="flex items-center gap-1 text-2xs font-bold text-bpim-muted"
         >
           <span
             className="h-2 w-2 rounded-full"

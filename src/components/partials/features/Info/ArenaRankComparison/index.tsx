@@ -70,17 +70,17 @@ function ArenaRankComparison({
       ) : (
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-[48px_1fr_52px_52px_52px] gap-x-3 px-1">
-            <span className="text-[8px] font-bold uppercase text-bpim-muted">
+            <span className="text-2xs font-bold uppercase text-bpim-muted">
               {t("siteInfo.arenaCompare.rank")}
             </span>
-            <span className="text-[9px] font-bold uppercase text-bpim-muted" />
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            <span className="text-2xs font-bold uppercase text-bpim-muted" />
+            <span className="text-right text-2xs font-bold uppercase text-bpim-muted">
               BPIM2
             </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            <span className="text-right text-2xs font-bold uppercase text-bpim-muted">
               {t("siteInfo.arenaCompare.allPlayers")}
             </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            <span className="text-right text-2xs font-bold uppercase text-bpim-muted">
               {t("siteInfo.arenaCompare.coverage")}
             </span>
           </div>
@@ -99,7 +99,7 @@ function ArenaRankComparison({
                 className="grid grid-cols-[48px_1fr_52px_52px_52px] items-center gap-x-3"
               >
                 <span
-                  className="inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-black"
+                  className="inline-flex items-center justify-center rounded px-1.5 py-0.5 text-2xs font-black"
                   style={{
                     backgroundColor: color.bg,
                     color: color.text,

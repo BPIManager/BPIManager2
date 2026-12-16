@@ -13,7 +13,7 @@ const BpiRankingList = ({
   reverse?: boolean;
 }) => (
   <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+    <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
       {title}
     </h3>
     <div className="flex flex-col gap-1.5">
@@ -22,17 +22,17 @@ const BpiRankingList = ({
         return (
           <div key={i} className="flex items-center gap-2">
             {!reverse && (
-              <span className="w-4 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+              <span className="w-4 shrink-0 text-right text-2xs font-bold text-bpim-muted">
                 {i + 1}
               </span>
             )}
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11px] font-bold text-bpim-text">
+                <span className="truncate text-xs font-bold text-bpim-text">
                   {song.title}
                 </span>
                 <span
-                  className="shrink-0 font-mono text-[11px] font-black"
+                  className="shrink-0 font-mono text-xs font-black"
                   style={{
                     color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
                   }}

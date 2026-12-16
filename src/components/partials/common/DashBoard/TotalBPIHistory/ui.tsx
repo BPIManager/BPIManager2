@@ -70,7 +70,7 @@ const HistoryTooltip = ({
   return (
     <div className="min-w-50 max-w-75 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
       <div className="flex flex-col gap-1">
-        <p className="text-[10px] font-bold text-bpim-muted">{label}</p>
+        <p className="text-2xs font-bold text-bpim-muted">{label}</p>
 
         {isComparison ? (
           <>
@@ -92,7 +92,7 @@ const HistoryTooltip = ({
             </div>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-bpim-muted">{t("dashboard.bpiHistory.diff")}</span>
+              <span className="text-2xs text-bpim-muted">{t("dashboard.bpiHistory.diff")}</span>
               <span
                 className={cn(
                   "font-mono text-xs font-bold",
@@ -112,14 +112,14 @@ const HistoryTooltip = ({
               <p className="text-sm font-bold text-bpim-primary">
                 {t("dashboard.bpiHistory.totalBpi")}: {data.myBpi?.toFixed(2)}
               </p>
-              <span className="text-[10px] text-bpim-muted">
+              <span className="text-2xs text-bpim-muted">
                 {t("dashboard.bpiHistory.cumulative")}: {data.count}{t("dashboard.songUnit")}
               </span>
             </div>
             {data.updateCount > 0 && (
               <>
                 <div className="my-2 h-px w-full bg-bpim-overlay/60" />
-                <p className="text-[10px] font-bold text-bpim-success">
+                <p className="text-2xs font-bold text-bpim-success">
                   UPDATED: {data.updateCount} items
                 </p>
                 <div className="flex max-h-30 w-full flex-col gap-1 overflow-y-auto pr-1">
@@ -127,10 +127,10 @@ const HistoryTooltip = ({
                     const bpiDiff = song.newBpi - (song.prevBpi ?? song.newBpi);
                     return (
                       <div key={idx} className="flex flex-col">
-                        <p className="text-[10px] text-bpim-text/70">
+                        <p className="text-2xs text-bpim-text/70">
                           • {song.title}
                         </p>
-                        <div className="flex items-center gap-1 pl-2.5 font-mono text-[10px] text-bpim-muted">
+                        <div className="flex items-center gap-1 pl-2.5 font-mono text-2xs text-bpim-muted">
                           <span>
                             {song.prevExScore ?? "-"} → {song.newExScore}
                           </span>
@@ -298,7 +298,7 @@ const TotalBpiHistoryChart = ({
           >
             <ChartSplineIcon className="size-4" />
           </Button>
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
               <button
                 key={value}

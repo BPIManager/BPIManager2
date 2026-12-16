@@ -230,7 +230,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           Period
         </label>
         <div className="flex rounded-lg border border-bpim-border overflow-hidden">
@@ -254,7 +254,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           Type
         </label>
         <div className="flex rounded-lg border border-bpim-border overflow-hidden">

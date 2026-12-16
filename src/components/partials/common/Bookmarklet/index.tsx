@@ -80,7 +80,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
           <div className="flex flex-col gap-4">
-            <div className="flex gap-3 rounded-lg border border-bpim-warning/30 bg-bpim-warning/10 p-4 text-[13px] leading-relaxed text-bpim-text">
+            <div className="flex gap-3 rounded-lg border border-bpim-warning/30 bg-bpim-warning/10 p-4 text-sm leading-relaxed text-bpim-text">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-bpim-warning" />
               <div className="space-y-2">
                 <p>{t("import.bookmarklet.warning.main")}</p>
@@ -101,7 +101,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
               </div>
             </div>
 
-            <p className="text-[13px] leading-relaxed text-bpim-muted">
+            <p className="text-sm leading-relaxed text-bpim-muted">
               {t("import.bookmarklet.desc")}
             </p>
 
@@ -109,9 +109,9 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
               {steps.map((text, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-[13px] leading-relaxed text-bpim-text"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
                     {i + 1}
                   </span>
                   <div className="pt-0.5">{text}</div>
@@ -121,7 +121,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
 
             <div className="mt-2 flex flex-col gap-4 border-t border-bpim-border pt-4">
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+                <label className="text-2xs font-bold uppercase tracking-wider text-bpim-muted">
                   {t("import.bookmarklet.codeLabel")}
                 </label>
                 <div className="flex items-center gap-2">
@@ -129,7 +129,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                     readOnly
                     value={BOOKMARKLET_CODE}
                     onFocus={(e) => e.target.select()}
-                    className="min-w-0 flex-1 rounded-md border border-bpim-border bg-bpim-surface px-3 py-2 font-mono text-[11px] text-bpim-muted outline-none focus:border-bpim-primary/50"
+                    className="min-w-0 flex-1 rounded-md border border-bpim-border bg-bpim-surface px-3 py-2 font-mono text-xs text-bpim-muted outline-none focus:border-bpim-primary/50"
                   />
                   <CopyCodeButton />
                 </div>
@@ -143,7 +143,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                       <MousePointer2 className="h-3.5 w-3.5 text-bpim-primary" />
                       {t("import.bookmarklet.dragLabel")}
                     </div>
-                    <p className="text-[11px] text-bpim-muted">
+                    <p className="text-xs text-bpim-muted">
                       {t("import.bookmarklet.dragHint")}
                     </p>
                   </div>

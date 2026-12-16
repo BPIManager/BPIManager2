@@ -74,10 +74,10 @@ const BpiBoxHelpContent = () => {
         </ul>
       </section>
 
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
+      <section className="bg-bpim-overlay/40 p-2 rounded text-2xs">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>
       </section>
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px] space-y-1.5">
+      <section className="bg-bpim-overlay/40 p-2 rounded text-2xs space-y-1.5">
         <p className="flex items-start gap-1">
           <span className="text-bpim-danger font-bold">※</span>
           <span className="font-bold border-b border-bpim-danger/50">

@@ -79,7 +79,7 @@ const CompareVersionConfig = ({
         {showVersionPicker && (
           <>
             <p
-              className="mb-2 px-1 text-[10px] font-bold tracking-[0.2em] uppercase"
+              className="mb-2 px-1 text-2xs font-bold tracking-[0.2em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.topSongs.compareVersionLabel")}

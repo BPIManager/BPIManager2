@@ -44,7 +44,7 @@ const PrivacyStatusCard = ({
         </span>
         {label}
       </div>
-      <span className="text-[10px] text-bpim-muted leading-none mt-1">
+      <span className="text-2xs text-bpim-muted leading-none mt-1">
         {description}
       </span>
     </div>
@@ -61,7 +61,7 @@ const PrivacySection = () => {
           <ShieldCheck className="h-6 w-6" />
         </div>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <span className="text-2xs font-black uppercase tracking-[0.25em] text-bpim-primary/80">
             {t("login.privacy.tag")}
           </span>
           <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
@@ -75,7 +75,7 @@ const PrivacySection = () => {
       </p>
 
       <div className="flex flex-col gap-3">
-        <div className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted/70 ml-1">
+        <div className="text-2xs font-bold uppercase tracking-wider text-bpim-muted/70 ml-1">
           {t("login.privacy.states")}
         </div>
         <div className="grid gap-3 sm:grid-cols-2">

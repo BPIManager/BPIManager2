@@ -90,17 +90,17 @@ const FetchErrorState = ({
         </p>
 
         {status && (
-          <code className="mt-2 rounded bg-bpim-danger/10 px-2 py-0.5 font-mono text-[10px] font-bold text-bpim-danger">
+          <code className="mt-2 rounded bg-bpim-danger/10 px-2 py-0.5 font-mono text-2xs font-bold text-bpim-danger">
             HTTP {status}
           </code>
         )}
 
         {errorDetail && (
           <div className="mt-4 w-full text-left">
-            <label className="mb-1 ml-1 block text-[10px] font-bold uppercase tracking-wider text-bpim-subtle">
+            <label className="mb-1 ml-1 block text-2xs font-bold uppercase tracking-wider text-bpim-subtle">
               Error Details:
             </label>
-            <pre className="max-h-50 w-full overflow-y-auto whitespace-pre-wrap break-all rounded-md border border-bpim-border bg-bpim-bg/40 p-4 font-mono text-[10px] text-bpim-muted scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+            <pre className="max-h-50 w-full overflow-y-auto whitespace-pre-wrap break-all rounded-md border border-bpim-border bg-bpim-bg/40 p-4 font-mono text-2xs text-bpim-muted scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
               {errorDetail}
             </pre>
           </div>

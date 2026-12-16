@@ -30,7 +30,7 @@ export default function AccountDeletionUi() {
           <p className="text-sm text-bpim-muted">
             {t("settings.deletion.desc")}
           </p>
-          <p className="text-[10px] text-bpim-muted italic">
+          <p className="text-2xs text-bpim-muted italic">
             {t("settings.deletion.irreversible")}
           </p>
         </div>

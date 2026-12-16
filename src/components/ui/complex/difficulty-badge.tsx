@@ -21,7 +21,7 @@ function DifficultyBadge({
   const sizeClass =
     size === "md"
       ? "text-xs px-2 py-0.5 gap-1"
-      : "text-[10px] px-1.5 py-0.5 gap-1";
+      : "text-2xs px-1.5 py-0.5 gap-1";
   return (
     <span
       className={`inline-flex items-center rounded font-bold border ${sizeClass} ${color}`}

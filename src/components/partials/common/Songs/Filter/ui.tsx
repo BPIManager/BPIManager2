@@ -274,7 +274,7 @@ const SongFilterBar = ({
           {advancedCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bpim-primary px-1 text-[10px] font-bold leading-none text-white"
+              className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bpim-primary px-1 text-2xs font-bold leading-none text-white"
             >
               {advancedCount}
             </span>
@@ -310,7 +310,7 @@ const SongFilterBar = ({
       {withRivals === "full" && (
         <div className="flex gap-6 flex-wrap mt-3 pt-3 border-t border-bpim-border">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("filter.playState")}
             </span>
             <div className="flex items-center gap-4">

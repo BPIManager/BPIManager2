@@ -43,7 +43,7 @@ const RivalFilter = ({
     <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 lg:flex-row lg:items-start lg:gap-10">
       {lists && lists.length > 0 && onChangeListId && (
         <div className="flex flex-col gap-2.5">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             List
           </span>
           <Select
@@ -70,7 +70,7 @@ const RivalFilter = ({
         </div>
       )}
       <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           Level
         </span>
         <div className="flex flex-wrap gap-4">
@@ -94,7 +94,7 @@ const RivalFilter = ({
       </div>
 
       <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           Difficulty
         </span>
         <div className="flex flex-wrap gap-4">
@@ -118,7 +118,7 @@ const RivalFilter = ({
       </div>
 
       <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           Sort
         </span>
         <div className="flex flex-wrap gap-4">

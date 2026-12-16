@@ -204,7 +204,7 @@ function OAuthClientContent() {
               )}
             </div>
             {issuedSecret && (
-              <p className="text-[10px] font-bold text-bpim-warning">
+              <p className="text-2xs font-bold text-bpim-warning">
                 {t("settings.oauthClient.warning")}
               </p>
             )}

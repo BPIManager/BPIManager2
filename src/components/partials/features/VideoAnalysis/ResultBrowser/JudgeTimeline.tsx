@@ -166,7 +166,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
       </div>
 
       <div className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 gap-y-1">
-        <div className="flex flex-col justify-between py-1 text-right text-[11px] text-bpim-muted">
+        <div className="flex flex-col justify-between py-1 text-right text-xs text-bpim-muted">
           <span>FAST</span>
           <span>±0</span>
           <span>SLOW</span>
@@ -210,7 +210,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
           )}
         </div>
 
-        <div className="flex flex-col justify-end pb-0.5 text-right text-[11px] text-bpim-muted">{t("videoAnalysis.timeline.notes")}</div>
+        <div className="flex flex-col justify-end pb-0.5 text-right text-xs text-bpim-muted">{t("videoAnalysis.timeline.notes")}</div>
         <div className="relative">
           <svg
             viewBox={`0 0 ${VIEW_W} ${MEASURE_H}`}
@@ -264,7 +264,7 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
         </div>
 
         <span aria-hidden />
-        <div className="relative h-4 font-mono text-[11px] text-bpim-muted" aria-hidden>
+        <div className="relative h-4 font-mono text-xs text-bpim-muted" aria-hidden>
           {ticks.map((m) => (
             <span key={m} className="absolute -translate-x-1/2" style={{ left: `${(((slot.get(m) ?? 0) + 0.5) / measures.length) * 100}%` }}>
               {m}

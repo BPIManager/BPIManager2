@@ -80,7 +80,7 @@ const PlanCard = (props: PlanCardProps) => {
           <Icon className="h-6 w-6" />
         </div>
         <div className="text-right">
-          <p className="text-[10px] font-black uppercase tracking-tighter text-bpim-muted">
+          <p className="text-2xs font-black uppercase tracking-tighter text-bpim-muted">
             {t("support.perMonth")}
           </p>
           <p className="text-xl font-black text-bpim-text">¥{price}</p>
@@ -148,7 +148,7 @@ const DonationSection = () => {
                 <Bitcoin className="h-4 w-4 text-bpim-primary" />
                 {t("support.crypto")}
               </div>
-              <div className="space-y-3 font-mono text-[11px]">
+              <div className="space-y-3 font-mono text-xs">
                 {(
                   [
                     {
@@ -211,7 +211,7 @@ const DonationSection = () => {
                   className="cursor-pointer w-full text-left rounded-lg bg-bpim-bg/50 p-4 border border-bpim-border hover:border-bpim-primary/50 hover:bg-bpim-primary/5 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-[11px] text-bpim-muted font-bold tracking-widest uppercase">
+                    <p className="text-xs text-bpim-muted font-bold tracking-widest uppercase">
                       {t("support.toAddress")}
                     </p>
                     <Copy className="h-3 w-3 text-bpim-muted group-hover:text-bpim-primary transition-colors" />
@@ -227,7 +227,7 @@ const DonationSection = () => {
                   <AlertCircle className="h-4 w-4" />
                   {t("support.roleTitle")}
                 </div>
-                <p className="text-[11px] leading-relaxed text-bpim-text/80">
+                <p className="text-xs leading-relaxed text-bpim-text/80">
                   {t("support.roleDesc")}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-4">
@@ -235,20 +235,20 @@ const DonationSection = () => {
                     href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
                   >
                     <ExternalLink className="h-3 w-3" /> {t("support.form")}
                   </a>
                   <a
                     href="https://twitter.com/BPIManager"
                     target="_blank"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
                   >
                     <XIcon className="h-3 w-3" /> @BPIManager
                   </a>
                   <a
                     href="mailto:msqkn310+bpim@gmail.com"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
                   >
                     <Mail className="h-3 w-3" /> Email
                   </a>

@@ -77,7 +77,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
               {song.difficulty} ☆{song.difficultyLevel}
             </span>
             {bpiGapPositive && (
-              <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0">
+              <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-2xs px-1.5 py-0">
                 {t("tickets.bpiBelowPre")}{song.bpiGap!.toFixed(1)}{t("tickets.bpiBelowSuf")}
               </Badge>
             )}
@@ -90,7 +90,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
               <button
                 type="button"
                 onClick={onOpenChart}
-                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-[10px] font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary"
+                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-2xs font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary"
               >
                 {t("tickets.viewChart")}
               </button>
@@ -100,7 +100,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 href={buildChartViewerUrl(song.textage, song.difficulty)!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-[10px] font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+                className="inline-flex rounded border border-bpim-border px-2 py-0.5 text-2xs font-bold bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
               >
                 Chart Viewer
               </a>
@@ -113,7 +113,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             {song.bpi != null ? song.bpi.toFixed(2) : t("tickets.notPlayed")}
           </span>
           {song.exScore != null && (
-            <span className="font-mono text-[11px] text-bpim-muted">
+            <span className="font-mono text-xs text-bpim-muted">
               EX: {song.exScore}
             </span>
           )}

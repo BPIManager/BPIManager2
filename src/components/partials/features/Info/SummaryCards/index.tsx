@@ -15,7 +15,7 @@ export function SummaryCard({
   const { t } = useTranslation();
   return (
     <DashCard>
-      <p className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted">
+      <p className="text-xs font-bold uppercase tracking-wider text-bpim-muted">
         {label}
       </p>
       <p className={`mt-1 text-3xl font-bold ${color}`}>

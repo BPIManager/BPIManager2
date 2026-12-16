@@ -26,7 +26,7 @@ const ArenaClassBadge = ({
   const isA1 = arenaClass === "A1";
 
   const padding = contained ? "px-3 py-1" : "px-1.5 py-0.5";
-  const fontSize = contained ? "text-sm" : "text-[9px]";
+  const fontSize = contained ? "text-sm" : "text-2xs";
 
   const badge = (
     <span

@@ -79,12 +79,12 @@ const BpiScaleBar = () => {
               }}
             >
               <span
-                className="font-mono text-[12px] font-bold leading-none"
+                className="font-mono text-xs font-bold leading-none"
                 style={{ color }}
               >
                 {bpi}
               </span>
-              <span className="whitespace-nowrap text-[12px] text-bpim-muted">
+              <span className="whitespace-nowrap text-xs text-bpim-muted">
                 {label}
               </span>
             </div>
@@ -106,7 +106,7 @@ const BpiCurveChart = () => {
           <h4 className="text-xs font-bold uppercase text-bpim-muted">
             {t("login.bpi.desc.title")}
           </h4>
-          <p className="mt-0.5 text-[10px] text-bpim-muted/60">
+          <p className="mt-0.5 text-2xs text-bpim-muted/60">
             {t("login.bpi.desc.sub")}
           </p>
         </div>
@@ -188,7 +188,7 @@ const BpiCurveChart = () => {
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-2 flex items-center gap-4 text-[10px]">
+      <div className="mt-2 flex items-center gap-4 text-2xs">
         <div className="flex items-center gap-1.5">
           <div className="h-px w-4 border-t-2 border-dashed border-bpim-muted/60" />
           <span className="text-bpim-muted">{t("login.bpi.chart.kaiden")}</span>
@@ -199,7 +199,7 @@ const BpiCurveChart = () => {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-bpim-surface-2/60 px-3 py-2.5 text-[10px]">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-bpim-surface-2/60 px-3 py-2.5 text-2xs">
         <div>
           <span className="text-bpim-muted">{t("login.bpi.diff.low")}</span>
           <span className="ml-1.5 font-bold text-bpim-text">+141点</span>
@@ -209,7 +209,7 @@ const BpiCurveChart = () => {
           <span className="text-bpim-muted">{t("login.bpi.diff.high")}</span>
           <span className="ml-1.5 font-bold text-bpim-warning">+3点</span>
         </div>
-        <span className="ml-auto text-[9px] italic text-bpim-muted/50">
+        <span className="ml-auto text-2xs italic text-bpim-muted/50">
           {t("login.bpi.exponential")}
         </span>
       </div>
@@ -267,7 +267,7 @@ const BpiExplainSection = () => {
                 >
                   {bpi}
                 </span>
-                <span className="text-[11px] leading-tight text-bpim-muted">
+                <span className="text-xs leading-tight text-bpim-muted">
                   {label}
                 </span>
               </div>

@@ -30,7 +30,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
     <div className="mt-3">
       <div className="mb-1.5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-bpim-muted">
+          <span className="text-2xs font-bold text-bpim-muted">
             {t("dashboard.arenaHistory.active.title")}
           </span>
           <HelpTooltip>
@@ -41,7 +41,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           </HelpTooltip>
         </div>
         {data?.prevFetchedAt && (
-          <span className="text-[9px] text-bpim-muted opacity-60">
+          <span className="text-2xs text-bpim-muted opacity-60">
             {t("dashboard.arenaHistory.active.interval")}
           </span>
         )}
@@ -63,7 +63,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
               </span>
               <span className={`ml-auto text-xs font-black tabular-nums ${cc}`}>
                 {isLoading ? "…" : count}
-                <span className="text-[9px] font-normal">
+                <span className="text-2xs font-normal">
                   {t("dashboard.arenaHistory.active.unit")}
                 </span>
               </span>

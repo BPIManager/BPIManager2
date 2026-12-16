@@ -36,7 +36,7 @@ export default function HelpTooltip({
           sideOffset={8}
           collisionPadding={16}
           // z-1010: Dialog(z-1005)の中で開いても手前に表示されるように
-          className="relative z-1010 w-[calc(100vw-2rem)] rounded-lg border border-bpim-border bg-bpim-surface text-[11px] leading-relaxed text-bpim-text outline-none duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 sm:w-80"
+          className="relative z-1010 w-[calc(100vw-2rem)] rounded-lg border border-bpim-border bg-bpim-surface text-xs leading-relaxed text-bpim-text outline-none duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 sm:w-80"
         >
           <div className="flex max-h-[min(80vh,var(--radix-popover-content-available-height))] flex-col gap-3 overflow-y-auto p-4 pr-8">
             {children}

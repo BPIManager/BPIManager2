@@ -80,13 +80,13 @@ const RivalSummaryCard = ({
             </div>
             <div className="flex items-center gap-2">
               <ArenaClassBadge arenaClass={arenaClass} size="sm" />
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <span className="font-mono text-2xs text-bpim-muted">
                 {formatIIDXId(iidxId || "")}
               </span>
             </div>
           </div>
           <div className="ml-auto text-right">
-            <span className="block text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+            <span className="block text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               Total BPI
             </span>
             <span className="font-mono text-base font-bold md:text-xl text-bpim-text">
@@ -96,7 +96,7 @@ const RivalSummaryCard = ({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between text-[11px] font-bold tracking-tight">
+          <div className="flex justify-between text-xs font-bold tracking-tight">
             <span className="text-bpim-primary">WIN: {stats.win}</span>
             <span className="text-bpim-muted uppercase">
               LOSE: {stats.lose}
@@ -118,13 +118,13 @@ const RivalSummaryCard = ({
             />
           </div>
 
-          <div className="flex justify-between text-[10px] font-bold text-bpim-muted">
+          <div className="flex justify-between text-2xs font-bold text-bpim-muted">
             <span>{winRate.toFixed(1)}% Win</span>
             <span>{stats.totalCount} Songs</span>
           </div>
 
           {lastUpdated && (
-            <span className="text-[10px] text-bpim-muted">
+            <span className="text-2xs text-bpim-muted">
               最終更新: {dayjs(lastUpdated).fromNow()}
             </span>
           )}

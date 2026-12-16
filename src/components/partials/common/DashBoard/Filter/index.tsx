@@ -29,7 +29,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
     <div className="rounded-lg border border-bpim-border bg-bpim-surface p-4">
       <div className="flex flex-col items-start gap-2 lg:flex-row lg:items-center">
         <div className="flex w-full flex-col gap-2 lg:min-w-60 lg:w-auto">
-          <span className="text-[10px] font-bold uppercase text-bpim-muted md:text-xs">
+          <span className="text-2xs font-bold uppercase text-bpim-muted md:text-xs">
             VERSION
           </span>
           <Select value={version} onValueChange={(val) => setVersion(val)}>
@@ -48,7 +48,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
 
         {withCompare && (
           <div className="flex w-full flex-col gap-2 lg:min-w-60 lg:w-auto">
-            <span className="text-[10px] font-bold uppercase text-bpim-muted md:text-xs">
+            <span className="text-2xs font-bold uppercase text-bpim-muted md:text-xs">
               COMPARE
             </span>
             <Select
@@ -81,7 +81,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
         )}
 
         <div className="flex w-full flex-col gap-2">
-          <span className="text-[10px] font-bold uppercase text-bpim-muted md:text-xs">
+          <span className="text-2xs font-bold uppercase text-bpim-muted md:text-xs">
             LEVEL
           </span>
           <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">
@@ -105,7 +105,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
         </div>
 
         <div className="flex w-full flex-col gap-2">
-          <span className="text-[10px] font-bold uppercase text-bpim-muted md:text-xs">
+          <span className="text-2xs font-bold uppercase text-bpim-muted md:text-xs">
             DIFFICULTY
           </span>
           <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">

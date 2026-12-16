@@ -146,7 +146,7 @@ function PickerBody({
               </span>
               <Avatar className="h-8 w-8">
                 <AvatarImage src={c.url} alt="" className="object-cover" />
-                <AvatarFallback className="bg-bpim-surface-2 text-bpim-muted text-[10px]">
+                <AvatarFallback className="bg-bpim-surface-2 text-bpim-muted text-2xs">
                   {t(c.labelKey)}
                 </AvatarFallback>
               </Avatar>

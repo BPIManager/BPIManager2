@@ -49,26 +49,26 @@ const SavedComparisonRow = ({
         <div className="flex items-center gap-1.5">
           <Badge
             className={cn(
-              "flex h-3.5 items-center rounded-sm border-none px-1 text-[9px] text-white",
+              "flex h-3.5 items-center rounded-sm border-none px-1 text-2xs text-white",
               diffColors[row.difficulty] || "bg-bpim-surface-2",
             )}
           >
             {String(row.difficulty).charAt(0).toUpperCase()}
           </Badge>
-          <span className="text-[10px] font-bold text-bpim-muted">
+          <span className="text-2xs font-bold text-bpim-muted">
             ☆{row.difficultyLevel}
           </span>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-4 font-mono">
         <div className="flex flex-col items-end">
-          <span className="text-[9px] font-bold leading-none text-bpim-subtle">EX</span>
+          <span className="text-2xs font-bold leading-none text-bpim-subtle">EX</span>
           <span className="text-sm font-bold leading-tight text-bpim-text">
             {row.exScore}
           </span>
         </div>
         <div className="flex flex-col items-end">
-          <span className="text-[9px] font-bold leading-none text-bpim-warning">
+          <span className="text-2xs font-bold leading-none text-bpim-warning">
             {t("dashboard.ranking.toBeat")}
           </span>
           <span className="text-sm font-bold leading-tight text-bpim-warning">
@@ -99,7 +99,7 @@ export const SavedComparisonList = ({
   const { t } = useTranslation();
   return (
     <div className="flex max-h-125 flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-      <div className="sticky top-0 z-20 border-b border-bpim-border bg-bpim-surface-1/60 backdrop-blur-sm px-3 py-1.5 text-[10px] font-bold text-bpim-subtle flex items-center justify-between gap-2">
+      <div className="sticky top-0 z-20 border-b border-bpim-border bg-bpim-surface-1/60 backdrop-blur-sm px-3 py-1.5 text-2xs font-bold text-bpim-subtle flex items-center justify-between gap-2">
         <span className="min-w-0 truncate">
           {t("dashboard.ranking.savedTarget")}
           <span className="ml-1 text-bpim-text">{label}</span>

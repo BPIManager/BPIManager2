@@ -4,13 +4,13 @@ import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
   <div className="flex flex-col gap-1 w-full">
     <div className="grid grid-cols-[1fr_2fr_2fr] gap-3 px-4 py-1">
-      <span className="text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+      <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
         Ver
       </span>
-      <span className="text-center text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+      <span className="text-center text-2xs font-bold tracking-widest text-bpim-muted uppercase">
         Arena
       </span>
-      <span className="text-right text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+      <span className="text-right text-2xs font-bold tracking-widest text-bpim-muted uppercase">
         Total BPI
       </span>
     </div>

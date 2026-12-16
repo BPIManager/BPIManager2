@@ -41,7 +41,7 @@ export const DiffBadge = ({
   if (diff === undefined || diff === null) return null;
   if (diff > 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] font-bold text-green-400 mt-0.5">
+      <span className="flex items-center gap-0.5 text-2xs font-bold text-green-400 mt-0.5">
         <TrendingUp className="h-2.5 w-2.5" />+
         {unit === "bpi" ? diff.toFixed(2) : diff}
       </span>
@@ -49,14 +49,14 @@ export const DiffBadge = ({
   }
   if (diff < 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] font-bold text-red-400 mt-0.5">
+      <span className="flex items-center gap-0.5 text-2xs font-bold text-red-400 mt-0.5">
         <TrendingDown className="h-2.5 w-2.5" />
         {unit === "bpi" ? diff.toFixed(2) : diff}
       </span>
     );
   }
   return (
-    <span className="flex items-center gap-0.5 text-[10px] font-bold text-bpim-muted mt-0.5">
+    <span className="flex items-center gap-0.5 text-2xs font-bold text-bpim-muted mt-0.5">
       <Minus className="h-2.5 w-2.5" />0
     </span>
   );
@@ -75,7 +75,7 @@ export const DjRankLabels = ({
       <span
         key={mode}
         className={cn(
-          "text-[10px] text-bpim-text whitespace-nowrap leading-none font-mono max-[380px]:text-[9px]",
+          "text-2xs text-bpim-text whitespace-nowrap leading-none font-mono max-[380px]:text-2xs",
           // 極端に狭い画面では次のランクを省いて右側のEX/BPIとの重なりを避ける
           mode === "next" && "max-[340px]:hidden",
         )}
@@ -137,7 +137,7 @@ const SongItem = ({
                   diffColors[song.difficulty] || "bg-bpim-surface-2",
                 )}
               >
-                <span className="text-[11px] font-bold text-white leading-none">
+                <span className="text-xs font-bold text-white leading-none">
                   {song.difficultyLevel}
                 </span>
               </div>
@@ -159,7 +159,7 @@ const SongItem = ({
         <div className="flex items-center bg-bpim-bg/30 p-2 lg:p-4 shrink-0">
           <div className="flex items-end gap-3 font-mono">
             <div className="flex flex-col items-end min-w-12">
-              <span className="text-[10px] text-bpim-muted leading-none mb-0.5 uppercase">
+              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
                 EX
               </span>
               <span className="text-sm lg:text-lg font-bold text-bpim-text leading-none">
@@ -169,25 +169,25 @@ const SongItem = ({
                 <div className="flex flex-col items-end">
                   {prevEx !== null && prevEx !== undefined ? (
                     <>
-                      <span className="text-[9px] text-bpim-muted leading-none">
+                      <span className="text-2xs text-bpim-muted leading-none">
                         {t("table.prevLabel")}{prevEx}
                       </span>
                       <DiffBadge diff={song.exDiff} />
                     </>
                   ) : (
-                    <span className="text-[9px] text-bpim-muted">{t("table.prevLabel")}{t("table.noData")}</span>
+                    <span className="text-2xs text-bpim-muted">{t("table.prevLabel")}{t("table.noData")}</span>
                   )}
                 </div>
               )}
               {!showCompare && song.exDiff !== undefined && song.exDiff > 0 && (
-                <span className="text-[10px] font-bold text-bpim-success mt-0.5">
+                <span className="text-2xs font-bold text-bpim-success mt-0.5">
                   +{song.exDiff}
                 </span>
               )}
             </div>
 
             <div className="flex flex-col items-end min-w-13">
-              <span className="text-[10px] text-bpim-muted leading-none mb-0.5 uppercase">
+              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
                 BPI
               </span>
               <span className="text-sm lg:text-lg font-bold text-bpim-text leading-none">
@@ -197,20 +197,20 @@ const SongItem = ({
                 <div className="flex flex-col items-end">
                   {prevBpi !== null && prevBpi !== undefined ? (
                     <>
-                      <span className="text-[9px] text-bpim-muted leading-none">
+                      <span className="text-2xs text-bpim-muted leading-none">
                         {t("table.prevLabel")}{prevBpi.toFixed(2)}
                       </span>
                       <DiffBadge diff={song.bpiDiff} unit="bpi" />
                     </>
                   ) : (
-                    <span className="text-[9px] text-bpim-muted">{t("table.prevLabel")}{t("table.noData")}</span>
+                    <span className="text-2xs text-bpim-muted">{t("table.prevLabel")}{t("table.noData")}</span>
                   )}
                 </div>
               )}
               {!showCompare &&
                 song.bpiDiff !== undefined &&
                 song.bpiDiff > 0 && (
-                  <span className="text-[10px] font-bold text-bpim-success mt-0.5">
+                  <span className="text-2xs font-bold text-bpim-success mt-0.5">
                     +{song.bpiDiff.toFixed(2)}
                   </span>
                 )}

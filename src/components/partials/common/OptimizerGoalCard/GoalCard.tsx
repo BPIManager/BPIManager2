@@ -13,7 +13,7 @@ import {
 export const AchievedBadge = () => {
   const { t } = useTranslation();
   return (
-    <span className="shrink-0 rounded-full bg-bpim-success px-2 py-0.5 text-[11px] font-black text-white">
+    <span className="shrink-0 rounded-full bg-bpim-success px-2 py-0.5 text-xs font-black text-white">
       {t("dashboard.optimizerProgress.achieved")}
     </span>
   );
@@ -49,7 +49,7 @@ export const JourneyTrack = ({
         />
       </div>
       {(auxLeft || auxRight) && (
-        <div className="flex items-center justify-between gap-2 text-[11px] font-mono font-bold">
+        <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold">
           <span className="text-bpim-success">{auxLeft}</span>
           <span className="shrink-0 text-bpim-muted">{auxRight}</span>
         </div>
@@ -72,7 +72,7 @@ const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
       <span
         className={cn(
           "font-bold opacity-80",
-          size === "lg" ? "text-xs" : "text-[10px]",
+          size === "lg" ? "text-xs" : "text-2xs",
         )}
       >
         BPI
@@ -108,7 +108,7 @@ const JourneyColumn = ({
   >
     <span
       className={cn(
-        "text-[11px] font-bold",
+        "text-xs font-bold",
         emphasize ? "text-bpim-text" : "text-bpim-muted",
       )}
     >

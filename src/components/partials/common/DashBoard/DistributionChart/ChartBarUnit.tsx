@@ -114,7 +114,7 @@ const ChartBarUnit = ({
                 {showCount && (
                   <span
                     className={cn(
-                      "whitespace-nowrap text-[10px] font-bold text-bpim-primary",
+                      "whitespace-nowrap text-2xs font-bold text-bpim-primary",
                       myCount > 0 ? "visible" : "hidden",
                       hasRival
                         ? "absolute bottom-[calc(100%+2px)] left-1/2 -translate-x-1/2"
@@ -155,7 +155,7 @@ const ChartBarUnit = ({
             {hasRival && showCount && (
               <span
                 className={cn(
-                  "absolute bottom-1.25 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-bpim-warning",
+                  "absolute bottom-1.25 left-1/2 -translate-x-1/2 whitespace-nowrap text-2xs font-bold text-bpim-warning",
                   rivalCount! > 0 ? "visible" : "hidden",
                 )}
               >
@@ -167,7 +167,7 @@ const ChartBarUnit = ({
           <div className="h-px w-full bg-bpim-overlay/60" />
           <div className="flex h-7.5 justify-center">
             {showLabel && (
-              <span className="mt-2 whitespace-nowrap text-[10px] font-bold text-bpim-muted">
+              <span className="mt-2 whitespace-nowrap text-2xs font-bold text-bpim-muted">
                 {axisLabel ?? label}
               </span>
             )}

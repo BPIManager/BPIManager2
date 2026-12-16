@@ -117,7 +117,7 @@ const ArenaSectionUI = ({
                   0
                 </span>
                 <span
-                  className="text-[10px] tracking-widest uppercase"
+                  className="text-2xs tracking-widest uppercase"
                   style={{ color: "rgba(255,255,255,0.3)" }}
                 >
                   {t("monthlyReview.arena.maxA1Continue")}
@@ -153,7 +153,7 @@ const ArenaSectionUI = ({
             }}
           >
             <p
-              className="text-[10px] font-bold tracking-[0.2em] uppercase"
+              className="text-2xs font-bold tracking-[0.2em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.arena.versionHistoryTitle")}
@@ -181,7 +181,7 @@ const ArenaSectionUI = ({
                         {v.arenaClass}
                       </span>
                       <span
-                        className="text-[10px] tabular-nums"
+                        className="text-2xs tabular-nums"
                         style={{ color: "rgba(255,255,255,0.3)", width: 48, textAlign: "right" }}
                       >
                         {v.arenaRank != null ? `#${v.arenaRank}` : ""}
@@ -192,7 +192,7 @@ const ArenaSectionUI = ({
               })}
             </div>
             <p
-              className="text-[10px] leading-relaxed"
+              className="text-2xs leading-relaxed"
               style={{ color: "rgba(255,255,255,0.25)" }}
             >
               {t("monthlyReview.arena.versionHistoryNote")}

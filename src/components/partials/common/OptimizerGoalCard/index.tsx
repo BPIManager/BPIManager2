@@ -44,7 +44,7 @@ export const BpiJourneyBar = ({
       <div className="flex items-center justify-between gap-2">
         {from !== undefined && (
           <div className="flex flex-col items-start gap-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wide text-bpim-subtle">
+            <span className="text-2xs font-bold uppercase tracking-wide text-bpim-subtle">
               {t("optimizer.bpiJourney.created")}
             </span>
             <MiniBpiChip bpi={from} />
@@ -53,7 +53,7 @@ export const BpiJourneyBar = ({
         <div className="flex flex-col items-center gap-0.5">
           <span
             className={cn(
-              "text-[9px] font-bold uppercase tracking-wide",
+              "text-2xs font-bold uppercase tracking-wide",
               isAchieved ? "text-bpim-success" : "text-bpim-subtle",
             )}
           >
@@ -65,7 +65,7 @@ export const BpiJourneyBar = ({
           <MiniBpiChip bpi={current} />
         </div>
         <div className="flex flex-col items-end gap-0.5">
-          <span className="text-[9px] font-bold uppercase tracking-wide text-bpim-subtle">
+          <span className="text-2xs font-bold uppercase tracking-wide text-bpim-subtle">
             {t("optimizer.bpiJourney.target")}
           </span>
           <MiniBpiChip bpi={to} />

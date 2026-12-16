@@ -64,7 +64,7 @@ const RankingCardHelpContent = () => {
         </p>
       </section>
 
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
+      <section className="bg-bpim-overlay/40 p-2 rounded text-2xs">
         <p>{t("dashboard.ranking.help.note")}</p>
       </section>
     </div>
@@ -175,14 +175,14 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
 
         {(activeTab === "weapons" || activeTab === "potential") && (
           <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-bpim-border bg-bpim-surface-1">
-            <span className="text-[10px] font-bold text-bpim-subtle">
+            <span className="text-2xs font-bold text-bpim-subtle">
               {t("dashboard.ranking.neighbor")}
             </span>
             {NEIGHBOR_OPTIONS.map((opt) => (
               <button
                 key={opt}
                 onClick={() => setNeighborN(opt)}
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded transition-colors ${
+                className={`text-2xs font-bold px-1.5 py-0.5 rounded transition-colors ${
                   neighborN === opt
                     ? "bg-bpim-primary text-white"
                     : "text-bpim-muted hover:text-bpim-text"

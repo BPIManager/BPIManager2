@@ -45,7 +45,7 @@ const Row = ({
   bold?: boolean;
 }) => (
   <div className="flex items-center justify-between gap-4">
-    <span className={`text-[10px] ${color}`}>{label}</span>
+    <span className={`text-2xs ${color}`}>{label}</span>
     <span className={`font-mono text-xs ${color} ${bold ? "font-bold" : ""}`}>
       {typeof value === "number" ? value.toFixed(2) : "0.00"}
     </span>
@@ -59,7 +59,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
 
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
+      <p className="mb-2 text-2xs font-bold text-bpim-muted">{label}</p>
       <div className="flex flex-col gap-1">
         <Row
           label={t("dashboard.bpiBoxStats.upper")}
@@ -89,14 +89,14 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
         />
         <div className="my-1 h-px w-full bg-bpim-overlay/60" />
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[10px] text-bpim-warning font-bold">
+          <span className="text-2xs text-bpim-warning font-bold">
             {t("dashboard.bpiBoxStats.efficiency")}
           </span>
           <span className="font-mono text-xs text-bpim-warning font-bold">
             {d.efficiency?.toFixed(1)}%
           </span>
         </div>
-        <p className="text-right text-[10px] text-bpim-muted">
+        <p className="text-right text-2xs text-bpim-muted">
           {t("dashboard.bpiBoxStats.count")}: {d.count}
           {t("dashboard.songUnit")}
         </p>
@@ -184,7 +184,7 @@ const BpiBoxStatsChart = ({
               <button
                 key={v}
                 onClick={() => onGroupByChange(v)}
-                className={`px-2 py-0.5 text-[10px] transition-colors ${
+                className={`px-2 py-0.5 text-2xs transition-colors ${
                   groupBy === v
                     ? "bg-bpim-primary text-bpim-surface"
                     : "text-bpim-muted hover:bg-bpim-overlay"
@@ -199,7 +199,7 @@ const BpiBoxStatsChart = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-[10px] text-bpim-muted">
+          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-2xs text-bpim-muted">
             <button
               onClick={() => setEfficiencyOverride(!efficiencyVisible)}
               className={`flex items-center gap-1 transition-opacity ${efficiencyVisible ? "opacity-100" : "opacity-40"}`}

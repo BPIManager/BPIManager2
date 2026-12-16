@@ -125,7 +125,7 @@ const ProfileSideBar = ({
             isUpdating={isUpdating}
             relationship={profile.relationship}
             onToggle={onFollowToggle}
-            className="h-8 w-auto min-w-25 px-4 text-[13px] font-bold"
+            className="h-8 w-auto min-w-25 px-4 text-sm font-bold"
           />
           <ForceUnfollowMenu
             userId={profile.userId}
@@ -146,7 +146,7 @@ const ProfileSideBar = ({
               <RoleBadge {...profile.role} variant="full" size="small" />
             )}
           </div>
-          <div className="flex flex-row gap-4 text-[12px] lg:text-[10px]  text-bpim-muted">
+          <div className="flex flex-row gap-4 text-xs lg:text-2xs  text-bpim-muted">
             {profile.iidxId && (
               <form
                 method="post"
@@ -186,7 +186,7 @@ const ProfileSideBar = ({
         </div>
 
         {profile.profileText && (
-          <p className="whitespace-pre-wrap text-[13px] leading-normal text-bpim-text">
+          <p className="whitespace-pre-wrap text-sm leading-normal text-bpim-text">
             {profile.profileText}
           </p>
         )}
@@ -198,13 +198,13 @@ const ProfileSideBar = ({
         <div className="flex flex-col gap-0 rounded-xl border border-bpim-border bg-bpim-surface-2/60 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
+              <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
                 {t("profile.sidebar.currentArenaClass")}
               </span>
               <ArenaClassBadge arenaClass={current?.arenaClass} contained />
             </div>
             <div className="flex flex-col items-end gap-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
+              <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
                 {t("profile.sidebar.totalBpi")}
               </span>
               <span className="font-mono text-2xl font-black leading-none text-bpim-primary">
@@ -220,7 +220,7 @@ const ProfileSideBar = ({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5 cursor-default">
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+                        <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
                           {t("profile.sidebar.allTimeBest")}
                         </span>
                         <ArenaClassBadge
@@ -247,7 +247,7 @@ const ProfileSideBar = ({
                 <div />
               )}
               <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+                <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
                   {t("profile.sidebar.area")}
                 </span>
                 <span className="text-xs leading-none text-bpim-text">
@@ -262,7 +262,7 @@ const ProfileSideBar = ({
                 )}
               </div>
               <div className="flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-bpim-muted">
+                <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
                   {t("profile.sidebar.grade")}
                 </span>
                 <span className="text-xs text-bpim-text">
@@ -278,7 +278,7 @@ const ProfileSideBar = ({
         </div>
 
         <Collapsible open={historyOpen} onOpenChange={setHistoryOpen}>
-          <CollapsibleTrigger className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-bpim-muted transition-colors hover:bg-bpim-overlay">
+          <CollapsibleTrigger className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-widest text-bpim-muted transition-colors hover:bg-bpim-overlay">
             <span>{t("profile.sidebar.versionHistory")}</span>
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-200 ${
@@ -291,7 +291,7 @@ const ProfileSideBar = ({
           </CollapsibleContent>
         </Collapsible>
         {profile.stats[0]?.updatedAt && (
-          <p className="mt-3 text-center text-[11px] text-muted-foreground/60">
+          <p className="mt-3 text-center text-xs text-muted-foreground/60">
             {t("profile.sidebar.lastUpdated")}
             {dayjs(profile.stats[0].updatedAt).format("YYYY-MM-DD HH:mm:ss")}
           </p>

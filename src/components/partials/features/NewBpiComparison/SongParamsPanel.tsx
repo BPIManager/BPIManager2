@@ -37,11 +37,11 @@ const ParamItem = ({
   badge?: string;
 }) => (
   <div className="flex flex-col gap-0.5 rounded-md bg-bpim-surface-2 p-2">
-    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+    <span className="flex items-center gap-1 text-xs text-muted-foreground">
       {label}
       <HelpTooltip label={label}>{hint}</HelpTooltip>
       {badge && (
-        <Badge variant="outline" className="ml-auto text-[9px]">
+        <Badge variant="outline" className="ml-auto text-2xs">
           {badge}
         </Badge>
       )}
@@ -60,7 +60,7 @@ const Group = ({
   children: ReactNode;
 }) => (
   <>
-    <p className={`mb-1 text-[11px] font-bold ${titleClass}`}>{title}</p>
+    <p className={`mb-1 text-xs font-bold ${titleClass}`}>{title}</p>
     <div className="mb-3 grid grid-cols-2 gap-2 last:mb-0 sm:grid-cols-3">
       {children}
     </div>

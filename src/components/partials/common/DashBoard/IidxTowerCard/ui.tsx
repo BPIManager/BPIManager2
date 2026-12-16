@@ -50,20 +50,20 @@ const StatHeader = ({
     <div className="flex flex-col justify-between">
       <div className="flex items-end justify-between">
         <div>
-          <h4 className="mb-1 text-[10px] font-bold text-bpim-subtle">
+          <h4 className="mb-1 text-2xs font-bold text-bpim-subtle">
             {title}
           </h4>
           <div className="flex items-baseline gap-2">
             <p className={`text-xl font-black leading-none ${textColorClass}`}>
               {fmt(latestCount)}
             </p>
-            <p className={`text-[10px] opacity-70 ${textColorClass}`}>
+            <p className={`text-2xs opacity-70 ${textColorClass}`}>
               #{rank}
             </p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-[9px] uppercase text-bpim-subtle">{t("dashboard.iidxTower.periodTotal")}</p>
+          <p className="text-2xs uppercase text-bpim-subtle">{t("dashboard.iidxTower.periodTotal")}</p>
           <p className="text-sm font-bold text-bpim-text">{fmt(totalCount)}</p>
         </div>
       </div>
@@ -196,7 +196,7 @@ const IidxTowerCard = ({
   return (
     <DashCard>
       <div className="mb-4 flex items-start justify-between">
-        <p className="mt-1 text-[10px] font-bold text-bpim-muted">
+        <p className="mt-1 text-2xs font-bold text-bpim-muted">
           {t("dashboard.iidxTower.lastPlayed")}: {dayjs(latest.playDate).format("YYYY/MM/DD")}
         </p>
         <div className="flex gap-1">
@@ -204,7 +204,7 @@ const IidxTowerCard = ({
             <button
               key={p.days}
               onClick={() => setPeriodDays(p.days)}
-              className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
+              className={`rounded px-2 py-1 text-2xs font-bold transition-colors ${
                 periodDays === p.days
                   ? "bg-bpim-primary text-white"
                   : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
@@ -337,7 +337,7 @@ const IidxTowerCard = ({
       <div className="mt-2 flex items-center justify-end">
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-1 rounded-full bg-bpim-surface-3 px-3 py-1 text-[10px] text-bpim-text transition-all hover:brightness-110"
+          className="flex items-center gap-1 rounded-full bg-bpim-surface-3 px-3 py-1 text-2xs text-bpim-text transition-all hover:brightness-110"
         >
           {isExpanded ? t("dashboard.iidxTower.hideDetail") : t("dashboard.iidxTower.showRanking")}
           {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -346,8 +346,8 @@ const IidxTowerCard = ({
 
       {isExpanded && (
         <div className="mt-4 overflow-hidden rounded-lg border border-bpim-border">
-          <table className="w-full text-left text-[11px]">
-            <thead className="bg-bpim-surface-3 text-[9px] uppercase text-bpim-subtle">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-bpim-surface-3 text-2xs uppercase text-bpim-subtle">
               <tr>
                 <th className="px-3 py-2 font-medium">{t("dashboard.iidxTower.date")}</th>
                 <th className="px-3 py-2 text-right font-medium">
@@ -376,7 +376,7 @@ const IidxTowerCard = ({
                       <span className="tabular-nums font-bold">
                         {fmt(day.keyCount)}
                       </span>
-                      <span className="w-7 text-left text-[9px] font-normal opacity-60">
+                      <span className="w-7 text-left text-2xs font-normal opacity-60">
                         #{keyRanks.get(day.playDate)}
                       </span>
                     </div>
@@ -390,7 +390,7 @@ const IidxTowerCard = ({
                       <span className="tabular-nums font-bold">
                         {fmt(day.scratchCount)}
                       </span>
-                      <span className="w-7 text-left text-[9px] font-normal opacity-60">
+                      <span className="w-7 text-left text-2xs font-normal opacity-60">
                         #{scrRanks.get(day.playDate)}
                       </span>
                     </div>
@@ -408,14 +408,14 @@ const IidxTowerCard = ({
             href={`/ranking/global?category=iidxTower&towerPeriod=month&towerDate=${dayjs().format(
               "YYYY-MM-DD",
             )}`}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-[11px] font-bold text-bpim-text transition-all hover:brightness-110"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-xs font-bold text-bpim-text transition-all hover:brightness-110"
           >
             <BarChart2 size={13} />
             {t("dashboard.iidxTower.viewRanking")}
           </Link>
           <Link
             href="/import?tab=tower"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-[11px] font-bold text-bpim-text transition-all hover:brightness-110"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-bpim-surface-2 px-3 py-2 text-xs font-bold text-bpim-text transition-all hover:brightness-110"
           >
             <Download size={13} />
             {t("dashboard.iidxTower.importData")}

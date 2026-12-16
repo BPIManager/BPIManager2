@@ -43,7 +43,7 @@ export const RivalHeader = ({
             {profile?.relationship?.isMutual && (
               <Badge
                 variant="secondary"
-                className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-[10px]"
+                className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-2xs"
               >
                 {t("rivals.mutual")}
               </Badge>
@@ -98,7 +98,7 @@ export const RivalHeader = ({
 export const SectionTitle = ({ icon: Icon, label }: SectionTitleProps) => (
   <div className="flex items-center gap-2">
     <Icon className="h-3 w-3 text-bpim-muted" />
-    <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
       {label}
     </span>
   </div>

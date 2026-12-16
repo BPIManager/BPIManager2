@@ -186,7 +186,7 @@ const SidebarContent = ({
           badge={
             <Badge
               variant="secondary"
-              className="text-[9px] px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter"
+              className="text-2xs px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter"
             >
               BETA
             </Badge>

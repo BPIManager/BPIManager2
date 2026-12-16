@@ -55,7 +55,7 @@ function TotalBpiHistogramChart({
           {t("siteInfo.histogram.title")}
         </h3>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             {tFormat("siteInfo.histogram.total", { total: total.toLocaleString() })}
           </span>
           <Select value={version} onValueChange={setVersion}>

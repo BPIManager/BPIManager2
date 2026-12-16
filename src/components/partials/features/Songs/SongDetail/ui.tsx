@@ -44,7 +44,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   href={textage1pUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors border-r border-bpim-border"
+                  className="px-2 py-0.5 text-2xs font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors border-r border-bpim-border"
                 >
                   textage 1P
                 </a>
@@ -52,7 +52,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   href={textage2pUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+                  className="px-2 py-0.5 text-2xs font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
                 >
                   2P
                 </a>
@@ -63,7 +63,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 href={chartViewerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+                className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-2xs font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
               >
                 Chart Viewer
               </a>
@@ -72,7 +72,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
               href={youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-2xs font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
             >
               YouTube
             </a>
@@ -81,7 +81,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
 
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-            <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+            <p className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
               Notes
             </p>
             <p className="mt-0.5 font-mono font-bold text-bpim-text">
@@ -89,7 +89,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
             </p>
           </div>
           <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-            <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+            <p className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
               BPM
             </p>
             <p className="mt-0.5 font-mono font-bold text-bpim-text">
@@ -98,7 +98,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
           </div>
           {song.wrScore && (
             <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-              <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+              <p className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
                 WR Score
               </p>
               <p className="mt-0.5 font-mono font-bold text-bpim-text">
@@ -108,7 +108,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
           )}
           {song.kaidenAvg && (
             <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-              <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+              <p className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
                 皆伝平均
               </p>
               <p className="mt-0.5 font-mono font-bold text-bpim-text">

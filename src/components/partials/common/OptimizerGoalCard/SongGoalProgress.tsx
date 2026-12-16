@@ -21,7 +21,7 @@ const GoalEndpoint = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-baseline gap-1.5 whitespace-nowrap text-[11px] leading-none">
+    <div className="flex items-baseline gap-1.5 whitespace-nowrap text-xs leading-none">
       <span className="text-bpim-muted">{label}</span>
       {exScore != null ? (
         <>

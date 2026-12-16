@@ -13,7 +13,7 @@ const DifficultyBadge = ({
   <span
     className={cn(
       "shrink-0 rounded font-black text-white",
-      size === "xs" ? "px-1 py-0.5 text-[10px]" : "px-1.5 py-0.5 text-xs",
+      size === "xs" ? "px-1 py-0.5 text-2xs" : "px-1.5 py-0.5 text-xs",
       DIFF_COLORS[difficulty],
       className,
     )}

@@ -109,7 +109,7 @@ const LogRankView = ({
 
         {hideNew.visible && (
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-bpim-muted">
+            <span className="text-2xs font-bold text-bpim-muted">
               {t("logs.rank.hideNew")}
             </span>
             <Switch checked={hideNew.value} onCheckedChange={hideNew.onChange} />
@@ -118,7 +118,7 @@ const LogRankView = ({
 
         {newOnly.visible && (
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-bpim-muted">
+            <span className="text-2xs font-bold text-bpim-muted">
               {t("logs.rank.versionOvertake.newOnly")}
             </span>
             <Switch checked={newOnly.value} onCheckedChange={newOnly.onChange} />

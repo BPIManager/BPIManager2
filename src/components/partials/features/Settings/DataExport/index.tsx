@@ -87,14 +87,14 @@ export default function DataExportUi() {
                 </span>
                 <div className="flex gap-2">
                   <button
-                    className="text-[11px] text-bpim-primary hover:underline"
+                    className="text-xs text-bpim-primary hover:underline"
                     onClick={selectAll}
                   >
                     {t("common.selectAll")}
                   </button>
-                  <span className="text-[11px] text-bpim-muted">/</span>
+                  <span className="text-xs text-bpim-muted">/</span>
                   <button
-                    className="text-[11px] text-bpim-muted hover:underline"
+                    className="text-xs text-bpim-muted hover:underline"
                     onClick={clearAll}
                   >
                     {t("common.deselectAll")}
@@ -135,14 +135,14 @@ export default function DataExportUi() {
                 </span>
                 <div className="flex gap-2">
                   <button
-                    className="text-[11px] text-bpim-primary hover:underline"
+                    className="text-xs text-bpim-primary hover:underline"
                     onClick={selectAllFields}
                   >
                     {t("common.selectAll")}
                   </button>
-                  <span className="text-[11px] text-bpim-muted">/</span>
+                  <span className="text-xs text-bpim-muted">/</span>
                   <button
-                    className="text-[11px] text-bpim-muted hover:underline"
+                    className="text-xs text-bpim-muted hover:underline"
                     onClick={clearAllFields}
                   >
                     {t("common.deselectAll")}
@@ -181,7 +181,7 @@ export default function DataExportUi() {
                     <Badge
                       key={f}
                       variant="secondary"
-                      className="text-[10px] font-mono py-0 bg-bpim-overlay"
+                      className="text-2xs font-mono py-0 bg-bpim-overlay"
                     >
                       {f}
                     </Badge>

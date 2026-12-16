@@ -88,7 +88,7 @@ const HistoricalComparison = ({
         >
           <div className="flex items-center gap-2 shrink-0">
             <HistoryIcon className="size-3 text-bpim-muted" />
-            <span className="font-mono text-[11px] font-bold text-bpim-muted">
+            <span className="font-mono text-xs font-bold text-bpim-muted">
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
             </span>
           </div>
@@ -134,7 +134,7 @@ const HistoricalComparison = ({
         </div>
       ) : (
         <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-bpim-border/50 py-2.5">
-          <span className="text-[10px] text-bpim-muted/40 font-bold">
+          <span className="text-2xs text-bpim-muted/40 font-bold">
             {t("dashboard.currentBpi.setDateHint")}
           </span>
         </div>
@@ -254,7 +254,7 @@ const CurrentBpiCard = ({
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted">
+          <span className="text-2xs font-bold tracking-widest text-bpim-muted">
             {t("dashboard.currentBpi.estimatedRank")}
           </span>
           <span className="text-xl font-bold text-bpim-text">
@@ -268,7 +268,7 @@ const CurrentBpiCard = ({
           areaRank.area != null &&
           areaRank.totalInArea != null && (
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold tracking-widest text-bpim-muted">
+              <span className="text-2xs font-bold tracking-widest text-bpim-muted">
                 {areaRank.area}
               </span>
               <AreaRankBadge

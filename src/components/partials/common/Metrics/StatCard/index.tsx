@@ -8,7 +8,7 @@ interface StatCardProps {
 
 const StatCard = ({ label, value, accent }: StatCardProps) => (
   <div className="flex flex-col gap-1 rounded-xl border border-bpim-border bg-bpim-surface-2/60 px-5 py-4">
-    <span className="text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+    <span className="text-2xs font-black uppercase tracking-widest text-bpim-muted">
       {label}
     </span>
     <span

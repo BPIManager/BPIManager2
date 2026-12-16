@@ -88,7 +88,7 @@ function ElementPanel({
           }}
         >
           <p
-            className="mb-2 text-[10px] font-bold tracking-[0.3em] uppercase"
+            className="mb-2 text-2xs font-bold tracking-[0.3em] uppercase"
             style={{ color: "rgba(255,255,255,0.3)" }}
           >
             {t("monthlyReview.radar.growthTimeline")}

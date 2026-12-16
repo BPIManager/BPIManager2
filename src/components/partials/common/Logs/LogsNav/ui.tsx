@@ -117,7 +117,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
         >
           <ChevronLeft className="h-5 w-5 shrink-0" />
           <div className="ml-2 hidden flex-col items-start gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
+            <span className="text-2xs tracking-tighter text-bpim-subtle uppercase">
               {prevUnitLabel}
             </span>
             <span className="text-xs font-bold leading-tight">{prevLabel}</span>
@@ -126,7 +126,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
       </div>
 
       <div className="flex flex-col items-center gap-0 px-4 text-center shrink-0">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           {currentUnitLabel}
         </span>
         <span className="font-mono text-sm font-bold text-bpim-text whitespace-nowrap">
@@ -146,7 +146,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           onClick={() => nextVal && navigateTo(nextVal)}
         >
           <div className="mr-2 hidden flex-col items-end gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
+            <span className="text-2xs tracking-tighter text-bpim-subtle uppercase">
               {nextUnitLabel}
             </span>
             <span className="text-xs font-bold leading-tight">{nextLabel}</span>

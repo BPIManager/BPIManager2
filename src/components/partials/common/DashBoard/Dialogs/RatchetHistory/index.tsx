@@ -107,7 +107,7 @@ export const RatchetHistoryDialog = ({
         </DialogHeader>
 
         <div className="shrink-0 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
             {GROUP_BY_OPTIONS.map(({ value, label }) => (
               <button
                 key={value}
@@ -164,7 +164,7 @@ export const RatchetHistoryDialog = ({
         <div className="shrink-0 px-4 pt-3">
           {latestGap != null && latestGap < 0 ? (
             <div className="flex items-center justify-between rounded-lg border border-bpim-danger/30 bg-bpim-danger/5 px-3 py-2">
-              <span className="text-[10px] font-bold text-bpim-muted">
+              <span className="text-2xs font-bold text-bpim-muted">
                 {t("dashboard.currentBpi.ratchetHistory.currentGap")}
               </span>
               <span className="font-mono text-sm font-bold text-bpim-danger">
@@ -174,7 +174,7 @@ export const RatchetHistoryDialog = ({
           ) : (
             latestGap != null && (
               <div className="flex items-center justify-center rounded-lg border border-dashed border-bpim-border/50 px-3 py-2">
-                <span className="text-[10px] font-bold text-bpim-muted/70">
+                <span className="text-2xs font-bold text-bpim-muted/70">
                   {t("dashboard.currentBpi.ratchetHistory.noGap")}
                 </span>
               </div>

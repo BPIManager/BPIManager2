@@ -63,7 +63,7 @@ export function SongFilterControls({
         className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
       />
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
           Difficulty
         </span>
         <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">
@@ -86,7 +86,7 @@ export function SongFilterControls({
         </div>
       </div>
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
           Sort
         </span>
         <div className="flex flex-wrap gap-1">
@@ -94,7 +94,7 @@ export function SongFilterControls({
             <button
               key={opt.value}
               onClick={() => onSortClick(opt.value)}
-              className={`flex items-center gap-0.5 rounded px-2 py-0.5 text-[10px] font-bold border transition-colors ${
+              className={`flex items-center gap-0.5 rounded px-2 py-0.5 text-2xs font-bold border transition-colors ${
                 sortKey === opt.value
                   ? "bg-bpim-primary/20 text-bpim-primary border-bpim-primary/40"
                   : "bg-bpim-overlay text-bpim-muted border-bpim-border hover:border-bpim-primary/30"
@@ -140,7 +140,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
             {song.bpm} BPM
           </span>
           {sortElement && share !== undefined && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-bpim-primary">
+            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-2xs font-bold text-bpim-primary">
               {sortElement.label} {sharePercent(share)}%
             </span>
           )}

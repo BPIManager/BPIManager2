@@ -64,7 +64,7 @@ const InstructionSection = () => {
           ))}
         </ul>
 
-        <div className="rounded-lg border border-bpim-info/20 bg-bpim-info/5 p-4 text-[13px] leading-relaxed">
+        <div className="rounded-lg border border-bpim-info/20 bg-bpim-info/5 p-4 text-sm leading-relaxed">
           <div className="flex items-start gap-2 text-bpim-warning">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <p className="text-xs text-bpim-muted">
@@ -79,7 +79,7 @@ const InstructionSection = () => {
 
 const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
   <li className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text">
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
+    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
       {step}
     </span>
     <div className="pt-0.5">{text}</div>

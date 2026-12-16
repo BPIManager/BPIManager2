@@ -101,7 +101,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
 
               <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold uppercase text-bpim-muted">
+                  <p className="text-xs font-bold uppercase text-bpim-muted">
                     {t("settings.profile.icon.label")} <span className="text-bpim-danger">*</span>
                   </p>
                 </div>
@@ -114,14 +114,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     setIsImageModalOpen={setIsImageModalOpen}
                   />
                 </div>
-                <p className="text-[11px] text-bpim-muted">
+                <p className="text-xs text-bpim-muted">
                   {t("settings.profile.icon.hint")}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+                  <Label className="text-xs font-bold uppercase text-bpim-muted">
                     {t("settings.profile.displayName.label")} <span className="text-bpim-danger">*</span>
                   </Label>
                   <div className="relative">
@@ -148,11 +148,11 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     </div>
                   </div>
                   {nameStatus.error ? (
-                    <p className="text-[11px] font-bold text-bpim-danger">
+                    <p className="text-xs font-bold text-bpim-danger">
                       {nameStatus.error}
                     </p>
                   ) : (
-                    <p className="text-[11px] text-bpim-muted">
+                    <p className="text-xs text-bpim-muted">
                       {nameStatus.isChecking
                         ? t("settings.profile.displayName.checking")
                         : t("settings.profile.displayName.hint")}
@@ -161,7 +161,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+                  <Label className="text-xs font-bold uppercase text-bpim-muted">
                     IIDX ID <span className="text-bpim-danger">*</span>
                   </Label>
                   <Input
@@ -177,17 +177,17 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     placeholder="00000000"
                   />
                   {!validateIidxId(formData.iidxId) ? (
-                    <p className="text-[11px] font-bold text-bpim-danger">
+                    <p className="text-xs font-bold text-bpim-danger">
                       {t("settings.profile.iidxId.error")}
                     </p>
                   ) : (
-                    <p className="text-[11px] text-bpim-muted">{t("settings.profile.iidxId.hint")}</p>
+                    <p className="text-xs text-bpim-muted">{t("settings.profile.iidxId.hint")}</p>
                   )}
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+                <Label className="text-xs font-bold uppercase text-bpim-muted">
                   {t("settings.profile.xId.label")}
                 </Label>
                 <div className="flex h-10 overflow-hidden rounded-md border border-bpim-border bg-bpim-surface-2/60 focus-within:ring-2 focus-within:ring-blue-500">
@@ -201,11 +201,11 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     placeholder="username"
                   />
                 </div>
-                <p className="text-[11px] text-bpim-muted">{t("settings.profile.xId.hint")}</p>
+                <p className="text-xs text-bpim-muted">{t("settings.profile.xId.hint")}</p>
               </div>
 
               <div className="flex flex-col gap-2">
-                <Label className="text-[11px] font-bold uppercase text-bpim-muted">
+                <Label className="text-xs font-bold uppercase text-bpim-muted">
                   {t("settings.profile.bio.label")}
                 </Label>
                 <Textarea
@@ -221,7 +221,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 />
                 <p
                   className={cn(
-                    "text-right text-[11px]",
+                    "text-right text-xs",
                     formData.bio.length > 1000
                       ? "font-bold text-bpim-danger"
                       : "text-bpim-muted",
@@ -232,10 +232,10 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               </div>
 
               <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <p className="text-[11px] font-bold uppercase text-bpim-muted">
+                <p className="text-xs font-bold uppercase text-bpim-muted">
                   {t("settings.profile.privacy.title")}
                 </p>
-                <p className="text-[11px] text-bpim-muted">
+                <p className="text-xs text-bpim-muted">
                   {t("settings.profile.privacy.desc1")}
                   <br />
                   {t("settings.profile.privacy.desc2")}
@@ -267,11 +267,11 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   <span className="text-sm font-bold text-bpim-text">
                     {t("settings.profile.public.title")}
                   </span>
-                  <span className="text-[11px] text-bpim-muted">
+                  <span className="text-xs text-bpim-muted">
                     {t("settings.profile.public.desc")}
                   </span>
                   {!formData.isPublic && (
-                    <span className="mt-0.5 text-[11px] font-bold text-bpim-danger">
+                    <span className="mt-0.5 text-xs font-bold text-bpim-danger">
                       {t("settings.profile.public.warning")}
                     </span>
                   )}
@@ -290,7 +290,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   <span className="text-sm font-bold text-bpim-text">
                     {t("settings.profile.optionStats.title")}
                   </span>
-                  <span className="text-[11px] text-bpim-muted">
+                  <span className="text-xs text-bpim-muted">
                     {t("settings.profile.optionStats.desc")}
                   </span>
                 </div>

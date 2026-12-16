@@ -53,10 +53,10 @@ export default function FollowInviteSection() {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
       <div className="flex flex-col gap-1">
-        <p className="text-[11px] font-bold uppercase text-bpim-muted">
+        <p className="text-xs font-bold uppercase text-bpim-muted">
           {t("settings.followInvite.title")}
         </p>
-        <p className="text-[11px] text-bpim-muted">
+        <p className="text-xs text-bpim-muted">
           {t("settings.followInvite.desc")}
         </p>
       </div>

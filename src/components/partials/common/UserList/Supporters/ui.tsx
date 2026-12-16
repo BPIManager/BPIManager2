@@ -116,7 +116,7 @@ const RoleGroup = ({
         >
           {label}
         </span>
-        <span className="ml-auto text-[10px] text-bpim-muted">
+        <span className="ml-auto text-2xs text-bpim-muted">
           {users.length}名
         </span>
       </div>

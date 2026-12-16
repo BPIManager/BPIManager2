@@ -23,10 +23,10 @@ function CompareBar({
 
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-bpim-muted">
+      <div className="mb-1 flex items-center justify-between text-2xs font-bold text-bpim-muted">
         <span>{label}</span>
       </div>
-      <div className="flex items-center gap-2 text-[11px]">
+      <div className="flex items-center gap-2 text-xs">
         <span className="tabular-nums w-16 truncate text-right font-bold text-bpim-text">
           {fmt(myValue)}
         </span>
@@ -44,7 +44,7 @@ function CompareBar({
           {fmt(rivalValue)}
         </span>
       </div>
-      <div className="mt-0.5 flex items-center justify-between text-[9px]">
+      <div className="mt-0.5 flex items-center justify-between text-2xs">
         <span style={{ color: myColor }}>
           {myName} ({myPct}%)
         </span>

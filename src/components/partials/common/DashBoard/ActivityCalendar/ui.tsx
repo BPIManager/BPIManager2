@@ -90,7 +90,7 @@ const ActivityCell = ({ day, userId, version, open, onOpenChange, onTap }: Activ
             {day.date}: {day.count}
             {t("dashboard.activity.countUnit")}
           </p>
-          <Button asChild size="sm" variant="secondary" className="h-6 text-[10px]">
+          <Button asChild size="sm" variant="secondary" className="h-6 text-2xs">
             <NextLink
               href={`/users/${userId}/logs/${version}/summary/${day.date}?groupedBy=lastPlayed`}
             >
@@ -142,7 +142,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
           asChild
           size="sm"
           variant="outline"
-          className="bg-bpim-bg h-6 text-[10px] px-2"
+          className="bg-bpim-bg h-6 text-2xs px-2"
         >
           <NextLink
             href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
@@ -158,7 +158,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
       >
         <div className="flex items-start gap-3" style={{ minWidth: "720px" }}>
           <div
-            className="grid text-[10px] text-bpim-subtle"
+            className="grid text-2xs text-bpim-subtle"
             style={{
               gridTemplateRows: "repeat(7, 11px)",
               gap: "3px",
@@ -200,7 +200,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-end gap-1 text-[10px] text-bpim-muted">
+      <div className="mt-3 flex items-center justify-end gap-1 text-2xs text-bpim-muted">
         <span>Less</span>
         {[0, 5, 15, 30, 50].map((v) => (
           <div

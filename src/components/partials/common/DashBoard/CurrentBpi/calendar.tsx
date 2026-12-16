@@ -105,7 +105,7 @@ const CalendarPicker = ({
         {weekdayLabels(locale).map((d, i) => (
           <div
             key={i}
-            className="flex h-6 items-center justify-center text-[10px] font-bold text-bpim-muted"
+            className="flex h-6 items-center justify-center text-2xs font-bold text-bpim-muted"
           >
             {d}
           </div>

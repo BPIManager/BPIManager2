@@ -51,7 +51,7 @@ function RivalsGrowthChartSection({
               {viewerAbsRank >= 0 && (
                 <div className="flex flex-col items-center text-center">
                   <p
-                    className="mb-0.5 text-[10px] uppercase tracking-widest"
+                    className="mb-0.5 text-2xs uppercase tracking-widest"
                     style={{ color: "rgba(255,255,255,0.3)" }}
                   >
                     {t("monthlyReview.rivals.bpiGrowthRank")}
@@ -76,7 +76,7 @@ function RivalsGrowthChartSection({
               {viewerRateRank >= 0 && (
                 <div className="flex flex-col items-center text-center">
                   <p
-                    className="mb-0.5 text-[10px] uppercase tracking-widest"
+                    className="mb-0.5 text-2xs uppercase tracking-widest"
                     style={{ color: "rgba(255,255,255,0.3)" }}
                   >
                     {t("monthlyReview.rivals.growthRateRank")}
@@ -118,7 +118,7 @@ function RivalsGrowthChartSection({
               <button
                 key={p.userId}
                 onClick={() => onToggleKey(p.userId)}
-                className="flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] transition-all"
+                className="flex items-center gap-1.5 rounded-full px-2 py-0.5 text-2xs transition-all"
                 style={{
                   color: hidden
                     ? "rgba(255,255,255,0.2)"

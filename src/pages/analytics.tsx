@@ -71,7 +71,7 @@ const TargetBadge = ({
         )}
       >
         {indexLabel && (
-          <span className="text-[10px] font-bold tracking-widest text-bpim-warning">
+          <span className="text-2xs font-bold tracking-widest text-bpim-warning">
             {indexLabel}
           </span>
         )}

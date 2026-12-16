@@ -39,7 +39,7 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
           key={label}
           className="rounded-lg border border-bpim-border bg-bpim-surface-2 px-3 py-2 text-center"
         >
-          <p className="text-[9px] text-bpim-muted">{label}</p>
+          <p className="text-2xs text-bpim-muted">{label}</p>
           <p className="mt-0.5 text-sm font-black text-bpim-text">{value}</p>
         </div>
       ))}
@@ -138,7 +138,7 @@ const OfficialArenaHistoryCardUI = ({
           <select
             value={selectedIndex}
             onChange={(e) => onSelectIndex(Number(e.target.value))}
-            className="rounded-md border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-[11px] font-bold text-bpim-text focus:outline-none"
+            className="rounded-md border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-xs font-bold text-bpim-text focus:outline-none"
           >
             {events.map((ev, i) => (
               <option key={ev.round} value={i}>
@@ -154,7 +154,7 @@ const OfficialArenaHistoryCardUI = ({
 
       {selectedEvent && (
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-[10px] text-bpim-muted">
+          <p className="text-2xs text-bpim-muted">
             {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
@@ -164,7 +164,7 @@ const OfficialArenaHistoryCardUI = ({
               <button
                 key={id}
                 onClick={() => setGranularity(id)}
-                className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
+                className={`rounded px-2 py-1 text-2xs font-bold transition-colors ${
                   granularity === id
                     ? "bg-bpim-primary text-white"
                     : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
@@ -179,7 +179,7 @@ const OfficialArenaHistoryCardUI = ({
 
       {isUpcoming && countdown && (
         <div className="mb-5 rounded-xl border border-bpim-primary/20 bg-bpim-primary/5 px-4 py-4 text-center">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-bpim-primary/70">
+          <p className="mb-2 text-2xs font-bold uppercase tracking-widest text-bpim-primary/70">
             {t("dashboard.arenaHistory.countdown.until").replace(
               "{n}",
               String(selectedEvent?.round ?? ""),
@@ -214,7 +214,7 @@ const OfficialArenaHistoryCardUI = ({
                   <span className="font-mono text-2xl font-black tabular-nums text-bpim-primary">
                     {value}
                   </span>
-                  <span className="text-[9px] text-bpim-muted">{t(key)}</span>
+                  <span className="text-2xs text-bpim-muted">{t(key)}</span>
                 </div>
               </div>
             ))}

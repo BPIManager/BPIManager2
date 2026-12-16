@@ -14,7 +14,7 @@ export function VersionSelect({ version, onChange }: { version: string; onChange
   const id = useId();
   return (
     <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-60">
-      <label htmlFor={id} className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <label htmlFor={id} className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
         Version
       </label>
       <Select value={version} onValueChange={onChange}>

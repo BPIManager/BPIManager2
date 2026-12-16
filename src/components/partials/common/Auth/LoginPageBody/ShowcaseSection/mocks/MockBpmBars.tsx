@@ -23,7 +23,7 @@ export const MockBpmBars = () => {
           const rivalWidth = ((row.rivalBpi - BPI_MIN) / range) * 100;
           return (
             <div key={i} className="flex items-center gap-2">
-              <span className="w-15 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+              <span className="w-15 shrink-0 text-right text-2xs font-bold text-bpim-muted">
                 {row.label}
               </span>
               <div className="flex flex-1 flex-col gap-0.75">
@@ -46,7 +46,7 @@ export const MockBpmBars = () => {
               </div>
               <div className="w-10 shrink-0">
                 <span
-                  className="text-[11px] font-bold"
+                  className="text-xs font-bold"
                   style={{ color: myColor }}
                 >
                   {row.myBpi}

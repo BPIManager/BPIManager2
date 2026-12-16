@@ -14,8 +14,8 @@
 | `text-base` | 16px | 強調したい数値・ダイアログの見出し |
 | `text-xl` / `text-2xl` | 20px / 24px | 統計タイルの値・ページ見出し |
 
-- `text-2xs` は `globals.css` の `@theme` で定義した段。`text-[10px]` は `text-2xs` に置き換える
-- `text-[8px]`・`text-[9px]`・`text-[11px]`・`text-[13px]` は新規に使わない。小さい側は `text-2xs`、中間は `text-xs` / `text-sm` に寄せる（既存箇所は画面へ反映する段階で置き換える）
+- `text-2xs` は `globals.css` の `@theme` で定義した段。`text-[10px]`・`text-[11px]` のような px の任意値は使わず、この表の段だけを使う（10px 未満は `text-2xs`、11〜12px は `text-xs`、13px は `text-sm` に寄せる）
+- 例外: スマホの入力欄でズームを防ぐ `text-base md:text-xs`、アイコンを文字として大きく置く装飾
 
 - 本文・メタ情報の大半は`text-xs`。カード内の主要な行・見出しは`text-sm`。`text-base`以上はページタイトル等ごく一部の見出しにのみ使う（多用しない）
 - 強調は`font-bold`を基本とする（このコードベースの標準的な強調ウェイト）。見出し・重要な数値のみ、より強い強調が必要な箇所に限り`font-black`を使う

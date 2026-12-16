@@ -67,7 +67,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
           </Label>
         }
       >
-        <p className="text-[10px] text-bpim-muted">
+        <p className="text-2xs text-bpim-muted">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
@@ -102,7 +102,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <p className="text-[10px] text-bpim-muted">
+        <p className="text-2xs text-bpim-muted">
           {t("import.version.desc")}
         </p>
         <Select

@@ -134,7 +134,7 @@ const RadarCustomTooltip = ({
               {meVal.toFixed(digits)}
             </span>
             {data.isMeMax && (
-              <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+              <span className="rounded bg-bpim-primary px-1 py-0.5 text-2xs font-bold text-bpim-bg">
                 BEST
               </span>
             )}
@@ -155,7 +155,7 @@ const RadarCustomTooltip = ({
                   {rivalVal.toFixed(digits)}
                 </span>
                 {data.isRivalMax && (
-                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-2xs font-bold text-bpim-bg">
                     BEST
                   </span>
                 )}
@@ -170,7 +170,7 @@ const RadarCustomTooltip = ({
             >
               <p
                 className={cn(
-                  "text-[9px] font-bold",
+                  "text-2xs font-bold",
                   meVal >= rivalVal ? "text-bpim-success" : "text-bpim-danger",
                 )}
               >

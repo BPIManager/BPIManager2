@@ -109,7 +109,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
     >
       {result.newTotalBpi !== undefined && (
         <div className="flex w-full flex-col gap-4 py-2">
-          <span className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+          <span className="text-2xs font-black tracking-[0.2em] text-bpim-muted uppercase">
             {t("import.success.bpiChange")}
           </span>
 

@@ -27,7 +27,7 @@ const TargetSection = ({
       <div className="flex items-center justify-between">
         <span
           className={cn(
-            "text-[10px] font-black uppercase tracking-wider",
+            "text-2xs font-black uppercase tracking-wider",
             colorClass,
           )}
         >
@@ -35,7 +35,7 @@ const TargetSection = ({
         </span>
         <Badge
           className={cn(
-            "h-4 px-1 text-[10px] font-bold border-none",
+            "h-4 px-1 text-2xs font-bold border-none",
             data.diff >= 0
               ? "bg-bpim-primary text-bpim-text"
               : "bg-bpim-danger text-bpim-text",
@@ -46,7 +46,7 @@ const TargetSection = ({
       </div>
       <div className="grid grid-cols-3 gap-1 text-center">
         <div className="flex flex-col">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          <span className="text-2xs font-bold text-bpim-muted uppercase">
             BPI
           </span>
           <span className="font-mono text-xs font-bold text-bpim-text">
@@ -54,7 +54,7 @@ const TargetSection = ({
           </span>
         </div>
         <div className="flex flex-col border-x border-bpim-border">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          <span className="text-2xs font-bold text-bpim-muted uppercase">
             %
           </span>
           <span className="font-mono text-xs font-bold text-bpim-text">
@@ -62,7 +62,7 @@ const TargetSection = ({
           </span>
         </div>
         <div className="flex flex-col">
-          <span className="text-[9px] font-bold text-bpim-muted uppercase">
+          <span className="text-2xs font-bold text-bpim-muted uppercase">
             EX
           </span>
           <span className="font-mono text-xs font-bold text-bpim-text">
@@ -115,12 +115,12 @@ const AAATableTooltip = ({ item }: Props) => {
           maxScore={maxScore}
         />
         <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-primary uppercase">
+          <span className="text-2xs font-black tracking-widest text-bpim-primary uppercase">
             {t("common.you")}
           </span>
           <div className="grid grid-cols-3 gap-1 text-center">
             <div className="flex flex-col">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+              <span className="text-2xs font-bold text-bpim-muted uppercase">
                 BPI
               </span>
               <span className="font-mono text-xs font-black text-bpim-primary">
@@ -128,7 +128,7 @@ const AAATableTooltip = ({ item }: Props) => {
               </span>
             </div>
             <div className="flex flex-col border-x border-bpim-border">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+              <span className="text-2xs font-bold text-bpim-muted uppercase">
                 %
               </span>
               <span className="font-mono text-xs font-black text-bpim-text">
@@ -136,7 +136,7 @@ const AAATableTooltip = ({ item }: Props) => {
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] font-bold text-bpim-muted uppercase">
+              <span className="text-2xs font-bold text-bpim-muted uppercase">
                 EX
               </span>
               <span className="font-mono text-xs font-black text-bpim-text">

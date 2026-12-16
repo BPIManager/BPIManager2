@@ -114,7 +114,7 @@ const UserMenu = () => {
                 <RoleBadge {...user.role} variant="full" size="small" />
               )}
             </div>
-            <p className="font-mono text-[11px] font-bold text-bpim-warning">
+            <p className="font-mono text-xs font-bold text-bpim-warning">
               ☆12 BPI {user?.totalBpi ?? -15}
             </p>
           </div>
@@ -129,7 +129,7 @@ const UserMenu = () => {
                 <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-primary transition-colors">
                   {user.followingCount ?? 0}
                 </span>
-                <span className="text-[10px] text-bpim-text-muted group-hover:text-bpim-text transition-colors">
+                <span className="text-2xs text-bpim-text-muted group-hover:text-bpim-text transition-colors">
                   {t("nav.user.following")}
                 </span>
               </Link>
@@ -142,7 +142,7 @@ const UserMenu = () => {
                 <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-primary transition-colors">
                   {user.followerCount ?? 0}
                 </span>
-                <span className="text-[10px] text-bpim-text-muted group-hover:text-bpim-text transition-colors">
+                <span className="text-2xs text-bpim-text-muted group-hover:text-bpim-text transition-colors">
                   {t("nav.user.followers")}
                 </span>
               </Link>

@@ -138,7 +138,7 @@ const TopRankersContent = ({
       <section ref={listRef} className={`${sectionClass} flex flex-col gap-4`}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("topRankers.version.label")}
             </label>
             <Select value={version} onValueChange={handleVersionChange}>
@@ -155,7 +155,7 @@ const TopRankersContent = ({
             </Select>
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("topRankers.area.label")}
             </label>
             <Select

@@ -51,7 +51,7 @@ const TopRankersRankingRowComponent = ({
       ) : (
         <Avatar className="h-7 w-7 shrink-0 border border-bpim-border">
           <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-          <AvatarFallback className="text-[10px]">
+          <AvatarFallback className="text-2xs">
             {entry.userName.slice(0, 2)}
           </AvatarFallback>
         </Avatar>
@@ -72,7 +72,7 @@ const TopRankersRankingRowComponent = ({
       </div>
 
       <div className="flex shrink-0 flex-col items-center">
-        <span className="mb-0.5 text-[9px] leading-none text-bpim-muted">
+        <span className="mb-0.5 text-2xs leading-none text-bpim-muted">
           {t("ranking.topRankers.holdCount")}
         </span>
         <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-border bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-text">

@@ -148,7 +148,7 @@ const DataLabel = (props: CustomLabelProps) => {
         y={_y - 18}
         fill={isYou ? "#fbbf24" : (item.color ?? "#3b82f6")}
         textAnchor="middle"
-        className="text-[10px] font-bold font-mono"
+        className="text-2xs font-bold font-mono"
       >
         {value}
       </text>
@@ -158,7 +158,7 @@ const DataLabel = (props: CustomLabelProps) => {
           y={_y - 6}
           fill={diffColor}
           textAnchor="middle"
-          className="text-[9px] font-bold font-mono"
+          className="text-2xs font-bold font-mono"
         >
           {diff > 0 ? `+${diff}` : diff}
         </text>
@@ -191,7 +191,7 @@ const ChartTooltip = ({
   return (
     <div className="rounded-lg border border-bpim-border bg-bpim-surface/90 p-3 shadow-2xl backdrop-blur-md">
       <div className="flex flex-col gap-1.5">
-        <p className="text-[10px] tracking-widest text-bpim-primary">
+        <p className="text-2xs tracking-widest text-bpim-primary">
           {isYou
             ? `BPI: ${data.bpi.toFixed(2)}`
             : isTarget
@@ -201,12 +201,12 @@ const ChartTooltip = ({
         <Separator className="bg-bpim-overlay/60" />
         <div className="flex flex-col gap-0.5">
           <p className="text-sm font-bold text-bpim-text">Score: {score}</p>
-          <p className="text-[10px] text-bpim-muted">Rate: {rate}%</p>
+          <p className="text-2xs text-bpim-muted">Rate: {rate}%</p>
         </div>
         {!isYou && (
           <p
             className={cn(
-              "mt-1 text-[11px] font-black",
+              "mt-1 text-xs font-black",
               diff > 0 ? "text-bpim-danger" : "text-bpim-success",
             )}
           >
@@ -216,7 +216,7 @@ const ChartTooltip = ({
         {isYou && refDiff != null && (
           <p
             className={cn(
-              "mt-1 text-[11px] font-black",
+              "mt-1 text-xs font-black",
               refDiff >= 0 ? "text-bpim-success" : "text-bpim-danger",
             )}
           >
@@ -379,7 +379,7 @@ export const BPIChart = ({
           {legend.map((d) => (
             <span
               key={d.label}
-              className="text-[10px] font-bold"
+              className="text-2xs font-bold"
               style={{ color: d.color }}
             >
               {d.tick} {d.name ?? d.label}

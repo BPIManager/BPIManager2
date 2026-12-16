@@ -118,7 +118,7 @@ const RoleBadge = ({
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-full border font-bold transition-colors",
               isFull ? "px-3 py-1 my-2" : "px-2 py-0.5 ml-1",
-              size === "small" ? "text-[10px]" : "text-sm",
+              size === "small" ? "text-2xs" : "text-sm",
               bg,
               color,
             )}
@@ -129,7 +129,7 @@ const RoleBadge = ({
         </TooltipTrigger>
         <TooltipContent className="flex flex-col items-center gap-0.5 text-center">
           <span className="font-bold">{t("role.supporterLevel")}{tooltipText}</span>
-          <span className="text-[10px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             {days} {t("role.supportingDays")}
             <br />
             {date}より

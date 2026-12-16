@@ -168,12 +168,12 @@ const PerformanceView = ({
                 {c.value === null ? "-" : m.format(c.value)}
               </span>
               {c.average === null || c.diff === null ? (
-                <span className="text-[10px] text-bpim-subtle">
+                <span className="text-2xs text-bpim-subtle">
                   {t("logs.perf.compare.none")}
                 </span>
               ) : (
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-mono text-[10px] text-bpim-muted">
+                  <span className="font-mono text-2xs text-bpim-muted">
                     {t("logs.perf.compare.avg")} {m.format(c.average)}
                   </span>
                   <span
@@ -271,7 +271,7 @@ const PerformanceView = ({
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className="text-[10px] text-bpim-subtle">{t("logs.perf.note")}</p>
+        <p className="text-2xs text-bpim-subtle">{t("logs.perf.note")}</p>
       </DashCard>
 
       <DashCard className="flex items-center p-4">

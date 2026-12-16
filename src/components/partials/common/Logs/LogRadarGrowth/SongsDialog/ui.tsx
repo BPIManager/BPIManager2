@@ -21,7 +21,7 @@ const ScoreCell = ({
   const { t } = useTranslation();
   if (!score) {
     return (
-      <span className="font-mono text-[10px] font-bold text-bpim-subtle">
+      <span className="font-mono text-2xs font-bold text-bpim-subtle">
         {isNew ? t("logs.detail.radarGrowth.songs.new") : "-"}
       </span>
     );
@@ -29,7 +29,7 @@ const ScoreCell = ({
   return (
     <div className="flex flex-col items-end font-mono">
       <span className="text-sm font-bold leading-tight text-bpim-text">{score.exScore}</span>
-      <span className="text-[10px] leading-none text-bpim-muted">
+      <span className="text-2xs leading-none text-bpim-muted">
         {score.bpi !== null ? score.bpi.toFixed(2) : "-"}
       </span>
     </div>
@@ -44,7 +44,7 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
       </span>
       <Badge
         className={cn(
-          "flex h-3.5 w-fit items-center rounded-sm border-none px-1 text-[9px] text-white",
+          "flex h-3.5 w-fit items-center rounded-sm border-none px-1 text-2xs text-white",
           diffColors[song.difficulty ?? ""] || "bg-bpim-surface-2",
         )}
       >
@@ -80,7 +80,7 @@ export const SongsTable = ({
   const { t } = useTranslation();
   return (
     <div className="flex max-h-[60dvh] flex-col overflow-y-auto rounded-lg border border-bpim-border">
-      <div className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_4.5rem] items-center gap-3 border-b border-bpim-border bg-bpim-surface-2 px-3 py-2 text-[10px] font-bold uppercase text-bpim-muted">
+      <div className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_4.5rem] items-center gap-3 border-b border-bpim-border bg-bpim-surface-2 px-3 py-2 text-2xs font-bold uppercase text-bpim-muted">
         <span>{t("logs.detail.radarGrowth.songs.song")}</span>
         <span className="text-right">{t("logs.detail.radarGrowth.before")}</span>
         <span className="text-right">{t("logs.detail.radarGrowth.after")}</span>

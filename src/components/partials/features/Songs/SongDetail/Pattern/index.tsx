@@ -155,12 +155,12 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
       {allItems.length > 0 ? (
         <div className="w-full overflow-hidden rounded-md border border-bpim-border">
           <div className="flex items-center gap-1 px-3 py-1.5 bg-bpim-surface-2 border-b border-bpim-border">
-            <span className="text-[10px] text-bpim-muted mr-1">並び替え:</span>
+            <span className="text-2xs text-bpim-muted mr-1">並び替え:</span>
             {(["score", "upvote"] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setSortBy(s)}
-                className={`text-[10px] px-2 py-0.5 rounded border transition-colors ${
+                className={`text-2xs px-2 py-0.5 rounded border transition-colors ${
                   sortBy === s
                     ? "border-bpim-text text-bpim-text"
                     : "border-bpim-border text-bpim-muted hover:text-bpim-text hover:border-bpim-text"

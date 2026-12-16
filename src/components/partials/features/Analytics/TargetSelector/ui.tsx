@@ -163,13 +163,13 @@ export const RivalPickList = ({
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
                     <ArenaClassBadge arenaClass={rival.arenaClass} size="sm" />
-                    <span className="font-mono text-[10px] text-bpim-muted">
+                    <span className="font-mono text-2xs text-bpim-muted">
                       {formatIIDXId(rival.iidxId || "")}
                     </span>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="block text-[9px] font-bold tracking-widest text-bpim-muted uppercase">
+                  <span className="block text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                     BPI
                   </span>
                   <span className="font-mono text-sm font-bold text-bpim-text">
@@ -289,7 +289,7 @@ const OptionButton = ({
     <div>
       <span className="font-bold text-sm text-bpim-text">{label}</span>
       {sub && (
-        <span className="ml-2 text-[10px] font-mono text-bpim-muted">
+        <span className="ml-2 text-2xs font-mono text-bpim-muted">
           {sub}
         </span>
       )}

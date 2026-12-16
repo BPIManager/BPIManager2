@@ -23,7 +23,7 @@ const SongFilter = ({
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+          <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
             {t("rivals.analysis.level")}
           </span>
           {LEVELS.map((level) => {
@@ -48,7 +48,7 @@ const SongFilter = ({
         </div>
         <div className="h-4 w-px bg-bpim-border" />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+          <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
             {t("rivals.analysis.difficulty")}
           </span>
           {DIFFICULTIES.map((diff) => {

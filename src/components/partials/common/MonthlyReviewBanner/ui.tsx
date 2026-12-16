@@ -24,7 +24,7 @@ const MonthlyReviewBannerUI = ({
         <p className="text-sm font-bold text-bpim-text leading-tight">
           {title}
         </p>
-        <p className="text-[11px] text-bpim-muted truncate">{desc}</p>
+        <p className="text-xs text-bpim-muted truncate">{desc}</p>
       </div>
     </div>
     <Button

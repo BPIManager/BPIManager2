@@ -76,7 +76,7 @@ function Notes({ songId, onSpot }: NotesProps) {
             className="resize-none bg-bpim-bg border-bpim-border text-bpim-text text-sm placeholder:text-bpim-muted/50 focus-visible:ring-bpim-primary"
           />
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-bpim-muted">
+            <span className="text-2xs text-bpim-muted">
               {composeBody.length}/2000
             </span>
             <Button

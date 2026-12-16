@@ -44,7 +44,7 @@ const StatBox = ({ label, value, color }: StatBoxProps) => (
     <span className={cn("text-xl font-black leading-none", color)}>
       {value}
     </span>
-    <span className="text-[8px] font-bold tracking-tighter text-bpim-subtle uppercase">
+    <span className="text-2xs font-bold tracking-tighter text-bpim-subtle uppercase">
       {label}
     </span>
   </div>
@@ -131,11 +131,11 @@ const WinLossHistoryChart = ({
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1">
           <div className="h-2 w-2 rounded-sm bg-red-400/70" />
-          <span className="text-[9px] text-bpim-muted">{myName ?? t("winLoss.me")}</span>
+          <span className="text-2xs text-bpim-muted">{myName ?? t("winLoss.me")}</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="h-2 w-2 rounded-sm bg-blue-400/70" />
-          <span className="text-[9px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             {rivalName ?? t("winLoss.rival")}
           </span>
         </div>
@@ -143,7 +143,7 @@ const WinLossHistoryChart = ({
 
       {chartData.length === 0 ? (
         <div className="flex h-36 items-center justify-center">
-          <span className="text-[10px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             {t("winLoss.noData")}
           </span>
         </div>
@@ -220,7 +220,7 @@ const WinLossHistoryChart = ({
                     cumulative: number;
                   };
                   return (
-                    <div className="rounded-md border border-bpim-border bg-bpim-surface p-2 shadow-xl text-[10px]">
+                    <div className="rounded-md border border-bpim-border bg-bpim-surface p-2 shadow-xl text-2xs">
                       <p className="font-bold text-bpim-muted mb-1">{label}</p>
                       <p
                         className={cn(
@@ -286,7 +286,7 @@ const WinLossStats = ({
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <Swords className="h-3 w-3 text-bpim-muted" />
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           WIN / LOSS STATS
         </span>
       </div>
@@ -312,7 +312,7 @@ const WinLossStats = ({
                 <span className="text-xs font-bold text-bpim-primary">
                   LEVEL {lv}
                 </span>
-                <span className="text-[10px] font-bold text-bpim-success">
+                <span className="text-2xs font-bold text-bpim-success">
                   {winRate}%
                 </span>
               </div>

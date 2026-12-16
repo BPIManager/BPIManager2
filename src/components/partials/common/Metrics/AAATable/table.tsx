@@ -67,14 +67,14 @@ const AAAGridItem = ({
             )}
             style={{ touchAction: "manipulation" }}
           >
-            <h5 className="truncate text-[11px] font-black leading-none tracking-tight">
+            <h5 className="truncate text-xs font-black leading-none tracking-tight">
               {item.title}{" "}
               <span className="opacity-60 font-mono">[{diffChar}]</span>
             </h5>
 
             <div className="flex items-end justify-between">
               <div className="flex flex-col gap-0">
-                <span className="text-[8px] font-black uppercase leading-none opacity-60 tracking-tighter">
+                <span className="text-2xs font-black uppercase leading-none opacity-60 tracking-tighter">
                   Target
                 </span>
                 <span className="font-mono text-sm font-black leading-none">
@@ -85,7 +85,7 @@ const AAAGridItem = ({
               </div>
 
               <div className="flex flex-col items-end gap-0">
-                <span className="text-[8px] font-black uppercase leading-none opacity-60 tracking-tighter">
+                <span className="text-2xs font-black uppercase leading-none opacity-60 tracking-tighter">
                   {cardDisplay === "bpi" ? "My BPI" : "My EX"}
                 </span>
                 <span className="font-mono text-sm font-black leading-none">

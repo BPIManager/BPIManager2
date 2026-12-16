@@ -54,11 +54,11 @@ export const StatsTabView = ({
   return (
   <>
     <div className="flex items-center justify-end px-1 gap-2 pt-2">
-      <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
         比較
       </span>
       <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-        <SelectTrigger className="h-6 w-30 text-[10px] px-2 py-0">
+        <SelectTrigger className="h-6 w-30 text-2xs px-2 py-0">
           <SelectValue placeholder="-" />
         </SelectTrigger>
         <SelectContent>

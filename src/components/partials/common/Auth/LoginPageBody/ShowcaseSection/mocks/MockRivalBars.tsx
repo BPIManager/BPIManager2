@@ -10,7 +10,7 @@ export const MockRivalBars = () => {
         <h3 className="text-xs font-bold uppercase text-bpim-muted">
           {t("login.showcase.rivals.chartTitle")}
         </h3>
-        <div className="flex items-center gap-3 text-[10px]">
+        <div className="flex items-center gap-3 text-2xs">
           <div className="flex items-center gap-1">
             <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
             <span className="text-bpim-primary">WIN</span>
@@ -36,7 +36,7 @@ export const MockRivalBars = () => {
                 <span className="text-xs font-bold text-bpim-text">
                   {r.name}
                 </span>
-                <span className="text-[10px] text-bpim-muted">
+                <span className="text-2xs text-bpim-muted">
                   {r.total}
                   {t("login.showcase.rivals.compareUnit")}
                 </span>
@@ -49,7 +49,7 @@ export const MockRivalBars = () => {
                   >
                     {winRate > 10 && (
                       <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                        <span className="text-2xs font-bold text-white">
                           {r.win}
                         </span>
                       </div>
@@ -65,7 +65,7 @@ export const MockRivalBars = () => {
                   >
                     {loseRate > 10 && (
                       <div className="flex h-full items-center justify-center">
-                        <span className="text-[10px] font-bold text-white">
+                        <span className="text-2xs font-bold text-white">
                           {r.lose}
                         </span>
                       </div>

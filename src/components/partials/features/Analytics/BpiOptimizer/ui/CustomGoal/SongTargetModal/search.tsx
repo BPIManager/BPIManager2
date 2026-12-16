@@ -61,7 +61,7 @@ export const SongSearchStep = ({
             type="button"
             onClick={() => setSearchMode(mode)}
             className={cn(
-              "flex-1 truncate rounded-md py-1.5 text-[11px] font-bold transition-colors",
+              "flex-1 truncate rounded-md py-1.5 text-xs font-bold transition-colors",
               searchMode === mode
                 ? "bg-bpim-primary text-white"
                 : "text-bpim-muted hover:text-bpim-text",
@@ -186,7 +186,7 @@ export const SongSearchStep = ({
               <span className="font-mono text-xs font-bold text-bpim-text">
                 {currentEx != null ? currentEx : "-"}
               </span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <span className="font-mono text-2xs text-bpim-muted">
                 {currentBpi != null ? `BPI ${currentBpi.toFixed(2)}` : "-"}
               </span>
             </div>

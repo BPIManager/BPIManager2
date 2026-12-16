@@ -163,7 +163,7 @@ function ChartView({ chart, markOf, laneOf: laneOfProp = chartLane, pattern, tic
                           <line key={b} x1={0} x2={LANE_W} y1={bottom - (b + 1) * 32 * SCALE} y2={bottom - (b + 1) * 32 * SCALE} className="stroke-bpim-border" strokeDasharray="2 3" strokeWidth={0.5} />
                         ))}
                         <line x1={0} x2={LANE_W} y1={top} y2={top} className="stroke-bpim-muted" />
-                        <text x={LANE_W + 4} y={bottom - 3} className="fill-bpim-muted font-mono text-[11px]">
+                        <text x={LANE_W + 4} y={bottom - 3} className="fill-bpim-muted font-mono text-xs">
                           {m}
                         </text>
                         {(holdsByMeasure.get(m) ?? []).map(({ hold, from, to }) => {
@@ -291,7 +291,7 @@ function TempoMarks({ marks, spans }: { marks: TempoMark[]; spans: Map<number, S
     return (
       <g key={`${measure}-${pos}`} className="pointer-events-none">
         <line x1={0} x2={LANE_W + LABEL_W} y1={y} y2={y} strokeWidth={1.5} className="stroke-bpim-warning" />
-        <text x={LANE_W + 2} y={label} className="fill-bpim-warning font-mono text-[11px] font-bold">
+        <text x={LANE_W + 2} y={label} className="fill-bpim-warning font-mono text-xs font-bold">
           {bpm}
         </text>
       </g>

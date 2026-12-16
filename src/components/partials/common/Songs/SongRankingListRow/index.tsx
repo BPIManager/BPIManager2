@@ -34,17 +34,17 @@ export function SongRankingTableHeader({
           : "grid-cols-[40px_1fr_auto]",
       )}
     >
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      <span className="text-2xs font-bold uppercase tracking-wider text-bpim-muted">
         #
       </span>
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      <span className="text-2xs font-bold uppercase tracking-wider text-bpim-muted">
         Player
       </span>
-      <span className="mr-2 text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      <span className="mr-2 text-right text-2xs font-bold uppercase tracking-wider text-bpim-muted">
         {rateLabel}
       </span>
       {showDiff && (
-        <span className="text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+        <span className="text-right text-2xs font-bold uppercase tracking-wider text-bpim-muted">
           Diff
         </span>
       )}
@@ -121,7 +121,7 @@ export function SongRankingListRow({
         ) : (
           <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
             <AvatarImage src={row.profileImage ?? ""} />
-            <AvatarFallback className="text-[9px]">
+            <AvatarFallback className="text-2xs">
               {row.userName?.slice(0, 2)}
             </AvatarFallback>
           </Avatar>
@@ -137,7 +137,7 @@ export function SongRankingListRow({
           </p>
           {row.tag ? (
             <p
-              className="text-[9px] font-bold leading-none"
+              className="text-2xs font-bold leading-none"
               style={{ color: row.tag.color }}
             >
               {row.tag.label === row.userName
@@ -146,12 +146,12 @@ export function SongRankingListRow({
             </p>
           ) : null}
           {isSelf && (
-            <p className="text-[9px] font-bold leading-none text-bpim-primary">
+            <p className="text-2xs font-bold leading-none text-bpim-primary">
               {t("common.you")}
             </p>
           )}
           {isHighlighted && !row.tag && (
-            <p className="text-[9px] font-bold leading-none text-bpim-info">
+            <p className="text-2xs font-bold leading-none text-bpim-info">
               {t("songDetail.rivals.viewing")}
             </p>
           )}
@@ -162,7 +162,7 @@ export function SongRankingListRow({
         <span className="font-mono text-xs font-bold text-bpim-text">
           {row.exScore ?? 0}
         </span>
-        <span className="font-mono text-[10px] text-bpim-muted">
+        <span className="font-mono text-2xs text-bpim-muted">
           {formatRankingRate(row, notes)}
         </span>
       </div>

@@ -153,7 +153,7 @@ const SavedMemoList = ({
 
             {steps.length > 0 && (
               <div className="flex items-center gap-2">
-                <span className="shrink-0 font-mono text-[11px] font-bold text-bpim-muted">
+                <span className="shrink-0 font-mono text-xs font-bold text-bpim-muted">
                   {tFormat("optimizer.bpiJourney.songsAchieved", {
                     achieved: countAchievedGoals(steps),
                     total: steps.length,

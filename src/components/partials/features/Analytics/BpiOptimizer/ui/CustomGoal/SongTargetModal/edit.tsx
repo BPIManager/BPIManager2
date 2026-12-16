@@ -85,7 +85,7 @@ export const SongEditStep = ({
               </span>
             )}
             {enteredBpi != null && (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-bpim-subtle">
+              <span className="flex items-center gap-1 text-2xs font-bold text-bpim-subtle">
                 BPI
                 <MiniBpiChip bpi={enteredBpi} />
               </span>
@@ -122,7 +122,7 @@ export const SongEditStep = ({
           </span>
           {diffFromCurrent != null && (
             <span className="flex shrink-0 items-center gap-1 text-xs">
-              <span className="text-[10px] font-bold text-bpim-subtle">
+              <span className="text-2xs font-bold text-bpim-subtle">
                 {t("optimizer.customGoal.diffFromCurrent")}
               </span>
               <span
@@ -153,11 +153,11 @@ export const SongEditStep = ({
               onClick={() => setExScoreInput(String(opt.score))}
             >
               <span className="text-xs font-bold">{opt.label}</span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <span className="font-mono text-2xs text-bpim-muted">
                 {opt.score}
               </span>
               {opt.bpi != null && (
-                <span className="font-mono text-[10px] text-bpim-primary">
+                <span className="font-mono text-2xs text-bpim-primary">
                   BPI {opt.bpi.toFixed(1)}
                 </span>
               )}
@@ -176,7 +176,7 @@ export const SongEditStep = ({
               onClick={() => setExScoreInput(String(opt.score))}
             >
               <span className="text-xs font-bold">BPI {opt.bpi}</span>
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <span className="font-mono text-2xs text-bpim-muted">
                 {opt.score}
               </span>
             </Button>

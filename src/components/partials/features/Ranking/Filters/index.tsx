@@ -45,7 +45,7 @@ const RankingFilters = ({
     <>
       <div className="flex gap-3 mb-4">
         <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             Version
           </label>
           <Select value={version.value} onValueChange={version.onChange}>
@@ -63,7 +63,7 @@ const RankingFilters = ({
         </div>
 
         <div className="flex flex-col gap-1 flex-1">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             Category
           </label>
           <Select value={category.value} onValueChange={category.onChange}>
@@ -92,7 +92,7 @@ const RankingFilters = ({
       {areaArenaFilter && (
         <div className="flex gap-3 mb-4">
           <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("ranking.filter.area")}
             </label>
             <Select
@@ -114,7 +114,7 @@ const RankingFilters = ({
           </div>
 
           <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("ranking.filter.arenaClass")}
             </label>
             <Select

@@ -34,7 +34,7 @@ const AccessibleSection = () => {
           <Sparkles className="h-6 w-6" />
         </div>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <span className="text-2xs font-black uppercase tracking-[0.25em] text-bpim-primary/80">
             {t("login.accessible.tag")}
           </span>
           <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">

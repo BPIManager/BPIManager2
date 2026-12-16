@@ -233,7 +233,7 @@ function ThemeCard({
       </div>
 
       <div className="flex items-center justify-between gap-1">
-        <span className="truncate text-[10px] font-bold leading-tight" style={{ color: preview.text }}>
+        <span className="truncate text-2xs font-bold leading-tight" style={{ color: preview.text }}>
           {theme.label}
         </span>
         {selected && (

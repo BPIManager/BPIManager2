@@ -66,7 +66,7 @@ const StepProgressRow = ({
         <div className="flex min-w-0 items-center gap-1.5">
           <span
             className={cn(
-              "shrink-0 rounded px-1 py-0.5 text-[10px] font-black text-white",
+              "shrink-0 rounded px-1 py-0.5 text-2xs font-black text-white",
               DIFF_COLORS[step.difficulty],
             )}
           >
@@ -78,7 +78,7 @@ const StepProgressRow = ({
         </div>
         <span
           className={cn(
-            "shrink-0 font-mono text-[11px] font-bold",
+            "shrink-0 font-mono text-xs font-bold",
             isAchieved ? "text-bpim-success" : "text-bpim-muted",
           )}
         >
@@ -176,7 +176,7 @@ const OptimizerProgressCard = ({
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <span className="min-w-11 text-center font-mono text-[11px] font-bold text-bpim-muted">
+              <span className="min-w-11 text-center font-mono text-xs font-bold text-bpim-muted">
                 {tFormat("dashboard.optimizerProgress.pager", {
                   current: clampedIndex + 1,
                   total: memos.length,

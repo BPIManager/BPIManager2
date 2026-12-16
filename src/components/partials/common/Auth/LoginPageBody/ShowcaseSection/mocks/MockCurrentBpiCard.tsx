@@ -6,7 +6,7 @@ export const MockCurrentBpiCard = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
+      <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
         {t("login.showcase.growth.cardTitle")}
       </span>
       <div className="mt-4 flex flex-row items-end gap-6">
@@ -14,7 +14,7 @@ export const MockCurrentBpiCard = () => {
           47.83
         </span>
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-bpim-muted">
+          <span className="text-2xs font-bold uppercase tracking-widest text-bpim-muted">
             {t("login.showcase.growth.rankLabel")}
           </span>
           <span className="text-lg font-bold text-bpim-text">
@@ -26,7 +26,7 @@ export const MockCurrentBpiCard = () => {
         </div>
       </div>
       <div className="mt-4 flex items-center gap-2 rounded-lg border border-bpim-primary/30 bg-bpim-primary/5 px-3 py-2">
-        <span className="font-mono text-[10px] text-bpim-muted">
+        <span className="font-mono text-2xs text-bpim-muted">
           2025-04-01
         </span>
         <span className="font-mono text-sm text-bpim-muted">38.21</span>

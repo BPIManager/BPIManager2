@@ -57,7 +57,7 @@ const NoDataAlert = () => {
             <span className="text-sm font-bold text-bpim-text">
               {t("dashboard.noData.docs")}
             </span>
-            <span className="text-[10px] text-bpim-muted leading-tight">
+            <span className="text-2xs text-bpim-muted leading-tight">
               {t("dashboard.noData.docsDesc")}
             </span>
           </a>
@@ -86,7 +86,7 @@ const ActionLink = ({
       {icon}
     </div>
     <span className="text-sm font-bold text-bpim-text">{title}</span>
-    <span className="text-[10px] text-bpim-muted leading-tight">
+    <span className="text-2xs text-bpim-muted leading-tight">
       {description}
     </span>
   </NextLink>

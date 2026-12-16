@@ -33,10 +33,10 @@ const CategoryBpiComparison = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-1 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <h3 className="mb-1 text-2xs font-black uppercase tracking-widest text-bpim-muted">
         {t("arenaAnalysis.categoryComparison")}
       </h3>
-      <p className="mb-4 text-[10px] text-bpim-muted">
+      <p className="mb-4 text-2xs text-bpim-muted">
         {t("arenaAnalysis.categoryDesc")}
         {!user && t("arenaAnalysis.loginForMine")}
         {user && userLoading && t("arenaAnalysis.loading")}
@@ -68,11 +68,11 @@ const CategoryBpiComparison = ({
                   <span className="text-xs font-bold" style={{ color }}>
                     {cat}
                   </span>
-                  <span className="text-[10px] text-bpim-muted">
+                  <span className="text-2xs text-bpim-muted">
                     ({songCount}{t("filter.songUnit")})
                   </span>
                 </div>
-                <div className="flex items-center gap-3 font-mono text-[11px]">
+                <div className="flex items-center gap-3 font-mono text-xs">
                   <span className="text-bpim-muted">
                     {rank}:{" "}
                     <span className="font-black text-bpim-text">
@@ -126,7 +126,7 @@ const CategoryBpiComparison = ({
           );
         })}
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[10px] text-bpim-muted">
+      <div className="mt-3 flex items-center gap-4 text-2xs text-bpim-muted">
         <span className="flex items-center gap-1">
           <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-35" />
           {rank} {t("arenaAnalysis.rankAvg")}

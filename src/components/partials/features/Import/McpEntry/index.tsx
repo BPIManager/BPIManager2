@@ -37,7 +37,7 @@ const McpEntryAccordion = () => {
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
           <div className="flex flex-col gap-4">
-            <p className="text-[13px] leading-relaxed text-bpim-muted">
+            <p className="text-sm leading-relaxed text-bpim-muted">
               {t("import.mcp.desc")}
             </p>
 
@@ -45,9 +45,9 @@ const McpEntryAccordion = () => {
               {steps.map((text, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-[13px] leading-relaxed text-bpim-text"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
                     {i + 1}
                   </span>
                   <div className="pt-0.5">{text}</div>
@@ -60,14 +60,14 @@ const McpEntryAccordion = () => {
                 href={MCP_INFO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-1 text-[13px] text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+                className="inline-flex w-fit items-center gap-1 text-sm text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
               >
                 {t("import.mcp.infoLinkText")}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
                 href={MCP_SETTINGS_URL}
-                className="inline-flex w-fit items-center gap-1 text-[13px] text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+                className="inline-flex w-fit items-center gap-1 text-sm text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
               >
                 {t("import.mcp.settingsLinkText")}
               </a>

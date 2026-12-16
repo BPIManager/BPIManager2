@@ -100,7 +100,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           {t("ranking.filter.area")}
         </label>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>

@@ -85,7 +85,7 @@ const ShareResultModal = ({
         </DialogHeader>
 
         <div className="py-4 flex flex-col gap-4">
-          <p className="text-[11px] leading-relaxed text-bpim-muted">
+          <p className="text-xs leading-relaxed text-bpim-muted">
             {t("share.description")}
           </p>
 
@@ -114,7 +114,7 @@ const ShareResultModal = ({
                   <span className="text-sm font-bold text-bpim-text">
                     {opt.label}
                   </span>
-                  <span className="text-[10px] text-bpim-muted leading-tight">
+                  <span className="text-2xs text-bpim-muted leading-tight">
                     {opt.desc}
                   </span>
                 </Label>

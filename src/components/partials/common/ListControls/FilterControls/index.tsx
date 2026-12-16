@@ -40,7 +40,7 @@ export const FilterSearchInput = ({
       </div>
       <Input
         placeholder={placeholder ?? t("filter.searchPlaceholder")}
-        className="h-9 pl-10 pr-10 border-bpim-border bg-bpim-surface-2/60 text-[16px] md:text-xs placeholder:text-xs focus-visible:ring-gray-500"
+        className="h-9 pl-10 pr-10 border-bpim-border bg-bpim-surface-2/60 text-base md:text-xs placeholder:text-xs focus-visible:ring-gray-500"
         value={localSearch}
         onChange={(e) => setLocalSearch(e.target.value)}
       />
@@ -69,7 +69,7 @@ export const FilterCheckboxGroup = <T extends string | number>({
   getLabel,
 }: FilterCheckboxGroupProps<T>) => (
   <div className="flex flex-col gap-1.5">
-    <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+    <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
       {label}
     </span>
     <div className="flex flex-row flex-wrap items-center gap-4">

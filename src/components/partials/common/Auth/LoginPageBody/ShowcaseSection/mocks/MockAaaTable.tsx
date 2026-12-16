@@ -33,13 +33,13 @@ export const MockAaaTable = () => {
                 text,
               )}
             >
-              <h5 className="truncate text-[10px] font-black leading-none tracking-tight">
+              <h5 className="truncate text-2xs font-black leading-none tracking-tight">
                 {item.title}{" "}
                 <span className="font-mono opacity-60">[{item.difficulty}]</span>
               </h5>
               <div className="flex items-end justify-between">
                 <div className="flex flex-col gap-0">
-                  <span className="text-[7px] font-black uppercase leading-none tracking-tighter opacity-60">
+                  <span className="text-2xs font-black uppercase leading-none tracking-tighter opacity-60">
                     Target
                   </span>
                   <span className="font-mono text-xs font-black leading-none">
@@ -47,7 +47,7 @@ export const MockAaaTable = () => {
                   </span>
                 </div>
                 <div className="flex flex-col items-end gap-0">
-                  <span className="text-[7px] font-black uppercase leading-none tracking-tighter opacity-60">
+                  <span className="text-2xs font-black uppercase leading-none tracking-tighter opacity-60">
                     My EX
                   </span>
                   <span className="font-mono text-xs font-black leading-none">

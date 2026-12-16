@@ -32,7 +32,7 @@ export const MockActivityCalendar = () => {
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-1 text-[10px] text-bpim-muted">
+      <div className="mt-3 flex items-center justify-end gap-1 text-2xs text-bpim-muted">
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((v) => (
           <div

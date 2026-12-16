@@ -31,7 +31,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         <div className="flex items-center gap-2 min-w-0">
           <Avatar className="h-5 w-5">
             <AvatarImage src={profileImage || ""} alt={userName} />
-            <AvatarFallback className="text-[8px]">
+            <AvatarFallback className="text-2xs">
               {userName.slice(0, 2)}
             </AvatarFallback>
           </Avatar>
@@ -42,7 +42,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             {userName}
           </Link>
         </div>
-        <span className="text-[10px] font-bold text-bpim-muted whitespace-nowrap">
+        <span className="text-2xs font-bold text-bpim-muted whitespace-nowrap">
           {totalCount}{t("dashboard.songUnit")}
         </span>
       </div>
@@ -55,7 +55,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {winRate > 10 && (
               <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{win}</span>
+                <span className="text-2xs font-bold text-white">{win}</span>
               </div>
             )}
           </div>
@@ -66,7 +66,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {drawRate > 15 && (
               <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{draw}</span>
+                <span className="text-2xs font-bold text-white">{draw}</span>
               </div>
             )}
           </div>
@@ -77,19 +77,19 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {loseRate > 10 && (
               <div className="flex h-full items-center justify-center">
-                <span className="text-[10px] font-bold text-white">{lose}</span>
+                <span className="text-2xs font-bold text-white">{lose}</span>
               </div>
             )}
           </div>
         </div>
 
         {winRate <= 10 && win > 0 && (
-          <span className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-yellow-400">
+          <span className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-yellow-400">
             {win}
           </span>
         )}
         {loseRate <= 10 && lose > 0 && (
-          <span className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-bpim-primary">
+          <span className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-bpim-primary">
             {lose}
           </span>
         )}

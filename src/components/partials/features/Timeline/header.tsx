@@ -33,7 +33,7 @@ const HeaderText = ({
 }) => (
   <span
     className={cn(
-      "text-[9px] font-bold tracking-wider text-bpim-muted uppercase",
+      "text-2xs font-bold tracking-wider text-bpim-muted uppercase",
       className,
     )}
   >

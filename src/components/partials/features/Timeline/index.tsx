@@ -181,7 +181,7 @@ const TimelineContainer = () => {
 };
 
 const FilterHeader = ({ label }: { label: string }) => (
-  <span className="mb-1 px-1 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+  <span className="mb-1 px-1 text-2xs font-bold tracking-widest text-bpim-muted uppercase">
     {label}
   </span>
 );

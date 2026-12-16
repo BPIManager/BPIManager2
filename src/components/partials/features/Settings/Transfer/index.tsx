@@ -62,7 +62,7 @@ export default function TransferUi() {
         <p className="text-sm text-bpim-muted">
           {t("settings.transfer.desc")}
         </p>
-        <div className="mt-1 flex flex-col gap-0.5 text-[10px] text-bpim-warning leading-relaxed">
+        <div className="mt-1 flex flex-col gap-0.5 text-2xs text-bpim-warning leading-relaxed">
           <span>{t("settings.transfer.warning1")}</span>
           <span>{t("settings.transfer.warning2")}</span>
         </div>
@@ -120,10 +120,10 @@ export default function TransferUi() {
               )}
             </div>
 
-            <p className="text-[11px] text-bpim-warning font-bold leading-tight">
+            <p className="text-xs text-bpim-warning font-bold leading-tight">
               {t("settings.transfer.overwriteWarning")}
             </p>
-            <p className="text-[11px] text-bpim-danger leading-tight">
+            <p className="text-xs text-bpim-danger leading-tight">
               {t("settings.transfer.timeWarning")}
             </p>
           </div>

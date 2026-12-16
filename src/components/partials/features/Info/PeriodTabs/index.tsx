@@ -19,7 +19,7 @@ function PeriodTabs({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+    <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
       {PERIODS.map((p) => (
         <button
           key={p}

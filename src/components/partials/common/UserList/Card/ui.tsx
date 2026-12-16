@@ -93,11 +93,11 @@ const UserRecommendationCard = ({
             </div>
             <div className="flex items-center gap-1.5 flex-wrap">
               <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-              <span className="font-mono text-[10px] text-bpim-muted md:text-[12px]">
+              <span className="font-mono text-2xs text-bpim-muted md:text-xs">
                 ID: {formatIIDXId(user.iidxId)}
               </span>
             </div>
-            <span className="text-[10px] text-bpim-muted md:text-[12px]">
+            <span className="text-2xs text-bpim-muted md:text-xs">
               {t("common.lastUpdated")}{timeAgo}
             </span>
           </div>
@@ -106,7 +106,7 @@ const UserRecommendationCard = ({
         <div>
           <span
             className={cn(
-              "block text-[9px] font-bold tracking-wider mb-0.5",
+              "block text-2xs font-bold tracking-wider mb-0.5",
               isTotalBpi ? "text-bpim-muted" : "text-bpim-primary",
             )}
           >
@@ -127,7 +127,7 @@ const UserRecommendationCard = ({
               ) : (
                 <TrendingDown className="h-2.5 w-2.5" />
               )}
-              <span className="font-mono text-[10px] font-bold md:text-[12px]">
+              <span className="font-mono text-2xs font-bold md:text-xs">
                 {isTarget ? "+" : ""}
                 {diff.toFixed(2)}
               </span>
@@ -136,10 +136,10 @@ const UserRecommendationCard = ({
         </div>
 
         <div className="w-full">
-          <span className="block text-[9px] font-bold tracking-wider text-bpim-muted mb-0.5">
+          <span className="block text-2xs font-bold tracking-wider text-bpim-muted mb-0.5">
             COMMENT
           </span>
-          <p className="line-clamp-1 text-[10px] leading-relaxed text-bpim-muted md:line-clamp-2 md:text-[11px]">
+          <p className="line-clamp-1 text-2xs leading-relaxed text-bpim-muted md:line-clamp-2 md:text-xs">
             {user.profileText || "-"}
           </p>
         </div>

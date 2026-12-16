@@ -87,7 +87,7 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
                 onShowList && "cursor-pointer hover:bg-bpim-overlay",
               )}
             >
-              <span className="w-16 shrink-0 text-right text-[11px] font-bold text-bpim-muted">
+              <span className="w-16 shrink-0 text-right text-xs font-bold text-bpim-muted">
                 {row.label}
               </span>
 
@@ -114,7 +114,7 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
               <div className="flex w-13 shrink-0 flex-col gap-0.75">
                 {row.myBpi !== null && (
                   <span
-                    className="text-[11px] font-bold leading-[10px]"
+                    className="text-xs font-bold leading-[10px]"
                     style={{ color: myColor }}
                   >
                     {row.myBpi.toFixed(1)}
@@ -122,7 +122,7 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
                 )}
                 {rivalMap && row.rivalBpi !== null && (
                   <span
-                    className="text-[11px] font-bold leading-[10px] opacity-70"
+                    className="text-xs font-bold leading-[10px] opacity-70"
                     style={{ color: rivalColor }}
                   >
                     {row.rivalBpi.toFixed(1)}
@@ -134,9 +134,9 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
         })}
 
         <div className="mt-1 flex justify-between px-17">
-          <span className="text-[10px] text-bpim-muted">{BPI_MIN}</span>
-          <span className="text-[10px] text-bpim-muted">0</span>
-          <span className="text-[10px] text-bpim-muted">{scaleMax}</span>
+          <span className="text-2xs text-bpim-muted">{BPI_MIN}</span>
+          <span className="text-2xs text-bpim-muted">0</span>
+          <span className="text-2xs text-bpim-muted">{scaleMax}</span>
         </div>
       </div>
     </>

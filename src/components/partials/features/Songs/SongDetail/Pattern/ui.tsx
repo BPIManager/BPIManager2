@@ -37,7 +37,7 @@ export function PatternBadgeLabel({ badge }: { badge: PatternBadge }) {
   return (
     <Badge
       variant="outline"
-      className={`text-[10px] px-1.5 py-0 ${BADGE_CLASS[badge]}`}
+      className={`text-2xs px-1.5 py-0 ${BADGE_CLASS[badge]}`}
     >
       {labelKey ? t(labelKey) : "R-RAN"}
     </Badge>
@@ -235,7 +235,7 @@ export function ChartButton({ onClick }: { onClick: () => void }) {
 export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-2 px-3 text-[10px] text-bpim-muted border-b border-bpim-border bg-bpim-surface-2 py-2">
+    <div className="flex items-center gap-2 px-3 text-2xs text-bpim-muted border-b border-bpim-border bg-bpim-surface-2 py-2">
       <span className="w-7 shrink-0 text-right">#</span>
       <span className="w-14.5 shrink-0">{t("songPattern.colPattern")}</span>
       <span className="w-13.5 shrink-0">{t("songPattern.colType")}</span>

@@ -44,7 +44,7 @@ const AvatarSection = ({
           variant="outline"
           size="xs"
           onClick={() => setIsPickerOpen(true)}
-          className="h-7 border-bpim-border px-3 text-[10px] font-bold hover:bg-bpim-overlay/50 hover:text-bpim-primary"
+          className="h-7 border-bpim-border px-3 text-2xs font-bold hover:bg-bpim-overlay/50 hover:text-bpim-primary"
         >
           {t("settings.profile.avatar.useService")}
         </Button>
@@ -52,7 +52,7 @@ const AvatarSection = ({
           variant="outline"
           size="xs"
           onClick={useDiceBearIcon}
-          className="h-7 border-bpim-border px-3 text-[10px] font-bold hover:bg-bpim-overlay/50 hover:text-bpim-primary"
+          className="h-7 border-bpim-border px-3 text-2xs font-bold hover:bg-bpim-overlay/50 hover:text-bpim-primary"
         >
           {t("settings.profile.avatar.random")}
         </Button>
@@ -60,7 +60,7 @@ const AvatarSection = ({
           variant="outline"
           size="sm"
           onClick={() => setIsImageModalOpen(true)}
-          className="ml-auto h-7 shrink-0 border-bpim-border text-[10px] font-bold hover:bg-bpim-overlay/50"
+          className="ml-auto h-7 shrink-0 border-bpim-border text-2xs font-bold hover:bg-bpim-overlay/50"
         >
           {t("settings.profile.avatar.upload")}
         </Button>

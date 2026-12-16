@@ -18,8 +18,8 @@ function LabeledList({ items }: { items: { label: string; desc: string }[] }) {
     <ul className="flex flex-col gap-2">
       {items.map(({ label, desc }) => (
         <li key={label} className="flex flex-col gap-0.5">
-          <span className="text-[11px] font-bold text-bpim-text">{label}</span>
-          <span className="text-[11px] leading-relaxed text-bpim-muted">{desc}</span>
+          <span className="text-xs font-bold text-bpim-text">{label}</span>
+          <span className="text-xs leading-relaxed text-bpim-muted">{desc}</span>
         </li>
       ))}
     </ul>
@@ -91,7 +91,7 @@ function TicketFeatureDescription() {
             href={locale === "ja" ? METHOD_URL.ja : METHOD_URL.other}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-bpim-primary hover:underline"
+            className="inline-flex items-center gap-1 self-start text-xs font-medium text-bpim-primary hover:underline"
           >
             {t("tickets.feature.methodLink")}
             <ExternalLink className="h-3 w-3" aria-hidden />
@@ -126,7 +126,7 @@ function TicketFeatureDescription() {
         </div>
       </div>
 
-      <p className="border-t border-bpim-border pt-4 text-[11px] text-bpim-muted">
+      <p className="border-t border-bpim-border pt-4 text-xs text-bpim-muted">
         {t("tickets.feature.disclaimer")}
       </p>
     </div>

@@ -15,7 +15,7 @@ const DiffRankingList = ({
   const maxDiff = Math.max(...items.map((i) => i.diff), 1);
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
         {title}
       </h3>
       {items.length === 0 ? (
@@ -29,16 +29,16 @@ const DiffRankingList = ({
             const color = isWin ? "#4ade80" : "#ef4444";
             return (
               <div key={i} className="flex items-center gap-2">
-                <span className="w-4 shrink-0 text-right text-[10px] font-bold text-bpim-muted">
+                <span className="w-4 shrink-0 text-right text-2xs font-bold text-bpim-muted">
                   {i + 1}
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-col">
-                      <span className="truncate text-[11px] font-bold text-bpim-text">
+                      <span className="truncate text-xs font-bold text-bpim-text">
                         {item.title}
                       </span>
-                      <span className="text-[9px] text-bpim-muted">
+                      <span className="text-2xs text-bpim-muted">
                         {item.difficulty}
                         {item.radarCategory && (
                           <span
@@ -50,7 +50,7 @@ const DiffRankingList = ({
                         )}
                       </span>
                     </div>
-                    <div className="flex shrink-0 flex-col items-end font-mono text-[10px]">
+                    <div className="flex shrink-0 flex-col items-end font-mono text-2xs">
                       <span className="font-black" style={{ color }}>
                         {isWin ? "+" : "-"}
                         {item.diff.toFixed(1)}

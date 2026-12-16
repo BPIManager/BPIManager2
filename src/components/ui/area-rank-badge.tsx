@@ -100,7 +100,7 @@ export const AreaRankBadge = ({
             tabIndex={0}
             onClick={() => setOpen((v) => !v)}
             onKeyDown={(e) => e.key === "Enter" && setOpen((v) => !v)}
-            className="relative mt-1 inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold tabular-nums select-none"
+            className="relative mt-1 inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-2xs font-bold tabular-nums select-none"
             style={{
               background: s.bg,
               color: s.text,
@@ -152,7 +152,7 @@ export const AreaRankBadge = ({
           <Link
             href={`/ranking/global?area=${encodeURIComponent(area)}`}
             onClick={() => setOpen(false)}
-            className="inline-flex items-center gap-1 rounded-md bg-bpim-primary/15 px-2 py-1 text-[10px] font-bold text-bpim-primary hover:bg-bpim-primary/25 transition-colors"
+            className="inline-flex items-center gap-1 rounded-md bg-bpim-primary/15 px-2 py-1 text-2xs font-bold text-bpim-primary hover:bg-bpim-primary/25 transition-colors"
           >
             <ExternalLink className="h-3 w-3" />
             {t("profile.areaRank.viewLink")}

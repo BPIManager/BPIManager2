@@ -122,13 +122,13 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
           <span className="block truncate text-xs font-bold text-bpim-text">
             {entry.title}
           </span>
-          <span className="text-[10px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             ☆{entry.difficultyLevel} {entry.difficulty}
           </span>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="text-[10px] text-bpim-muted whitespace-nowrap">
+          <span className="text-2xs text-bpim-muted whitespace-nowrap">
             <b className="text-bpim-text">
               {tFormat("songRankingList.rankValue", { rank: entry.rank })}
             </b>{" "}
@@ -255,7 +255,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
       <div className="flex flex-col gap-3">
         <div className="flex gap-2">
           <div className="flex flex-col gap-1" style={{ minWidth: 90 }}>
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               Level
             </label>
             <Select value={levelFilter} onValueChange={setLevelFilter}>
@@ -274,7 +274,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           </div>
 
           <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               Sort
             </label>
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
@@ -292,7 +292,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           </div>
 
           <div className="flex flex-col gap-1 flex-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               Search
             </label>
             <div className="relative">
@@ -309,15 +309,15 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
         <div className="flex items-center gap-3 px-3 py-1">
           <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("songRankingList.colTitle")}
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase whitespace-nowrap">
+            <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase whitespace-nowrap">
               {t("songRankingList.colRank")}
             </span>
-            <span className="inline-flex min-w-15 items-center justify-center text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+            <span className="inline-flex min-w-15 items-center justify-center text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               {t("songRankingList.colPct")}
             </span>
           </div>

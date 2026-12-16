@@ -175,7 +175,7 @@ export const ContributionList = ({
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1">
                   {step.newExScore !== undefined && step.newBpi !== undefined && (
-                    <span className="font-mono text-[10px] text-bpim-muted">
+                    <span className="font-mono text-2xs text-bpim-muted">
                       EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
                     </span>
                   )}
@@ -217,7 +217,7 @@ export const ContributionList = ({
                       </span>
                     </div>
                   ) : (
-                    <span className="text-[10px] font-bold text-bpim-muted">
+                    <span className="text-2xs font-bold text-bpim-muted">
                       {t(
                         "dashboard.currentBpi.ratchetHistory.initialEntry",
                       )}
@@ -228,7 +228,7 @@ export const ContributionList = ({
             );
           })}
           {historyStepsTruncated && (
-            <p className="pt-1 text-center text-[10px] text-bpim-muted">
+            <p className="pt-1 text-center text-2xs text-bpim-muted">
               {tFormat(
                 "dashboard.currentBpi.ratchetHistory.contributionTruncated",
                 { count: MAX_HISTORY_STEPS },

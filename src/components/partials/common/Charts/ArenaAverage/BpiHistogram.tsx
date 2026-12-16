@@ -32,7 +32,7 @@ const BpiHistogram = ({
 
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+      <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
         {t("arenaAnalysis.bpiDistribution")}
       </h3>
       <div className="flex h-32 items-end gap-1">
@@ -41,7 +41,7 @@ const BpiHistogram = ({
             key={b.label}
             className="flex flex-1 flex-col items-center gap-1"
           >
-            <span className="text-[9px] font-bold text-bpim-muted">
+            <span className="text-2xs font-bold text-bpim-muted">
               {b.count > 0 ? b.count : ""}
             </span>
             <div
@@ -58,7 +58,7 @@ const BpiHistogram = ({
                 }}
               />
             </div>
-            <span className="whitespace-nowrap text-[8px] text-bpim-muted">
+            <span className="whitespace-nowrap text-2xs text-bpim-muted">
               {b.label}
             </span>
           </div>

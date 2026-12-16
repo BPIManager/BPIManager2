@@ -20,7 +20,7 @@ const RadarCategoryFilter = ({
   return (
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+        <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
           {t("arenaAnalysis.radarCategory")}
         </span>
         {ALL_RADAR_CATEGORIES.map((cat) => {

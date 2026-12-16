@@ -66,7 +66,7 @@ function AreaDistributionTable({
       <div className="flex flex-col gap-1.5">
         {visible.map((entry, i) => (
           <div key={entry.area} className="flex items-center gap-3">
-            <span className="w-5 shrink-0 text-right font-mono text-[10px] text-bpim-muted">
+            <span className="w-5 shrink-0 text-right font-mono text-2xs text-bpim-muted">
               {i + 1}
             </span>
             <span className="w-24 shrink-0 truncate text-xs text-bpim-text">

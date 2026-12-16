@@ -13,7 +13,7 @@ const ApiSection = () => {
           <Wrench className="h-6 w-6" />
         </div>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <span className="text-2xs font-black uppercase tracking-[0.25em] text-bpim-primary/80">
             {t("login.api.tag")}
           </span>
           <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
@@ -26,7 +26,7 @@ const ApiSection = () => {
         {t("login.api.desc")}
       </p>
 
-      <div className="overflow-hidden rounded-lg border border-bpim-border bg-bpim-surface p-4 font-mono text-[11px] leading-relaxed shadow-inner">
+      <div className="overflow-hidden rounded-lg border border-bpim-border bg-bpim-surface p-4 font-mono text-xs leading-relaxed shadow-inner">
         <div className="flex flex-col gap-1">
           <div className="flex gap-2">
             <span className="shrink-0 select-none text-bpim-primary">$</span>
@@ -69,7 +69,7 @@ const ApiSection = () => {
           </pre>
         </div>
 
-        <p className="px-1 text-[10px] text-bpim-muted/60">
+        <p className="px-1 text-2xs text-bpim-muted/60">
           {t("login.api.note")}
         </p>
       </div>

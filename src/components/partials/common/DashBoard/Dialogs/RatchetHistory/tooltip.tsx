@@ -31,7 +31,7 @@ export const RatchetTooltip = ({
 
   return (
     <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
+      <p className="mb-2 text-2xs font-bold text-bpim-muted">{label}</p>
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-4">
           <span className="text-xs font-bold text-bpim-warning">
@@ -43,7 +43,7 @@ export const RatchetTooltip = ({
         </div>
         {rawDelta !== 0 && (
           <div className="flex items-center justify-between gap-4">
-            <span className="text-[10px] text-bpim-muted">{rawDeltaLabel}</span>
+            <span className="text-2xs text-bpim-muted">{rawDeltaLabel}</span>
             <span
               className={cn(
                 "font-mono text-xs font-bold",
@@ -67,7 +67,7 @@ export const RatchetTooltip = ({
           <>
             <div className="my-1 h-px w-full bg-bpim-overlay/60" />
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-bpim-muted">gap</span>
+              <span className="text-2xs text-bpim-muted">gap</span>
               <span className="font-mono text-xs font-bold text-bpim-danger">
                 {gap.toFixed(2)}
               </span>

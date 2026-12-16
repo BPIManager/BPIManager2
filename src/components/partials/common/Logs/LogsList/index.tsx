@@ -160,7 +160,7 @@ const LogsList = ({
                   </h2>
                   <Badge
                     variant="secondary"
-                    className="px-2 py-0 font-mono text-[10px]"
+                    className="px-2 py-0 font-mono text-2xs"
                   >
                     {group.logs.length} logs
                   </Badge>
@@ -187,7 +187,7 @@ const LogsList = ({
                     >
                       <div className="flex gap-8">
                         <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                          <span className="text-2xs font-bold text-bpim-muted uppercase tracking-wider">
                             {t("logs.totalUpdates")}
                           </span>
                           <span className="text-lg font-bold text-bpim-text">
@@ -198,7 +198,7 @@ const LogsList = ({
                           </span>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                          <span className="text-2xs font-bold text-bpim-muted uppercase tracking-wider">
                             {t("logs.totalBpiDelta")}
                           </span>
                           <span
@@ -227,7 +227,7 @@ const LogsList = ({
                       <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="flex gap-8">
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                            <span className="text-2xs font-bold text-bpim-muted uppercase tracking-wider">
                               {t("logs.totalUpdates")}
                             </span>
                             <span className="text-lg font-bold text-bpim-text">
@@ -238,7 +238,7 @@ const LogsList = ({
                             </span>
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-wider">
+                            <span className="text-2xs font-bold text-bpim-muted uppercase tracking-wider">
                               {t("logs.totalBpiDelta")}
                             </span>
                             <span

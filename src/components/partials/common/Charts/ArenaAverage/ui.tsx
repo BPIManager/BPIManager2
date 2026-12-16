@@ -67,7 +67,7 @@ const ArenaRow = memo(function ArenaRow({
           <span className="truncate text-xs font-bold text-bpim-text">
             {item.title}
           </span>
-          <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-tighter">
+          <span className="text-2xs font-bold text-bpim-muted uppercase tracking-tighter">
             {item.difficulty}
           </span>
         </div>
@@ -125,7 +125,7 @@ const ArenaRow = memo(function ArenaRow({
                   <span className="font-mono text-xs font-black leading-tight">
                     {Math.round(stats.avgExScore)}
                   </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
+                  <span className="font-mono text-2xs font-bold opacity-70">
                     {stats.rate.toFixed(1)}%
                   </span>
                 </>
@@ -134,7 +134,7 @@ const ArenaRow = memo(function ArenaRow({
                   <span className="font-mono text-xs font-black leading-tight">
                     {stats.rate.toFixed(1)}%
                   </span>
-                  <span className="font-mono text-[9px] font-bold opacity-70">
+                  <span className="font-mono text-2xs font-bold opacity-70">
                     {Math.round(stats.avgExScore)}
                   </span>
                 </>
@@ -217,7 +217,7 @@ const ArenaAverageTable = ({
               <TableRow className="hover:bg-transparent border-bpim-border">
                 <TableHead
                   onClick={() => handleSort("title")}
-                  className="sticky left-0 z-30 cursor-pointer bg-bpim-bg px-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text"
+                  className="sticky left-0 z-30 cursor-pointer bg-bpim-bg px-3 text-2xs font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text"
                 >
                   <div className="flex items-center">
                     {t("arenaAverage.songTitle")}{" "}
@@ -229,7 +229,7 @@ const ArenaAverageTable = ({
                   <TableHead
                     key={rank}
                     onClick={() => handleSort(rank)}
-                    className="min-w-21.25 cursor-pointer text-center px-2 py-3 text-[10px] font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text transition-colors"
+                    className="min-w-21.25 cursor-pointer text-center px-2 py-3 text-2xs font-black uppercase tracking-widest text-bpim-muted hover:text-bpim-text transition-colors"
                   >
                     <div className="flex flex-col items-center justify-center">
                       <span>{rank}</span>

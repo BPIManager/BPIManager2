@@ -38,7 +38,7 @@ function SectionSlotRow({
   return (
     <div className="flex flex-col gap-1.5">
       <span
-        className="text-[11px] font-bold"
+        className="text-xs font-bold"
         style={{ color: "rgba(255,255,255,0.4)" }}
       >
         {label}
@@ -138,7 +138,7 @@ const ShareFabUI = ({
         <div className="flex min-h-0 flex-col gap-5 overflow-y-auto px-4 pb-8">
           <div className="flex flex-col gap-2">
             <div
-              className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide"
+              className="flex items-center gap-1.5 text-xs font-bold tracking-wide"
               style={{ color: "rgba(56,189,248,0.85)" }}
             >
               <ImageIcon className="h-3 w-3" />

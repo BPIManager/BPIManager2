@@ -42,7 +42,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
           <div className="flex flex-col gap-0">
             <div className="flex items-center gap-1 mb-1 text-bpim-muted">
               <Calendar className="w-3 h-3" />
-              <span className="text-[10px] font-bold md:text-xs">
+              <span className="text-2xs font-bold md:text-xs">
                 {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
               </span>
             </div>
@@ -69,7 +69,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             <span className="text-sm font-bold text-bpim-text leading-none">
               {log.songCount}
             </span>
-            <span className="text-[10px] font-bold text-bpim-subtle tracking-tighter">
+            <span className="text-2xs font-bold text-bpim-subtle tracking-tighter">
               SONGS
             </span>
           </div>
@@ -78,7 +78,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
         <Separator className="bg-bpim-surface-2/60 mb-3" />
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-bold tracking-[0.15em] text-bpim-subtle uppercase">
+          <span className="text-2xs font-bold tracking-[0.15em] text-bpim-subtle uppercase">
             Top Updates
           </span>
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
@@ -91,7 +91,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                   {score.title}
                 </span>
                 <div className="w-11.25 shrink-0 text-right font-mono leading-none">
-                  <div className="text-[8px] font-bold text-bpim-text/60 uppercase">
+                  <div className="text-2xs font-bold text-bpim-text/60 uppercase">
                     BPI
                   </div>
                   <div className="text-xs font-bold text-bpim-primary">

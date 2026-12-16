@@ -33,7 +33,7 @@ export default function FormulaCard({ m, kaidenAvg, wrScore, coef, mu, sigma, z0
           <p className="mb-1 text-xs font-bold text-bpim-primary">
             {t("newBpi.formula.currentTitle")}
           </p>
-          <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-[11px] leading-relaxed whitespace-pre-wrap">
+          <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-xs leading-relaxed whitespace-pre-wrap">
 {`m = ${m} (ノーツ数×2)
 皆伝平均 k = ${kaidenAvg ?? "—"}
 全一 z = ${wrScore ?? "—"}
@@ -52,7 +52,7 @@ BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
           z0 !== null &&
           z100 !== null &&
           k !== null ? (
-            <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-[11px] leading-relaxed whitespace-pre-wrap">
+            <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-xs leading-relaxed whitespace-pre-wrap">
 {`mu = ${mu}
 sigma = ${sigma}
 z0 = ${z0.toFixed(4)} (全曲共通。アリーナA帯在籍者の潜在能力の中央値。BPI0のアンカー)

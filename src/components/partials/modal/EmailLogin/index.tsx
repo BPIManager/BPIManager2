@@ -148,7 +148,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="email-login-input"
-                className="text-[11px] font-bold uppercase text-bpim-muted"
+                className="text-xs font-bold uppercase text-bpim-muted"
               >
                 {t("email.modal.label")}
               </label>

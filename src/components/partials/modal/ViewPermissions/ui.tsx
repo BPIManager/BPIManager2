@@ -24,7 +24,7 @@ export const PermissionRow = ({
     </Avatar>
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="truncate text-sm font-bold text-bpim-text">{name}</span>
-      <span className="text-[10px] text-bpim-muted">
+      <span className="text-2xs text-bpim-muted">
         {dayjs(date).fromNow()}
       </span>
     </div>

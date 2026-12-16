@@ -57,18 +57,18 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 {isCurrentlyLosing && (
                   <Badge
                     variant="destructive"
-                    className="h-4 px-1.5 text-[9px] rounded-full gap-1"
+                    className="h-4 px-1.5 text-2xs rounded-full gap-1"
                   >
                     <Swords className="h-2.5 w-2.5" /> {t("rivals.card.lose")}
                   </Badge>
                 )}
                 {isCurrentlyWinning && (
-                  <Badge className="h-4 px-1.5 text-[9px] rounded-full gap-1 bg-green-600 hover:bg-green-600 text-bpim-text border-none">
+                  <Badge className="h-4 px-1.5 text-2xs rounded-full gap-1 bg-green-600 hover:bg-green-600 text-bpim-text border-none">
                     <Crown className="h-2.5 w-2.5" /> {t("rivals.card.win")}
                   </Badge>
                 )}
               </div>
-              <span className="text-[10px] text-bpim-muted">
+              <span className="text-2xs text-bpim-muted">
                 {dayjs(entry.lastPlayed).fromNow()}
               </span>
             </div>
@@ -80,7 +80,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 </span>
                 <span
                   className={cn(
-                    "px-1.5 py-0.5 rounded-sm text-[9px] font-bold text-bpim-text uppercase",
+                    "px-1.5 py-0.5 rounded-sm text-2xs font-bold text-bpim-text uppercase",
                     diffColors[entry.difficulty] || "bg-slate-700",
                   )}
                 >
@@ -136,23 +136,23 @@ const ComparisonRow = ({
 
   return (
     <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1 items-center w-full font-mono">
-      <span className="text-[9px] font-bold text-bpim-muted">{label}</span>
+      <span className="text-2xs font-bold text-bpim-muted">{label}</span>
 
-      <span className={cn("text-[11px] font-bold text-right", color)}>
+      <span className={cn("text-xs font-bold text-right", color)}>
         {format(oppValue)}
       </span>
 
       <div className="flex justify-end text-bpim-success">
         {oppGrowth && oppGrowth > 0 ? (
-          <span className="text-[9px] font-bold">+{format(oppGrowth)}</span>
+          <span className="text-2xs font-bold">+{format(oppGrowth)}</span>
         ) : (
-          <span className="text-[9px] opacity-20">-</span>
+          <span className="text-2xs opacity-20">-</span>
         )}
       </div>
 
       <span
         className={cn(
-          "text-[11px] font-bold text-right",
+          "text-xs font-bold text-right",
           hasViewer ? "text-bpim-muted" : "text-bpim-subtle",
         )}
       >
@@ -163,7 +163,7 @@ const ComparisonRow = ({
         {hasViewer ? (
           <span
             className={cn(
-              "inline-flex items-center justify-center h-3.5 min-w-9.5 px-1 rounded-sm text-[10px] font-bold border",
+              "inline-flex items-center justify-center h-3.5 min-w-9.5 px-1 rounded-sm text-2xs font-bold border",
               (diff ?? 0) >= 0
                 ? "border-green-900 text-bpim-success bg-green-500/5"
                 : "border-red-900 text-bpim-danger bg-bpim-danger/5",

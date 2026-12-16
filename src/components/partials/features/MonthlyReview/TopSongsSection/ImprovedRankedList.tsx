@@ -34,7 +34,7 @@ function ImprovedSongRow({
           {rank}
         </span>
         <span
-          className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black"
+          className="shrink-0 rounded px-1.5 py-0.5 text-2xs font-black"
           style={{ background: `${diffColor}33`, color: diffColor }}
         >
           {DIFF_LABELS[song.difficulty] ?? song.difficulty}

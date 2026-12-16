@@ -55,7 +55,7 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.registration.title")}
         </h3>
-        <div className="flex overflow-hidden rounded border border-bpim-border text-[10px]">
+        <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
           {(["day", "week", "month"] as const).map((g) => (
             <button
               key={g}

@@ -20,7 +20,7 @@ const ShareDataRow = ({
   isBpi?: boolean;
 }) => (
   <div className="flex w-full items-center justify-between font-mono text-sm leading-none">
-    <span className="w-7.5 text-[10px] font-bold text-bpim-subtle">
+    <span className="w-7.5 text-2xs font-bold text-bpim-subtle">
       {label}
     </span>
     <span className="w-13.75 text-right text-bpim-muted">
@@ -61,7 +61,7 @@ const ScoreRow = ({
         isGrowth || isTopBpi ? "h-6.5" : "h-5",
       )}
     >
-      <span className="w-6.25 text-left text-[9px] font-bold text-bpim-subtle">
+      <span className="w-6.25 text-left text-2xs font-bold text-bpim-subtle">
         {label}
       </span>
       {isGrowth ? (
@@ -174,12 +174,12 @@ const RankItem = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-bpim-muted">
+            <span className="text-xs font-bold text-bpim-muted">
               ☆{item.level}
             </span>
             <span
               className={cn(
-                "rounded-sm px-1.5 py-0.5 text-[9px] font-bold text-bpim-text uppercase",
+                "rounded-sm px-1.5 py-0.5 text-2xs font-bold text-bpim-text uppercase",
                 fullDiff === "LEGGENDARIA"
                   ? "bg-bpim-danger"
                   : fullDiff === "ANOTHER"
@@ -190,7 +190,7 @@ const RankItem = ({
               {fullDiff}
             </span>
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1.5 py-0.5 text-[9px] font-bold text-bpim-text">
+              <span className="rounded-sm bg-purple-600 px-1.5 py-0.5 text-2xs font-bold text-bpim-text">
                 {t("logs.rank.newBadge")}
               </span>
             )}
@@ -251,21 +251,21 @@ const RankItem = ({
             {item.title}
           </span>
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-sm bg-bpim-surface-2 px-1 text-[9px] font-bold text-bpim-muted uppercase">
+            <span className="rounded-sm bg-bpim-surface-2 px-1 text-2xs font-bold text-bpim-muted uppercase">
               {String(item.difficulty || "").slice(0, 1)}
             </span>
-            <span className="text-[10px] font-bold text-bpim-subtle font-mono">
+            <span className="text-2xs font-bold text-bpim-subtle font-mono">
               ☆{item.level}
             </span>
             {!isGrowth && rankDetail && (
-              <span className="font-mono text-[10px] text-bpim-muted">
+              <span className="font-mono text-2xs text-bpim-muted">
                 {rankDetail.label === "MAX-"
                   ? `MAX - ${rankDetail.shortage}`
                   : `${rankDetail.label} + ${rankDetail.surplus}`}
               </span>
             )}
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1 text-[8px] font-bold text-white leading-none py-0.5">
+              <span className="rounded-sm bg-purple-600 px-1 text-2xs font-bold text-white leading-none py-0.5">
                 NEW
               </span>
             )}

@@ -51,7 +51,7 @@ export default function AnnouncementBell() {
         >
           <Newspaper size={20} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-bpim-primary px-1 font-mono text-[10px] font-bold text-bpim-text ring-2 ring-bpim-bg">
+            <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-bpim-primary px-1 font-mono text-2xs font-bold text-bpim-text ring-2 ring-bpim-bg">
               {badge}
             </span>
           )}
@@ -106,7 +106,7 @@ function AnnouncementBody({
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h3 className="text-sm font-bold text-bpim-text">{a.title}</h3>
-          <time className="text-[11px] text-bpim-muted" dateTime={a.publishedAt}>
+          <time className="text-xs text-bpim-muted" dateTime={a.publishedAt}>
             {new Date(a.publishedAt).toLocaleDateString(locale)}
           </time>
         </div>

@@ -62,7 +62,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
     <div className="flex w-full flex-col items-stretch gap-4">
       <div className="flex w-full flex-col items-stretch gap-4 md:flex-row md:items-end md:gap-6">
         <div className="flex flex-col gap-1.5 min-w-full md:min-w-60">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             Version
           </label>
           <Select value={version} onValueChange={handleVersionChange}>
@@ -80,7 +80,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
         </div>
 
         <div className="flex flex-1 flex-col gap-1.5 max-w-full md:max-w-100">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             Group By
           </label>
           <Tabs
@@ -100,7 +100,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
           {t("logs.granularity.label")}
         </label>
         <Tabs

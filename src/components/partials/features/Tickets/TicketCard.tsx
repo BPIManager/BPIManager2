@@ -66,7 +66,7 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
             <span className="text-xs text-bpim-muted">{result.side}</span>
             <Badge
               variant="outline"
-              className={`text-[10px] px-1.5 py-0 ${daysLeft <= 7 ? "border-red-500/50 text-red-400" : "border-bpim-border text-bpim-muted"}`}
+              className={`text-2xs px-1.5 py-0 ${daysLeft <= 7 ? "border-red-500/50 text-red-400" : "border-bpim-border text-bpim-muted"}`}
             >
               {result.expiresAt} {t("tickets.expiresUntil")}
               {daysLeft > 0 && daysLeft <= 30 && ` (${t("tickets.daysLeftPre")}${daysLeft}${t("tickets.daysLeftSuf")})`}

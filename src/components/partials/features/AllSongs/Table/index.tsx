@@ -68,7 +68,7 @@ export const AllSongItem = ({
                   diffColorAll[song.difficulty] || "bg-bpim-surface-2",
                 )}
               >
-                <span className="text-[11px] font-bold text-white leading-none">
+                <span className="text-xs font-bold text-white leading-none">
                   {song.difficultyLevel}
                 </span>
               </div>
@@ -88,7 +88,7 @@ export const AllSongItem = ({
         <div className="flex items-center bg-bpim-bg/30 p-2 lg:p-4 shrink-0">
           <div className="flex items-end gap-3 font-mono">
             <div className="flex flex-col items-end min-w-12">
-              <span className="text-[10px] text-bpim-muted leading-none mb-0.5 uppercase">
+              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
                 EX
               </span>
               <span className="text-sm font-bold text-bpim-text leading-none">
@@ -97,7 +97,7 @@ export const AllSongItem = ({
               {showCompare && <DiffBadge diff={song.exDiff} />}
             </div>
             <div className="flex flex-col items-end min-w-10">
-              <span className="text-[10px] text-bpim-muted leading-none mb-0.5 uppercase">
+              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
                 Rate
               </span>
               <span

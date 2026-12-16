@@ -45,7 +45,7 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
       }
     >
       <div className="flex w-full flex-col gap-4 py-2 border-t border-b border-bpim-border/50 my-2">
-        <span className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+        <span className="text-2xs font-black tracking-[0.2em] text-bpim-muted uppercase">
           {t("import.towerSuccess.notesImported")}
         </span>
 

@@ -37,7 +37,7 @@ const NearLoseRankItem = ({
             src={String(item.rival.profileImage || "")}
             alt={item.rival.userName}
           />
-          <AvatarFallback className="text-[10px]">
+          <AvatarFallback className="text-2xs">
             {item.rival.userName.slice(0, 2).toUpperCase()}
           </AvatarFallback>
         </Avatar>
@@ -48,7 +48,7 @@ const NearLoseRankItem = ({
           </span>
           <div className="flex items-center gap-1">
             <span
-              className="flex h-3.5 items-center rounded-sm px-2 text-[9px] font-bold text-bpim-text uppercase"
+              className="flex h-3.5 items-center rounded-sm px-2 text-2xs font-bold text-bpim-text uppercase"
               style={{
                 backgroundColor: diffColors[item.difficulty] || "#1f2937",
               }}
@@ -64,7 +64,7 @@ const NearLoseRankItem = ({
 
       <div className="flex flex-shrink-0 items-center gap-4 font-mono">
         <div className="flex flex-col items-end gap-0">
-          <span className="text-[12px] leading-none text-bpim-muted">
+          <span className="text-xs leading-none text-bpim-muted">
             My EX
           </span>
           <span className="text-sm font-bold text-bpim-text">
@@ -72,7 +72,7 @@ const NearLoseRankItem = ({
           </span>
         </div>
         <div className="flex flex-col items-end gap-0">
-          <span className="text-[12px] font-bold leading-none text-bpim-warning">
+          <span className="text-xs font-bold leading-none text-bpim-warning">
             {t("dashboard.ranking.toBeat")}
           </span>
           <span className="text-sm font-bold text-bpim-warning">

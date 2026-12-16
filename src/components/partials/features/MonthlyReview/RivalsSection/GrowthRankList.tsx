@@ -14,7 +14,7 @@ function GrowthRankList({
   return (
     <div className="flex flex-col gap-2">
       <p
-        className="text-[10px] font-bold tracking-[0.25em] uppercase"
+        className="text-2xs font-bold tracking-[0.25em] uppercase"
         style={{ color: "rgba(255,255,255,0.3)" }}
       >
         {title}
@@ -53,7 +53,7 @@ function GrowthRankList({
               {e.userName}
               {e.isViewer && (
                 <span
-                  className="ml-1.5 text-[9px] font-bold"
+                  className="ml-1.5 text-2xs font-bold"
                   style={{ color: "rgba(255,255,255,0.3)" }}
                 >
                   YOU

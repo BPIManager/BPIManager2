@@ -138,7 +138,7 @@ const SongDetailModalView = ({
         <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
           <div className="mb-4 grid grid-cols-3 gap-4 text-center">
             <div className="flex flex-col gap-1">
-              <span className="flex items-center justify-center gap-1 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+              <span className="flex items-center justify-center gap-1 text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                 EX Score
                 {edit.canEdit && !edit.isEditing && (
                   <button
@@ -178,14 +178,14 @@ const SongDetailModalView = ({
                   {displayEx}
                 </span>
               )}
-              <span className="mt-1 font-mono text-[10px] font-bold text-bpim-muted">
+              <span className="mt-1 font-mono text-2xs font-bold text-bpim-muted">
                 {((displayEx / maxScore) * 100).toFixed(2)}%
               </span>
             </div>
 
             {fullSong ? (
               <div className="flex flex-col gap-1 border-x border-bpim-border">
-                <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+                <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                   BPI
                 </span>
                 <span
@@ -196,7 +196,7 @@ const SongDetailModalView = ({
                 >
                   {draftBpi != null ? draftBpi.toFixed(2) : "-"}
                 </span>
-                <span className="mt-1 text-[10px] font-bold text-bpim-primary/60">
+                <span className="mt-1 text-2xs font-bold text-bpim-primary/60">
                   {draftBpi != null
                     ? tFormat("songDetail.bpiToNext", {
                         next: bpiInfo.next,
@@ -207,7 +207,7 @@ const SongDetailModalView = ({
               </div>
             ) : (
               <div className="flex flex-col gap-1 border-x border-bpim-border">
-                <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+                <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                   Miss Count
                 </span>
                 <span
@@ -226,7 +226,7 @@ const SongDetailModalView = ({
             )}
 
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+              <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                 DJ Rank
               </span>
               <span className="font-mono text-lg font-black text-yellow-500 leading-none">
@@ -234,7 +234,7 @@ const SongDetailModalView = ({
                   ? `MAX - ${maxScore - displayEx}`
                   : `${rankInfo.label} + ${rankInfo.surplus}`}
               </span>
-              <span className="mt-1 text-[10px] font-bold text-bpim-danger/80">
+              <span className="mt-1 text-2xs font-bold text-bpim-danger/80">
                 {tFormat("songDetail.untilRank", {
                   label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
                 })}{" "}

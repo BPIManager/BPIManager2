@@ -18,7 +18,7 @@ export function RankingVersionSelector({
 }: RankingVersionSelectorProps) {
   return (
     <div className="flex items-center justify-end gap-2">
-      <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+      <span className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
         Version
       </span>
       <Select value={version} onValueChange={onChange}>

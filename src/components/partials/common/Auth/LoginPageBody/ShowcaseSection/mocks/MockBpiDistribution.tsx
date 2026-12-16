@@ -31,7 +31,7 @@ export const MockBpiDistribution = () => {
                 />
               </div>
               <span
-                className="mt-1 truncate text-[7px] font-bold text-bpim-muted"
+                className="mt-1 truncate text-2xs font-bold text-bpim-muted"
                 style={{ maxWidth: "100%" }}
               >
                 {item.label}

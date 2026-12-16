@@ -48,7 +48,7 @@ const CameraAppAccordion = () => {
         </AccordionTrigger>
         <AccordionContent className="px-5 pb-5">
           <div className="flex flex-col gap-4">
-            <p className="text-[13px] leading-relaxed text-bpim-muted">
+            <p className="text-sm leading-relaxed text-bpim-muted">
               {t("import.camera.desc")}
             </p>
 
@@ -56,9 +56,9 @@ const CameraAppAccordion = () => {
               {steps.map((text, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-[13px] leading-relaxed text-bpim-text"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-[10px] font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
                     {i + 1}
                   </span>
                   <div className="pt-0.5">{text}</div>

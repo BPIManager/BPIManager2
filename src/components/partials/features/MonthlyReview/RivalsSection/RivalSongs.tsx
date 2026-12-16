@@ -29,7 +29,7 @@ function RivalSongs({
       {visible < songs.length && (
         <button
           onClick={() => setVisible((v) => v + SONG_PAGE)}
-          className="mt-1 flex items-center gap-1 text-[10px] font-bold transition-colors"
+          className="mt-1 flex items-center gap-1 text-2xs font-bold transition-colors"
           style={{ color: "rgba(255,255,255,0.25)" }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.color = "rgba(255,255,255,0.5)")

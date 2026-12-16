@@ -39,7 +39,7 @@ const UserFollowCard = ({
           {permission && (
             <Badge
               variant={permission === "approved" ? "secondary" : "outline"}
-              className="h-4 px-1.5 text-[10px] font-bold"
+              className="h-4 px-1.5 text-2xs font-bold"
             >
               {t(
                 permission === "approved"

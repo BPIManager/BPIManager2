@@ -71,7 +71,7 @@ const AccountSwitcher = ({
 
       <div className="flex max-h-60 flex-col gap-0.5 overflow-y-auto py-1">
         {accounts.length === 0 && (
-          <p className="px-3 py-2 text-[11px] text-bpim-muted">
+          <p className="px-3 py-2 text-xs text-bpim-muted">
             {t("nav.noRememberedAccounts")}
           </p>
         )}
@@ -92,14 +92,14 @@ const AccountSwitcher = ({
                     src={account.avatarUrl}
                     alt={account.displayName}
                   />
-                  <AvatarFallback className="bg-bpim-overlay text-[10px] text-bpim-text">
+                  <AvatarFallback className="bg-bpim-overlay text-2xs text-bpim-text">
                     {account.displayName.slice(0, 2)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="flex-1 truncate text-xs text-bpim-text">
                   {account.displayName}
                   {isCurrent && (
-                    <span className="ml-1 text-[10px] text-bpim-muted">
+                    <span className="ml-1 text-2xs text-bpim-muted">
                       ({t("nav.currentAccount")})
                     </span>
                   )}

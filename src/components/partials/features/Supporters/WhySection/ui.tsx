@@ -56,7 +56,7 @@ const WhySection = () => {
                 <ShieldCheck className="h-3 w-3" />
               </div>
               <div className="space-y-1">
-                <p className="text-[13px] font-bold text-bpim-text">
+                <p className="text-sm font-bold text-bpim-text">
                   {t("support.fairnessTitle")}
                 </p>
                 <p className="text-sm text-bpim-muted">
@@ -74,7 +74,7 @@ const WhySection = () => {
                 <Heart className="h-3 w-3" />
               </div>
               <div className="space-y-1">
-                <p className="text-[13px] font-bold text-bpim-text">
+                <p className="text-sm font-bold text-bpim-text">
                   {t("support.howTitle")}
                 </p>
                 <p className="text-sm text-bpim-muted">{t("support.howDesc")}</p>

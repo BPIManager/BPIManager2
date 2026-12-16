@@ -46,7 +46,7 @@ const NotificationRequestItem = ({
       </Avatar>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-[10px] text-bpim-muted">
+        <span className="text-2xs text-bpim-muted">
           {dayjs(request.createdAt).fromNow()}
         </span>
         <div className="text-sm leading-snug text-bpim-text">
@@ -59,7 +59,7 @@ const NotificationRequestItem = ({
           {request.kind === "legacy" && (
             <Badge
               variant="secondary"
-              className="ml-2 h-4 px-1.5 text-[10px] font-bold"
+              className="ml-2 h-4 px-1.5 text-2xs font-bold"
             >
               {t("notifications.requests.legacyBadge")}
             </Badge>

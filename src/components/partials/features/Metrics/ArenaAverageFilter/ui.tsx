@@ -87,7 +87,7 @@ const ArenaAverageFilter = ({
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
               Version
             </span>
             <Select value={version} onValueChange={onVersionChange}>
@@ -105,7 +105,7 @@ const ArenaAverageFilter = ({
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
               Level
             </span>
             <RadioGroup
@@ -132,7 +132,7 @@ const ArenaAverageFilter = ({
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
               Difficulty
             </span>
             <div className="flex h-9 items-center gap-x-4 gap-y-2 flex-wrap">
@@ -156,7 +156,7 @@ const ArenaAverageFilter = ({
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
               {t("arenaAvg.filter.songName")}
             </span>
             <Input
@@ -219,12 +219,12 @@ const DetailFilterSection = ({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-3 px-1">
-        <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+        <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase">
           {t("arenaAvg.filter.label")}
         </span>
         <button
           onClick={addFilter}
-          className="flex items-center gap-1 text-[10px] font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
+          className="flex items-center gap-1 text-2xs font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
         >
           <Plus className="h-3 w-3" />
           {t("filter.scoreConditionAdd")}
@@ -264,7 +264,7 @@ const DisplayMetricToggle = ({
   return (
     <div className="border-t border-bpim-border pt-3">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1 shrink-0">
+        <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1 shrink-0">
           {t("arenaAvg.filter.display")}
         </span>
         <RadioGroup

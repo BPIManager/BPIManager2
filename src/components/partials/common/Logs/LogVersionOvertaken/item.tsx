@@ -40,14 +40,14 @@ const VersionOvertakeRankItem = ({
             {item.title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="px-1 text-[9px] font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+            <span className="px-1 text-2xs font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
               {String(item.difficulty || "").slice(0, 1)}
             </span>
-            <span className="text-[10px] text-bpim-subtle font-bold font-mono">
+            <span className="text-2xs text-bpim-subtle font-bold font-mono">
               ☆{item.level}
             </span>
             {isNew && (
-              <span className="px-1 text-[8px] font-bold bg-purple-600 text-white rounded-sm leading-tight">
+              <span className="px-1 text-2xs font-bold bg-purple-600 text-white rounded-sm leading-tight">
                 NEW
               </span>
             )}
@@ -90,7 +90,7 @@ const VersionOvertakeRankItem = ({
                 )}
               >
                 {v.diff > 0 && (
-                  <span className="text-[10px] mr-0.5 opacity-80">+</span>
+                  <span className="text-2xs mr-0.5 opacity-80">+</span>
                 )}
                 {v.diff}
               </div>

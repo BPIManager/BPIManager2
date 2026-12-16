@@ -73,7 +73,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
         <div className="flex flex-col gap-3 rounded-lg bg-bpim-surface-2/60 p-3">
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[10px] text-bpim-muted">{t("filter.startDate")}</Label>
+              <Label className="text-2xs text-bpim-muted">{t("filter.startDate")}</Label>
               <Input
                 type="date"
                 className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"
@@ -83,7 +83,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
             </div>
             <span className="mb-2 text-bpim-subtle text-xs">~</span>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[10px] text-bpim-muted">{t("filter.endDate")}</Label>
+              <Label className="text-2xs text-bpim-muted">{t("filter.endDate")}</Label>
               <Input
                 type="date"
                 className="h-8 border-bpim-border bg-bpim-bg text-xs scheme-dark"

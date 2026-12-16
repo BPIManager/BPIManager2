@@ -98,7 +98,7 @@ const CustomGoalModal = ({
           <DialogTitle className="text-bpim-text">
             カスタム目標を設定
           </DialogTitle>
-          <DialogDescription className="text-[11px] text-bpim-muted">
+          <DialogDescription className="text-xs text-bpim-muted">
             設定はこの端末にのみ保存されます
           </DialogDescription>
         </DialogHeader>
@@ -127,7 +127,7 @@ const CustomGoalModal = ({
                 <span className="w-12 text-sm font-black text-bpim-text">
                   {rank.label}
                 </span>
-                <span className="w-12 font-mono text-[10px] text-bpim-muted">
+                <span className="w-12 font-mono text-2xs text-bpim-muted">
                   {Math.round(rank.ratio * 1000) / 10}%
                 </span>
                 <div
@@ -165,7 +165,7 @@ const CustomGoalModal = ({
                     }}
                     className="h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
                   />
-                  <span className="text-[10px] text-bpim-muted">pt</span>
+                  <span className="text-2xs text-bpim-muted">pt</span>
                 </div>
               </label>
             );
@@ -216,7 +216,7 @@ const CustomGoalModal = ({
                     "border-bpim-danger",
                 )}
               />
-              <Label className="text-[10px] text-bpim-muted">%</Label>
+              <Label className="text-2xs text-bpim-muted">%</Label>
             </div>
           </label>
         </div>

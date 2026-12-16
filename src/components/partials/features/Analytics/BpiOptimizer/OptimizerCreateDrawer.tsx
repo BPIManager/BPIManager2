@@ -150,7 +150,7 @@ export const OptimizerCreateDrawer = ({ state, actions }: OptimizerCreateDrawerP
             )}
             {t("optimizer.customGoal.save")}
           </Button>
-          <p className="text-center text-[11px] text-bpim-subtle">
+          <p className="text-center text-xs text-bpim-subtle">
             {t("optimizer.customGoal.saveHint")}
           </p>
         </DrawerFooter>
@@ -173,7 +173,7 @@ export const OptimizerCreateDrawer = ({ state, actions }: OptimizerCreateDrawerP
               : t("optimizer.customGoal.save")}
           </Button>
           {!editingMemo && (
-            <p className="text-center text-[11px] text-bpim-subtle">
+            <p className="text-center text-xs text-bpim-subtle">
               {t("optimizer.customGoal.saveHint")}
             </p>
           )}

@@ -63,7 +63,7 @@ export const MenuItemButton = ({
         <Badge
           variant="secondary"
           className={cn(
-            "text-[9px] px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter",
+            "text-2xs px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter",
             showFlex,
           )}
         >
@@ -74,7 +74,7 @@ export const MenuItemButton = ({
         <Badge
           variant="outline"
           className={cn(
-            "text-[10px] py-0 border-bpim-border text-bpim-muted",
+            "text-2xs py-0 border-bpim-border text-bpim-muted",
             showFlex,
           )}
         >

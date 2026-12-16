@@ -85,10 +85,10 @@ const BpiScatterChart = ({
   const myBpiLabel = t("scatter.myBpi");
   return (
   <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-1 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
+    <h3 className="mb-1 text-2xs font-black uppercase tracking-widest text-bpim-muted">
       {resolvedTitle}
     </h3>
-    <p className="mb-4 text-[10px] text-bpim-muted">
+    <p className="mb-4 text-2xs text-bpim-muted">
       {t("scatter.diagonalDescPre")}{resolvedXLabel}{t("scatter.diagonalDescMid")}
       {!user && t("scatter.loginToCompare")}
       {user && userLoading && t("arenaAnalysis.loading")}
@@ -177,7 +177,7 @@ const BpiScatterChart = ({
           </ScatterChart>
         </ResponsiveContainer>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-bpim-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs text-bpim-muted">
           <span className="flex items-center gap-1">
             <span className="inline-block h-2 w-2 rounded-full bg-green-400 opacity-80" />
             {t("scatter.aboveAvg")}

@@ -85,7 +85,7 @@ const PeriodSelectorUI = ({
     >
       <div className="mb-4">
         <p
-          className="mb-2 text-[10px] font-bold tracking-[0.2em] uppercase"
+          className="mb-2 text-2xs font-bold tracking-[0.2em] uppercase"
           style={{ color: "rgba(255,255,255,0.3)" }}
         >
           {t("monthlyReview.period.granularity")}
@@ -110,7 +110,7 @@ const PeriodSelectorUI = ({
 
       <div className="mb-4">
         <p
-          className="mb-2 text-[10px] font-bold tracking-[0.2em] uppercase"
+          className="mb-2 text-2xs font-bold tracking-[0.2em] uppercase"
           style={{ color: "rgba(255,255,255,0.3)" }}
         >
           {t("monthlyReview.period.version")}
@@ -139,7 +139,7 @@ const PeriodSelectorUI = ({
       ) : isLoading ? (
         <div className="flex h-24 items-center justify-center">
           <span
-            className="text-[10px]"
+            className="text-2xs"
             style={{ color: "rgba(255,255,255,0.25)" }}
           >
             {t("monthlyReview.period.loading")}
@@ -148,7 +148,7 @@ const PeriodSelectorUI = ({
       ) : availableMonths.length === 0 ? (
         <div className="flex h-16 items-center justify-center">
           <span
-            className="text-[10px]"
+            className="text-2xs"
             style={{ color: "rgba(255,255,255,0.25)" }}
           >
             {t("monthlyReview.period.noData")}

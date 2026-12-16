@@ -58,7 +58,7 @@ const BatchTotalBpiCard = ({
         </div>
 
         <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             {t("logs.totalBpi.cardLabel")}
           </span>
           <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
@@ -86,13 +86,13 @@ const BatchTotalBpiCard = ({
         </div>
 
         <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             {t("logs.estimatedRank.label")}
           </span>
           <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
             <div className="font-mono text-md font-bold text-bpim-muted md:text-xl">
               {prevRank.toLocaleString()}
-              <span className="ml-0.5 text-[10px]">{t("logs.rank.rankUnit")}</span>
+              <span className="ml-0.5 text-2xs">{t("logs.rank.rankUnit")}</span>
             </div>
             <ChevronRight className="h-3 w-3 text-bpim-subtle" />
             <div className="font-mono text-2xl font-bold text-bpim-warning leading-none md:text-3xl">

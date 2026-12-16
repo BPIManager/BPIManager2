@@ -71,7 +71,7 @@ export default function ScoreRateTable({
               <TableCell className="font-medium">
                 {formatRate(row.rate)}%
                 {row.isBpi0Anchor && (
-                  <span className="ml-1 text-[10px] text-muted-foreground">
+                  <span className="ml-1 text-2xs text-muted-foreground">
                     ({t("newBpi.chart.table.bpi0Anchor")})
                   </span>
                 )}

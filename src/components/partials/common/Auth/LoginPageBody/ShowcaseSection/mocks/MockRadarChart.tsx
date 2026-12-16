@@ -24,13 +24,13 @@ export const MockRadarChart = () => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
             <div className="h-0.5 w-3 bg-bpim-primary" />
-            <span className="text-[10px] text-bpim-primary">
+            <span className="text-2xs text-bpim-primary">
               {t("login.showcase.weakness.me")}
             </span>
           </div>
           <div className="flex items-center gap-1">
             <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning" />
-            <span className="text-[10px] text-bpim-warning">
+            <span className="text-2xs text-bpim-warning">
               {t("login.showcase.weakness.rival")}
             </span>
           </div>

@@ -42,12 +42,12 @@ function RankingRow({ index, style, rankings, base, onOpen }: RowComponentProps<
         ) : (
           <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
             <AvatarImage src={profileImage ?? ""} />
-            <AvatarFallback className="text-[9px]">{userName.slice(0, 2)}</AvatarFallback>
+            <AvatarFallback className="text-2xs">{userName.slice(0, 2)}</AvatarFallback>
           </Avatar>
         )}
         <span className="flex min-w-0 flex-col">
           <span className="truncate text-xs font-bold text-bpim-text">{isPrivate ? "非公開ユーザー" : userName}</span>
-          {isSelf && <span className="text-[10px] leading-none font-bold text-bpim-primary">あなた</span>}
+          {isSelf && <span className="text-2xs leading-none font-bold text-bpim-primary">あなた</span>}
         </span>
       </span>
       <span className="text-right font-mono text-xs font-bold text-bpim-text">{totalBpi.toFixed(2)}</span>

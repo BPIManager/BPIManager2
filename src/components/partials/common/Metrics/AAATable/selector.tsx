@@ -204,7 +204,7 @@ const AAATableFilter = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="ml-2 flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-bpim-muted border border-bpim-border hover:border-bpim-primary hover:text-bpim-text transition-colors whitespace-nowrap"
+                className="ml-2 flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-2xs font-bold text-bpim-muted border border-bpim-border hover:border-bpim-primary hover:text-bpim-text transition-colors whitespace-nowrap"
               >
                 <Pencil className="h-2.5 w-2.5" />
                 {t("common.edit")}
@@ -380,7 +380,7 @@ const AAATableFilter = ({
     const section = sections.find((s) => s.id === id)!;
     return (
       <div key={id} className={cn("flex flex-col gap-2", section.className)}>
-        <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+        <span className="px-1 text-2xs font-black tracking-widest text-bpim-muted uppercase">
           {section.label}
         </span>
         <div className="flex items-center">{section.render()}</div>
@@ -414,7 +414,7 @@ const AAATableFilter = ({
             key={section.label}
             className={cn("flex flex-col gap-2", section.className)}
           >
-            <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+            <span className="px-1 text-2xs font-black tracking-widest text-bpim-muted uppercase">
               {section.label}
             </span>
             <div className="flex items-center">{section.render()}</div>

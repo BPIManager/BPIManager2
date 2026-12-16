@@ -109,7 +109,7 @@ const TargetSelectorModal = ({
                 />
                 <div className="flex gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
                   <AlertCircle className="h-5 w-5 shrink-0 text-yellow-500/80" />
-                  <p className="text-[11px] leading-relaxed text-bpim-muted">
+                  <p className="text-xs leading-relaxed text-bpim-muted">
                     <strong className="block mb-0.5 text-yellow-500/90 font-bold">
                       {t("common.note")}
                     </strong>

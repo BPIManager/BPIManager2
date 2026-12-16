@@ -88,7 +88,7 @@ export default function ApiKeyUi() {
           </Button>
         </div>
         {rawKey && (
-          <p className="text-[10px] font-bold text-bpim-warning">
+          <p className="text-2xs font-bold text-bpim-warning">
             {t("settings.apiKey.warning")}
           </p>
         )}

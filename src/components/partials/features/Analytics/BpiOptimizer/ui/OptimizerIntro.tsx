@@ -47,10 +47,10 @@ const OptimizerIntro = () => {
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-bpim-primary/30 bg-bpim-bg text-bpim-primary">
                 <step.icon className="h-3.5 w-3.5" />
               </div>
-              <span className="text-[11px] font-bold leading-tight text-bpim-text">
+              <span className="text-xs font-bold leading-tight text-bpim-text">
                 {t(step.titleKey)}
               </span>
-              <span className="hidden text-[10px] leading-snug text-bpim-muted sm:block">
+              <span className="hidden text-2xs leading-snug text-bpim-muted sm:block">
                 {t(step.descKey)}
               </span>
             </div>

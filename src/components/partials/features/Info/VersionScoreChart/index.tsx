@@ -22,7 +22,7 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
         <h3 className="text-sm font-bold uppercase text-bpim-muted">
           {t("siteInfo.versionScore.title")}
         </h3>
-        <span className="text-[10px] text-bpim-muted">
+        <span className="text-2xs text-bpim-muted">
           {tFormat("siteInfo.versionScore.total", {
             total: data.total.toLocaleString(),
           })}

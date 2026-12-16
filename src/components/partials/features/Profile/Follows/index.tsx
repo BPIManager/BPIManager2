@@ -94,13 +94,13 @@ export default function FollowPage({
                   </span>
                   <Badge
                     variant="secondary"
-                    className="px-1.5 text-[10px] font-bold"
+                    className="px-1.5 text-2xs font-bold"
                   >
                     {t("viewPermissions.badge.approved")} {approved.length}
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="px-1.5 text-[10px] font-bold"
+                    className="px-1.5 text-2xs font-bold"
                   >
                     {t("viewPermissions.badge.pending")} {requests.length}
                   </Badge>

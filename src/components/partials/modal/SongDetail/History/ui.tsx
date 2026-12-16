@@ -48,7 +48,7 @@ const SongHistoryView = ({
         return (
           <div key={version} className="flex flex-col">
             <div className="mb-3 flex items-center gap-4 px-1">
-              <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase">
+              <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase">
                 {displayTitle}
               </span>
               <Separator className="flex-1 bg-bpim-overlay/60" />

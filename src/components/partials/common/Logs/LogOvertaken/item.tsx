@@ -32,14 +32,14 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
             {item.title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="px-1 text-[9px] font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+            <span className="px-1 text-2xs font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
               {String(item.difficulty || "").slice(0, 1)}
             </span>
-            <span className="text-[10px] text-bpim-subtle font-bold font-mono">
+            <span className="text-2xs text-bpim-subtle font-bold font-mono">
               ☆{item.level}
             </span>
             {isNew && (
-              <span className="px-1 text-[8px] font-bold bg-purple-600 text-white rounded-sm leading-tight">
+              <span className="px-1 text-2xs font-bold bg-purple-600 text-white rounded-sm leading-tight">
                 NEW
               </span>
             )}
@@ -59,16 +59,16 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
           </div>
           {rivalRankInfo && (
             <>
-              <div className="flex items-center gap-1 font-mono text-[11px] justify-end">
+              <div className="flex items-center gap-1 font-mono text-xs justify-end">
                 <span className="text-bpim-muted">
                   {rivalRankInfo.myRankBefore}{t("logs.rank.rankUnit")}
                 </span>
-                <ChevronRight className="w-2.5 h-2.5 text-[11px] text-bpim-subtle" />
+                <ChevronRight className="w-2.5 h-2.5 text-xs text-bpim-subtle" />
                 <span className="font-bold text-yellow-400">
                   {rivalRankInfo.myRankAfter}{t("logs.rank.rankUnit")}
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-bpim-muted text-center">
+              <span className="font-mono text-xs text-bpim-muted text-center">
                 {tFormat("logs.rank.totalRivalsOf", { count: rivalRankInfo.totalRivals + 1 })}
               </span>
             </>
@@ -92,7 +92,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                   <div className="flex items-center gap-2">
                     <Avatar className="h-5 w-5 border border-bpim-border">
                       <AvatarImage src={rival.rivalProfileImage ?? undefined} />
-                      <AvatarFallback className="text-[8px]">
+                      <AvatarFallback className="text-2xs">
                         {rival.rivalName.slice(0, 2)}
                       </AvatarFallback>
                     </Avatar>
@@ -106,7 +106,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                       {rival.rivalScore}
                     </span>
                     <div className="text-xs font-bold text-yellow-400 min-w-10 text-right">
-                      <span className="text-[10px] mr-0.5 opacity-80">+</span>
+                      <span className="text-2xs mr-0.5 opacity-80">+</span>
                       {current.exScore - rival.rivalScore}
                     </div>
                   </div>

@@ -109,14 +109,14 @@ const FollowSection = ({
           {relationship.isMutual ? (
             <Badge
               variant="secondary"
-              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-[10px]"
+              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-2xs"
             >
               {t("followSection.mutual")}
             </Badge>
           ) : relationship.isFollowedBy ? (
             <Badge
               variant="secondary"
-              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-[10px]"
+              className="bg-bpim-primary/10 text-bpim-primary border-bpim-border px-2 py-0 text-2xs"
             >
               {t("followSection.followedBy")}
             </Badge>

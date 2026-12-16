@@ -31,7 +31,7 @@ const AnalysisControls = ({
     <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
             Version
           </span>
           <Select value={version} onValueChange={onVersionChange}>
@@ -49,7 +49,7 @@ const AnalysisControls = ({
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
             {t("page.arenaAverage.rank")}
           </span>
           <Select value={rank} onValueChange={onRankChange}>
@@ -67,7 +67,7 @@ const AnalysisControls = ({
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
+          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
             Level
           </span>
           <RadioGroup

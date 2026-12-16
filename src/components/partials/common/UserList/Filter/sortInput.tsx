@@ -64,7 +64,7 @@ const SortSelector = ({
                 <SelectSeparator className="bg-bpim-surface-2/60" />
               )}
               <SelectGroup>
-                <SelectLabel className="px-2 py-1.5 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+                <SelectLabel className="px-2 py-1.5 text-2xs font-bold tracking-widest text-bpim-muted uppercase">
                   {group.label}
                 </SelectLabel>
                 {items.map((item) => (

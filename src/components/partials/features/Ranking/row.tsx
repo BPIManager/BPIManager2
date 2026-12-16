@@ -38,7 +38,7 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
       ) : (
         <Avatar className="h-8 w-8 shrink-0 border border-bpim-border">
           <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-          <AvatarFallback className="text-[10px]">
+          <AvatarFallback className="text-2xs">
             {entry.userName.slice(0, 2)}
           </AvatarFallback>
         </Avatar>

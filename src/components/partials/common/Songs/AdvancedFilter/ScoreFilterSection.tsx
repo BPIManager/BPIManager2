@@ -47,7 +47,7 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
         <SectionTitle>{t("filter.scoreCondition")}</SectionTitle>
         <button
           onClick={add}
-          className="flex items-center gap-1 text-[10px] font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
+          className="flex items-center gap-1 text-2xs font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
         >
           <Plus className="h-3 w-3" />
           {t("filter.scoreConditionAdd")}

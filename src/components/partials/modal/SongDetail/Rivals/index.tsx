@@ -55,7 +55,7 @@ export default function RivalsRanking({
     <div className="flex flex-col gap-4">
       <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4">
         <div className="flex flex-col gap-2">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
             Version
           </label>
           <Select value={version} onValueChange={setVersion}>

@@ -62,7 +62,7 @@ const LoginSection = () => {
 
       <div className="my-4 flex items-center gap-3">
         <div className="flex-1 border-t border-bpim-border" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted/50">
+        <span className="text-xs font-bold uppercase tracking-wider text-bpim-muted/50">
           {t("login.or")}
         </span>
         <div className="flex-1 border-t border-bpim-border" />
@@ -98,7 +98,7 @@ const LoginSection = () => {
         mode="login"
       />
 
-      <p className="mt-5 text-center text-[11px] leading-relaxed text-bpim-muted/60">
+      <p className="mt-5 text-center text-xs leading-relaxed text-bpim-muted/60">
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
         <Link
           target="_blank"

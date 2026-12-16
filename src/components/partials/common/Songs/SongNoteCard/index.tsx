@@ -57,7 +57,7 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
             className="resize-none bg-bpim-bg border-bpim-border text-bpim-text text-sm focus-visible:ring-bpim-primary"
           />
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-bpim-muted">
+            <span className="text-2xs text-bpim-muted">
               {editBody.length}/2000
             </span>
             <div className="flex gap-2">
@@ -88,10 +88,10 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
 
       <div className="flex items-center justify-between gap-2 pt-1 border-t border-bpim-border/50">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-[10px] font-mono font-bold text-bpim-muted">
+          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-2xs font-mono font-bold text-bpim-muted">
             {bpiLabel}
           </span>
-          <span className="text-[10px] text-bpim-muted/50">
+          <span className="text-2xs text-bpim-muted/50">
             {formatDate(note.updatedAt)}
           </span>
         </div>
@@ -100,7 +100,7 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
           <button
             onClick={isLoggedIn ? onToggleUpvote : undefined}
             disabled={!isLoggedIn}
-            className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${
+            className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
               note.upvoted
                 ? "bg-bpim-primary/20 text-bpim-primary"
                 : "text-bpim-muted hover:text-bpim-text disabled:opacity-40"

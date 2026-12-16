@@ -28,7 +28,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
         </Avatar>
 
         <div className="flex flex-1 flex-col gap-0.5 min-w-0">
-          <span className="text-[10px] text-bpim-muted">
+          <span className="text-2xs text-bpim-muted">
             {dayjs(n.timestamp).fromNow()}
           </span>
 
@@ -47,7 +47,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
                   <span>{t("notifications.rivalScore")}{n.rivalScore || 0}</span>
                   <Badge
                     variant="destructive"
-                    className="h-4 px-1.5 text-[10px] font-bold"
+                    className="h-4 px-1.5 text-2xs font-bold"
                   >
                     -{diff}
                   </Badge>

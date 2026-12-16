@@ -25,7 +25,7 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
           diffColors[song.difficulty] || "bg-bpim-surface-2",
         )}
       >
-        <span className="text-[11px] font-bold text-white leading-none">
+        <span className="text-xs font-bold text-white leading-none">
           {song.difficultyLevel}
         </span>
       </div>
@@ -51,13 +51,13 @@ const DiffBox = ({ exDiff, bpiDiff, isMobile }: DiffBoxProps) => {
         !hasDiff && "opacity-10",
       )}
     >
-      <span className="text-[8px] font-bold text-bpim-subtle uppercase tracking-tighter">
+      <span className="text-2xs font-bold text-bpim-subtle uppercase tracking-tighter">
         DIFF
       </span>
       <span
         className={cn(
           "font-bold leading-none",
-          isMobile ? "text-[11px]" : "text-xs",
+          isMobile ? "text-xs" : "text-xs",
           (exDiff ?? 0) > 0
             ? "text-bpim-success"
             : (exDiff ?? 0) < 0
@@ -69,7 +69,7 @@ const DiffBox = ({ exDiff, bpiDiff, isMobile }: DiffBoxProps) => {
       </span>
       <span
         className={cn(
-          "text-[10px] font-bold leading-none mt-0.5",
+          "text-2xs font-bold leading-none mt-0.5",
           (bpiDiff ?? 0) > 0
             ? "text-green-300"
             : (bpiDiff ?? 0) < 0
@@ -118,14 +118,14 @@ const ScoreBox = ({
         )}
       />
 
-      <span className={cn("text-[9px] font-bold mb-1", colorClass)}>
+      <span className={cn("text-2xs font-bold mb-1", colorClass)}>
         {label}
       </span>
       <div className="flex items-baseline gap-4 font-mono">
         <div
           className={cn("flex flex-col", isRival ? "items-start" : "items-end")}
         >
-          <span className="text-[8px] text-bpim-muted uppercase">EX</span>
+          <span className="text-2xs text-bpim-muted uppercase">EX</span>
           <span className="text-sm font-bold text-bpim-text leading-none">
             {f(ex)}
           </span>
@@ -133,7 +133,7 @@ const ScoreBox = ({
         <div
           className={cn("flex flex-col", isRival ? "items-start" : "items-end")}
         >
-          <span className="text-[8px] text-bpim-muted uppercase">BPI</span>
+          <span className="text-2xs text-bpim-muted uppercase">BPI</span>
           <span className="text-sm font-bold text-bpim-text leading-none">
             {f(bpi, 2)}
           </span>
@@ -170,7 +170,7 @@ const MobileScoreView = ({
         <div className={cn("w-0.75 h-2.5 rounded-full", lampClass)} />
         <span
           className={cn(
-            "text-[10px] font-bold",
+            "text-2xs font-bold",
             label === "YOU" ? "text-bpim-primary" : "text-bpim-warning",
           )}
         >
@@ -186,7 +186,7 @@ const MobileScoreView = ({
         <span className="text-sm font-bold text-bpim-text leading-none font-mono">
           {f(ex)}
         </span>
-        <span className="text-[10px] text-bpim-muted font-mono mt-0.5">
+        <span className="text-2xs text-bpim-muted font-mono mt-0.5">
           {f(bpi, 1)}
         </span>
       </div>

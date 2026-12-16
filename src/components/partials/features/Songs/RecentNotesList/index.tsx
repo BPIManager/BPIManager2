@@ -33,14 +33,14 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
 
       <div className="flex items-center justify-between gap-2 pt-1 border-t border-bpim-border/50">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-[10px] font-mono font-bold text-bpim-muted">
+          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-2xs font-mono font-bold text-bpim-muted">
             {bpiLabel}
           </span>
-          <span className="text-[10px] text-bpim-muted/50">
+          <span className="text-2xs text-bpim-muted/50">
             {formatDate(note.createdAt)}
           </span>
         </div>
-        <span className="flex items-center gap-1 text-[11px] font-bold text-bpim-muted">
+        <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted">
           <ThumbsUp className="h-3 w-3" />
           {note.upvoteCount}
         </span>
@@ -75,7 +75,7 @@ function RecentNotesList() {
     <div className="p-3 flex flex-col gap-2 border-b border-bpim-border">
       <h2 className="text-sm font-bold text-bpim-text">最新の攻略メモ</h2>
       <div className="flex items-center gap-2">
-        <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
+        <span className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
           並び替え
         </span>
         <SortButton

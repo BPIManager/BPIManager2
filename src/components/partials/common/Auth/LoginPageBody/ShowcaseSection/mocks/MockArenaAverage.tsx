@@ -26,18 +26,18 @@ export const MockArenaAverage = () => {
         <Table className="border-collapse">
           <TableHeader>
             <TableRow className="border-bpim-border hover:bg-transparent">
-              <TableHead className="bg-bpim-bg px-2 py-2 text-[9px] font-black uppercase tracking-widest text-bpim-muted">
+              <TableHead className="bg-bpim-bg px-2 py-2 text-2xs font-black uppercase tracking-widest text-bpim-muted">
                 {t("arenaAverage.songTitle")}
               </TableHead>
               {RANK_COLUMNS.map((rank) => (
                 <TableHead
                   key={rank}
-                  className="px-1 py-2 text-center text-[9px] font-black uppercase tracking-widest text-bpim-muted"
+                  className="px-1 py-2 text-center text-2xs font-black uppercase tracking-widest text-bpim-muted"
                 >
                   {rank}
                 </TableHead>
               ))}
-              <TableHead className="border-l border-bpim-primary/30 bg-bpim-primary/8 px-2 py-2 text-center text-[9px] font-black uppercase tracking-widest text-bpim-primary">
+              <TableHead className="border-l border-bpim-primary/30 bg-bpim-primary/8 px-2 py-2 text-center text-2xs font-black uppercase tracking-widest text-bpim-primary">
                 {t("login.showcase.arena.myScore")}
               </TableHead>
             </TableRow>
@@ -53,10 +53,10 @@ export const MockArenaAverage = () => {
                 >
                   <TableCell className="p-2">
                     <div className="flex flex-col gap-0.5">
-                      <span className="truncate text-[11px] font-bold text-bpim-text">
+                      <span className="truncate text-xs font-bold text-bpim-text">
                         {row.title}
                       </span>
-                      <span className="text-[9px] font-bold uppercase tracking-tighter text-bpim-muted">
+                      <span className="text-2xs font-bold uppercase tracking-tighter text-bpim-muted">
                         {row.difficulty}
                       </span>
                     </div>
@@ -75,10 +75,10 @@ export const MockArenaAverage = () => {
                         )}
                       >
                         <div className="flex flex-col items-center gap-0">
-                          <span className="font-mono text-[11px] font-black leading-tight">
+                          <span className="font-mono text-xs font-black leading-tight">
                             {avgScore}
                           </span>
-                          <span className="font-mono text-[8px] font-bold opacity-70">
+                          <span className="font-mono text-2xs font-bold opacity-70">
                             {rate.toFixed(1)}%
                           </span>
                         </div>
@@ -93,10 +93,10 @@ export const MockArenaAverage = () => {
                     )}
                   >
                     <div className="flex flex-col items-center gap-0">
-                      <span className="font-mono text-[11px] font-black leading-tight">
+                      <span className="font-mono text-xs font-black leading-tight">
                         {row.you}
                       </span>
-                      <span className="font-mono text-[8px] font-bold opacity-70">
+                      <span className="font-mono text-2xs font-bold opacity-70">
                         {myRate.toFixed(1)}%
                       </span>
                     </div>

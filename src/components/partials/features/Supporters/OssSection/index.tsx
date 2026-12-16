@@ -61,7 +61,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                 href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
+                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
               >
                 <ExternalLink className="h-3 w-3" /> {t("support.form")}
               </a>
@@ -69,13 +69,13 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                 href="https://twitter.com/BPIManager"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
+                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
               >
                 <XIcon className="h-3 w-3" /> @BPIManager
               </a>
               <a
                 href="mailto:msqkn310+bpim@gmail.com"
-                className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:underline"
+                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
               >
                 <Mail className="h-3 w-3" /> Email
               </a>
@@ -104,7 +104,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   <Icon className="h-3 w-3" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[13px] font-bold text-bpim-text">
+                  <p className="text-sm font-bold text-bpim-text">
                     {t(titleKey)}
                   </p>
                   <p className="text-sm text-bpim-muted">{t(descKey)}</p>

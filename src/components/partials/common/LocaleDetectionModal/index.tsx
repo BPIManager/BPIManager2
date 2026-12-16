@@ -96,7 +96,7 @@ function LocaleDetectionModal() {
 
           <button
             onClick={handleDismiss}
-            className="text-center text-[11px] text-bpim-muted hover:text-bpim-text transition-colors"
+            className="text-center text-xs text-bpim-muted hover:text-bpim-text transition-colors"
           >
             {t("common.close")} / {t("settings.language.desc")}
           </button>

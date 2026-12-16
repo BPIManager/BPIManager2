@@ -42,7 +42,7 @@ const SimpleRankItem = ({
 
       <div className="flex flex-1 items-center gap-3 min-w-0">
         <div className="w-4 shrink-0">
-          <span className="font-mono text-[10px] font-bold text-bpim-subtle block text-center">
+          <span className="font-mono text-2xs font-bold text-bpim-subtle block text-center">
             {rank}
           </span>
         </div>
@@ -54,7 +54,7 @@ const SimpleRankItem = ({
           <div className="flex items-center gap-1.5">
             <Badge
               className={cn(
-                "h-3.5 px-1 text-[9px] border-none rounded-sm text-white flex items-center",
+                "h-3.5 px-1 text-2xs border-none rounded-sm text-white flex items-center",
                 difficultyBg,
               )}
             >
@@ -62,7 +62,7 @@ const SimpleRankItem = ({
                 .charAt(0)
                 .toUpperCase()}
             </Badge>
-            <span className="text-[10px] font-bold text-bpim-muted">
+            <span className="text-2xs font-bold text-bpim-muted">
               ☆{item.difficultyLevel}
             </span>
           </div>
@@ -71,7 +71,7 @@ const SimpleRankItem = ({
 
       <div className="flex shrink-0 items-center gap-4 font-mono">
         <div className="flex flex-col items-end gap-0">
-          <span className="text-[9px] font-bold text-bpim-subtle leading-none">
+          <span className="text-2xs font-bold text-bpim-subtle leading-none">
             EX
           </span>
           <span className="text-sm font-bold text-bpim-text leading-tight">
@@ -79,7 +79,7 @@ const SimpleRankItem = ({
           </span>
         </div>
         <div className="flex flex-col items-end gap-0">
-          <span className="text-[9px] font-bold text-bpim-subtle leading-none">
+          <span className="text-2xs font-bold text-bpim-subtle leading-none">
             BPI
           </span>
           <span className="text-sm font-bold text-bpim-primary leading-tight">

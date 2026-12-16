@@ -197,14 +197,14 @@ const ActivitySectionUI = ({
                 <div key={label} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
                     <p
-                      className="text-[10px] font-bold tracking-[0.3em] uppercase"
+                      className="text-2xs font-bold tracking-[0.3em] uppercase"
                       style={{ color: "rgba(255,255,255,0.3)" }}
                     >
                       {label}
                     </p>
                     {rank != null && towerRanking && (
                       <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums"
+                        className="rounded-full px-2 py-0.5 text-2xs font-bold tabular-nums"
                         style={{
                           background: `${accent}18`,
                           color: accent,
@@ -268,7 +268,7 @@ const ActivitySectionUI = ({
                   }}
                 />
                 <span
-                  className="text-[10px] tracking-widest"
+                  className="text-2xs tracking-widest"
                   style={{ color: "rgba(255,255,255,0.3)" }}
                 >
                   {label}
@@ -286,7 +286,7 @@ const ActivitySectionUI = ({
               }}
             >
               <p
-                className="mb-4 text-[10px] font-bold tracking-[0.3em] uppercase"
+                className="mb-4 text-2xs font-bold tracking-[0.3em] uppercase"
                 style={{ color: "rgba(255,255,255,0.3)" }}
               >
                 {tFormat("monthlyReview.activity.bestDaysTitle", { period })}
@@ -327,7 +327,7 @@ const ActivitySectionUI = ({
                     }}
                   >
                     <span
-                      className="text-center text-[9px] font-bold tracking-widest"
+                      className="text-center text-2xs font-bold tracking-widest"
                       style={{ color: `${accent}99` }}
                     >
                       {label}
@@ -341,7 +341,7 @@ const ActivitySectionUI = ({
                           {formatDate(date)}
                         </span>
                         <span
-                          className="text-[10px] font-bold"
+                          className="text-2xs font-bold"
                           style={{ color: accent }}
                         >
                           {sub}
@@ -369,7 +369,7 @@ const ActivitySectionUI = ({
             }}
           >
             <p
-              className="mb-3 text-[10px] font-bold tracking-[0.3em] uppercase"
+              className="mb-3 text-2xs font-bold tracking-[0.3em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.activity.byDayOfWeek")}
@@ -404,7 +404,7 @@ const ActivitySectionUI = ({
                       />
                     </div>
                     <span
-                      className="text-[9px]"
+                      className="text-2xs"
                       style={{
                         color: isSun
                           ? "#f87171"
@@ -429,7 +429,7 @@ const ActivitySectionUI = ({
             }}
           >
             <p
-              className="mb-3 text-[10px] font-bold tracking-[0.3em] uppercase"
+              className="mb-3 text-2xs font-bold tracking-[0.3em] uppercase"
               style={{ color: "rgba(255,255,255,0.3)" }}
             >
               {t("monthlyReview.activity.byHour")}
