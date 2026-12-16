@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { OptimizationStep } from "@/types/bpi-optimizer";
 import BpiChangeChips from "./BpiChangeChips";
-import DifficultyBadge from "./DifficultyBadge";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -76,7 +76,9 @@ const OptimizationStepCard = ({
                 {step.title}
               </Text>
               <Flex align="center" gap={2}>
-                <DifficultyBadge difficulty={step.difficulty} />
+                <DifficultyChip difficulty={step.difficulty} shape="label">
+                  {step.difficulty.charAt(0)}
+                </DifficultyChip>
                 {step.radarCategory && (
                   <Surface
                     as="span"

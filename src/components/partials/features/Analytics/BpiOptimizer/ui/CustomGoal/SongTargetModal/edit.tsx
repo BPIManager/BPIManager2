@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 import { MiniBpiChip } from "@/components/partials/common/OptimizerGoalCard";
 
-import DifficultyBadge from "../../DifficultyBadge";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { type SongSearchResult } from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -69,7 +69,9 @@ export const SongEditStep = ({
 
       <Surface display="flex" padding="md" minW={0} direction="col" gap={1}>
         <Flex minW={0} align="center" gap={2}>
-          <DifficultyBadge difficulty={selectedSong.difficulty} />
+          <DifficultyChip difficulty={selectedSong.difficulty} shape="label">
+            {selectedSong.difficulty.charAt(0)}
+          </DifficultyChip>
           <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
             {selectedSong.title}
           </Text>

@@ -8,7 +8,7 @@ import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import type { RadarCategory } from "@/types/stats/radar";
 
 import { RADAR_LABELS } from "../../shared";
-import DifficultyBadge from "../../DifficultyBadge";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import {
   type SongSearchResult,
   type BpmBand,
@@ -191,7 +191,9 @@ export const SongSearchStep = ({
             gap={2}
             textAlign="left"
           >
-            <DifficultyBadge difficulty={song.difficulty} size="xs" />
+            <DifficultyChip difficulty={song.difficulty} shape="tag">
+              {song.difficulty.charAt(0)}
+            </DifficultyChip>
             <Text minW={0} flex={1} truncate textStyle="lead" tone="default">
               {song.title}
             </Text>

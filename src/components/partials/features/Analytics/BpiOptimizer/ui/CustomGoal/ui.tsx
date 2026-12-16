@@ -6,7 +6,7 @@ import type {
 } from "@/types/bpi-optimizer";
 import { BpiJourneyBar } from "@/components/partials/common/OptimizerGoalCard";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DifficultyBadge from "../DifficultyBadge";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import OptimizationStepCard from "../OptimizationStepCard";
 import SongTargetModal from "./SongTargetModal";
 import type { CustomGoalTargetInput } from "./SongTargetModal/types";
@@ -55,7 +55,9 @@ const TargetRow = ({
       <Flex asChild align="center" justify="between" gap={2}>
         <DashCard padding="md">
           <Flex minW={0} align="center" gap={2}>
-            <DifficultyBadge difficulty={target.difficulty} />
+            <DifficultyChip difficulty={target.difficulty} shape="label">
+              {target.difficulty.charAt(0)}
+            </DifficultyChip>
             <Text truncate textStyle="heading" tone="default">
               {target.title}
             </Text>
