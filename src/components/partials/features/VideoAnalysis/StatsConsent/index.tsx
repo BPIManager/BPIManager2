@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** 何を送るか・送らないか（モーダルに並べる項目） */
 const POINTS = ["what", "why", "not", "where", "local"] as const;

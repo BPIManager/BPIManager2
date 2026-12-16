@@ -1,14 +1,14 @@
 ﻿import { useMemo } from "react";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
-import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 // ---- helpers ----------------------------------------------------------------
 

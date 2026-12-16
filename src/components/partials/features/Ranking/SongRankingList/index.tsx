@@ -17,14 +17,14 @@ import type { SongRankEntry } from "@/types/users/ranking";
 import type { AllDifficulties } from "@/types/songs/allSongs";
 import type { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import SearchField from "@/components/ui/complex/search-field";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type SortKey =
   | "pct_asc"

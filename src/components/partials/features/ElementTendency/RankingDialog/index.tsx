@@ -1,13 +1,13 @@
 import { useState } from "react";
 import type { ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useUser } from "@/contexts/users/UserContext";
 import { useElementRanking } from "@/hooks/stats/useElementRanking";
 import { useRadar } from "@/hooks/stats/useRadar";
 import RankingDialogView, { RankingPanel } from "./ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface RankingDialogProps {
   userId: string;

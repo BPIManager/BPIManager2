@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const WinLossHistoryChartSkeleton = () => (
   <Flex mt={3} direction="col" gap={2}>

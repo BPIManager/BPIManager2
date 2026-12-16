@@ -4,11 +4,11 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useRivalScores } from "@/hooks/social/useRivalScores";
 import { useAllSongRivalScores } from "@/hooks/allScores/useAllSongRivalScores";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { buildRivalRankings } from "@/utils/songs/rankingRows";
 import { RankingList } from "./ui";
 import type { RankingBodyProps } from "./types";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function RivalRankingBody({
   version,

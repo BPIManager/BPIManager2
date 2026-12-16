@@ -12,9 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ChartComments {
   notes: SongNote[];

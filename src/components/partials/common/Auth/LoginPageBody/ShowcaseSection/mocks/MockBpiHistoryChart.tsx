@@ -1,4 +1,4 @@
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
   ComposedChart,
@@ -11,8 +11,8 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_HISTORY_MOCK } from "../mocks";
-import CardHeader from "@/components/ui/complex/card-header";
-import Box from "@/components/ui/complex/box/box";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const MockBpiHistoryChart = () => {
   const c = useChartColors();

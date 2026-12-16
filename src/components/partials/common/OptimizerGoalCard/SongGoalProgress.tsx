@@ -6,8 +6,8 @@ import {
   remainingScoreToGoal,
 } from "@/utils/goals/progress";
 import { AchievedBadge, JourneyTrack } from "./GoalCard";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** これ未満の総合BPIへの寄与は小数第2位に現れないため表示しない */
 const MIN_VISIBLE_CONTRIBUTION = 0.005;

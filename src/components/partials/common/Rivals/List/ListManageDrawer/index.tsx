@@ -3,16 +3,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import ListManageDrawerRow from "./Row";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface Props {
   userId: string;

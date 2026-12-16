@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
-import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 類似楽曲の 1 行 */
 function SimilarSongRow({

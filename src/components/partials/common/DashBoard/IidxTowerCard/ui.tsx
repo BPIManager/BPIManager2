@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import type { IidxTowerEntry } from "@/hooks/iidxTower/useIidxTower";
 import {
   ChevronDown,
@@ -23,11 +23,11 @@ import {
 } from "recharts";
 import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   data: IidxTowerEntry[];

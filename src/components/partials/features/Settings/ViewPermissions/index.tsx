@@ -2,7 +2,7 @@
 
 import { useUser } from "@/contexts/users/UserContext";
 import ViewPermissionsSection from "@/components/partials/common/ViewPermissionsSection";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 /**
  * 設定画面の「閲覧権限の管理」セクション。非公開アカウントのときだけ表示する。

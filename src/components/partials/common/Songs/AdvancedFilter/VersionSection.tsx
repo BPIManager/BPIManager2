@@ -7,9 +7,9 @@ import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface Props {
   versions: number[] | undefined;

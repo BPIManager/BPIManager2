@@ -3,8 +3,8 @@ import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import PatternTab from "@/components/partials/features/Songs/SongDetail/Pattern";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useSongElements } from "@/hooks/songs/useSongElements";
@@ -18,8 +18,8 @@ import {
 } from "@/types/songs/playOptions";
 import SongTabSkeleton from "./skeleton";
 import SongTendencyView from "./ui";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const TABS = [
   { value: "tendency", label: "傾向" },

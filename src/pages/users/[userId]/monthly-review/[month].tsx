@@ -25,8 +25,8 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { ArrowLeft, User } from "lucide-react";
 import { useState } from "react";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const orbitStyles = `
   @keyframes orbitA { 0%{transform:rotate(0deg) translateX(30px) rotate(0deg)} 100%{transform:rotate(360deg) translateX(30px) rotate(-360deg)} }

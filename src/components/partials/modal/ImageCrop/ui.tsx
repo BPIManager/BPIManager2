@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import React, { useState, useRef } from "react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import {
   ReactCrop,
@@ -16,9 +16,9 @@ import { toast } from "sonner";
 import { Upload } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   uid: string;

@@ -3,10 +3,10 @@ import { Label } from "@/components/ui/label";
 import type { RadarCategory } from "@/types/stats/radar";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RadarCategoryFilterProps {
   selectedCategories: Set<RadarCategory>;

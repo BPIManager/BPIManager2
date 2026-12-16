@@ -8,7 +8,7 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -31,9 +31,9 @@ import {
 } from "@/utils/goals/sort";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface OptimizerProgressCardProps {
   isLoading: boolean;

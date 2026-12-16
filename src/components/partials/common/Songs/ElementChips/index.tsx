@@ -1,8 +1,8 @@
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import type { SongElements } from "@/types/songs/songElements";
 import { sharePercent, topElements } from "@/utils/songs/chartElements";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 譜面の目立つ要素と、強い小節の割合 */
 function ElementChips({ elements }: { elements: SongElements }) {

@@ -12,17 +12,17 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import TowerRankingRow from "./row";
 import { Skeleton } from "@/components/ui/skeleton";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type {
   TowerPeriod,
   TowerType,
   TowerRankingEntry,
 } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
 

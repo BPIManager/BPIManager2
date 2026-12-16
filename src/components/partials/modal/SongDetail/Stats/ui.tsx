@@ -3,7 +3,7 @@
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import HelpTooltip from "@/components/ui/complex/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import {
   Select,
   SelectContent,
@@ -14,9 +14,9 @@ import {
 import dayjs from "@/lib/dayjs";
 import type { ArenaAverages } from "@/types/songs/arenaAverages";
 import { BPIChart } from "./BPIChart";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ChartDataPoint {
   label: string;

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { BpiV1 } from "@bpim/bpicalc";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import CardHeader from "@/components/ui/complex/card-header";
-import Box from "@/components/ui/complex/box/box";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ScoreSimulatorSongInfo {
   notes: number;

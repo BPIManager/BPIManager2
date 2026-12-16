@@ -1,6 +1,6 @@
 import type { WidgetId } from "@/types/dashboard/layout";
 import { P, M, S, D, MiniPreview, RadarPreviewSvgContent } from "./shared";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const chartsPreviews: Pick<
   Record<WidgetId, React.ReactNode>,

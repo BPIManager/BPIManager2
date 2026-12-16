@@ -2,8 +2,8 @@ import { ReactNode } from "react";
 import { useProfile } from "@/hooks/users/useProfile";
 import { useUser } from "@/contexts/users/UserContext";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer } from "@/components/ui/complex/page-header";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import { PageContainer } from "@/components/ui/complex/layout/page-header/page-header";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { Lock, UserMinus } from "lucide-react";
 import ModeSwitchBanner from "@/components/partials/common/Rivals/ModeSwitch/ui";
 import ProfileSideBar from "@/components/partials/common/Profile/Sidebar";
@@ -11,8 +11,8 @@ import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface ProfileLayoutShellProps {
   userId: string;

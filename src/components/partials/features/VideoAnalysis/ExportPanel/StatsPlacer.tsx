@@ -14,10 +14,10 @@ import {
 } from "@/lib/videoAnalysis/export/statsPlace";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { Rect, ScanResult } from "@/types/videoAnalysis/video";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   file: File;

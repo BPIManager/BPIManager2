@@ -1,9 +1,9 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Analysis } from "@/types/videoAnalysis/analysis";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { analysis: Analysis };
 

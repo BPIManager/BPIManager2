@@ -3,7 +3,10 @@ import { useUser } from "@/contexts/users/UserContext";
 import LogsList from "@/components/partials/common/Logs/LogsList";
 import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageHeader, PageContainer } from "@/components/ui/complex/page-header";
+import {
+  PageHeader,
+  PageContainer,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
@@ -12,8 +15,8 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import LogFilterSection from "@/components/partials/common/Logs/VersionSelector/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export default function LogsPage() {
   const router = useRouter();

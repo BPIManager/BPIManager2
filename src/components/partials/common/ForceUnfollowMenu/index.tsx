@@ -9,14 +9,14 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { useForceUnfollow } from "@/hooks/users/useForceUnfollow";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { UserRelationship } from "@/types/users/profile";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /**
  * 「強制フォロー解除」の三点メニュー。相手が自分をフォローしている場合のみ表示する（解除対象の follows が無ければ出さない）。

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import type { TendencySong } from "@/types/stats/elementTendency";
 import type {
   ContributionSort,
   ContributionSortKey,
 } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const COLUMNS: { key: ContributionSortKey; label: string }[] = [
   { key: "title", label: "曲" },

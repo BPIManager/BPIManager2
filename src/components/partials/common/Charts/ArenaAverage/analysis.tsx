@@ -9,9 +9,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiRankingList from "./BpiRankingList";
 import BpiHistogram from "./BpiHistogram";
 import CategoryBpiComparison from "./CategoryBpiComparison";
-import StatTile from "@/components/ui/complex/stat-tile";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface ArenaAnalysisProps {
   data: ArenaAverageData[];

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
-import Text from "@/components/ui/complex/box/text";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const DifficultyBadge = ({
   difficulty,

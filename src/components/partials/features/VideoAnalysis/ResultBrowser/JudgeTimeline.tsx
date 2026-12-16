@@ -11,11 +11,11 @@ import {
 } from "@/constants/theme/judgeColors";
 import TimelineLegend from "./TimelineLegend";
 import TimingEstimateInfo from "./TimingEstimateInfo";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
 const RANGE_MS = 60;

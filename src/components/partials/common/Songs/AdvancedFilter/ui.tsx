@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FilterParamsFrontend } from "@/types/songs/score";
 
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -16,7 +16,7 @@ import RadarSection from "./RadarSection";
 import ScoreFilterSection from "./ScoreFilterSection";
 import MissCountSection from "./MissCountSection";
 import PlayStateSection from "./PlayStateSection";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const EMPTY_PARAMS: FilterParamsFrontend = {
   bpmMin: undefined,

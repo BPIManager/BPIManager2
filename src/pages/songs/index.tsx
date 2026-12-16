@@ -1,5 +1,8 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
 import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";
@@ -8,8 +11,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useRouter } from "next/router";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BASE_URL = SITE_URL;
 

@@ -4,7 +4,7 @@ import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import {
   appTabsListVariants,
   appTabsTriggerVariants,
-} from "@/components/ui/complex/tabs";
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,9 +26,9 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
   normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",

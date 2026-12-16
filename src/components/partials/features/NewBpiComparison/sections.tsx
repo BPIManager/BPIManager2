@@ -1,12 +1,12 @@
 import { ExternalLink } from "lucide-react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import type { Props } from "./types";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
 const THEORY_URL =

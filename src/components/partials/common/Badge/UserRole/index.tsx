@@ -14,9 +14,9 @@ import type { UserRoleInfo } from "@/types/users/profile";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 

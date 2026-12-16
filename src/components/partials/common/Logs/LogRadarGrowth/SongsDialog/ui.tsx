@@ -1,4 +1,4 @@
-import HelpTooltip from "@/components/ui/complex/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
@@ -7,11 +7,11 @@ import type {
   RadarGrowthSong,
   RadarGrowthSongScore,
 } from "@/types/logs/radarGrowth";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const formatImpact = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
 

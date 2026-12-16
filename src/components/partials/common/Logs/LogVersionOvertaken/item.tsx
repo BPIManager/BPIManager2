@@ -1,10 +1,10 @@
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { ChevronRight } from "lucide-react";
 import { clickableProps } from "@/utils/common/clickableProps";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankItemProps {
   item: BatchDetailItem;

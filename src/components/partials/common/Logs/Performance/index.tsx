@@ -1,10 +1,10 @@
 import { useState } from "react";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import TowerImportModal from "@/components/partials/modal/TowerImport";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { usePerformance } from "@/hooks/batches/usePerformance";
 import PerformanceView from "./ui";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface Props {
   userId?: string;

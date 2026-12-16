@@ -1,6 +1,9 @@
 import { Clock } from "lucide-react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import {
   SummaryCard,
@@ -17,10 +20,10 @@ import {
 } from "@/components/partials/features/Info";
 import { useSiteStats } from "@/hooks/siteStats/useSiteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
   const { t } = useTranslation();

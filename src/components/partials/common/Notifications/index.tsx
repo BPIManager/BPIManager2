@@ -12,13 +12,13 @@ import InfiniteScrollContainer from "@/components/partials/common/ListControls/I
 import NotificationItem from "./item";
 import NotificationRequestItem from "./requestItem";
 import { Button } from "@/components/ui/button";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type NotificationTab = "all" | "follow" | "overtaken" | "requests";
 

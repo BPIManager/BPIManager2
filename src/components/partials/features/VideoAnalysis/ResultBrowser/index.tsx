@@ -21,10 +21,10 @@ import JudgeTable from "./JudgeTable";
 import JudgeTimeline from "./JudgeTimeline";
 import { markStyle } from "./markStyle";
 import { DEFAULT_FILTER, isVisible, type ViewFilter } from "./filters";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { result: PlaybackResult };
 

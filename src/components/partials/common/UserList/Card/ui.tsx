@@ -9,10 +9,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const UserRecommendationCard = ({
   user,

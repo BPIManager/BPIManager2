@@ -1,5 +1,5 @@
 import { LockIcon } from "lucide-react";
-import { PageContainer } from "@/components/ui/complex/page-header";
+import { PageContainer } from "@/components/ui/complex/layout/page-header/page-header";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import LoginSection from "./LoginSection/ui";
@@ -19,10 +19,10 @@ import {
 import ApiSection from "./ApiSection/ui";
 import PrivacySection from "./PrivacySection/ui";
 import AccessibleSection from "./AccessibleSection/ui";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const LoginPageBody = ({
   requiredMessage,

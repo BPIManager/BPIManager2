@@ -1,5 +1,5 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Text from "@/components/ui/complex/box/text";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 新方式BPI−現行BPIの差分を色付きで表示する。値はBPIそのものの差分。 */
 export default function DeltaCell({ delta }: { delta: number | null }) {

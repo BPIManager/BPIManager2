@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   Select,
@@ -13,9 +13,9 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { SongTendency } from "@/types/songs/tendency";
 import type { GoalCandidate } from "@/utils/goals/tendencyGoal";
 import { formatGap } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 追加先の選択肢で「新しい目標」を表す値 */
 export const NEW_GOAL = "new";

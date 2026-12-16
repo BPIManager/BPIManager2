@@ -10,8 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { Locale } from "@/lib/i18n/translations";
-import SettingRow from "@/components/ui/complex/setting-row";
-import Box from "@/components/ui/complex/box/box";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function LanguageSettingsUi() {
   const { t, locale, setLocale } = useTranslation();

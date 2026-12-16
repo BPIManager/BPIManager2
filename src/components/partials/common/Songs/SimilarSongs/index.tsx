@@ -1,13 +1,13 @@
 import ElementAccordion from "@/components/partials/common/Songs/ElementAccordion";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useSimilarGroups } from "@/hooks/songs/useSimilarSongs";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import SimilarSongsSkeleton from "./skeleton";
 import SimilarSongList from "./SimilarSongList";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SimilarSongsProps {
   songId: number;

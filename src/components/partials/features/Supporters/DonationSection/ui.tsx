@@ -14,12 +14,12 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
-import DashCard from "@/components/ui/complex/dash-card";
-import Notice from "@/components/ui/complex/notice";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 

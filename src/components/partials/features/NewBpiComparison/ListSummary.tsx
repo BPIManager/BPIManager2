@@ -9,18 +9,18 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import type { NewBpiRow } from "./ui";
-import CardHeader from "@/components/ui/complex/card-header";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** BPI帯の分布集計に使うバケット幅。既存のBPI分布グラフ(step=10)に合わせる。 */
 const BPI_BUCKET_STEP = 10;

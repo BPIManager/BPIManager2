@@ -12,7 +12,7 @@ import {
   SelectSeparator,
 } from "@/components/ui/select";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const SortSelector = ({
   sort,

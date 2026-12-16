@@ -6,7 +6,7 @@ import {
   type PatternNote,
 } from "@/constants/iidx/elementPatterns";
 import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 /** レーンの幅（皿と 7 鍵）。譜面の表示と同じ比 */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];

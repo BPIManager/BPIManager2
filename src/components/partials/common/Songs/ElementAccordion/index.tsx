@@ -7,8 +7,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import Box from "@/components/ui/complex/box/box";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ElementAccordionItem {
   /** other は、どの要素にも入らないもの */

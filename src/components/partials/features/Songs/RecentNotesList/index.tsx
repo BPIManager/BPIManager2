@@ -1,17 +1,17 @@
 import { Clock, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
-import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import { formatDate } from "@/utils/common/formatDate";
 import { formatSpot } from "@/utils/songs/chartElements";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RecentNote } from "@/hooks/songs/useRecentNotes";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
   const spot =

@@ -21,9 +21,9 @@ import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import AccountSwitcher from "./AccountSwitcher";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type MenuItemProps = {
   label: string;

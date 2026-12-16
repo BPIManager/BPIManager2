@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const VersionSelect = ({
   version,

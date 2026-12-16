@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {

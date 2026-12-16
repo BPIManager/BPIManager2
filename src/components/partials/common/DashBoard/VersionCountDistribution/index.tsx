@@ -3,8 +3,8 @@ import { encodeTarget } from "@/hooks/analytics/targetCodec";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useVersionCountDistribution } from "@/hooks/stats/useVersionCountDistribution";
 import DistributionChart from "../DistributionChart/ui";
-import DashCard from "@/components/ui/complex/dash-card";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import {
   getVersionNameFromNumber,
   verNameArr,
@@ -24,7 +24,9 @@ interface VersionCountDistributionSectionProps {
 const UNKNOWN_LABEL = "other";
 
 // INFINITASは遊んでいない人にも0本を出さないよう、取得結果に含まれるときだけ並べる
-const KNOWN_VERSION_LABELS = versionTitles.map((v) => v.num).filter((n) => n !== "INF");
+const KNOWN_VERSION_LABELS = versionTitles
+  .map((v) => v.num)
+  .filter((n) => n !== "INF");
 
 const getVersionColor = (label: string) => {
   const n = Number(label);

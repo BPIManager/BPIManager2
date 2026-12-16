@@ -6,12 +6,12 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getDJRank } from "@/utils/songs/djRank";
 import DeltaCell from "./DeltaCell";
-import Box from "@/components/ui/complex/box/box";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ScoreRateRow {
   /** スコアレート(%)。下限行はBPI0相当(皆伝平均)のレート。 */

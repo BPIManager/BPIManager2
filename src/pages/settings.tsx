@@ -1,7 +1,10 @@
 ﻿import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import TransferUi from "@/components/partials/features/Settings/Transfer";
 import AccountSettingsUi from "@/components/partials/features/Settings/AccountSettings/ui";
 import LinkedAccountsUi from "@/components/partials/features/Settings/LinkedAccounts";
@@ -17,7 +20,7 @@ import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSett
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();

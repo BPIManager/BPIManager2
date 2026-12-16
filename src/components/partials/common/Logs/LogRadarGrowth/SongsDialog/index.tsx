@@ -1,5 +1,5 @@
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useBatchRadarGrowthSongs } from "@/hooks/batches/useBatchRadarGrowthSongs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RadarCategory } from "@/types/stats/radar";

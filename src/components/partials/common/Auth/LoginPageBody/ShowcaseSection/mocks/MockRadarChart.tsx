@@ -1,4 +1,4 @@
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
   ResponsiveContainer,
@@ -10,9 +10,9 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RADAR_MOCK_DATA } from "../mocks";
-import CardHeader from "@/components/ui/complex/card-header";
-import RivalLegend from "@/components/ui/complex/rival-legend";
-import Box from "@/components/ui/complex/box/box";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const MockRadarChart = () => {
   const c = useChartColors();

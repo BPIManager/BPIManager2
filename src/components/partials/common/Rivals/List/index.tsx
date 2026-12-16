@@ -12,12 +12,15 @@ import ListManageDrawer from "./ListManageDrawer";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useRivalListFilter } from "@/hooks/social/useRivalListFilter";
 import { useRouter } from "next/router";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const RivalListContainer = () => {
   const { user, isLoading: isCredentialLoading } = useUser();

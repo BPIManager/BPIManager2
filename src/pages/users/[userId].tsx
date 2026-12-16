@@ -22,10 +22,10 @@ import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   return { props: {} };

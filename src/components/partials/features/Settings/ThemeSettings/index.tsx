@@ -7,15 +7,15 @@ import { Check, Palette, Type } from "lucide-react";
 import { ThemeId } from "@/types/ui/theme";
 import { FontId } from "@/types/ui/font";
 import { Button } from "@/components/ui/button";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ThemeBackgroundSettings from "./ThemeBackgroundSettings";
 import { v34BgStore } from "@/hooks/v34/useV34Background";
 import { v20BgStore } from "@/hooks/v20/useV20Background";
-import SettingRow from "@/components/ui/complex/setting-row";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const GAMING_THEME_IDS: ThemeId[] = [
   "dark-abyss",

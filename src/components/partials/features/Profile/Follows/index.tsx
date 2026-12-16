@@ -9,19 +9,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShieldCheck, UserCheck, Users } from "lucide-react";
 import { LoadingSpinner, SectionLoader } from "@/components/ui/loading-spinner";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
 import { useUser } from "@/contexts/users/UserContext";
 import { useFollowRequests } from "@/hooks/users/useFollowRequests";
 import { useViewPermissions } from "@/hooks/users/useViewPermissions";
 import { useState } from "react";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export default function FollowPage({
   type,

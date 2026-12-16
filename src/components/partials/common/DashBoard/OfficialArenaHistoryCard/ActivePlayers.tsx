@@ -1,12 +1,12 @@
 ﻿import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
-import HelpTooltip from "@/components/ui/complex/help-tooltip";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const COUNT_COLOR: [number, string][] = [
   [0, "text-bpim-muted"],

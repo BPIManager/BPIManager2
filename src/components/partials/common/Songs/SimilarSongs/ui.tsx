@@ -2,9 +2,9 @@ import type { RefObject } from "react";
 import SimilarSongRow from "@/components/partials/common/Songs/SimilarSongRow";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SimilarSongsViewProps {
   songs: SimilarSongItem[];

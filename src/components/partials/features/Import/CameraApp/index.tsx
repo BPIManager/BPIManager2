@@ -10,9 +10,9 @@ import {
   BPIM2_CAMERA_SOURCE_URL,
   BPIM2_CAMERA_URL,
 } from "@/constants/site/camera";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** リザルト画面を撮影して1曲ずつ登録する BPIM2 Camera の案内 */
 const CameraAppAccordion = () => {

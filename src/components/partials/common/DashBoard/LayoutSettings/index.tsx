@@ -2,15 +2,15 @@
 
 import { DndContext, closestCenter, DragOverlay } from "@dnd-kit/core";
 import { RotateCcw } from "lucide-react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { DashboardLayoutConfig } from "@/types/dashboard/layout";
 import { ColsPreview, DropZone, WidgetRow } from "./ui";
 import { useDashboardLayoutEditor } from "@/hooks/dashboard/useDashboardLayoutEditor";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   isOpen: boolean;

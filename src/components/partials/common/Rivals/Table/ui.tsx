@@ -6,10 +6,10 @@ import { SongWithRival, TargetComparison } from "@/types/songs/score";
 import { getLampClass } from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const f = (val: number | null | undefined, p?: number) => {
   if (val === null || val === undefined || !Number.isFinite(val)) return "---";
@@ -324,10 +324,7 @@ const RivalSongItem = ({
           />
           {comparisons.map((c, i) => (
             <Fragment key={i}>
-              <DiffBox
-                exDiff={c.exDiff ?? null}
-                bpiDiff={c.bpiDiff ?? null}
-              />
+              <DiffBox exDiff={c.exDiff ?? null} bpiDiff={c.bpiDiff ?? null} />
               <MobileScoreView
                 label={labelOf(i)}
                 ex={c.rival?.exScore ?? null}

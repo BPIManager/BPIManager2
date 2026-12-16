@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Download, FileArchive } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
@@ -16,10 +16,10 @@ import {
   ExportField,
 } from "@/hooks/export/useDataExport";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import SettingRow from "@/components/ui/complex/setting-row";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export default function DataExportUi() {
   const [isOpen, setIsOpen] = useState(false);

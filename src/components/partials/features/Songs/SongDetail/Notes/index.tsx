@@ -3,18 +3,18 @@ import { Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequiredTabContent";
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import NotesSkeleton from "./skeleton";
-import DashCard from "@/components/ui/complex/dash-card";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface NotesProps {
   songId: number;

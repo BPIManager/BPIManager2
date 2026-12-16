@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { ListMusic, TrendingDown, TrendingUp, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import dayjs from "@/lib/dayjs";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -20,10 +20,10 @@ import {
   type PerformanceMetric,
 } from "@/utils/logs/getPerformanceComparison";
 import type { PerformanceResponse } from "@/types/logs/performance";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const PAST_DAYS_OPTIONS = [7, 14, 30] as const;
 const MOVING_AVERAGE_WINDOW = 5;

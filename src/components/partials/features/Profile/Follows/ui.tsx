@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Link from "next/link";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
-import PrivateAccountBadge from "@/components/ui/complex/private-account-badge";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import PrivateAccountBadge from "@/components/ui/complex/user/private-account-badge/private-account-badge";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface FollowUser {
   userId: string;

@@ -6,11 +6,11 @@ import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import dayjs from "@/lib/dayjs";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalSummaryCard = ({
   rival,

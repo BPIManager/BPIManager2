@@ -2,13 +2,16 @@
 
 import { useSupporters } from "@/hooks/users/useSupporters";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
 import SupportersListSection from "./SupportersListSection";
 import OssSection from "./OssSection";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const SupportersPage = () => {
   const supporters = useSupporters();

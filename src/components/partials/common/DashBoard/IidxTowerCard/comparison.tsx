@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useIidxTowerCompare } from "@/hooks/iidxTower/useIidxTower";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import IidxTowerCardSkeleton from "@/components/partials/common/DashBoard/IidxTowerCard/skeleton";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import {
@@ -18,10 +18,10 @@ import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useComparisonChartData } from "./useComparisonChartData";
 import CompareBar from "./CompareBar";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
 

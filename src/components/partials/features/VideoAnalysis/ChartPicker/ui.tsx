@@ -7,11 +7,11 @@ import {
   DIFFICULTY_INITIAL,
   DIFFICULTY_TONE,
 } from "@/constants/videoAnalysis/difficulty";
-import DashCard from "@/components/ui/complex/dash-card";
-import SearchField from "@/components/ui/complex/search-field";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   query: string;

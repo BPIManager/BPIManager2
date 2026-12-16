@@ -11,9 +11,9 @@ import {
   DIFFICULTY_TONE,
 } from "@/constants/videoAnalysis/difficulty";
 import ChartPicker from "../ChartPicker";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   result: PlaybackResult;

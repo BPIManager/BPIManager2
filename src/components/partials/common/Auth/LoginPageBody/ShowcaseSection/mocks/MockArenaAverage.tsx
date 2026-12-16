@@ -1,4 +1,4 @@
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import {
   Table,
   TableBody,
@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 import { getRankInfo } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ARENA_MOCK_DATA } from "../mocks";
-import CardHeader from "@/components/ui/complex/card-header";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const RANK_COLUMNS = ["A1", "A3", "A5"] as const;
 

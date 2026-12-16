@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
@@ -13,7 +13,7 @@ import { toggleArrayItem } from "@/hooks/common/useToggleArray";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import PracticeListSkeleton from "./skeleton";
 import PracticeDialogView, { PracticeEmpty } from "./ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 /** その傾向の練習曲の一覧。曲を押すと、上に譜面を開く */
 function PracticeDialog({

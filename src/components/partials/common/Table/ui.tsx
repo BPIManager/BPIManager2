@@ -7,10 +7,10 @@ import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export const getLampClass = (clearState: string | null | undefined) => {
   if (!clearState || clearState === "NO PLAY") return "bg-bpim-overlay";

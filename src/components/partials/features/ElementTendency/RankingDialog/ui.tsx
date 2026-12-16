@@ -7,15 +7,15 @@ import {
   type RowComponentProps,
 } from "react-window";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import type { ElementRankingEntry } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ROW_HEIGHT = 48;
 const ROW_GRID =

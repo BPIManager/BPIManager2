@@ -6,9 +6,9 @@ import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow"
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import type { PracticeSong } from "@/types/songs/practice";
 import type { SongPracticeGroup } from "@/types/songs/songElements";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SongPracticeProps {
   practice: SongPracticeGroup[];

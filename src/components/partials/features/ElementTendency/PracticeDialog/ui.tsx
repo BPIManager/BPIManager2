@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export const PracticeEmpty = ({ children }: { children: ReactNode }) => (
   <Box as="li" py={12} textAlign="center" fontSize="sm" color="bpim-muted">

@@ -1,10 +1,13 @@
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import dayjs from "@/lib/dayjs";
 import LogsDetailContent from "./content";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const LogsDetailView = (props: LogsDetailViewProps) => {
   const { t } = useTranslation();

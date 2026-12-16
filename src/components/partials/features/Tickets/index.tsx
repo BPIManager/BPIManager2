@@ -20,10 +20,10 @@ import { useTicketSearch } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketFocus } from "@/types/tickets";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function TicketsSection() {
   const { t } = useTranslation();

@@ -3,8 +3,8 @@ import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Note } from "@/types/videoAnalysis/chart";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
-import Box from "@/components/ui/complex/box/box";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Row = { note: Note; judged: JudgedNote; screenLane: number | null };
 type Props = { rows: Row[]; played: boolean; onFocus: (index: number) => void };

@@ -1,7 +1,10 @@
 import { useState } from "react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import UserSearchBar from "./UserSearchBar";
@@ -10,8 +13,8 @@ import { NoticeCard, SummaryCards } from "./sections";
 import ListTab from "./Tabs/ListTab";
 import ChartTab from "./Tabs/ChartTab";
 import type { Props } from "./types";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export type { SortKey, AccessState, NewBpiRow } from "./types";
 

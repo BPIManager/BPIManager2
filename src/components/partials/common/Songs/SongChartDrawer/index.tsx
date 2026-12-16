@@ -14,8 +14,8 @@ import {
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import { ticketOf } from "@/utils/songs/laneLayout";
-import Box from "@/components/ui/complex/box/box";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SongChartDrawerProps {
   target: ChartTarget | null;

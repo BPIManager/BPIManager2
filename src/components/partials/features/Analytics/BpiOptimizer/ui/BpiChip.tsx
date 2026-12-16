@@ -1,5 +1,5 @@
 ﻿import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => {
   const { bg, color } = getBpiColorStyle(bpi);

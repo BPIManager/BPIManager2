@@ -1,7 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronRight, Check } from "lucide-react";
 import type { RivalSummaryResult } from "@/types/social/rival";
@@ -14,10 +14,10 @@ import {
   type KindOption,
 } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_AREA_NAMES } from "@/constants/iidx/topRankerAreas";
-import SearchField from "@/components/ui/complex/search-field";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 // KindCard: 目標種別を選ぶボタン
 

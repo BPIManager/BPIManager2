@@ -6,9 +6,9 @@ import {
 } from "@/components/ui/accordion";
 import { PencilLine, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const MANUAL_ENTRY_GUIDE_URL =
   "https://x.com/BPIManager/status/2100364210698133606";

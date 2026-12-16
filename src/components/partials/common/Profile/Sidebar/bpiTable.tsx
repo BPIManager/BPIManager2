@@ -1,8 +1,8 @@
 import { StatEntry } from "@/types/users/profile";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
   <Flex direction="col" gap={1} w="full">

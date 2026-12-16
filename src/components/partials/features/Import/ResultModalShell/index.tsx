@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   icon: ReactNode;

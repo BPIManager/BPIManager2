@@ -4,10 +4,10 @@ import Link from "next/link";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg

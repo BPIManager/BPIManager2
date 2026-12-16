@@ -7,7 +7,7 @@ import SortSelector from "./Filter/sortInput";
 import SearchInput from "./Filter/searchInput";
 import VersionSelect from "./Filter/versionSelect";
 import RangeFilterModal from "./Filter/RangeFilterModal/ui";
-import Pagination from "@/components/ui/complex/pagination";
+import Pagination from "@/components/ui/complex/navigation/pagination/pagination";
 import UserRecommendationCardSkeleton from "./Card/skeleton";
 import UserRecommendationEmpty from "./Card/empty";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
@@ -16,13 +16,16 @@ import { Button } from "@/components/ui/button";
 import { useUser } from "@/contexts/users/UserContext";
 import { useUserList } from "@/hooks/users/useUserList";
 import { useUserListParams } from "@/hooks/users/useUserListParams";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const UserRecommendationList = () => {
   const { t, tFormat } = useTranslation();

@@ -1,7 +1,7 @@
 ﻿import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const FollowStats = ({
   userId,

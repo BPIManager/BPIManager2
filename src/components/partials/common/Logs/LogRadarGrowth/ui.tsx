@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Switch } from "@/components/ui/switch";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -9,11 +9,11 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { relativeRadarDomain, toRelativeBpi } from "@/lib/radar/relative";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
-import CardHeader from "@/components/ui/complex/card-header";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const formatDiff = (diff: number, digits: number) =>
   `${diff > 0 ? "+" : ""}${diff.toFixed(digits)}`;

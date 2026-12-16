@@ -1,7 +1,10 @@
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import {
   ChevronLeft,
   Music,
@@ -18,13 +21,13 @@ import ChartTab from "./Chart";
 import PatternTab from "./Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SongDetailContentProps {
   songId: number;

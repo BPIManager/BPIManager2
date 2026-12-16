@@ -5,8 +5,8 @@ import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SCORE_LIST_DEFAULT_PLAY_STATE } from "@/utils/songs/playState";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Flex from "@/components/ui/complex/box/flex";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface Props {
   /** true=プレイ済みのみ / false=未プレイのみ / null=すべて / undefined=既定 */

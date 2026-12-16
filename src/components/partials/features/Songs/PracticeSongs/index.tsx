@@ -1,12 +1,12 @@
 import { usePracticeFilter } from "@/hooks/songs/usePracticeFilter";
 import { usePracticeSongs } from "@/hooks/songs/usePracticeSongs";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import PracticeSongsSkeleton from "./skeleton";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import { PracticeFilter } from "./ui";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 練習曲。選んだ要素（縦連・皿など）が強い譜面を、強い順に並べる */
 function PracticeSongs() {

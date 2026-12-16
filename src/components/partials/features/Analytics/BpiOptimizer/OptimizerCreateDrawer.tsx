@@ -11,12 +11,12 @@ import { Button } from "@/components/ui/button";
 
 import { ArrowLeft, CircleDashed, Save } from "lucide-react";
 
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
 import type { BpiOptimizerSectionVM } from "./useBpiOptimizerSection";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface OptimizerCreateDrawerProps {
   state: Pick<

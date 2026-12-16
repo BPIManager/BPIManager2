@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const ArenaAverageFilterSkeleton = () => (
   <Box asChild p={4}>

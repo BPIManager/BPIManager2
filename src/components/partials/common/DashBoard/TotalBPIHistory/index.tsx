@@ -4,8 +4,8 @@ import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
 import TotalBpiHistoryChart from "./ui";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import DashCard from "@/components/ui/complex/dash-card";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 
 const BpiHistorySection = ({
   myUserId,
@@ -24,7 +24,8 @@ const BpiHistorySection = ({
   const [ratchetGroupBy, setRatchetGroupBy] = useState<StatsGroupBy>("day");
 
   const isCompareMode = !rivalUserId && !!compareVersion;
-  const effectiveRivalUserId = rivalUserId ?? (isCompareMode ? myUserId : undefined);
+  const effectiveRivalUserId =
+    rivalUserId ?? (isCompareMode ? myUserId : undefined);
   const effectiveRivalVersion = rivalUserId ? version : compareVersion;
   const effectiveRivalName = rivalUserId
     ? rivalName

@@ -1,11 +1,11 @@
 import { useCallback } from "react";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
 import { useSimilarSongs } from "@/hooks/songs/useSimilarSongs";
 import type { SimilarGroupKey, SimilarSongItem } from "@/types/songs/songInfo";
 import SimilarSongsSkeleton from "./skeleton";
 import SimilarSongsView from "./ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SimilarSongListProps {
   songId: number;

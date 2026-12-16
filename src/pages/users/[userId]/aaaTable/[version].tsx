@@ -8,8 +8,8 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export default function UserAAATablePage() {
   const router = useRouter();

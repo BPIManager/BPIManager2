@@ -16,9 +16,9 @@ import { ArrowUpDown, ChevronUp, ChevronDown } from "lucide-react";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export type DisplayMetric = "exScore" | "rate" | "bpi";
 

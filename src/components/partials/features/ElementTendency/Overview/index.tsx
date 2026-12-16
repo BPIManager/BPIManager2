@@ -1,13 +1,13 @@
 import { useRouter } from "next/router";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";
 import { tendencyHref } from "@/utils/stats/elementTendency";
 import EbpiGuide from "../EbpiGuide";
 import TendencyOverviewSkeleton from "./skeleton";
 import TendencyOverviewView, { VersionSelect } from "./ui";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** 譜面傾向別実力分析。要素ごとの総合 BPI・順位・得意苦手を一覧にする */
 function TendencyOverview({

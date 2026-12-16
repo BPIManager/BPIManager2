@@ -2,10 +2,10 @@ import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface PracticeFilterProps {
   element: ElementId;

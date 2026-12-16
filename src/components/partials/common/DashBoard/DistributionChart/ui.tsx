@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
-import DashCard from "@/components/ui/complex/dash-card";
-import CardHeader from "@/components/ui/complex/card-header";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import RivalLegend from "@/components/ui/complex/rival-legend";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
@@ -14,8 +14,8 @@ import type { RankDisplayMode } from "@/types/ui/distribution";
 import ChartBarUnit from "./ChartBarUnit";
 import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const animationStyles = `
   @keyframes bounceGrow {

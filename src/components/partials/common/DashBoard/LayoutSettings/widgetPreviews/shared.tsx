@@ -1,4 +1,4 @@
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const P = "hsl(var(--bpim-primary))";
 export const M = "hsl(var(--bpim-text-muted))";

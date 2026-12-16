@@ -3,9 +3,9 @@ import RivalSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
 import FetchErrorState, {
   type FetchError,
-} from "@/components/ui/complex/fetch-error-state";
+} from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { RivalSummaryResult } from "@/types/social/rival";
-import Grid from "@/components/ui/complex/box/grid";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface RivalListProps {
   results: RivalSummaryResult[];

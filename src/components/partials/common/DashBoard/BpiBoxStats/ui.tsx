@@ -12,15 +12,15 @@ import {
 } from "recharts";
 import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import CardHeader from "@/components/ui/complex/card-header";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ExtendedBpiBoxStatsItem extends BpiBoxStatsItem {
   efficiency?: number;

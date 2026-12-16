@@ -3,7 +3,7 @@ import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
 import { ContributionList } from "./list";
 
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -15,10 +15,10 @@ import {
   ListGranularity,
   ContributionSortOrder,
 } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface Props {
   isOpen: boolean;

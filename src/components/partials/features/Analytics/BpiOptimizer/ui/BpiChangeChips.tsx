@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import BpiChip from "./BpiChip";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BpiChangeChips = ({
   fromBpi,

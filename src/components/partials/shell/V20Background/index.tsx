@@ -3,7 +3,7 @@ import { useCurrentThemeId } from "@/hooks/common/useTheme";
 import { BG_SPEED_FACTOR } from "@/hooks/themeBackground/createBgSettingsStore";
 import { useV20BgSettings } from "@/hooks/v20/useV20Background";
 import { createRings, drawRings, type Ring } from "@/lib/v20/rings";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const SMALL_SCREEN_PX = 640;
 const MAX_DPR = 2;

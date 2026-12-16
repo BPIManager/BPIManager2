@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import {
@@ -25,9 +25,9 @@ import { useTopRankersRanking } from "@/hooks/stats/useTopRankersRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
 

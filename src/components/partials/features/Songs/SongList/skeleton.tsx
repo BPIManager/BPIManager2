@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 function SongListSkeleton() {
   return (

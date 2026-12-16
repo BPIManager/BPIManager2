@@ -6,15 +6,15 @@ import ImportGoalModal from "./ui/ImportGoalModal";
 import DatasetPickerDrawer from "./ui/DatasetPickerDrawer";
 import SingleBpiTargetDrawer from "./ui/SingleBpiTargetDrawer";
 
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
 
 import { Plus } from "lucide-react";
 
 import { useBpiOptimizerSection } from "./useBpiOptimizerSection";
 import { OptimizerCreateDrawer } from "./OptimizerCreateDrawer";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BpiOptimizerSection = () => {
   const {

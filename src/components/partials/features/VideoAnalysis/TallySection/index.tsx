@@ -12,8 +12,8 @@ import {
   summarize,
 } from "@/lib/videoAnalysis/analysis/summary";
 import { knownScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 type Props = { result: PlaybackResult };
 

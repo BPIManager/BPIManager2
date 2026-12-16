@@ -1,8 +1,8 @@
 import type { SongTendency } from "@/types/songs/tendency";
 import { formatGap, gainOf } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 楽曲一覧の行の下に出す、要素の強さの棒と予想スコア */
 function SongTendencyBar({

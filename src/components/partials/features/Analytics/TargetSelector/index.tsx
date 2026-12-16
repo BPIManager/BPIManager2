@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle } from "lucide-react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { AnalyticsTarget } from "@/types/analytics";
 import { useTargetSelector } from "@/hooks/analytics/useTargetSelector";
@@ -17,9 +17,9 @@ import { useScoredVersions } from "@/hooks/scores/useScoredVersions";
 import { ARENA_DATA_VERSIONS } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { versionTitles } from "@/constants/iidx/versionTitles";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface TargetSelectorModalProps {
   isOpen: boolean;

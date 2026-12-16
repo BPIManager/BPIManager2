@@ -5,7 +5,7 @@
 ## 説明（ヘルプ）の出し方
 
 - 機能・数値・用語の説明は画面に地の文で書かない。ラベルや見出しの直後に ？アイコンを置き、開いたときだけ見せる。間隔は親の`gap-2`で取る
-- **文章と箇条書きで足りる説明**: `HelpTooltip`（`@/components/ui/complex/help-tooltip`）で出す。項目が複数あるときは`HelpSection`で小見出しを付けて区切る。見本は ARENAモード戦績カード（`OfficialArenaHistoryCard`）
+- **文章と箇条書きで足りる説明**: `HelpTooltip`（`@/components/ui/complex/feedback/help-tooltip/help-tooltip`）で出す。項目が複数あるときは`HelpSection`で小見出しを付けて区切る。見本は ARENAモード戦績カード（`OfficialArenaHistoryCard`）
 - **図・表・グラフ・画像が要る説明**: 入口は同じ ？アイコンにし、モーダルで開く（下記「オーバーレイの使い分け」に従う）
 - ？アイコンやパネルを自前の`Popover`・`useState`で組まない。見た目を変えたいときは`HelpTooltip`本体を直す
 - 対象外: 入力エラー・警告・空状態のメッセージは、その場に表示してよい
@@ -15,7 +15,7 @@
 | 用途 | 使う部品 |
 | --- | --- |
 | 文章だけの短い補足 | `HelpTooltip`（ポップオーバー） |
-| 中身を見せる・操作するための別の面（詳細表示、図解ヘルプ、ピッカー、リスト管理、共有メニュー等） | `ResponsiveSheet`（`ui/complex/responsive-sheet.tsx`）。スマホ（`md`未満）は Vaul の`Drawer`（下から出て、スワイプで閉じる）、PC（`md`以上）は`Dialog`（中央表示）に自動で切り替わる。`DialogContent`・`DrawerContent` を画面側で直接組まない |
+| 中身を見せる・操作するための別の面（詳細表示、図解ヘルプ、ピッカー、リスト管理、共有メニュー等） | `ResponsiveSheet`（`ui/complex/overlay/responsive-sheet/responsive-sheet.tsx`）。スマホ（`md`未満）は Vaul の`Drawer`（下から出て、スワイプで閉じる）、PC（`md`以上）は`Dialog`（中央表示）に自動で切り替わる。`DialogContent`・`DrawerContent` を画面側で直接組まない |
 | はい/いいえで答える確認（削除の確認等） | `ActionConfirmDialog`。画面幅にかかわらず`Dialog`の中央表示 |
 
 - PC で`Drawer`を下から出さない。スマホで中央の`Dialog`に長い中身を入れない

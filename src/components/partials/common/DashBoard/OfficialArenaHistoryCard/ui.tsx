@@ -1,6 +1,8 @@
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import HelpTooltip, { HelpSection } from "@/components/ui/complex/help-tooltip";
+import HelpTooltip, {
+  HelpSection,
+} from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import dayjs from "@/lib/dayjs";
 import ArenaChart from "./chart";
@@ -15,12 +17,12 @@ import type {
   ArenaEventEntry,
   ArenaVersionMetadata,
 } from "@/lib/cron/arena/types";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();

@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { AnalyticsTarget } from "@/types/analytics";
 import type { SavedComparison } from "@/types/analytics/saved";
 import { SaveComparisonDialog, SavedComparisonsDialog } from "./ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const NAME_MAX_LENGTH = 50;
 

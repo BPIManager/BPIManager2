@@ -16,12 +16,12 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { toast } from "sonner";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import { TabSettingRow } from "./ui";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface TabSettingsDialogProps {
   isOpen: boolean;

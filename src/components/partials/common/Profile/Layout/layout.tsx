@@ -14,10 +14,13 @@ import {
   Crown,
   Target,
 } from "lucide-react";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { tendencyHref } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface UserProfileLayoutProps {
   userId: string;

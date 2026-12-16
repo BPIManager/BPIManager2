@@ -18,7 +18,7 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import EmailLoginModal, {
   type EmailModalMode,
 } from "@/components/partials/modal/EmailLogin";
@@ -31,9 +31,9 @@ import {
   type LinkedAccount,
 } from "@/types/auth/linkedAccounts";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SocialProvider {
   providerId: string;

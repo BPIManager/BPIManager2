@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SongsTable from "@/components/partials/common/Table";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";
@@ -14,8 +14,8 @@ import PracticeDialog from "../PracticeDialog";
 import RankingDialog from "../RankingDialog";
 import TendencyDetailSkeleton from "./skeleton";
 import TendencyDetailView, { SongListActions } from "./ui";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface TendencyDetailProps {
   userId: string;

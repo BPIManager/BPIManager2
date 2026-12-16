@@ -31,8 +31,8 @@ import {
   getBetaMenuItems,
   getInfoMenuItems,
 } from "./menuConfig";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>

@@ -13,15 +13,15 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { toSegments, type BreakdownMode } from "./breakdown";
 import type { AreaSummaryRow, CountBreakdown } from "./summary";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SummaryTableProps {
   rows: AreaSummaryRow[];

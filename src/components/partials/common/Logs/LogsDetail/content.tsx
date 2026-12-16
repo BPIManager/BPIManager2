@@ -12,7 +12,7 @@ import BatchSongsTable from "../LogTable";
 import LogNavigator from "../LogsNav/ui";
 import BatchTotalBpiCard from "../TotalBPI/ui";
 import LogsDetailContentSkeleton from "./skeleton";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,15 +25,18 @@ import DistributionChart from "@/components/partials/common/DashBoard/Distributi
 import { RANK_COLORS } from "@/constants/theme/djRankColor";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import { useBpiStep } from "@/hooks/common/useBpiStep";
 import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanner";
 import dayjs from "@/lib/dayjs";
 import PerformanceTab from "../Performance";
 import LogRadarGrowth from "../LogRadarGrowth";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const LogsDetailContent = ({
   userId,

@@ -20,15 +20,15 @@ import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import TotalBpiHistorySkeleton from "@/components/partials/common/DashBoard/TotalBPIHistory/skeleton";
 import RatchetHistoryDialog from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory";
 import { Button } from "@/components/ui/button";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import CardHeader from "@/components/ui/complex/card-header";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
-import RivalLegend from "@/components/ui/complex/rival-legend";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface UpdateBarProps {
   payload?: { rivalBpi?: number; updateCount: number };

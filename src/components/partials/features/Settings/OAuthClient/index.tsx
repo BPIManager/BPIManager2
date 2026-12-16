@@ -5,8 +5,8 @@ import { KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OAuthClientModal from "@/components/partials/modal/OAuthClient";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import SettingRow from "@/components/ui/complex/setting-row";
-import Box from "@/components/ui/complex/box/box";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
 
 /**
  * 設定画面の「MCP接続（OAuth）」入口。発行・再発行・削除の操作は管理モーダルに置く。

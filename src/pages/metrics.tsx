@@ -1,5 +1,8 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ReusableMenuItem from "@/components/partials/features/Metrics/Menu/ui";
 import { Swords, Table } from "lucide-react";

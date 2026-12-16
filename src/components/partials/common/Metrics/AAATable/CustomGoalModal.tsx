@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import {
   Select,
   SelectContent,
@@ -14,9 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RANK_TABLE } from "@/constants/iidx/rankBorders";
 import { CustomGoalConfig } from "@/types/metrics/aaa";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },

@@ -1,11 +1,11 @@
-import DashCard from "@/components/ui/complex/dash-card";
-import CardHeader from "@/components/ui/complex/card-header";
-import RivalLegend from "@/components/ui/complex/rival-legend";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
 import BpmBpiChart from "./ui";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useRouter } from "next/router";
@@ -14,7 +14,7 @@ import {
   scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface BpmBpiDistributionSectionProps {
   myUserId?: string;

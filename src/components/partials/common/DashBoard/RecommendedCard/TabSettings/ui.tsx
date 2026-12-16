@@ -12,9 +12,9 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const BUILTIN_LABELS: Record<string, TranslationKey> = {
   weapons: "dashboard.ranking.weapons",

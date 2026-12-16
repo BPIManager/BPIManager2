@@ -7,8 +7,8 @@ paths:
 
 ## 見た目を書く場所
 
-- 見た目（色・余白・角丸・文字サイズ・影）は `src/components/ui/` の部品に書く。汎用の部品と、props だけで描けるドメインの表示部品は `ui/complex/` に置き、story を隣に置く（story は `ui/complex/` にだけ置く）
-- `partials/`・`pages/` は部品を組み合わせて画面を作る場所。`className` にクラスを直書きしない。並べ方・細かな見た目は `ui/complex/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（`<Flex direction="col" gap={4}>`。値は Tailwind のまま。新しい値を使ったら `pnpm gen-box-safelist`）
+- 見た目（色・余白・角丸・文字サイズ・影）は `src/components/ui/` の部品に書く。汎用の部品と、props だけで描けるドメインの表示部品は `ui/complex/<ドメイン>/<部品>/<部品>.tsx` に置き、story を隣に `<部品>.stories.tsx` で置く（story は `ui/complex/` にだけ置く。ドメインの一覧は `docs/design-guidelines/components.md`）
+- `partials/`・`pages/` は部品を組み合わせて画面を作る場所。`className` にクラスを直書きしない。並べ方・細かな見た目は `ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（`<Flex direction="col" gap={4}>`。値は Tailwind のまま。新しい値を使ったら `pnpm gen-box-safelist`）
 - 足りない見た目は画面側で手書きせず、`ui/complex/` に部品を作るか既存の部品を直す。部品の一覧は `docs/design-guidelines/components.md`
 - lint の `bpim/no-classname-style`（warn）が `partials/`・`pages/` の直書きを指摘する。警告は 0 件を保つ。月間レビューは例外
 

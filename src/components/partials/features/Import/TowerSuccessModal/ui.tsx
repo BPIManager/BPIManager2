@@ -6,9 +6,9 @@ import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { type TowerImportResult } from "@/hooks/import/useIidxTowerImport";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ResultModalShell from "../ResultModalShell";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   result: TowerImportResult | null;

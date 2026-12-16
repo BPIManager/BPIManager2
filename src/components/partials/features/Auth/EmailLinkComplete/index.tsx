@@ -25,10 +25,10 @@ import { PENDING_EMAIL_STORAGE_KEY } from "@/components/partials/modal/EmailLogi
 import { syncLinkedAccounts } from "@/services/swr/auth/linkedAccounts";
 import { normalizeEmail, isValidEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Intent = "login" | "link" | "change";
 type Phase = "processing" | "needEmail" | "done" | "error";

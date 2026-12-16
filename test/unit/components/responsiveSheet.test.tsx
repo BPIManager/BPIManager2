@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
 const setWidth = (desktop: boolean) => {
   vi.stubGlobal(
@@ -24,7 +24,12 @@ describe("ResponsiveSheet", () => {
   it("PC 幅では Dialog として見出し・説明・本文・操作を出す", () => {
     setWidth(true);
     render(
-      <ResponsiveSheet open title="ライバルの管理" description="選んでください" footer={<button>保存</button>}>
+      <ResponsiveSheet
+        open
+        title="ライバルの管理"
+        description="選んでください"
+        footer={<button>保存</button>}
+      >
         <p>本文</p>
       </ResponsiveSheet>,
     );

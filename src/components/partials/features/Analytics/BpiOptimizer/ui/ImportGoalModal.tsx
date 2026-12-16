@@ -2,7 +2,7 @@ import { useState } from "react";
 import { User as FirebaseUser } from "firebase/auth";
 import { CircleDashed } from "lucide-react";
 import { toast } from "sonner";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,7 +10,7 @@ import {
   type ImportedGoalTarget,
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({

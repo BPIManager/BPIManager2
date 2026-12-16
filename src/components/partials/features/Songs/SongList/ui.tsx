@@ -7,17 +7,17 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
-import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 // ---- SortIcon ---------------------------------------------------------------
 

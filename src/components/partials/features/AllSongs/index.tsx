@@ -10,7 +10,7 @@ import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilt
 import { AllSongList } from "./Table";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useAllScores } from "@/hooks/allScores/useAllScores";
 import { useAllUnplayedScores } from "@/hooks/allScores/useAllUnplayedScores";
 import {
@@ -23,8 +23,8 @@ import { useMergedCompareSongs } from "@/hooks/table/useMergedCompareSongs";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const AllSongsTable = ({
   userId,

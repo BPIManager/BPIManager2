@@ -10,9 +10,9 @@ import { GripVertical, Eye, EyeOff, Columns, Square } from "lucide-react";
 import { WidgetConfig, WidgetId, WIDGET_META } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { WIDGET_PREVIEWS } from "./widgetPreviews";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (

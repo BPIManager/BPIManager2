@@ -18,9 +18,9 @@ import {
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ChartDataItem {
   label: string;

@@ -6,7 +6,7 @@ import { FilterParamsFrontend } from "@/types/songs/score";
 import TimelineHeader from "./header";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface TimelineListProps {
   mode: "all" | "played" | "overtaken";

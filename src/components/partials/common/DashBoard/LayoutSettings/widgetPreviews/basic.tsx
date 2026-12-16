@@ -1,6 +1,6 @@
 import type { WidgetId } from "@/types/dashboard/layout";
 import { P, M, S, MiniPreview, ACTIVITY_GRID, ACT_OPACITY } from "./shared";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const basicPreviews: Pick<
   Record<WidgetId, React.ReactNode>,

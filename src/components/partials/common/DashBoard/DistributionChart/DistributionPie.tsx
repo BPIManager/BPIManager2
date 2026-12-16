@@ -5,9 +5,9 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { ChartData } from "@/types/ui/chart";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const PieTooltipContent = ({
   active,

@@ -10,7 +10,10 @@ import { BpiDistributionSection } from "@/components/partials/common/DashBoard/B
 import VersionCountDistributionSection from "@/components/partials/common/DashBoard/VersionCountDistribution";
 import BpmBpiDistributionSection from "@/components/partials/common/DashBoard/BpmBpiDistribution";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import RankingTabsCard from "@/components/partials/common/DashBoard/RecommendedCard";
 import RadarSection from "@/components/partials/common/DashBoard/Radar/RadarSection";
 import RivalWinLossSummary from "@/components/partials/common/DashBoard/Rivals";
@@ -32,9 +35,9 @@ import { WidgetId } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 function WidgetRenderer({
   id,

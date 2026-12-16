@@ -1,11 +1,11 @@
 import { useRouter } from "next/router";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
 import TendencyShell from "@/components/partials/features/ElementTendency/Shell";
 import { isSongElement } from "@/constants/iidx/songElements";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function TendencyElementPage() {
   const router = useRouter();

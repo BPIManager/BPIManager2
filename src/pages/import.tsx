@@ -15,10 +15,10 @@ import { useRouter } from "next/router";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { detectCsvType, type CsvType } from "@/utils/csv/detect";
 import TowerImportSuccessModal from "@/components/partials/features/Import/TowerSuccessModal/ui";
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 誤って旧バージョンCSVを取り込んでしまった場合の削除方法を案内するツイート */
 const LEGACY_IMPORT_DELETE_GUIDE_URL =

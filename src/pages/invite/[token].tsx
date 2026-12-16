@@ -9,8 +9,8 @@ import { authFetch } from "@/utils/common/fetch";
 import { unwrapApiResponse } from "@/services/swr/fetchV2";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteContent from "@/components/partials/features/Invite/FollowInvite";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /**
  * 招待URL（/invite/[token]）の共通ページ。API の type によって表示を出し分ける（現時点では follow のみ）。

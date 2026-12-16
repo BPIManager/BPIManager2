@@ -1,6 +1,6 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface LoginDialogProps {
   isOpen: boolean;

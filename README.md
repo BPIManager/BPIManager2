@@ -189,7 +189,7 @@ Storybook is the workbench for building UI components on their own and checking 
 pnpm storybook   # http://localhost:6006
 ```
 
-- Stories live only in `src/components/ui/complex/`, next to their component as `*.stories.tsx` (design tokens: `tokens.stories.tsx`). Components with a story belong in `ui/complex/`, not `partials/`.
+- Stories live only in `src/components/ui/complex/`, as `<domain>/<component>/<component>.stories.tsx` next to `<component>.tsx` (design tokens: `foundations/tokens/tokens.stories.tsx`). Components with a story belong in `ui/complex/`, not `partials/`.
 - Storybook loads `src/styles/globals.css`. Use the **Theme** menu in the toolbar to switch between the app's themes (`data-theme`).
 - Write components so they only display data: they get it through props and do not call SWR, Firebase or the API themselves. Then a story needs no mocks.
 - Every story has its own URL (`/iframe.html?id=<story-id>&globals=theme:<theme>`), so you can open or screenshot a single state.

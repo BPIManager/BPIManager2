@@ -1,4 +1,4 @@
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 interface SortButtonProps {
   active: boolean;
   icon: React.ReactNode;

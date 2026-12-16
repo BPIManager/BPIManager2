@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 function PracticeListSkeleton() {
   return Array.from({ length: 6 }).map((_, i) => (

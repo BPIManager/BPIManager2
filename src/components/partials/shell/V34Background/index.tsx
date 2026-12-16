@@ -13,7 +13,7 @@ import {
   type GlitchBar,
   type Petal,
 } from "@/lib/v34/sakura";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const CANVAS_CLASS =
   "pointer-events-none fixed inset-0 -z-1 h-full w-full [image-rendering:pixelated]";

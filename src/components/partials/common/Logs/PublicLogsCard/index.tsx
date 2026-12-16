@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface PublicLogsCardProps {
   /** 本人が閲覧している場合はtrue。カード枠を出さず素の表示にする */

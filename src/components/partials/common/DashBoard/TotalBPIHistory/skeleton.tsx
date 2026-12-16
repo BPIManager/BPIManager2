@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const TotalBpiHistorySkeleton = () => {
   // スケルトンのダミー棒グラフ高さをランダム生成する(表示専用・機能に影響しないため許容)

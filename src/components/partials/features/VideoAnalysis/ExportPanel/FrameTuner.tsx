@@ -23,10 +23,10 @@ import { laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import { PROFILES } from "@/lib/videoAnalysis/video/profiles";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   file: File;

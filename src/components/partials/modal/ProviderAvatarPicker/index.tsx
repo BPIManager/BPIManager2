@@ -4,8 +4,8 @@ import { useState } from "react";
 import { auth } from "@/lib/firebase";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
-import EmptyState from "@/components/ui/complex/empty-state";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import {
   GoogleIcon,
   LineIcon,
@@ -13,8 +13,8 @@ import {
 } from "@/components/partials/common/Auth/ProviderIcons";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface ProviderAvatarInfo {
   providerId: string;

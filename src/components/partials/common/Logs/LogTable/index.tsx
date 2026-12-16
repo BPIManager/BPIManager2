@@ -14,8 +14,8 @@ import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongList from "@/components/partials/common/Table/ui";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BatchSongsTable = ({
   songs,

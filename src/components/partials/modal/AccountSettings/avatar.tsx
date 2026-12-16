@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Dispatch, SetStateAction, useState } from "react";
 import ProviderAvatarPicker from "@/components/partials/modal/ProviderAvatarPicker";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface AvatarSectionProps {
   image: string;

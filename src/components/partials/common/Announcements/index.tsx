@@ -12,10 +12,10 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useAnnouncements } from "@/hooks/announcements/useAnnouncements";
 import { markAnnouncementsRead } from "@/services/swr/announcements/markRead";
 import type { Announcement } from "@/types/announcements";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_CLASS =
   "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";

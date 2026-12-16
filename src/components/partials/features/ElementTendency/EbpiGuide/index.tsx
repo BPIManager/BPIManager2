@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { CircleHelp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { AverageComparison, ShareChart } from "./example";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

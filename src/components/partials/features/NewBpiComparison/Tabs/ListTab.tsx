@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -32,10 +32,10 @@ import DeltaCell from "../DeltaCell";
 import ListSummary from "../ListSummary";
 import { RadarComparisonCard } from "../sections";
 import type { NewBpiRow, Props, SortKey } from "../types";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type LevelFilter = "all" | 11 | 12;
 type DifficultyFilter = "all" | (typeof IIDX_DIFFICULTIES)[number];

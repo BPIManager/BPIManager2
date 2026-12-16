@@ -15,8 +15,8 @@ import ResultView from "./ResultView";
 import SideConfirm from "./SideConfirm";
 import StageProgress from "./StageProgress";
 import PrivacyNote, { StatsConsentDialog } from "./StatsConsent";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** プレー動画 1 本を読み込み、どのノーツで何を出したかを見て、印付きの動画を書き出す画面 */
 export default function VideoAnalysis() {

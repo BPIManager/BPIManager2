@@ -2,8 +2,8 @@ import { Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** 目標の種別（自動生成・カスタム）と作成日 */
 export const GoalMeta = ({

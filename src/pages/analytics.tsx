@@ -3,7 +3,10 @@ import { useRouter } from "next/router";
 import { Settings2, ChevronDown, Plus, X } from "lucide-react";
 
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { Button } from "@/components/ui/button";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
@@ -18,10 +21,10 @@ import AnalyticsComparisonTable from "@/components/partials/features/Analytics/T
 import SavedComparisonsActions from "@/components/partials/features/Analytics/SavedComparisons";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/dash-card";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
   const { t } = useTranslation();

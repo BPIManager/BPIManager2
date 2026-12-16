@@ -4,10 +4,10 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState, {
   type FetchError,
-} from "@/components/ui/complex/fetch-error-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+} from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface InfiniteScrollContainerProps<T> {
   items: T[];

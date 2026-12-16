@@ -3,12 +3,12 @@
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import {
   useFollowRequests,
   type PendingFollowRequest,
@@ -20,10 +20,10 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteSection from "@/components/partials/modal/AccountSettings/followInvite";
 import { PermissionRow } from "./ui";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Tab = "pending" | "approved";
 

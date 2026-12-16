@@ -8,7 +8,7 @@ import { pickBehindSongs } from "@/lib/dashboard/rankingTabs";
 import type { SavedTarget } from "@/types/analytics/saved";
 import type { SongWithScore } from "@/types/songs/score";
 import { PanelMessage, SavedComparisonList } from "./ui";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SavedComparisonPanelProps {
   /** ダッシュボードに出すターゲット（保存済み比較の複数ターゲットから選択済み） */

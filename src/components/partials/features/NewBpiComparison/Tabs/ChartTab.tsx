@@ -1,5 +1,5 @@
 import { useState } from "react";
-import DashCard from "@/components/ui/complex/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -14,9 +14,9 @@ import FormulaCard from "../FormulaCard";
 import ScoreSimulatorCard from "../ScoreSimulatorCard";
 import ScoreRateTable from "../ScoreRateTable";
 import type { Props } from "../types";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ChartTab = ({
   curveEligibleRows,

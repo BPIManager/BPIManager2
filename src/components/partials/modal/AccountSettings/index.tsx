@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { User2, Check, X, LogOut } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -18,10 +18,10 @@ import AvatarSection from "./avatar";
 import FollowInviteSection from "./followInvite";
 import ViewPermissionsSection from "@/components/partials/common/ViewPermissionsSection";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   isOpen?: boolean;

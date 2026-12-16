@@ -15,7 +15,7 @@ import {
   MAX_CLASS_NUM,
   type ProcessedPoint,
 } from "@/hooks/arena/useArenaHistory";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const CHART_STYLE = {
   contentStyle: {

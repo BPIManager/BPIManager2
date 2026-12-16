@@ -6,7 +6,7 @@ import { revealInChart } from "@/components/partials/common/Charts/ChartView/rev
 import SongChart from "@/components/partials/common/Songs/SongChart";
 import type { SongListItem } from "@/types/songs/songInfo";
 import Notes from "../Notes";
-import Flex from "@/components/ui/complex/box/flex";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface ChartTabProps {
   song: SongListItem;

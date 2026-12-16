@@ -9,8 +9,10 @@ import AnnouncementBell from "@/components/partials/common/Announcements";
 import UserMenu from "@/components/partials/common/UserMenu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import AppShell, { AppHeader } from "@/components/ui/complex/app-shell";
-import Box from "@/components/ui/complex/box/box";
+import AppShell, {
+  AppHeader,
+} from "@/components/ui/complex/layout/app-shell/app-shell";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);

@@ -12,7 +12,7 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalSongItem, {
   rivalRowMinWidth,
 } from "@/components/partials/common/Rivals/Table/ui";
@@ -23,9 +23,9 @@ import { downloadTextFile } from "@/utils/common/downloadTextFile";
 import { List, BarChart2, Download, X } from "lucide-react";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type SubTab = "list" | "analysis";
 

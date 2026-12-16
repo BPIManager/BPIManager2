@@ -9,8 +9,8 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import BpiHistoryTable from "./bpiTable";
-import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
-import PrivateAccountBadge from "@/components/ui/complex/private-account-badge";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import PrivateAccountBadge from "@/components/ui/complex/user/private-account-badge/private-account-badge";
 import {
   Tooltip,
   TooltipContent,
@@ -38,10 +38,10 @@ import dayjs from "@/lib/dayjs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Grid from "@/components/ui/complex/box/grid";
-import Text from "@/components/ui/complex/box/text";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 

@@ -1,11 +1,11 @@
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useFeedback } from "@/contexts/feedback/FeedbackContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useErrorText } from "@/hooks/videoAnalysis/useErrorText";
 import type { PlaybackState } from "@/types/videoAnalysis/playback";
-import Text from "@/components/ui/complex/box/text";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
   /** 失敗の理由と動画の名前。null なら閉じている */

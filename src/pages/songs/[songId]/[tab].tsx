@@ -1,11 +1,11 @@
 import type { GetServerSideProps } from "next";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer } from "@/components/ui/complex/page-header";
+import { PageContainer } from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongDetailContent from "@/components/partials/features/Songs/SongDetail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { SITE_URL } from "@/constants/site/url";
-import Box from "@/components/ui/complex/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const VALID_TABS = [
   "chart",

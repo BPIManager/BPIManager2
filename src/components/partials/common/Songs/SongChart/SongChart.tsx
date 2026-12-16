@@ -1,13 +1,13 @@
 import type { ElementId } from "@bpim/chart-detect";
 import type { ChartFocus } from "@/components/partials/common/Charts/ChartView";
-import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
-import EmptyState from "@/components/ui/complex/empty-state";
-import Box from "@/components/ui/complex/box/box";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SongChartProps {
   /** songs の songId。楽曲ページのない譜面（☆10 など）は null で、コメントは出さない */

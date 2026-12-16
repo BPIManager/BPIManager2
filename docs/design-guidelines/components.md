@@ -6,7 +6,7 @@
 
 ## 画面側（`partials/`・`pages/`）の並べ方と細かな見た目
 
-画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。並べ方や部品にない細かな見た目は `ui/complex/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（決定記録 0017）。
+画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。並べ方や部品にない細かな見た目は `ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（決定記録 0017）。
 
 - props 名は CSS の性質、値は Tailwind の値そのまま: `<Flex direction="col" gap={4}>` → `flex flex-col gap-4`、`<Text fontSize="xs" color="bpim-muted">` → `text-xs text-bpim-muted`
 - 画面幅ごとは `p={{ base: 3, md: 5 }}`、状態ごとは `_hover={{ bg: "bpim-overlay" }}`・`_groupHover`・`_focusVisible` 等
@@ -19,32 +19,34 @@
 
 story を持つ部品はすべて `src/components/ui/complex/` に置き、story も部品の隣に置く（`partials/` には story を置かない。決定記録 0016）。IIDX のドメインを持つ表示部品（バッジ等）も、props だけで描けるものは `ui/complex/` に置く。`partials/` に story を持つ部品を見つけたら `ui/complex/` へ移す。
 
+`ui/complex/` の中は `<ドメイン>/<部品>/<部品>.tsx` と `<部品>.stories.tsx` に置く。ドメインは `layout`（枠・カード・Box 系）・`navigation`（タブ・ページ送り・切り替え）・`form`（入力・設定行）・`feedback`（注意・空・エラー・説明）・`overlay`（シート・確認）・`data`（数値の表示）・`iidx`（ゲームの用語を表すバッジ等）・`user`（ユーザー・ライバル）・`foundations`（規格の story だけ）。
+
 ## 部品
 
-| 部品 | ファイル（`ui/complex/`） | 使う場面 |
+| 部品 | フォルダ（`ui/complex/`） | 使う場面 |
 | --- | --- | --- |
-| `DashCard` | `dash-card.tsx` | ページ直下の最上位カード。`rounded-* border bg-bpim-surface` を手書きしない。余白は `p-*` で上書き |
-| `CardHeader` | `card-header.tsx` | カードの見出し行（見出し・？・右側の操作・補足） |
-| `SettingRow` | `setting-row.tsx` | 設定画面の 1 項目（アイコン・見出し・説明と、右側の操作） |
-| `StatTile` | `stat-tile.tsx` | カード内のラベル＋大きい数値 |
-| `SegmentedControl` | `segmented-control.tsx` | 画面内の表示を切り替える択一ボタン群（日/週/月、棒/円、近傍数）。値は文字列・数値。ページ遷移を伴うなら `AppTabs` |
-| `AppTabs`（`AppTabsGroup` 等） | `tabs.tsx` | ページ・パネルの切り替えタブ |
-| `SearchField` | `search-field.tsx` | 虫眼鏡・消去ボタン付きの検索欄 |
-| `Notice` | `notice.tsx` | 画面内の注意・情報の枠（tone: info / primary / success / warning / danger） |
-| `EmptyState` | `empty-state.tsx` | 表示するデータが無いとき（カード内の一覧は `size="compact"`） |
-| `FetchErrorState` | `fetch-error-state.tsx` | データ取得の失敗（403/404/その他） |
-| `RivalLegend` | `rival-legend.tsx` | 自分とライバルを重ねたグラフの凡例（点 / 線） |
-| `AppShell` / `AppHeader` / `PageLoading` | `app-shell.tsx` | アプリ全体の枠（サイドバー・ヘッダー）とページ全体の読み込み中。状態は `partials/shell/DashboardLayout` が持つ |
-| `ResponsiveSheet` | `responsive-sheet.tsx` | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる |
-| `HelpTooltip` / `HelpSection` | `help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
-| `ActionConfirmDialog` | `action-confirm-dialog.tsx` | はい/いいえの確認 |
-| `PageHeader` / `PageContainer` | `page-header.tsx` | ページ見出し |
-| `Pagination` | `pagination.tsx` | 件数の分からない一覧のページ送り |
-| `DifficultyBadge` | `difficulty-badge.tsx` | ☆レベルと難易度 |
-| `ArenaClassBadge` | `arena-class-badge.tsx` | ARENA クラス |
-| `PrivateAccountBadge` | `private-account-badge.tsx` | 非公開アカウントの鍵 |
+| `DashCard` | `layout/dash-card/` | ページ直下の最上位カード。`rounded-* border bg-bpim-surface` を手書きしない。余白は `p-*` で上書き |
+| `CardHeader` | `layout/card-header/` | カードの見出し行（見出し・？・右側の操作・補足） |
+| `SettingRow` | `form/setting-row/` | 設定画面の 1 項目（アイコン・見出し・説明と、右側の操作） |
+| `StatTile` | `data/stat-tile/` | カード内のラベル＋大きい数値 |
+| `SegmentedControl` | `navigation/segmented-control/` | 画面内の表示を切り替える択一ボタン群（日/週/月、棒/円、近傍数）。値は文字列・数値。ページ遷移を伴うなら `AppTabs` |
+| `AppTabs`（`AppTabsGroup` 等） | `navigation/tabs/` | ページ・パネルの切り替えタブ |
+| `SearchField` | `form/search-field/` | 虫眼鏡・消去ボタン付きの検索欄 |
+| `Notice` | `feedback/notice/` | 画面内の注意・情報の枠（tone: info / primary / success / warning / danger） |
+| `EmptyState` | `feedback/empty-state/` | 表示するデータが無いとき（カード内の一覧は `size="compact"`） |
+| `FetchErrorState` | `feedback/fetch-error-state/` | データ取得の失敗（403/404/その他） |
+| `RivalLegend` | `user/rival-legend/` | 自分とライバルを重ねたグラフの凡例（点 / 線） |
+| `AppShell` / `AppHeader` / `PageLoading` | `layout/app-shell/` | アプリ全体の枠（サイドバー・ヘッダー）とページ全体の読み込み中。状態は `partials/shell/DashboardLayout` が持つ |
+| `ResponsiveSheet` | `overlay/responsive-sheet/` | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる |
+| `HelpTooltip` / `HelpSection` | `feedback/help-tooltip/` | 文章だけの説明を ？ アイコンから開く |
+| `ActionConfirmDialog` | `overlay/action-confirm-dialog/` | はい/いいえの確認 |
+| `PageHeader` / `PageContainer` | `layout/page-header/` | ページ見出し |
+| `Pagination` | `navigation/pagination/` | 件数の分からない一覧のページ送り |
+| `DifficultyBadge` | `iidx/difficulty-badge/` | ☆レベルと難易度 |
+| `ArenaClassBadge` | `iidx/arena-class-badge/` | ARENA クラス |
+| `PrivateAccountBadge` | `user/private-account-badge/` | 非公開アカウントの鍵 |
 
-規格（文字サイズ・角丸・面の階層）は `tokens.stories.tsx`（Foundations/Tokens）で一覧できる。置き換え前の手書き UI と部品の見た目の違いは `before-after.stories.tsx`（Migration/BeforeAfter）で並べて見られる。
+規格（文字サイズ・角丸・面の階層）は `foundations/tokens/tokens.stories.tsx`（Foundations/Tokens）で一覧できる。置き換え前の手書き UI と部品の見た目の違いは `foundations/before-after/before-after.stories.tsx`（Migration/BeforeAfter）で並べて見られる。
 
 ## 置き換え済み（2026-12-16）
 
@@ -96,4 +98,4 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 - 読み込み中: `Skeleton` 50 ファイル、スピナー 27 ファイル
 - 曲の行: `PracticeSongRow` / `SimilarSongRow` / `SongRankingListRow` 等
 - フィルタ・並べ替え（`ListControls`、`AdvancedFilter`）、クリアランプ・DJ RANK・BPI 値の表示
-- `features/Analytics/BpiOptimizer/ui/DifficultyBadge` は `ui/complex/difficulty-badge.tsx` と役割が重なる
+- `features/Analytics/BpiOptimizer/ui/DifficultyBadge` は `ui/complex/iidx/difficulty-badge/difficulty-badge.tsx` と役割が重なる

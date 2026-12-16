@@ -1,5 +1,5 @@
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
-import SegmentedControl from "@/components/ui/complex/segmented-control";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import type { PlaySide } from "@/utils/songs/laneLayout";
 
 const SIDES = [

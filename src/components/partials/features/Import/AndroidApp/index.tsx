@@ -6,10 +6,10 @@ import {
 } from "@/components/ui/accordion";
 import { Smartphone, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Notice from "@/components/ui/complex/notice";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
-import Text from "@/components/ui/complex/box/text";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
 

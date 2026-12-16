@@ -1,7 +1,7 @@
 ﻿import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
-import Box from "@/components/ui/complex/box/box";
-import Flex from "@/components/ui/complex/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const PAGE_SIZE_OPTIONS: (number | null)[] = [10, 20, 50, 100, null];
 const PAGE_SIZE_LABEL = (size: number | null) =>
