@@ -7,7 +7,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
-import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
+import SongInfoRow, {
+  SongInfoTag,
+} from "@/components/ui/complex/iidx/song-info-row/song-info-row";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
@@ -139,49 +141,25 @@ export function SongRow({ song, sortKey }: SongRowProps) {
   const share = sortElement && song.elements?.[sortElement.element];
 
   return (
-    <Surface
-      asChild
-      variant="raised"
-      interactive
-      display="flex"
+    <SongInfoRow
+      as={Link}
+      href={`/songs/${song.songId}/chart`}
       h="full"
-      align="center"
-      gap={3}
-      padX="lg"
-      padY="md"
-    >
-      <Link href={`/songs/${song.songId}/chart`}>
-        <Flex minW={0} flex={1} direction="col" gap={1.5}>
-          <Text as="p" textStyle="heading" tone="default" truncate>
-            {song.title}
-          </Text>
-          <Flex wrap="wrap" align="center" gap={2}>
-            <DifficultyBadge
-              difficulty={song.difficulty}
-              level={song.difficultyLevel}
-            />
-            <Text textStyle="body" numeric tone="muted">
-              {song.notes} NOTES
-            </Text>
-            <Text textStyle="body" numeric tone="muted">
-              {song.bpm} BPM
-            </Text>
-            {sortElement && share !== undefined && (
-              <Surface
-                as="span"
-                variant="accent"
-                padding="xs"
-                textStyle="label"
-                tone="primary"
-              >
-                {sortElement.label} {sharePercent(share)}%
-              </Surface>
-            )}
-          </Flex>
-          <ElementChips elements={song.elements} />
-        </Flex>
-      </Link>
-    </Surface>
+      title={song.title}
+      difficulty={song.difficulty}
+      difficultyLevel={song.difficultyLevel}
+      notes={song.notes}
+      bpm={song.bpm}
+      meta={
+        sortElement &&
+        share !== undefined && (
+          <SongInfoTag>
+            {sortElement.label} {sharePercent(share)}%
+          </SongInfoTag>
+        )
+      }
+      footer={<ElementChips elements={song.elements} />}
+    />
   );
 }
 
