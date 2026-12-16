@@ -4,6 +4,17 @@
 
 画面を作るときは、手書きする前にここにある部品で足りるかを確かめる。部品は Tailwind の className で書き、データ取得（SWR・Firebase・API）を持たず props で受け取る。
 
+## 画面側（`partials/`・`pages/`）の並べ方と細かな見た目
+
+画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。並べ方や部品にない細かな見た目は `ui/complex/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（決定記録 0017）。
+
+- props 名は CSS の性質、値は Tailwind の値そのまま: `<Flex direction="col" gap={4}>` → `flex flex-col gap-4`、`<Text fontSize="xs" color="bpim-muted">` → `text-xs text-bpim-muted`
+- 画面幅ごとは `p={{ base: 3, md: 5 }}`、状態ごとは `_hover={{ bg: "bpim-overlay" }}`・`_groupHover`・`_focusVisible` 等
+- 要素は `as="section"`・`as={Icon}`、部品や props 名がぶつかる要素（`Button`・`Link`・`img`・`svg` 等）には `asChild` でクラスを渡す
+- 値はリテラルで書く（三項演算子・`&&` は可）。Tailwind はコードの文字列しか拾わないため、`pnpm gen-box-safelist` が使われた値を `src/styles/box-safelist.css` に書き出す。新しい値を使ったら実行する（古いと unit テストが落ちる）
+- 色は `bpim-*` トークン、例外の生の色は `spec.ts` の `PALETTE_COLORS` にあるものだけ。props で書けない見た目（グラデーション等）は部品に書く
+- 対応表から作ったクラスの文字列を変数に入れて渡す（`className={ROW_GRID}`・`className={DIFF_COLORS[x]}`）のは許される。繰り返すなら部品にする
+
 ## 置き場所
 
 story を持つ部品はすべて `src/components/ui/complex/` に置き、story も部品の隣に置く（`partials/` には story を置かない。決定記録 0016）。IIDX のドメインを持つ表示部品（バッジ等）も、props だけで描けるものは `ui/complex/` に置く。`partials/` に story を持つ部品を見つけたら `ui/complex/` へ移す。

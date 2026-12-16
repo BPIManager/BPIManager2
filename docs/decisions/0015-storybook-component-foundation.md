@@ -28,3 +28,4 @@
 - 部品の一覧と置き換え対象は `docs/design-guidelines/components.md` で管理し、3. で消し込む
 
 > 部品の置き場所は [0016](0016-storybook-components-in-ui-complex.md) により上書き。
+> 画面側のレイアウトを className で書くことは [0017](0017-box-style-props.md) により上書き。

@@ -1,0 +1,90 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Star } from "lucide-react";
+import Box from "./box";
+import Flex from "./flex";
+import Grid from "./grid";
+import Text from "./text";
+
+const meta = {
+  title: "Layout/Box",
+  component: Box,
+} satisfies Meta<typeof Box>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** 値は Tailwind のまま（p={4} → p-4、bg="bpim-surface" → bg-bpim-surface） */
+export const Basic: Story = {
+  render: () => (
+    <Box p={4} rounded="xl" border borderColor="bpim-border" bg="bpim-surface">
+      <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+        Box
+      </Text>
+    </Box>
+  ),
+};
+
+/** 並べ方は Flex・Grid と gap。兄弟の間隔は親の gap だけで取る */
+export const Layout: Story = {
+  render: () => (
+    <Flex direction="col" gap={4}>
+      <Flex align="center" justify="between" gap={2}>
+        <Text fontSize="sm" fontWeight="bold">
+          見出し
+        </Text>
+        <Text fontSize="xs" color="bpim-muted">
+          補足
+        </Text>
+      </Flex>
+      <Grid cols={{ base: 2, md: 4 }} gap={2}>
+        {[1, 2, 3, 4].map((n) => (
+          <Box key={n} p={3} rounded="lg" bg="bpim-surface-2">
+            <Text fontFamily="mono" fontSize="lg" fontWeight="black">
+              {n}
+            </Text>
+          </Box>
+        ))}
+      </Grid>
+    </Flex>
+  ),
+};
+
+/** 画面幅ごとは { base, md } のオブジェクト、状態ごとは _hover 等 */
+export const ResponsiveAndStates: Story = {
+  render: () => (
+    <Flex
+      as="button"
+      type="button"
+      align="center"
+      gap={2}
+      px={{ base: 3, md: 4 }}
+      py={2}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      color="bpim-text"
+      transition="colors"
+      _hover={{ bg: "bpim-overlay" }}
+      _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
+    >
+      <Box as={Star} h={4} w={4} color="bpim-warning" aria-hidden />
+      <Text fontSize="sm">お気に入り</Text>
+    </Flex>
+  ),
+};
+
+/** 部品にクラスを渡すときは asChild（props 名がぶつかる要素・部品に使う） */
+export const AsChild: Story = {
+  render: () => (
+    <Box
+      asChild
+      display="block"
+      p={3}
+      rounded="lg"
+      bg="bpim-primary/10"
+      color="bpim-primary"
+    >
+      <a href="#as-child">リンクにクラスを渡す</a>
+    </Box>
+  ),
+};
