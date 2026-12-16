@@ -30,7 +30,10 @@ export function collectBoxClasses(root: string): CollectResult {
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
   const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
   const files = parsed.fileNames.filter(
-    (f) => f.endsWith(".tsx") && f.includes(`${path.sep}src${path.sep}`),
+    // TypeScript は Windows でも / 区切りで返すので、path.sep と比べる前に揃える
+    (f) =>
+      f.endsWith(".tsx") &&
+      path.normalize(f).includes(`${path.sep}src${path.sep}`),
   );
   const program = ts.createProgram(files, { ...parsed.options, noEmit: true });
   const checker = program.getTypeChecker();
