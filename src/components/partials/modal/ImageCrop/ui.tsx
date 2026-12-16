@@ -151,7 +151,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
       <Flex direction="col" align="center" justify="center" gap={4} padY="lg">
         {!imgSrc ? (
           <>
-            <Flex
+            <Surface
               as="button"
               type="button"
               onClick={() => fileInputRef.current?.click()}
@@ -161,20 +161,16 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
               align="center"
               justify="center"
               gap={3}
-              rounded="xl"
-              border={2}
-              borderStyle="dashed"
-              borderColor="bpim-border"
-              bg="bpim-surface-2/60"
               pad="3xl"
-              transition="colors"
-              _hover={{ bg: "bpim-overlay" }}
+              variant="dashed"
+              interactive
+              display="flex"
             >
               <Box as={Upload} h={8} w={8} tone="muted" />
               <Text textStyle="heading" tone="muted">
                 {t("imageCrop.clickToSelect")}
               </Text>
-            </Flex>
+            </Surface>
             <Box asChild display="hidden">
               <input
                 ref={fileInputRef}

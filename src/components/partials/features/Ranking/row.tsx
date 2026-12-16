@@ -5,7 +5,6 @@ import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import type { RankingEntry } from "@/types/users/ranking";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -20,20 +19,15 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
   const bpiStyle = getBpiColorStyle(entry.totalBpi);
 
   const inner = (
-    <Flex
+    <Surface
       align="center"
       gap={3}
-      rounded="lg"
-      border
       padX="md"
       padY="sm"
-      transition="colors"
-      borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
-      bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}
-      opacity={isPrivate ? 50 : undefined}
-      _hover={{
-        bg: !isPrivate && !entry.isSelf ? "bpim-overlay/50" : undefined,
-      }}
+      variant={entry.isSelf ? "accent" : "inset"}
+      interactive={!isPrivate && !entry.isSelf}
+      display="flex"
+      dim={isPrivate ? "medium" : undefined}
     >
       <Text
         w={8}
@@ -99,7 +93,7 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
       >
         {entry.totalBpi.toFixed(2)}
       </Surface>
-    </Flex>
+    </Surface>
   );
 
   if (isPrivate) {

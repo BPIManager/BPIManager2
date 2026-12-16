@@ -11,6 +11,8 @@ const VARIANT = {
   tint: "bg-bpim-overlay/40",
   /** 背景色まで沈めた面（入力欄の周り・コード・プレビュー） */
   sunken: "border border-bpim-border bg-bpim-bg",
+  /** カードと同じ塗りで枠なし（一覧の 1 曲等、詰めて並べる行） */
+  plain: "bg-bpim-surface",
   /** カードと同じ塗りの面（並べ替えの項目・背景の上に直に置く行） */
   raised: "border border-bpim-border bg-bpim-surface",
   /** 破線の枠。ドロップ先・追加の受け皿 */
@@ -60,6 +62,12 @@ const TINT = {
   danger: "bg-bpim-danger/5",
   /** 抜かれた等、目を引きたい行 */
   alert: "bg-bpim-danger/10",
+  /** 自分の行 */
+  self: "bg-bpim-primary/10",
+  /** 探している相手等、目印を付けた行 */
+  highlight: "bg-bpim-info/15",
+  /** 実在しない行（境界・目安の値） */
+  virtual: "bg-bpim-overlay/30",
 } as const;
 
 export type SurfaceVariant = keyof typeof VARIANT;
@@ -107,7 +115,7 @@ export default function Surface<T extends ElementType = "div">({
               ? "rounded-r-sm"
               : SHAPE.default,
         interactive &&
-          "focus-visible:outline-2 focus-visible:outline-bpim-primary disabled:pointer-events-none disabled:opacity-50",
+          "cursor-pointer focus-visible:outline-2 focus-visible:outline-bpim-primary disabled:pointer-events-none disabled:opacity-50",
         interactive &&
           (variant === "ghost" || variant === "divided"
             ? "transition-colors hover:bg-bpim-overlay/50"

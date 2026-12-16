@@ -17,7 +17,7 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
   const isClickable = !isPrivate && !!onClick;
 
   return (
-    <Flex
+    <Surface
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
       onClick={isClickable ? () => onClick(entry.userId) : undefined}
@@ -30,16 +30,13 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       }
       align="center"
       gap={2}
-      rounded="lg"
-      border
       padX="md"
       padY="sm"
-      transition="colors"
-      borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
-      bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}
-      opacity={isPrivate ? 50 : undefined}
       cursor={isClickable ? "pointer" : undefined}
-      _hover={{ bg: isClickable ? "bpim-overlay/60" : undefined }}
+      variant={entry.isSelf ? "accent" : "inset"}
+      interactive={isClickable}
+      display="flex"
+      dim={isPrivate ? "medium" : undefined}
     >
       <Text
         w={7}
@@ -146,7 +143,7 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
           </Surface>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

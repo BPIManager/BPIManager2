@@ -115,7 +115,7 @@ const LogRadarGrowthCard = ({
           {sorted.map((c) => {
             const style = getBpiColorStyle(c.after);
             return (
-              <Flex
+              <Surface
                 key={c.category}
                 {...clickableProps(() =>
                   (onOpenList ?? onOpenSongs)(c.category),
@@ -126,14 +126,10 @@ const LogRadarGrowthCard = ({
                 cursor="pointer"
                 align="center"
                 justify="between"
-                rounded="md"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                pad="sm"
-                transition="all"
-                duration={200}
-                _hover={{ translateX: 1, bg: "bpim-overlay" }}
+                variant="inset"
+                padding="sm"
+                interactive
+                display="flex"
               >
                 <Text textStyle="bodyStrong" tone="default">
                   {c.category}
@@ -201,7 +197,7 @@ const LogRadarGrowthCard = ({
                     {formatDiff(c.diff, 2)}
                   </Text>
                 </Flex>
-              </Flex>
+              </Surface>
             );
           })}
         </Flex>

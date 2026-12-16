@@ -5,6 +5,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 interface NearLoseRankItemProps {
   item: NearLoseSongItem;
@@ -14,7 +16,7 @@ interface NearLoseRankItemProps {
 const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -29,25 +31,23 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
       align="center"
       justify="between"
       gap={3}
-      borderB
-      borderColor="bpim-border"
       pad="md"
       padL="lg"
-      transition="colors"
       cursor="pointer"
-      _hover={{ bg: "bpim-overlay/50" }}
-      _before={{
-        position: "absolute",
-        insetY: 0,
-        left: 0,
-        z: 10,
-        w: 1,
-        bg: "orange-400",
-        alignContent: "['']",
-      }}
+      variant="divided"
+      interactive
+      display="flex"
     >
+      <Swatch
+        paint="warning"
+        shape="square"
+        position="absolute"
+        insetY={0}
+        left={0}
+        w={1}
+      />
       <Flex minW={0} flex={1} align="center" gap={3}>
-        <Box asChild h={8} w={8} rounded="full" bg="bpim-overlay">
+        <Box asChild h={8} w={8}>
           <Avatar>
             <AvatarImage
               src={String(item.rival.profileImage || "")}
@@ -95,7 +95,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
           </Text>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

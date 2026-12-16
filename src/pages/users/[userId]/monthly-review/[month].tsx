@@ -12,6 +12,7 @@ import { useMonthlyReviewArena } from "@/hooks/stats/useMonthlyReviewArena";
 import { useMonthlyReviewRadarGrowth } from "@/hooks/stats/useMonthlyReviewRadarGrowth";
 import { useProfile } from "@/hooks/users/useProfile";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import PageNav from "@/components/partials/features/MonthlyReview/PageNav";
 import ShareFab from "@/components/partials/features/MonthlyReview/ShareFab";
 import { ShareDrawerProvider } from "@/components/partials/features/MonthlyReview/ShareFab/context";
 import { periodHeadingOf } from "@/lib/monthly-review/period";
@@ -22,8 +23,6 @@ import {
 } from "@/lib/monthly-review/ogpSections";
 import { buildOgpImageUrl } from "@/lib/monthly-review/ogpUrl";
 import { useRouter } from "next/router";
-import Link from "next/link";
-import { ArrowLeft, User } from "lucide-react";
 import { useState } from "react";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -132,55 +131,10 @@ export default function MonthlyReviewPage() {
   const showFullScreenLoading = !router.isReady || loadedRouteKey !== routeKey;
 
   const BackBtn = (
-    <Flex position="fixed" left={4} top={4} z={50} align="center" gap={2}>
-      <Flex
-        as="button"
-        onClick={() => router.back()}
-        align="center"
-        gap={1.5}
-        rounded="full"
-        padX="md"
-        padY="sm"
-        textStyle="bodyStrong"
-        backdropBlur="sm"
-        transition="colors"
-        _hover={{ bg: "white/10" }}
-        style={{
-          background: "rgba(255,255,255,0.05)",
-          border: "1px solid rgba(255,255,255,0.12)",
-          color: "rgba(255,255,255,0.6)",
-        }}
-      >
-        <Box as={ArrowLeft} h={3.5} w={3.5} />
-        Back
-      </Flex>
-      {userIdStr && (
-        <Flex
-          asChild
-          align="center"
-          gap={1.5}
-          rounded="full"
-          padX="md"
-          padY="sm"
-          textStyle="bodyStrong"
-          backdropBlur="sm"
-          transition="colors"
-          _hover={{ bg: "white/10" }}
-        >
-          <Link
-            href={`/users/${userIdStr}`}
-            style={{
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
-              color: "rgba(255,255,255,0.6)",
-            }}
-          >
-            <Box as={User} h={3.5} w={3.5} />
-            {t("monthlyReview.viewThisUsersProfile")}
-          </Link>
-        </Flex>
-      )}
-    </Flex>
+    <PageNav
+      onBack={() => router.back()}
+      profileHref={userIdStr ? `/users/${userIdStr}` : undefined}
+    />
   );
 
   // タイトル/descriptionを対象ユーザー・期間の実態に即した内容にする

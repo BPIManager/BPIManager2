@@ -123,7 +123,7 @@ const RadarSection = ({
             const style = getBpiColorStyle(bpi);
 
             return (
-              <Flex
+              <Surface
                 key={key}
                 {...(showListAction ? clickableProps(() => goToList(key)) : {})}
                 title={
@@ -133,19 +133,10 @@ const RadarSection = ({
                 }
                 align="center"
                 justify="between"
-                pad="sm"
-                rounded="md"
-                bg="bpim-surface-2/60"
-                border
-                borderColor="bpim-border"
-                transition="all"
-                duration={200}
-                cursor={showListAction ? "pointer" : undefined}
-                _hover={{
-                  bg: showListAction ? "bpim-overlay" : undefined,
-                  translateX: showListAction ? 1 : undefined,
-                  borderColor: showListAction ? "bpim-border" : undefined,
-                }}
+                variant="inset"
+                padding="sm"
+                interactive={showListAction}
+                display="flex"
               >
                 <Text textStyle="bodyStrong" tone="default">
                   {key}
@@ -185,7 +176,7 @@ const RadarSection = ({
                     {bpi.toFixed(2)}
                   </Surface>
                 </Flex>
-              </Flex>
+              </Surface>
             );
           })}
         </Flex>

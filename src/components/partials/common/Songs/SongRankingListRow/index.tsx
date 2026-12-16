@@ -6,7 +6,6 @@ import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -79,7 +78,7 @@ export function SongRankingListRow({
     !isSelf && !!highlightUserId && row.userId === highlightUserId;
 
   return (
-    <Grid
+    <Surface
       style={style}
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
@@ -95,57 +94,24 @@ export function SongRankingListRow({
           : undefined
       }
       align="center"
-      borderB
-      borderColor="bpim-border"
       padX="md"
-      transition="colors"
       gapX={2}
       cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
-      bg={
+      variant="divided"
+      interactive={isClickable}
+      display="grid"
+      tint={
         isSelf
-          ? "bpim-primary-dim/30"
+          ? "self"
           : isPrivate
-            ? undefined
+            ? "none"
             : row.isVirtual
-              ? "bpim-overlay/30"
+              ? "virtual"
               : isHighlighted
-                ? "bpim-info/15"
-                : undefined
+                ? "highlight"
+                : "none"
       }
-      opacity={
-        isSelf
-          ? undefined
-          : isPrivate
-            ? 50
-            : row.isVirtual
-              ? undefined
-              : isHighlighted
-                ? undefined
-                : undefined
-      }
-      cursor={
-        isSelf
-          ? undefined
-          : isPrivate
-            ? undefined
-            : row.isVirtual
-              ? undefined
-              : isHighlighted
-                ? "pointer"
-                : "pointer"
-      }
-      _last={{ borderB: 0 }}
-      _hover={{
-        bg: isSelf
-          ? "bpim-primary-dim/40"
-          : isPrivate
-            ? undefined
-            : row.isVirtual
-              ? undefined
-              : isHighlighted
-                ? "bpim-info/25"
-                : "bpim-overlay/50",
-      }}
+      dim={!isSelf && isPrivate ? "medium" : undefined}
     >
       <Text
         textStyle="bodyStrong"
@@ -221,6 +187,6 @@ export function SongRankingListRow({
           {diff > 0 ? `+${diff}` : diff === 0 ? "-" : diff}
         </Text>
       )}
-    </Grid>
+    </Surface>
   );
 }

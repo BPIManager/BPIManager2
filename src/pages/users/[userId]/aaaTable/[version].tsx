@@ -8,8 +8,8 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 export default function UserAAATablePage() {
   const router = useRouter();
@@ -37,18 +37,9 @@ export default function UserAAATablePage() {
     <UserProfileLayout userId={uid} currentTab="aaaTable">
       <ProfileMeta title={t("page.aaaTable.title")} />
       <Flex direction="col" gap={4}>
-        <Box
-          rounded="2xl"
-          transition="all"
-          border
-          borderColor="bpim-border"
-          bg="bpim-bg/40"
-          pad={{ base: "lg", md: "xl" }}
-          shadow="xl"
-          backdropBlur="md"
-        >
+        <DashCard padding="lg">
           <AAATableContent userId={uid} defaultVersion={v} isSelf={false} />
-        </Box>
+        </DashCard>
       </Flex>
     </UserProfileLayout>
   );

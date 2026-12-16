@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const getLampClass = (clearState: string | null | undefined) => {
   if (!clearState || clearState === "NO PLAY") return "bg-bpim-overlay";
@@ -134,18 +135,15 @@ const SongItem = ({
   const prevBpi = showCompare ? song.rival?.bpi : null;
 
   return (
-    <Box
+    <Surface
       {...clickableProps(onClick)}
       position="relative"
       w="full"
       cursor="pointer"
-      transition="colors"
-      duration={200}
       overflow="hidden"
-      rounded="sm"
-      bg="bpim-surface"
-      opacity={song.tendency && song.exScore === null ? 50 : undefined}
-      _hover={{ bg: "bpim-overlay" }}
+      variant="plain"
+      interactive
+      dim={song.tendency && song.exScore === null ? "medium" : undefined}
     >
       <Box
         position="absolute"
@@ -193,12 +191,7 @@ const SongItem = ({
           </Flex>
         </Flex>
 
-        <Flex
-          align="center"
-          bg="bpim-bg/30"
-          pad={{ base: "sm", lg: "lg" }}
-          shrink={0}
-        >
+        <Flex align="center" pad={{ base: "sm", lg: "lg" }} shrink={0}>
           <Flex align="end" gap={3} numeric>
             <Flex gap={0.5} direction="col" align="end" minW={12}>
               <Text textStyle="caption" tone="muted">
@@ -273,7 +266,7 @@ const SongItem = ({
       {song.tendency && (
         <SongTendencyBar tendency={song.tendency} exScore={song.exScore} />
       )}
-    </Box>
+    </Surface>
   );
 };
 

@@ -13,10 +13,12 @@ import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
 import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
+import FocusPulse from "@/components/ui/complex/media/focus-pulse/focus-pulse";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Badge } from "@/components/ui/badge";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -383,48 +385,45 @@ function ChartView({
                   </svg>
                 </Box>
                 {colPins.map((p) => (
-                  <Flex
-                    as="button"
+                  <Box
+                    asChild
                     key={`${p.measure}-${p.pos}`}
-                    type="button"
-                    aria-label={`${formatSpot(p)}のコメント${p.count}件`}
-                    onClick={(ev) =>
-                      open(
-                        ev.currentTarget.parentElement!.querySelector("svg")!,
-                        { measure: p.measure, pos: p.pos },
-                      )
-                    }
                     position="absolute"
                     h={6}
                     minW={6}
-                    align="center"
-                    justify="center"
-                    gap={0.5}
-                    rounded="md"
-                    bg="bpim-info/20"
-                    padX="xs"
-                    tone="info"
-                    transition="colors"
-                    _hover={{ bg: "bpim-info/40" }}
-                    _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
                     style={{
                       left: LANE_W + LABEL_W,
                       top: spotY(p) - PIN_SIZE / 2,
                     }}
                   >
-                    <Box
-                      as={MessageSquare}
-                      h={3.5}
-                      w={3.5}
-                      shrink={0}
-                      aria-hidden
-                    />
-                    {p.count > 1 && (
-                      <Text textStyle="bodyStrong" numeric>
-                        {p.count}
-                      </Text>
-                    )}
-                  </Flex>
+                    <Badge asChild variant="info">
+                      <button
+                        type="button"
+                        aria-label={`${formatSpot(p)}のコメント${p.count}件`}
+                        onClick={(ev) =>
+                          open(
+                            ev.currentTarget.parentElement!.querySelector(
+                              "svg",
+                            )!,
+                            { measure: p.measure, pos: p.pos },
+                          )
+                        }
+                      >
+                        <Box
+                          as={MessageSquare}
+                          h={3.5}
+                          w={3.5}
+                          shrink={0}
+                          aria-hidden
+                        />
+                        {p.count > 1 && (
+                          <Text textStyle="bodyStrong" numeric>
+                            {p.count}
+                          </Text>
+                        )}
+                      </button>
+                    </Badge>
+                  </Box>
                 ))}
               </Box>
             );
@@ -560,56 +559,56 @@ type MarkProps = {
 function FocusMark({ note, laneOf, lx, top, bottom }: MarkProps) {
   if (!note) {
     return (
-      <Box asChild fx="va-focus" fill="bpim-primary" stroke="bpim-primary">
-        <rect
-          x={1}
-          y={top + 1}
-          width={LANE_W - 2}
-          height={bottom - top - 2}
-          strokeWidth={3}
-          fillOpacity={0.2}
-        />
-      </Box>
+      <FocusPulse>
+        <Box asChild fill="bpim-primary" stroke="bpim-primary">
+          <rect
+            x={1}
+            y={top + 1}
+            width={LANE_W - 2}
+            height={bottom - top - 2}
+            strokeWidth={3}
+            fillOpacity={0.2}
+          />
+        </Box>
+      </FocusPulse>
     );
   }
   const l = laneOf(note);
   const y = bottom - note.pos * SCALE - NOTE_H;
   return (
-    <Box asChild fx="va-focus">
-      <g>
-        <Box asChild fill="bpim-primary" stroke="bpim-primary">
-          <rect
-            x={0}
-            y={y - 5}
-            width={LANE_W}
-            height={NOTE_H + 10}
-            strokeWidth={1.5}
-            fillOpacity={0.3}
-          />
-        </Box>
-        <Box asChild stroke="bpim-primary">
-          <rect
-            x={lx[l]! - 5}
-            y={y - 6}
-            width={LW[l]! + 10}
-            height={NOTE_H + 12}
-            rx={3}
-            fill="none"
-            strokeWidth={4}
-          />
-        </Box>
-        <Box asChild stroke="bpim-text">
-          <rect
-            x={lx[l]! - 4}
-            y={y - 5}
-            width={LW[l]! + 8}
-            height={NOTE_H + 10}
-            rx={2}
-            fill="none"
-            strokeWidth={2}
-          />
-        </Box>
-      </g>
-    </Box>
+    <FocusPulse>
+      <Box asChild fill="bpim-primary" stroke="bpim-primary">
+        <rect
+          x={0}
+          y={y - 5}
+          width={LANE_W}
+          height={NOTE_H + 10}
+          strokeWidth={1.5}
+          fillOpacity={0.3}
+        />
+      </Box>
+      <Box asChild stroke="bpim-primary">
+        <rect
+          x={lx[l]! - 5}
+          y={y - 6}
+          width={LW[l]! + 10}
+          height={NOTE_H + 12}
+          rx={3}
+          fill="none"
+          strokeWidth={4}
+        />
+      </Box>
+      <Box asChild stroke="bpim-text">
+        <rect
+          x={lx[l]! - 4}
+          y={y - 5}
+          width={LW[l]! + 8}
+          height={NOTE_H + 10}
+          rx={2}
+          fill="none"
+          strokeWidth={2}
+        />
+      </Box>
+    </FocusPulse>
   );
 }

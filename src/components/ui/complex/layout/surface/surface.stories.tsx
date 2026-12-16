@@ -19,6 +19,7 @@ const VARIANTS: SurfaceVariant[] = [
   "outline",
   "tint",
   "sunken",
+  "plain",
   "raised",
   "dashed",
   "floating",
@@ -77,7 +78,17 @@ export const PaddingAndShape: Story = {
 export const Tints: Story = {
   render: () => (
     <Flex direction="col">
-      {(["none", "success", "danger", "alert"] as const).map((tint) => (
+      {(
+        [
+          "none",
+          "success",
+          "danger",
+          "alert",
+          "self",
+          "highlight",
+          "virtual",
+        ] as const
+      ).map((tint) => (
         <Surface key={tint} variant="divided" padding="md" tint={tint}>
           <Text textStyle="body">{tint}</Text>
         </Surface>

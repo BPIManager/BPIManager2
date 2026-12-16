@@ -5,6 +5,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Button } from "@/components/ui/button";
 
 const ApiSection = () => {
   const { t } = useTranslation();
@@ -96,32 +97,15 @@ const ApiSection = () => {
       </Surface>
 
       <Box padT="sm">
-        <Flex
-          as="a"
-          inline
-          href={API_DOCS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          w={{ base: "full", sm: "auto" }}
-          align="center"
-          justify="center"
-          gap={2}
-          rounded="lg"
-          border
-          borderColor="bpim-primary"
-          bg="bpim-primary/10"
-          padX="xl"
-          padY="md"
-          textStyle="heading"
-          tone="primary"
-          transition="all"
-          _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
-          _active={{ scale: "[0.98]" }}
-        >
-          <Box as={BookOpen} h={4} w={4} />
-          {t("login.api.btn")}
-          <Box as={ExternalLink} ml={1} h={3.5} w={3.5} dim="medium" />
-        </Flex>
+        <Box asChild w={{ base: "full", sm: "auto" }}>
+          <Button asChild variant="soft" size="lg">
+            <a href={API_DOCS_URL} target="_blank" rel="noopener noreferrer">
+              <BookOpen aria-hidden />
+              {t("login.api.btn")}
+              <Box as={ExternalLink} ml={1} h={3.5} w={3.5} dim="medium" />
+            </a>
+          </Button>
+        </Box>
       </Box>
     </Surface>
   );
