@@ -84,12 +84,10 @@ function SortHeader({
 }) {
   const Arrow = sort.isDesc ? ArrowDown : ArrowUp;
   return (
-    <Box
+    <Surface
+      variant="listHeader"
       position="sticky"
       top={0}
-      borderB
-      borderColor="bpim-border"
-      bg="bpim-surface-2"
       textStyle="body"
       className={ROW_GRID}
     >
@@ -122,7 +120,7 @@ function SortHeader({
           </Surface>
         );
       })}
-    </Box>
+    </Surface>
   );
 }
 

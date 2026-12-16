@@ -47,9 +47,7 @@ const CustomTooltip = ({
         minWidth: 140,
       }}
     >
-      <p style={{ color, fontWeight: "bold", marginBottom: 6 }}>
-        {d.subject}
-      </p>
+      <p style={{ color, fontWeight: "bold", marginBottom: 6 }}>{d.subject}</p>
       <p style={{ color: "rgba(255,255,255,0.5)", marginBottom: 2 }}>
         {t("monthlyReview.radar.growthRateTooltip")}:{" "}
         <span
@@ -69,9 +67,7 @@ const CustomTooltip = ({
           {d.diff.toFixed(2)}
         </span>
       </p>
-      <p
-        style={{ color: "rgba(255,255,255,0.3)", marginTop: 4, fontSize: 10 }}
-      >
+      <p style={{ color: "rgba(255,255,255,0.3)", marginTop: 4, fontSize: 10 }}>
         {d.bpiStart.toFixed(2)}{" "}
         <span style={{ color: "rgba(255,255,255,0.2)" }}>→</span>{" "}
         <span style={{ color }}>{d.bpiEnd.toFixed(2)}</span>

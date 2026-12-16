@@ -6,6 +6,9 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { Button } from "@/components/ui/button";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import { GripVertical, Eye, EyeOff, Columns, Square } from "lucide-react";
 import { WidgetConfig, WidgetId, WIDGET_META } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -19,7 +22,7 @@ export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (
     <Flex gap={0.5} w={12} h={6}>
       {Array.from({ length: cols }).map((_, i) => (
-        <Box key={i} flex={1} rounded="sm" bg="current" opacity={40} />
+        <Swatch key={i} paint="current" shape="bar" flex={1} dim="strong" />
       ))}
     </Flex>
   );
@@ -57,29 +60,23 @@ export function WidgetRow({
   const meta = WIDGET_META[widget.id];
 
   return (
-    <Flex
+    <Surface
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
+      display="flex"
+      variant={isOverlay ? "floating" : "raised"}
+      selected={isOverlay}
+      padding="sm"
       align="center"
       gap={3}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      padX="md"
-      padY="sm"
-      transition="shadow"
       select="none"
-      opacity={
+      dim={
         !widget.visible && !isOverlay
-          ? 50
+          ? "medium"
           : isDragging && !isOverlay
-            ? 40
+            ? "strong"
             : undefined
       }
-      shadow={isOverlay ? "xl" : undefined}
-      ring={isOverlay ? 1 : undefined}
-      ringColor={isOverlay ? "bpim-primary/40" : undefined}
     >
       <Box
         as="button"
@@ -87,7 +84,6 @@ export function WidgetRow({
         cursor="grab"
         touch="none"
         tone="muted"
-        _active={{ cursor: "grabbing" }}
         aria-label={t("dashboard.layoutSettings.reorderAria")}
         tabIndex={-1}
       >
@@ -101,20 +97,11 @@ export function WidgetRow({
       </Text>
 
       {widget.section === "main" && mainCols === 2 && (
-        <Flex
-          as="button"
+        <Button
+          size="xs"
+          variant={widget.width === "half" ? "soft" : "secondary"}
           onClick={onToggleWidth}
           disabled={!widget.visible}
-          align="center"
-          gap={1}
-          rounded
-          padX="sm"
-          padY="xs"
-          textStyle="body"
-          tone={widget.width === "half" ? "primary" : "muted"}
-          transition="colors"
-          bg={widget.width === "half" ? "bpim-primary/20" : "bpim-overlay/30"}
-          pointerEvents={!widget.visible ? "none" : undefined}
           title={
             widget.width === "half"
               ? t("dashboard.layoutSettings.halfTitle")
@@ -131,7 +118,7 @@ export function WidgetRow({
               ? "1/2"
               : t("dashboard.layoutSettings.fullWidth")}
           </span>
-        </Flex>
+        </Button>
       )}
 
       <TextLink
@@ -151,7 +138,7 @@ export function WidgetRow({
           <Box as={EyeOff} h={4} w={4} />
         )}
       </TextLink>
-    </Flex>
+    </Surface>
   );
 }
 
@@ -193,17 +180,14 @@ export function DropZone({
         items={widgets.map((w) => w.id)}
         strategy={verticalListSortingStrategy}
       >
-        <Flex
+        <Surface
+          variant="dashed"
+          selected={isDragTarget}
+          display="flex"
           minH={14}
           direction="col"
           gap={2}
-          rounded="lg"
-          border={2}
-          borderStyle="dashed"
           pad="sm"
-          transition="colors"
-          borderColor={isDragTarget ? "bpim-primary/60" : "bpim-border/40"}
-          bg={isDragTarget ? "bpim-primary/5" : "transparent"}
         >
           {widgets.length === 0 && (
             <Flex
@@ -225,7 +209,7 @@ export function DropZone({
               onToggleWidth={() => onToggleWidth(widget.id)}
             />
           ))}
-        </Flex>
+        </Surface>
       </SortableContext>
     </Flex>
   );

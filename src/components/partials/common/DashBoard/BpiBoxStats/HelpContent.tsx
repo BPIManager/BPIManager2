@@ -76,11 +76,8 @@ const BpiBoxHelpContent = () => {
               gap={1}
             >
               <li>
-                ・
-                <Text italic>
-                  {t("dashboard.bpiBoxStats.help.bandTopLabel")}
-                </Text>
-                ：{t("dashboard.bpiBoxStats.help.bandTopDesc")}
+                ・<Text>{t("dashboard.bpiBoxStats.help.bandTopLabel")}</Text>：
+                {t("dashboard.bpiBoxStats.help.bandTopDesc")}
               </li>
             </Flex>
           </li>
@@ -123,7 +120,7 @@ const BpiBoxHelpContent = () => {
             {t("dashboard.bpiBoxStats.help.warningLabel")}
           </Text>
         </Flex>
-        <Text as="p" tone="muted" italic>
+        <Text as="p" tone="muted">
           {t("dashboard.bpiBoxStats.help.note2")}
         </Text>
       </Surface>

@@ -178,10 +178,8 @@ export function RankingPanel({
         </Surface>
       )}
       <Surface variant="outline" overflow="hidden">
-        <Box
-          borderB
-          borderColor="bpim-border"
-          bg="bpim-surface-2"
+        <Surface
+          variant="listHeader"
           padY="sm"
           textStyle="bodyStrong"
           tone="muted"
@@ -191,7 +189,7 @@ export function RankingPanel({
           <span>プレイヤー</span>
           <Text textAlign="right">eBPI</Text>
           <Text textAlign="right">差</Text>
-        </Box>
+        </Surface>
         <Box asChild overscroll="contain">
           <List
             listRef={listRef}

@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
-import { ThumbsUp, ThumbsDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { useUser } from "@/contexts/users/UserContext";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
@@ -85,16 +86,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 {song.difficulty} ☆{song.difficultyLevel}
               </Text>
               {bpiGapPositive && (
-                <Box
-                  asChild
-                  bg="amber-500/15"
-                  textStyle="caption"
-                  tone="warning"
-                  borderColor="amber-500/30"
-                  padX="sm"
-                  padY="none"
-                >
-                  <Badge>
+                <Box asChild textStyle="caption">
+                  <Badge variant="warning">
                     {t("tickets.bpiBelowPre")}
                     {song.bpiGap!.toFixed(1)}
                     {t("tickets.bpiBelowSuf")}
@@ -107,25 +100,9 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             </Text>
             <Flex align="center" gap={1} wrap="wrap">
               {onOpenChart && (
-                <Flex
-                  as="button"
-                  inline
-                  type="button"
-                  onClick={onOpenChart}
-                  rounded
-                  border
-                  borderColor="bpim-border"
-                  padX="sm"
-                  padY="xs"
-                  textStyle="label"
-                  tone="muted"
-                  bg="bpim-overlay/40"
-                  transition="colors"
-                  _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
-                  _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-                >
+                <Button variant="outline" size="xs" onClick={onOpenChart}>
                   {t("tickets.viewChart")}
-                </Flex>
+                </Button>
               )}
               {buildChartViewerUrl(song.textage, song.difficulty) && (
                 <Surface
@@ -173,46 +150,13 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 <span>（{ELEMENT_LABELS[song.focusElement]}）</span>
               )}
             </Flex>
-            <Flex align="center" gap={1}>
-              <Flex
-                as="button"
-                disabled={!isLoggedIn}
-                onClick={() => handleVote("upvote")}
-                align="center"
-                gap={0.5}
-                padX="sm"
-                padY="xs"
-                rounded
-                transition="colors"
-                tone={myVote === "upvote" ? "success" : "muted"}
-                _hover={{
-                  color: myVote === "upvote" ? undefined : "bpim-text",
-                }}
-                _disabled={{ opacity: 40, cursor: "not-allowed" }}
-              >
-                <Box as={ThumbsUp} h={3} w={3} />
-                <Text numeric>{upvoteCount}</Text>
-              </Flex>
-              <Flex
-                as="button"
-                disabled={!isLoggedIn}
-                onClick={() => handleVote("downvote")}
-                align="center"
-                gap={0.5}
-                padX="sm"
-                padY="xs"
-                rounded
-                transition="colors"
-                tone={myVote === "downvote" ? "danger" : "muted"}
-                _hover={{
-                  color: myVote === "downvote" ? undefined : "bpim-text",
-                }}
-                _disabled={{ opacity: 40, cursor: "not-allowed" }}
-              >
-                <Box as={ThumbsDown} h={3} w={3} />
-                <Text numeric>{downvoteCount}</Text>
-              </Flex>
-            </Flex>
+            <VoteButtons
+              upvoteCount={upvoteCount}
+              downvoteCount={downvoteCount}
+              myVote={myVote}
+              disabled={!isLoggedIn}
+              onVote={handleVote}
+            />
           </Flex>
           {totalBpi != null && song.bpi != null && (
             <span>

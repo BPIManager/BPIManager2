@@ -11,12 +11,18 @@ const VARIANT = {
   tint: "bg-bpim-overlay/40",
   /** 背景色まで沈めた面（入力欄の周り・コード・プレビュー） */
   sunken: "border border-bpim-border bg-bpim-bg",
+  /** カードと同じ塗りの面（並べ替えの項目・背景の上に直に置く行） */
+  raised: "border border-bpim-border bg-bpim-surface",
+  /** 破線の枠。ドロップ先・追加の受け皿 */
+  dashed: "border-2 border-dashed border-bpim-border/40",
   /** 浮かせて重ねる面（グラフのツールチップ等） */
   floating: "border border-bpim-border bg-bpim-surface shadow-lg",
   /** 主色で目立たせる面 */
   accent: "border border-bpim-primary/30 bg-bpim-primary/10",
   /** 塗りも枠もない、押せる行（メニュー・一覧の項目）。interactive と使う */
   ghost: "",
+  /** 一覧・表の見出しの行 */
+  listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
   divided: "border-b border-bpim-border last:border-b-0",
   success: "border border-bpim-success/30 bg-bpim-success/10",
@@ -75,7 +81,8 @@ export default function Surface<T extends ElementType = "div">({
       className={cn(
         VARIANT[variant],
         PADDING[padding],
-        variant === "divided" && shape === "default"
+        (variant === "divided" || variant === "listHeader") &&
+          shape === "default"
           ? "rounded-none"
           : SHAPE[shape],
         interactive &&

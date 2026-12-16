@@ -231,14 +231,13 @@ function PatternTab({
 
       {allItems.length > 0 ? (
         <Surface variant="outline" w="full" overflow="hidden">
-          <Flex
+          <Surface
+            variant="listHeader"
+            display="flex"
             align="center"
             gap={1}
             padX="md"
             padY="sm"
-            bg="bpim-surface-2"
-            borderB
-            borderColor="bpim-border"
           >
             <Text textStyle="caption" tone="muted" mr={1}>
               並び替え:
@@ -264,7 +263,7 @@ function PatternTab({
                 {s === "score" ? "順位" : "高評価数"}
               </Box>
             ))}
-          </Flex>
+          </Surface>
           <PatternTableHeader focusLabel={focusLabel} />
           <Box asChild overscroll="contain">
             <List

@@ -20,7 +20,10 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
 
   try {
     if (req.method === "GET") {
-      writeV2Result(res, withMeta(await getNotifications(userId, req.query), meta));
+      writeV2Result(
+        res,
+        withMeta(await getNotifications(userId, req.query), meta),
+      );
       return;
     }
     if (req.method === "POST") {
@@ -31,13 +34,7 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
     writeV2Result(res, err(405, `Method ${req.method} Not Allowed`));
   } catch (error: unknown) {
     console.error(error);
-    writeV2Result(
-      res,
-      err(
-        500,
-        "Internal Server Error",
-      ),
-    );
+    writeV2Result(res, err(500, "Internal Server Error"));
   }
 }
 

@@ -191,20 +191,18 @@ export const RatchetHistoryDialog = ({
           </Surface>
         ) : (
           latestGap != null && (
-            <Flex
+            <Surface
+              variant="dashed"
+              display="flex"
               align="center"
               justify="center"
-              rounded="lg"
-              border
-              borderStyle="dashed"
-              borderColor="bpim-border/50"
               padX="md"
               padY="sm"
             >
               <Text textStyle="label" tone="muted">
                 {t("dashboard.currentBpi.ratchetHistory.noGap")}
               </Text>
-            </Flex>
+            </Surface>
           )
         )}
       </Box>

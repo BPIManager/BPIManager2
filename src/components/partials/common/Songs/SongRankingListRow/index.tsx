@@ -30,11 +30,10 @@ export function SongRankingTableHeader({
   rateLabel?: string;
 }) {
   return (
-    <Grid
+    <Surface
+      variant="listHeader"
+      display="grid"
       align="center"
-      borderB
-      borderColor="bpim-border"
-      bg="bpim-surface-2"
       padX="md"
       padY="sm"
       gapX={2}
@@ -54,7 +53,7 @@ export function SongRankingTableHeader({
           Diff
         </Text>
       )}
-    </Grid>
+    </Surface>
   );
 }
 

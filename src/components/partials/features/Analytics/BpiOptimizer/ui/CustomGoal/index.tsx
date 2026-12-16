@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
-import { useBpiOptimizerMemos, type OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
+import {
+  useBpiOptimizerMemos,
+  type OptimizeMemoResponse,
+} from "@/hooks/analytics/useOptimizeMemo";
 import { fetchCustomGoalPreview } from "@/services/swr/analytics";
 import type { OptimizationResult } from "@/types/bpi-optimizer";
 import { toast } from "sonner";
@@ -61,8 +64,11 @@ const CustomGoalCreator = ({
       : null;
   const preview = previewKey ? (previewState?.result ?? null) : null;
   const previewError =
-    previewKey !== null && previewState?.key === previewKey && previewState.error;
-  const isPreviewLoading = previewKey !== null && previewState?.key !== previewKey;
+    previewKey !== null &&
+    previewState?.key === previewKey &&
+    previewState.error;
+  const isPreviewLoading =
+    previewKey !== null && previewState?.key !== previewKey;
 
   useEffect(() => {
     if (!previewKey || !user?.userId) return;
@@ -73,7 +79,8 @@ const CustomGoalCreator = ({
       targets.map((t) => ({ songId: t.songId, toExScore: t.toExScore })),
     )
       .then((result) => {
-        if (!cancelled) setPreviewState({ key: previewKey, result, error: false });
+        if (!cancelled)
+          setPreviewState({ key: previewKey, result, error: false });
       })
       .catch(() => {
         if (cancelled) return;

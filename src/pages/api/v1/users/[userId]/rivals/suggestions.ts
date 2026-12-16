@@ -6,10 +6,7 @@ import {
 import { handleRivalSuggestions } from "@/lib/subhandlers/rivals";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") {
     res.status(405).end();
     return;

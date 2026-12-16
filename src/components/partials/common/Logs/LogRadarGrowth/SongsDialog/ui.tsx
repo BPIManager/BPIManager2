@@ -122,16 +122,15 @@ export const SongsTable = ({
       direction="col"
       overflowY="auto"
     >
-      <Grid
+      <Surface
+        variant="listHeader"
+        display="grid"
         position="sticky"
         top={0}
         z={10}
         cols="[minmax(0,1fr)_4.5rem_4.5rem_4.5rem]"
         align="center"
         gap={3}
-        borderB
-        borderColor="bpim-border"
-        bg="bpim-surface-2"
         padX="md"
         padY="sm"
         textStyle="label"
@@ -146,7 +145,7 @@ export const SongsTable = ({
             {t("logs.detail.radarGrowth.songs.impactHelp")}
           </HelpTooltip>
         </Flex>
-      </Grid>
+      </Surface>
       {isLoading ? (
         <Flex direction="col" gap={2} pad="md">
           {[...Array(5)].map((_, i) => (

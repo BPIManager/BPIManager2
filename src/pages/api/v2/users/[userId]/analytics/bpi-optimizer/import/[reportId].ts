@@ -18,7 +18,10 @@ export default withUserApiHandler(
   async (req, res, _query, access) => {
     const { result, targetUserId, viewerId } =
       await handleImportOptimizeMemo(req);
-    writeV2Result(res, withMeta(result, buildMeta(access.viewerId ?? viewerId, targetUserId)));
+    writeV2Result(
+      res,
+      withMeta(result, buildMeta(access.viewerId ?? viewerId, targetUserId)),
+    );
   },
   {
     onReject: (res, access) => writeV2Result(res, accessError(access)!),

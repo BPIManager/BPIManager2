@@ -28,6 +28,8 @@ const badgeVariants = cva(
         success: "bg-bpim-success/10 text-bpim-success",
         /** 下がった・失敗 */
         danger: "bg-bpim-danger/10 text-bpim-danger",
+        /** 注意 */
+        warning: "bg-bpim-warning/15 text-bpim-warning",
         /** 変化なし・補足 */
         muted: "bg-bpim-overlay text-bpim-muted",
         link: "text-primary underline-offset-4 hover:underline",

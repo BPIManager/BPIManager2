@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
-import { useArenaMetadata, useOfficialArenaHistory } from "@/hooks/arena/useOfficialArenaHistory";
+import {
+  useArenaMetadata,
+  useOfficialArenaHistory,
+} from "@/hooks/arena/useOfficialArenaHistory";
 import { useArenaHistory } from "@/hooks/arena/useArenaHistory";
 import { useActiveArenaPlayers } from "@/hooks/arena/useActiveArenaPlayers";
 import OfficialArenaHistoryCardUI from "./ui";
@@ -19,7 +22,11 @@ const OfficialArenaHistorySection = ({
   const { data: metadata, isLoading: metaLoading } = useArenaMetadata(version);
   const selectedEvent = metadata?.events[selectedIndex] ?? null;
 
-  const { data, isLoading: dataLoading } = useOfficialArenaHistory(userId, version, selectedEvent);
+  const { data, isLoading: dataLoading } = useOfficialArenaHistory(
+    userId,
+    version,
+    selectedEvent,
+  );
   const state = useArenaHistory(data, dataLoading, selectedEvent ?? undefined);
 
   // eslint-disable-next-line react-hooks/purity -- 現在時刻とイベント開催期間を比較してライブ判定するため意図的にDate.now()を都度評価している

@@ -13,10 +13,7 @@ import {
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "PATCH" && req.method !== "DELETE") {
     res.setHeader("Allow", ["PATCH", "DELETE"]);
     res.status(405).end();

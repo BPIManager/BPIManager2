@@ -95,7 +95,10 @@ const TopSongsSectionUI = ({
               emptyMessage={
                 compareVersion
                   ? tFormat("monthlyReview.topSongs.noComparisonData", {
-                      compareLabel: compareVersion === "INF" ? "INF" : `IIDX${compareVersion}`,
+                      compareLabel:
+                        compareVersion === "INF"
+                          ? "INF"
+                          : `IIDX${compareVersion}`,
                     })
                   : undefined
               }

@@ -257,19 +257,17 @@ const BpiScatterChart = ({
             </Flex>
           </Flex>
         ) : (
-          <Flex
+          <Surface
+            variant="dashed"
+            display="flex"
             h={40}
             align="center"
             justify="center"
-            rounded="lg"
-            border
-            borderStyle="dashed"
-            borderColor="bpim-border"
             textStyle="body"
             tone="muted"
           >
             {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
-          </Flex>
+          </Surface>
         )}
       </DashCard>
     </Flex>

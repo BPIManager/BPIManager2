@@ -74,7 +74,9 @@ const TitleSectionUI = ({
       <h1
         className="text-center font-black leading-none"
         style={{
-          fontSize: compact ? "clamp(2rem, 8vw, 5rem)" : "clamp(3rem, 14vw, 10rem)",
+          fontSize: compact
+            ? "clamp(2rem, 8vw, 5rem)"
+            : "clamp(3rem, 14vw, 10rem)",
           color: "rgba(255,255,255,0.92)",
           textShadow: "0 0 120px rgba(255,255,255,0.08)",
           animation: inView

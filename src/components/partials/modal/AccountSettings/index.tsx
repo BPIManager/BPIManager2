@@ -1,6 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group";
 import { User2, Check, X, LogOut } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -72,13 +79,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         title={t("settings.profile.title")}
         footer={
           <>
-            <Box
-              asChild
-              h={10}
-              w="full"
-              textStyle="heading"
-              _disabled={{ opacity: 50 }}
-            >
+            <Box asChild h={10} w="full" textStyle="heading">
               <Button
                 disabled={!isValid || isSubmitting}
                 onClick={handleSubmit}
@@ -119,16 +120,17 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   <Text as="p" textStyle="heading">
                     {t("settings.profile.wrongAccountAlert")}
                   </Text>
-                  <Box
+                  <TextLink
+                    variant="inline"
                     as="button"
+                    type="button"
                     onClick={() => authActions.logout()}
                     shrink={0}
                     textStyle="bodyStrong"
-                    underline
-                    _hover={{ noUnderline: true }}
+                    tone="default"
                   >
                     {t("nav.signOut")}
-                  </Box>
+                  </TextLink>
                 </Flex>
               </Surface>
             )}
@@ -235,42 +237,18 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               <Box asChild textStyle="bodyStrong" tone="muted">
                 <Label>{t("settings.profile.xId.label")}</Label>
               </Box>
-              <Flex
-                h={10}
-                overflow="hidden"
-                rounded="md"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                _focusWithin={{ ring: 2, ringColor: "blue-500" }}
-              >
-                <Flex
-                  align="center"
-                  rule="right"
-                  padX="md"
-                  textStyle="lead"
-                  tone="muted"
-                >
-                  @
-                </Flex>
-                <Box
-                  asChild
-                  flex={1}
-                  bg="transparent"
-                  padX="md"
-                  padY="sm"
-                  textStyle="lead"
-                  tone="default"
-                  outline="none"
-                  _placeholder={{ color: "bpim-subtle" }}
-                >
-                  <input
+              <Box asChild h={10}>
+                <InputGroup>
+                  <InputGroupAddon>
+                    <InputGroupText>@</InputGroupText>
+                  </InputGroupAddon>
+                  <InputGroupInput
                     value={formData.xId}
                     onChange={handleXIdChange}
                     placeholder="username"
                   />
-                </Box>
-              </Flex>
+                </InputGroup>
+              </Box>
               <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.xId.hint")}
               </Text>
@@ -331,7 +309,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   <Text textStyle="lead" tone="default">
                     {t(labelKey)}
                   </Text>
-                  <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
+                  <Box asChild shrink={0}>
                     <Switch
                       checked={arenaPrivacy[key]}
                       onCheckedChange={(checked) =>
@@ -363,7 +341,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   </Text>
                 )}
               </Flex>
-              <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
+              <Box asChild shrink={0}>
                 <Switch
                   checked={formData.isPublic}
                   onCheckedChange={(checked) =>
@@ -388,7 +366,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   {t("settings.profile.optionStats.desc")}
                 </Text>
               </Flex>
-              <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
+              <Box asChild shrink={0}>
                 <Switch
                   checked={formData.optionStats}
                   onCheckedChange={(checked) =>
@@ -400,16 +378,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
 
             {!formData.isPublic && <FollowInviteSection />}
             {!formData.isPublic && (
-              <Box
-                asChild
-                rounded="xl"
-                border
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                pad="lg"
-              >
+              <Surface variant="inset" padding="lg">
                 <ViewPermissionsSection />
-              </Box>
+              </Surface>
             )}
           </Flex>
         </Box>

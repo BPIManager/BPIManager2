@@ -59,7 +59,9 @@ function ElementPanel({
             {ELEMENT_LABELS[entry.element]}
           </span>
           <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-            {tFormat("monthlyReview.radar.songsImproved", { count: String(entry.songs.length) })}
+            {tFormat("monthlyReview.radar.songsImproved", {
+              count: String(entry.songs.length),
+            })}
           </span>
         </div>
         <div className="flex flex-col items-end gap-1">

@@ -238,7 +238,7 @@ const BpiCurveChart = () => {
             +3点
           </Text>
         </Flex>
-        <Text ml="auto" textStyle="caption" tone="subtle" italic>
+        <Text ml="auto" textStyle="caption" tone="subtle">
           {t("login.bpi.exponential")}
         </Text>
       </Surface>

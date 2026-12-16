@@ -39,7 +39,9 @@ function RivalSongs({
           }
         >
           <ChevronDown className="h-3 w-3" />
-          {tFormat("monthlyReview.rivals.seeMoreSongs", { count: String(songs.length - visible) })}
+          {tFormat("monthlyReview.rivals.seeMoreSongs", {
+            count: String(songs.length - visible),
+          })}
         </button>
       )}
     </div>

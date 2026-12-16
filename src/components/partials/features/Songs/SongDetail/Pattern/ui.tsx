@@ -1,5 +1,7 @@
 import { useEffect } from "react";
-import { ChevronDown, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import {
   appTabsListVariants,
@@ -154,44 +156,13 @@ export function PatternListRow({
         {formatTopRatio(item.topRatio)}%
       </Text>
 
-      <Flex align="center" gap={1} shrink={0}>
-        <Flex
-          as="button"
-          disabled={!isLoggedIn}
-          onClick={() => handleVote("upvote")}
-          align="center"
-          gap={0.5}
-          padX="sm"
-          padY="xs"
-          rounded
-          transition="colors"
-          tone={item.myVote === "upvote" ? "success" : "muted"}
-          _hover={{ color: item.myVote === "upvote" ? undefined : "bpim-text" }}
-          _disabled={{ opacity: 40, cursor: "not-allowed" }}
-        >
-          <Box as={ThumbsUp} h={3} w={3} />
-          <Text numeric>{item.upvoteCount}</Text>
-        </Flex>
-        <Flex
-          as="button"
-          disabled={!isLoggedIn}
-          onClick={() => handleVote("downvote")}
-          align="center"
-          gap={0.5}
-          padX="sm"
-          padY="xs"
-          rounded
-          transition="colors"
-          tone={item.myVote === "downvote" ? "danger" : "muted"}
-          _hover={{
-            color: item.myVote === "downvote" ? undefined : "bpim-text",
-          }}
-          _disabled={{ opacity: 40, cursor: "not-allowed" }}
-        >
-          <Box as={ThumbsDown} h={3} w={3} />
-          <Text numeric>{item.downvoteCount}</Text>
-        </Flex>
-      </Flex>
+      <VoteButtons
+        upvoteCount={item.upvoteCount}
+        downvoteCount={item.downvoteCount}
+        myVote={item.myVote}
+        disabled={!isLoggedIn}
+        onVote={handleVote}
+      />
 
       <Flex w={12} shrink={0} justify="center">
         {onOpenChart && (
@@ -333,40 +304,23 @@ export function OptionFilterTabs({
 /** その配置で譜面を開くボタン */
 export function ChartButton({ onClick }: { onClick: () => void }) {
   return (
-    <Box
-      as="button"
-      type="button"
-      onClick={onClick}
-      shrink={0}
-      rounded="md"
-      border
-      borderColor="bpim-border"
-      padX="sm"
-      padY="xs"
-      textStyle="bodyStrong"
-      tone="muted"
-      transition="colors"
-      _hover={{ borderColor: "bpim-text", color: "bpim-text" }}
-      _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-    >
+    <Button variant="outline" size="xs" onClick={onClick}>
       譜面
-    </Box>
+    </Button>
   );
 }
 
 export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      variant="listHeader"
+      padding="sm"
+      display="flex"
       align="center"
       gap={2}
-      padX="md"
-      padY="sm"
       textStyle="caption"
       tone="muted"
-      borderB
-      borderColor="bpim-border"
-      bg="bpim-surface-2"
     >
       <Text w={7} shrink={0} textAlign="right">
         #
@@ -386,7 +340,7 @@ export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
       <Text w={12} shrink={0} textAlign="center">
         譜面
       </Text>
-    </Flex>
+    </Surface>
   );
 }
 

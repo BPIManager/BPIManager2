@@ -1,10 +1,7 @@
-
-
 import { RANK_TABLE } from "@/constants/iidx/rankBorders";
 
 import { BpiCalculator } from "@/lib/bpi";
 import type { IBpiBasicSongData } from "@/types/songs/bpi";
-
 
 import { CustomGoalTargetInput } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 

@@ -15,6 +15,8 @@ const TONE = {
   track: "bg-bpim-overlay",
   /** 区切りの線 */
   rule: "bg-bpim-border",
+  /** 親の文字色で塗る（tone で色を切り替える） */
+  current: "bg-current",
   /** 色をデータから style・className で渡す（形だけを決める） */
   data: "",
 } as const;

@@ -74,12 +74,28 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+// 横にスクロールしても左端の列を留める
+const STICKY_START =
+  "sticky left-0 bg-bpim-bg shadow-[2px_0_5px_rgba(0,0,0,0.3)]";
+
+function TableHead({
+  className,
+  sticky = false,
+  sortable = false,
+  ...props
+}: React.ComponentProps<"th"> & {
+  /** 左端の列を留める */
+  sticky?: boolean;
+  /** 押すと並べ替える見出し */
+  sortable?: boolean;
+}) {
   return (
     <th
       data-slot="table-head"
       className={cn(
         "h-9 px-2 text-left align-middle text-2xs font-bold whitespace-nowrap text-bpim-muted [&:has([role=checkbox])]:pr-0",
+        sticky && cn(STICKY_START, "z-30"),
+        sortable && "cursor-pointer transition-colors hover:text-bpim-text",
         className,
       )}
       {...props}
@@ -87,12 +103,20 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+function TableCell({
+  className,
+  sticky = false,
+  ...props
+}: React.ComponentProps<"td"> & {
+  /** 左端の列を留める */
+  sticky?: boolean;
+}) {
   return (
     <td
       data-slot="table-cell"
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        sticky && cn(STICKY_START, "z-10"),
         className,
       )}
       {...props}

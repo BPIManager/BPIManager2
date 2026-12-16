@@ -42,8 +42,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   } catch (error: unknown) {
     console.error("MCP Server Error:", error);
     if (!res.headersSent) {
-      const errorMessage =
-        "Internal Server Error";
+      const errorMessage = "Internal Server Error";
       res.status(500).json({ message: errorMessage });
     }
   }

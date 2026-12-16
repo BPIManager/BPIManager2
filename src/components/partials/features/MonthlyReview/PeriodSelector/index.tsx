@@ -11,11 +11,7 @@ interface Props {
   onSelect: (version: string, period: string) => void;
 }
 
-const PeriodSelector = ({
-  currentVersion,
-  currentPeriod,
-  onSelect,
-}: Props) => {
+const PeriodSelector = ({ currentVersion, currentPeriod, onSelect }: Props) => {
   const router = useRouter();
   const userId = router.query.userId as string | undefined;
 

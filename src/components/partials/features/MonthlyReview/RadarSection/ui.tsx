@@ -109,7 +109,9 @@ const RadarSectionUI = ({
                           onClick={() => onTabChange(i)}
                           className="rounded-full px-4 py-1.5 text-xs font-bold transition-all"
                           style={{
-                            background: isActive ? `${accent}22` : "transparent",
+                            background: isActive
+                              ? `${accent}22`
+                              : "transparent",
                             border: `1px solid ${isActive ? accent : `${accent}44`}`,
                             color: isActive ? accent : `${accent}77`,
                           }}

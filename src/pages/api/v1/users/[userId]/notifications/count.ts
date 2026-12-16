@@ -16,13 +16,7 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
     writeV1Result(res, await getUnreadCount(req.authUid));
   } catch (error: unknown) {
     console.error(error);
-    writeV1Result(
-      res,
-      err(
-        500,
-        "Internal Server Error",
-      ),
-    );
+    writeV1Result(res, err(500, "Internal Server Error"));
   }
 }
 

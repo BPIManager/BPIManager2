@@ -22,7 +22,11 @@ function GrowthRankList({
       {entries.map((e, i) => {
         const value = e[valueKey];
         const accent =
-          value == null ? "rgba(255,255,255,0.3)" : value >= 0 ? "#34d399" : "#f87171";
+          value == null
+            ? "rgba(255,255,255,0.3)"
+            : value >= 0
+              ? "#34d399"
+              : "#f87171";
         return (
           <div
             key={e.userId}

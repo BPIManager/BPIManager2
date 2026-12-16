@@ -14,6 +14,7 @@ export default async function handler(
     res.status(405).end();
     return;
   }
-  const { result, targetUserId, viewerId } = await handleRivalFollowingList(req);
+  const { result, targetUserId, viewerId } =
+    await handleRivalFollowingList(req);
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }

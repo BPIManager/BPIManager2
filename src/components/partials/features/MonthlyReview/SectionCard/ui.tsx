@@ -4,11 +4,7 @@ interface SectionCardProps {
   style?: React.CSSProperties;
 }
 
-const SectionCard = ({
-  children,
-  className = "",
-  style,
-}: SectionCardProps) => (
+const SectionCard = ({ children, className = "", style }: SectionCardProps) => (
   <div
     className={`w-full rounded-3xl px-6 py-8 sm:px-10 ${className}`}
     style={{

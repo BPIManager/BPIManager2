@@ -14,7 +14,9 @@ interface MetaProps {
 const DEFAULT_OG_IMAGE = `${SITE_URL}/icons/ogp.jpg`;
 
 const toAbsoluteUrl = (url: string) =>
-  /^https?:\/\//i.test(url) ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+  /^https?:\/\//i.test(url)
+    ? url
+    : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 
 export const Meta = ({
   title,

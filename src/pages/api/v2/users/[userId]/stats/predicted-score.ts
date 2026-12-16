@@ -1,4 +1,9 @@
-import { accessError, buildMeta, withMeta, writeV2Result } from "@/middlewares/api/apiResult";
+import {
+  accessError,
+  buildMeta,
+  withMeta,
+  writeV2Result,
+} from "@/middlewares/api/apiResult";
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsPredictedScore } from "@/lib/subhandlers/stats";
 import { statsPredictedScoreSchema } from "@/schemas/stats/predictedScore";
@@ -14,7 +19,13 @@ export default withUserApiHandler(
     return parseQuery(statsPredictedScoreSchema, req.query, res);
   },
   async (req, res, query, access) => {
-    writeV2Result(res, withMeta(await handleStatsPredictedScore(query), buildMeta(access.viewerId ?? null, query.userId)));
+    writeV2Result(
+      res,
+      withMeta(
+        await handleStatsPredictedScore(query),
+        buildMeta(access.viewerId ?? null, query.userId),
+      ),
+    );
   },
   { onReject: (res, access) => writeV2Result(res, accessError(access)!) },
 );

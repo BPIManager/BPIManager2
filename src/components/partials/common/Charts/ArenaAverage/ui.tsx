@@ -66,116 +66,81 @@ const ArenaRow = memo(function ArenaRow({
   displayMetric: DisplayMetric;
 }) {
   return (
-    <Box
-      asChild
-      group
-      borderColor="bpim-border"
-      _hover={{ bg: "bpim-overlay/50" }}
-    >
-      <TableRow>
-        <Box
-          asChild
-          position="sticky"
-          left={0}
-          z={10}
-          minW={50}
-          maxW={62.5}
-          bg="bpim-bg"
-          pad="md"
-          shadow="[2px_0_5px_rgba(0,0,0,0.3)]"
-          transition="colors"
-          _groupHover={{ bg: "bpim-bg" }}
-        >
-          <TableCell>
-            <Flex direction="col" gap={0.5}>
-              <Text truncate textStyle="bodyStrong" tone="default">
-                {item.title}
-              </Text>
-              <Text textStyle="label" tone="muted">
-                {item.difficulty}
-              </Text>
-            </Flex>
-          </TableCell>
-        </Box>
+    <TableRow>
+      <Box asChild minW={50} maxW={62.5}>
+        <TableCell sticky>
+          <Flex direction="col" gap={0.5}>
+            <Text truncate textStyle="bodyStrong" tone="default">
+              {item.title}
+            </Text>
+            <Text textStyle="label" tone="muted">
+              {item.difficulty}
+            </Text>
+          </Flex>
+        </TableCell>
+      </Box>
 
-        {A_RANKS.map((rankName) => {
-          const stats = item.averages[rankName];
-          if (!stats) {
+      {A_RANKS.map((rankName) => {
+        const stats = item.averages[rankName];
+        if (!stats) {
+          return (
+            <Box asChild key={rankName} textAlign="center" tone="subtle">
+              <TableCell>-</TableCell>
+            </Box>
+          );
+        }
+
+        if (displayMetric === "bpi") {
+          const bpi = stats.avgBpi;
+          if (bpi === undefined) {
             return (
               <Box asChild key={rankName} textAlign="center" tone="subtle">
                 <TableCell>-</TableCell>
               </Box>
             );
           }
-
-          if (displayMetric === "bpi") {
-            const bpi = stats.avgBpi;
-            if (bpi === undefined) {
-              return (
-                <Box asChild key={rankName} textAlign="center" tone="subtle">
-                  <TableCell>-</TableCell>
-                </Box>
-              );
-            }
-            const { bg, text } = getBpiColor(bpi);
-            return (
-              <Box
-                asChild
-                key={rankName}
-                textAlign="center"
-                padX="xs"
-                padY="sm"
-                transition="opacity"
-                _hover={{ opacity: 80 }}
-              >
-                <TableCell className={cn(bg, text)}>
-                  <Text textStyle="bodyStrong" numeric>
-                    {bpi.toFixed(1)}
-                  </Text>
-                </TableCell>
-              </Box>
-            );
-          }
-
-          const rankInfo = getRankInfo(stats.rate);
+          const { bg, text } = getBpiColor(bpi);
           return (
-            <Box
-              asChild
-              key={rankName}
-              textAlign="center"
-              padX="xs"
-              padY="sm"
-              transition="opacity"
-              _hover={{ opacity: 80 }}
-            >
-              <TableCell className={cn(rankInfo.bg, rankInfo.text)}>
-                <Flex direction="col" align="center" gap={0}>
-                  {displayMetric === "exScore" ? (
-                    <>
-                      <Text textStyle="bodyStrong" numeric>
-                        {Math.round(stats.avgExScore)}
-                      </Text>
-                      <Text textStyle="label" numeric dim="medium">
-                        {stats.rate.toFixed(1)}%
-                      </Text>
-                    </>
-                  ) : (
-                    <>
-                      <Text textStyle="bodyStrong" numeric>
-                        {stats.rate.toFixed(1)}%
-                      </Text>
-                      <Text textStyle="label" numeric dim="medium">
-                        {Math.round(stats.avgExScore)}
-                      </Text>
-                    </>
-                  )}
-                </Flex>
+            <Box asChild key={rankName} textAlign="center">
+              <TableCell className={cn(bg, text)}>
+                <Text textStyle="bodyStrong" numeric>
+                  {bpi.toFixed(1)}
+                </Text>
               </TableCell>
             </Box>
           );
-        })}
-      </TableRow>
-    </Box>
+        }
+
+        const rankInfo = getRankInfo(stats.rate);
+        return (
+          <Box asChild key={rankName} textAlign="center">
+            <TableCell className={cn(rankInfo.bg, rankInfo.text)}>
+              <Flex direction="col" align="center" gap={0}>
+                {displayMetric === "exScore" ? (
+                  <>
+                    <Text textStyle="bodyStrong" numeric>
+                      {Math.round(stats.avgExScore)}
+                    </Text>
+                    <Text textStyle="label" numeric dim="medium">
+                      {stats.rate.toFixed(1)}%
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text textStyle="bodyStrong" numeric>
+                      {stats.rate.toFixed(1)}%
+                    </Text>
+                    <Text textStyle="label" numeric dim="medium">
+                      {Math.round(stats.avgExScore)}
+                    </Text>
+                  </>
+                )}
+              </Flex>
+            </TableCell>
+          </Box>
+        );
+      })}
+    </TableRow>
   );
 });
 
@@ -243,93 +208,47 @@ const ArenaAverageTable = ({
     <Flex w="full" direction="col" gap={4}>
       <Surface variant="floating" position="relative" overflow="hidden">
         <Box overflowX="auto">
-          <Box asChild borderCollapse="collapse">
-            <Table>
-              <Box
-                asChild
-                bg="bpim-bg/80"
-                position="sticky"
-                top={0}
-                z={20}
-                backdropBlur="md"
-              >
-                <TableHeader>
-                  <Box
-                    asChild
-                    borderColor="bpim-border"
-                    _hover={{ bg: "transparent" }}
-                  >
-                    <TableRow>
-                      <Box
-                        asChild
-                        position="sticky"
-                        left={0}
-                        z={30}
-                        cursor="pointer"
-                        bg="bpim-bg"
-                        padX="md"
-                        textStyle="label"
-                        tone="muted"
-                        _hover={{ color: "bpim-text" }}
-                      >
-                        <TableHead onClick={() => handleSort("title")}>
-                          <Flex align="center">
-                            {t("arenaAverage.songTitle")}{" "}
-                            <SortIcon
-                              k="title"
-                              sortKey={sortKey}
-                              sortOrder={sortOrder}
-                            />
-                          </Flex>
-                        </TableHead>
-                      </Box>
+          <Table>
+            <TableHeader sticky>
+              <TableRow>
+                <TableHead sticky sortable onClick={() => handleSort("title")}>
+                  <Flex align="center">
+                    {t("arenaAverage.songTitle")}{" "}
+                    <SortIcon
+                      k="title"
+                      sortKey={sortKey}
+                      sortOrder={sortOrder}
+                    />
+                  </Flex>
+                </TableHead>
 
-                      {A_RANKS.map((rank) => (
-                        <Box
-                          asChild
-                          key={rank}
-                          minW={21.25}
-                          cursor="pointer"
-                          textAlign="center"
-                          padX="sm"
-                          padY="md"
-                          textStyle="label"
-                          tone="muted"
-                          transition="colors"
-                          _hover={{ color: "bpim-text" }}
-                        >
-                          <TableHead onClick={() => handleSort(rank)}>
-                            <Flex
-                              direction="col"
-                              align="center"
-                              justify="center"
-                            >
-                              <span>{rank}</span>
-                              <SortIcon
-                                k={rank}
-                                sortKey={sortKey}
-                                sortOrder={sortOrder}
-                              />
-                            </Flex>
-                          </TableHead>
-                        </Box>
-                      ))}
-                    </TableRow>
+                {A_RANKS.map((rank) => (
+                  <Box asChild key={rank} minW={21.25} textAlign="center">
+                    <TableHead sortable onClick={() => handleSort(rank)}>
+                      <Flex direction="col" align="center" justify="center">
+                        <span>{rank}</span>
+                        <SortIcon
+                          k={rank}
+                          sortKey={sortKey}
+                          sortOrder={sortOrder}
+                        />
+                      </Flex>
+                    </TableHead>
                   </Box>
-                </TableHeader>
-              </Box>
-
-              <TableBody>
-                {visibleData.map((item) => (
-                  <ArenaRow
-                    key={`${item.title}-${item.difficulty}`}
-                    item={item}
-                    displayMetric={displayMetric}
-                  />
                 ))}
-              </TableBody>
-            </Table>
-          </Box>
+              </TableRow>
+            </TableHeader>
+
+            <TableBody>
+              {visibleData.map((item) => (
+                <ArenaRow
+                  key={`${item.title}-${item.difficulty}`}
+                  item={item}
+                  displayMetric={displayMetric}
+                />
+              ))}
+            </TableBody>
+          </Table>
         </Box>
       </Surface>
 

@@ -28,7 +28,11 @@ const TitleSection = ({ month, version, bpiDiff, granularity }: Props) => {
   const periodLabel = periodLabelOf(month, version, granularity);
 
   const diffColor =
-    bpiDiff === undefined ? "rgba(255,255,255,0.4)" : bpiDiff >= 0 ? "#34d399" : "#f87171";
+    bpiDiff === undefined
+      ? "rgba(255,255,255,0.4)"
+      : bpiDiff >= 0
+        ? "#34d399"
+        : "#f87171";
   const subtitle = isAllMode
     ? t("monthlyReview.subtitle.version")
     : isYearMode

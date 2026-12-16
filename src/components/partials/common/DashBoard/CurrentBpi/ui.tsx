@@ -143,20 +143,18 @@ const HistoricalComparison = ({
           )}
         </Surface>
       ) : (
-        <Flex
+        <Surface
+          variant="dashed"
+          display="flex"
           h="full"
           align="center"
           justify="center"
-          rounded="lg"
-          border
-          borderStyle="dashed"
-          borderColor="bpim-border/50"
           padY="sm"
         >
           <Text textStyle="label" tone="subtle">
             {t("dashboard.currentBpi.setDateHint")}
           </Text>
-        </Flex>
+        </Surface>
       )}
     </Box>
   );

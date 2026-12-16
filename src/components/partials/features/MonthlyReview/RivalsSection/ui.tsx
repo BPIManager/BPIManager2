@@ -102,7 +102,9 @@ const RivalsSectionUI = ({
       }),
     );
   if (summaryParts.length === 0)
-    summaryParts.push(tFormat("monthlyReview.rivals.summaryNoChange", { period }));
+    summaryParts.push(
+      tFormat("monthlyReview.rivals.summaryNoChange", { period }),
+    );
   const rivalsSummary = summaryParts.join(" ");
 
   return (

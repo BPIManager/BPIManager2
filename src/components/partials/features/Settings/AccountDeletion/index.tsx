@@ -42,7 +42,7 @@ export default function AccountDeletionUi() {
           <Text as="p" textStyle="lead" tone="muted">
             {t("settings.deletion.desc")}
           </Text>
-          <Text as="p" textStyle="caption" tone="muted" italic>
+          <Text as="p" textStyle="caption" tone="muted">
             {t("settings.deletion.irreversible")}
           </Text>
         </Flex>

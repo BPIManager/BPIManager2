@@ -53,7 +53,9 @@ function ImprovedSongRow({
             >
               {song.bpiBefore.toFixed(2)}
             </span>
-            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>→</span>
+            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>
+              →
+            </span>
             <span
               className="font-mono text-sm font-bold tabular-nums"
               style={{ color: accent }}

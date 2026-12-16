@@ -14,15 +14,8 @@ import {
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
-  if (
-    req.method !== "GET" &&
-    req.method !== "PUT" &&
-    req.method !== "DELETE"
-  ) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
+  if (req.method !== "GET" && req.method !== "PUT" && req.method !== "DELETE") {
     res.setHeader("Allow", ["GET", "PUT", "DELETE"]);
     res.status(405).end();
     return;

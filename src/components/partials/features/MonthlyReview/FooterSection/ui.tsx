@@ -3,11 +3,7 @@
 import { ArrowLeft, Share2, User, Users, CalendarDays } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Link from "next/link";
-import {
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-} from "@/components/ui/avatar";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { SectionCard } from "../SectionCard";
 import type { RivalMonthlyReviewEntry } from "@/hooks/social/useRivalMonthlyReviewSummary";
 
@@ -36,12 +32,15 @@ interface Props {
 
 function BpiDiff({ start, end }: { start: number; end: number }) {
   const diff = Math.round((end - start) * 100) / 100;
-  const color = diff > 0 ? "#34d399" : diff < 0 ? "#f87171" : "rgba(255,255,255,0.4)";
+  const color =
+    diff > 0 ? "#34d399" : diff < 0 ? "#f87171" : "rgba(255,255,255,0.4)";
   return (
     <div className="flex flex-col items-center gap-0.5">
       <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
         {start.toFixed(1)}
-        <span className="mx-1" style={{ color: "rgba(255,255,255,0.25)" }}>→</span>
+        <span className="mx-1" style={{ color: "rgba(255,255,255,0.25)" }}>
+          →
+        </span>
         {end.toFixed(1)}
       </span>
       <span className="text-xs font-bold tabular-nums" style={{ color }}>
@@ -73,9 +72,15 @@ function RivalCard({
       tabIndex={-1}
     >
       <Avatar size="lg">
-        <AvatarImage src={rival.profileImage ?? undefined} alt={rival.userName} />
+        <AvatarImage
+          src={rival.profileImage ?? undefined}
+          alt={rival.userName}
+        />
         <AvatarFallback
-          style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)" }}
+          style={{
+            background: "rgba(255,255,255,0.08)",
+            color: "rgba(255,255,255,0.5)",
+          }}
         >
           {rival.userName.slice(0, 2)}
         </AvatarFallback>
@@ -148,7 +153,9 @@ const FooterSectionUI = ({
                 }}
               >
                 <User className="h-4 w-4" />
-                {tFormat("monthlyReview.viewProfile", { userName: profileUserName })}
+                {tFormat("monthlyReview.viewProfile", {
+                  userName: profileUserName,
+                })}
               </Link>
             )}
             {!isOwnProfile && myUserId && currentMonth && (
@@ -184,11 +191,16 @@ const FooterSectionUI = ({
           <div
             className="w-full max-w-2xl flex flex-col gap-3"
             style={{
-              animation: inView ? "footerFade 0.8s ease-out 0.15s both" : "none",
+              animation: inView
+                ? "footerFade 0.8s ease-out 0.15s both"
+                : "none",
             }}
           >
             <div className="flex items-center gap-2 px-1">
-              <Users className="h-3.5 w-3.5" style={{ color: "rgba(255,255,255,0.3)" }} />
+              <Users
+                className="h-3.5 w-3.5"
+                style={{ color: "rgba(255,255,255,0.3)" }}
+              />
               <span
                 className="text-xs font-bold"
                 style={{ color: "rgba(255,255,255,0.3)" }}
@@ -198,7 +210,10 @@ const FooterSectionUI = ({
             </div>
 
             <div className="overflow-hidden">
-              <div className="rival-track flex gap-3" style={{ width: "max-content" }}>
+              <div
+                className="rival-track flex gap-3"
+                style={{ width: "max-content" }}
+              >
                 {doubled.map((rival, i) => (
                   <RivalCard
                     key={`${rival.userId}-${i}`}
@@ -216,7 +231,9 @@ const FooterSectionUI = ({
           <div
             className="w-full max-w-2xl flex flex-col gap-3"
             style={{
-              animation: inView ? "footerFade 0.8s ease-out 0.25s both" : "none",
+              animation: inView
+                ? "footerFade 0.8s ease-out 0.25s both"
+                : "none",
             }}
           >
             <div className="flex items-center gap-2 px-1">
@@ -244,10 +261,11 @@ const FooterSectionUI = ({
                     color: "rgba(255,255,255,0.55)",
                   }}
                 >
-                  <span className="font-bold">
-                    {m.month.replace("-", "/")}
-                  </span>
-                  <span className="font-mono" style={{ color: "rgba(255,255,255,0.4)" }}>
+                  <span className="font-bold">{m.month.replace("-", "/")}</span>
+                  <span
+                    className="font-mono"
+                    style={{ color: "rgba(255,255,255,0.4)" }}
+                  >
                     {tFormat("monthlyReview.footer.monthlyBpiLine", {
                       start: m.start.toFixed(2),
                       end: m.end.toFixed(2),
