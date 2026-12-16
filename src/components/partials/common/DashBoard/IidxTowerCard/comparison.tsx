@@ -101,15 +101,8 @@ function IidxTowerComparisonCard({
 
   if (bothEmpty) {
     return (
-      <Box
-        asChild
-        border={2}
-        borderStyle="dashed"
-        borderColor="bpim-primary/30"
-        bg="bpim-primary/5"
-        textAlign="center"
-      >
-        <DashCard padding="lg">
+      <Box asChild textAlign="center">
+        <DashCard variant="dashed" padding="lg">
           <Flex gap={3} direction="col" align="center">
             <Swatch
               display="flex"

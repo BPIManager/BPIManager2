@@ -70,17 +70,17 @@ const ROLE_CONFIG: Record<
 };
 
 const SupporterRow = ({ user }: { user: SupporterUser }) => (
-  <Flex
+  <Surface
     asChild
+    variant="ghost"
+    interactive
+    display="flex"
     w="full"
     align="center"
     gap={3}
-    rounded="xl"
     padX="md"
     padY="sm"
     textAlign="left"
-    transition="colors"
-    _hover={{ bg: "bpim-surface-2/60" }}
   >
     <Link href={`/users/${user.userId}`}>
       <Box asChild h={8} w={8} shrink={0}>
@@ -98,7 +98,7 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
         </Flex>
       </Flex>
     </Link>
-  </Flex>
+  </Surface>
 );
 
 const RoleGroup = ({
@@ -130,7 +130,7 @@ const RoleGroup = ({
       <Flex
         align="center"
         gap={2}
-        borderB
+        rule="bottom"
         padX="lg"
         padY="sm"
         className={divider}

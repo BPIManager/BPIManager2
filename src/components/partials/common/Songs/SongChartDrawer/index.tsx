@@ -58,21 +58,12 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
                   </Text>
                 )}
                 {target.songId !== null && (
-                  <Box
-                    asChild
-                    shrink={0}
-                    rounded="md"
-                    padX="sm"
-                    padY="xs"
-                    textStyle="bodyStrong"
-                    tone="primary"
-                    transition="colors"
-                    _hover={{ bg: "bpim-primary/10" }}
-                    _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-                  >
-                    <Link href={`/songs/${target.songId}/chart`}>
-                      楽曲ページ
-                    </Link>
+                  <Box asChild shrink={0} tone="primary">
+                    <Button asChild variant="ghost" size="sm">
+                      <Link href={`/songs/${target.songId}/chart`}>
+                        楽曲ページ
+                      </Link>
+                    </Button>
                   </Box>
                 )}
                 <DrawerClose asChild>

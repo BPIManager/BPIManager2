@@ -14,6 +14,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Badge } from "@/components/ui/badge";
 
 const RadarDefs = ({
   primaryColor,
@@ -137,17 +138,7 @@ const RadarCustomTooltip = ({
             <Text textStyle="bodyStrong" numeric tone="default">
               {meVal.toFixed(digits)}
             </Text>
-            {data.isMeMax && (
-              <Text
-                rounded
-                bg="bpim-primary"
-                pad="xs"
-                textStyle="label"
-                tone="inverse"
-              >
-                BEST
-              </Text>
-            )}
+            {data.isMeMax && <Badge size="sm">BEST</Badge>}
           </Flex>
         </Flex>
 
@@ -178,13 +169,13 @@ const RadarCustomTooltip = ({
               </Flex>
             </Flex>
 
-            <Flex
+            <Surface
+              variant={meVal >= rivalVal ? "success" : "danger"}
+              display="flex"
               mt={1}
               w="full"
               justify="center"
-              rounded="sm"
               padY="xs"
-              bg={meVal >= rivalVal ? "bpim-success/20" : "bpim-danger/20"}
             >
               <Text
                 as="p"
@@ -197,7 +188,7 @@ const RadarCustomTooltip = ({
                     ? `WIN (+${(meVal - rivalVal).toFixed(2)})`
                     : `LOSE (${(meVal - rivalVal).toFixed(2)})`}
               </Text>
-            </Flex>
+            </Surface>
           </>
         )}
       </Flex>

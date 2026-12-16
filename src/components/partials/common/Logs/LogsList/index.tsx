@@ -169,13 +169,12 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                     justify="center"
                     aria-hidden="true"
                   >
-                    <Box
+                    <Swatch
+                      paint="primary"
+                      shape="marker"
+                      display="block"
                       h={3}
                       w={3}
-                      rounded="full"
-                      border={2}
-                      borderColor="slate-950"
-                      bg="bpim-primary"
                     />
                   </Box>
                   <Flex align="center" gap={4}>

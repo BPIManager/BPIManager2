@@ -1,3 +1,4 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import { Swords, ChevronDown, ChevronUp } from "lucide-react";
 import { useState, useMemo } from "react";
 import { useWinLossHistory } from "@/hooks/social/useWinLossHistory";
@@ -359,16 +360,11 @@ const WinLossStats = ({
                 />
               </Flex>
 
-              <Swatch paint="track" h={0.5} w="full" overflow="hidden">
-                <Box
-                  h="full"
-                  bg="bpim-success"
-                  transition="all"
-                  duration={700}
-                  ease="in-out"
-                  style={{ width: `${winRate}%` }}
-                />
-              </Swatch>
+              <ProgressBar
+                ratio={Number(winRate) / 100}
+                size="xs"
+                tone="success"
+              />
 
               <>
                 <Flex justify="center">

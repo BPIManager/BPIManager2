@@ -10,6 +10,8 @@ const VARIANT = {
   standalone: "hover:underline underline-offset-4",
   /** 色だけ変わる控えめな操作（戻る・追加・解除等） */
   quiet: "hover:text-bpim-text",
+  /** 文字色のまま、触れると少し薄くなる（数字のリンク等） */
+  fade: "transition-opacity hover:opacity-80",
 } as const;
 
 export type TextLinkProps<T extends ElementType = "a"> = BoxProps<T> & {

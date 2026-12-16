@@ -73,18 +73,11 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
                 <BpiChip bpi={currentTotalBpi} />
                 <Box as={ArrowRight} h={4} w={4} tone="muted" shrink={0} />
                 <BpiChip bpi={finalBpi} />
-                <Box
-                  asChild
-                  borderColor="bpim-warning/50"
-                  textStyle="body"
-                  tone="warning"
-                >
-                  <Badge variant="outline">
-                    {tFormat("optimizer.summary.remaining", {
-                      diff: (targetTotalBpi - finalBpi).toFixed(2),
-                    })}
-                  </Badge>
-                </Box>
+                <Badge variant="warning">
+                  {tFormat("optimizer.summary.remaining", {
+                    diff: (targetTotalBpi - finalBpi).toFixed(2),
+                  })}
+                </Badge>
               </Flex>
               <Text as="p" textStyle="body" tone="muted">
                 {tFormat("optimizer.summary.bpiGain", {
@@ -126,28 +119,13 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
             <Box as={ArrowRight} h={4} w={4} tone="muted" shrink={0} />
             <BpiChip bpi={finalBpi} />
             {finalBpi >= targetTotalBpi ? (
-              <Box
-                asChild
-                bg="bpim-success/20"
-                textStyle="body"
-                tone="success"
-                borderColor="bpim-success/30"
-              >
-                <Badge>{t("optimizer.summary.achieved")}</Badge>
-              </Box>
+              <Badge variant="success">{t("optimizer.summary.achieved")}</Badge>
             ) : (
-              <Box
-                asChild
-                borderColor="bpim-warning/50"
-                textStyle="body"
-                tone="warning"
-              >
-                <Badge variant="outline">
-                  {tFormat("optimizer.summary.remaining", {
-                    diff: (targetTotalBpi - finalBpi).toFixed(2),
-                  })}
-                </Badge>
-              </Box>
+              <Badge variant="warning">
+                {tFormat("optimizer.summary.remaining", {
+                  diff: (targetTotalBpi - finalBpi).toFixed(2),
+                })}
+              </Badge>
             )}
           </Flex>
           <Text as="p" textStyle="body" tone="muted">

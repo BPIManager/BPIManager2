@@ -52,3 +52,12 @@ export default function UserCardFrame({
     </button>
   );
 }
+
+/** 読み込み中の 1 枚。UserCardFrame と同じ形・余白で、中身にスケルトンを置く */
+export function UserCardFrameSkeleton({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-full items-stretch justify-between gap-3 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-3 md:gap-6 md:p-4">
+      {children}
+    </div>
+  );
+}

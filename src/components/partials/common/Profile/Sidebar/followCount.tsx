@@ -1,3 +1,4 @@
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -21,13 +22,13 @@ const FollowStats = ({
       padY="xs"
       className={className}
     >
-      <Flex
+      <TextLink
         asChild
+        variant="fade"
+        tone="default"
         group
         align="baseline"
         gap={1.5}
-        transition="opacity"
-        _hover={{ opacity: 80 }}
       >
         <Link href={`/users/${userId}/following`}>
           <Text textStyle="title" numeric tone="default">
@@ -37,15 +38,15 @@ const FollowStats = ({
             {t("profile.follow.following")}
           </Text>
         </Link>
-      </Flex>
+      </TextLink>
 
-      <Flex
+      <TextLink
         asChild
+        variant="fade"
+        tone="default"
         group
         align="baseline"
         gap={1.5}
-        transition="opacity"
-        _hover={{ opacity: 80 }}
       >
         <Link href={`/users/${userId}/followers`}>
           <Text textStyle="title" numeric tone="default">
@@ -55,7 +56,7 @@ const FollowStats = ({
             {t("profile.follow.followers")}
           </Text>
         </Link>
-      </Flex>
+      </TextLink>
     </Flex>
   );
 };

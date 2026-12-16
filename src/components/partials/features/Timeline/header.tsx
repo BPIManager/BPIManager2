@@ -1,20 +1,18 @@
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const TimelineHeader = () => {
   return (
-    <Flex
+    <Surface
+      variant="frosted"
+      display="flex"
       position="sticky"
       top={0}
       z={20}
       w="full"
       direction="col"
-      borderB
-      borderColor="bpim-border"
-      bg="bpim-bg/80"
-      backdropBlur="md"
       padX="md"
       padY="sm"
     >
@@ -37,7 +35,7 @@ const TimelineHeader = () => {
           </Box>
         </Grid>
       </Grid>
-    </Flex>
+    </Surface>
   );
 };
 

@@ -23,8 +23,9 @@ const HistogramStepControl = ({
   const { t } = useTranslation();
   return (
     <Surface display="flex" variant="outline" align="center">
-      <Box asChild roundedR="none" borderR>
+      <Box asChild rule="right">
         <Button
+          shape="square"
           variant="ghost"
           size="icon-sm"
           onClick={onStepCoarser}
@@ -37,8 +38,9 @@ const HistogramStepControl = ({
       <Text padX="sm" textStyle="bodyStrong" numeric tone="muted">
         {step}
       </Text>
-      <Box asChild roundedL="none" borderL>
+      <Box asChild rule="left">
         <Button
+          shape="square"
           variant="ghost"
           size="icon-sm"
           onClick={onStepFiner}

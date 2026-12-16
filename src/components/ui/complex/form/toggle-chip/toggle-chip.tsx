@@ -14,6 +14,18 @@ const APPEARANCE = {
     on: "border-bpim-text text-bpim-text",
     off: "border-bpim-border text-bpim-muted hover:border-bpim-text hover:text-bpim-text",
   },
+  /** 塗りで切り替える小さなボタン（並べ替えの基準等） */
+  solid: {
+    base: "gap-1 border-transparent px-2 py-1 text-xs font-bold",
+    on: "bg-bpim-primary text-bpim-bg",
+    off: "bg-bpim-overlay text-bpim-muted hover:text-bpim-text",
+  },
+  /** カードの中のタブ風の切り替え */
+  tab: {
+    base: "gap-1.5 rounded-lg border-transparent px-3 py-2 text-xs font-bold",
+    on: "bg-bpim-primary/15 text-bpim-primary",
+    off: "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
+  },
   /** 一つを選ぶ選択肢 */
   choice: {
     base: "px-3 py-2 text-xs font-bold",

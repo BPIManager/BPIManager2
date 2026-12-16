@@ -3,10 +3,10 @@ import type {
   TendencyVerdict,
 } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const VERDICTS: Partial<
   Record<TendencyVerdict, { label: string; className: string }>
@@ -19,16 +19,16 @@ const VERDICTS: Partial<
 export function VerdictBadge({ verdict }: { verdict: TendencyVerdict | null }) {
   const v = verdict && VERDICTS[verdict];
   return v ? (
-    <Text
+    <Surface
+      as="span"
+      variant="ghost"
+      padding="xs"
       shrink={0}
-      rounded
-      padX="sm"
-      padY="xs"
       textStyle="bodyStrong"
       className={v.className}
     >
       {v.label}
-    </Text>
+    </Surface>
   ) : null;
 }
 
@@ -49,20 +49,20 @@ export function GapBar({
         BPI差
       </Text>
       <Swatch paint="track" position="relative" h={2} flex={1}>
-        <Box
+        <Swatch
+          as="div"
+          shape="bar"
+          paint={
+            verdict === "strong"
+              ? "info"
+              : verdict === "weak"
+                ? "warning"
+                : "muted"
+          }
           position="absolute"
           insetY={0}
           left={(gap ?? 0) >= 0 ? "1/2" : undefined}
-          roundedR={(gap ?? 0) >= 0 ? "sm" : undefined}
           right={(gap ?? 0) >= 0 ? undefined : "1/2"}
-          roundedL={(gap ?? 0) >= 0 ? undefined : "sm"}
-          bg={
-            verdict === "strong"
-              ? "bpim-info"
-              : verdict === "weak"
-                ? "bpim-warning"
-                : "bpim-muted"
-          }
           style={{ width: `${width}%` }}
         />
         <Swatch

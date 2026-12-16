@@ -21,3 +21,9 @@ export const ChoiceOff: Story = {
 export const Outline: Story = {
   args: { appearance: "outline", children: "順位" },
 };
+export const Solid: Story = {
+  args: { appearance: "solid", children: "BPI順" },
+};
+export const Tab: Story = {
+  args: { appearance: "tab", children: "曲一覧" },
+};

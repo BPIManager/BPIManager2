@@ -4,12 +4,23 @@ import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const SongItemSkeleton = () => {
   return (
-    <Box w="full" borderL={4} borderColor="bpim-border" bg="bpim-surface-2/60">
+    <Surface variant="plain" position="relative" w="full" overflow="hidden">
+      <Swatch
+        paint="rule"
+        shape="square"
+        position="absolute"
+        left={0}
+        top={0}
+        bottom={0}
+        w={1}
+      />
       <Grid cols="[1fr_auto]" gap={1}>
-        <Flex direction="col" gap={2} padX="md" padY="sm">
+        <Flex direction="col" gap={2} padL="lg" padR="md" padY="sm">
           <Box asChild h={3.5} w="[60%]">
             <Skeleton />
           </Box>
@@ -24,7 +35,7 @@ const SongItemSkeleton = () => {
           </Flex>
         </Flex>
 
-        <Flex align="center" bg="bpim-bg/20" pad={{ base: "sm", lg: "lg" }}>
+        <Flex align="center" pad={{ base: "sm", lg: "lg" }}>
           <Flex align="center" gap={4}>
             <Flex direction="col" align="end" gap={1}>
               <Box asChild h={2} w={4}>
@@ -45,7 +56,7 @@ const SongItemSkeleton = () => {
           </Flex>
         </Flex>
       </Grid>
-    </Box>
+    </Surface>
   );
 };
 

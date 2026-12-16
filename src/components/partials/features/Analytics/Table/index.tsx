@@ -1,5 +1,6 @@
 "use client";
 
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { useState, type CSSProperties } from "react";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { PAGE_SIZE } from "@/constants/logic/pagination";
@@ -59,29 +60,17 @@ const SubTabBar = ({
             ? t("analyticsTable.songList")
             : t("analyticsTable.analysis");
         return (
-          <Flex
-            as="button"
+          <ToggleChip
             key={tab}
+            appearance="tab"
+            pressed={subTab === tab}
             onClick={() => onTabChange(tab)}
-            align="center"
-            gap={1.5}
-            rounded="lg"
-            padX="md"
-            padY="sm"
-            textStyle="bodyStrong"
-            tone={subTab === tab ? "primary" : "muted"}
-            transition="colors"
-            bg={subTab === tab ? "bpim-primary/15" : undefined}
-            _hover={{
-              bg: subTab === tab ? undefined : "bpim-overlay/50",
-              color: subTab === tab ? undefined : "bpim-text",
-            }}
           >
             <Box asChild h={3.5} w={3.5}>
               <Icon />
             </Box>
             {label}
-          </Flex>
+          </ToggleChip>
         );
       })}
       {onDownloadCsv && (

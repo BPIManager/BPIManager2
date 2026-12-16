@@ -9,6 +9,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Button } from "@/components/ui/button";
 
 const PieTooltipContent = ({
   active,
@@ -42,22 +43,10 @@ const PieTooltipContent = ({
         {value} ({percent.toFixed(1)}%)
       </Text>
       {action && (
-        <Box
-          as="button"
-          type="button"
-          onClick={action.onClick}
-          display="block"
-          w="full"
-          rounded="md"
-          bg="bpim-primary"
-          padX="sm"
-          padY="xs"
-          textStyle="bodyStrong"
-          tone="onAccent"
-          transition="colors"
-          _hover={{ bg: "bpim-primary/80" }}
-        >
-          {action.label}
+        <Box asChild w="full">
+          <Button size="sm" onClick={action.onClick}>
+            {action.label}
+          </Button>
         </Box>
       )}
     </Surface>

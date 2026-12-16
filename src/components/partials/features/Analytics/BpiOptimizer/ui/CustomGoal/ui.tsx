@@ -16,6 +16,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface CustomGoalCreatorUiProps {
   targets: CustomGoalTargetInput[];
@@ -134,19 +135,16 @@ const CustomGoalCreatorUi = ({
 
       <Flex direction="col" gap={2}>
         {targets.length === 0 && (
-          <Text
+          <Surface
             as="p"
-            rounded="xl"
-            border
-            borderStyle="dashed"
-            borderColor="bpim-border"
+            variant="dashed"
             padY="2xl"
             textAlign="center"
             textStyle="body"
             tone="subtle"
           >
             {t("optimizer.customGoal.empty")}
-          </Text>
+          </Surface>
         )}
         {targets.map((target, index) => (
           <TargetRow

@@ -25,6 +25,8 @@ const VARIANT = {
   ghost: "",
   /** ページの背景色で塗った帯。上に貼り付く絞り込みの欄等 */
   toolbar: "border-b border-bpim-border bg-bpim-bg",
+  /** 半透明でぼかした帯。スクロールしても上に残る見出し */
+  frosted: "border-b border-bpim-border bg-bpim-bg/80 backdrop-blur-md",
   /** 一覧・表の見出しの行 */
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
@@ -113,7 +115,8 @@ export default function Surface<T extends ElementType = "div">({
           ? SHAPE[shape]
           : variant === "divided" ||
               variant === "listHeader" ||
-              variant === "toolbar"
+              variant === "toolbar" ||
+              variant === "frosted"
             ? "rounded-none"
             : variant === "callout"
               ? "rounded-r-sm"

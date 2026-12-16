@@ -11,16 +11,8 @@ interface LoginDialogProps {
 function LoginDialog({ isOpen, onClose, variant }: LoginDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <Box
-        asChild
-        maxW="md"
-        borderStyle="none"
-        bg="transparent"
-        pad="none"
-        shadow="none"
-        outline="none"
-      >
-        <DialogContent>
+      <Box asChild maxW="md">
+        <DialogContent bare>
           <LoginRequiredCard isModal variant={variant} onSuccess={onClose} />
         </DialogContent>
       </Box>

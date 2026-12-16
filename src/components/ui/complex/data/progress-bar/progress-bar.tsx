@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 export interface ProgressBarProps {
   /** 進み具合（0〜1）。分からないときは null */
   ratio: number | null;
-  /** md は少し太い（ダウンロード等、主な表示のとき） */
-  size?: "sm" | "md";
+  /** xs は行の下に添える細線、md は少し太い（ダウンロード等、主な表示のとき） */
+  size?: "xs" | "sm" | "md";
   /** success は達成したとき */
   tone?: "primary" | "success";
   "aria-label"?: string;
@@ -29,7 +29,7 @@ export default function ProgressBar({
       {...aria}
       className={cn(
         "w-full overflow-hidden rounded-full bg-bpim-overlay",
-        size === "sm" ? "h-1.5" : "h-2",
+        { xs: "h-0.5", sm: "h-1.5", md: "h-2" }[size],
         className,
       )}
     >

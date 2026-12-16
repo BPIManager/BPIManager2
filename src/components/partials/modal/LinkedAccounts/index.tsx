@@ -159,9 +159,9 @@ function LinkedAccountsList() {
   };
 
   const removeButton = (providerId: string) => (
-    <Box asChild h={8} borderColor="bpim-danger" textStyle="body" tone="danger">
+    <Box asChild h={8} textStyle="body">
       <Button
-        variant="outline"
+        variant="destructive"
         size="sm"
         disabled={isLastMethod || busyProviderId !== null}
         title={isLastMethod ? t("settings.linked.lastMethodHint") : undefined}
@@ -213,9 +213,9 @@ function LinkedAccountsList() {
           <Flex shrink={0} align="center" gap={2}>
             {emailAccount ? (
               <>
-                <Box asChild h={8} borderColor="bpim-primary" textStyle="body">
+                <Box asChild h={8} textStyle="body">
                   <Button
-                    variant="outline"
+                    variant="soft"
                     size="sm"
                     disabled={busyProviderId !== null}
                     onClick={() => setEmailModal("change")}
@@ -226,9 +226,9 @@ function LinkedAccountsList() {
                 {removeButton(EMAIL_PROVIDER_ID)}
               </>
             ) : (
-              <Box asChild h={8} borderColor="bpim-primary" textStyle="body">
+              <Box asChild h={8} textStyle="body">
                 <Button
-                  variant="outline"
+                  variant="soft"
                   size="sm"
                   disabled={isLoading || !fbUser}
                   onClick={() => setEmailModal("link")}
@@ -267,14 +267,9 @@ function LinkedAccountsList() {
                 {isLinked ? (
                   removeButton(provider.providerId)
                 ) : (
-                  <Box
-                    asChild
-                    h={8}
-                    borderColor="bpim-primary"
-                    textStyle="body"
-                  >
+                  <Box asChild h={8} textStyle="body">
                     <Button
-                      variant="outline"
+                      variant="soft"
                       size="sm"
                       disabled={isLoading || busyProviderId !== null}
                       onClick={() => handleLinkSocial(provider)}

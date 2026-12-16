@@ -1,3 +1,4 @@
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { useState } from "react";
 import {
   Select,
@@ -111,23 +112,7 @@ function ArenaRankComparison({
                 align="center"
                 gapX={3}
               >
-                <Flex
-                  as="span"
-                  inline
-                  align="center"
-                  justify="center"
-                  rounded
-                  padX="sm"
-                  padY="xs"
-                  textStyle="label"
-                  style={{
-                    backgroundColor: color.bg,
-                    color: color.text,
-                    border: `1px solid ${color.border}`,
-                  }}
-                >
-                  {entry.rank}
-                </Flex>
+                <ArenaClassBadge arenaClass={entry.rank} />
 
                 <Swatch
                   paint="track"
@@ -146,13 +131,13 @@ function ArenaRankComparison({
                     />
                   )}
                   {bpim2 > 0 && (
-                    <Box
+                    <Swatch
+                      as="div"
+                      paint="data"
+                      shape="bar"
                       position="absolute"
                       insetY={0}
                       left={0}
-                      rounded="sm"
-                      transition="all"
-                      duration={300}
                       style={{
                         width: `${bpim2Pct}%`,
                         backgroundColor: color.text + "99",
