@@ -80,7 +80,7 @@ export default function ApiKeyUi() {
               {isLoading ? (
                 <LoadingSpinner size="sm" />
               ) : keyInfo?.exists ? (
-                <Box as={RefreshCw} mr={1} h={3} w={3} />
+                <Box as={RefreshCw} h={3} w={3} />
               ) : (
                 t("settings.apiKey.issue")
               )}

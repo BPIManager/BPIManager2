@@ -6,8 +6,8 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 
 const ActivityCalendarSkeleton = () => {
   return (
-    <DashCard>
-      <Box asChild mb={4} h={4} w={24}>
+    <DashCard gap={4}>
+      <Box asChild h={4} w={24}>
         <Skeleton />
       </Box>
 
@@ -38,7 +38,7 @@ const ActivityCalendarSkeleton = () => {
         </Box>
       </Flex>
 
-      <Flex mt={3} justify="end" gap={1}>
+      <Flex justify="end" gap={1}>
         <Box asChild h={3} w={20}>
           <Skeleton />
         </Box>

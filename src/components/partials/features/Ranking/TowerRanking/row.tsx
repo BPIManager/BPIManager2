@@ -93,8 +93,8 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       </Box>
 
       <Flex align="center" gap={1} shrink={0}>
-        <Flex direction="col" align="center">
-          <Text textStyle="caption" tone="muted" mb={0.5}>
+        <Flex gap={0.5} direction="col" align="center">
+          <Text textStyle="caption" tone="muted">
             合計
           </Text>
           <Flex
@@ -115,8 +115,8 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
             {entry.totalCount.toLocaleString()}
           </Flex>
         </Flex>
-        <Flex direction="col" align="center">
-          <Text textStyle="caption" tone="muted" mb={0.5}>
+        <Flex gap={0.5} direction="col" align="center">
+          <Text textStyle="caption" tone="muted">
             鍵盤
           </Text>
           <Flex
@@ -137,8 +137,8 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
             {entry.keyCount.toLocaleString()}
           </Flex>
         </Flex>
-        <Flex direction="col" align="center">
-          <Text textStyle="caption" tone="muted" mb={0.5}>
+        <Flex gap={0.5} direction="col" align="center">
+          <Text textStyle="caption" tone="muted">
             スクラッチ
           </Text>
           <Flex

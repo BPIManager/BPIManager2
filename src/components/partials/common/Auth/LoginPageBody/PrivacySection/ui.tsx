@@ -42,14 +42,14 @@ const PrivacyStatusCard = ({
     >
       {active ? <Box as={Eye} h={4} w={4} /> : <Box as={EyeOff} h={4} w={4} />}
     </Flex>
-    <Flex direction="col">
+    <Flex gap={1} direction="col">
       <Flex align="center" gap={1.5} textStyle="heading" tone="default">
         <Text textStyle="body" tone={active ? "primary" : "muted"}>
           {icon}
         </Text>
         {label}
       </Flex>
-      <Text textStyle="caption" tone="muted" mt={1}>
+      <Text textStyle="caption" tone="muted">
         {description}
       </Text>
     </Flex>

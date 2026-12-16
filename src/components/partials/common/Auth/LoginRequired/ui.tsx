@@ -86,7 +86,9 @@ export const LoginRequiredCard = ({
     );
   }
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={4}
       rounded="2xl"
       border
       borderColor="bpim-border"
@@ -96,7 +98,6 @@ export const LoginRequiredCard = ({
       className={className}
     >
       <Flex
-        mb={5}
         align="start"
         gap={3}
         rounded="xl"
@@ -111,7 +112,7 @@ export const LoginRequiredCard = ({
         <Text textStyle="heading">{t("auth.loginRequired")}</Text>
       </Flex>
       <LoginPageBody />
-    </Box>
+    </Flex>
   );
 };
 

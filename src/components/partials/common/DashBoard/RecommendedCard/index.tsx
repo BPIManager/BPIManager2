@@ -29,14 +29,13 @@ const RankingCardHelpContent = () => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <section>
+      <Flex as="section" direction="col" gap={1}>
         <Text
           as="p"
           textStyle="strong"
           tone="primary"
           borderB
           borderColor="bpim-primary/30"
-          mb={1}
         >
           {t("dashboard.ranking.help.mechanismTitle")}
         </Text>
@@ -51,16 +50,15 @@ const RankingCardHelpContent = () => {
           </Text>
           {t("dashboard.ranking.help.mechanismAfter")}
         </p>
-      </section>
+      </Flex>
 
-      <section>
+      <Flex as="section" direction="col" gap={1}>
         <Text
           as="p"
           textStyle="strong"
           tone="primary"
           borderB
           borderColor="bpim-primary/30"
-          mb={1}
         >
           {t("dashboard.ranking.help.tabsTitle")}
         </Text>
@@ -78,16 +76,15 @@ const RankingCardHelpContent = () => {
             ：{t("dashboard.ranking.help.potentialDesc")}
           </li>
         </Flex>
-      </section>
+      </Flex>
 
-      <section>
+      <Flex as="section" direction="col" gap={1}>
         <Text
           as="p"
           textStyle="strong"
           tone="primary"
           borderB
           borderColor="bpim-primary/30"
-          mb={1}
         >
           {t("dashboard.ranking.help.nTitle")}
         </Text>
@@ -98,7 +95,7 @@ const RankingCardHelpContent = () => {
           </Text>
           {t("dashboard.ranking.help.nAfter")}
         </p>
-      </section>
+      </Flex>
 
       <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
         <p>{t("dashboard.ranking.help.note")}</p>

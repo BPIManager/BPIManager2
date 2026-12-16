@@ -25,10 +25,9 @@ const NoDataAlert = () => {
       _hover={{ borderColor: "bpim-primary/50" }}
     >
       <DashCard padding="xl">
-        <Flex direction="col" align="center">
+        <Flex gap={3} direction="col" align="center">
           <Flex
             position="relative"
-            mb={4}
             h={18}
             w={18}
             align="center"
@@ -48,15 +47,15 @@ const NoDataAlert = () => {
             {t("dashboard.noData.title")}
           </Text>
 
-          <Text as="p" mt={3} maxW="lg" textStyle="lead" prose tone="muted">
+          <Text as="p" maxW="lg" textStyle="lead" prose tone="muted">
             {t("dashboard.noData.desc")}
           </Text>
 
-          <Text as="p" mt={3} maxW="lg" textStyle="body" prose tone="muted">
+          <Text as="p" maxW="lg" textStyle="body" prose tone="muted">
             {t("dashboard.noData.desc2")}
           </Text>
 
-          <Grid mt={8} w="full" maxW="2xl" gap={4} cols={{ sm: 2, lg: 3 }}>
+          <Grid w="full" maxW="2xl" gap={4} cols={{ sm: 2, lg: 3 }}>
             <ActionLink
               href="/import"
               icon={<Box as={Import} h={5} w={5} />}

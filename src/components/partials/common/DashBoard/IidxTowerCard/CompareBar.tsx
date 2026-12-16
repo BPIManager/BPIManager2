@@ -25,14 +25,8 @@ function CompareBar({
   const rivalPct = 100 - myPct;
 
   return (
-    <div>
-      <Flex
-        mb={1}
-        align="center"
-        justify="between"
-        textStyle="label"
-        tone="muted"
-      >
+    <Flex direction="col" gap={1}>
+      <Flex align="center" justify="between" textStyle="label" tone="muted">
         <span>{label}</span>
       </Flex>
       <Flex align="center" gap={2} textStyle="body">
@@ -62,7 +56,7 @@ function CompareBar({
           {fmt(rivalValue)}
         </Text>
       </Flex>
-      <Flex mt={0.5} align="center" justify="between" textStyle="caption">
+      <Flex align="center" justify="between" textStyle="caption">
         <span style={{ color: myColor }}>
           {myName} ({myPct}%)
         </span>
@@ -70,7 +64,7 @@ function CompareBar({
           ({rivalPct}%) {rivalName}
         </span>
       </Flex>
-    </div>
+    </Flex>
   );
 }
 

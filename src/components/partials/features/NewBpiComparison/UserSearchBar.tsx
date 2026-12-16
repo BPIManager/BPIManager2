@@ -30,8 +30,8 @@ export default function UserSearchBar({
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Text as="label" mb={1} display="block" textStyle="body" tone="muted">
+    <DashCard gap={3}>
+      <Text as="label" display="block" textStyle="body" tone="muted">
         {t("newBpi.userSearch.label")}
       </Text>
       <Flex direction={{ base: "col", sm: "row" }} gap={2}>
@@ -58,7 +58,7 @@ export default function UserSearchBar({
       </Flex>
 
       {!isViewingSelf && viewedUserName && (
-        <Box mt={3}>
+        <Box>
           <Badge variant="secondary">
             {t("newBpi.userSearch.viewing")}: {viewedUserName}
           </Badge>

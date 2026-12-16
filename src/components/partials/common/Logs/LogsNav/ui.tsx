@@ -137,7 +137,6 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           >
             <Box as={ChevronLeft} h={5} w={5} shrink={0} />
             <Box
-              ml={2}
               display={{ base: "hidden", md: "flex" }}
               direction="col"
               align="start"
@@ -186,7 +185,6 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
             onClick={() => nextVal && navigateTo(nextVal)}
           >
             <Box
-              mr={2}
               display={{ base: "hidden", md: "flex" }}
               direction="col"
               align="end"

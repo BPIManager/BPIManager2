@@ -20,7 +20,7 @@ const SongItemSkeleton = () => {
             <Skeleton />
           </Box>
 
-          <Flex mt={1} align="center" gap={3}>
+          <Flex align="center" gap={3}>
             <Box asChild h={4.5} w={6}>
               <Skeleton />
             </Box>

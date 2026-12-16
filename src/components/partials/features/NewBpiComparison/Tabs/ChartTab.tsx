@@ -60,8 +60,8 @@ const ChartTab = ({
 
   return (
     <Flex direction="col" gap={4}>
-      <DashCard>
-        <Flex mb={4} direction="col" gap={1}>
+      <DashCard gap={4}>
+        <Flex direction="col" gap={1}>
           <Text as="p" textStyle="body" tone="muted">
             {t("newBpi.chart.desc")}
           </Text>

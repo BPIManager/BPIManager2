@@ -58,8 +58,8 @@ const LogRadarGrowthCard = ({
   );
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader
           title={t("logs.detail.radarGrowth")}
           help={t("logs.detail.radarGrowth.mode.help")}

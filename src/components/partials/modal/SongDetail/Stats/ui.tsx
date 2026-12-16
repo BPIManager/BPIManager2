@@ -192,7 +192,7 @@ export const StatsTabView = ({
                 : "—"}
             </Text>
           </Flex>
-          <Box asChild my={1}>
+          <Box asChild>
             <Separator />
           </Box>
           <Flex align="center" justify="between">

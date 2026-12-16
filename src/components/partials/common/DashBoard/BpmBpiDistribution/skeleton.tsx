@@ -5,8 +5,8 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BpmBpiSkeleton = () => (
-  <DashCard>
-    <Flex mb={6} align="center" justify="between">
+  <DashCard gap={6}>
+    <Flex align="center" justify="between">
       <Box asChild h={4} w={40}>
         <Skeleton />
       </Box>

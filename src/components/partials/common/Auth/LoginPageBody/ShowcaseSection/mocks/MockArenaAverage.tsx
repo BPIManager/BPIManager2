@@ -22,8 +22,8 @@ export const MockArenaAverage = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader title={t("login.showcase.arena.chartTitle")} />
       </Box>
       <Box overflow="hidden" rounded="lg" border borderColor="bpim-border">

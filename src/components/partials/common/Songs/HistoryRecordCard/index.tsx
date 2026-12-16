@@ -126,7 +126,7 @@ const HistoryRecordCard = ({
               px={1.5}
             >
               <Badge variant="secondary">
-                <Box as={TrendingUp} mr={0.5} h={2.5} w={2.5} />+{scoreDiff}
+                <Box as={TrendingUp} h={2.5} w={2.5} />+{scoreDiff}
               </Badge>
             </Box>
           )}
@@ -140,7 +140,7 @@ const HistoryRecordCard = ({
               borderStyle="none"
             >
               <Badge>
-                <Box as={Crown} mr={0.5} h={2.5} w={2.5} />
+                <Box as={Crown} h={2.5} w={2.5} />
                 BEST
               </Badge>
             </Box>

@@ -26,7 +26,7 @@ const CategoryBpiComparison = ({
 
   return (
     <Flex asChild direction="col" gap={4}>
-      <DashCard>
+      <DashCard gap={3}>
         <CardHeader
           title={t("arenaAnalysis.categoryComparison")}
           description={<>{t("arenaAnalysis.categoryDesc")}</>}
@@ -129,7 +129,7 @@ const CategoryBpiComparison = ({
             );
           })}
         </Flex>
-        <Flex mt={3} align="center" gap={4} textStyle="caption" tone="muted">
+        <Flex align="center" gap={4} textStyle="caption" tone="muted">
           <Flex as="span" align="center" gap={1}>
             <Text
               display="inline-block"

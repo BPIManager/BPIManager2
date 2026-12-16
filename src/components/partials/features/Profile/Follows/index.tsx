@@ -164,7 +164,7 @@ export default function FollowPage({
                             disabled={isLoading}
                           >
                             {isLoading ? (
-                              <Box asChild mr={2}>
+                              <Box asChild>
                                 <LoadingSpinner size="sm" />
                               </Box>
                             ) : null}

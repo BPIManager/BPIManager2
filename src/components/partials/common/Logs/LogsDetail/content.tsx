@@ -282,7 +282,7 @@ const LogsDetailContent = ({
                     size="sm"
                     onClick={() => setIsModalOpen(true)}
                   >
-                    <Box as={XIcon} mr={2} h={4} w={4} />
+                    <Box as={XIcon} h={4} w={4} />
                     {t("logs.detail.share")}
                   </Button>
                 </Box>

@@ -154,7 +154,7 @@ const TowerImportView = ({
               onClick={() => setCsvData("")}
               disabled={!csvData || isProcessing}
             >
-              <Box as={Trash2} mr={2} h={4} w={4} /> {t("import.button.clear")}
+              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
             </Button>
           </Box>
           <Box
@@ -175,7 +175,6 @@ const TowerImportView = ({
               {isProcessing ? (
                 <>
                   <Text
-                    mr={2}
                     h={4}
                     w={4}
                     animate="spin"
@@ -188,8 +187,7 @@ const TowerImportView = ({
                 </>
               ) : (
                 <>
-                  <Box as={Upload} mr={2} h={4} w={4} />{" "}
-                  {t("import.button.start")}
+                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
                 </>
               )}
             </Button>

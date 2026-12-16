@@ -96,8 +96,8 @@ const TopRankersRankingRowComponent = ({
         )}
       </Box>
 
-      <Flex shrink={0} direction="col" align="center">
-        <Text mb={0.5} textStyle="caption" tone="muted">
+      <Flex gap={0.5} shrink={0} direction="col" align="center">
+        <Text textStyle="caption" tone="muted">
           {t("ranking.topRankers.holdCount")}
         </Text>
         <Flex

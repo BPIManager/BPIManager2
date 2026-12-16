@@ -4,7 +4,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const CurrentBpiSkeleton = () => (
-  <DashCard>
+  <DashCard gap={4}>
     <Flex align="start" justify="between">
       <Box asChild h={3} w={20}>
         <Skeleton />
@@ -14,7 +14,7 @@ const CurrentBpiSkeleton = () => (
       </Box>
     </Flex>
 
-    <Flex mt={4} direction="row" align="end" gap={8}>
+    <Flex direction="row" align="end" gap={8}>
       <Box asChild h={{ base: 12, md: 14 }} w={{ base: 32, md: 44 }}>
         <Skeleton />
       </Box>
@@ -28,7 +28,7 @@ const CurrentBpiSkeleton = () => (
       </Flex>
     </Flex>
 
-    <Box mt={5}>
+    <Box>
       <Box asChild h={10.5} w="full">
         <Skeleton shape="control" />
       </Box>

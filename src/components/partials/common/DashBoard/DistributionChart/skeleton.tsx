@@ -15,8 +15,8 @@ const DistributionChartSkeleton = ({
   const heights = ["20%", "45%", "30%", "65%", "80%", "75%", "90%"];
 
   return (
-    <DashCard>
-      <Flex mb={6} align="center" justify="between">
+    <DashCard gap={6}>
+      <Flex align="center" justify="between">
         <Box asChild h={4} w={35}>
           <Skeleton />
         </Box>
@@ -40,6 +40,7 @@ const DistributionChartSkeleton = ({
             gap={0}
           >
             <Flex
+              gap={1}
               position="relative"
               h={37.5}
               w="full"
@@ -49,7 +50,7 @@ const DistributionChartSkeleton = ({
               px={1}
               pb={6.25}
             >
-              <Box asChild mb={1} h={2.5} w="[80%]">
+              <Box asChild h={2.5} w="[80%]">
                 <Skeleton />
               </Box>
               <Box asChild w="full" roundedT="[2px]">

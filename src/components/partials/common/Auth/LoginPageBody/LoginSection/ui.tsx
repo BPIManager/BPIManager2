@@ -52,7 +52,7 @@ const LoginSection = () => {
   const { t } = useTranslation();
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   return (
-    <Box mx="auto" w="full" maxW="sm">
+    <Flex direction="col" gap={4} mx="auto" w="full" maxW="sm">
       <Flex
         as="button"
         onClick={() => authActions.signInWithGoogle()}
@@ -89,7 +89,7 @@ const LoginSection = () => {
         />
       </Flex>
 
-      <Flex my={4} align="center" gap={3}>
+      <Flex align="center" gap={3}>
         <Box flex={1} borderT borderColor="bpim-border" />
         <Text textStyle="bodyStrong" tone="subtle">
           {t("login.or")}
@@ -180,14 +180,7 @@ const LoginSection = () => {
         mode="login"
       />
 
-      <Text
-        as="p"
-        mt={5}
-        textAlign="center"
-        textStyle="body"
-        prose
-        tone="muted"
-      >
+      <Text as="p" textAlign="center" textStyle="body" prose tone="muted">
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
         <Box
           asChild
@@ -204,7 +197,7 @@ const LoginSection = () => {
         </Box>
         {t("login.policyNote").split(t("login.policyLinkText"))[1]}
       </Text>
-    </Box>
+    </Flex>
   );
 };
 

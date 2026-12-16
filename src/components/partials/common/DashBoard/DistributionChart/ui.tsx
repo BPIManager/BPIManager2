@@ -114,10 +114,10 @@ const DistributionChart = ({
         : "bpi";
 
   return (
-    <DashCard>
+    <DashCard gap={6}>
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
-      <Box asChild mb={6}>
+      <Box asChild>
         <CardHeader
           title={title}
           actions={

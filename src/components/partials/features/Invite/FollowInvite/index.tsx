@@ -109,7 +109,9 @@ const FollowInviteContent = ({
       gap={6}
       p={6}
     >
-      <Box
+      <Flex
+        direction="col"
+        gap={6}
         w="full"
         rounded="2xl"
         border
@@ -117,7 +119,7 @@ const FollowInviteContent = ({
         p={6}
         textAlign="center"
       >
-        <Box asChild mx="auto" mb={3} h={16} w={16}>
+        <Box asChild mx="auto" h={16} w={16}>
           <Avatar frame="thick">
             <AvatarImage
               src={preview.profileImage ?? ""}
@@ -126,10 +128,10 @@ const FollowInviteContent = ({
             <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
           </Avatar>
         </Box>
-        <Text as="h1" mb={2} textStyle="title" tone="default">
+        <Text as="h1" textStyle="title" tone="default">
           {preview.userName}
         </Text>
-        <Text as="p" mb={6} textStyle="lead" tone="muted">
+        <Text as="p" textStyle="lead" tone="muted">
           {t("invite.desc")}
         </Text>
 
@@ -175,7 +177,7 @@ const FollowInviteContent = ({
             </Button>
           </Flex>
         )}
-      </Box>
+      </Flex>
     </Flex>
   );
 };

@@ -5,7 +5,9 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 
 export const LogsCardSkeleton = () => {
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={4}
       w="full"
       rounded="xl"
       border
@@ -13,7 +15,7 @@ export const LogsCardSkeleton = () => {
       bg="bpim-bg"
       p={4}
     >
-      <Flex align="start" justify="between" mb={4}>
+      <Flex align="start" justify="between">
         <Flex direction="col" gap={2}>
           <Box asChild h={3} w={32}>
             <Skeleton />
@@ -28,7 +30,7 @@ export const LogsCardSkeleton = () => {
       </Flex>
 
       <Flex direction="col" gap={2}>
-        <Box asChild h={2.5} w={20} mb={1}>
+        <Box asChild h={2.5} w={20}>
           <Skeleton />
         </Box>
         <Grid cols={{ base: 1, md: 2 }} gap={2}>
@@ -40,14 +42,14 @@ export const LogsCardSkeleton = () => {
           </Box>
         </Grid>
       </Flex>
-    </Box>
+    </Flex>
   );
 };
 
 export const LogsGroupSkeleton = () => {
   return (
-    <Box position="relative">
-      <Flex align="center" gap={4} mb={4} position="relative" z={10}>
+    <Flex direction="col" gap={4} position="relative">
+      <Flex align="center" gap={4} position="relative" z={10}>
         <Box
           asChild
           display={{ base: "hidden", md: "block" }}
@@ -71,7 +73,6 @@ export const LogsGroupSkeleton = () => {
         borderColor="bpim-border"
         bg="bpim-surface"
         p={4}
-        mb={4}
         ml={{ md: 8 }}
       >
         <Flex
@@ -108,6 +109,6 @@ export const LogsGroupSkeleton = () => {
         <LogsCardSkeleton />
         <LogsCardSkeleton />
       </Flex>
-    </Box>
+    </Flex>
   );
 };

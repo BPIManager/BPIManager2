@@ -108,9 +108,8 @@ function IidxTowerComparisonCard({
         textAlign="center"
       >
         <DashCard padding="lg">
-          <Flex direction="col" align="center">
+          <Flex gap={3} direction="col" align="center">
             <Flex
-              mb={3}
               h={14}
               w={14}
               align="center"
@@ -135,8 +134,8 @@ function IidxTowerComparisonCard({
   }
 
   return (
-    <DashCard>
-      <Flex mb={4} align="center" justify="between">
+    <DashCard gap={4}>
+      <Flex align="center" justify="between">
         <Text as="p" textStyle="bodyStrong" tone="muted">
           {t("dashboard.iidxTower.strokeCompare")}
         </Text>
@@ -149,7 +148,7 @@ function IidxTowerComparisonCard({
         />
       </Flex>
 
-      <Flex mb={4} gap={2}>
+      <Flex gap={2}>
         {GRANULARITIES.map((g) => (
           <Box
             as="button"
@@ -175,8 +174,15 @@ function IidxTowerComparisonCard({
         ))}
       </Flex>
 
-      <Box rounded="xl" border borderColor="bpim-border" p={4}>
-        <Flex mb={6} direction="col" gap={3}>
+      <Flex
+        direction="col"
+        gap={6}
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        p={4}
+      >
+        <Flex direction="col" gap={3}>
           <CompareBar
             label={t("dashboard.iidxTower.keyTotal")}
             myValue={myTotals.key}
@@ -329,7 +335,7 @@ function IidxTowerComparisonCard({
             </ResponsiveContainer>
           </Box>
         )}
-      </Box>
+      </Flex>
     </DashCard>
   );
 }

@@ -14,9 +14,9 @@ export const MockBpmBars = () => {
   const range = scaleMax - BPI_MIN;
 
   return (
-    <DashCard>
+    <DashCard gap={4}>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <Box asChild mb={4}>
+      <Box asChild>
         <CardHeader title={t("login.showcase.weakness.bpmTitle")} />
       </Box>
       <Flex direction="col" gap={2}>

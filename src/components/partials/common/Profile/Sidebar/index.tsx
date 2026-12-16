@@ -397,7 +397,7 @@ const ProfileSideBar = ({
           </Box>
         </Collapsible>
         {profile.stats[0]?.updatedAt && (
-          <Text as="p" mt={3} textAlign="center" textStyle="body" tone="muted">
+          <Text as="p" textAlign="center" textStyle="body" tone="muted">
             {t("profile.sidebar.lastUpdated")}
             {dayjs(profile.stats[0].updatedAt).format("YYYY-MM-DD HH:mm:ss")}
           </Text>

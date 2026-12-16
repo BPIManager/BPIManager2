@@ -100,8 +100,8 @@ const RadarSection = ({
     : undefined;
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader
           title={t("dashboard.radar.title")}
           actions={

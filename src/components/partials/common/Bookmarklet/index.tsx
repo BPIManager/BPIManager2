@@ -178,7 +178,6 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                   </Flex>
 
                   <Flex
-                    mt={2}
                     direction="col"
                     gap={4}
                     borderT

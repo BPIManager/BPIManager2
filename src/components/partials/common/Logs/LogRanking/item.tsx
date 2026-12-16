@@ -196,7 +196,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             )}
           </Flex>
 
-          <Flex mt={1} w="full" direction="col" gap={1.5}>
+          <Flex w="full" direction="col" gap={1.5}>
             <ShareDataRow
               label="EX"
               prev={prevEx}
@@ -246,11 +246,11 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             {rank}
           </Text>
         </Box>
-        <Flex minW={0} direction="col">
+        <Flex gap={0.5} minW={0} direction="col">
           <Text truncate textStyle="heading" tone="default">
             {item.title}
           </Text>
-          <Flex mt={0.5} wrap="wrap" align="center" gap={1.5}>
+          <Flex wrap="wrap" align="center" gap={1.5}>
             <Text
               rounded="sm"
               bg="bpim-surface-2"

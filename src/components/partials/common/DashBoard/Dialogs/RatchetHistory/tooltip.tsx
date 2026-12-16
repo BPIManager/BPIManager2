@@ -32,7 +32,9 @@ export const RatchetTooltip = ({
   const gap = raw - ratcheted;
 
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={2}
       minW={45}
       rounded="md"
       border
@@ -41,7 +43,7 @@ export const RatchetTooltip = ({
       p={3}
       shadow="xl"
     >
-      <Text as="p" mb={2} textStyle="label" tone="muted">
+      <Text as="p" textStyle="label" tone="muted">
         {label}
       </Text>
       <Flex direction="col" gap={1}>
@@ -103,7 +105,7 @@ export const RatchetTooltip = ({
           </>
         )}
       </Flex>
-    </Box>
+    </Flex>
   );
 };
 

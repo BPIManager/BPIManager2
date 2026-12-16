@@ -72,14 +72,14 @@ export const KindCard = ({
         <Icon />
       </Box>
     </Flex>
-    <Box flex={1} minW={0}>
+    <Flex direction="col" gap={0.5} flex={1} minW={0}>
       <Text as="p" textStyle="heading" tone="default">
         {label}
       </Text>
-      <Text as="p" textStyle="body" tone="muted" mt={0.5}>
+      <Text as="p" textStyle="body" tone="muted">
         {description}
       </Text>
-    </Box>
+    </Flex>
     {hasNext ? (
       <Box as={ChevronRight} h={4} w={4} shrink={0} tone="muted" />
     ) : (
@@ -193,17 +193,17 @@ export const RivalPickList = ({
                     </AvatarFallback>
                   </Avatar>
                 </Box>
-                <Box flex={1} minW={0}>
+                <Flex direction="col" gap={0.5} flex={1} minW={0}>
                   <Text as="p" textStyle="heading" tone="default" truncate>
                     {rival.userName}
                   </Text>
-                  <Flex align="center" gap={2} mt={0.5}>
+                  <Flex align="center" gap={2}>
                     <ArenaClassBadge arenaClass={rival.arenaClass} size="sm" />
                     <Text textStyle="caption" numeric tone="muted">
                       {formatIIDXId(rival.iidxId || "")}
                     </Text>
                   </Flex>
-                </Box>
+                </Flex>
                 <Box textAlign="right" shrink={0}>
                   <Text display="block" textStyle="label" tone="muted">
                     BPI

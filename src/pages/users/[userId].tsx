@@ -127,13 +127,13 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
       <Box asChild mt={0} borderStyle="none" p={0} outline="none">
         <TabsContent value="logs">
           {defaultView === "logs" && (
-            <DashCard padding="lg">
+            <DashCard gap={6} padding="lg">
               <LogFilterSection
                 version={version}
                 groupedBy={groupedBy}
                 granularity={granularity}
               />
-              <Box mt={6}>
+              <Box>
                 <LogsList
                   userId={userId}
                   version={version}

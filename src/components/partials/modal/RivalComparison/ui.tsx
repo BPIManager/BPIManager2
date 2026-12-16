@@ -78,7 +78,7 @@ export const RivalHeader = ({
           <Text as="p" textStyle="body" numeric tone="muted">
             ID: {formatIIDXId(profile?.iidxId ?? "")}
           </Text>
-          <Flex mt={1} justify={{ base: "center", md: "start" }} gap={2}>
+          <Flex justify={{ base: "center", md: "start" }} gap={2}>
             <ArenaClassBadge
               arenaClass={profile?.stats[0]?.arenaClass || "N/A"}
             />

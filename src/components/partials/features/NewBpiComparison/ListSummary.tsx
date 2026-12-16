@@ -134,12 +134,11 @@ export default function ListSummary({ rows }: Props) {
   return (
     <Flex direction="col" gap={4}>
       <Grid cols={{ base: 2, sm: 4 }} gap={4}>
-        <DashCard>
+        <DashCard gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.increase")}
           </Box>
           <Box
-            mt={1}
             textStyle="display"
             tone="success"
             _dark={{ color: "emerald-400" }}
@@ -147,39 +146,32 @@ export default function ListSummary({ rows }: Props) {
             {increaseCount}
           </Box>
         </DashCard>
-        <DashCard>
+        <DashCard gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.decrease")}
           </Box>
-          <Box
-            mt={1}
-            textStyle="display"
-            tone="danger"
-            _dark={{ color: "rose-400" }}
-          >
+          <Box textStyle="display" tone="danger" _dark={{ color: "rose-400" }}>
             {decreaseCount}
           </Box>
         </DashCard>
-        <DashCard>
+        <DashCard gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.unchanged")}
           </Box>
-          <Box mt={1} textStyle="display">
-            {unchangedCount}
-          </Box>
+          <Box textStyle="display">{unchangedCount}</Box>
         </DashCard>
-        <DashCard>
+        <DashCard gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.noParam")}
           </Box>
-          <Box mt={1} textStyle="display" tone="muted">
+          <Box textStyle="display" tone="muted">
             {noParamCount}
           </Box>
         </DashCard>
       </Grid>
 
-      <DashCard>
-        <Box asChild mb={4}>
+      <DashCard gap={4}>
+        <Box asChild>
           <CardHeader title={t("newBpi.listSummary.deltaHistogram")} />
         </Box>
         {deltaBuckets.length > 0 ? (

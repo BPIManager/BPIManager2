@@ -72,7 +72,7 @@ const DatasetPickerDrawer = ({
           )}
         </Flex>
 
-        <Box my={2} h="px" bg="bpim-border" />
+        <Box h="px" bg="bpim-border" />
 
         {REVERSED_VERSIONS.map((v) => (
           <Flex

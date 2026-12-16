@@ -38,7 +38,9 @@ export const WinLossStatsSkeleton = () => (
     </Flex>
     <Grid cols={{ base: 1, sm: 2 }} gap={4}>
       {[11, 12].map((lv) => (
-        <Box
+        <Flex
+          direction="col"
+          gap={3}
           key={lv}
           rounded="xl"
           border
@@ -46,7 +48,7 @@ export const WinLossStatsSkeleton = () => (
           bg="bpim-surface-2/40"
           p={4}
         >
-          <Flex mb={3} align="center" justify="between">
+          <Flex align="center" justify="between">
             <Box asChild h={3} w={16}>
               <Skeleton />
             </Box>
@@ -66,11 +68,11 @@ export const WinLossStatsSkeleton = () => (
               </Flex>
             ))}
           </Flex>
-          <Box asChild mt={3} h={0.5} w="full">
+          <Box asChild h={0.5} w="full">
             <Skeleton shape="circle" />
           </Box>
           <WinLossHistoryChartSkeleton />
-        </Box>
+        </Flex>
       ))}
     </Grid>
   </Flex>

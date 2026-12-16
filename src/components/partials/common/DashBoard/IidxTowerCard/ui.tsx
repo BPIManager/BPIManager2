@@ -54,8 +54,8 @@ const StatHeader = ({
   return (
     <Flex direction="col" justify="between">
       <Flex align="end" justify="between">
-        <div>
-          <Text as="h4" mb={1} textStyle="label" tone="subtle">
+        <Flex direction="col" gap={1}>
+          <Text as="h4" textStyle="label" tone="subtle">
             {title}
           </Text>
           <Flex align="baseline" gap={2}>
@@ -71,7 +71,7 @@ const StatHeader = ({
               #{rank}
             </Text>
           </Flex>
-        </div>
+        </Flex>
         <Box textAlign="right">
           <Text as="p" textStyle="caption" tone="subtle">
             {t("dashboard.iidxTower.periodTotal")}
@@ -178,10 +178,9 @@ const IidxTowerCard = ({
         _hover={{ borderColor: "bpim-primary/50" }}
       >
         <DashCard padding="lg">
-          <Flex direction="col" align="center">
+          <Flex gap={4} direction="col" align="center">
             <Flex
               position="relative"
-              mb={3}
               h={14}
               w={14}
               align="center"
@@ -199,13 +198,12 @@ const IidxTowerCard = ({
             <Text as="h3" textStyle="title" tone="default">
               {t("dashboard.iidxTower.noData")}
             </Text>
-            <Text as="p" mt={2} maxW="full" textStyle="body" prose tone="muted">
+            <Text as="p" maxW="full" textStyle="body" prose tone="muted">
               {t("dashboard.iidxTower.noDataDesc")}
             </Text>
             {showImportAlert && (
               <Flex
                 asChild
-                mt={5}
                 align="center"
                 gap={2}
                 rounded="lg"
@@ -244,8 +242,8 @@ const IidxTowerCard = ({
   const keyLabel = t("dashboard.iidxTower.key");
 
   return (
-    <DashCard>
-      <Flex mb={4} align="start" justify="between">
+    <DashCard gap={4}>
+      <Flex align="start" justify="between">
         <Text as="p" mt={1} textStyle="label" tone="muted">
           {t("dashboard.iidxTower.lastPlayed")}:{" "}
           {dayjs(latest.playDate).format("YYYY/MM/DD")}
@@ -259,7 +257,7 @@ const IidxTowerCard = ({
         />
       </Flex>
 
-      <Grid mb={6} cols={2} gap={4} divideX divideColor="bpim-border">
+      <Grid cols={2} gap={4} divideX divideColor="bpim-border">
         <Box pr={2}>
           <StatHeader
             title={keyLabel}
@@ -379,7 +377,7 @@ const IidxTowerCard = ({
         </Box>
       )}
 
-      <Flex mt={2} align="center" justify="end">
+      <Flex align="center" justify="end">
         <Flex
           as="button"
           onClick={() => setIsExpanded(!isExpanded)}
@@ -401,13 +399,7 @@ const IidxTowerCard = ({
       </Flex>
 
       {isExpanded && (
-        <Box
-          mt={4}
-          overflow="hidden"
-          rounded="lg"
-          border
-          borderColor="bpim-border"
-        >
+        <Box overflow="hidden" rounded="lg" border borderColor="bpim-border">
           <Box asChild w="full" textAlign="left" textStyle="body">
             <table>
               <Box asChild textStyle="caption" tone="subtle">
@@ -497,7 +489,7 @@ const IidxTowerCard = ({
       )}
 
       {showImportAlert && (
-        <Flex mt={4} gap={2}>
+        <Flex gap={2}>
           <Flex
             asChild
             flex={1}

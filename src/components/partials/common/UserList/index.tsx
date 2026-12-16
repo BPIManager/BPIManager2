@@ -68,8 +68,8 @@ const UserRecommendationList = () => {
       />
       <PageContainer>
         <Flex w="full" direction="col" gap={6}>
-          <DashCard padding="md">
-            <Box mb={3}>
+          <DashCard gap={3} padding="md">
+            <Box>
               <VersionSelect
                 version={v}
                 onChange={(value) =>
@@ -77,7 +77,7 @@ const UserRecommendationList = () => {
                 }
               />
             </Box>
-            <Flex mb={3} align="center" gap={2}>
+            <Flex align="center" gap={2}>
               <Box flex={1} minW={0}>
                 <SortSelector
                   sort={s}
@@ -131,7 +131,7 @@ const UserRecommendationList = () => {
                   size="sm"
                   onClick={() => setIsFilterModalOpen(true)}
                 >
-                  <Box as={SlidersHorizontal} mr={1.5} h={3.5} w={3.5} />
+                  <Box as={SlidersHorizontal} h={3.5} w={3.5} />
                   {activeFilterCount > 0
                     ? tFormat("rivals.rangeFilter.buttonActive", {
                         count: activeFilterCount,
@@ -190,7 +190,7 @@ const UserRecommendationList = () => {
           )}
 
           {!isLoading && data && (
-            <Flex mt={4} justify="center">
+            <Flex justify="center">
               <Pagination
                 p={p}
                 hasMore={data.users.length === 20}

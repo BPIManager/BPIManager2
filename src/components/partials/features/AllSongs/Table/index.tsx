@@ -121,8 +121,8 @@ export const AllSongItem = ({
 
         <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
           <Flex align="end" gap={3} numeric>
-            <Flex direction="col" align="end" minW={12}>
-              <Text textStyle="caption" tone="muted" mb={0.5}>
+            <Flex gap={0.5} direction="col" align="end" minW={12}>
+              <Text textStyle="caption" tone="muted">
                 EX
               </Text>
               <Text textStyle="heading" tone="default">
@@ -130,8 +130,8 @@ export const AllSongItem = ({
               </Text>
               {showCompare && <DiffBadge diff={song.exDiff} />}
             </Flex>
-            <Flex direction="col" align="end" minW={10}>
-              <Text textStyle="caption" tone="muted" mb={0.5}>
+            <Flex gap={0.5} direction="col" align="end" minW={10}>
+              <Text textStyle="caption" tone="muted">
                 Rate
               </Text>
               <Text

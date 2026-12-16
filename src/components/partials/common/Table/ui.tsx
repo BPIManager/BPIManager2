@@ -207,8 +207,8 @@ const SongItem = ({
 
         <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
           <Flex align="end" gap={3} numeric>
-            <Flex direction="col" align="end" minW={12}>
-              <Text textStyle="caption" tone="muted" mb={0.5}>
+            <Flex gap={0.5} direction="col" align="end" minW={12}>
+              <Text textStyle="caption" tone="muted">
                 EX
               </Text>
               <Text textStyle="heading" tone="default">
@@ -233,14 +233,14 @@ const SongItem = ({
                 </Flex>
               )}
               {!showCompare && song.exDiff !== undefined && song.exDiff > 0 && (
-                <Text textStyle="label" tone="success" mt={0.5}>
+                <Text textStyle="label" tone="success">
                   +{song.exDiff}
                 </Text>
               )}
             </Flex>
 
-            <Flex direction="col" align="end" minW={13}>
-              <Text textStyle="caption" tone="muted" mb={0.5}>
+            <Flex gap={0.5} direction="col" align="end" minW={13}>
+              <Text textStyle="caption" tone="muted">
                 BPI
               </Text>
               <Text textStyle="heading" tone="default">
@@ -267,7 +267,7 @@ const SongItem = ({
               {!showCompare &&
                 song.bpiDiff !== undefined &&
                 song.bpiDiff > 0 && (
-                  <Text textStyle="label" tone="success" mt={0.5}>
+                  <Text textStyle="label" tone="success">
                     +{song.bpiDiff.toFixed(2)}
                   </Text>
                 )}

@@ -42,8 +42,8 @@ function AreaDistributionTable({
   const max = entries[0]?.count ?? 1;
 
   return (
-    <DashCard>
-      <Box asChild mb={3}>
+    <DashCard gap={3}>
+      <Box asChild>
         <CardHeader
           title={t("siteInfo.areaDist.title")}
           actions={
@@ -129,7 +129,7 @@ function AreaDistributionTable({
       </Flex>
 
       {hasMore && (
-        <Box asChild mt={3} w="full" textStyle="body" tone="muted">
+        <Box asChild w="full" textStyle="body" tone="muted">
           <Button
             variant="ghost"
             size="sm"

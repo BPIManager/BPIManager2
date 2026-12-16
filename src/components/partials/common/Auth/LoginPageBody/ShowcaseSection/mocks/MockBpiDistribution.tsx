@@ -12,9 +12,9 @@ export const MockBpiDistribution = () => {
   const maxCount = Math.max(...BPI_DIST_COUNTS);
 
   return (
-    <DashCard>
+    <DashCard gap={4}>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <Box asChild mb={4}>
+      <Box asChild>
         <CardHeader title={t("login.showcase.dist.chartTitle")} />
       </Box>
       <Flex h={35} align="end" justify="between" gap={0.5} px={1}>
@@ -22,7 +22,7 @@ export const MockBpiDistribution = () => {
           const color = getBpiColorStyle(item.bpi).bg;
           const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
           return (
-            <Flex key={i} flex={1} direction="col" align="center">
+            <Flex gap={1} key={i} flex={1} direction="col" align="center">
               <Flex
                 position="relative"
                 h={27.5}
@@ -43,7 +43,6 @@ export const MockBpiDistribution = () => {
                 />
               </Flex>
               <Text
-                mt={1}
                 truncate
                 textStyle="label"
                 tone="muted"

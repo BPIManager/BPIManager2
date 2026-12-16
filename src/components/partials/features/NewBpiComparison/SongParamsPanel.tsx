@@ -98,8 +98,8 @@ export default function SongParamsPanel({
   };
 
   return (
-    <DashCard>
-      <Box asChild mb={2}>
+    <DashCard gap={2}>
+      <Box asChild>
         <CardHeader title={t("newBpi.params.title")} />
       </Box>
 

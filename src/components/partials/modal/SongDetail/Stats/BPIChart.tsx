@@ -222,7 +222,6 @@ const ChartTooltip = ({
         {!isYou && (
           <Text
             as="p"
-            mt={1}
             textStyle="bodyStrong"
             tone={diff > 0 ? "danger" : "success"}
           >
@@ -232,7 +231,6 @@ const ChartTooltip = ({
         {isYou && refDiff != null && (
           <Text
             as="p"
-            mt={1}
             textStyle="bodyStrong"
             tone={refDiff >= 0 ? "success" : "danger"}
           >

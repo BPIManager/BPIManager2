@@ -102,7 +102,7 @@ const OptimizationStepCard = ({
                     h={4}
                   >
                     <Badge>
-                      <Box as={Star} h={2} w={2} mr={1} fill="bpim-warning" />{" "}
+                      <Box as={Star} h={2} w={2} fill="bpim-warning" />{" "}
                       {t("optimizer.step.mightBeStrong")}
                     </Badge>
                   </Box>
@@ -167,11 +167,11 @@ const OptimizationStepCard = ({
             </Flex>
           </Flex>
 
-          <Flex textAlign="right" direction="col" justify="end">
+          <Flex gap={1} textAlign="right" direction="col" justify="end">
             <Text textStyle="bodyStrong" tone="subtle">
               {t("optimizer.step.totalBpiAfter")}
             </Text>
-            <Box textStyle="heading" numeric tone="default" mt={1}>
+            <Box textStyle="heading" numeric tone="default">
               {step.cumulativeTotalBpi.toFixed(2)}
             </Box>
           </Flex>

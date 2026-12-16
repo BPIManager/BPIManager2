@@ -9,7 +9,7 @@
 画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。`ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` には並べ方と文字の役割だけを渡し、面・余白・状態の見た目は部品に持たせる（決定記録 0018、lint の `bpim/no-box-visual-props`）。
 
 - 並べ方: `direction`・`align`・`justify`・`wrap`・`gap`・`cols`・`colSpan`・`w`・`h`・`minW`・`maxW`・`position`・`inset`・`z`・`overflow`・`truncate`・`lineClamp`・`whitespace`・`textAlign` 等。`<Flex direction="col" gap={4}>` → `flex flex-col gap-4`
-- `gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` だけ（兄弟との間隔は親の `gap`）
+- `gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` と、アイコンと文字の高さを揃える小さなずらし（`px`・`0.5`・`1`）だけ（兄弟との間隔は親の `gap`）
 - 文字: `textStyle`（`caption`・`label`・`body`・`bodyStrong`・`lead`・`heading`・`title`・`display`・`hero`・`strong`）、`tone`（`default`・`muted`・`subtle`・`primary`・`success`・`warning`・`danger`・`info`・`inverse`・`onAccent`）、`numeric`（数値の書体）、`prose`（複数行の行間）。中身は `layout/box/typography.ts` で決まる
 - 画面では使わない: `p*`・`bg`・`border*`・`rounded*`・`shadow`・`opacity`・`transition`・`_hover` 等の状態・`fontSize`・`fontWeight`・`color`。必要なら部品を作るか、既存の部品に variant を足す
 - 画面幅ごとは `gap={{ base: 3, md: 4 }}`。要素は `as="section"`・`as={Icon}`、部品には `asChild` でクラスを渡す

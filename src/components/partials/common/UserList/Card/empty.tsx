@@ -37,7 +37,7 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
       </Flex>
       <Box asChild tone="primary">
         <Button variant="ghost" size="sm" onClick={onReset}>
-          <Box as={RefreshCcw} mr={2} h={4} w={4} />
+          <Box as={RefreshCcw} h={4} w={4} />
           {t("rivals.search.empty.reset")}
         </Button>
       </Box>

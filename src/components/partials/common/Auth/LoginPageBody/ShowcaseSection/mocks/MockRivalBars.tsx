@@ -9,8 +9,8 @@ import Text from "@/components/ui/complex/layout/box/text";
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader
           title={t("login.showcase.rivals.chartTitle")}
           actions={

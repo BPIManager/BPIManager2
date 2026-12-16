@@ -77,8 +77,8 @@ const CalendarPicker = ({
   }, [view]);
 
   return (
-    <Box select="none" p={2}>
-      <Flex mb={3} align="center" justify="between" gap={2}>
+    <Flex direction="col" gap={3} select="none" p={2}>
+      <Flex align="center" justify="between" gap={2}>
         <Button
           variant="ghost"
           size="icon-sm"
@@ -104,7 +104,7 @@ const CalendarPicker = ({
         </Button>
       </Flex>
 
-      <Grid mb={1} cols={7} gap={0.5}>
+      <Grid cols={7} gap={0.5}>
         {weekdayLabels(locale).map((d, i) => (
           <Flex
             key={i}
@@ -180,7 +180,7 @@ const CalendarPicker = ({
           );
         })}
       </Grid>
-    </Box>
+    </Flex>
   );
 };
 

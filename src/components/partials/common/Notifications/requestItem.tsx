@@ -76,7 +76,7 @@ const NotificationRequestItem = ({
             </Box>
           )}
         </Box>
-        <Flex mt={1} gap={2}>
+        <Flex gap={2}>
           <Box asChild h={7} textStyle="body">
             <Button
               size="sm"

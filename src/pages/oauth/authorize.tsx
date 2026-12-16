@@ -195,7 +195,9 @@ export default function OAuthAuthorizePage() {
     >
       <Meta noIndex title="接続の許可" />
 
-      <Box
+      <Flex
+        direction="col"
+        gap={6}
         w="full"
         rounded="2xl"
         border
@@ -203,17 +205,17 @@ export default function OAuthAuthorizePage() {
         p={6}
         textAlign="center"
       >
-        <Text as="h1" mb={2} textStyle="title" tone="default">
+        <Text as="h1" textStyle="title" tone="default">
           {clientIdentity.clientName ?? "名称未設定のアプリケーション"}
           からの接続
         </Text>
-        <Text as="p" mb={1} textStyle="lead" tone="muted">
+        <Text as="p" textStyle="lead" tone="muted">
           上記のアプリケーションが、あなたのBPIM2データの読み取りと
           スコアの更新をリクエストしています。許可すると、そのアプリケーションは
           あなた自身のスコア情報を取得・更新できるようになります。
         </Text>
         {clientIdentity.redirectHosts.length > 0 && (
-          <Text as="p" mb={6} textStyle="body" tone="muted">
+          <Text as="p" textStyle="body" tone="muted">
             接続先: {clientIdentity.redirectHosts.join(", ")}
           </Text>
         )}
@@ -257,7 +259,7 @@ export default function OAuthAuthorizePage() {
             </Button>
           </Flex>
         )}
-      </Box>
+      </Flex>
     </Flex>
   );
 }

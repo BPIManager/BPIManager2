@@ -78,7 +78,6 @@ const DiffBox = ({ exDiff, bpiDiff }: DiffBoxProps) => {
               ? "danger"
               : "subtle"
         }
-        mt={0.5}
       >
         {(bpiDiff ?? 0) > 0
           ? `+${bpiDiff!.toFixed(2)}`
@@ -108,6 +107,7 @@ const ScoreBox = ({
   const lampClass = getLampClass(clearState);
   return (
     <Flex
+      gap={1}
       position="relative"
       direction="col"
       justify="center"
@@ -125,7 +125,7 @@ const ScoreBox = ({
         className={lampClass}
       />
 
-      <Text textStyle="label" mb={1} className={colorClass}>
+      <Text textStyle="label" className={colorClass}>
         {label}
       </Text>
       <Flex align="baseline" gap={4} numeric>
@@ -180,11 +180,11 @@ const MobileScoreView = ({
           {label}
         </Text>
       </Flex>
-      <Flex direction="col" align={align === "end" ? "end" : "start"}>
+      <Flex gap={0.5} direction="col" align={align === "end" ? "end" : "start"}>
         <Text textStyle="heading" numeric tone="default">
           {f(ex)}
         </Text>
-        <Text textStyle="caption" numeric tone="muted" mt={0.5}>
+        <Text textStyle="caption" numeric tone="muted">
           {f(bpi, 1)}
         </Text>
       </Flex>
@@ -271,7 +271,7 @@ const RivalSongItem = ({
         py={4}
         px={3}
       >
-        <Box mb={3}>
+        <Box>
           <SongInfo song={song} />
         </Box>
         <Grid

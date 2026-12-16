@@ -139,7 +139,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           <Text as="p" textStyle="body" prose tone="muted">
             {t("email.modal.sentBody")}
           </Text>
-          <Box asChild mt={2} h={10}>
+          <Box asChild h={10}>
             <Button variant="outline" onClick={() => handleOpenChange(false)}>
               OK
             </Button>

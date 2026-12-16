@@ -118,16 +118,9 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
     return (
       <Flex direction="col" align="center" justify="center" gap={4} py={12}>
         <Box asChild textAlign="center" maxW="md">
-          <DashCard padding="lg">
-            <Box
-              as={ArrowRightLeft}
-              mx="auto"
-              mb={3}
-              h={8}
-              w={8}
-              tone="primary"
-            />
-            <Text as="p" textStyle="lead" tone="muted" mb={4}>
+          <DashCard gap={4} padding="lg">
+            <Box as={ArrowRightLeft} mx="auto" h={8} w={8} tone="primary" />
+            <Text as="p" textStyle="lead" tone="muted">
               {t("logs.versionCompareDesc")}
             </Text>
             <Box asChild w="full">
@@ -148,7 +141,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   }
 
   return (
-    <Box position="relative" minH="[50vh]" pb={24}>
+    <Flex direction="col" gap={8} position="relative" minH="[50vh]" pb={24}>
       <Flex position="relative" direction="col" gap={8} p={4}>
         <Box
           position="absolute"
@@ -164,8 +157,8 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
         {isLoading
           ? [...new Array(3)].map((_, i) => <LogsGroupSkeleton key={i} />)
           : displayGroups.map((group) => (
-              <Box key={group.key} position="relative">
-                <Flex position="relative" z={10} mb={4} align="center" gap={4}>
+              <Flex direction="col" gap={4} key={group.key} position="relative">
+                <Flex position="relative" z={10} align="center" gap={4}>
                   <Box
                     display={{ base: "hidden", md: "block" }}
                     h={3}
@@ -307,12 +300,12 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                     </Flex>
                   </>
                 )}
-              </Box>
+              </Flex>
             ))}
       </Flex>
 
       {!isLoading && groupedLogs.length > PAGE_SIZE && (
-        <Box mt={8}>
+        <Box>
           <CustomPagination
             count={groupedLogs.length}
             pageSize={PAGE_SIZE}
@@ -321,7 +314,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
           />
         </Box>
       )}
-    </Box>
+    </Flex>
   );
 };
 

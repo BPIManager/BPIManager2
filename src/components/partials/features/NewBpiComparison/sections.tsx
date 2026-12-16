@@ -24,9 +24,9 @@ export const NoticeCard = () => {
       textStyle="lead"
       tone="muted"
     >
-      <DashCard>
+      <DashCard gap={2}>
         <p>{t("newBpi.notice")}</p>
-        <Flex mt={2} wrap="wrap" gapX={4} gapY={1}>
+        <Flex wrap="wrap" gapX={4} gapY={1}>
           <Flex
             as="a"
             inline
@@ -69,29 +69,27 @@ export const SummaryCards = ({
   const { t } = useTranslation();
   return (
     <Grid cols={{ base: 1, sm: 3 }} gap={4}>
-      <DashCard>
+      <DashCard gap={1}>
         <Box textStyle="body" tone="muted">
           {t("newBpi.summary.currentTotal")}
         </Box>
-        <Box mt={1} textStyle="display">
+        <Box textStyle="display">
           {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
         </Box>
       </DashCard>
-      <DashCard>
+      <DashCard gap={1}>
         <Box textStyle="body" tone="muted">
           {t("newBpi.summary.newTotal")}
         </Box>
-        <Box mt={1} textStyle="display">
+        <Box textStyle="display">
           {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
         </Box>
       </DashCard>
-      <DashCard>
+      <DashCard gap={1}>
         <Box textStyle="body" tone="muted">
           {t("newBpi.summary.songCount")}
         </Box>
-        <Box mt={1} textStyle="display">
-          {comparableCount}
-        </Box>
+        <Box textStyle="display">{comparableCount}</Box>
       </DashCard>
     </Grid>
   );
@@ -104,8 +102,8 @@ export const RadarComparisonCard = ({
   const { t } = useTranslation();
   if (!radarCurrent || !radarNew) return null;
   return (
-    <DashCard>
-      <Text as="p" mb={2} textStyle="body" tone="muted">
+    <DashCard gap={2}>
+      <Text as="p" textStyle="body" tone="muted">
         {t("newBpi.radar.desc")}
       </Text>
       <RadarSectionChart data={radarCurrent} rivalData={radarNew} />

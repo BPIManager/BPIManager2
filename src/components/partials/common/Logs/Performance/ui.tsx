@@ -242,7 +242,7 @@ const PerformanceView = ({
                 variant="outline"
                 onClick={onOpenTowerImport}
               >
-                <Box as={Upload} mr={2} h={3.5} w={3.5} />
+                <Box as={Upload} h={3.5} w={3.5} />
                 {t("logs.perf.tower.import")}
               </Button>
             </Box>
@@ -321,7 +321,7 @@ const PerformanceView = ({
               variant="outline"
               onClick={onOpenSongs}
             >
-              <Box as={ListMusic} mr={2} h={3.5} w={3.5} />
+              <Box as={ListMusic} h={3.5} w={3.5} />
               {t("logs.perf.openSongs")}
             </Button>
           </Box>

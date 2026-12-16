@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface ScoreSimulatorSongInfo {
@@ -66,14 +67,14 @@ export default function ScoreSimulatorCard({
       : null;
 
   return (
-    <DashCard>
-      <Box asChild mb={3}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader title={t("newBpi.simulator.title")} />
       </Box>
-      <Text as="label" mb={1} display="block" textStyle="body" tone="muted">
+      <Text as="label" display="block" textStyle="body" tone="muted">
         {t("newBpi.simulator.inputLabel")}
       </Text>
-      <Box asChild mb={4} w={40}>
+      <Box asChild w={40}>
         <Input
           type="number"
           min={0}
@@ -83,26 +84,26 @@ export default function ScoreSimulatorCard({
         />
       </Box>
       <Grid cols={2} gap={4}>
-        <div>
+        <Flex direction="col" gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.table.currentBpi")}
           </Box>
-          <Box mt={1} textStyle="display" tone="primary">
+          <Box textStyle="display" tone="primary">
             {currentBpi !== null ? currentBpi.toFixed(2) : "—"}
           </Box>
-        </div>
-        <div>
+        </Flex>
+        <Flex direction="col" gap={1}>
           <Box textStyle="body" tone="muted">
             {t("newBpi.table.newBpi")}
           </Box>
-          <Box mt={1} textStyle="display" tone="warning">
+          <Box textStyle="display" tone="warning">
             {newBpi !== null
               ? newBpi.toFixed(2)
               : hasNewParams
                 ? "—"
                 : t("newBpi.table.noParam")}
           </Box>
-        </div>
+        </Flex>
       </Grid>
     </DashCard>
   );

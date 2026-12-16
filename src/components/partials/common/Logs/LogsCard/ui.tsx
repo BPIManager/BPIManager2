@@ -35,7 +35,9 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
   return (
     <Box asChild display="block" mb={4} group>
       <Link href={linkHref}>
-        <Box
+        <Flex
+          direction="col"
+          gap={3}
           position="relative"
           overflow="hidden"
           rounded="xl"
@@ -54,9 +56,9 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             shadowColor: "bpim-primary/10",
           }}
         >
-          <Flex align="start" justify="between" mb={3}>
+          <Flex align="start" justify="between">
             <Flex direction="col" gap={0}>
-              <Flex align="center" gap={1} mb={1} tone="muted">
+              <Flex align="center" gap={1} tone="muted">
                 <Box as={Calendar} w={3} h={3} />
                 <Text textStyle="label">
                   {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
@@ -103,7 +105,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             </Flex>
           </Flex>
 
-          <Box asChild mb={3}>
+          <Box asChild>
             <Separator />
           </Box>
 
@@ -138,7 +140,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               ))}
             </Grid>
           </Flex>
-        </Box>
+        </Flex>
       </Link>
     </Box>
   );

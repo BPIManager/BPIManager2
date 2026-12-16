@@ -376,13 +376,8 @@ const ListTab = ({
                                   <SongParamsPanel {...selectedSongParams} />
                                 )}
                                 {curveData && (
-                                  <DashCard>
-                                    <Text
-                                      as="p"
-                                      mb={2}
-                                      textStyle="body"
-                                      tone="muted"
-                                    >
+                                  <DashCard gap={2}>
+                                    <Text as="p" textStyle="body" tone="muted">
                                       {t("newBpi.chart.desc")}
                                     </Text>
                                     <CurveChart

@@ -210,7 +210,7 @@ const UserMenu = () => {
                 onSwitched={() => setPopoverOpenAndResetView(false)}
               />
             ) : (
-              <Flex direction="col" p={1}>
+              <Flex gap={1} direction="col" p={1}>
                 {user?.userId && (
                   <MenuItem
                     label={t("nav.user.viewProfile")}
@@ -239,7 +239,7 @@ const UserMenu = () => {
                   onClick={() => setView("accounts")}
                 />
 
-                <Box asChild my={1}>
+                <Box asChild>
                   <Separator />
                 </Box>
 

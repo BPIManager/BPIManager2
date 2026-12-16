@@ -195,7 +195,7 @@ const OptimizerProgressCard = ({
   );
 
   return (
-    <DashCard>
+    <DashCard gap={4}>
       <Flex align="center" justify="between" gap={2}>
         <Text textStyle="heading" tone="muted">
           {t("dashboard.optimizerProgress.title")}
@@ -273,7 +273,7 @@ const OptimizerProgressCard = ({
         </Flex>
       </Flex>
 
-      <Flex mt={4} maxH={56} direction="col" gap={3} overflowY="auto" pr={1}>
+      <Flex maxH={56} direction="col" gap={3} overflowY="auto" pr={1}>
         {steps.map((step) => (
           <StepProgressRow
             key={step.songId}

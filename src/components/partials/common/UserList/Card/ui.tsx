@@ -133,12 +133,11 @@ const UserRecommendationCard = ({
           </Flex>
         </Flex>
 
-        <div>
+        <Flex direction="col" gap={0.5}>
           <Text
             display="block"
             textStyle="label"
             tone={isTotalBpi ? "muted" : "primary"}
-            mb={0.5}
           >
             {displayLabel}
           </Text>
@@ -163,10 +162,10 @@ const UserRecommendationCard = ({
               </Text>
             </Flex>
           </Flex>
-        </div>
+        </Flex>
 
-        <Box w="full">
-          <Text display="block" textStyle="label" tone="muted" mb={0.5}>
+        <Flex direction="col" gap={0.5} w="full">
+          <Text display="block" textStyle="label" tone="muted">
             COMMENT
           </Text>
           <Text
@@ -178,7 +177,7 @@ const UserRecommendationCard = ({
           >
             {user.profileText || "-"}
           </Text>
-        </Box>
+        </Flex>
       </Flex>
 
       <Flex

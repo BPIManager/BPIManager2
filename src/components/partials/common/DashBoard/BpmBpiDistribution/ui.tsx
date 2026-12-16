@@ -153,7 +153,7 @@ const BpmBpiChart = ({
           );
         })}
 
-        <Flex mt={1} justify="between" px={17}>
+        <Flex justify="between" px={17}>
           <Text textStyle="caption" tone="muted">
             {BPI_MIN}
           </Text>

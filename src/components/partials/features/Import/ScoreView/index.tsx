@@ -153,7 +153,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
               onClick={() => props.setCsvData("")}
               disabled={!props.csvData || props.isProcessing}
             >
-              <Box as={Trash2} mr={2} h={4} w={4} /> {t("import.button.clear")}
+              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
             </Button>
           </Box>
           <Box
@@ -170,7 +170,6 @@ const ScoreImportView = (props: ScoreImportProps) => {
               {props.isProcessing ? (
                 <>
                   <Text
-                    mr={2}
                     h={4}
                     w={4}
                     animate="spin"
@@ -183,8 +182,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
                 </>
               ) : (
                 <>
-                  <Box as={Upload} mr={2} h={4} w={4} />{" "}
-                  {t("import.button.start")}
+                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
                 </>
               )}
             </Button>

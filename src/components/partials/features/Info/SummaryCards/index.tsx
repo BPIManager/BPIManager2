@@ -1,6 +1,7 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export function SummaryCard({
@@ -16,14 +17,14 @@ export function SummaryCard({
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashCard gap={1}>
       <Text as="p" textStyle="bodyStrong" tone="muted">
         {label}
       </Text>
-      <Text as="p" mt={1} textStyle="hero" className={color}>
+      <Text as="p" textStyle="hero" className={color}>
         {total.toLocaleString()}
       </Text>
-      <Text as="p" mt={1} textStyle="body" tone="muted">
+      <Text as="p" textStyle="body" tone="muted">
         {t("siteInfo.summary.prevDay")}:{" "}
         <Text textStyle="strong" tone="default">
           +{today.toLocaleString()}
@@ -35,7 +36,9 @@ export function SummaryCard({
 
 export function SkeletonCard({ className = "" }: { className?: string }) {
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={3}
       w="full"
       rounded="xl"
       border
@@ -45,8 +48,8 @@ export function SkeletonCard({ className = "" }: { className?: string }) {
       animate="pulse"
       className={className}
     >
-      <Box h={4} w={24} rounded bg="bpim-overlay" mb={3} />
+      <Box h={4} w={24} rounded bg="bpim-overlay" />
       <Box h={8} w={32} rounded bg="bpim-overlay" />
-    </Box>
+    </Flex>
   );
 }

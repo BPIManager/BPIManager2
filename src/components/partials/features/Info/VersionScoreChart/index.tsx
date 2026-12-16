@@ -22,8 +22,8 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
 
   return (
     <Flex asChild direction="col">
-      <DashCard>
-        <Box asChild mb={3} shrink={0}>
+      <DashCard gap={3}>
+        <Box asChild shrink={0}>
           <CardHeader
             title={t("siteInfo.versionScore.title")}
             actions={

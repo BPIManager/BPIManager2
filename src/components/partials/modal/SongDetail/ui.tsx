@@ -137,8 +137,8 @@ const SongDetailModalView = ({
         )
       }
     >
-      <Flex minH={0} direction="col" overflowY="auto" p={2}>
-        <Grid mb={4} cols={3} gap={4} textAlign="center">
+      <Flex gap={4} minH={0} direction="col" overflowY="auto" p={2}>
+        <Grid cols={3} gap={4} textAlign="center">
           <Flex direction="col" gap={1}>
             <Flex
               as="span"
@@ -194,7 +194,7 @@ const SongDetailModalView = ({
                 {displayEx}
               </Text>
             )}
-            <Text mt={1} textStyle="label" numeric tone="muted">
+            <Text textStyle="label" numeric tone="muted">
               {((displayEx / maxScore) * 100).toFixed(2)}%
             </Text>
           </Flex>
@@ -211,7 +211,7 @@ const SongDetailModalView = ({
               >
                 {draftBpi != null ? draftBpi.toFixed(2) : "-"}
               </Text>
-              <Text mt={1} textStyle="label" tone="primary">
+              <Text textStyle="label" tone="primary">
                 {draftBpi != null
                   ? tFormat("songDetail.bpiToNext", {
                       next: bpiInfo.next,
@@ -250,7 +250,7 @@ const SongDetailModalView = ({
                 ? `MAX - ${maxScore - displayEx}`
                 : `${rankInfo.label} + ${rankInfo.surplus}`}
             </Text>
-            <Text mt={1} textStyle="label" tone="danger">
+            <Text textStyle="label" tone="danger">
               {tFormat("songDetail.untilRank", {
                 label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
               })}{" "}

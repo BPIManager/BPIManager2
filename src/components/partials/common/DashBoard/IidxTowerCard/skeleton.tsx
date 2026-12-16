@@ -4,8 +4,8 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const IidxTowerCardSkeleton = () => (
-  <DashCard>
-    <Box asChild mb={4} h={4} w={32}>
+  <DashCard gap={4}>
+    <Box asChild h={4} w={32}>
       <Skeleton />
     </Box>
     <Flex direction="col" gap={3}>

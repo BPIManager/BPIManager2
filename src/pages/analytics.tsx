@@ -195,7 +195,7 @@ export default function AnalyticsPage() {
                 />
                 <Box asChild tone="default">
                   <Button onClick={() => setEditing("new")} variant="outline">
-                    <Box as={Settings2} mr={2} h={4} w={4} />
+                    <Box as={Settings2} h={4} w={4} />
                     {t("page.analytics.setTarget")}
                   </Button>
                 </Box>
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
                     variant="outline"
                     size="sm"
                   >
-                    <Box as={Plus} mr={1} h={4} w={4} />
+                    <Box as={Plus} h={4} w={4} />
                     {t("page.analytics.addTarget")}
                   </Button>
                 </Box>

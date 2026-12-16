@@ -321,8 +321,8 @@ const TotalBpiHistoryChart = ({
 
   return (
     <Flex asChild h={105} direction="col">
-      <DashCard>
-        <Box asChild mb={4} shrink={0} align="start">
+      <DashCard gap={4}>
+        <Box asChild shrink={0} align="start">
           <CardHeader
             title={TITLE_MAP[groupBy]}
             actions={

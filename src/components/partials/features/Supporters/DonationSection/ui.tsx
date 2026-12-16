@@ -187,8 +187,8 @@ const DonationSection = () => {
           </Flex>
         </Flex>
 
-        <DashCard padding="xl">
-          <Text as="p" mb={6} textStyle="body" tone="muted" textAlign="center">
+        <DashCard gap={6} padding="xl">
+          <Text as="p" textStyle="body" tone="muted" textAlign="center">
             {t("support.otherMethods")}
           </Text>
           <Grid gap={8} cols={{ lg: 2 }}>

@@ -36,8 +36,8 @@ const UserRecommendationCardSkeleton = () => {
             </Box>
           </Flex>
         </Flex>
-        <Box w="full">
-          <Box asChild mb={2} h={2} w={7.5}>
+        <Flex direction="col" gap={2} w="full">
+          <Box asChild h={2} w={7.5}>
             <Skeleton />
           </Box>
           <Flex align="end" gap={2}>
@@ -48,15 +48,15 @@ const UserRecommendationCardSkeleton = () => {
               <Skeleton />
             </Box>
           </Flex>
-        </Box>
-        <Box w="full">
-          <Box asChild mb={2} h={2} w={10}>
+        </Flex>
+        <Flex direction="col" gap={2} w="full">
+          <Box asChild h={2} w={10}>
             <Skeleton />
           </Box>
           <Box asChild h={2.5} w="full">
             <Skeleton />
           </Box>
-        </Box>
+        </Flex>
       </Flex>
       <Box
         asChild

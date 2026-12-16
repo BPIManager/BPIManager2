@@ -230,7 +230,9 @@ const WinLossHistoryChart = ({
                     cumulative: number;
                   };
                   return (
-                    <Box
+                    <Flex
+                      direction="col"
+                      gap={1}
                       rounded="md"
                       border
                       borderColor="bpim-border"
@@ -239,7 +241,7 @@ const WinLossHistoryChart = ({
                       shadow="xl"
                       textStyle="caption"
                     >
-                      <Text as="p" textStyle="strong" tone="muted" mb={1}>
+                      <Text as="p" textStyle="strong" tone="muted">
                         {label}
                       </Text>
                       <Text
@@ -255,7 +257,7 @@ const WinLossHistoryChart = ({
                         {t("winLoss.daily")}: {d.delta > 0 ? "+" : ""}
                         {d.delta}
                       </Text>
-                    </Box>
+                    </Flex>
                   );
                 }}
                 cursor={{ stroke: "var(--bpim-overlay)" }}
@@ -324,7 +326,9 @@ const WinLossStats = ({
           const isExpanded = expandedLevels.has(lv);
 
           return (
-            <Box
+            <Flex
+              direction="col"
+              gap={3}
               key={lv}
               rounded="xl"
               border
@@ -332,7 +336,7 @@ const WinLossStats = ({
               bg="bpim-surface-2/40"
               p={4}
             >
-              <Flex mb={3} justify="between" align="center">
+              <Flex justify="between" align="center">
                 <Text textStyle="bodyStrong" tone="primary">
                   LEVEL {lv}
                 </Text>
@@ -360,7 +364,6 @@ const WinLossStats = ({
               </Flex>
 
               <Box
-                mt={3}
                 h={0.5}
                 w="full"
                 overflow="hidden"
@@ -416,7 +419,7 @@ const WinLossStats = ({
                   />
                 )}
               </>
-            </Box>
+            </Flex>
           );
         })}
       </Grid>

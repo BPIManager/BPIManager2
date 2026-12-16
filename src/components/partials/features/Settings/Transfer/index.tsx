@@ -96,14 +96,16 @@ export default function TransferUi() {
               {t("settings.transfer.dialogDesc")}
             </Text>
 
-            <Box
+            <Flex
+              direction="col"
+              gap={2}
               rounded="md"
               border
               borderColor="bpim-border"
               bg="bpim-surface-2/60"
               p={3}
             >
-              <Text mb={2} display="block" textStyle="bodyStrong" tone="muted">
+              <Text display="block" textStyle="bodyStrong" tone="muted">
                 {t("settings.transfer.migratableData")}
               </Text>
               {isChecking ? (
@@ -133,7 +135,7 @@ export default function TransferUi() {
                   {t("settings.transfer.noData")}
                 </Text>
               )}
-            </Box>
+            </Flex>
 
             <Text as="p" textStyle="bodyStrong" tone="warning">
               {t("settings.transfer.overwriteWarning")}

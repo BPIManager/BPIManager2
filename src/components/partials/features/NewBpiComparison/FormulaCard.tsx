@@ -3,6 +3,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface FormulaSongInfo {
@@ -38,13 +39,13 @@ export default function FormulaCard({
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Box asChild mb={3}>
+    <DashCard gap={3}>
+      <Box asChild>
         <CardHeader title={t("newBpi.formula.title")} />
       </Box>
       <Grid cols={{ base: 1, md: 2 }} gap={4}>
-        <div>
-          <Text as="p" mb={1} textStyle="bodyStrong" tone="primary">
+        <Flex direction="col" gap={1}>
+          <Text as="p" textStyle="bodyStrong" tone="primary">
             {t("newBpi.formula.currentTitle")}
           </Text>
           <Text
@@ -65,9 +66,9 @@ coef = ${coef}
 PGF(j) = 1 + (j/m − 0.5) / (1 − j/m)
 BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
           </Text>
-        </div>
-        <div>
-          <Text as="p" mb={1} textStyle="bodyStrong" tone="warning">
+        </Flex>
+        <Flex direction="col" gap={1}>
+          <Text as="p" textStyle="bodyStrong" tone="warning">
             {t("newBpi.formula.newTitle")}
           </Text>
           {mu !== null &&
@@ -104,7 +105,7 @@ BPI(s) = sign(z−z0) × 100 × |(z(s) − z0) / (z100 − z0)|^k　※下限−
               {t("newBpi.formula.noParam")}
             </Text>
           )}
-        </div>
+        </Flex>
       </Grid>
     </DashCard>
   );

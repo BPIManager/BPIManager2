@@ -18,8 +18,8 @@ function SongPopulationTable({
   const { t, tFormat } = useTranslation();
 
   return (
-    <DashCard>
-      <Box asChild mb={3}>
+    <DashCard gap={3}>
+      <Box asChild>
         <CardHeader
           title={title}
           actions={
@@ -121,7 +121,7 @@ function SongPopulationTable({
         </Box>
       </Box>
       {hasMore && (
-        <Box asChild mt={3} w="full" textStyle="body" tone="muted">
+        <Box asChild w="full" textStyle="body" tone="muted">
           <Button
             variant="ghost"
             size="sm"

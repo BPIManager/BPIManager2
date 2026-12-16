@@ -8,11 +8,11 @@ import Text from "@/components/ui/complex/layout/box/text";
 export const MockCurrentBpiCard = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
+    <DashCard gap={4}>
       <Text textStyle="label" tone="muted">
         {t("login.showcase.growth.cardTitle")}
       </Text>
-      <Flex mt={4} direction="row" align="end" gap={6}>
+      <Flex direction="row" align="end" gap={6}>
         <Text textStyle="hero" numeric tone="default">
           47.83
         </Text>
@@ -29,7 +29,6 @@ export const MockCurrentBpiCard = () => {
         </Flex>
       </Flex>
       <Flex
-        mt={4}
         align="center"
         gap={2}
         rounded="lg"

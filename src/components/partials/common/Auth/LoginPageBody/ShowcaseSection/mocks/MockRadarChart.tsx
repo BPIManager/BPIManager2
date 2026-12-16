@@ -19,8 +19,8 @@ export const MockRadarChart = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Box asChild mb={1}>
+    <DashCard gap={1}>
+      <Box asChild>
         <CardHeader
           title={t("login.showcase.weakness.radarTitle")}
           actions={

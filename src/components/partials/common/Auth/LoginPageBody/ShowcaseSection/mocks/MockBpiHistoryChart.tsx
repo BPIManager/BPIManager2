@@ -20,8 +20,8 @@ export const MockBpiHistoryChart = () => {
 
   return (
     <Box asChild h={65}>
-      <DashCard>
-        <Box asChild mb={3}>
+      <DashCard gap={3}>
+        <Box asChild>
           <CardHeader title={t("login.showcase.growth.chartTitle")} />
         </Box>
         <Box h={48.75}>

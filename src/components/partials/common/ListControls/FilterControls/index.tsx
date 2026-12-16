@@ -153,7 +153,9 @@ export const FilterBarContainer = ({
   const { t } = useTranslation();
   const [isSticky, setIsSticky] = useState(true);
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={2}
       px={4}
       pt={4}
       pb={2}
@@ -168,14 +170,14 @@ export const FilterBarContainer = ({
       bg="bpim-bg"
     >
       {children}
-      <Flex align="center" justify="between" h={6} mt={2}>
+      <Flex align="center" justify="between" h={6}>
         <Text textStyle="bodyStrong" tone="default">
           {totalCount.toLocaleString()}
           {t("filter.songUnit")}
         </Text>
         <FilterStickyToggle isSticky={isSticky} onToggle={setIsSticky} />
       </Flex>
-    </Box>
+    </Flex>
   );
 };
 

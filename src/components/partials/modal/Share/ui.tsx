@@ -90,7 +90,7 @@ const ShareResultModal = ({
           <Box asChild flex={1} textStyle="strong">
             <Button disabled={isSharing} onClick={handleExecute}>
               {isSharing ? (
-                <Box asChild mr={2}>
+                <Box asChild>
                   <LoadingSpinner size="sm" />
                 </Box>
               ) : null}

@@ -42,7 +42,7 @@ const SongHistoryPanel = ({
             { value: "me", label: t("common.you") },
           ]}
         />
-        <Box asChild mt={0}>
+        <Box asChild>
           <TabsContent value="subject">
             <SongHistoryTab
               songId={songId}
@@ -52,7 +52,7 @@ const SongHistoryPanel = ({
             />
           </TabsContent>
         </Box>
-        <Box asChild mt={0}>
+        <Box asChild>
           <TabsContent value="me">
             <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />
           </TabsContent>

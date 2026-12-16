@@ -75,8 +75,8 @@ const DailyBatchNotice = ({
             <Box as={Info} h={{ base: 5, md: 6 }} w={{ base: 5, md: 6 }} />
           </Flex>
 
-          <Box flex={1}>
-            <Flex mb={1} wrap="wrap" align="center" gap={3}>
+          <Flex direction="col" gap={1} flex={1}>
+            <Flex wrap="wrap" align="center" gap={3}>
               <Text textStyle="title" tone="default">
                 {dateStr}
               </Text>
@@ -103,7 +103,7 @@ const DailyBatchNotice = ({
             >
               合計{dailyBatchIds.length}回のスコア更新が記録されています。
             </Text>
-          </Box>
+          </Flex>
         </Flex>
 
         <Box

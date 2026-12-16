@@ -84,7 +84,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               >
                 {isSubmitting ? (
                   <>
-                    <Box asChild mr={2}>
+                    <Box asChild>
                       <LoadingSpinner size="sm" />
                     </Box>
                     {t("common.saving")}
@@ -382,7 +382,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   {t("settings.profile.public.desc")}
                 </Text>
                 {!formData.isPublic && (
-                  <Text mt={0.5} textStyle="bodyStrong" tone="danger">
+                  <Text textStyle="bodyStrong" tone="danger">
                     {t("settings.profile.public.warning")}
                   </Text>
                 )}

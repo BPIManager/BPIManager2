@@ -8,8 +8,8 @@ import Text from "@/components/ui/complex/layout/box/text";
 export const MockActivityCalendar = () => {
   const { t } = useTranslation();
   return (
-    <DashCard>
-      <Text as="p" mb={4} textStyle="bodyStrong" tone="muted">
+    <DashCard gap={4}>
+      <Text as="p" textStyle="bodyStrong" tone="muted">
         {t("login.showcase.dist.calendarTitle")}
       </Text>
       <Box overflow="hidden">
@@ -36,7 +36,6 @@ export const MockActivityCalendar = () => {
         </div>
       </Box>
       <Flex
-        mt={3}
         align="center"
         justify="end"
         gap={1}

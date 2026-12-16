@@ -70,7 +70,7 @@ const ApiSection = () => {
             </Text>
           </Flex>
 
-          <Text as="pre" mt={2} tone="muted">
+          <Text as="pre" tone="muted">
             {`[`}
             <br />
             {`  {`}

@@ -64,7 +64,9 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
   const d = payload[0].payload as ChartDataPoint;
 
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={2}
       minW={45}
       rounded="md"
       border
@@ -73,7 +75,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
       p={3}
       shadow="xl"
     >
-      <Text as="p" mb={2} textStyle="label" tone="muted">
+      <Text as="p" textStyle="label" tone="muted">
         {label}
       </Text>
       <Flex direction="col" gap={1}>
@@ -103,7 +105,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           value={d.min}
           color="text-bpim-success"
         />
-        <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+        <Box h="px" w="full" bg="bpim-overlay/60" />
         <Flex align="center" justify="between" gap={4}>
           <Text textStyle="label" tone="warning">
             {t("dashboard.bpiBoxStats.efficiency")}
@@ -117,7 +119,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
           {t("dashboard.songUnit")}
         </Text>
       </Flex>
-    </Box>
+    </Flex>
   );
 };
 
@@ -184,8 +186,8 @@ const BpiBoxStatsChart = ({
 
   return (
     <Flex asChild h={105} direction="col">
-      <DashCard>
-        <Box asChild mb={4} align="start">
+      <DashCard gap={4}>
+        <Box asChild align="start">
           <CardHeader
             title={TITLE_MAP[groupBy]}
             help={<BpiBoxHelpContent />}

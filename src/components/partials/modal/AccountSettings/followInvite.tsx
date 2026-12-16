@@ -104,7 +104,7 @@ export default function FollowInviteSection() {
             {isLoading ? (
               <LoadingSpinner size="sm" />
             ) : token ? (
-              <Box as={RefreshCw} mr={1} h={3} w={3} />
+              <Box as={RefreshCw} h={3} w={3} />
             ) : (
               t("settings.followInvite.issue")
             )}

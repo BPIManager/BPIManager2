@@ -126,7 +126,7 @@ const BatchSongsTable = ({
         onParamsChange={updateParams}
       />
 
-      <Flex mt={4} justify="center" pb={8}>
+      <Flex justify="center" pb={8}>
         <CustomPagination
           count={totalCount}
           pageSize={PAGE_SIZE}

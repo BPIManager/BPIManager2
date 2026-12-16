@@ -10,7 +10,7 @@ const LogsDetailContentSkeleton = () => {
       <LogNavigatorSkeleton />
 
       <Flex direction="col" gap={6}>
-        <Flex gap={2} mb={4}>
+        <Flex gap={2}>
           <Box asChild h={10} w="1/2">
             <Skeleton />
           </Box>

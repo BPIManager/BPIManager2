@@ -208,7 +208,7 @@ const CurrentBpiCard = ({
       ringColor={selectedDate ? "bpim-primary/30" : undefined}
       bg={selectedDate ? "bpim-primary/5" : undefined}
     >
-      <DashCard>
+      <DashCard gap={4}>
         <Flex align="start" justify="between">
           <Text textStyle="heading" tone="muted">
             {t("dashboard.currentBpi.label")}
@@ -249,9 +249,8 @@ const CurrentBpiCard = ({
                       </Box>
                     </Flex>
                   ) : (
-                    <Flex direction="col">
+                    <Flex gap={2} direction="col">
                       <Flex
-                        mb={2}
                         align="center"
                         gap={1.5}
                         borderB
@@ -282,7 +281,7 @@ const CurrentBpiCard = ({
           </Flex>
         </Flex>
 
-        <Flex mt={4} direction="row" align="start" gap={4}>
+        <Flex direction="row" align="start" gap={4}>
           <div>
             <Text textStyle="hero" numeric tone="default">
               {bpi.toFixed(2)}

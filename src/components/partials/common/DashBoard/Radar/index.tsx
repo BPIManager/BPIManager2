@@ -130,7 +130,7 @@ const RadarCustomTooltip = ({
         <Text as="p" textStyle="bodyStrong" tone="default">
           {data.category}
         </Text>
-        <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+        <Box h="px" w="full" bg="bpim-overlay/60" />
 
         <Flex align="center" justify="between">
           <Flex align="center" gap={2}>

@@ -174,7 +174,6 @@ const OptimizerGuide = () => {
                     p={3}
                     align="start"
                     gap={2}
-                    mt={1}
                   >
                     <Box
                       as={History}

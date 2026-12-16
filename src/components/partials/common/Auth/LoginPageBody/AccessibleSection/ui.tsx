@@ -36,11 +36,11 @@ const FeatureRow = ({
     >
       {icon}
     </Flex>
-    <Flex direction="col">
+    <Flex gap={0.5} direction="col">
       <Text textStyle="heading" tone="default">
         {title}
       </Text>
-      <Text mt={0.5} textStyle="body" prose tone="muted">
+      <Text textStyle="body" prose tone="muted">
         {description}
       </Text>
     </Flex>

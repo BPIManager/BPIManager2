@@ -49,8 +49,8 @@ const SongHistoryView = ({
           `Ver.${version}`;
 
         return (
-          <Flex key={version} direction="col">
-            <Flex mb={3} align="center" gap={4} px={1}>
+          <Flex gap={3} key={version} direction="col">
+            <Flex align="center" gap={4} px={1}>
               <Text textStyle="label" tone="muted">
                 {displayTitle}
               </Text>

@@ -10,14 +10,13 @@ const BpiBoxHelpContent = () => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <section>
+      <Flex as="section" direction="col" gap={1}>
         <Text
           as="p"
           textStyle="strong"
           tone="primary"
           borderB
           borderColor="bpim-primary/30"
-          mb={1}
         >
           {t("dashboard.bpiBoxStats.help.scopeTitle")}
         </Text>
@@ -28,16 +27,15 @@ const BpiBoxHelpContent = () => {
           </Text>
           {t("dashboard.bpiBoxStats.help.scopeAfter")}
         </p>
-      </section>
+      </Flex>
 
-      <section>
+      <Flex as="section" direction="col" gap={1}>
         <Text
           as="p"
           textStyle="strong"
           tone="primary"
           borderB
           borderColor="bpim-primary/30"
-          mb={1}
         >
           {t("dashboard.bpiBoxStats.help.itemsTitle")}
         </Text>
@@ -103,7 +101,7 @@ const BpiBoxHelpContent = () => {
             : {t("dashboard.bpiBoxStats.help.minMaxDesc")}
           </li>
         </Flex>
-      </section>
+      </Flex>
 
       <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>

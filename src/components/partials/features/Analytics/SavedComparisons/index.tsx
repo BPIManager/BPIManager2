@@ -82,7 +82,7 @@ const SavedComparisonsActions = ({
           disabled={targets.length === 0}
           onClick={() => setSaveOpen(true)}
         >
-          <Box as={BookmarkPlus} mr={1} h={4} w={4} />
+          <Box as={BookmarkPlus} h={4} w={4} />
           {t("analytics.saved.save")}
         </Button>
       </Box>
@@ -93,7 +93,7 @@ const SavedComparisonsActions = ({
           size="sm"
           onClick={() => setListOpen(true)}
         >
-          <Box as={FolderOpen} mr={1} h={4} w={4} />
+          <Box as={FolderOpen} h={4} w={4} />
           {t("analytics.saved.open")}
         </Button>
       </Box>

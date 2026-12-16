@@ -19,8 +19,8 @@ function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
   const { t } = useTranslation();
   return (
     <Flex asChild h={80} direction="col">
-      <DashCard>
-        <Box asChild mb={3} shrink={0}>
+      <DashCard gap={3}>
+        <Box asChild shrink={0}>
           <CardHeader title={t("siteInfo.arenaRank.title")} />
         </Box>
         <Box flex={1} minH={0}>

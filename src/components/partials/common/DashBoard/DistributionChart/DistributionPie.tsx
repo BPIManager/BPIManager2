@@ -28,7 +28,9 @@ const PieTooltipContent = ({
   const action = rawLabel !== undefined ? getAction?.(rawLabel) : undefined;
   const percent = total > 0 ? (value / total) * 100 : 0;
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={1}
       rounded="md"
       border
       borderColor="bpim-border"
@@ -47,7 +49,6 @@ const PieTooltipContent = ({
           as="button"
           type="button"
           onClick={action.onClick}
-          mt={1}
           display="block"
           w="full"
           rounded="md"
@@ -62,7 +63,7 @@ const PieTooltipContent = ({
           {action.label}
         </Box>
       )}
-    </Box>
+    </Flex>
   );
 };
 

@@ -45,11 +45,11 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
     >
       <DashCard>
         <Flex flex={1} direction="col" gap={3}>
-          <div>
+          <Flex direction="col" gap={1.5}>
             <Text as="p" textStyle="title" tone="default">
               {song.title}
             </Text>
-            <Flex mt={1.5} wrap="wrap" align="center" gap={2}>
+            <Flex wrap="wrap" align="center" gap={2}>
               <DifficultyBadge
                 difficulty={song.difficulty}
                 level={song.difficultyLevel}
@@ -142,10 +142,12 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 YouTube
               </Flex>
             </Flex>
-          </div>
+          </Flex>
 
           <Grid cols={2} gap={2} textStyle="body">
-            <Box
+            <Flex
+              direction="col"
+              gap={0.5}
               rounded="lg"
               border
               borderColor="bpim-border"
@@ -156,11 +158,13 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
               <Text as="p" textStyle="label" tone="muted">
                 Notes
               </Text>
-              <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
+              <Text as="p" textStyle="strong" numeric tone="default">
                 {song.notes}
               </Text>
-            </Box>
-            <Box
+            </Flex>
+            <Flex
+              direction="col"
+              gap={0.5}
               rounded="lg"
               border
               borderColor="bpim-border"
@@ -171,12 +175,14 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
               <Text as="p" textStyle="label" tone="muted">
                 BPM
               </Text>
-              <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
+              <Text as="p" textStyle="strong" numeric tone="default">
                 {song.bpm}
               </Text>
-            </Box>
+            </Flex>
             {song.wrScore && (
-              <Box
+              <Flex
+                direction="col"
+                gap={0.5}
                 rounded="lg"
                 border
                 borderColor="bpim-border"
@@ -187,13 +193,15 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 <Text as="p" textStyle="label" tone="muted">
                   WR Score
                 </Text>
-                <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
+                <Text as="p" textStyle="strong" numeric tone="default">
                   {song.wrScore}
                 </Text>
-              </Box>
+              </Flex>
             )}
             {song.kaidenAvg && (
-              <Box
+              <Flex
+                direction="col"
+                gap={0.5}
                 rounded="lg"
                 border
                 borderColor="bpim-border"
@@ -204,10 +212,10 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 <Text as="p" textStyle="label" tone="muted">
                   皆伝平均
                 </Text>
-                <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
+                <Text as="p" textStyle="strong" numeric tone="default">
                   {song.kaidenAvg}
                 </Text>
-              </Box>
+              </Flex>
             )}
           </Grid>
         </Flex>

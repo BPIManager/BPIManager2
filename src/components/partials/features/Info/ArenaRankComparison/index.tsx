@@ -49,8 +49,8 @@ function ArenaRankComparison({
   );
 
   return (
-    <DashCard>
-      <Box asChild mb={3}>
+    <DashCard gap={3}>
+      <Box asChild>
         <CardHeader
           title={t("siteInfo.arenaRank.title")}
           actions={
@@ -212,7 +212,6 @@ function ArenaRankComparison({
         py={2}
         textStyle="body"
         tone="muted"
-        mt={2}
       >
         <Box asChild shrink={0}>
           <AlertCircleIcon size={12} />

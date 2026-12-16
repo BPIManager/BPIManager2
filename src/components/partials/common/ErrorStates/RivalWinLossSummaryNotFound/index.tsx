@@ -11,7 +11,7 @@ const RivalWinLossSummaryNotFound = () => {
   const { t } = useTranslation();
   return (
     <Flex asChild direction="col" align="center" justify="center" gap={4} p={8}>
-      <DashCard>
+      <DashCard gap={2}>
         <Box as={UserPlus} h={10} w={10} tone="muted" />
         <Flex direction="col" align="center" gap={1} textAlign="center">
           <Text as="p" textStyle="strong" tone="default">
@@ -23,7 +23,6 @@ const RivalWinLossSummaryNotFound = () => {
         </Flex>
         <Box
           asChild
-          mt={2}
           borderColor="yellow-500/50"
           bg="yellow-500/10"
           tone="warning"

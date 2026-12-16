@@ -110,7 +110,7 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
   }, [currentSeries, newSeries, userPoint]);
 
   return (
-    <div>
+    <Flex direction="col" gap={2}>
       <ResponsiveContainer width="100%" height={360}>
         <LineChart margin={{ top: 10, right: 20, bottom: 30, left: 10 }}>
           <CartesianGrid
@@ -201,7 +201,6 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
         </LineChart>
       </ResponsiveContainer>
       <Flex
-        mt={2}
         wrap="wrap"
         align="center"
         gapX={4}
@@ -235,6 +234,6 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
           </Flex>
         )}
       </Flex>
-    </div>
+    </Flex>
   );
 }

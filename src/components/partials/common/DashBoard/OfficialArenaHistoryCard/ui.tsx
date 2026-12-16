@@ -43,7 +43,9 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   return (
     <Grid mb={4} cols={3} gap={2}>
       {items.map(({ label, value }) => (
-        <Box
+        <Flex
+          direction="col"
+          gap={0.5}
           key={label}
           rounded="lg"
           border
@@ -56,10 +58,10 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
           <Text as="p" textStyle="caption" tone="muted">
             {label}
           </Text>
-          <Text as="p" mt={0.5} textStyle="heading" tone="default">
+          <Text as="p" textStyle="heading" tone="default">
             {value}
           </Text>
-        </Box>
+        </Flex>
       ))}
     </Grid>
   );
@@ -140,8 +142,8 @@ const OfficialArenaHistoryCardUI = ({
   ];
 
   return (
-    <DashCard>
-      <Flex mb={3} align="center" justify="between">
+    <DashCard gap={4}>
+      <Flex align="center" justify="between">
         <Flex align="center" gap={2}>
           <Text as="p" textStyle="heading" tone="default">
             {t("dashboard.arenaHistory.title")}
@@ -185,7 +187,7 @@ const OfficialArenaHistoryCardUI = ({
       </Flex>
 
       {selectedEvent && (
-        <Flex mb={4} align="center" justify="between">
+        <Flex align="center" justify="between">
           <Text as="p" textStyle="caption" tone="muted">
             {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
             {" 〜 "}
@@ -205,8 +207,9 @@ const OfficialArenaHistoryCardUI = ({
       )}
 
       {isUpcoming && countdown && (
-        <Box
-          mb={5}
+        <Flex
+          direction="col"
+          gap={2}
           rounded="xl"
           border
           borderColor="bpim-primary/20"
@@ -215,7 +218,7 @@ const OfficialArenaHistoryCardUI = ({
           py={4}
           textAlign="center"
         >
-          <Text as="p" mb={2} textStyle="label" tone="primary">
+          <Text as="p" textStyle="label" tone="primary">
             {t("dashboard.arenaHistory.countdown.until").replace(
               "{n}",
               String(selectedEvent?.round ?? ""),
@@ -257,7 +260,7 @@ const OfficialArenaHistoryCardUI = ({
               </Flex>
             ))}
           </Flex>
-        </Box>
+        </Flex>
       )}
 
       {!isUpcoming && hasNoData && !dataLoading && (

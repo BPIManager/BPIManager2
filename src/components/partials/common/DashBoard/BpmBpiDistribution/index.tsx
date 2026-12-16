@@ -74,8 +74,8 @@ const BpmBpiDistributionSection = ({
   if (!myDist || myDist.length === 0) return null;
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader
           title={t("dashboard.bpmBpi.title")}
           actions={

@@ -28,8 +28,8 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
   const visibleItems = showAll ? rivals : rivals.slice(0, displayCount);
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader title={t("dashboard.rivals.title")} />
       </Box>
 
@@ -48,7 +48,6 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
       {hasMore && (
         <Flex
           asChild
-          mt={4}
           w="full"
           align="center"
           justify="center"

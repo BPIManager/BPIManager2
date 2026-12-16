@@ -55,9 +55,8 @@ export const ContributionList = ({
   tFormat,
 }: ContributionListProps) => {
   return (
-    <Box px={4} pb={4} pt={1}>
+    <Flex direction="col" gap={2} px={4} pb={4} pt={1}>
       <Flex
-        mb={2}
         wrap="wrap"
         align="center"
         justify="between"
@@ -158,14 +157,14 @@ export const ContributionList = ({
                 px={3}
                 py={2}
               >
-                <Box minW={0} flex={1}>
+                <Flex direction="col" gap={0.5} minW={0} flex={1}>
                   <Text as="p" truncate textStyle="bodyStrong" tone="default">
                     {step.title}
                   </Text>
                   <Text as="p" textStyle="body" tone="muted">
                     {step.date}
                   </Text>
-                  <Text as="p" mt={0.5} textStyle="body" numeric tone="muted">
+                  <Text as="p" textStyle="body" numeric tone="muted">
                     {ratchetedLabel} {step.bestAfter.toFixed(2)}
                     {step.bestDelta != null && step.bestDelta !== 0 && (
                       <Text
@@ -181,7 +180,6 @@ export const ContributionList = ({
                   {step.skillAfter != null && (
                     <Text
                       as="p"
-                      mt={0.5}
                       textStyle="body"
                       numeric
                       style={{ color: SKILL_COLOR }}
@@ -199,7 +197,7 @@ export const ContributionList = ({
                       )}
                     </Text>
                   )}
-                </Box>
+                </Flex>
                 <Flex shrink={0} direction="col" align="end" gap={1}>
                   {step.newExScore !== undefined &&
                     step.newBpi !== undefined && (
@@ -268,6 +266,6 @@ export const ContributionList = ({
           )}
         </Flex>
       )}
-    </Box>
+    </Flex>
   );
 };

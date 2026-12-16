@@ -41,8 +41,8 @@ function WeekdayChart({
 
   return (
     <Flex asChild h={80} direction="col">
-      <DashCard>
-        <Box asChild mb={3} shrink={0}>
+      <DashCard gap={3}>
+        <Box asChild shrink={0}>
           <CardHeader
             title={t("siteInfo.weekday.title")}
             actions={

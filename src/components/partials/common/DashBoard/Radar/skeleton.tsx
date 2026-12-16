@@ -6,8 +6,8 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 
 const RadarSkeleton = () => {
   return (
-    <DashCard>
-      <Box asChild mb={4} h={3.5} w={25}>
+    <DashCard gap={4}>
+      <Box asChild h={3.5} w={25}>
         <Skeleton />
       </Box>
 

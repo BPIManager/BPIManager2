@@ -34,7 +34,9 @@ const ScatterTooltip = ({
   const d = payload[0].payload;
   const diff = d.userBpi - d.bpi;
   return (
-    <Box
+    <Flex
+      direction="col"
+      gap={1}
       rounded="lg"
       border
       borderColor="bpim-border"
@@ -50,7 +52,7 @@ const ScatterTooltip = ({
       <Text as="p" tone="muted">
         {d.difficulty}
       </Text>
-      <Text as="p" mt={1} numeric tone="muted">
+      <Text as="p" numeric tone="muted">
         {xLabel}: <Text tone="default">{d.bpi.toFixed(2)}</Text>
       </Text>
       <Text as="p" numeric tone="muted">
@@ -65,7 +67,7 @@ const ScatterTooltip = ({
         {t("scatter.diff")}: {diff >= 0 ? "+" : ""}
         {diff.toFixed(2)}
       </Text>
-    </Box>
+    </Flex>
   );
 };
 

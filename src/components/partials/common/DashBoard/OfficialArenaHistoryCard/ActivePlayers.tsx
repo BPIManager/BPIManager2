@@ -31,8 +31,8 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
   const { t } = useTranslation();
 
   return (
-    <Box mt={3}>
-      <Flex mb={1.5} align="center" justify="between">
+    <Flex direction="col" gap={1.5} mt={3}>
+      <Flex align="center" justify="between">
         <Flex align="center" gap={2}>
           <Text textStyle="label" tone="muted">
             {t("dashboard.arenaHistory.active.title")}
@@ -80,7 +80,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           );
         })}
       </Grid>
-    </Box>
+    </Flex>
   );
 }
 

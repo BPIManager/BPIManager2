@@ -49,7 +49,7 @@ const BpiScaleBar = () => {
   ];
 
   return (
-    <Box w="full">
+    <Flex direction="col" gap={2} w="full">
       <Flex h={5} w="full" overflow="hidden" rounded="full">
         {BPI_SEGMENTS.map(({ from, to }, i) => {
           const width = ((to - from) / BPI_SCALE_RANGE) * 100;
@@ -64,7 +64,7 @@ const BpiScaleBar = () => {
         })}
       </Flex>
 
-      <Box position="relative" mt={2} h={9}>
+      <Box position="relative" h={9}>
         {BPI_MILESTONES.map(({ bpi, label, color }) => {
           const leftPct = ((bpi - -15) / BPI_SCALE_RANGE) * 100;
           const isRight = leftPct > 85;
@@ -93,7 +93,7 @@ const BpiScaleBar = () => {
           );
         })}
       </Box>
-    </Box>
+    </Flex>
   );
 };
 
@@ -102,16 +102,16 @@ const BpiCurveChart = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Flex mb={3} align="start" justify="between">
-        <div>
+    <DashCard gap={3}>
+      <Flex align="start" justify="between">
+        <Flex direction="col" gap={0.5}>
           <Text as="h4" textStyle="bodyStrong" tone="muted">
             {t("login.bpi.desc.title")}
           </Text>
-          <Text as="p" mt={0.5} textStyle="caption" tone="muted">
+          <Text as="p" textStyle="caption" tone="muted">
             {t("login.bpi.desc.sub")}
           </Text>
-        </div>
+        </Flex>
       </Flex>
 
       <Box h={45}>
@@ -190,7 +190,7 @@ const BpiCurveChart = () => {
         </ResponsiveContainer>
       </Box>
 
-      <Flex mt={2} align="center" gap={4} textStyle="caption">
+      <Flex align="center" gap={4} textStyle="caption">
         <Flex align="center" gap={1.5}>
           <Box
             h="px"
@@ -214,7 +214,6 @@ const BpiCurveChart = () => {
       </Flex>
 
       <Flex
-        mt={3}
         wrap="wrap"
         align="center"
         gapX={4}
@@ -256,14 +255,14 @@ const BpiExplainSection = () => {
 
   return (
     <Flex direction="col" gap={8}>
-      <Box textAlign="center">
+      <Flex direction="col" gap={2} textAlign="center">
         <Text textStyle="bodyStrong" tone="primary">
           {t("login.bpi.visualize")}
         </Text>
-        <Text as="h2" mt={2} textStyle="display" tone="default">
+        <Text as="h2" textStyle="display" tone="default">
           {t("login.bpi.title")}
         </Text>
-      </Box>
+      </Flex>
 
       <BpiScaleBar />
 

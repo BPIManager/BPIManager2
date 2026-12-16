@@ -237,7 +237,7 @@ function OAuthClientContent() {
             {isLoading ? (
               <LoadingSpinner size="sm" />
             ) : clientInfo?.exists ? (
-              <Box as={RefreshCw} mr={1} h={3} w={3} />
+              <Box as={RefreshCw} h={3} w={3} />
             ) : null}
             {clientInfo?.exists
               ? t("settings.oauthClient.reissue")
@@ -252,7 +252,7 @@ function OAuthClientContent() {
               disabled={isLoading}
               onClick={() => setIsDeleteConfirmOpen(true)}
             >
-              <Box as={Trash2} mr={1} h={3} w={3} />
+              <Box as={Trash2} h={3} w={3} />
               {t("settings.oauthClient.delete")}
             </Button>
           </Box>

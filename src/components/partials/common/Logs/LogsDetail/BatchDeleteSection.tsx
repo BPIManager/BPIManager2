@@ -30,7 +30,7 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
           size="sm"
           onClick={() => setIsOpen(true)}
         >
-          <Box as={Trash2Icon} mr={2} h={4} w={4} />
+          <Box as={Trash2Icon} h={4} w={4} />
           {t("logs.detail.delete.button")}
         </Button>
       </Flex>

@@ -22,8 +22,8 @@ export const MockAaaTable = () => {
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <Box asChild mb={4}>
+    <DashCard gap={4}>
+      <Box asChild>
         <CardHeader title={t("login.showcase.aaa.chartTitle")} />
       </Box>
       <Grid cols={{ base: 2, sm: 3 }} gap={2}>
