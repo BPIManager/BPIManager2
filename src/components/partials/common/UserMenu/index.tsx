@@ -49,15 +49,7 @@ const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
     tone={danger ? "danger" : "default"}
   >
     <span>{label}</span>
-    <Box
-      as={ChevronRight}
-      h={3}
-      w={3}
-      opacity={40}
-      transition="transform"
-      duration={150}
-      _groupHover={{ translateX: 0.5, opacity: 80 }}
-    />
+    <Box as={ChevronRight} h={3} w={3} dim="strong" />
   </Surface>
 );
 
@@ -98,29 +90,21 @@ const UserMenu = () => {
     <>
       <Popover open={popoverOpen} onOpenChange={setPopoverOpenAndResetView}>
         <PopoverTrigger asChild>
-          <Box
-            as="button"
-            cursor="pointer"
-            rounded="full"
-            outline="none"
-            ringOffset={2}
-            ringOffsetColor="bpim-surface"
-            _focusVisible={{ ring: 2, ringColor: "bpim-primary" }}
-          >
+          <Button variant="ghost" size="icon" shape="pill">
             <Box asChild h={8} w={8}>
               <Avatar>
                 <AvatarImage
                   src={user?.profileImage || ""}
                   alt={user?.userName || "User"}
                 />
-                <Box asChild bg="bpim-overlay" textStyle="body" tone="default">
+                <Box asChild textStyle="body" tone="default">
                   <AvatarFallback>
                     {user?.userName?.slice(0, 2) || "U"}
                   </AvatarFallback>
                 </Box>
               </Avatar>
             </Box>
-          </Box>
+          </Button>
         </PopoverTrigger>
 
         <Box

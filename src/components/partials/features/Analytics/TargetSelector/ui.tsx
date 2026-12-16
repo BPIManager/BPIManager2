@@ -137,7 +137,7 @@ export const RivalPickList = ({
       <Flex maxH={72} direction="col" gap={2} overflowY="auto" padR="xs">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <Box asChild key={i} h={16} w="full" bg="bpim-surface">
+            <Box asChild key={i} h={16} w="full">
               <Skeleton shape="card" />
             </Box>
           ))
@@ -312,29 +312,19 @@ const OptionButton = ({
   disabled?: boolean;
   onClick: () => void;
 }) => (
-  <Flex
+  <Surface
     as="button"
     onClick={onClick}
     disabled={disabled}
     align="center"
     justify="between"
-    rounded="xl"
-    border={2}
     padX="lg"
     padY="md"
     textAlign="left"
-    transition="all"
-    pointerEvents={disabled ? "none" : undefined}
-    cursor={disabled ? "not-allowed" : undefined}
-    borderColor={selected ? "bpim-primary" : "bpim-border"}
-    opacity={disabled ? 40 : undefined}
-    bg="bpim-surface"
-    shadow={selected ? "[0_0_0_3px]" : undefined}
-    shadowColor={selected ? "bpim-primary/20" : undefined}
-    _hover={{
-      scale: disabled ? 100 : "[1.01]",
-      borderColor: selected ? undefined : "bpim-primary/50",
-    }}
+    variant="raised"
+    interactive
+    selected={selected}
+    display="flex"
   >
     <Flex align="baseline" gap={2}>
       <Text textStyle="heading" tone="default">
@@ -351,7 +341,7 @@ const OptionButton = ({
     ) : (
       selected && <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
     )}
-  </Flex>
+  </Surface>
 );
 
 export const TopRankerAreaStep = ({

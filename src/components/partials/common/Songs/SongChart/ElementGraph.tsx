@@ -1,6 +1,5 @@
 import { memo, useCallback, useState, type MouseEvent } from "react";
 import { ELEMENT_LABELS, STRONG, type ElementId } from "@bpim/chart-detect";
-import { ChevronDown } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -8,10 +7,13 @@ import {
 } from "@/components/ui/collapsible";
 import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
 import type { ChartElements } from "@/services/swr/songs/chart";
+import DisclosureChevron from "@/components/ui/complex/navigation/disclosure-chevron/disclosure-chevron";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import { Button } from "@/components/ui/button";
 
 interface ElementGraphProps {
   elements: ChartElements;
@@ -76,33 +78,14 @@ function ElementGraph({
       </Text>
       <Collapsible>
         <Box rule="top">{order.filter(isTop).map(row)}</Box>
-        <Flex
-          asChild
-          group
-          h={9}
-          w="full"
-          align="center"
-          gap={1.5}
-          rounded="md"
-          padX="xs"
-          textStyle="bodyStrong"
-          tone="muted"
-          transition="colors"
-          _hover={{ color: "bpim-text" }}
-          _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-        >
-          <CollapsibleTrigger>
-            ほかの要素 {rest.length}
-            <Box
-              as={ChevronDown}
-              h={4}
-              w={4}
-              shrink={0}
-              _groupOpen={{ rotate: 180 }}
-              aria-hidden
-            />
-          </CollapsibleTrigger>
-        </Flex>
+        <CollapsibleTrigger asChild>
+          <Box asChild group w="full" justify="start" tone="muted">
+            <Button variant="ghost" size="sm">
+              ほかの要素 {rest.length}
+              <DisclosureChevron />
+            </Button>
+          </Box>
+        </CollapsibleTrigger>
         <Box asChild rule="top">
           <CollapsibleContent>{rest.map(row)}</CollapsibleContent>
         </Box>
@@ -147,7 +130,7 @@ const Row = memo(function Row({
       align="center"
       gap={2}
     >
-      <Flex
+      <Surface
         as="button"
         type="button"
         aria-pressed={slot >= 0}
@@ -155,25 +138,25 @@ const Row = memo(function Row({
         h={9}
         align="center"
         gap={2}
-        rounded="md"
         padX="xs"
         textAlign="left"
         textStyle={slot >= 0 ? "bodyStrong" : "body"}
         tone="default"
-        _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
+        variant="ghost"
+        interactive
+        display="flex"
       >
-        <Text
+        <Swatch
           h={3}
           w={3}
           shrink={0}
-          rounded="xs"
-          border
-          borderColor={color?.bg == null ? "bpim-muted" : undefined}
           className={color?.bg}
           aria-hidden
+          paint={color?.bg == null ? "track" : "data"}
+          shape="bar"
         />
         {ELEMENT_LABELS[element]}
-      </Flex>
+      </Surface>
       <Box asChild h={9} w="full" cursor="pointer">
         <svg
           viewBox={`0 0 ${n} 100`}

@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Badge } from "@/components/ui/badge";
 
 interface SongNoteCardProps {
   note: SongNote;
@@ -58,22 +59,12 @@ function SongNoteCard({
     <Flex asChild direction="col" gap={2}>
       <DashCard padding="sm">
         {spot && onSpot && (
-          <Box
-            as="button"
-            type="button"
-            onClick={() => onSpot(spot)}
-            self="start"
-            rounded="md"
-            bg="bpim-info/20"
-            padX="sm"
-            padY="xs"
-            textStyle="bodyStrong"
-            tone="info"
-            transition="colors"
-            _hover={{ bg: "bpim-info/40" }}
-            _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-          >
-            {formatSpot(spot)}
+          <Box asChild self="start">
+            <Badge asChild variant="info">
+              <button type="button" onClick={() => onSpot(spot)}>
+                {formatSpot(spot)}
+              </button>
+            </Badge>
           </Box>
         )}
         {isEditing ? (
@@ -144,25 +135,16 @@ function SongNoteCard({
           </Flex>
 
           <Flex align="center" gap={1}>
-            <Flex
-              as="button"
+            <Button
               onClick={isLoggedIn ? onToggleUpvote : undefined}
               disabled={!isLoggedIn}
-              align="center"
-              gap={1}
-              rounded="full"
-              padX="sm"
-              padY="xs"
-              textStyle="bodyStrong"
-              tone={note.upvoted ? "primary" : "muted"}
-              transition="colors"
-              bg={note.upvoted ? "bpim-primary/20" : undefined}
-              _hover={{ color: note.upvoted ? undefined : "bpim-text" }}
-              _disabled={{ opacity: note.upvoted ? undefined : 40 }}
+              variant={note.upvoted ? "soft" : "ghost"}
+              size="xs"
+              shape="pill"
             >
-              <Box as={ThumbsUp} h={3} w={3} />
+              <ThumbsUp aria-hidden />
               <span>{note.upvoteCount}</span>
-            </Flex>
+            </Button>
 
             {edit && note.editable && !isEditing && (
               <>

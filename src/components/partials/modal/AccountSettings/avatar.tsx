@@ -35,7 +35,7 @@ const AvatarSection = ({
             <Box asChild objectFit="cover">
               <AvatarImage src={image} alt="Avatar Preview" />
             </Box>
-            <Box asChild bg="bpim-surface-2" textStyle="body" tone="muted">
+            <Box asChild textStyle="body" tone="muted">
               <AvatarFallback>Preview</AvatarFallback>
             </Box>
           </Avatar>

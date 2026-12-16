@@ -31,6 +31,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -92,23 +93,20 @@ const SavedMemoList = ({
 
       <Flex w="full" direction="col" gap={2}>
         {memos.length > 0 && visibleGoals.length === 0 && (
-          <Text
-            as="p"
+          <Surface
             textStyle="body"
             tone="subtle"
             textAlign="center"
-            padY="2xl"
-            border
-            borderStyle="dashed"
-            borderColor="bpim-border"
-            rounded="lg"
+            as="p"
+            variant="dashed"
+            padding="xl"
           >
             {t("optimizer.memo.noMatch")}
-          </Text>
+          </Surface>
         )}
         {memos.length === 0 && <OptimizerIntro />}
         {visibleGoals.map(({ memo, steps, isAchieved }) => (
-          <Flex
+          <Surface
             key={memo.reportId}
             {...clickableProps(() =>
               router.push(`/optimizer/${memo.reportId}`),
@@ -116,13 +114,10 @@ const SavedMemoList = ({
             cursor="pointer"
             direction="col"
             gap={2}
-            rounded="lg"
-            border
-            borderColor="bpim-border"
-            bg="bpim-bg"
-            pad="md"
-            transition="colors"
-            _hover={{ borderColor: "bpim-primary/40" }}
+            variant="sunken"
+            padding="md"
+            interactive
+            display="flex"
           >
             <Flex align="center" gap={2}>
               <GoalMeta memo={memo} />
@@ -181,7 +176,7 @@ const SavedMemoList = ({
                 </Box>
               </Flex>
             )}
-          </Flex>
+          </Surface>
         ))}
       </Flex>
 

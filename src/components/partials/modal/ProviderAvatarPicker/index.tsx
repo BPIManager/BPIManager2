@@ -154,7 +154,7 @@ function PickerBody({
             <Box asChild objectFit="cover">
               <AvatarImage src={active?.url} alt="" />
             </Box>
-            <Box asChild bg="bpim-surface-2" textStyle="body" tone="muted">
+            <Box asChild textStyle="body" tone="muted">
               <AvatarFallback>
                 {t("settings.profile.avatar.picker.preview")}
               </AvatarFallback>
@@ -195,12 +195,7 @@ function PickerBody({
                   <Box asChild objectFit="cover">
                     <AvatarImage src={c.url} alt="" />
                   </Box>
-                  <Box
-                    asChild
-                    bg="bpim-surface-2"
-                    textStyle="caption"
-                    tone="muted"
-                  >
+                  <Box asChild textStyle="caption" tone="muted">
                     <AvatarFallback>{t(c.labelKey)}</AvatarFallback>
                   </Box>
                 </Avatar>

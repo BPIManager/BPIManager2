@@ -4,7 +4,7 @@ import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
+import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
@@ -52,59 +52,14 @@ const UserRecommendationCard = ({
   const diff = displayValue - viewerCompareValue;
   const isTarget = diff > 0;
   const roleIcon = user.role ? ROLE_ICON[user.role.role] : null;
-  const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <Flex
-      as="button"
+    <UserCardFrame
       onClick={onClick}
-      group
-      position="relative"
-      w="full"
-      direction="row"
-      align="stretch"
-      justify="between"
-      gap={{ base: 3, md: 6 }}
-      overflow="hidden"
-      rounded="2xl"
-      border
-      pad={{ base: "md", md: "lg" }}
-      textAlign="left"
-      transition="all"
-      duration={300}
-      bg="bpim-bg/80"
-      borderColor={!user.role ? "bpim-border" : undefined}
-      _hover={{
-        translateY: -1,
-        bg: "bpim-surface-2/90",
-        borderColor: !user.role ? "bpim-border" : undefined,
-      }}
-      className={user.role ? getRoleCardStyle(user.role) : undefined}
+      stripeColor={getBpiColorStyle(user.totalBpi).bg}
+      role={user.role?.role}
+      roleIcon={roleIcon ?? undefined}
     >
-      <Box
-        position="absolute"
-        left={0}
-        top={0}
-        bottom={0}
-        w={1}
-        dim="light"
-        style={{ backgroundColor: getBpiColorStyle(user.totalBpi).bg }}
-      />
-      {RoleIcon && (
-        <Box
-          asChild
-          position="absolute"
-          bottom={2}
-          right={2}
-          h={16}
-          w={16}
-          opacity="[0.07]"
-          pointerEvents="none"
-        >
-          <RoleIcon className={roleIcon!.color} />
-        </Box>
-      )}
-
       <Flex
         flex={1}
         direction="col"
@@ -204,7 +159,7 @@ const UserRecommendationCard = ({
           isMini={true}
         />
       </Surface>
-    </Flex>
+    </UserCardFrame>
   );
 };
 

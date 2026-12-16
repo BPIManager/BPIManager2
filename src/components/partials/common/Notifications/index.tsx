@@ -16,6 +16,7 @@ import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
+import CountBadge from "@/components/ui/complex/feedback/count-badge/count-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -72,40 +73,11 @@ const NotificationBell = () => {
               }
             >
               <Bell size={20} />
-              {unreadCount > 0 && (
-                <Flex
-                  as="span"
-                  position="absolute"
-                  top={-0.5}
-                  right={-0.5}
-                  h={4.5}
-                  minW={4.5}
-                  align="center"
-                  justify="center"
-                  rounded="full"
-                  bg="bpim-danger"
-                  padX="xs"
-                  textStyle="label"
-                  numeric
-                  tone="default"
-                  ring={2}
-                  ringColor="bpim-bg"
-                >
-                  {unreadCount > 99 ? "99+" : unreadCount}
-                </Flex>
-              )}
+              <CountBadge count={unreadCount} tone="danger" />
             </Button>
           </Box>
         </PopoverTrigger>
-        <Box
-          asChild
-          w={87.5}
-          overflow="hidden"
-          borderColor="bpim-border"
-          bg="bpim-surface-2"
-          pad="none"
-          shadow="2xl"
-        >
+        <Box asChild w={87.5} overflow="hidden" pad="none">
           <PopoverContent align="end">
             <Box asChild w="full">
               <Tabs
@@ -191,12 +163,7 @@ const NotificationBell = () => {
                 </Box>
                 {canManagePermissions &&
                   (activeTab === "requests" || activeTab === "follow") && (
-                    <Box
-                      borderT
-                      borderColor="bpim-border"
-                      bg="bpim-bg/50"
-                      pad="xs"
-                    >
+                    <Box pad="xs" rule="top">
                       <Box
                         asChild
                         h={8}

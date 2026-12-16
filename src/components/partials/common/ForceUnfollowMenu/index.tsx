@@ -69,13 +69,7 @@ const ForceUnfollowMenu = ({
             </Button>
           </Box>
         </PopoverTrigger>
-        <Box
-          asChild
-          w="auto"
-          borderColor="bpim-border"
-          bg="bpim-surface-2"
-          pad="xs"
-        >
+        <Box asChild w="auto" pad="xs">
           <PopoverContent align="end">
             <Surface
               display="flex"

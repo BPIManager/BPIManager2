@@ -81,7 +81,7 @@ const ListMultiSelect = ({
           </Button>
         </Box>
       </PopoverTrigger>
-      <Box asChild w={48} borderColor="bpim-border" bg="bpim-bg" pad="xs">
+      <Box asChild w={48} pad="xs">
         <PopoverContent align="end">
           {lists.length === 0 ? (
             <Box pad="sm" textStyle="body" tone="muted">

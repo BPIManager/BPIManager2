@@ -74,6 +74,9 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
+/** 自分の値の列。左に主色の線を引いて他の列と分ける */
+const MINE = "border-l border-bpim-primary/30 text-center";
+
 // 横にスクロールしても左端の列を留める
 const STICKY_START =
   "sticky left-0 bg-bpim-bg shadow-[2px_0_5px_rgba(0,0,0,0.3)]";
@@ -82,12 +85,15 @@ function TableHead({
   className,
   sticky = false,
   sortable = false,
+  mine = false,
   ...props
 }: React.ComponentProps<"th"> & {
   /** 左端の列を留める */
   sticky?: boolean;
   /** 押すと並べ替える見出し */
   sortable?: boolean;
+  /** 自分の値の列 */
+  mine?: boolean;
 }) {
   return (
     <th
@@ -96,6 +102,7 @@ function TableHead({
         "h-9 px-2 text-left align-middle text-2xs font-bold whitespace-nowrap text-bpim-muted [&:has([role=checkbox])]:pr-0",
         sticky && cn(STICKY_START, "z-30"),
         sortable && "cursor-pointer transition-colors hover:text-bpim-text",
+        mine && cn(MINE, "bg-bpim-primary/5 text-bpim-primary"),
         className,
       )}
       {...props}
@@ -106,10 +113,13 @@ function TableHead({
 function TableCell({
   className,
   sticky = false,
+  mine = false,
   ...props
 }: React.ComponentProps<"td"> & {
   /** 左端の列を留める */
   sticky?: boolean;
+  /** 自分の値の列 */
+  mine?: boolean;
 }) {
   return (
     <td
@@ -117,6 +127,7 @@ function TableCell({
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         sticky && cn(STICKY_START, "z-10"),
+        mine && MINE,
         className,
       )}
       {...props}

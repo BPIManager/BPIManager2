@@ -6,6 +6,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const PrivacyStatusCard = ({
   active,
@@ -18,31 +19,27 @@ const PrivacyStatusCard = ({
   description: string;
   icon: ReactNode;
 }) => (
-  <Flex
+  <Surface
     align="center"
     gap={3}
-    rounded="lg"
-    border
-    pad="md"
-    transition="all"
-    borderColor={active ? "bpim-primary/40" : "bpim-border"}
-    bg={active ? "bpim-primary/5" : "bpim-surface/50"}
-    shadow={active ? "sm" : undefined}
-    shadowColor={active ? "bpim-primary/5" : undefined}
-    opacity={active ? undefined : 60}
+    variant={active ? "accent" : "inset"}
+    padding="md"
+    display="flex"
+    dim={active ? undefined : "medium"}
   >
-    <Flex
+    <Swatch
       h={8}
       w={8}
       shrink={0}
       align="center"
       justify="center"
-      rounded="md"
-      bg={active ? "bpim-primary" : "bpim-surface-2"}
       tone={active ? "inverse" : "muted"}
+      paint={active ? "primary" : "track"}
+      shape="bar"
+      display="flex"
     >
       {active ? <Box as={Eye} h={4} w={4} /> : <Box as={EyeOff} h={4} w={4} />}
-    </Flex>
+    </Swatch>
     <Flex gap={1} direction="col">
       <Flex align="center" gap={1.5} textStyle="heading" tone="default">
         <Text textStyle="body" tone={active ? "primary" : "muted"}>
@@ -54,7 +51,7 @@ const PrivacyStatusCard = ({
         {description}
       </Text>
     </Flex>
-  </Flex>
+  </Surface>
 );
 
 const PrivacySection = () => {

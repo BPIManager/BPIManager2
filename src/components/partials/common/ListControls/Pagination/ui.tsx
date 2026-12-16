@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import StickyActionBar from "@/components/ui/complex/layout/sticky-action-bar/sticky-action-bar";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
 
 const PAGE_SIZE_OPTIONS: (number | null)[] = [10, 20, 50, 100, null];
 const PAGE_SIZE_LABEL = (size: number | null) =>
@@ -57,38 +59,17 @@ const CustomPagination = ({
   const totalPages = pageSize === null ? 1 : Math.ceil(count / pageSize);
   const pageList = buildPageList(page, totalPages);
 
-  return (
+  const bar = (
     <Flex
       w="full"
       align="center"
       justify="center"
-      transition="all"
-      position={isSticky ? "sticky" : undefined}
-      bottom={isSticky ? 0 : undefined}
-      z={isSticky ? 30 : undefined}
-      h={isSticky ? 14 : undefined}
-      borderT={isSticky ? true : undefined}
-      borderColor={isSticky ? "bpim-border" : undefined}
-      bg={isSticky ? "bpim-bg/80" : undefined}
-      backdropBlur={isSticky ? "xl" : undefined}
       padY={isSticky ? undefined : "lg"}
     >
       <Flex align="center" gap={2}>
         {onPageSizeChange && (
-          <Box
-            asChild
-            h={8}
-            rounded="md"
-            border
-            borderColor="bpim-border"
-            bg="bpim-bg"
-            padX="sm"
-            textStyle="body"
-            numeric
-            tone="default"
-            _focus={{ outline: "none" }}
-          >
-            <select
+          <Box asChild numeric tone="default">
+            <NativeSelect
               value={pageSize === null ? "null" : String(pageSize)}
               onChange={(e) =>
                 onPageSizeChange(
@@ -104,7 +85,7 @@ const CustomPagination = ({
                   {PAGE_SIZE_LABEL(opt)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Box>
         )}
 
@@ -142,12 +123,10 @@ const CustomPagination = ({
                   h={8}
                   w={8}
                   numeric
-                  textStyle={p === page ? "bodyStrong" : "body"}
-                  tone={p === page ? "primary" : "muted"}
-                  bg={p === page ? "bpim-primary/20" : undefined}
+                  tone={p === page ? undefined : "muted"}
                 >
                   <Button
-                    variant={p === page ? "secondary" : "ghost"}
+                    variant={p === page ? "soft" : "ghost"}
                     size="icon"
                     onClick={() => onPageChange(p as number)}
                     aria-current={p === page ? "page" : undefined}
@@ -173,6 +152,11 @@ const CustomPagination = ({
         )}
       </Flex>
     </Flex>
+  );
+  return isSticky ? (
+    <StickyActionBar bleed={false}>{bar}</StickyActionBar>
+  ) : (
+    bar
   );
 };
 

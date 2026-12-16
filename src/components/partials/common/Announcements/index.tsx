@@ -13,6 +13,7 @@ import { useAnnouncements } from "@/hooks/announcements/useAnnouncements";
 import { markAnnouncementsRead } from "@/services/swr/announcements/markRead";
 import type { Announcement } from "@/types/announcements";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import CountBadge from "@/components/ui/complex/feedback/count-badge/count-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -64,52 +65,21 @@ export default function AnnouncementBell() {
             }
           >
             <Newspaper size={20} />
-            {unreadCount > 0 && (
-              <Flex
-                as="span"
-                position="absolute"
-                top={-0.5}
-                right={-0.5}
-                h={4.5}
-                minW={4.5}
-                align="center"
-                justify="center"
-                rounded="full"
-                bg="bpim-primary"
-                padX="xs"
-                textStyle="label"
-                numeric
-                tone="default"
-                ring={2}
-                ringColor="bpim-bg"
-              >
-                {badge}
-              </Flex>
-            )}
+            <CountBadge count={unreadCount} tone="primary" />
           </Button>
         </Box>
       </PopoverTrigger>
-      <Box
-        asChild
-        w={87.5}
-        overflow="hidden"
-        borderColor="bpim-border"
-        bg="bpim-surface-2"
-        pad="none"
-        shadow="2xl"
-      >
+      <Box asChild w={87.5} overflow="hidden" pad="none">
         <PopoverContent align="end">
-          <Box
-            borderB
-            borderColor="bpim-border"
-            bg="bpim-bg/50"
+          <Surface
             padX="lg"
             padY="md"
             textStyle="heading"
             tone="default"
+            variant="listHeader"
           >
             {t("announcements.title")}
-          </Box>
+          </Surface>
           <Flex maxH={100} direction="col" overflowY="auto">
             {items.length === 0 ? (
               <EmptyState size="compact" title={t("announcements.empty")} />

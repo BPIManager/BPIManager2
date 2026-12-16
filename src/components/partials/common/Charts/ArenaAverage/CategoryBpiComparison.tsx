@@ -3,7 +3,6 @@ import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -122,28 +121,28 @@ const CategoryBpiComparison = ({
                   w="full"
                   overflow="hidden"
                 >
-                  <Box
+                  <Swatch
                     h="full"
-                    rounded="sm"
-                    transition="all"
                     style={{
                       width: `${arenaPct}%`,
                       backgroundColor: color,
                       opacity: 0.35,
                     }}
+                    paint="data"
+                    shape="bar"
                   />
                   {user && !userLoading && userTotal !== null && (
-                    <Box
+                    <Swatch
                       position="absolute"
                       top={0}
                       h="full"
-                      rounded="sm"
-                      transition="all"
                       style={{
                         width: `${userPct}%`,
                         backgroundColor: color,
                         opacity: 0.85,
                       }}
+                      paint="data"
+                      shape="bar"
                     />
                   )}
                 </Swatch>
@@ -153,25 +152,25 @@ const CategoryBpiComparison = ({
         </Flex>
         <Flex align="center" gap={4} textStyle="caption" tone="muted">
           <Flex as="span" align="center" gap={1}>
-            <Text
+            <Swatch
               display="inline-block"
               h={2}
               w={4}
-              rounded="sm"
-              bg="bpim-primary"
-              opacity={35}
+              paint="primary"
+              shape="bar"
+              dim="strong"
             />
             {rank} {t("arenaAnalysis.rankAvg")}
           </Flex>
           {user && (
             <Flex as="span" align="center" gap={1}>
-              <Text
+              <Swatch
                 display="inline-block"
                 h={2}
                 w={4}
-                rounded="sm"
-                bg="bpim-primary"
-                opacity={85}
+                paint="primary"
+                shape="bar"
+                dim="light"
               />
               {t("arenaAnalysis.mine")}
             </Flex>

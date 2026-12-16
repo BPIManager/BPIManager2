@@ -18,6 +18,8 @@ const RULES = {
 /** 薄くする段。hidden は group の hover 等で出すときの初期状態 */
 const DIMS = {
   hidden: "opacity-0",
+  /** ふだんは隠し、group に触れたとき・フォーカスしたときに出す */
+  reveal: "opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
   max: "opacity-20",
   strong: "opacity-40",
   medium: "opacity-60",

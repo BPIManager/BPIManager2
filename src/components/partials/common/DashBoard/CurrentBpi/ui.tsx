@@ -237,7 +237,7 @@ const CurrentBpiCard = ({
                   </Button>
                 </Box>
               </PopoverTrigger>
-              <Box asChild w="auto" pad="xs" shadow="xl">
+              <Box asChild w="auto" pad="xs">
                 <PopoverContent align="end">
                   {isActiveDatesLoading ? (
                     <Flex h={40} align="center" justify="center" padX="2xl">

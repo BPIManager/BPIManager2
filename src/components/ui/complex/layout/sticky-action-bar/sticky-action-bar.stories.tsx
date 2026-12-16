@@ -34,3 +34,5 @@ export const Default: Story = {
     </PageContainer>
   ),
 };
+
+export const InList: Story = { args: { bleed: false } };

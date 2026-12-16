@@ -2,7 +2,7 @@ import { formatIIDXId } from "@/utils/common/formatIidxId";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
+import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
@@ -41,61 +41,14 @@ const RivalSummaryCard = ({
     stats.totalCount > 0 ? (stats.draw / stats.totalCount) * 100 : 0;
   const bpiStyle = getBpiColorStyle(totalBpi ?? -15);
   const roleIcon = rival.role ? ROLE_ICON[rival.role.role] : null;
-  const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <Flex
-      as="button"
+    <UserCardFrame
       onClick={onClick}
-      group
-      position="relative"
-      w="full"
-      direction="row"
-      align="stretch"
-      justify="between"
-      gap={{ base: 3, md: 6 }}
-      overflow="hidden"
-      rounded="2xl"
-      border
-      pad={{ base: "md", md: "lg" }}
-      textAlign="left"
-      transition="all"
-      duration={300}
-      bg="bpim-bg/80"
-      borderColor={!rival.role ? "bpim-border" : undefined}
-      _hover={{
-        translateY: -1,
-        bg: "bpim-surface-2/90",
-        borderColor: !rival.role ? "bpim-border" : undefined,
-      }}
-      className={rival.role ? getRoleCardStyle(rival.role) : undefined}
+      stripeColor={bpiStyle.bg}
+      role={rival.role?.role}
+      roleIcon={roleIcon ?? undefined}
     >
-      <Box
-        position="absolute"
-        left={0}
-        top={0}
-        bottom={0}
-        w={1}
-        opacity={80}
-        transition="transform"
-        _groupHover={{ scaleY: 110 }}
-        style={{ backgroundColor: bpiStyle.bg }}
-      />
-      {RoleIcon && (
-        <Box
-          asChild
-          position="absolute"
-          bottom={2}
-          right={2}
-          h={16}
-          w={16}
-          opacity="[0.07]"
-          pointerEvents="none"
-        >
-          <RoleIcon className={roleIcon!.color} />
-        </Box>
-      )}
-
       <Flex flex={1} direction="col" gap={3} minW={0}>
         <Flex w="full" align="center" gap={3}>
           <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
@@ -187,7 +140,7 @@ const RivalSummaryCard = ({
       >
         <RadarSectionChart data={viewerRadar} rivalData={radar} isMini={true} />
       </Surface>
-    </Flex>
+    </UserCardFrame>
   );
 };
 

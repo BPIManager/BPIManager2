@@ -13,6 +13,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import { Button } from "@/components/ui/button";
 
 const PROVIDER_REAUTH: Record<
   RememberedAccount["provider"],
@@ -100,7 +101,7 @@ const AccountSwitcher = ({
               align="center"
               gap={1}
             >
-              <Flex
+              <Surface
                 as="button"
                 onClick={() => handleSwitch(account)}
                 disabled={isCurrent || switchingUid !== null}
@@ -108,7 +109,9 @@ const AccountSwitcher = ({
                 align="center"
                 gap={2}
                 textAlign="left"
-                _disabled={{ opacity: 50 }}
+                variant="ghost"
+                interactive
+                display="flex"
               >
                 <Box asChild h={6} w={6} shrink={0}>
                   <Avatar>
@@ -116,12 +119,7 @@ const AccountSwitcher = ({
                       src={account.avatarUrl}
                       alt={account.displayName}
                     />
-                    <Box
-                      asChild
-                      bg="bpim-overlay"
-                      textStyle="caption"
-                      tone="default"
-                    >
+                    <Box asChild textStyle="caption" tone="default">
                       <AvatarFallback>
                         {account.displayName.slice(0, 2)}
                       </AvatarFallback>
@@ -139,21 +137,16 @@ const AccountSwitcher = ({
                 {!account.isPublic && (
                   <Box as={LockIcon} h={3} w={3} shrink={0} tone="muted" />
                 )}
-              </Flex>
-              <Box
-                as="button"
-                onClick={() => handleRemove(account)}
-                aria-label={t("common.delete")}
-                shrink={0}
-                rounded
-                pad="xs"
-                tone="muted"
-                opacity={0}
-                transition="opacity"
-                _hover={{ bg: "bpim-danger/10", color: "bpim-danger" }}
-                _groupHover={{ opacity: 100 }}
-              >
-                <Box as={X} h={3} w={3} />
+              </Surface>
+              <Box asChild shrink={0} dim="reveal">
+                <Button
+                  onClick={() => handleRemove(account)}
+                  aria-label={t("common.delete")}
+                  variant="ghostDanger"
+                  size="icon-xs"
+                >
+                  <Box as={X} h={3} w={3} />
+                </Button>
               </Box>
             </Surface>
           );
