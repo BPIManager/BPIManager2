@@ -18,6 +18,8 @@ const hasLiteral = (node) => {
     case "ArrayExpression":
       return node.elements.some(hasLiteral);
     case "CallExpression":
+      // cva の xxxVariants({ size: "lg" }) は ui の部品が決めた見た目を選ぶだけなので許す
+      if (node.callee.type === "Identifier" && /Variants$/.test(node.callee.name)) return false;
       return node.arguments.some(hasLiteral);
     case "ObjectExpression":
       return node.properties.some((p) => p.type === "Property" && (p.key.type === "Literal" || p.computed === false));

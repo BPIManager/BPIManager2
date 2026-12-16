@@ -60,10 +60,13 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   overlayClassName,
+  tall = false,
   children,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content> & {
   overlayClassName?: string;
+  /** 下から開くとき、画面の 92% の高さで開く */
+  tall?: boolean;
 }) {
   return (
     <DrawerPortal data-slot="drawer-portal">
@@ -86,6 +89,8 @@ function DrawerContent({
           "data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh]",
           "data-[vaul-drawer-direction=top]:rounded-b-xl data-[vaul-drawer-direction=top]:border-b",
           "data-[vaul-drawer-direction=left]:sm:max-w-sm data-[vaul-drawer-direction=right]:sm:max-w-sm",
+          tall &&
+            "data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:h-[92svh] data-[vaul-drawer-direction=bottom]:max-h-[92svh]",
           className,
         )}
         {...props}
@@ -96,13 +101,22 @@ function DrawerContent({
   );
 }
 
-function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DrawerHeader({
+  className,
+  row = false,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** 題名と操作を左寄せで横に並べる */
+  row?: boolean;
+}) {
   return (
     <div
       data-slot="drawer-header"
       className={cn(
         "flex flex-col gap-0.5 p-4",
-        "group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center",
+        row
+          ? "flex-row items-center gap-3 py-3 text-left"
+          : "group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center",
         "group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-0.5 md:text-left",
         className,
       )}

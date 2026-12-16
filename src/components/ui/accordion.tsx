@@ -62,8 +62,12 @@ function AccordionTrigger({
 function AccordionContent({
   className,
   children,
+  plain = false,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Content> & {
+  /** 中のリンク・段落に文章用の下線と余白を付けない（部品を並べるとき） */
+  plain?: boolean;
+}) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
@@ -72,7 +76,9 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "pt-0 pb-2.5",
+          !plain &&
+            "[&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className,
         )}
       >
