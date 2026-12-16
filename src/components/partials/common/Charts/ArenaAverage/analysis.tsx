@@ -4,12 +4,12 @@ import type { ArenaAverageData } from "@/types/metrics/arena";
 import type { RadarCategory } from "@/types/stats/radar";
 import { useArenaAnalysis } from "@/hooks/metrics/useArenaAnalysis";
 import BpiScatterChart from "@/components/partials/common/Charts/BpiScatterChart";
-import StatCard from "@/components/partials/common/Metrics/StatCard";
 import RadarCategoryFilter from "@/components/partials/common/Metrics/RadarCategoryFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiRankingList from "./BpiRankingList";
 import BpiHistogram from "./BpiHistogram";
 import CategoryBpiComparison from "./CategoryBpiComparison";
+import StatTile from "@/components/ui/complex/stat-tile";
 
 interface ArenaAnalysisProps {
   data: ArenaAverageData[];
@@ -67,16 +67,16 @@ const ArenaAnalysis = ({
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard
+        <StatTile
           label={t("arenaAnalysis.avgTotalBpi")}
           value={totalBpi !== null ? totalBpi.toFixed(2) : "-"}
-          accent="text-bpim-primary"
+          tone="primary"
         />
-        <StatCard
+        <StatTile
           label={t("arenaAnalysis.avgSongBpi")}
           value={avgBpi !== null ? avgBpi.toFixed(2) : "-"}
         />
-        <StatCard
+        <StatTile
           label={t("arenaAnalysis.avgScoreRate")}
           value={avgRate !== null ? `${avgRate.toFixed(1)}%` : "-"}
         />

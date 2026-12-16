@@ -7,12 +7,12 @@ import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { useRivalAnalysis } from "@/hooks/social/useRivalAnalysis";
 import BpiScatterChart from "@/components/partials/common/Charts/BpiScatterChart";
-import StatCard from "@/components/partials/common/Metrics/StatCard";
 import RadarCategoryFilter from "@/components/partials/common/Metrics/RadarCategoryFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SongFilter, { type DifficultyName } from "./SongFilter";
 import DiffRankingList from "./DiffRankingList";
 import CategoryBpiComparison from "./CategoryBpiComparison";
+import StatTile from "@/components/ui/complex/stat-tile";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -104,29 +104,29 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard
+        <StatTile
           label={t("rivals.analysis.winCount")}
           value={songs ? String(winCount) : "-"}
-          accent="text-green-400"
+          tone="success"
         />
-        <StatCard
+        <StatTile
           label={t("rivals.analysis.lossCount")}
           value={songs ? String(lossCount) : "-"}
-          accent="text-red-400"
+          tone="danger"
         />
-        <StatCard
+        <StatTile
           label={t("rivals.analysis.avgBpiDiff")}
           value={
             avgBpiDiff !== null
               ? `${avgBpiDiff >= 0 ? "+" : ""}${avgBpiDiff.toFixed(2)}`
               : "-"
           }
-          accent={
+          tone={
             avgBpiDiff === null
-              ? undefined
+              ? "default"
               : avgBpiDiff >= 0
-                ? "text-green-400"
-                : "text-red-400"
+                ? "success"
+                : "danger"
           }
         />
       </div>
