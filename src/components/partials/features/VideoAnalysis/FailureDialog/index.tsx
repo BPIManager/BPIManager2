@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useFeedback } from "@/contexts/feedback/FeedbackContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useErrorText } from "@/hooks/videoAnalysis/useErrorText";
@@ -24,19 +24,22 @@ export default function FailureDialog({ failure, onClose }: Props) {
     onClose();
   };
   return (
-    <Dialog open={failure !== null} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogTitle>{t("videoAnalysis.failure.title")}</DialogTitle>
-        <DialogDescription className="text-bpim-text">{failure && errorText(failure.message)}</DialogDescription>
-        {failure && <p className="text-xs break-all text-bpim-muted">{failure.fileName}</p>}
-        <DialogFooter>
+    <ResponsiveSheet
+      open={failure !== null}
+      onOpenChange={(v) => !v && onClose()}
+      title={t("videoAnalysis.failure.title")}
+      footer={
+        <>
           <Button variant="ghost" onClick={report}>
             <Mail aria-hidden />
             {t("videoAnalysis.reportIssue")}
           </Button>
           <Button onClick={onClose}>{t("videoAnalysis.failure.close")}</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <p className="text-sm text-bpim-text">{failure && errorText(failure.message)}</p>
+      {failure && <p className="text-xs break-all text-bpim-muted">{failure.fileName}</p>}
+    </ResponsiveSheet>
   );
 }

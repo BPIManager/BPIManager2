@@ -1,6 +1,6 @@
 import { CircleHelp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { JUDGE_FILL } from "@/constants/theme/judgeColors";
@@ -60,37 +60,37 @@ const key = (k: string) => k as TranslationKey;
 export default function TimelineLegend() {
   const { t } = useTranslation();
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <ResponsiveSheet
+      size="lg"
+      title={t("videoAnalysis.timeline.legend.title")}
+      description={t("videoAnalysis.timeline.legend.desc")}
+      trigger={
         <Button variant="ghost" size="sm">
           <CircleHelp aria-hidden />
           {t("videoAnalysis.timeline.legend.open")}
         </Button>
-      </DialogTrigger>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
-        <DialogTitle>{t("videoAnalysis.timeline.legend.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.timeline.legend.desc")}</DialogDescription>
-        <div className="flex flex-col gap-6">
-          {GROUPS.map((g) => (
-            <section key={g.key} className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${g.key}`))}</h3>
-              <ul className="flex flex-col gap-3">
-                {g.rows.map((r) => (
-                  <li key={r} className="flex items-center gap-3">
-                    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-md bg-bpim-surface" aria-hidden>
-                      {SAMPLES[r]}
-                    </svg>
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-sm font-bold">{t(key(`videoAnalysis.timeline.legend.${r}.title`))}</span>
-                      <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${r}.desc`))}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </DialogContent>
-    </Dialog>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        {GROUPS.map((g) => (
+          <section key={g.key} className="flex flex-col gap-3">
+            <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${g.key}`))}</h3>
+            <ul className="flex flex-col gap-3">
+              {g.rows.map((r) => (
+                <li key={r} className="flex items-center gap-3">
+                  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-md bg-bpim-surface" aria-hidden>
+                    {SAMPLES[r]}
+                  </svg>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-sm font-bold">{t(key(`videoAnalysis.timeline.legend.${r}.title`))}</span>
+                    <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.timeline.legend.${r}.desc`))}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </ResponsiveSheet>
   );
 }

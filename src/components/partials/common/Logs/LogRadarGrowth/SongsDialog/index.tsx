@@ -1,9 +1,4 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useBatchRadarGrowthSongs } from "@/hooks/batches/useBatchRadarGrowthSongs";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -40,22 +35,22 @@ const RadarGrowthSongsDialog = ({
   );
 
   return (
-    <Dialog open={category !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[94vw] max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>
-            {category
-              ? tFormat("logs.detail.radarGrowth.songs.title", { category })
-              : ""}
-          </DialogTitle>
-        </DialogHeader>
-        {isError ? (
-          <FetchErrorState error={isError} />
-        ) : (
-          <SongsTable songs={data?.songs ?? []} isLoading={isLoading} />
-        )}
-      </DialogContent>
-    </Dialog>
+    <ResponsiveSheet
+      open={category !== null}
+      onOpenChange={(open) => !open && onClose()}
+      size="xl"
+      title={
+        category
+          ? tFormat("logs.detail.radarGrowth.songs.title", { category })
+          : ""
+      }
+    >
+      {isError ? (
+        <FetchErrorState error={isError} />
+      ) : (
+        <SongsTable songs={data?.songs ?? []} isLoading={isLoading} />
+      )}
+    </ResponsiveSheet>
   );
 };
 

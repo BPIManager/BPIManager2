@@ -1,6 +1,6 @@
 import { CircleHelp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { NOTE_FILL } from "@/constants/theme/judgeColors";
@@ -60,39 +60,39 @@ const key = (k: string) => k as TranslationKey;
 export default function ColorLegend() {
   const { t } = useTranslation();
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <ResponsiveSheet
+      size="lg"
+      title={t("videoAnalysis.legend.title")}
+      description={t("videoAnalysis.legend.desc")}
+      trigger={
         <Button variant="ghost" size="sm">
           <CircleHelp aria-hidden />
           {t("videoAnalysis.legend.open")}
         </Button>
-      </DialogTrigger>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
-        <DialogTitle>{t("videoAnalysis.legend.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.legend.desc")}</DialogDescription>
-        <div className="flex flex-col gap-6">
-          {GROUPS.map((g) => (
-            <section key={g.key} className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.legend.${g.key}`))}</h3>
-              <ul className="flex flex-col gap-3">
-                {g.rows.map((r) => (
-                  <li key={r.key} className="flex items-center gap-3">
-                    <span className="flex gap-1.5">
-                      {r.samples.map((s, i) => (
-                        <Sample key={i} mark={s.mark} lane={s.lane} />
-                      ))}
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-sm font-bold">{t(key(`videoAnalysis.legend.${r.key}.title`))}</span>
-                      <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.legend.${r.key}.desc`))}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </DialogContent>
-    </Dialog>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        {GROUPS.map((g) => (
+          <section key={g.key} className="flex flex-col gap-3">
+            <h3 className="text-xs font-bold text-bpim-muted">{t(key(`videoAnalysis.legend.${g.key}`))}</h3>
+            <ul className="flex flex-col gap-3">
+              {g.rows.map((r) => (
+                <li key={r.key} className="flex items-center gap-3">
+                  <span className="flex gap-1.5">
+                    {r.samples.map((s, i) => (
+                      <Sample key={i} mark={s.mark} lane={s.lane} />
+                    ))}
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-sm font-bold">{t(key(`videoAnalysis.legend.${r.key}.title`))}</span>
+                    <span className="text-xs text-bpim-muted">{t(key(`videoAnalysis.legend.${r.key}.desc`))}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </ResponsiveSheet>
   );
 }
