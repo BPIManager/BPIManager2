@@ -55,6 +55,27 @@ export const Layout: Story = {
   ),
 };
 
+/** 列ごとに幅を決める Grid（template）。@2xl は入れ物が広いときの並び */
+export const GridTemplate: Story = {
+  render: () => (
+    <div className="@container">
+      <Grid
+        template={{
+          base: "4rem minmax(0,1fr) 3rem",
+          "@2xl": "6rem minmax(0,1fr) 3rem 3rem",
+        }}
+        gap={2}
+      >
+        {["譜面", "曲名", "BPI", "比"].map((s) => (
+          <Box key={s} p={2} rounded="lg" bg="bpim-surface-2">
+            <Text fontSize="xs">{s}</Text>
+          </Box>
+        ))}
+      </Grid>
+    </div>
+  ),
+};
+
 /** 画面幅ごとは { base, md } のオブジェクト、状態ごとは _hover 等 */
 export const ResponsiveAndStates: Story = {
   render: () => (

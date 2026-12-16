@@ -13,7 +13,7 @@ export type GridProps<T extends ElementType = "div"> = Omit<
     inline?: boolean;
   };
 
-/** display: grid の Box。列は cols（cols={2} → grid-cols-2） */
+/** display: grid の Box。等分の列は cols（cols={2} → grid-cols-2）、列ごとの幅は template */
 export default function Grid<T extends ElementType = "div">({
   inline,
   ...props
