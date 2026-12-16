@@ -1,15 +1,26 @@
-
-import { ListMusicIcon, CalendarDaysIcon, ArrowDownWideNarrowIcon, TrendingUpIcon, TrendingDownIcon } from "lucide-react";
+import {
+  ListMusicIcon,
+  CalendarDaysIcon,
+  ArrowDownWideNarrowIcon,
+  TrendingUpIcon,
+  TrendingDownIcon,
+} from "lucide-react";
 import type { HistoryStep } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 
-import { SKILL_COLOR, ListGranularity, ContributionSortOrder, MAX_HISTORY_STEPS } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-
+import {
+  SKILL_COLOR,
+  ListGranularity,
+  ContributionSortOrder,
+  MAX_HISTORY_STEPS,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface ContributionListProps {
   displaySteps: HistoryStep[];
@@ -44,76 +55,92 @@ export const ContributionList = ({
   tFormat,
 }: ContributionListProps) => {
   return (
-    <div className="px-4 pb-4 pt-1">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-t border-bpim-border pt-3">
-        <h4 className="text-xs font-bold text-bpim-text">
+    <Box px={4} pb={4} pt={1}>
+      <Flex
+        mb={2}
+        wrap="wrap"
+        align="center"
+        justify="between"
+        gap={2}
+        borderT
+        borderColor="bpim-border"
+        pt={3}
+      >
+        <Text as="h4" fontSize="xs" fontWeight="bold" color="bpim-text">
           {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
-        </h4>
-        <div className="flex items-center gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border">
-            <Button
-              variant={sortOrder === "date" ? "default" : "ghost"}
-              size="icon-sm"
-              className="rounded-none"
-              title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
-              onClick={() => setSortOrder("date")}
-            >
-              <ArrowDownWideNarrowIcon className="size-3.5" />
-            </Button>
-            <Button
-              variant={sortOrder === "impactDesc" ? "default" : "ghost"}
-              size="icon-sm"
-              className="rounded-none"
-              title={t(
-                "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
-              )}
-              onClick={() => setSortOrder("impactDesc")}
-            >
-              <TrendingUpIcon className="size-3.5" />
-            </Button>
-            <Button
-              variant={sortOrder === "impactAsc" ? "default" : "ghost"}
-              size="icon-sm"
-              className="rounded-none"
-              title={t(
-                "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
-              )}
-              onClick={() => setSortOrder("impactAsc")}
-            >
-              <TrendingDownIcon className="size-3.5" />
-            </Button>
-          </div>
-          <div className="flex overflow-hidden rounded border border-bpim-border">
-            <Button
-              variant={granularity === "song" ? "default" : "ghost"}
-              size="icon-sm"
-              className="rounded-none"
-              title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
-              onClick={() => setGranularity("song")}
-            >
-              <ListMusicIcon className="size-3.5" />
-            </Button>
-            <Button
-              variant={granularity === "date" ? "default" : "ghost"}
-              size="icon-sm"
-              className="rounded-none"
-              title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
-              onClick={() => setGranularity("date")}
-            >
-              <CalendarDaysIcon className="size-3.5" />
-            </Button>
-          </div>
-        </div>
-      </div>
+        </Text>
+        <Flex align="center" gap={2}>
+          <Flex overflow="hidden" rounded border borderColor="bpim-border">
+            <Box asChild rounded="none">
+              <Button
+                variant={sortOrder === "date" ? "default" : "ghost"}
+                size="icon-sm"
+                title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
+                onClick={() => setSortOrder("date")}
+              >
+                <Box as={ArrowDownWideNarrowIcon} size={3.5} />
+              </Button>
+            </Box>
+            <Box asChild rounded="none">
+              <Button
+                variant={sortOrder === "impactDesc" ? "default" : "ghost"}
+                size="icon-sm"
+                title={t(
+                  "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
+                )}
+                onClick={() => setSortOrder("impactDesc")}
+              >
+                <Box as={TrendingUpIcon} size={3.5} />
+              </Button>
+            </Box>
+            <Box asChild rounded="none">
+              <Button
+                variant={sortOrder === "impactAsc" ? "default" : "ghost"}
+                size="icon-sm"
+                title={t(
+                  "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
+                )}
+                onClick={() => setSortOrder("impactAsc")}
+              >
+                <Box as={TrendingDownIcon} size={3.5} />
+              </Button>
+            </Box>
+          </Flex>
+          <Flex overflow="hidden" rounded border borderColor="bpim-border">
+            <Box asChild rounded="none">
+              <Button
+                variant={granularity === "song" ? "default" : "ghost"}
+                size="icon-sm"
+                title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
+                onClick={() => setGranularity("song")}
+              >
+                <Box as={ListMusicIcon} size={3.5} />
+              </Button>
+            </Box>
+            <Box asChild rounded="none">
+              <Button
+                variant={granularity === "date" ? "default" : "ghost"}
+                size="icon-sm"
+                title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
+                onClick={() => setGranularity("date")}
+              >
+                <Box as={CalendarDaysIcon} size={3.5} />
+              </Button>
+            </Box>
+          </Flex>
+        </Flex>
+      </Flex>
 
       {isLoading ? (
-        <Skeleton className="h-24 w-full" />
+        <Box asChild h={24} w="full">
+          <Skeleton />
+        </Box>
       ) : displaySteps.length === 0 ? (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" fontSize="xs" color="bpim-muted">
           {t("dashboard.currentBpi.ratchetHistory.contributionEmpty")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-1.5">
+        <Flex direction="col" gap={1.5}>
           {displaySteps.map((step, i) => {
             const hasDelta = step.rawDelta !== null;
             // 線形幅だと外れ値1件に他が埋もれるため平方根スケールで圧縮する
@@ -125,118 +152,149 @@ export const ContributionList = ({
                 : 0;
             const isPositive = hasDelta && (step.rawDelta as number) > 0;
             return (
-              <div
+              <Flex
                 key={`${step.date}-${step.title}-${i}`}
-                className="flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/60 px-3 py-2"
+                align="center"
+                gap={3}
+                rounded="lg"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                px={3}
+                py={2}
               >
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-bold text-bpim-text">
+                <Box minW={0} flex={1}>
+                  <Text
+                    as="p"
+                    truncate
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
                     {step.title}
-                  </p>
-                  <p className="text-xs text-bpim-muted">{step.date}</p>
-                  <p className="mt-0.5 font-mono text-xs text-bpim-muted">
+                  </Text>
+                  <Text as="p" fontSize="xs" color="bpim-muted">
+                    {step.date}
+                  </Text>
+                  <Text
+                    as="p"
+                    mt={0.5}
+                    fontFamily="mono"
+                    fontSize="xs"
+                    color="bpim-muted"
+                  >
                     {ratchetedLabel} {step.bestAfter.toFixed(2)}
                     {step.bestDelta != null && step.bestDelta !== 0 && (
-                      <span
-                        className={cn(
-                          "ml-1 font-bold",
-                          step.bestDelta > 0
-                            ? "text-bpim-success"
-                            : "text-bpim-danger",
-                        )}
+                      <Text
+                        ml={1}
+                        fontWeight="bold"
+                        color={
+                          step.bestDelta > 0 ? "bpim-success" : "bpim-danger"
+                        }
                       >
                         ({step.bestDelta > 0 ? "+" : ""}
                         {step.bestDelta.toFixed(2)})
-                      </span>
+                      </Text>
                     )}
-                  </p>
+                  </Text>
                   {step.skillAfter != null && (
-                    <p
-                      className="mt-0.5 font-mono text-xs"
+                    <Text
+                      as="p"
+                      mt={0.5}
+                      fontFamily="mono"
+                      fontSize="xs"
                       style={{ color: SKILL_COLOR }}
                     >
                       {skillLabel} {step.skillAfter.toFixed(3)}
-                      {step.skillDelta != null &&
-                        step.skillDelta !== 0 && (
-                          <span
-                            className={cn(
-                              "ml-1 font-bold",
-                              step.skillDelta > 0
-                                ? "text-bpim-success"
-                                : "text-bpim-danger",
-                            )}
-                          >
-                            ({step.skillDelta > 0 ? "+" : ""}
-                            {step.skillDelta.toFixed(3)})
-                          </span>
-                        )}
-                    </p>
+                      {step.skillDelta != null && step.skillDelta !== 0 && (
+                        <Text
+                          ml={1}
+                          fontWeight="bold"
+                          color={
+                            step.skillDelta > 0 ? "bpim-success" : "bpim-danger"
+                          }
+                        >
+                          ({step.skillDelta > 0 ? "+" : ""}
+                          {step.skillDelta.toFixed(3)})
+                        </Text>
+                      )}
+                    </Text>
                   )}
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
-                  {step.newExScore !== undefined && step.newBpi !== undefined && (
-                    <span className="font-mono text-2xs text-bpim-muted">
-                      EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
-                    </span>
-                  )}
-                  <span
-                    className={cn(
-                      "font-mono text-xs font-bold",
-                      !hasDelta
-                        ? "text-bpim-text"
-                        : isPositive
-                          ? "text-bpim-success"
-                          : "text-bpim-danger",
+                </Box>
+                <Flex shrink={0} direction="col" align="end" gap={1}>
+                  {step.newExScore !== undefined &&
+                    step.newBpi !== undefined && (
+                      <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                        EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
+                      </Text>
                     )}
+                  <Text
+                    fontFamily="mono"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color={
+                      !hasDelta
+                        ? "bpim-text"
+                        : isPositive
+                          ? "bpim-success"
+                          : "bpim-danger"
+                    }
                   >
                     {rawTotalLabel} {step.rawAfter.toFixed(2)}
-                  </span>
+                  </Text>
                   {hasDelta ? (
-                    <div className="flex items-center gap-2">
-                      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-bpim-overlay/40">
-                        <div
-                          className={cn(
-                            "h-full rounded-full",
-                            isPositive
-                              ? "bg-bpim-success"
-                              : "bg-bpim-danger",
-                          )}
+                    <Flex align="center" gap={2}>
+                      <Box
+                        h={1.5}
+                        w={16}
+                        overflow="hidden"
+                        rounded="full"
+                        bg="bpim-overlay/40"
+                      >
+                        <Box
+                          h="full"
+                          rounded="full"
+                          bg={isPositive ? "bpim-success" : "bpim-danger"}
                           style={{ width: `${barPct}%` }}
                         />
-                      </div>
-                      <span
-                        className={cn(
-                          "w-14 text-right font-mono text-xs font-bold",
-                          isPositive
-                            ? "text-bpim-success"
-                            : "text-bpim-danger",
-                        )}
+                      </Box>
+                      <Text
+                        w={14}
+                        textAlign="right"
+                        fontFamily="mono"
+                        fontSize="xs"
+                        fontWeight="bold"
+                        color={isPositive ? "bpim-success" : "bpim-danger"}
                       >
                         {isPositive ? "+" : ""}
                         {(step.rawDelta as number).toFixed(2)}
-                      </span>
-                    </div>
+                      </Text>
+                    </Flex>
                   ) : (
-                    <span className="text-2xs font-bold text-bpim-muted">
-                      {t(
-                        "dashboard.currentBpi.ratchetHistory.initialEntry",
-                      )}
-                    </span>
+                    <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+                      {t("dashboard.currentBpi.ratchetHistory.initialEntry")}
+                    </Text>
                   )}
-                </div>
-              </div>
+                </Flex>
+              </Flex>
             );
           })}
           {historyStepsTruncated && (
-            <p className="pt-1 text-center text-2xs text-bpim-muted">
+            <Text
+              as="p"
+              pt={1}
+              textAlign="center"
+              fontSize="2xs"
+              color="bpim-muted"
+            >
               {tFormat(
                 "dashboard.currentBpi.ratchetHistory.contributionTruncated",
                 { count: MAX_HISTORY_STEPS },
               )}
-            </p>
+            </Text>
           )}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Box>
   );
 };

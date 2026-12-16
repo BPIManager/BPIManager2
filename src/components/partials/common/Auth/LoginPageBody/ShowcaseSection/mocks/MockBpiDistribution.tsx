@@ -3,6 +3,9 @@ import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_DIST_MOCK, BPI_DIST_COUNTS, CHART_ANIMS } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const MockBpiDistribution = () => {
   const { t } = useTranslation();
@@ -11,16 +14,26 @@ export const MockBpiDistribution = () => {
   return (
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <CardHeader className="mb-4" title={t("login.showcase.dist.chartTitle")} />
-      <div className="flex h-35 items-end justify-between gap-0.75 px-1">
+      <Box asChild mb={4}>
+        <CardHeader title={t("login.showcase.dist.chartTitle")} />
+      </Box>
+      <Flex h={35} align="end" justify="between" gap={0.75} px={1}>
         {BPI_DIST_MOCK.map((item, i) => {
           const color = getBpiColorStyle(item.bpi).bg;
           const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
           return (
-            <div key={i} className="flex flex-1 flex-col items-center">
-              <div className="relative flex h-27.5 w-full flex-col justify-end">
-                <div
-                  className="w-full origin-bottom rounded-t-xs"
+            <Flex key={i} flex={1} direction="col" align="center">
+              <Flex
+                position="relative"
+                h={27.5}
+                w="full"
+                direction="col"
+                justify="end"
+              >
+                <Box
+                  w="full"
+                  origin="bottom"
+                  roundedT="xs"
                   style={{
                     height: `${heightPct}%`,
                     backgroundColor: color,
@@ -28,17 +41,21 @@ export const MockBpiDistribution = () => {
                     animation: `bounceGrow 0.6s ease-out ${i * 0.04}s both`,
                   }}
                 />
-              </div>
-              <span
-                className="mt-1 truncate text-2xs font-bold text-bpim-muted"
+              </Flex>
+              <Text
+                mt={1}
+                truncate
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-muted"
                 style={{ maxWidth: "100%" }}
               >
                 {item.label}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

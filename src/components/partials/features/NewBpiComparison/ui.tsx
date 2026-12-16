@@ -10,6 +10,8 @@ import { NoticeCard, SummaryCards } from "./sections";
 import ListTab from "./Tabs/ListTab";
 import ChartTab from "./Tabs/ChartTab";
 import type { Props } from "./types";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 export type { SortKey, AccessState, NewBpiRow } from "./types";
 
@@ -19,9 +21,12 @@ export default function NewBpiComparisonUi(props: Props) {
 
   return (
     <>
-      <PageHeader title={t("page.newBpi.title")} description={t("page.newBpi.desc")} />
+      <PageHeader
+        title={t("page.newBpi.title")}
+        description={t("page.newBpi.desc")}
+      />
       <PageContainer>
-        <div className="flex flex-col gap-4">
+        <Flex direction="col" gap={4}>
           <UserSearchBar
             searchInput={props.searchInput}
             onSearchInputChange={props.onSearchInputChange}
@@ -32,18 +37,20 @@ export default function NewBpiComparisonUi(props: Props) {
           />
 
           {props.accessState === "not-found" && (
-            <DashCard className="text-center text-sm text-muted-foreground">
-              {t("newBpi.userSearch.notFound")}
-            </DashCard>
+            <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+              <DashCard>{t("newBpi.userSearch.notFound")}</DashCard>
+            </Box>
           )}
           {props.accessState === "private" && (
-            <DashCard className="text-center text-sm text-muted-foreground">
-              {t("newBpi.userSearch.private")}
-            </DashCard>
+            <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+              <DashCard>{t("newBpi.userSearch.private")}</DashCard>
+            </Box>
           )}
           {(props.accessState === "loading" ||
             (props.accessState === "ok" && props.isDataLoading)) && (
-            <SectionLoader className="h-64 w-full" />
+            <Box asChild h={64} w="full">
+              <SectionLoader />
+            </Box>
           )}
 
           {props.accessState === "ok" && !props.isDataLoading && (
@@ -57,11 +64,19 @@ export default function NewBpiComparisonUi(props: Props) {
               />
 
               <Tabs value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="w-fit">
-                  <TabsTrigger value="list">{t("newBpi.tab.list")}</TabsTrigger>
-                  <TabsTrigger value="chart">{t("newBpi.tab.chart")}</TabsTrigger>
-                  <TabsTrigger value="players">{t("newBpi.tab.players")}</TabsTrigger>
-                </TabsList>
+                <Box asChild w="fit">
+                  <TabsList>
+                    <TabsTrigger value="list">
+                      {t("newBpi.tab.list")}
+                    </TabsTrigger>
+                    <TabsTrigger value="chart">
+                      {t("newBpi.tab.chart")}
+                    </TabsTrigger>
+                    <TabsTrigger value="players">
+                      {t("newBpi.tab.players")}
+                    </TabsTrigger>
+                  </TabsList>
+                </Box>
                 <TabsContent value="list">
                   <ListTab
                     rows={props.rows}
@@ -103,7 +118,7 @@ export default function NewBpiComparisonUi(props: Props) {
               </Tabs>
             </>
           )}
-        </div>
+        </Flex>
       </PageContainer>
     </>
   );

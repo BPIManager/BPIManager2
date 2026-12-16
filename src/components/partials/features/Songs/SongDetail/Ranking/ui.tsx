@@ -6,6 +6,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface RankingVersionSelectorProps {
   version: string;
@@ -17,23 +20,35 @@ export function RankingVersionSelector({
   onChange,
 }: RankingVersionSelectorProps) {
   return (
-    <div className="flex items-center justify-end gap-2">
-      <span className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
+    <Flex align="center" justify="end" gap={2}>
+      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
         Version
-      </span>
+      </Text>
       <Select value={version} onValueChange={onChange}>
-        <SelectTrigger className="h-7 w-36 border-bpim-border bg-bpim-bg text-bpim-text text-xs">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-          {versionsNonDisabledCollection.map((v) => (
-            <SelectItem key={v.value} value={v.value}>
-              {v.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <Box
+          asChild
+          h={7}
+          w={36}
+          borderColor="bpim-border"
+          bg="bpim-bg"
+          color="bpim-text"
+          fontSize="xs"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
+        <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+          <SelectContent>
+            {versionsNonDisabledCollection.map((v) => (
+              <SelectItem key={v.value} value={v.value}>
+                {v.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Box>
       </Select>
-    </div>
+    </Flex>
   );
 }
 
@@ -47,17 +62,34 @@ export function RankingSelfRankCard({
   totalCount,
 }: RankingSelfRankCardProps) {
   return (
-    <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-bpim-muted">全 {totalCount} 人中</p>
-        <div className="text-right">
-          <span className="text-xs text-bpim-muted">あなたの順位</span>
-          <div className="font-mono text-lg font-bold text-bpim-text">
-            <span className="text-bpim-primary">{selfRank}</span>
-            <span className="ml-0.5 text-xs">位</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <Box
+      rounded="xl"
+      border
+      borderColor="bpim-muted/20"
+      bg="bpim-overlay/40"
+      p={3}
+    >
+      <Flex align="center" justify="between">
+        <Text as="p" fontSize="sm" color="bpim-muted">
+          全 {totalCount} 人中
+        </Text>
+        <Box textAlign="right">
+          <Text fontSize="xs" color="bpim-muted">
+            あなたの順位
+          </Text>
+          <Box
+            fontFamily="mono"
+            fontSize="lg"
+            fontWeight="bold"
+            color="bpim-text"
+          >
+            <Text color="bpim-primary">{selfRank}</Text>
+            <Text ml={0.5} fontSize="xs">
+              位
+            </Text>
+          </Box>
+        </Box>
+      </Flex>
+    </Box>
   );
 }

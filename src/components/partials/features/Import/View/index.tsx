@@ -3,8 +3,11 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import ScoreImportView, { type ScoreImportProps } from "../ScoreView";
-import TowerImportView, { type TowerImportProps } from "@/components/partials/common/Import/TowerView";
+import TowerImportView, {
+  type TowerImportProps,
+} from "@/components/partials/common/Import/TowerView";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
 
 interface Props {
   isLoggedIn: boolean;
@@ -29,10 +32,16 @@ const ImportView = (props: Props) => {
           />
           <PageContainer>
             <Tabs defaultValue={defaultTab}>
-              <TabsList className="mb-4 w-full sm:w-auto">
-                <TabsTrigger value="score">{t("import.tab.score")}</TabsTrigger>
-                <TabsTrigger value="tower">{t("import.tab.tower")}</TabsTrigger>
-              </TabsList>
+              <Box asChild mb={4} w={{ base: "full", sm: "auto" }}>
+                <TabsList>
+                  <TabsTrigger value="score">
+                    {t("import.tab.score")}
+                  </TabsTrigger>
+                  <TabsTrigger value="tower">
+                    {t("import.tab.tower")}
+                  </TabsTrigger>
+                </TabsList>
+              </Box>
 
               <TabsContent value="score">
                 <ScoreImportView {...props.score} />

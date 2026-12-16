@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface StepCardProps {
   /** 手順番号。省略すると番号バッジを出さない */
@@ -10,17 +12,35 @@ interface StepCardProps {
 
 /** インポート画面の入力・設定・実行を手順ごとの不透明カードにまとめる殻 */
 const StepCard = ({ step, title, children }: StepCardProps) => (
-  <DashCard as="section" className="flex flex-col gap-4 p-4 md:p-6">
-    <div className="flex items-center gap-3">
-      {step !== undefined && (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-xs font-black text-white">
-          {step}
-        </span>
-      )}
-      <div className="text-sm font-bold text-bpim-text">{title}</div>
-    </div>
-    <div className="flex flex-col gap-2">{children}</div>
-  </DashCard>
+  <Flex asChild direction="col" gap={4} p={{ base: 4, md: 6 }}>
+    <DashCard as="section">
+      <Flex align="center" gap={3}>
+        {step !== undefined && (
+          <Flex
+            as="span"
+            h={6}
+            w={6}
+            shrink={0}
+            align="center"
+            justify="center"
+            rounded="full"
+            bg="bpim-primary"
+            fontSize="xs"
+            fontWeight="black"
+            color="white"
+          >
+            {step}
+          </Flex>
+        )}
+        <Box fontSize="sm" fontWeight="bold" color="bpim-text">
+          {title}
+        </Box>
+      </Flex>
+      <Flex direction="col" gap={2}>
+        {children}
+      </Flex>
+    </DashCard>
+  </Flex>
 );
 
 export default StepCard;

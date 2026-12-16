@@ -1,10 +1,13 @@
 import { Lock } from "lucide-react";
 import type { RowComponentProps } from "react-window";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 export const RANKING_ROW_HEIGHT = 48;
 
@@ -26,29 +29,41 @@ export function SongRankingTableHeader({
   rateLabel?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "grid items-center border-b border-bpim-border bg-bpim-surface-2 px-3 py-2",
-        showDiff
-          ? "grid-cols-[40px_1fr_auto_52px]"
-          : "grid-cols-[40px_1fr_auto]",
-      )}
+    <Grid
+      align="center"
+      borderB
+      borderColor="bpim-border"
+      bg="bpim-surface-2"
+      px={3}
+      py={2}
+      cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
     >
-      <span className="text-2xs font-bold uppercase tracking-wider text-bpim-muted">
+      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
         #
-      </span>
-      <span className="text-2xs font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
         Player
-      </span>
-      <span className="mr-2 text-right text-2xs font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text
+        mr={2}
+        textAlign="right"
+        fontSize="2xs"
+        fontWeight="bold"
+        color="bpim-muted"
+      >
         {rateLabel}
-      </span>
+      </Text>
       {showDiff && (
-        <span className="text-right text-2xs font-bold uppercase tracking-wider text-bpim-muted">
+        <Text
+          textAlign="right"
+          fontSize="2xs"
+          fontWeight="bold"
+          color="bpim-muted"
+        >
           Diff
-        </span>
+        </Text>
       )}
-    </div>
+    </Grid>
   );
 }
 
@@ -70,10 +85,11 @@ export function SongRankingListRow({
   const showDiff = selfExScore !== undefined;
   const diff = showDiff ? (row.exScore ?? 0) - (selfExScore ?? 0) : 0;
   const isClickable = !isSelf && !isPrivate && !row.isVirtual;
-  const isHighlighted = !isSelf && !!highlightUserId && row.userId === highlightUserId;
+  const isHighlighted =
+    !isSelf && !!highlightUserId && row.userId === highlightUserId;
 
   return (
-    <div
+    <Grid
       style={style}
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
@@ -88,99 +104,167 @@ export function SongRankingListRow({
             }
           : undefined
       }
-      className={cn(
-        "grid items-center border-b border-bpim-border px-3 transition-colors last:border-b-0",
-        showDiff
-          ? "grid-cols-[40px_1fr_auto_52px]"
-          : "grid-cols-[40px_1fr_auto]",
+      align="center"
+      borderB
+      borderColor="bpim-border"
+      px={3}
+      transition="colors"
+      cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
+      bg={
         isSelf
-          ? "bg-bpim-primary-dim/30 hover:bg-bpim-primary-dim/40"
+          ? "bpim-primary-dim/30"
           : isPrivate
-            ? "opacity-50"
+            ? undefined
             : row.isVirtual
-              ? "bg-bpim-overlay/30"
+              ? "bpim-overlay/30"
               : isHighlighted
-                ? "cursor-pointer bg-bpim-info/15 hover:bg-bpim-info/25"
-                : "cursor-pointer hover:bg-bpim-overlay/50",
-      )}
+                ? "bpim-info/15"
+                : undefined
+      }
+      opacity={
+        isSelf
+          ? undefined
+          : isPrivate
+            ? 50
+            : row.isVirtual
+              ? undefined
+              : isHighlighted
+                ? undefined
+                : undefined
+      }
+      cursor={
+        isSelf
+          ? undefined
+          : isPrivate
+            ? undefined
+            : row.isVirtual
+              ? undefined
+              : isHighlighted
+                ? "pointer"
+                : "pointer"
+      }
+      _last={{ borderB: 0 }}
+      _hover={{
+        bg: isSelf
+          ? "bpim-primary-dim/40"
+          : isPrivate
+            ? undefined
+            : row.isVirtual
+              ? undefined
+              : isHighlighted
+                ? "bpim-info/25"
+                : "bpim-overlay/50",
+      }}
     >
-      <span
-        className={cn(
-          "font-mono text-xs font-bold",
-          row.rank <= 3 ? "text-yellow-500" : "text-bpim-muted",
-        )}
+      <Text
+        fontFamily="mono"
+        fontSize="xs"
+        fontWeight="bold"
+        color={row.rank <= 3 ? "yellow-500" : "bpim-muted"}
       >
         {row.isVirtual ? "-" : `#${row.rank}`}
-      </span>
+      </Text>
 
-      <div className="flex min-w-0 items-center gap-2">
+      <Flex minW={0} align="center" gap={2}>
         {isPrivate ? (
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
-            <Lock className="h-3 w-3 text-bpim-muted" />
-          </div>
+          <Flex
+            h={6}
+            w={6}
+            shrink={0}
+            align="center"
+            justify="center"
+            rounded="full"
+            border
+            borderColor="bpim-border"
+            bg="bpim-surface-2/60"
+          >
+            <Box as={Lock} h={3} w={3} color="bpim-muted" />
+          </Flex>
         ) : (
-          <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
-            <AvatarImage src={row.profileImage ?? ""} />
-            <AvatarFallback className="text-2xs">
-              {row.userName?.slice(0, 2)}
-            </AvatarFallback>
-          </Avatar>
+          <Box asChild h={6} w={6} shrink={0} border borderColor="bpim-border">
+            <Avatar>
+              <AvatarImage src={row.profileImage ?? ""} />
+              <Box asChild fontSize="2xs">
+                <AvatarFallback>{row.userName?.slice(0, 2)}</AvatarFallback>
+              </Box>
+            </Avatar>
+          </Box>
         )}
-        <div className="min-w-0">
-          <p
-            className={cn(
-              "truncate text-xs tracking-tight text-bpim-text",
-              isSelf ? "font-bold" : "font-bold",
-            )}
+        <Box minW={0}>
+          <Text
+            as="p"
+            truncate
+            fontSize="xs"
+            color="bpim-text"
+            fontWeight="bold"
           >
             {isPrivate ? t("common.privateUser") : row.userName}
-          </p>
+          </Text>
           {row.tag ? (
-            <p
-              className="text-2xs font-bold leading-none"
+            <Text
+              as="p"
+              fontSize="2xs"
+              fontWeight="bold"
+              leading="none"
               style={{ color: row.tag.color }}
             >
               {row.tag.label === row.userName
                 ? t("songDetail.compareTarget")
                 : row.tag.label}
-            </p>
+            </Text>
           ) : null}
           {isSelf && (
-            <p className="text-2xs font-bold leading-none text-bpim-primary">
+            <Text
+              as="p"
+              fontSize="2xs"
+              fontWeight="bold"
+              leading="none"
+              color="bpim-primary"
+            >
               {t("common.you")}
-            </p>
+            </Text>
           )}
           {isHighlighted && !row.tag && (
-            <p className="text-2xs font-bold leading-none text-bpim-info">
+            <Text
+              as="p"
+              fontSize="2xs"
+              fontWeight="bold"
+              leading="none"
+              color="bpim-info"
+            >
               {t("songDetail.rivals.viewing")}
-            </p>
+            </Text>
           )}
-        </div>
-      </div>
+        </Box>
+      </Flex>
 
-      <div className="mr-2 flex flex-col items-end gap-0.5">
-        <span className="font-mono text-xs font-bold text-bpim-text">
+      <Flex mr={2} direction="col" align="end" gap={0.5}>
+        <Text
+          fontFamily="mono"
+          fontSize="xs"
+          fontWeight="bold"
+          color="bpim-text"
+        >
           {row.exScore ?? 0}
-        </span>
-        <span className="font-mono text-2xs text-bpim-muted">
+        </Text>
+        <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
           {formatRankingRate(row, notes)}
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
       {showDiff && (
-        <span
-          className={cn(
-            "text-right font-mono text-xs font-bold",
-            diff > 0
-              ? "text-bpim-danger"
-              : diff < 0
-                ? "text-bpim-success"
-                : "text-bpim-subtle",
-          )}
+        <Text
+          textAlign="right"
+          fontFamily="mono"
+          fontSize="xs"
+          fontWeight="bold"
+          color={
+            diff > 0 ? "bpim-danger" : diff < 0 ? "bpim-success" : "bpim-subtle"
+          }
         >
           {diff > 0 ? `+${diff}` : diff === 0 ? "-" : diff}
-        </span>
+        </Text>
       )}
-    </div>
+    </Grid>
   );
 }

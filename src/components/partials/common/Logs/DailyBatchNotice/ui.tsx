@@ -4,6 +4,9 @@ import dayjs from "@/lib/dayjs";
 import { useRouter } from "next/router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface DailyBatchNoticeProps {
   dailyBatchIds: string[];
@@ -27,49 +30,111 @@ const DailyBatchNotice = ({
   const currentIndex = dailyBatchIds.indexOf(currentBatchId) + 1;
 
   return (
-    <div className="relative mb-6 overflow-hidden rounded-2xl border border-blue-800/50 bg-bpim-primary-dim/30 p-4 md:p-5">
-      <div
-        className="pointer-events-none absolute -right-5 -top-5 text-bpim-text/10"
+    <Box
+      position="relative"
+      mb={6}
+      overflow="hidden"
+      rounded="2xl"
+      border
+      borderColor="blue-800/50"
+      bg="bpim-primary-dim/30"
+      p={{ base: 4, md: 5 }}
+    >
+      <Box
+        pointerEvents="none"
+        position="absolute"
+        right={-5}
+        top={-5}
+        color="bpim-text/10"
         aria-hidden="true"
       >
         <LayoutGrid size={120} />
-      </div>
+      </Box>
 
-      <div className="relative z-10 flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center md:gap-8">
-        <div className="flex flex-1 items-center gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-700/50 bg-bpim-primary-dim/60 text-bpim-primary md:h-12 md:w-12">
-            <Info className="h-5 w-5 md:h-6 md:w-6" />
-          </div>
-
-          <div className="flex-1">
-            <div className="mb-1 flex flex-wrap items-center gap-3">
-              <span className="text-base font-bold tracking-tight text-bpim-text md:text-lg">
-                {dateStr}
-              </span>
-              <Badge className="rounded-full bg-bpim-primary-dim px-3 py-0.5 text-xs font-bold text-bpim-primary hover:bg-bpim-primary-dim">
-                {currentIndex} / {dailyBatchIds.length} 回目の更新
-              </Badge>
-            </div>
-            <p className="text-xs text-bpim-muted md:whitespace-nowrap md:text-sm">
-              合計{dailyBatchIds.length}回のスコア更新が記録されています。
-            </p>
-          </div>
-        </div>
-
-        <Button
-          asChild
-          size="lg"
-          className="group w-full bg-bpim-primary font-bold text-bpim-text shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-bpim-primary hover:shadow-lg md:w-auto md:px-6"
-        >
-          <Link
-            href={`/users/${userId as string}/logs/${version}/summary/${dateStr}`}
+      <Flex
+        position="relative"
+        z={10}
+        direction={{ base: "col", md: "row" }}
+        align={{ base: "stretch", md: "center" }}
+        justify="between"
+        gap={{ base: 4, md: 8 }}
+      >
+        <Flex flex={1} align="center" gap={4}>
+          <Flex
+            h={{ base: 10, md: 12 }}
+            w={{ base: 10, md: 12 }}
+            shrink={0}
+            align="center"
+            justify="center"
+            rounded="full"
+            border
+            borderColor="blue-700/50"
+            bg="bpim-primary-dim/60"
+            color="bpim-primary"
           >
-            <LayoutGrid className="mr-2 h-4 w-4" />
-            一日のまとめを見る
-          </Link>
-        </Button>
-      </div>
-    </div>
+            <Box as={Info} h={{ base: 5, md: 6 }} w={{ base: 5, md: 6 }} />
+          </Flex>
+
+          <Box flex={1}>
+            <Flex mb={1} wrap="wrap" align="center" gap={3}>
+              <Text
+                fontSize={{ base: "base", md: "lg" }}
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                {dateStr}
+              </Text>
+              <Box
+                asChild
+                rounded="full"
+                bg="bpim-primary-dim"
+                px={3}
+                py={0.5}
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-primary"
+                _hover={{ bg: "bpim-primary-dim" }}
+              >
+                <Badge>
+                  {currentIndex} / {dailyBatchIds.length} 回目の更新
+                </Badge>
+              </Box>
+            </Flex>
+            <Text
+              as="p"
+              fontSize={{ base: "xs", md: "sm" }}
+              color="bpim-muted"
+              whitespace={{ md: "nowrap" }}
+            >
+              合計{dailyBatchIds.length}回のスコア更新が記録されています。
+            </Text>
+          </Box>
+        </Flex>
+
+        <Box
+          asChild
+          group
+          w={{ base: "full", md: "auto" }}
+          bg="bpim-primary"
+          fontWeight="bold"
+          color="bpim-text"
+          shadow="md"
+          transition="all"
+          duration={200}
+          px={{ md: 6 }}
+          _hover={{ translateY: -0.5, bg: "bpim-primary", shadow: "lg" }}
+        >
+          <Button asChild size="lg">
+            <Link
+              href={`/users/${userId as string}/logs/${version}/summary/${dateStr}`}
+            >
+              <Box as={LayoutGrid} mr={2} h={4} w={4} />
+              一日のまとめを見る
+            </Link>
+          </Button>
+        </Box>
+      </Flex>
+    </Box>
   );
 };
 

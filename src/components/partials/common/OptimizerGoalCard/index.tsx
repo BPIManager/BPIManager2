@@ -1,17 +1,28 @@
-import { cn } from "@/lib/utils";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { journeyPct } from "@/utils/goals/progress";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <span
-      className="inline-flex items-center justify-center rounded px-1.5 py-0.5 font-mono text-xs font-bold"
+    <Flex
+      as="span"
+      inline
+      align="center"
+      justify="center"
+      rounded
+      px={1.5}
+      py={0.5}
+      fontFamily="mono"
+      fontSize="xs"
+      fontWeight="bold"
       style={{ backgroundColor: bg, color }}
     >
       {bpi.toFixed(2)}
-    </span>
+    </Flex>
   );
 };
 
@@ -31,46 +42,53 @@ export const BpiJourneyBar = ({
   const isAchieved = showAchievedState && current >= to;
 
   return (
-    <div className="flex w-full flex-col gap-1.5">
-      <div className="relative h-2 w-full overflow-hidden rounded-full bg-bpim-muted/15">
-        <div
-          className={cn(
-            "h-full rounded-full transition-all duration-500",
-            isAchieved ? "bg-bpim-success" : "bg-bpim-primary",
-          )}
+    <Flex w="full" direction="col" gap={1.5}>
+      <Box
+        position="relative"
+        h={2}
+        w="full"
+        overflow="hidden"
+        rounded="full"
+        bg="bpim-muted/15"
+      >
+        <Box
+          h="full"
+          rounded="full"
+          transition="all"
+          duration={500}
+          bg={isAchieved ? "bpim-success" : "bpim-primary"}
           style={{ width: `${pct}%` }}
         />
-      </div>
-      <div className="flex items-center justify-between gap-2">
+      </Box>
+      <Flex align="center" justify="between" gap={2}>
         {from !== undefined && (
-          <div className="flex flex-col items-start gap-0.5">
-            <span className="text-2xs font-bold uppercase tracking-wide text-bpim-subtle">
+          <Flex direction="col" align="start" gap={0.5}>
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
               {t("optimizer.bpiJourney.created")}
-            </span>
+            </Text>
             <MiniBpiChip bpi={from} />
-          </div>
+          </Flex>
         )}
-        <div className="flex flex-col items-center gap-0.5">
-          <span
-            className={cn(
-              "text-2xs font-bold uppercase tracking-wide",
-              isAchieved ? "text-bpim-success" : "text-bpim-subtle",
-            )}
+        <Flex direction="col" align="center" gap={0.5}>
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            color={isAchieved ? "bpim-success" : "bpim-subtle"}
           >
             {t("optimizer.bpiJourney.current")}
             {isAchieved
               ? ` (${t("dashboard.optimizerProgress.achieved")})`
               : ""}
-          </span>
+          </Text>
           <MiniBpiChip bpi={current} />
-        </div>
-        <div className="flex flex-col items-end gap-0.5">
-          <span className="text-2xs font-bold uppercase tracking-wide text-bpim-subtle">
+        </Flex>
+        <Flex direction="col" align="end" gap={0.5}>
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
             {t("optimizer.bpiJourney.target")}
-          </span>
+          </Text>
           <MiniBpiChip bpi={to} />
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };

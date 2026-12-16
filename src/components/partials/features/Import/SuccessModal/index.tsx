@@ -13,9 +13,11 @@ import { useUser } from "@/contexts/users/UserContext";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ResultModalShell from "../ResultModalShell";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   result: {
@@ -67,7 +69,11 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       showFireworks={isImproved}
       icon={
         isImproved ? (
-          <LordiconAnimation src="/lottie/trending-up.json" trigger="loop" colorToken="primary" />
+          <LordiconAnimation
+            src="/lottie/trending-up.json"
+            trigger="loop"
+            colorToken="primary"
+          />
         ) : (
           <ScrollText size={32} />
         )
@@ -76,88 +82,138 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       subtitle={`${result.updatedCount} ${t("import.success.updatedCount")}`}
       actions={
         <>
-          <Button
-            size="lg"
-            className="w-full bg-bpim-primary font-black text-bpim-text hover:bg-bpim-primary active:scale-95 transition-all"
-            onClick={() =>
-              router.push(
-                `/users/${fbUser?.uid}/logs/${version}/${result.batchId}`,
-              )
-            }
+          <Box
+            asChild
+            w="full"
+            bg="bpim-primary"
+            fontWeight="black"
+            color="bpim-text"
+            transition="all"
+            _hover={{ bg: "bpim-primary" }}
+            _active={{ scale: 95 }}
           >
-            {t("import.success.viewLog")}
-          </Button>
+            <Button
+              size="lg"
+              onClick={() =>
+                router.push(
+                  `/users/${fbUser?.uid}/logs/${version}/${result.batchId}`,
+                )
+              }
+            >
+              {t("import.success.viewLog")}
+            </Button>
+          </Box>
 
-          <Button
-            variant="outline"
-            size="lg"
-            className="w-full border-bpim-border text-bpim-muted font-bold hover:bg-bpim-overlay/50 hover:text-bpim-text"
-            onClick={() => router.push("/my")}
+          <Box
+            asChild
+            w="full"
+            borderColor="bpim-border"
+            color="bpim-muted"
+            fontWeight="bold"
+            _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
           >
-            {t("import.success.viewAllScores")}
-          </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => router.push("/my")}
+            >
+              {t("import.success.viewAllScores")}
+            </Button>
+          </Box>
 
-          <Button
-            variant="ghost"
-            className="text-bpim-muted hover:text-bpim-text"
-            onClick={onClose}
-          >
-            {t("common.close")}
-          </Button>
+          <Box asChild color="bpim-muted" _hover={{ color: "bpim-text" }}>
+            <Button variant="ghost" onClick={onClose}>
+              {t("common.close")}
+            </Button>
+          </Box>
         </>
       }
     >
       {result.newTotalBpi !== undefined && (
-        <div className="flex w-full flex-col gap-4 py-2">
-          <span className="text-2xs font-black tracking-[0.2em] text-bpim-muted uppercase">
+        <Flex w="full" direction="col" gap={4} py={2}>
+          <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
             {t("import.success.bpiChange")}
-          </span>
+          </Text>
 
-          <div className="flex items-center justify-center gap-6">
+          <Flex align="center" justify="center" gap={6}>
             {result.previousTotalBpi !== undefined && (
-              <span className="font-mono text-xl font-bold text-bpim-subtle">
+              <Text
+                fontFamily="mono"
+                fontSize="xl"
+                fontWeight="bold"
+                color="bpim-subtle"
+              >
                 {result.previousTotalBpi.toFixed(2)}
-              </span>
+              </Text>
             )}
 
-            <ChevronRight size={20} className="text-bpim-subtle" />
+            <Box asChild color="bpim-subtle">
+              <ChevronRight size={20} />
+            </Box>
 
-            <span className="font-mono text-4xl font-black text-bpim-text tabular-nums leading-none">
-              {displayBpi.toFixed(2)}
-            </span>
-          </div>
-
-          <div className="flex justify-center">
-            <Badge
-              variant="outline"
-              className={cn(
-                "flex items-center gap-1.5 rounded-full px-4 py-1 border-none font-black text-xs tracking-widest",
-                isImproved && "bg-green-500/10 text-bpim-success",
-                isUnchanged && "bg-slate-500/10 text-bpim-muted",
-                !isImproved &&
-                  !isUnchanged &&
-                  "bg-bpim-danger/10 text-bpim-danger",
-              )}
+            <Text
+              fontFamily="mono"
+              fontSize="4xl"
+              fontWeight="black"
+              color="bpim-text"
+              tabularNums
+              leading="none"
             >
-              {isImproved ? (
-                <TrendingUp size={14} />
-              ) : isUnchanged ? (
-                <Minus size={14} />
-              ) : (
-                <TrendingDown size={14} />
-              )}
-              <span>
-                {isImproved
-                  ? t("import.success.bpiRise")
+              {displayBpi.toFixed(2)}
+            </Text>
+          </Flex>
+
+          <Flex justify="center">
+            <Flex
+              asChild
+              align="center"
+              gap={1.5}
+              rounded="full"
+              px={4}
+              py={1}
+              borderStyle="none"
+              fontWeight="black"
+              fontSize="xs"
+              bg={
+                !isImproved && !isUnchanged
+                  ? "bpim-danger/10"
                   : isUnchanged
-                    ? t("import.success.bpiUnchanged")
-                    : t("import.success.bpiFall")}{" "}
-                : {bpiDiff > 0 ? "+" : ""}
-                {bpiDiff.toFixed(2)}
-              </span>
-            </Badge>
-          </div>
-        </div>
+                    ? "slate-500/10"
+                    : isImproved
+                      ? "green-500/10"
+                      : undefined
+              }
+              color={
+                !isImproved && !isUnchanged
+                  ? "bpim-danger"
+                  : isUnchanged
+                    ? "bpim-muted"
+                    : isImproved
+                      ? "bpim-success"
+                      : undefined
+              }
+            >
+              <Badge variant="outline">
+                {isImproved ? (
+                  <TrendingUp size={14} />
+                ) : isUnchanged ? (
+                  <Minus size={14} />
+                ) : (
+                  <TrendingDown size={14} />
+                )}
+                <span>
+                  {isImproved
+                    ? t("import.success.bpiRise")
+                    : isUnchanged
+                      ? t("import.success.bpiUnchanged")
+                      : t("import.success.bpiFall")}{" "}
+                  : {bpiDiff > 0 ? "+" : ""}
+                  {bpiDiff.toFixed(2)}
+                </span>
+              </Badge>
+            </Flex>
+          </Flex>
+        </Flex>
       )}
     </ResultModalShell>
   );

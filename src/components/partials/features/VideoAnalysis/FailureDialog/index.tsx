@@ -5,6 +5,7 @@ import { useFeedback } from "@/contexts/feedback/FeedbackContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useErrorText } from "@/hooks/videoAnalysis/useErrorText";
 import type { PlaybackState } from "@/types/videoAnalysis/playback";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = {
   /** 失敗の理由と動画の名前。null なら閉じている */
@@ -20,7 +21,11 @@ export default function FailureDialog({ failure, onClose }: Props) {
   // 送信欄はこのモーダルの上には重ねず、閉じてから開く
   const report = () => {
     if (!failure) return;
-    feedback.open({ kind: "bug", target: `動画分析 ${window.location.href} (${failure.fileName})`, context: `analysis error: ${failure.message}` });
+    feedback.open({
+      kind: "bug",
+      target: `動画分析 ${window.location.href} (${failure.fileName})`,
+      context: `analysis error: ${failure.message}`,
+    });
     onClose();
   };
   return (
@@ -38,8 +43,14 @@ export default function FailureDialog({ failure, onClose }: Props) {
         </>
       }
     >
-      <p className="text-sm text-bpim-text">{failure && errorText(failure.message)}</p>
-      {failure && <p className="text-xs break-all text-bpim-muted">{failure.fileName}</p>}
+      <Text as="p" fontSize="sm" color="bpim-text">
+        {failure && errorText(failure.message)}
+      </Text>
+      {failure && (
+        <Text as="p" fontSize="xs" wordBreak="all" color="bpim-muted">
+          {failure.fileName}
+        </Text>
+      )}
     </ResponsiveSheet>
   );
 }

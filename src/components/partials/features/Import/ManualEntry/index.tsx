@@ -6,6 +6,9 @@ import {
 } from "@/components/ui/accordion";
 import { PencilLine, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const MANUAL_ENTRY_GUIDE_URL =
   "https://x.com/BPIManager/status/2100364210698133606";
@@ -20,53 +23,110 @@ const ManualEntryAccordion = () => {
   ];
 
   return (
-    <Accordion
-      type="single"
-      collapsible
-      className="mt-4 overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface-2/40 backdrop-blur-sm"
+    <Box
+      asChild
+      mt={4}
+      overflow="hidden"
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface-2/40"
+      backdropBlur="sm"
     >
-      <AccordionItem value="manual-entry" className="border-none">
-        <AccordionTrigger className="px-5 py-2 text-sm font-bold text-bpim-text hover:bg-bpim-primary/5 hover:no-underline [&>svg]:text-bpim-muted">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-bpim-primary/10 p-1.5">
-              <PencilLine className="h-4 w-4 text-bpim-primary" />
-            </div>
-            <span>{t("import.manualEntry.accordionTitle")}</span>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent className="px-5 pb-5">
-          <div className="flex flex-col gap-4">
-            <p className="text-sm leading-relaxed text-bpim-muted">
-              {t("import.manualEntry.desc")}
-            </p>
-
-            <ol className="flex flex-col gap-3">
-              {steps.map((text, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
-                    {i + 1}
-                  </span>
-                  <div className="pt-0.5">{text}</div>
-                </li>
-              ))}
-            </ol>
-
-            <a
-              href={MANUAL_ENTRY_GUIDE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-1 text-sm text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+      <Accordion type="single" collapsible>
+        <Box asChild borderStyle="none">
+          <AccordionItem value="manual-entry">
+            <Box
+              asChild
+              px={5}
+              py={2}
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-text"
+              _hover={{ bg: "bpim-primary/5", noUnderline: true }}
+              _svgChild={{ color: "bpim-muted" }}
             >
-              {t("import.manualEntry.guideLinkText")}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+              <AccordionTrigger>
+                <Flex align="center" gap={3}>
+                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                    <Box as={PencilLine} h={4} w={4} color="bpim-primary" />
+                  </Box>
+                  <span>{t("import.manualEntry.accordionTitle")}</span>
+                </Flex>
+              </AccordionTrigger>
+            </Box>
+            <Box asChild px={5} pb={5}>
+              <AccordionContent>
+                <Flex direction="col" gap={4}>
+                  <Text
+                    as="p"
+                    fontSize="sm"
+                    leading="relaxed"
+                    color="bpim-muted"
+                  >
+                    {t("import.manualEntry.desc")}
+                  </Text>
+
+                  <Flex as="ol" direction="col" gap={3}>
+                    {steps.map((text, i) => (
+                      <Flex
+                        as="li"
+                        key={i}
+                        align="start"
+                        gap={3}
+                        fontSize="sm"
+                        leading="relaxed"
+                        color="bpim-text"
+                      >
+                        <Flex
+                          as="span"
+                          h={5}
+                          w={5}
+                          shrink={0}
+                          align="center"
+                          justify="center"
+                          rounded="full"
+                          bg="bpim-primary"
+                          fontSize="2xs"
+                          fontWeight="black"
+                          color="bpim-bg"
+                          shadow="sm"
+                          shadowColor="bpim-primary/20"
+                        >
+                          {i + 1}
+                        </Flex>
+                        <Box pt={0.5}>{text}</Box>
+                      </Flex>
+                    ))}
+                  </Flex>
+
+                  <Flex
+                    as="a"
+                    inline
+                    href={MANUAL_ENTRY_GUIDE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    w="fit"
+                    align="center"
+                    gap={1}
+                    fontSize="sm"
+                    color="bpim-primary"
+                    underline
+                    decorationColor="bpim-primary/30"
+                    underlineOffset={4}
+                    transition="colors"
+                    _hover={{ decorationColor: "bpim-primary" }}
+                  >
+                    {t("import.manualEntry.guideLinkText")}
+                    <Box as={ExternalLink} h={3.5} w={3.5} />
+                  </Flex>
+                </Flex>
+              </AccordionContent>
+            </Box>
+          </AccordionItem>
+        </Box>
+      </Accordion>
+    </Box>
   );
 };
 

@@ -12,6 +12,9 @@ import { getRankInfo } from "@/components/partials/common/Charts/ArenaAverage/ui
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ARENA_MOCK_DATA } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const RANK_COLUMNS = ["A1", "A3", "A5"] as const;
 
@@ -20,92 +23,170 @@ export const MockArenaAverage = () => {
 
   return (
     <DashCard>
-      <CardHeader className="mb-4" title={t("login.showcase.arena.chartTitle")} />
-      <div className="overflow-hidden rounded-lg border border-bpim-border">
-        <Table className="border-collapse">
-          <TableHeader>
-            <TableRow className="border-bpim-border hover:bg-transparent">
-              <TableHead className="bg-bpim-bg px-2 py-2 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-                {t("arenaAverage.songTitle")}
-              </TableHead>
-              {RANK_COLUMNS.map((rank) => (
-                <TableHead
-                  key={rank}
-                  className="px-1 py-2 text-center text-2xs font-black uppercase tracking-widest text-bpim-muted"
-                >
-                  {rank}
-                </TableHead>
-              ))}
-              <TableHead className="border-l border-bpim-primary/30 bg-bpim-primary/8 px-2 py-2 text-center text-2xs font-black uppercase tracking-widest text-bpim-primary">
-                {t("login.showcase.arena.myScore")}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {ARENA_MOCK_DATA.map((row) => {
-              const myRate = (row.you / row.maxScore) * 100;
-              const myRankInfo = getRankInfo(myRate);
-              return (
-                <TableRow
-                  key={row.title}
-                  className="border-bpim-border hover:bg-bpim-overlay/50"
-                >
-                  <TableCell className="p-2">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="truncate text-xs font-bold text-bpim-text">
-                        {row.title}
-                      </span>
-                      <span className="text-2xs font-bold uppercase tracking-tighter text-bpim-muted">
-                        {row.difficulty}
-                      </span>
-                    </div>
-                  </TableCell>
-                  {RANK_COLUMNS.map((rank) => {
-                    const avgScore = row.ranks[rank];
-                    const rate = (avgScore / row.maxScore) * 100;
-                    const rankInfo = getRankInfo(rate);
-                    return (
-                      <TableCell
-                        key={rank}
-                        className={cn(
-                          "px-1 py-1.5 text-center",
-                          rankInfo.bg,
-                          rankInfo.text,
-                        )}
-                      >
-                        <div className="flex flex-col items-center gap-0">
-                          <span className="font-mono text-xs font-black leading-tight">
-                            {avgScore}
-                          </span>
-                          <span className="font-mono text-2xs font-bold opacity-70">
-                            {rate.toFixed(1)}%
-                          </span>
-                        </div>
-                      </TableCell>
-                    );
-                  })}
-                  <TableCell
-                    className={cn(
-                      "border-l border-bpim-primary/30 px-1 py-1.5 text-center",
-                      myRankInfo.bg,
-                      myRankInfo.text,
-                    )}
+      <Box asChild mb={4}>
+        <CardHeader title={t("login.showcase.arena.chartTitle")} />
+      </Box>
+      <Box overflow="hidden" rounded="lg" border borderColor="bpim-border">
+        <Box asChild borderCollapse="collapse">
+          <Table>
+            <TableHeader>
+              <Box
+                asChild
+                borderColor="bpim-border"
+                _hover={{ bg: "transparent" }}
+              >
+                <TableRow>
+                  <Box
+                    asChild
+                    bg="bpim-bg"
+                    px={2}
+                    py={2}
+                    fontSize="2xs"
+                    fontWeight="black"
+                    color="bpim-muted"
                   >
-                    <div className="flex flex-col items-center gap-0">
-                      <span className="font-mono text-xs font-black leading-tight">
-                        {row.you}
-                      </span>
-                      <span className="font-mono text-2xs font-bold opacity-70">
-                        {myRate.toFixed(1)}%
-                      </span>
-                    </div>
-                  </TableCell>
+                    <TableHead>{t("arenaAverage.songTitle")}</TableHead>
+                  </Box>
+                  {RANK_COLUMNS.map((rank) => (
+                    <Box
+                      asChild
+                      key={rank}
+                      px={1}
+                      py={2}
+                      textAlign="center"
+                      fontSize="2xs"
+                      fontWeight="black"
+                      color="bpim-muted"
+                    >
+                      <TableHead>{rank}</TableHead>
+                    </Box>
+                  ))}
+                  <Box
+                    asChild
+                    borderL
+                    borderColor="bpim-primary/30"
+                    bg="bpim-primary/8"
+                    px={2}
+                    py={2}
+                    textAlign="center"
+                    fontSize="2xs"
+                    fontWeight="black"
+                    color="bpim-primary"
+                  >
+                    <TableHead>{t("login.showcase.arena.myScore")}</TableHead>
+                  </Box>
                 </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
+              </Box>
+            </TableHeader>
+            <TableBody>
+              {ARENA_MOCK_DATA.map((row) => {
+                const myRate = (row.you / row.maxScore) * 100;
+                const myRankInfo = getRankInfo(myRate);
+                return (
+                  <Box
+                    asChild
+                    key={row.title}
+                    borderColor="bpim-border"
+                    _hover={{ bg: "bpim-overlay/50" }}
+                  >
+                    <TableRow>
+                      <Box asChild p={2}>
+                        <TableCell>
+                          <Flex direction="col" gap={0.5}>
+                            <Text
+                              truncate
+                              fontSize="xs"
+                              fontWeight="bold"
+                              color="bpim-text"
+                            >
+                              {row.title}
+                            </Text>
+                            <Text
+                              fontSize="2xs"
+                              fontWeight="bold"
+                              color="bpim-muted"
+                            >
+                              {row.difficulty}
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
+                      {RANK_COLUMNS.map((rank) => {
+                        const avgScore = row.ranks[rank];
+                        const rate = (avgScore / row.maxScore) * 100;
+                        const rankInfo = getRankInfo(rate);
+                        return (
+                          <Box
+                            asChild
+                            key={rank}
+                            px={1}
+                            py={1.5}
+                            textAlign="center"
+                          >
+                            <TableCell
+                              className={cn(rankInfo.bg, rankInfo.text)}
+                            >
+                              <Flex direction="col" align="center" gap={0}>
+                                <Text
+                                  fontFamily="mono"
+                                  fontSize="xs"
+                                  fontWeight="black"
+                                  leading="tight"
+                                >
+                                  {avgScore}
+                                </Text>
+                                <Text
+                                  fontFamily="mono"
+                                  fontSize="2xs"
+                                  fontWeight="bold"
+                                  opacity={70}
+                                >
+                                  {rate.toFixed(1)}%
+                                </Text>
+                              </Flex>
+                            </TableCell>
+                          </Box>
+                        );
+                      })}
+                      <Box
+                        asChild
+                        borderL
+                        borderColor="bpim-primary/30"
+                        px={1}
+                        py={1.5}
+                        textAlign="center"
+                      >
+                        <TableCell
+                          className={cn(myRankInfo.bg, myRankInfo.text)}
+                        >
+                          <Flex direction="col" align="center" gap={0}>
+                            <Text
+                              fontFamily="mono"
+                              fontSize="xs"
+                              fontWeight="black"
+                              leading="tight"
+                            >
+                              {row.you}
+                            </Text>
+                            <Text
+                              fontFamily="mono"
+                              fontSize="2xs"
+                              fontWeight="bold"
+                              opacity={70}
+                            >
+                              {myRate.toFixed(1)}%
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
+                    </TableRow>
+                  </Box>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Box>
+      </Box>
     </DashCard>
   );
 };

@@ -15,121 +15,281 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const OptimizerGuide = () => {
   const { t } = useTranslation();
   return (
-  <Accordion type="single" collapsible className="w-full">
-    <AccordionItem
-      value="guide"
-      className="border border-bpim-border bg-bpim-surface/50 rounded-xl px-4 overflow-hidden"
-    >
-      <AccordionTrigger className="text-sm font-bold text-bpim-muted hover:text-bpim-text py-4">
-        <div className="flex items-center gap-2">
-          <HelpCircle className="h-4 w-4 text-bpim-primary" />
-          {t("optimizer.guide.title")}
-        </div>
-      </AccordionTrigger>
-      <AccordionContent className="pb-6 space-y-6 text-bpim-text">
-        <section className="space-y-2">
-          <h4 className="text-xs font-bold text-bpim-primary flex items-center gap-2">
-            <Target className="h-3.5 w-3.5" /> {t("optimizer.guide.conceptTitle")}
-          </h4>
-          <p className="text-xs leading-relaxed text-bpim-muted">
-            {t("optimizer.guide.concept")}
-          </p>
-        </section>
+    <Box asChild w="full">
+      <Accordion type="single" collapsible>
+        <Box
+          asChild
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface/50"
+          rounded="xl"
+          px={4}
+          overflow="hidden"
+        >
+          <AccordionItem value="guide">
+            <Box
+              asChild
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-muted"
+              py={4}
+              _hover={{ color: "bpim-text" }}
+            >
+              <AccordionTrigger>
+                <Flex align="center" gap={2}>
+                  <Box as={HelpCircle} h={4} w={4} color="bpim-primary" />
+                  {t("optimizer.guide.title")}
+                </Flex>
+              </AccordionTrigger>
+            </Box>
+            <Flex asChild pb={6} color="bpim-text" direction="col" gap={6}>
+              <AccordionContent>
+                <Flex as="section" direction="col" gap={2}>
+                  <Flex
+                    as="h4"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-primary"
+                    align="center"
+                    gap={2}
+                  >
+                    <Box as={Target} h={3.5} w={3.5} />{" "}
+                    {t("optimizer.guide.conceptTitle")}
+                  </Flex>
+                  <Text
+                    as="p"
+                    fontSize="xs"
+                    leading="relaxed"
+                    color="bpim-muted"
+                  >
+                    {t("optimizer.guide.concept")}
+                  </Text>
+                </Flex>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="space-y-3">
-            <h4 className="text-xs font-bold text-bpim-subtle">
-              {t("optimizer.guide.settingsTitle")}
-            </h4>
-            <ul className="space-y-3">
-              <li className="flex gap-3">
-                <Zap className="h-4 w-4 text-yellow-500 shrink-0" />
-                <div className="space-y-1">
-                  <p className="text-xs font-bold">{t("optimizer.guide.fastestLabel")}</p>
-                  <p className="text-xs text-bpim-muted leading-snug">
-                    <b>{t("optimizer.guide.fastestTerm")}</b>
-                    {t("optimizer.guide.fastestDesc")}
-                    <b>{t("optimizer.guide.flexibleTerm")}</b>
-                    {t("optimizer.guide.flexibleDesc")}
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <Star className="h-4 w-4 text-bpim-primary shrink-0" />
-                <div className="space-y-1">
-                  <p className="text-xs font-bold">
-                    {t("optimizer.guide.strengthLabel")}
-                  </p>
-                  <p className="text-xs text-bpim-muted leading-snug">
-                    {t("optimizer.guide.strengthDesc")}
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <TrendingUp className="h-4 w-4 text-bpim-primary shrink-0" />
-                <div className="space-y-1">
-                  <p className="text-xs font-bold">
-                    {t("optimizer.guide.considerBpiLabel")}
-                  </p>
-                  <p className="text-xs text-bpim-muted leading-snug">
-                    {t("optimizer.guide.considerBpiDesc")}
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
+                <Grid cols={{ base: 1, md: 2 }} gap={6}>
+                  <Flex as="section" direction="col" gap={3}>
+                    <Text
+                      as="h4"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-subtle"
+                    >
+                      {t("optimizer.guide.settingsTitle")}
+                    </Text>
+                    <Flex as="ul" direction="col" gap={3}>
+                      <Flex as="li" gap={3}>
+                        <Box
+                          as={Zap}
+                          h={4}
+                          w={4}
+                          color="yellow-500"
+                          shrink={0}
+                        />
+                        <Flex direction="col" gap={1}>
+                          <Text as="p" fontSize="xs" fontWeight="bold">
+                            {t("optimizer.guide.fastestLabel")}
+                          </Text>
+                          <Text
+                            as="p"
+                            fontSize="xs"
+                            color="bpim-muted"
+                            leading="snug"
+                          >
+                            <b>{t("optimizer.guide.fastestTerm")}</b>
+                            {t("optimizer.guide.fastestDesc")}
+                            <b>{t("optimizer.guide.flexibleTerm")}</b>
+                            {t("optimizer.guide.flexibleDesc")}
+                          </Text>
+                        </Flex>
+                      </Flex>
+                      <Flex as="li" gap={3}>
+                        <Box
+                          as={Star}
+                          h={4}
+                          w={4}
+                          color="bpim-primary"
+                          shrink={0}
+                        />
+                        <Flex direction="col" gap={1}>
+                          <Text as="p" fontSize="xs" fontWeight="bold">
+                            {t("optimizer.guide.strengthLabel")}
+                          </Text>
+                          <Text
+                            as="p"
+                            fontSize="xs"
+                            color="bpim-muted"
+                            leading="snug"
+                          >
+                            {t("optimizer.guide.strengthDesc")}
+                          </Text>
+                        </Flex>
+                      </Flex>
+                      <Flex as="li" gap={3}>
+                        <Box
+                          as={TrendingUp}
+                          h={4}
+                          w={4}
+                          color="bpim-primary"
+                          shrink={0}
+                        />
+                        <Flex direction="col" gap={1}>
+                          <Text as="p" fontSize="xs" fontWeight="bold">
+                            {t("optimizer.guide.considerBpiLabel")}
+                          </Text>
+                          <Text
+                            as="p"
+                            fontSize="xs"
+                            color="bpim-muted"
+                            leading="snug"
+                          >
+                            {t("optimizer.guide.considerBpiDesc")}
+                          </Text>
+                        </Flex>
+                      </Flex>
+                    </Flex>
+                  </Flex>
 
-          <section className="space-y-3">
-            <h4 className="text-xs font-bold text-bpim-subtle">
-              {t("optimizer.guide.resultsTitle")}
-            </h4>
-            <div className="bg-bpim-bg p-3 rounded-lg border border-bpim-border space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-full bg-bpim-primary/20 rounded-full overflow-hidden">
-                  <div className="h-full bg-bpim-primary w-2/3" />
-                </div>
-                <span className="text-xs font-bold shrink-0">Impact</span>
-              </div>
-              <p className="text-xs text-bpim-muted leading-snug">
-                {t("optimizer.guide.impactDesc")}
-              </p>
-            </div>
-          </section>
-        </div>
+                  <Flex as="section" direction="col" gap={3}>
+                    <Text
+                      as="h4"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-subtle"
+                    >
+                      {t("optimizer.guide.resultsTitle")}
+                    </Text>
+                    <Flex
+                      bg="bpim-bg"
+                      p={3}
+                      rounded="lg"
+                      border
+                      borderColor="bpim-border"
+                      direction="col"
+                      gap={2}
+                    >
+                      <Flex align="center" gap={2}>
+                        <Box
+                          h={2}
+                          w="full"
+                          bg="bpim-primary/20"
+                          rounded="full"
+                          overflow="hidden"
+                        >
+                          <Box h="full" bg="bpim-primary" w="2/3" />
+                        </Box>
+                        <Text fontSize="xs" fontWeight="bold" shrink={0}>
+                          Impact
+                        </Text>
+                      </Flex>
+                      <Text
+                        as="p"
+                        fontSize="xs"
+                        color="bpim-muted"
+                        leading="snug"
+                      >
+                        {t("optimizer.guide.impactDesc")}
+                      </Text>
+                    </Flex>
+                  </Flex>
+                </Grid>
 
-        <section className="space-y-2">
-          <h4 className="text-xs font-bold text-bpim-primary flex items-center gap-2">
-            <Save className="h-3.5 w-3.5" /> {t("optimizer.guide.saveTitle")}
-          </h4>
-          <p className="text-xs leading-relaxed text-bpim-muted">
-            {t("optimizer.guide.saveDesc")}
-          </p>
-          <div className="bg-bpim-bg border border-bpim-border rounded-lg p-3 flex items-start gap-2 mt-1">
-            <History className="h-3.5 w-3.5 text-bpim-muted shrink-0 mt-0.5" />
-            <p className="text-xs text-bpim-muted leading-snug">
-              {t("optimizer.guide.multiPlanNote")}
-            </p>
-          </div>
-        </section>
+                <Flex as="section" direction="col" gap={2}>
+                  <Flex
+                    as="h4"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-primary"
+                    align="center"
+                    gap={2}
+                  >
+                    <Box as={Save} h={3.5} w={3.5} />{" "}
+                    {t("optimizer.guide.saveTitle")}
+                  </Flex>
+                  <Text
+                    as="p"
+                    fontSize="xs"
+                    leading="relaxed"
+                    color="bpim-muted"
+                  >
+                    {t("optimizer.guide.saveDesc")}
+                  </Text>
+                  <Flex
+                    bg="bpim-bg"
+                    border
+                    borderColor="bpim-border"
+                    rounded="lg"
+                    p={3}
+                    align="start"
+                    gap={2}
+                    mt={1}
+                  >
+                    <Box
+                      as={History}
+                      h={3.5}
+                      w={3.5}
+                      color="bpim-muted"
+                      shrink={0}
+                      mt={0.5}
+                    />
+                    <Text
+                      as="p"
+                      fontSize="xs"
+                      color="bpim-muted"
+                      leading="snug"
+                    >
+                      {t("optimizer.guide.multiPlanNote")}
+                    </Text>
+                  </Flex>
+                </Flex>
 
-        <div className="bg-bpim-primary/5 border border-bpim-primary/20 rounded-lg p-4 flex gap-3">
-          <Lightbulb className="h-5 w-5 text-bpim-primary shrink-0" />
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-bpim-primary">
-              {t("optimizer.guide.tipTitle")}
-            </p>
-            <p className="text-xs text-bpim-muted leading-relaxed">
-              {t("optimizer.guide.tipDesc")}
-            </p>
-          </div>
-        </div>
-      </AccordionContent>
-    </AccordionItem>
-  </Accordion>
+                <Flex
+                  bg="bpim-primary/5"
+                  border
+                  borderColor="bpim-primary/20"
+                  rounded="lg"
+                  p={4}
+                  gap={3}
+                >
+                  <Box
+                    as={Lightbulb}
+                    h={5}
+                    w={5}
+                    color="bpim-primary"
+                    shrink={0}
+                  />
+                  <Flex direction="col" gap={1}>
+                    <Text
+                      as="p"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-primary"
+                    >
+                      {t("optimizer.guide.tipTitle")}
+                    </Text>
+                    <Text
+                      as="p"
+                      fontSize="xs"
+                      color="bpim-muted"
+                      leading="relaxed"
+                    >
+                      {t("optimizer.guide.tipDesc")}
+                    </Text>
+                  </Flex>
+                </Flex>
+              </AccordionContent>
+            </Flex>
+          </AccordionItem>
+        </Box>
+      </Accordion>
+    </Box>
   );
 };
 

@@ -17,6 +17,9 @@ import { useScoredVersions } from "@/hooks/scores/useScoredVersions";
 import { ARENA_DATA_VERSIONS } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { versionTitles } from "@/constants/iidx/versionTitles";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface TargetSelectorModalProps {
   isOpen: boolean;
@@ -65,82 +68,99 @@ const TargetSelectorModal = ({
       height="tall"
       padded={false}
     >
+      <Flex minH={0} direction="col" overflowY="auto" p={2}>
+        <Flex mt={2} direction="col" gap={3}>
+          {step === "kind" && (
+            <KindStep
+              kindOptions={kindOptions}
+              selectedKind={selectedKind}
+              onKindClick={handleKindClick}
+            />
+          )}
 
-        <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
-          <div className="mt-2 flex flex-col gap-3">
-            {step === "kind" && (
-              <KindStep
-                kindOptions={kindOptions}
-                selectedKind={selectedKind}
-                onKindClick={handleKindClick}
+          {step === "rival-pick" && (
+            <RivalPickStep onSelect={handleRivalPick} />
+          )}
+
+          {step === "arena-rank" && (
+            <>
+              <ArenaRankStep
+                selected={selectedArenaRank}
+                onSelect={handleArenaRankPick}
               />
-            )}
-
-            {step === "rival-pick" && (
-              <RivalPickStep onSelect={handleRivalPick} />
-            )}
-
-            {step === "arena-rank" && (
-              <>
-                <ArenaRankStep
-                  selected={selectedArenaRank}
-                  onSelect={handleArenaRankPick}
+              <Flex
+                gap={3}
+                rounded="xl"
+                border
+                borderColor="yellow-500/20"
+                bg="yellow-500/5"
+                p={4}
+              >
+                <Box
+                  as={AlertCircle}
+                  h={5}
+                  w={5}
+                  shrink={0}
+                  color="yellow-500/80"
                 />
-                <div className="flex gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-yellow-500/80" />
-                  <p className="text-xs leading-relaxed text-bpim-muted">
-                    <strong className="block mb-0.5 text-yellow-500/90 font-bold">
-                      {t("common.note")}
-                    </strong>
-                    {t("analytics.arenaWarning")}
-                  </p>
-                </div>
-              </>
-            )}
+                <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+                  <Text
+                    as="strong"
+                    display="block"
+                    mb={0.5}
+                    color="yellow-500/90"
+                    fontWeight="bold"
+                  >
+                    {t("common.note")}
+                  </Text>
+                  {t("analytics.arenaWarning")}
+                </Text>
+              </Flex>
+            </>
+          )}
 
-            {step === "self-version-pick" && (
-              <>
-                <p className="text-xs text-bpim-muted">
-                  {t("analytics.selfVersionNote")}
-                </p>
-                <SelfVersionPickStep
-                  selected={selectedSelfVersion}
-                  onSelect={handleSelfVersionPick}
-                />
-              </>
-            )}
-
-            {step === "version-pick" && (
-              <VersionPickStep
-                versions={[...versionTitles]
-                  .sort(
-                    (a, b) =>
-                      (b.num === "INF" ? -1 : Number(b.num)) -
-                      (a.num === "INF" ? -1 : Number(a.num)),
-                  )}
-                availableVersions={
-                  pendingKind === "rival"
-                    ? rivalVersions
-                    : pendingKind === "arena"
-                      ? ARENA_DATA_VERSIONS
-                      : pendingKind === "top-ranker"
-                        ? [...TOP_RANKER_VERSIONS]
-                        : undefined
-                }
-                onSelect={handleVersionPick}
+          {step === "self-version-pick" && (
+            <>
+              <Text as="p" fontSize="xs" color="bpim-muted">
+                {t("analytics.selfVersionNote")}
+              </Text>
+              <SelfVersionPickStep
+                selected={selectedSelfVersion}
+                onSelect={handleSelfVersionPick}
               />
-            )}
+            </>
+          )}
 
-            {step === "top-ranker-area" && (
-              <>
-                <TopRankerAreaStep
-                  selected={selectedTopRankerArea}
-                  onSelect={handleTopRankerAreaPick}
-                />
-              </>
-            )}
-          </div>
-        </div>
+          {step === "version-pick" && (
+            <VersionPickStep
+              versions={[...versionTitles].sort(
+                (a, b) =>
+                  (b.num === "INF" ? -1 : Number(b.num)) -
+                  (a.num === "INF" ? -1 : Number(a.num)),
+              )}
+              availableVersions={
+                pendingKind === "rival"
+                  ? rivalVersions
+                  : pendingKind === "arena"
+                    ? ARENA_DATA_VERSIONS
+                    : pendingKind === "top-ranker"
+                      ? [...TOP_RANKER_VERSIONS]
+                      : undefined
+              }
+              onSelect={handleVersionPick}
+            />
+          )}
+
+          {step === "top-ranker-area" && (
+            <>
+              <TopRankerAreaStep
+                selected={selectedTopRankerArea}
+                onSelect={handleTopRankerAreaPick}
+              />
+            </>
+          )}
+        </Flex>
+      </Flex>
     </ResponsiveSheet>
   );
 };

@@ -5,8 +5,8 @@ import TimelineItem from "./Card/ui";
 import { FilterParamsFrontend } from "@/types/songs/score";
 import TimelineHeader from "./header";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface TimelineListProps {
   mode: "all" | "played" | "overtaken";
@@ -20,12 +20,18 @@ const TimelineList = ({ mode, params, version, listId }: TimelineListProps) => {
   const res = useTimeline(mode, params, version, listId);
 
   return (
-    <div
-      className={cn(
-        "flex w-full flex-col gap-0 overflow-hidden",
-        "rounded-xl border border-bpim-border bg-bpim-bg/30",
-        "transition-all duration-300 shadow-xl",
-      )}
+    <Flex
+      w="full"
+      direction="col"
+      gap={0}
+      overflow="hidden"
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-bg/30"
+      transition="all"
+      duration={300}
+      shadow="xl"
     >
       <InfiniteScrollContainer
         items={res.timeline}
@@ -37,7 +43,7 @@ const TimelineList = ({ mode, params, version, listId }: TimelineListProps) => {
         renderItem={(entry) => <TimelineItem key={entry.logId} entry={entry} />}
         maxH="full"
       />
-    </div>
+    </Flex>
   );
 };
 

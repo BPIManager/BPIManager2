@@ -15,6 +15,9 @@ import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 // ---- SortIcon ---------------------------------------------------------------
 
@@ -26,11 +29,11 @@ interface SortIconProps {
 
 export function SortIcon({ sortKey, currentKey, dir }: SortIconProps) {
   if (sortKey !== currentKey)
-    return <ChevronsUpDown className="h-3 w-3 opacity-30" />;
+    return <Box as={ChevronsUpDown} h={3} w={3} opacity={30} />;
   return dir === "asc" ? (
-    <ChevronUp className="h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronUp} h={3} w={3} color="bpim-primary" />
   ) : (
-    <ChevronDown className="h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronDown} h={3} w={3} color="bpim-primary" />
   );
 }
 
@@ -56,58 +59,110 @@ export function SongFilterControls({
   onSortClick,
 }: SongFilterControlsProps) {
   return (
-    <DashCard className="flex flex-col gap-3 p-4">
-      <Input
-        placeholder="楽曲名で検索..."
-        value={localSearch}
-        onChange={(e) => onSearchChange(e.target.value)}
-        className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
-      />
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
-          Difficulty
-        </span>
-        <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">
-          {IIDX_DIFFICULTIES.map((diff) => (
-            <div key={diff} className="flex items-center gap-2">
-              <Checkbox
-                id={`diff-${diff}`}
-                checked={difficulties.has(diff)}
-                onCheckedChange={() => onToggleDifficulty(diff)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Label
-                htmlFor={`diff-${diff}`}
-                className="cursor-pointer text-xs font-bold leading-none text-bpim-text"
+    <Flex asChild direction="col" gap={3} p={4}>
+      <DashCard>
+        <Box
+          asChild
+          h={8}
+          borderColor="bpim-border"
+          bg="bpim-bg"
+          color="bpim-text"
+          fontSize="xs"
+          _placeholder={{ color: "bpim-muted" }}
+        >
+          <Input
+            placeholder="楽曲名で検索..."
+            value={localSearch}
+            onChange={(e) => onSearchChange(e.target.value)}
+          />
+        </Box>
+        <Flex align="center" gap={2} wrap="wrap">
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-muted"
+            w={20}
+            shrink={0}
+          >
+            Difficulty
+          </Text>
+          <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
+            {IIDX_DIFFICULTIES.map((diff) => (
+              <Flex key={diff} align="center" gap={2}>
+                <Box
+                  asChild
+                  h={4}
+                  w={4}
+                  borderColor="bpim-border"
+                  _checked={{ bg: "bpim-primary" }}
+                >
+                  <Checkbox
+                    id={`diff-${diff}`}
+                    checked={difficulties.has(diff)}
+                    onCheckedChange={() => onToggleDifficulty(diff)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  leading="none"
+                  color="bpim-text"
+                >
+                  <Label htmlFor={`diff-${diff}`}>{diff.slice(0, 1)}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </Flex>
+        </Flex>
+        <Flex align="center" gap={2} wrap="wrap">
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-muted"
+            w={20}
+            shrink={0}
+          >
+            Sort
+          </Text>
+          <Flex wrap="wrap" gap={1}>
+            {SORT_OPTIONS.map((opt) => (
+              <Flex
+                as="button"
+                key={opt.value}
+                onClick={() => onSortClick(opt.value)}
+                align="center"
+                gap={0.5}
+                rounded
+                px={2}
+                py={0.5}
+                fontSize="2xs"
+                fontWeight="bold"
+                border
+                transition="colors"
+                bg={sortKey === opt.value ? "bpim-primary/20" : "bpim-overlay"}
+                color={sortKey === opt.value ? "bpim-primary" : "bpim-muted"}
+                borderColor={
+                  sortKey === opt.value ? "bpim-primary/40" : "bpim-border"
+                }
+                _hover={{
+                  borderColor:
+                    sortKey === opt.value ? undefined : "bpim-primary/30",
+                }}
               >
-                {diff.slice(0, 1)}
-              </Label>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
-          Sort
-        </span>
-        <div className="flex flex-wrap gap-1">
-          {SORT_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => onSortClick(opt.value)}
-              className={`flex items-center gap-0.5 rounded px-2 py-0.5 text-2xs font-bold border transition-colors ${
-                sortKey === opt.value
-                  ? "bg-bpim-primary/20 text-bpim-primary border-bpim-primary/40"
-                  : "bg-bpim-overlay text-bpim-muted border-bpim-border hover:border-bpim-primary/30"
-              }`}
-            >
-              {opt.label}
-              <SortIcon sortKey={opt.value} currentKey={sortKey} dir={sortDir} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </DashCard>
+                {opt.label}
+                <SortIcon
+                  sortKey={opt.value}
+                  currentKey={sortKey}
+                  dir={sortDir}
+                />
+              </Flex>
+            ))}
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }
 
@@ -123,32 +178,60 @@ export function SongRow({ song, sortKey }: SongRowProps) {
   const share = sortElement && song.elements?.[sortElement.element];
 
   return (
-    <Link
-      href={`/songs/${song.songId}/chart`}
-      className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
+    <Flex
+      asChild
+      h="full"
+      align="center"
+      gap={3}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      px={4}
+      py={3}
+      transition="colors"
+      _hover={{ bg: "bpim-overlay/60" }}
     >
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="text-sm font-bold text-bpim-text truncate">{song.title}</p>
-        <div className="flex flex-wrap items-center gap-2">
-          <DifficultyBadge
-            difficulty={song.difficulty}
-            level={song.difficultyLevel}
-          />
-          <span className="text-xs text-bpim-muted font-mono">
-            {song.notes} NOTES
-          </span>
-          <span className="text-xs text-bpim-muted font-mono">
-            {song.bpm} BPM
-          </span>
-          {sortElement && share !== undefined && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-2xs font-bold text-bpim-primary">
-              {sortElement.label} {sharePercent(share)}%
-            </span>
-          )}
-        </div>
-        <ElementChips elements={song.elements} />
-      </div>
-    </Link>
+      <Link href={`/songs/${song.songId}/chart`}>
+        <Flex minW={0} flex={1} direction="col" gap={1.5}>
+          <Text
+            as="p"
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+            truncate
+          >
+            {song.title}
+          </Text>
+          <Flex wrap="wrap" align="center" gap={2}>
+            <DifficultyBadge
+              difficulty={song.difficulty}
+              level={song.difficultyLevel}
+            />
+            <Text fontSize="xs" color="bpim-muted" fontFamily="mono">
+              {song.notes} NOTES
+            </Text>
+            <Text fontSize="xs" color="bpim-muted" fontFamily="mono">
+              {song.bpm} BPM
+            </Text>
+            {sortElement && share !== undefined && (
+              <Text
+                rounded
+                bg="bpim-primary/20"
+                px={1.5}
+                py={0.5}
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-primary"
+              >
+                {sortElement.label} {sharePercent(share)}%
+              </Text>
+            )}
+          </Flex>
+          <ElementChips elements={song.elements} />
+        </Flex>
+      </Link>
+    </Flex>
   );
 }
 
@@ -161,7 +244,12 @@ interface VirtualRowProps {
   sortKey: SortKey;
 }
 
-function VirtualRow({ index, style, songs, sortKey }: RowComponentProps<VirtualRowProps>) {
+function VirtualRow({
+  index,
+  style,
+  songs,
+  sortKey,
+}: RowComponentProps<VirtualRowProps>) {
   const song = songs[index];
   return (
     <div style={{ ...style, paddingBottom: 8 }}>
@@ -189,7 +277,11 @@ interface SongVirtualListProps {
   sortKey: SortKey;
 }
 
-export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListProps) {
+export function SongVirtualList({
+  songs,
+  isLoading,
+  sortKey,
+}: SongVirtualListProps) {
   const listHeight = useListHeight();
 
   if (isLoading) {
@@ -198,9 +290,9 @@ export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListPr
 
   if (songs.length === 0) {
     return (
-      <p className="py-12 text-center text-sm text-bpim-muted">
+      <Text as="p" py={12} textAlign="center" fontSize="sm" color="bpim-muted">
         条件に一致する楽曲が見つかりませんでした
-      </p>
+      </Text>
     );
   }
 

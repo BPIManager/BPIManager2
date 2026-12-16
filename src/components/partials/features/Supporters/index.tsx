@@ -7,27 +7,29 @@ import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
 import SupportersListSection from "./SupportersListSection";
 import OssSection from "./OssSection";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const SupportersPage = () => {
   const supporters = useSupporters();
   const { t } = useTranslation();
 
   return (
-    <div className="pb-20">
+    <Box pb={20}>
       <PageHeader
         title={t("page.support.title")}
         description={t("page.support.desc")}
       />
 
       <PageContainer>
-        <div className="flex flex-col gap-16">
+        <Flex direction="col" gap={16}>
           <WhySection />
           <DonationSection />
           <SupportersListSection {...supporters} />
           <OssSection {...supporters} />
-        </div>
+        </Flex>
       </PageContainer>
-    </div>
+    </Box>
   );
 };
 

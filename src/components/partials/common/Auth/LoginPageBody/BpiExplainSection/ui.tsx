@@ -12,6 +12,10 @@ import {
   ReferenceLine,
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const AA_BPI_DATA = [
   { bpi: 0, score: 3240 },
@@ -45,8 +49,8 @@ const BpiScaleBar = () => {
   ];
 
   return (
-    <div className="w-full">
-      <div className="flex h-5 w-full overflow-hidden rounded-full">
+    <Box w="full">
+      <Flex h={5} w="full" overflow="hidden" rounded="full">
         {BPI_SEGMENTS.map(({ from, to }, i) => {
           const width = ((to - from) / BPI_SCALE_RANGE) * 100;
           const midBpi = (from + to) / 2;
@@ -58,17 +62,18 @@ const BpiScaleBar = () => {
             />
           );
         })}
-      </div>
+      </Flex>
 
-      <div className="relative mt-2 h-9">
+      <Box position="relative" mt={2} h={9}>
         {BPI_MILESTONES.map(({ bpi, label, color }) => {
           const leftPct = ((bpi - -15) / BPI_SCALE_RANGE) * 100;
           const isRight = leftPct > 85;
           const isLeft = leftPct < 15;
           return (
-            <div
+            <Flex
               key={bpi}
-              className="absolute flex flex-col"
+              position="absolute"
+              direction="col"
               style={{
                 left: `${leftPct}%`,
                 transform: isRight
@@ -78,20 +83,23 @@ const BpiScaleBar = () => {
                     : "translateX(-50%)",
               }}
             >
-              <span
-                className="font-mono text-xs font-bold leading-none"
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="bold"
+                leading="none"
                 style={{ color }}
               >
                 {bpi}
-              </span>
-              <span className="whitespace-nowrap text-xs text-bpim-muted">
+              </Text>
+              <Text whitespace="nowrap" fontSize="xs" color="bpim-muted">
                 {label}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           );
         })}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };
 
@@ -101,18 +109,18 @@ const BpiCurveChart = () => {
 
   return (
     <DashCard>
-      <div className="mb-3 flex items-start justify-between">
+      <Flex mb={3} align="start" justify="between">
         <div>
-          <h4 className="text-xs font-bold text-bpim-muted">
+          <Text as="h4" fontSize="xs" fontWeight="bold" color="bpim-muted">
             {t("login.bpi.desc.title")}
-          </h4>
-          <p className="mt-0.5 text-2xs text-bpim-muted/60">
+          </Text>
+          <Text as="p" mt={0.5} fontSize="2xs" color="bpim-muted/60">
             {t("login.bpi.desc.sub")}
-          </p>
+          </Text>
         </div>
-      </div>
+      </Flex>
 
-      <div className="h-45">
+      <Box h={45}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={AA_BPI_DATA}
@@ -186,33 +194,60 @@ const BpiCurveChart = () => {
             />
           </LineChart>
         </ResponsiveContainer>
-      </div>
+      </Box>
 
-      <div className="mt-2 flex items-center gap-4 text-2xs">
-        <div className="flex items-center gap-1.5">
-          <div className="h-px w-4 border-t-2 border-dashed border-bpim-muted/60" />
-          <span className="text-bpim-muted">{t("login.bpi.chart.kaiden")}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-px w-4 border-t-2 border-dashed border-bpim-warning/70" />
-          <span className="text-bpim-warning">{t("login.bpi.chart.wr")}</span>
-        </div>
-      </div>
+      <Flex mt={2} align="center" gap={4} fontSize="2xs">
+        <Flex align="center" gap={1.5}>
+          <Box
+            h="px"
+            w={4}
+            borderT={2}
+            borderStyle="dashed"
+            borderColor="bpim-muted/60"
+          />
+          <Text color="bpim-muted">{t("login.bpi.chart.kaiden")}</Text>
+        </Flex>
+        <Flex align="center" gap={1.5}>
+          <Box
+            h="px"
+            w={4}
+            borderT={2}
+            borderStyle="dashed"
+            borderColor="bpim-warning/70"
+          />
+          <Text color="bpim-warning">{t("login.bpi.chart.wr")}</Text>
+        </Flex>
+      </Flex>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-bpim-surface-2/60 px-3 py-2.5 text-2xs">
+      <Flex
+        mt={3}
+        wrap="wrap"
+        align="center"
+        gapX={4}
+        gapY={1}
+        rounded="lg"
+        bg="bpim-surface-2/60"
+        px={3}
+        py={2.5}
+        fontSize="2xs"
+      >
         <div>
-          <span className="text-bpim-muted">{t("login.bpi.diff.low")}</span>
-          <span className="ml-1.5 font-bold text-bpim-text">+141点</span>
+          <Text color="bpim-muted">{t("login.bpi.diff.low")}</Text>
+          <Text ml={1.5} fontWeight="bold" color="bpim-text">
+            +141点
+          </Text>
         </div>
-        <div className="text-bpim-muted/30">vs</div>
+        <Box color="bpim-muted/30">vs</Box>
         <div>
-          <span className="text-bpim-muted">{t("login.bpi.diff.high")}</span>
-          <span className="ml-1.5 font-bold text-bpim-warning">+3点</span>
+          <Text color="bpim-muted">{t("login.bpi.diff.high")}</Text>
+          <Text ml={1.5} fontWeight="bold" color="bpim-warning">
+            +3点
+          </Text>
         </div>
-        <span className="ml-auto text-2xs italic text-bpim-muted/50">
+        <Text ml="auto" fontSize="2xs" italic color="bpim-muted/50">
           {t("login.bpi.exponential")}
-        </span>
-      </div>
+        </Text>
+      </Flex>
     </DashCard>
   );
 };
@@ -226,60 +261,84 @@ const BpiExplainSection = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-bpim-primary">
+    <Flex direction="col" gap={8}>
+      <Box textAlign="center">
+        <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
           {t("login.bpi.visualize")}
-        </span>
-        <h2 className="mt-2 text-2xl font-bold text-bpim-text md:text-3xl">
+        </Text>
+        <Text
+          as="h2"
+          mt={2}
+          fontSize={{ base: "2xl", md: "3xl" }}
+          fontWeight="bold"
+          color="bpim-text"
+        >
           {t("login.bpi.title")}
-        </h2>
-      </div>
+        </Text>
+      </Box>
 
       <BpiScaleBar />
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
-        <div className="flex flex-col gap-5 lg:col-span-2">
-          <div className="flex items-center gap-3">
-            <div className="flex shrink-0 items-center justify-center rounded-lg bg-bpim-primary/10 p-2.5 text-bpim-primary">
-              <BarChart3 className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold text-bpim-text">
+      <Grid cols={{ base: 1, lg: 5 }} align="start" gap={{ base: 8, lg: 12 }}>
+        <Flex direction="col" gap={5} colSpan={{ lg: 2 }}>
+          <Flex align="center" gap={3}>
+            <Flex
+              shrink={0}
+              align="center"
+              justify="center"
+              rounded="lg"
+              bg="bpim-primary/10"
+              p={2.5}
+              color="bpim-primary"
+            >
+              <Box as={BarChart3} h={5} w={5} />
+            </Flex>
+            <Text as="h3" fontSize="lg" fontWeight="bold" color="bpim-text">
               BPI (Beat Power Indicator)
-            </h3>
-          </div>
-          <p className="text-sm leading-relaxed text-bpim-muted">
+            </Text>
+          </Flex>
+          <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
             {t("login.bpi.explain.p1")}
-          </p>
-          <p className="text-sm leading-relaxed text-bpim-muted">
+          </Text>
+          <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
             {t("login.bpi.explain.p2")}
-          </p>
+          </Text>
 
-          <div className="grid grid-cols-2 gap-2">
+          <Grid cols={2} gap={2}>
             {BPI_LANDMARKS.map(({ bpi, label, color }) => (
-              <div
+              <Flex
                 key={bpi}
-                className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2"
+                align="center"
+                gap={2}
+                rounded="lg"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface"
+                px={3}
+                py={2}
               >
-                <span
-                  className="shrink-0 font-mono text-sm font-bold"
+                <Text
+                  shrink={0}
+                  fontFamily="mono"
+                  fontSize="sm"
+                  fontWeight="bold"
                   style={{ color }}
                 >
                   {bpi}
-                </span>
-                <span className="text-xs leading-tight text-bpim-muted">
+                </Text>
+                <Text fontSize="xs" leading="tight" color="bpim-muted">
                   {label}
-                </span>
-              </div>
+                </Text>
+              </Flex>
             ))}
-          </div>
-        </div>
+          </Grid>
+        </Flex>
 
-        <div className="lg:col-span-3">
+        <Box colSpan={{ lg: 3 }}>
           <BpiCurveChart />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Grid>
+    </Flex>
   );
 };
 

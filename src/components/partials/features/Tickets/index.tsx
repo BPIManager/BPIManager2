@@ -21,6 +21,9 @@ import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketFocus } from "@/types/tickets";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 function TicketsSection() {
   const { t } = useTranslation();
@@ -44,59 +47,85 @@ function TicketsSection() {
   const skeletonCount = Math.max(orderedTicketIds.length, 1);
 
   return (
-    <div className="flex flex-col gap-6">
-      <DashCard className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-bpim-text">{t("tickets.pasteCsv")}</p>
-          <p className="text-xs text-bpim-muted">
-            {t("tickets.pasteCsvDesc")}
-          </p>
-        </div>
-        <Textarea
-          placeholder={t("tickets.placeholder")}
-          className="font-mono text-xs resize-y min-h-28"
-          value={csvInput}
-          onChange={(e) => setCsvInput(e.target.value)}
-        />
-        <BookmarkletAccordion
-          lastStep={<>{t("tickets.lastStep")}</>}
-        />
-        {error && <p className="text-xs text-red-400">{error}</p>}
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-bpim-muted shrink-0">{t("tickets.side")}</span>
-            <PlaySideToggle />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-bpim-muted shrink-0">{t("tickets.focus")}</span>
-            <Select
-              value={focus}
-              onValueChange={(v) => handleFocusChange(v as TicketFocus)}
+    <Flex direction="col" gap={6}>
+      <Flex asChild direction="col" gap={3}>
+        <DashCard>
+          <Flex direction="col" gap={1}>
+            <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+              {t("tickets.pasteCsv")}
+            </Text>
+            <Text as="p" fontSize="xs" color="bpim-muted">
+              {t("tickets.pasteCsvDesc")}
+            </Text>
+          </Flex>
+          <Box asChild fontFamily="mono" fontSize="xs" resize="y" minH={28}>
+            <Textarea
+              placeholder={t("tickets.placeholder")}
+              value={csvInput}
+              onChange={(e) => setCsvInput(e.target.value)}
+            />
+          </Box>
+          <BookmarkletAccordion lastStep={<>{t("tickets.lastStep")}</>} />
+          {error && (
+            <Text as="p" fontSize="xs" color="red-400">
+              {error}
+            </Text>
+          )}
+          <Flex align="center" gap={3} wrap="wrap">
+            <Flex align="center" gap={2}>
+              <Text fontSize="xs" color="bpim-muted" shrink={0}>
+                {t("tickets.side")}
+              </Text>
+              <PlaySideToggle />
+            </Flex>
+            <Flex align="center" gap={2}>
+              <Text fontSize="xs" color="bpim-muted" shrink={0}>
+                {t("tickets.focus")}
+              </Text>
+              <Select
+                value={focus}
+                onValueChange={(v) => handleFocusChange(v as TicketFocus)}
+              >
+                <Box asChild w={40} h={8} fontSize="xs">
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                </Box>
+                <SelectContent>
+                  <Box asChild fontSize="xs">
+                    <SelectItem value="auto">
+                      {t("tickets.focusAuto")}
+                    </SelectItem>
+                  </Box>
+                  <Box asChild fontSize="xs">
+                    <SelectItem value="main">
+                      {t("tickets.focusMain")}
+                    </SelectItem>
+                  </Box>
+                  <Box asChild fontSize="xs">
+                    <SelectItem value="all">{t("tickets.focusAll")}</SelectItem>
+                  </Box>
+                </SelectContent>
+              </Select>
+            </Flex>
+            <Button
+              onClick={handleSearch}
+              disabled={isLoading || !csvInput.trim()}
             >
-              <SelectTrigger className="w-40 h-8 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="auto" className="text-xs">{t("tickets.focusAuto")}</SelectItem>
-                <SelectItem value="main" className="text-xs">{t("tickets.focusMain")}</SelectItem>
-                <SelectItem value="all" className="text-xs">{t("tickets.focusAll")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <Button onClick={handleSearch} disabled={isLoading || !csvInput.trim()}>
-            {isLoading ? t("tickets.searching") : t("tickets.searchBtn")}
-          </Button>
-        </div>
-      </DashCard>
+              {isLoading ? t("tickets.searching") : t("tickets.searchBtn")}
+            </Button>
+          </Flex>
+        </DashCard>
+      </Flex>
 
       {isLoading ? (
-        <div className="flex flex-col gap-5">
+        <Flex direction="col" gap={5}>
           {Array.from({ length: skeletonCount }).map((_, i) => (
             <TicketCardSkeleton key={i} />
           ))}
-        </div>
+        </Flex>
       ) : orderedTicketIds.length > 0 ? (
-        <div className="flex flex-col gap-5">
+        <Flex direction="col" gap={5}>
           {orderedTicketIds.map((ticketId) => {
             const state = cardStates.get(ticketId);
             if (!state) return null;
@@ -113,12 +142,16 @@ function TicketsSection() {
               />
             );
           })}
-        </div>
+        </Flex>
       ) : null}
 
       <TicketFeatureDescription />
-      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
-    </div>
+      <SongChartDrawer
+        target={chart}
+        open={isChartOpen}
+        onOpenChange={setIsChartOpen}
+      />
+    </Flex>
   );
 }
 

@@ -1,9 +1,13 @@
 ﻿import { useCallback, ReactNode } from "react";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
-import { cn } from "@/lib/utils";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import FetchErrorState, { type FetchError } from "@/components/ui/complex/fetch-error-state";
+import FetchErrorState, {
+  type FetchError,
+} from "@/components/ui/complex/fetch-error-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface InfiniteScrollContainerProps<T> {
   items: T[];
@@ -42,45 +46,61 @@ function InfiniteScrollContainer<T>({
   });
 
   if (isError && items.length === 0) {
-    return <FetchErrorState error={isError} className="min-h-64" />;
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
   }
 
   return (
-    <div
-      className={cn(
-        "flex flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent",
-        className,
-      )}
+    <Flex
+      direction="col"
+      overflowY="auto"
+      className={className}
       style={{ maxHeight: maxH }}
     >
       {header && (
-        <div className="sticky top-0 z-10 bg-bpim-surface">{header}</div>
+        <Box position="sticky" top={0} z={10} bg="bpim-surface">
+          {header}
+        </Box>
       )}
 
-      <div className="flex flex-col">
-        {items.map((item, i) => renderItem(item, i))}
-      </div>
+      <Flex direction="col">{items.map((item, i) => renderItem(item, i))}</Flex>
 
-      <div
+      <Flex
         ref={observerTarget}
-        className="flex min-h-10 items-center justify-center py-4"
+        minH={10}
+        align="center"
+        justify="center"
+        py={4}
       >
         {isLoadingMore && (
-          <LoadingSpinner size="md" className="text-bpim-text" />
+          <Box asChild color="bpim-text">
+            <LoadingSpinner size="md" />
+          </Box>
         )}
         {!isLoadingMore && isReachingEnd && items.length > 0 && (
-          <span className="text-2xs font-bold text-bpim-subtle uppercase tracking-wider">
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
             {t("common.allDataLoaded")}
-          </span>
+          </Text>
         )}
-      </div>
+      </Flex>
 
       {!isLoadingMore && items.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-10 text-center">
-          <p className="text-sm text-bpim-muted">{emptyMessage ?? t("common.noData")}</p>
-        </div>
+        <Flex
+          direction="col"
+          align="center"
+          justify="center"
+          py={10}
+          textAlign="center"
+        >
+          <Text as="p" fontSize="sm" color="bpim-muted">
+            {emptyMessage ?? t("common.noData")}
+          </Text>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 }
 

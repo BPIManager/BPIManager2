@@ -3,6 +3,9 @@ import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -21,59 +24,97 @@ const SongFilter = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <DashCard className="p-4">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-            {t("rivals.analysis.level")}
-          </span>
-          {LEVELS.map((level) => {
-            const active = selectedLevels.has(level);
-            return (
-              <div key={level} className="flex items-center gap-1.5">
-                <Checkbox
-                  id={`filter-level-${level}`}
-                  checked={active}
-                  onCheckedChange={() => onLevelToggle(level)}
-                  className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`filter-level-${level}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
-                >
-                  ☆{level}
-                </Label>
-              </div>
-            );
-          })}
-        </div>
-        <div className="h-4 w-px bg-bpim-border" />
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-            {t("rivals.analysis.difficulty")}
-          </span>
-          {DIFFICULTIES.map((diff) => {
-            const active = selectedDifficulties.has(diff);
-            return (
-              <div key={diff} className="flex items-center gap-1.5">
-                <Checkbox
-                  id={`filter-diff-${diff}`}
-                  checked={active}
-                  onCheckedChange={() => onDifficultyToggle(diff)}
-                  className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`filter-diff-${diff}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
-                >
-                  {diff}
-                </Label>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </DashCard>
+    <Box asChild p={4}>
+      <DashCard>
+        <Flex wrap="wrap" align="center" gapX={6} gapY={3}>
+          <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+            <Text
+              shrink={0}
+              fontSize="2xs"
+              fontWeight="black"
+              color="bpim-muted"
+            >
+              {t("rivals.analysis.level")}
+            </Text>
+            {LEVELS.map((level) => {
+              const active = selectedLevels.has(level);
+              return (
+                <Flex key={level} align="center" gap={1.5}>
+                  <Box
+                    asChild
+                    h={4}
+                    w={4}
+                    borderColor="bpim-border"
+                    _checked={{
+                      bg: "bpim-primary",
+                      borderColor: "bpim-primary",
+                    }}
+                  >
+                    <Checkbox
+                      id={`filter-level-${level}`}
+                      checked={active}
+                      onCheckedChange={() => onLevelToggle(level)}
+                    />
+                  </Box>
+                  <Box
+                    asChild
+                    cursor="pointer"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
+                    <Label htmlFor={`filter-level-${level}`}>☆{level}</Label>
+                  </Box>
+                </Flex>
+              );
+            })}
+          </Flex>
+          <Box h={4} w="px" bg="bpim-border" />
+          <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+            <Text
+              shrink={0}
+              fontSize="2xs"
+              fontWeight="black"
+              color="bpim-muted"
+            >
+              {t("rivals.analysis.difficulty")}
+            </Text>
+            {DIFFICULTIES.map((diff) => {
+              const active = selectedDifficulties.has(diff);
+              return (
+                <Flex key={diff} align="center" gap={1.5}>
+                  <Box
+                    asChild
+                    h={4}
+                    w={4}
+                    borderColor="bpim-border"
+                    _checked={{
+                      bg: "bpim-primary",
+                      borderColor: "bpim-primary",
+                    }}
+                  >
+                    <Checkbox
+                      id={`filter-diff-${diff}`}
+                      checked={active}
+                      onCheckedChange={() => onDifficultyToggle(diff)}
+                    />
+                  </Box>
+                  <Box
+                    asChild
+                    cursor="pointer"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
+                    <Label htmlFor={`filter-diff-${diff}`}>{diff}</Label>
+                  </Box>
+                </Flex>
+              );
+            })}
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 

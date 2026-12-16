@@ -14,6 +14,7 @@ import {
   scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
+import Box from "@/components/ui/complex/box/box";
 
 interface BpmBpiDistributionSectionProps {
   myUserId?: string;
@@ -40,7 +41,8 @@ const BpmBpiDistributionSection = ({
   const effectiveMyName = myName ?? t("dashboard.me");
 
   const isCompareMode = !rivalUserId && !!compareVersion;
-  const effectiveRivalUserId = rivalUserId ?? (isCompareMode ? myUserId : undefined);
+  const effectiveRivalUserId =
+    rivalUserId ?? (isCompareMode ? myUserId : undefined);
   const effectiveRivalVersion = rivalUserId ? version : compareVersion;
   const effectiveRivalName = rivalUserId
     ? (rivalName ?? t("dashboard.rival"))
@@ -52,7 +54,12 @@ const BpmBpiDistributionSection = ({
     isError: myError,
   } = useBpmBpiDistribution(myUserId, levels, diffs, version);
   const { distribution: rivalDist, isLoading: rivalLoading } =
-    useBpmBpiDistribution(effectiveRivalUserId, levels, diffs, effectiveRivalVersion);
+    useBpmBpiDistribution(
+      effectiveRivalUserId,
+      levels,
+      diffs,
+      effectiveRivalVersion,
+    );
 
   const isLoading = myLoading || (!!effectiveRivalUserId && rivalLoading);
 
@@ -68,15 +75,19 @@ const BpmBpiDistributionSection = ({
 
   return (
     <DashCard>
-      <CardHeader
-        className="mb-4"
-        title={t("dashboard.bpmBpi.title")}
-        actions={
-          effectiveRivalUserId && (
-            <RivalLegend myName={effectiveMyName} rivalName={effectiveRivalName} />
-          )
-        }
-      />
+      <Box asChild mb={4}>
+        <CardHeader
+          title={t("dashboard.bpmBpi.title")}
+          actions={
+            effectiveRivalUserId && (
+              <RivalLegend
+                myName={effectiveMyName}
+                rivalName={effectiveRivalName}
+              />
+            )
+          }
+        />
+      </Box>
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

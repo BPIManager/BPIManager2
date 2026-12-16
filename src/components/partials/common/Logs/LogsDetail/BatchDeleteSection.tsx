@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import { useBatchDelete } from "@/hooks/batches/useBatchDelete";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface Props {
   userId: string;
@@ -21,17 +23,24 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
 
   return (
     <>
-      <div className="mt-8 flex justify-end border-t border-bpim-border pt-6">
-        <Button
-          variant="outline"
-          size="sm"
-          className="rounded-full border-bpim-danger/50 bg-transparent px-4 text-xs font-bold text-bpim-danger hover:bg-bpim-danger/10"
-          onClick={() => setIsOpen(true)}
+      <Flex mt={8} justify="end" borderT borderColor="bpim-border" pt={6}>
+        <Box
+          asChild
+          rounded="full"
+          borderColor="bpim-danger/50"
+          bg="transparent"
+          px={4}
+          fontSize="xs"
+          fontWeight="bold"
+          color="bpim-danger"
+          _hover={{ bg: "bpim-danger/10" }}
         >
-          <Trash2Icon className="mr-2 h-4 w-4" />
-          {t("logs.detail.delete.button")}
-        </Button>
-      </div>
+          <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
+            <Box as={Trash2Icon} mr={2} h={4} w={4} />
+            {t("logs.detail.delete.button")}
+          </Button>
+        </Box>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={isOpen}

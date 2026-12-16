@@ -5,6 +5,9 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { ChartData } from "@/types/ui/chart";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const PieTooltipContent = ({
   active,
@@ -15,7 +18,9 @@ const PieTooltipContent = ({
   active?: boolean;
   payload?: { name: string; value: number; payload?: { rawLabel?: string } }[];
   total: number;
-  getAction?: (label: string) => { label: string; onClick: () => void } | undefined;
+  getAction?: (
+    label: string,
+  ) => { label: string; onClick: () => void } | undefined;
 }) => {
   if (!active || !payload?.length) return null;
   const { name, value } = payload[0];
@@ -23,21 +28,42 @@ const PieTooltipContent = ({
   const action = rawLabel !== undefined ? getAction?.(rawLabel) : undefined;
   const percent = total > 0 ? (value / total) * 100 : 0;
   return (
-    <div className="rounded-md border border-bpim-border bg-bpim-surface px-2 py-1 text-xs shadow">
-      <span className="font-bold">{name}</span>
-      <span className="ml-2 text-bpim-muted">
+    <Box
+      rounded="md"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      px={2}
+      py={1}
+      fontSize="xs"
+      shadow
+    >
+      <Text fontWeight="bold">{name}</Text>
+      <Text ml={2} color="bpim-muted">
         {value} ({percent.toFixed(1)}%)
-      </span>
+      </Text>
       {action && (
-        <button
+        <Box
+          as="button"
           type="button"
           onClick={action.onClick}
-          className="mt-1 block w-full rounded-md bg-bpim-primary px-2 py-1 text-xs font-bold text-white transition-colors hover:bg-bpim-primary/80"
+          mt={1}
+          display="block"
+          w="full"
+          rounded="md"
+          bg="bpim-primary"
+          px={2}
+          py={1}
+          fontSize="xs"
+          fontWeight="bold"
+          color="white"
+          transition="colors"
+          _hover={{ bg: "bpim-primary/80" }}
         >
           {action.label}
-        </button>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 };
 
@@ -54,7 +80,9 @@ const DistributionPie = ({
   label: string;
   labelColor: string;
   formatLabel?: (label: string) => string;
-  getAction?: (label: string) => { label: string; onClick: () => void } | undefined;
+  getAction?: (
+    label: string,
+  ) => { label: string; onClick: () => void } | undefined;
 }) => {
   const total = data.reduce((sum, d) => sum + d.count, 0);
   const filtered = [...data]
@@ -67,7 +95,7 @@ const DistributionPie = ({
       rawLabel: d.label,
     }));
   return (
-    <div className="flex flex-1 flex-col items-center gap-1">
+    <Flex flex={1} direction="col" align="center" gap={1}>
       <ResponsiveContainer width="100%" height={150}>
         <PieChart>
           <Pie
@@ -90,10 +118,10 @@ const DistributionPie = ({
           />
         </PieChart>
       </ResponsiveContainer>
-      <span className="text-xs font-bold" style={{ color: labelColor }}>
+      <Text fontSize="xs" fontWeight="bold" style={{ color: labelColor }}>
         {label}
-      </span>
-    </div>
+      </Text>
+    </Flex>
   );
 };
 

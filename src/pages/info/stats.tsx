@@ -18,6 +18,9 @@ import {
 import { useSiteStats } from "@/hooks/siteStats/useSiteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
 
 function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
   const { t } = useTranslation();
@@ -33,13 +36,26 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
     : null;
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 text-xs text-bpim-muted">
-      <Clock size={12} className="shrink-0" />
+    <Flex
+      align="center"
+      gap={2}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      px={3}
+      py={2}
+      fontSize="xs"
+      color="bpim-muted"
+    >
+      <Box asChild shrink={0}>
+        <Clock size={12} />
+      </Box>
       <span>
         {t("page.stats.updateNote")}
         {formatted && <>{formatted}</>}
       </span>
-    </div>
+    </Flex>
   );
 }
 
@@ -49,30 +65,44 @@ export default function SiteStatsPage() {
 
   return (
     <DashboardLayout>
-      <Meta title={t("page.stats.title")} description={t("page.stats.metaDesc")} />
-      <PageHeader title={t("page.stats.title")} description={t("page.stats.desc")} />
+      <Meta
+        title={t("page.stats.title")}
+        description={t("page.stats.metaDesc")}
+      />
+      <PageHeader
+        title={t("page.stats.title")}
+        description={t("page.stats.desc")}
+      />
       <PageContainer>
         {error ? (
           <FetchErrorState error={error} />
         ) : isLoading || !data ? (
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Flex direction="col" gap={4}>
+            <Grid cols={{ base: 1, sm: 3 }} gap={4}>
               <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
-            </div>
-            <SkeletonCard className="h-80" />
-            <SkeletonCard className="h-80" />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <SkeletonCard className="h-80" />
-              <SkeletonCard className="h-80" />
-            </div>
-          </div>
+            </Grid>
+            <Box asChild h={80}>
+              <SkeletonCard />
+            </Box>
+            <Box asChild h={80}>
+              <SkeletonCard />
+            </Box>
+            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+              <Box asChild h={80}>
+                <SkeletonCard />
+              </Box>
+              <Box asChild h={80}>
+                <SkeletonCard />
+              </Box>
+            </Grid>
+          </Flex>
         ) : (
-          <div className="flex flex-col gap-6">
+          <Flex direction="col" gap={6}>
             <UpdateNotice generatedAt={data.generatedAt} />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Grid cols={{ base: 1, sm: 3 }} gap={4}>
               <SummaryCard
                 label={t("page.stats.registeredUsers")}
                 total={data.summary.totalUsers}
@@ -91,7 +121,7 @@ export default function SiteStatsPage() {
                 today={data.summary.newAllScoresToday}
                 color="text-bpim-warning"
               />
-            </div>
+            </Grid>
 
             <RegistrationTrendChart data={data.dailyRegistrations} />
             <ArenaRankComparison selfReported={data.arenaRankDistribution} />
@@ -99,12 +129,12 @@ export default function SiteStatsPage() {
             <TotalBpiHistogramChart data={data.totalBpiHistogram} />
             <TotalBpiVersionStatsTable data={data.totalBpiVersionStats} />
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
               <HourlyChart data={data.hourlyDistribution} />
               <WeekdayChart data={data.weekdayDistribution} />
-            </div>
+            </Grid>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
               <SongPopulationTable
                 order="top"
                 title={t("page.stats.topPlayed")}
@@ -113,10 +143,10 @@ export default function SiteStatsPage() {
                 order="bottom"
                 title={t("page.stats.leastPlayed")}
               />
-            </div>
+            </Grid>
 
             <AreaDistributionTable data={data.areaDistribution} />
-          </div>
+          </Flex>
         )}
       </PageContainer>
     </DashboardLayout>

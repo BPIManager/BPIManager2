@@ -1,39 +1,73 @@
 import { StatEntry } from "@/types/users/profile";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
-  <div className="flex flex-col gap-1 w-full">
-    <div className="grid grid-cols-[1fr_2fr_2fr] gap-3 px-4 py-1">
-      <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+  <Flex direction="col" gap={1} w="full">
+    <Grid cols="[1fr_2fr_2fr]" gap={3} px={4} py={1}>
+      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
         Ver
-      </span>
-      <span className="text-center text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+      </Text>
+      <Text
+        textAlign="center"
+        fontSize="2xs"
+        fontWeight="bold"
+        color="bpim-muted"
+      >
         Arena
-      </span>
-      <span className="text-right text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+      </Text>
+      <Text
+        textAlign="right"
+        fontSize="2xs"
+        fontWeight="bold"
+        color="bpim-muted"
+      >
         Total BPI
-      </span>
-    </div>
+      </Text>
+    </Grid>
 
-    <div className="flex flex-col gap-1.5">
+    <Flex direction="col" gap={1.5}>
       {stats.map((stat) => (
-        <div
+        <Grid
           key={stat.version}
-          className="grid grid-cols-[1fr_2fr_2fr] items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-2 px-4 transition-colors hover:bg-bpim-overlay"
+          cols="[1fr_2fr_2fr]"
+          align="center"
+          gap={3}
+          rounded="lg"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+          p={2}
+          px={4}
+          transition="colors"
+          _hover={{ bg: "bpim-overlay" }}
         >
-          <span className="font-mono text-xs font-bold text-bpim-muted">
+          <Text
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-muted"
+          >
             {stat.version}
-          </span>
-          <div className="flex justify-center">
+          </Text>
+          <Flex justify="center">
             <ArenaClassBadge arenaClass={stat.arenaClass} size="sm" />
-          </div>
-          <span className="text-right font-mono text-xs font-black text-bpim-primary">
+          </Flex>
+          <Text
+            textAlign="right"
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="black"
+            color="bpim-primary"
+          >
             {stat.totalBpi != null ? stat.totalBpi.toFixed(2) : "-"}
-          </span>
-        </div>
+          </Text>
+        </Grid>
       ))}
-    </div>
-  </div>
+    </Flex>
+  </Flex>
 );
 
 export default BpiHistoryTable;

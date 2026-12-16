@@ -1,6 +1,9 @@
 import { SearchX, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   onReset: () => void;
@@ -10,26 +13,39 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-bpim-border bg-bpim-bg/20 py-10">
-      <SearchX className="h-12 w-12 text-bpim-subtle" />
-      <div className="flex flex-col items-center gap-1 text-center">
-        <p className="text-lg font-bold text-bpim-text tracking-tight">
+    <Flex
+      w="full"
+      direction="col"
+      align="center"
+      justify="center"
+      gap={4}
+      rounded="2xl"
+      border
+      borderStyle="dashed"
+      borderColor="bpim-border"
+      bg="bpim-bg/20"
+      py={10}
+    >
+      <Box as={SearchX} h={12} w={12} color="bpim-subtle" />
+      <Flex direction="col" align="center" gap={1} textAlign="center">
+        <Text as="p" fontSize="lg" fontWeight="bold" color="bpim-text">
           {t("rivals.search.empty.title")}
-        </p>
-        <p className="text-sm text-bpim-muted">
+        </Text>
+        <Text as="p" fontSize="sm" color="bpim-muted">
           {t("rivals.search.empty.hint")}
-        </p>
-      </div>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={onReset}
-        className="text-bpim-primary hover:bg-bpim-primary/10 hover:text-bpim-primary"
+        </Text>
+      </Flex>
+      <Box
+        asChild
+        color="bpim-primary"
+        _hover={{ bg: "bpim-primary/10", color: "bpim-primary" }}
       >
-        <RefreshCcw className="mr-2 h-4 w-4" />
-        {t("rivals.search.empty.reset")}
-      </Button>
-    </div>
+        <Button variant="ghost" size="sm" onClick={onReset}>
+          <Box as={RefreshCcw} mr={2} h={4} w={4} />
+          {t("rivals.search.empty.reset")}
+        </Button>
+      </Box>
+    </Flex>
   );
 };
 

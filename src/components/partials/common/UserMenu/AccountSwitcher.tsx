@@ -9,6 +9,9 @@ import { useRememberedAccounts } from "@/hooks/auth/useRememberedAccounts";
 import { authActions } from "@/lib/firebase/auth";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RememberedAccount } from "@/types/auth/rememberedAccount";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const PROVIDER_REAUTH: Record<
   RememberedAccount["provider"],
@@ -60,74 +63,126 @@ const AccountSwitcher = ({
   };
 
   return (
-    <div className="flex flex-col p-1">
-      <button
+    <Flex direction="col" p={1}>
+      <Flex
+        as="button"
         onClick={onBack}
-        className="flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-bold text-bpim-muted hover:bg-bpim-overlay"
+        align="center"
+        gap={1}
+        rounded="md"
+        px={3}
+        py={1.5}
+        fontSize="xs"
+        fontWeight="bold"
+        color="bpim-muted"
+        _hover={{ bg: "bpim-overlay" }}
       >
-        <ChevronLeft className="h-3 w-3" />
+        <Box as={ChevronLeft} h={3} w={3} />
         {t("common.back")}
-      </button>
+      </Flex>
 
-      <div className="flex max-h-60 flex-col gap-0.5 overflow-y-auto py-1">
+      <Flex maxH={60} direction="col" gap={0.5} overflowY="auto" py={1}>
         {accounts.length === 0 && (
-          <p className="px-3 py-2 text-xs text-bpim-muted">
+          <Text as="p" px={3} py={2} fontSize="xs" color="bpim-muted">
             {t("nav.noRememberedAccounts")}
-          </p>
+          </Text>
         )}
         {accounts.map((account) => {
           const isCurrent = account.uid === currentUid;
           return (
-            <div
+            <Flex
               key={account.uid}
-              className="group flex items-center gap-1 rounded-md px-2 py-1.5 hover:bg-bpim-overlay"
+              group
+              align="center"
+              gap={1}
+              rounded="md"
+              px={2}
+              py={1.5}
+              _hover={{ bg: "bpim-overlay" }}
             >
-              <button
+              <Flex
+                as="button"
                 onClick={() => handleSwitch(account)}
                 disabled={isCurrent || switchingUid !== null}
-                className="flex flex-1 items-center gap-2 text-left disabled:opacity-50"
+                flex={1}
+                align="center"
+                gap={2}
+                textAlign="left"
+                _disabled={{ opacity: 50 }}
               >
-                <Avatar className="h-6 w-6 shrink-0">
-                  <AvatarImage
-                    src={account.avatarUrl}
-                    alt={account.displayName}
-                  />
-                  <AvatarFallback className="bg-bpim-overlay text-2xs text-bpim-text">
-                    {account.displayName.slice(0, 2)}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="flex-1 truncate text-xs text-bpim-text">
+                <Box asChild h={6} w={6} shrink={0}>
+                  <Avatar>
+                    <AvatarImage
+                      src={account.avatarUrl}
+                      alt={account.displayName}
+                    />
+                    <Box
+                      asChild
+                      bg="bpim-overlay"
+                      fontSize="2xs"
+                      color="bpim-text"
+                    >
+                      <AvatarFallback>
+                        {account.displayName.slice(0, 2)}
+                      </AvatarFallback>
+                    </Box>
+                  </Avatar>
+                </Box>
+                <Text flex={1} truncate fontSize="xs" color="bpim-text">
                   {account.displayName}
                   {isCurrent && (
-                    <span className="ml-1 text-2xs text-bpim-muted">
+                    <Text ml={1} fontSize="2xs" color="bpim-muted">
                       ({t("nav.currentAccount")})
-                    </span>
+                    </Text>
                   )}
-                </span>
+                </Text>
                 {!account.isPublic && (
-                  <LockIcon className="h-3 w-3 shrink-0 text-bpim-muted" />
+                  <Box
+                    as={LockIcon}
+                    h={3}
+                    w={3}
+                    shrink={0}
+                    color="bpim-muted"
+                  />
                 )}
-              </button>
-              <button
+              </Flex>
+              <Box
+                as="button"
                 onClick={() => handleRemove(account)}
                 aria-label={t("common.delete")}
-                className="shrink-0 rounded p-0.5 text-bpim-muted opacity-0 transition-opacity hover:bg-bpim-danger/10 hover:text-bpim-danger group-hover:opacity-100"
+                shrink={0}
+                rounded
+                p={0.5}
+                color="bpim-muted"
+                opacity={0}
+                transition="opacity"
+                _hover={{ bg: "bpim-danger/10", color: "bpim-danger" }}
+                _groupHover={{ opacity: 100 }}
               >
-                <X className="h-3 w-3" />
-              </button>
-            </div>
+                <Box as={X} h={3} w={3} />
+              </Box>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
 
-      <button
+      <Flex
+        as="button"
         onClick={onRequestAddAccount}
-        className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold text-bpim-primary hover:bg-bpim-primary/10"
+        align="center"
+        gap={1.5}
+        rounded="md"
+        px={3}
+        py={1.5}
+        fontSize="xs"
+        fontWeight="bold"
+        color="bpim-primary"
+        _hover={{ bg: "bpim-primary/10" }}
       >
-        <Plus className="h-3 w-3" />
+        <Box as={Plus} h={3} w={3} />
         {t("nav.addAccount")}
-      </button>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

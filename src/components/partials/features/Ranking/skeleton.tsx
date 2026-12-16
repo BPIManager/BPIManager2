@@ -1,18 +1,26 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const GlobalRankingContainerSkeleton = () => {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex gap-3 mb-4">
-        <Skeleton className="h-9 flex-1 rounded-md" />
-        <Skeleton className="h-9 flex-1 rounded-md" />
-      </div>
-      <div className="mt-2 flex flex-col gap-1.5">
+    <Flex direction="col" gap={2}>
+      <Flex gap={3} mb={4}>
+        <Box asChild h={9} flex={1} rounded="md">
+          <Skeleton />
+        </Box>
+        <Box asChild h={9} flex={1} rounded="md">
+          <Skeleton />
+        </Box>
+      </Flex>
+      <Flex mt={2} direction="col" gap={1.5}>
         {Array.from({ length: 10 }).map((_, i) => (
-          <Skeleton key={i} className="h-12 w-full rounded-lg" />
+          <Box asChild key={i} h={12} w="full" rounded="lg">
+            <Skeleton />
+          </Box>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

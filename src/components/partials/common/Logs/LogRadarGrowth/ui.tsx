@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import DashCard from "@/components/ui/complex/dash-card";
 import { Switch } from "@/components/ui/switch";
-import { cn } from "@/lib/utils";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -11,6 +10,10 @@ import { relativeRadarDomain, toRelativeBpi } from "@/lib/radar/relative";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const formatDiff = (diff: number, digits: number) =>
   `${diff > 0 ? "+" : ""}${diff.toFixed(digits)}`;
@@ -47,55 +50,58 @@ const LogRadarGrowthCard = ({
   const domain = useMemo(
     () =>
       isRelative
-        ? relativeRadarDomain(data.categories.map((c) => toRelativeBpi(c.before, c.after)))
+        ? relativeRadarDomain(
+            data.categories.map((c) => toRelativeBpi(c.before, c.after)),
+          )
         : undefined,
     [isRelative, data],
   );
 
   return (
     <DashCard>
-      <CardHeader
-        className="mb-4"
-        title={t("logs.detail.radarGrowth")}
-        help={t("logs.detail.radarGrowth.mode.help")}
-        actions={
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <label className="flex cursor-pointer items-center gap-2">
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                !isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.absolute")}
-            </span>
-            <Switch checked={isRelative} onCheckedChange={setIsRelative} />
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.relative")}
-            </span>
-          </label>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-bpim-warning" />
-            <span className="text-xs font-bold text-bpim-warning">
-              {t("logs.detail.radarGrowth.before")}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
-              {t("logs.detail.radarGrowth.after")}
-            </span>
-          </div>
-        </div>
-        }
-      />
+      <Box asChild mb={4}>
+        <CardHeader
+          title={t("logs.detail.radarGrowth")}
+          help={t("logs.detail.radarGrowth.mode.help")}
+          actions={
+            <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+              <Flex as="label" cursor="pointer" align="center" gap={2}>
+                <Text
+                  whitespace="nowrap"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color={!isRelative ? "bpim-text" : "bpim-subtle"}
+                >
+                  {t("logs.detail.radarGrowth.mode.absolute")}
+                </Text>
+                <Switch checked={isRelative} onCheckedChange={setIsRelative} />
+                <Text
+                  whitespace="nowrap"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color={isRelative ? "bpim-text" : "bpim-subtle"}
+                >
+                  {t("logs.detail.radarGrowth.mode.relative")}
+                </Text>
+              </Flex>
+              <Flex align="center" gap={1.5}>
+                <Box h={2.5} w={2.5} rounded="full" bg="bpim-warning" />
+                <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+                  {t("logs.detail.radarGrowth.before")}
+                </Text>
+              </Flex>
+              <Flex align="center" gap={1.5}>
+                <Box h={2.5} w={2.5} rounded="full" bg="bpim-primary" />
+                <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+                  {t("logs.detail.radarGrowth.after")}
+                </Text>
+              </Flex>
+            </Flex>
+          }
+        />
+      </Box>
 
-      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+      <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
         <RadarSectionChart
           data={chartAfter}
           rivalData={chartBefore}
@@ -107,38 +113,63 @@ const LogRadarGrowthCard = ({
             digits,
           }}
         />
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {sorted.map((c) => {
             const style = getBpiColorStyle(c.after);
             return (
-              <div
+              <Flex
                 key={c.category}
-                {...clickableProps(() => (onOpenList ?? onOpenSongs)(c.category))}
-                title={onOpenList ? t("logs.detail.radarGrowth.openList") : undefined}
-                className={cn(
-                  "flex cursor-pointer items-center justify-between rounded-md border border-bpim-border bg-bpim-surface-2/60 p-2.5 transition-all duration-200",
-                  "hover:translate-x-1 hover:bg-bpim-overlay",
+                {...clickableProps(() =>
+                  (onOpenList ?? onOpenSongs)(c.category),
                 )}
+                title={
+                  onOpenList ? t("logs.detail.radarGrowth.openList") : undefined
+                }
+                cursor="pointer"
+                align="center"
+                justify="between"
+                rounded="md"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                p={2.5}
+                transition="all"
+                duration={200}
+                _hover={{ translateX: 1, bg: "bpim-overlay" }}
               >
-                <span className="text-xs font-bold text-bpim-text">
+                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
                   {c.category}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-bpim-muted">
+                </Text>
+                <Flex align="center" gap={2}>
+                  <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
                     {c.before.toFixed(2)}
-                  </span>
-                  <span className="text-xs text-bpim-subtle">→</span>
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
+                  </Text>
+                  <Text fontSize="xs" color="bpim-subtle">
+                    →
+                  </Text>
+                  <Flex
+                    inline
+                    minW={16}
+                    align="center"
+                    justify="center"
+                    rounded="sm"
+                    border
+                    px={2}
+                    py={0.5}
+                    fontFamily="mono"
+                    fontSize="sm"
+                    fontWeight="bold"
+                    color="bpim-text"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,
                     }}
                   >
                     {c.after.toFixed(2)}
-                  </div>
+                  </Flex>
                   {onOpenList && (
-                    <button
+                    <Box
+                      as="button"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -147,27 +178,40 @@ const LogRadarGrowthCard = ({
                       onKeyDown={(e) => e.stopPropagation()}
                       aria-label={t("logs.detail.radarGrowth.openSongs")}
                       title={t("logs.detail.radarGrowth.openSongs")}
-                      className="order-last rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-overlay hover:text-bpim-text"
+                      order="last"
+                      rounded="md"
+                      p={1}
+                      color="bpim-muted"
+                      transition="colors"
+                      _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
                     >
-                      <TrendingUp className="h-3.5 w-3.5" />
-                    </button>
+                      <Box as={TrendingUp} h={3.5} w={3.5} />
+                    </Box>
                   )}
-                  <span
-                    className={cn(
-                      "min-w-14 text-right font-mono text-xs font-bold",
-                      c.diff > 0 && "text-bpim-success",
-                      c.diff < 0 && "text-bpim-danger",
-                      c.diff === 0 && "text-bpim-subtle",
-                    )}
+                  <Text
+                    minW={14}
+                    textAlign="right"
+                    fontFamily="mono"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color={
+                      c.diff === 0
+                        ? "bpim-subtle"
+                        : c.diff < 0
+                          ? "bpim-danger"
+                          : c.diff > 0
+                            ? "bpim-success"
+                            : undefined
+                    }
                   >
                     {formatDiff(c.diff, 2)}
-                  </span>
-                </div>
-              </div>
+                  </Text>
+                </Flex>
+              </Flex>
             );
           })}
-        </div>
-      </div>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 };

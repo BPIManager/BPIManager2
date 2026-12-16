@@ -12,6 +12,8 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import LogFilterSection from "@/components/partials/common/Logs/VersionSelector/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 export default function LogsPage() {
   const router = useRouter();
@@ -28,15 +30,15 @@ export default function LogsPage() {
   const isOwnedByMe = !isUserLoading && isOwnProfile;
 
   const logsContent = (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       <PublicLogsCard isOwnProfile={isOwnedByMe}>
         <LogFilterSection version={v} groupedBy={g} granularity={gr} />
 
-        <div className="mt-6">
+        <Box mt={6}>
           <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
-        </div>
+        </Box>
       </PublicLogsCard>
-    </div>
+    </Flex>
   );
 
   if (isUserLoading) return null;
@@ -45,7 +47,10 @@ export default function LogsPage() {
     return (
       <DashboardLayout>
         <Meta title={t("page.logs.title")} noIndex />
-        <PageHeader title={t("page.logs.title")} description={t("page.logs.desc")} />
+        <PageHeader
+          title={t("page.logs.title")}
+          description={t("page.logs.desc")}
+        />
         <PageContainer>{logsContent}</PageContainer>
       </DashboardLayout>
     );

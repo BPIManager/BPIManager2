@@ -4,9 +4,12 @@ import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const { t } = useTranslation();
@@ -21,72 +24,127 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const isCurrentlyLosing = hasViewerScore && vsEx < 0;
 
   return (
-    <div
-      className={cn(
-        "p-3 border-b transition-all duration-200",
+    <Box
+      p={3}
+      borderB
+      transition="all"
+      duration={200}
+      bg={
         isOvertaken
-          ? "bg-bpim-danger/10 border-red-900/50"
+          ? "bpim-danger/10"
           : isCurrentlyLosing
-            ? "bg-bpim-danger/5 border-red-900/30"
+            ? "bpim-danger/5"
             : isCurrentlyWinning
-              ? "bg-green-500/5 border-green-900/30"
-              : "bg-bpim-bg/60 border-bpim-border",
-      )}
+              ? "green-500/5"
+              : "bpim-bg/60"
+      }
+      borderColor={
+        isOvertaken
+          ? "red-900/50"
+          : isCurrentlyLosing
+            ? "red-900/30"
+            : isCurrentlyWinning
+              ? "green-900/30"
+              : "bpim-border"
+      }
     >
-      <div className="grid grid-cols-[auto_1fr] gap-3">
+      <Grid cols="[auto_1fr]" gap={3}>
         <div>
           <Link href={`/rivals/${entry.userId}`}>
-            <Avatar className="h-8 w-8 border border-bpim-border">
-              <AvatarImage src={entry.profileImage ?? ""} />
-              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
+            <Box asChild h={8} w={8} border borderColor="bpim-border">
+              <Avatar>
+                <AvatarImage src={entry.profileImage ?? ""} />
+                <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
+              </Avatar>
+            </Box>
           </Link>
         </div>
 
-        <div className="min-w-0">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs">
-                <Link
-                  href={`/rivals/${entry.userId}`}
-                  className="font-bold text-bpim-text hover:underline truncate max-w-30"
+        <Box minW={0}>
+          <Flex direction="col" gap={1.5}>
+            <Flex align="center" justify="between">
+              <Flex align="center" gap={2} fontSize="xs">
+                <Box
+                  asChild
+                  fontWeight="bold"
+                  color="bpim-text"
+                  truncate
+                  maxW={30}
+                  _hover={{ underline: true }}
                 >
-                  {entry.userName}
-                </Link>
+                  <Link href={`/rivals/${entry.userId}`}>{entry.userName}</Link>
+                </Box>
 
                 {isCurrentlyLosing && (
-                  <Badge
-                    variant="destructive"
-                    className="h-4 px-1.5 text-2xs rounded-full gap-1"
+                  <Box
+                    asChild
+                    h={4}
+                    px={1.5}
+                    fontSize="2xs"
+                    rounded="full"
+                    gap={1}
                   >
-                    <Swords className="h-2.5 w-2.5" /> {t("rivals.card.lose")}
-                  </Badge>
+                    <Badge variant="destructive">
+                      <Box as={Swords} h={2.5} w={2.5} />{" "}
+                      {t("rivals.card.lose")}
+                    </Badge>
+                  </Box>
                 )}
                 {isCurrentlyWinning && (
-                  <Badge className="h-4 px-1.5 text-2xs rounded-full gap-1 bg-green-600 hover:bg-green-600 text-bpim-text border-none">
-                    <Crown className="h-2.5 w-2.5" /> {t("rivals.card.win")}
-                  </Badge>
+                  <Box
+                    asChild
+                    h={4}
+                    px={1.5}
+                    fontSize="2xs"
+                    rounded="full"
+                    gap={1}
+                    bg="green-600"
+                    color="bpim-text"
+                    borderStyle="none"
+                    _hover={{ bg: "green-600" }}
+                  >
+                    <Badge>
+                      <Box as={Crown} h={2.5} w={2.5} /> {t("rivals.card.win")}
+                    </Badge>
+                  </Box>
                 )}
-              </div>
-              <span className="text-2xs text-bpim-muted">
+              </Flex>
+              <Text fontSize="2xs" color="bpim-muted">
                 {dayjs(entry.lastPlayed).fromNow()}
-              </span>
-            </div>
+              </Text>
+            </Flex>
 
-            <div className="flex flex-col gap-2 rounded-md border border-bpim-border bg-bpim-bg/40 p-2">
-              <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-bold text-bpim-text">
+            <Flex
+              direction="col"
+              gap={2}
+              rounded="md"
+              border
+              borderColor="bpim-border"
+              bg="bpim-bg/40"
+              p={2}
+            >
+              <Flex align="center" justify="between">
+                <Text
+                  truncate
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                >
                   {entry.title}
-                </span>
-                <span
-                  className={cn(
-                    "px-1.5 py-0.5 rounded-sm text-2xs font-bold text-bpim-text uppercase",
-                    diffColors[entry.difficulty] || "bg-slate-700",
-                  )}
+                </Text>
+                <Text
+                  px={1.5}
+                  py={0.5}
+                  rounded="sm"
+                  fontSize="2xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                  bg={!diffColors[entry.difficulty] ? "slate-700" : undefined}
+                  className={diffColors[entry.difficulty]}
                 >
                   {entry.difficulty}
-                </span>
-              </div>
+                </Text>
+              </Flex>
 
               <ComparisonRow
                 label="BPI"
@@ -106,11 +164,11 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 diff={vsEx}
                 color="text-bpim-text"
               />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Flex>
+          </Flex>
+        </Box>
+      </Grid>
+    </Box>
   );
 };
 
@@ -135,48 +193,68 @@ const ComparisonRow = ({
   const hasViewer = viewerValue !== undefined;
 
   return (
-    <div className="grid grid-cols-[28px_1.5fr_1fr_1fr_1.2fr] gap-1 items-center w-full font-mono">
-      <span className="text-2xs font-bold text-bpim-muted">{label}</span>
+    <Grid
+      cols="[28px_1.5fr_1fr_1fr_1.2fr]"
+      gap={1}
+      align="center"
+      w="full"
+      fontFamily="mono"
+    >
+      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        {label}
+      </Text>
 
-      <span className={cn("text-xs font-bold text-right", color)}>
+      <Text fontSize="xs" fontWeight="bold" textAlign="right" className={color}>
         {format(oppValue)}
-      </span>
+      </Text>
 
-      <div className="flex justify-end text-bpim-success">
+      <Flex justify="end" color="bpim-success">
         {oppGrowth && oppGrowth > 0 ? (
-          <span className="text-2xs font-bold">+{format(oppGrowth)}</span>
+          <Text fontSize="2xs" fontWeight="bold">
+            +{format(oppGrowth)}
+          </Text>
         ) : (
-          <span className="text-2xs opacity-20">-</span>
+          <Text fontSize="2xs" opacity={20}>
+            -
+          </Text>
         )}
-      </div>
+      </Flex>
 
-      <span
-        className={cn(
-          "text-xs font-bold text-right",
-          hasViewer ? "text-bpim-muted" : "text-bpim-subtle",
-        )}
+      <Text
+        fontSize="xs"
+        fontWeight="bold"
+        textAlign="right"
+        color={hasViewer ? "bpim-muted" : "bpim-subtle"}
       >
         {hasViewer ? format(viewerValue) : "---"}
-      </span>
+      </Text>
 
-      <div className="flex justify-end">
+      <Flex justify="end">
         {hasViewer ? (
-          <span
-            className={cn(
-              "inline-flex items-center justify-center h-3.5 min-w-9.5 px-1 rounded-sm text-2xs font-bold border",
-              (diff ?? 0) >= 0
-                ? "border-green-900 text-bpim-success bg-green-500/5"
-                : "border-red-900 text-bpim-danger bg-bpim-danger/5",
-            )}
+          <Flex
+            as="span"
+            inline
+            align="center"
+            justify="center"
+            h={3.5}
+            minW={9.5}
+            px={1}
+            rounded="sm"
+            fontSize="2xs"
+            fontWeight="bold"
+            border
+            borderColor={(diff ?? 0) >= 0 ? "green-900" : "red-900"}
+            color={(diff ?? 0) >= 0 ? "bpim-success" : "bpim-danger"}
+            bg={(diff ?? 0) >= 0 ? "green-500/5" : "bpim-danger/5"}
           >
             {(diff ?? 0) >= 0 ? "+" : ""}
             {format(diff ?? 0)}
-          </span>
+          </Flex>
         ) : (
-          <div className="w-9.5" />
+          <Box w={9.5} />
         )}
-      </div>
-    </div>
+      </Flex>
+    </Grid>
   );
 };
 

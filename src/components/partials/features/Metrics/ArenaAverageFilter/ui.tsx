@@ -18,6 +18,10 @@ import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -84,104 +88,137 @@ const ArenaAverageFilter = ({
   };
 
   return (
-    <DashCard className="p-4">
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-          <div className="flex flex-col gap-2">
-            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-              Version
-            </span>
-            <Select value={version} onValueChange={onVersionChange}>
-              <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
-                <SelectValue placeholder={t("logs.versionPlaceholder")} />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg">
-                {versionsNonDisabledCollection.map((v) => (
-                  <SelectItem key={v.value} value={v.value} className="text-xs">
-                    {v.label}
-                  </SelectItem>
+    <Box asChild p={4}>
+      <DashCard>
+        <Flex direction="col" gap={4}>
+          <Grid cols={{ base: 1, md: 4 }} gap={4}>
+            <Flex direction="col" gap={2}>
+              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+                Version
+              </Text>
+              <Select value={version} onValueChange={onVersionChange}>
+                <Box
+                  asChild
+                  h={9}
+                  borderColor="bpim-border"
+                  bg="bpim-surface-2/60"
+                  fontSize="xs"
+                  color="bpim-text"
+                  _focus={{ ringColor: "blue-500" }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder={t("logs.versionPlaceholder")} />
+                  </SelectTrigger>
+                </Box>
+                <Box asChild borderColor="bpim-border" bg="bpim-bg">
+                  <SelectContent>
+                    {versionsNonDisabledCollection.map((v) => (
+                      <Box asChild key={v.value} fontSize="xs">
+                        <SelectItem value={v.value}>{v.label}</SelectItem>
+                      </Box>
+                    ))}
+                  </SelectContent>
+                </Box>
+              </Select>
+            </Flex>
+
+            <Flex direction="col" gap={2}>
+              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+                Level
+              </Text>
+              <Flex asChild h={9} align="center" gap={8}>
+                <RadioGroup value={level} onValueChange={onLevelChange}>
+                  {["11", "12"].map((lv) => (
+                    <Flex key={lv} align="center" gap={2}>
+                      <Box asChild borderColor="bpim-primary" color="bpim-text">
+                        <RadioGroupItem value={lv} id={`lv-${lv}`} />
+                      </Box>
+                      <Box
+                        asChild
+                        fontSize="sm"
+                        fontWeight="bold"
+                        color="bpim-text"
+                        cursor="pointer"
+                      >
+                        <Label htmlFor={`lv-${lv}`}>☆{lv}</Label>
+                      </Box>
+                    </Flex>
+                  ))}
+                </RadioGroup>
+              </Flex>
+            </Flex>
+
+            <Flex direction="col" gap={2}>
+              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+                Difficulty
+              </Text>
+              <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
+                {IIDX_DIFFICULTIES.map((str) => (
+                  <Flex key={str} align="center" gap={2}>
+                    <Box
+                      asChild
+                      h={4}
+                      w={4}
+                      borderColor="bpim-border"
+                      _checked={{ bg: "bpim-primary" }}
+                    >
+                      <Checkbox
+                        id={`diff-${str}`}
+                        checked={selectedDifficulties.has(str)}
+                        onCheckedChange={() => toggleDifficulty(str)}
+                      />
+                    </Box>
+                    <Box
+                      asChild
+                      cursor="pointer"
+                      fontSize={{ base: "xs", md: "sm" }}
+                      fontWeight="medium"
+                      leading="none"
+                      color="bpim-text"
+                    >
+                      <Label htmlFor={`diff-${str}`}>{str[0]}</Label>
+                    </Box>
+                  </Flex>
                 ))}
-              </SelectContent>
-            </Select>
-          </div>
+              </Flex>
+            </Flex>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-              Level
-            </span>
-            <RadioGroup
-              value={level}
-              onValueChange={onLevelChange}
-              className="flex h-9 items-center gap-8"
-            >
-              {["11", "12"].map((lv) => (
-                <div key={lv} className="flex items-center gap-2">
-                  <RadioGroupItem
-                    value={lv}
-                    id={`lv-${lv}`}
-                    className="border-bpim-primary text-bpim-text"
-                  />
-                  <Label
-                    htmlFor={`lv-${lv}`}
-                    className="text-sm font-bold text-bpim-text cursor-pointer"
-                  >
-                    ☆{lv}
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
-          </div>
+            <Flex direction="col" gap={2}>
+              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+                {t("arenaAvg.filter.songName")}
+              </Text>
+              <Box
+                asChild
+                h={9}
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                fontSize="xs"
+                color="bpim-text"
+                _placeholder={{ color: "bpim-muted" }}
+              >
+                <Input
+                  value={nameSearch}
+                  onChange={(e) => onNameSearchChange(e.target.value)}
+                  placeholder={t("arenaAvg.filter.search")}
+                />
+              </Box>
+            </Flex>
+          </Grid>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-              Difficulty
-            </span>
-            <div className="flex h-9 items-center gap-x-4 gap-y-2 flex-wrap">
-              {IIDX_DIFFICULTIES.map((str) => (
-                <div key={str} className="flex items-center gap-2">
-                  <Checkbox
-                    id={`diff-${str}`}
-                    checked={selectedDifficulties.has(str)}
-                    onCheckedChange={() => toggleDifficulty(str)}
-                    className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-                  />
-                  <Label
-                    htmlFor={`diff-${str}`}
-                    className="cursor-pointer text-xs font-medium leading-none md:text-sm text-bpim-text"
-                  >
-                    {str[0]}
-                  </Label>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-              {t("arenaAvg.filter.songName")}
-            </span>
-            <Input
-              value={nameSearch}
-              onChange={(e) => onNameSearchChange(e.target.value)}
-              placeholder={t("arenaAvg.filter.search")}
-              className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text placeholder:text-bpim-muted"
-            />
-          </div>
-        </div>
-
-        <DetailFilterSection
-          detailFilters={detailFilters}
-          onDetailFiltersChange={onDetailFiltersChange}
-        />
-
-        {onDisplayMetricChange && displayMetric && (
-          <DisplayMetricToggle
-            displayMetric={displayMetric}
-            onDisplayMetricChange={onDisplayMetricChange}
+          <DetailFilterSection
+            detailFilters={detailFilters}
+            onDetailFiltersChange={onDetailFiltersChange}
           />
-        )}
-      </div>
-    </DashCard>
+
+          {onDisplayMetricChange && displayMetric && (
+            <DisplayMetricToggle
+              displayMetric={displayMetric}
+              onDisplayMetricChange={onDisplayMetricChange}
+            />
+          )}
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 
@@ -218,22 +255,29 @@ const DetailFilterSection = ({
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3 px-1">
-        <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase">
+    <Flex direction="col" gap={2}>
+      <Flex align="center" gap={3} px={1}>
+        <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
           {t("arenaAvg.filter.label")}
-        </span>
-        <button
+        </Text>
+        <Flex
+          as="button"
           onClick={addFilter}
-          className="flex items-center gap-1 text-2xs font-bold text-bpim-primary hover:text-bpim-primary/70 transition-colors"
+          align="center"
+          gap={1}
+          fontSize="2xs"
+          fontWeight="bold"
+          color="bpim-primary"
+          transition="colors"
+          _hover={{ color: "bpim-primary/70" }}
         >
-          <Plus className="h-3 w-3" />
+          <Box as={Plus} h={3} w={3} />
           {t("filter.scoreConditionAdd")}
-        </button>
-      </div>
+        </Flex>
+      </Flex>
 
       {detailFilters.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {detailFilters.map((filter) => (
             <DetailFilterRow
               key={filter.id}
@@ -242,9 +286,9 @@ const DetailFilterSection = ({
               onRemove={() => removeFilter(filter.id)}
             />
           ))}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -263,34 +307,46 @@ const DisplayMetricToggle = ({
   ] as const;
 
   return (
-    <div className="border-t border-bpim-border pt-3">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1 shrink-0">
-          {t("arenaAvg.filter.display")}
-        </span>
-        <RadioGroup
-          value={displayMetric}
-          onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
-          className="flex flex-nowrap items-center gap-6"
+    <Box borderT borderColor="bpim-border" pt={3}>
+      <Flex wrap="wrap" align="center" gapX={6} gapY={2}>
+        <Text
+          fontSize="2xs"
+          fontWeight="black"
+          color="bpim-muted"
+          px={1}
+          shrink={0}
         >
-          {DISPLAY_METRICS.map((opt) => (
-            <div key={opt.value} className="flex items-center gap-1.5 shrink-0">
-              <RadioGroupItem
-                value={opt.value}
-                id={`metric-${opt.value}`}
-                className="border-bpim-primary"
-              />
-              <Label
-                htmlFor={`metric-${opt.value}`}
-                className="cursor-pointer text-xs font-medium text-bpim-text whitespace-nowrap"
-              >
-                {opt.label}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
-      </div>
-    </div>
+          {t("arenaAvg.filter.display")}
+        </Text>
+        <Flex asChild wrap="nowrap" align="center" gap={6}>
+          <RadioGroup
+            value={displayMetric}
+            onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
+          >
+            {DISPLAY_METRICS.map((opt) => (
+              <Flex key={opt.value} align="center" gap={1.5} shrink={0}>
+                <Box asChild borderColor="bpim-primary">
+                  <RadioGroupItem
+                    value={opt.value}
+                    id={`metric-${opt.value}`}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  fontSize="xs"
+                  fontWeight="medium"
+                  color="bpim-text"
+                  whitespace="nowrap"
+                >
+                  <Label htmlFor={`metric-${opt.value}`}>{opt.label}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </RadioGroup>
+        </Flex>
+      </Flex>
+    </Box>
   );
 };
 
@@ -310,23 +366,35 @@ const DetailFilterRow = ({
     { label: "DJRANK", value: "djrank" },
   ];
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <Flex wrap="wrap" align="center" gap={2}>
       <Select value={filter.rank} onValueChange={(v) => onChange({ rank: v })}>
-        <SelectTrigger className="h-8 w-18 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          {A_RANKS.map((r) => (
-            <SelectItem key={r} value={r} className="text-xs">
-              {r}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <Box
+          asChild
+          h={8}
+          w={18}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+          fontSize="xs"
+          color="bpim-text"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
+        <Box asChild borderColor="bpim-border" bg="bpim-bg">
+          <SelectContent>
+            {A_RANKS.map((r) => (
+              <Box asChild key={r} fontSize="xs">
+                <SelectItem value={r}>{r}</SelectItem>
+              </Box>
+            ))}
+          </SelectContent>
+        </Box>
       </Select>
 
-      <span className="text-xs text-bpim-muted">
+      <Text fontSize="xs" color="bpim-muted">
         {t("arenaAvg.filter.rankOf")}
-      </span>
+      </Text>
 
       <Select
         value={filter.metric}
@@ -334,77 +402,126 @@ const DetailFilterRow = ({
           onChange({ metric: v as DetailFilterMetric, value: "" })
         }
       >
-        <SelectTrigger className="h-8 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          {METRICS.map((m) => (
-            <SelectItem key={m.value} value={m.value} className="text-xs">
-              {m.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <Box
+          asChild
+          h={8}
+          w={28}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+          fontSize="xs"
+          color="bpim-text"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
+        <Box asChild borderColor="bpim-border" bg="bpim-bg">
+          <SelectContent>
+            {METRICS.map((m) => (
+              <Box asChild key={m.value} fontSize="xs">
+                <SelectItem value={m.value}>{m.label}</SelectItem>
+              </Box>
+            ))}
+          </SelectContent>
+        </Box>
       </Select>
 
-      <span className="text-xs text-bpim-muted">
+      <Text fontSize="xs" color="bpim-muted">
         {t("filter.scoreConditionParticle")}
-      </span>
+      </Text>
 
       {filter.metric === "djrank" ? (
         <Select
           value={filter.value}
           onValueChange={(v) => onChange({ value: v })}
         >
-          <SelectTrigger className="h-8 w-20 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-            <SelectValue placeholder={t("arenaAvg.filter.rankPlaceholder")} />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {DJRANK_OPTIONS.map((r) => (
-              <SelectItem key={r} value={r} className="text-xs">
-                {r}
-              </SelectItem>
-            ))}
-          </SelectContent>
+          <Box
+            asChild
+            h={8}
+            w={20}
+            borderColor="bpim-border"
+            bg="bpim-surface-2/60"
+            fontSize="xs"
+            color="bpim-text"
+          >
+            <SelectTrigger>
+              <SelectValue placeholder={t("arenaAvg.filter.rankPlaceholder")} />
+            </SelectTrigger>
+          </Box>
+          <Box asChild borderColor="bpim-border" bg="bpim-bg">
+            <SelectContent>
+              {DJRANK_OPTIONS.map((r) => (
+                <Box asChild key={r} fontSize="xs">
+                  <SelectItem value={r}>{r}</SelectItem>
+                </Box>
+              ))}
+            </SelectContent>
+          </Box>
         </Select>
       ) : (
-        <Input
-          value={filter.value}
-          onChange={(e) => onChange({ value: e.target.value })}
-          placeholder={
-            filter.metric === "score"
-              ? t("arenaAvg.filter.scorePlaceholder")
-              : "0-100"
-          }
-          className="h-8 w-24 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text placeholder:text-bpim-muted"
-          type="number"
-          min={0}
-        />
+        <Box
+          asChild
+          h={8}
+          w={24}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+          fontSize="xs"
+          color="bpim-text"
+          _placeholder={{ color: "bpim-muted" }}
+        >
+          <Input
+            value={filter.value}
+            onChange={(e) => onChange({ value: e.target.value })}
+            placeholder={
+              filter.metric === "score"
+                ? t("arenaAvg.filter.scorePlaceholder")
+                : "0-100"
+            }
+            type="number"
+            min={0}
+          />
+        </Box>
       )}
 
       <Select
         value={filter.operator}
         onValueChange={(v) => onChange({ operator: v as DetailFilterOperator })}
       >
-        <SelectTrigger className="h-8 w-16 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg">
-          <SelectItem value=">=" className="text-xs">
-            {t("filter.orMore")}
-          </SelectItem>
-          <SelectItem value="<=" className="text-xs">
-            {t("filter.orLess")}
-          </SelectItem>
-        </SelectContent>
+        <Box
+          asChild
+          h={8}
+          w={16}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+          fontSize="xs"
+          color="bpim-text"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
+        <Box asChild borderColor="bpim-border" bg="bpim-bg">
+          <SelectContent>
+            <Box asChild fontSize="xs">
+              <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
+            </Box>
+            <Box asChild fontSize="xs">
+              <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
+            </Box>
+          </SelectContent>
+        </Box>
       </Select>
 
-      <button
+      <Box
+        as="button"
         onClick={onRemove}
-        className="text-bpim-muted hover:text-red-400 transition-colors"
+        color="bpim-muted"
+        transition="colors"
+        _hover={{ color: "red-400" }}
       >
-        <X className="h-4 w-4" />
-      </button>
-    </div>
+        <Box as={X} h={4} w={4} />
+      </Box>
+    </Flex>
   );
 };
 

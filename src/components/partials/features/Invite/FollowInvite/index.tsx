@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface FollowInvitePreview {
   userId: string;
@@ -96,35 +99,70 @@ const FollowInviteContent = ({
   };
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-6 p-6">
-      <div className="w-full rounded-2xl border border-bpim-border p-6 text-center">
-        <Avatar className="mx-auto mb-3 h-16 w-16 border-2 border-bpim-border">
-          <AvatarImage src={preview.profileImage ?? ""} alt={preview.userName} />
-          <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-        <h1 className="mb-2 text-lg font-bold text-bpim-text">
+    <Flex
+      mx="auto"
+      minH="[60vh]"
+      maxW="md"
+      direction="col"
+      align="center"
+      justify="center"
+      gap={6}
+      p={6}
+    >
+      <Box
+        w="full"
+        rounded="2xl"
+        border
+        borderColor="bpim-border"
+        p={6}
+        textAlign="center"
+      >
+        <Box
+          asChild
+          mx="auto"
+          mb={3}
+          h={16}
+          w={16}
+          border={2}
+          borderColor="bpim-border"
+        >
+          <Avatar>
+            <AvatarImage
+              src={preview.profileImage ?? ""}
+              alt={preview.userName}
+            />
+            <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
+          </Avatar>
+        </Box>
+        <Text as="h1" mb={2} fontSize="lg" fontWeight="bold" color="bpim-text">
           {preview.userName}
-        </h1>
-        <p className="mb-6 text-sm text-bpim-muted">{t("invite.desc")}</p>
+        </Text>
+        <Text as="p" mb={6} fontSize="sm" color="bpim-muted">
+          {t("invite.desc")}
+        </Text>
 
         {isSelf ? (
-          <p className="text-sm text-bpim-muted">{t("invite.self")}</p>
+          <Text as="p" fontSize="sm" color="bpim-muted">
+            {t("invite.self")}
+          </Text>
         ) : !fbUser ? (
           <LoginButtons />
         ) : result?.status === "followed" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-bpim-success">
+          <Flex direction="col" gap={3}>
+            <Text as="p" fontSize="sm" color="bpim-success">
               {t("invite.alreadyApproved")}
-            </p>
+            </Text>
             <Link href={`/users/${preview.userId}`}>
-              <Button variant="outline" className="w-full">
-                {t("invite.viewProfile")}
-              </Button>
+              <Box asChild w="full">
+                <Button variant="outline">{t("invite.viewProfile")}</Button>
+              </Box>
             </Link>
-          </div>
+          </Flex>
         ) : result?.status === "requested" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-bpim-success">{t("invite.requested")}</p>
+          <Flex direction="col" gap={3}>
+            <Text as="p" fontSize="sm" color="bpim-success">
+              {t("invite.requested")}
+            </Text>
             <Button
               variant="outline"
               onClick={handleWithdraw}
@@ -132,19 +170,21 @@ const FollowInviteContent = ({
             >
               {t("invite.withdraw")}
             </Button>
-          </div>
+          </Flex>
         ) : (
-          <div className="flex flex-col gap-3">
+          <Flex direction="col" gap={3}>
             {result?.status === "error" && (
-              <p className="text-sm text-bpim-danger">{result.message}</p>
+              <Text as="p" fontSize="sm" color="bpim-danger">
+                {result.message}
+              </Text>
             )}
             <Button onClick={handleSend} disabled={isSubmitting}>
               {t("invite.send")}
             </Button>
-          </div>
+          </Flex>
         )}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   );
 };
 

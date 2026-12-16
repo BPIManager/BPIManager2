@@ -10,10 +10,13 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface ActivityData {
   date: string;
@@ -58,18 +61,30 @@ interface ActivityCellProps {
  * 1日分のセル。ツールチップ内のボタンを押せるよう、Radix Tooltip の「内容へポインタを移せる」
  * 挙動に任せ、ホバー外れでの手動クローズはしない（分布カードのツールチップと同じ方式）。
  */
-const ActivityCell = ({ day, userId, version, open, onOpenChange, onTap }: ActivityCellProps) => {
+const ActivityCell = ({
+  day,
+  userId,
+  version,
+  open,
+  onOpenChange,
+  onTap,
+}: ActivityCellProps) => {
   const { t } = useTranslation();
 
   return (
     <Tooltip open={open} onOpenChange={onOpenChange}>
       <TooltipTrigger asChild>
-        <div
-          className={cn(
-            "h-2.75 w-2.75 rounded-xs transition-all duration-200",
-            !day.isFuture && "cursor-pointer hover:scale-125 hover:brightness-125",
-            day.isFuture && "cursor-default",
-          )}
+        <Box
+          h={2.75}
+          w={2.75}
+          rounded="xs"
+          transition="all"
+          duration={200}
+          cursor={day.isFuture ? "default" : "pointer"}
+          _hover={{
+            scale: !day.isFuture ? 125 : undefined,
+            brightness: !day.isFuture ? 125 : undefined,
+          }}
           style={{
             backgroundColor: getActivityColor(day.count, day.isFuture),
           }}
@@ -85,19 +100,29 @@ const ActivityCell = ({ day, userId, version, open, onOpenChange, onTap }: Activ
         />
       </TooltipTrigger>
       {!day.isFuture && (
-        <TooltipContent side="top" className="flex flex-col items-stretch gap-2 p-2">
-          <p className="whitespace-nowrap text-xs font-bold text-bpim-text">
-            {day.date}: {day.count}
-            {t("dashboard.activity.countUnit")}
-          </p>
-          <Button asChild size="sm" variant="secondary" className="h-6 text-2xs">
-            <NextLink
-              href={`/users/${userId}/logs/${version}/summary/${day.date}?groupedBy=lastPlayed`}
+        <Flex asChild direction="col" align="stretch" gap={2} p={2}>
+          <TooltipContent side="top">
+            <Text
+              as="p"
+              whitespace="nowrap"
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-text"
             >
-              {t("dashboard.activity.viewSummary")}
-            </NextLink>
-          </Button>
-        </TooltipContent>
+              {day.date}: {day.count}
+              {t("dashboard.activity.countUnit")}
+            </Text>
+            <Box asChild h={6} fontSize="2xs">
+              <Button asChild size="sm" variant="secondary">
+                <NextLink
+                  href={`/users/${userId}/logs/${version}/summary/${day.date}?groupedBy=lastPlayed`}
+                >
+                  {t("dashboard.activity.viewSummary")}
+                </NextLink>
+              </Button>
+            </Box>
+          </TooltipContent>
+        </Flex>
       )}
     </Tooltip>
   );
@@ -134,48 +159,49 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
 
   return (
     <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <p className="text-sm font-bold text-bpim-muted">
+      <Flex mb={4} align="center" justify="between">
+        <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
           {t("dashboard.activity.title")}
-        </p>
-        <Button
-          asChild
-          size="sm"
-          variant="outline"
-          className="bg-bpim-bg h-6 text-2xs px-2"
-        >
-          <NextLink
-            href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
-          >
-            {t("monthlyReview.activityCalendar.button")}
-          </NextLink>
-        </Button>
-      </div>
+        </Text>
+        <Box asChild bg="bpim-bg" h={6} fontSize="2xs" px={2}>
+          <Button asChild size="sm" variant="outline">
+            <NextLink
+              href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
+            >
+              {t("monthlyReview.activityCalendar.button")}
+            </NextLink>
+          </Button>
+        </Box>
+      </Flex>
 
-      <div
-        ref={scrollRef}
-        className="overflow-x-auto pb-2 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-bpim-overlay"
-      >
-        <div className="flex items-start gap-3" style={{ minWidth: "720px" }}>
-          <div
-            className="grid text-2xs text-bpim-subtle"
+      <Box ref={scrollRef} fx="scrollbar-slim" overflowX="auto" pb={2}>
+        <Flex align="start" gap={3} style={{ minWidth: "720px" }}>
+          <Grid
+            fontSize="2xs"
+            color="bpim-subtle"
             style={{
               gridTemplateRows: "repeat(7, 11px)",
               gap: "3px",
               marginTop: "2px",
             }}
           >
-            <div className="h-2.75" />
-            <div className="flex items-center h-2.75">Mon</div>
-            <div className="h-2.75" />
-            <div className="flex items-center h-2.75">Wed</div>
-            <div className="h-2.75" />
-            <div className="flex items-center h-2.75">Fri</div>
-            <div className="h-2.75" />
-          </div>
+            <Box h={2.75} />
+            <Flex align="center" h={2.75}>
+              Mon
+            </Flex>
+            <Box h={2.75} />
+            <Flex align="center" h={2.75}>
+              Wed
+            </Flex>
+            <Box h={2.75} />
+            <Flex align="center" h={2.75}>
+              Fri
+            </Flex>
+            <Box h={2.75} />
+          </Grid>
 
-          <div
-            className="flex-1"
+          <Box
+            flex={1}
             onMouseLeave={closeCells}
             style={{
               display: "grid",
@@ -196,21 +222,30 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
                 />
               ))}
             </TooltipProvider>
-          </div>
-        </div>
-      </div>
+          </Box>
+        </Flex>
+      </Box>
 
-      <div className="mt-3 flex items-center justify-end gap-1 text-2xs text-bpim-muted">
+      <Flex
+        mt={3}
+        align="center"
+        justify="end"
+        gap={1}
+        fontSize="2xs"
+        color="bpim-muted"
+      >
         <span>Less</span>
         {[0, 5, 15, 30, 50].map((v) => (
-          <div
+          <Box
             key={v}
-            className="h-2.5 w-2.5 rounded-xs"
+            h={2.5}
+            w={2.5}
+            rounded="xs"
             style={{ backgroundColor: getActivityColor(v, false) }}
           />
         ))}
         <span>More</span>
-      </div>
+      </Flex>
     </DashCard>
   );
 };

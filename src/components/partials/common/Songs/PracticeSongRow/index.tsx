@@ -5,38 +5,86 @@ import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import type { PracticeSong } from "@/types/songs/practice";
 import { formatSection } from "@/utils/songs/chartElements";
 import { buildTextageUrl } from "@/utils/songs/links";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const MAX_SECTIONS = 3;
 
 /** 練習曲の 1 行。☆11・12 は譜面タブへ、楽曲ページのない ☆10 は textage へ移る */
-function PracticeSongRow({ song, element, onOpen }: { song: PracticeSong; element: ElementId; /** 押したとき。渡さなければページを移る */ onOpen?: () => void }) {
+function PracticeSongRow({
+  song,
+  element,
+  onOpen,
+}: {
+  song: PracticeSong;
+  element: ElementId;
+  /** 押したとき。渡さなければページを移る */ onOpen?: () => void;
+}) {
   const inner = (
     <>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="flex items-center gap-1.5 text-sm font-bold text-bpim-text">
-          <span className="truncate">{song.title}</span>
-          {!onOpen && song.bpiSongId === null && <ExternalLink className="h-3.5 w-3.5 shrink-0 text-bpim-muted" aria-label="textage で開く" />}
-        </p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <DifficultyBadge difficulty={song.difficulty} level={song.difficultyLevel} />
-          <span className="font-mono text-xs text-bpim-muted">{song.notes} NOTES</span>
-          <span className="font-mono text-xs text-bpim-muted">{song.bpm} BPM</span>
-        </div>
+      <Flex minW={0} flex={1} direction="col" gap={1.5}>
+        <Flex
+          as="p"
+          align="center"
+          gap={1.5}
+          fontSize="sm"
+          fontWeight="bold"
+          color="bpim-text"
+        >
+          <Text truncate>{song.title}</Text>
+          {!onOpen && song.bpiSongId === null && (
+            <Box
+              as={ExternalLink}
+              h={3.5}
+              w={3.5}
+              shrink={0}
+              color="bpim-muted"
+              aria-label="textage で開く"
+            />
+          )}
+        </Flex>
+        <Flex wrap="wrap" align="center" gapX={3} gapY={1}>
+          <DifficultyBadge
+            difficulty={song.difficulty}
+            level={song.difficultyLevel}
+          />
+          <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+            {song.notes} NOTES
+          </Text>
+          <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+            {song.bpm} BPM
+          </Text>
+        </Flex>
         {song.sections.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-            <span className="text-bpim-muted">強い所</span>
+          <Flex wrap="wrap" align="center" gapX={2} gapY={1} fontSize="xs">
+            <Text color="bpim-muted">強い所</Text>
             {song.sections.slice(0, MAX_SECTIONS).map((s) => (
-              <span key={s.from} className="text-bpim-text">
+              <Text key={s.from} color="bpim-text">
                 {formatSection(s)}
-              </span>
+              </Text>
             ))}
-          </div>
+          </Flex>
         )}
-      </div>
-      {song.isMain && <span className="shrink-0 rounded bg-bpim-primary/20 px-1.5 py-0.5 text-xs font-bold text-bpim-primary">主な要素</span>}
+      </Flex>
+      {song.isMain && (
+        <Text
+          shrink={0}
+          rounded
+          bg="bpim-primary/20"
+          px={1.5}
+          py={0.5}
+          fontSize="xs"
+          fontWeight="bold"
+          color="bpim-primary"
+        >
+          主な要素
+        </Text>
+      )}
     </>
   );
-  const className = "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
+  const className =
+    "flex w-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
   const first = song.sections[0]?.from;
   return (
     <li>
@@ -45,11 +93,22 @@ function PracticeSongRow({ song, element, onOpen }: { song: PracticeSong; elemen
           {inner}
         </button>
       ) : song.bpiSongId !== null ? (
-        <Link href={{ pathname: `/songs/${song.bpiSongId}/chart`, query: { element, ...(first ? { measure: first } : {}) } }} className={className}>
+        <Link
+          href={{
+            pathname: `/songs/${song.bpiSongId}/chart`,
+            query: { element, ...(first ? { measure: first } : {}) },
+          }}
+          className={className}
+        >
           {inner}
         </Link>
       ) : (
-        <a href={buildTextageUrl(song.textage, 1) ?? undefined} target="_blank" rel="noopener noreferrer" className={className}>
+        <a
+          href={buildTextageUrl(song.textage, 1) ?? undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={className}
+        >
           {inner}
         </a>
       )}

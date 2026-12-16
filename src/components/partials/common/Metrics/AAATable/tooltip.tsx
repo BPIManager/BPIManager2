@@ -3,8 +3,11 @@
 import { AAATableItem } from "@/types/metrics/aaa";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   item: AAATableItem;
@@ -23,54 +26,66 @@ const TargetSection = ({
 }) => {
   const targetRate = ((data.exScore / maxScore) * 100).toFixed(1);
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <span
-          className={cn(
-            "text-2xs font-black uppercase tracking-wider",
-            colorClass,
-          )}
-        >
+    <Flex direction="col" gap={1}>
+      <Flex align="center" justify="between">
+        <Text fontSize="2xs" fontWeight="black" className={colorClass}>
           {label}
-        </span>
-        <Badge
-          className={cn(
-            "h-4 px-1 text-2xs font-bold border-none",
-            data.diff >= 0
-              ? "bg-bpim-primary text-bpim-text"
-              : "bg-bpim-danger text-bpim-text",
-          )}
+        </Text>
+        <Box
+          asChild
+          h={4}
+          px={1}
+          fontSize="2xs"
+          fontWeight="bold"
+          borderStyle="none"
+          bg={data.diff >= 0 ? "bpim-primary" : "bpim-danger"}
+          color="bpim-text"
         >
-          {data.diff >= 0 ? `+${data.diff}` : data.diff}
-        </Badge>
-      </div>
-      <div className="grid grid-cols-3 gap-1 text-center">
-        <div className="flex flex-col">
-          <span className="text-2xs font-bold text-bpim-muted uppercase">
+          <Badge>{data.diff >= 0 ? `+${data.diff}` : data.diff}</Badge>
+        </Box>
+      </Flex>
+      <Grid cols={3} gap={1} textAlign="center">
+        <Flex direction="col">
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
             BPI
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+          >
             {data.targetBpi.toFixed(2)}
-          </span>
-        </div>
-        <div className="flex flex-col border-x border-bpim-border">
-          <span className="text-2xs font-bold text-bpim-muted uppercase">
+          </Text>
+        </Flex>
+        <Flex direction="col" borderX borderColor="bpim-border">
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
             %
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+          >
             {targetRate}%
-          </span>
-        </div>
-        <div className="flex flex-col">
-          <span className="text-2xs font-bold text-bpim-muted uppercase">
+          </Text>
+        </Flex>
+        <Flex direction="col">
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
             EX
-          </span>
-          <span className="font-mono text-xs font-bold text-bpim-text">
+          </Text>
+          <Text
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+          >
             {data.exScore}
-          </span>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Flex>
+      </Grid>
+    </Flex>
   );
 };
 
@@ -81,17 +96,21 @@ const AAATableTooltip = ({ item }: Props) => {
   const scoreRate = ((item.user.exScore / maxScore) * 100).toFixed(2);
 
   return (
-    <div className="flex min-w-60 flex-col gap-3 p-1 text-bpim-text">
+    <Flex minW={60} direction="col" gap={3} p={1} color="bpim-text">
       <div>
-        <h4 className="text-sm font-black leading-tight tracking-tight">
+        <Text as="h4" fontSize="sm" fontWeight="black" leading="tight">
           {item.title}{" "}
-          <span className="text-bpim-muted font-mono">[{diffChar}]</span>
-        </h4>
+          <Text color="bpim-muted" fontFamily="mono">
+            [{diffChar}]
+          </Text>
+        </Text>
       </div>
 
-      <Separator className="bg-bpim-overlay/60" />
+      <Box asChild bg="bpim-overlay/60">
+        <Separator />
+      </Box>
 
-      <div className="flex flex-col gap-3">
+      <Flex direction="col" gap={3}>
         {item.targets.custom && (
           <>
             <TargetSection
@@ -114,41 +133,58 @@ const AAATableTooltip = ({ item }: Props) => {
           colorClass="text-bpim-warning"
           maxScore={maxScore}
         />
-        <div className="flex flex-col gap-2">
-          <span className="text-2xs font-black tracking-widest text-bpim-primary uppercase">
+        <Flex direction="col" gap={2}>
+          <Text fontSize="2xs" fontWeight="black" color="bpim-primary">
             {t("common.you")}
-          </span>
-          <div className="grid grid-cols-3 gap-1 text-center">
-            <div className="flex flex-col">
-              <span className="text-2xs font-bold text-bpim-muted uppercase">
+          </Text>
+          <Grid cols={3} gap={1} textAlign="center">
+            <Flex direction="col">
+              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
                 BPI
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-primary">
+              </Text>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="black"
+                color="bpim-primary"
+              >
                 {item.user.bpi.toFixed(2)}
-              </span>
-            </div>
-            <div className="flex flex-col border-x border-bpim-border">
-              <span className="text-2xs font-bold text-bpim-muted uppercase">
+              </Text>
+            </Flex>
+            <Flex direction="col" borderX borderColor="bpim-border">
+              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
                 %
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-text">
+              </Text>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="black"
+                color="bpim-text"
+              >
                 {scoreRate}%
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-2xs font-bold text-bpim-muted uppercase">
+              </Text>
+            </Flex>
+            <Flex direction="col">
+              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
                 EX
-              </span>
-              <span className="font-mono text-xs font-black text-bpim-text">
+              </Text>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="black"
+                color="bpim-text"
+              >
                 {item.user.exScore > 0 ? item.user.exScore : "-"}
-              </span>
-            </div>
-          </div>
-        </div>
+              </Text>
+            </Flex>
+          </Grid>
+        </Flex>
 
-        <Separator className="bg-bpim-overlay/60" />
-      </div>
-    </div>
+        <Box asChild bg="bpim-overlay/60">
+          <Separator />
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 

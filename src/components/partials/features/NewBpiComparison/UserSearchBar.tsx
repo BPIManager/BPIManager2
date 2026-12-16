@@ -3,6 +3,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   searchInput: string;
@@ -28,20 +31,21 @@ export default function UserSearchBar({
 
   return (
     <DashCard>
-      <label className="mb-1 block text-xs text-muted-foreground">
+      <Text as="label" mb={1} display="block" fontSize="xs" color="bpim-muted">
         {t("newBpi.userSearch.label")}
-      </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Input
-          value={searchInput}
-          onChange={(e) => onSearchInputChange(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") onSearch();
-          }}
-          placeholder={t("newBpi.userSearch.placeholder")}
-          className="sm:max-w-md"
-        />
-        <div className="flex gap-2">
+      </Text>
+      <Flex direction={{ base: "col", sm: "row" }} gap={2}>
+        <Box asChild maxW={{ sm: "md" }}>
+          <Input
+            value={searchInput}
+            onChange={(e) => onSearchInputChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") onSearch();
+            }}
+            placeholder={t("newBpi.userSearch.placeholder")}
+          />
+        </Box>
+        <Flex gap={2}>
           <Button onClick={onSearch} disabled={!searchInput.trim()}>
             {t("newBpi.userSearch.button")}
           </Button>
@@ -50,15 +54,15 @@ export default function UserSearchBar({
               {t("newBpi.userSearch.reset")}
             </Button>
           )}
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
       {!isViewingSelf && viewedUserName && (
-        <div className="mt-3">
+        <Box mt={3}>
           <Badge variant="secondary">
             {t("newBpi.userSearch.viewing")}: {viewedUserName}
           </Badge>
-        </div>
+        </Box>
       )}
     </DashCard>
   );

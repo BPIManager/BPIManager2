@@ -27,6 +27,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerIntro from "./OptimizerIntro";
 import { clickableProps } from "@/utils/common/clickableProps";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -72,7 +75,7 @@ const SavedMemoList = ({
     );
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <Flex minW={0} direction="col" gap={3}>
       <SegmentedControl
         fullWidth
         label={t("optimizer.memo.statusFilter.all")}
@@ -84,79 +87,120 @@ const SavedMemoList = ({
           icon: STATUS_FILTER_ICONS[filter],
         }))}
       />
-      {headerAction && <div className="flex justify-end">{headerAction}</div>}
+      {headerAction && <Flex justify="end">{headerAction}</Flex>}
 
-      <div className="flex w-full flex-col gap-2">
+      <Flex w="full" direction="col" gap={2}>
         {memos.length > 0 && visibleGoals.length === 0 && (
-          <p className="text-xs text-center py-8 text-bpim-subtle border border-dashed border-bpim-border rounded-lg">
+          <Text
+            as="p"
+            fontSize="xs"
+            textAlign="center"
+            py={8}
+            color="bpim-subtle"
+            border
+            borderStyle="dashed"
+            borderColor="bpim-border"
+            rounded="lg"
+          >
             {t("optimizer.memo.noMatch")}
-          </p>
+          </Text>
         )}
         {memos.length === 0 && <OptimizerIntro />}
         {visibleGoals.map(({ memo, steps, isAchieved }) => (
-          <div
+          <Flex
             key={memo.reportId}
-            {...clickableProps(() => router.push(`/optimizer/${memo.reportId}`))}
-            className="flex cursor-pointer flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-bg p-3 transition-colors hover:border-bpim-primary/40"
+            {...clickableProps(() =>
+              router.push(`/optimizer/${memo.reportId}`),
+            )}
+            cursor="pointer"
+            direction="col"
+            gap={2}
+            rounded="lg"
+            border
+            borderColor="bpim-border"
+            bg="bpim-bg"
+            p={3}
+            transition="colors"
+            _hover={{ borderColor: "bpim-primary/40" }}
           >
-            <div className="flex items-center gap-2">
+            <Flex align="center" gap={2}>
               <GoalMeta memo={memo} />
-              <div className="ml-auto flex shrink-0 items-center gap-1">
+              <Flex ml="auto" shrink={0} align="center" gap={1}>
                 {isAchieved && <AchievedBadge />}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-primary hover:bg-bpim-primary/10"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit(memo);
-                  }}
-                  aria-label={t("common.edit")}
-                  disabled={isEditLoadingId === memo.reportId}
+                <Box
+                  asChild
+                  h={7}
+                  w={7}
+                  color="bpim-muted"
+                  _hover={{ color: "bpim-primary", bg: "bpim-primary/10" }}
                 >
-                  {isEditLoadingId === memo.reportId ? (
-                    <CircleDashed className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Pencil className="h-3.5 w-3.5" />
-                  )}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setDeleteTargetId(memo.reportId);
-                  }}
-                  aria-label={t("common.delete")}
-                  disabled={isDeletingId === memo.reportId}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEdit(memo);
+                    }}
+                    aria-label={t("common.edit")}
+                    disabled={isEditLoadingId === memo.reportId}
+                  >
+                    {isEditLoadingId === memo.reportId ? (
+                      <Box as={CircleDashed} h={3.5} w={3.5} animate="spin" />
+                    ) : (
+                      <Box as={Pencil} h={3.5} w={3.5} />
+                    )}
+                  </Button>
+                </Box>
+                <Box
+                  asChild
+                  h={7}
+                  w={7}
+                  color="bpim-muted"
+                  _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
                 >
-                  {isDeletingId === memo.reportId ? (
-                    <CircleDashed className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-3.5 w-3.5" />
-                  )}
-                </Button>
-                <ChevronRight className="h-4 w-4 text-bpim-muted" />
-              </div>
-            </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeleteTargetId(memo.reportId);
+                    }}
+                    aria-label={t("common.delete")}
+                    disabled={isDeletingId === memo.reportId}
+                  >
+                    {isDeletingId === memo.reportId ? (
+                      <Box as={CircleDashed} h={3.5} w={3.5} animate="spin" />
+                    ) : (
+                      <Box as={Trash2} h={3.5} w={3.5} />
+                    )}
+                  </Button>
+                </Box>
+                <Box as={ChevronRight} h={4} w={4} color="bpim-muted" />
+              </Flex>
+            </Flex>
 
             {steps.length > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="shrink-0 font-mono text-xs font-bold text-bpim-muted">
+              <Flex align="center" gap={2}>
+                <Text
+                  shrink={0}
+                  fontFamily="mono"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-muted"
+                >
                   {tFormat("optimizer.bpiJourney.songsAchieved", {
                     achieved: countAchievedGoals(steps),
                     total: steps.length,
                   })}
-                </span>
-                <div className="min-w-0 flex-1">
+                </Text>
+                <Box minW={0} flex={1}>
                   <SongStatusBar steps={steps} />
-                </div>
-              </div>
+                </Box>
+              </Flex>
             )}
-          </div>
+          </Flex>
         ))}
-      </div>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={deleteTargetId !== null}
@@ -170,7 +214,7 @@ const SavedMemoList = ({
         confirmLabel={t("optimizer.memo.deleteConfirm")}
         isDestructive
       />
-    </div>
+    </Flex>
   );
 };
 

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import type { Locale } from "@/lib/i18n/translations";
 import SettingRow from "@/components/ui/complex/setting-row";
+import Box from "@/components/ui/complex/box/box";
 
 export default function LanguageSettingsUi() {
   const { t, locale, setLocale } = useTranslation();
@@ -29,9 +30,11 @@ export default function LanguageSettingsUi() {
       description={t("settings.language.desc")}
     >
       <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-        <SelectTrigger className="w-48">
-          <SelectValue />
-        </SelectTrigger>
+        <Box asChild w={48}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
         <SelectContent>
           {options.map((opt) => (
             <SelectItem key={opt.value} value={opt.value}>

@@ -17,6 +17,7 @@ import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSett
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
+import Flex from "@/components/ui/complex/box/flex";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();
@@ -37,7 +38,7 @@ export default function SettingsPage() {
         />
 
         <PageContainer>
-          <div className="flex flex-col gap-6">
+          <Flex direction="col" gap={6}>
             <AccountSettingsUi />
             <LinkedAccountsUi />
             <ViewPermissionsSettingsUi />
@@ -52,7 +53,7 @@ export default function SettingsPage() {
             <VideoAnalysisStatsUi />
             <DataExportUi />
             <AccountDeletionUi />
-          </div>
+          </Flex>
         </PageContainer>
       </DashboardLayout>
     </RequireAuth>

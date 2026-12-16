@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import BpiChip from "./BpiChip";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const BpiChangeChips = ({
   fromBpi,
@@ -10,11 +12,11 @@ const BpiChangeChips = ({
   toBpi: number;
   size?: "xs" | "sm";
 }) => (
-  <div className="flex items-center gap-2">
+  <Flex align="center" gap={2}>
     <BpiChip bpi={fromBpi} size={size} />
-    <ArrowRight className="h-3 w-3 text-bpim-primary/50" />
+    <Box as={ArrowRight} h={3} w={3} color="bpim-primary/50" />
     <BpiChip bpi={toBpi} size={size} />
-  </div>
+  </Flex>
 );
 
 export default BpiChangeChips;

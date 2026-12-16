@@ -9,8 +9,16 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import { SKILL_COLOR, GROUP_BY_VALUES, ListGranularity, ContributionSortOrder } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  GROUP_BY_VALUES,
+  ListGranularity,
+  ContributionSortOrder,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface Props {
   isOpen: boolean;
@@ -103,103 +111,137 @@ export const RatchetHistoryDialog = ({
       gap={0}
       padded={false}
     >
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
-          <SegmentedControl
-            size="sm"
-            label={t("dashboard.bpiHistory.day")}
-            value={groupBy}
-            onChange={onGroupByChange}
-            options={GROUP_BY_OPTIONS}
-          />
+      <Flex wrap="wrap" align="center" justify="between" gap={2} px={4} pt={3}>
+        <SegmentedControl
+          size="sm"
+          label={t("dashboard.bpiHistory.day")}
+          value={groupBy}
+          onChange={onGroupByChange}
+          options={GROUP_BY_OPTIONS}
+        />
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-              <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-              <span className="text-xs font-bold text-bpim-warning">
-                {rawLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="h-0.5 w-3 bg-bpim-primary" />
-              <span className="text-xs font-bold text-bpim-primary">
-                {ratchetedLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="flex h-2.5 w-3 items-end gap-0.5">
-                <div className="h-full w-1 rounded-sm bg-bpim-success/60" />
-                <div className="h-1 w-1 rounded-sm bg-bpim-danger/60" />
-              </div>
-              <span className="text-xs font-bold text-bpim-muted">
-                {rawDeltaLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div
-                className="h-0.5 w-3 border-t-2 border-dotted"
-                style={{ borderColor: SKILL_COLOR }}
-              />
-              <span
-                className="text-xs font-bold"
-                style={{ color: SKILL_COLOR }}
-              >
-                {skillLabel}
-              </span>
-            </div>
-          </div>
-        </div>
+        <Flex align="center" gap={4}>
+          <Flex align="center" gap={1.5}>
+            <Box
+              h={0.5}
+              w={3}
+              borderT={2}
+              borderStyle="dashed"
+              borderColor="bpim-warning"
+              bg="transparent"
+            />
+            <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+              {rawLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <Box h={0.5} w={3} bg="bpim-primary" />
+            <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+              {ratchetedLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <Flex h={2.5} w={3} align="end" gap={0.5}>
+              <Box h="full" w={1} rounded="sm" bg="bpim-success/60" />
+              <Box h={1} w={1} rounded="sm" bg="bpim-danger/60" />
+            </Flex>
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              {rawDeltaLabel}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1.5}>
+            <Box
+              h={0.5}
+              w={3}
+              borderT={2}
+              borderStyle="dotted"
+              style={{ borderColor: SKILL_COLOR }}
+            />
+            <Text
+              fontSize="xs"
+              fontWeight="bold"
+              style={{ color: SKILL_COLOR }}
+            >
+              {skillLabel}
+            </Text>
+          </Flex>
+        </Flex>
+      </Flex>
 
-        <div className="px-4 pt-3">
-          {latestGap != null && latestGap < 0 ? (
-            <div className="flex items-center justify-between rounded-lg border border-bpim-danger/30 bg-bpim-danger/5 px-3 py-2">
-              <span className="text-2xs font-bold text-bpim-muted">
-                {t("dashboard.currentBpi.ratchetHistory.currentGap")}
-              </span>
-              <span className="font-mono text-sm font-bold text-bpim-danger">
-                {latestGap.toFixed(2)}
-              </span>
-            </div>
-          ) : (
-            latestGap != null && (
-              <div className="flex items-center justify-center rounded-lg border border-dashed border-bpim-border/50 px-3 py-2">
-                <span className="text-2xs font-bold text-bpim-muted/70">
-                  {t("dashboard.currentBpi.ratchetHistory.noGap")}
-                </span>
-              </div>
-            )
-          )}
-        </div>
+      <Box px={4} pt={3}>
+        {latestGap != null && latestGap < 0 ? (
+          <Flex
+            align="center"
+            justify="between"
+            rounded="lg"
+            border
+            borderColor="bpim-danger/30"
+            bg="bpim-danger/5"
+            px={3}
+            py={2}
+          >
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              {t("dashboard.currentBpi.ratchetHistory.currentGap")}
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-danger"
+            >
+              {latestGap.toFixed(2)}
+            </Text>
+          </Flex>
+        ) : (
+          latestGap != null && (
+            <Flex
+              align="center"
+              justify="center"
+              rounded="lg"
+              border
+              borderStyle="dashed"
+              borderColor="bpim-border/50"
+              px={3}
+              py={2}
+            >
+              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted/70">
+                {t("dashboard.currentBpi.ratchetHistory.noGap")}
+              </Text>
+            </Flex>
+          )
+        )}
+      </Box>
 
-        <div>
-          <RatchetChart
-            isLoading={isLoading}
-            chartData={chartData}
-            ticks={ticks}
-            startIndex={startIndex}
-            formatDate={formatDate}
-            rawLabel={rawLabel}
-            ratchetedLabel={ratchetedLabel}
-            rawDeltaLabel={rawDeltaLabel}
-            skillLabel={skillLabel}
-            c={c}
-            t={t}
-          />
-          <ContributionList
-            displaySteps={displaySteps}
-            granularity={granularity}
-            sortOrder={sortOrder}
-            historyStepsTruncated={historyStepsTruncated}
-            maxAbsRawDelta={maxAbsRawDelta}
-            isLoading={isLoading}
-            ratchetedLabel={ratchetedLabel}
-            rawTotalLabel={rawTotalLabel}
-            skillLabel={skillLabel}
-            setGranularity={setGranularity}
-            setSortOrder={setSortOrder}
-            t={t}
-            tFormat={tFormat}
-          />
-        </div>
+      <div>
+        <RatchetChart
+          isLoading={isLoading}
+          chartData={chartData}
+          ticks={ticks}
+          startIndex={startIndex}
+          formatDate={formatDate}
+          rawLabel={rawLabel}
+          ratchetedLabel={ratchetedLabel}
+          rawDeltaLabel={rawDeltaLabel}
+          skillLabel={skillLabel}
+          c={c}
+          t={t}
+        />
+        <ContributionList
+          displaySteps={displaySteps}
+          granularity={granularity}
+          sortOrder={sortOrder}
+          historyStepsTruncated={historyStepsTruncated}
+          maxAbsRawDelta={maxAbsRawDelta}
+          isLoading={isLoading}
+          ratchetedLabel={ratchetedLabel}
+          rawTotalLabel={rawTotalLabel}
+          skillLabel={skillLabel}
+          setGranularity={setGranularity}
+          setSortOrder={setSortOrder}
+          t={t}
+          tFormat={tFormat}
+        />
+      </div>
     </ResponsiveSheet>
   );
 };

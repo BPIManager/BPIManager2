@@ -8,6 +8,7 @@ import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { buildRivalRankings } from "@/utils/songs/rankingRows";
 import { RankingList } from "./ui";
 import type { RankingBodyProps } from "./types";
+import Box from "@/components/ui/complex/box/box";
 
 export default function RivalRankingBody({
   version,
@@ -79,10 +80,18 @@ export default function RivalRankingBody({
   }, [highlightIndex, isLoading]);
 
   if (isLoading) {
-    return <SectionLoader className="py-8" color="text-bpim-info" />;
+    return (
+      <Box asChild py={8}>
+        <SectionLoader color="text-bpim-info" />
+      </Box>
+    );
   }
   if (error) {
-    return <FetchErrorState error={error} className="min-h-64" />;
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={error} />
+      </Box>
+    );
   }
 
   return (

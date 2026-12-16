@@ -1,24 +1,38 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const CurrentBpiSkeleton = () => (
   <DashCard>
-    <div className="flex items-start justify-between">
-      <Skeleton className="h-3 w-20" />
-      <Skeleton className="size-7 rounded-lg" />
-    </div>
+    <Flex align="start" justify="between">
+      <Box asChild h={3} w={20}>
+        <Skeleton />
+      </Box>
+      <Box asChild size={7} rounded="lg">
+        <Skeleton />
+      </Box>
+    </Flex>
 
-    <div className="mt-4 flex flex-row items-end gap-8">
-      <Skeleton className="h-12 w-32 md:h-14 md:w-44" />
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-3 w-16" />
-        <Skeleton className="h-7 w-24" />
-      </div>
-    </div>
+    <Flex mt={4} direction="row" align="end" gap={8}>
+      <Box asChild h={{ base: 12, md: 14 }} w={{ base: 32, md: 44 }}>
+        <Skeleton />
+      </Box>
+      <Flex direction="col" gap={2}>
+        <Box asChild h={3} w={16}>
+          <Skeleton />
+        </Box>
+        <Box asChild h={7} w={24}>
+          <Skeleton />
+        </Box>
+      </Flex>
+    </Flex>
 
-    <div className="mt-5">
-      <Skeleton className="h-10.5 w-full rounded-lg" />
-    </div>
+    <Box mt={5}>
+      <Box asChild h={10.5} w="full" rounded="lg">
+        <Skeleton />
+      </Box>
+    </Box>
   </DashCard>
 );
 

@@ -4,8 +4,9 @@ import { useRouter } from "next/router";
 import { ExternalLink, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 export interface SidebarMenuItem {
   label: string;
@@ -54,73 +55,90 @@ export const MenuItemButton = ({
         router.asPath.startsWith(item.href + "?"));
 
   const content = (
-    <div className="flex w-full items-center gap-3">
-      <item.icon className="h-5 w-5 shrink-0" />
+    <Flex w="full" align="center" gap={3}>
+      <Box asChild h={5} w={5} shrink={0}>
+        <item.icon />
+      </Box>
       <span className={labelCn} style={labelStyle}>
         {item.label}
       </span>
       {item.isBeta && (
-        <Badge
-          variant="secondary"
-          className={cn(
-            "text-2xs px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter",
-            showFlex,
-          )}
+        <Box
+          asChild
+          fontSize="2xs"
+          px={1.5}
+          py={0}
+          bg="blue-500/10"
+          color="blue-400"
+          borderColor="blue-500/20"
+          fontWeight="bold"
         >
-          BETA
-        </Badge>
+          <Badge variant="secondary" className={showFlex}>
+            BETA
+          </Badge>
+        </Box>
       )}
       {item.isComingSoon && (
-        <Badge
-          variant="outline"
-          className={cn(
-            "text-2xs py-0 border-bpim-border text-bpim-muted",
-            showFlex,
-          )}
+        <Box
+          asChild
+          fontSize="2xs"
+          py={0}
+          borderColor="bpim-border"
+          color="bpim-muted"
         >
-          {t("common.comingSoon")}
-        </Badge>
+          <Badge variant="outline" className={showFlex}>
+            {t("common.comingSoon")}
+          </Badge>
+        </Box>
       )}
       {item.isExternal && (
-        <ExternalLink
-          className={cn("h-3 w-3 shrink-0 opacity-40", showBlock)}
+        <Box
+          as={ExternalLink}
+          h={3}
+          w={3}
+          shrink={0}
+          opacity={40}
+          className={showBlock}
         />
       )}
-    </div>
+    </Flex>
   );
 
   return (
-    <Button
+    <Box
       asChild
-      variant={isActive ? "secondary" : "ghost"}
-      size="sm"
-      className={cn(
-        "w-full justify-start px-3 transition-all",
-        isNested
-          ? expanded
-            ? "pl-9"
-            : "pl-3 group-hover/sidebar:pl-9"
-          : "pl-3",
-        isActive
-          ? "bg-bpim-overlay/60 font-bold"
-          : "font-bold text-bpim-text",
-        item.isComingSoon && "opacity-50 cursor-not-allowed",
-      )}
-      onClick={item.isComingSoon ? undefined : onClose}
+      w="full"
+      justify="start"
+      px={3}
+      transition="all"
+      pl={isNested ? (expanded ? 9 : 3) : 3}
+      bg={isActive ? "bpim-overlay/60" : undefined}
+      fontWeight="bold"
+      color={isActive ? undefined : "bpim-text"}
+      opacity={item.isComingSoon ? 50 : undefined}
+      cursor={item.isComingSoon ? "not-allowed" : undefined}
+      _sidebarHover={{ pl: isNested ? (expanded ? undefined : 9) : undefined }}
     >
-      {item.isComingSoon ? (
-        content
-      ) : item.onSelect ? (
-        <button type="button" onClick={item.onSelect}>
-          {content}
-        </button>
-      ) : item.isExternal ? (
-        <a href={item.href} target="_blank" rel="noopener noreferrer">
-          {content}
-        </a>
-      ) : (
-        <Link href={item.href}>{content}</Link>
-      )}
-    </Button>
+      <Button
+        asChild
+        variant={isActive ? "secondary" : "ghost"}
+        size="sm"
+        onClick={item.isComingSoon ? undefined : onClose}
+      >
+        {item.isComingSoon ? (
+          content
+        ) : item.onSelect ? (
+          <button type="button" onClick={item.onSelect}>
+            {content}
+          </button>
+        ) : item.isExternal ? (
+          <a href={item.href} target="_blank" rel="noopener noreferrer">
+            {content}
+          </a>
+        ) : (
+          <Link href={item.href}>{content}</Link>
+        )}
+      </Button>
+    </Box>
   );
 };

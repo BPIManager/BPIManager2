@@ -4,6 +4,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface RankItemProps {
   item: BatchDetailItem;
@@ -22,100 +26,196 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
   const isNew = !previous;
 
   return (
-    <div
+    <Flex
       {...clickableProps(onClick)}
-      className="w-full p-4 cursor-pointer hover:bg-bpim-overlay/50 transition-colors flex flex-col gap-3 group"
+      w="full"
+      p={4}
+      cursor="pointer"
+      transition="colors"
+      direction="col"
+      gap={3}
+      group
+      _hover={{ bg: "bpim-overlay/50" }}
     >
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start gap-1 flex-1 min-w-0">
-          <span className="text-sm font-bold text-bpim-text truncate w-full">
+      <Flex align="center" justify="between" w="full">
+        <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+            truncate
+            w="full"
+          >
             {item.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="px-1 text-2xs font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
+          </Text>
+          <Flex align="center" gap={2}>
+            <Text
+              px={1}
+              fontSize="2xs"
+              fontWeight="bold"
+              bg="bpim-overlay/60"
+              color="bpim-muted"
+              rounded="sm"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-2xs text-bpim-subtle font-bold font-mono">
+            </Text>
+            <Text
+              fontSize="2xs"
+              color="bpim-subtle"
+              fontWeight="bold"
+              fontFamily="mono"
+            >
               ☆{item.level}
-            </span>
+            </Text>
             {isNew && (
-              <span className="px-1 text-2xs font-bold bg-purple-600 text-white rounded-sm leading-tight">
+              <Text
+                px={1}
+                fontSize="2xs"
+                fontWeight="bold"
+                bg="purple-600"
+                color="white"
+                rounded="sm"
+                leading="tight"
+              >
                 NEW
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
-        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-0.5 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-bpim-muted font-mono justify-end">
-            <span className="font-bold">{previous?.exScore || 0}</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-black text-bpim-text text-base">
+        <Grid cols={2} align="center" gapX={4} gapY={0.5} shrink={0}>
+          <Flex
+            align="center"
+            gap={1.5}
+            fontSize="xs"
+            color="bpim-muted"
+            fontFamily="mono"
+            justify="end"
+          >
+            <Text fontWeight="bold">{previous?.exScore || 0}</Text>
+            <Box as={ChevronRight} w={3} h={3} />
+            <Text fontWeight="black" color="bpim-text" fontSize="base">
               {current.exScore}
-            </span>
-          </div>
-          <div className="flex min-w-12.5 items-center justify-center rounded-sm bg-bpim-primary px-2 text-xs font-bold text-bpim-text">
+            </Text>
+          </Flex>
+          <Flex
+            minW={12.5}
+            align="center"
+            justify="center"
+            rounded="sm"
+            bg="bpim-primary"
+            px={2}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+          >
             +{scoreDiff}
-          </div>
+          </Flex>
           {rivalRankInfo && (
             <>
-              <div className="flex items-center gap-1 font-mono text-xs justify-end">
-                <span className="text-bpim-muted">
-                  {rivalRankInfo.myRankBefore}{t("logs.rank.rankUnit")}
-                </span>
-                <ChevronRight className="w-2.5 h-2.5 text-xs text-bpim-subtle" />
-                <span className="font-bold text-yellow-400">
-                  {rivalRankInfo.myRankAfter}{t("logs.rank.rankUnit")}
-                </span>
-              </div>
-              <span className="font-mono text-xs text-bpim-muted text-center">
-                {tFormat("logs.rank.totalRivalsOf", { count: rivalRankInfo.totalRivals + 1 })}
-              </span>
+              <Flex
+                align="center"
+                gap={1}
+                fontFamily="mono"
+                fontSize="xs"
+                justify="end"
+              >
+                <Text color="bpim-muted">
+                  {rivalRankInfo.myRankBefore}
+                  {t("logs.rank.rankUnit")}
+                </Text>
+                <Box
+                  as={ChevronRight}
+                  w={2.5}
+                  h={2.5}
+                  fontSize="xs"
+                  color="bpim-subtle"
+                />
+                <Text fontWeight="bold" color="yellow-400">
+                  {rivalRankInfo.myRankAfter}
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Flex>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                color="bpim-muted"
+                textAlign="center"
+              >
+                {tFormat("logs.rank.totalRivalsOf", {
+                  count: rivalRankInfo.totalRivals + 1,
+                })}
+              </Text>
             </>
           )}
-        </div>
-      </div>
+        </Grid>
+      </Flex>
 
       {hasOvertaken && (
-        <div className="flex flex-col gap-2 pl-3 py-2 border-l-2 border-yellow-600/50 bg-yellow-950/10 rounded-r-sm">
-          <div className="flex flex-col gap-1">
+        <Flex
+          direction="col"
+          gap={2}
+          pl={3}
+          py={2}
+          borderL={2}
+          borderColor="yellow-600/50"
+          bg="yellow-950/10"
+          roundedR="sm"
+        >
+          <Flex direction="col" gap={1}>
             {overtaken
               .sort(
                 (a, b) =>
                   a.myNewScore - a.rivalScore - (b.myNewScore - b.rivalScore),
               )
               .map((rival: OvertakenRivalInfo) => (
-                <div
+                <Flex
                   key={rival.rivalUserId}
-                  className="flex items-center justify-between pr-2"
+                  align="center"
+                  justify="between"
+                  pr={2}
                 >
-                  <div className="flex items-center gap-2">
-                    <Avatar className="h-5 w-5 border border-bpim-border">
-                      <AvatarImage src={rival.rivalProfileImage ?? undefined} />
-                      <AvatarFallback className="text-2xs">
-                        {rival.rivalName.slice(0, 2)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="text-xs font-bold text-bpim-text">
+                  <Flex align="center" gap={2}>
+                    <Box asChild h={5} w={5} border borderColor="bpim-border">
+                      <Avatar>
+                        <AvatarImage
+                          src={rival.rivalProfileImage ?? undefined}
+                        />
+                        <Box asChild fontSize="2xs">
+                          <AvatarFallback>
+                            {rival.rivalName.slice(0, 2)}
+                          </AvatarFallback>
+                        </Box>
+                      </Avatar>
+                    </Box>
+                    <Text fontSize="xs" fontWeight="bold" color="bpim-text">
                       {rival.rivalName}
-                    </span>
-                  </div>
+                    </Text>
+                  </Flex>
 
-                  <div className="flex items-center gap-3 font-mono">
-                    <span className="text-xs text-bpim-muted">
+                  <Flex align="center" gap={3} fontFamily="mono">
+                    <Text fontSize="xs" color="bpim-muted">
                       {rival.rivalScore}
-                    </span>
-                    <div className="text-xs font-bold text-yellow-400 min-w-10 text-right">
-                      <span className="text-2xs mr-0.5 opacity-80">+</span>
+                    </Text>
+                    <Box
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="yellow-400"
+                      minW={10}
+                      textAlign="right"
+                    >
+                      <Text fontSize="2xs" mr={0.5} opacity={80}>
+                        +
+                      </Text>
                       {current.exScore - rival.rivalScore}
-                    </div>
-                  </div>
-                </div>
+                    </Box>
+                  </Flex>
+                </Flex>
               ))}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 

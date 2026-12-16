@@ -14,6 +14,9 @@ import type { UserRoleInfo } from "@/types/users/profile";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 
@@ -109,39 +112,59 @@ const RoleBadge = ({
         }}
       >
         <TooltipTrigger asChild>
-          <button
+          <Flex
+            as="button"
+            inline
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setOpen((v) => !v);
             }}
-            className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-full border font-bold transition-colors",
-              isFull ? "px-3 py-1 my-2" : "px-2 py-0.5 ml-1",
-              size === "small" ? "text-2xs" : "text-sm",
-              bg,
-              color,
-            )}
+            cursor="pointer"
+            align="center"
+            gap={1.5}
+            rounded="full"
+            border
+            fontWeight="bold"
+            transition="colors"
+            px={isFull ? 3 : 2}
+            py={isFull ? 1 : 0.5}
+            my={isFull ? 2 : undefined}
+            ml={isFull ? undefined : 1}
+            fontSize={size === "small" ? "2xs" : "sm"}
+            className={cn(bg, color)}
           >
             <Icon className={isFull ? fullIconSize : compactIconSize} />
             {isFull && <span>{label}</span>}
-          </button>
+          </Flex>
         </TooltipTrigger>
-        <TooltipContent className="flex flex-col items-center gap-0.5 text-center">
-          <span className="font-bold">{t("role.supporterLevel")}{tooltipText}</span>
-          <span className="text-2xs text-bpim-muted">
-            {days} {t("role.supportingDays")}
-            <br />
-            {date}より
-          </span>
-          <Button
-            size="xs"
-            className="mt-1"
-            onClick={() => window.open(`${SITE_URL}/support`)}
-          >
-            {t("role.whatIsSupporter")}
-          </Button>
-        </TooltipContent>
+        <Flex
+          asChild
+          direction="col"
+          align="center"
+          gap={0.5}
+          textAlign="center"
+        >
+          <TooltipContent>
+            <Text fontWeight="bold">
+              {t("role.supporterLevel")}
+              {tooltipText}
+            </Text>
+            <Text fontSize="2xs" color="bpim-muted">
+              {days} {t("role.supportingDays")}
+              <br />
+              {date}より
+            </Text>
+            <Box asChild mt={1}>
+              <Button
+                size="xs"
+                onClick={() => window.open(`${SITE_URL}/support`)}
+              >
+                {t("role.whatIsSupporter")}
+              </Button>
+            </Box>
+          </TooltipContent>
+        </Flex>
       </Tooltip>
     </TooltipProvider>
   );

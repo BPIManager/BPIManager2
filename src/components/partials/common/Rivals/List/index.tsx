@@ -16,6 +16,8 @@ import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const RivalListContainer = () => {
   const { user, isLoading: isCredentialLoading } = useUser();
@@ -32,7 +34,11 @@ const RivalListContainer = () => {
     setListId,
   } = useRivalListFilter();
 
-  const { rivals, isLoading, isError: error } = useRivalSummary({
+  const {
+    rivals,
+    isLoading,
+    isError: error,
+  } = useRivalSummary({
     userId: user?.userId || false,
     levels,
     difficulties,
@@ -56,10 +62,10 @@ const RivalListContainer = () => {
     if (!rivals.length) return rivals;
     return [...rivals].sort((a, b) => {
       if (sortOrder === "win_desc") {
-        return (b.stats.win - b.stats.lose) - (a.stats.win - a.stats.lose);
+        return b.stats.win - b.stats.lose - (a.stats.win - a.stats.lose);
       }
       if (sortOrder === "lose_desc") {
-        return (b.stats.lose - b.stats.win) - (a.stats.lose - a.stats.win);
+        return b.stats.lose - b.stats.win - (a.stats.lose - a.stats.win);
       }
       // updated_desc
       const ta = a.lastUpdated ? new Date(a.lastUpdated).getTime() : 0;
@@ -77,13 +83,13 @@ const RivalListContainer = () => {
         description="フォロー中ライバルの一覧・リスト管理"
         rightElement={
           user && (
-            <div className="flex items-center gap-2">
+            <Flex align="center" gap={2}>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setIsDrawerOpen(true)}
               >
-                <ListChecks className="h-3.5 w-3.5" />
+                <Box as={ListChecks} h={3.5} w={3.5} />
                 {t("rivals.list.manage")}
               </Button>
               <Button
@@ -91,14 +97,16 @@ const RivalListContainer = () => {
                 size="sm"
                 onClick={() => setIsEditMode((v) => !v)}
               >
-                {isEditMode ? t("rivals.list.editExit") : t("rivals.list.editEnter")}
+                {isEditMode
+                  ? t("rivals.list.editExit")
+                  : t("rivals.list.editEnter")}
               </Button>
-            </div>
+            </Flex>
           )
         }
       />
       <PageContainer>
-        <div className="flex w-full flex-col gap-8">
+        <Flex w="full" direction="col" gap={8}>
           {isEditMode ? (
             user && <RivalListEditRows userId={user.userId} lists={lists} />
           ) : (
@@ -122,7 +130,7 @@ const RivalListContainer = () => {
               />
             </>
           )}
-        </div>
+        </Flex>
       </PageContainer>
 
       {user && (

@@ -1,9 +1,11 @@
 import { Check, History } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
-import { cn } from "@/lib/utils";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export type DatasetSource = IIDXVersion | "self-best";
 
@@ -36,56 +38,69 @@ const DatasetPickerDrawer = ({
       height="tall"
       title={t("optimizer.datasetLabel")}
     >
-        <div className="flex flex-col gap-1">
-          <button
+      <Flex direction="col" gap={1}>
+        <Flex
+          as="button"
+          type="button"
+          onClick={() => handlePick("self-best")}
+          align="center"
+          gap={2.5}
+          rounded="lg"
+          border
+          px={3}
+          py={2.5}
+          textAlign="left"
+          transition="colors"
+          borderColor={
+            value === "self-best" ? "bpim-primary/40" : "bpim-border"
+          }
+          bg={value === "self-best" ? "bpim-primary/5" : "bpim-bg"}
+          _hover={{ bg: value === "self-best" ? undefined : "bpim-overlay" }}
+        >
+          <Box
+            as={History}
+            h={4}
+            w={4}
+            shrink={0}
+            color={value === "self-best" ? "bpim-primary" : "bpim-subtle"}
+          />
+          <Text flex={1} fontSize="sm" fontWeight="bold" color="bpim-text">
+            {t("optimizer.datasetSelfBestLabel")}
+          </Text>
+          {value === "self-best" && (
+            <Box as={Check} h={4} w={4} shrink={0} color="bpim-primary" />
+          )}
+        </Flex>
+
+        <Box my={2} h="px" bg="bpim-border" />
+
+        {REVERSED_VERSIONS.map((v) => (
+          <Flex
+            as="button"
+            key={v.num}
             type="button"
-            onClick={() => handlePick("self-best")}
-            className={cn(
-              "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-              value === "self-best"
-                ? "border-bpim-primary/40 bg-bpim-primary/5"
-                : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
-            )}
+            onClick={() => handlePick(v.num)}
+            align="center"
+            gap={2.5}
+            rounded="lg"
+            border
+            px={3}
+            py={2.5}
+            textAlign="left"
+            transition="colors"
+            borderColor={value === v.num ? "bpim-primary/40" : "bpim-border"}
+            bg={value === v.num ? "bpim-primary/5" : "bpim-bg"}
+            _hover={{ bg: value === v.num ? undefined : "bpim-overlay" }}
           >
-            <History
-              className={cn(
-                "h-4 w-4 shrink-0",
-                value === "self-best"
-                  ? "text-bpim-primary"
-                  : "text-bpim-subtle",
-              )}
-            />
-            <span className="flex-1 text-sm font-bold text-bpim-text">
-              {t("optimizer.datasetSelfBestLabel")}
-            </span>
-            {value === "self-best" && (
-              <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
+            <Text flex={1} fontSize="sm" fontWeight="bold" color="bpim-text">
+              {v.title}
+            </Text>
+            {value === v.num && (
+              <Box as={Check} h={4} w={4} shrink={0} color="bpim-primary" />
             )}
-          </button>
-
-          <div className="my-2 h-px bg-bpim-border" />
-
-          {REVERSED_VERSIONS.map((v) => (
-            <button
-              key={v.num}
-              type="button"
-              onClick={() => handlePick(v.num)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-                value === v.num
-                  ? "border-bpim-primary/40 bg-bpim-primary/5"
-                  : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
-              )}
-            >
-              <span className="flex-1 text-sm font-bold text-bpim-text">
-                {v.title}
-              </span>
-              {value === v.num && (
-                <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
-              )}
-            </button>
-          ))}
-        </div>
+          </Flex>
+        ))}
+      </Flex>
     </ResponsiveSheet>
   );
 };

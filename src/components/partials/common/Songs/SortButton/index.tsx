@@ -1,3 +1,4 @@
+import Flex from "@/components/ui/complex/box/flex";
 interface SortButtonProps {
   active: boolean;
   icon: React.ReactNode;
@@ -7,17 +8,24 @@ interface SortButtonProps {
 
 function SortButton({ active, icon, label, onClick }: SortButtonProps) {
   return (
-    <button
+    <Flex
+      as="button"
       onClick={onClick}
-      className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
-        active
-          ? "bg-bpim-primary text-bpim-bg"
-          : "bg-bpim-overlay text-bpim-muted hover:text-bpim-text"
-      }`}
+      align="center"
+      gap={1}
+      rounded="full"
+      px={2.5}
+      py={1}
+      fontSize="xs"
+      fontWeight="bold"
+      transition="colors"
+      bg={active ? "bpim-primary" : "bpim-overlay"}
+      color={active ? "bpim-bg" : "bpim-muted"}
+      _hover={{ color: active ? undefined : "bpim-text" }}
     >
       {icon}
       {label}
-    </button>
+    </Flex>
   );
 }
 

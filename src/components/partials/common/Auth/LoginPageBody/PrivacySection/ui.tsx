@@ -1,7 +1,10 @@
 import { ReactNode } from "react";
 import { ShieldCheck, Globe, LockIcon, Eye, EyeOff } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const PrivacyStatusCard = ({
   active,
@@ -14,86 +17,118 @@ const PrivacyStatusCard = ({
   description: string;
   icon: ReactNode;
 }) => (
-  <div
-    className={cn(
-      "flex items-center gap-3 rounded-lg border p-3 transition-all",
-      active
-        ? "border-bpim-primary/40 bg-bpim-primary/5 shadow-sm shadow-bpim-primary/5"
-        : "border-bpim-border bg-bpim-surface/50 opacity-60",
-    )}
+  <Flex
+    align="center"
+    gap={3}
+    rounded="lg"
+    border
+    p={3}
+    transition="all"
+    borderColor={active ? "bpim-primary/40" : "bpim-border"}
+    bg={active ? "bpim-primary/5" : "bpim-surface/50"}
+    shadow={active ? "sm" : undefined}
+    shadowColor={active ? "bpim-primary/5" : undefined}
+    opacity={active ? undefined : 60}
   >
-    <div
-      className={cn(
-        "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
-        active
-          ? "bg-bpim-primary text-bpim-bg"
-          : "bg-bpim-surface-2 text-bpim-muted",
-      )}
+    <Flex
+      h={8}
+      w={8}
+      shrink={0}
+      align="center"
+      justify="center"
+      rounded="md"
+      bg={active ? "bpim-primary" : "bpim-surface-2"}
+      color={active ? "bpim-bg" : "bpim-muted"}
     >
-      {active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-    </div>
-    <div className="flex flex-col">
-      <div className="flex items-center gap-1.5 font-bold text-sm text-bpim-text">
-        <span
-          className={cn(
-            "text-xs",
-            active ? "text-bpim-primary" : "text-bpim-muted",
-          )}
-        >
+      {active ? <Box as={Eye} h={4} w={4} /> : <Box as={EyeOff} h={4} w={4} />}
+    </Flex>
+    <Flex direction="col">
+      <Flex
+        align="center"
+        gap={1.5}
+        fontWeight="bold"
+        fontSize="sm"
+        color="bpim-text"
+      >
+        <Text fontSize="xs" color={active ? "bpim-primary" : "bpim-muted"}>
           {icon}
-        </span>
+        </Text>
         {label}
-      </div>
-      <span className="text-2xs text-bpim-muted leading-none mt-1">
+      </Flex>
+      <Text fontSize="2xs" color="bpim-muted" leading="none" mt={1}>
         {description}
-      </span>
-    </div>
-  </div>
+      </Text>
+    </Flex>
+  </Flex>
 );
 
 const PrivacySection = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-5 rounded-xl border border-bpim-border bg-bpim-surface-2/30 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-4">
-        <div className="flex shrink-0 items-center justify-center rounded-xl bg-bpim-primary/10 p-3 text-bpim-primary shadow-inner">
-          <ShieldCheck className="h-6 w-6" />
-        </div>
+    <Flex
+      direction="col"
+      gap={5}
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface-2/30"
+      p={6}
+      backdropBlur="sm"
+    >
+      <Flex align="center" gap={4}>
+        <Flex
+          shrink={0}
+          align="center"
+          justify="center"
+          rounded="xl"
+          bg="bpim-primary/10"
+          p={3}
+          color="bpim-primary"
+          shadow="inner"
+        >
+          <Box as={ShieldCheck} h={6} w={6} />
+        </Flex>
         <div>
-          <span className="text-2xs font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <Text fontSize="2xs" fontWeight="black" color="bpim-primary/80">
             {t("login.privacy.tag")}
-          </span>
-          <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
+          </Text>
+          <Text
+            as="h3"
+            fontSize={{ base: "xl", md: "2xl" }}
+            fontWeight="bold"
+            leading="tight"
+            color="bpim-text"
+          >
             {t("login.privacy.title")}
-          </h3>
+          </Text>
         </div>
-      </div>
+      </Flex>
 
-      <p className="text-sm leading-relaxed text-bpim-muted">
+      <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
         {t("login.privacy.desc")}
-      </p>
+      </Text>
 
-      <div className="flex flex-col gap-3">
-        <div className="text-2xs font-bold uppercase tracking-wider text-bpim-muted/70 ml-1">
+      <Flex direction="col" gap={3}>
+        <Box fontSize="2xs" fontWeight="bold" color="bpim-muted/70" ml={1}>
           {t("login.privacy.states")}
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        </Box>
+        <Grid gap={3} cols={{ sm: 2 }}>
           <PrivacyStatusCard
             active={true}
             label={t("login.privacy.public.label")}
             description={t("login.privacy.public.desc")}
-            icon={<Globe className="h-4 w-4" />}
+            icon={<Box as={Globe} h={4} w={4} />}
           />
           <PrivacyStatusCard
             active={false}
             label={t("login.privacy.private.label")}
             description={t("login.privacy.private.desc")}
-            icon={<LockIcon className="h-4 w-4" />}
+            icon={<Box as={LockIcon} h={4} w={4} />}
           />
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Flex>
+    </Flex>
   );
 };
 

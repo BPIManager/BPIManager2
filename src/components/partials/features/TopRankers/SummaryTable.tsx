@@ -14,12 +14,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { toSegments, type BreakdownMode } from "./breakdown";
 import type { AreaSummaryRow, CountBreakdown } from "./summary";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SummaryTableProps {
   rows: AreaSummaryRow[];
@@ -47,20 +49,23 @@ const BreakdownBar = ({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <div
-          className={cn(
-            "h-2 overflow-hidden rounded-full bg-bpim-overlay",
-            className,
-          )}
+        <Box
+          h={2}
+          overflow="hidden"
+          rounded="full"
+          bg="bpim-overlay"
+          className={className}
         >
-          <div
-            className="flex h-full overflow-hidden rounded-full"
+          <Flex
+            h="full"
+            overflow="hidden"
+            rounded="full"
             style={{ width: `${ratio * 100}%` }}
           >
             {segments.map((seg) => (
-              <div
+              <Box
                 key={seg.key}
-                className="h-full"
+                h="full"
                 style={{
                   flexGrow: seg.count,
                   flexBasis: 0,
@@ -68,25 +73,38 @@ const BreakdownBar = ({
                 }}
               />
             ))}
-          </div>
-        </div>
+          </Flex>
+        </Box>
       </TooltipTrigger>
       {segments.length > 0 && (
-        <TooltipContent side="top" className="flex-col items-stretch gap-1">
-          {segments.map((seg) => (
-            <span key={seg.key} className="flex items-center gap-2 font-mono">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: seg.color }}
-              />
-              <span className="flex-1 text-bpim-muted">{seg.name}</span>
-              <span className="font-bold text-bpim-text">
-                {seg.count}
-                {unit}
-              </span>
-            </span>
-          ))}
-        </TooltipContent>
+        <Box asChild direction="col" align="stretch" gap={1}>
+          <TooltipContent side="top">
+            {segments.map((seg) => (
+              <Flex
+                as="span"
+                key={seg.key}
+                align="center"
+                gap={2}
+                fontFamily="mono"
+              >
+                <Text
+                  h={2}
+                  w={2}
+                  shrink={0}
+                  rounded="full"
+                  style={{ backgroundColor: seg.color }}
+                />
+                <Text flex={1} color="bpim-muted">
+                  {seg.name}
+                </Text>
+                <Text fontWeight="bold" color="bpim-text">
+                  {seg.count}
+                  {unit}
+                </Text>
+              </Flex>
+            ))}
+          </TooltipContent>
+        </Box>
       )}
     </Tooltip>
   );
@@ -106,20 +124,27 @@ const Legend = ({
     present.has(seg.key),
   );
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <Flex wrap="wrap" align="center" gapX={3} gapY={1}>
       {items.map((seg) => (
-        <span
+        <Flex
+          as="span"
           key={seg.key}
-          className="flex items-center gap-1 text-2xs font-bold text-bpim-muted"
+          align="center"
+          gap={1}
+          fontSize="2xs"
+          fontWeight="bold"
+          color="bpim-muted"
         >
-          <span
-            className="h-2 w-2 rounded-full"
+          <Text
+            h={2}
+            w={2}
+            rounded="full"
             style={{ backgroundColor: seg.color }}
           />
           {seg.label}
-        </span>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   );
 };
 
@@ -136,151 +161,252 @@ const SummaryTable = ({
   const max = rows[0]?.total ?? 1;
 
   if (rows.length === 0) {
-    return (
-      <EmptyState size="compact" title={t("topRankers.summary.empty")} />
-    );
+    return <EmptyState size="compact" title={t("topRankers.summary.empty")} />;
   }
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <Flex direction="col" gap={3}>
+        <Flex wrap="wrap" align="center" justify="between" gap={3}>
           <Legend rows={rows} mode={mode} />
-          <Tabs
-            value={mode}
-            onValueChange={(v) => setMode(v as BreakdownMode)}
-            className="w-40"
-          >
-            <AppTabsGroup
-              visual="flat"
-              tabs={[
-                { value: "level", label: t("topRankers.breakdown.level") },
-                {
-                  value: "difficulty",
-                  label: t("topRankers.breakdown.difficulty"),
-                },
-              ]}
-            />
-          </Tabs>
-        </div>
+          <Box asChild w={40}>
+            <Tabs
+              value={mode}
+              onValueChange={(v) => setMode(v as BreakdownMode)}
+            >
+              <AppTabsGroup
+                visual="flat"
+                tabs={[
+                  { value: "level", label: t("topRankers.breakdown.level") },
+                  {
+                    value: "difficulty",
+                    label: t("topRankers.breakdown.difficulty"),
+                  },
+                ]}
+              />
+            </Tabs>
+          </Box>
+        </Flex>
 
-        <div className="overflow-x-clip">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-bpim-border text-xs text-bpim-muted">
-                <th className="py-2 pr-3 text-left font-bold">
-                  {t("topRankers.summary.area")}
-                </th>
-                <th className="py-2 pr-3 text-right font-bold">
-                  {t("topRankers.summary.total")}
-                </th>
-                <th className="py-2 text-right font-bold">
-                  {t("topRankers.summary.bestVersion")}
-                </th>
-                <th className="w-6" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => {
-                const isOpen = openAreaId === row.areaId;
-                return (
-                  <Fragment key={row.areaId}>
-                    <tr
-                      {...clickableProps(() =>
-                        setOpenAreaId(isOpen ? null : row.areaId),
-                      )}
-                      aria-expanded={isOpen}
-                      className="cursor-pointer border-b border-bpim-border/50 transition-colors duration-200 hover:bg-bpim-overlay"
+        <Box overflowX="clip">
+          <Box asChild w="full" fontSize="sm">
+            <table>
+              <thead>
+                <Box
+                  asChild
+                  borderB
+                  borderColor="bpim-border"
+                  fontSize="xs"
+                  color="bpim-muted"
+                >
+                  <tr>
+                    <Box
+                      asChild
+                      py={2}
+                      pr={3}
+                      textAlign="left"
+                      fontWeight="bold"
                     >
-                      <td className="py-2 pr-3 font-bold text-bpim-text">
-                        {getTopRankerAreaName(row.areaId)}
-                      </td>
-                      <td className="py-2 pr-3">
-                        <div className="flex items-center justify-end gap-2 font-mono">
-                          <BreakdownBar
-                            breakdown={row.breakdown}
-                            mode={mode}
-                            ratio={row.total / max}
-                            unit={unit}
-                            className="hidden w-24 sm:block"
-                          />
-                          <span className="min-w-12 text-right text-bpim-text">
-                            {row.total}
-                            {unit}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="py-2 text-right font-mono text-bpim-text">
-                        IIDX{row.bestVersion}
-                        <span className="ml-1 text-bpim-muted">
-                          ({row.bestCount}
-                          {unit})
-                        </span>
-                      </td>
-                      <td className="py-2 pl-2">
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 text-bpim-muted transition-transform duration-200",
-                            isOpen && "rotate-180",
+                      <th>{t("topRankers.summary.area")}</th>
+                    </Box>
+                    <Box
+                      asChild
+                      py={2}
+                      pr={3}
+                      textAlign="right"
+                      fontWeight="bold"
+                    >
+                      <th>{t("topRankers.summary.total")}</th>
+                    </Box>
+                    <Box asChild py={2} textAlign="right" fontWeight="bold">
+                      <th>{t("topRankers.summary.bestVersion")}</th>
+                    </Box>
+                    <Box asChild w={6}>
+                      <th />
+                    </Box>
+                  </tr>
+                </Box>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const isOpen = openAreaId === row.areaId;
+                  return (
+                    <Fragment key={row.areaId}>
+                      <Box
+                        asChild
+                        cursor="pointer"
+                        borderB
+                        borderColor="bpim-border/50"
+                        transition="colors"
+                        duration={200}
+                        _hover={{ bg: "bpim-overlay" }}
+                      >
+                        <tr
+                          {...clickableProps(() =>
+                            setOpenAreaId(isOpen ? null : row.areaId),
                           )}
-                        />
-                      </td>
-                    </tr>
-                    {isOpen && (
-                      <tr className="border-b border-bpim-border/50 bg-bpim-surface">
-                        <td colSpan={4} className="p-3">
-                          <div className="flex flex-col gap-2">
-                            {TOP_RANKER_VERSIONS.map((v) => {
-                              const count = row.byVersion[v] ?? 0;
-                              const isCurrent =
-                                v === currentVersion &&
-                                row.areaId === currentAreaId;
-                              return (
-                                <div
-                                  key={v}
-                                  {...clickableProps(() =>
-                                    onSelectVersion(v, row.areaId),
-                                  )}
-                                  aria-current={isCurrent}
-                                  className={cn(
-                                    "flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-2 py-1.5 font-mono transition-colors duration-200 hover:bg-bpim-overlay",
-                                    isCurrent &&
-                                      "border-bpim-primary bg-bpim-bg/40",
-                                  )}
+                          aria-expanded={isOpen}
+                        >
+                          <Box
+                            asChild
+                            py={2}
+                            pr={3}
+                            fontWeight="bold"
+                            color="bpim-text"
+                          >
+                            <td>{getTopRankerAreaName(row.areaId)}</td>
+                          </Box>
+                          <Box asChild py={2} pr={3}>
+                            <td>
+                              <Flex
+                                align="center"
+                                justify="end"
+                                gap={2}
+                                fontFamily="mono"
+                              >
+                                <Box
+                                  asChild
+                                  display={{ base: "hidden", sm: "block" }}
+                                  w={24}
                                 >
-                                  <span className="w-8 text-xs text-bpim-muted">
-                                    v{v}
-                                  </span>
                                   <BreakdownBar
-                                    breakdown={
-                                      row.breakdownByVersion[v] ?? {
-                                        byLevel: {},
-                                        byDifficulty: {},
-                                      }
-                                    }
+                                    breakdown={row.breakdown}
                                     mode={mode}
-                                    ratio={count / row.bestCount}
+                                    ratio={row.total / max}
                                     unit={unit}
-                                    className="flex-1"
                                   />
-                                  <span className="min-w-12 text-right text-sm font-bold text-bpim-text">
-                                    {count}
-                                    {unit}
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </td>
-                      </tr>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                                </Box>
+                                <Text
+                                  minW={12}
+                                  textAlign="right"
+                                  color="bpim-text"
+                                >
+                                  {row.total}
+                                  {unit}
+                                </Text>
+                              </Flex>
+                            </td>
+                          </Box>
+                          <Box
+                            asChild
+                            py={2}
+                            textAlign="right"
+                            fontFamily="mono"
+                            color="bpim-text"
+                          >
+                            <td>
+                              IIDX{row.bestVersion}
+                              <Text ml={1} color="bpim-muted">
+                                ({row.bestCount}
+                                {unit})
+                              </Text>
+                            </td>
+                          </Box>
+                          <Box asChild py={2} pl={2}>
+                            <td>
+                              <Box
+                                as={ChevronDown}
+                                h={4}
+                                w={4}
+                                color="bpim-muted"
+                                transition="transform"
+                                duration={200}
+                                rotate={isOpen ? 180 : undefined}
+                              />
+                            </td>
+                          </Box>
+                        </tr>
+                      </Box>
+                      {isOpen && (
+                        <Box
+                          asChild
+                          borderB
+                          borderColor="bpim-border/50"
+                          bg="bpim-surface"
+                        >
+                          <tr>
+                            <Box asChild p={3}>
+                              <td colSpan={4}>
+                                <Flex direction="col" gap={2}>
+                                  {TOP_RANKER_VERSIONS.map((v) => {
+                                    const count = row.byVersion[v] ?? 0;
+                                    const isCurrent =
+                                      v === currentVersion &&
+                                      row.areaId === currentAreaId;
+                                    return (
+                                      <Flex
+                                        key={v}
+                                        {...clickableProps(() =>
+                                          onSelectVersion(v, row.areaId),
+                                        )}
+                                        aria-current={isCurrent}
+                                        cursor="pointer"
+                                        align="center"
+                                        gap={3}
+                                        rounded="lg"
+                                        border
+                                        borderColor={
+                                          isCurrent
+                                            ? "bpim-primary"
+                                            : "transparent"
+                                        }
+                                        px={2}
+                                        py={1.5}
+                                        fontFamily="mono"
+                                        transition="colors"
+                                        duration={200}
+                                        bg={
+                                          isCurrent ? "bpim-bg/40" : undefined
+                                        }
+                                        _hover={{ bg: "bpim-overlay" }}
+                                      >
+                                        <Text
+                                          w={8}
+                                          fontSize="xs"
+                                          color="bpim-muted"
+                                        >
+                                          v{v}
+                                        </Text>
+                                        <Box asChild flex={1}>
+                                          <BreakdownBar
+                                            breakdown={
+                                              row.breakdownByVersion[v] ?? {
+                                                byLevel: {},
+                                                byDifficulty: {},
+                                              }
+                                            }
+                                            mode={mode}
+                                            ratio={count / row.bestCount}
+                                            unit={unit}
+                                          />
+                                        </Box>
+                                        <Text
+                                          minW={12}
+                                          textAlign="right"
+                                          fontSize="sm"
+                                          fontWeight="bold"
+                                          color="bpim-text"
+                                        >
+                                          {count}
+                                          {unit}
+                                        </Text>
+                                      </Flex>
+                                    );
+                                  })}
+                                </Flex>
+                              </td>
+                            </Box>
+                          </tr>
+                        </Box>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </Box>
+        </Box>
+      </Flex>
     </TooltipProvider>
   );
 };

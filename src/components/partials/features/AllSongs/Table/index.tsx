@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import {
   DiffBadge,
   DjRankLabels,
@@ -8,6 +7,10 @@ import {
 } from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { SongWithScore } from "@/types/songs/score";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const diffShort: Record<string, string> = {
   BEGINNER: "B",
@@ -39,7 +42,7 @@ export const AllSongItem = ({
       : null;
 
   return (
-    <div
+    <Box
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -49,76 +52,133 @@ export const AllSongItem = ({
           onClick();
         }
       }}
-      className="relative w-full mb-2 cursor-pointer overflow-hidden rounded-sm bg-bpim-surface hover:bg-bpim-overlay transition-colors duration-200"
+      position="relative"
+      w="full"
+      mb={2}
+      cursor="pointer"
+      overflow="hidden"
+      rounded="sm"
+      bg="bpim-surface"
+      transition="colors"
+      duration={200}
+      _hover={{ bg: "bpim-overlay" }}
     >
-      <div
-        className={cn("absolute left-0 top-0 bottom-0 w-1 z-10", lampClass)}
+      <Box
+        position="absolute"
+        left={0}
+        top={0}
+        bottom={0}
+        w={1}
+        z={10}
+        className={lampClass}
       />
 
-      <div className="grid grid-cols-[1fr_auto]">
-        <div className="flex items-center pl-4 pr-3 py-2 min-w-0">
-          <div className="flex flex-col gap-0.5 w-full">
-            <h3 className="text-sm font-bold text-bpim-text truncate leading-tight">
+      <Grid cols="[1fr_auto]">
+        <Flex align="center" pl={4} pr={3} py={2} minW={0}>
+          <Flex direction="col" gap={0.5} w="full">
+            <Text
+              as="h3"
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-text"
+              truncate
+              leading="tight"
+            >
               {song.title}
-            </h3>
-            <div className="flex items-center gap-1.5 sm:grid sm:grid-cols-[32px_12px_70px_70px] sm:gap-2">
-              <div
-                className={cn(
-                  "w-8 h-4.5 shrink-0 flex items-center justify-center rounded-sm",
-                  diffColorAll[song.difficulty] || "bg-bpim-surface-2",
-                )}
+            </Text>
+            <Box
+              display={{ base: "flex", sm: "grid" }}
+              align="center"
+              gap={{ base: 1.5, sm: 2 }}
+              cols={{ sm: "[32px_12px_70px_70px]" }}
+            >
+              <Flex
+                w={8}
+                h={4.5}
+                shrink={0}
+                align="center"
+                justify="center"
+                rounded="sm"
+                bg={
+                  !diffColorAll[song.difficulty] ? "bpim-surface-2" : undefined
+                }
+                className={diffColorAll[song.difficulty]}
               >
-                <span className="text-xs font-bold text-white leading-none">
+                <Text
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="white"
+                  leading="none"
+                >
                   {song.difficultyLevel}
-                </span>
-              </div>
-              <span className="shrink-0 text-xs font-bold text-bpim-muted leading-none sm:text-center">
+                </Text>
+              </Flex>
+              <Text
+                shrink={0}
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-muted"
+                leading="none"
+                textAlign={{ sm: "center" }}
+              >
                 {diffShort[song.difficulty]}
-              </span>
+              </Text>
               {song.exScore !== null && song.notes > 0 && (
                 <DjRankLabels
                   exScore={Number(song.exScore)}
                   maxScore={song.notes * 2}
                 />
               )}
-            </div>
-          </div>
-        </div>
+            </Box>
+          </Flex>
+        </Flex>
 
-        <div className="flex items-center bg-bpim-bg/30 p-2 lg:p-4 shrink-0">
-          <div className="flex items-end gap-3 font-mono">
-            <div className="flex flex-col items-end min-w-12">
-              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
+        <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
+          <Flex align="end" gap={3} fontFamily="mono">
+            <Flex direction="col" align="end" minW={12}>
+              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
                 EX
-              </span>
-              <span className="text-sm font-bold text-bpim-text leading-none">
-                {song.exScore !== null ? song.exScore : "---"}
-              </span>
-              {showCompare && <DiffBadge diff={song.exDiff} />}
-            </div>
-            <div className="flex flex-col items-end min-w-10">
-              <span className="text-2xs text-bpim-muted leading-none mb-0.5 uppercase">
-                Rate
-              </span>
-              <span
-                className={cn(
-                  "text-sm font-bold leading-none",
-                  song.missCount === 0
-                    ? "text-bpim-success"
-                    : song.missCount !== null
-                      ? "text-bpim-danger"
-                      : "text-bpim-subtle",
-                )}
+              </Text>
+              <Text
+                fontSize="sm"
+                fontWeight="bold"
+                color="bpim-text"
+                leading="none"
               >
-                <span className="text-sm font-bold text-bpim-text leading-none">
+                {song.exScore !== null ? song.exScore : "---"}
+              </Text>
+              {showCompare && <DiffBadge diff={song.exDiff} />}
+            </Flex>
+            <Flex direction="col" align="end" minW={10}>
+              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
+                Rate
+              </Text>
+              <Text
+                fontSize="sm"
+                fontWeight="bold"
+                leading="none"
+                color={
+                  song.missCount === 0
+                    ? "bpim-success"
+                    : song.missCount !== null
+                      ? "bpim-danger"
+                      : "bpim-subtle"
+                }
+              >
+                <Text
+                  fontSize="sm"
+                  fontWeight="bold"
+                  color="bpim-text"
+                  leading="none"
+                >
                   {rate}%
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+                </Text>
+              </Text>
+            </Flex>
+          </Flex>
+        </Flex>
+      </Grid>
+    </Box>
   );
 };
 
@@ -131,7 +191,7 @@ export const AllSongList = ({
   compareVersion?: string;
   onSongSelect: (s: SongWithScore) => void;
 }) => (
-  <div className="w-full p-2 flex flex-col">
+  <Flex w="full" p={2} direction="col">
     {songs.map((song) => (
       <AllSongItem
         key={`${song.songId}-${song.difficulty}`}
@@ -140,5 +200,5 @@ export const AllSongList = ({
         onClick={() => onSongSelect(song)}
       />
     ))}
-  </div>
+  </Flex>
 );

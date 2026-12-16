@@ -9,6 +9,9 @@ import { Separator } from "@/components/ui/separator";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RadarFilterKey, RadarFilterRange } from "@/types/users/list";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const RADAR_KEY_BY_CATEGORY: Record<string, RadarFilterKey> = {
   NOTES: "notes",
@@ -31,36 +34,38 @@ interface RangeRowProps {
 }
 
 const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
-  <div className="flex items-center gap-3">
-    <Label className="w-20 shrink-0 text-xs font-bold" style={color ? { color } : undefined}>
-      {label}
-    </Label>
-    <Input
-      placeholder="Min"
-      type="number"
-      className="h-9 border-bpim-border bg-bpim-surface-2/60"
-      value={range?.min ?? ""}
-      onChange={(e) =>
-        onChange({
-          ...range,
-          min: e.target.value ? Number(e.target.value) : undefined,
-        })
-      }
-    />
-    <span className="text-bpim-subtle">~</span>
-    <Input
-      placeholder="Max"
-      type="number"
-      className="h-9 border-bpim-border bg-bpim-surface-2/60"
-      value={range?.max ?? ""}
-      onChange={(e) =>
-        onChange({
-          ...range,
-          max: e.target.value ? Number(e.target.value) : undefined,
-        })
-      }
-    />
-  </div>
+  <Flex align="center" gap={3}>
+    <Box asChild w={20} shrink={0} fontSize="xs" fontWeight="bold">
+      <Label style={color ? { color } : undefined}>{label}</Label>
+    </Box>
+    <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+      <Input
+        placeholder="Min"
+        type="number"
+        value={range?.min ?? ""}
+        onChange={(e) =>
+          onChange({
+            ...range,
+            min: e.target.value ? Number(e.target.value) : undefined,
+          })
+        }
+      />
+    </Box>
+    <Text color="bpim-subtle">~</Text>
+    <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+      <Input
+        placeholder="Max"
+        type="number"
+        value={range?.max ?? ""}
+        onChange={(e) =>
+          onChange({
+            ...range,
+            max: e.target.value ? Number(e.target.value) : undefined,
+          })
+        }
+      />
+    </Box>
+  </Flex>
 );
 
 interface RangeFilterModalBodyProps {
@@ -69,7 +74,11 @@ interface RangeFilterModalBodyProps {
   onClose: () => void;
 }
 
-const RangeFilterModalBody = ({ initialFilters, onApply, onClose }: RangeFilterModalBodyProps) => {
+const RangeFilterModalBody = ({
+  initialFilters,
+  onApply,
+  onClose,
+}: RangeFilterModalBodyProps) => {
   const { t } = useTranslation();
   const [local, setLocal] = useState<RangeFilters>(initialFilters);
 
@@ -85,7 +94,11 @@ const RangeFilterModalBody = ({ initialFilters, onApply, onClose }: RangeFilterM
       description={t("rivals.rangeFilter.desc")}
       footer={
         <>
-          <Button variant="ghost" size="sm" onClick={() => setLocal(EMPTY_FILTERS)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLocal(EMPTY_FILTERS)}
+          >
             {t("filter.reset")}
           </Button>
           <Button size="sm" onClick={() => onApply(local)}>
@@ -94,13 +107,15 @@ const RangeFilterModalBody = ({ initialFilters, onApply, onClose }: RangeFilterM
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <Flex direction="col" gap={3}>
         <RangeRow
           label={t("rivals.rangeFilter.totalBpi")}
           range={local.totalBpi}
           onChange={(range) => setRange("totalBpi", range)}
         />
-        <Separator className="bg-bpim-surface-2/60" />
+        <Box asChild bg="bpim-surface-2/60">
+          <Separator />
+        </Box>
         {ALL_RADAR_CATEGORIES.map((cat) => {
           const key = RADAR_KEY_BY_CATEGORY[cat];
           return (
@@ -113,7 +128,7 @@ const RangeFilterModalBody = ({ initialFilters, onApply, onClose }: RangeFilterM
             />
           );
         })}
-      </div>
+      </Flex>
     </ResponsiveSheet>
   );
 };

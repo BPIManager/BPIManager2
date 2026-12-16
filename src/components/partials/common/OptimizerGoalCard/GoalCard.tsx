@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -9,13 +8,25 @@ import {
   isAllGoalsAchieved,
   journeyPct,
 } from "@/utils/goals/progress";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const AchievedBadge = () => {
   const { t } = useTranslation();
   return (
-    <span className="shrink-0 rounded-full bg-bpim-success px-2 py-0.5 text-xs font-black text-white">
+    <Text
+      shrink={0}
+      rounded="full"
+      bg="bpim-success"
+      px={2}
+      py={0.5}
+      fontSize="xs"
+      fontWeight="black"
+      color="white"
+    >
       {t("dashboard.optimizerProgress.achieved")}
-    </span>
+    </Text>
   );
 };
 
@@ -34,27 +45,51 @@ export const JourneyTrack = ({
   const position = `${Math.max(pct, 4)}%`;
   const color = achieved ? "bg-bpim-success" : "bg-bpim-primary";
   return (
-    <div className="flex flex-col gap-1">
-      <div className="relative h-2.5 w-full rounded-full bg-bpim-muted/20">
-        <div
-          className={cn("h-full rounded-full", color)}
+    <Flex direction="col" gap={1}>
+      <Box
+        position="relative"
+        h={2.5}
+        w="full"
+        rounded="full"
+        bg="bpim-muted/20"
+      >
+        <Box
+          h="full"
+          rounded="full"
+          className={color}
           style={{ width: position }}
         />
-        <div
-          className={cn(
-            "absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bpim-bg shadow-sm",
-            color,
-          )}
+        <Box
+          position="absolute"
+          top="1/2"
+          h={4}
+          w={4}
+          translateX="-1/2"
+          translateY="-1/2"
+          rounded="full"
+          border={2}
+          borderColor="bpim-bg"
+          shadow="sm"
+          className={color}
           style={{ left: position }}
         />
-      </div>
+      </Box>
       {(auxLeft || auxRight) && (
-        <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold">
-          <span className="text-bpim-success">{auxLeft}</span>
-          <span className="shrink-0 text-bpim-muted">{auxRight}</span>
-        </div>
+        <Flex
+          align="center"
+          justify="between"
+          gap={2}
+          fontSize="xs"
+          fontFamily="mono"
+          fontWeight="bold"
+        >
+          <Text color="bpim-success">{auxLeft}</Text>
+          <Text shrink={0} color="bpim-muted">
+            {auxRight}
+          </Text>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -62,23 +97,28 @@ export const JourneyTrack = ({
 const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-md font-mono font-black",
-        size === "lg" ? "px-2.5 py-1 text-base" : "px-1.5 py-0.5 text-xs",
-      )}
+    <Flex
+      as="span"
+      inline
+      align="center"
+      gap={1}
+      rounded="md"
+      fontFamily="mono"
+      fontWeight="black"
+      px={size === "lg" ? 2.5 : 1.5}
+      py={size === "lg" ? 1 : 0.5}
+      fontSize={size === "lg" ? "base" : "xs"}
       style={{ backgroundColor: bg, color }}
     >
-      <span
-        className={cn(
-          "font-bold opacity-80",
-          size === "lg" ? "text-xs" : "text-2xs",
-        )}
+      <Text
+        fontWeight="bold"
+        opacity={80}
+        fontSize={size === "lg" ? "xs" : "2xs"}
       >
         BPI
-      </span>
+      </Text>
       {bpi.toFixed(2)}
-    </span>
+    </Flex>
   );
 };
 
@@ -94,28 +134,27 @@ const JourneyColumn = ({
   emphasize?: boolean;
   achieved?: boolean;
 }) => (
-  <div
-    className={cn(
-      "flex flex-1 flex-col items-center gap-1 rounded-lg p-2 text-center",
-      emphasize
-        ? "border-2 bg-bpim-bg"
-        : "border border-bpim-border/60 bg-bpim-bg/60",
-      emphasize &&
-        (achieved
-          ? "border-bpim-success"
-          : "border-bpim-primary/60"),
-    )}
+  <Flex
+    flex={1}
+    direction="col"
+    align="center"
+    gap={1}
+    rounded="lg"
+    p={2}
+    textAlign="center"
+    border={emphasize ? 2 : true}
+    bg={emphasize ? "bpim-bg" : "bpim-bg/60"}
+    borderColor={emphasize && achieved ? "bpim-success" : "bpim-primary/60"}
   >
-    <span
-      className={cn(
-        "text-xs font-bold",
-        emphasize ? "text-bpim-text" : "text-bpim-muted",
-      )}
+    <Text
+      fontSize="xs"
+      fontWeight="bold"
+      color={emphasize ? "bpim-text" : "bpim-muted"}
     >
       {label}
-    </span>
+    </Text>
     {children}
-  </div>
+  </Flex>
 );
 
 /**
@@ -131,17 +170,14 @@ export const SongStatusBar = ({ steps }: { steps: GoalSongStep[] }) => {
   const remainingPct = (remainingCount / total) * 100;
 
   return (
-    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-bpim-muted/15">
+    <Flex h={2.5} w="full" overflow="hidden" rounded="full" bg="bpim-muted/15">
       {achievedPct > 0 && (
-        <div className="bg-bpim-success" style={{ width: `${achievedPct}%` }} />
+        <Box bg="bpim-success" style={{ width: `${achievedPct}%` }} />
       )}
       {remainingPct > 0 && (
-        <div
-          className="bg-bpim-muted/30"
-          style={{ width: `${remainingPct}%` }}
-        />
+        <Box bg="bpim-muted/30" style={{ width: `${remainingPct}%` }} />
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -170,12 +206,21 @@ export const GoalBpiJourney = ({
     typeof targetTotalBpi !== "number"
   ) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-        <span className="text-xs font-bold text-bpim-muted">
+      <Flex
+        direction="col"
+        align="center"
+        gap={2}
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-surface"
+        p={4}
+      >
+        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
           {t("optimizer.bpiJourney.target")}
-        </span>
+        </Text>
         <BpiTag bpi={targetTotalBpi} size="lg" />
-      </div>
+      </Flex>
     );
   }
 
@@ -184,23 +229,23 @@ export const GoalBpiJourney = ({
   const isAchieved = isAllGoalsAchieved(steps);
 
   return (
-    <div className="flex flex-col gap-3">
+    <Flex direction="col" gap={3}>
       {steps.length > 0 && (
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-black text-bpim-text">
+        <Flex direction="col" gap={1.5}>
+          <Flex align="center" justify="between" gap={2}>
+            <Text fontSize="xs" fontWeight="black" color="bpim-text">
               {tFormat("optimizer.bpiJourney.songsAchieved", {
                 achieved: achievedCount,
                 total: steps.length,
               })}
-            </span>
+            </Text>
             {isAchieved && <AchievedBadge />}
-          </div>
+          </Flex>
           <SongStatusBar steps={steps} />
-        </div>
+        </Flex>
       )}
 
-      <div className="flex items-stretch gap-2">
+      <Flex align="stretch" gap={2}>
         {hasCreated && (
           <JourneyColumn label={t("optimizer.bpiJourney.created")}>
             <BpiTag bpi={createdTotalBpi} />
@@ -216,9 +261,9 @@ export const GoalBpiJourney = ({
         <JourneyColumn label={t("optimizer.bpiJourney.target")}>
           <BpiTag bpi={targetTotalBpi} />
         </JourneyColumn>
-      </div>
+      </Flex>
 
       <JourneyTrack pct={pct} achieved={isAchieved} />
-    </div>
+    </Flex>
   );
 };

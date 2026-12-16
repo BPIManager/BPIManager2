@@ -4,6 +4,7 @@ import LogsDetailContent from "./content";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Flex from "@/components/ui/complex/box/flex";
 
 const LogsDetailView = (props: LogsDetailViewProps) => {
   const { t } = useTranslation();
@@ -11,15 +12,25 @@ const LogsDetailView = (props: LogsDetailViewProps) => {
   const pageTitle = (() => {
     const suffix = t("logs.detail.titleSuffix.summary");
     if (props.type === "daily")
-      return dayjs(props.date).tz().format(t("logs.detail.dateFormat.daily")) + suffix;
+      return (
+        dayjs(props.date).tz().format(t("logs.detail.dateFormat.daily")) +
+        suffix
+      );
     if (props.type === "weekly") {
       const d = dayjs(props.date).tz();
-      const start = d.startOf("isoWeek").format(t("logs.detail.dateFormat.weekStart"));
-      const end = d.endOf("isoWeek").format(t("logs.detail.dateFormat.weekEnd"));
+      const start = d
+        .startOf("isoWeek")
+        .format(t("logs.detail.dateFormat.weekStart"));
+      const end = d
+        .endOf("isoWeek")
+        .format(t("logs.detail.dateFormat.weekEnd"));
       return `${start}${t("logs.detail.weekSeparator")}${end}${suffix}`;
     }
     if (props.type === "monthly")
-      return dayjs(props.date).tz().format(t("logs.detail.dateFormat.monthly")) + suffix;
+      return (
+        dayjs(props.date).tz().format(t("logs.detail.dateFormat.monthly")) +
+        suffix
+      );
     if (props.type === "version")
       return `${getVersionNameFromNumber(props.version ?? "")}${t("logs.detail.titleSuffix.version")}`;
     return t("logs.detail.title.default");
@@ -34,13 +45,13 @@ const LogsDetailView = (props: LogsDetailViewProps) => {
   })();
 
   return (
-    <div className="flex flex-col w-full min-h-screen">
+    <Flex direction="col" w="full" minH="screen">
       <PageHeader title={pageTitle} description={pageDescription} />
 
       <PageContainer>
         <LogsDetailContent {...props} />
       </PageContainer>
-    </div>
+    </Flex>
   );
 };
 

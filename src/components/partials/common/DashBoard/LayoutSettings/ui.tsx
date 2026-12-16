@@ -7,18 +7,20 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Eye, EyeOff, Columns, Square } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { WidgetConfig, WidgetId, WIDGET_META } from "@/types/dashboard/layout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { WIDGET_PREVIEWS } from "./widgetPreviews";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (
-    <div className="flex gap-0.5 w-12 h-6">
+    <Flex gap={0.5} w={12} h={6}>
       {Array.from({ length: cols }).map((_, i) => (
-        <div key={i} className="flex-1 rounded-sm bg-current opacity-40" />
+        <Box key={i} flex={1} rounded="sm" bg="current" opacity={40} />
       ))}
-    </div>
+    </Flex>
   );
 }
 
@@ -54,42 +56,64 @@ export function WidgetRow({
   const meta = WIDGET_META[widget.id];
 
   return (
-    <div
+    <Flex
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
-      className={cn(
-        "flex items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 transition-shadow select-none",
-        isDragging && !isOverlay && "opacity-40",
-        isOverlay && "shadow-xl ring-1 ring-bpim-primary/40",
-        !widget.visible && !isOverlay && "opacity-50",
-      )}
+      align="center"
+      gap={3}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      px={3}
+      py={2}
+      transition="shadow"
+      select="none"
+      opacity={
+        !widget.visible && !isOverlay
+          ? 50
+          : isDragging && !isOverlay
+            ? 40
+            : undefined
+      }
+      shadow={isOverlay ? "xl" : undefined}
+      ring={isOverlay ? 1 : undefined}
+      ringColor={isOverlay ? "bpim-primary/40" : undefined}
     >
-      <button
+      <Box
+        as="button"
         {...(isOverlay ? {} : { ...attributes, ...listeners })}
-        className="cursor-grab touch-none text-bpim-muted active:cursor-grabbing"
+        cursor="grab"
+        touch="none"
+        color="bpim-muted"
+        _active={{ cursor: "grabbing" }}
         aria-label={t("dashboard.layoutSettings.reorderAria")}
         tabIndex={-1}
       >
-        <GripVertical className="h-4 w-4" />
-      </button>
+        <Box as={GripVertical} h={4} w={4} />
+      </Box>
 
       {WIDGET_PREVIEWS[widget.id]}
 
-      <span className="flex-1 truncate text-sm text-bpim-text">
+      <Text flex={1} truncate fontSize="sm" color="bpim-text">
         {t(meta.label)}
-      </span>
+      </Text>
 
       {widget.section === "main" && mainCols === 2 && (
-        <button
+        <Flex
+          as="button"
           onClick={onToggleWidth}
           disabled={!widget.visible}
-          className={cn(
-            "flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors",
-            widget.width === "half"
-              ? "bg-bpim-primary/20 text-bpim-primary"
-              : "bg-bpim-overlay/30 text-bpim-muted",
-            !widget.visible && "pointer-events-none",
-          )}
+          align="center"
+          gap={1}
+          rounded
+          px={2}
+          py={1}
+          fontSize="xs"
+          transition="colors"
+          bg={widget.width === "half" ? "bpim-primary/20" : "bpim-overlay/30"}
+          color={widget.width === "half" ? "bpim-primary" : "bpim-muted"}
+          pointerEvents={!widget.visible ? "none" : undefined}
           title={
             widget.width === "half"
               ? t("dashboard.layoutSettings.halfTitle")
@@ -97,21 +121,24 @@ export function WidgetRow({
           }
         >
           {widget.width === "half" ? (
-            <Columns className="h-3 w-3" />
+            <Box as={Columns} h={3} w={3} />
           ) : (
-            <Square className="h-3 w-3" />
+            <Box as={Square} h={3} w={3} />
           )}
           <span>
             {widget.width === "half"
               ? "1/2"
               : t("dashboard.layoutSettings.fullWidth")}
           </span>
-        </button>
+        </Flex>
       )}
 
-      <button
+      <Box
+        as="button"
         onClick={onToggleVisible}
-        className="text-bpim-muted transition-colors hover:text-bpim-text"
+        color="bpim-muted"
+        transition="colors"
+        _hover={{ color: "bpim-text" }}
         aria-label={
           widget.visible
             ? t("dashboard.layoutSettings.hideAria")
@@ -119,12 +146,12 @@ export function WidgetRow({
         }
       >
         {widget.visible ? (
-          <Eye className="h-4 w-4" />
+          <Box as={Eye} h={4} w={4} />
         ) : (
-          <EyeOff className="h-4 w-4" />
+          <Box as={EyeOff} h={4} w={4} />
         )}
-      </button>
-    </div>
+      </Box>
+    </Flex>
   );
 }
 
@@ -147,36 +174,47 @@ export function DropZone({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-2">
-      <h3
-        className={cn(
-          "text-sm font-bold text-bpim-text transition-colors",
-          isDragTarget && "text-bpim-primary",
-        )}
+    <Flex direction="col" gap={2}>
+      <Text
+        as="h3"
+        fontSize="sm"
+        fontWeight="bold"
+        color={isDragTarget ? "bpim-primary" : "bpim-text"}
+        transition="colors"
       >
         {label}
         {sectionId === "main" && (
-          <span className="ml-2 text-xs font-normal text-bpim-muted">
+          <Text ml={2} fontSize="xs" fontWeight="normal" color="bpim-muted">
             {t("dashboard.layoutSettings.reorder")}
-          </span>
+          </Text>
         )}
-      </h3>
+      </Text>
       <SortableContext
         items={widgets.map((w) => w.id)}
         strategy={verticalListSortingStrategy}
       >
-        <div
-          className={cn(
-            "flex min-h-14 flex-col gap-2 rounded-lg border-2 border-dashed p-2 transition-colors",
-            isDragTarget
-              ? "border-bpim-primary/60 bg-bpim-primary/5"
-              : "border-bpim-border/40 bg-transparent",
-          )}
+        <Flex
+          minH={14}
+          direction="col"
+          gap={2}
+          rounded="lg"
+          border={2}
+          borderStyle="dashed"
+          p={2}
+          transition="colors"
+          borderColor={isDragTarget ? "bpim-primary/60" : "bpim-border/40"}
+          bg={isDragTarget ? "bpim-primary/5" : "transparent"}
         >
           {widgets.length === 0 && (
-            <div className="flex items-center justify-center py-3 text-xs text-bpim-muted">
+            <Flex
+              align="center"
+              justify="center"
+              py={3}
+              fontSize="xs"
+              color="bpim-muted"
+            >
               {t("dashboard.layoutSettings.dropHere")}
-            </div>
+            </Flex>
           )}
           {widgets.map((widget) => (
             <WidgetRow
@@ -187,8 +225,8 @@ export function DropZone({
               onToggleWidth={() => onToggleWidth(widget.id)}
             />
           ))}
-        </div>
+        </Flex>
       </SortableContext>
-    </div>
+    </Flex>
   );
 }

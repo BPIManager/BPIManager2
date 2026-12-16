@@ -21,6 +21,9 @@ import { WinLossStatsSkeleton } from "@/components/partials/common/WinLossStats/
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
 
 function RivalOverviewTab({
   myUserId,
@@ -42,32 +45,35 @@ function RivalOverviewTab({
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <Flex direction="col" gap={6}>
       <DashBoardFilter />
 
       {isLoading ? (
-        <DashCard className="p-4">
-          <WinLossStatsSkeleton />
-        </DashCard>
+        <Box asChild p={4}>
+          <DashCard>
+            <WinLossStatsSkeleton />
+          </DashCard>
+        </Box>
       ) : winLoss && winLoss.length > 0 ? (
-        <DashCard className="p-4">
-          <WinLossStats
-            winLossData={winLoss}
-            viewerId={myUserId}
-            rivalId={rivalUserId}
-            myName={myName}
-            rivalName={rivalName}
-          />
-        </DashCard>
+        <Box asChild p={4}>
+          <DashCard>
+            <WinLossStats
+              winLossData={winLoss}
+              viewerId={myUserId}
+              rivalId={rivalUserId}
+              myName={myName}
+              rivalName={rivalName}
+            />
+          </DashCard>
+        </Box>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Grid cols={{ base: 1, md: 2 }} gap={4}>
         <RankDistributionSection
           myUserId={myUserId}
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
           showListAction
           listLink={rivalScoreListLink}
         />
@@ -76,12 +82,11 @@ function RivalOverviewTab({
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
           showListAction
           listLink={rivalScoreListLink}
         />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      </Grid>
+      <Grid cols={{ base: 1, md: 2 }} gap={4}>
         <VersionCountDistributionSection
           myUserId={myUserId}
           rivalUserId={rivalUserId}
@@ -93,11 +98,10 @@ function RivalOverviewTab({
           rivalUserId={rivalUserId}
           myName={t("page.rival.me")}
           rivalName={rivalName}
-        
           showListAction
           listLink={rivalScoreListLink}
         />
-      </div>
+      </Grid>
 
       <BpiHistorySection
         myUserId={myUserId}
@@ -119,7 +123,7 @@ function RivalOverviewTab({
         showListAction
         listLink={rivalScoreListLink}
       />
-    </div>
+    </Flex>
   );
 }
 
@@ -142,12 +146,16 @@ export default function RivalsUserPage({
   if (!user) {
     return (
       <RivalProfileLayout rivalUserId={rivalUserId} currentTab={defaultView}>
-        <TabsContent value="overview" className="mt-0 outline-none">
-          <LoginRequiredCard />
-        </TabsContent>
-        <TabsContent value="scores" className="mt-0 outline-none">
-          <LoginRequiredCard />
-        </TabsContent>
+        <Box asChild mt={0} outline="none">
+          <TabsContent value="overview">
+            <LoginRequiredCard />
+          </TabsContent>
+        </Box>
+        <Box asChild mt={0} outline="none">
+          <TabsContent value="scores">
+            <LoginRequiredCard />
+          </TabsContent>
+        </Box>
       </RivalProfileLayout>
     );
   }
@@ -158,29 +166,39 @@ export default function RivalsUserPage({
   return (
     <RivalProfileLayout rivalUserId={rivalUserId} currentTab={defaultView}>
       <Meta
-        title={rivalName ? `${rivalName} ${t("page.rival.titleSuffix")}` : t("page.rival.titleFallback")}
+        title={
+          rivalName
+            ? `${rivalName} ${t("page.rival.titleSuffix")}`
+            : t("page.rival.titleFallback")
+        }
         noIndex
       />
 
-      <TabsContent value="overview" className="mt-0 outline-none">
-        <RivalOverviewTab
-          myUserId={myUserId}
-          myName={myName}
-          rivalUserId={rivalUserId}
-          rivalName={rivalName}
-        />
-      </TabsContent>
-
-      <TabsContent value="scores" className="mt-0 outline-none">
-        <DashCard className="p-1 overflow-hidden">
-          <RivalSongsTable
+      <Box asChild mt={0} outline="none">
+        <TabsContent value="overview">
+          <RivalOverviewTab
             myUserId={myUserId}
+            myName={myName}
             rivalUserId={rivalUserId}
-            version={version}
             rivalName={rivalName}
           />
-        </DashCard>
-      </TabsContent>
+        </TabsContent>
+      </Box>
+
+      <Box asChild mt={0} outline="none">
+        <TabsContent value="scores">
+          <Box asChild p={1} overflow="hidden">
+            <DashCard>
+              <RivalSongsTable
+                myUserId={myUserId}
+                rivalUserId={rivalUserId}
+                version={version}
+                rivalName={rivalName}
+              />
+            </DashCard>
+          </Box>
+        </TabsContent>
+      </Box>
     </RivalProfileLayout>
   );
 }

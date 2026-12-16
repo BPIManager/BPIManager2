@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const DISMISSED_KEY = "bpim2-locale-modal-dismissed";
 
@@ -27,7 +29,7 @@ function LocaleDetectionModal() {
     const primaryLang = navigator.languages?.[0] ?? navigator.language ?? "ja";
     if (!primaryLang.startsWith("ja")) {
       // navigator・localStorage は SSR で無いため、hydration 後にのみ判定してハイドレーションミスマッチを避ける。
-       // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpen(true);
     }
   }, []);
@@ -58,36 +60,47 @@ function LocaleDetectionModal() {
       }}
       title="Language"
     >
-          <div className="flex flex-col gap-1">
-            {MULTILANG_DESC.map(({ lang, text }) => (
-              <p key={lang} className="text-sm text-bpim-text">
-                {text}
-              </p>
-            ))}
-          </div>
+      <Flex direction="col" gap={1}>
+        {MULTILANG_DESC.map(({ lang, text }) => (
+          <Text as="p" key={lang} fontSize="sm" color="bpim-text">
+            {text}
+          </Text>
+        ))}
+      </Flex>
 
-          <div className="flex flex-col gap-2">
-            {options.map((opt) => (
-              <Button
-                key={opt.value}
-                onClick={() => handleSelect(opt.value)}
-                className={cn(
-                  "w-full rounded-lg border font-bold transition-colors",
-                  "border-bpim-primary bg-bpim-primary/10 text-bpim-primary hover:bg-bpim-primary/20",
-                )}
-                variant="ghost"
-              >
-                {opt.label}
-              </Button>
-            ))}
-          </div>
-
-          <button
-            onClick={handleDismiss}
-            className="text-center text-xs text-bpim-muted hover:text-bpim-text transition-colors"
+      <Flex direction="col" gap={2}>
+        {options.map((opt) => (
+          <Box
+            asChild
+            key={opt.value}
+            w="full"
+            rounded="lg"
+            border
+            fontWeight="bold"
+            transition="colors"
+            borderColor="bpim-primary"
+            bg="bpim-primary/10"
+            color="bpim-primary"
+            _hover={{ bg: "bpim-primary/20" }}
           >
-            {t("common.close")} / {t("settings.language.desc")}
-          </button>
+            <Button onClick={() => handleSelect(opt.value)} variant="ghost">
+              {opt.label}
+            </Button>
+          </Box>
+        ))}
+      </Flex>
+
+      <Box
+        as="button"
+        onClick={handleDismiss}
+        textAlign="center"
+        fontSize="xs"
+        color="bpim-muted"
+        transition="colors"
+        _hover={{ color: "bpim-text" }}
+      >
+        {t("common.close")} / {t("settings.language.desc")}
+      </Box>
     </ResponsiveSheet>
   );
 }

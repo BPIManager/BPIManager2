@@ -7,6 +7,7 @@ import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
 
 interface SongChartProps {
   /** songs の songId。楽曲ページのない譜面（☆10 など）は null で、コメントは出さない */
@@ -25,13 +26,39 @@ interface SongChartProps {
   ticket?: string;
 }
 
-function SongChart({ songId, textage, difficulty, element, measure, jump, pattern, ticket }: SongChartProps) {
+function SongChart({
+  songId,
+  textage,
+  difficulty,
+  element,
+  measure,
+  jump,
+  pattern,
+  ticket,
+}: SongChartProps) {
   const { fbUser } = useUser();
-  const { data, isLoading, isError, noPage } = useSongChart(textage, difficulty);
-  const { notes, createNote, toggleUpvote } = useSongNotes(songId, fbUser ?? null);
+  const { data, isLoading, isError, noPage } = useSongChart(
+    textage,
+    difficulty,
+  );
+  const { notes, createNote, toggleUpvote } = useSongNotes(
+    songId,
+    fbUser ?? null,
+  );
 
-  if (noPage) return <EmptyState size="compact" title="この曲の譜面は、まだ textage にありません" />;
-  if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
+  if (noPage)
+    return (
+      <EmptyState
+        size="compact"
+        title="この曲の譜面は、まだ textage にありません"
+      />
+    );
+  if (isError)
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
   if (isLoading || !data) return <SongChartSkeleton />;
 
   return (
@@ -43,7 +70,16 @@ function SongChart({ songId, textage, difficulty, element, measure, jump, patter
       jump={jump}
       pattern={pattern}
       ticket={ticket}
-      comments={songId === null ? undefined : { notes, isLoggedIn: !!fbUser, onCreate: createNote, onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted) }}
+      comments={
+        songId === null
+          ? undefined
+          : {
+              notes,
+              isLoggedIn: !!fbUser,
+              onCreate: createNote,
+              onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted),
+            }
+      }
     />
   );
 }

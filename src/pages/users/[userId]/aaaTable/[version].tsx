@@ -6,9 +6,10 @@ import UserProfileLayout from "@/components/partials/common/Profile/Layout/layou
 import AAATableContent from "@/components/partials/common/Metrics/AAATable";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 export default function UserAAATablePage() {
   const router = useRouter();
@@ -35,16 +36,20 @@ export default function UserAAATablePage() {
   return (
     <UserProfileLayout userId={uid} currentTab="aaaTable">
       <ProfileMeta title={t("page.aaaTable.title")} />
-      <div className="flex flex-col gap-4">
-        <div
-          className={cn(
-            "rounded-2xl transition-all",
-            "border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md",
-          )}
+      <Flex direction="col" gap={4}>
+        <Box
+          rounded="2xl"
+          transition="all"
+          border
+          borderColor="bpim-border"
+          bg="bpim-bg/40"
+          p={{ base: 4, md: 6 }}
+          shadow="xl"
+          backdropBlur="md"
         >
           <AAATableContent userId={uid} defaultVersion={v} isSelf={false} />
-        </div>
-      </div>
+        </Box>
+      </Flex>
     </UserProfileLayout>
   );
 }

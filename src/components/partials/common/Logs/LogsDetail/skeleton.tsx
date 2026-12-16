@@ -1,36 +1,59 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import LogNavigatorSkeleton from "../LogsNav/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
 
 const LogsDetailContentSkeleton = () => {
   return (
-    <div className="flex flex-col gap-6 w-full">
+    <Flex direction="col" gap={6} w="full">
       <LogNavigatorSkeleton />
 
-      <div className="flex flex-col gap-6">
-        <div className="flex gap-2 mb-4">
-          <Skeleton className="h-10 w-1/2 rounded-md" />
-          <Skeleton className="h-10 w-1/2 rounded-md" />
-        </div>
+      <Flex direction="col" gap={6}>
+        <Flex gap={2} mb={4}>
+          <Box asChild h={10} w="1/2" rounded="md">
+            <Skeleton />
+          </Box>
+          <Box asChild h={10} w="1/2" rounded="md">
+            <Skeleton />
+          </Box>
+        </Flex>
 
-        <Skeleton className="h-20 w-full rounded-xl" />
+        <Box asChild h={20} w="full" rounded="xl">
+          <Skeleton />
+        </Box>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Skeleton className="h-25 rounded-xl" />
-          <Skeleton className="h-25 rounded-xl" />
-          <Skeleton className="h-25 rounded-xl" />
-        </div>
+        <Grid cols={{ base: 1, md: 3 }} gap={4}>
+          <Box asChild h={25} rounded="xl">
+            <Skeleton />
+          </Box>
+          <Box asChild h={25} rounded="xl">
+            <Skeleton />
+          </Box>
+          <Box asChild h={25} rounded="xl">
+            <Skeleton />
+          </Box>
+        </Grid>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Skeleton className="h-75 rounded-xl" />
-          <Skeleton className="h-75 rounded-xl" />
-        </div>
+        <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+          <Box asChild h={75} rounded="xl">
+            <Skeleton />
+          </Box>
+          <Box asChild h={75} rounded="xl">
+            <Skeleton />
+          </Box>
+        </Grid>
 
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-50 w-full rounded-xl" />
-          <Skeleton className="h-50 w-full rounded-xl" />
-        </div>
-      </div>
-    </div>
+        <Flex direction="col" gap={4}>
+          <Box asChild h={50} w="full" rounded="xl">
+            <Skeleton />
+          </Box>
+          <Box asChild h={50} w="full" rounded="xl">
+            <Skeleton />
+          </Box>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 

@@ -19,6 +19,10 @@ import {
 import ApiSection from "./ApiSection/ui";
 import PrivacySection from "./PrivacySection/ui";
 import AccessibleSection from "./AccessibleSection/ui";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const LoginPageBody = ({
   requiredMessage,
@@ -28,41 +32,69 @@ const LoginPageBody = ({
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen py-16 text-bpim-text">
+    <Box minH="screen" py={16} color="bpim-text">
       <PageContainer>
         {requiredMessage && (
-          <div className="mb-10 flex items-start gap-3 rounded-xl border border-bpim-primary/30 bg-bpim-primary/8 px-4 py-3 text-bpim-primary">
-            <LockIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <span className="text-sm font-bold">{requiredMessage}</span>
-          </div>
+          <Flex
+            mb={10}
+            align="start"
+            gap={3}
+            rounded="xl"
+            border
+            borderColor="bpim-primary/30"
+            bg="bpim-primary/8"
+            px={4}
+            py={3}
+            color="bpim-primary"
+          >
+            <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
+            <Text fontSize="sm" fontWeight="bold">
+              {requiredMessage}
+            </Text>
+          </Flex>
         )}
-        <div className="flex flex-col items-center gap-6 text-center">
-          <h1 className="bg-linear-to-br from-bpim-text to-gray-600 bg-clip-text text-6xl font-bold tracking-tighter text-transparent leading-none md:text-8xl">
+        <Flex direction="col" align="center" gap={6} textAlign="center">
+          <Text
+            as="h1"
+            fontSize={{ base: "6xl", md: "8xl" }}
+            fontWeight="bold"
+            leading="none"
+            color="bpim-text"
+          >
             {t("login.title")}
-          </h1>
-          <p className="max-w-2xl text-base text-bpim-muted md:text-lg">
+          </Text>
+          <Text
+            as="p"
+            maxW="2xl"
+            fontSize={{ base: "base", md: "lg" }}
+            color="bpim-muted"
+          >
             {t("login.subTitle")}
-          </p>
-        </div>
+          </Text>
+        </Flex>
 
-        <div className="my-10">
+        <Box my={10}>
           <LoginSection />
-        </div>
+        </Box>
 
-        <Separator className="mb-20 bg-bpim-overlay/60" />
+        <Box asChild mb={20} bg="bpim-overlay/60">
+          <Separator />
+        </Box>
 
         <BpiExplainSection />
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.growth.tag")}
           title={t("login.showcase.growth.title")}
           visual={
-            <div className="flex flex-col gap-4">
+            <Flex direction="col" gap={4}>
               <MockBpiHistoryChart />
               <MockCurrentBpiCard />
-            </div>
+            </Flex>
           }
         >
           {t("login.showcase.growth.desc1")
@@ -73,17 +105,24 @@ const LoginPageBody = ({
           <p>{t("login.showcase.growth.desc2")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.weakness.tag")}
           title={t("login.showcase.weakness.title")}
           flip
           visual={
-            <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
+            <Box
+              display={{ base: "flex", md: "grid" }}
+              direction="col"
+              gap={4}
+              cols={{ md: 2 }}
+            >
               <MockRadarChart />
               <MockBpmBars />
-            </div>
+            </Box>
           }
         >
           <p>{t("login.showcase.weakness.desc1")}</p>
@@ -91,23 +130,32 @@ const LoginPageBody = ({
           <p>{t("login.showcase.weakness.desc3")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.dist.tag")}
           title={t("login.showcase.dist.title")}
           visual={
-            <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
+            <Box
+              display={{ base: "flex", md: "grid" }}
+              direction="col"
+              gap={4}
+              cols={{ md: 2 }}
+            >
               <MockBpiDistribution />
               <MockActivityCalendar />
-            </div>
+            </Box>
           }
         >
           <p>{t("login.showcase.dist.desc1")}</p>
           <p>{t("login.showcase.dist.desc2")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.rivals.tag")}
@@ -119,7 +167,9 @@ const LoginPageBody = ({
           <p>{t("login.showcase.rivals.desc2")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.arena.tag")}
@@ -130,7 +180,9 @@ const LoginPageBody = ({
           <p>{t("login.showcase.arena.desc2")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <ShowcaseSection
           tag={t("login.showcase.aaa.tag")}
@@ -142,18 +194,22 @@ const LoginPageBody = ({
           <p>{t("login.showcase.aaa.desc2")}</p>
         </ShowcaseSection>
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
         <AccessibleSection />
 
-        <Separator className="my-20 bg-bpim-overlay/30" />
+        <Box asChild my={20} bg="bpim-overlay/30">
+          <Separator />
+        </Box>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <Grid cols={{ base: 1, md: 2 }} gap={12}>
           <ApiSection />
           <PrivacySection />
-        </div>
+        </Grid>
       </PageContainer>
-    </div>
+    </Box>
   );
 };
 

@@ -10,19 +10,16 @@ import UserMenu from "@/components/partials/common/UserMenu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import AppShell, { AppHeader } from "@/components/ui/complex/app-shell";
+import Box from "@/components/ui/complex/box/box";
 
-const DashboardLayout = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
   const [sidebarHovered, setSidebarHovered] = useState(false);
   const [sidebarPinned, setSidebarPinned] = useState(false);
 
   useEffect(() => {
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-     // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSidebarPinned(safeGetItem("sidebar-pinned") === "true");
   }, []);
 
@@ -48,21 +45,26 @@ const DashboardLayout = ({
           menu={
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="md:hidden"
-                  aria-label="Open Menu"
-                >
-                  <Menu className="h-5 w-5" />
-                </Button>
+                <Box asChild display={{ md: "hidden" }}>
+                  <Button variant="ghost" size="icon" aria-label="Open Menu">
+                    <Box as={Menu} h={5} w={5} />
+                  </Button>
+                </Box>
               </SheetTrigger>
-              <SheetContent
-                side="left"
-                className="w-70 border-r-bpim-border bg-bpim-surface p-0"
+              <Box
+                asChild
+                w={70}
+                borderRColor="bpim-border"
+                bg="bpim-surface"
+                p={0}
               >
-                <SidebarContent onClose={() => setOpen(false)} expanded={true} />
-              </SheetContent>
+                <SheetContent side="left">
+                  <SidebarContent
+                    onClose={() => setOpen(false)}
+                    expanded={true}
+                  />
+                </SheetContent>
+              </Box>
             </Sheet>
           }
           actions={

@@ -7,6 +7,7 @@ import DashboardLayoutSettingsModal from "@/components/partials/common/DashBoard
 import { useLayoutConfig } from "@/hooks/dashboard/useLayoutConfig";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/setting-row";
+import Box from "@/components/ui/complex/box/box";
 
 export default function LayoutSettingsUi() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,14 +20,12 @@ export default function LayoutSettingsUi() {
       title={t("settings.layout.title")}
       description={t("settings.layout.desc")}
     >
-      <Button
-        variant="outline"
-        onClick={() => setIsOpen(true)}
-        className="w-full md:w-auto gap-2"
-      >
-        <LayoutDashboard className="h-4 w-4" />
-        {t("settings.layout.edit")}
-      </Button>
+      <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
+        <Button variant="outline" onClick={() => setIsOpen(true)}>
+          <Box as={LayoutDashboard} h={4} w={4} />
+          {t("settings.layout.edit")}
+        </Button>
+      </Box>
       <DashboardLayoutSettingsModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

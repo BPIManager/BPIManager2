@@ -6,6 +6,8 @@ import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import DashCard from "@/components/ui/complex/dash-card";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface TendencyShellProps {
   userId: string;
@@ -15,7 +17,12 @@ interface TendencyShellProps {
 }
 
 /** 譜面傾向別実力分析のページの殻。自分のページとほかのユーザーのページで外枠を変える */
-function TendencyShell({ userId, title, description, children }: TendencyShellProps) {
+function TendencyShell({
+  userId,
+  title,
+  description,
+  children,
+}: TendencyShellProps) {
   const isOwn = useIsOwnProfile(userId);
 
   if (isOwn) {
@@ -31,10 +38,14 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <DashCard as="section" className="flex flex-col gap-4 p-4 md:p-6">
-        <h1 className="text-sm font-bold text-bpim-text">{title}</h1>
-        {children}
-      </DashCard>
+      <Flex asChild direction="col" gap={4} p={{ base: 4, md: 6 }}>
+        <DashCard as="section">
+          <Text as="h1" fontSize="sm" fontWeight="bold" color="bpim-text">
+            {title}
+          </Text>
+          {children}
+        </DashCard>
+      </Flex>
     </UserProfileLayout>
   );
 }

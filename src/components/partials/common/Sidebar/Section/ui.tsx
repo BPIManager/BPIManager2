@@ -6,7 +6,9 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SidebarSectionProps {
   label: string;
@@ -30,29 +32,39 @@ const SidebarSection = ({
   badge,
   children,
 }: SidebarSectionProps) => (
-  <Collapsible open={isOpen} onOpenChange={onOpenChange} className="w-full">
-    <CollapsibleTrigger asChild>
-      <Button
-        variant="ghost"
-        size="sm"
-        className={cn(
-          "w-full justify-start gap-3 px-3 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text data-[state=open]:bg-transparent",
-          !expanded && "hidden group-hover/sidebar:flex",
-        )}
-      >
-        {isOpen ? (
-          <ChevronDown className="h-5 w-5 shrink-0" />
-        ) : (
-          <ChevronRight className="h-5 w-5 shrink-0" />
-        )}
-        <span className="text-xs font-bold tracking-wider">{label}</span>
-        {badge}
-      </Button>
-    </CollapsibleTrigger>
-    <CollapsibleContent className="flex flex-col gap-1 mt-1">
-      {children}
-    </CollapsibleContent>
-  </Collapsible>
+  <Box asChild w="full">
+    <Collapsible open={isOpen} onOpenChange={onOpenChange}>
+      <CollapsibleTrigger asChild>
+        <Box
+          asChild
+          w="full"
+          justify="start"
+          gap={3}
+          px={3}
+          color="bpim-muted"
+          display={!expanded ? "hidden" : undefined}
+          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
+          _open={{ bg: "transparent" }}
+          _sidebarHover={{ display: !expanded ? "flex" : undefined }}
+        >
+          <Button variant="ghost" size="sm">
+            {isOpen ? (
+              <Box as={ChevronDown} h={5} w={5} shrink={0} />
+            ) : (
+              <Box as={ChevronRight} h={5} w={5} shrink={0} />
+            )}
+            <Text fontSize="xs" fontWeight="bold">
+              {label}
+            </Text>
+            {badge}
+          </Button>
+        </Box>
+      </CollapsibleTrigger>
+      <Flex asChild direction="col" gap={1} mt={1}>
+        <CollapsibleContent>{children}</CollapsibleContent>
+      </Flex>
+    </Collapsible>
+  </Box>
 );
 
 export default SidebarSection;

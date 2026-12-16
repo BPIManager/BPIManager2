@@ -1,4 +1,4 @@
-
+import Box from "@/components/ui/complex/box/box";
 
 export const P = "hsl(var(--bpim-primary))";
 export const M = "hsl(var(--bpim-text-muted))";
@@ -7,9 +7,18 @@ export const D = "hsl(var(--bpim-danger))";
 
 export function MiniPreview({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-14 h-9 shrink-0 overflow-hidden rounded-sm border border-bpim-border/40 bg-bpim-overlay/10">
+    <Box
+      w={14}
+      h={9}
+      shrink={0}
+      overflow="hidden"
+      rounded="sm"
+      border
+      borderColor="bpim-border/40"
+      bg="bpim-overlay/10"
+    >
       {children}
-    </div>
+    </Box>
   );
 }
 

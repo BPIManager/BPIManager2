@@ -1,7 +1,12 @@
-import { cn } from "@/lib/utils";
-import { getBpiBarColor, type ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import {
+  getBpiBarColor,
+  type ArenaSongPoint,
+} from "@/hooks/metrics/useArenaAnalysis";
 import DashCard from "@/components/ui/complex/dash-card";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const BpiRankingList = ({
   title,
@@ -14,54 +19,76 @@ const BpiRankingList = ({
   maxAbsBpi: number;
   reverse?: boolean;
 }) => (
-  <DashCard className="flex flex-col gap-4">
-    <CardHeader
-      title={title}
-    />
-    <div className="flex flex-col gap-1.5">
-      {songs.map((song, i) => {
-        const pct = Math.min(100, (Math.abs(song.bpi) / maxAbsBpi) * 100);
-        return (
-          <div key={i} className="flex items-center gap-2">
-            {!reverse && (
-              <span className="w-4 shrink-0 text-right text-2xs font-bold text-bpim-muted">
-                {i + 1}
-              </span>
-            )}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-bold text-bpim-text">
-                  {song.title}
-                </span>
-                <span
-                  className="shrink-0 font-mono text-xs font-black"
-                  style={{
-                    color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
-                  }}
+  <Flex asChild direction="col" gap={4}>
+    <DashCard>
+      <CardHeader title={title} />
+      <Flex direction="col" gap={1.5}>
+        {songs.map((song, i) => {
+          const pct = Math.min(100, (Math.abs(song.bpi) / maxAbsBpi) * 100);
+          return (
+            <Flex key={i} align="center" gap={2}>
+              {!reverse && (
+                <Text
+                  w={4}
+                  shrink={0}
+                  textAlign="right"
+                  fontSize="2xs"
+                  fontWeight="bold"
+                  color="bpim-muted"
                 >
-                  {song.bpi.toFixed(1)}
-                </span>
-              </div>
-              <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-bpim-surface-2">
-                <div
-                  className={cn(
-                    "h-full rounded-full transition-all",
-                    reverse && "ml-auto bg-slate-500",
-                  )}
-                  style={{
-                    width: `${pct}%`,
-                    ...(reverse
-                      ? {}
-                      : { backgroundColor: getBpiBarColor(song.bpi) }),
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  </DashCard>
+                  {i + 1}
+                </Text>
+              )}
+              <Flex minW={0} flex={1} direction="col" gap={0.5}>
+                <Flex align="center" justify="between" gap={2}>
+                  <Text
+                    truncate
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
+                    {song.title}
+                  </Text>
+                  <Text
+                    shrink={0}
+                    fontFamily="mono"
+                    fontSize="xs"
+                    fontWeight="black"
+                    style={{
+                      color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
+                    }}
+                  >
+                    {song.bpi.toFixed(1)}
+                  </Text>
+                </Flex>
+                <Flex
+                  h={1.5}
+                  w="full"
+                  overflow="hidden"
+                  rounded="full"
+                  bg="bpim-surface-2"
+                >
+                  <Box
+                    h="full"
+                    rounded="full"
+                    transition="all"
+                    ml={reverse ? "auto" : undefined}
+                    bg={reverse ? "slate-500" : undefined}
+                    style={{
+                      width: `${pct}%`,
+                      ...(reverse
+                        ? {}
+                        : { backgroundColor: getBpiBarColor(song.bpi) }),
+                    }}
+                  />
+                </Flex>
+              </Flex>
+            </Flex>
+          );
+        })}
+      </Flex>
+    </DashCard>
+  </Flex>
 );
 
 export default BpiRankingList;

@@ -1,62 +1,120 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
 
 export const LogsCardSkeleton = () => {
   return (
-    <div className="w-full rounded-xl border border-bpim-border bg-bpim-bg p-4">
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-3 w-32" />
-          <Skeleton className="h-6 w-40" />
-        </div>
-        <Skeleton className="h-8 w-24 rounded-md" />
-      </div>
+    <Box
+      w="full"
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-bg"
+      p={4}
+    >
+      <Flex align="start" justify="between" mb={4}>
+        <Flex direction="col" gap={2}>
+          <Box asChild h={3} w={32}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={6} w={40}>
+            <Skeleton />
+          </Box>
+        </Flex>
+        <Box asChild h={8} w={24} rounded="md">
+          <Skeleton />
+        </Box>
+      </Flex>
 
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-2.5 w-20 mb-1" />
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-          <Skeleton className="h-10 w-full rounded-sm" />
-          <Skeleton className="h-10 w-full rounded-sm" />
-        </div>
-      </div>
-    </div>
+      <Flex direction="col" gap={2}>
+        <Box asChild h={2.5} w={20} mb={1}>
+          <Skeleton />
+        </Box>
+        <Grid cols={{ base: 1, md: 2 }} gap={2}>
+          <Box asChild h={10} w="full" rounded="sm">
+            <Skeleton />
+          </Box>
+          <Box asChild h={10} w="full" rounded="sm">
+            <Skeleton />
+          </Box>
+        </Grid>
+      </Flex>
+    </Box>
   );
 };
 
 export const LogsGroupSkeleton = () => {
   return (
-    <div className="relative">
-      <div className="flex items-center gap-4 mb-4 relative z-10">
-        <Skeleton className="hidden h-3 w-3 rounded-full md:block shrink-0" />
-        <Skeleton className="h-7 w-48" />
-        <Skeleton className="h-5 w-16 rounded-full" />
-      </div>
+    <Box position="relative">
+      <Flex align="center" gap={4} mb={4} position="relative" z={10}>
+        <Box
+          asChild
+          display={{ base: "hidden", md: "block" }}
+          h={3}
+          w={3}
+          rounded="full"
+          shrink={0}
+        >
+          <Skeleton />
+        </Box>
+        <Box asChild h={7} w={48}>
+          <Skeleton />
+        </Box>
+        <Box asChild h={5} w={16} rounded="full">
+          <Skeleton />
+        </Box>
+      </Flex>
 
-      <div
-        className={cn(
-          "rounded-lg border border-bpim-border bg-bpim-surface p-4 mb-4",
-          "md:ml-8",
-        )}
+      <Box
+        rounded="lg"
+        border
+        borderColor="bpim-border"
+        bg="bpim-surface"
+        p={4}
+        mb={4}
+        ml={{ md: 8 }}
       >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-8">
-            <div className="flex flex-col gap-2">
-              <Skeleton className="h-2.5 w-12" />
-              <Skeleton className="h-5 w-24" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <Skeleton className="h-2.5 w-12" />
-              <Skeleton className="h-5 w-20" />
-            </div>
-          </div>
-          <Skeleton className="hidden h-9 w-32 rounded-md sm:block" />
-        </div>
-      </div>
+        <Flex
+          direction={{ base: "col", sm: "row" }}
+          gap={4}
+          align={{ sm: "center" }}
+          justify={{ sm: "between" }}
+        >
+          <Flex gap={8}>
+            <Flex direction="col" gap={2}>
+              <Box asChild h={2.5} w={12}>
+                <Skeleton />
+              </Box>
+              <Box asChild h={5} w={24}>
+                <Skeleton />
+              </Box>
+            </Flex>
+            <Flex direction="col" gap={2}>
+              <Box asChild h={2.5} w={12}>
+                <Skeleton />
+              </Box>
+              <Box asChild h={5} w={20}>
+                <Skeleton />
+              </Box>
+            </Flex>
+          </Flex>
+          <Box
+            asChild
+            display={{ base: "hidden", sm: "block" }}
+            h={9}
+            w={32}
+            rounded="md"
+          >
+            <Skeleton />
+          </Box>
+        </Flex>
+      </Box>
 
-      <div className="flex flex-col gap-3 md:ml-8">
+      <Flex direction="col" gap={3} ml={{ md: 8 }}>
         <LogsCardSkeleton />
         <LogsCardSkeleton />
-      </div>
-    </div>
+      </Flex>
+    </Box>
   );
 };

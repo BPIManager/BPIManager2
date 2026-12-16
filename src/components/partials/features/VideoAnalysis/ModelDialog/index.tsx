@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { DownloadProgress } from "@/types/videoAnalysis/playback";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = {
   open: boolean;
@@ -24,13 +27,21 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
   const { t, tFormat } = useTranslation();
   const downloading = progress !== null;
   // 全体が分からなければ、おおよその大きさで進める（終わる前に満ちないよう、少し手前で止める）
-  const ratio = !progress ? null : progress.total ? Math.min(1, progress.done / progress.total) : Math.min(0.95, progress.done / APPROX_BYTES);
+  const ratio = !progress
+    ? null
+    : progress.total
+      ? Math.min(1, progress.done / progress.total)
+      : Math.min(0.95, progress.done / APPROX_BYTES);
   return (
     <ResponsiveSheet
       open={open}
       onOpenChange={(v) => !v && !downloading && onAnswer(null)}
       dismissible={!downloading}
-      title={t(downloading ? "videoAnalysis.model.downloading" : "videoAnalysis.model.title")}
+      title={t(
+        downloading
+          ? "videoAnalysis.model.downloading"
+          : "videoAnalysis.model.title",
+      )}
       description={t("videoAnalysis.model.desc")}
       footer={
         !downloading && (
@@ -46,23 +57,47 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
         )
       }
     >
-        {downloading && (
-          <div className="flex flex-col gap-2" role="status" aria-live="polite">
-            <div
-              className="h-2 overflow-hidden rounded-full bg-bpim-surface-2"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={ratio !== null ? Math.round(ratio * 100) : undefined}
-              aria-label={t("videoAnalysis.model.downloading")}
-            >
-              <div className="h-full origin-left bg-bpim-primary transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleX(${ratio ?? 0})` }} />
-            </div>
-            <p className="font-mono text-xs text-bpim-muted tabular-nums">
-              {progress.total ? tFormat("videoAnalysis.model.progress", { done: mb(progress.done), total: mb(progress.total) }) : tFormat("videoAnalysis.model.progressUnknown", { done: mb(progress.done) })}
-            </p>
-          </div>
-        )}
+      {downloading && (
+        <Flex direction="col" gap={2} role="status" aria-live="polite">
+          <Box
+            h={2}
+            overflow="hidden"
+            rounded="full"
+            bg="bpim-surface-2"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={ratio !== null ? Math.round(ratio * 100) : undefined}
+            aria-label={t("videoAnalysis.model.downloading")}
+          >
+            <Box
+              h="full"
+              origin="left"
+              bg="bpim-primary"
+              transition="transform"
+              duration={200}
+              _motionReduce={{ transition: "none" }}
+              style={{ transform: `scaleX(${ratio ?? 0})` }}
+            />
+          </Box>
+          <Text
+            as="p"
+            fontFamily="mono"
+            fontSize="xs"
+            color="bpim-muted"
+            tabularNums
+          >
+            {progress.total
+              ? tFormat("videoAnalysis.model.progress", {
+                  done: mb(progress.done),
+                  total: mb(progress.total),
+                })
+              : tFormat("videoAnalysis.model.progressUnknown", {
+                  done: mb(progress.done),
+                })}
+          </Text>
+        </Flex>
+      )}
     </ResponsiveSheet>
   );
 }

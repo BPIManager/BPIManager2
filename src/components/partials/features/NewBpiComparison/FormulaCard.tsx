@@ -1,6 +1,9 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 export interface FormulaSongInfo {
   m: number;
@@ -21,38 +24,74 @@ export interface FormulaSongInfo {
  * 選択中の楽曲について、現行方式・新方式それぞれの計算式に
  * 実際の定数(m/皆伝平均/全一/coef、mu/sigma/z0/z100/k)を当てはめて表示する。
  */
-export default function FormulaCard({ m, kaidenAvg, wrScore, coef, mu, sigma, z0, z100, k }: FormulaSongInfo) {
+export default function FormulaCard({
+  m,
+  kaidenAvg,
+  wrScore,
+  coef,
+  mu,
+  sigma,
+  z0,
+  z100,
+  k,
+}: FormulaSongInfo) {
   const { t } = useTranslation();
 
   return (
     <DashCard>
-      <CardHeader className="mb-3" title={t("newBpi.formula.title")} />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Box asChild mb={3}>
+        <CardHeader title={t("newBpi.formula.title")} />
+      </Box>
+      <Grid cols={{ base: 1, md: 2 }} gap={4}>
         <div>
-          <p className="mb-1 text-xs font-bold text-bpim-primary">
+          <Text
+            as="p"
+            mb={1}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-primary"
+          >
             {t("newBpi.formula.currentTitle")}
-          </p>
-          <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-xs leading-relaxed whitespace-pre-wrap">
-{`m = ${m} (ノーツ数×2)
+          </Text>
+          <Text
+            as="pre"
+            overflowX="auto"
+            rounded="md"
+            bg="bpim-surface-2"
+            p={3}
+            fontSize="xs"
+            leading="relaxed"
+            whitespace="pre-wrap"
+          >
+            {`m = ${m} (ノーツ数×2)
 皆伝平均 k = ${kaidenAvg ?? "—"}
 全一 z = ${wrScore ?? "—"}
 coef = ${coef}
 
 PGF(j) = 1 + (j/m − 0.5) / (1 − j/m)
 BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
-          </pre>
+          </Text>
         </div>
         <div>
-          <p className="mb-1 text-xs font-bold text-amber-500">
+          <Text as="p" mb={1} fontSize="xs" fontWeight="bold" color="amber-500">
             {t("newBpi.formula.newTitle")}
-          </p>
+          </Text>
           {mu !== null &&
           sigma !== null &&
           z0 !== null &&
           z100 !== null &&
           k !== null ? (
-            <pre className="overflow-x-auto rounded-md bg-bpim-surface-2 p-3 text-xs leading-relaxed whitespace-pre-wrap">
-{`mu = ${mu}
+            <Text
+              as="pre"
+              overflowX="auto"
+              rounded="md"
+              bg="bpim-surface-2"
+              p={3}
+              fontSize="xs"
+              leading="relaxed"
+              whitespace="pre-wrap"
+            >
+              {`mu = ${mu}
 sigma = ${sigma}
 z0 = ${z0.toFixed(4)} (全曲共通。アリーナA帯在籍者の潜在能力の中央値。BPI0のアンカー)
 z100 = ${z100.toFixed(4)} (この曲の全一${wrScore}のz値。BPI100のアンカー)
@@ -65,14 +104,14 @@ BPI(s) = sign(z−z0) × 100 × |(z(s) − z0) / (z100 − z0)|^k　※下限−
 　 (アリーナA帯在籍者の実力を基準にした潜在能力の中央値)を使うハイブリッド。
 　 kは gamma(全一が曲間で極端に遠い/近い曲の歪み補正、全曲同じ式で算出)と
 　 coef(BPI定義 BpiCalculator の per-song カーブ指数)の積`}
-            </pre>
+            </Text>
           ) : (
-            <p className="text-xs text-muted-foreground">
+            <Text as="p" fontSize="xs" color="bpim-muted">
               {t("newBpi.formula.noParam")}
-            </p>
+            </Text>
           )}
         </div>
-      </div>
+      </Grid>
     </DashCard>
   );
 }

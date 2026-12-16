@@ -29,6 +29,10 @@ import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
 import { areasInVersion, summarizeByArea } from "./summary";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const sectionClass =
   "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
@@ -74,57 +78,82 @@ const TopRankersContent = ({
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-12">
+      <Flex justify="center" py={12}>
         <LoadingSpinner />
-      </div>
+      </Flex>
     );
   }
   if (error || !summary) return <FetchErrorState error={error} />;
 
   if (!summary.hasIidxId) {
     return (
-      <p className={`${sectionClass} text-center text-sm text-bpim-muted`}>
+      <Text
+        as="p"
+        textAlign="center"
+        fontSize="sm"
+        color="bpim-muted"
+        className={sectionClass}
+      >
         {t("topRankers.noIidxId")}
-      </p>
+      </Text>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       <section className={sectionClass}>
-        <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-bpim-text">
+        <Flex
+          as="h2"
+          mb={3}
+          align="center"
+          gap={1.5}
+          fontSize="sm"
+          fontWeight="bold"
+          color="bpim-text"
+        >
           {t("topRankers.summary.title")}
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button
+                <Box
+                  as="button"
                   type="button"
                   aria-label={t("topRankers.help.source")}
-                  className="text-bpim-muted transition-colors duration-200 hover:text-bpim-text"
+                  color="bpim-muted"
+                  transition="colors"
+                  duration={200}
+                  _hover={{ color: "bpim-text" }}
                 >
-                  <HelpCircle className="h-4 w-4" />
-                </button>
+                  <Box as={HelpCircle} h={4} w={4} />
+                </Box>
               </TooltipTrigger>
-              <TooltipContent
-                side="bottom"
-                className="max-w-72 flex-col items-start gap-1.5 text-left font-normal"
+              <Box
+                asChild
+                maxW={72}
+                direction="col"
+                align="start"
+                gap={1.5}
+                textAlign="left"
+                fontWeight="normal"
               >
-                {(
-                  [
-                    "topRankers.help.source",
-                    "topRankers.help.matching",
-                    "topRankers.help.duplicate",
-                    "topRankers.help.notShown",
-                  ] as const
-                ).map((key) => (
-                  <span key={key} className="block">
-                    ・{t(key)}
-                  </span>
-                ))}
-              </TooltipContent>
+                <TooltipContent side="bottom">
+                  {(
+                    [
+                      "topRankers.help.source",
+                      "topRankers.help.matching",
+                      "topRankers.help.duplicate",
+                      "topRankers.help.notShown",
+                    ] as const
+                  ).map((key) => (
+                    <Text key={key} display="block">
+                      ・{t(key)}
+                    </Text>
+                  ))}
+                </TooltipContent>
+              </Box>
             </Tooltip>
           </TooltipProvider>
-        </h2>
+        </Flex>
         <SummaryTable
           rows={rows}
           currentVersion={version}
@@ -136,16 +165,29 @@ const TopRankersContent = ({
         />
       </section>
 
-      <section ref={listRef} className={`${sectionClass} flex flex-col gap-4`}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+      <Flex
+        as="section"
+        ref={listRef}
+        direction="col"
+        gap={4}
+        className={sectionClass}
+      >
+        <Grid cols={{ base: 1, sm: 2 }} gap={3}>
+          <Flex minW={0} direction="col" gap={1}>
+            <Text
+              as="label"
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               {t("topRankers.version.label")}
-            </label>
+            </Text>
             <Select value={version} onValueChange={handleVersionChange}>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
+              <Box asChild w="full">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
               <SelectContent>
                 {[...TOP_RANKER_VERSIONS].reverse().map((v) => (
                   <SelectItem key={v} value={v}>
@@ -154,19 +196,26 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+          </Flex>
+          <Flex minW={0} direction="col" gap={1}>
+            <Text
+              as="label"
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               {t("topRankers.area.label")}
-            </label>
+            </Text>
             <Select
               value={areaId === null ? "" : String(areaId)}
               onValueChange={handleAreaChange}
               disabled={versionAreas.length === 0}
             >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
+              <Box asChild w="full">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
               <SelectContent>
                 {versionAreas.map((a) => (
                   <SelectItem key={a.areaId} value={String(a.areaId)}>
@@ -176,15 +225,15 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Flex>
+        </Grid>
         {areaId === null ? (
           <EmptyState size="compact" title={t("topRankers.list.empty")} />
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}
-      </section>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

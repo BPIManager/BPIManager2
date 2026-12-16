@@ -22,6 +22,9 @@ import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import GlobalRankingContainerSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const ITEM_SIZE = 58;
 
@@ -80,10 +83,8 @@ const GlobalRankingContainer = () => {
     version,
   );
   // 自前でデータ取得するカテゴリ（グローバルランキングAPIは叩かない）
-  const hasOwnData =
-    isSongsCategory || isTowerCategory || isTopRankersCategory;
-  const isRadarCategory =
-    category !== "totalBpi" && !hasOwnData;
+  const hasOwnData = isSongsCategory || isTowerCategory || isTopRankersCategory;
+  const isRadarCategory = category !== "totalBpi" && !hasOwnData;
   const isLatestVersion = version === latestVersion;
   const isTotalBpiCategory = category === "totalBpi";
 
@@ -266,51 +267,98 @@ const GlobalRankingContainer = () => {
           <TowerRanking version={version} />
         ) : isSongsCategory ? (
           <>
-            <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <Flex
+              mb={3}
+              align="start"
+              gap={2}
+              rounded="lg"
+              border
+              borderColor="amber-500/30"
+              bg="amber-500/10"
+              px={3}
+              py={2}
+              fontSize="xs"
+              color="amber-400"
+            >
+              <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
               <span>{t("ranking.songs.delayNotice")}</span>
-            </div>
+            </Flex>
             <SongRankingList version={version} />
           </>
         ) : (
           <>
             {isRadarCategory && isLatestVersion && (
-              <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <Flex
+                mb={3}
+                align="start"
+                gap={2}
+                rounded="lg"
+                border
+                borderColor="amber-500/30"
+                bg="amber-500/10"
+                px={3}
+                py={2}
+                fontSize="xs"
+                color="amber-400"
+              >
+                <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
                 <span>{t("ranking.radar.delayNotice")}</span>
-              </div>
+              </Flex>
             )}
 
             {selfRank > 0 && (
-              <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm mb-4">
-                <div className="flex items-center justify-between">
+              <Box
+                rounded="xl"
+                border
+                borderColor="bpim-muted/20"
+                bg="bpim-overlay/40"
+                p={4}
+                shadow="sm"
+                mb={4}
+              >
+                <Flex align="center" justify="between">
                   <div>
-                    <p className="text-md text-bpim-muted">
-                      {t("ranking.selfRank.outOf")}{totalCount}{t("ranking.selfRank.people")}
-                    </p>
+                    <Text as="p" color="bpim-muted">
+                      {t("ranking.selfRank.outOf")}
+                      {totalCount}
+                      {t("ranking.selfRank.people")}
+                    </Text>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs text-bpim-muted">{t("ranking.selfRank.label")}</span>
-                    <div className="font-mono text-xl font-bold text-bpim-text">
-                      <span className="text-bpim-primary">{selfRank}</span>
-                      <span className="ml-0.5 text-sm">{t("ranking.selfRank.suffix")}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                  <Box textAlign="right">
+                    <Text fontSize="xs" color="bpim-muted">
+                      {t("ranking.selfRank.label")}
+                    </Text>
+                    <Box
+                      fontFamily="mono"
+                      fontSize="xl"
+                      fontWeight="bold"
+                      color="bpim-text"
+                    >
+                      <Text color="bpim-primary">{selfRank}</Text>
+                      <Text ml={0.5} fontSize="sm">
+                        {t("ranking.selfRank.suffix")}
+                      </Text>
+                    </Box>
+                  </Box>
+                </Flex>
+              </Box>
             )}
 
-            <List
-              listRef={listRef}
-              rowComponent={VirtualRow}
-              rowCount={rowProps.rankings.length}
-              rowHeight={ITEM_SIZE}
-              rowProps={rowProps}
-              defaultHeight={500}
-              overscanCount={5}
-              className="rounded-xl border border-bpim-border"
-              style={{ height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`, minHeight: "350px" }}
-            />
+            <Box asChild rounded="xl" border borderColor="bpim-border">
+              <List
+                listRef={listRef}
+                rowComponent={VirtualRow}
+                rowCount={rowProps.rankings.length}
+                rowHeight={ITEM_SIZE}
+                rowProps={rowProps}
+                defaultHeight={500}
+                overscanCount={5}
+                style={{
+                  height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
+                  minHeight: "350px",
+                }}
+              />
+            </Box>
 
             {selectedUserId && (
               <RivalComparisonModal

@@ -21,6 +21,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteSection from "@/components/partials/modal/AccountSettings/followInvite";
 import { PermissionRow } from "./ui";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type Tab = "pending" | "approved";
 
@@ -99,16 +102,12 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
         size="lg"
         open={isOpen}
         onOpenChange={(open) => !open && onClose()}
-        icon={<ShieldCheck className="h-5 w-5 text-bpim-muted" />}
+        icon={<Box as={ShieldCheck} h={5} w={5} color="bpim-muted" />}
         title={t("viewPermissions.title")}
         description={t("viewPermissions.desc")}
       >
-
-          <Tabs
-            value={tab}
-            onValueChange={(v) => setTab(v as Tab)}
-            className="flex min-h-0 flex-1 flex-col gap-3 p-4"
-          >
+        <Flex asChild minH={0} flex={1} direction="col" gap={3} p={4}>
+          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
             <AppTabsGroup
               visual="flat"
               tabs={[
@@ -122,26 +121,43 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 },
               ]}
             />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("viewPermissions.search")}
-              className="h-9 border-bpim-border bg-bpim-bg text-bpim-text"
-            />
+            <Box
+              asChild
+              h={9}
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+            >
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t("viewPermissions.search")}
+              />
+            </Box>
 
-            <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-bpim-border">
+            <Box
+              minH={0}
+              flex={1}
+              overflowY="auto"
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+            >
               {tab === "pending" ? (
                 pending.length === 0 ? (
                   search.trim() === "" ? (
                     // 承認待ちが無いときは、リクエストの受け口である招待URLをその場で確認・発行できるようにする
-                    <div className="flex flex-col gap-3 p-4">
-                      <p className="text-sm text-bpim-muted">
+                    <Flex direction="col" gap={3} p={4}>
+                      <Text as="p" fontSize="sm" color="bpim-muted">
                         {t("viewPermissions.empty.pendingInvite")}
-                      </p>
+                      </Text>
                       <FollowInviteSection />
-                    </div>
+                    </Flex>
                   ) : (
-                    <EmptyState size="compact" title={t("viewPermissions.empty.pending")} />
+                    <EmptyState
+                      size="compact"
+                      title={t("viewPermissions.empty.pending")}
+                    />
                   )
                 ) : (
                   pending.map((r) => (
@@ -152,28 +168,30 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       date={r.createdAt}
                       actions={
                         <>
-                          <Button
-                            size="sm"
-                            className="h-7 px-3 text-xs"
-                            onClick={() => handleApprove(r)}
-                          >
-                            {t("notifications.requests.approve")}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 px-3 text-xs"
-                            onClick={() => handleReject(r)}
-                          >
-                            {t("notifications.requests.reject")}
-                          </Button>
+                          <Box asChild h={7} px={3} fontSize="xs">
+                            <Button size="sm" onClick={() => handleApprove(r)}>
+                              {t("notifications.requests.approve")}
+                            </Button>
+                          </Box>
+                          <Box asChild h={7} px={3} fontSize="xs">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleReject(r)}
+                            >
+                              {t("notifications.requests.reject")}
+                            </Button>
+                          </Box>
                         </>
                       }
                     />
                   ))
                 )
               ) : approvedList.length === 0 ? (
-                <EmptyState size="compact" title={t("viewPermissions.empty.approved")} />
+                <EmptyState
+                  size="compact"
+                  title={t("viewPermissions.empty.approved")}
+                />
               ) : (
                 approvedList.map((f) => (
                   <PermissionRow
@@ -182,20 +200,22 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                     image={f.followerImage}
                     date={f.approvedAt}
                     actions={
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-7 px-3 text-xs"
-                        onClick={() => setRevokeTarget(f)}
-                      >
-                        {t("viewPermissions.revoke")}
-                      </Button>
+                      <Box asChild h={7} px={3} fontSize="xs">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setRevokeTarget(f)}
+                        >
+                          {t("viewPermissions.revoke")}
+                        </Button>
+                      </Box>
                     }
                   />
                 ))
               )}
-            </div>
+            </Box>
           </Tabs>
+        </Flex>
       </ResponsiveSheet>
 
       <ActionConfirmDialog

@@ -14,6 +14,9 @@ import {
 import dayjs from "@/lib/dayjs";
 import type { ArenaAverages } from "@/types/songs/arenaAverages";
 import { BPIChart } from "./BPIChart";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface ChartDataPoint {
   label: string;
@@ -52,159 +55,230 @@ export const StatsTabView = ({
   const { t } = useTranslation();
 
   return (
-  <>
-    <div className="flex items-center justify-end px-1 gap-2 pt-2">
-      <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
-        比較
-      </span>
-      <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-        <SelectTrigger className="h-6 w-30 text-2xs px-2 py-0">
-          <SelectValue placeholder="-" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="none" className="text-xs text-bpim-muted">
-            非表示
-          </SelectItem>
-          {["A1", "A2", "A3", "A4", "A5"].map((rank) => (
-            <SelectItem
-              key={rank}
-              value={rank}
-              className="text-xs"
-              disabled={!arenaAverages}
+    <>
+      <Flex align="center" justify="end" px={1} gap={2} pt={2}>
+        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          比較
+        </Text>
+        <Select value={selectedRef} onValueChange={onSelectedRefChange}>
+          <Box asChild h={6} w={30} fontSize="2xs" px={2} py={0}>
+            <SelectTrigger>
+              <SelectValue placeholder="-" />
+            </SelectTrigger>
+          </Box>
+          <SelectContent>
+            <Box asChild fontSize="xs" color="bpim-muted">
+              <SelectItem value="none">非表示</SelectItem>
+            </Box>
+            {["A1", "A2", "A3", "A4", "A5"].map((rank) => (
+              <Box asChild key={rank} fontSize="xs">
+                <SelectItem value={rank} disabled={!arenaAverages}>
+                  {rank}平均
+                </SelectItem>
+              </Box>
+            ))}
+            <Box asChild fontSize="xs">
+              <SelectItem value="rival-avg">ライバル平均</SelectItem>
+            </Box>
+            <Box asChild fontSize="xs">
+              <SelectItem value="rival-top">ライバルトップ</SelectItem>
+            </Box>
+            <Box asChild fontSize="xs">
+              <SelectItem value="personal-best">自己歴代</SelectItem>
+            </Box>
+          </SelectContent>
+        </Select>
+      </Flex>
+
+      <BPIChart
+        key={song.songId}
+        data={chartData}
+        maxScore={maxScore}
+        song={song}
+        refScore={refScore}
+        refLabel={refLabel}
+      />
+
+      <Box
+        mt={4}
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-surface-2/60"
+        p={4}
+      >
+        <Flex direction="col" gap={3}>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              Notes / Max
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
             >
-              {rank}平均
-            </SelectItem>
-          ))}
-          <SelectItem value="rival-avg" className="text-xs">
-            ライバル平均
-          </SelectItem>
-          <SelectItem value="rival-top" className="text-xs">
-            ライバルトップ
-          </SelectItem>
-          <SelectItem value="personal-best" className="text-xs">
-            自己歴代
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
-
-    <BPIChart
-      key={song.songId}
-      data={chartData}
-      maxScore={maxScore}
-      song={song}
-      refScore={refScore}
-      refLabel={refLabel}
-    />
-
-    <div className="mt-4 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            Notes / Max
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.notes} / {song.notes * 2}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            WR
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.wrScore ?? 0}
-            <span className="text-bpim-muted">
-              {" / "}
-              {Number(((song.wrScore ?? 0) / (song.notes * 2)) * 100).toFixed(
-                2,
-              )}{" "}
-              %
-            </span>
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            スコア平均
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.kaidenAvg ?? 0}
-            <span className="text-bpim-muted">
-              {" / "}
-              {Number(((song.kaidenAvg ?? 0) / (song.notes * 2)) * 100).toFixed(
-                2,
-              )}{" "}
-              %
-            </span>
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            譜面係数
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.coef ?? -1}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted uppercase">
-            {t("newBpi.params.mu.label")}
-            <HelpTooltip label={t("newBpi.params.mu.label")}>{t("newBpi.params.mu.hint")}</HelpTooltip>
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.mu !== null && song.mu !== undefined
-              ? song.mu.toFixed(4)
-              : "—"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted uppercase">
-            {t("newBpi.params.sigma.label")}
-            <HelpTooltip label={t("newBpi.params.sigma.label")}>{t("newBpi.params.sigma.hint")}</HelpTooltip>
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.sigma !== null && song.sigma !== undefined
-              ? song.sigma.toFixed(4)
-              : "—"}
-          </span>
-        </div>
-        <Separator className="my-1 bg-bpim-border" />
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            使用オプション
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.useOption ?? "-"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            クリアランプ
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-text">
-            {song.clearState || "NO PLAY"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-bpim-muted uppercase">
-            BP
-          </span>
-          <span className="font-mono text-sm font-black text-bpim-danger">
-            {song.missCount ?? "-"}
-          </span>
-        </div>
-        {song.scoreAt && (
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-bpim-muted uppercase">
-              最終更新
-            </span>
-            <span className="font-mono text-sm font-black">
-              {dayjs(song.scoreAt).format("YYYY/MM/DD HH:mm")} (
-              {dayjs(song.scoreAt).fromNow()})
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-  </>
+              {song.notes} / {song.notes * 2}
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              WR
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.wrScore ?? 0}
+              <Text color="bpim-muted">
+                {" / "}
+                {Number(((song.wrScore ?? 0) / (song.notes * 2)) * 100).toFixed(
+                  2,
+                )}{" "}
+                %
+              </Text>
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              スコア平均
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.kaidenAvg ?? 0}
+              <Text color="bpim-muted">
+                {" / "}
+                {Number(
+                  ((song.kaidenAvg ?? 0) / (song.notes * 2)) * 100,
+                ).toFixed(2)}{" "}
+                %
+              </Text>
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              譜面係数
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.coef ?? -1}
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Flex
+              as="span"
+              align="center"
+              gap={1}
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
+              {t("newBpi.params.mu.label")}
+              <HelpTooltip label={t("newBpi.params.mu.label")}>
+                {t("newBpi.params.mu.hint")}
+              </HelpTooltip>
+            </Flex>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.mu !== null && song.mu !== undefined
+                ? song.mu.toFixed(4)
+                : "—"}
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Flex
+              as="span"
+              align="center"
+              gap={1}
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
+              {t("newBpi.params.sigma.label")}
+              <HelpTooltip label={t("newBpi.params.sigma.label")}>
+                {t("newBpi.params.sigma.hint")}
+              </HelpTooltip>
+            </Flex>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.sigma !== null && song.sigma !== undefined
+                ? song.sigma.toFixed(4)
+                : "—"}
+            </Text>
+          </Flex>
+          <Box asChild my={1} bg="bpim-border">
+            <Separator />
+          </Box>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              使用オプション
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.useOption ?? "-"}
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              クリアランプ
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-text"
+            >
+              {song.clearState || "NO PLAY"}
+            </Text>
+          </Flex>
+          <Flex align="center" justify="between">
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              BP
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="black"
+              color="bpim-danger"
+            >
+              {song.missCount ?? "-"}
+            </Text>
+          </Flex>
+          {song.scoreAt && (
+            <Flex align="center" justify="between">
+              <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+                最終更新
+              </Text>
+              <Text fontFamily="mono" fontSize="sm" fontWeight="black">
+                {dayjs(song.scoreAt).format("YYYY/MM/DD HH:mm")} (
+                {dayjs(song.scoreAt).fromNow()})
+              </Text>
+            </Flex>
+          )}
+        </Flex>
+      </Box>
+    </>
   );
 };

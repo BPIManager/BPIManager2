@@ -9,12 +9,10 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
-const RivalWinLossSummary = ({
-  userId,
-}: {
-  userId?: string | undefined;
-}) => {
+const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
   const { levels, diffs, version } = useStatsFilter();
   const { rivals, isLoading } = useRivalSummary({
     userId,
@@ -31,36 +29,49 @@ const RivalWinLossSummary = ({
 
   return (
     <DashCard>
-      <CardHeader className="mb-4" title={t("dashboard.rivals.title")} />
+      <Box asChild mb={4}>
+        <CardHeader title={t("dashboard.rivals.title")} />
+      </Box>
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />
       ) : rivals.length === 0 ? (
         <RivalWinLossSummaryNotFound />
       ) : (
-        <div className="flex flex-col gap-4">
+        <Flex direction="col" gap={4}>
           {visibleItems.map((rival) => (
             <RivalComparisonRow key={rival.userId} rival={rival} />
           ))}
-        </div>
+        </Flex>
       )}
 
       {hasMore && (
-        <Button
-          variant="ghost"
-          className="mt-4 flex w-full items-center justify-center gap-2 text-xs text-bpim-muted transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-text"
-          onClick={() => setShowAll(!showAll)}
+        <Flex
+          asChild
+          mt={4}
+          w="full"
+          align="center"
+          justify="center"
+          gap={2}
+          fontSize="xs"
+          color="bpim-muted"
+          transition="colors"
+          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
-          {showAll ? (
-            <>
-              <ChevronUp className="h-4 w-4" /> {t("dashboard.rivals.collapse")}
-            </>
-          ) : (
-            <>
-              <ChevronDown className="h-4 w-4" /> {rivals.length - displayCount} {t("dashboard.rivals.showMore")}
-            </>
-          )}
-        </Button>
+          <Button variant="ghost" onClick={() => setShowAll(!showAll)}>
+            {showAll ? (
+              <>
+                <Box as={ChevronUp} h={4} w={4} />{" "}
+                {t("dashboard.rivals.collapse")}
+              </>
+            ) : (
+              <>
+                <Box as={ChevronDown} h={4} w={4} />{" "}
+                {rivals.length - displayCount} {t("dashboard.rivals.showMore")}
+              </>
+            )}
+          </Button>
+        </Flex>
       )}
     </DashCard>
   );

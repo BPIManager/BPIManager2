@@ -4,6 +4,7 @@ import TowerImportModal from "@/components/partials/modal/TowerImport";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { usePerformance } from "@/hooks/batches/usePerformance";
 import PerformanceView from "./ui";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface Props {
   userId?: string;
@@ -35,9 +36,9 @@ const PerformanceTab = ({
 
   if (isLoading || (!data && !isError)) {
     return (
-      <div className="flex justify-center py-12">
+      <Flex justify="center" py={12}>
         <LoadingSpinner />
-      </div>
+      </Flex>
     );
   }
   if (isError || !data) {

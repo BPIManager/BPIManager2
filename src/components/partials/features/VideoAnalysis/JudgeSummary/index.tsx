@@ -1,7 +1,9 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Analysis } from "@/types/videoAnalysis/analysis";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
-import { cn } from "@/lib/utils";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = { analysis: Analysis };
 
@@ -12,51 +14,120 @@ type Props = { analysis: Analysis };
 export default function JudgeSummary({ analysis }: Props) {
   const { t } = useTranslation();
   const f = analysis.final;
-  const miss = [...analysis.judged.values()].filter((j) => j.judge === "poor").length;
+  const miss = [...analysis.judged.values()].filter(
+    (j) => j.judge === "poor",
+  ).length;
   const items: { label: string; value: number; tone?: string }[] = [
     { label: "PGREAT", value: f.pg },
     { label: "GREAT", value: f.gr, tone: JUDGE_TEXT.gr },
     { label: "GOOD", value: f.gd, tone: JUDGE_TEXT.gd },
     { label: "BAD", value: f.bd, tone: JUDGE_TEXT.bd },
-    { label: t("videoAnalysis.summary.missPoor"), value: miss, tone: JUDGE_TEXT.poor },
-    { label: t("videoAnalysis.summary.emptyPoor"), value: analysis.emptyPoor.length },
+    {
+      label: t("videoAnalysis.summary.missPoor"),
+      value: miss,
+      tone: JUDGE_TEXT.poor,
+    },
+    {
+      label: t("videoAnalysis.summary.emptyPoor"),
+      value: analysis.emptyPoor.length,
+    },
     { label: t("videoAnalysis.summary.missCount"), value: f.bd + f.pr },
   ];
   const timed = f.fast + f.slow;
   return (
-    <section className="flex flex-col gap-5">
-      <dl className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-        <div className="flex flex-col gap-1">
-          <dt className="text-sm text-bpim-muted">{t("videoAnalysis.summary.ex")}</dt>
-          <dd className="font-mono text-5xl font-black tabular-nums">{f.pg * 2 + f.gr}</dd>
-        </div>
-        <div className="grid grid-cols-4 gap-y-4 sm:grid-cols-7">
+    <Flex as="section" direction="col" gap={5}>
+      <Grid
+        as="dl"
+        gap={{ base: 6, lg: 10 }}
+        cols={{ lg: "[auto_minmax(0,1fr)]" }}
+        align={{ lg: "end" }}
+      >
+        <Flex direction="col" gap={1}>
+          <Text as="dt" fontSize="sm" color="bpim-muted">
+            {t("videoAnalysis.summary.ex")}
+          </Text>
+          <Text
+            as="dd"
+            fontFamily="mono"
+            fontSize="5xl"
+            fontWeight="black"
+            tabularNums
+          >
+            {f.pg * 2 + f.gr}
+          </Text>
+        </Flex>
+        <Grid cols={{ base: 4, sm: 7 }} gapY={4}>
           {items.map((it) => (
-            <div key={it.label} className="flex min-w-0 flex-col gap-1 border-l border-bpim-border pl-3">
-              <dt className="truncate text-xs text-bpim-muted">{it.label}</dt>
-              <dd className={cn("font-mono text-xl font-bold tabular-nums", it.tone)}>{it.value}</dd>
-            </div>
+            <Flex
+              key={it.label}
+              minW={0}
+              direction="col"
+              gap={1}
+              borderL
+              borderColor="bpim-border"
+              pl={3}
+            >
+              <Text as="dt" truncate fontSize="xs" color="bpim-muted">
+                {it.label}
+              </Text>
+              <Text
+                as="dd"
+                fontFamily="mono"
+                fontSize="xl"
+                fontWeight="bold"
+                tabularNums
+                className={it.tone}
+              >
+                {it.value}
+              </Text>
+            </Flex>
           ))}
-        </div>
-      </dl>
-      <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between text-sm font-bold">
+        </Grid>
+      </Grid>
+      <Flex direction="col" gap={2}>
+        <Flex
+          align="baseline"
+          justify="between"
+          fontSize="sm"
+          fontWeight="bold"
+        >
           <span className={TIMING_TEXT.fast}>
-            FAST <span className="font-mono tabular-nums">{f.fast}</span>
+            FAST{" "}
+            <Text fontFamily="mono" tabularNums>
+              {f.fast}
+            </Text>
           </span>
           <span className={TIMING_TEXT.slow}>
-            SLOW <span className="font-mono tabular-nums">{f.slow}</span>
+            SLOW{" "}
+            <Text fontFamily="mono" tabularNums>
+              {f.slow}
+            </Text>
           </span>
-        </div>
-        <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-bpim-surface-2" aria-hidden>
+        </Flex>
+        <Flex
+          h={1.5}
+          gap={0.5}
+          overflow="hidden"
+          rounded="full"
+          bg="bpim-surface-2"
+          aria-hidden
+        >
           {timed > 0 && (
             <>
-              <span className={cn("bg-current", TIMING_TEXT.fast)} style={{ flexGrow: f.fast }} />
-              <span className={cn("bg-current", TIMING_TEXT.slow)} style={{ flexGrow: f.slow }} />
+              <Text
+                bg="current"
+                className={TIMING_TEXT.fast}
+                style={{ flexGrow: f.fast }}
+              />
+              <Text
+                bg="current"
+                className={TIMING_TEXT.slow}
+                style={{ flexGrow: f.slow }}
+              />
             </>
           )}
-        </div>
-      </div>
-    </section>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 }

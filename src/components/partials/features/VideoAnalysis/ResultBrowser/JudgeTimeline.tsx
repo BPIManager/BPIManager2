@@ -4,11 +4,18 @@ import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
 import type { JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Judge } from "@/types/videoAnalysis/domain";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
-import { JUDGE_FILL, JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
-import { cn } from "@/lib/utils";
+import {
+  JUDGE_FILL,
+  JUDGE_TEXT,
+  TIMING_TEXT,
+} from "@/constants/theme/judgeColors";
 import TimelineLegend from "./TimelineLegend";
 import TimingEstimateInfo from "./TimingEstimateInfo";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
 const RANGE_MS = 60;
@@ -23,11 +30,19 @@ const TIMING_H = 140;
 const MEASURE_H = 90;
 /** 指の位置からこの距離（px）までのノーツを、ツールチップの対象にする */
 const PICK_PX = 14;
-const JUDGE_NAME: Record<Judge, string> = { pg: "PGREAT", gr: "GREAT", gd: "GOOD", bd: "BAD", poor: "POOR" };
+const JUDGE_NAME: Record<Judge, string> = {
+  pg: "PGREAT",
+  gr: "GREAT",
+  gd: "GOOD",
+  bd: "BAD",
+  poor: "POOR",
+};
 
 type Part = "all" | "scratch" | "keys";
 type Hit = { note: Note; j: JudgedNote; x: number; y: number };
-type Tip = { kind: "note"; hit: Hit; top: number } | { kind: "measure"; i: number };
+type Tip =
+  | { kind: "note"; hit: Hit; top: number }
+  | { kind: "measure"; i: number };
 type Props = {
   chart: Chart;
   judged: Map<number, JudgedNote>;
@@ -37,17 +52,47 @@ type Props = {
   onMeasure: (measure: number) => void;
 };
 
-const yOf = (ms: number) => TIMING_H / 2 + (Math.max(-RANGE_MS, Math.min(RANGE_MS, ms)) / RANGE_MS) * (TIMING_H / 2 - 4);
+const yOf = (ms: number) =>
+  TIMING_H / 2 +
+  (Math.max(-RANGE_MS, Math.min(RANGE_MS, ms)) / RANGE_MS) * (TIMING_H / 2 - 4);
 
 /** グラフの上に重ねる小さな説明。left は横の位置（%）、端では内側に寄せる */
-function Tooltip({ left, top, below, children }: { left: number; top: number; below: boolean; children: ReactNode }) {
+function Tooltip({
+  left,
+  top,
+  below,
+  children,
+}: {
+  left: number;
+  top: number;
+  below: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div
-      className="pointer-events-none absolute z-10 flex w-max max-w-60 flex-col gap-0.5 rounded-lg border border-bpim-border bg-bpim-overlay px-2.5 py-1.5 text-xs shadow-lg"
-      style={{ left: `clamp(4.5rem, ${left}%, calc(100% - 4.5rem))`, top, transform: `translate(-50%, ${below ? "14px" : "calc(-100% - 14px)"})` }}
+    <Flex
+      pointerEvents="none"
+      position="absolute"
+      z={10}
+      w="max"
+      maxW={60}
+      direction="col"
+      gap={0.5}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      bg="bpim-overlay"
+      px={2.5}
+      py={1.5}
+      fontSize="xs"
+      shadow="lg"
+      style={{
+        left: `clamp(4.5rem, ${left}%, calc(100% - 4.5rem))`,
+        top,
+        transform: `translate(-50%, ${below ? "14px" : "calc(-100% - 14px)"})`,
+      }}
     >
       {children}
-    </div>
+    </Flex>
   );
 }
 
@@ -55,32 +100,60 @@ function Tooltip({ left, top, below, children }: { left: number; top: number; be
  * 判定の推移。上は 1 ノーツずつのずれ（上が FAST、下が SLOW）と直近 50 ノーツの平均、
  * 下は小節ごとのノーツ数（灰色の棒）と、その中で失点したノーツ（判定の色で下から積む）。横軸は 2 つで共通
  */
-export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Props) {
+export default function JudgeTimeline({
+  chart,
+  judged,
+  onNote,
+  onMeasure,
+}: Props) {
   const { t, tFormat } = useTranslation();
   const [part, setPart] = useState<Part>("all");
   const [tip, setTip] = useState<Tip | null>(null);
 
   const measures = useMemo(
-    () => Object.keys(chart.measureLens).map(Number).filter((m) => m >= 1).sort((a, b) => a - b),
+    () =>
+      Object.keys(chart.measureLens)
+        .map(Number)
+        .filter((m) => m >= 1)
+        .sort((a, b) => a - b),
     [chart],
   );
-  const slot = useMemo(() => new Map(measures.map((m, i) => [m, i])), [measures]);
+  const slot = useMemo(
+    () => new Map(measures.map((m, i) => [m, i])),
+    [measures],
+  );
 
   const hits = useMemo<Hit[]>(() => {
-    const xOf = (n: Note) => (((slot.get(n.measure) ?? 0) + n.pos / (chart.measureLens[n.measure] ?? 128)) / measures.length) * VIEW_W;
+    const xOf = (n: Note) =>
+      (((slot.get(n.measure) ?? 0) +
+        n.pos / (chart.measureLens[n.measure] ?? 128)) /
+        measures.length) *
+      VIEW_W;
     return chart.notes
-      .filter((n) => (part === "all" ? true : part === "scratch" ? n.lane === 0 : n.lane !== 0))
+      .filter((n) =>
+        part === "all"
+          ? true
+          : part === "scratch"
+            ? n.lane === 0
+            : n.lane !== 0,
+      )
       .flatMap((note) => {
         const j = judged.get(note.index);
-        return j && j.judge !== "poor" ? [{ note, j, x: xOf(note), y: yOf(j.deltaMs) }] : [];
+        return j && j.judge !== "poor"
+          ? [{ note, j, x: xOf(note), y: yOf(j.deltaMs) }]
+          : [];
       });
   }, [chart, judged, part, slot, measures]);
 
   const avgPath = useMemo(() => {
     const pts: string[] = [];
     for (let i = 0, sum = 0; i < hits.length; i++) {
-      sum += hits[i]!.j.deltaMs - (i >= WINDOW ? hits[i - WINDOW]!.j.deltaMs : 0);
-      if (i >= 9) pts.push(`${pts.length ? "L" : "M"}${hits[i]!.x.toFixed(1)} ${yOf(sum / Math.min(i + 1, WINDOW)).toFixed(1)}`);
+      sum +=
+        hits[i]!.j.deltaMs - (i >= WINDOW ? hits[i - WINDOW]!.j.deltaMs : 0);
+      if (i >= 9)
+        pts.push(
+          `${pts.length ? "L" : "M"}${hits[i]!.x.toFixed(1)} ${yOf(sum / Math.min(i + 1, WINDOW)).toFixed(1)}`,
+        );
     }
     return pts.join("");
   }, [hits]);
@@ -89,7 +162,10 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
     const byMeasure = Map.groupBy(chart.notes, (n) => n.measure);
     return measures.map((m) => {
       const notes = byMeasure.get(m) ?? [];
-      const loss = Object.fromEntries(LOSS_ORDER.map((k) => [k, 0])) as Record<Judge, number>;
+      const loss = Object.fromEntries(LOSS_ORDER.map((k) => [k, 0])) as Record<
+        Judge,
+        number
+      >;
       for (const n of notes) {
         const j = judged.get(n.index);
         if (j && j.judge !== "pg") loss[j.judge]++;
@@ -102,7 +178,9 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
   const ticks = measures.filter((m, i) => i === 0 || m % 8 === 0);
 
   // 指の位置にいちばん近いノーツを探す（グラフは横に引き伸ばしているので、実際の px で比べる）
-  const nearest = (e: React.PointerEvent<SVGSVGElement> | React.MouseEvent<SVGSVGElement>) => {
+  const nearest = (
+    e: React.PointerEvent<SVGSVGElement> | React.MouseEvent<SVGSVGElement>,
+  ) => {
     const r = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - r.left;
     const py = e.clientY - r.top;
@@ -129,7 +207,10 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
   };
 
   const delta = useDeltaFormat();
-  const laneName = (l: number) => (l === 0 ? t("videoAnalysis.lane.scratch") : tFormat("videoAnalysis.lane.key", { n: l }));
+  const laneName = (l: number) =>
+    l === 0
+      ? t("videoAnalysis.lane.scratch")
+      : tFormat("videoAnalysis.lane.key", { n: l });
   const parts: [Part, string][] = [
     ["all", t("videoAnalysis.timeline.all")],
     ["scratch", t("videoAnalysis.lane.scratch")],
@@ -139,12 +220,12 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
   const barTip = tip?.kind === "measure" ? bars[tip.i] : null;
 
   return (
-    <section aria-labelledby="va-timeline" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 id="va-timeline" className="text-base font-bold">
+    <Flex as="section" aria-labelledby="va-timeline" direction="col" gap={4}>
+      <Flex wrap="wrap" align="center" justify="between" gap={3}>
+        <Text as="h3" id="va-timeline" fontSize="base" fontWeight="bold">
           {t("videoAnalysis.timeline.title")}
-        </h3>
-        <div className="flex flex-wrap items-center gap-2">
+        </Text>
+        <Flex wrap="wrap" align="center" gap={2}>
           <TimingEstimateInfo />
           <TimelineLegend />
           <SegmentedControl
@@ -154,116 +235,275 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
             onChange={setPart}
             options={parts.map(([value, label]) => ({ value, label }))}
           />
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
-      <div className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 gap-y-1">
-        <div className="flex flex-col justify-between py-1 text-right text-xs text-bpim-muted">
+      <Grid cols="[2.75rem_minmax(0,1fr)]" gapX={2} gapY={1}>
+        <Flex
+          direction="col"
+          justify="between"
+          py={1}
+          textAlign="right"
+          fontSize="xs"
+          color="bpim-muted"
+        >
           <span>FAST</span>
           <span>±0</span>
           <span>SLOW</span>
-        </div>
-        <div className="relative">
-          <svg
-            viewBox={`0 0 ${VIEW_W} ${TIMING_H}`}
-            preserveAspectRatio="none"
-            className={cn("block h-36 w-full rounded-md bg-bpim-surface", noteTip && "cursor-pointer")}
-            role="img"
-            aria-label={t("videoAnalysis.timeline.timingLabel")}
-            onPointerMove={pickNote}
-            onPointerLeave={() => setTip(null)}
-            onClick={clickNote}
+        </Flex>
+        <Box position="relative">
+          <Box
+            asChild
+            display="block"
+            h={36}
+            w="full"
+            rounded="md"
+            bg="bpim-surface"
+            cursor={noteTip ? "pointer" : undefined}
           >
-            <rect x="0" y={yOf(-GR_MS)} width={VIEW_W} height={yOf(GR_MS) - yOf(-GR_MS)} className="fill-bpim-surface-2" />
-            <rect x="0" y={yOf(-PG_MS)} width={VIEW_W} height={yOf(PG_MS) - yOf(-PG_MS)} className="fill-bpim-border" opacity={0.5} />
-            <line x1="0" x2={VIEW_W} y1={yOf(0)} y2={yOf(0)} className="stroke-bpim-muted" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            {hits.map(({ note, j, x, y }) => (
-              <rect key={note.index} x={x - 1} y={y - 1.5} width="2" height="3" className={JUDGE_FILL[j.judge]} opacity={j.judge === "pg" ? 0.35 : 0.95} />
-            ))}
-            {avgPath && <path d={avgPath} fill="none" className="stroke-bpim-text" strokeWidth="2" vectorEffect="non-scaling-stroke" />}
-            {noteTip && (
-              <rect x={noteTip.hit.x - 4} y={noteTip.hit.y - 6} width="8" height="12" fill="none" strokeWidth="1.5" className="stroke-bpim-text" vectorEffect="non-scaling-stroke" />
-            )}
-          </svg>
+            <svg
+              viewBox={`0 0 ${VIEW_W} ${TIMING_H}`}
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={t("videoAnalysis.timeline.timingLabel")}
+              onPointerMove={pickNote}
+              onPointerLeave={() => setTip(null)}
+              onClick={clickNote}
+            >
+              <Box asChild fill="bpim-surface-2">
+                <rect
+                  x="0"
+                  y={yOf(-GR_MS)}
+                  width={VIEW_W}
+                  height={yOf(GR_MS) - yOf(-GR_MS)}
+                />
+              </Box>
+              <Box asChild fill="bpim-border">
+                <rect
+                  x="0"
+                  y={yOf(-PG_MS)}
+                  width={VIEW_W}
+                  height={yOf(PG_MS) - yOf(-PG_MS)}
+                  opacity={0.5}
+                />
+              </Box>
+              <Box asChild stroke="bpim-muted">
+                <line
+                  x1="0"
+                  x2={VIEW_W}
+                  y1={yOf(0)}
+                  y2={yOf(0)}
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </Box>
+              {hits.map(({ note, j, x, y }) => (
+                <rect
+                  key={note.index}
+                  x={x - 1}
+                  y={y - 1.5}
+                  width="2"
+                  height="3"
+                  className={JUDGE_FILL[j.judge]}
+                  opacity={j.judge === "pg" ? 0.35 : 0.95}
+                />
+              ))}
+              {avgPath && (
+                <Box asChild stroke="bpim-text">
+                  <path
+                    d={avgPath}
+                    fill="none"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </Box>
+              )}
+              {noteTip && (
+                <Box asChild stroke="bpim-text">
+                  <rect
+                    x={noteTip.hit.x - 4}
+                    y={noteTip.hit.y - 6}
+                    width="8"
+                    height="12"
+                    fill="none"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </Box>
+              )}
+            </svg>
+          </Box>
           {noteTip && (
-            <Tooltip left={(noteTip.hit.x / VIEW_W) * 100} top={noteTip.top} below={noteTip.top < 64}>
-              <span className="flex gap-2 font-bold">
-                <span className={JUDGE_TEXT[noteTip.hit.j.judge]}>{JUDGE_NAME[noteTip.hit.j.judge]}</span>
-                {(noteTip.hit.j.timing === "fast" || noteTip.hit.j.timing === "slow") && (
-                  <span className={TIMING_TEXT[noteTip.hit.j.timing]}>{noteTip.hit.j.timing.toUpperCase()}</span>
+            <Tooltip
+              left={(noteTip.hit.x / VIEW_W) * 100}
+              top={noteTip.top}
+              below={noteTip.top < 64}
+            >
+              <Flex as="span" gap={2} fontWeight="bold">
+                <span className={JUDGE_TEXT[noteTip.hit.j.judge]}>
+                  {JUDGE_NAME[noteTip.hit.j.judge]}
+                </span>
+                {(noteTip.hit.j.timing === "fast" ||
+                  noteTip.hit.j.timing === "slow") && (
+                  <span className={TIMING_TEXT[noteTip.hit.j.timing]}>
+                    {noteTip.hit.j.timing.toUpperCase()}
+                  </span>
                 )}
-                <span className="font-mono tabular-nums">{delta(noteTip.hit.j.judge, noteTip.hit.j.deltaMs)}</span>
-              </span>
-              <span className="flex gap-2 text-bpim-muted">
-                <span>{tFormat("videoAnalysis.timeline.measure", { n: noteTip.hit.note.measure })}</span>
+                <Text fontFamily="mono" tabularNums>
+                  {delta(noteTip.hit.j.judge, noteTip.hit.j.deltaMs)}
+                </Text>
+              </Flex>
+              <Flex as="span" gap={2} color="bpim-muted">
+                <span>
+                  {tFormat("videoAnalysis.timeline.measure", {
+                    n: noteTip.hit.note.measure,
+                  })}
+                </span>
                 <span>{laneName(noteTip.hit.note.lane)}</span>
-              </span>
+              </Flex>
             </Tooltip>
           )}
-        </div>
+        </Box>
 
-        <div className="flex flex-col justify-end pb-0.5 text-right text-xs text-bpim-muted">{t("videoAnalysis.timeline.notes")}</div>
-        <div className="relative">
-          <svg
-            viewBox={`0 0 ${VIEW_W} ${MEASURE_H}`}
-            preserveAspectRatio="none"
-            className="block h-24 w-full cursor-pointer"
-            role="img"
-            aria-label={t("videoAnalysis.timeline.measureLabel")}
-            onPointerLeave={() => setTip(null)}
-          >
-            {bars.map((b, i) => {
-              const x = i * bw + bw * 0.12;
-              const w = bw * 0.76;
-              const unit = (MEASURE_H - 2) / maxNotes;
-              let y = MEASURE_H;
-              return (
-                <g key={b.m} onPointerEnter={() => setTip({ kind: "measure", i })} onClick={() => onMeasure(b.m)}>
-                  <rect x={i * bw} y="0" width={bw} height={MEASURE_H} fill="transparent" />
-                  <rect x={x} y={MEASURE_H - b.notes * unit} width={w} height={b.notes * unit} className={tip?.kind === "measure" && tip.i === i ? "fill-bpim-muted" : "fill-bpim-border"} />
-                  {LOSS_ORDER.map((k) => {
-                    const n = b.loss[k];
-                    if (!n) return null;
-                    const h = Math.max(n * unit, 2);
-                    y -= h;
-                    return <rect key={k} x={x} y={y} width={w} height={h} className={JUDGE_FILL[k]} />;
-                  })}
-                </g>
-              );
-            })}
-          </svg>
+        <Flex
+          direction="col"
+          justify="end"
+          pb={0.5}
+          textAlign="right"
+          fontSize="xs"
+          color="bpim-muted"
+        >
+          {t("videoAnalysis.timeline.notes")}
+        </Flex>
+        <Box position="relative">
+          <Box asChild display="block" h={24} w="full" cursor="pointer">
+            <svg
+              viewBox={`0 0 ${VIEW_W} ${MEASURE_H}`}
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={t("videoAnalysis.timeline.measureLabel")}
+              onPointerLeave={() => setTip(null)}
+            >
+              {bars.map((b, i) => {
+                const x = i * bw + bw * 0.12;
+                const w = bw * 0.76;
+                const unit = (MEASURE_H - 2) / maxNotes;
+                let y = MEASURE_H;
+                return (
+                  <g
+                    key={b.m}
+                    onPointerEnter={() => setTip({ kind: "measure", i })}
+                    onClick={() => onMeasure(b.m)}
+                  >
+                    <rect
+                      x={i * bw}
+                      y="0"
+                      width={bw}
+                      height={MEASURE_H}
+                      fill="transparent"
+                    />
+                    <Box
+                      asChild
+                      fill={
+                        tip?.kind === "measure" && tip.i === i
+                          ? "bpim-muted"
+                          : "bpim-border"
+                      }
+                    >
+                      <rect
+                        x={x}
+                        y={MEASURE_H - b.notes * unit}
+                        width={w}
+                        height={b.notes * unit}
+                      />
+                    </Box>
+                    {LOSS_ORDER.map((k) => {
+                      const n = b.loss[k];
+                      if (!n) return null;
+                      const h = Math.max(n * unit, 2);
+                      y -= h;
+                      return (
+                        <rect
+                          key={k}
+                          x={x}
+                          y={y}
+                          width={w}
+                          height={h}
+                          className={JUDGE_FILL[k]}
+                        />
+                      );
+                    })}
+                  </g>
+                );
+              })}
+            </svg>
+          </Box>
           {barTip && tip?.kind === "measure" && (
-            <Tooltip left={((tip.i + 0.5) / measures.length) * 100} top={0} below={false}>
-              <span className="flex gap-2 font-bold">
-                <span>{tFormat("videoAnalysis.timeline.measure", { n: barTip.m })}</span>
-                <span className="font-mono font-normal text-bpim-muted tabular-nums">{tFormat("videoAnalysis.song.notes", { n: barTip.notes })}</span>
-              </span>
+            <Tooltip
+              left={((tip.i + 0.5) / measures.length) * 100}
+              top={0}
+              below={false}
+            >
+              <Flex as="span" gap={2} fontWeight="bold">
+                <span>
+                  {tFormat("videoAnalysis.timeline.measure", { n: barTip.m })}
+                </span>
+                <Text
+                  fontFamily="mono"
+                  fontWeight="normal"
+                  color="bpim-muted"
+                  tabularNums
+                >
+                  {tFormat("videoAnalysis.song.notes", { n: barTip.notes })}
+                </Text>
+              </Flex>
               {LOSS_ORDER.some((k) => barTip.loss[k]) ? (
-                <span className="flex flex-wrap gap-x-2.5">
+                <Flex as="span" wrap="wrap" gapX={2.5}>
                   {[...LOSS_ORDER].reverse().map((k) =>
                     barTip.loss[k] ? (
                       <span key={k} className={JUDGE_TEXT[k]}>
-                        {k === "poor" ? t("videoAnalysis.summary.missPoor") : JUDGE_NAME[k]} <span className="font-mono tabular-nums">{barTip.loss[k]}</span>
+                        {k === "poor"
+                          ? t("videoAnalysis.summary.missPoor")
+                          : JUDGE_NAME[k]}{" "}
+                        <Text fontFamily="mono" tabularNums>
+                          {barTip.loss[k]}
+                        </Text>
                       </span>
                     ) : null,
                   )}
-                </span>
+                </Flex>
               ) : (
-                <span className="text-bpim-muted">{t("videoAnalysis.timeline.noLoss")}</span>
+                <Text color="bpim-muted">
+                  {t("videoAnalysis.timeline.noLoss")}
+                </Text>
               )}
             </Tooltip>
           )}
-        </div>
+        </Box>
 
         <span aria-hidden />
-        <div className="relative h-4 font-mono text-xs text-bpim-muted" aria-hidden>
+        <Box
+          position="relative"
+          h={4}
+          fontFamily="mono"
+          fontSize="xs"
+          color="bpim-muted"
+          aria-hidden
+        >
           {ticks.map((m) => (
-            <span key={m} className="absolute -translate-x-1/2" style={{ left: `${(((slot.get(m) ?? 0) + 0.5) / measures.length) * 100}%` }}>
+            <Text
+              key={m}
+              position="absolute"
+              translateX="-1/2"
+              style={{
+                left: `${(((slot.get(m) ?? 0) + 0.5) / measures.length) * 100}%`,
+              }}
+            >
               {m}
-            </span>
+            </Text>
           ))}
-        </div>
-      </div>
-    </section>
+        </Box>
+      </Grid>
+    </Flex>
   );
 }

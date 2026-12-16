@@ -20,6 +20,9 @@ import type {
 } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const ITEM_SIZE = 58;
 
@@ -217,10 +220,13 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleRowClick = useCallback((userId: string) => {
-    setSelectedUserId(userId);
-    setIsModalOpen(true);
-  }, [setSelectedUserId, setIsModalOpen]);
+  const handleRowClick = useCallback(
+    (userId: string) => {
+      setSelectedUserId(userId);
+      setIsModalOpen(true);
+    },
+    [setSelectedUserId, setIsModalOpen],
+  );
 
   const rowProps: RowData = useMemo(
     () => ({ rankings: sortedRankings, onRowClick: handleRowClick }),
@@ -228,117 +234,180 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   );
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <label className="text-xs font-bold text-bpim-muted">
+    <Flex direction="col" gap={3}>
+      <Flex direction="col" gap={1}>
+        <Text as="label" fontSize="xs" fontWeight="bold" color="bpim-muted">
           Period
-        </label>
+        </Text>
         <SegmentedControl
           fullWidth
           label="Period"
           value={period}
           onChange={handlePeriodChange}
-          options={PERIODS.map((p) => ({ value: p.value, label: translate(p.labelKey) }))}
+          options={PERIODS.map((p) => ({
+            value: p.value,
+            label: translate(p.labelKey),
+          }))}
         />
-      </div>
+      </Flex>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-xs font-bold text-bpim-muted">
+      <Flex direction="col" gap={1}>
+        <Text as="label" fontSize="xs" fontWeight="bold" color="bpim-muted">
           Type
-        </label>
+        </Text>
         <SegmentedControl
           fullWidth
           label="Type"
           value={towerType}
           onChange={handleTypeChange}
-          options={TOWER_TYPES.map((t) => ({ value: t.value, label: translate(t.labelKey) }))}
+          options={TOWER_TYPES.map((t) => ({
+            value: t.value,
+            label: translate(t.labelKey),
+          }))}
         />
-      </div>
+      </Flex>
 
-      <div className="flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
-          aria-label={translate("common.pagination.prev")}
-          onClick={handlePrev}
+      <Flex align="center" gap={2}>
+        <Box
+          asChild
+          h={8}
+          w={8}
+          shrink={0}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/40"
         >
-          <ChevronLeft className="h-4 w-4" />
-        </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={translate("common.pagination.prev")}
+            onClick={handlePrev}
+          >
+            <Box as={ChevronLeft} h={4} w={4} />
+          </Button>
+        </Box>
 
-        <div className="flex-1 flex items-center justify-center">
+        <Flex flex={1} align="center" justify="center">
           {period === "day" ? (
-            <input
-              type="date"
-              value={selectedDate}
-              max={today}
-              onChange={(e) => handleDateChange(e.target.value)}
-              className="w-full rounded-md border border-bpim-border bg-bpim-surface-2/40 px-2 py-1 text-center text-xs font-bold text-bpim-text focus:outline-none focus:ring-1 focus:ring-bpim-primary"
-            />
+            <Box
+              asChild
+              w="full"
+              rounded="md"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/40"
+              px={2}
+              py={1}
+              textAlign="center"
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-text"
+              _focus={{ outline: "none", ring: 1, ringColor: "bpim-primary" }}
+            >
+              <input
+                type="date"
+                value={selectedDate}
+                max={today}
+                onChange={(e) => handleDateChange(e.target.value)}
+              />
+            </Box>
           ) : (
-            <span className="text-xs font-bold text-bpim-text">{label}</span>
+            <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+              {label}
+            </Text>
           )}
-        </div>
+        </Flex>
 
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-8 w-8 shrink-0 border-bpim-border bg-bpim-surface-2/40"
-          aria-label={translate("common.pagination.next")}
-          onClick={handleNext}
-          disabled={isNextDisabled(period, selectedDate)}
+        <Box
+          asChild
+          h={8}
+          w={8}
+          shrink={0}
+          borderColor="bpim-border"
+          bg="bpim-surface-2/40"
         >
-          <ChevronRight className="h-4 w-4" />
-        </Button>
-      </div>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={translate("common.pagination.next")}
+            onClick={handleNext}
+            disabled={isNextDisabled(period, selectedDate)}
+          >
+            <Box as={ChevronRight} h={4} w={4} />
+          </Button>
+        </Box>
+      </Flex>
 
       {selfRank > 0 && (
-        <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-md text-bpim-muted">
+        <Box
+          rounded="xl"
+          border
+          borderColor="bpim-muted/20"
+          bg="bpim-overlay/40"
+          p={4}
+          shadow="sm"
+        >
+          <Flex align="center" justify="between">
+            <Text as="p" color="bpim-muted">
               {translate("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {translate("ranking.selfRank.people")}
-            </p>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            </Text>
+            <Box textAlign="right">
+              <Text fontSize="xs" color="bpim-muted">
                 {translate("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{selfRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Box
+                fontFamily="mono"
+                fontSize="xl"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                <Text color="bpim-primary">{selfRank}</Text>
+                <Text ml={0.5} fontSize="sm">
                   {translate("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Text>
+              </Box>
+            </Box>
+          </Flex>
+        </Box>
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-13 w-full rounded-lg" />
+            <Box asChild key={i} h={13} w="full" rounded="lg">
+              <Skeleton />
+            </Box>
           ))}
-        </div>
+        </Flex>
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : sortedRankings.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-bpim-border py-12 text-sm text-bpim-muted">
+        <Flex
+          align="center"
+          justify="center"
+          rounded="xl"
+          border
+          borderColor="bpim-border"
+          py={12}
+          fontSize="sm"
+          color="bpim-muted"
+        >
           {translate("towerRanking.noData")}
-        </div>
+        </Flex>
       ) : (
-        <List
-          listRef={listRef}
-          rowComponent={VirtualRow}
-          rowCount={sortedRankings.length}
-          rowHeight={ITEM_SIZE}
-          rowProps={rowProps}
-          defaultHeight={500}
-          overscanCount={5}
-          className="rounded-xl border border-bpim-border"
-          style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
-        />
+        <Box asChild rounded="xl" border borderColor="bpim-border">
+          <List
+            listRef={listRef}
+            rowComponent={VirtualRow}
+            rowCount={sortedRankings.length}
+            rowHeight={ITEM_SIZE}
+            rowProps={rowProps}
+            defaultHeight={500}
+            overscanCount={5}
+            style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
+          />
+        </Box>
       )}
 
       {selectedUserId && (
@@ -349,7 +418,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           viewerRadar={data?.viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

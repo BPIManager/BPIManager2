@@ -16,6 +16,7 @@ import RadarSection from "./RadarSection";
 import ScoreFilterSection from "./ScoreFilterSection";
 import MissCountSection from "./MissCountSection";
 import PlayStateSection from "./PlayStateSection";
+import Box from "@/components/ui/complex/box/box";
 
 const EMPTY_PARAMS: FilterParamsFrontend = {
   bpmMin: undefined,
@@ -77,7 +78,9 @@ const AdvancedFilterModalBody = ({
             size="sm"
             onClick={() =>
               setLocalParams(
-                withPlayState ? { ...EMPTY_PARAMS, isMyPlayed: undefined } : EMPTY_PARAMS,
+                withPlayState
+                  ? { ...EMPTY_PARAMS, isMyPlayed: undefined }
+                  : EMPTY_PARAMS,
               )
             }
           >
@@ -89,52 +92,66 @@ const AdvancedFilterModalBody = ({
         </>
       }
     >
-        {withPlayState && (
-          <>
-            <PlayStateSection
-              isMyPlayed={localParams.isMyPlayed}
-              onChange={updateLocal}
-            />
-            <Separator className="bg-bpim-surface-2/60" />
-          </>
-        )}
-        <BpmSection
-          bpmMin={localParams.bpmMin}
-          bpmMax={localParams.bpmMax}
-          isSofran={localParams.isSofran}
-          excludeSofran={localParams.excludeSofran}
-          withExcludeSofran
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <ClearStateSection
-          clearStates={localParams.clearStates}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <DateSection
-          since={localParams.since}
-          until={localParams.until}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <VersionSection versions={localParams.versions} onChange={updateLocal} />
-        <Separator className="bg-bpim-surface-2/60" />
-        <RadarSection
-          radarCategories={localParams.radarCategories}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <ScoreFilterSection
-          scoreFilters={localParams.scoreFilters}
-          onChange={updateLocal}
-        />
-        <Separator className="bg-bpim-surface-2/60" />
-        <MissCountSection
-          missCountMin={localParams.missCountMin}
-          missCountMax={localParams.missCountMax}
-          onChange={updateLocal}
-        />
+      {withPlayState && (
+        <>
+          <PlayStateSection
+            isMyPlayed={localParams.isMyPlayed}
+            onChange={updateLocal}
+          />
+          <Box asChild bg="bpim-surface-2/60">
+            <Separator />
+          </Box>
+        </>
+      )}
+      <BpmSection
+        bpmMin={localParams.bpmMin}
+        bpmMax={localParams.bpmMax}
+        isSofran={localParams.isSofran}
+        excludeSofran={localParams.excludeSofran}
+        withExcludeSofran
+        onChange={updateLocal}
+      />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <ClearStateSection
+        clearStates={localParams.clearStates}
+        onChange={updateLocal}
+      />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <DateSection
+        since={localParams.since}
+        until={localParams.until}
+        onChange={updateLocal}
+      />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <VersionSection versions={localParams.versions} onChange={updateLocal} />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <RadarSection
+        radarCategories={localParams.radarCategories}
+        onChange={updateLocal}
+      />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <ScoreFilterSection
+        scoreFilters={localParams.scoreFilters}
+        onChange={updateLocal}
+      />
+      <Box asChild bg="bpim-surface-2/60">
+        <Separator />
+      </Box>
+      <MissCountSection
+        missCountMin={localParams.missCountMin}
+        missCountMax={localParams.missCountMax}
+        onChange={updateLocal}
+      />
     </ResponsiveSheet>
   );
 };

@@ -13,6 +13,10 @@ import type { TicketCardState } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketSongResult, TicketSortKey } from "@/types/tickets";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 function sortItems(
   items: TicketSongResult[],
@@ -41,7 +45,12 @@ interface TicketCardProps {
   onOpenChart: (target: ChartTarget) => void;
 }
 
-function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCardProps) {
+function TicketCard({
+  state,
+  onLoadMore,
+  onSortChange,
+  onOpenChart,
+}: TicketCardProps) {
   const { t } = useTranslation();
   const { result, sortKey, isLoadingMore, allItems, hasMore } = state;
   const sorted = sortItems(allItems, sortKey);
@@ -54,86 +63,124 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
 
   const today = new Date();
   const expiry = new Date(result.expiresAt.replace(/\//g, "-"));
-  const daysLeft = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  const daysLeft = Math.ceil(
+    (expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
+  );
 
   return (
-    <DashCard className="flex flex-col gap-4">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-sm font-bold text-bpim-text">
-              #{result.ticketId}
-            </span>
-            <span className="text-xs text-bpim-muted">{result.side}</span>
-            <Badge
-              variant="outline"
-              className={`text-2xs px-1.5 py-0 ${daysLeft <= 7 ? "border-red-500/50 text-red-400" : "border-bpim-border text-bpim-muted"}`}
-            >
-              {result.expiresAt} {t("tickets.expiresUntil")}
-              {daysLeft > 0 && daysLeft <= 30 && ` (${t("tickets.daysLeftPre")}${daysLeft}${t("tickets.daysLeftSuf")})`}
-            </Badge>
-          </div>
-          {result.totalBpi != null && (
-            <span className="text-xs text-bpim-muted">
-              {t("tickets.currentTotalBpi")}{" "}
-              <span className="font-mono font-bold text-bpim-text">
-                {result.totalBpi.toFixed(2)}
-              </span>
-            </span>
-          )}
-        </div>
+    <Flex asChild direction="col" gap={4}>
+      <DashCard>
+        <Flex align="center" justify="between" wrap="wrap" gap={3}>
+          <Flex direction="col" gap={1}>
+            <Flex align="center" gap={2} wrap="wrap">
+              <Text
+                fontFamily="mono"
+                fontSize="sm"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                #{result.ticketId}
+              </Text>
+              <Text fontSize="xs" color="bpim-muted">
+                {result.side}
+              </Text>
+              <Box
+                asChild
+                fontSize="2xs"
+                px={1.5}
+                py={0}
+                borderColor={daysLeft <= 7 ? "red-500/50" : "bpim-border"}
+                color={daysLeft <= 7 ? "red-400" : "bpim-muted"}
+              >
+                <Badge variant="outline">
+                  {result.expiresAt} {t("tickets.expiresUntil")}
+                  {daysLeft > 0 &&
+                    daysLeft <= 30 &&
+                    ` (${t("tickets.daysLeftPre")}${daysLeft}${t("tickets.daysLeftSuf")})`}
+                </Badge>
+              </Box>
+            </Flex>
+            {result.totalBpi != null && (
+              <Text fontSize="xs" color="bpim-muted">
+                {t("tickets.currentTotalBpi")}{" "}
+                <Text fontFamily="mono" fontWeight="bold" color="bpim-text">
+                  {result.totalBpi.toFixed(2)}
+                </Text>
+              </Text>
+            )}
+          </Flex>
 
-        <Select
-          value={sortKey}
-          onValueChange={(v) => onSortChange(result.ticketId, v as TicketSortKey)}
-        >
-          <SelectTrigger className="w-44 h-8 text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {SORT_OPTIONS.map((o) => (
-              <SelectItem key={o.value} value={o.value} className="text-xs">
-                {o.label}
-              </SelectItem>
+          <Select
+            value={sortKey}
+            onValueChange={(v) =>
+              onSortChange(result.ticketId, v as TicketSortKey)
+            }
+          >
+            <Box asChild w={44} h={8} fontSize="xs">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
+              {SORT_OPTIONS.map((o) => (
+                <Box asChild key={o.value} fontSize="xs">
+                  <SelectItem value={o.value}>{o.label}</SelectItem>
+                </Box>
+              ))}
+            </SelectContent>
+          </Select>
+        </Flex>
+
+        {sorted.length === 0 ? (
+          <Text
+            as="p"
+            fontSize="sm"
+            color="bpim-muted"
+            textAlign="center"
+            py={6}
+          >
+            {t("tickets.noSongData")}
+          </Text>
+        ) : (
+          <Grid cols={{ base: 1, sm: 2, xl: 3 }} gap={3}>
+            {sorted.map((song) => (
+              <SongCard
+                key={song.songId}
+                song={song}
+                totalBpi={result.totalBpi}
+                votePattern={result.pattern}
+                onOpenChart={
+                  song.textage
+                    ? () =>
+                        onOpenChart({
+                          songId: song.songId,
+                          title: song.title,
+                          difficulty: song.difficulty,
+                          textage: song.textage!,
+                          element: song.focusElement ?? undefined,
+                          ticket: result.ticketId,
+                        })
+                    : undefined
+                }
+              />
             ))}
-          </SelectContent>
-        </Select>
-      </div>
+          </Grid>
+        )}
 
-      {sorted.length === 0 ? (
-        <p className="text-sm text-bpim-muted text-center py-6">
-          {t("tickets.noSongData")}
-        </p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-          {sorted.map((song) => (
-            <SongCard
-              key={song.songId}
-              song={song}
-              totalBpi={result.totalBpi}
-              votePattern={result.pattern}
-              onOpenChart={
-                song.textage
-                  ? () => onOpenChart({ songId: song.songId, title: song.title, difficulty: song.difficulty, textage: song.textage!, element: song.focusElement ?? undefined, ticket: result.ticketId })
-                  : undefined
-              }
-            />
-          ))}
-        </div>
-      )}
-
-      {hasMore && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="self-center"
-          disabled={isLoadingMore}
-          onClick={() => onLoadMore(result.ticketId)}
-        >
-          {isLoadingMore ? t("tickets.loadingMore") : t("tickets.loadMore")}
-        </Button>
-      )}
-    </DashCard>
+        {hasMore && (
+          <Box asChild self="center">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isLoadingMore}
+              onClick={() => onLoadMore(result.ticketId)}
+            >
+              {isLoadingMore ? t("tickets.loadingMore") : t("tickets.loadMore")}
+            </Button>
+          </Box>
+        )}
+      </DashCard>
+    </Flex>
   );
 }
 

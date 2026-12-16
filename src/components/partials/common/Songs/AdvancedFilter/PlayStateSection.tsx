@@ -6,6 +6,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { SCORE_LIST_DEFAULT_PLAY_STATE } from "@/utils/songs/playState";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface Props {
   /** true=プレイ済みのみ / false=未プレイのみ / null=すべて / undefined=既定 */
@@ -15,7 +16,11 @@ interface Props {
 
 type PlayStateKey = "all" | "played" | "unplayed";
 
-const OPTIONS: { key: PlayStateKey; value: boolean | null; label: TranslationKey }[] = [
+const OPTIONS: {
+  key: PlayStateKey;
+  value: boolean | null;
+  label: TranslationKey;
+}[] = [
   { key: "all", value: null, label: "filter.playState.all" },
   { key: "played", value: true, label: "filter.playState.played" },
   { key: "unplayed", value: false, label: "filter.playState.unplayed" },
@@ -26,7 +31,7 @@ const PlayStateSection = ({ isMyPlayed, onChange }: Props) => {
   const current =
     isMyPlayed === undefined ? SCORE_LIST_DEFAULT_PLAY_STATE : isMyPlayed;
   return (
-    <section className="flex flex-col gap-3">
+    <Flex as="section" direction="col" gap={3}>
       <SectionTitle>{t("filter.playState")}</SectionTitle>
       <SegmentedControl
         label={t("filter.playState")}
@@ -36,7 +41,7 @@ const PlayStateSection = ({ isMyPlayed, onChange }: Props) => {
         }
         options={OPTIONS.map((o) => ({ value: o.key, label: t(o.label) }))}
       />
-    </section>
+    </Flex>
   );
 };
 

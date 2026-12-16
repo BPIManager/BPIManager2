@@ -7,8 +7,10 @@ import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { getLampClass } from "@/components/partials/common/Table/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
-import { cn } from "@/lib/utils";
 import type { SongWithScore } from "@/types/songs/score";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const PanelMessage = ({
   icon,
@@ -17,10 +19,17 @@ export const PanelMessage = ({
   icon?: ReactNode;
   children: ReactNode;
 }) => (
-  <div className="flex items-center justify-center gap-2 p-6 text-sm text-bpim-muted">
+  <Flex
+    align="center"
+    justify="center"
+    gap={2}
+    p={6}
+    fontSize="sm"
+    color="bpim-muted"
+  >
     {icon}
     {children}
-  </div>
+  </Flex>
 );
 
 type Row = SongWithScore & { remaining: number };
@@ -34,50 +43,95 @@ const SavedComparisonRow = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div
+    <Flex
       {...clickableProps(onClick)}
-      className={cn(
-        "group relative flex cursor-pointer items-center justify-between gap-3 border-b border-bpim-border p-3 pl-4 transition-colors duration-200",
-        "hover:bg-bpim-overlay/50",
-      )}
+      group
+      position="relative"
+      cursor="pointer"
+      align="center"
+      justify="between"
+      gap={3}
+      borderB
+      borderColor="bpim-border"
+      p={3}
+      pl={4}
+      transition="colors"
+      duration={200}
+      _hover={{ bg: "bpim-overlay/50" }}
     >
-      <div className={cn("absolute inset-y-0 left-0 z-10 w-1", getLampClass(row.clearState))} />
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-sm font-bold tracking-tight text-bpim-text">
+      <Box
+        position="absolute"
+        insetY={0}
+        left={0}
+        z={10}
+        w={1}
+        className={getLampClass(row.clearState)}
+      />
+      <Flex minW={0} direction="col" gap={0.5}>
+        <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
           {row.title}
-        </span>
-        <div className="flex items-center gap-1.5">
-          <Badge
-            className={cn(
-              "flex h-3.5 items-center rounded-sm border-none px-1 text-2xs text-white",
-              diffColors[row.difficulty] || "bg-bpim-surface-2",
-            )}
+        </Text>
+        <Flex align="center" gap={1.5}>
+          <Flex
+            asChild
+            h={3.5}
+            align="center"
+            rounded="sm"
+            borderStyle="none"
+            px={1}
+            fontSize="2xs"
+            color="white"
+            bg={!diffColors[row.difficulty] ? "bpim-surface-2" : undefined}
           >
-            {String(row.difficulty).charAt(0).toUpperCase()}
-          </Badge>
-          <span className="text-2xs font-bold text-bpim-muted">
+            <Badge className={diffColors[row.difficulty]}>
+              {String(row.difficulty).charAt(0).toUpperCase()}
+            </Badge>
+          </Flex>
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
             ☆{row.difficultyLevel}
-          </span>
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center gap-4 font-mono">
-        <div className="flex flex-col items-end">
-          <span className="text-2xs font-bold leading-none text-bpim-subtle">EX</span>
-          <span className="text-sm font-bold leading-tight text-bpim-text">
+          </Text>
+        </Flex>
+      </Flex>
+      <Flex shrink={0} align="center" gap={4} fontFamily="mono">
+        <Flex direction="col" align="end">
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            leading="none"
+            color="bpim-subtle"
+          >
+            EX
+          </Text>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            leading="tight"
+            color="bpim-text"
+          >
             {row.exScore}
-          </span>
-        </div>
-        <div className="flex flex-col items-end">
-          <span className="text-2xs font-bold leading-none text-bpim-warning">
+          </Text>
+        </Flex>
+        <Flex direction="col" align="end">
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            leading="none"
+            color="bpim-warning"
+          >
             {t("dashboard.ranking.toBeat")}
-          </span>
-          <span className="text-sm font-bold leading-tight text-bpim-warning">
+          </Text>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            leading="tight"
+            color="bpim-warning"
+          >
             {row.remaining}
             {t("dashboard.ranking.scoreUnit")}
-          </span>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 
@@ -98,26 +152,51 @@ export const SavedComparisonList = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex max-h-125 flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-      <div className="sticky top-0 z-20 border-b border-bpim-border bg-bpim-surface-1/60 backdrop-blur-sm px-3 py-1.5 text-2xs font-bold text-bpim-subtle flex items-center justify-between gap-2">
-        <span className="min-w-0 truncate">
+    <Flex maxH={125} direction="col" overflowY="auto">
+      <Flex
+        position="sticky"
+        top={0}
+        z={20}
+        borderB
+        borderColor="bpim-border"
+        backdropBlur="sm"
+        px={3}
+        py={1.5}
+        fontSize="2xs"
+        fontWeight="bold"
+        color="bpim-subtle"
+        align="center"
+        justify="between"
+        gap={2}
+      >
+        <Text minW={0} truncate>
           {t("dashboard.ranking.savedTarget")}
-          <span className="ml-1 text-bpim-text">{label}</span>
-        </span>
-        <Link
-          href={href}
-          className="flex shrink-0 items-center gap-0.5 text-bpim-primary hover:underline"
+          <Text ml={1} color="bpim-text">
+            {label}
+          </Text>
+        </Text>
+        <Flex
+          asChild
+          shrink={0}
+          align="center"
+          gap={0.5}
+          color="bpim-primary"
+          _hover={{ underline: true }}
         >
-          {t("dashboard.ranking.openCompare")}
-          <ChevronRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
+          <Link href={href}>
+            {t("dashboard.ranking.openCompare")}
+            <Box as={ChevronRight} h={3.5} w={3.5} />
+          </Link>
+        </Flex>
+      </Flex>
       {isLoading ? (
-        <div className="flex flex-col gap-2 p-3">
+        <Flex direction="col" gap={2} p={3}>
           {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-10 w-full" />
+            <Box asChild key={i} h={10} w="full">
+              <Skeleton />
+            </Box>
           ))}
-        </div>
+        </Flex>
       ) : isError ? (
         <PanelMessage>{t("analytics.saved.toastError")}</PanelMessage>
       ) : rows.length === 0 ? (
@@ -131,6 +210,6 @@ export const SavedComparisonList = ({
           />
         ))
       )}
-    </div>
+    </Flex>
   );
 };

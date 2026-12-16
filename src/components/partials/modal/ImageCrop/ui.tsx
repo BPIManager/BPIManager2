@@ -16,6 +16,9 @@ import { toast } from "sonner";
 import { Upload } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   uid: string;
@@ -24,12 +27,7 @@ interface Props {
   onSuccess: (url: string) => void;
 }
 
-const ImageUploadModal = ({
-  uid,
-  isOpen,
-  onClose,
-  onSuccess,
-}: Props) => {
+const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
   const { t } = useTranslation();
   const [imgSrc, setImgSrc] = useState("");
   const [crop, setCrop] = useState<Crop>();
@@ -124,78 +122,106 @@ const ImageUploadModal = ({
       footer={
         <>
           {imgSrc && !isUploading && (
-            <Button
-              variant="secondary"
-              onClick={clearSelection}
-              className="h-9"
-            >
-              {t("imageCrop.reselect")}
-            </Button>
+            <Box asChild h={9}>
+              <Button variant="secondary" onClick={clearSelection}>
+                {t("imageCrop.reselect")}
+              </Button>
+            </Box>
           )}
-          <Button
-            variant="ghost"
-            onClick={handleClose}
-            disabled={isUploading}
-            className="h-9 text-bpim-muted"
-          >
-            {t("common.cancel")}
-          </Button>
-          {imgSrc && (
+          <Box asChild h={9} color="bpim-muted">
             <Button
-              onClick={handleUpload}
+              variant="ghost"
+              onClick={handleClose}
               disabled={isUploading}
-              className="h-9 min-w-20 bg-bpim-primary hover:bg-bpim-primary"
             >
-              {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
+              {t("common.cancel")}
             </Button>
+          </Box>
+          {imgSrc && (
+            <Box
+              asChild
+              h={9}
+              minW={20}
+              bg="bpim-primary"
+              _hover={{ bg: "bpim-primary" }}
+            >
+              <Button onClick={handleUpload} disabled={isUploading}>
+                {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
+              </Button>
+            </Box>
           )}
         </>
       }
     >
-
-        <div className="flex flex-col items-center justify-center gap-4 py-4">
-          {!imgSrc ? (
-            <>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-bpim-border bg-bpim-surface-2/60 p-12 transition-colors hover:bg-bpim-overlay"
-              >
-                <Upload className="h-8 w-8 text-bpim-muted" />
-                <span className="text-sm text-bpim-muted font-bold">
-                  {t("imageCrop.clickToSelect")}
-                </span>
-              </button>
+      <Flex direction="col" align="center" justify="center" gap={4} py={4}>
+        {!imgSrc ? (
+          <>
+            <Flex
+              as="button"
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              w="full"
+              cursor="pointer"
+              direction="col"
+              align="center"
+              justify="center"
+              gap={3}
+              rounded="xl"
+              border={2}
+              borderStyle="dashed"
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={12}
+              transition="colors"
+              _hover={{ bg: "bpim-overlay" }}
+            >
+              <Box as={Upload} h={8} w={8} color="bpim-muted" />
+              <Text fontSize="sm" color="bpim-muted" fontWeight="bold">
+                {t("imageCrop.clickToSelect")}
+              </Text>
+            </Flex>
+            <Box asChild display="hidden">
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 onChange={onSelectFile}
-                className="hidden"
               />
-            </>
-          ) : (
-            <div className="relative max-h-100 w-full overflow-hidden rounded-lg bg-bpim-bg/50 border border-bpim-border">
+            </Box>
+          </>
+        ) : (
+          <Box
+            position="relative"
+            maxH={100}
+            w="full"
+            overflow="hidden"
+            rounded="lg"
+            bg="bpim-bg/50"
+            border
+            borderColor="bpim-border"
+          >
+            <Box asChild mx="auto">
               <ReactCrop
                 data-vaul-no-drag
                 crop={crop}
                 onChange={(c) => setCrop(c)}
                 aspect={1}
                 circularCrop
-                className="mx-auto"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
-                <img
-                  ref={imgRef}
-                  alt="Crop preview"
-                  src={imgSrc}
-                  onLoad={onImageLoad}
-                  className="max-h-100 object-contain"
-                />
+                <Box asChild maxH={100} objectFit="contain">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
+                  <img
+                    ref={imgRef}
+                    alt="Crop preview"
+                    src={imgSrc}
+                    onLoad={onImageLoad}
+                  />
+                </Box>
               </ReactCrop>
-            </div>
-          )}
-        </div>
+            </Box>
+          </Box>
+        )}
+      </Flex>
     </ResponsiveSheet>
   );
 };

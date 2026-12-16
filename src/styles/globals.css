@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./box-safelist.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @plugin "tailwindcss-animate";
@@ -1054,5 +1055,16 @@ body {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(.element-preview, .element-preview-host):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
     animation-play-state: running;
+  }
+}
+
+/* 横スクロールの細いスクロールバー（WebKit 系） */
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: var(--color-bpim-overlay);
   }
 }

@@ -1,13 +1,16 @@
 ﻿import { ReactNode } from "react";
 import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
 import HelpTooltip from "@/components/ui/complex/help-tooltip";
-import { cn } from "@/lib/utils";
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { BatchRecordCounts } from "@/types/logs/batchDetail";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
 
@@ -22,19 +25,30 @@ export const LabelWithTooltip = ({
 }) => {
   if (!tooltipText) {
     return (
-      <span className="text-sm font-bold text-bpim-text leading-[1.2] tracking-tighter whitespace-nowrap">
+      <Text
+        fontSize="sm"
+        fontWeight="bold"
+        color="bpim-text"
+        leading="[1.2]"
+        whitespace="nowrap"
+      >
         {label}
-      </span>
+      </Text>
     );
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-bold text-bpim-text tracking-tighter whitespace-nowrap">
+    <Flex align="center" gap={2}>
+      <Text
+        fontSize="sm"
+        fontWeight="bold"
+        color="bpim-text"
+        whitespace="nowrap"
+      >
         {label}
-      </span>
+      </Text>
       {!isSharing && <HelpTooltip>{tooltipText}</HelpTooltip>}
-    </div>
+    </Flex>
   );
 };
 
@@ -69,15 +83,22 @@ export const BatchSummaryCards = ({
       tooltip: (
         <>
           <p>{t("logs.summary.batchBpi.tooltip")}</p>
-          <a
+          <Flex
+            as="a"
+            inline
             href={BPICALC_NPM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
+            mt={1}
+            align="center"
+            gap={1}
+            fontWeight="medium"
+            color="bpim-primary"
+            _hover={{ underline: true }}
           >
             {t("common.bpicalcLink")}
-            <ExternalLink className="h-3 w-3" />
-          </a>
+            <Box as={ExternalLink} h={3} w={3} />
+          </Flex>
         </>
       ),
     },
@@ -117,43 +138,66 @@ export const BatchSummaryCards = ({
 
   const renderCards = (items: typeof stats | typeof recordStats) =>
     items.map((stat, i) => (
-      <DashCard
+      <Flex
+        asChild
         key={i}
-        className="p-3 md:p-5 flex flex-col items-start justify-center gap-1"
+        p={{ base: 3, md: 5 }}
+        direction="col"
+        align="start"
+        justify="center"
+        gap={1}
       >
-        <LabelWithTooltip
-          isSharing={isSharing}
-          label={stat.label}
-          tooltipText={"tooltip" in stat ? stat.tooltip : undefined}
-        />
-        <div className="flex w-full items-center justify-between gap-2">
-          <div
-            className={cn(
-              "text-2xl font-bold font-mono leading-tight",
-              stat.color,
-            )}
-          >
-            {stat.value}
-          </div>
-          {"compareTarget" in stat && onOpenList && !isSharing && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-7 shrink-0 rounded-full border-bpim-border bg-transparent px-3 text-xs font-bold"
-              disabled={!stat.compareTarget || stat.value === "-"}
-              onClick={() => onOpenList(stat.compareTarget!)}
+        <DashCard>
+          <LabelWithTooltip
+            isSharing={isSharing}
+            label={stat.label}
+            tooltipText={"tooltip" in stat ? stat.tooltip : undefined}
+          />
+          <Flex w="full" align="center" justify="between" gap={2}>
+            <Box
+              fontSize="2xl"
+              fontWeight="bold"
+              fontFamily="mono"
+              leading="tight"
+              className={stat.color}
             >
-              {t("logs.summary.openList")}
-            </Button>
-          )}
-        </div>
-      </DashCard>
+              {stat.value}
+            </Box>
+            {"compareTarget" in stat && onOpenList && !isSharing && (
+              <Box
+                asChild
+                h={7}
+                shrink={0}
+                rounded="full"
+                borderColor="bpim-border"
+                bg="transparent"
+                px={3}
+                fontSize="xs"
+                fontWeight="bold"
+              >
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!stat.compareTarget || stat.value === "-"}
+                  onClick={() => onOpenList(stat.compareTarget!)}
+                >
+                  {t("logs.summary.openList")}
+                </Button>
+              </Box>
+            )}
+          </Flex>
+        </DashCard>
+      </Flex>
     ));
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-3 gap-2">{renderCards(stats)}</div>
-      <div className="grid grid-cols-2 gap-2">{renderCards(recordStats)}</div>
-    </div>
+    <Flex direction="col" gap={2}>
+      <Grid cols={3} gap={2}>
+        {renderCards(stats)}
+      </Grid>
+      <Grid cols={2} gap={2}>
+        {renderCards(recordStats)}
+      </Grid>
+    </Flex>
   );
 };

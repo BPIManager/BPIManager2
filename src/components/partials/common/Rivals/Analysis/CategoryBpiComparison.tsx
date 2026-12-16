@@ -1,9 +1,11 @@
-import { cn } from "@/lib/utils";
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalCategoryStat } from "@/hooks/social/useRivalAnalysis";
 import DashCard from "@/components/ui/complex/dash-card";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const CategoryBpiComparison = ({
   stats,
@@ -23,105 +25,136 @@ const CategoryBpiComparison = ({
   );
 
   return (
-    <DashCard className="flex flex-col gap-4">
-      <CardHeader
-        title={t("arenaAnalysis.categoryComparison")}
-        description={
-          <>
-            {t("arenaAnalysis.categoryDesc")}
-          </>
-        }
-      />
-      <div className="flex flex-col gap-3">
-        {stats.map(({ cat, myTotal, rivalTotal, songCount }) => {
-          const color = RADAR_COLORS[cat];
-          const diff =
-            myTotal !== null && rivalTotal !== null
-              ? myTotal - rivalTotal
-              : null;
-          const myPct =
-            myTotal !== null
-              ? Math.min(100, (Math.abs(myTotal) / maxAbs) * 100)
-              : 0;
-          const rivalPct =
-            rivalTotal !== null
-              ? Math.min(100, (Math.abs(rivalTotal) / maxAbs) * 100)
-              : 0;
+    <Flex asChild direction="col" gap={4}>
+      <DashCard>
+        <CardHeader
+          title={t("arenaAnalysis.categoryComparison")}
+          description={<>{t("arenaAnalysis.categoryDesc")}</>}
+        />
+        <Flex direction="col" gap={3}>
+          {stats.map(({ cat, myTotal, rivalTotal, songCount }) => {
+            const color = RADAR_COLORS[cat];
+            const diff =
+              myTotal !== null && rivalTotal !== null
+                ? myTotal - rivalTotal
+                : null;
+            const myPct =
+              myTotal !== null
+                ? Math.min(100, (Math.abs(myTotal) / maxAbs) * 100)
+                : 0;
+            const rivalPct =
+              rivalTotal !== null
+                ? Math.min(100, (Math.abs(rivalTotal) / maxAbs) * 100)
+                : 0;
 
-          return (
-            <div key={cat} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-block h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: color }}
+            return (
+              <Flex key={cat} direction="col" gap={1}>
+                <Flex align="center" justify="between" gap={2}>
+                  <Flex align="center" gap={2}>
+                    <Text
+                      display="inline-block"
+                      h={2}
+                      w={2}
+                      shrink={0}
+                      rounded="full"
+                      style={{ backgroundColor: color }}
+                    />
+                    <Text fontSize="xs" fontWeight="bold" style={{ color }}>
+                      {cat}
+                    </Text>
+                    <Text fontSize="2xs" color="bpim-muted">
+                      ({songCount}曲)
+                    </Text>
+                  </Flex>
+                  <Flex align="center" gap={3} fontFamily="mono" fontSize="xs">
+                    <Text color="bpim-muted">
+                      {t("arenaAnalysis.mine")}:{" "}
+                      <Text fontWeight="black" color="bpim-primary">
+                        {myTotal !== null ? myTotal.toFixed(2) : "-"}
+                      </Text>
+                    </Text>
+                    <Text color="bpim-muted">
+                      {rivalName ?? t("rivals.analysis.rival")}:{" "}
+                      <Text fontWeight="black" color="bpim-warning">
+                        {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
+                      </Text>
+                    </Text>
+                    {diff !== null && (
+                      <Text
+                        fontWeight="black"
+                        color={diff >= 0 ? "green-400" : "red-400"}
+                      >
+                        {diff >= 0 ? "+" : ""}
+                        {diff.toFixed(2)}
+                      </Text>
+                    )}
+                  </Flex>
+                </Flex>
+                <Flex
+                  position="relative"
+                  h={4}
+                  w="full"
+                  direction="col"
+                  gap={0.5}
+                  overflow="hidden"
+                  rounded="sm"
+                  bg="bpim-surface-2"
+                >
+                  <Box
+                    position="absolute"
+                    top={0}
+                    h={2}
+                    roundedT="sm"
+                    transition="all"
+                    style={{
+                      width: `${myPct}%`,
+                      backgroundColor: color,
+                      opacity: 0.85,
+                    }}
                   />
-                  <span className="text-xs font-bold" style={{ color }}>
-                    {cat}
-                  </span>
-                  <span className="text-2xs text-bpim-muted">
-                    ({songCount}曲)
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 font-mono text-xs">
-                  <span className="text-bpim-muted">
-                    {t("arenaAnalysis.mine")}:{" "}
-                    <span className="font-black text-bpim-primary">
-                      {myTotal !== null ? myTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
-                  <span className="text-bpim-muted">
-                    {rivalName ?? t("rivals.analysis.rival")}:{" "}
-                    <span className="font-black text-bpim-warning">
-                      {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
-                  {diff !== null && (
-                    <span
-                      className={cn(
-                        "font-black",
-                        diff >= 0 ? "text-green-400" : "text-red-400",
-                      )}
-                    >
-                      {diff >= 0 ? "+" : ""}
-                      {diff.toFixed(2)}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="relative flex h-4 w-full flex-col gap-0.5 overflow-hidden rounded-sm bg-bpim-surface-2">
-                <div
-                  className="absolute top-0 h-2 rounded-t-sm transition-all"
-                  style={{
-                    width: `${myPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.85,
-                  }}
-                />
-                <div
-                  className="absolute bottom-0 h-2 rounded-b-sm transition-all"
-                  style={{
-                    width: `${rivalPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.35,
-                  }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-3 flex items-center gap-4 text-2xs text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-85" />
-          {t("arenaAnalysis.mine")}
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-35" />
-          {rivalName ?? t("rivals.analysis.rival")}
-        </span>
-      </div>
-    </DashCard>
+                  <Box
+                    position="absolute"
+                    bottom={0}
+                    h={2}
+                    roundedB="sm"
+                    transition="all"
+                    style={{
+                      width: `${rivalPct}%`,
+                      backgroundColor: color,
+                      opacity: 0.35,
+                    }}
+                  />
+                </Flex>
+              </Flex>
+            );
+          })}
+        </Flex>
+        <Flex mt={3} align="center" gap={4} fontSize="2xs" color="bpim-muted">
+          <Flex as="span" align="center" gap={1}>
+            <Text
+              display="inline-block"
+              h={2}
+              w={4}
+              rounded="sm"
+              bg="bpim-primary"
+              opacity={85}
+            />
+            {t("arenaAnalysis.mine")}
+          </Flex>
+          <Flex as="span" align="center" gap={1}>
+            <Text
+              display="inline-block"
+              h={2}
+              w={4}
+              rounded="sm"
+              bg="bpim-primary"
+              opacity={35}
+            />
+            {rivalName ?? t("rivals.analysis.rival")}
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 };
 

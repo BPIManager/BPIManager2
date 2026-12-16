@@ -7,6 +7,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useElementRanking } from "@/hooks/stats/useElementRanking";
 import { useRadar } from "@/hooks/stats/useRadar";
 import RankingDialogView, { RankingPanel } from "./ui";
+import Box from "@/components/ui/complex/box/box";
 
 interface RankingDialogProps {
   userId: string;
@@ -16,9 +17,18 @@ interface RankingDialogProps {
 }
 
 /** その傾向の総合 BPI の、ライバル内と全体のランキング */
-function RankingDialog({ userId, version, element, onClose }: RankingDialogProps) {
+function RankingDialog({
+  userId,
+  version,
+  element,
+  onClose,
+}: RankingDialogProps) {
   const { fbUser } = useUser();
-  const { data, isLoading, isError } = useElementRanking(userId, version, element);
+  const { data, isLoading, isError } = useElementRanking(
+    userId,
+    version,
+    element,
+  );
   const { radar } = useRadar(fbUser?.uid, [], [], version);
   const [rivalId, setRivalId] = useState<string | null>(null);
 
@@ -28,10 +38,27 @@ function RankingDialog({ userId, version, element, onClose }: RankingDialogProps
       hasRivals={!!data?.rivals}
       onClose={onClose}
       render={(scope) =>
-        isError ? <FetchErrorState error={isError} className="min-h-64" /> : isLoading || !data ? <SectionLoader className="py-8" color="text-bpim-info" /> : <RankingPanel rankings={data[scope] ?? []} onOpen={setRivalId} />
+        isError ? (
+          <Box asChild minH={64}>
+            <FetchErrorState error={isError} />
+          </Box>
+        ) : isLoading || !data ? (
+          <Box asChild py={8}>
+            <SectionLoader color="text-bpim-info" />
+          </Box>
+        ) : (
+          <RankingPanel rankings={data[scope] ?? []} onOpen={setRivalId} />
+        )
       }
     >
-      {rivalId && <RivalComparisonModal rivalId={rivalId} isOpen onClose={() => setRivalId(null)} viewerRadar={radar ?? {}} />}
+      {rivalId && (
+        <RivalComparisonModal
+          rivalId={rivalId}
+          isOpen
+          onClose={() => setRivalId(null)}
+          viewerRadar={radar ?? {}}
+        />
+      )}
     </RankingDialogView>
   );
 }

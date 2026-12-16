@@ -1,28 +1,50 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const ArenaAverageFilterSkeleton = () => (
-  <DashCard className="p-4">
-    <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-      <div className="flex flex-col gap-2 min-w-full md:min-w-60">
-        <Skeleton className="h-3 w-16" />
-        <Skeleton className="h-9 w-full rounded-md" />
-      </div>
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-3 w-12" />
-        <div className="flex h-9 items-center gap-8">
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-4 w-4 rounded-full" />
-            <Skeleton className="h-4 w-8" />
-          </div>
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-4 w-4 rounded-full" />
-            <Skeleton className="h-4 w-8" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </DashCard>
+  <Box asChild p={4}>
+    <DashCard>
+      <Flex
+        direction={{ base: "col", md: "row" }}
+        gap={{ base: 6, md: 10 }}
+        align={{ md: "start" }}
+      >
+        <Flex direction="col" gap={2} minW={{ base: "full", md: 60 }}>
+          <Box asChild h={3} w={16}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={9} w="full" rounded="md">
+            <Skeleton />
+          </Box>
+        </Flex>
+        <Flex direction="col" gap={2}>
+          <Box asChild h={3} w={12}>
+            <Skeleton />
+          </Box>
+          <Flex h={9} align="center" gap={8}>
+            <Flex align="center" gap={2}>
+              <Box asChild h={4} w={4} rounded="full">
+                <Skeleton />
+              </Box>
+              <Box asChild h={4} w={8}>
+                <Skeleton />
+              </Box>
+            </Flex>
+            <Flex align="center" gap={2}>
+              <Box asChild h={4} w={4} rounded="full">
+                <Skeleton />
+              </Box>
+              <Box asChild h={4} w={8}>
+                <Skeleton />
+              </Box>
+            </Flex>
+          </Flex>
+        </Flex>
+      </Flex>
+    </DashCard>
+  </Box>
 );
 
 export default ArenaAverageFilterSkeleton;

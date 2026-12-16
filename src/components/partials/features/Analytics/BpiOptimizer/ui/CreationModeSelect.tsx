@@ -9,6 +9,10 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const MODE_CARDS: {
   key: "auto" | "custom" | "selfBestSet" | "import" | "singleBpiTarget";
@@ -64,11 +68,12 @@ const CreationModeSelect = ({
   const { t } = useTranslation();
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={4}>
       {MODE_CARDS.map((card) => {
         const isLoading = card.key === "selfBestSet" && isSelfBestSetLoading;
         return (
-          <button
+          <Flex
+            as="button"
             key={card.key}
             disabled={isLoading}
             onClick={() => {
@@ -78,27 +83,56 @@ const CreationModeSelect = ({
                 return onSingleBpiTargetClick();
               return onSelect(card.key);
             }}
-            className="group flex flex-col items-start gap-2 rounded-xl border border-bpim-border bg-bpim-surface p-4 text-left transition-all hover:border-bpim-primary/50 hover:ring-2 hover:ring-bpim-primary/20 disabled:opacity-50"
+            group
+            direction="col"
+            align="start"
+            gap={2}
+            rounded="xl"
+            border
+            borderColor="bpim-border"
+            bg="bpim-surface"
+            p={4}
+            textAlign="left"
+            transition="all"
+            _hover={{
+              borderColor: "bpim-primary/50",
+              ring: 2,
+              ringColor: "bpim-primary/20",
+            }}
+            _disabled={{ opacity: 50 }}
           >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary transition-transform group-hover:scale-110">
+            <Flex align="center" gap={2.5}>
+              <Flex
+                h={8}
+                w={8}
+                shrink={0}
+                align="center"
+                justify="center"
+                rounded="full"
+                bg="bpim-primary/10"
+                color="bpim-primary"
+                transition="transform"
+                _groupHover={{ scale: 110 }}
+              >
                 {isLoading ? (
-                  <CircleDashed className="h-4 w-4 animate-spin" />
+                  <Box as={CircleDashed} h={4} w={4} animate="spin" />
                 ) : (
-                  <card.icon className="h-4 w-4" />
+                  <Box asChild h={4} w={4}>
+                    <card.icon />
+                  </Box>
                 )}
-              </div>
-              <span className="text-sm font-bold text-bpim-text">
+              </Flex>
+              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
                 {t(card.titleKey)}
-              </span>
-            </div>
-            <span className="text-xs leading-relaxed text-bpim-muted">
+              </Text>
+            </Flex>
+            <Text fontSize="xs" leading="relaxed" color="bpim-muted">
               {t(card.descKey)}
-            </span>
-          </button>
+            </Text>
+          </Flex>
         );
       })}
-    </div>
+    </Grid>
   );
 };
 

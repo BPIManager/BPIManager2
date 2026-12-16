@@ -25,6 +25,9 @@ import { useTopRankersRanking } from "@/hooks/stats/useTopRankersRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const ITEM_SIZE = 58;
 
@@ -78,11 +81,9 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   });
 
   const pushQuery = (patch: Record<string, string | undefined>) => {
-    router.push(
-      { query: { ...router.query, ...patch } },
-      undefined,
-      { shallow: true },
-    );
+    router.push({ query: { ...router.query, ...patch } }, undefined, {
+      shallow: true,
+    });
   };
 
   const handleRowClick = useCallback((userId: string) => {
@@ -98,26 +99,38 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   const selfRank = data?.selfRank ?? 0;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+    <Flex direction="col" gap={4}>
+      <Flex direction="col" gap={1}>
+        <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
           {t("ranking.filter.area")}
-        </label>
+        </Text>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-          <SelectTrigger className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-            {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
-              <SelectItem key={areaId} value={String(areaId)}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectContent>
+          <Box
+            asChild
+            h={9}
+            w="full"
+            borderColor="bpim-border"
+            bg="bpim-bg"
+            color="bpim-text"
+            _focus={{ ringColor: "blue-500" }}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+          </Box>
+          <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+            <SelectContent>
+              {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
+                <SelectItem key={areaId} value={String(areaId)}>
+                  {name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Box>
         </Select>
-      </div>
+      </Flex>
 
-      <div className="flex flex-wrap items-center gap-6">
+      <Flex wrap="wrap" align="center" gap={6}>
         <FilterCheckboxGroup
           label="LEVEL"
           items={ALL_LEVELS}
@@ -141,54 +154,78 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           }
           getLabel={(d) => d[0]}
         />
-      </div>
+      </Flex>
 
       {selfRank > 0 && (
-        <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-md text-bpim-muted">
+        <Box
+          rounded="xl"
+          border
+          borderColor="bpim-muted/20"
+          bg="bpim-overlay/40"
+          p={4}
+          shadow="sm"
+        >
+          <Flex align="center" justify="between">
+            <Text as="p" color="bpim-muted">
               {t("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {t("ranking.selfRank.people")}
-            </p>
-            <div className="text-right">
-              <span className="text-xs text-bpim-muted">
+            </Text>
+            <Box textAlign="right">
+              <Text fontSize="xs" color="bpim-muted">
                 {t("ranking.selfRank.label")}
-              </span>
-              <div className="font-mono text-xl font-bold text-bpim-text">
-                <span className="text-bpim-primary">{selfRank}</span>
-                <span className="ml-0.5 text-sm">
+              </Text>
+              <Box
+                fontFamily="mono"
+                fontSize="xl"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                <Text color="bpim-primary">{selfRank}</Text>
+                <Text ml={0.5} fontSize="sm">
                   {t("ranking.selfRank.suffix")}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Text>
+              </Box>
+            </Box>
+          </Flex>
+        </Box>
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-13 w-full rounded-lg" />
+            <Box asChild key={i} h={13} w="full" rounded="lg">
+              <Skeleton />
+            </Box>
           ))}
-        </div>
+        </Flex>
       ) : isError ? (
         <FetchErrorState error={isError} />
       ) : rankings.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-bpim-border py-12 text-sm text-bpim-muted">
+        <Flex
+          align="center"
+          justify="center"
+          rounded="xl"
+          border
+          borderColor="bpim-border"
+          py={12}
+          fontSize="sm"
+          color="bpim-muted"
+        >
           {t("ranking.topRankers.noData")}
-        </div>
+        </Flex>
       ) : (
-        <List
-          rowComponent={VirtualRow}
-          rowCount={rankings.length}
-          rowHeight={ITEM_SIZE}
-          rowProps={rowProps}
-          defaultHeight={500}
-          overscanCount={5}
-          className="rounded-xl border border-bpim-border"
-          style={{ height: "calc(100svh - 520px)", minHeight: "300px" }}
-        />
+        <Box asChild rounded="xl" border borderColor="bpim-border">
+          <List
+            rowComponent={VirtualRow}
+            rowCount={rankings.length}
+            rowHeight={ITEM_SIZE}
+            rowProps={rowProps}
+            defaultHeight={500}
+            overscanCount={5}
+            style={{ height: "calc(100svh - 520px)", minHeight: "300px" }}
+          />
+        </Box>
       )}
 
       {selectedUserId && (
@@ -199,7 +236,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           viewerRadar={data?.viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

@@ -5,7 +5,6 @@ import CardHeader from "@/components/ui/complex/card-header";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
 import RivalLegend from "@/components/ui/complex/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
 import type { ChartData } from "@/types/ui/chart";
@@ -15,6 +14,8 @@ import type { RankDisplayMode } from "@/types/ui/distribution";
 import ChartBarUnit from "./ChartBarUnit";
 import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const animationStyles = `
   @keyframes bounceGrow {
@@ -50,7 +51,9 @@ interface DistributionChartProps {
   /** 棒の下に出す短い表示名。指定時は全ての棒にラベルを出す */
   formatAxisLabel?: (label: string) => string;
   /** 棒・円のツールチップに出す操作ボタン（ラベルごとに生成。undefined ならボタン無し） */
-  getAction?: (label: string) => { label: string; onClick: () => void } | undefined;
+  getAction?: (
+    label: string,
+  ) => { label: string; onClick: () => void } | undefined;
 }
 
 const DistributionChart = ({
@@ -114,54 +117,73 @@ const DistributionChart = ({
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
-      <CardHeader
-        className="mb-6"
-        title={title}
-        actions={
-          <>
-            {rivalData && chartType === "bar" && (
-              <RivalLegend myName={effectiveMyName} rivalName={effectiveRivalName} />
-            )}
-            {displayMode && (
+      <Box asChild mb={6}>
+        <CardHeader
+          title={title}
+          actions={
+            <>
+              {rivalData && chartType === "bar" && (
+                <RivalLegend
+                  myName={effectiveMyName}
+                  rivalName={effectiveRivalName}
+                />
+              )}
+              {displayMode && (
+                <SegmentedControl
+                  size="sm"
+                  iconOnly
+                  label={title}
+                  value={displayMode.mode}
+                  onChange={displayMode.onModeChange}
+                  options={[
+                    {
+                      value: "rank",
+                      label: t("dashboard.distribution.modeRank"),
+                      icon: Medal,
+                    },
+                    {
+                      value: "scoreRate",
+                      label: t("dashboard.distribution.modeScoreRate"),
+                      icon: Percent,
+                    },
+                  ]}
+                />
+              )}
+              {stepControl && <HistogramStepControl {...stepControl} />}
               <SegmentedControl
                 size="sm"
                 iconOnly
                 label={title}
-                value={displayMode.mode}
-                onChange={displayMode.onModeChange}
+                value={chartType}
+                onChange={setChartType}
                 options={[
-                  { value: "rank", label: t("dashboard.distribution.modeRank"), icon: Medal },
-                  { value: "scoreRate", label: t("dashboard.distribution.modeScoreRate"), icon: Percent },
+                  {
+                    value: "bar",
+                    label: t("dashboard.distribution.chartBar"),
+                    icon: BarChart2,
+                  },
+                  {
+                    value: "pie",
+                    label: t("dashboard.distribution.chartPie"),
+                    icon: PieChartIcon,
+                  },
                 ]}
               />
-            )}
-            {stepControl && <HistogramStepControl {...stepControl} />}
-            <SegmentedControl
-              size="sm"
-              iconOnly
-              label={title}
-              value={chartType}
-              onChange={setChartType}
-              options={[
-                { value: "bar", label: t("dashboard.distribution.chartBar"), icon: BarChart2 },
-                { value: "pie", label: t("dashboard.distribution.chartPie"), icon: PieChartIcon },
-              ]}
-            />
-          </>
-        }
-      />
+            </>
+          }
+        />
+      </Box>
 
       {chartType === "bar" ? (
         <TooltipProvider>
-          <div
+          <Flex
             ref={containerRef}
             onMouseLeave={closeBars}
-            className={cn(
-              "overflow-x-auto px-1",
-              myData.length > 30
-                ? "flex items-start gap-0"
-                : "flex items-start justify-between gap-1",
-            )}
+            overflowX="auto"
+            px={1}
+            align="start"
+            gap={myData.length > 30 ? 0 : 1}
+            justify={myData.length > 30 ? undefined : "between"}
           >
             {myData.map((item, i) => {
               const numVal = parseFloat(item.label);
@@ -200,10 +222,10 @@ const DistributionChart = ({
                 />
               );
             })}
-          </div>
+          </Flex>
         </TooltipProvider>
       ) : (
-        <div className="flex items-start justify-center gap-2">
+        <Flex align="start" justify="center" gap={2}>
           <DistributionPie
             data={myData}
             getColor={getColor}
@@ -217,12 +239,12 @@ const DistributionChart = ({
               data={rivalData}
               getColor={getColor}
               formatLabel={formatLabel}
-            getAction={getAction}
+              getAction={getAction}
               label={effectiveRivalName}
               labelColor={c.warning}
             />
           )}
-        </div>
+        </Flex>
       )}
     </DashCard>
   );

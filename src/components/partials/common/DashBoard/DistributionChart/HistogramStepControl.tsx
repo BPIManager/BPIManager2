@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ZoomIn, ZoomOut } from "lucide-react";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface StepControl {
   step: number;
@@ -19,31 +22,39 @@ const HistogramStepControl = ({
 }: StepControl) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center rounded-md border border-bpim-border">
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={onStepCoarser}
-        disabled={!canStepCoarser}
-        className="rounded-r-none border-r border-bpim-border"
-        title={t("dashboard.distribution.zoomOut")}
+    <Flex align="center" rounded="md" border borderColor="bpim-border">
+      <Box asChild roundedR="none" borderR borderColor="bpim-border">
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={onStepCoarser}
+          disabled={!canStepCoarser}
+          title={t("dashboard.distribution.zoomOut")}
+        >
+          <ZoomOut />
+        </Button>
+      </Box>
+      <Text
+        px={2}
+        fontSize="xs"
+        fontWeight="bold"
+        color="bpim-muted"
+        tabularNums
       >
-        <ZoomOut />
-      </Button>
-      <span className="px-2 text-xs font-bold text-bpim-muted tabular-nums">
         {step}
-      </span>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={onStepFiner}
-        disabled={!canStepFiner}
-        className="rounded-l-none border-l border-bpim-border"
-        title={t("dashboard.distribution.zoomIn")}
-      >
-        <ZoomIn />
-      </Button>
-    </div>
+      </Text>
+      <Box asChild roundedL="none" borderL borderColor="bpim-border">
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={onStepFiner}
+          disabled={!canStepFiner}
+          title={t("dashboard.distribution.zoomIn")}
+        >
+          <ZoomIn />
+        </Button>
+      </Box>
+    </Flex>
   );
 };
 

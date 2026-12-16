@@ -1,9 +1,11 @@
 ﻿import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const PAGE_SIZE_OPTIONS: (number | null)[] = [10, 20, 50, 100, null];
-const PAGE_SIZE_LABEL = (size: number | null) => (size === null ? "ALL" : `${size}`);
+const PAGE_SIZE_LABEL = (size: number | null) =>
+  size === null ? "ALL" : `${size}`;
 
 interface CustomPaginationProps {
   count: number;
@@ -56,85 +58,123 @@ const CustomPagination = ({
   const pageList = buildPageList(page, totalPages);
 
   return (
-    <div
-      className={cn(
-        "flex w-full items-center justify-center transition-all",
-        isSticky
-          ? "sticky bottom-0 z-30 h-14 border-t border-bpim-border bg-bpim-bg/80 backdrop-blur-xl"
-          : "py-4",
-      )}
+    <Flex
+      w="full"
+      align="center"
+      justify="center"
+      transition="all"
+      position={isSticky ? "sticky" : undefined}
+      bottom={isSticky ? 0 : undefined}
+      z={isSticky ? 30 : undefined}
+      h={isSticky ? 14 : undefined}
+      borderT={isSticky ? true : undefined}
+      borderColor={isSticky ? "bpim-border" : undefined}
+      bg={isSticky ? "bpim-bg/80" : undefined}
+      backdropBlur={isSticky ? "xl" : undefined}
+      py={isSticky ? undefined : 4}
     >
-      <div className="flex items-center gap-2">
+      <Flex align="center" gap={2}>
         {onPageSizeChange && (
-          <select
-            value={pageSize === null ? "null" : String(pageSize)}
-            onChange={(e) =>
-              onPageSizeChange(e.target.value === "null" ? null : Number(e.target.value))
-            }
-            className="h-8 rounded-md border border-bpim-border bg-bpim-bg px-2 font-mono text-xs text-bpim-text focus:outline-none"
+          <Box
+            asChild
+            h={8}
+            rounded="md"
+            border
+            borderColor="bpim-border"
+            bg="bpim-bg"
+            px={2}
+            fontFamily="mono"
+            fontSize="xs"
+            color="bpim-text"
+            _focus={{ outline: "none" }}
           >
-            {PAGE_SIZE_OPTIONS.map((opt) => (
-              <option key={String(opt)} value={opt === null ? "null" : String(opt)}>
-                {PAGE_SIZE_LABEL(opt)}
-              </option>
-            ))}
-          </select>
+            <select
+              value={pageSize === null ? "null" : String(pageSize)}
+              onChange={(e) =>
+                onPageSizeChange(
+                  e.target.value === "null" ? null : Number(e.target.value),
+                )
+              }
+            >
+              {PAGE_SIZE_OPTIONS.map((opt) => (
+                <option
+                  key={String(opt)}
+                  value={opt === null ? "null" : String(opt)}
+                >
+                  {PAGE_SIZE_LABEL(opt)}
+                </option>
+              ))}
+            </select>
+          </Box>
         )}
 
         {totalPages > 1 && (
           <>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-              disabled={page <= 1}
-              onClick={() => onPageChange(page - 1)}
-              aria-label="前のページ"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
+            <Box asChild h={8} w={8}>
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={page <= 1}
+                onClick={() => onPageChange(page - 1)}
+                aria-label="前のページ"
+              >
+                <Box as={ChevronLeft} h={4} w={4} />
+              </Button>
+            </Box>
 
             {pageList.map((p, idx) =>
               p === "..." ? (
-                <span
+                <Flex
+                  as="span"
                   key={`ellipsis-${idx}`}
-                  className="flex h-8 w-8 items-center justify-center text-bpim-muted"
+                  h={8}
+                  w={8}
+                  align="center"
+                  justify="center"
+                  color="bpim-muted"
                 >
-                  <MoreHorizontal className="h-4 w-4" />
-                </span>
+                  <Box as={MoreHorizontal} h={4} w={4} />
+                </Flex>
               ) : (
-                <Button
+                <Box
+                  asChild
                   key={p}
-                  variant={p === page ? "secondary" : "ghost"}
-                  size="icon"
-                  className={cn(
-                    "h-8 w-8 font-mono text-xs",
-                    p === page
-                      ? "bg-bpim-primary/20 text-bpim-primary font-bold"
-                      : "text-bpim-muted hover:text-bpim-text",
-                  )}
-                  onClick={() => onPageChange(p as number)}
-                  aria-current={p === page ? "page" : undefined}
+                  h={8}
+                  w={8}
+                  fontFamily="mono"
+                  fontSize="xs"
+                  bg={p === page ? "bpim-primary/20" : undefined}
+                  color={p === page ? "bpim-primary" : "bpim-muted"}
+                  fontWeight={p === page ? "bold" : undefined}
+                  _hover={{ color: p === page ? undefined : "bpim-text" }}
                 >
-                  {p}
-                </Button>
+                  <Button
+                    variant={p === page ? "secondary" : "ghost"}
+                    size="icon"
+                    onClick={() => onPageChange(p as number)}
+                    aria-current={p === page ? "page" : undefined}
+                  >
+                    {p}
+                  </Button>
+                </Box>
               ),
             )}
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-              disabled={page >= totalPages}
-              onClick={() => onPageChange(page + 1)}
-              aria-label="次のページ"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+            <Box asChild h={8} w={8}>
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={page >= totalPages}
+                onClick={() => onPageChange(page + 1)}
+                aria-label="次のページ"
+              >
+                <Box as={ChevronRight} h={4} w={4} />
+              </Button>
+            </Box>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

@@ -11,6 +11,9 @@ import OptimizationStepCard from "../OptimizationStepCard";
 import SongTargetModal from "./SongTargetModal";
 import type { CustomGoalTargetInput } from "./SongTargetModal/types";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface CustomGoalCreatorUiProps {
   targets: CustomGoalTargetInput[];
@@ -46,33 +49,40 @@ const TargetRow = ({
   const { t } = useTranslation();
   if (!step) {
     return (
-      <DashCard className="flex items-center justify-between gap-2 p-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <DifficultyBadge difficulty={target.difficulty} />
-          <span className="truncate text-sm font-bold text-bpim-text">
-            {target.title}
-          </span>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={onEdit}
-            aria-label={t("common.edit")}
-          >
-            <Pencil className="h-3.5 w-3.5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="text-bpim-muted hover:text-bpim-danger hover:bg-bpim-danger/10"
-            onClick={onRemove}
-            aria-label={t("common.delete")}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-          </Button>
-        </div>
-      </DashCard>
+      <Flex asChild align="center" justify="between" gap={2} p={4}>
+        <DashCard>
+          <Flex minW={0} align="center" gap={2}>
+            <DifficultyBadge difficulty={target.difficulty} />
+            <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+              {target.title}
+            </Text>
+          </Flex>
+          <Flex shrink={0} align="center" gap={1}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={onEdit}
+              aria-label={t("common.edit")}
+            >
+              <Box as={Pencil} h={3.5} w={3.5} />
+            </Button>
+            <Box
+              asChild
+              color="bpim-muted"
+              _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
+            >
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={onRemove}
+                aria-label={t("common.delete")}
+              >
+                <Box as={Trash2} h={3.5} w={3.5} />
+              </Button>
+            </Box>
+          </Flex>
+        </DashCard>
+      </Flex>
     );
   }
 
@@ -109,22 +119,38 @@ const CustomGoalCreatorUi = ({
       : 0.01;
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {!isEditing && (
-        <button
+        <Flex
+          as="button"
           onClick={onBack}
-          className="flex items-center gap-1 self-start text-xs text-bpim-muted hover:text-bpim-text"
+          align="center"
+          gap={1}
+          self="start"
+          fontSize="xs"
+          color="bpim-muted"
+          _hover={{ color: "bpim-text" }}
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <Box as={ArrowLeft} h={3.5} w={3.5} />
           {t("optimizer.customGoal.backToSelect")}
-        </button>
+        </Flex>
       )}
 
-      <div className="flex flex-col gap-2">
+      <Flex direction="col" gap={2}>
         {targets.length === 0 && (
-          <p className="rounded-xl border border-dashed border-bpim-border py-8 text-center text-xs text-bpim-subtle">
+          <Text
+            as="p"
+            rounded="xl"
+            border
+            borderStyle="dashed"
+            borderColor="bpim-border"
+            py={8}
+            textAlign="center"
+            fontSize="xs"
+            color="bpim-subtle"
+          >
             {t("optimizer.customGoal.empty")}
-          </p>
+          </Text>
         )}
         {targets.map((target, index) => (
           <TargetRow
@@ -136,37 +162,41 @@ const CustomGoalCreatorUi = ({
             onRemove={() => onRemove(index)}
           />
         ))}
-      </div>
+      </Flex>
 
-      <Button variant="outline" onClick={onAddClick} className="w-full gap-1.5">
-        <Plus className="h-4 w-4" />
-        {t("optimizer.customGoal.addSong")}
-      </Button>
+      <Box asChild w="full" gap={1.5}>
+        <Button variant="outline" onClick={onAddClick}>
+          <Box as={Plus} h={4} w={4} />
+          {t("optimizer.customGoal.addSong")}
+        </Button>
+      </Box>
 
       {targets.length > 0 && (
-        <DashCard className="p-4 flex flex-col gap-3">
-          <p className="text-xs font-bold text-bpim-muted">
-            {t("optimizer.customGoal.bpiImpact")}
-          </p>
-          {previewError ? (
-            <p className="text-xs text-bpim-danger">
-              {t("optimizer.customGoal.previewFailed")}
-            </p>
-          ) : isPreviewLoading || !preview ? (
-            <div className="flex items-center gap-2 text-bpim-muted">
-              <CircleDashed className="h-4 w-4 animate-spin" />
-              <span className="text-xs">
-                {t("optimizer.customGoal.calculating")}
-              </span>
-            </div>
-          ) : (
-            <BpiJourneyBar
-              current={preview.currentTotalBpi}
-              to={preview.targetTotalBpi}
-              showAchievedState={false}
-            />
-          )}
-        </DashCard>
+        <Flex asChild p={4} direction="col" gap={3}>
+          <DashCard>
+            <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+              {t("optimizer.customGoal.bpiImpact")}
+            </Text>
+            {previewError ? (
+              <Text as="p" fontSize="xs" color="bpim-danger">
+                {t("optimizer.customGoal.previewFailed")}
+              </Text>
+            ) : isPreviewLoading || !preview ? (
+              <Flex align="center" gap={2} color="bpim-muted">
+                <Box as={CircleDashed} h={4} w={4} animate="spin" />
+                <Text fontSize="xs">
+                  {t("optimizer.customGoal.calculating")}
+                </Text>
+              </Flex>
+            ) : (
+              <BpiJourneyBar
+                current={preview.currentTotalBpi}
+                to={preview.targetTotalBpi}
+                showAchievedState={false}
+              />
+            )}
+          </DashCard>
+        </Flex>
       )}
 
       <SongTargetModal
@@ -176,7 +206,7 @@ const CustomGoalCreatorUi = ({
         initialTarget={editingTarget}
         currentScores={currentScores}
       />
-    </div>
+    </Flex>
   );
 };
 

@@ -6,14 +6,29 @@ import ProfileLayoutShell from "@/components/partials/shell/ProfileLayoutShell";
 import { Tabs } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
-import { LayoutDashboard, Music, Table, History, Crown, Target } from "lucide-react";
+import {
+  LayoutDashboard,
+  Music,
+  Table,
+  History,
+  Crown,
+  Target,
+} from "lucide-react";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { tendencyHref } from "@/utils/stats/elementTendency";
+import Box from "@/components/ui/complex/box/box";
 
 interface UserProfileLayoutProps {
   userId: string;
-  currentTab: "overview" | "songs" | "logs" | "aaaTable" | "topRankers" | "tendency" | "";
+  currentTab:
+    | "overview"
+    | "songs"
+    | "logs"
+    | "aaaTable"
+    | "topRankers"
+    | "tendency"
+    | "";
   children: ReactNode;
 }
 
@@ -34,60 +49,64 @@ const UserProfileLayout = ({
   return (
     <ProfileLayoutShell userId={userId} bannerType="user">
       {() => (
-        <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={6} className="mb-4 mx-auto">
-            {[
-              {
-                value: "overview",
-                href: `/users/${userId}`,
-                label: t("profile.tab.overview"),
-                icon: LayoutDashboard,
-              },
-              {
-                value: "songs",
-                href: `/users/${userId}/scores/${latestVersion}?${scoreParams}`,
-                label: t("profile.tab.scores"),
-                icon: Music,
-              },
-              {
-                value: "logs",
-                href: `/users/${userId}/logs/${version}`,
-                label: t("profile.tab.history"),
-                icon: History,
-              },
-              {
-                value: "aaaTable",
-                href: `/users/${userId}/aaaTable/${version}`,
-                label: t("profile.tab.aaaTable"),
-                icon: Table,
-              },
-              {
-                value: "topRankers",
-                href: `/users/${userId}/top-rankers/${TOP_RANKER_VERSIONS[TOP_RANKER_VERSIONS.length - 1]}`,
-                label: t("profile.tab.topRankers"),
-                icon: Crown,
-              },
-              {
-                value: "tendency",
-                href: tendencyHref(userId, latestVersion),
-                label: t("profile.tab.tendency"),
-                icon: Target,
-              },
-            ].map((tab) => (
-              <AppTabsTrigger
-                key={tab.value}
-                value={tab.value}
-                visual="card"
-                icon={tab.icon}
-                href={tab.href}
-                iconOnly
-              >
-                {tab.label}
-              </AppTabsTrigger>
-            ))}
-          </AppTabsList>
-          {children}
-        </Tabs>
+        <Box asChild w="full">
+          <Tabs value={currentTab}>
+            <Box asChild mb={4} mx="auto">
+              <AppTabsList visual="card" cols={6}>
+                {[
+                  {
+                    value: "overview",
+                    href: `/users/${userId}`,
+                    label: t("profile.tab.overview"),
+                    icon: LayoutDashboard,
+                  },
+                  {
+                    value: "songs",
+                    href: `/users/${userId}/scores/${latestVersion}?${scoreParams}`,
+                    label: t("profile.tab.scores"),
+                    icon: Music,
+                  },
+                  {
+                    value: "logs",
+                    href: `/users/${userId}/logs/${version}`,
+                    label: t("profile.tab.history"),
+                    icon: History,
+                  },
+                  {
+                    value: "aaaTable",
+                    href: `/users/${userId}/aaaTable/${version}`,
+                    label: t("profile.tab.aaaTable"),
+                    icon: Table,
+                  },
+                  {
+                    value: "topRankers",
+                    href: `/users/${userId}/top-rankers/${TOP_RANKER_VERSIONS[TOP_RANKER_VERSIONS.length - 1]}`,
+                    label: t("profile.tab.topRankers"),
+                    icon: Crown,
+                  },
+                  {
+                    value: "tendency",
+                    href: tendencyHref(userId, latestVersion),
+                    label: t("profile.tab.tendency"),
+                    icon: Target,
+                  },
+                ].map((tab) => (
+                  <AppTabsTrigger
+                    key={tab.value}
+                    value={tab.value}
+                    visual="card"
+                    icon={tab.icon}
+                    href={tab.href}
+                    iconOnly
+                  >
+                    {tab.label}
+                  </AppTabsTrigger>
+                ))}
+              </AppTabsList>
+            </Box>
+            {children}
+          </Tabs>
+        </Box>
       )}
     </ProfileLayoutShell>
   );

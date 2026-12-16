@@ -29,6 +29,8 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useProfile } from "@/hooks/users/useProfile";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const DEFAULT_FILTERS = { isMyPlayed: SCORE_LIST_DEFAULT_PLAY_STATE };
 const GOAL_DEFAULT_FILTERS = {
@@ -102,7 +104,14 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
-  } = useSongFilter(songs, goalSteps ? GOAL_DEFAULT_FILTERS : tendencies ? TENDENCY_DEFAULT_FILTERS : DEFAULT_FILTERS);
+  } = useSongFilter(
+    songs,
+    goalSteps
+      ? GOAL_DEFAULT_FILTERS
+      : tendencies
+        ? TENDENCY_DEFAULT_FILTERS
+        : DEFAULT_FILTERS,
+  );
 
   const { compareData, compareError, isCompareLoading } = useCompareScores(
     userId,
@@ -132,7 +141,7 @@ const SongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <div className="flex w-full min-h-svh flex-col p-0">
+    <Flex w="full" minH="svh" direction="col" p={0}>
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -150,25 +159,44 @@ const SongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box p={4}>
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
       {showCompareLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs text-bpim-muted border-b border-bpim-border">
+        <Flex
+          align="center"
+          justify="center"
+          gap={2}
+          py={2}
+          fontSize="xs"
+          color="bpim-muted"
+          borderB
+          borderColor="bpim-border"
+        >
           <LoadingSpinner size="xs" />
           {t("table.loadingPrevVersion")}
-        </div>
+        </Flex>
       )}
 
       {showCompareError && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs font-bold text-bpim-danger border-b border-bpim-border">
+        <Flex
+          align="center"
+          justify="center"
+          gap={2}
+          py={2}
+          fontSize="xs"
+          fontWeight="bold"
+          color="bpim-danger"
+          borderB
+          borderColor="bpim-border"
+        >
           {t("common.error.fetchFailed")}
-        </div>
+        </Flex>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
@@ -181,7 +209,7 @@ const SongsTable = ({
             }}
           />
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -219,7 +247,7 @@ const SongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Flex>
   );
 };
 

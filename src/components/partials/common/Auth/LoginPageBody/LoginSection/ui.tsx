@@ -4,6 +4,10 @@ import Link from "next/link";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -48,49 +52,133 @@ const LoginSection = () => {
   const { t } = useTranslation();
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   return (
-    <div className="mx-auto w-full max-w-sm">
-      <button
+    <Box mx="auto" w="full" maxW="sm">
+      <Flex
+        as="button"
         onClick={() => authActions.signInWithGoogle()}
-        className="group relative flex h-14 w-full items-center gap-4 overflow-hidden rounded-xl bg-white px-6 shadow-lg transition-all duration-200 hover:brightness-95 active:scale-[0.98]"
+        group
+        position="relative"
+        h={14}
+        w="full"
+        align="center"
+        gap={4}
+        overflow="hidden"
+        rounded="xl"
+        bg="white"
+        px={6}
+        shadow="lg"
+        transition="all"
+        duration={200}
+        _hover={{ brightness: 95 }}
+        _active={{ scale: "[0.98]" }}
       >
-        <GoogleIcon className="h-5 w-5 shrink-0 text-gray-500" />
-        <span className="flex-1 text-left text-sm font-bold text-gray-800">
+        <Box asChild h={5} w={5} shrink={0} color="gray-500">
+          <GoogleIcon />
+        </Box>
+        <Text
+          flex={1}
+          textAlign="left"
+          fontSize="sm"
+          fontWeight="bold"
+          color="gray-800"
+        >
           {t("login.btnGoogle")}
-        </span>
-        <ChevronRight className="h-4 w-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
-      </button>
+        </Text>
+        <Box
+          as={ChevronRight}
+          h={4}
+          w={4}
+          color="gray-400"
+          opacity={0}
+          transition="opacity"
+          _groupHover={{ opacity: 100 }}
+        />
+      </Flex>
 
-      <div className="my-4 flex items-center gap-3">
-        <div className="flex-1 border-t border-bpim-border" />
-        <span className="text-xs font-bold uppercase tracking-wider text-bpim-muted/50">
+      <Flex my={4} align="center" gap={3}>
+        <Box flex={1} borderT borderColor="bpim-border" />
+        <Text fontSize="xs" fontWeight="bold" color="bpim-muted/50">
           {t("login.or")}
-        </span>
-        <div className="flex-1 border-t border-bpim-border" />
-      </div>
+        </Text>
+        <Box flex={1} borderT borderColor="bpim-border" />
+      </Flex>
 
-      <div className="grid grid-cols-2 gap-3">
-        <button
+      <Grid cols={2} gap={3}>
+        <Flex
+          as="button"
           onClick={() => authActions.signInWithTwitter()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
+          group
+          h={12}
+          align="center"
+          justify="center"
+          gap={2.5}
+          rounded="xl"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface"
+          px={4}
+          transition="all"
+          duration={200}
+          _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
+          _active={{ scale: "[0.98]" }}
         >
-          <XProviderIcon className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">X</span>
-        </button>
-        <button
+          <Box asChild h={4} w={4} color="bpim-text">
+            <XProviderIcon />
+          </Box>
+          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+            X
+          </Text>
+        </Flex>
+        <Flex
+          as="button"
           onClick={() => authActions.signInWithLINE()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-[#00B900]/30 bg-[#00B900]/5 px-4 transition-all duration-200 hover:border-[#00B900]/50 hover:bg-[#00B900]/10 active:scale-[0.98]"
+          group
+          h={12}
+          align="center"
+          justify="center"
+          gap={2.5}
+          rounded="xl"
+          border
+          borderColor="[#00B900]/30"
+          bg="[#00B900]/5"
+          px={4}
+          transition="all"
+          duration={200}
+          _hover={{ borderColor: "[#00B900]/50", bg: "[#00B900]/10" }}
+          _active={{ scale: "[0.98]" }}
         >
-          <LineProviderIcon className="h-4 w-4 text-[#4ade80]" />
-          <span className="text-sm font-bold text-[#4ade80]">LINE</span>
-        </button>
-        <button
+          <Box asChild h={4} w={4} fontSize="[#4ade80]">
+            <LineProviderIcon />
+          </Box>
+          <Text fontSize="[#4ade80]" fontWeight="bold">
+            LINE
+          </Text>
+        </Flex>
+        <Flex
+          as="button"
           onClick={() => setIsEmailModalOpen(true)}
-          className="group col-span-2 flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
+          group
+          colSpan={2}
+          h={12}
+          align="center"
+          justify="center"
+          gap={2.5}
+          rounded="xl"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface"
+          px={4}
+          transition="all"
+          duration={200}
+          _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
+          _active={{ scale: "[0.98]" }}
         >
-          <Mail className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">{t("login.btnEmail")}</span>
-        </button>
-      </div>
+          <Box as={Mail} h={4} w={4} color="bpim-text" />
+          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+            {t("login.btnEmail")}
+          </Text>
+        </Flex>
+      </Grid>
 
       <EmailLoginModal
         open={isEmailModalOpen}
@@ -98,18 +186,31 @@ const LoginSection = () => {
         mode="login"
       />
 
-      <p className="mt-5 text-center text-xs leading-relaxed text-bpim-muted/60">
+      <Text
+        as="p"
+        mt={5}
+        textAlign="center"
+        fontSize="xs"
+        leading="relaxed"
+        color="bpim-muted/60"
+      >
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
-        <Link
-          target="_blank"
-          className="underline underline-offset-2 hover:text-bpim-muted"
-          href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
+        <Box
+          asChild
+          underline
+          underlineOffset={2}
+          _hover={{ color: "bpim-muted" }}
         >
-          {t("login.policyLinkText")}
-        </Link>
+          <Link
+            target="_blank"
+            href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
+          >
+            {t("login.policyLinkText")}
+          </Link>
+        </Box>
         {t("login.policyNote").split(t("login.policyLinkText"))[1]}
-      </p>
-    </div>
+      </Text>
+    </Box>
   );
 };
 

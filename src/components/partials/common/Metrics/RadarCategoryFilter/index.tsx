@@ -4,6 +4,9 @@ import type { RadarCategory } from "@/types/stats/radar";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface RadarCategoryFilterProps {
   selectedCategories: Set<RadarCategory>;
@@ -19,41 +22,52 @@ const RadarCategoryFilter = ({
 }: RadarCategoryFilterProps) => {
   const { t } = useTranslation();
   return (
-    <DashCard className="p-4">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-          {t("arenaAnalysis.radarCategory")}
-        </span>
-        {ALL_RADAR_CATEGORIES.map((cat) => {
-          const active = selectedCategories.has(cat);
-          return (
-            <div key={cat} className="flex items-center gap-1.5">
-              <Checkbox
-                id={`${idPrefix}-${cat}`}
-                checked={active}
-                onCheckedChange={() => onToggle(cat)}
-                className="h-4 w-4 border-bpim-border"
-                style={
-                  active
-                    ? {
-                        backgroundColor: RADAR_COLORS[cat],
-                        borderColor: RADAR_COLORS[cat],
-                      }
-                    : {}
-                }
-              />
-              <Label
-                htmlFor={`${idPrefix}-${cat}`}
-                className="cursor-pointer whitespace-nowrap text-xs font-bold text-bpim-text"
-                style={{ color: active ? RADAR_COLORS[cat] : undefined }}
-              >
-                {cat}
-              </Label>
-            </div>
-          );
-        })}
-      </div>
-    </DashCard>
+    <Box asChild p={4}>
+      <DashCard>
+        <Flex wrap="wrap" align="center" gapX={5} gapY={2}>
+          <Text shrink={0} fontSize="2xs" fontWeight="black" color="bpim-muted">
+            {t("arenaAnalysis.radarCategory")}
+          </Text>
+          {ALL_RADAR_CATEGORIES.map((cat) => {
+            const active = selectedCategories.has(cat);
+            return (
+              <Flex key={cat} align="center" gap={1.5}>
+                <Box asChild h={4} w={4} borderColor="bpim-border">
+                  <Checkbox
+                    id={`${idPrefix}-${cat}`}
+                    checked={active}
+                    onCheckedChange={() => onToggle(cat)}
+                    style={
+                      active
+                        ? {
+                            backgroundColor: RADAR_COLORS[cat],
+                            borderColor: RADAR_COLORS[cat],
+                          }
+                        : {}
+                    }
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  whitespace="nowrap"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                >
+                  <Label
+                    htmlFor={`${idPrefix}-${cat}`}
+                    style={{ color: active ? RADAR_COLORS[cat] : undefined }}
+                  >
+                    {cat}
+                  </Label>
+                </Box>
+              </Flex>
+            );
+          })}
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 

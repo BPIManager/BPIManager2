@@ -4,6 +4,9 @@ import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import PracticeSongsSkeleton from "./skeleton";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import { PracticeFilter } from "./ui";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** 練習曲。選んだ要素（縦連・皿など）が強い譜面を、強い順に並べる */
 function PracticeSongs() {
@@ -11,22 +14,39 @@ function PracticeSongs() {
   const { songs, isLoading, isError } = usePracticeSongs(element, levels);
 
   return (
-    <div className="flex flex-col gap-4">
-      <PracticeFilter element={element} levels={levels} onElement={setElement} onToggleLevel={toggleLevel} />
+    <Flex direction="col" gap={4}>
+      <PracticeFilter
+        element={element}
+        levels={levels}
+        onElement={setElement}
+        onToggleLevel={toggleLevel}
+      />
       {isError ? (
-        <FetchErrorState error={isError} className="min-h-64" />
+        <Box asChild minH={64}>
+          <FetchErrorState error={isError} />
+        </Box>
       ) : isLoading ? (
         <PracticeSongsSkeleton />
       ) : songs.length === 0 ? (
-        <p className="py-12 text-center text-sm text-bpim-muted">{levels.length === 0 ? "レベルを選んでください" : "条件に一致する練習曲が見つかりませんでした"}</p>
+        <Text
+          as="p"
+          py={12}
+          textAlign="center"
+          fontSize="sm"
+          color="bpim-muted"
+        >
+          {levels.length === 0
+            ? "レベルを選んでください"
+            : "条件に一致する練習曲が見つかりませんでした"}
+        </Text>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Flex as="ul" direction="col" gap={2}>
           {songs.map((s) => (
             <PracticeSongRow key={s.songId} song={s} element={element} />
           ))}
-        </ul>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 }
 

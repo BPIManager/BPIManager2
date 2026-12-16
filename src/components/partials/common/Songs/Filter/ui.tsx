@@ -30,12 +30,17 @@ import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { type TranslationKey } from "@/lib/i18n/translations";
 import { countAdvancedFilters } from "@/utils/songs/advancedFilterCount";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** プレイ状態: プレイ済のみ(true) → 未プレイのみ(false) → 両方(null、[-]表示) の順に切り替える */
 const nextPlayState = (v: boolean | null | undefined): boolean | null =>
   v === true ? false : v === false ? null : true;
 
-const toCheckState = (v: boolean | null | undefined): boolean | "indeterminate" =>
+const toCheckState = (
+  v: boolean | null | undefined,
+): boolean | "indeterminate" =>
   v === true ? true : v === false ? false : "indeterminate";
 
 interface SongFilterBarProps {
@@ -114,7 +119,9 @@ const SongFilterBar = ({
     ];
   }, [currentVersion, currentStoreVersion, withSelfBestCompare, t]);
 
-  const advancedCount = countAdvancedFilters(params, { playState: withPlayStateFilter });
+  const advancedCount = countAdvancedFilters(params, {
+    playState: withPlayStateFilter,
+  });
 
   const hasCompare = params.compareVersion && params.compareVersion !== "none";
 
@@ -153,8 +160,17 @@ const SongFilterBar = ({
     if (hasCompare) return [...filtered];
     return filtered;
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [withRivals, withScoreRate, withGoalSort, withTendencySort, hasCompare, excludeSortKeys, targetCount, t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    withRivals,
+    withScoreRate,
+    withGoalSort,
+    withTendencySort,
+    hasCompare,
+    excludeSortKeys,
+    targetCount,
+    t,
+  ]);
 
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";
@@ -163,126 +179,158 @@ const SongFilterBar = ({
 
   return (
     <FilterBarContainer totalCount={totalCount}>
-      <div className="flex w-full gap-2 mb-3 flex-wrap">
+      <Flex w="full" gap={2} mb={3} wrap="wrap">
         {!disableVersionSelect && (
-          <FilterSelect
-            value={String(currentStoreVersion ?? latestVersion)}
-            onValueChange={(newVersion) => {
-              router.push({
-                pathname: router.pathname,
-                query: { ...router.query, version: newVersion },
-              });
-            }}
-            options={versionsNonDisabledCollection}
-            placeholder="Version"
-            className="flex-1 min-w-27.5"
-          />
+          <Box asChild flex={1} minW={27.5}>
+            <FilterSelect
+              value={String(currentStoreVersion ?? latestVersion)}
+              onValueChange={(newVersion) => {
+                router.push({
+                  pathname: router.pathname,
+                  query: { ...router.query, version: newVersion },
+                });
+              }}
+              options={versionsNonDisabledCollection}
+              placeholder="Version"
+            />
+          </Box>
         )}
-        <FilterSelect
-          value={sortSelectValue}
-          onValueChange={(val) =>
-            onParamsChange({
-              sortKey: val as FilterParamsFrontend["sortKey"],
-            })
-          }
-          options={combinedSortOptions}
-          placeholder={t("filter.sort")}
-          className="flex-1 min-w-27.5"
-        />
-        <FilterSelect
-          value={params.sortOrder || "desc"}
-          onValueChange={(val) =>
-            onParamsChange({ sortOrder: val as "asc" | "desc" })
-          }
-          options={sortOrderOptions.map((o) => ({
-            ...o,
-            label: t(`sort.${o.value}` as TranslationKey),
-          }))}
-          placeholder={t("filter.order")}
-          className="w-22.5 shrink-0"
-        />
-      </div>
+        <Box asChild flex={1} minW={27.5}>
+          <FilterSelect
+            value={sortSelectValue}
+            onValueChange={(val) =>
+              onParamsChange({
+                sortKey: val as FilterParamsFrontend["sortKey"],
+              })
+            }
+            options={combinedSortOptions}
+            placeholder={t("filter.sort")}
+          />
+        </Box>
+        <Box asChild w={22.5} shrink={0}>
+          <FilterSelect
+            value={params.sortOrder || "desc"}
+            onValueChange={(val) =>
+              onParamsChange({ sortOrder: val as "asc" | "desc" })
+            }
+            options={sortOrderOptions.map((o) => ({
+              ...o,
+              label: t(`sort.${o.value}` as TranslationKey),
+            }))}
+            placeholder={t("filter.order")}
+          />
+        </Box>
+      </Flex>
 
-      <div className="flex w-full gap-2 items-center mb-3">
+      <Flex w="full" gap={2} align="center" mb={3}>
         <FilterSearchInput
           value={params.search || ""}
           onChange={(val) => onParamsChange({ search: val })}
         />
         {withSelfCompare && (
-          <div className="relative flex-1 h-9">
-            <FilterSelect
-              value={params.compareVersion || ""}
-              onValueChange={(val) =>
-                onParamsChange({
-                  compareVersion: val === "none" ? undefined : val,
-                  ...(val === "none" ? { compareResult: undefined } : {}),
-                })
-              }
-              options={compareVersionOptions}
-              placeholder={t("filter.compareVersion")}
-              className="h-9"
-            />
-          </div>
+          <Box position="relative" flex={1} h={9}>
+            <Box asChild h={9}>
+              <FilterSelect
+                value={params.compareVersion || ""}
+                onValueChange={(val) =>
+                  onParamsChange({
+                    compareVersion: val === "none" ? undefined : val,
+                    ...(val === "none" ? { compareResult: undefined } : {}),
+                  })
+                }
+                options={compareVersionOptions}
+                placeholder={t("filter.compareVersion")}
+              />
+            </Box>
+          </Box>
         )}
         {withBestVersionFilter && (
-          <div className="relative flex-1 h-9">
-            <FilterSelect
-              value={params.bestVersion || "all"}
-              onValueChange={(val) =>
-                onParamsChange({ bestVersion: val === "all" ? undefined : val })
-              }
-              options={[
-                { label: t("filter.bestVersion.all"), value: "all" },
-                ...versionsNonDisabledCollection,
-              ]}
-              placeholder={t("filter.bestVersion")}
-              className="h-9"
-            />
-          </div>
+          <Box position="relative" flex={1} h={9}>
+            <Box asChild h={9}>
+              <FilterSelect
+                value={params.bestVersion || "all"}
+                onValueChange={(val) =>
+                  onParamsChange({
+                    bestVersion: val === "all" ? undefined : val,
+                  })
+                }
+                options={[
+                  { label: t("filter.bestVersion.all"), value: "all" },
+                  ...versionsNonDisabledCollection,
+                ]}
+                placeholder={t("filter.bestVersion")}
+              />
+            </Box>
+          </Box>
         )}
         {withSelfCompare && withCompareResultFilter && hasCompare && (
-          <div className="relative flex-1 h-9">
-            <FilterSelect
-              value={params.compareResult || "all"}
-              onValueChange={(val) =>
-                onParamsChange({
-                  compareResult: val === "all" ? undefined : (val as "plus" | "minus"),
-                })
-              }
-              options={[
-                { label: t("filter.compareResult.all"), value: "all" },
-                { label: t("filter.compareResult.plus"), value: "plus" },
-                { label: t("filter.compareResult.minus"), value: "minus" },
-              ]}
-              placeholder={t("filter.compareResult.all")}
-              className="h-9"
-            />
-          </div>
+          <Box position="relative" flex={1} h={9}>
+            <Box asChild h={9}>
+              <FilterSelect
+                value={params.compareResult || "all"}
+                onValueChange={(val) =>
+                  onParamsChange({
+                    compareResult:
+                      val === "all" ? undefined : (val as "plus" | "minus"),
+                  })
+                }
+                options={[
+                  { label: t("filter.compareResult.all"), value: "all" },
+                  { label: t("filter.compareResult.plus"), value: "plus" },
+                  { label: t("filter.compareResult.minus"), value: "minus" },
+                ]}
+                placeholder={t("filter.compareResult.all")}
+              />
+            </Box>
+          </Box>
         )}
-        <Button
-          variant="outline"
-          size="icon"
-          className="relative h-9 w-9 shrink-0 border-bpim-border hover:bg-bpim-overlay"
-          onClick={onOpenAdvancedFilter}
-          aria-label={
-            advancedCount > 0
-              ? `${t("filter.advancedFilter")} (${advancedCount})`
-              : t("filter.advancedFilter")
-          }
+        <Box
+          asChild
+          position="relative"
+          h={9}
+          w={9}
+          shrink={0}
+          borderColor="bpim-border"
+          _hover={{ bg: "bpim-overlay" }}
         >
-          <SlidersHorizontal size={18} />
-          {advancedCount > 0 && (
-            <span
-              aria-hidden="true"
-              className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bpim-primary px-1 text-2xs font-bold leading-none text-white"
-            >
-              {advancedCount}
-            </span>
-          )}
-        </Button>
-      </div>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={onOpenAdvancedFilter}
+            aria-label={
+              advancedCount > 0
+                ? `${t("filter.advancedFilter")} (${advancedCount})`
+                : t("filter.advancedFilter")
+            }
+          >
+            <SlidersHorizontal size={18} />
+            {advancedCount > 0 && (
+              <Flex
+                as="span"
+                aria-hidden="true"
+                position="absolute"
+                right={-1.5}
+                top={-1.5}
+                h={4}
+                minW={4}
+                align="center"
+                justify="center"
+                rounded="full"
+                bg="bpim-primary"
+                px={1}
+                fontSize="2xs"
+                fontWeight="bold"
+                leading="none"
+                color="white"
+              >
+                {advancedCount}
+              </Flex>
+            )}
+          </Button>
+        </Box>
+      </Flex>
 
-      <div className="flex gap-6 flex-wrap items-center">
+      <Flex gap={6} wrap="wrap" align="center">
         {levelItems.length > 1 && (
           <FilterCheckboxGroup
             label="LEVEL"
@@ -305,27 +353,42 @@ const SongFilterBar = ({
           }
           getLabel={(v) => v[0]}
         />
-      </div>
+      </Flex>
 
       {withRivals === "full" && (
-        <div className="flex gap-6 flex-wrap mt-3 pt-3 border-t border-bpim-border">
-          <div className="flex flex-col gap-1.5">
-            <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex
+          gap={6}
+          wrap="wrap"
+          mt={3}
+          pt={3}
+          borderT
+          borderColor="bpim-border"
+        >
+          <Flex direction="col" gap={1.5}>
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
               {t("filter.playState")}
-            </span>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 cursor-pointer group">
+            </Text>
+            <Flex align="center" gap={4}>
+              <Flex as="label" align="center" gap={2} cursor="pointer" group>
                 <Checkbox
                   checked={toCheckState(params.isMyPlayed)}
                   onCheckedChange={() =>
-                    onParamsChange({ isMyPlayed: nextPlayState(params.isMyPlayed) })
+                    onParamsChange({
+                      isMyPlayed: nextPlayState(params.isMyPlayed),
+                    })
                   }
                 />
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-text transition-colors">
+                <Text
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                  transition="colors"
+                  _groupHover={{ color: "bpim-text" }}
+                >
                   {t("filter.myPlayed")}
-                </span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer group">
+                </Text>
+              </Flex>
+              <Flex as="label" align="center" gap={2} cursor="pointer" group>
                 <Checkbox
                   checked={toCheckState(params.isRivalPlayed)}
                   onCheckedChange={() =>
@@ -334,13 +397,19 @@ const SongFilterBar = ({
                     })
                   }
                 />
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-text transition-colors">
+                <Text
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                  transition="colors"
+                  _groupHover={{ color: "bpim-text" }}
+                >
                   {t("filter.rivalPlayed")}
-                </span>
-              </label>
-            </div>
-          </div>
-        </div>
+                </Text>
+              </Flex>
+            </Flex>
+          </Flex>
+        </Flex>
       )}
     </FilterBarContainer>
   );

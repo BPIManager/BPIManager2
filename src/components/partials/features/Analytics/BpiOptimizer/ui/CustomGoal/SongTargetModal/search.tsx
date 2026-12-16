@@ -1,4 +1,3 @@
-
 import { CircleDashed } from "lucide-react";
 import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 
@@ -10,11 +9,23 @@ import type { RadarCategory } from "@/types/stats/radar";
 
 import { RADAR_LABELS } from "../../shared";
 import DifficultyBadge from "../../DifficultyBadge";
-import { type SongSearchResult, type BpmBand } from "@/hooks/songs/useSongSearch";
+import {
+  type SongSearchResult,
+  type BpmBand,
+} from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { SearchMode, SEARCH_MODES, BPM_BANDS, SongSortOrder, SONG_SORT_ORDERS } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
+import {
+  SearchMode,
+  SEARCH_MODES,
+  BPM_BANDS,
+  SongSortOrder,
+  SONG_SORT_ORDERS,
+} from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
 import SearchField from "@/components/ui/complex/search-field";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface SongSearchStepProps {
   query: string;
@@ -53,7 +64,7 @@ export const SongSearchStep = ({
   t,
 }: SongSearchStepProps) => {
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <Flex minW={0} direction="col" gap={3}>
       <SegmentedControl
         fullWidth
         label={t("optimizer.customGoal.searchMode.title")}
@@ -75,8 +86,8 @@ export const SongSearchStep = ({
       )}
 
       {searchMode === "radar" && (
-        <div className="flex min-w-0 flex-col gap-2">
-          <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Flex minW={0} direction="col" gap={2}>
+          <Flex minW={0} wrap="wrap" gap={1.5}>
             {ALL_RADAR_CATEGORIES.map((cat) => (
               <Button
                 key={cat}
@@ -88,7 +99,7 @@ export const SongSearchStep = ({
                 {RADAR_LABELS[cat]}
               </Button>
             ))}
-          </div>
+          </Flex>
           {radarCategory != null && (
             <SearchField
               value={query}
@@ -96,12 +107,12 @@ export const SongSearchStep = ({
               label={t("optimizer.customGoal.filterByTitle")}
             />
           )}
-        </div>
+        </Flex>
       )}
 
       {searchMode === "bpm" && (
-        <div className="flex min-w-0 flex-col gap-2">
-          <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Flex minW={0} direction="col" gap={2}>
+          <Flex minW={0} wrap="wrap" gap={1.5}>
             {BPM_BANDS.map((band) => (
               <Button
                 key={band}
@@ -113,7 +124,7 @@ export const SongSearchStep = ({
                 {t(`optimizer.customGoal.bpmBand.${band}`)}
               </Button>
             ))}
-          </div>
+          </Flex>
           {bpmBand != null && (
             <SearchField
               value={query}
@@ -121,11 +132,11 @@ export const SongSearchStep = ({
               label={t("optimizer.customGoal.filterByTitle")}
             />
           )}
-        </div>
+        </Flex>
       )}
 
       {hasBrowseSelection && (
-        <div className="flex min-w-0 flex-wrap gap-1.5">
+        <Flex minW={0} wrap="wrap" gap={1.5}>
           {SONG_SORT_ORDERS.map((order) => (
             <Button
               key={order}
@@ -137,43 +148,75 @@ export const SongSearchStep = ({
               {t(`optimizer.customGoal.sortOrder.${order}`)}
             </Button>
           ))}
-        </div>
+        </Flex>
       )}
 
-      <div className="flex min-w-0 max-h-72 flex-col gap-1 overflow-x-hidden overflow-y-auto custom-scrollbar">
+      <Flex
+        minW={0}
+        maxH={72}
+        direction="col"
+        gap={1}
+        overflowX="hidden"
+        overflowY="auto"
+      >
         {isLoading && (
-          <div className="flex items-center justify-center py-8">
-            <CircleDashed className="h-4 w-4 animate-spin text-bpim-muted" />
-          </div>
+          <Flex align="center" justify="center" py={8}>
+            <Box
+              as={CircleDashed}
+              h={4}
+              w={4}
+              animate="spin"
+              color="bpim-muted"
+            />
+          </Flex>
         )}
-        {!isLoading &&
-          hasBrowseSelection &&
-          displaySongRows.length === 0 && (
-            <p className="py-8 text-center text-xs text-bpim-subtle">
-              {t("optimizer.customGoal.noResults")}
-            </p>
-          )}
+        {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (
+          <Text
+            as="p"
+            py={8}
+            textAlign="center"
+            fontSize="xs"
+            color="bpim-subtle"
+          >
+            {t("optimizer.customGoal.noResults")}
+          </Text>
+        )}
         {displaySongRows.map(({ song, currentEx, currentBpi }) => (
-          <button
+          <Flex
+            as="button"
             key={`${song.songId}`}
             onClick={() => setSelectedSong(song)}
-            className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-bpim-overlay/50 transition-colors"
+            w="full"
+            minW={0}
+            align="center"
+            gap={2}
+            rounded="lg"
+            px={2}
+            py={2}
+            textAlign="left"
+            transition="colors"
+            _hover={{ bg: "bpim-overlay/50" }}
           >
             <DifficultyBadge difficulty={song.difficulty} size="xs" />
-            <span className="min-w-0 flex-1 truncate text-sm text-bpim-text">
+            <Text minW={0} flex={1} truncate fontSize="sm" color="bpim-text">
               {song.title}
-            </span>
-            <div className="flex w-14 shrink-0 flex-col items-end gap-0.5">
-              <span className="font-mono text-xs font-bold text-bpim-text">
+            </Text>
+            <Flex w={14} shrink={0} direction="col" align="end" gap={0.5}>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-text"
+              >
                 {currentEx != null ? currentEx : "-"}
-              </span>
-              <span className="font-mono text-2xs text-bpim-muted">
+              </Text>
+              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
                 {currentBpi != null ? `BPI ${currentBpi.toFixed(2)}` : "-"}
-              </span>
-            </div>
-          </button>
+              </Text>
+            </Flex>
+          </Flex>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };

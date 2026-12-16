@@ -3,9 +3,14 @@ import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
-import { cn } from "@/lib/utils";
 import type { TendencySong } from "@/types/stats/elementTendency";
-import type { ContributionSort, ContributionSortKey } from "@/utils/stats/elementTendency";
+import type {
+  ContributionSort,
+  ContributionSortKey,
+} from "@/utils/stats/elementTendency";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const COLUMNS: { key: ContributionSortKey; label: string }[] = [
   { key: "title", label: "曲" },
@@ -17,59 +22,134 @@ const COLUMNS: { key: ContributionSortKey; label: string }[] = [
 /** eBPI の下限。貢献の合計は、ここからの点数になる */
 const BPI_FLOOR = -15;
 
-const ROW_GRID = "grid grid-cols-[minmax(0,1fr)_3.5rem_3.5rem_3.5rem] items-center gap-2 px-4";
+const ROW_GRID =
+  "grid grid-cols-[minmax(0,1fr)_3.5rem_3.5rem_3.5rem] items-center gap-2 px-4";
 
 function ContributionRow({ song }: { song: TendencySong }) {
-  const { songId, title, difficulty, difficultyLevel, bpi, contribution } = song;
+  const { songId, title, difficulty, difficultyLevel, bpi, contribution } =
+    song;
   const isPlayed = contribution.value !== null;
   return (
     <li>
-      <Link href={`/songs/${songId}`} className={cn(ROW_GRID, "py-2.5 transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bpim-primary")}>
-        <span className="flex min-w-0 flex-col items-start gap-1">
-          <span className={cn("w-full truncate text-sm font-bold", isPlayed ? "text-bpim-text" : "text-bpim-muted")}>{title}</span>
-          <DifficultyBadge difficulty={difficulty} level={difficultyLevel} />
-        </span>
-        <span className="text-right font-mono text-xs text-bpim-muted">{(isPlayed && bpi?.toFixed(2)) || "-"}</span>
-        <span className={cn("text-right font-mono text-sm font-bold", isPlayed ? "text-bpim-primary" : "text-bpim-muted")}>{contribution.value?.toFixed(2) ?? "-"}</span>
-        <span className="text-right font-mono text-xs text-bpim-muted">{(contribution.ratio * 100).toFixed(1)}%</span>
-      </Link>
+      <Box
+        asChild
+        py={2.5}
+        transition="colors"
+        _hover={{ bg: "bpim-overlay/60" }}
+        _focusVisible={{
+          outline: 2,
+          outlineOffset: -2,
+          outlineColor: "bpim-primary",
+        }}
+      >
+        <Link href={`/songs/${songId}`} className={ROW_GRID}>
+          <Flex as="span" minW={0} direction="col" align="start" gap={1}>
+            <Text
+              w="full"
+              truncate
+              fontSize="sm"
+              fontWeight="bold"
+              color={isPlayed ? "bpim-text" : "bpim-muted"}
+            >
+              {title}
+            </Text>
+            <DifficultyBadge difficulty={difficulty} level={difficultyLevel} />
+          </Flex>
+          <Text
+            textAlign="right"
+            fontFamily="mono"
+            fontSize="xs"
+            color="bpim-muted"
+          >
+            {(isPlayed && bpi?.toFixed(2)) || "-"}
+          </Text>
+          <Text
+            textAlign="right"
+            fontFamily="mono"
+            fontSize="sm"
+            fontWeight="bold"
+            color={isPlayed ? "bpim-primary" : "bpim-muted"}
+          >
+            {contribution.value?.toFixed(2) ?? "-"}
+          </Text>
+          <Text
+            textAlign="right"
+            fontFamily="mono"
+            fontSize="xs"
+            color="bpim-muted"
+          >
+            {(contribution.ratio * 100).toFixed(1)}%
+          </Text>
+        </Link>
+      </Box>
     </li>
   );
 }
 
-function SortHeader({ sort, onSort }: { sort: ContributionSort; onSort: (key: ContributionSortKey) => void }) {
+function SortHeader({
+  sort,
+  onSort,
+}: {
+  sort: ContributionSort;
+  onSort: (key: ContributionSortKey) => void;
+}) {
   const Arrow = sort.isDesc ? ArrowDown : ArrowUp;
   return (
-    <div className={cn(ROW_GRID, "sticky top-0 border-b border-bpim-border bg-bpim-surface-2 text-xs")}>
+    <Box
+      position="sticky"
+      top={0}
+      borderB
+      borderColor="bpim-border"
+      bg="bpim-surface-2"
+      fontSize="xs"
+      className={ROW_GRID}
+    >
       {COLUMNS.map(({ key, label }) => {
         const isActive = sort.key === key;
         return (
-          <button
+          <Flex
+            as="button"
             key={key}
             type="button"
             onClick={() => onSort(key)}
             aria-label={`${label}で並べ替え${isActive ? `（${sort.isDesc ? "降順" : "昇順"}）` : ""}`}
-            className={cn(
-              "flex items-center gap-0.5 py-3 transition-colors hover:text-bpim-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bpim-primary",
-              key !== "title" && "justify-end",
-              isActive ? "font-bold text-bpim-text" : "text-bpim-muted",
-            )}
+            align="center"
+            gap={0.5}
+            py={3}
+            transition="colors"
+            justify={key !== "title" ? "end" : undefined}
+            fontWeight={isActive ? "bold" : undefined}
+            color={isActive ? "bpim-text" : "bpim-muted"}
+            _hover={{ color: "bpim-text" }}
+            _focusVisible={{
+              outline: 2,
+              outlineOffset: -2,
+              outlineColor: "bpim-primary",
+            }}
           >
             {label}
-            {isActive && <Arrow className="h-3 w-3 shrink-0" aria-hidden="true" />}
-          </button>
+            {isActive && (
+              <Box asChild h={3} w={3} shrink={0}>
+                <Arrow aria-hidden="true" />
+              </Box>
+            )}
+          </Flex>
         );
       })}
-    </div>
+    </Box>
   );
 }
 
 function Part({ label, value }: { label: string; value: number }) {
   return (
-    <span className="flex flex-col gap-0.5">
-      <span className="text-xs text-bpim-muted">{label}</span>
-      <span className="font-mono text-sm font-bold text-bpim-text">{value.toFixed(2)}</span>
-    </span>
+    <Flex as="span" direction="col" gap={0.5}>
+      <Text fontSize="xs" color="bpim-muted">
+        {label}
+      </Text>
+      <Text fontFamily="mono" fontSize="sm" fontWeight="bold" color="bpim-text">
+        {value.toFixed(2)}
+      </Text>
+    </Flex>
   );
 }
 
@@ -82,7 +162,14 @@ interface ContributionDialogViewProps {
   onClose: () => void;
 }
 
-function ContributionDialogView({ element, songs, totalBpi, sort, onSort, onClose }: ContributionDialogViewProps) {
+function ContributionDialogView({
+  element,
+  songs,
+  totalBpi,
+  sort,
+  onSort,
+  onClose,
+}: ContributionDialogViewProps) {
   const played = songs.reduce((sum, s) => sum + (s.contribution.value ?? 0), 0);
   const hasUnplayed = songs.some((s) => s.contribution.value === null);
   return (
@@ -96,27 +183,30 @@ function ContributionDialogView({ element, songs, totalBpi, sort, onSort, onClos
       gap={0}
       padded={false}
       headerExtra={
-        <div className="flex items-end justify-between gap-2 pt-2">
+        <Flex align="end" justify="between" gap={2} pt={2}>
           <Part label="eBPI" value={totalBpi} />
-          <span className="text-bpim-muted">=</span>
+          <Text color="bpim-muted">=</Text>
           <Part label="基準" value={BPI_FLOOR} />
-          <span className="text-bpim-muted">+</span>
+          <Text color="bpim-muted">+</Text>
           <Part label="プレー済み" value={played} />
           {hasUnplayed && (
             <>
-              <span className="text-bpim-muted">+</span>
-              <Part label="未プレー予測" value={Math.max(totalBpi - BPI_FLOOR - played, 0)} />
+              <Text color="bpim-muted">+</Text>
+              <Part
+                label="未プレー予測"
+                value={Math.max(totalBpi - BPI_FLOOR - played, 0)}
+              />
             </>
           )}
-        </div>
+        </Flex>
       }
     >
-        <SortHeader sort={sort} onSort={onSort} />
-        <ul className="flex flex-col divide-y divide-bpim-border">
-          {songs.map((song) => (
-            <ContributionRow key={song.songId} song={song} />
-          ))}
-        </ul>
+      <SortHeader sort={sort} onSort={onSort} />
+      <Flex as="ul" direction="col" divideY divideColor="bpim-border">
+        {songs.map((song) => (
+          <ContributionRow key={song.songId} song={song} />
+        ))}
+      </Flex>
     </ResponsiveSheet>
   );
 }

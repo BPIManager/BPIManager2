@@ -13,6 +13,9 @@ import { Database, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/setting-row";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export default function TransferUi() {
   const { fbUser } = useUser();
@@ -60,23 +63,25 @@ export default function TransferUi() {
       description={
         <>
           {t("settings.transfer.desc")}
-          <span className="flex flex-col gap-0.5 pt-1 text-bpim-warning">
+          <Flex as="span" direction="col" gap={0.5} pt={1} color="bpim-warning">
             <span>{t("settings.transfer.warning1")}</span>
             <span>{t("settings.transfer.warning2")}</span>
-          </span>
+          </Flex>
         </>
       }
     >
-
-      <Button
-        variant="outline"
-        onClick={handleOpenConfirm}
-        disabled={isSyncing}
-        className="w-full md:w-auto min-w-25 gap-2"
-      >
-        {isSyncing ? <LoadingSpinner size="sm" /> : <RefreshCw />}
-        {isSyncing ? t("settings.transfer.syncing") : t("settings.transfer.sync")}
-      </Button>
+      <Box asChild w={{ base: "full", md: "auto" }} minW={25} gap={2}>
+        <Button
+          variant="outline"
+          onClick={handleOpenConfirm}
+          disabled={isSyncing}
+        >
+          {isSyncing ? <LoadingSpinner size="sm" /> : <RefreshCw />}
+          {isSyncing
+            ? t("settings.transfer.syncing")
+            : t("settings.transfer.sync")}
+        </Button>
+      </Box>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -86,49 +91,80 @@ export default function TransferUi() {
         isDestructive
         isLoading={isSyncing}
         description={
-          <div className="flex flex-col gap-4 text-left">
-            <p className="text-sm text-bpim-text">
+          <Flex direction="col" gap={4} textAlign="left">
+            <Text as="p" fontSize="sm" color="bpim-text">
               {t("settings.transfer.dialogDesc")}
-            </p>
+            </Text>
 
-            <div className="rounded-md border border-bpim-border bg-bpim-surface-2/60 p-3">
-              <span className="mb-2 block text-xs font-bold text-bpim-muted">
+            <Box
+              rounded="md"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={3}
+            >
+              <Text
+                mb={2}
+                display="block"
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-muted"
+              >
                 {t("settings.transfer.migratableData")}
-              </span>
+              </Text>
               {isChecking ? (
-                <div className="flex items-center gap-2 text-xs text-bpim-text">
+                <Flex align="center" gap={2} fontSize="xs" color="bpim-text">
                   <LoadingSpinner size="xs" />
                   <span>{t("common.scanning")}</span>
-                </div>
+                </Flex>
               ) : foundVersions.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
+                <Flex wrap="wrap" gap={2}>
                   {foundVersions.map((v) => (
-                    <Badge
+                    <Box
+                      asChild
                       key={v}
-                      variant="secondary"
-                      className="bg-bpim-primary/10 text-bpim-primary hover:bg-bpim-primary/20"
+                      bg="bpim-primary/10"
+                      color="bpim-primary"
+                      _hover={{ bg: "bpim-primary/20" }}
                     >
-                      {versionTitles.find((item) => item.num === String(v))
-                        ?.title || `Ver.${v}`}
-                    </Badge>
+                      <Badge variant="secondary">
+                        {versionTitles.find((item) => item.num === String(v))
+                          ?.title || `Ver.${v}`}
+                      </Badge>
+                    </Box>
                   ))}
-                </div>
+                </Flex>
               ) : (
-                <p className="text-xs text-bpim-danger font-bold">
+                <Text
+                  as="p"
+                  fontSize="xs"
+                  color="bpim-danger"
+                  fontWeight="bold"
+                >
                   {t("settings.transfer.noData")}
-                </p>
+                </Text>
               )}
-            </div>
+            </Box>
 
-            <p className="text-xs text-bpim-warning font-bold leading-tight">
+            <Text
+              as="p"
+              fontSize="xs"
+              color="bpim-warning"
+              fontWeight="bold"
+              leading="tight"
+            >
               {t("settings.transfer.overwriteWarning")}
-            </p>
-            <p className="text-xs text-bpim-danger leading-tight">
+            </Text>
+            <Text as="p" fontSize="xs" color="bpim-danger" leading="tight">
               {t("settings.transfer.timeWarning")}
-            </p>
-          </div>
+            </Text>
+          </Flex>
         }
-        confirmLabel={foundVersions.length > 0 ? t("settings.transfer.sync") : t("settings.transfer.cannotProceed")}
+        confirmLabel={
+          foundVersions.length > 0
+            ? t("settings.transfer.sync")
+            : t("settings.transfer.cannotProceed")
+        }
       />
     </SettingRow>
   );

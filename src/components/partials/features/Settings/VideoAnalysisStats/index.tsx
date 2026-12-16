@@ -5,6 +5,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** 何を送り、何を送らないか */
 const POINTS = ["what", "why", "not", "where"] as const;
@@ -17,27 +20,52 @@ export default function VideoAnalysisStatsUi() {
   const consent = useStatsConsent();
   // id は、動画分析の画面の「設定で変更」から、この欄へ飛ぶのに使う
   return (
-    <DashCard as="section" id="video-analysis-stats" className="flex scroll-mt-20 flex-col gap-4 p-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <Film className="h-4 w-4" aria-hidden />
-            <h2 className="font-bold">{t("settings.videoAnalysisStats.title")}</h2>
-          </div>
-          <p className="text-sm text-bpim-muted">{t("settings.videoAnalysisStats.desc")}</p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Switch id="video-analysis-stats-switch" checked={consent === true} onCheckedChange={setStatsConsent} />
-          <Label htmlFor="video-analysis-stats-switch" className="text-sm">
-            {t("videoAnalysis.stats.agree")}
-          </Label>
-        </div>
-      </div>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-xs text-bpim-muted">
-        {POINTS.map((p) => (
-          <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
-        ))}
-      </ul>
-    </DashCard>
+    <Flex asChild scrollMt={20} direction="col" gap={4} p={6}>
+      <DashCard as="section" id="video-analysis-stats">
+        <Flex
+          direction={{ base: "col", md: "row" }}
+          gap={4}
+          align={{ md: "start" }}
+          justify={{ md: "between" }}
+        >
+          <Flex direction="col" gap={1}>
+            <Flex align="center" gap={2} color="bpim-primary">
+              <Box as={Film} h={4} w={4} aria-hidden />
+              <Text as="h2" fontWeight="bold">
+                {t("settings.videoAnalysisStats.title")}
+              </Text>
+            </Flex>
+            <Text as="p" fontSize="sm" color="bpim-muted">
+              {t("settings.videoAnalysisStats.desc")}
+            </Text>
+          </Flex>
+          <Flex shrink={0} align="center" gap={2}>
+            <Switch
+              id="video-analysis-stats-switch"
+              checked={consent === true}
+              onCheckedChange={setStatsConsent}
+            />
+            <Box asChild fontSize="sm">
+              <Label htmlFor="video-analysis-stats-switch">
+                {t("videoAnalysis.stats.agree")}
+              </Label>
+            </Box>
+          </Flex>
+        </Flex>
+        <Flex
+          as="ul"
+          listStyle="disc"
+          direction="col"
+          gap={1}
+          pl={5}
+          fontSize="xs"
+          color="bpim-muted"
+        >
+          {POINTS.map((p) => (
+            <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
+          ))}
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }

@@ -1,18 +1,28 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const IidxTowerCardSkeleton = () => (
   <DashCard>
-    <Skeleton className="mb-4 h-4 w-32" />
-    <div className="space-y-3">
+    <Box asChild mb={4} h={4} w={32}>
+      <Skeleton />
+    </Box>
+    <Flex direction="col" gap={3}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="flex items-center justify-between">
-          <Skeleton className="h-3 w-24" />
-          <Skeleton className="h-3 w-20" />
-          <Skeleton className="h-3 w-20" />
-        </div>
+        <Flex key={i} align="center" justify="between">
+          <Box asChild h={3} w={24}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={3} w={20}>
+            <Skeleton />
+          </Box>
+          <Box asChild h={3} w={20}>
+            <Skeleton />
+          </Box>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   </DashCard>
 );
 

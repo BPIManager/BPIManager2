@@ -1,15 +1,18 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ACTIVITY_MOCK, ACTIVITY_COLORS } from "../mocks";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const MockActivityCalendar = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <p className="mb-4 text-xs font-bold text-bpim-muted">
+      <Text as="p" mb={4} fontSize="xs" fontWeight="bold" color="bpim-muted">
         {t("login.showcase.dist.calendarTitle")}
-      </p>
-      <div className="overflow-hidden">
+      </Text>
+      <Box overflow="hidden">
         <div
           style={{
             display: "grid",
@@ -20,9 +23,9 @@ export const MockActivityCalendar = () => {
           }}
         >
           {ACTIVITY_MOCK.map((level, i) => (
-            <div
+            <Box
               key={i}
-              className="rounded-xs"
+              rounded="xs"
               style={{
                 width: 11,
                 height: 11,
@@ -31,18 +34,27 @@ export const MockActivityCalendar = () => {
             />
           ))}
         </div>
-      </div>
-      <div className="mt-3 flex items-center justify-end gap-1 text-2xs text-bpim-muted">
+      </Box>
+      <Flex
+        mt={3}
+        align="center"
+        justify="end"
+        gap={1}
+        fontSize="2xs"
+        color="bpim-muted"
+      >
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((v) => (
-          <div
+          <Box
             key={v}
-            className="h-2.5 w-2.5 rounded-xs"
+            h={2.5}
+            w={2.5}
+            rounded="xs"
             style={{ backgroundColor: ACTIVITY_COLORS[v] }}
           />
         ))}
         <span>More</span>
-      </div>
+      </Flex>
     </DashCard>
   );
 };

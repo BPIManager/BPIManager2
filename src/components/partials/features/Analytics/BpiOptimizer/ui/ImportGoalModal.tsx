@@ -10,6 +10,7 @@ import {
   type ImportedGoalTarget,
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({
@@ -72,20 +73,24 @@ const ImportGoalModal = ({
           <Button variant="ghost" onClick={onClose}>
             {t("optimizer.customGoal.cancel")}
           </Button>
-          <Button onClick={handleImport} disabled={!reportId.trim() || isLoading}>
-            {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
+          <Button
+            onClick={handleImport}
+            disabled={!reportId.trim() || isLoading}
+          >
+            {isLoading && <Box as={CircleDashed} h={4} w={4} animate="spin" />}
             {t("optimizer.import.submit")}
           </Button>
         </>
       }
     >
+      <Box asChild h={9} fontFamily="mono">
         <Input
           autoFocus
           value={reportId}
           onChange={(e) => setReportId(e.target.value)}
           placeholder={t("optimizer.import.placeholder")}
-          className="h-9 font-mono"
         />
+      </Box>
     </ResponsiveSheet>
   );
 };

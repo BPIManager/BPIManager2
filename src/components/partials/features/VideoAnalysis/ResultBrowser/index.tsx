@@ -6,16 +6,25 @@ import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Note } from "@/types/videoAnalysis/chart";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
-import ChartView, { type ChartFocus } from "@/components/partials/common/Charts/ChartView";
+import ChartView, {
+  type ChartFocus,
+} from "@/components/partials/common/Charts/ChartView";
 import { revealInChart } from "@/components/partials/common/Charts/ChartView/reveal";
-import { knownScreenLane, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
+import {
+  knownScreenLane,
+  laneKnown,
+  noteScreenLane,
+} from "@/lib/videoAnalysis/lanes/timeline";
 import ColorLegend from "./ColorLegend";
 import FilterChips from "./FilterChips";
 import JudgeTable from "./JudgeTable";
 import JudgeTimeline from "./JudgeTimeline";
 import { markStyle } from "./markStyle";
-import { cn } from "@/lib/utils";
 import { DEFAULT_FILTER, isVisible, type ViewFilter } from "./filters";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = { result: PlaybackResult };
 
@@ -36,16 +45,30 @@ export default function ResultBrowser({ result }: Props) {
     () =>
       chart.notes.flatMap((note) => {
         const judged = analysis.judged.get(note.index);
-        return judged && isVisible(judged, filter) ? [{ note, judged, screenLane: knownScreenLane(note, mapping) }] : [];
+        return judged && isVisible(judged, filter)
+          ? [{ note, judged, screenLane: knownScreenLane(note, mapping) }]
+          : [];
       }),
     [chart, analysis, mapping, filter],
   );
-  const laneOf = useCallback((note: Note) => (played ? noteScreenLane(note, mapping) : note.lane), [played, mapping]);
-  const known = useCallback((note: Note) => !played || laneKnown(note, mapping), [played, mapping]);
+  const laneOf = useCallback(
+    (note: Note) => (played ? noteScreenLane(note, mapping) : note.lane),
+    [played, mapping],
+  );
+  const known = useCallback(
+    (note: Note) => !played || laneKnown(note, mapping),
+    [played, mapping],
+  );
   const markOf = useCallback(
     (note: Note) => {
       const j = analysis.judged.get(note.index);
-      return j && isVisible(j, filter) ? markStyle({ judge: j.judge, timing: j.timing, ambiguous: j.group.length > 0 }) : null;
+      return j && isVisible(j, filter)
+        ? markStyle({
+            judge: j.judge,
+            timing: j.timing,
+            ambiguous: j.group.length > 0,
+          })
+        : null;
     },
     [analysis, filter],
   );
@@ -58,36 +81,72 @@ export default function ResultBrowser({ result }: Props) {
 
   return (
     <>
-      <JudgeTimeline chart={chart} judged={analysis.judged} onNote={(i) => focus("note", i)} onMeasure={(m) => focus("measure", m)} />
-      <section aria-labelledby="va-browser" className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 id="va-browser" className="text-base font-bold">
+      <JudgeTimeline
+        chart={chart}
+        judged={analysis.judged}
+        onNote={(i) => focus("note", i)}
+        onMeasure={(m) => focus("measure", m)}
+      />
+      <Flex as="section" aria-labelledby="va-browser" direction="col" gap={4}>
+        <Flex wrap="wrap" align="center" justify="between" gap={3}>
+          <Text as="h3" id="va-browser" fontSize="base" fontWeight="bold">
             {t("videoAnalysis.browser.title")}
-          </h3>
-          <div className="flex flex-wrap items-center gap-2">
+          </Text>
+          <Flex wrap="wrap" align="center" gap={2}>
             <ColorLegend />
-            <div className="flex items-center gap-2 px-2">
-              <Switch id="played-layout" checked={played} onCheckedChange={setPlayed} />
-              <Label htmlFor="played-layout" className="text-xs">
-                {t("videoAnalysis.browser.played")}
-              </Label>
-            </div>
-            <Button variant="outline" size="sm" aria-expanded={listOpen} aria-controls="va-judge-list" onClick={() => setListOpen((v) => !v)}>
-              {listOpen ? <PanelLeftClose aria-hidden /> : <PanelLeftOpen aria-hidden />}
+            <Flex align="center" gap={2} px={2}>
+              <Switch
+                id="played-layout"
+                checked={played}
+                onCheckedChange={setPlayed}
+              />
+              <Box asChild fontSize="xs">
+                <Label htmlFor="played-layout">
+                  {t("videoAnalysis.browser.played")}
+                </Label>
+              </Box>
+            </Flex>
+            <Button
+              variant="outline"
+              size="sm"
+              aria-expanded={listOpen}
+              aria-controls="va-judge-list"
+              onClick={() => setListOpen((v) => !v)}
+            >
+              {listOpen ? (
+                <PanelLeftClose aria-hidden />
+              ) : (
+                <PanelLeftOpen aria-hidden />
+              )}
               {t("videoAnalysis.browser.list")}
             </Button>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
         <FilterChips value={filter} onChange={setFilter} />
-        <div className={cn("grid gap-3", listOpen && "lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]")}>
+        <Grid
+          gap={3}
+          cols={{
+            lg: listOpen ? "[minmax(0,22rem)_minmax(0,1fr)]" : undefined,
+          }}
+        >
           {listOpen && (
-            <aside id="va-judge-list" className="min-w-0">
-              <JudgeTable rows={rows} played={played} onFocus={(i) => focus("note", i)} />
-            </aside>
+            <Box as="aside" id="va-judge-list" minW={0}>
+              <JudgeTable
+                rows={rows}
+                played={played}
+                onFocus={(i) => focus("note", i)}
+              />
+            </Box>
           )}
-          <ChartView chart={chart} markOf={markOf} laneOf={laneOf} known={known} focus={focused} />
-        </div>
-      </section>
+          <ChartView
+            chart={chart}
+            markOf={markOf}
+            laneOf={laneOf}
+            known={known}
+            focus={focused}
+          />
+        </Grid>
+      </Flex>
     </>
   );
 }

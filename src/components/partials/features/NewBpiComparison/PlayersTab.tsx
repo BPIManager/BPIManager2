@@ -18,8 +18,13 @@ import {
 } from "@/components/ui/select";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { usePlayersList, PlayersListBpiFilter } from "@/hooks/newBpi/usePlayersList";
-import { cn } from "@/lib/utils";
+import {
+  usePlayersList,
+  PlayersListBpiFilter,
+} from "@/hooks/newBpi/usePlayersList";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const PAGE_SIZE = 20;
 
@@ -43,22 +48,35 @@ const ValueWithDeltaCell = ({
   value: number | null;
   delta: number | null;
 }) => {
-  if (value === null) return <span className="text-muted-foreground">—</span>;
+  if (value === null) return <Text color="bpim-muted">—</Text>;
   return (
     <span>
       {value.toFixed(2)}
       {delta !== null && (
-        <span
-          className={cn(
-            "ml-1 text-xs",
-            delta > 0.005 && "text-emerald-600 dark:text-emerald-400",
-            delta < -0.005 && "text-rose-600 dark:text-rose-400",
-            Math.abs(delta) <= 0.005 && "text-muted-foreground",
-          )}
+        <Text
+          ml={1}
+          fontSize="xs"
+          color={
+            Math.abs(delta) <= 0.005
+              ? "bpim-muted"
+              : delta < -0.005
+                ? "rose-600"
+                : delta > 0.005
+                  ? "emerald-600"
+                  : undefined
+          }
+          _dark={{
+            color:
+              delta < -0.005
+                ? "rose-400"
+                : delta > 0.005
+                  ? "emerald-400"
+                  : undefined,
+          }}
         >
           ({delta > 0 ? "+" : ""}
           {delta.toFixed(2)})
-        </span>
+        </Text>
       )}
     </span>
   );
@@ -80,7 +98,9 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   const bucket = BPI_BUCKETS.find((b) => b.key === bucketKey);
   const bpiFilter: PlayersListBpiFilter | undefined =
-    bucket && bucket.key !== "all" ? { min: bucket.min, max: bucket.max } : undefined;
+    bucket && bucket.key !== "all"
+      ? { min: bucket.min, max: bucket.max }
+      : undefined;
 
   const { players, totalCount, isLoading, isError } = usePlayersList(
     page,
@@ -92,108 +112,135 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   if (isError) {
     return (
-      <DashCard className="text-center text-sm text-muted-foreground">
-        {t("newBpi.players.error")}
-      </DashCard>
+      <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+        <DashCard>{t("newBpi.players.error")}</DashCard>
+      </Box>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <DashCard className="text-xs text-muted-foreground">
-        {t("newBpi.players.privacyNotice")}
-      </DashCard>
+    <Flex direction="col" gap={4}>
+      <Box asChild fontSize="xs" color="bpim-muted">
+        <DashCard>{t("newBpi.players.privacyNotice")}</DashCard>
+      </Box>
 
-      <DashCard className="p-0">
-        <div className="flex flex-wrap items-center gap-2 p-3">
-          <p className="text-xs text-muted-foreground">
-            {t("newBpi.players.desc")}
-          </p>
-          <Select
-            value={bucketKey}
-            onValueChange={(v) => {
-              setBucketKey(v);
-              setPage(1);
-            }}
-          >
-            <SelectTrigger size="sm" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{t("newBpi.players.allBpi")}</SelectItem>
-              {BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => (
-                <SelectItem key={b.key} value={b.key}>
-                  {b.key}
+      <Box asChild p={0}>
+        <DashCard>
+          <Flex wrap="wrap" align="center" gap={2} p={3}>
+            <Text as="p" fontSize="xs" color="bpim-muted">
+              {t("newBpi.players.desc")}
+            </Text>
+            <Select
+              value={bucketKey}
+              onValueChange={(v) => {
+                setBucketKey(v);
+                setPage(1);
+              }}
+            >
+              <Box asChild w={40}>
+                <SelectTrigger size="sm">
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                <SelectItem value="all">
+                  {t("newBpi.players.allBpi")}
                 </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+                {BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => (
+                  <SelectItem key={b.key} value={b.key}>
+                    {b.key}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Flex>
 
-        {isLoading ? (
-          <SectionLoader className="h-64 w-full" />
-        ) : players.length === 0 ? (
-          <div className="p-6 text-center text-sm text-muted-foreground">
-            {t("newBpi.empty")}
-          </div>
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t("newBpi.players.user")}</TableHead>
-                <TableHead className="text-right">
-                  {t("newBpi.summary.currentTotal")}
-                </TableHead>
-                <TableHead className="text-right">
-                  {t("newBpi.summary.newTotal")}
-                </TableHead>
-                <TableHead className="text-right">
-                  {t("newBpi.players.increaseCount")}
-                </TableHead>
-                <TableHead className="text-right">
-                  {t("newBpi.players.decreaseCount")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {players.map((p) => (
-                <TableRow key={p.userId}>
-                  <TableCell className="max-w-40 truncate font-medium">
-                    <button
-                      type="button"
-                      onClick={() => onSelectUser(p.userId)}
-                      className="truncate text-left hover:underline"
-                    >
-                      {p.userName}
-                    </button>
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {p.currentTotal.toFixed(2)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    <ValueWithDeltaCell
-                      value={p.fullNewTotal}
-                      delta={
-                        p.fullNewTotal !== null
-                          ? p.fullNewTotal - p.currentTotal
-                          : null
-                      }
-                    />
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums text-emerald-600 dark:text-emerald-400">
-                    {p.increaseCount}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums text-rose-600 dark:text-rose-400">
-                    {p.decreaseCount}
-                  </TableCell>
+          {isLoading ? (
+            <Box asChild h={64} w="full">
+              <SectionLoader />
+            </Box>
+          ) : players.length === 0 ? (
+            <Box p={6} textAlign="center" fontSize="sm" color="bpim-muted">
+              {t("newBpi.empty")}
+            </Box>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t("newBpi.players.user")}</TableHead>
+                  <Box asChild textAlign="right">
+                    <TableHead>{t("newBpi.summary.currentTotal")}</TableHead>
+                  </Box>
+                  <Box asChild textAlign="right">
+                    <TableHead>{t("newBpi.summary.newTotal")}</TableHead>
+                  </Box>
+                  <Box asChild textAlign="right">
+                    <TableHead>{t("newBpi.players.increaseCount")}</TableHead>
+                  </Box>
+                  <Box asChild textAlign="right">
+                    <TableHead>{t("newBpi.players.decreaseCount")}</TableHead>
+                  </Box>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </DashCard>
+              </TableHeader>
+              <TableBody>
+                {players.map((p) => (
+                  <TableRow key={p.userId}>
+                    <Box asChild maxW={40} truncate fontWeight="medium">
+                      <TableCell>
+                        <Box
+                          as="button"
+                          type="button"
+                          onClick={() => onSelectUser(p.userId)}
+                          truncate
+                          textAlign="left"
+                          _hover={{ underline: true }}
+                        >
+                          {p.userName}
+                        </Box>
+                      </TableCell>
+                    </Box>
+                    <Box asChild textAlign="right" tabularNums>
+                      <TableCell>{p.currentTotal.toFixed(2)}</TableCell>
+                    </Box>
+                    <Box asChild textAlign="right" tabularNums>
+                      <TableCell>
+                        <ValueWithDeltaCell
+                          value={p.fullNewTotal}
+                          delta={
+                            p.fullNewTotal !== null
+                              ? p.fullNewTotal - p.currentTotal
+                              : null
+                          }
+                        />
+                      </TableCell>
+                    </Box>
+                    <Box
+                      asChild
+                      textAlign="right"
+                      tabularNums
+                      color="emerald-600"
+                      _dark={{ color: "emerald-400" }}
+                    >
+                      <TableCell>{p.increaseCount}</TableCell>
+                    </Box>
+                    <Box
+                      asChild
+                      textAlign="right"
+                      tabularNums
+                      color="rose-600"
+                      _dark={{ color: "rose-400" }}
+                    >
+                      <TableCell>{p.decreaseCount}</TableCell>
+                    </Box>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </DashCard>
+      </Box>
 
-      <div className="flex items-center justify-center gap-3">
+      <Flex align="center" justify="center" gap={3}>
         <Button
           variant="outline"
           size="sm"
@@ -202,9 +249,9 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         >
           {t("newBpi.players.prevPage")}
         </Button>
-        <span className="text-xs text-muted-foreground">
+        <Text fontSize="xs" color="bpim-muted">
           {page} / {totalPages}
-        </span>
+        </Text>
         <Button
           variant="outline"
           size="sm"
@@ -213,7 +260,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         >
           {t("newBpi.players.nextPage")}
         </Button>
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }

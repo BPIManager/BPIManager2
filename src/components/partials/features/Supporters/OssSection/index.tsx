@@ -7,7 +7,6 @@ import {
   Code2,
   Globe,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import { ContributorListView } from "@/components/partials/common/UserList/Supporters/ui";
@@ -15,6 +14,10 @@ import UserRecommendationCardSkeleton from "@/components/partials/common/UserLis
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useSupporters } from "@/hooks/users/useSupporters";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
 
@@ -40,96 +43,178 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
   const { t } = useTranslation();
 
   return (
-    <section id="section-oss" className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400 shadow-inner">
-          <GitPullRequest className="h-6 w-6" />
-        </div>
-        <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+    <Flex as="section" id="section-oss" direction="col" gap={6}>
+      <Flex align="center" gap={3}>
+        <Flex
+          h={10}
+          w={10}
+          align="center"
+          justify="center"
+          rounded="xl"
+          bg="emerald-400/10"
+          color="emerald-400"
+          shadow="inner"
+        >
+          <Box as={GitPullRequest} h={6} w={6} />
+        </Flex>
+        <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
           {t("support.ossSectionTitle")}
-        </h2>
-      </div>
+        </Text>
+      </Flex>
 
-      <DashCard className="relative overflow-hidden p-6 md:p-8">
-        <Sparkles className="absolute -right-4 -top-4 h-24 w-24 opacity-[0.03] text-emerald-400" />
+      <Box asChild position="relative" overflow="hidden" p={{ base: 6, md: 8 }}>
+        <DashCard>
+          <Box
+            as={Sparkles}
+            position="absolute"
+            right={-4}
+            top={-4}
+            h={24}
+            w={24}
+            opacity="[0.03]"
+            color="emerald-400"
+          />
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="space-y-4 text-sm leading-relaxed text-bpim-muted">
-            <p>{t("support.ossDesc1")}</p>
-            <p>{t("support.ossDesc2")}</p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://forms.gle/VfMJpFrKfSJqRYLA8"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
-              >
-                <ExternalLink className="h-3 w-3" /> {t("support.form")}
-              </a>
-              <a
-                href="https://twitter.com/BPIManager"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
-              >
-                <XIcon className="h-3 w-3" /> @BPIManager
-              </a>
-              <a
-                href="mailto:msqkn310+bpim@gmail.com"
-                className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
-              >
-                <Mail className="h-3 w-3" /> Email
-              </a>
-            </div>
-            <a
-              href="https://github.com/BPIManager/BPIManager2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:underline"
+          <Grid gap={8} cols={{ lg: 2 }}>
+            <Flex
+              fontSize="sm"
+              leading="relaxed"
+              color="bpim-muted"
+              direction="col"
+              gap={4}
             >
-              github.com/BPIManager/BPIManager2
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
-
-          <div className="flex flex-col justify-center gap-4 rounded-xl bg-bpim-bg/40 p-5 border border-bpim-border/50">
-            {OSS_ITEMS.map(({ icon: Icon, titleKey, descKey }, i) => (
-              <div
-                key={titleKey}
-                className={cn(
-                  "flex items-start gap-3",
-                  i > 0 && "border-t border-bpim-border pt-4",
-                )}
+              <p>{t("support.ossDesc1")}</p>
+              <p>{t("support.ossDesc2")}</p>
+              <Flex wrap="wrap" gap={4}>
+                <Flex
+                  as="a"
+                  href="https://forms.gle/VfMJpFrKfSJqRYLA8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  align="center"
+                  gap={1.5}
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="emerald-400"
+                  _hover={{ underline: true }}
+                >
+                  <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
+                </Flex>
+                <Flex
+                  as="a"
+                  href="https://twitter.com/BPIManager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  align="center"
+                  gap={1.5}
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="emerald-400"
+                  _hover={{ underline: true }}
+                >
+                  <Box asChild h={3} w={3}>
+                    <XIcon />
+                  </Box>{" "}
+                  @BPIManager
+                </Flex>
+                <Flex
+                  as="a"
+                  href="mailto:msqkn310+bpim@gmail.com"
+                  align="center"
+                  gap={1.5}
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="emerald-400"
+                  _hover={{ underline: true }}
+                >
+                  <Box as={Mail} h={3} w={3} /> Email
+                </Flex>
+              </Flex>
+              <Flex
+                as="a"
+                inline
+                href="https://github.com/BPIManager/BPIManager2"
+                target="_blank"
+                rel="noopener noreferrer"
+                align="center"
+                gap={1.5}
+                fontWeight="bold"
+                color="emerald-400"
+                _hover={{ underline: true }}
               >
-                <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-bpim-bg">
-                  <Icon className="h-3 w-3" />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-sm font-bold text-bpim-text">
-                    {t(titleKey)}
-                  </p>
-                  <p className="text-sm text-bpim-muted">{t(descKey)}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </DashCard>
+                github.com/BPIManager/BPIManager2
+                <Box as={ExternalLink} h={3} w={3} />
+              </Flex>
+            </Flex>
 
-      <div className="py-1">
+            <Flex
+              direction="col"
+              justify="center"
+              gap={4}
+              rounded="xl"
+              bg="bpim-bg/40"
+              p={5}
+              border
+              borderColor="bpim-border/50"
+            >
+              {OSS_ITEMS.map(({ icon: Icon, titleKey, descKey }, i) => (
+                <Flex
+                  key={titleKey}
+                  align="start"
+                  gap={3}
+                  borderT={i > 0 ? true : undefined}
+                  borderColor={i > 0 ? "bpim-border" : undefined}
+                  pt={i > 0 ? 4 : undefined}
+                >
+                  <Flex
+                    mt={1}
+                    h={5}
+                    w={5}
+                    shrink={0}
+                    align="center"
+                    justify="center"
+                    rounded="full"
+                    bg="emerald-400"
+                    color="bpim-bg"
+                  >
+                    <Box asChild h={3} w={3}>
+                      <Icon />
+                    </Box>
+                  </Flex>
+                  <Flex direction="col" gap={1}>
+                    <Text
+                      as="p"
+                      fontSize="sm"
+                      fontWeight="bold"
+                      color="bpim-text"
+                    >
+                      {t(titleKey)}
+                    </Text>
+                    <Text as="p" fontSize="sm" color="bpim-muted">
+                      {t(descKey)}
+                    </Text>
+                  </Flex>
+                </Flex>
+              ))}
+            </Flex>
+          </Grid>
+        </DashCard>
+      </Box>
+
+      <Box py={1}>
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Grid cols={{ base: 1, sm: 2 }} gap={4}>
             {Array.from({ length: 2 }).map((_, i) => (
               <UserRecommendationCardSkeleton key={i} />
             ))}
-          </div>
+          </Grid>
         ) : isError ? (
           <FetchErrorState error={isError} />
         ) : (
           <ContributorListView users={data?.supporters ?? []} />
         )}
-      </div>
-    </section>
+      </Box>
+    </Flex>
   );
 };
 

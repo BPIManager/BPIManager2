@@ -1,6 +1,9 @@
 ﻿import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface RivalComparisonRowProps {
   rival: {
@@ -26,75 +29,134 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
   const loseRate = totalCount > 0 ? (lose / totalCount) * 100 : 0;
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0">
-          <Avatar className="h-5 w-5">
-            <AvatarImage src={profileImage || ""} alt={userName} />
-            <AvatarFallback className="text-2xs">
-              {userName.slice(0, 2)}
-            </AvatarFallback>
-          </Avatar>
-          <Link
-            href={`/rivals/${userId}`}
-            className="truncate text-xs font-bold text-bpim-text transition-colors hover:text-bpim-primary"
+    <Flex direction="col" gap={1}>
+      <Flex align="center" justify="between">
+        <Flex align="center" gap={2} minW={0}>
+          <Box asChild h={5} w={5}>
+            <Avatar>
+              <AvatarImage src={profileImage || ""} alt={userName} />
+              <Box asChild fontSize="2xs">
+                <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
+              </Box>
+            </Avatar>
+          </Box>
+          <Box
+            asChild
+            truncate
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+            transition="colors"
+            _hover={{ color: "bpim-primary" }}
           >
-            {userName}
-          </Link>
-        </div>
-        <span className="text-2xs font-bold text-bpim-muted whitespace-nowrap">
-          {totalCount}{t("dashboard.songUnit")}
-        </span>
-      </div>
+            <Link href={`/rivals/${userId}`}>{userName}</Link>
+          </Box>
+        </Flex>
+        <Text
+          fontSize="2xs"
+          fontWeight="bold"
+          color="bpim-muted"
+          whitespace="nowrap"
+        >
+          {totalCount}
+          {t("dashboard.songUnit")}
+        </Text>
+      </Flex>
 
-      <div className="relative h-5 w-full overflow-hidden rounded-sm bg-bpim-surface-2/60">
-        <div className="flex h-full w-full items-center gap-0">
-          <div
-            className="relative h-full bg-bpim-primary transition-all duration-1000 ease-out"
+      <Box
+        position="relative"
+        h={5}
+        w="full"
+        overflow="hidden"
+        rounded="sm"
+        bg="bpim-surface-2/60"
+      >
+        <Flex h="full" w="full" align="center" gap={0}>
+          <Box
+            position="relative"
+            h="full"
+            bg="bpim-primary"
+            transition="all"
+            duration={1000}
+            ease="out"
             style={{ width: `${winRate}%` }}
           >
             {winRate > 10 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-2xs font-bold text-white">{win}</span>
-              </div>
+              <Flex h="full" align="center" justify="center">
+                <Text fontSize="2xs" fontWeight="bold" color="white">
+                  {win}
+                </Text>
+              </Flex>
             )}
-          </div>
+          </Box>
 
-          <div
-            className="relative h-full bg-bpim-overlay transition-all duration-1000 ease-out"
+          <Box
+            position="relative"
+            h="full"
+            bg="bpim-overlay"
+            transition="all"
+            duration={1000}
+            ease="out"
             style={{ width: `${drawRate}%` }}
           >
             {drawRate > 15 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-2xs font-bold text-white">{draw}</span>
-              </div>
+              <Flex h="full" align="center" justify="center">
+                <Text fontSize="2xs" fontWeight="bold" color="white">
+                  {draw}
+                </Text>
+              </Flex>
             )}
-          </div>
+          </Box>
 
-          <div
-            className="relative h-full bg-bpim-danger transition-all duration-1000 ease-out"
+          <Box
+            position="relative"
+            h="full"
+            bg="bpim-danger"
+            transition="all"
+            duration={1000}
+            ease="out"
             style={{ width: `${loseRate}%` }}
           >
             {loseRate > 10 && (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-2xs font-bold text-white">{lose}</span>
-              </div>
+              <Flex h="full" align="center" justify="center">
+                <Text fontSize="2xs" fontWeight="bold" color="white">
+                  {lose}
+                </Text>
+              </Flex>
             )}
-          </div>
-        </div>
+          </Box>
+        </Flex>
 
         {winRate <= 10 && win > 0 && (
-          <span className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-yellow-400">
+          <Text
+            pointerEvents="none"
+            position="absolute"
+            left={0.5}
+            top="1/2"
+            translateY="-1/2"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="yellow-400"
+          >
             {win}
-          </span>
+          </Text>
         )}
         {loseRate <= 10 && lose > 0 && (
-          <span className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 text-2xs font-bold text-bpim-primary">
+          <Text
+            pointerEvents="none"
+            position="absolute"
+            right={0.5}
+            top="1/2"
+            translateY="-1/2"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-primary"
+          >
             {lose}
-          </span>
+          </Text>
         )}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   );
 };
 

@@ -12,6 +12,9 @@ import { Tabs } from "@/components/ui/tabs";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   version: string;
@@ -59,67 +62,89 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-stretch gap-4">
-      <div className="flex w-full flex-col items-stretch gap-4 md:flex-row md:items-end md:gap-6">
-        <div className="flex flex-col gap-1.5 min-w-full md:min-w-60">
-          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+    <Flex w="full" direction="col" align="stretch" gap={4}>
+      <Flex
+        w="full"
+        direction={{ base: "col", md: "row" }}
+        align={{ base: "stretch", md: "end" }}
+        gap={{ base: 4, md: 6 }}
+      >
+        <Flex direction="col" gap={1.5} minW={{ base: "full", md: 60 }}>
+          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
             Version
-          </label>
+          </Text>
           <Select value={version} onValueChange={handleVersionChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue placeholder={t("logs.versionPlaceholder")} />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
+            <Box
+              asChild
+              h={9}
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+              _focus={{ ringColor: "blue-500" }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder={t("logs.versionPlaceholder")} />
+              </SelectTrigger>
+            </Box>
+            <Box
+              asChild
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+            >
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <SelectItem key={v.value} value={v.value}>
+                    {v.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Box>
           </Select>
-        </div>
+        </Flex>
 
-        <div className="flex flex-1 flex-col gap-1.5 max-w-full md:max-w-100">
-          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex
+          flex={1}
+          direction="col"
+          gap={1.5}
+          maxW={{ base: "full", md: 100 }}
+        >
+          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
             Group By
-          </label>
-          <Tabs
-            value={groupedBy}
-            onValueChange={handleGroupChange}
-            className="w-full"
-          >
+          </Text>
+          <Box asChild w="full">
+            <Tabs value={groupedBy} onValueChange={handleGroupChange}>
+              <AppTabsGroup
+                visual="flat"
+                tabs={[
+                  { value: "lastPlayed", label: t("logs.groupBy.lastPlayed") },
+                  { value: "createdAt", label: t("logs.groupBy.createdAt") },
+                ]}
+              />
+            </Tabs>
+          </Box>
+        </Flex>
+      </Flex>
+
+      <Flex direction="col" gap={1.5}>
+        <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          {t("logs.granularity.label")}
+        </Text>
+        <Box asChild w="full">
+          <Tabs value={granularity} onValueChange={handleGranularityChange}>
             <AppTabsGroup
               visual="flat"
               tabs={[
-                { value: "lastPlayed", label: t("logs.groupBy.lastPlayed") },
-                { value: "createdAt", label: t("logs.groupBy.createdAt") },
+                { value: "day", label: t("logs.granularity.day") },
+                { value: "week", label: t("logs.granularity.week") },
+                { value: "month", label: t("logs.granularity.month") },
+                { value: "version", label: t("logs.granularity.version") },
               ]}
             />
           </Tabs>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
-          {t("logs.granularity.label")}
-        </label>
-        <Tabs
-          value={granularity}
-          onValueChange={handleGranularityChange}
-          className="w-full"
-        >
-          <AppTabsGroup
-            visual="flat"
-            tabs={[
-              { value: "day", label: t("logs.granularity.day") },
-              { value: "week", label: t("logs.granularity.week") },
-              { value: "month", label: t("logs.granularity.month") },
-              { value: "version", label: t("logs.granularity.version") },
-            ]}
-          />
-        </Tabs>
-      </div>
-    </div>
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 

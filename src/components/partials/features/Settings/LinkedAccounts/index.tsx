@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import LinkedAccountsModal from "@/components/partials/modal/LinkedAccounts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/setting-row";
+import Box from "@/components/ui/complex/box/box";
 
 /**
  * 設定画面の「連携アカウント」入口。一覧と操作は管理モーダルに置く。
@@ -20,9 +21,9 @@ export default function LinkedAccountsUi() {
       title={t("settings.linked.title")}
       description={t("settings.linked.desc")}
     >
-      <Button className="h-9 shrink-0 rounded-lg px-6 font-bold" onClick={() => setIsOpen(true)}>
-        {t("common.manage")}
-      </Button>
+      <Box asChild h={9} shrink={0} rounded="lg" px={6} fontWeight="bold">
+        <Button onClick={() => setIsOpen(true)}>{t("common.manage")}</Button>
+      </Box>
 
       <LinkedAccountsModal open={isOpen} onOpenChange={setIsOpen} />
     </SettingRow>

@@ -13,6 +13,7 @@ import {
   type GlitchBar,
   type Petal,
 } from "@/lib/v34/sakura";
+import Box from "@/components/ui/complex/box/box";
 
 const CANVAS_CLASS =
   "pointer-events-none fixed inset-0 -z-1 h-full w-full [image-rendering:pixelated]";
@@ -75,10 +76,13 @@ function V34Canvas() {
           if (!document.hidden) {
             still.classList.add("v34-glitch");
             glitchBars = createGlitchBars(rain.height);
-            glitchEndTimer = window.setTimeout(() => {
-              still.classList.remove("v34-glitch");
-              glitchBars = [];
-            }, 60 + Math.random() * 60);
+            glitchEndTimer = window.setTimeout(
+              () => {
+                still.classList.remove("v34-glitch");
+                glitchBars = [];
+              },
+              60 + Math.random() * 60,
+            );
           }
           scheduleGlitch();
         }, wait);
@@ -97,11 +101,9 @@ function V34Canvas() {
 
   return (
     <>
-      <canvas
-        ref={stillRef}
-        className={`${CANVAS_CLASS} opacity-60`}
-        aria-hidden="true"
-      />
+      <Box asChild opacity={60}>
+        <canvas ref={stillRef} className={CANVAS_CLASS} aria-hidden="true" />
+      </Box>
       <canvas ref={rainRef} className={CANVAS_CLASS} aria-hidden="true" />
     </>
   );

@@ -3,6 +3,9 @@ import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPM_MOCK_DATA, CHART_ANIMS } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const MockBpmBars = () => {
   const { t } = useTranslation();
@@ -13,48 +16,61 @@ export const MockBpmBars = () => {
   return (
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <CardHeader className="mb-4" title={t("login.showcase.weakness.bpmTitle")} />
-      <div className="flex flex-col gap-2.5">
+      <Box asChild mb={4}>
+        <CardHeader title={t("login.showcase.weakness.bpmTitle")} />
+      </Box>
+      <Flex direction="col" gap={2.5}>
         {BPM_MOCK_DATA.map((row, i) => {
           const myColor = getBpiColorStyle(row.myBpi).bg;
           const rivalColor = getBpiColorStyle(row.rivalBpi).bg;
           const myWidth = ((row.myBpi - BPI_MIN) / range) * 100;
           const rivalWidth = ((row.rivalBpi - BPI_MIN) / range) * 100;
           return (
-            <div key={i} className="flex items-center gap-2">
-              <span className="w-15 shrink-0 text-right text-2xs font-bold text-bpim-muted">
+            <Flex key={i} align="center" gap={2}>
+              <Text
+                w={15}
+                shrink={0}
+                textAlign="right"
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-muted"
+              >
                 {row.label}
-              </span>
-              <div className="flex flex-1 flex-col gap-0.75">
-                <div
-                  className="h-2.25 rounded-r-sm"
+              </Text>
+              <Flex flex={1} direction="col" gap={0.75}>
+                <Box
+                  h={2.25}
+                  roundedR="sm"
                   style={{
                     width: `${myWidth}%`,
                     backgroundColor: myColor,
                     animation: `growWidth 0.5s ease-out ${i * 0.07}s both`,
                   }}
                 />
-                <div
-                  className="h-2.25 rounded-r-sm opacity-45"
+                <Box
+                  h={2.25}
+                  roundedR="sm"
+                  opacity={45}
                   style={{
                     width: `${rivalWidth}%`,
                     backgroundColor: rivalColor,
                     animation: `growWidth 0.5s ease-out ${i * 0.07 + 0.03}s both`,
                   }}
                 />
-              </div>
-              <div className="w-10 shrink-0">
-                <span
-                  className="text-xs font-bold"
+              </Flex>
+              <Box w={10} shrink={0}>
+                <Text
+                  fontSize="xs"
+                  fontWeight="bold"
                   style={{ color: myColor }}
                 >
                   {row.myBpi}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Box>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

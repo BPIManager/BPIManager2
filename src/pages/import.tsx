@@ -16,6 +16,9 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import { detectCsvType, type CsvType } from "@/utils/csv/detect";
 import TowerImportSuccessModal from "@/components/partials/features/Import/TowerSuccessModal/ui";
 import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** 誤って旧バージョンCSVを取り込んでしまった場合の削除方法を案内するツイート */
 const LEGACY_IMPORT_DELETE_GUIDE_URL =
@@ -125,25 +128,27 @@ export default function ImportPage() {
         confirmLabel={t("import.legacyConfirm.confirm")}
         cancelLabel={t("import.legacyConfirm.cancel")}
         description={
-          <div className="space-y-2">
+          <Flex direction="col" gap={2}>
             <p>
               {tFormat("import.legacyConfirm.description", {
                 date: latestVersionReleaseDate,
               })}
             </p>
-            <p className="text-bpim-muted">
+            <Text as="p" color="bpim-muted">
               {t("import.legacyConfirm.deleteHintPrefix")}
-              <a
+              <Box
+                as="a"
                 href={LEGACY_IMPORT_DELETE_GUIDE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bpim-primary hover:underline"
+                color="bpim-primary"
+                _hover={{ underline: true }}
               >
                 {t("import.legacyConfirm.deleteHintLinkText")}
-              </a>
+              </Box>
               {t("import.legacyConfirm.deleteHintSuffix")}
-            </p>
-          </div>
+            </Text>
+          </Flex>
         }
       />
     </>

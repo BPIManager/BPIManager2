@@ -11,6 +11,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import ListManageDrawerRow from "./Row";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface Props {
   userId: string;
@@ -23,9 +25,7 @@ interface Props {
  * isPublic は第三者への公開経路が無いためUIには出さない（DB・APIには温存済み）。
  */
 const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
-  const { lists, createList, renameList, deleteList } = useFollowLists(
-    userId,
-  );
+  const { lists, createList, renameList, deleteList } = useFollowLists(userId);
   const { t } = useTranslation();
   const [newName, setNewName] = useState("");
   const [isCreating, setIsCreating] = useState(false);
@@ -67,41 +67,42 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
         title={t("rivals.list.manageTitle")}
         description={t("rivals.list.manageDesc")}
       >
-            <div className="flex items-center gap-2">
-              <Input
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                placeholder={t("rivals.list.createPlaceholder")}
-                disabled={isCreating}
-                className="h-8 text-xs"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleCreate();
-                }}
-              />
-              <Button
-                size="sm"
-                onClick={handleCreate}
-                disabled={isCreating || !newName.trim()}
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {t("rivals.list.create")}
-              </Button>
-            </div>
+        <Flex align="center" gap={2}>
+          <Box asChild h={8} fontSize="xs">
+            <Input
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              placeholder={t("rivals.list.createPlaceholder")}
+              disabled={isCreating}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleCreate();
+              }}
+            />
+          </Box>
+          <Button
+            size="sm"
+            onClick={handleCreate}
+            disabled={isCreating || !newName.trim()}
+          >
+            <Box as={Plus} h={3.5} w={3.5} />
+            {t("rivals.list.create")}
+          </Button>
+        </Flex>
 
-            {lists.length === 0 ? (
-              <EmptyState size="compact" title={t("rivals.list.empty")} />
-            ) : (
-              <div className="flex flex-col gap-2">
-                {lists.map((list) => (
-                  <ListManageDrawerRow
-                    key={list.id}
-                    list={list}
-                    onRename={(name) => renameList(list.id, name)}
-                    onDelete={() => setDeleteTargetId(list.id)}
-                  />
-                ))}
-              </div>
-            )}
+        {lists.length === 0 ? (
+          <EmptyState size="compact" title={t("rivals.list.empty")} />
+        ) : (
+          <Flex direction="col" gap={2}>
+            {lists.map((list) => (
+              <ListManageDrawerRow
+                key={list.id}
+                list={list}
+                onRename={(name) => renameList(list.id, name)}
+                onDelete={() => setDeleteTargetId(list.id)}
+              />
+            ))}
+          </Flex>
+        )}
       </ResponsiveSheet>
 
       <ActionConfirmDialog

@@ -1,18 +1,30 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const OfficialArenaHistoryCardSkeleton = () => (
   <DashCard>
-    <div className="mb-4 flex items-center justify-between">
-      <Skeleton className="h-4 w-32" />
-      <Skeleton className="h-7 w-40 rounded-md" />
-    </div>
-    <Skeleton className="mb-6 h-3 w-56" />
+    <Flex mb={4} align="center" justify="between">
+      <Box asChild h={4} w={32}>
+        <Skeleton />
+      </Box>
+      <Box asChild h={7} w={40} rounded="md">
+        <Skeleton />
+      </Box>
+    </Flex>
+    <Box asChild mb={6} h={3} w={56}>
+      <Skeleton />
+    </Box>
     {[0, 1, 2].map((i) => (
-      <div key={i} className="mb-4">
-        <Skeleton className="mb-2 h-3 w-20" />
-        <Skeleton className="h-36 w-full rounded-lg" />
-      </div>
+      <Box key={i} mb={4}>
+        <Box asChild mb={2} h={3} w={20}>
+          <Skeleton />
+        </Box>
+        <Box asChild h={36} w="full" rounded="lg">
+          <Skeleton />
+        </Box>
+      </Box>
     ))}
   </DashCard>
 );

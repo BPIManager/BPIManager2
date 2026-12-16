@@ -7,7 +7,6 @@ import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import DashCard from "@/components/ui/complex/dash-card";
-import { cn } from "@/lib/utils";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useRouter } from "next/router";
@@ -19,6 +18,10 @@ import {
 import { clickableProps } from "@/utils/common/clickableProps";
 import CardHeader from "@/components/ui/complex/card-header";
 import RivalLegend from "@/components/ui/complex/rival-legend";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface RadarSectionProps {
   userId?: string;
@@ -49,7 +52,12 @@ const RadarSection = ({
     ? (rivalName ?? t("dashboard.rival"))
     : getVersionNameFromNumber(compareVersion);
 
-  const { radar, isLoading, isError } = useRadar(userId, levels, diffs, version);
+  const { radar, isLoading, isError } = useRadar(
+    userId,
+    levels,
+    diffs,
+    version,
+  );
   const {
     radar: rivalRadar,
     isLoading: rivalLoading,
@@ -93,60 +101,105 @@ const RadarSection = ({
 
   return (
     <DashCard>
-      <CardHeader
-        className="mb-4"
-        title={t("dashboard.radar.title")}
-        actions={
-          isRivalMode && (
-            <RivalLegend myName={t("dashboard.radar.me")} rivalName={effectiveRivalName} />
-          )
-        }
-      />
+      <Box asChild mb={4}>
+        <CardHeader
+          title={t("dashboard.radar.title")}
+          actions={
+            isRivalMode && (
+              <RivalLegend
+                myName={t("dashboard.radar.me")}
+                rivalName={effectiveRivalName}
+              />
+            )
+          }
+        />
+      </Box>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <Grid cols={{ base: 1, md: 2 }} gap={8} align="center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
 
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {sortedData.map((key) => {
             const bpi = radar[key].totalBpi;
             const rivalBpi = rivalRadar ? rivalRadar[key]?.totalBpi : undefined;
             const style = getBpiColorStyle(bpi);
 
             return (
-              <div
+              <Flex
                 key={key}
                 {...(showListAction ? clickableProps(() => goToList(key)) : {})}
-                title={showListAction ? t("dashboard.distribution.showList") : undefined}
-                className={cn(
-                  "flex items-center justify-between p-2.5 rounded-md",
-                  "bg-bpim-surface-2/60 border border-bpim-border transition-all duration-200",
-                  showListAction &&
-                    "cursor-pointer hover:bg-bpim-overlay hover:translate-x-1 hover:border-bpim-border",
-                )}
+                title={
+                  showListAction
+                    ? t("dashboard.distribution.showList")
+                    : undefined
+                }
+                align="center"
+                justify="between"
+                p={2.5}
+                rounded="md"
+                bg="bpim-surface-2/60"
+                border
+                borderColor="bpim-border"
+                transition="all"
+                duration={200}
+                cursor={showListAction ? "pointer" : undefined}
+                _hover={{
+                  bg: showListAction ? "bpim-overlay" : undefined,
+                  translateX: showListAction ? 1 : undefined,
+                  borderColor: showListAction ? "bpim-border" : undefined,
+                }}
               >
-                <span className="text-xs font-bold text-bpim-text">{key}</span>
+                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                  {key}
+                </Text>
 
-                <div className="flex items-center gap-2">
+                <Flex align="center" gap={2}>
                   {isRivalMode && rivalBpi !== undefined && (
-                    <div className="inline-flex min-w-16 items-center justify-center rounded-sm border border-orange-500/50 bg-orange-500/10 px-2 py-0.5 font-mono text-sm font-bold text-bpim-warning">
+                    <Flex
+                      inline
+                      minW={16}
+                      align="center"
+                      justify="center"
+                      rounded="sm"
+                      border
+                      borderColor="orange-500/50"
+                      bg="orange-500/10"
+                      px={2}
+                      py={0.5}
+                      fontFamily="mono"
+                      fontSize="sm"
+                      fontWeight="bold"
+                      color="bpim-warning"
+                    >
                       {rivalBpi.toFixed(2)}
-                    </div>
+                    </Flex>
                   )}
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
+                  <Flex
+                    inline
+                    minW={16}
+                    align="center"
+                    justify="center"
+                    rounded="sm"
+                    border
+                    px={2}
+                    py={0.5}
+                    fontFamily="mono"
+                    fontSize="sm"
+                    fontWeight="bold"
+                    color="bpim-text"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,
                     }}
                   >
                     {bpi.toFixed(2)}
-                  </div>
-                </div>
-              </div>
+                  </Flex>
+                </Flex>
+              </Flex>
             );
           })}
-        </div>
-      </div>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 };

@@ -8,9 +8,15 @@ import { Button } from "@/components/ui/button";
 import Turnstile from "@/components/partials/common/Turnstile";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { requestEmailLink, requestMagicLink } from "@/services/swr/auth/linkedAccounts";
+import {
+  requestEmailLink,
+  requestMagicLink,
+} from "@/services/swr/auth/linkedAccounts";
 import { isValidEmail, normalizeEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /**
  * login: 未ログインでのマジックリンク送信（サインイン兼新規登録）
@@ -113,35 +119,62 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
     <ResponsiveSheet
       open={open}
       onOpenChange={handleOpenChange}
-      icon={<Mail className="h-5 w-5 text-bpim-muted" />}
+      icon={<Box as={Mail} h={5} w={5} color="bpim-muted" />}
       title={t(TITLE_KEYS[mode])}
       description={t(DESC_KEYS[mode])}
     >
-
-        {status === "sent" ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
-            <Check className="h-8 w-8 text-bpim-success" />
-            <p className="text-sm font-bold text-bpim-text">{t("email.modal.sentTitle")}</p>
-            <p className="text-xs leading-relaxed text-bpim-muted">{t("email.modal.sentBody")}</p>
-            <Button
-              variant="outline"
-              className="mt-2 h-10 rounded-xl"
-              onClick={() => handleOpenChange(false)}
-            >
+      {status === "sent" ? (
+        <Flex
+          direction="col"
+          align="center"
+          gap={3}
+          px={6}
+          py={8}
+          textAlign="center"
+        >
+          <Box as={Check} h={8} w={8} color="bpim-success" />
+          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+            {t("email.modal.sentTitle")}
+          </Text>
+          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+            {t("email.modal.sentBody")}
+          </Text>
+          <Box asChild mt={2} h={10} rounded="xl">
+            <Button variant="outline" onClick={() => handleOpenChange(false)}>
               OK
             </Button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 px-6 py-6">
-            <p className="text-xs leading-relaxed text-bpim-muted">{t(DESC_KEYS[mode])}</p>
+          </Box>
+        </Flex>
+      ) : (
+        <Flex
+          as="form"
+          onSubmit={handleSubmit}
+          direction="col"
+          gap={5}
+          px={6}
+          py={6}
+        >
+          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+            {t(DESC_KEYS[mode])}
+          </Text>
 
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="email-login-input"
-                className="text-xs font-bold uppercase text-bpim-muted"
-              >
-                {t("email.modal.label")}
-              </label>
+          <Flex direction="col" gap={2}>
+            <Text
+              as="label"
+              htmlFor="email-login-input"
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
+              {t("email.modal.label")}
+            </Text>
+            <Box
+              asChild
+              h={10}
+              bg="bpim-surface-2/60"
+              borderColor="bpim-border"
+              _focusVisible={{ ringColor: "blue-500" }}
+            >
               <Input
                 id="email-login-input"
                 type="email"
@@ -149,25 +182,38 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-10 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500"
               />
-            </div>
+            </Box>
+          </Flex>
 
-            <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
+          <Turnstile key={widgetKey} onVerify={setTurnstileToken} />
 
-            {errorMessage && (
-              <div role="alert" className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger">{errorMessage}</div>
-            )}
-
-            <Button
-              type="submit"
-              disabled={status === "sending"}
-              className="h-11 rounded-xl font-bold"
+          {errorMessage && (
+            <Box
+              role="alert"
+              rounded="lg"
+              border
+              borderColor="bpim-danger/30"
+              bg="bpim-danger/8"
+              px={4}
+              py={3}
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-danger"
             >
-              {status === "sending" ? t("email.modal.sending") : t("email.modal.submit")}
+              {errorMessage}
+            </Box>
+          )}
+
+          <Box asChild h={11} rounded="xl" fontWeight="bold">
+            <Button type="submit" disabled={status === "sending"}>
+              {status === "sending"
+                ? t("email.modal.sending")
+                : t("email.modal.submit")}
             </Button>
-          </form>
-        )}
+          </Box>
+        </Flex>
+      )}
     </ResponsiveSheet>
   );
 }

@@ -9,54 +9,122 @@ import InfiniteScrollContainer from "@/components/partials/common/ListControls/I
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RecentNote } from "@/hooks/songs/useRecentNotes";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
-  const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
+  const spot =
+    note.measure !== null && note.pos !== null
+      ? { measure: note.measure, pos: note.pos }
+      : null;
   const bpiLabel =
     note.authorTotalBpi !== null
       ? `BPI ${note.authorTotalBpi.toFixed(2)}`
       : "BPI ---";
 
   return (
-    <DashCard className="mb-2 p-3 flex flex-col gap-2">
-      <Link
-        href={{ pathname: `/songs/${note.songId}/chart`, query: spot ? { measure: spot.measure } : {} }}
-        className="flex items-center gap-2 flex-wrap hover:opacity-80 transition-opacity"
-      >
-        <DifficultyBadge difficulty={note.difficulty} level={note.difficultyLevel} />
-        <span className="text-sm font-bold text-bpim-text truncate">{note.songTitle}</span>
-        {spot && <span className="rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info">{formatSpot(spot)}</span>}
-      </Link>
+    <Flex asChild mb={2} p={3} direction="col" gap={2}>
+      <DashCard>
+        <Flex
+          asChild
+          align="center"
+          gap={2}
+          wrap="wrap"
+          transition="opacity"
+          _hover={{ opacity: 80 }}
+        >
+          <Link
+            href={{
+              pathname: `/songs/${note.songId}/chart`,
+              query: spot ? { measure: spot.measure } : {},
+            }}
+          >
+            <DifficultyBadge
+              difficulty={note.difficulty}
+              level={note.difficultyLevel}
+            />
+            <Text fontSize="sm" fontWeight="bold" color="bpim-text" truncate>
+              {note.songTitle}
+            </Text>
+            {spot && (
+              <Text
+                rounded="md"
+                bg="bpim-info/20"
+                px={2}
+                py={0.5}
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-info"
+              >
+                {formatSpot(spot)}
+              </Text>
+            )}
+          </Link>
+        </Flex>
 
-      <p className="text-sm text-bpim-text whitespace-pre-wrap wrap-break-word line-clamp-3">
-        {note.body}
-      </p>
+        <Text
+          as="p"
+          fontSize="sm"
+          color="bpim-text"
+          whitespace="pre-wrap"
+          overflowWrap="break-word"
+          lineClamp={3}
+        >
+          {note.body}
+        </Text>
 
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-bpim-border/50">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-2xs font-mono font-bold text-bpim-muted">
-            {bpiLabel}
-          </span>
-          <span className="text-2xs text-bpim-muted/50">
-            {formatDate(note.createdAt)}
-          </span>
-        </div>
-        <span className="flex items-center gap-1 text-xs font-bold text-bpim-muted">
-          <ThumbsUp className="h-3 w-3" />
-          {note.upvoteCount}
-        </span>
-      </div>
-    </DashCard>
+        <Flex
+          align="center"
+          justify="between"
+          gap={2}
+          pt={1}
+          borderT
+          borderColor="bpim-border/50"
+        >
+          <Flex align="center" gap={2}>
+            <Text
+              rounded="full"
+              bg="bpim-overlay"
+              px={2}
+              py={0.5}
+              fontSize="2xs"
+              fontFamily="mono"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
+              {bpiLabel}
+            </Text>
+            <Text fontSize="2xs" color="bpim-muted/50">
+              {formatDate(note.createdAt)}
+            </Text>
+          </Flex>
+          <Flex
+            as="span"
+            align="center"
+            gap={1}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-muted"
+          >
+            <Box as={ThumbsUp} h={3} w={3} />
+            {note.upvoteCount}
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }
 
 function LoadingSkeleton() {
   return (
-    <div className="flex flex-col gap-2 p-1">
+    <Flex direction="col" gap={2} p={1}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Skeleton key={i} className="h-27.5 w-full rounded-xl" />
+        <Box asChild key={i} h={27.5} w="full" rounded="xl">
+          <Skeleton />
+        </Box>
       ))}
-    </div>
+    </Flex>
   );
 }
 
@@ -73,52 +141,67 @@ function RecentNotesList() {
   } = useRecentNotes();
 
   const header = (
-    <div className="p-3 flex flex-col gap-2 border-b border-bpim-border">
-      <h2 className="text-sm font-bold text-bpim-text">最新の攻略メモ</h2>
-      <div className="flex items-center gap-2">
-        <span className="text-2xs font-bold text-bpim-muted uppercase tracking-widest">
+    <Flex p={3} direction="col" gap={2} borderB borderColor="bpim-border">
+      <Text as="h2" fontSize="sm" fontWeight="bold" color="bpim-text">
+        最新の攻略メモ
+      </Text>
+      <Flex align="center" gap={2}>
+        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
           並び替え
-        </span>
+        </Text>
         <SortButton
           active={sort === "latest"}
-          icon={<Clock className="h-3 w-3" />}
+          icon={<Box as={Clock} h={3} w={3} />}
           label="最新順"
           onClick={() => setSort("latest")}
         />
         <SortButton
           active={sort === "upvotes"}
-          icon={<ThumbsUp className="h-3 w-3" />}
+          icon={<Box as={ThumbsUp} h={3} w={3} />}
           label="GOODが多い順"
           onClick={() => setSort("upvotes")}
         />
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 
   return (
-    <DashCard className="overflow-hidden p-0">
-      {isLoading ? (
-        <>
-          <div className="p-3 flex flex-col gap-2 border-b border-bpim-border">
-            <h2 className="text-sm font-bold text-bpim-text">最新の攻略メモ</h2>
-          </div>
-          <LoadingSkeleton />
-        </>
-      ) : (
-        <InfiniteScrollContainer
-          items={notes}
-          renderItem={(note) => <RecentNoteCard key={note.id} note={note} />}
-          isLoadingMore={isLoadingMore}
-          isReachingEnd={isReachingEnd}
-          isError={isError}
-          setSize={setSize}
-          maxH="calc(100vh - 220px)"
-          emptyMessage="まだ攻略メモがありません"
-          header={header}
-          className="p-2"
-        />
-      )}
-    </DashCard>
+    <Box asChild overflow="hidden" p={0}>
+      <DashCard>
+        {isLoading ? (
+          <>
+            <Flex
+              p={3}
+              direction="col"
+              gap={2}
+              borderB
+              borderColor="bpim-border"
+            >
+              <Text as="h2" fontSize="sm" fontWeight="bold" color="bpim-text">
+                最新の攻略メモ
+              </Text>
+            </Flex>
+            <LoadingSkeleton />
+          </>
+        ) : (
+          <Box asChild p={2}>
+            <InfiniteScrollContainer
+              items={notes}
+              renderItem={(note) => (
+                <RecentNoteCard key={note.id} note={note} />
+              )}
+              isLoadingMore={isLoadingMore}
+              isReachingEnd={isReachingEnd}
+              isError={isError}
+              setSize={setSize}
+              maxH="calc(100vh - 220px)"
+              emptyMessage="まだ攻略メモがありません"
+              header={header}
+            />
+          </Box>
+        )}
+      </DashCard>
+    </Box>
   );
 }
 

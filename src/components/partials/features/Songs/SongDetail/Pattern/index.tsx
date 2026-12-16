@@ -26,6 +26,9 @@ import {
 import PatternTabSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
 import Notice from "@/components/ui/complex/notice";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface PatternTabProps {
   songId: number;
@@ -45,7 +48,11 @@ interface PatternSearchResponse {
 const WHOLE_CHART = "全体";
 
 /** @param pattern 1P の並び。7 桁でないときは探さない */
-function usePatternSearch(songId: number, pattern: string, focus: PatternFocus): PatternSearchResult {
+function usePatternSearch(
+  songId: number,
+  pattern: string,
+  focus: PatternFocus,
+): PatternSearchResult {
   const isValid = pattern.length === 7 && /^\d{7}$/.test(pattern);
 
   const { data, isLoading } = useSWR<PatternSearchResponse | null>(
@@ -62,12 +69,18 @@ function usePatternSearch(songId: number, pattern: string, focus: PatternFocus):
   );
 
   return useMemo(() => {
-    if (!isValid || isLoading || !data) return { topRatio: null, rank: null, total: null };
+    if (!isValid || isLoading || !data)
+      return { topRatio: null, rank: null, total: null };
     return { topRatio: data.topRatio, rank: data.rank, total: data.total };
   }, [isValid, isLoading, data]);
 }
 
-function PatternTab({ songId, song, filter: filterProp, onFilterChange }: PatternTabProps) {
+function PatternTab({
+  songId,
+  song,
+  filter: filterProp,
+  onFilterChange,
+}: PatternTabProps) {
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
   const [side] = usePlaySide();
@@ -82,19 +95,36 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
   const [chart, setChart] = useState<ChartTarget | null>(null);
   const [isChartOpen, setIsChartOpen] = useState(false);
 
-  const { allItems, focusOptions, otherOptions, defaultFocus, isLoading, hasMore, loadMore, vote, deleteVote } =
-    useSongPatterns(songId, fbUser ?? null, sortBy, picked, filter);
+  const {
+    allItems,
+    focusOptions,
+    otherOptions,
+    defaultFocus,
+    isLoading,
+    hasMore,
+    loadMore,
+    vote,
+    deleteVote,
+  } = useSongPatterns(songId, fbUser ?? null, sortBy, picked, filter);
   const focus: PatternFocus = picked ?? defaultFocus;
 
   const [ticketInput, setTicketInput] = useState("");
-  const searchResult = usePatternSearch(songId, patternOf(ticketInput, side), focus);
+  const searchResult = usePatternSearch(
+    songId,
+    patternOf(ticketInput, side),
+    focus,
+  );
   const focusChoices = [
-    ...focusOptions.map((o) => ({ value: String(o.slot) as PatternFocus, label: ELEMENT_LABELS[o.element] })),
+    ...focusOptions.map((o) => ({
+      value: String(o.slot) as PatternFocus,
+      label: ELEMENT_LABELS[o.element],
+    })),
     { value: "0" as const, label: WHOLE_CHART },
   ];
   // 譜面を開いたときに枠で囲む要素（全体のときは譜面の主な要素のまま）
   const focusElement: ElementId | undefined =
-    focusOptions.find((o) => String(o.slot) === focus)?.element ?? (focus in ELEMENT_LABELS ? (focus as ElementId) : undefined);
+    focusOptions.find((o) => String(o.slot) === focus)?.element ??
+    (focus in ELEMENT_LABELS ? (focus as ElementId) : undefined);
   const focusLabel = focusElement ? ELEMENT_LABELS[focusElement] : WHOLE_CHART;
 
   const listRef = useRef<ListImperativeAPI>(null);
@@ -102,7 +132,14 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
   const openChart = useCallback(
     (pattern: string) => {
       if (!song.textage) return;
-      setChart({ songId, title: song.title, difficulty: song.difficulty, textage: song.textage, element: focusElement, pattern });
+      setChart({
+        songId,
+        title: song.title,
+        difficulty: song.difficulty,
+        textage: song.textage,
+        element: focusElement,
+        pattern,
+      });
       setIsChartOpen(true);
     },
     [songId, song, focusElement],
@@ -120,7 +157,17 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
       hasMore,
       onLoadMore: loadMore,
     }),
-    [allItems, side, canOpen, openChart, vote, deleteVote, isLoggedIn, hasMore, loadMore],
+    [
+      allItems,
+      side,
+      canOpen,
+      openChart,
+      vote,
+      deleteVote,
+      isLoggedIn,
+      hasMore,
+      loadMore,
+    ],
   );
 
   const handleInputChange = useCallback((v: string) => setTicketInput(v), []);
@@ -128,76 +175,136 @@ function PatternTab({ songId, song, filter: filterProp, onFilterChange }: Patter
   if (isLoading) return <PatternTabSkeleton />;
 
   return (
-    <div className="flex flex-col gap-3 mt-3">
-      <Notice tone="info" icon={null} className="px-3 py-2.5">
-        <p>
-        RANDOM で出うる 5040 通りの配置を、押しやすさで順位づけしています。上位 % は、普通の RANDOM でその配置以上を引く確率です。
-        <span className="font-bold">本機能はベータ版のため、正確ではない可能性があります。</span>
-        </p>
-      </Notice>
+    <Flex direction="col" gap={3} mt={3}>
+      <Box asChild px={3} py={2.5}>
+        <Notice tone="info" icon={null}>
+          <p>
+            RANDOM で出うる 5040
+            通りの配置を、押しやすさで順位づけしています。上位 % は、普通の
+            RANDOM でその配置以上を引く確率です。
+            <Text fontWeight="bold">
+              本機能はベータ版のため、正確ではない可能性があります。
+            </Text>
+          </p>
+        </Notice>
+      </Box>
 
-      <DashCard as="section" className="flex flex-col gap-3 p-4">
-        <div className="flex flex-col gap-2">
-          <h3 className="text-sm font-bold text-bpim-text">オプション</h3>
-          <OptionFilterTabs value={filter} onChange={setFilter} />
-        </div>
-        {focusOptions.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <h3 className="text-sm font-bold text-bpim-text">重視する要素</h3>
-            <FocusTabs value={focus} choices={focusChoices} others={otherOptions} onChange={setFocus} />
-          </div>
-        )}
-        <PatternSearchBar
-          value={ticketInput}
-          onChange={handleInputChange}
-          result={searchResult}
-          onOpenChart={canOpen && isTicket(ticketInput) ? () => openChart(patternOf(ticketInput, side)) : undefined}
-          actions={<PlaySideToggle className="ml-auto" />}
-        />
-      </DashCard>
+      <Flex asChild direction="col" gap={3} p={4}>
+        <DashCard as="section">
+          <Flex direction="col" gap={2}>
+            <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+              オプション
+            </Text>
+            <OptionFilterTabs value={filter} onChange={setFilter} />
+          </Flex>
+          {focusOptions.length > 0 && (
+            <Flex direction="col" gap={2}>
+              <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+                重視する要素
+              </Text>
+              <FocusTabs
+                value={focus}
+                choices={focusChoices}
+                others={otherOptions}
+                onChange={setFocus}
+              />
+            </Flex>
+          )}
+          <PatternSearchBar
+            value={ticketInput}
+            onChange={handleInputChange}
+            result={searchResult}
+            onOpenChart={
+              canOpen && isTicket(ticketInput)
+                ? () => openChart(patternOf(ticketInput, side))
+                : undefined
+            }
+            actions={
+              <Box asChild ml="auto">
+                <PlaySideToggle />
+              </Box>
+            }
+          />
+        </DashCard>
+      </Flex>
 
       {allItems.length > 0 ? (
-        <div className="w-full overflow-hidden rounded-md border border-bpim-border">
-          <div className="flex items-center gap-1 px-3 py-1.5 bg-bpim-surface-2 border-b border-bpim-border">
-            <span className="text-2xs text-bpim-muted mr-1">並び替え:</span>
+        <Box
+          w="full"
+          overflow="hidden"
+          rounded="md"
+          border
+          borderColor="bpim-border"
+        >
+          <Flex
+            align="center"
+            gap={1}
+            px={3}
+            py={1.5}
+            bg="bpim-surface-2"
+            borderB
+            borderColor="bpim-border"
+          >
+            <Text fontSize="2xs" color="bpim-muted" mr={1}>
+              並び替え:
+            </Text>
             {(["score", "upvote"] as const).map((s) => (
-              <button
+              <Box
+                as="button"
                 key={s}
                 onClick={() => setSortBy(s)}
-                className={`text-2xs px-2 py-0.5 rounded border transition-colors ${
-                  sortBy === s
-                    ? "border-bpim-text text-bpim-text"
-                    : "border-bpim-border text-bpim-muted hover:text-bpim-text hover:border-bpim-text"
-                }`}
+                fontSize="2xs"
+                px={2}
+                py={0.5}
+                rounded
+                border
+                transition="colors"
+                borderColor={sortBy === s ? "bpim-text" : "bpim-border"}
+                color={sortBy === s ? "bpim-text" : "bpim-muted"}
+                _hover={{
+                  color: sortBy === s ? undefined : "bpim-text",
+                  borderColor: sortBy === s ? undefined : "bpim-text",
+                }}
               >
                 {s === "score" ? "順位" : "高評価数"}
-              </button>
+              </Box>
             ))}
-          </div>
+          </Flex>
           <PatternTableHeader focusLabel={focusLabel} />
-          <List
-            listRef={listRef}
-            rowCount={allItems.length + (hasMore ? 1 : 0)}
-            rowHeight={PATTERN_ROW_HEIGHT}
-            rowComponent={PatternListRow}
-            rowProps={rowProps}
-            style={{ height: "40svh" }}
-            className="overscroll-contain custom-scrollbar"
-          />
-        </div>
+          <Box asChild overscroll="contain">
+            <List
+              listRef={listRef}
+              rowCount={allItems.length + (hasMore ? 1 : 0)}
+              rowHeight={PATTERN_ROW_HEIGHT}
+              rowComponent={PatternListRow}
+              rowProps={rowProps}
+              style={{ height: "40svh" }}
+            />
+          </Box>
+        </Box>
       ) : (
-        <p className="py-12 text-center text-sm text-bpim-muted">
+        <Text
+          as="p"
+          py={12}
+          textAlign="center"
+          fontSize="sm"
+          color="bpim-muted"
+        >
           データがありません
-        </p>
+        </Text>
       )}
 
       {!isLoggedIn && allItems.length > 0 && (
-        <p className="text-center text-xs text-bpim-muted">
+        <Text as="p" textAlign="center" fontSize="xs" color="bpim-muted">
           投票するにはログインが必要です
-        </p>
+        </Text>
       )}
-      <SongChartDrawer target={chart} open={isChartOpen} onOpenChange={setIsChartOpen} />
-    </div>
+      <SongChartDrawer
+        target={chart}
+        open={isChartOpen}
+        onOpenChange={setIsChartOpen}
+      />
+    </Flex>
   );
 }
 

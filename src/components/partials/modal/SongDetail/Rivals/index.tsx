@@ -21,6 +21,9 @@ import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export default function RivalsRanking({
   song,
@@ -52,26 +55,39 @@ export default function RivalsRanking({
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4">
-        <div className="flex flex-col gap-2">
-          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+    <Flex direction="col" gap={4}>
+      <Box rounded="xl" border borderColor="bpim-border" bg="bpim-bg/40" p={4}>
+        <Flex direction="col" gap={2}>
+          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
             Version
-          </label>
+          </Text>
           <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="w-full h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue placeholder="Select version" />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
+            <Box
+              asChild
+              w="full"
+              h={8}
+              borderColor="bpim-border"
+              bg="bpim-bg/20"
+              fontSize="xs"
+              color="bpim-text"
+              _focus={{ ringColor: "blue-500" }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select version" />
+              </SelectTrigger>
+            </Box>
+            <Box asChild borderColor="bpim-border" bg="bpim-bg">
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <Box asChild key={v.value} fontSize="xs">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Box>
           </Select>
-        </div>
-      </div>
+        </Flex>
+      </Box>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "rivals" | "global")}>
         <AppTabsGroup
@@ -82,30 +98,34 @@ export default function RivalsRanking({
           ]}
         />
 
-        <TabsContent value="rivals" className="mt-4">
-          <RivalRankingBody
-            songId={song.songId}
-            version={version}
-            myScore={myScore}
-            song={song}
-            notes={notes}
-            onNavigate={handleNavigate}
-            highlightUserId={highlightUserId}
-            compareTargets={compareTargets}
-          />
-        </TabsContent>
+        <Box asChild mt={4}>
+          <TabsContent value="rivals">
+            <RivalRankingBody
+              songId={song.songId}
+              version={version}
+              myScore={myScore}
+              song={song}
+              notes={notes}
+              onNavigate={handleNavigate}
+              highlightUserId={highlightUserId}
+              compareTargets={compareTargets}
+            />
+          </TabsContent>
+        </Box>
 
-        <TabsContent value="global" className="mt-4">
-          <GlobalRankingBody
-            songId={song.songId}
-            version={version}
-            notes={notes}
-            onNavigate={handleNavigate}
-            highlightUserId={highlightUserId}
-            compareTargets={compareTargets}
-            song={song}
-          />
-        </TabsContent>
+        <Box asChild mt={4}>
+          <TabsContent value="global">
+            <GlobalRankingBody
+              songId={song.songId}
+              version={version}
+              notes={notes}
+              onNavigate={handleNavigate}
+              highlightUserId={highlightUserId}
+              compareTargets={compareTargets}
+              song={song}
+            />
+          </TabsContent>
+        </Box>
       </Tabs>
 
       {selectedUserId && (
@@ -116,6 +136,6 @@ export default function RivalsRanking({
           viewerRadar={viewerRadar ?? {}}
         />
       )}
-    </div>
+    </Flex>
   );
 }

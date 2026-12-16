@@ -6,6 +6,8 @@ import {
   remainingScoreToGoal,
 } from "@/utils/goals/progress";
 import { AchievedBadge, JourneyTrack } from "./GoalCard";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** これ未満の総合BPIへの寄与は小数第2位に現れないため表示しない */
 const MIN_VISIBLE_CONTRIBUTION = 0.005;
@@ -21,19 +23,27 @@ const GoalEndpoint = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-baseline gap-1.5 whitespace-nowrap text-xs leading-none">
-      <span className="text-bpim-muted">{label}</span>
+    <Flex
+      align="baseline"
+      gap={1.5}
+      whitespace="nowrap"
+      fontSize="xs"
+      leading="none"
+    >
+      <Text color="bpim-muted">{label}</Text>
       {exScore != null ? (
         <>
-          <span className="font-mono font-bold text-bpim-text">{exScore}</span>
-          <span className="font-mono text-bpim-muted">BPI {bpi.toFixed(2)}</span>
+          <Text fontFamily="mono" fontWeight="bold" color="bpim-text">
+            {exScore}
+          </Text>
+          <Text fontFamily="mono" color="bpim-muted">
+            BPI {bpi.toFixed(2)}
+          </Text>
         </>
       ) : (
-        <span className="text-bpim-subtle">
-          {t("optimizer.customGoal.unplayed")}
-        </span>
+        <Text color="bpim-subtle">{t("optimizer.customGoal.unplayed")}</Text>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -48,8 +58,15 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
   const contribution = goal.contribution ?? 0;
 
   return (
-    <div className="flex flex-col gap-1.5 pt-1.5 pr-2 pb-2 pl-4 lg:pr-4">
-      <div className="flex items-center justify-between gap-2">
+    <Flex
+      direction="col"
+      gap={1.5}
+      pt={1.5}
+      pr={{ base: 2, lg: 4 }}
+      pb={2}
+      pl={4}
+    >
+      <Flex align="center" justify="between" gap={2}>
         <GoalEndpoint
           label={t("optimizer.bpiJourney.created")}
           exScore={goal.fromExScore}
@@ -60,24 +77,24 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
           exScore={goal.toExScore}
           bpi={goal.toBpi}
         />
-      </div>
+      </Flex>
       <JourneyTrack
         pct={goalProgressPct(goal)}
         achieved={achieved}
         auxLeft={
           gained > 0 && (
-            <span className="flex flex-wrap gap-x-2">
+            <Flex as="span" wrap="wrap" gapX={2}>
               <span>
                 {tFormat("optimizer.bpiJourney.gainedPoints", { diff: gained })}
               </span>
               {contribution >= MIN_VISIBLE_CONTRIBUTION && (
-                <span className="text-bpim-primary">
+                <Text color="bpim-primary">
                   {tFormat("optimizer.bpiJourney.contribution", {
                     value: contribution.toFixed(2),
                   })}
-                </span>
+                </Text>
               )}
-            </span>
+            </Flex>
           )
         }
         auxRight={
@@ -90,6 +107,6 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
           )
         }
       />
-    </div>
+    </Flex>
   );
 };

@@ -9,6 +9,9 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface RankingFiltersProps {
   version: { value: string; onChange: (v: string) => void };
@@ -43,98 +46,176 @@ const RankingFilters = ({
 
   return (
     <>
-      <div className="flex gap-3 mb-4">
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+      <Flex gap={3} mb={4}>
+        <Flex direction="col" gap={1} flex={1}>
+          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
             Version
-          </label>
+          </Text>
           <Select value={version.value} onValueChange={version.onChange}>
-            <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="flex flex-col gap-1 flex-1">
-          <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
-            Category
-          </label>
-          <Select value={category.value} onValueChange={category.onChange}>
-            <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {category.options
-                .filter((c) =>
-                  c.value === "topRankers"
-                    ? category.hasTopRankers
-                    : category.isLatestVersion ||
-                      c.value === "totalBpi" ||
-                      c.value === "songs",
-                )
-                .map((c) => (
-                  <SelectItem key={c.value} value={c.value}>
-                    {c.label}
+            <Box
+              asChild
+              w="full"
+              h={9}
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+              _focus={{ ringColor: "blue-500" }}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <Box
+              asChild
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+            >
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <SelectItem key={v.value} value={v.value}>
+                    {v.label}
                   </SelectItem>
                 ))}
-            </SelectContent>
+              </SelectContent>
+            </Box>
           </Select>
-        </div>
-      </div>
+        </Flex>
+
+        <Flex direction="col" gap={1} flex={1}>
+          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            Category
+          </Text>
+          <Select value={category.value} onValueChange={category.onChange}>
+            <Box
+              asChild
+              w="full"
+              h={9}
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+              _focus={{ ringColor: "blue-500" }}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <Box
+              asChild
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              color="bpim-text"
+            >
+              <SelectContent>
+                {category.options
+                  .filter((c) =>
+                    c.value === "topRankers"
+                      ? category.hasTopRankers
+                      : category.isLatestVersion ||
+                        c.value === "totalBpi" ||
+                        c.value === "songs",
+                  )
+                  .map((c) => (
+                    <SelectItem key={c.value} value={c.value}>
+                      {c.label}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Box>
+          </Select>
+        </Flex>
+      </Flex>
 
       {areaArenaFilter && (
-        <div className="flex gap-3 mb-4">
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex gap={3} mb={4}>
+          <Flex direction="col" gap={1} flex={1}>
+            <Text
+              as="label"
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               {t("ranking.filter.area")}
-            </label>
+            </Text>
             <Select
               value={areaArenaFilter.area || "all"}
               onValueChange={areaArenaFilter.onAreaChange}
             >
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                {JAPAN_PREFECTURES.map((pref) => (
-                  <SelectItem key={pref} value={pref}>
-                    {pref}
-                  </SelectItem>
-                ))}
-              </SelectContent>
+              <Box
+                asChild
+                w="full"
+                h={9}
+                borderColor="bpim-border"
+                bg="bpim-bg"
+                color="bpim-text"
+                _focus={{ ringColor: "blue-500" }}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box
+                asChild
+                borderColor="bpim-border"
+                bg="bpim-bg"
+                color="bpim-text"
+              >
+                <SelectContent>
+                  <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
+                  {JAPAN_PREFECTURES.map((pref) => (
+                    <SelectItem key={pref} value={pref}>
+                      {pref}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Box>
             </Select>
-          </div>
+          </Flex>
 
-          <div className="flex flex-col gap-1 flex-1">
-            <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+          <Flex direction="col" gap={1} flex={1}>
+            <Text
+              as="label"
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               {t("ranking.filter.arenaClass")}
-            </label>
+            </Text>
             <Select
               value={areaArenaFilter.arenaClass || "all"}
               onValueChange={areaArenaFilter.onArenaClassChange}
             >
-              <SelectTrigger className="w-full h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-                <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                {ARENA_RANK_ORDER.map((cls) => (
-                  <SelectItem key={cls} value={cls}>
-                    {cls}
-                  </SelectItem>
-                ))}
-              </SelectContent>
+              <Box
+                asChild
+                w="full"
+                h={9}
+                borderColor="bpim-border"
+                bg="bpim-bg"
+                color="bpim-text"
+                _focus={{ ringColor: "blue-500" }}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box
+                asChild
+                borderColor="bpim-border"
+                bg="bpim-bg"
+                color="bpim-text"
+              >
+                <SelectContent>
+                  <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
+                  {ARENA_RANK_ORDER.map((cls) => (
+                    <SelectItem key={cls} value={cls}>
+                      {cls}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Box>
             </Select>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
       )}
     </>
   );

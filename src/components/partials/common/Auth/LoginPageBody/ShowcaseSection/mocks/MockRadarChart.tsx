@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { RADAR_MOCK_DATA } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
 import RivalLegend from "@/components/ui/complex/rival-legend";
+import Box from "@/components/ui/complex/box/box";
 
 export const MockRadarChart = () => {
   const c = useChartColors();
@@ -19,20 +20,21 @@ export const MockRadarChart = () => {
 
   return (
     <DashCard>
-      <CardHeader
-        className="mb-1"
-        title={t("login.showcase.weakness.radarTitle")}
-        actions={
-          <>
-          <RivalLegend
-            marker="line"
-            myName={t("login.showcase.weakness.me")}
-            rivalName={t("login.showcase.weakness.rival")}
-          />
-          </>
-        }
-      />
-      <div className="h-55">
+      <Box asChild mb={1}>
+        <CardHeader
+          title={t("login.showcase.weakness.radarTitle")}
+          actions={
+            <>
+              <RivalLegend
+                marker="line"
+                myName={t("login.showcase.weakness.me")}
+                rivalName={t("login.showcase.weakness.rival")}
+              />
+            </>
+          }
+        />
+      </Box>
+      <Box h={55}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart
             cx="50%"
@@ -68,7 +70,7 @@ export const MockRadarChart = () => {
             />
           </RadarChart>
         </ResponsiveContainer>
-      </div>
+      </Box>
     </DashCard>
   );
 };

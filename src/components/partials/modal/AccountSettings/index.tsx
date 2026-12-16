@@ -17,8 +17,11 @@ import { useEditProfile } from "@/hooks/users/useEditProfile";
 import AvatarSection from "./avatar";
 import FollowInviteSection from "./followInvite";
 import ViewPermissionsSection from "@/components/partials/common/ViewPermissionsSection";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   isOpen?: boolean;
@@ -64,257 +67,434 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         onOpenChange={(open) => {
           if (!open && user && onClose) onClose();
         }}
-        icon={<User2 className="h-5 w-5 text-bpim-muted" />}
+        icon={<Box as={User2} h={5} w={5} color="bpim-muted" />}
         title={t("settings.profile.title")}
         footer={
           <>
-            <Button
-              className="h-10 w-full rounded-xl bg-bpim-primary text-sm font-black hover:bg-bpim-primary/90 active:scale-[0.98] disabled:opacity-50"
-              disabled={!isValid || isSubmitting}
-              onClick={handleSubmit}
+            <Box
+              asChild
+              h={10}
+              w="full"
+              rounded="xl"
+              bg="bpim-primary"
+              fontSize="sm"
+              fontWeight="black"
+              _hover={{ bg: "bpim-primary/90" }}
+              _active={{ scale: "[0.98]" }}
+              _disabled={{ opacity: 50 }}
             >
-              {isSubmitting ? (
-                <>
-                  <LoadingSpinner size="sm" className="mr-2" />
-                  {t("common.saving")}
-                </>
-              ) : (
-                t("common.save")
-              )}
-            </Button>
+              <Button
+                disabled={!isValid || isSubmitting}
+                onClick={handleSubmit}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Box asChild mr={2}>
+                      <LoadingSpinner size="sm" />
+                    </Box>
+                    {t("common.saving")}
+                  </>
+                ) : (
+                  t("common.save")
+                )}
+              </Button>
+            </Box>
           </>
         }
       >
+        <Box flex={1} overflowY="auto">
+          <Flex direction="col" gap={6} p={6}>
+            {isAutoPrompt && (
+              <Flex
+                align="start"
+                gap={3}
+                rounded="xl"
+                border
+                borderColor="bpim-danger/30"
+                bg="bpim-danger/8"
+                px={4}
+                py={3}
+                color="bpim-danger"
+              >
+                <Box as={LogOut} mt={0.5} h={4} w={4} shrink={0} />
+                <Flex
+                  flex={1}
+                  wrap="wrap"
+                  align="center"
+                  justify="between"
+                  gapX={4}
+                  gapY={1}
+                >
+                  <Text as="p" fontSize="sm" fontWeight="bold">
+                    {t("settings.profile.wrongAccountAlert")}
+                  </Text>
+                  <Box
+                    as="button"
+                    onClick={() => authActions.logout()}
+                    shrink={0}
+                    fontSize="xs"
+                    fontWeight="bold"
+                    underline
+                    _hover={{ noUnderline: true }}
+                  >
+                    {t("nav.signOut")}
+                  </Box>
+                </Flex>
+              </Flex>
+            )}
 
-          <div className="flex-1 overflow-y-auto custom-scrollbar">
-            <div className="flex flex-col gap-6 p-6">
-              {isAutoPrompt && (
-                <div className="flex items-start gap-3 rounded-xl border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-bpim-danger">
-                  <LogOut className="mt-0.5 h-4 w-4 shrink-0" />
-                  <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                    <p className="text-sm font-bold">
-                      {t("settings.profile.wrongAccountAlert")}
-                    </p>
-                    <button
-                      onClick={() => authActions.logout()}
-                      className="shrink-0 text-xs font-bold underline hover:no-underline"
-                    >
-                      {t("nav.signOut")}
-                    </button>
-                  </div>
-                </div>
-              )}
+            <Flex
+              direction="col"
+              gap={3}
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={4}
+            >
+              <Flex align="center" justify="between">
+                <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+                  {t("settings.profile.icon.label")}{" "}
+                  <Text color="bpim-danger">*</Text>
+                </Text>
+              </Flex>
+              <Flex align="center" gap={4}>
+                <AvatarSection
+                  image={formData.profileImage}
+                  onChange={(url) =>
+                    setFormData({ ...formData, profileImage: url })
+                  }
+                  setIsImageModalOpen={setIsImageModalOpen}
+                />
+              </Flex>
+              <Text as="p" fontSize="xs" color="bpim-muted">
+                {t("settings.profile.icon.hint")}
+              </Text>
+            </Flex>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase text-bpim-muted">
-                    {t("settings.profile.icon.label")} <span className="text-bpim-danger">*</span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <AvatarSection
-                    image={formData.profileImage}
-                    onChange={(url) =>
-                      setFormData({ ...formData, profileImage: url })
-                    }
-                    setIsImageModalOpen={setIsImageModalOpen}
-                  />
-                </div>
-                <p className="text-xs text-bpim-muted">
-                  {t("settings.profile.icon.hint")}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <Label className="text-xs font-bold uppercase text-bpim-muted">
-                    {t("settings.profile.displayName.label")} <span className="text-bpim-danger">*</span>
+            <Grid cols={{ base: 1, sm: 2 }} gap={4}>
+              <Flex direction="col" gap={2}>
+                <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                  <Label>
+                    {t("settings.profile.displayName.label")}{" "}
+                    <Text color="bpim-danger">*</Text>
                   </Label>
-                  <div className="relative">
+                </Box>
+                <Box position="relative">
+                  <Box
+                    asChild
+                    h={10}
+                    bg="bpim-surface-2/60"
+                    borderColor={
+                      nameStatus.error ? "bpim-danger" : "bpim-border"
+                    }
+                    pr={9}
+                    _focusVisible={{
+                      ringColor: nameStatus.error ? "bpim-danger" : "blue-500",
+                    }}
+                  >
                     <Input
-                      className={cn(
-                        "h-10 bg-bpim-surface-2/60 border-bpim-border pr-9 focus-visible:ring-blue-500",
-                        nameStatus.error &&
-                          "border-bpim-danger focus-visible:ring-bpim-danger",
-                      )}
                       value={formData.userName}
                       onChange={(e) =>
                         setFormData({ ...formData, userName: e.target.value })
                       }
                       placeholder="Player Name"
                     />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      {nameStatus.isChecking ? (
-                        <LoadingSpinner size="sm" className="text-bpim-muted" />
-                      ) : formData.userName && !nameStatus.error ? (
-                        <Check className="h-4 w-4 text-bpim-success" />
-                      ) : nameStatus.error ? (
-                        <X className="h-4 w-4 text-bpim-danger" />
-                      ) : null}
-                    </div>
-                  </div>
-                  {nameStatus.error ? (
-                    <p className="text-xs font-bold text-bpim-danger">
-                      {nameStatus.error}
-                    </p>
-                  ) : (
-                    <p className="text-xs text-bpim-muted">
-                      {nameStatus.isChecking
-                        ? t("settings.profile.displayName.checking")
-                        : t("settings.profile.displayName.hint")}
-                    </p>
-                  )}
-                </div>
+                  </Box>
+                  <Box
+                    position="absolute"
+                    right={3}
+                    top="1/2"
+                    translateY="-1/2"
+                  >
+                    {nameStatus.isChecking ? (
+                      <Box asChild color="bpim-muted">
+                        <LoadingSpinner size="sm" />
+                      </Box>
+                    ) : formData.userName && !nameStatus.error ? (
+                      <Box as={Check} h={4} w={4} color="bpim-success" />
+                    ) : nameStatus.error ? (
+                      <Box as={X} h={4} w={4} color="bpim-danger" />
+                    ) : null}
+                  </Box>
+                </Box>
+                {nameStatus.error ? (
+                  <Text
+                    as="p"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-danger"
+                  >
+                    {nameStatus.error}
+                  </Text>
+                ) : (
+                  <Text as="p" fontSize="xs" color="bpim-muted">
+                    {nameStatus.isChecking
+                      ? t("settings.profile.displayName.checking")
+                      : t("settings.profile.displayName.hint")}
+                  </Text>
+                )}
+              </Flex>
 
-                <div className="flex flex-col gap-2">
-                  <Label className="text-xs font-bold uppercase text-bpim-muted">
-                    IIDX ID <span className="text-bpim-danger">*</span>
+              <Flex direction="col" gap={2}>
+                <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                  <Label>
+                    IIDX ID <Text color="bpim-danger">*</Text>
                   </Label>
+                </Box>
+                <Box
+                  asChild
+                  h={10}
+                  bg="bpim-surface-2/60"
+                  borderColor={
+                    !validateIidxId(formData.iidxId)
+                      ? "bpim-danger"
+                      : "bpim-border"
+                  }
+                  fontFamily="mono"
+                  _focusVisible={{
+                    ringColor: !validateIidxId(formData.iidxId)
+                      ? "bpim-danger"
+                      : "blue-500",
+                  }}
+                >
                   <Input
-                    className={cn(
-                      "h-10 bg-bpim-surface-2/60 border-bpim-border font-mono focus-visible:ring-blue-500",
-                      !validateIidxId(formData.iidxId) &&
-                        "border-bpim-danger focus-visible:ring-bpim-danger",
-                    )}
                     value={formData.iidxId}
                     onChange={(e) =>
                       setFormData({ ...formData, iidxId: e.target.value })
                     }
                     placeholder="00000000"
                   />
-                  {!validateIidxId(formData.iidxId) ? (
-                    <p className="text-xs font-bold text-bpim-danger">
-                      {t("settings.profile.iidxId.error")}
-                    </p>
-                  ) : (
-                    <p className="text-xs text-bpim-muted">{t("settings.profile.iidxId.hint")}</p>
-                  )}
-                </div>
-              </div>
+                </Box>
+                {!validateIidxId(formData.iidxId) ? (
+                  <Text
+                    as="p"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-danger"
+                  >
+                    {t("settings.profile.iidxId.error")}
+                  </Text>
+                ) : (
+                  <Text as="p" fontSize="xs" color="bpim-muted">
+                    {t("settings.profile.iidxId.hint")}
+                  </Text>
+                )}
+              </Flex>
+            </Grid>
 
-              <div className="flex flex-col gap-2">
-                <Label className="text-xs font-bold uppercase text-bpim-muted">
-                  {t("settings.profile.xId.label")}
-                </Label>
-                <div className="flex h-10 overflow-hidden rounded-md border border-bpim-border bg-bpim-surface-2/60 focus-within:ring-2 focus-within:ring-blue-500">
-                  <div className="flex items-center border-r border-bpim-border px-3 text-sm text-bpim-muted">
-                    @
-                  </div>
+            <Flex direction="col" gap={2}>
+              <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                <Label>{t("settings.profile.xId.label")}</Label>
+              </Box>
+              <Flex
+                h={10}
+                overflow="hidden"
+                rounded="md"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                _focusWithin={{ ring: 2, ringColor: "blue-500" }}
+              >
+                <Flex
+                  align="center"
+                  borderR
+                  borderColor="bpim-border"
+                  px={3}
+                  fontSize="sm"
+                  color="bpim-muted"
+                >
+                  @
+                </Flex>
+                <Box
+                  asChild
+                  flex={1}
+                  bg="transparent"
+                  px={3}
+                  py={2}
+                  fontSize="sm"
+                  color="bpim-text"
+                  outline="none"
+                  _placeholder={{ color: "bpim-subtle" }}
+                >
                   <input
-                    className="flex-1 bg-transparent px-3 py-2 text-sm text-bpim-text outline-none placeholder:text-bpim-subtle"
                     value={formData.xId}
                     onChange={handleXIdChange}
                     placeholder="username"
                   />
-                </div>
-                <p className="text-xs text-bpim-muted">{t("settings.profile.xId.hint")}</p>
-              </div>
+                </Box>
+              </Flex>
+              <Text as="p" fontSize="xs" color="bpim-muted">
+                {t("settings.profile.xId.hint")}
+              </Text>
+            </Flex>
 
-              <div className="flex flex-col gap-2">
-                <Label className="text-xs font-bold uppercase text-bpim-muted">
-                  {t("settings.profile.bio.label")}
-                </Label>
+            <Flex direction="col" gap={2}>
+              <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                <Label>{t("settings.profile.bio.label")}</Label>
+              </Box>
+              <Box
+                asChild
+                minH={22}
+                bg="bpim-surface-2/60"
+                borderColor={
+                  formData.bio.length > 1000 ? "bpim-danger" : "bpim-border"
+                }
+                _focusVisible={{ ringColor: "blue-500" }}
+              >
                 <Textarea
-                  className={cn(
-                    "min-h-22 bg-bpim-surface-2/60 border-bpim-border focus-visible:ring-blue-500",
-                    formData.bio.length > 1000 && "border-bpim-danger",
-                  )}
                   value={formData.bio}
                   onChange={(e) =>
                     setFormData({ ...formData, bio: e.target.value })
                   }
                   placeholder={t("settings.profile.bio.placeholder")}
                 />
-                <p
-                  className={cn(
-                    "text-right text-xs",
-                    formData.bio.length > 1000
-                      ? "font-bold text-bpim-danger"
-                      : "text-bpim-muted",
-                  )}
-                >
-                  {formData.bio.length} / 1000
-                </p>
-              </div>
+              </Box>
+              <Text
+                as="p"
+                textAlign="right"
+                fontSize="xs"
+                fontWeight={formData.bio.length > 1000 ? "bold" : undefined}
+                color={
+                  formData.bio.length > 1000 ? "bpim-danger" : "bpim-muted"
+                }
+              >
+                {formData.bio.length} / 1000
+              </Text>
+            </Flex>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <p className="text-xs font-bold uppercase text-bpim-muted">
-                  {t("settings.profile.privacy.title")}
-                </p>
-                <p className="text-xs text-bpim-muted">
-                  {t("settings.profile.privacy.desc1")}
-                  <br />
-                  {t("settings.profile.privacy.desc2")}
-                  <br />
-                  {t("settings.profile.privacy.desc3")}
-                </p>
-                {(
-                  [
-                    { key: "showArenaClass", labelKey: "settings.profile.privacy.arenaClass" },
-                    { key: "showArea", labelKey: "settings.profile.privacy.area" },
-                    { key: "showGrade", labelKey: "settings.profile.privacy.grade" },
-                  ] as const
-                ).map(({ key, labelKey }) => (
-                  <div key={key} className="flex items-center justify-between">
-                    <span className="text-sm text-bpim-text">{t(labelKey)}</span>
+            <Flex
+              direction="col"
+              gap={3}
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={4}
+            >
+              <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+                {t("settings.profile.privacy.title")}
+              </Text>
+              <Text as="p" fontSize="xs" color="bpim-muted">
+                {t("settings.profile.privacy.desc1")}
+                <br />
+                {t("settings.profile.privacy.desc2")}
+                <br />
+                {t("settings.profile.privacy.desc3")}
+              </Text>
+              {(
+                [
+                  {
+                    key: "showArenaClass",
+                    labelKey: "settings.profile.privacy.arenaClass",
+                  },
+                  {
+                    key: "showArea",
+                    labelKey: "settings.profile.privacy.area",
+                  },
+                  {
+                    key: "showGrade",
+                    labelKey: "settings.profile.privacy.grade",
+                  },
+                ] as const
+              ).map(({ key, labelKey }) => (
+                <Flex key={key} align="center" justify="between">
+                  <Text fontSize="sm" color="bpim-text">
+                    {t(labelKey)}
+                  </Text>
+                  <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
                     <Switch
                       checked={arenaPrivacy[key]}
                       onCheckedChange={(checked) =>
                         setArenaPrivacy({ ...arenaPrivacy, [key]: checked })
                       }
-                      className="shrink-0 data-[state=checked]:bg-bpim-primary"
                     />
-                  </div>
-                ))}
-              </div>
+                  </Box>
+                </Flex>
+              ))}
+            </Flex>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-bold text-bpim-text">
-                    {t("settings.profile.public.title")}
-                  </span>
-                  <span className="text-xs text-bpim-muted">
-                    {t("settings.profile.public.desc")}
-                  </span>
-                  {!formData.isPublic && (
-                    <span className="mt-0.5 text-xs font-bold text-bpim-danger">
-                      {t("settings.profile.public.warning")}
-                    </span>
-                  )}
-                </div>
+            <Flex
+              align="center"
+              justify="between"
+              gap={4}
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={4}
+            >
+              <Flex direction="col" gap={1}>
+                <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                  {t("settings.profile.public.title")}
+                </Text>
+                <Text fontSize="xs" color="bpim-muted">
+                  {t("settings.profile.public.desc")}
+                </Text>
+                {!formData.isPublic && (
+                  <Text
+                    mt={0.5}
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-danger"
+                  >
+                    {t("settings.profile.public.warning")}
+                  </Text>
+                )}
+              </Flex>
+              <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
                 <Switch
                   checked={formData.isPublic}
                   onCheckedChange={(checked) =>
                     setFormData({ ...formData, isPublic: checked })
                   }
-                  className="shrink-0 data-[state=checked]:bg-bpim-primary"
                 />
-              </div>
+              </Box>
+            </Flex>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-bold text-bpim-text">
-                    {t("settings.profile.optionStats.title")}
-                  </span>
-                  <span className="text-xs text-bpim-muted">
-                    {t("settings.profile.optionStats.desc")}
-                  </span>
-                </div>
+            <Flex
+              align="center"
+              justify="between"
+              gap={4}
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/60"
+              p={4}
+            >
+              <Flex direction="col" gap={1}>
+                <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                  {t("settings.profile.optionStats.title")}
+                </Text>
+                <Text fontSize="xs" color="bpim-muted">
+                  {t("settings.profile.optionStats.desc")}
+                </Text>
+              </Flex>
+              <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
                 <Switch
                   checked={formData.optionStats}
                   onCheckedChange={(checked) =>
                     setFormData({ ...formData, optionStats: checked })
                   }
-                  className="shrink-0 data-[state=checked]:bg-bpim-primary"
                 />
-              </div>
+              </Box>
+            </Flex>
 
-              {!formData.isPublic && <FollowInviteSection />}
-              {!formData.isPublic && (
-                <ViewPermissionsSection className="rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4" />
-              )}
-            </div>
-          </div>
+            {!formData.isPublic && <FollowInviteSection />}
+            {!formData.isPublic && (
+              <Box
+                asChild
+                rounded="xl"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                p={4}
+              >
+                <ViewPermissionsSection />
+              </Box>
+            )}
+          </Flex>
+        </Box>
       </ResponsiveSheet>
 
       {fbUid && (

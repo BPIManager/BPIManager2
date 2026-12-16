@@ -1,7 +1,10 @@
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface RankItemProps {
   item: BatchDetailItem;
@@ -30,75 +33,138 @@ const VersionOvertakeRankItem = ({
     .sort((a, b) => Number(a.targetVersion) - Number(b.targetVersion));
 
   return (
-    <div
+    <Flex
       {...clickableProps(onClick)}
-      className="w-full p-4 cursor-pointer hover:bg-bpim-overlay/50 transition-colors flex flex-col gap-3 group"
+      w="full"
+      p={4}
+      cursor="pointer"
+      transition="colors"
+      direction="col"
+      gap={3}
+      group
+      _hover={{ bg: "bpim-overlay/50" }}
     >
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start gap-1 flex-1 min-w-0">
-          <span className="text-sm font-bold text-bpim-text truncate w-full">
-            {item.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="px-1 text-2xs font-bold bg-bpim-overlay/60 text-bpim-muted rounded-sm uppercase">
-              {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-2xs text-bpim-subtle font-bold font-mono">
-              ☆{item.level}
-            </span>
-            {isNew && (
-              <span className="px-1 text-2xs font-bold bg-purple-600 text-white rounded-sm leading-tight">
-                NEW
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-0.5 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-bpim-muted font-mono justify-end">
-            <span className="font-bold">{previous?.exScore || 0}</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-black text-bpim-text text-base">
-              {current.exScore}
-            </span>
-          </div>
-          <div className="flex min-w-12.5 items-center justify-center rounded-sm bg-bpim-primary px-2 text-xs font-bold text-bpim-text">
-            +{scoreDiff}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1 pl-3 py-2 border-l-2 border-yellow-600/50 bg-yellow-950/10 rounded-r-sm">
-        {sortedRows.map((v) => (
-          <div
-            key={v.targetVersion}
-            className="flex items-center justify-between pr-2"
+      <Flex align="center" justify="between" w="full">
+        <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+            truncate
+            w="full"
           >
-            <span className="text-xs font-bold text-bpim-text">
+            {item.title}
+          </Text>
+          <Flex align="center" gap={2}>
+            <Text
+              px={1}
+              fontSize="2xs"
+              fontWeight="bold"
+              bg="bpim-overlay/60"
+              color="bpim-muted"
+              rounded="sm"
+            >
+              {String(item.difficulty || "").slice(0, 1)}
+            </Text>
+            <Text
+              fontSize="2xs"
+              color="bpim-subtle"
+              fontWeight="bold"
+              fontFamily="mono"
+            >
+              ☆{item.level}
+            </Text>
+            {isNew && (
+              <Text
+                px={1}
+                fontSize="2xs"
+                fontWeight="bold"
+                bg="purple-600"
+                color="white"
+                rounded="sm"
+                leading="tight"
+              >
+                NEW
+              </Text>
+            )}
+          </Flex>
+        </Flex>
+
+        <Grid cols={2} align="center" gapX={4} gapY={0.5} shrink={0}>
+          <Flex
+            align="center"
+            gap={1.5}
+            fontSize="xs"
+            color="bpim-muted"
+            fontFamily="mono"
+            justify="end"
+          >
+            <Text fontWeight="bold">{previous?.exScore || 0}</Text>
+            <Box as={ChevronRight} w={3} h={3} />
+            <Text fontWeight="black" color="bpim-text" fontSize="base">
+              {current.exScore}
+            </Text>
+          </Flex>
+          <Flex
+            minW={12.5}
+            align="center"
+            justify="center"
+            rounded="sm"
+            bg="bpim-primary"
+            px={2}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-text"
+          >
+            +{scoreDiff}
+          </Flex>
+        </Grid>
+      </Flex>
+
+      <Flex
+        direction="col"
+        gap={1}
+        pl={3}
+        py={2}
+        borderL={2}
+        borderColor="yellow-600/50"
+        bg="yellow-950/10"
+        roundedR="sm"
+      >
+        {sortedRows.map((v) => (
+          <Flex key={v.targetVersion} align="center" justify="between" pr={2}>
+            <Text fontSize="xs" fontWeight="bold" color="bpim-text">
               {v.targetVersionLabel}
-            </span>
-            <div className="flex items-center gap-3 font-mono">
-              <span className="text-xs text-bpim-muted">{v.targetScore}</span>
-              <div
-                className={cn(
-                  "text-xs font-bold min-w-10 text-right",
+            </Text>
+            <Flex align="center" gap={3} fontFamily="mono">
+              <Text fontSize="xs" color="bpim-muted">
+                {v.targetScore}
+              </Text>
+              <Box
+                fontSize="xs"
+                fontWeight="bold"
+                minW={10}
+                textAlign="right"
+                color={
                   v.diff > 0
-                    ? "text-yellow-400"
+                    ? "yellow-400"
                     : v.diff < 0
-                      ? "text-bpim-danger"
-                      : "text-bpim-muted",
-                )}
+                      ? "bpim-danger"
+                      : "bpim-muted"
+                }
               >
                 {v.diff > 0 && (
-                  <span className="text-2xs mr-0.5 opacity-80">+</span>
+                  <Text fontSize="2xs" mr={0.5} opacity={80}>
+                    +
+                  </Text>
                 )}
                 {v.diff}
-              </div>
-            </div>
-          </div>
+              </Box>
+            </Flex>
+          </Flex>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

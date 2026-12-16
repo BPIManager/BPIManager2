@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   list: FollowListSummary;
@@ -14,11 +17,7 @@ interface Props {
   onDelete: () => void;
 }
 
-const ListManageDrawerRow = ({
-  list,
-  onRename,
-  onDelete,
-}: Props) => {
+const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
   const { t, tFormat } = useTranslation();
   const [isEditingName, setIsEditingName] = useState(false);
   const [draftName, setDraftName] = useState(list.name);
@@ -43,17 +42,28 @@ const ListManageDrawerRow = ({
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-bpim-border bg-bpim-surface-2/60 px-3 py-2">
-      <div className="flex min-w-0 flex-1 items-center gap-2">
+    <Flex
+      align="center"
+      justify="between"
+      gap={3}
+      rounded="lg"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface-2/60"
+      px={3}
+      py={2}
+    >
+      <Flex minW={0} flex={1} align="center" gap={2}>
         {isEditingName ? (
           <>
-            <Input
-              value={draftName}
-              onChange={(e) => setDraftName(e.target.value)}
-              disabled={isSaving}
-              className="h-7 text-xs"
-              autoFocus
-            />
+            <Box asChild h={7} fontSize="xs">
+              <Input
+                value={draftName}
+                onChange={(e) => setDraftName(e.target.value)}
+                disabled={isSaving}
+                autoFocus
+              />
+            </Box>
             <Button
               size="icon-xs"
               variant="ghost"
@@ -61,7 +71,7 @@ const ListManageDrawerRow = ({
               disabled={isSaving}
               aria-label={t("common.save")}
             >
-              <Check className="h-3.5 w-3.5" />
+              <Box as={Check} h={3.5} w={3.5} />
             </Button>
             <Button
               size="icon-xs"
@@ -73,41 +83,42 @@ const ListManageDrawerRow = ({
               disabled={isSaving}
               aria-label={t("common.cancel")}
             >
-              <X className="h-3.5 w-3.5" />
+              <Box as={X} h={3.5} w={3.5} />
             </Button>
           </>
         ) : (
           <>
-            <span className="truncate text-sm font-bold text-bpim-text">
+            <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
               {list.name}
-            </span>
-            <span className="shrink-0 text-xs text-bpim-muted">
+            </Text>
+            <Text shrink={0} fontSize="xs" color="bpim-muted">
               {tFormat("rivals.list.memberCount", { count: list.memberCount })}
-            </span>
+            </Text>
             <Button
               size="icon-xs"
               variant="ghost"
               onClick={() => setIsEditingName(true)}
               aria-label={t("rivals.list.rename")}
             >
-              <Pencil className="h-3.5 w-3.5" />
+              <Box as={Pencil} h={3.5} w={3.5} />
             </Button>
           </>
         )}
-      </div>
+      </Flex>
 
-      <div className="flex shrink-0 items-center gap-3">
-        <Button
-          size="icon-xs"
-          variant="ghost"
-          onClick={onDelete}
-          aria-label={t("rivals.list.delete")}
-          className="text-bpim-danger hover:bg-bpim-danger/10"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </Button>
-      </div>
-    </div>
+      <Flex shrink={0} align="center" gap={3}>
+        <Box asChild color="bpim-danger" _hover={{ bg: "bpim-danger/10" }}>
+          <Button
+            size="icon-xs"
+            variant="ghost"
+            onClick={onDelete}
+            aria-label={t("rivals.list.delete")}
+          >
+            <Box as={Trash2} h={3.5} w={3.5} />
+          </Button>
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 

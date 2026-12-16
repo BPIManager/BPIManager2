@@ -5,13 +5,16 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, Megaphone, X } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 /** 一度閉じたら再表示しないためのキー。文言を刷新して再告知したくなったら接尾辞を上げる。 */
 const DISMISSED_KEY = "bpim2-bpi-change-notice-dismissed-v2";
 const FEEDBACK_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSekqnyJDaGGNbkW3ERKjeBEnqBtxQmVqrzVAopduto35GPZOA/viewform";
 /** V2 BPIの理論的な説明（Notion）。 */
-const THEORY_URL = "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
+const THEORY_URL =
+  "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
 
 /**
  * ダッシュボードに常設する、BPI算出方式の切り替えに関する告知バナー。
@@ -48,48 +51,77 @@ function BpiChangeNotice() {
   };
 
   return (
-    <Alert variant="info" className="pr-10">
-      <Megaphone />
-      <AlertTitle>{t("dashboard.bpiChangeNotice.title")}</AlertTitle>
-      <AlertDescription>
-        <p>{t("dashboard.bpiChangeNotice.desc")}</p>
-        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-          <Link
-            href="/new-bpi"
-            className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-          >
-            {t("dashboard.bpiChangeNotice.previewLink")}
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-          <a
-            href={THEORY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-          >
-            {t("dashboard.bpiChangeNotice.theoryLink")}
-            <ExternalLink className="h-3 w-3" />
-          </a>
-          <a
-            href={FEEDBACK_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-          >
-            {t("dashboard.bpiChangeNotice.feedbackLink")}
-            <ExternalLink className="h-3 w-3" />
-          </a>
-        </div>
-      </AlertDescription>
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label={t("dashboard.bpiChangeNotice.dismiss")}
-        className="absolute right-2 top-2 rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-bg/60 hover:text-bpim-text"
-      >
-        <X className="h-4 w-4" />
-      </button>
-    </Alert>
+    <Box asChild pr={10}>
+      <Alert variant="info">
+        <Megaphone />
+        <AlertTitle>{t("dashboard.bpiChangeNotice.title")}</AlertTitle>
+        <AlertDescription>
+          <p>{t("dashboard.bpiChangeNotice.desc")}</p>
+          <Flex mt={1} wrap="wrap" gapX={4} gapY={1}>
+            <Flex
+              asChild
+              inline
+              align="center"
+              gap={1}
+              fontWeight="medium"
+              color="bpim-primary"
+              _hover={{ underline: true }}
+            >
+              <Link href="/new-bpi">
+                {t("dashboard.bpiChangeNotice.previewLink")}
+                <Box as={ArrowRight} h={3} w={3} />
+              </Link>
+            </Flex>
+            <Flex
+              as="a"
+              inline
+              href={THEORY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              align="center"
+              gap={1}
+              fontWeight="medium"
+              color="bpim-primary"
+              _hover={{ underline: true }}
+            >
+              {t("dashboard.bpiChangeNotice.theoryLink")}
+              <Box as={ExternalLink} h={3} w={3} />
+            </Flex>
+            <Flex
+              as="a"
+              inline
+              href={FEEDBACK_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              align="center"
+              gap={1}
+              fontWeight="medium"
+              color="bpim-primary"
+              _hover={{ underline: true }}
+            >
+              {t("dashboard.bpiChangeNotice.feedbackLink")}
+              <Box as={ExternalLink} h={3} w={3} />
+            </Flex>
+          </Flex>
+        </AlertDescription>
+        <Box
+          as="button"
+          type="button"
+          onClick={dismiss}
+          aria-label={t("dashboard.bpiChangeNotice.dismiss")}
+          position="absolute"
+          right={2}
+          top={2}
+          rounded="md"
+          p={1}
+          color="bpim-muted"
+          transition="colors"
+          _hover={{ bg: "bpim-bg/60", color: "bpim-text" }}
+        >
+          <Box as={X} h={4} w={4} />
+        </Box>
+      </Alert>
+    </Box>
   );
 }
 

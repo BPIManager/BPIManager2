@@ -3,9 +3,12 @@
 import { useState, useMemo } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 /** 月曜始まりの曜日ラベル（ロケールの短縮表記）。2024-01-01 は月曜日 */
 const weekdayLabels = (locale: string) =>
@@ -74,45 +77,50 @@ const CalendarPicker = ({
   }, [view]);
 
   return (
-    <div className="select-none p-2">
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <Box select="none" p={2}>
+      <Flex mb={3} align="center" justify="between" gap={2}>
         <Button
           variant="ghost"
           size="icon-sm"
           onClick={prevMonth}
           aria-label={t("common.prev")}
         >
-          <ChevronLeftIcon className="size-4" />
+          <Box as={ChevronLeftIcon} size={4} />
         </Button>
-        <span className="text-xs font-bold text-bpim-text">
+        <Text fontSize="xs" fontWeight="bold" color="bpim-text">
           {new Intl.DateTimeFormat(locale, {
             year: "numeric",
             month: "long",
             timeZone: "UTC",
           }).format(new Date(Date.UTC(view.year(), view.month(), 1)))}
-        </span>
+        </Text>
         <Button
           variant="ghost"
           size="icon-sm"
           onClick={nextMonth}
           aria-label={t("common.next")}
         >
-          <ChevronRightIcon className="size-4" />
+          <Box as={ChevronRightIcon} size={4} />
         </Button>
-      </div>
+      </Flex>
 
-      <div className="mb-1 grid grid-cols-7 gap-0.5">
+      <Grid mb={1} cols={7} gap={0.5}>
         {weekdayLabels(locale).map((d, i) => (
-          <div
+          <Flex
             key={i}
-            className="flex h-6 items-center justify-center text-2xs font-bold text-bpim-muted"
+            h={6}
+            align="center"
+            justify="center"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-muted"
           >
             {d}
-          </div>
+          </Flex>
         ))}
-      </div>
+      </Grid>
 
-      <div className="grid grid-cols-7 gap-0.5">
+      <Grid cols={7} gap={0.5}>
         {cells.map((dateStr, i) => {
           if (!dateStr) return <div key={i} />;
 
@@ -122,30 +130,59 @@ const CalendarPicker = ({
           const isSelected = dateStr === selectedDate;
 
           return (
-            <button
+            <Flex
+              as="button"
               key={dateStr}
               disabled={!isActive}
               onClick={() => onSelect(dateStr)}
-              className={cn(
-                "relative flex h-7 w-full items-center justify-center rounded text-xs transition-colors",
-                isActive
-                  ? "cursor-pointer text-bpim-text hover:bg-bpim-overlay"
-                  : "cursor-default text-bpim-muted/25",
-                isSelected &&
-                  "bg-bpim-primary! text-white! hover:bg-bpim-primary/90!",
-                isToday &&
-                  "ring-1 ring-bpim-primary/50 text-bpim-primary font-bold",
-              )}
+              position="relative"
+              h={7}
+              w="full"
+              align="center"
+              justify="center"
+              rounded
+              fontSize="xs"
+              transition="colors"
+              cursor={isActive ? "pointer" : "default"}
+              bg={isSelected ? "bpim-primary" : undefined}
+              color={
+                isSelected
+                  ? "white"
+                  : isToday
+                    ? "bpim-primary"
+                    : isActive
+                      ? "bpim-text"
+                      : "bpim-muted/25"
+              }
+              fontWeight={isToday ? "bold" : undefined}
+              ring={isToday ? 1 : undefined}
+              ringColor={isToday ? "bpim-primary/50" : undefined}
+              _hover={{
+                bg: isSelected
+                  ? "bpim-primary/90"
+                  : isActive
+                    ? "bpim-overlay"
+                    : undefined,
+              }}
             >
               {cellDate.date()}
               {isToday && (
-                <span className="absolute bottom-0.5 left-1/2 h-0.5 w-0.5 -translate-x-1/2 rounded-full bg-bpim-primary" />
+                <Text
+                  position="absolute"
+                  bottom={0.5}
+                  left="1/2"
+                  h={0.5}
+                  w={0.5}
+                  translateX="-1/2"
+                  rounded="full"
+                  bg="bpim-primary"
+                />
               )}
-            </button>
+            </Flex>
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Box>
   );
 };
 

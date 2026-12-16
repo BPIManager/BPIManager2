@@ -1,8 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
-import { cn } from "@/lib/utils";
 import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const ShareDataRow = ({
   label,
@@ -19,21 +21,28 @@ const ShareDataRow = ({
   diffColor: string;
   isBpi?: boolean;
 }) => (
-  <div className="flex w-full items-center justify-between font-mono text-sm leading-none">
-    <span className="w-7.5 text-2xs font-bold text-bpim-subtle">
+  <Flex
+    w="full"
+    align="center"
+    justify="between"
+    fontFamily="mono"
+    fontSize="sm"
+    leading="none"
+  >
+    <Text w={7.5} fontSize="2xs" fontWeight="bold" color="bpim-subtle">
       {label}
-    </span>
-    <span className="w-13.75 text-right text-bpim-muted">
+    </Text>
+    <Text w={13.75} textAlign="right" color="bpim-muted">
       {isBpi ? prev.toFixed(2) : prev}
-    </span>
-    <ChevronRight className="mx-1 h-3 w-3 text-bpim-subtle" />
-    <span className="w-13.75 text-right font-bold text-bpim-text">
+    </Text>
+    <Box as={ChevronRight} mx={1} h={3} w={3} color="bpim-subtle" />
+    <Text w={13.75} textAlign="right" fontWeight="bold" color="bpim-text">
       {isBpi ? current.toFixed(2) : current}
-    </span>
-    <span className={cn("w-15 text-right font-bold", diffColor)}>
+    </Text>
+    <Text w={15} textAlign="right" fontWeight="bold" className={diffColor}>
       +{isBpi ? diff.toFixed(2) : diff}
-    </span>
-  </div>
+    </Text>
+  </Flex>
 );
 
 const ScoreRow = ({
@@ -55,50 +64,63 @@ const ScoreRow = ({
 }) => {
   const isTopBpi = !isGrowth && isBpi;
   return (
-    <div
-      className={cn(
-        "flex items-center justify-end gap-1 font-mono leading-none",
-        isGrowth || isTopBpi ? "h-6.5" : "h-5",
-      )}
+    <Flex
+      align="center"
+      justify="end"
+      gap={1}
+      fontFamily="mono"
+      leading="none"
+      h={isGrowth || isTopBpi ? 6.5 : 5}
     >
-      <span className="w-6.25 text-left text-2xs font-bold text-bpim-subtle">
+      <Text
+        w={6.25}
+        textAlign="left"
+        fontSize="2xs"
+        fontWeight="bold"
+        color="bpim-subtle"
+      >
         {label}
-      </span>
+      </Text>
       {isGrowth ? (
         <>
-          <span className="w-11.25 text-right text-xs text-bpim-muted">
+          <Text w={11.25} textAlign="right" fontSize="xs" color="bpim-muted">
             {isBpi ? prev.toFixed(2) : prev}
-          </span>
-          <ChevronRight className="h-2 w-2 text-bpim-subtle" />
-          <span className="w-11.25 text-right text-xs font-bold text-bpim-muted">
+          </Text>
+          <Box as={ChevronRight} h={2} w={2} color="bpim-subtle" />
+          <Text
+            w={11.25}
+            textAlign="right"
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-muted"
+          >
             {isBpi ? current.toFixed(2) : current}
-          </span>
-          <span
-            className={cn(
-              "w-15 text-right font-bold",
-              isBpi ? "text-lg" : "text-sm",
-              diffColor,
-            )}
+          </Text>
+          <Text
+            w={15}
+            textAlign="right"
+            fontWeight="bold"
+            fontSize={isBpi ? "lg" : "sm"}
+            className={diffColor}
           >
             +{isBpi ? diff.toFixed(2) : diff}
-          </span>
+          </Text>
         </>
       ) : (
-        <div className="flex w-15 justify-end items-baseline">
-          <span
-            className={cn(
-              "text-right font-mono",
-              isTopBpi
-                ? "text-lg font-black"
-                : "text-xs font-bold text-bpim-text",
-              isTopBpi ? diffColor : "text-bpim-text",
-            )}
+        <Flex w={15} justify="end" align="baseline">
+          <Text
+            textAlign="right"
+            fontFamily="mono"
+            fontSize={isTopBpi ? "lg" : "xs"}
+            fontWeight={isTopBpi ? "black" : "bold"}
+            color={!isTopBpi ? "bpim-text" : undefined}
+            className={isTopBpi ? diffColor : undefined}
           >
             {isBpi ? current.toFixed(2) : current}
-          </span>
-        </div>
+          </Text>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -110,13 +132,7 @@ interface RankItemProps {
   isSharing?: boolean;
 }
 
-const RankItem = ({
-  item,
-  rank,
-  type,
-  onClick,
-  isSharing,
-}: RankItemProps) => {
+const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
   const { t } = useTranslation();
   const isGrowth = type === "growth";
   const isNew = !item.previous;
@@ -157,46 +173,60 @@ const RankItem = ({
     const fullDiff = String(item.difficulty || "").toUpperCase();
 
     return (
-      <div className="w-full border-b border-bpim-border bg-bpim-bg p-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-baseline gap-3">
-            <span
-              className={cn(
-                "font-mono text-xl font-bold leading-none",
-                rankColor,
-              )}
+      <Box w="full" borderB borderColor="bpim-border" bg="bpim-bg" p={4}>
+        <Flex direction="col" gap={2}>
+          <Flex align="baseline" gap={3}>
+            <Text
+              fontFamily="mono"
+              fontSize="xl"
+              fontWeight="bold"
+              leading="none"
+              className={rankColor}
             >
               {rank}
-            </span>
-            <span className="line-clamp-2 text-md font-bold text-bpim-text">
+            </Text>
+            <Text lineClamp={2} fontWeight="bold" color="bpim-text">
               {item.title}
-            </span>
-          </div>
+            </Text>
+          </Flex>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-bpim-muted">
+          <Flex align="center" gap={2}>
+            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
               ☆{item.level}
-            </span>
-            <span
-              className={cn(
-                "rounded-sm px-1.5 py-0.5 text-2xs font-bold text-bpim-text uppercase",
+            </Text>
+            <Text
+              rounded="sm"
+              px={1.5}
+              py={0.5}
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-text"
+              bg={
                 fullDiff === "LEGGENDARIA"
-                  ? "bg-bpim-danger"
+                  ? "bpim-danger"
                   : fullDiff === "ANOTHER"
-                    ? "bg-purple-600"
-                    : "bg-bpim-primary",
-              )}
+                    ? "purple-600"
+                    : "bpim-primary"
+              }
             >
               {fullDiff}
-            </span>
+            </Text>
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1.5 py-0.5 text-2xs font-bold text-bpim-text">
+              <Text
+                rounded="sm"
+                bg="purple-600"
+                px={1.5}
+                py={0.5}
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-text"
+              >
                 {t("logs.rank.newBadge")}
-              </span>
+              </Text>
             )}
-          </div>
+          </Flex>
 
-          <div className="mt-1 flex w-full flex-col gap-1.5">
+          <Flex mt={1} w="full" direction="col" gap={1.5}>
             <ShareDataRow
               label="EX"
               prev={prevEx}
@@ -212,14 +242,14 @@ const RankItem = ({
               diffColor={diffBpiColor}
               isBpi
             />
-          </div>
-        </div>
-      </div>
+          </Flex>
+        </Flex>
+      </Box>
     );
   }
 
   return (
-    <div
+    <Flex
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -229,51 +259,84 @@ const RankItem = ({
           onClick();
         }
       }}
-      className={cn(
-        "flex items-center justify-between gap-2 border-b border-bpim-border p-3 transition-colors cursor-pointer md:p-4",
-        rank <= 3 ? "bg-bpim-card/50" : "bg-transparent",
-        "hover:bg-bpim-overlay",
-      )}
+      align="center"
+      justify="between"
+      gap={2}
+      borderB
+      borderColor="bpim-border"
+      p={{ base: 3, md: 4 }}
+      transition="colors"
+      cursor="pointer"
+      bg={rank <= 3 ? undefined : "transparent"}
+      _hover={{ bg: "bpim-overlay" }}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <div className="w-5 shrink-0 text-center">
-          <span
-            className={cn(
-              "font-mono text-lg font-bold leading-none",
-              rankColor,
-            )}
+      <Flex minW={0} flex={1} align="center" gap={3}>
+        <Box w={5} shrink={0} textAlign="center">
+          <Text
+            fontFamily="mono"
+            fontSize="lg"
+            fontWeight="bold"
+            leading="none"
+            className={rankColor}
           >
             {rank}
-          </span>
-        </div>
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-bold text-bpim-text leading-tight">
+          </Text>
+        </Box>
+        <Flex minW={0} direction="col">
+          <Text
+            truncate
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+            leading="tight"
+          >
             {item.title}
-          </span>
-          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-sm bg-bpim-surface-2 px-1 text-2xs font-bold text-bpim-muted uppercase">
+          </Text>
+          <Flex mt={0.5} wrap="wrap" align="center" gap={1.5}>
+            <Text
+              rounded="sm"
+              bg="bpim-surface-2"
+              px={1}
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               {String(item.difficulty || "").slice(0, 1)}
-            </span>
-            <span className="text-2xs font-bold text-bpim-subtle font-mono">
+            </Text>
+            <Text
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-subtle"
+              fontFamily="mono"
+            >
               ☆{item.level}
-            </span>
+            </Text>
             {!isGrowth && rankDetail && (
-              <span className="font-mono text-2xs text-bpim-muted">
+              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
                 {rankDetail.label === "MAX-"
                   ? `MAX - ${rankDetail.shortage}`
                   : `${rankDetail.label} + ${rankDetail.surplus}`}
-              </span>
+              </Text>
             )}
             {isNew && (
-              <span className="rounded-sm bg-purple-600 px-1 text-2xs font-bold text-white leading-none py-0.5">
+              <Text
+                rounded="sm"
+                bg="purple-600"
+                px={1}
+                fontSize="2xs"
+                fontWeight="bold"
+                color="white"
+                leading="none"
+                py={0.5}
+              >
                 NEW
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
-      </div>
+          </Flex>
+        </Flex>
+      </Flex>
 
-      <div className="flex shrink-0 flex-col items-end">
+      <Flex shrink={0} direction="col" align="end">
         <ScoreRow
           label="EX"
           prev={prevEx}
@@ -291,8 +354,8 @@ const RankItem = ({
           isBpi
           isGrowth={isGrowth}
         />
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

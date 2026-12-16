@@ -11,6 +11,10 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const AnalysisControls = ({
   version,
@@ -29,72 +33,97 @@ const AnalysisControls = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <DashCard className="p-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex flex-col gap-2">
-          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-            Version
-          </span>
-          <Select value={version} onValueChange={onVersionChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+    <Box asChild p={4}>
+      <DashCard>
+        <Grid cols={{ base: 1, sm: 3 }} gap={4}>
+          <Flex direction="col" gap={2}>
+            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              Version
+            </Text>
+            <Select value={version} onValueChange={onVersionChange}>
+              <Box
+                asChild
+                h={9}
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                fontSize="xs"
+                color="bpim-text"
+                _focus={{ ringColor: "blue-500" }}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box asChild borderColor="bpim-border" bg="bpim-bg">
+                <SelectContent>
+                  {versionsNonDisabledCollection.map((v) => (
+                    <Box asChild key={v.value} fontSize="xs">
+                      <SelectItem value={v.value}>{v.label}</SelectItem>
+                    </Box>
+                  ))}
+                </SelectContent>
+              </Box>
+            </Select>
+          </Flex>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-            {t("page.arenaAverage.rank")}
-          </span>
-          <Select value={rank} onValueChange={onRankChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-sm font-bold text-bpim-text">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {A_RANKS.map((r) => (
-                <SelectItem key={r} value={r} className="text-sm font-bold">
-                  {r}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+          <Flex direction="col" gap={2}>
+            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              {t("page.arenaAverage.rank")}
+            </Text>
+            <Select value={rank} onValueChange={onRankChange}>
+              <Box
+                asChild
+                h={9}
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                fontSize="sm"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <Box asChild borderColor="bpim-border" bg="bpim-bg">
+                <SelectContent>
+                  {A_RANKS.map((r) => (
+                    <Box asChild key={r} fontSize="sm" fontWeight="bold">
+                      <SelectItem value={r}>{r}</SelectItem>
+                    </Box>
+                  ))}
+                </SelectContent>
+              </Box>
+            </Select>
+          </Flex>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
-            Level
-          </span>
-          <RadioGroup
-            value={level}
-            onValueChange={onLevelChange}
-            className="flex h-9 items-center gap-8"
-          >
-            {["11", "12"].map((lv) => (
-              <div key={lv} className="flex items-center gap-2">
-                <RadioGroupItem
-                  value={lv}
-                  id={`analysis-lv-${lv}`}
-                  className="border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`analysis-lv-${lv}`}
-                  className="cursor-pointer text-sm font-bold text-bpim-text"
-                >
-                  ☆{lv}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-        </div>
-      </div>
-    </DashCard>
+          <Flex direction="col" gap={2}>
+            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              Level
+            </Text>
+            <Flex asChild h={9} align="center" gap={8}>
+              <RadioGroup value={level} onValueChange={onLevelChange}>
+                {["11", "12"].map((lv) => (
+                  <Flex key={lv} align="center" gap={2}>
+                    <Box asChild borderColor="bpim-primary">
+                      <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
+                    </Box>
+                    <Box
+                      asChild
+                      cursor="pointer"
+                      fontSize="sm"
+                      fontWeight="bold"
+                      color="bpim-text"
+                    >
+                      <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
+                    </Box>
+                  </Flex>
+                ))}
+              </RadioGroup>
+            </Flex>
+          </Flex>
+        </Grid>
+      </DashCard>
+    </Box>
   );
 };
 

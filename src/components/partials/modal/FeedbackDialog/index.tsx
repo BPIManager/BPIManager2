@@ -17,6 +17,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { feedbackLogText } from "@/lib/feedback/log";
 import { sendFeedback } from "@/services/swr/feedback";
 import type { FeedbackKind, FeedbackOpenOptions } from "@/types/feedback";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = {
   open: boolean;
@@ -87,14 +90,17 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
       title={t("feedback.title")}
       description={
         <>
-          <a
-              href={FEEDBACK_FAQ_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-bpim-text"
-            >
-              {t("feedback.desc")}
-            </a>
+          <Box
+            as="a"
+            href={FEEDBACK_FAQ_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline
+            underlineOffset={4}
+            _hover={{ color: "bpim-text" }}
+          >
+            {t("feedback.desc")}
+          </Box>
         </>
       }
       footer={
@@ -109,114 +115,154 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
         </>
       }
     >
-        <form
-          id="feedback-form"
-          className="-mx-1 flex min-h-0 flex-col gap-4 overflow-y-auto px-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (canSend) void submit();
-          }}
-        >
-          <div className="flex flex-col gap-2">
-            <p id="feedback-kind" className="text-sm font-bold">
-              {t("feedback.kind")}
-            </p>
+      <Flex
+        as="form"
+        id="feedback-form"
+        mx={-1}
+        minH={0}
+        direction="col"
+        gap={4}
+        overflowY="auto"
+        px={1}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (canSend) void submit();
+        }}
+      >
+        <Flex direction="col" gap={2}>
+          <Text as="p" id="feedback-kind" fontSize="sm" fontWeight="bold">
+            {t("feedback.kind")}
+          </Text>
+          <Flex asChild wrap="wrap" gap={4}>
             <RadioGroup
               aria-labelledby="feedback-kind"
               value={kind}
               onValueChange={(v) => setKind(v as FeedbackKind)}
-              className="flex flex-wrap gap-4"
             >
               {KINDS.map((k) => (
-                <Label
+                <Flex
+                  asChild
                   key={k}
-                  className="flex cursor-pointer items-center gap-2 text-sm font-normal"
+                  cursor="pointer"
+                  align="center"
+                  gap={2}
+                  fontSize="sm"
+                  fontWeight="normal"
                 >
-                  <RadioGroupItem value={k} />
-                  {t(`feedback.kind.${k}`)}
-                </Label>
+                  <Label>
+                    <RadioGroupItem value={k} />
+                    {t(`feedback.kind.${k}`)}
+                  </Label>
+                </Flex>
               ))}
             </RadioGroup>
-          </div>
-          {options.target === undefined && (
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="feedback-target" className="text-sm font-bold">
-                {t("feedback.target")}
-              </Label>
-              <div className="flex gap-2">
-                <Input
-                  id="feedback-target"
-                  value={target}
-                  maxLength={FEEDBACK_LIMITS.target}
-                  required
-                  onChange={(e) => setTarget(e.target.value)}
-                />
+          </Flex>
+        </Flex>
+        {options.target === undefined && (
+          <Flex direction="col" gap={2}>
+            <Box asChild fontSize="sm" fontWeight="bold">
+              <Label htmlFor="feedback-target">{t("feedback.target")}</Label>
+            </Box>
+            <Flex gap={2}>
+              <Input
+                id="feedback-target"
+                value={target}
+                maxLength={FEEDBACK_LIMITS.target}
+                required
+                onChange={(e) => setTarget(e.target.value)}
+              />
+              <Box asChild shrink={0}>
                 <Button
                   type="button"
                   variant="outline"
-                  className="shrink-0"
                   onClick={() => setTarget(window.location.href)}
                 >
                   <Link2 aria-hidden />
                   {t("feedback.currentPage")}
                 </Button>
-              </div>
-            </div>
-          )}
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="feedback-detail" className="text-sm font-bold">
-              {t("feedback.detail")}
-            </Label>
-            <Textarea
-              id="feedback-detail"
-              value={detail}
-              maxLength={FEEDBACK_LIMITS.detail}
-              required
-              rows={5}
-              placeholder={t("feedback.detailPlaceholder")}
-              onChange={(e) => setDetail(e.target.value)}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="feedback-contact" className="text-sm font-bold">
-              {t("feedback.contact")}
-            </Label>
-            <Input
-              id="feedback-contact"
-              value={contact}
-              maxLength={FEEDBACK_LIMITS.contact}
-              placeholder={t("feedback.contactPlaceholder")}
-              onChange={(e) => setContact(e.target.value)}
-            />
-            <p className="text-xs text-bpim-muted">
-              {t("feedback.contactHint")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label className="flex cursor-pointer items-center gap-2 text-sm font-normal">
+              </Box>
+            </Flex>
+          </Flex>
+        )}
+        <Flex direction="col" gap={2}>
+          <Box asChild fontSize="sm" fontWeight="bold">
+            <Label htmlFor="feedback-detail">{t("feedback.detail")}</Label>
+          </Box>
+          <Textarea
+            id="feedback-detail"
+            value={detail}
+            maxLength={FEEDBACK_LIMITS.detail}
+            required
+            rows={5}
+            placeholder={t("feedback.detailPlaceholder")}
+            onChange={(e) => setDetail(e.target.value)}
+          />
+        </Flex>
+        <Flex direction="col" gap={2}>
+          <Box asChild fontSize="sm" fontWeight="bold">
+            <Label htmlFor="feedback-contact">{t("feedback.contact")}</Label>
+          </Box>
+          <Input
+            id="feedback-contact"
+            value={contact}
+            maxLength={FEEDBACK_LIMITS.contact}
+            placeholder={t("feedback.contactPlaceholder")}
+            onChange={(e) => setContact(e.target.value)}
+          />
+          <Text as="p" fontSize="xs" color="bpim-muted">
+            {t("feedback.contactHint")}
+          </Text>
+        </Flex>
+        <Flex direction="col" gap={2}>
+          <Flex
+            asChild
+            cursor="pointer"
+            align="center"
+            gap={2}
+            fontSize="sm"
+            fontWeight="normal"
+          >
+            <Label>
               <Checkbox
                 checked={withLog}
                 onCheckedChange={(v) => setWithLog(v === true)}
               />
               {t("feedback.withLog")}
             </Label>
-            {withLog && (
-              <details className="rounded-lg bg-bpim-surface-2 px-3 py-2 text-xs">
-                <summary className="cursor-pointer text-bpim-muted">
-                  {t("feedback.showLog")}
-                </summary>
-                <pre className="mt-2 max-h-48 overflow-auto font-mono break-all whitespace-pre-wrap text-bpim-muted">
-                  {log}
-                </pre>
-              </details>
-            )}
-          </div>
-          {error && (
-            <p className="text-sm text-bpim-danger" role="alert">
-              {error}
-            </p>
+          </Flex>
+          {withLog && (
+            <Box
+              as="details"
+              rounded="lg"
+              bg="bpim-surface-2"
+              px={3}
+              py={2}
+              fontSize="xs"
+            >
+              <Box as="summary" cursor="pointer" color="bpim-muted">
+                {t("feedback.showLog")}
+              </Box>
+              <Text
+                as="pre"
+                mt={2}
+                maxH={48}
+                overflow="auto"
+                fontFamily="mono"
+                wordBreak="all"
+                whitespace="pre-wrap"
+                color="bpim-muted"
+              >
+                {log}
+              </Text>
+            </Box>
           )}
-        </form>
+        </Flex>
+        {error && (
+          <Text as="p" fontSize="sm" color="bpim-danger" role="alert">
+            {error}
+          </Text>
+        )}
+      </Flex>
     </ResponsiveSheet>
   );
 }

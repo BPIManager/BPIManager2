@@ -1,9 +1,11 @@
-import { cn } from "@/lib/utils";
 import type { RadarCategory } from "@/types/stats/radar";
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type CategoryBpiStat = {
   cat: RadarCategory;
@@ -34,115 +36,147 @@ const CategoryBpiComparison = ({
   );
 
   return (
-    <DashCard className="flex flex-col gap-4">
-      <CardHeader
-        title={t("arenaAnalysis.categoryComparison")}
-        description={
-          <>
-        {t("arenaAnalysis.categoryDesc")}
-        {!user && t("arenaAnalysis.loginForMine")}
-        {user && userLoading && t("arenaAnalysis.loading")}
-          </>
-        }
-      />
-      <div className="flex flex-col gap-3">
-        {stats.map(({ cat, arenaTotal, userTotal, songCount }) => {
-          const color = RADAR_COLORS[cat];
-          const diff =
-            arenaTotal !== null && userTotal !== null
-              ? userTotal - arenaTotal
-              : null;
-          const arenaPct =
-            arenaTotal !== null
-              ? Math.min(100, (Math.abs(arenaTotal) / maxAbs) * 100)
-              : 0;
-          const userPct =
-            userTotal !== null
-              ? Math.min(100, (Math.abs(userTotal) / maxAbs) * 100)
-              : 0;
+    <Flex asChild direction="col" gap={4}>
+      <DashCard>
+        <CardHeader
+          title={t("arenaAnalysis.categoryComparison")}
+          description={
+            <>
+              {t("arenaAnalysis.categoryDesc")}
+              {!user && t("arenaAnalysis.loginForMine")}
+              {user && userLoading && t("arenaAnalysis.loading")}
+            </>
+          }
+        />
+        <Flex direction="col" gap={3}>
+          {stats.map(({ cat, arenaTotal, userTotal, songCount }) => {
+            const color = RADAR_COLORS[cat];
+            const diff =
+              arenaTotal !== null && userTotal !== null
+                ? userTotal - arenaTotal
+                : null;
+            const arenaPct =
+              arenaTotal !== null
+                ? Math.min(100, (Math.abs(arenaTotal) / maxAbs) * 100)
+                : 0;
+            const userPct =
+              userTotal !== null
+                ? Math.min(100, (Math.abs(userTotal) / maxAbs) * 100)
+                : 0;
 
-          return (
-            <div key={cat} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-block h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                  <span className="text-xs font-bold" style={{ color }}>
-                    {cat}
-                  </span>
-                  <span className="text-2xs text-bpim-muted">
-                    ({songCount}{t("filter.songUnit")})
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 font-mono text-xs">
-                  <span className="text-bpim-muted">
-                    {rank}:{" "}
-                    <span className="font-black text-bpim-text">
-                      {arenaTotal !== null ? arenaTotal.toFixed(2) : "-"}
-                    </span>
-                  </span>
-                  {user && !userLoading && (
-                    <>
-                      <span className="text-bpim-muted">
-                        {t("arenaAnalysis.mine")}:{" "}
-                        <span className="font-black text-bpim-primary">
-                          {userTotal !== null ? userTotal.toFixed(2) : "-"}
-                        </span>
-                      </span>
-                      {diff !== null && (
-                        <span
-                          className={cn(
-                            "font-black",
-                            diff >= 0 ? "text-green-400" : "text-red-400",
-                          )}
-                        >
-                          {diff >= 0 ? "+" : ""}
-                          {diff.toFixed(2)}
-                        </span>
-                      )}
-                    </>
-                  )}
-                </div>
-              </div>
-              <div className="relative flex h-4 w-full overflow-hidden rounded-sm bg-bpim-surface-2">
-                <div
-                  className="h-full rounded-sm transition-all"
-                  style={{
-                    width: `${arenaPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.35,
-                  }}
-                />
-                {user && !userLoading && userTotal !== null && (
-                  <div
-                    className="absolute top-0 h-full rounded-sm transition-all"
+            return (
+              <Flex key={cat} direction="col" gap={1}>
+                <Flex align="center" justify="between" gap={2}>
+                  <Flex align="center" gap={2}>
+                    <Text
+                      display="inline-block"
+                      h={2}
+                      w={2}
+                      shrink={0}
+                      rounded="full"
+                      style={{ backgroundColor: color }}
+                    />
+                    <Text fontSize="xs" fontWeight="bold" style={{ color }}>
+                      {cat}
+                    </Text>
+                    <Text fontSize="2xs" color="bpim-muted">
+                      ({songCount}
+                      {t("filter.songUnit")})
+                    </Text>
+                  </Flex>
+                  <Flex align="center" gap={3} fontFamily="mono" fontSize="xs">
+                    <Text color="bpim-muted">
+                      {rank}:{" "}
+                      <Text fontWeight="black" color="bpim-text">
+                        {arenaTotal !== null ? arenaTotal.toFixed(2) : "-"}
+                      </Text>
+                    </Text>
+                    {user && !userLoading && (
+                      <>
+                        <Text color="bpim-muted">
+                          {t("arenaAnalysis.mine")}:{" "}
+                          <Text fontWeight="black" color="bpim-primary">
+                            {userTotal !== null ? userTotal.toFixed(2) : "-"}
+                          </Text>
+                        </Text>
+                        {diff !== null && (
+                          <Text
+                            fontWeight="black"
+                            color={diff >= 0 ? "green-400" : "red-400"}
+                          >
+                            {diff >= 0 ? "+" : ""}
+                            {diff.toFixed(2)}
+                          </Text>
+                        )}
+                      </>
+                    )}
+                  </Flex>
+                </Flex>
+                <Flex
+                  position="relative"
+                  h={4}
+                  w="full"
+                  overflow="hidden"
+                  rounded="sm"
+                  bg="bpim-surface-2"
+                >
+                  <Box
+                    h="full"
+                    rounded="sm"
+                    transition="all"
                     style={{
-                      width: `${userPct}%`,
+                      width: `${arenaPct}%`,
                       backgroundColor: color,
-                      opacity: 0.85,
+                      opacity: 0.35,
                     }}
                   />
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-3 flex items-center gap-4 text-2xs text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-35" />
-          {rank} {t("arenaAnalysis.rankAvg")}
-        </span>
-        {user && (
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2 w-4 rounded-sm bg-bpim-primary opacity-85" />
-            {t("arenaAnalysis.mine")}
-          </span>
-        )}
-      </div>
-    </DashCard>
+                  {user && !userLoading && userTotal !== null && (
+                    <Box
+                      position="absolute"
+                      top={0}
+                      h="full"
+                      rounded="sm"
+                      transition="all"
+                      style={{
+                        width: `${userPct}%`,
+                        backgroundColor: color,
+                        opacity: 0.85,
+                      }}
+                    />
+                  )}
+                </Flex>
+              </Flex>
+            );
+          })}
+        </Flex>
+        <Flex mt={3} align="center" gap={4} fontSize="2xs" color="bpim-muted">
+          <Flex as="span" align="center" gap={1}>
+            <Text
+              display="inline-block"
+              h={2}
+              w={4}
+              rounded="sm"
+              bg="bpim-primary"
+              opacity={35}
+            />
+            {rank} {t("arenaAnalysis.rankAvg")}
+          </Flex>
+          {user && (
+            <Flex as="span" align="center" gap={1}>
+              <Text
+                display="inline-block"
+                h={2}
+                w={4}
+                rounded="sm"
+                bg="bpim-primary"
+                opacity={85}
+              />
+              {t("arenaAnalysis.mine")}
+            </Flex>
+          )}
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 };
 

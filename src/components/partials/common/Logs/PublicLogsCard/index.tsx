@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
 
 interface PublicLogsCardProps {
   /** 本人が閲覧している場合はtrue。カード枠を出さず素の表示にする */
@@ -15,16 +15,18 @@ const PublicLogsCard = ({
   isOwnProfile = false,
   children,
 }: PublicLogsCardProps) => (
-  <div
-    className={cn(
-      "rounded-2xl transition-all",
-      isOwnProfile
-        ? "bg-transparent p-0"
-        : "border border-bpim-border bg-bpim-bg/40 p-4 shadow-xl backdrop-blur-md md:p-6",
-    )}
+  <Box
+    rounded="2xl"
+    transition="all"
+    bg={isOwnProfile ? "transparent" : "bpim-bg/40"}
+    p={{ base: isOwnProfile ? 0 : 4, md: isOwnProfile ? undefined : 6 }}
+    border={isOwnProfile ? undefined : true}
+    borderColor={isOwnProfile ? undefined : "bpim-border"}
+    shadow={isOwnProfile ? undefined : "xl"}
+    backdropBlur={isOwnProfile ? undefined : "md"}
   >
     {children}
-  </div>
+  </Box>
 );
 
 export default PublicLogsCard;

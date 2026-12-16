@@ -4,8 +4,9 @@ import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Text from "@/components/ui/complex/box/text";
 
 const SingleBpiTargetDrawer = ({
   open,
@@ -45,33 +46,45 @@ const SingleBpiTargetDrawer = ({
       title={t("optimizer.singleBpiTarget.drawerTitle")}
       footer={
         <Button onClick={handleSubmit} disabled={!isValid || isLoading}>
-          {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
+          {isLoading && <Box as={CircleDashed} h={4} w={4} animate="spin" />}
           {t("optimizer.singleBpiTarget.submit")}
         </Button>
       }
     >
-          <Label className="text-xs font-black text-bpim-muted uppercase tracking-tighter">
-            {t("optimizer.singleBpiTarget.inputLabel")}
-          </Label>
-          <Input
-            type="number"
-            autoFocus
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-            placeholder="50"
-            className={cn(
-              "h-12 text-lg font-mono pl-4 bg-bpim-bg border-2 transition-all",
-              value.trim() !== "" && !isValid
-                ? "border-bpim-danger"
-                : "border-bpim-border focus:border-bpim-primary",
-            )}
-          />
-          {value.trim() !== "" && !isValid && (
-            <p className="text-xs text-bpim-danger">
-              {t("optimizer.singleBpiTarget.invalidInput")}
-            </p>
-          )}
+      <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+        <Label>{t("optimizer.singleBpiTarget.inputLabel")}</Label>
+      </Box>
+      <Box
+        asChild
+        h={12}
+        fontSize="lg"
+        fontFamily="mono"
+        pl={4}
+        bg="bpim-bg"
+        border={2}
+        transition="all"
+        borderColor={
+          value.trim() !== "" && !isValid ? "bpim-danger" : "bpim-border"
+        }
+        _focus={{
+          borderColor:
+            value.trim() !== "" && !isValid ? undefined : "bpim-primary",
+        }}
+      >
+        <Input
+          type="number"
+          autoFocus
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+          placeholder="50"
+        />
+      </Box>
+      {value.trim() !== "" && !isValid && (
+        <Text as="p" fontSize="xs" color="bpim-danger">
+          {t("optimizer.singleBpiTarget.invalidInput")}
+        </Text>
+      )}
     </ResponsiveSheet>
   );
 };

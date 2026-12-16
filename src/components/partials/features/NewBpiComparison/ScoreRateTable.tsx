@@ -10,6 +10,8 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getDJRank } from "@/utils/songs/djRank";
 import DeltaCell from "./DeltaCell";
+import Box from "@/components/ui/complex/box/box";
+import Text from "@/components/ui/complex/box/text";
 
 export interface ScoreRateRow {
   /** スコアレート(%)。下限行はBPI0相当(皆伝平均)のレート。 */
@@ -24,7 +26,9 @@ export interface ScoreRateRow {
 /** 90%未満は小数まで、90%以降(1%刻み・0.5%刻み)は整数部+必要な分だけ表示する。 */
 const formatRate = (rate: number) => {
   const rounded = Math.round(rate * 100) / 100;
-  return Number.isInteger(rounded) ? `${rounded}` : `${rounded.toFixed(2).replace(/0$/, "")}`;
+  return Number.isInteger(rounded)
+    ? `${rounded}`
+    : `${rounded.toFixed(2).replace(/0$/, "")}`;
 };
 
 /**
@@ -50,55 +54,86 @@ export default function ScoreRateTable({
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard className="p-0">
-      <h3 className="p-3 text-sm font-bold text-bpim-text">
-        {t("newBpi.chart.tableTitle")}
-      </h3>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t("newBpi.chart.table.scoreRate")}</TableHead>
-            <TableHead className="text-right">{t("newBpi.table.exScore")}</TableHead>
-            <TableHead className="text-right">{t("newBpi.chart.table.djRank")}</TableHead>
-            <TableHead className="text-right">{t("newBpi.table.currentBpi")}</TableHead>
-            <TableHead className="text-right">{t("newBpi.table.newBpi")}</TableHead>
-            <TableHead className="text-right">{t("newBpi.table.delta")}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.rate}>
-              <TableCell className="font-medium">
-                {formatRate(row.rate)}%
-                {row.isBpi0Anchor && (
-                  <span className="ml-1 text-2xs text-muted-foreground">
-                    ({t("newBpi.chart.table.bpi0Anchor")})
-                  </span>
-                )}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">{row.exScore}</TableCell>
-              <TableCell className="text-right font-mono text-xs tabular-nums text-muted-foreground">
-                {getBestDJRank(row.exScore, maxScore)}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {row.current !== null ? row.current.toFixed(2) : "—"}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {row.new !== null ? row.new.toFixed(2) : t("newBpi.table.noParam")}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                <DeltaCell
-                  delta={
-                    row.current !== null && row.new !== null
-                      ? row.new - row.current
-                      : null
-                  }
-                />
-              </TableCell>
+    <Box asChild p={0}>
+      <DashCard>
+        <Text as="h3" p={3} fontSize="sm" fontWeight="bold" color="bpim-text">
+          {t("newBpi.chart.tableTitle")}
+        </Text>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("newBpi.chart.table.scoreRate")}</TableHead>
+              <Box asChild textAlign="right">
+                <TableHead>{t("newBpi.table.exScore")}</TableHead>
+              </Box>
+              <Box asChild textAlign="right">
+                <TableHead>{t("newBpi.chart.table.djRank")}</TableHead>
+              </Box>
+              <Box asChild textAlign="right">
+                <TableHead>{t("newBpi.table.currentBpi")}</TableHead>
+              </Box>
+              <Box asChild textAlign="right">
+                <TableHead>{t("newBpi.table.newBpi")}</TableHead>
+              </Box>
+              <Box asChild textAlign="right">
+                <TableHead>{t("newBpi.table.delta")}</TableHead>
+              </Box>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </DashCard>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row) => (
+              <TableRow key={row.rate}>
+                <Box asChild fontWeight="medium">
+                  <TableCell>
+                    {formatRate(row.rate)}%
+                    {row.isBpi0Anchor && (
+                      <Text ml={1} fontSize="2xs" color="bpim-muted">
+                        ({t("newBpi.chart.table.bpi0Anchor")})
+                      </Text>
+                    )}
+                  </TableCell>
+                </Box>
+                <Box asChild textAlign="right" tabularNums>
+                  <TableCell>{row.exScore}</TableCell>
+                </Box>
+                <Box
+                  asChild
+                  textAlign="right"
+                  fontFamily="mono"
+                  fontSize="xs"
+                  tabularNums
+                  color="bpim-muted"
+                >
+                  <TableCell>{getBestDJRank(row.exScore, maxScore)}</TableCell>
+                </Box>
+                <Box asChild textAlign="right" tabularNums>
+                  <TableCell>
+                    {row.current !== null ? row.current.toFixed(2) : "—"}
+                  </TableCell>
+                </Box>
+                <Box asChild textAlign="right" tabularNums>
+                  <TableCell>
+                    {row.new !== null
+                      ? row.new.toFixed(2)
+                      : t("newBpi.table.noParam")}
+                  </TableCell>
+                </Box>
+                <Box asChild textAlign="right" tabularNums>
+                  <TableCell>
+                    <DeltaCell
+                      delta={
+                        row.current !== null && row.new !== null
+                          ? row.new - row.current
+                          : null
+                      }
+                    />
+                  </TableCell>
+                </Box>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </DashCard>
+    </Box>
   );
 }

@@ -13,6 +13,8 @@ import SongFilter, { type DifficultyName } from "./SongFilter";
 import DiffRankingList from "./DiffRankingList";
 import CategoryBpiComparison from "./CategoryBpiComparison";
 import StatTile from "@/components/ui/complex/stat-tile";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -90,7 +92,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
   const label = rivalName ?? t("rivals.analysis.rival");
 
   return (
-    <div className="flex flex-col gap-6 p-4">
+    <Flex direction="col" gap={6} p={4}>
       <SongFilter
         selectedLevels={selectedLevels}
         selectedDifficulties={selectedDifficulties}
@@ -103,7 +105,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         idPrefix="rival-cat"
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Grid cols={{ base: 1, sm: 3 }} gap={3}>
         <StatTile
           label={t("rivals.analysis.winCount")}
           value={songs ? String(winCount) : "-"}
@@ -129,7 +131,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
                 : "danger"
           }
         />
-      </div>
+      </Grid>
 
       <BpiScatterChart
         rank={label}
@@ -143,7 +145,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         userLoading={songs === undefined}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Grid cols={{ base: 1, lg: 2 }} gap={6}>
         <DiffRankingList
           title={tFormat("rivals.analysis.topWins", { count: topWins.length })}
           items={topWins}
@@ -157,10 +159,10 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
           items={topLosses}
           isWin={false}
         />
-      </div>
+      </Grid>
 
       <CategoryBpiComparison stats={categoryStats} rivalName={label} />
-    </div>
+    </Flex>
   );
 };
 

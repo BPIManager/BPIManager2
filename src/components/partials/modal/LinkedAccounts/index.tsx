@@ -31,6 +31,9 @@ import {
   type LinkedAccount,
 } from "@/types/auth/linkedAccounts";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SocialProvider {
   providerId: string;
@@ -60,7 +63,10 @@ const SOCIAL_PROVIDERS: SocialProvider[] = [
   },
 ];
 
-const IGNORED_ERROR_CODES = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
+const IGNORED_ERROR_CODES = [
+  "auth/popup-closed-by-user",
+  "auth/cancelled-popup-request",
+];
 
 interface Props {
   open: boolean;
@@ -79,13 +85,13 @@ export default function LinkedAccountsModal({ open, onOpenChange }: Props) {
       size="lg"
       open={open}
       onOpenChange={onOpenChange}
-      icon={<Link2 className="h-5 w-5 text-bpim-muted" />}
+      icon={<Box as={Link2} h={5} w={5} color="bpim-muted" />}
       title={t("settings.linked.title")}
       description={t("settings.linked.desc")}
     >
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
-          <LinkedAccountsList />
-        </div>
+      <Box flex={1} overflowY="auto" p={6}>
+        <LinkedAccountsList />
+      </Box>
     </ResponsiveSheet>
   );
 }
@@ -151,114 +157,225 @@ function LinkedAccountsList() {
   };
 
   const removeButton = (providerId: string) => (
-    <Button
-      variant="outline"
-      size="sm"
-      className="h-8 rounded-lg border-bpim-danger px-3 text-xs text-bpim-danger"
-      disabled={isLastMethod || busyProviderId !== null}
-      title={isLastMethod ? t("settings.linked.lastMethodHint") : undefined}
-      onClick={() => handleUnlink(providerId)}
+    <Box
+      asChild
+      h={8}
+      rounded="lg"
+      borderColor="bpim-danger"
+      px={3}
+      fontSize="xs"
+      color="bpim-danger"
     >
-      {t("settings.linked.remove")}
-    </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={isLastMethod || busyProviderId !== null}
+        title={isLastMethod ? t("settings.linked.lastMethodHint") : undefined}
+        onClick={() => handleUnlink(providerId)}
+      >
+        {t("settings.linked.remove")}
+      </Button>
+    </Box>
   );
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        {errorMessage && <div role="alert" className="rounded-lg border border-bpim-danger/30 bg-bpim-danger/8 px-4 py-3 text-xs font-bold text-bpim-danger">{errorMessage}</div>}
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3">
-          <div className="flex min-w-0 flex-col">
-            <span className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-              <Mail className="h-4 w-4 text-bpim-muted" />
+      <Flex direction="col" gap={3}>
+        {errorMessage && (
+          <Box
+            role="alert"
+            rounded="lg"
+            border
+            borderColor="bpim-danger/30"
+            bg="bpim-danger/8"
+            px={4}
+            py={3}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-danger"
+          >
+            {errorMessage}
+          </Box>
+        )}
+        <Flex
+          align="center"
+          justify="between"
+          gap={4}
+          rounded="lg"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface-2/40"
+          px={4}
+          py={3}
+        >
+          <Flex minW={0} direction="col">
+            <Flex
+              as="span"
+              align="center"
+              gap={2}
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-text"
+            >
+              <Box as={Mail} h={4} w={4} color="bpim-muted" />
               {t("settings.linked.provider.email")}
-            </span>
+            </Flex>
             {emailAccount?.email && (
-              <span className="truncate text-xs text-bpim-muted">{emailAccount.email}</span>
+              <Text truncate fontSize="xs" color="bpim-muted">
+                {emailAccount.email}
+              </Text>
             )}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
+          </Flex>
+          <Flex shrink={0} align="center" gap={2}>
             {emailAccount ? (
               <>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
-                  disabled={busyProviderId !== null}
-                  onClick={() => setEmailModal("change")}
+                <Box
+                  asChild
+                  h={8}
+                  rounded="lg"
+                  borderColor="bpim-primary"
+                  px={3}
+                  fontSize="xs"
                 >
-                  {t("settings.linked.change")}
-                </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={busyProviderId !== null}
+                    onClick={() => setEmailModal("change")}
+                  >
+                    {t("settings.linked.change")}
+                  </Button>
+                </Box>
                 {removeButton(EMAIL_PROVIDER_ID)}
               </>
             ) : (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
-                disabled={isLoading || !fbUser}
-                onClick={() => setEmailModal("link")}
+              <Box
+                asChild
+                h={8}
+                rounded="lg"
+                borderColor="bpim-primary"
+                px={3}
+                fontSize="xs"
               >
-                {t("settings.linked.add")}
-              </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={isLoading || !fbUser}
+                  onClick={() => setEmailModal("link")}
+                >
+                  {t("settings.linked.add")}
+                </Button>
+              </Box>
             )}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
         {SOCIAL_PROVIDERS.map((provider) => {
           const isLinked = linkedIds.has(provider.providerId);
           return (
-            <div
+            <Flex
               key={provider.providerId}
-              className="flex items-center justify-between gap-4 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3"
+              align="center"
+              justify="between"
+              gap={4}
+              rounded="lg"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/40"
+              px={4}
+              py={3}
             >
-              <span className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                <provider.Icon className="h-4 w-4 text-bpim-muted" />
+              <Flex
+                as="span"
+                align="center"
+                gap={2}
+                fontSize="sm"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                <Box asChild h={4} w={4} color="bpim-muted">
+                  <provider.Icon />
+                </Box>
                 {t(provider.labelKey)}
-              </span>
-              <div className="flex shrink-0 items-center gap-2">
+              </Flex>
+              <Flex shrink={0} align="center" gap={2}>
                 {isLinked ? (
                   removeButton(provider.providerId)
                 ) : (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="h-8 rounded-lg border-bpim-primary px-3 text-xs"
-                    disabled={isLoading || busyProviderId !== null}
-                    onClick={() => handleLinkSocial(provider)}
+                  <Box
+                    asChild
+                    h={8}
+                    rounded="lg"
+                    borderColor="bpim-primary"
+                    px={3}
+                    fontSize="xs"
                   >
-                    {t("settings.linked.add")}
-                  </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={isLoading || busyProviderId !== null}
+                      onClick={() => handleLinkSocial(provider)}
+                    >
+                      {t("settings.linked.add")}
+                    </Button>
+                  </Box>
                 )}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
           );
         })}
 
-        <div className="flex flex-col gap-2 rounded-lg border border-bpim-border bg-bpim-surface-2/40 px-4 py-3">
-          <div className="flex items-center gap-2 text-bpim-primary">
-            <ShieldCheck className="h-4 w-4" />
-            <span className="text-sm font-bold">{t("settings.linked.security.title")}</span>
-          </div>
-          <p className="text-xs leading-relaxed text-bpim-muted">{t("settings.linked.security.body")}</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            <Link
-              href="https://app.notion.com/p/3289989ca87a80dd9a57de3c63c71e50"
-              target="_blank"
-              className="underline underline-offset-2 text-bpim-muted hover:text-bpim-text"
+        <Flex
+          direction="col"
+          gap={2}
+          rounded="lg"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface-2/40"
+          px={4}
+          py={3}
+        >
+          <Flex align="center" gap={2} color="bpim-primary">
+            <Box as={ShieldCheck} h={4} w={4} />
+            <Text fontSize="sm" fontWeight="bold">
+              {t("settings.linked.security.title")}
+            </Text>
+          </Flex>
+          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+            {t("settings.linked.security.body")}
+          </Text>
+          <Flex wrap="wrap" gapX={4} gapY={1} fontSize="xs">
+            <Box
+              asChild
+              underline
+              underlineOffset={2}
+              color="bpim-muted"
+              _hover={{ color: "bpim-text" }}
             >
-              {t("settings.linked.security.terms")}
-            </Link>
-            <Link
-              href="https://app.notion.com/p/3289989ca87a80b9b020edb6cb664261"
-              target="_blank"
-              className="underline underline-offset-2 text-bpim-muted hover:text-bpim-text"
+              <Link
+                href="https://app.notion.com/p/3289989ca87a80dd9a57de3c63c71e50"
+                target="_blank"
+              >
+                {t("settings.linked.security.terms")}
+              </Link>
+            </Box>
+            <Box
+              asChild
+              underline
+              underlineOffset={2}
+              color="bpim-muted"
+              _hover={{ color: "bpim-text" }}
             >
-              {t("settings.linked.security.privacy")}
-            </Link>
-          </div>
-        </div>
-      </div>
+              <Link
+                href="https://app.notion.com/p/3289989ca87a80b9b020edb6cb664261"
+                target="_blank"
+              >
+                {t("settings.linked.security.privacy")}
+              </Link>
+            </Box>
+          </Flex>
+        </Flex>
+      </Flex>
 
       {emailModal && (
         <EmailLoginModal

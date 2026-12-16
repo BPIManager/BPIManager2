@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
+import Text from "@/components/ui/complex/box/text";
 
 const DifficultyBadge = ({
   difficulty,
@@ -10,16 +11,18 @@ const DifficultyBadge = ({
   size?: "xs" | "sm";
   className?: string;
 }) => (
-  <span
-    className={cn(
-      "shrink-0 rounded font-black text-white",
-      size === "xs" ? "px-1 py-0.5 text-2xs" : "px-1.5 py-0.5 text-xs",
-      DIFF_COLORS[difficulty],
-      className,
-    )}
+  <Text
+    shrink={0}
+    rounded
+    fontWeight="black"
+    color="white"
+    px={size === "xs" ? 1 : 1.5}
+    py={0.5}
+    fontSize={size === "xs" ? "2xs" : "xs"}
+    className={cn(DIFF_COLORS[difficulty], className)}
   >
     {difficulty.charAt(0)}
-  </span>
+  </Text>
 );
 
 export default DifficultyBadge;

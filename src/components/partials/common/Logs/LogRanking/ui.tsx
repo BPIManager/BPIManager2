@@ -14,10 +14,12 @@ import OvertakeRankItem from "../LogOvertaken/item";
 import VersionOvertakeRankItem from "../LogVersionOvertaken/item";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
-import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface FilterOption {
   value: string;
@@ -51,7 +53,11 @@ interface LogRankViewProps {
   versionFilter?: FilterSelect;
   visibleSongs: BatchDetailItem[];
   onItemClick: (item: BatchDetailItem) => void;
-  pagination: { hasMore: boolean; remainingCount: number; onLoadMore: () => void };
+  pagination: {
+    hasMore: boolean;
+    remainingCount: number;
+    onLoadMore: () => void;
+  };
   detailModal: DetailModalProps;
 }
 
@@ -62,21 +68,42 @@ const FilterSelectField = ({ filter }: { filter: FilterSelect }) => {
       value={filter.value}
       onValueChange={(v) => filter.onChange(v === "all" ? "" : v)}
     >
-      <SelectTrigger className="h-8 w-full text-xs bg-bpim-surface-2 border-bpim-border text-bpim-text">
-        <SelectValue placeholder={t("logs.rank.all")} />
-      </SelectTrigger>
-      <SelectContent className="bg-bpim-surface-2 border-bpim-border text-bpim-text">
-        <SelectItem value="all" className="text-xs">
-          {t("logs.rank.all")}
-          {tFormat("logs.rank.countSuffix", { count: filter.allCount })}
-        </SelectItem>
-        {filter.options.map((o) => (
-          <SelectItem key={o.value} value={o.value} className="text-xs">
-            {o.label}
-            {tFormat("logs.rank.countSuffix", { count: o.count })}
-          </SelectItem>
-        ))}
-      </SelectContent>
+      <Box
+        asChild
+        h={8}
+        w="full"
+        fontSize="xs"
+        bg="bpim-surface-2"
+        borderColor="bpim-border"
+        color="bpim-text"
+      >
+        <SelectTrigger>
+          <SelectValue placeholder={t("logs.rank.all")} />
+        </SelectTrigger>
+      </Box>
+      <Box
+        asChild
+        bg="bpim-surface-2"
+        borderColor="bpim-border"
+        color="bpim-text"
+      >
+        <SelectContent>
+          <Box asChild fontSize="xs">
+            <SelectItem value="all">
+              {t("logs.rank.all")}
+              {tFormat("logs.rank.countSuffix", { count: filter.allCount })}
+            </SelectItem>
+          </Box>
+          {filter.options.map((o) => (
+            <Box asChild key={o.value} fontSize="xs">
+              <SelectItem value={o.value}>
+                {o.label}
+                {tFormat("logs.rank.countSuffix", { count: o.count })}
+              </SelectItem>
+            </Box>
+          ))}
+        </SelectContent>
+      </Box>
     </Select>
   );
 };
@@ -98,33 +125,41 @@ const LogRankView = ({
   const Icon = config.icon;
 
   return (
-    <div className="flex w-full flex-col gap-4 mt-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Icon className={cn("h-4 w-4", config.accentColor)} />
-          <div className="text-sm font-bold tracking-widest text-bpim-text uppercase">
+    <Flex w="full" direction="col" gap={4} mt={4}>
+      <Flex align="center" justify="between">
+        <Flex align="center" gap={2}>
+          <Box asChild h={4} w={4}>
+            <Icon className={config.accentColor} />
+          </Box>
+          <Box fontSize="sm" fontWeight="bold" color="bpim-text">
             {config.title}
-          </div>
-        </div>
+          </Box>
+        </Flex>
 
         {hideNew.visible && (
-          <div className="flex items-center gap-2">
-            <span className="text-2xs font-bold text-bpim-muted">
+          <Flex align="center" gap={2}>
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
               {t("logs.rank.hideNew")}
-            </span>
-            <Switch checked={hideNew.value} onCheckedChange={hideNew.onChange} />
-          </div>
+            </Text>
+            <Switch
+              checked={hideNew.value}
+              onCheckedChange={hideNew.onChange}
+            />
+          </Flex>
         )}
 
         {newOnly.visible && (
-          <div className="flex items-center gap-2">
-            <span className="text-2xs font-bold text-bpim-muted">
+          <Flex align="center" gap={2}>
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
               {t("logs.rank.versionOvertake.newOnly")}
-            </span>
-            <Switch checked={newOnly.value} onCheckedChange={newOnly.onChange} />
-          </div>
+            </Text>
+            <Switch
+              checked={newOnly.value}
+              onCheckedChange={newOnly.onChange}
+            />
+          </Flex>
         )}
-      </div>
+      </Flex>
 
       {rivalFilter && rivalFilter.options.length > 0 && (
         <FilterSelectField filter={rivalFilter} />
@@ -134,16 +169,28 @@ const LogRankView = ({
         <FilterSelectField filter={versionFilter} />
       )}
 
-      <div className="flex flex-col overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg">
+      <Flex
+        direction="col"
+        overflow="hidden"
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-bg"
+      >
         {visibleSongs.length === 0 ? (
-          <div className="flex items-center justify-center p-8 bg-bpim-surface-2/60">
-            <span className="text-xs text-bpim-muted">{t("logs.rank.empty")}</span>
-          </div>
+          <Flex align="center" justify="center" p={8} bg="bpim-surface-2/60">
+            <Text fontSize="xs" color="bpim-muted">
+              {t("logs.rank.empty")}
+            </Text>
+          </Flex>
         ) : (
           visibleSongs.map((item, index) => (
             <div key={item.songId}>
               {type === "overtake" ? (
-                <OvertakeRankItem item={item} onClick={() => onItemClick(item)} />
+                <OvertakeRankItem
+                  item={item}
+                  onClick={() => onItemClick(item)}
+                />
               ) : type === "versionOvertake" ? (
                 <VersionOvertakeRankItem
                   item={item}
@@ -160,22 +207,27 @@ const LogRankView = ({
                 />
               )}
               {index !== visibleSongs.length - 1 && (
-                <Separator className="bg-bpim-bg" />
+                <Box asChild bg="bpim-bg">
+                  <Separator />
+                </Box>
               )}
             </div>
           ))
         )}
-      </div>
+      </Flex>
 
       {pagination.hasMore && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text"
-          onClick={pagination.onLoadMore}
+        <Box
+          asChild
+          color="bpim-muted"
+          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
-          {tFormat("logs.rank.loadMore", { count: pagination.remainingCount })}
-        </Button>
+          <Button variant="ghost" size="sm" onClick={pagination.onLoadMore}>
+            {tFormat("logs.rank.loadMore", {
+              count: pagination.remainingCount,
+            })}
+          </Button>
+        </Box>
       )}
 
       {detailModal.song && (
@@ -189,7 +241,7 @@ const LogRankView = ({
           onSaved={detailModal.onSaved}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

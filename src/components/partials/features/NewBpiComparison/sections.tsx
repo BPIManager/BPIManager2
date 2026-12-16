@@ -3,39 +3,63 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import type { Props } from "./types";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
-const THEORY_URL = "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
+const THEORY_URL =
+  "https://app.notion.com/p/BPI-3d69989ca87a8187b66dd2345c04f1cb";
 /** 新方式BPIの設計判断・経緯を追跡している GitHub issue。 */
-const DESIGN_ISSUE_URL =
-  "https://github.com/BPIManager/BPIManager2/issues/309";
+const DESIGN_ISSUE_URL = "https://github.com/BPIManager/BPIManager2/issues/309";
 
 export const NoticeCard = () => {
   const { t } = useTranslation();
   return (
-    <DashCard className="border-amber-500/40 bg-amber-500/5 text-sm text-muted-foreground">
-      <p>{t("newBpi.notice")}</p>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-        <a
-          href={THEORY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-        >
-          {t("newBpi.notice.theoryLink")}
-          <ExternalLink className="h-3 w-3" />
-        </a>
-        <a
-          href={DESIGN_ISSUE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-        >
-          {t("newBpi.notice.issueLink")}
-          <ExternalLink className="h-3 w-3" />
-        </a>
-      </div>
-    </DashCard>
+    <Box
+      asChild
+      borderColor="amber-500/40"
+      bg="amber-500/5"
+      fontSize="sm"
+      color="bpim-muted"
+    >
+      <DashCard>
+        <p>{t("newBpi.notice")}</p>
+        <Flex mt={2} wrap="wrap" gapX={4} gapY={1}>
+          <Flex
+            as="a"
+            inline
+            href={THEORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            align="center"
+            gap={1}
+            fontWeight="medium"
+            color="bpim-primary"
+            _hover={{ underline: true }}
+          >
+            {t("newBpi.notice.theoryLink")}
+            <Box as={ExternalLink} h={3} w={3} />
+          </Flex>
+          <Flex
+            as="a"
+            inline
+            href={DESIGN_ISSUE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            align="center"
+            gap={1}
+            fontWeight="medium"
+            color="bpim-primary"
+            _hover={{ underline: true }}
+          >
+            {t("newBpi.notice.issueLink")}
+            <Box as={ExternalLink} h={3} w={3} />
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 
@@ -46,30 +70,32 @@ export const SummaryCards = ({
 }: Pick<Props, "currentTotalBpi" | "newTotalBpi" | "comparableCount">) => {
   const { t } = useTranslation();
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <Grid cols={{ base: 1, sm: 3 }} gap={4}>
       <DashCard>
-        <div className="text-xs text-muted-foreground">
+        <Box fontSize="xs" color="bpim-muted">
           {t("newBpi.summary.currentTotal")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">
+        </Box>
+        <Box mt={1} fontSize="2xl" fontWeight="bold">
           {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
-        </div>
+        </Box>
       </DashCard>
       <DashCard>
-        <div className="text-xs text-muted-foreground">
+        <Box fontSize="xs" color="bpim-muted">
           {t("newBpi.summary.newTotal")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">
+        </Box>
+        <Box mt={1} fontSize="2xl" fontWeight="bold">
           {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
-        </div>
+        </Box>
       </DashCard>
       <DashCard>
-        <div className="text-xs text-muted-foreground">
+        <Box fontSize="xs" color="bpim-muted">
           {t("newBpi.summary.songCount")}
-        </div>
-        <div className="mt-1 text-2xl font-bold">{comparableCount}</div>
+        </Box>
+        <Box mt={1} fontSize="2xl" fontWeight="bold">
+          {comparableCount}
+        </Box>
       </DashCard>
-    </div>
+    </Grid>
   );
 };
 
@@ -81,9 +107,9 @@ export const RadarComparisonCard = ({
   if (!radarCurrent || !radarNew) return null;
   return (
     <DashCard>
-      <p className="mb-2 text-xs text-muted-foreground">
+      <Text as="p" mb={2} fontSize="xs" color="bpim-muted">
         {t("newBpi.radar.desc")}
-      </p>
+      </Text>
       <RadarSectionChart data={radarCurrent} rivalData={radarNew} />
     </DashCard>
   );

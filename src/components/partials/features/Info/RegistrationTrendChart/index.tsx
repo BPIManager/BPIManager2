@@ -14,6 +14,8 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/card-header";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 type TrendEntry = {
   date: string;
@@ -52,101 +54,104 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
   })();
 
   return (
-    <DashCard className="h-80 flex flex-col">
-      <CardHeader
-        className="mb-3 shrink-0"
-        title={t("siteInfo.registration.title")}
-        actions={
-          <>
-          <SegmentedControl
-            size="sm"
-            label={t("siteInfo.registration.title")}
-            value={groupBy}
-            onChange={setGroupBy}
-            options={[
-              { value: "day", label: t("siteInfo.registration.day") },
-              { value: "week", label: t("siteInfo.registration.week") },
-              { value: "month", label: t("siteInfo.registration.month") },
-            ]}
+    <Flex asChild h={80} direction="col">
+      <DashCard>
+        <Box asChild mb={3} shrink={0}>
+          <CardHeader
+            title={t("siteInfo.registration.title")}
+            actions={
+              <>
+                <SegmentedControl
+                  size="sm"
+                  label={t("siteInfo.registration.title")}
+                  value={groupBy}
+                  onChange={setGroupBy}
+                  options={[
+                    { value: "day", label: t("siteInfo.registration.day") },
+                    { value: "week", label: t("siteInfo.registration.week") },
+                    { value: "month", label: t("siteInfo.registration.month") },
+                  ]}
+                />
+              </>
+            }
           />
-          </>
-        }
-      />
-      <div className="flex-1 min-h-0">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={grouped}
-            margin={{ top: 15, right: -30, left: -20, bottom: 0 }}
-          >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke={c.grid}
-              vertical={false}
-            />
-            <XAxis
-              dataKey="date"
-              stroke={c.muted}
-              fontSize={9}
-              tickLine={false}
-              axisLine={false}
-              tickFormatter={(v: string) => v.slice(5)}
-              minTickGap={24}
-            />
-            <YAxis
-              yAxisId="left"
-              stroke={c.muted}
-              fontSize={9}
-              tickLine={false}
-              axisLine={false}
-            />
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              stroke={c.primary}
-              fontSize={9}
-              tickLine={false}
-              axisLine={false}
-            />
-            <Tooltip
-              contentStyle={{
-                background: c.surface,
-                border: `1px solid ${c.grid}`,
-                borderRadius: 6,
-                fontSize: 11,
-              }}
-            />
-            <Legend wrapperStyle={{ fontSize: 10 }} />
-            <Line
-              yAxisId="left"
-              type="monotone"
-              dataKey="allScores"
-              name={t("siteInfo.registration.allDifficultyScores")}
-              stroke={c.warning}
-              strokeWidth={1.5}
-              dot={false}
-            />
-            <Line
-              yAxisId="left"
-              type="monotone"
-              dataKey="scores"
-              name={t("siteInfo.registration.level1112Scores")}
-              stroke={c.danger}
-              strokeWidth={1.5}
-              dot={false}
-            />
-            <Line
-              yAxisId="right"
-              type="monotone"
-              dataKey="logs"
-              name={t("siteInfo.series.batchLogs")}
-              stroke={c.primary}
-              strokeWidth={1.5}
-              dot={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-    </DashCard>
+        </Box>
+        <Box flex={1} minH={0}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart
+              data={grouped}
+              margin={{ top: 15, right: -30, left: -20, bottom: 0 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={c.grid}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="date"
+                stroke={c.muted}
+                fontSize={9}
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={(v: string) => v.slice(5)}
+                minTickGap={24}
+              />
+              <YAxis
+                yAxisId="left"
+                stroke={c.muted}
+                fontSize={9}
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis
+                yAxisId="right"
+                orientation="right"
+                stroke={c.primary}
+                fontSize={9}
+                tickLine={false}
+                axisLine={false}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: c.surface,
+                  border: `1px solid ${c.grid}`,
+                  borderRadius: 6,
+                  fontSize: 11,
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="allScores"
+                name={t("siteInfo.registration.allDifficultyScores")}
+                stroke={c.warning}
+                strokeWidth={1.5}
+                dot={false}
+              />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="scores"
+                name={t("siteInfo.registration.level1112Scores")}
+                stroke={c.danger}
+                strokeWidth={1.5}
+                dot={false}
+              />
+              <Line
+                yAxisId="right"
+                type="monotone"
+                dataKey="logs"
+                name={t("siteInfo.series.batchLogs")}
+                stroke={c.primary}
+                strokeWidth={1.5}
+                dot={false}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </Box>
+      </DashCard>
+    </Flex>
   );
 }
 

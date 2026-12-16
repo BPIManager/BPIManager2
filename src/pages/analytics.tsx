@@ -17,29 +17,43 @@ import TargetSelectorModal from "@/components/partials/features/Analytics/Target
 import AnalyticsComparisonTable from "@/components/partials/features/Analytics/Table";
 import SavedComparisonsActions from "@/components/partials/features/Analytics/SavedComparisons";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center gap-6 py-24 px-6 text-center">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold text-bpim-text">
+    <Flex
+      direction="col"
+      align="center"
+      justify="center"
+      gap={6}
+      py={24}
+      px={6}
+      textAlign="center"
+    >
+      <Flex direction="col" gap={2}>
+        <Text as="h2" fontSize="lg" fontWeight="bold" color="bpim-text">
           {t("page.analytics.noTarget")}
-        </h2>
-        <p className="text-sm text-bpim-muted max-w-xs">
+        </Text>
+        <Text as="p" fontSize="sm" color="bpim-muted" maxW="xs">
           {t("page.analytics.targetDesc")}
-        </p>
-      </div>
-      <Button
-        onClick={onOpen}
-        className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80 px-8"
+        </Text>
+      </Flex>
+      <Box
+        asChild
+        bg="bpim-primary"
+        fontWeight="bold"
+        color="white"
+        px={8}
+        _hover={{ bg: "bpim-primary/80" }}
       >
-        {t("page.analytics.selectTarget")}
-      </Button>
-    </div>
+        <Button onClick={onOpen}>{t("page.analytics.selectTarget")}</Button>
+      </Box>
+    </Flex>
   );
 };
 
@@ -58,37 +72,55 @@ const TargetBadge = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div
-      className={cn(
-        "flex items-center rounded-full border border-bpim-border bg-bpim-surface",
-        "text-sm font-bold text-bpim-text transition-all hover:border-bpim-primary/60 hover:bg-bpim-overlay",
-      )}
+    <Flex
+      align="center"
+      rounded="full"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      fontSize="sm"
+      fontWeight="bold"
+      color="bpim-text"
+      transition="all"
+      _hover={{ borderColor: "bpim-primary/60", bg: "bpim-overlay" }}
     >
-      <button
+      <Flex
+        as="button"
         onClick={onClick}
-        className={cn(
-          "flex items-center gap-2 py-1.5 pl-4",
-          onRemove ? "pr-2" : "pr-4",
-        )}
+        align="center"
+        gap={2}
+        py={1.5}
+        pl={4}
+        pr={onRemove ? 2 : 4}
       >
         {indexLabel && (
-          <span className="text-2xs font-bold tracking-widest text-bpim-warning">
+          <Text fontSize="2xs" fontWeight="bold" color="bpim-warning">
             {indexLabel}
-          </span>
+          </Text>
         )}
-        <span className="text-bpim-text">{target.label}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-bpim-muted" />
-      </button>
+        <Text color="bpim-text">{target.label}</Text>
+        <Box as={ChevronDown} h={3.5} w={3.5} color="bpim-muted" />
+      </Flex>
       {onRemove && (
-        <button
+        <Flex
+          as="button"
           onClick={onRemove}
           aria-label={t("page.analytics.removeTarget")}
-          className="mr-2 flex h-5 w-5 items-center justify-center rounded-full text-bpim-muted transition-colors duration-200 hover:bg-bpim-overlay hover:text-bpim-text"
+          mr={2}
+          h={5}
+          w={5}
+          align="center"
+          justify="center"
+          rounded="full"
+          color="bpim-muted"
+          transition="colors"
+          duration={200}
+          _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
         >
-          <X className="h-3 w-3" />
-        </button>
+          <Box as={X} h={3} w={3} />
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -161,17 +193,24 @@ export default function AnalyticsPage() {
           description={t("page.analytics.desc")}
           rightElement={
             targets.length === 0 ? (
-              <div className="flex items-center gap-2">
-                <SavedComparisonsActions targets={targets} onLoad={pushTargets} />
-                <Button
-                  onClick={() => setEditing("new")}
-                  variant="outline"
-                  className="border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
+              <Flex align="center" gap={2}>
+                <SavedComparisonsActions
+                  targets={targets}
+                  onLoad={pushTargets}
+                />
+                <Box
+                  asChild
+                  borderColor="bpim-border"
+                  bg="bpim-surface"
+                  color="bpim-text"
+                  _hover={{ bg: "bpim-overlay" }}
                 >
-                  <Settings2 className="mr-2 h-4 w-4" />
-                  {t("page.analytics.setTarget")}
-                </Button>
-              </div>
+                  <Button onClick={() => setEditing("new")} variant="outline">
+                    <Box as={Settings2} mr={2} h={4} w={4} />
+                    {t("page.analytics.setTarget")}
+                  </Button>
+                </Box>
+              </Flex>
             ) : undefined
           }
         />
@@ -180,13 +219,15 @@ export default function AnalyticsPage() {
           {targets.length === 0 ? (
             <EmptyState onOpen={() => setEditing("new")} />
           ) : (
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-2">
+            <Flex direction="col" gap={4}>
+              <Flex wrap="wrap" align="center" gap={2}>
                 {targets.map((target, i) => (
                   <TargetBadge
                     key={`${target.kind}-${target.param ?? ""}-${target.version ?? ""}-${i}`}
                     target={target}
-                    indexLabel={targets.length > 1 ? `RIVAL${i + 1}` : undefined}
+                    indexLabel={
+                      targets.length > 1 ? `RIVAL${i + 1}` : undefined
+                    }
                     onClick={() => setEditing(i)}
                     onRemove={
                       targets.length > 1
@@ -195,42 +236,59 @@ export default function AnalyticsPage() {
                     }
                   />
                 ))}
-                <Button
-                  onClick={() => setEditing("new")}
-                  disabled={!canAdd}
-                  title={canAdd ? undefined : t("page.analytics.addTargetLimit")}
-                  variant="outline"
-                  size="sm"
-                  className="rounded-full border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
+                <Box
+                  asChild
+                  rounded="full"
+                  borderColor="bpim-border"
+                  bg="bpim-surface"
+                  color="bpim-text"
+                  _hover={{ bg: "bpim-overlay" }}
                 >
-                  <Plus className="mr-1 h-4 w-4" />
-                  {t("page.analytics.addTarget")}
-                </Button>
-                <SavedComparisonsActions targets={targets} onLoad={pushTargets} />
-              </div>
-
-              <DashCard className="p-1 overflow-hidden">
-                <AnalyticsComparisonTable
-                  songs={songs}
-                  isLoading={isLoading}
-                  error={error}
-                  rivalLabel={labels.join(" / ")}
-                  labels={labels}
-                  version={version}
-                  onScoreSaved={refresh}
-                  withBestVersionFilter={
-                    targets[0]?.kind === "self-best" ||
-                    targets[0]?.kind === "self-best-excl"
-                  }
+                  <Button
+                    onClick={() => setEditing("new")}
+                    disabled={!canAdd}
+                    title={
+                      canAdd ? undefined : t("page.analytics.addTargetLimit")
+                    }
+                    variant="outline"
+                    size="sm"
+                  >
+                    <Box as={Plus} mr={1} h={4} w={4} />
+                    {t("page.analytics.addTarget")}
+                  </Button>
+                </Box>
+                <SavedComparisonsActions
+                  targets={targets}
+                  onLoad={pushTargets}
                 />
-              </DashCard>
-            </div>
+              </Flex>
+
+              <Box asChild p={1} overflow="hidden">
+                <DashCard>
+                  <AnalyticsComparisonTable
+                    songs={songs}
+                    isLoading={isLoading}
+                    error={error}
+                    rivalLabel={labels.join(" / ")}
+                    labels={labels}
+                    version={version}
+                    onScoreSaved={refresh}
+                    withBestVersionFilter={
+                      targets[0]?.kind === "self-best" ||
+                      targets[0]?.kind === "self-best-excl"
+                    }
+                  />
+                </DashCard>
+              </Box>
+            </Flex>
           )}
         </PageContainer>
 
         <TargetSelectorModal
           isOpen={editing !== null}
-          current={typeof editing === "number" ? (targets[editing] ?? null) : null}
+          current={
+            typeof editing === "number" ? (targets[editing] ?? null) : null
+          }
           onSelect={handleTargetSelect}
           onClose={() => setEditing(null)}
         />

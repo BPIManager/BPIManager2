@@ -31,10 +31,12 @@ import {
   getBetaMenuItems,
   getInfoMenuItems,
 } from "./menuConfig";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
-  expanded ? <div className="mx-3 my-0.5 h-px bg-bpim-border/50" /> : null;
+  expanded ? <Box mx={3} my={0.5} h="px" bg="bpim-border/50" /> : null;
 
 const SidebarContent = ({
   onClose,
@@ -66,27 +68,35 @@ const SidebarContent = ({
   const infoMenuItems = getInfoMenuItems(t);
 
   return (
-    <div className="flex h-full flex-col gap-1 overflow-y-auto scrollbar-hide py-2 px-2">
+    <Flex h="full" direction="col" gap={1} overflowY="auto" py={2} px={2}>
       {/* Support */}
-      <Button
+      <Box
         asChild
-        variant="ghost"
-        size="sm"
-        className="mb-1 w-full justify-start px-3 font-bold text-pink-400 hover:bg-pink-400/10 hover:text-pink-300 border border-pink-400/20 bg-pink-600/10"
-        onClick={onClose}
+        mb={1}
+        w="full"
+        justify="start"
+        px={3}
+        fontWeight="bold"
+        color="pink-400"
+        border
+        borderColor="pink-400/20"
+        bg="pink-600/10"
+        _hover={{ bg: "pink-400/10", color: "pink-300" }}
       >
-        <Link href="/support">
-          <div className="flex w-full items-center gap-3">
-            <HeartHandshake className="h-5 w-5 shrink-0" />
-            <span className={labelCn} style={labelStyle}>
-              {t("nav.support")}
-            </span>
-          </div>
-        </Link>
-      </Button>
+        <Button asChild variant="ghost" size="sm" onClick={onClose}>
+          <Link href="/support">
+            <Flex w="full" align="center" gap={3}>
+              <Box as={HeartHandshake} h={5} w={5} shrink={0} />
+              <span className={labelCn} style={labelStyle}>
+                {t("nav.support")}
+              </span>
+            </Flex>
+          </Link>
+        </Button>
+      </Box>
 
       {/* Nav items */}
-      <nav className="flex flex-1 flex-col gap-1">
+      <Flex as="nav" flex={1} direction="col" gap={1}>
         <MenuItemButton
           item={{ label: t("nav.dashboard"), icon: LayoutDashboard, href: "/" }}
           expanded={expanded}
@@ -132,7 +142,9 @@ const SidebarContent = ({
           item={{
             label: t("nav.tendency"),
             icon: ScanSearch,
-            href: user?.userId ? `/users/${user.userId}/tendency/${latestVersion}` : "/tendency",
+            href: user?.userId
+              ? `/users/${user.userId}/tendency/${latestVersion}`
+              : "/tendency",
           }}
           expanded={expanded}
           onClose={onClose}
@@ -184,12 +196,18 @@ const SidebarContent = ({
           onOpenChange={setIsBetaOpen}
           expanded={expanded}
           badge={
-            <Badge
-              variant="secondary"
-              className="text-2xs px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter"
+            <Box
+              asChild
+              fontSize="2xs"
+              px={1.5}
+              py={0}
+              bg="blue-500/10"
+              color="blue-400"
+              borderColor="blue-500/20"
+              fontWeight="bold"
             >
-              BETA
-            </Badge>
+              <Badge variant="secondary">BETA</Badge>
+            </Box>
           }
         >
           {betaMenuItems.map((item) => (
@@ -224,7 +242,12 @@ const SidebarContent = ({
 
         <Sep expanded={expanded} />
         <MenuItemButton
-          item={{ label: t("nav.reportIssue"), icon: Mail, href: "#feedback", onSelect: () => feedback.open() }}
+          item={{
+            label: t("nav.reportIssue"),
+            icon: Mail,
+            href: "#feedback",
+            onSelect: () => feedback.open(),
+          }}
           expanded={expanded}
           onClose={onClose}
         />
@@ -233,31 +256,35 @@ const SidebarContent = ({
           expanded={expanded}
           onClose={onClose}
         />
-      </nav>
+      </Flex>
 
       {/* Pin/unpin toggle — desktop only (only rendered when onTogglePin is provided) */}
       {onTogglePin && (
-        <div className="mt-auto border-t border-bpim-border pt-1">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start px-3 text-bpim-muted hover:text-bpim-text"
-            onClick={onTogglePin}
+        <Box mt="auto" borderT borderColor="bpim-border" pt={1}>
+          <Box
+            asChild
+            w="full"
+            justify="start"
+            px={3}
+            color="bpim-muted"
+            _hover={{ color: "bpim-text" }}
           >
-            <div className="flex w-full items-center gap-3">
-              {pinned ? (
-                <PanelLeftClose className="h-5 w-5 shrink-0" />
-              ) : (
-                <PanelLeftOpen className="h-5 w-5 shrink-0" />
-              )}
-              <span className={labelCn} style={labelStyle}>
-                {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
-              </span>
-            </div>
-          </Button>
-        </div>
+            <Button variant="ghost" size="sm" onClick={onTogglePin}>
+              <Flex w="full" align="center" gap={3}>
+                {pinned ? (
+                  <Box as={PanelLeftClose} h={5} w={5} shrink={0} />
+                ) : (
+                  <Box as={PanelLeftOpen} h={5} w={5} shrink={0} />
+                )}
+                <span className={labelCn} style={labelStyle}>
+                  {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
+                </span>
+              </Flex>
+            </Button>
+          </Box>
+        </Box>
       )}
-    </div>
+    </Flex>
   );
 };
 

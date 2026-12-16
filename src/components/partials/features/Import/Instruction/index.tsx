@@ -2,6 +2,9 @@ import { HelpCircle } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/dash-card";
 import Notice from "@/components/ui/complex/notice";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const InstructionSection = () => {
   const { t } = useTranslation();
@@ -12,32 +15,50 @@ const InstructionSection = () => {
       text: (
         <>
           {t("import.instruction.infinitas.step1.official")}「
-          <a
+          <Box
+            as="a"
             href="https://github.com/kaktuswald/inf-notebook/wiki"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            color="bpim-primary"
+            underline
+            decorationColor="bpim-primary/30"
+            underlineOffset={4}
+            transition="colors"
+            _hover={{ color: "bpim-primary", decorationColor: "bpim-primary" }}
           >
             リザルト手帳
-          </a>
+          </Box>
           」「
-          <a
+          <Box
+            as="a"
             href="https://github.com/olji/Reflux"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            color="bpim-primary"
+            underline
+            decorationColor="bpim-primary/30"
+            underlineOffset={4}
+            transition="colors"
+            _hover={{ color: "bpim-primary", decorationColor: "bpim-primary" }}
           >
             Reflux
-          </a>
+          </Box>
           」「
-          <a
+          <Box
+            as="a"
             href="https://github.com/dj-kata/inf_daken_counter_obsw"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:text-bpim-primary hover:decoration-bpim-primary"
+            color="bpim-primary"
+            underline
+            decorationColor="bpim-primary/30"
+            underlineOffset={4}
+            transition="colors"
+            _hover={{ color: "bpim-primary", decorationColor: "bpim-primary" }}
           >
             打鍵カウンタ
-          </a>
+          </Box>
           」{t("import.instruction.infinitas.step1.suffix")}
         </>
       ),
@@ -48,36 +69,61 @@ const InstructionSection = () => {
   ];
 
   return (
-    <DashCard className="flex flex-col gap-6 p-4 md:p-6">
-      <div className="flex items-center gap-3 border-b border-bpim-border pb-4">
-        <HelpCircle className="h-6 w-6 text-bpim-primary" />
-        <h3 className="text-xl font-bold text-bpim-text">
-          {t("import.instruction.title")}
-        </h3>
-      </div>
+    <Flex asChild direction="col" gap={6} p={{ base: 4, md: 6 }}>
+      <DashCard>
+        <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
+          <Box as={HelpCircle} h={6} w={6} color="bpim-primary" />
+          <Text as="h3" fontSize="xl" fontWeight="bold" color="bpim-text">
+            {t("import.instruction.title")}
+          </Text>
+        </Flex>
 
-      <div className="flex flex-col gap-4">
-        <ul className="flex flex-col gap-3">
-          {infinitasSteps.map((item) => (
-            <StepItem key={item.step} step={item.step} text={item.text} />
-          ))}
-        </ul>
+        <Flex direction="col" gap={4}>
+          <Flex as="ul" direction="col" gap={3}>
+            {infinitasSteps.map((item) => (
+              <StepItem key={item.step} step={item.step} text={item.text} />
+            ))}
+          </Flex>
 
-        <Notice tone="warning">
-          <p className="text-bpim-muted">{t("import.instruction.infinitas.note")}</p>
-        </Notice>
-      </div>
-    </DashCard>
+          <Notice tone="warning">
+            <Text as="p" color="bpim-muted">
+              {t("import.instruction.infinitas.note")}
+            </Text>
+          </Notice>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 };
 
 const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
-  <li className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text">
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
+  <Flex
+    as="li"
+    align="start"
+    gap={3}
+    fontSize="sm"
+    leading="relaxed"
+    color="bpim-text"
+  >
+    <Flex
+      as="span"
+      h={5}
+      w={5}
+      shrink={0}
+      align="center"
+      justify="center"
+      rounded="full"
+      bg="bpim-primary"
+      fontSize="2xs"
+      fontWeight="black"
+      color="bpim-bg"
+      shadow="sm"
+      shadowColor="bpim-primary/20"
+    >
       {step}
-    </span>
-    <div className="pt-0.5">{text}</div>
-  </li>
+    </Flex>
+    <Box pt={0.5}>{text}</Box>
+  </Flex>
 );
 
 export default InstructionSection;

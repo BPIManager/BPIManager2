@@ -1,10 +1,12 @@
 ﻿import { memo } from "react";
 import { Lock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import type { RankingEntry } from "@/types/users/ranking";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface RankingRowProps {
   entry: RankingEntry;
@@ -17,76 +19,114 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
   const bpiStyle = getBpiColorStyle(entry.totalBpi);
 
   const inner = (
-    <div
-      className={cn(
-        "flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-        entry.isSelf
-          ? "border-bpim-primary/50 bg-bpim-primary/10"
-          : "border-bpim-border bg-bpim-surface-2/40",
-        !isPrivate && !entry.isSelf && "hover:bg-bpim-overlay/50",
-        isPrivate && "opacity-50",
-      )}
+    <Flex
+      align="center"
+      gap={3}
+      rounded="lg"
+      border
+      px={3}
+      py={2.5}
+      transition="colors"
+      borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
+      bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}
+      opacity={isPrivate ? 50 : undefined}
+      _hover={{
+        bg: !isPrivate && !entry.isSelf ? "bpim-overlay/50" : undefined,
+      }}
     >
-      <span className="w-8 shrink-0 text-right font-mono text-xs font-bold text-bpim-muted">
+      <Text
+        w={8}
+        shrink={0}
+        textAlign="right"
+        fontFamily="mono"
+        fontSize="xs"
+        fontWeight="bold"
+        color="bpim-muted"
+      >
         #{entry.rank}
-      </span>
+      </Text>
 
       {isPrivate ? (
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
-          <Lock className="h-3.5 w-3.5 text-bpim-muted" />
-        </div>
+        <Flex
+          h={8}
+          w={8}
+          shrink={0}
+          align="center"
+          justify="center"
+          rounded="full"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+        >
+          <Box as={Lock} h={3.5} w={3.5} color="bpim-muted" />
+        </Flex>
       ) : (
-        <Avatar className="h-8 w-8 shrink-0 border border-bpim-border">
-          <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-          <AvatarFallback className="text-2xs">
-            {entry.userName.slice(0, 2)}
-          </AvatarFallback>
-        </Avatar>
+        <Box asChild h={8} w={8} shrink={0} border borderColor="bpim-border">
+          <Avatar>
+            <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
+            <Box asChild fontSize="2xs">
+              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
+            </Box>
+          </Avatar>
+        </Box>
       )}
 
-      <div className="min-w-0 flex-1">
-        <span
-          className={cn(
-            "block truncate text-xs font-bold",
-            entry.isSelf ? "text-bpim-primary" : "text-bpim-text",
-          )}
+      <Box minW={0} flex={1}>
+        <Text
+          display="block"
+          truncate
+          fontSize="xs"
+          fontWeight="bold"
+          color={entry.isSelf ? "bpim-primary" : "bpim-text"}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
-        </span>
+        </Text>
         {!isPrivate && entry.arenaClass && (
           <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
         )}
-      </div>
+      </Box>
 
-      <div
-        className="inline-flex min-w-18 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-xs font-bold"
+      <Flex
+        inline
+        minW={18}
+        align="center"
+        justify="center"
+        rounded="sm"
+        border
+        px={2}
+        py={0.5}
+        fontFamily="mono"
+        fontSize="xs"
+        fontWeight="bold"
         style={{
           borderColor: bpiStyle.bg,
           backgroundColor: `${bpiStyle.bg}22`,
         }}
       >
         {entry.totalBpi.toFixed(2)}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 
   if (isPrivate) {
     return (
-      <div style={style} className="w-full">
+      <Box style={style} w="full">
         {inner}
-      </div>
+      </Box>
     );
   }
 
   return (
-    <button
+    <Box
+      as="button"
       type="button"
-      className="w-full text-left"
+      w="full"
+      textAlign="left"
       style={style}
       onClick={onClick ? () => onClick(entry.userId) : undefined}
     >
       {inner}
-    </button>
+    </Box>
   );
 };
 

@@ -11,6 +11,8 @@ import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Grid from "@/components/ui/complex/box/grid";
 
 interface ProfileLayoutShellProps {
   userId: string;
@@ -96,17 +98,17 @@ const ProfileLayoutShell = ({
               />
             )}
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-              <aside className="lg:col-span-1">
+            <Grid cols={{ base: 1, lg: 4 }} gap={8}>
+              <Box as="aside" colSpan={{ lg: 1 }}>
                 <ProfileSideBar
                   onFollowToggle={toggleFollow}
                   isUpdating={isUpdating}
                   onRelationshipChange={() => mutate()}
                 />
-              </aside>
+              </Box>
 
-              <div className="lg:col-span-3">{children()}</div>
-            </div>
+              <Box colSpan={{ lg: 3 }}>{children()}</Box>
+            </Grid>
           </PageContainer>
         </DashboardLayout>
       </ProfileProvider>

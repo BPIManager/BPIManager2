@@ -2,9 +2,11 @@ import { memo } from "react";
 import { Lock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface TopRankersRankingRowProps {
   entry: TopRankersRankingEntry;
@@ -20,7 +22,7 @@ const TopRankersRankingRowComponent = ({
   const isClickable = !isPrivate && !!onClick;
 
   return (
-    <div
+    <Flex
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
       onClick={isClickable ? () => onClick(entry.userId) : undefined}
@@ -31,55 +33,95 @@ const TopRankersRankingRowComponent = ({
             }
           : undefined
       }
-      className={cn(
-        "flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors",
-        entry.isSelf
-          ? "border-bpim-primary/50 bg-bpim-primary/10"
-          : "border-bpim-border bg-bpim-surface-2/40",
-        isPrivate && "opacity-50",
-        isClickable && "cursor-pointer hover:bg-bpim-overlay/60",
-      )}
+      align="center"
+      gap={2}
+      rounded="lg"
+      border
+      px={3}
+      py={2}
+      transition="colors"
+      borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
+      bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}
+      opacity={isPrivate ? 50 : undefined}
+      cursor={isClickable ? "pointer" : undefined}
+      _hover={{ bg: isClickable ? "bpim-overlay/60" : undefined }}
     >
-      <span className="w-7 shrink-0 text-right font-mono text-xs font-bold text-bpim-muted">
+      <Text
+        w={7}
+        shrink={0}
+        textAlign="right"
+        fontFamily="mono"
+        fontSize="xs"
+        fontWeight="bold"
+        color="bpim-muted"
+      >
         #{entry.rank}
-      </span>
+      </Text>
 
       {isPrivate ? (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
-          <Lock className="h-3 w-3 text-bpim-muted" />
-        </div>
+        <Flex
+          h={7}
+          w={7}
+          shrink={0}
+          align="center"
+          justify="center"
+          rounded="full"
+          border
+          borderColor="bpim-border"
+          bg="bpim-surface-2/60"
+        >
+          <Box as={Lock} h={3} w={3} color="bpim-muted" />
+        </Flex>
       ) : (
-        <Avatar className="h-7 w-7 shrink-0 border border-bpim-border">
-          <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-          <AvatarFallback className="text-2xs">
-            {entry.userName.slice(0, 2)}
-          </AvatarFallback>
-        </Avatar>
+        <Box asChild h={7} w={7} shrink={0} border borderColor="bpim-border">
+          <Avatar>
+            <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
+            <Box asChild fontSize="2xs">
+              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
+            </Box>
+          </Avatar>
+        </Box>
       )}
 
-      <div className="min-w-0 flex-1">
-        <span
-          className={cn(
-            "block truncate text-xs font-bold",
-            entry.isSelf ? "text-bpim-primary" : "text-bpim-text",
-          )}
+      <Box minW={0} flex={1}>
+        <Text
+          display="block"
+          truncate
+          fontSize="xs"
+          fontWeight="bold"
+          color={entry.isSelf ? "bpim-primary" : "bpim-text"}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
-        </span>
+        </Text>
         {!isPrivate && entry.arenaClass && (
           <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
         )}
-      </div>
+      </Box>
 
-      <div className="flex shrink-0 flex-col items-center">
-        <span className="mb-0.5 text-2xs leading-none text-bpim-muted">
+      <Flex shrink={0} direction="col" align="center">
+        <Text mb={0.5} fontSize="2xs" leading="none" color="bpim-muted">
           {t("ranking.topRankers.holdCount")}
-        </span>
-        <div className="inline-flex min-w-11 items-center justify-center rounded-sm border border-bpim-border bg-bpim-overlay/40 px-1.5 py-0.5 font-mono text-xs font-bold text-bpim-text">
+        </Text>
+        <Flex
+          inline
+          minW={11}
+          align="center"
+          justify="center"
+          rounded="sm"
+          border
+          borderColor="bpim-border"
+          bg="bpim-overlay/40"
+          px={1.5}
+          py={0.5}
+          fontFamily="mono"
+          fontSize="xs"
+          fontWeight="bold"
+          color="bpim-text"
+        >
           {entry.holdCount.toLocaleString()}
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 

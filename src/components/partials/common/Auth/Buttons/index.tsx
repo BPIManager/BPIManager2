@@ -8,6 +8,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -84,63 +87,142 @@ export const LoginButtons = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl">
-      <div className="flex flex-col items-center gap-6 p-4">
-        <div className="flex w-full flex-col -space-y-px shadow-sm">
+    <Box mx="auto" w="full" maxW="2xl" overflow="hidden" rounded="2xl">
+      <Flex direction="col" align="center" gap={6} p={4}>
+        <Flex w="full" direction="col" shadow="sm">
           {LOGIN_PROVIDERS.map((provider, index) => {
             const Icon = provider.icon;
             return (
-              <Button
+              <Box
+                asChild
                 key={index}
-                variant="outline"
-                onClick={() => handleClick(provider.onClick)}
-                className={`
-                  group relative flex h-13 w-full items-center justify-start gap-4 px-6 
-                  border-bpim-border bg-transparent transition-all duration-200
-                  hover:z-10 hover:bg-bpim-overlay/40
-                  active:scale-[0.98]
-                  ${index === 0 ? "rounded-t-xl! rounded-b-none" : ""}
-                  ${"rounded-none"}
-                `}
+                group
+                position="relative"
+                display="flex"
+                h={13}
+                w="full"
+                align="center"
+                justify="start"
+                gap={4}
+                px={6}
+                mt={index === 0 ? undefined : "-px"}
+                borderColor="bpim-border"
+                bg="transparent"
+                transition="all"
+                duration={200}
+                rounded={index === 0 ? undefined : "none"}
+                roundedT={index === 0 ? "xl" : undefined}
+                roundedB={index === 0 ? "none" : undefined}
+                _hover={{ z: 10, bg: "bpim-overlay/40" }}
+                _active={{ scale: "[0.98]" }}
               >
-                <Icon className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-                <span className="flex-1 text-left text-sm font-bold text-bpim-text">
-                  {t(provider.labelKey)}
-                </span>
-                <div className="opacity-0 transition-opacity group-hover:opacity-100">
-                  <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
-                </div>
-              </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleClick(provider.onClick)}
+                >
+                  <Box
+                    asChild
+                    h={5}
+                    w={5}
+                    shrink={0}
+                    transition="transform"
+                    _groupHover={{ scale: 110 }}
+                  >
+                    <Icon />
+                  </Box>
+                  <Text
+                    flex={1}
+                    textAlign="left"
+                    fontSize="sm"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
+                    {t(provider.labelKey)}
+                  </Text>
+                  <Box
+                    opacity={0}
+                    transition="opacity"
+                    _groupHover={{ opacity: 100 }}
+                  >
+                    <Box as={ChevronRightIcon} h={4} w={4} color="bpim-muted" />
+                  </Box>
+                </Button>
+              </Box>
             );
           })}
-          <Button
-            variant="outline"
-            onClick={() => setIsEmailModalOpen(true)}
-            className="group relative flex h-13 w-full items-center justify-start gap-4 rounded-b-xl rounded-t-none px-6 border-bpim-border bg-transparent transition-all duration-200 hover:z-10 hover:bg-bpim-overlay/40 active:scale-[0.98]"
+          <Flex
+            asChild
+            group
+            position="relative"
+            h={13}
+            w="full"
+            align="center"
+            justify="start"
+            gap={4}
+            roundedB="xl"
+            roundedT="none"
+            px={6}
+            borderColor="bpim-border"
+            bg="transparent"
+            transition="all"
+            duration={200}
+            _hover={{ z: 10, bg: "bpim-overlay/40" }}
+            _active={{ scale: "[0.98]" }}
           >
-            <Mail className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-            <span className="flex-1 text-left text-sm font-bold text-bpim-text">
-              {t("login.btnEmail")}
-            </span>
-            <div className="opacity-0 transition-opacity group-hover:opacity-100">
-              <ChevronRightIcon className="h-4 w-4 text-bpim-muted" />
-            </div>
-          </Button>
-        </div>
-        <EmailLoginModal open={isEmailModalOpen} onOpenChange={setIsEmailModalOpen} mode="login" />
+            <Button variant="outline" onClick={() => setIsEmailModalOpen(true)}>
+              <Box
+                as={Mail}
+                h={5}
+                w={5}
+                shrink={0}
+                transition="transform"
+                _groupHover={{ scale: 110 }}
+              />
+              <Text
+                flex={1}
+                textAlign="left"
+                fontSize="sm"
+                fontWeight="bold"
+                color="bpim-text"
+              >
+                {t("login.btnEmail")}
+              </Text>
+              <Box
+                opacity={0}
+                transition="opacity"
+                _groupHover={{ opacity: 100 }}
+              >
+                <Box as={ChevronRightIcon} h={4} w={4} color="bpim-muted" />
+              </Box>
+            </Button>
+          </Flex>
+        </Flex>
+        <EmailLoginModal
+          open={isEmailModalOpen}
+          onOpenChange={setIsEmailModalOpen}
+          mode="login"
+        />
 
-        <p className="px-4 text-center text-xs leading-relaxed text-bpim-muted">
+        <Text
+          as="p"
+          px={4}
+          textAlign="center"
+          fontSize="xs"
+          leading="relaxed"
+          color="bpim-muted"
+        >
           {t("loginTerms.prefix")}
-          <Link
-            target="_blank"
-            className="underline"
-            href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
-          >
-            {t("loginTerms.link")}
-          </Link>
+          <Box asChild underline>
+            <Link
+              target="_blank"
+              href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
+            >
+              {t("loginTerms.link")}
+            </Link>
+          </Box>
           {t("loginTerms.suffix")}
-        </p>
-      </div>
-    </div>
+        </Text>
+      </Flex>
+    </Box>
   );
 };

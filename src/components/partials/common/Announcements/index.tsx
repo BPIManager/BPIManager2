@@ -13,8 +13,12 @@ import { useAnnouncements } from "@/hooks/announcements/useAnnouncements";
 import { markAnnouncementsRead } from "@/services/swr/announcements/markRead";
 import type { Announcement } from "@/types/announcements";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
-const ITEM_CLASS = "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
+const ITEM_CLASS =
+  "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
 
 /**
  * お知らせのアイコン。未読件数をバッジで表示し、開いたときに一覧のお知らせを既読にする。
@@ -40,55 +44,105 @@ export default function AnnouncementBell() {
   return (
     <Popover onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative h-9 w-9 cursor-pointer text-bpim-muted hover:text-bpim-text"
-          aria-label={
-            unreadCount > 0
-              ? `${t("announcements.trigger.label")} (${badge})`
-              : t("announcements.trigger.label")
-          }
+        <Box
+          asChild
+          position="relative"
+          h={9}
+          w={9}
+          cursor="pointer"
+          color="bpim-muted"
+          _hover={{ color: "bpim-text" }}
         >
-          <Newspaper size={20} />
-          {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-bpim-primary px-1 font-mono text-2xs font-bold text-bpim-text ring-2 ring-bpim-bg">
-              {badge}
-            </span>
-          )}
-        </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={
+              unreadCount > 0
+                ? `${t("announcements.trigger.label")} (${badge})`
+                : t("announcements.trigger.label")
+            }
+          >
+            <Newspaper size={20} />
+            {unreadCount > 0 && (
+              <Flex
+                as="span"
+                position="absolute"
+                top={-0.5}
+                right={-0.5}
+                h={4.5}
+                minW={4.5}
+                align="center"
+                justify="center"
+                rounded="full"
+                bg="bpim-primary"
+                px={1}
+                fontFamily="mono"
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-text"
+                ring={2}
+                ringColor="bpim-bg"
+              >
+                {badge}
+              </Flex>
+            )}
+          </Button>
+        </Box>
       </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        className="w-87.5 overflow-hidden border-bpim-border bg-bpim-surface-2 p-0 shadow-2xl"
+      <Box
+        asChild
+        w={87.5}
+        overflow="hidden"
+        borderColor="bpim-border"
+        bg="bpim-surface-2"
+        p={0}
+        shadow="2xl"
       >
-        <div className="border-b border-bpim-border bg-bpim-bg/50 px-4 py-3 text-sm font-bold text-bpim-text">
-          {t("announcements.title")}
-        </div>
-        <div className="flex max-h-100 flex-col overflow-y-auto">
-          {items.length === 0 ? (
-            <EmptyState size="compact" title={t("announcements.empty")} />
-          ) : (
-            items.map((a) =>
-              a.linkUrl ? (
-                <a
-                  key={a.id}
-                  href={a.linkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${ITEM_CLASS} transition-colors hover:bg-bpim-overlay/40`}
-                >
-                  <AnnouncementBody announcement={a} locale={locale} showExternalIcon />
-                </a>
-              ) : (
-                <div key={a.id} className={ITEM_CLASS}>
-                  <AnnouncementBody announcement={a} locale={locale} />
-                </div>
-              ),
-            )
-          )}
-        </div>
-      </PopoverContent>
+        <PopoverContent align="end">
+          <Box
+            borderB
+            borderColor="bpim-border"
+            bg="bpim-bg/50"
+            px={4}
+            py={3}
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+          >
+            {t("announcements.title")}
+          </Box>
+          <Flex maxH={100} direction="col" overflowY="auto">
+            {items.length === 0 ? (
+              <EmptyState size="compact" title={t("announcements.empty")} />
+            ) : (
+              items.map((a) =>
+                a.linkUrl ? (
+                  <Box
+                    as="a"
+                    key={a.id}
+                    href={a.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    transition="colors"
+                    _hover={{ bg: "bpim-overlay/40" }}
+                    className={ITEM_CLASS}
+                  >
+                    <AnnouncementBody
+                      announcement={a}
+                      locale={locale}
+                      showExternalIcon
+                    />
+                  </Box>
+                ) : (
+                  <div key={a.id} className={ITEM_CLASS}>
+                    <AnnouncementBody announcement={a} locale={locale} />
+                  </div>
+                ),
+              )
+            )}
+          </Flex>
+        </PopoverContent>
+      </Box>
     </Popover>
   );
 }
@@ -104,19 +158,36 @@ function AnnouncementBody({
 }) {
   return (
     <>
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-sm font-bold text-bpim-text">{a.title}</h3>
-          <time className="text-xs text-bpim-muted" dateTime={a.publishedAt}>
+      <Flex align="start" justify="between" gap={2}>
+        <Flex minW={0} direction="col" gap={0.5}>
+          <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+            {a.title}
+          </Text>
+          <Text
+            as="time"
+            fontSize="xs"
+            color="bpim-muted"
+            dateTime={a.publishedAt}
+          >
             {new Date(a.publishedAt).toLocaleDateString(locale)}
-          </time>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          {!a.isRead && <span className="h-2 w-2 rounded-full bg-bpim-primary" />}
-          {showExternalIcon && <ExternalLink className="h-3.5 w-3.5 text-bpim-muted" />}
-        </div>
-      </div>
-      <p className="whitespace-pre-line text-xs leading-relaxed text-bpim-muted">{a.body}</p>
+          </Text>
+        </Flex>
+        <Flex shrink={0} align="center" gap={1.5}>
+          {!a.isRead && <Text h={2} w={2} rounded="full" bg="bpim-primary" />}
+          {showExternalIcon && (
+            <Box as={ExternalLink} h={3.5} w={3.5} color="bpim-muted" />
+          )}
+        </Flex>
+      </Flex>
+      <Text
+        as="p"
+        whitespace="pre-line"
+        fontSize="xs"
+        leading="relaxed"
+        color="bpim-muted"
+      >
+        {a.body}
+      </Text>
     </>
   );
 }

@@ -16,6 +16,10 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import DashCard from "@/components/ui/complex/dash-card";
 import Notice from "@/components/ui/complex/notice";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -61,43 +65,66 @@ type PlanCardProps = Omit<(typeof PLANS)[number], "descKey"> & {
 
 const PlanCard = (props: PlanCardProps) => {
   const { t } = useTranslation();
-  const { icon: Icon, label, price, description, color, border, bg, glow } =
-    props;
+  const {
+    icon: Icon,
+    label,
+    price,
+    description,
+    color,
+    border,
+    bg,
+    glow,
+  } = props;
   return (
-    <div
-      className={cn(
-        "relative flex flex-col gap-5 rounded-2xl border p-6 transition-all",
-        border,
-        bg,
-        glow,
-      )}
+    <Flex
+      position="relative"
+      direction="col"
+      gap={5}
+      rounded="2xl"
+      border
+      p={6}
+      transition="all"
+      className={cn(border, bg, glow)}
     >
-      <div className="flex items-start justify-between">
-        <div
-          className={cn(
-            "rounded-xl p-3 bg-bpim-bg/50 border border-current/10",
-            color,
-          )}
+      <Flex align="start" justify="between">
+        <Box
+          rounded="xl"
+          p={3}
+          bg="bpim-bg/50"
+          border
+          borderColor="current/10"
+          className={color}
         >
-          <Icon className="h-6 w-6" />
-        </div>
-        <div className="text-right">
-          <p className="text-2xs font-black uppercase tracking-tighter text-bpim-muted">
+          <Box asChild h={6} w={6}>
+            <Icon />
+          </Box>
+        </Box>
+        <Box textAlign="right">
+          <Text as="p" fontSize="2xs" fontWeight="black" color="bpim-muted">
             {t("support.perMonth")}
-          </p>
-          <p className="text-xl font-black text-bpim-text">¥{price}</p>
-        </div>
-      </div>
+          </Text>
+          <Text as="p" fontSize="xl" fontWeight="black" color="bpim-text">
+            ¥{price}
+          </Text>
+        </Box>
+      </Flex>
 
-      <div className="space-y-1.5">
-        <h3 className="text-lg font-black tracking-tight text-bpim-text">
+      <Flex direction="col" gap={1.5}>
+        <Text as="h3" fontSize="lg" fontWeight="black" color="bpim-text">
           {label}
-        </h3>
-        <p className="text-xs leading-relaxed text-bpim-muted h-12 overflow-hidden">
+        </Text>
+        <Text
+          as="p"
+          fontSize="xs"
+          leading="relaxed"
+          color="bpim-muted"
+          h={12}
+          overflow="hidden"
+        >
           {description}
-        </p>
-      </div>
-    </div>
+        </Text>
+      </Flex>
+    </Flex>
   );
 };
 
@@ -105,158 +132,296 @@ const DonationSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="section-donation" className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bpim-primary/10 text-bpim-primary shadow-inner">
-          <Heart className="h-6 w-6" />
-        </div>
-        <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+    <Flex as="section" id="section-donation" direction="col" gap={6}>
+      <Flex align="center" gap={3}>
+        <Flex
+          h={10}
+          w={10}
+          align="center"
+          justify="center"
+          rounded="xl"
+          bg="bpim-primary/10"
+          color="bpim-primary"
+          shadow="inner"
+        >
+          <Box as={Heart} h={6} w={6} />
+        </Flex>
+        <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
           {t("support.donationSectionTitle")}
-        </h2>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <Grid cols={{ base: 1, md: 3 }} gap={6}>
         {PLANS.map((plan) => (
           <PlanCard key={plan.id} {...plan} description={t(plan.descKey)} />
         ))}
-      </div>
+      </Grid>
 
-      <div className="flex flex-col gap-6">
-        <div className="space-y-3 text-center">
-          <p className="text-xs font-bold text-bpim-muted">
+      <Flex direction="col" gap={6}>
+        <Flex textAlign="center" direction="col" gap={3}>
+          <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
             {t("support.ciEnPayment")}
-          </p>
-          <a
+          </Text>
+          <Flex
+            as="a"
             href={CI_EN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-              "flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-black text-white transition-all active:scale-95",
-              "bg-bpim-primary shadow-lg shadow-bpim-primary/20 hover:brightness-110",
-            )}
+            w="full"
+            align="center"
+            justify="center"
+            gap={2}
+            rounded="xl"
+            py={4}
+            fontSize="sm"
+            fontWeight="black"
+            color="white"
+            transition="all"
+            bg="bpim-primary"
+            shadow="lg"
+            shadowColor="bpim-primary/20"
+            _active={{ scale: 95 }}
+            _hover={{ brightness: 110 }}
           >
             {t("support.ciEnBtn")}
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
+            <Box as={ExternalLink} h={4} w={4} />
+          </Flex>
+        </Flex>
 
-        <DashCard className="p-6 md:p-8">
-          <p className="mb-6 text-xs text-bpim-muted text-center">
-            {t("support.otherMethods")}
-          </p>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                <Bitcoin className="h-4 w-4 text-bpim-primary" />
-                {t("support.crypto")}
-              </div>
-              <div className="space-y-3 font-mono text-xs">
-                {(
-                  [
-                    {
-                      label: "BTC",
-                      address: "bc1qddhvp6qpgkgftsprtysfte73nkvjehpe6gvkx0",
-                    },
-                    {
-                      label: "ERC20",
-                      address: "0x392Cdf04119E320bdCEb3744a354D6CfcCBa7151",
-                    },
-                    {
-                      label: "TRC20",
-                      address: "TNs1aWTK9QaYJV11K1pEYxMCH5eGjV8WDk",
-                    },
-                  ] as const
-                ).map(({ label, address }) => (
-                  <button
-                    key={label}
+        <Box asChild p={{ base: 6, md: 8 }}>
+          <DashCard>
+            <Text
+              as="p"
+              mb={6}
+              fontSize="xs"
+              color="bpim-muted"
+              textAlign="center"
+            >
+              {t("support.otherMethods")}
+            </Text>
+            <Grid gap={8} cols={{ lg: 2 }}>
+              <Flex direction="col" gap={4}>
+                <Flex
+                  align="center"
+                  gap={2}
+                  fontSize="sm"
+                  fontWeight="bold"
+                  color="bpim-text"
+                >
+                  <Box as={Bitcoin} h={4} w={4} color="bpim-primary" />
+                  {t("support.crypto")}
+                </Flex>
+                <Flex fontFamily="mono" fontSize="xs" direction="col" gap={3}>
+                  {(
+                    [
+                      {
+                        label: "BTC",
+                        address: "bc1qddhvp6qpgkgftsprtysfte73nkvjehpe6gvkx0",
+                      },
+                      {
+                        label: "ERC20",
+                        address: "0x392Cdf04119E320bdCEb3744a354D6CfcCBa7151",
+                      },
+                      {
+                        label: "TRC20",
+                        address: "TNs1aWTK9QaYJV11K1pEYxMCH5eGjV8WDk",
+                      },
+                    ] as const
+                  ).map(({ label, address }) => (
+                    <Box
+                      as="button"
+                      key={label}
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(address);
+                        toast.success(
+                          t("support.copyAddress").replace("$label$", label),
+                        );
+                      }}
+                      cursor="pointer"
+                      w="full"
+                      textAlign="left"
+                      rounded="lg"
+                      bg="bpim-bg/50"
+                      p={3}
+                      border
+                      borderColor="bpim-border"
+                      transition="colors"
+                      group
+                      _hover={{
+                        borderColor: "bpim-primary/50",
+                        bg: "bpim-primary/5",
+                      }}
+                    >
+                      <Flex align="center" justify="between" mb={1}>
+                        <Text
+                          as="p"
+                          fontSize="sm"
+                          fontWeight="bold"
+                          color="bpim-muted"
+                        >
+                          {label}
+                        </Text>
+                        <Box
+                          as={Copy}
+                          h={3}
+                          w={3}
+                          color="bpim-muted"
+                          transition="colors"
+                          _groupHover={{ color: "bpim-primary" }}
+                        />
+                      </Flex>
+                      <Text as="p" wordBreak="all" color="bpim-text">
+                        {address}
+                      </Text>
+                    </Box>
+                  ))}
+                </Flex>
+              </Flex>
+
+              <Flex direction="col" gap={6}>
+                <Flex direction="col" gap={4}>
+                  <Flex
+                    align="center"
+                    gap={2}
+                    fontSize="sm"
+                    fontWeight="bold"
+                    color="bpim-text"
+                  >
+                    <Box as={Gift} h={4} w={4} color="bpim-primary" />
+                    <Flex
+                      as="a"
+                      href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      align="center"
+                      gap={1}
+                      underline
+                    >
+                      {t("support.amazonGift")}
+                      <Box
+                        as={ExternalLink}
+                        h={3.5}
+                        w={3.5}
+                        color="bpim-muted"
+                      />
+                    </Flex>
+                  </Flex>
+                  <Box
+                    as="button"
                     type="button"
                     onClick={() => {
-                      navigator.clipboard.writeText(address);
-                      toast.success(
-                        t("support.copyAddress").replace("$label$", label),
-                      );
+                      navigator.clipboard.writeText("msqkn310+bpim@gmail.com");
+                      toast.success(t("support.copyEmail"));
                     }}
-                    className="cursor-pointer w-full text-left rounded-lg bg-bpim-bg/50 p-3 border border-bpim-border hover:border-bpim-primary/50 hover:bg-bpim-primary/5 transition-colors group"
+                    cursor="pointer"
+                    w="full"
+                    textAlign="left"
+                    rounded="lg"
+                    bg="bpim-bg/50"
+                    p={4}
+                    border
+                    borderColor="bpim-border"
+                    transition="colors"
+                    group
+                    _hover={{
+                      borderColor: "bpim-primary/50",
+                      bg: "bpim-primary/5",
+                    }}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-sm font-bold text-bpim-muted uppercase tracking-tighter">
-                        {label}
-                      </p>
-                      <Copy className="h-3 w-3 text-bpim-muted group-hover:text-bpim-primary transition-colors" />
-                    </div>
-                    <p className="break-all text-bpim-text">{address}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
+                    <Flex align="center" justify="between" mb={1}>
+                      <Text
+                        as="p"
+                        fontSize="xs"
+                        color="bpim-muted"
+                        fontWeight="bold"
+                      >
+                        {t("support.toAddress")}
+                      </Text>
+                      <Box
+                        as={Copy}
+                        h={3}
+                        w={3}
+                        color="bpim-muted"
+                        transition="colors"
+                        _groupHover={{ color: "bpim-primary" }}
+                      />
+                    </Flex>
+                    <Text
+                      as="p"
+                      fontSize="sm"
+                      fontWeight="bold"
+                      color="bpim-text"
+                    >
+                      msqkn310+bpim@gmail.com
+                    </Text>
+                  </Box>
+                </Flex>
 
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                  <Gift className="h-4 w-4 text-bpim-primary" />
-                  <a
-                    href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 underline"
-                  >
-                    {t("support.amazonGift")}
-                    <ExternalLink className="h-3.5 w-3.5 text-bpim-muted" />
-                  </a>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText("msqkn310+bpim@gmail.com");
-                    toast.success(t("support.copyEmail"));
-                  }}
-                  className="cursor-pointer w-full text-left rounded-lg bg-bpim-bg/50 p-4 border border-bpim-border hover:border-bpim-primary/50 hover:bg-bpim-primary/5 transition-colors group"
+                <Notice
+                  tone="warning"
+                  icon={AlertCircle}
+                  title={t("support.roleTitle")}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <p className="text-xs text-bpim-muted font-bold tracking-widest uppercase">
-                      {t("support.toAddress")}
-                    </p>
-                    <Copy className="h-3 w-3 text-bpim-muted group-hover:text-bpim-primary transition-colors" />
-                  </div>
-                  <p className="text-sm font-bold text-bpim-text">
-                    msqkn310+bpim@gmail.com
-                  </p>
-                </button>
-              </div>
-
-              <Notice tone="warning" icon={AlertCircle} title={t("support.roleTitle")}>
-                <p className="text-xs leading-relaxed text-bpim-text/80">
-                  {t("support.roleDesc")}
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="https://forms.gle/VfMJpFrKfSJqRYLA8"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
+                  <Text
+                    as="p"
+                    fontSize="xs"
+                    leading="relaxed"
+                    color="bpim-text/80"
                   >
-                    <ExternalLink className="h-3 w-3" /> {t("support.form")}
-                  </a>
-                  <a
-                    href="https://twitter.com/BPIManager"
-                    target="_blank"
-                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
-                  >
-                    <XIcon className="h-3 w-3" /> @BPIManager
-                  </a>
-                  <a
-                    href="mailto:msqkn310+bpim@gmail.com"
-                    className="flex items-center gap-1.5 text-xs font-bold text-bpim-primary hover:underline"
-                  >
-                    <Mail className="h-3 w-3" /> Email
-                  </a>
-                </div>
-              </Notice>
-            </div>
-          </div>
-        </DashCard>
-      </div>
-    </section>
+                    {t("support.roleDesc")}
+                  </Text>
+                  <Flex wrap="wrap" gap={4}>
+                    <Flex
+                      as="a"
+                      href="https://forms.gle/VfMJpFrKfSJqRYLA8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      align="center"
+                      gap={1.5}
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-primary"
+                      _hover={{ underline: true }}
+                    >
+                      <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
+                    </Flex>
+                    <Flex
+                      as="a"
+                      href="https://twitter.com/BPIManager"
+                      target="_blank"
+                      align="center"
+                      gap={1.5}
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-primary"
+                      _hover={{ underline: true }}
+                    >
+                      <Box asChild h={3} w={3}>
+                        <XIcon />
+                      </Box>{" "}
+                      @BPIManager
+                    </Flex>
+                    <Flex
+                      as="a"
+                      href="mailto:msqkn310+bpim@gmail.com"
+                      align="center"
+                      gap={1.5}
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="bpim-primary"
+                      _hover={{ underline: true }}
+                    >
+                      <Box as={Mail} h={3} w={3} /> Email
+                    </Flex>
+                  </Flex>
+                </Notice>
+              </Flex>
+            </Grid>
+          </DashCard>
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 

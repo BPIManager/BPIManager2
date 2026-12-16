@@ -4,6 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 export interface SongParamsInfo {
   /** 現行方式の譜面係数。未設定曲は本番実装のデフォルト値。 */
@@ -37,18 +41,20 @@ const ParamItem = ({
   value: string;
   badge?: string;
 }) => (
-  <div className="flex flex-col gap-0.5 rounded-md bg-bpim-surface-2 p-2">
-    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+  <Flex direction="col" gap={0.5} rounded="md" bg="bpim-surface-2" p={2}>
+    <Flex as="span" align="center" gap={1} fontSize="xs" color="bpim-muted">
       {label}
       <HelpTooltip label={label}>{hint}</HelpTooltip>
       {badge && (
-        <Badge variant="outline" className="ml-auto text-2xs">
-          {badge}
-        </Badge>
+        <Box asChild ml="auto" fontSize="2xs">
+          <Badge variant="outline">{badge}</Badge>
+        </Box>
       )}
-    </span>
-    <span className="font-mono text-sm tabular-nums">{value}</span>
-  </div>
+    </Flex>
+    <Text fontFamily="mono" fontSize="sm" tabularNums>
+      {value}
+    </Text>
+  </Flex>
 );
 
 const Group = ({
@@ -61,10 +67,12 @@ const Group = ({
   children: ReactNode;
 }) => (
   <>
-    <p className={`mb-1 text-xs font-bold ${titleClass}`}>{title}</p>
-    <div className="mb-3 grid grid-cols-2 gap-2 last:mb-0 sm:grid-cols-3">
+    <Text as="p" mb={1} fontSize="xs" fontWeight="bold" className={titleClass}>
+      {title}
+    </Text>
+    <Grid mb={3} cols={{ base: 2, sm: 3 }} gap={2} _last={{ mb: 0 }}>
       {children}
-    </div>
+    </Grid>
   </>
 );
 
@@ -91,9 +99,14 @@ export default function SongParamsPanel({
 
   return (
     <DashCard>
-      <CardHeader className="mb-2" title={t("newBpi.params.title")} />
+      <Box asChild mb={2}>
+        <CardHeader title={t("newBpi.params.title")} />
+      </Box>
 
-      <Group title={t("newBpi.params.group.current")} titleClass="text-bpim-primary">
+      <Group
+        title={t("newBpi.params.group.current")}
+        titleClass="text-bpim-primary"
+      >
         <ParamItem
           label={t("newBpi.params.coef.label")}
           hint={t("newBpi.params.coef.hint")}

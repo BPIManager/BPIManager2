@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const FollowStats = ({
   userId,
@@ -13,33 +14,71 @@ const FollowStats = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div
-      className={cn("flex lg:justify-center items-center gap-5 py-1", className)}
+    <Flex
+      justify={{ lg: "center" }}
+      align="center"
+      gap={5}
+      py={1}
+      className={className}
     >
-      <Link
-        href={`/users/${userId}/following`}
-        className="group flex items-baseline gap-1.5 transition-opacity hover:opacity-80"
+      <Flex
+        asChild
+        group
+        align="baseline"
+        gap={1.5}
+        transition="opacity"
+        _hover={{ opacity: 80 }}
       >
-        <span className="font-mono text-base font-bold text-bpim-text">
-          {follows.following}
-        </span>
-        <span className="text-xs font-bold text-bpim-muted group-hover:text-bpim-text transition-colors">
-          {t("profile.follow.following")}
-        </span>
-      </Link>
+        <Link href={`/users/${userId}/following`}>
+          <Text
+            fontFamily="mono"
+            fontSize="base"
+            fontWeight="bold"
+            color="bpim-text"
+          >
+            {follows.following}
+          </Text>
+          <Text
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-muted"
+            transition="colors"
+            _groupHover={{ color: "bpim-text" }}
+          >
+            {t("profile.follow.following")}
+          </Text>
+        </Link>
+      </Flex>
 
-      <Link
-        href={`/users/${userId}/followers`}
-        className="group flex items-baseline gap-1.5 transition-opacity hover:opacity-80"
+      <Flex
+        asChild
+        group
+        align="baseline"
+        gap={1.5}
+        transition="opacity"
+        _hover={{ opacity: 80 }}
       >
-        <span className="font-mono text-base font-bold text-bpim-text">
-          {follows.followers}
-        </span>
-        <span className="text-xs font-bold text-bpim-muted group-hover:text-bpim-text transition-colors">
-          {t("profile.follow.followers")}
-        </span>
-      </Link>
-    </div>
+        <Link href={`/users/${userId}/followers`}>
+          <Text
+            fontFamily="mono"
+            fontSize="base"
+            fontWeight="bold"
+            color="bpim-text"
+          >
+            {follows.followers}
+          </Text>
+          <Text
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-muted"
+            transition="colors"
+            _groupHover={{ color: "bpim-text" }}
+          >
+            {t("profile.follow.followers")}
+          </Text>
+        </Link>
+      </Flex>
+    </Flex>
   );
 };
 

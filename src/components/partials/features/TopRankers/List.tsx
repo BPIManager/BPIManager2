@@ -14,6 +14,8 @@ import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SongWithScore } from "@/types/songs/score";
 import EmptyState from "@/components/ui/complex/empty-state";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const TopRankersList = ({
   userId,
@@ -59,7 +61,7 @@ const TopRankersList = ({
   }
 
   return (
-    <div className="flex w-full flex-col p-0">
+    <Flex w="full" direction="col" p={0}>
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -75,13 +77,13 @@ const TopRankersList = ({
         <EmptyState size="compact" title={t("topRankers.list.empty")} />
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
           <SongList songs={visibleSongs} onSongSelect={setSelected} />
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -108,7 +110,7 @@ const TopRankersList = ({
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
       />
-    </div>
+    </Flex>
   );
 };
 

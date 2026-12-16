@@ -8,8 +8,10 @@
   Tooltip,
 } from "recharts";
 import { useMemo } from "react";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const RadarDefs = ({
   primaryColor,
@@ -115,76 +117,112 @@ const RadarCustomTooltip = ({
   const hasRival = rivalVal !== undefined;
 
   return (
-    <div className="min-w-40 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold text-bpim-text uppercase">
+    <Box
+      minW={40}
+      rounded="md"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      p={3}
+      shadow="xl"
+    >
+      <Flex direction="col" gap={1}>
+        <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-text">
           {data.category}
-        </p>
-        <div className="my-1 h-px w-full bg-bpim-overlay/60" />
+        </Text>
+        <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
+        <Flex align="center" justify="between">
+          <Flex align="center" gap={2}>
+            <Box h={2} w={2} rounded="full" bg="bpim-primary" />
+            <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
               {labels?.me ?? "YOU"}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="font-mono text-xs font-bold text-bpim-text">
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1}>
+            <Text
+              fontFamily="mono"
+              fontSize="xs"
+              fontWeight="bold"
+              color="bpim-text"
+            >
               {meVal.toFixed(digits)}
-            </span>
+            </Text>
             {data.isMeMax && (
-              <span className="rounded bg-bpim-primary px-1 py-0.5 text-2xs font-bold text-bpim-bg">
+              <Text
+                rounded
+                bg="bpim-primary"
+                px={1}
+                py={0.5}
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-bg"
+              >
                 BEST
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
         {hasRival && (
           <>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-bpim-warning" />
-                <span className="text-xs font-bold text-bpim-warning">
+            <Flex align="center" justify="between">
+              <Flex align="center" gap={2}>
+                <Box h={2} w={2} rounded="full" bg="bpim-warning" />
+                <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
                   {labels?.rival ?? "RIVAL"}
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="font-mono text-xs font-bold text-bpim-text">
+                </Text>
+              </Flex>
+              <Flex align="center" gap={1}>
+                <Text
+                  fontFamily="mono"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color="bpim-text"
+                >
                   {rivalVal.toFixed(digits)}
-                </span>
+                </Text>
                 {data.isRivalMax && (
-                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-2xs font-bold text-bpim-bg">
+                  <Text
+                    rounded
+                    bg="bpim-warning"
+                    px={1}
+                    py={0.5}
+                    fontSize="2xs"
+                    fontWeight="bold"
+                    color="bpim-bg"
+                  >
                     BEST
-                  </span>
+                  </Text>
                 )}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
 
-            <div
-              className={cn(
-                "mt-1 flex w-full justify-center rounded-sm py-0.5",
-                meVal >= rivalVal ? "bg-bpim-success/20" : "bg-bpim-danger/20",
-              )}
+            <Flex
+              mt={1}
+              w="full"
+              justify="center"
+              rounded="sm"
+              py={0.5}
+              bg={meVal >= rivalVal ? "bpim-success/20" : "bpim-danger/20"}
             >
-              <p
-                className={cn(
-                  "text-2xs font-bold",
-                  meVal >= rivalVal ? "text-bpim-success" : "text-bpim-danger",
-                )}
+              <Text
+                as="p"
+                fontSize="2xs"
+                fontWeight="bold"
+                color={meVal >= rivalVal ? "bpim-success" : "bpim-danger"}
               >
                 {labels?.growth
                   ? `${meVal >= rivalVal ? "+" : ""}${(meVal - rivalVal).toFixed(digits)}`
                   : meVal >= rivalVal
                     ? `WIN (+${(meVal - rivalVal).toFixed(2)})`
                     : `LOSE (${(meVal - rivalVal).toFixed(2)})`}
-              </p>
-            </div>
+              </Text>
+            </Flex>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Box>
   );
 };
 
@@ -270,8 +308,10 @@ const RadarSectionChart = ({
   const chartHeight = isMini ? miniHeight : 330;
 
   return (
-    <div
-      className={cn("relative w-full overflow-visible")}
+    <Box
+      position="relative"
+      w="full"
+      overflow="visible"
       style={{ height: chartHeight }}
     >
       <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
@@ -324,7 +364,7 @@ const RadarSectionChart = ({
           )}
         </RadarChart>
       </ResponsiveContainer>
-    </div>
+    </Box>
   );
 };
 

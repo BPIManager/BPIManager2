@@ -2,7 +2,14 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
-import { ChevronLeft, Music, BarChart3, Dumbbell, Layers, AudioWaveform } from "lucide-react";
+import {
+  ChevronLeft,
+  Music,
+  BarChart3,
+  Dumbbell,
+  Layers,
+  AudioWaveform,
+} from "lucide-react";
 import { useSongDetail } from "@/hooks/songs/useSongDetail";
 import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -15,37 +22,49 @@ import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SongDetailContentProps {
   songId: number;
   activeTab: string;
 }
 
-function SongDetailContent({
-  songId,
-  activeTab,
-}: SongDetailContentProps) {
+function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
   const router = useRouter();
   const version = (router.query.version as string) || latestVersion;
 
   const { song, isLoading, isError } = useSongDetail(songId);
-  const { elements, practice, isLoading: isElementsLoading, isError: elementsError } = useSongElements(songId);
+  const {
+    elements,
+    practice,
+    isLoading: isElementsLoading,
+    isError: elementsError,
+  } = useSongElements(songId);
 
   function handleTabChange(tab: string) {
     router.push(`/songs/${songId}/${tab}`);
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center">
-        <Link
-          href="/songs"
-          className="flex items-center gap-1 text-xs text-bpim-muted hover:text-bpim-text transition-colors"
+    <Flex direction="col" gap={4}>
+      <Flex align="center">
+        <Flex
+          asChild
+          align="center"
+          gap={1}
+          fontSize="xs"
+          color="bpim-muted"
+          transition="colors"
+          _hover={{ color: "bpim-text" }}
         >
-          <ChevronLeft className="h-3 w-3" />
-          楽曲一覧
-        </Link>
-      </div>
+          <Link href="/songs">
+            <Box as={ChevronLeft} h={3} w={3} />
+            楽曲一覧
+          </Link>
+        </Flex>
+      </Flex>
 
       {isLoading ? (
         <SongDetailSkeleton />
@@ -89,7 +108,20 @@ function SongDetailContent({
             </TabsContent>
 
             <TabsContent value="practice">
-              {elementsError ? <FetchErrorState error={elementsError} className="min-h-64" /> : isElementsLoading ? <SectionLoader className="py-8" /> : <SongPractice practice={practice} level={song.difficultyLevel} />}
+              {elementsError ? (
+                <Box asChild minH={64}>
+                  <FetchErrorState error={elementsError} />
+                </Box>
+              ) : isElementsLoading ? (
+                <Box asChild py={8}>
+                  <SectionLoader />
+                </Box>
+              ) : (
+                <SongPractice
+                  practice={practice}
+                  level={song.difficultyLevel}
+                />
+              )}
             </TabsContent>
 
             <TabsContent value="pattern">
@@ -98,12 +130,14 @@ function SongDetailContent({
           </Tabs>
         </>
       ) : (
-        <div className="flex flex-col items-center gap-3 py-16 text-bpim-muted">
-          <Music className="h-10 w-10 opacity-30" />
-          <p className="text-sm">楽曲が見つかりませんでした</p>
-        </div>
+        <Flex direction="col" align="center" gap={3} py={16} color="bpim-muted">
+          <Box as={Music} h={10} w={10} opacity={30} />
+          <Text as="p" fontSize="sm">
+            楽曲が見つかりませんでした
+          </Text>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 }
 

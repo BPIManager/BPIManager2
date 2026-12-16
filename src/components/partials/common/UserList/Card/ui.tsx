@@ -6,11 +6,13 @@ import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
 import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const UserRecommendationCard = ({
   user,
@@ -52,107 +54,185 @@ const UserRecommendationCard = ({
   const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <button
+    <Flex
+      as="button"
       onClick={onClick}
-      className={cn(
-        "group relative flex w-full flex-row items-stretch justify-between gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        user.role
-          ? cn(
-              "bg-bpim-bg/80 hover:bg-bpim-surface-2/90",
-              getRoleCardStyle(user.role),
-            )
-          : "border-bpim-border bg-bpim-bg/80 hover:border-bpim-border hover:bg-bpim-surface-2/90",
-      )}
+      group
+      position="relative"
+      w="full"
+      direction="row"
+      align="stretch"
+      justify="between"
+      gap={{ base: 3, md: 6 }}
+      overflow="hidden"
+      rounded="2xl"
+      border
+      p={{ base: 3, md: 5 }}
+      textAlign="left"
+      transition="all"
+      duration={300}
+      bg="bpim-bg/80"
+      borderColor={!user.role ? "bpim-border" : undefined}
+      _hover={{
+        translateY: -1,
+        bg: "bpim-surface-2/90",
+        borderColor: !user.role ? "bpim-border" : undefined,
+      }}
+      className={user.role ? getRoleCardStyle(user.role) : undefined}
     >
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 opacity-80"
+      <Box
+        position="absolute"
+        left={0}
+        top={0}
+        bottom={0}
+        w={1}
+        opacity={80}
         style={{ backgroundColor: getBpiColorStyle(user.totalBpi).bg }}
       />
       {RoleIcon && (
-        <RoleIcon
-          className={cn(
-            "absolute bottom-2 right-2 h-16 w-16 opacity-[0.07] pointer-events-none",
-            roleIcon!.color,
-          )}
-        />
+        <Box
+          asChild
+          position="absolute"
+          bottom={2}
+          right={2}
+          h={16}
+          w={16}
+          opacity="[0.07]"
+          pointerEvents="none"
+        >
+          <RoleIcon className={roleIcon!.color} />
+        </Box>
       )}
 
-      <div className="flex flex-1 flex-col gap-2 py-1 min-w-0 md:gap-4">
-        <div className="flex w-full items-center gap-2 md:gap-3">
-          <Avatar className="h-8 w-8 border-2 border-bpim-border md:h-12 md:w-12">
-            <AvatarImage src={user.profileImage ?? ""} />
-            <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
-          </Avatar>
+      <Flex flex={1} direction="col" gap={{ base: 2, md: 4 }} py={1} minW={0}>
+        <Flex w="full" align="center" gap={{ base: 2, md: 3 }}>
+          <Box
+            asChild
+            h={{ base: 8, md: 12 }}
+            w={{ base: 8, md: 12 }}
+            border={2}
+            borderColor="bpim-border"
+          >
+            <Avatar>
+              <AvatarImage src={user.profileImage ?? ""} />
+              <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
+            </Avatar>
+          </Box>
 
-          <div className="flex flex-1 flex-col gap-0 min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-xs font-bold text-bpim-text tracking-tight md:text-base">
+          <Flex flex={1} direction="col" gap={0} minW={0}>
+            <Flex align="center" gap={1.5} minW={0}>
+              <Text
+                truncate
+                fontSize={{ base: "xs", md: "base" }}
+                fontWeight="bold"
+                color="bpim-text"
+              >
                 {user.userName}
-              </span>
+              </Text>
               {user.role && <RoleBadge {...user.role} />}
-            </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
+            </Flex>
+            <Flex align="center" gap={1.5} wrap="wrap">
               <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-              <span className="font-mono text-2xs text-bpim-muted md:text-xs">
+              <Text
+                fontFamily="mono"
+                fontSize={{ base: "2xs", md: "xs" }}
+                color="bpim-muted"
+              >
                 ID: {formatIIDXId(user.iidxId)}
-              </span>
-            </div>
-            <span className="text-2xs text-bpim-muted md:text-xs">
-              {t("common.lastUpdated")}{timeAgo}
-            </span>
-          </div>
-        </div>
+              </Text>
+            </Flex>
+            <Text fontSize={{ base: "2xs", md: "xs" }} color="bpim-muted">
+              {t("common.lastUpdated")}
+              {timeAgo}
+            </Text>
+          </Flex>
+        </Flex>
 
         <div>
-          <span
-            className={cn(
-              "block text-2xs font-bold tracking-wider mb-0.5",
-              isTotalBpi ? "text-bpim-muted" : "text-bpim-primary",
-            )}
+          <Text
+            display="block"
+            fontSize="2xs"
+            fontWeight="bold"
+            mb={0.5}
+            color={isTotalBpi ? "bpim-muted" : "bpim-primary"}
           >
             {displayLabel}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-lg font-bold text-bpim-text md:text-2xl leading-none">
+          </Text>
+          <Flex align="baseline" gap={1.5}>
+            <Text
+              fontFamily="mono"
+              fontSize={{ base: "lg", md: "2xl" }}
+              fontWeight="bold"
+              color="bpim-text"
+              leading="none"
+            >
               {displayValue.toFixed(2)}
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-0.5 pb-0.5",
-                isTarget ? "text-bpim-warning" : "text-bpim-primary",
-              )}
+            </Text>
+            <Flex
+              align="center"
+              gap={0.5}
+              pb={0.5}
+              color={isTarget ? "bpim-warning" : "bpim-primary"}
             >
               {isTarget ? (
-                <TrendingUp className="h-2.5 w-2.5" />
+                <Box as={TrendingUp} h={2.5} w={2.5} />
               ) : (
-                <TrendingDown className="h-2.5 w-2.5" />
+                <Box as={TrendingDown} h={2.5} w={2.5} />
               )}
-              <span className="font-mono text-2xs font-bold md:text-xs">
+              <Text
+                fontFamily="mono"
+                fontSize={{ base: "2xs", md: "xs" }}
+                fontWeight="bold"
+              >
                 {isTarget ? "+" : ""}
                 {diff.toFixed(2)}
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Flex>
+          </Flex>
         </div>
 
-        <div className="w-full">
-          <span className="block text-2xs font-bold tracking-wider text-bpim-muted mb-0.5">
+        <Box w="full">
+          <Text
+            display="block"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-muted"
+            mb={0.5}
+          >
             COMMENT
-          </span>
-          <p className="line-clamp-1 text-2xs leading-relaxed text-bpim-muted md:line-clamp-2 md:text-xs">
+          </Text>
+          <Text
+            as="p"
+            lineClamp={{ base: 1, md: 2 }}
+            fontSize={{ base: "2xs", md: "xs" }}
+            leading="relaxed"
+            color="bpim-muted"
+          >
             {user.profileText || "-"}
-          </p>
-        </div>
-      </div>
+          </Text>
+        </Box>
+      </Flex>
 
-      <div className="flex h-25 w-25 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-30 sm:w-30 md:h-35 md:w-35">
+      <Flex
+        h={{ base: 25, sm: 30, md: 35 }}
+        w={{ base: 25, sm: 30, md: 35 }}
+        shrink={0}
+        self="center"
+        align="center"
+        justify="center"
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-bg/40"
+        p={1}
+      >
         <RadarSectionChart
           data={viewerRadar}
           rivalData={user.radar}
           isMini={true}
         />
-      </div>
-    </button>
+      </Flex>
+    </Flex>
   );
 };
 

@@ -14,7 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RANK_TABLE } from "@/constants/iidx/rankBorders";
 import { CustomGoalConfig } from "@/types/metrics/aaa";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },
@@ -39,12 +41,7 @@ interface Props {
   onSave: (config: CustomGoalConfig) => void;
 }
 
-const CustomGoalModal = ({
-  open,
-  onOpenChange,
-  initial,
-  onSave,
-}: Props) => {
+const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
   const [selection, setSelection] = useState<Selection>(toSelection(initial));
   const [offsetDir, setOffsetDir] = useState<"+" | "-">(() =>
     initial?.type === "djRank" && initial.offset < 0 ? "-" : "+",
@@ -98,55 +95,90 @@ const CustomGoalModal = ({
         </Button>
       }
     >
-        <div className="flex flex-col gap-1.5">
-          {MODAL_RANKS.map((rank) => {
-            const isSelected = selection === rank.label;
-            return (
-              <label
-                key={rank.label}
-                className={cn(
-                  "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-                  isSelected
-                    ? "border-bpim-primary bg-bpim-primary/10"
-                    : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/40",
-                )}
-              >
+      <Flex direction="col" gap={1.5}>
+        {MODAL_RANKS.map((rank) => {
+          const isSelected = selection === rank.label;
+          return (
+            <Flex
+              as="label"
+              key={rank.label}
+              cursor="pointer"
+              align="center"
+              gap={3}
+              rounded="lg"
+              border
+              px={3}
+              py={2.5}
+              transition="colors"
+              borderColor={isSelected ? "bpim-primary" : "bpim-border"}
+              bg={isSelected ? "bpim-primary/10" : "bpim-surface"}
+              _hover={{
+                borderColor: isSelected ? undefined : "bpim-primary/40",
+              }}
+            >
+              <Box asChild accent="bpim-primary">
                 <input
                   type="radio"
                   name="custom-goal"
                   value={rank.label}
                   checked={isSelected}
                   onChange={() => setSelection(rank.label as Selection)}
-                  className="accent-bpim-primary"
                 />
-                <span className="w-12 text-sm font-black text-bpim-text">
-                  {rank.label}
-                </span>
-                <span className="w-12 font-mono text-2xs text-bpim-muted">
-                  {Math.round(rank.ratio * 1000) / 10}%
-                </span>
-                <div
-                  className={cn(
-                    "ml-auto flex items-center gap-1.5 transition-opacity",
-                    !isSelected && "pointer-events-none opacity-30",
-                  )}
+              </Box>
+              <Text w={12} fontSize="sm" fontWeight="black" color="bpim-text">
+                {rank.label}
+              </Text>
+              <Text w={12} fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                {Math.round(rank.ratio * 1000) / 10}%
+              </Text>
+              <Flex
+                ml="auto"
+                align="center"
+                gap={1.5}
+                transition="opacity"
+                pointerEvents={!isSelected ? "none" : undefined}
+                opacity={!isSelected ? 30 : undefined}
+              >
+                <Select
+                  value={offsetDir}
+                  onValueChange={(v) => setOffsetDir(v as "+" | "-")}
                 >
-                  <Select
-                    value={offsetDir}
-                    onValueChange={(v) => setOffsetDir(v as "+" | "-")}
+                  <Box
+                    asChild
+                    h={7}
+                    w={14}
+                    borderColor="bpim-border"
+                    bg="bpim-bg/30"
+                    fontSize="xs"
+                    color="bpim-text"
+                    _focus={{ ringColor: "blue-500" }}
                   >
-                    <SelectTrigger className="h-7 w-14 border-bpim-border bg-bpim-bg/30 text-xs text-bpim-text focus:ring-blue-500">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="border-bpim-border bg-bpim-bg">
-                      <SelectItem value="+" className="text-xs font-mono">
-                        +
-                      </SelectItem>
-                      <SelectItem value="-" className="text-xs font-mono">
-                        -
-                      </SelectItem>
+                  </Box>
+                  <Box asChild borderColor="bpim-border" bg="bpim-bg">
+                    <SelectContent>
+                      <Box asChild fontSize="xs" fontFamily="mono">
+                        <SelectItem value="+">+</SelectItem>
+                      </Box>
+                      <Box asChild fontSize="xs" fontFamily="mono">
+                        <SelectItem value="-">-</SelectItem>
+                      </Box>
                     </SelectContent>
-                  </Select>
+                  </Box>
+                </Select>
+                <Box
+                  asChild
+                  h={7}
+                  w={20}
+                  borderColor="bpim-border"
+                  bg="bpim-bg/20"
+                  fontSize="xs"
+                  color="bpim-text"
+                  _placeholder={{ color: "bpim-muted" }}
+                  _focusVisible={{ ringColor: "blue-500" }}
+                >
                   <Input
                     type="number"
                     min={0}
@@ -158,38 +190,70 @@ const CustomGoalModal = ({
                       setSelection(rank.label as Selection);
                       setOffsetInput(e.target.value);
                     }}
-                    className="h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
                   />
-                  <span className="text-2xs text-bpim-muted">pt</span>
-                </div>
-              </label>
-            );
-          })}
+                </Box>
+                <Text fontSize="2xs" color="bpim-muted">
+                  pt
+                </Text>
+              </Flex>
+            </Flex>
+          );
+        })}
 
-          <label
-            className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
-              selection === "percentage"
-                ? "border-bpim-primary bg-bpim-primary/10"
-                : "border-bpim-border bg-bpim-surface hover:border-bpim-primary/40",
-            )}
-          >
+        <Flex
+          as="label"
+          cursor="pointer"
+          align="center"
+          gap={3}
+          rounded="lg"
+          border
+          px={3}
+          py={2.5}
+          transition="colors"
+          borderColor={
+            selection === "percentage" ? "bpim-primary" : "bpim-border"
+          }
+          bg={selection === "percentage" ? "bpim-primary/10" : "bpim-surface"}
+          _hover={{
+            borderColor:
+              selection === "percentage" ? undefined : "bpim-primary/40",
+          }}
+        >
+          <Box asChild accent="bpim-primary">
             <input
               type="radio"
               name="custom-goal"
               value="percentage"
               checked={selection === "percentage"}
               onChange={() => setSelection("percentage")}
-              className="accent-bpim-primary"
             />
-            <span className="flex-1 text-sm font-black text-bpim-text">
-              スコアレート
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-1.5 transition-opacity",
-                selection !== "percentage" && "pointer-events-none opacity-30",
-              )}
+          </Box>
+          <Text flex={1} fontSize="sm" fontWeight="black" color="bpim-text">
+            スコアレート
+          </Text>
+          <Flex
+            align="center"
+            gap={1.5}
+            transition="opacity"
+            pointerEvents={selection !== "percentage" ? "none" : undefined}
+            opacity={selection !== "percentage" ? 30 : undefined}
+          >
+            <Box
+              asChild
+              h={7}
+              w={20}
+              borderColor={
+                selection === "percentage" &&
+                !percentageValid &&
+                percentageInput !== ""
+                  ? "bpim-danger"
+                  : "bpim-border"
+              }
+              bg="bpim-bg/20"
+              fontSize="xs"
+              color="bpim-text"
+              _placeholder={{ color: "bpim-muted" }}
+              _focusVisible={{ ringColor: "blue-500" }}
             >
               <Input
                 type="number"
@@ -203,18 +267,14 @@ const CustomGoalModal = ({
                   setSelection("percentage");
                   setPercentageInput(e.target.value);
                 }}
-                className={cn(
-                  "h-7 w-20 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500",
-                  selection === "percentage" &&
-                    !percentageValid &&
-                    percentageInput !== "" &&
-                    "border-bpim-danger",
-                )}
               />
-              <Label className="text-2xs text-bpim-muted">%</Label>
-            </div>
-          </label>
-        </div>
+            </Box>
+            <Box asChild fontSize="2xs" color="bpim-muted">
+              <Label>%</Label>
+            </Box>
+          </Flex>
+        </Flex>
+      </Flex>
     </ResponsiveSheet>
   );
 };

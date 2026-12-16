@@ -3,7 +3,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 function tooltipHeader(
   label: string,
@@ -88,12 +90,16 @@ const ChartBarUnit = ({
   return (
     <Tooltip open={open} onOpenChange={onOpenChange}>
       <TooltipTrigger asChild>
-        <div
+        <Flex
           ref={maxRef}
-          className={cn(
-            "flex h-45 cursor-default flex-col items-stretch gap-0",
-            dense ? "min-w-1 flex-1" : "min-w-0 max-w-15 flex-1",
-          )}
+          h={45}
+          cursor="default"
+          direction="col"
+          align="stretch"
+          gap={0}
+          minW={dense ? 1 : 0}
+          flex={1}
+          maxW={dense ? undefined : 15}
           // 操作ボタンがある場合、ホバー外れの判定は Radix（ツールチップ内へ移動可能）に任せる
           onMouseEnter={() => onOpenChange(true)}
           onMouseLeave={action ? undefined : () => onOpenChange(false)}
@@ -103,30 +109,51 @@ const ChartBarUnit = ({
             if (action) onOpenChange(true);
           }}
         >
-          <div className="relative h-37.5 w-full">
-            <div
-              className={cn(
-                "absolute bottom-6.25 left-0 right-0 flex h-25 items-end justify-center",
-                hasRival ? "gap-0.5" : "gap-0",
-              )}
+          <Box position="relative" h={37.5} w="full">
+            <Flex
+              position="absolute"
+              bottom={6.25}
+              left={0}
+              right={0}
+              h={25}
+              align="end"
+              justify="center"
+              gap={hasRival ? 0.5 : 0}
             >
-              <div className="relative flex h-full flex-1 min-w-0 flex-col justify-end">
+              <Flex
+                position="relative"
+                h="full"
+                flex={1}
+                minW={0}
+                direction="col"
+                justify="end"
+              >
                 {showCount && (
-                  <span
-                    className={cn(
-                      "whitespace-nowrap text-2xs font-bold text-bpim-primary",
-                      myCount > 0 ? "visible" : "hidden",
-                      hasRival
-                        ? "absolute bottom-[calc(100%+2px)] left-1/2 -translate-x-1/2"
-                        : "relative mb-0.5 w-full text-center",
-                    )}
+                  <Text
+                    whitespace="nowrap"
+                    fontSize="2xs"
+                    fontWeight="bold"
+                    color="bpim-primary"
+                    visibility={myCount > 0 ? "visible" : undefined}
+                    display={myCount > 0 ? undefined : "hidden"}
+                    position={hasRival ? "absolute" : "relative"}
+                    bottom={hasRival ? "[calc(100%+2px)]" : undefined}
+                    left={hasRival ? "1/2" : undefined}
+                    translateX={hasRival ? "-1/2" : undefined}
+                    mb={hasRival ? undefined : 0.5}
+                    w={hasRival ? undefined : "full"}
+                    textAlign={hasRival ? undefined : "center"}
                   >
                     {myCount}
-                  </span>
+                  </Text>
                 )}
-                <div
+                <Box
                   data-capture-no-anim=""
-                  className="w-full origin-bottom rounded-t-xs opacity-90 animate-[bounceGrow_0.6s_ease-out_both]"
+                  w="full"
+                  origin="bottom"
+                  roundedT="xs"
+                  opacity={90}
+                  animate="[bounceGrow_0.6s_ease-out_both]"
                   style={{
                     height: myHeight,
                     backgroundColor: color,
@@ -134,13 +161,24 @@ const ChartBarUnit = ({
                     animationDelay: animDelay,
                   }}
                 />
-              </div>
+              </Flex>
 
               {hasRival && (
-                <div className="relative flex h-full flex-1 min-w-0 flex-col justify-end">
-                  <div
+                <Flex
+                  position="relative"
+                  h="full"
+                  flex={1}
+                  minW={0}
+                  direction="col"
+                  justify="end"
+                >
+                  <Box
                     data-capture-no-anim=""
-                    className="w-full origin-bottom rounded-t-xs opacity-45 animate-[bounceGrow_0.6s_ease-out_both]"
+                    w="full"
+                    origin="bottom"
+                    roundedT="xs"
+                    opacity={45}
+                    animate="[bounceGrow_0.6s_ease-out_both]"
                     style={{
                       height: rivalHeight,
                       backgroundColor: color,
@@ -148,52 +186,78 @@ const ChartBarUnit = ({
                       animationDelay: animDelay,
                     }}
                   />
-                </div>
+                </Flex>
               )}
-            </div>
+            </Flex>
 
             {hasRival && showCount && (
-              <span
-                className={cn(
-                  "absolute bottom-1.25 left-1/2 -translate-x-1/2 whitespace-nowrap text-2xs font-bold text-bpim-warning",
-                  rivalCount! > 0 ? "visible" : "hidden",
-                )}
+              <Text
+                position="absolute"
+                bottom={1.25}
+                left="1/2"
+                translateX="-1/2"
+                whitespace="nowrap"
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-warning"
+                visibility={rivalCount! > 0 ? "visible" : undefined}
+                display={rivalCount! > 0 ? undefined : "hidden"}
               >
                 {rivalCount}
-              </span>
+              </Text>
             )}
-          </div>
+          </Box>
 
-          <div className="h-px w-full bg-bpim-overlay/60" />
-          <div className="flex h-7.5 justify-center">
+          <Box h="px" w="full" bg="bpim-overlay/60" />
+          <Flex h={7.5} justify="center">
             {showLabel && (
-              <span className="mt-2 whitespace-nowrap text-2xs font-bold text-bpim-muted">
+              <Text
+                mt={2}
+                whitespace="nowrap"
+                fontSize="2xs"
+                fontWeight="bold"
+                color="bpim-muted"
+              >
                 {axisLabel ?? label}
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
       </TooltipTrigger>
-      <TooltipContent side="top" className="flex flex-col gap-0.5">
-        <span className="font-bold">{displayLabel ?? tooltipHeader(label, step, unit)}</span>
-        <span style={{ color: primaryColor }}>
-          {myName}: {myCount}
-        </span>
-        {hasRival && (
-          <span style={{ color: warningColor }}>
-            {rivalName}: {rivalCount}
+      <Flex asChild direction="col" gap={0.5}>
+        <TooltipContent side="top">
+          <Text fontWeight="bold">
+            {displayLabel ?? tooltipHeader(label, step, unit)}
+          </Text>
+          <span style={{ color: primaryColor }}>
+            {myName}: {myCount}
           </span>
-        )}
-        {action && (
-          <button
-            type="button"
-            onClick={action.onClick}
-            className="mt-1 rounded-md bg-bpim-primary px-2 py-1 text-xs font-bold text-white transition-colors hover:bg-bpim-primary/80"
-          >
-            {action.label}
-          </button>
-        )}
-      </TooltipContent>
+          {hasRival && (
+            <span style={{ color: warningColor }}>
+              {rivalName}: {rivalCount}
+            </span>
+          )}
+          {action && (
+            <Box
+              as="button"
+              type="button"
+              onClick={action.onClick}
+              mt={1}
+              rounded="md"
+              bg="bpim-primary"
+              px={2}
+              py={1}
+              fontSize="xs"
+              fontWeight="bold"
+              color="white"
+              transition="colors"
+              _hover={{ bg: "bpim-primary/80" }}
+            >
+              {action.label}
+            </Box>
+          )}
+        </TooltipContent>
+      </Flex>
     </Tooltip>
   );
 };

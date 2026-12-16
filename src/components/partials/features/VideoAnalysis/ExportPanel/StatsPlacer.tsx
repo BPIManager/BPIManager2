@@ -6,10 +6,18 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useVideoFrame } from "@/hooks/videoAnalysis/useVideoFrame";
 import { autoStatsRect } from "@/lib/videoAnalysis/export/overlay/stats";
 import { bgaOf } from "@/lib/videoAnalysis/export/plan";
-import { gripAt, gripCursor, resizeTo, type Grip } from "@/lib/videoAnalysis/export/statsPlace";
-import { cn } from "@/lib/utils";
+import {
+  gripAt,
+  gripCursor,
+  resizeTo,
+  type Grip,
+} from "@/lib/videoAnalysis/export/statsPlace";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { Rect, ScanResult } from "@/types/videoAnalysis/video";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = {
   file: File;
@@ -35,7 +43,14 @@ const HANDLE = 12;
  * 統計のパネルを置く位置と大きさを、動画のフレームの上で決める。
  * 枠の中をドラッグするか矢印キーで動かし、辺・角をドラッグするかスライダーで大きさを変える（縦横比は保つ）
  */
-export default function StatsPlacer({ file, scan, result, value, onChange, disabled }: Props) {
+export default function StatsPlacer({
+  file,
+  scan,
+  result,
+  value,
+  onChange,
+  disabled,
+}: Props) {
   const { t, tFormat } = useTranslation();
   const { s, dx, dy } = scan.layout.transform;
   const auto = useMemo(() => autoStatsRect(bgaOf(scan)), [scan]);
@@ -46,12 +61,17 @@ export default function StatsPlacer({ file, scan, result, value, onChange, disab
   const timeMs = useMemo(() => {
     const { chart, analysis } = result;
     const mid = chart.notes[chart.notes.length >> 1];
-    return mid ? posToMs(chart.tempo, mid.abs) + analysis.offsetMs : scan.durationMs / 2;
+    return mid
+      ? posToMs(chart.tempo, mid.abs) + analysis.offsetMs
+      : scan.durationMs / 2;
   }, [result, scan.durationMs]);
   const frame = useVideoFrame(file, timeMs);
 
   // 動画の画面全体（基準の座標）。枠はこの中に収める
-  const bounds = useMemo(() => ({ x: -dx / s, y: -dy / s, w: scan.width / s, h: scan.height / s }), [dx, dy, s, scan.width, scan.height]);
+  const bounds = useMemo(
+    () => ({ x: -dx / s, y: -dy / s, w: scan.width / s, h: scan.height / s }),
+    [dx, dy, s, scan.width, scan.height],
+  );
   const clamp = useCallback(
     (r: Rect): Rect => ({
       ...r,
@@ -86,7 +106,12 @@ export default function StatsPlacer({ file, scan, result, value, onChange, disab
     ctx.textBaseline = "top";
     ctx.fillText(t("videoAnalysis.export.place.label"), x + 12, y + 12);
     ctx.fillStyle = "#3b82f6";
-    for (const [hx, hy] of [[x, y], [x + rect.w * k, y], [x, y + rect.h * k], [x + rect.w * k, y + rect.h * k]] as const)
+    for (const [hx, hy] of [
+      [x, y],
+      [x + rect.w * k, y],
+      [x, y + rect.h * k],
+      [x + rect.w * k, y + rect.h * k],
+    ] as const)
       ctx.fillRect(hx - HANDLE / 2, hy - HANDLE / 2, HANDLE, HANDLE);
   }, [frame, rect, s, dx, dy, width, height, t]);
 
@@ -95,9 +120,15 @@ export default function StatsPlacer({ file, scan, result, value, onChange, disab
     const r = e.currentTarget.getBoundingClientRect();
     const vx = ((e.clientX - r.left) / r.width) * scan.width;
     const vy = ((e.clientY - r.top) / r.height) * scan.height;
-    return { x: (vx - dx) / s, y: (vy - dy) / s, tol: (GRIP_PX * scan.width) / (r.width * s) };
+    return {
+      x: (vx - dx) / s,
+      y: (vy - dy) / s,
+      tol: (GRIP_PX * scan.width) / (r.width * s),
+    };
   };
-  const drag = useRef<{ grip: Grip; x: number; y: number; base: Rect } | null>(null);
+  const drag = useRef<{ grip: Grip; x: number; y: number; base: Rect } | null>(
+    null,
+  );
   const [hover, setHover] = useState<Grip | null>(null);
 
   const resize = (p: number) => {
@@ -106,78 +137,133 @@ export default function StatsPlacer({ file, scan, result, value, onChange, disab
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-bpim-surface-2 p-3">
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold">{t("videoAnalysis.export.place.title")}</p>
-        <p className="text-xs text-bpim-muted">{t("videoAnalysis.export.place.desc")}</p>
-      </div>
-      <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <canvas
-          ref={canvasRef}
-          width={width}
-          height={height}
-          tabIndex={disabled ? -1 : 0}
-          role="img"
-          aria-label={t("videoAnalysis.export.place.canvas")}
-          className={cn(
-            "w-full touch-none rounded-lg bg-black outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary",
-            disabled && "opacity-60",
-          )}
-          style={{ cursor: disabled ? "default" : gripCursor(hover) }}
-          onPointerDown={(e) => {
-            if (disabled) return;
-            const p = toRef(e);
-            const grip = gripAt(rect, p, p.tol);
-            if (!grip) return;
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = { grip, x: p.x, y: p.y, base: rect };
-          }}
-          onPointerMove={(e) => {
-            const d = drag.current;
-            const p = toRef(e);
-            if (!d) {
-              const g = disabled ? null : gripAt(rect, p, p.tol);
-              if (g !== hover) setHover(g);
-              return;
-            }
-            if (d.grip === "move") onChange(clamp({ ...d.base, x: d.base.x + p.x - d.x, y: d.base.y + p.y - d.y }));
-            else onChange(resizeTo(d.base, d.grip, p, (auto.w * SIZES.min) / 100, (auto.w * SIZES.max) / 100, bounds));
-          }}
-          onPointerUp={() => (drag.current = null)}
-          onPointerCancel={() => (drag.current = null)}
-          onPointerLeave={() => setHover(null)}
-          onKeyDown={(e) => {
-            if (disabled) return;
-            const step: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-            const d = step[e.key];
-            if (!d) return;
-            e.preventDefault();
-            onChange(clamp({ ...rect, x: rect.x + d[0] * KEY_STEP, y: rect.y + d[1] * KEY_STEP }));
-          }}
-        />
-        <div className="flex min-w-0 flex-col gap-4">
-          <label className="flex flex-col gap-2 text-xs">
-            <span className="flex items-center justify-between gap-2">
-              <span className="text-bpim-muted">{t("videoAnalysis.export.place.size")}</span>
-              <span className="font-mono tabular-nums">{tFormat("videoAnalysis.export.place.percent", { n: percent })}</span>
-            </span>
-            <input
-              type="range"
-              min={SIZES.min}
-              max={SIZES.max}
-              step={SIZES.step}
-              value={percent}
-              disabled={disabled}
-              onChange={(e) => resize(Number(e.target.value))}
-              className="w-full accent-bpim-primary"
-            />
-          </label>
-          <Button variant="ghost" size="sm" className="self-start" disabled={disabled || value === null} onClick={() => onChange(null)}>
-            <RotateCcw aria-hidden />
-            {t("videoAnalysis.export.place.reset")}
-          </Button>
-        </div>
-      </div>
-    </div>
+    <Flex direction="col" gap={3} rounded="xl" bg="bpim-surface-2" p={3}>
+      <Flex direction="col" gap={1}>
+        <Text as="p" fontSize="xs" fontWeight="bold">
+          {t("videoAnalysis.export.place.title")}
+        </Text>
+        <Text as="p" fontSize="xs" color="bpim-muted">
+          {t("videoAnalysis.export.place.desc")}
+        </Text>
+      </Flex>
+      <Grid
+        align="start"
+        gap={4}
+        cols={{ sm: "[minmax(0,2fr)_minmax(0,1fr)]" }}
+      >
+        <Box
+          asChild
+          w="full"
+          touch="none"
+          rounded="lg"
+          bg="black"
+          outline="none"
+          opacity={disabled ? 60 : undefined}
+          _focusVisible={{ ring: 2, ringColor: "bpim-primary" }}
+        >
+          <canvas
+            ref={canvasRef}
+            width={width}
+            height={height}
+            tabIndex={disabled ? -1 : 0}
+            role="img"
+            aria-label={t("videoAnalysis.export.place.canvas")}
+            style={{ cursor: disabled ? "default" : gripCursor(hover) }}
+            onPointerDown={(e) => {
+              if (disabled) return;
+              const p = toRef(e);
+              const grip = gripAt(rect, p, p.tol);
+              if (!grip) return;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              drag.current = { grip, x: p.x, y: p.y, base: rect };
+            }}
+            onPointerMove={(e) => {
+              const d = drag.current;
+              const p = toRef(e);
+              if (!d) {
+                const g = disabled ? null : gripAt(rect, p, p.tol);
+                if (g !== hover) setHover(g);
+                return;
+              }
+              if (d.grip === "move")
+                onChange(
+                  clamp({
+                    ...d.base,
+                    x: d.base.x + p.x - d.x,
+                    y: d.base.y + p.y - d.y,
+                  }),
+                );
+              else
+                onChange(
+                  resizeTo(
+                    d.base,
+                    d.grip,
+                    p,
+                    (auto.w * SIZES.min) / 100,
+                    (auto.w * SIZES.max) / 100,
+                    bounds,
+                  ),
+                );
+            }}
+            onPointerUp={() => (drag.current = null)}
+            onPointerCancel={() => (drag.current = null)}
+            onPointerLeave={() => setHover(null)}
+            onKeyDown={(e) => {
+              if (disabled) return;
+              const step: Record<string, [number, number]> = {
+                ArrowLeft: [-1, 0],
+                ArrowRight: [1, 0],
+                ArrowUp: [0, -1],
+                ArrowDown: [0, 1],
+              };
+              const d = step[e.key];
+              if (!d) return;
+              e.preventDefault();
+              onChange(
+                clamp({
+                  ...rect,
+                  x: rect.x + d[0] * KEY_STEP,
+                  y: rect.y + d[1] * KEY_STEP,
+                }),
+              );
+            }}
+          />
+        </Box>
+        <Flex minW={0} direction="col" gap={4}>
+          <Flex as="label" direction="col" gap={2} fontSize="xs">
+            <Flex as="span" align="center" justify="between" gap={2}>
+              <Text color="bpim-muted">
+                {t("videoAnalysis.export.place.size")}
+              </Text>
+              <Text fontFamily="mono" tabularNums>
+                {tFormat("videoAnalysis.export.place.percent", { n: percent })}
+              </Text>
+            </Flex>
+            <Box asChild w="full" accent="bpim-primary">
+              <input
+                type="range"
+                min={SIZES.min}
+                max={SIZES.max}
+                step={SIZES.step}
+                value={percent}
+                disabled={disabled}
+                onChange={(e) => resize(Number(e.target.value))}
+              />
+            </Box>
+          </Flex>
+          <Box asChild self="start">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={disabled || value === null}
+              onClick={() => onChange(null)}
+            >
+              <RotateCcw aria-hidden />
+              {t("videoAnalysis.export.place.reset")}
+            </Button>
+          </Box>
+        </Flex>
+      </Grid>
+    </Flex>
   );
 }

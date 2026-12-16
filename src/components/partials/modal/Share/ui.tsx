@@ -5,6 +5,9 @@ import { useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface ShareTarget {
   elements: {
@@ -79,66 +82,85 @@ const ShareResultModal = ({
       title={t("share.title")}
       footer={
         <>
-          <Button
-            variant="ghost"
-            onClick={onClose}
-            disabled={isSharing}
-            className="flex-1 text-bpim-muted"
+          <Box asChild flex={1} color="bpim-muted">
+            <Button variant="ghost" onClick={onClose} disabled={isSharing}>
+              {t("common.cancel")}
+            </Button>
+          </Box>
+          <Box
+            asChild
+            flex={1}
+            bg="bpim-primary"
+            fontWeight="bold"
+            _hover={{ bg: "bpim-primary" }}
           >
-            {t("common.cancel")}
-          </Button>
-          <Button
-            disabled={isSharing}
-            onClick={handleExecute}
-            className="flex-1 bg-bpim-primary font-bold hover:bg-bpim-primary"
-          >
-            {isSharing ? (
-              <LoadingSpinner size="sm" className="mr-2" />
-            ) : null}
-            {isSharing ? t("share.processing") : t("share.share")}
-          </Button>
+            <Button disabled={isSharing} onClick={handleExecute}>
+              {isSharing ? (
+                <Box asChild mr={2}>
+                  <LoadingSpinner size="sm" />
+                </Box>
+              ) : null}
+              {isSharing ? t("share.processing") : t("share.share")}
+            </Button>
+          </Box>
         </>
       }
     >
+      <Flex py={4} direction="col" gap={4}>
+        <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          {t("share.description")}
+        </Text>
 
-        <div className="py-4 flex flex-col gap-4">
-          <p className="text-xs leading-relaxed text-bpim-muted">
-            {t("share.description")}
-          </p>
-
+        <Flex asChild direction="col" gap={4}>
           <RadioGroup
             value={shareType}
             onValueChange={(val) => {
               setShareType(val);
               onShareTypeChange?.(val);
             }}
-            className="flex flex-col gap-4"
           >
             {options.map((opt) => (
-              <div
+              <Flex
                 key={opt.id}
-                className="flex items-start gap-3 space-x-2 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3 transition-colors hover:bg-bpim-overlay"
+                align="start"
+                gap={5}
+                rounded="lg"
+                border
+                borderColor="bpim-border"
+                bg="bpim-surface-2/60"
+                p={3}
+                transition="colors"
+                _hover={{ bg: "bpim-overlay" }}
               >
-                <RadioGroupItem
-                  value={opt.id}
-                  id={opt.id}
-                  className="mt-1 border-bpim-primary text-bpim-text"
-                />
-                <Label
-                  htmlFor={opt.id}
-                  className="flex flex-col gap-1 cursor-pointer items-start"
+                <Box
+                  asChild
+                  mt={1}
+                  borderColor="bpim-primary"
+                  color="bpim-text"
                 >
-                  <span className="text-sm font-bold text-bpim-text">
-                    {opt.label}
-                  </span>
-                  <span className="text-2xs text-bpim-muted leading-tight">
-                    {opt.desc}
-                  </span>
-                </Label>
-              </div>
+                  <RadioGroupItem value={opt.id} id={opt.id} />
+                </Box>
+                <Flex
+                  asChild
+                  direction="col"
+                  gap={1}
+                  cursor="pointer"
+                  align="start"
+                >
+                  <Label htmlFor={opt.id}>
+                    <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                      {opt.label}
+                    </Text>
+                    <Text fontSize="2xs" color="bpim-muted" leading="tight">
+                      {opt.desc}
+                    </Text>
+                  </Label>
+                </Flex>
+              </Flex>
             ))}
           </RadioGroup>
-        </div>
+        </Flex>
+      </Flex>
     </ResponsiveSheet>
   );
 };

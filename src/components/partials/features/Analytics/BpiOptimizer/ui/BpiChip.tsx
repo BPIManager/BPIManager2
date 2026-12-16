@@ -1,24 +1,24 @@
-﻿import { cn } from "@/lib/utils";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
+﻿import { getBpiColorStyle } from "@/constants/theme/bpiColor";
+import Flex from "@/components/ui/complex/box/flex";
 
-const BpiChip = ({
-  bpi,
-  size = "sm",
-}: {
-  bpi: number;
-  size?: "xs" | "sm";
-}) => {
+const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <span
-      className={cn(
-        "inline-flex items-center justify-center rounded font-mono font-bold",
-        size === "xs" ? "px-1 py-0 text-xs" : "px-1.5 py-0.5 text-xs",
-      )}
+    <Flex
+      as="span"
+      inline
+      align="center"
+      justify="center"
+      rounded
+      fontFamily="mono"
+      fontWeight="bold"
+      px={size === "xs" ? 1 : 1.5}
+      py={size === "xs" ? 0 : 0.5}
+      fontSize="xs"
       style={{ backgroundColor: bg, color }}
     >
       {bpi <= -15 ? "未" : bpi.toFixed(1)}
-    </span>
+    </Flex>
   );
 };
 

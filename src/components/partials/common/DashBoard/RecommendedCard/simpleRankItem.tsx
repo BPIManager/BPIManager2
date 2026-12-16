@@ -1,11 +1,13 @@
 ﻿"use client";
 
-import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { getLampClass } from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { RecommendedItem } from "@/types/stats/recommended";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SimpleRankItemProps {
   item: RecommendedItem;
@@ -13,81 +15,118 @@ interface SimpleRankItemProps {
   onClick: () => void;
 }
 
-const SimpleRankItem = ({
-  item,
-  rank,
-  onClick,
-}: SimpleRankItemProps) => {
+const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
   const lampClass = getLampClass(item.clearState);
-  const isFullCombo = item.clearState === "FULLCOMBO CLEAR";
 
   const difficultyBg = diffColors[item.difficulty] || "bg-bpim-surface-2";
 
   return (
-    <div
+    <Flex
       {...clickableProps(onClick)}
-      className={cn(
-        "group relative flex items-center justify-between gap-3 p-3 pl-4 transition-colors duration-200",
-        "border-b border-bpim-border cursor-pointer hover:bg-bpim-overlay/50",
-      )}
+      group
+      position="relative"
+      align="center"
+      justify="between"
+      gap={3}
+      p={3}
+      pl={4}
+      transition="colors"
+      duration={200}
+      borderB
+      borderColor="bpim-border"
+      cursor="pointer"
+      _hover={{ bg: "bpim-overlay/50" }}
     >
-      <div
-        className={cn(
-          "absolute inset-y-0 left-0 w-1 z-10",
-          isFullCombo
-            ? "bg-gradient-to-b from-yellow-300 to-yellow-500"
-            : lampClass,
-        )}
+      <Box
+        position="absolute"
+        insetY={0}
+        left={0}
+        w={1}
+        z={10}
+        className={lampClass}
       />
 
-      <div className="flex flex-1 items-center gap-3 min-w-0">
-        <div className="w-4 shrink-0">
-          <span className="font-mono text-2xs font-bold text-bpim-subtle block text-center">
+      <Flex flex={1} align="center" gap={3} minW={0}>
+        <Box w={4} shrink={0}>
+          <Text
+            fontFamily="mono"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-subtle"
+            display="block"
+            textAlign="center"
+          >
             {rank}
-          </span>
-        </div>
+          </Text>
+        </Box>
 
-        <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="truncate text-sm font-bold text-bpim-text tracking-tight">
+        <Flex direction="col" gap={0.5} minW={0}>
+          <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
             {item.title}
-          </span>
-          <div className="flex items-center gap-1.5">
-            <Badge
-              className={cn(
-                "h-3.5 px-1 text-2xs border-none rounded-sm text-white flex items-center",
-                difficultyBg,
-              )}
+          </Text>
+          <Flex align="center" gap={1.5}>
+            <Flex
+              asChild
+              h={3.5}
+              px={1}
+              fontSize="2xs"
+              borderStyle="none"
+              rounded="sm"
+              color="white"
+              align="center"
             >
-              {String(item.difficulty || "")
-                .charAt(0)
-                .toUpperCase()}
-            </Badge>
-            <span className="text-2xs font-bold text-bpim-muted">
+              <Badge className={difficultyBg}>
+                {String(item.difficulty || "")
+                  .charAt(0)
+                  .toUpperCase()}
+              </Badge>
+            </Flex>
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
               ☆{item.difficultyLevel}
-            </span>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Flex>
+        </Flex>
+      </Flex>
 
-      <div className="flex shrink-0 items-center gap-4 font-mono">
-        <div className="flex flex-col items-end gap-0">
-          <span className="text-2xs font-bold text-bpim-subtle leading-none">
+      <Flex shrink={0} align="center" gap={4} fontFamily="mono">
+        <Flex direction="col" align="end" gap={0}>
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-subtle"
+            leading="none"
+          >
             EX
-          </span>
-          <span className="text-sm font-bold text-bpim-text leading-tight">
+          </Text>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-text"
+            leading="tight"
+          >
             {item.current.exScore}
-          </span>
-        </div>
-        <div className="flex flex-col items-end gap-0">
-          <span className="text-2xs font-bold text-bpim-subtle leading-none">
+          </Text>
+        </Flex>
+        <Flex direction="col" align="end" gap={0}>
+          <Text
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-subtle"
+            leading="none"
+          >
             BPI
-          </span>
-          <span className="text-sm font-bold text-bpim-primary leading-tight">
+          </Text>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-primary"
+            leading="tight"
+          >
             {(item.current.bpi ?? -15).toFixed(2)}
-          </span>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 

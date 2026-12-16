@@ -4,6 +4,9 @@ import { cn } from "@/lib/utils";
 import DashCard from "@/components/ui/complex/dash-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const BatchTotalBpiCard = ({
   pagination,
@@ -43,74 +46,114 @@ const BatchTotalBpiCard = ({
   const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
-    <DashCard className="mb-4 p-4 md:p-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
-        <div className="flex w-full items-center gap-4 md:w-auto">
-          <div
-            className={cn("rounded-xl p-3 shrink-0", bpiBgClass, bpiColorClass)}
-          >
-            <LordiconAnimation
-              src="/lottie/trending-up.json"
-              trigger="once"
-              colorToken={bpiIconToken}
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
-            {t("logs.totalBpi.cardLabel")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
-            <span className="font-mono text-lg font-bold text-bpim-muted md:text-2xl">
-              {prevBpi.toFixed(2)}
-            </span>
-            <ChevronRight className="h-3 w-3 text-bpim-subtle" />
-            <span className="font-mono text-3xl font-bold text-bpim-text leading-none md:text-4xl">
-              {currentBpi.toFixed(2)}
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-1 rounded-full px-2 py-0.5",
-                bpiBgClass,
-                bpiColorClass,
-              )}
+    <Box asChild mb={4} p={{ base: 4, md: 6 }}>
+      <DashCard>
+        <Flex
+          direction={{ base: "col", md: "row" }}
+          gap={{ base: 4, md: 10 }}
+          align={{ md: "center" }}
+        >
+          <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
+            <Box
+              rounded="xl"
+              p={3}
+              shrink={0}
+              className={cn(bpiBgClass, bpiColorClass)}
             >
-              <BpiIcon className="h-3 w-3" />
-              <span className="font-mono text-xs font-bold">
-                {bpiDiff >= 0 ? "+" : ""}
-                {bpiDiff.toFixed(2)}
-              </span>
-            </div>
-          </div>
-        </div>
+              <LordiconAnimation
+                src="/lottie/trending-up.json"
+                trigger="once"
+                colorToken={bpiIconToken}
+              />
+            </Box>
+          </Flex>
 
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
-            {t("logs.estimatedRank.label")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
-            <div className="font-mono text-md font-bold text-bpim-muted md:text-xl">
-              {prevRank.toLocaleString()}
-              <span className="ml-0.5 text-2xs">{t("logs.rank.rankUnit")}</span>
-            </div>
-            <ChevronRight className="h-3 w-3 text-bpim-subtle" />
-            <div className="font-mono text-2xl font-bold text-bpim-warning leading-none md:text-3xl">
-              {currentRank.toLocaleString()}
-              <span className="ml-0.5 text-xs">{t("logs.rank.rankUnit")}</span>
-            </div>
-            {rankDiff !== 0 && (
-              <div className={cn("flex items-center gap-1", rankColorClass)}>
-                <RankIcon className="h-3 w-3" />
-                <span className="font-mono text-xs font-bold">
-                  {Math.abs(rankDiff)}
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </DashCard>
+          <Flex flex={1} direction="col" align="start" gap={1} w="full">
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              {t("logs.totalBpi.cardLabel")}
+            </Text>
+            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+              <Text
+                fontFamily="mono"
+                fontSize={{ base: "lg", md: "2xl" }}
+                fontWeight="bold"
+                color="bpim-muted"
+              >
+                {prevBpi.toFixed(2)}
+              </Text>
+              <Box as={ChevronRight} h={3} w={3} color="bpim-subtle" />
+              <Text
+                fontFamily="mono"
+                fontSize={{ base: "3xl", md: "4xl" }}
+                fontWeight="bold"
+                color="bpim-text"
+                leading="none"
+              >
+                {currentBpi.toFixed(2)}
+              </Text>
+              <Flex
+                align="center"
+                gap={1}
+                rounded="full"
+                px={2}
+                py={0.5}
+                className={cn(bpiBgClass, bpiColorClass)}
+              >
+                <Box asChild h={3} w={3}>
+                  <BpiIcon />
+                </Box>
+                <Text fontFamily="mono" fontSize="xs" fontWeight="bold">
+                  {bpiDiff >= 0 ? "+" : ""}
+                  {bpiDiff.toFixed(2)}
+                </Text>
+              </Flex>
+            </Flex>
+          </Flex>
+
+          <Flex flex={1} direction="col" align="start" gap={1} w="full">
+            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              {t("logs.estimatedRank.label")}
+            </Text>
+            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+              <Box
+                fontFamily="mono"
+                fontWeight="bold"
+                color="bpim-muted"
+                fontSize={{ md: "xl" }}
+              >
+                {prevRank.toLocaleString()}
+                <Text ml={0.5} fontSize="2xs">
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Box>
+              <Box as={ChevronRight} h={3} w={3} color="bpim-subtle" />
+              <Box
+                fontFamily="mono"
+                fontSize={{ base: "2xl", md: "3xl" }}
+                fontWeight="bold"
+                color="bpim-warning"
+                leading="none"
+              >
+                {currentRank.toLocaleString()}
+                <Text ml={0.5} fontSize="xs">
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Box>
+              {rankDiff !== 0 && (
+                <Flex align="center" gap={1} className={rankColorClass}>
+                  <Box asChild h={3} w={3}>
+                    <RankIcon />
+                  </Box>
+                  <Text fontFamily="mono" fontSize="xs" fontWeight="bold">
+                    {Math.abs(rankDiff)}
+                  </Text>
+                </Flex>
+              )}
+            </Flex>
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 

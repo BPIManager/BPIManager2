@@ -1,10 +1,12 @@
-
-
 import { Rectangle } from "recharts";
 
-import { cn } from "@/lib/utils";
-
-import { SKILL_COLOR, ChartPoint } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  ChartPoint,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export interface TooltipProps {
   active?: boolean;
@@ -30,71 +32,103 @@ export const RatchetTooltip = ({
   const gap = raw - ratcheted;
 
   return (
-    <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-2xs font-bold text-bpim-muted">{label}</p>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-warning">
+    <Box
+      minW={45}
+      rounded="md"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface"
+      p={3}
+      shadow="xl"
+    >
+      <Text as="p" mb={2} fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        {label}
+      </Text>
+      <Flex direction="col" gap={1}>
+        <Flex align="center" justify="between" gap={4}>
+          <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
             {rawLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-warning">
+          </Text>
+          <Text
+            fontFamily="mono"
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-warning"
+          >
             {raw.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         {rawDelta !== 0 && (
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-2xs text-bpim-muted">{rawDeltaLabel}</span>
-            <span
-              className={cn(
-                "font-mono text-xs font-bold",
-                rawDelta > 0 ? "text-bpim-success" : "text-bpim-danger",
-              )}
+          <Flex align="center" justify="between" gap={4}>
+            <Text fontSize="2xs" color="bpim-muted">
+              {rawDeltaLabel}
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize="xs"
+              fontWeight="bold"
+              color={rawDelta > 0 ? "bpim-success" : "bpim-danger"}
             >
               {rawDelta > 0 ? "+" : ""}
               {rawDelta.toFixed(2)}
-            </span>
-          </div>
+            </Text>
+          </Flex>
         )}
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-primary">
+        <Flex align="center" justify="between" gap={4}>
+          <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
             {ratchetedLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-primary">
+          </Text>
+          <Text
+            fontFamily="mono"
+            fontSize="sm"
+            fontWeight="bold"
+            color="bpim-primary"
+          >
             {ratcheted.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         {gap < 0 && (
           <>
-            <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-2xs text-bpim-muted">gap</span>
-              <span className="font-mono text-xs font-bold text-bpim-danger">
+            <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+            <Flex align="center" justify="between" gap={4}>
+              <Text fontSize="2xs" color="bpim-muted">
+                gap
+              </Text>
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-danger"
+              >
                 {gap.toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           </>
         )}
         {skill != null && (
           <>
-            <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span
-                className="text-xs font-bold"
+            <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
+            <Flex align="center" justify="between" gap={4}>
+              <Text
+                fontSize="xs"
+                fontWeight="bold"
                 style={{ color: SKILL_COLOR }}
               >
                 {skillLabel}
-              </span>
-              <span
-                className="font-mono text-sm font-bold"
+              </Text>
+              <Text
+                fontFamily="mono"
+                fontSize="sm"
+                fontWeight="bold"
                 style={{ color: SKILL_COLOR }}
               >
                 {skill.toFixed(3)}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Box>
   );
 };
 

@@ -7,6 +7,7 @@ import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { withCompareTargets } from "@/utils/songs/rankingRows";
 import { GlobalRankingView } from "./ui";
 import type { RankingBodyProps } from "./types";
+import Box from "@/components/ui/complex/box/box";
 
 export default function GlobalRankingBody({
   version,
@@ -57,10 +58,18 @@ export default function GlobalRankingBody({
   }, [data, rankings, songId, version, isAllScores, highlightUserId]);
 
   if (isLoading) {
-    return <SectionLoader className="py-8" color="text-bpim-info" />;
+    return (
+      <Box asChild py={8}>
+        <SectionLoader color="text-bpim-info" />
+      </Box>
+    );
   }
   if (isError) {
-    return <FetchErrorState error={isError} className="min-h-64" />;
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
   }
   if (!data) return null;
 

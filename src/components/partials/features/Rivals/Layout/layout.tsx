@@ -8,6 +8,7 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { LayoutDashboard, Music } from "lucide-react";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
 
 const RivalProfileLayout = ({
   rivalUserId,
@@ -32,29 +33,33 @@ const RivalProfileLayout = ({
   return (
     <ProfileLayoutShell userId={rivalUserId} bannerType="rival">
       {() => (
-        <Tabs value={currentTab} className="w-full">
-          <AppTabsList visual="card" cols={2} className="mb-6">
-            <AppTabsTrigger
-              value="overview"
-              visual="card"
-              icon={LayoutDashboard}
-              href={`/rivals/${rivalUserId}`}
-              iconOnly
-            >
-              {t("page.rival.tabOverview")}
-            </AppTabsTrigger>
-            <AppTabsTrigger
-              value="scores"
-              visual="card"
-              icon={Music}
-              href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
-              iconOnly
-            >
-              {t("page.rival.tabScores")}
-            </AppTabsTrigger>
-          </AppTabsList>
-          {children}
-        </Tabs>
+        <Box asChild w="full">
+          <Tabs value={currentTab}>
+            <Box asChild mb={6}>
+              <AppTabsList visual="card" cols={2}>
+                <AppTabsTrigger
+                  value="overview"
+                  visual="card"
+                  icon={LayoutDashboard}
+                  href={`/rivals/${rivalUserId}`}
+                  iconOnly
+                >
+                  {t("page.rival.tabOverview")}
+                </AppTabsTrigger>
+                <AppTabsTrigger
+                  value="scores"
+                  visual="card"
+                  icon={Music}
+                  href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
+                  iconOnly
+                >
+                  {t("page.rival.tabScores")}
+                </AppTabsTrigger>
+              </AppTabsList>
+            </Box>
+            {children}
+          </Tabs>
+        </Box>
       )}
     </ProfileLayoutShell>
   );

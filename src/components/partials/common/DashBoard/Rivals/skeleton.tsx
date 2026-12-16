@@ -1,21 +1,31 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 const RivalWinLossSummarySkeleton = () => {
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {[...Array(5)].map((_, i) => (
-        <div key={i} className="flex flex-col gap-1">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-5 rounded-full" />
-              <Skeleton className="h-3 w-25" />
-            </div>
-            <Skeleton className="h-2.5 w-10" />
-          </div>
-          <Skeleton className="h-5 w-full rounded-sm" />
-        </div>
+        <Flex key={i} direction="col" gap={1}>
+          <Flex align="center" justify="between">
+            <Flex align="center" gap={2}>
+              <Box asChild h={5} w={5} rounded="full">
+                <Skeleton />
+              </Box>
+              <Box asChild h={3} w={25}>
+                <Skeleton />
+              </Box>
+            </Flex>
+            <Box asChild h={2.5} w={10}>
+              <Skeleton />
+            </Box>
+          </Flex>
+          <Box asChild h={5} w="full" rounded="sm">
+            <Skeleton />
+          </Box>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   );
 };
 

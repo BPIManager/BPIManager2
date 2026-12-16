@@ -8,6 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { PendingFollowRequest } from "@/hooks/users/useFollowRequests";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const NotificationRequestItem = ({
   request,
@@ -36,56 +39,66 @@ const NotificationRequestItem = ({
   };
 
   return (
-    <div className="flex items-center gap-3 border-b border-bpim-border p-3 last:border-b-0">
-      <Avatar className="h-9 w-9 border border-bpim-border">
-        <AvatarImage
-          src={request.requesterImage ?? ""}
-          alt={request.requesterName}
-        />
-        <AvatarFallback>{request.requesterName.slice(0, 2)}</AvatarFallback>
-      </Avatar>
+    <Flex
+      align="center"
+      gap={3}
+      borderB
+      borderColor="bpim-border"
+      p={3}
+      _last={{ borderB: 0 }}
+    >
+      <Box asChild h={9} w={9} border borderColor="bpim-border">
+        <Avatar>
+          <AvatarImage
+            src={request.requesterImage ?? ""}
+            alt={request.requesterName}
+          />
+          <AvatarFallback>{request.requesterName.slice(0, 2)}</AvatarFallback>
+        </Avatar>
+      </Box>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-2xs text-bpim-muted">
+      <Flex minW={0} flex={1} direction="col" gap={1}>
+        <Text fontSize="2xs" color="bpim-muted">
           {dayjs(request.createdAt).fromNow()}
-        </span>
-        <div className="text-sm leading-snug text-bpim-text">
-          <span className="font-bold text-bpim-text">
+        </Text>
+        <Box fontSize="sm" leading="snug" color="bpim-text">
+          <Text fontWeight="bold" color="bpim-text">
             {request.requesterName}
-          </span>
+          </Text>
           {request.kind === "legacy"
             ? t("notifications.requests.legacyMsg")
             : t("notifications.requests.msg")}
           {request.kind === "legacy" && (
-            <Badge
-              variant="secondary"
-              className="ml-2 h-4 px-1.5 text-2xs font-bold"
-            >
-              {t("notifications.requests.legacyBadge")}
-            </Badge>
+            <Box asChild ml={2} h={4} px={1.5} fontSize="2xs" fontWeight="bold">
+              <Badge variant="secondary">
+                {t("notifications.requests.legacyBadge")}
+              </Badge>
+            </Box>
           )}
-        </div>
-        <div className="mt-1 flex gap-2">
-          <Button
-            size="sm"
-            className="h-7 px-3 text-xs"
-            disabled={isUpdating}
-            onClick={() => handle(onApprove)}
-          >
-            {t("notifications.requests.approve")}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-7 px-3 text-xs"
-            disabled={isUpdating}
-            onClick={() => handle(onReject)}
-          >
-            {t("notifications.requests.reject")}
-          </Button>
-        </div>
-      </div>
-    </div>
+        </Box>
+        <Flex mt={1} gap={2}>
+          <Box asChild h={7} px={3} fontSize="xs">
+            <Button
+              size="sm"
+              disabled={isUpdating}
+              onClick={() => handle(onApprove)}
+            >
+              {t("notifications.requests.approve")}
+            </Button>
+          </Box>
+          <Box asChild h={7} px={3} fontSize="xs">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={isUpdating}
+              onClick={() => handle(onReject)}
+            >
+              {t("notifications.requests.reject")}
+            </Button>
+          </Box>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 

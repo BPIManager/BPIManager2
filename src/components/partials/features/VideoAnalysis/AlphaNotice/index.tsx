@@ -1,7 +1,14 @@
 import { FlaskConical } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 /** α版のあいだ、使う前に知っておいてほしい制約 */
 const ALPHA_LIMITS = [
@@ -14,11 +21,11 @@ function Limits() {
   const { t } = useTranslation();
   return (
     <>
-      <ul className="list-disc pl-4">
+      <Box as="ul" listStyle="disc" pl={4}>
         {ALPHA_LIMITS.map((key) => (
           <li key={key}>{t(key)}</li>
         ))}
-      </ul>
+      </Box>
       <p>{t("videoAnalysis.alpha.announce")}</p>
     </>
   );
@@ -32,19 +39,39 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
   const { t } = useTranslation();
   if (folded)
     return (
-      <Accordion type="single" collapsible className="rounded-xl border border-bpim-border px-4">
-        <AccordionItem value="alpha" className="border-b-0">
-          <AccordionTrigger className="gap-2 text-sm">
-            <span className="flex items-center gap-2">
-              <FlaskConical className="h-4 w-4 text-bpim-info" aria-hidden />
-              {t("videoAnalysis.alpha.title")}
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="flex flex-col gap-2 text-sm text-bpim-muted">
-            <Limits />
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      <Box asChild rounded="xl" border borderColor="bpim-border" px={4}>
+        <Accordion type="single" collapsible>
+          <Box asChild borderB={0}>
+            <AccordionItem value="alpha">
+              <Box asChild gap={2} fontSize="sm">
+                <AccordionTrigger>
+                  <Flex as="span" align="center" gap={2}>
+                    <Box
+                      as={FlaskConical}
+                      h={4}
+                      w={4}
+                      color="bpim-info"
+                      aria-hidden
+                    />
+                    {t("videoAnalysis.alpha.title")}
+                  </Flex>
+                </AccordionTrigger>
+              </Box>
+              <Flex
+                asChild
+                direction="col"
+                gap={2}
+                fontSize="sm"
+                color="bpim-muted"
+              >
+                <AccordionContent>
+                  <Limits />
+                </AccordionContent>
+              </Flex>
+            </AccordionItem>
+          </Box>
+        </Accordion>
+      </Box>
     );
   return (
     <Alert variant="info">

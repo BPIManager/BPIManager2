@@ -3,8 +3,10 @@
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { BPM_CONST } from "@/constants/iidx/bpmBands";
 import type { BpmBandBpiItem } from "@/types/stats/distribution";
-import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface BpmBpiChartProps {
   myData: BpmBandBpiItem[];
@@ -34,8 +36,10 @@ const HorizontalBar = ({
   const widthPct = ((clampedBpi - BPI_MIN) / range) * 100;
 
   return (
-    <div
-      className="h-2.5 rounded-r-sm origin-left"
+    <Box
+      h={2.5}
+      roundedR="sm"
+      origin="left"
       style={{
         width: `${widthPct}%`,
         backgroundColor: color,
@@ -46,7 +50,12 @@ const HorizontalBar = ({
   );
 };
 
-const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiChartProps) => {
+const BpmBpiChart = ({
+  myData,
+  rivalData,
+  onShowList,
+  showListLabel,
+}: BpmBpiChartProps) => {
   const { BPI_MAX, BPI_MIN, BPM_BAND_ORDER } = BPM_CONST;
   const rivalMap = rivalData
     ? new Map(rivalData.map((d) => [d.label, d.totalBpi]))
@@ -68,7 +77,7 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
   return (
     <>
       <style>{`@keyframes growWidth { from { width: 0 } }`}</style>
-      <div className="flex flex-col gap-2">
+      <Flex direction="col" gap={2}>
         {ordered.map((row, i) => {
           const myColor =
             row.myBpi !== null ? getBpiColorStyle(row.myBpi).bg : "transparent";
@@ -78,20 +87,34 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
               : "transparent";
 
           return (
-            <div
+            <Flex
               key={row.label}
-              {...(onShowList ? clickableProps(() => onShowList(row.label)) : {})}
+              {...(onShowList
+                ? clickableProps(() => onShowList(row.label))
+                : {})}
               title={onShowList ? showListLabel : undefined}
-              className={cn(
-                "flex items-center gap-2 rounded-md px-1 py-0.5 transition-colors duration-150",
-                onShowList && "cursor-pointer hover:bg-bpim-overlay",
-              )}
+              align="center"
+              gap={2}
+              rounded="md"
+              px={1}
+              py={0.5}
+              transition="colors"
+              duration={150}
+              cursor={onShowList ? "pointer" : undefined}
+              _hover={{ bg: onShowList ? "bpim-overlay" : undefined }}
             >
-              <span className="w-16 shrink-0 text-right text-xs font-bold text-bpim-muted">
+              <Text
+                w={16}
+                shrink={0}
+                textAlign="right"
+                fontSize="xs"
+                fontWeight="bold"
+                color="bpim-muted"
+              >
                 {row.label}
-              </span>
+              </Text>
 
-              <div className="flex flex-1 flex-col gap-0.75">
+              <Flex flex={1} direction="col" gap={0.75}>
                 {row.myBpi !== null && (
                   <HorizontalBar
                     bpi={row.myBpi}
@@ -109,36 +132,47 @@ const BpmBpiChart = ({ myData, rivalData, onShowList, showListLabel }: BpmBpiCha
                     scaleMax={scaleMax}
                   />
                 )}
-              </div>
+              </Flex>
 
-              <div className="flex w-13 shrink-0 flex-col gap-0.75">
+              <Flex w={13} shrink={0} direction="col" gap={0.75}>
                 {row.myBpi !== null && (
-                  <span
-                    className="text-xs font-bold leading-[10px]"
+                  <Text
+                    fontSize="xs"
+                    fontWeight="bold"
+                    leading="[10px]"
                     style={{ color: myColor }}
                   >
                     {row.myBpi.toFixed(1)}
-                  </span>
+                  </Text>
                 )}
                 {rivalMap && row.rivalBpi !== null && (
-                  <span
-                    className="text-xs font-bold leading-[10px] opacity-70"
+                  <Text
+                    fontSize="xs"
+                    fontWeight="bold"
+                    leading="[10px]"
+                    opacity={70}
                     style={{ color: rivalColor }}
                   >
                     {row.rivalBpi.toFixed(1)}
-                  </span>
+                  </Text>
                 )}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
           );
         })}
 
-        <div className="mt-1 flex justify-between px-17">
-          <span className="text-2xs text-bpim-muted">{BPI_MIN}</span>
-          <span className="text-2xs text-bpim-muted">0</span>
-          <span className="text-2xs text-bpim-muted">{scaleMax}</span>
-        </div>
-      </div>
+        <Flex mt={1} justify="between" px={17}>
+          <Text fontSize="2xs" color="bpim-muted">
+            {BPI_MIN}
+          </Text>
+          <Text fontSize="2xs" color="bpim-muted">
+            0
+          </Text>
+          <Text fontSize="2xs" color="bpim-muted">
+            {scaleMax}
+          </Text>
+        </Flex>
+      </Flex>
     </>
   );
 };

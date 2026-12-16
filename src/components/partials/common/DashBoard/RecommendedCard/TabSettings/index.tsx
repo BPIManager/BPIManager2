@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
 import { TabSettingRow } from "./ui";
+import Flex from "@/components/ui/complex/box/flex";
 
 interface TabSettingsDialogProps {
   isOpen: boolean;
@@ -90,44 +91,44 @@ const TabSettingsDialog = ({
         </>
       }
     >
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onDragCancel={() => setActiveKey(null)}
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        onDragCancel={() => setActiveKey(null)}
+      >
+        <SortableContext
+          items={draft.map((e) => e.key)}
+          strategy={verticalListSortingStrategy}
         >
-          <SortableContext
-            items={draft.map((e) => e.key)}
-            strategy={verticalListSortingStrategy}
-          >
-            {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
-            <div data-vaul-no-drag className="flex flex-col gap-2">
-              {draft.map((entry, i) => (
-                <TabSettingRow
-                  key={entry.key}
-                  entry={entry}
-                  onToggle={(visible) => update(i, { visible })}
-                  onTargetChange={(targetIndex) => update(i, { targetIndex })}
-                />
-              ))}
-            </div>
-          </SortableContext>
-          {/* 面は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
-          {createPortal(
-            <DragOverlay zIndex={1010}>
-              {activeEntry && (
-                <TabSettingRow
-                  isOverlay
-                  entry={activeEntry}
-                  onToggle={() => {}}
-                  onTargetChange={() => {}}
-                />
-              )}
-            </DragOverlay>,
-            document.body,
-          )}
-        </DndContext>
+          {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
+          <Flex data-vaul-no-drag direction="col" gap={2}>
+            {draft.map((entry, i) => (
+              <TabSettingRow
+                key={entry.key}
+                entry={entry}
+                onToggle={(visible) => update(i, { visible })}
+                onTargetChange={(targetIndex) => update(i, { targetIndex })}
+              />
+            ))}
+          </Flex>
+        </SortableContext>
+        {/* 面は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
+        {createPortal(
+          <DragOverlay zIndex={1010}>
+            {activeEntry && (
+              <TabSettingRow
+                isOverlay
+                entry={activeEntry}
+                onToggle={() => {}}
+                onTargetChange={() => {}}
+              />
+            )}
+          </DragOverlay>,
+          document.body,
+        )}
+      </DndContext>
     </ResponsiveSheet>
   );
 };

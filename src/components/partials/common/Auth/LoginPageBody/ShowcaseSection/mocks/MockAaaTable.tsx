@@ -3,6 +3,10 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 /** 実際のAAATableカード(src/components/partials/common/Metrics/AAATable/table.tsx)の色分けを踏襲 */
 const getGapColor = (my: number, target: number, maxScore: number) => {
@@ -19,45 +23,77 @@ export const MockAaaTable = () => {
 
   return (
     <DashCard>
-      <CardHeader className="mb-4" title={t("login.showcase.aaa.chartTitle")} />
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <Box asChild mb={4}>
+        <CardHeader title={t("login.showcase.aaa.chartTitle")} />
+      </Box>
+      <Grid cols={{ base: 2, sm: 3 }} gap={2}>
         {AAA_TABLE_MOCK.map((item) => {
           const { bg, text } = getGapColor(item.my, item.target, item.maxScore);
           return (
-            <div
+            <Flex
               key={item.title}
-              className={cn(
-                "flex flex-col gap-2 rounded-md border border-bpim-border p-2.5",
-                bg,
-                text,
-              )}
+              direction="col"
+              gap={2}
+              rounded="md"
+              border
+              borderColor="bpim-border"
+              p={2.5}
+              className={cn(bg, text)}
             >
-              <h5 className="truncate text-2xs font-black leading-none tracking-tight">
+              <Text
+                as="h5"
+                truncate
+                fontSize="2xs"
+                fontWeight="black"
+                leading="none"
+              >
                 {item.title}{" "}
-                <span className="font-mono opacity-60">[{item.difficulty}]</span>
-              </h5>
-              <div className="flex items-end justify-between">
-                <div className="flex flex-col gap-0">
-                  <span className="text-2xs font-black uppercase leading-none tracking-tighter opacity-60">
+                <Text fontFamily="mono" opacity={60}>
+                  [{item.difficulty}]
+                </Text>
+              </Text>
+              <Flex align="end" justify="between">
+                <Flex direction="col" gap={0}>
+                  <Text
+                    fontSize="2xs"
+                    fontWeight="black"
+                    leading="none"
+                    opacity={60}
+                  >
                     Target
-                  </span>
-                  <span className="font-mono text-xs font-black leading-none">
+                  </Text>
+                  <Text
+                    fontFamily="mono"
+                    fontSize="xs"
+                    fontWeight="black"
+                    leading="none"
+                  >
                     {item.target}
-                  </span>
-                </div>
-                <div className="flex flex-col items-end gap-0">
-                  <span className="text-2xs font-black uppercase leading-none tracking-tighter opacity-60">
+                  </Text>
+                </Flex>
+                <Flex direction="col" align="end" gap={0}>
+                  <Text
+                    fontSize="2xs"
+                    fontWeight="black"
+                    leading="none"
+                    opacity={60}
+                  >
                     My EX
-                  </span>
-                  <span className="font-mono text-xs font-black leading-none">
+                  </Text>
+                  <Text
+                    fontFamily="mono"
+                    fontSize="xs"
+                    fontWeight="black"
+                    leading="none"
+                  >
                     {item.my > 0 ? item.my : "-"}
-                  </span>
-                </div>
-              </div>
-            </div>
+                  </Text>
+                </Flex>
+              </Flex>
+            </Flex>
           );
         })}
-      </div>
+      </Grid>
     </DashCard>
   );
 };

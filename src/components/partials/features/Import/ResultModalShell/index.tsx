@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface Props {
   icon: ReactNode;
@@ -19,7 +21,16 @@ const ResultModalShell = ({
   actions,
 }: Props) => {
   return (
-    <div className="fixed inset-0 z-1000 flex items-center justify-center bg-bpim-bg/80 backdrop-blur-sm p-4">
+    <Flex
+      position="fixed"
+      inset={0}
+      z={1000}
+      align="center"
+      justify="center"
+      bg="bpim-bg/80"
+      backdropBlur="sm"
+      p={4}
+    >
       {showFireworks && (
         <Fireworks
           autorun={{ speed: 2, duration: 1500 }}
@@ -34,23 +45,50 @@ const ResultModalShell = ({
         />
       )}
 
-      <div className="relative z-1002 flex w-full max-w-100 flex-col items-center gap-7 rounded-2xl border border-bpim-border bg-bpim-surface-2 p-8 text-center shadow-2xl">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary">
+      <Flex
+        position="relative"
+        z={1002}
+        w="full"
+        maxW={100}
+        direction="col"
+        align="center"
+        gap={7}
+        rounded="2xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-surface-2"
+        p={8}
+        textAlign="center"
+        shadow="2xl"
+      >
+        <Flex
+          h={20}
+          w={20}
+          align="center"
+          justify="center"
+          rounded="full"
+          bg="bpim-primary/10"
+          color="bpim-primary"
+        >
           {icon}
-        </div>
+        </Flex>
 
-        <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-black tracking-tight text-bpim-text uppercase">
+        <Flex direction="col" gap={1}>
+          <Text as="h2" fontSize="xl" fontWeight="black" color="bpim-text">
             {title}
-          </h2>
-          <p className="text-sm font-bold text-bpim-muted">{subtitle}</p>
-        </div>
+          </Text>
+          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
+            {subtitle}
+          </Text>
+        </Flex>
 
         {children}
 
-        <div className="flex w-full flex-col gap-3">{actions}</div>
-      </div>
-    </div>
+        <Flex w="full" direction="col" gap={3}>
+          {actions}
+        </Flex>
+      </Flex>
+    </Flex>
   );
 };
 

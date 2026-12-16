@@ -1,5 +1,4 @@
 import { Swords, ChevronDown, ChevronUp } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useState, useMemo } from "react";
 import { useWinLossHistory } from "@/hooks/social/useWinLossHistory";
 import {
@@ -15,6 +14,10 @@ import {
 import WinLossHistoryChartSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface WinLossEntry {
   level: number;
@@ -40,14 +43,14 @@ interface StatBoxProps {
 }
 
 const StatBox = ({ label, value, color }: StatBoxProps) => (
-  <div className="flex flex-col items-center gap-0">
-    <span className={cn("text-xl font-black leading-none", color)}>
+  <Flex direction="col" align="center" gap={0}>
+    <Text fontSize="xl" fontWeight="black" leading="none" className={color}>
       {value}
-    </span>
-    <span className="text-2xs font-bold tracking-tighter text-bpim-subtle uppercase">
+    </Text>
+    <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
       {label}
-    </span>
-  </div>
+    </Text>
+  </Flex>
 );
 
 const WinLossHistoryChart = ({
@@ -124,31 +127,38 @@ const WinLossHistoryChart = ({
 
   if (isLoading) return <WinLossHistoryChartSkeleton />;
 
-  if (error) return <FetchErrorState error={error} className="min-h-36" />;
+  if (error)
+    return (
+      <Box asChild minH={36}>
+        <FetchErrorState error={error} />
+      </Box>
+    );
 
   return (
-    <div className="mt-3 flex flex-col gap-2">
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1">
-          <div className="h-2 w-2 rounded-sm bg-red-400/70" />
-          <span className="text-2xs text-bpim-muted">{myName ?? t("winLoss.me")}</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <div className="h-2 w-2 rounded-sm bg-blue-400/70" />
-          <span className="text-2xs text-bpim-muted">
+    <Flex mt={3} direction="col" gap={2}>
+      <Flex align="center" gap={3}>
+        <Flex align="center" gap={1}>
+          <Box h={2} w={2} rounded="sm" bg="red-400/70" />
+          <Text fontSize="2xs" color="bpim-muted">
+            {myName ?? t("winLoss.me")}
+          </Text>
+        </Flex>
+        <Flex align="center" gap={1}>
+          <Box h={2} w={2} rounded="sm" bg="blue-400/70" />
+          <Text fontSize="2xs" color="bpim-muted">
             {rivalName ?? t("winLoss.rival")}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </Flex>
+      </Flex>
 
       {chartData.length === 0 ? (
-        <div className="flex h-36 items-center justify-center">
-          <span className="text-2xs text-bpim-muted">
+        <Flex h={36} align="center" justify="center">
+          <Text fontSize="2xs" color="bpim-muted">
             {t("winLoss.noData")}
-          </span>
-        </div>
+          </Text>
+        </Flex>
       ) : (
-        <div className="h-36 w-full">
+        <Box h={36} w="full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={chartData}
@@ -220,22 +230,32 @@ const WinLossHistoryChart = ({
                     cumulative: number;
                   };
                   return (
-                    <div className="rounded-md border border-bpim-border bg-bpim-surface p-2 shadow-xl text-2xs">
-                      <p className="font-bold text-bpim-muted mb-1">{label}</p>
-                      <p
-                        className={cn(
-                          "font-mono font-bold",
-                          d.cumulative >= 0 ? "text-red-400" : "text-blue-400",
-                        )}
+                    <Box
+                      rounded="md"
+                      border
+                      borderColor="bpim-border"
+                      bg="bpim-surface"
+                      p={2}
+                      shadow="xl"
+                      fontSize="2xs"
+                    >
+                      <Text as="p" fontWeight="bold" color="bpim-muted" mb={1}>
+                        {label}
+                      </Text>
+                      <Text
+                        as="p"
+                        fontFamily="mono"
+                        fontWeight="bold"
+                        color={d.cumulative >= 0 ? "red-400" : "blue-400"}
                       >
                         {t("winLoss.cumulative")}: {d.cumulative > 0 ? "+" : ""}
                         {d.cumulative}
-                      </p>
-                      <p className="text-bpim-muted">
+                      </Text>
+                      <Text as="p" color="bpim-muted">
                         {t("winLoss.daily")}: {d.delta > 0 ? "+" : ""}
                         {d.delta}
-                      </p>
-                    </div>
+                      </Text>
+                    </Box>
                   );
                 }}
                 cursor={{ stroke: "var(--bpim-overlay)" }}
@@ -252,9 +272,9 @@ const WinLossHistoryChart = ({
               />
             </ComposedChart>
           </ResponsiveContainer>
-        </div>
+        </Box>
       )}
-    </div>
+    </Flex>
   );
 };
 
@@ -283,15 +303,15 @@ const WinLossStats = ({
     });
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <Swords className="h-3 w-3 text-bpim-muted" />
-        <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+    <Flex direction="col" gap={3}>
+      <Flex align="center" gap={2}>
+        <Box as={Swords} h={3} w={3} color="bpim-muted" />
+        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
           WIN / LOSS STATS
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Grid cols={{ base: 1, sm: 2 }} gap={4}>
         {([11, 12] as const).map((lv) => {
           const stats = winLossData.find((s) => s.level === lv) ?? {
             win: 0,
@@ -304,20 +324,24 @@ const WinLossStats = ({
           const isExpanded = expandedLevels.has(lv);
 
           return (
-            <div
+            <Box
               key={lv}
-              className="rounded-xl border border-bpim-border bg-bpim-surface-2/40 p-4"
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-surface-2/40"
+              p={4}
             >
-              <div className="mb-3 flex justify-between items-center">
-                <span className="text-xs font-bold text-bpim-primary">
+              <Flex mb={3} justify="between" align="center">
+                <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
                   LEVEL {lv}
-                </span>
-                <span className="text-2xs font-bold text-bpim-success">
+                </Text>
+                <Text fontSize="2xs" fontWeight="bold" color="bpim-success">
                   {winRate}%
-                </span>
-              </div>
+                </Text>
+              </Flex>
 
-              <div className="flex justify-around items-center">
+              <Flex justify="around" align="center">
                 <StatBox
                   label="WIN"
                   value={stats.win}
@@ -333,20 +357,41 @@ const WinLossStats = ({
                   value={stats.lose}
                   color="text-bpim-danger"
                 />
-              </div>
+              </Flex>
 
-              <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-bpim-overlay/60">
-                <div
-                  className="h-full bg-bpim-success transition-all duration-700 ease-in-out"
+              <Box
+                mt={3}
+                h={0.5}
+                w="full"
+                overflow="hidden"
+                rounded="full"
+                bg="bpim-overlay/60"
+              >
+                <Box
+                  h="full"
+                  bg="bpim-success"
+                  transition="all"
+                  duration={700}
+                  ease="in-out"
                   style={{ width: `${winRate}%` }}
                 />
-              </div>
+              </Box>
 
               <>
-                <div className="mt-3 flex justify-center">
-                  <button
+                <Flex mt={3} justify="center">
+                  <Flex
+                    as="button"
                     onClick={() => toggleLevel(lv)}
-                    className="flex items-center justify-center rounded-md border border-bpim-border bg-bpim-overlay/30 p-1 text-bpim-muted transition-colors hover:bg-bpim-overlay/60"
+                    align="center"
+                    justify="center"
+                    rounded="md"
+                    border
+                    borderColor="bpim-border"
+                    bg="bpim-overlay/30"
+                    p={1}
+                    color="bpim-muted"
+                    transition="colors"
+                    _hover={{ bg: "bpim-overlay/60" }}
                     aria-label={
                       isExpanded
                         ? t("winLoss.hideHistory")
@@ -354,12 +399,12 @@ const WinLossStats = ({
                     }
                   >
                     {isExpanded ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
+                      <Box as={ChevronUp} h={3.5} w={3.5} />
                     ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
+                      <Box as={ChevronDown} h={3.5} w={3.5} />
                     )}
-                  </button>
-                </div>
+                  </Flex>
+                </Flex>
 
                 {isExpanded && (
                   <WinLossHistoryChart
@@ -371,11 +416,11 @@ const WinLossStats = ({
                   />
                 )}
               </>
-            </div>
+            </Box>
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Flex>
   );
 };
 

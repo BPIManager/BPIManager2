@@ -3,6 +3,9 @@ import { versionTitles } from "@/constants/iidx/versionTitles";
 import { Separator } from "@/components/ui/separator";
 import { History } from "lucide-react";
 import HistoryRecordCard from "@/components/partials/common/Songs/HistoryRecordCard";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 type HistoryRecord = ComponentProps<typeof HistoryRecordCard>["record"];
 
@@ -25,12 +28,12 @@ const SongHistoryView = ({
 }: SongHistoryViewProps) => {
   if (!historyGroups || Object.keys(historyGroups).length === 0)
     return (
-      <div className="flex flex-col items-center justify-center gap-3 py-20">
-        <History className="h-10 w-10 text-bpim-subtle" />
-        <p className="text-sm font-bold text-bpim-muted">
+      <Flex direction="col" align="center" justify="center" gap={3} py={20}>
+        <Box as={History} h={10} w={10} color="bpim-subtle" />
+        <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
           履歴データが見つかりません
-        </p>
-      </div>
+        </Text>
+      </Flex>
     );
 
   const sortedVersions = Object.keys(historyGroups).sort(
@@ -38,7 +41,7 @@ const SongHistoryView = ({
   );
 
   return (
-    <div className="flex flex-col gap-6 max-h-[45svh] overflow-y-auto pr-2 custom-scrollbar">
+    <Flex direction="col" gap={6} maxH="[45svh]" overflowY="auto" pr={2}>
       {sortedVersions.map((version) => {
         const records = historyGroups[version];
         const displayTitle =
@@ -46,15 +49,17 @@ const SongHistoryView = ({
           `Ver.${version}`;
 
         return (
-          <div key={version} className="flex flex-col">
-            <div className="mb-3 flex items-center gap-4 px-1">
-              <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase">
+          <Flex key={version} direction="col">
+            <Flex mb={3} align="center" gap={4} px={1}>
+              <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
                 {displayTitle}
-              </span>
-              <Separator className="flex-1 bg-bpim-overlay/60" />
-            </div>
+              </Text>
+              <Box asChild flex={1} bg="bpim-overlay/60">
+                <Separator />
+              </Box>
+            </Flex>
 
-            <div className="flex flex-col gap-2.5">
+            <Flex direction="col" gap={2.5}>
               {records.map((record, idx) => {
                 const prev = records[idx + 1];
                 return (
@@ -75,11 +80,11 @@ const SongHistoryView = ({
                   />
                 );
               })}
-            </div>
-          </div>
+            </Flex>
+          </Flex>
         );
       })}
-    </div>
+    </Flex>
   );
 };
 

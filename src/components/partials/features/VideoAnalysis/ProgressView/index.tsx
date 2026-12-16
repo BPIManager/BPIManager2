@@ -2,6 +2,10 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Progress } from "@/types/videoAnalysis/playback";
 import { useRate } from "./useRate";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 type Props = { progress: Progress | null; label: string };
 
@@ -29,30 +33,91 @@ export default function ProgressView({ progress, label }: Props) {
   }, [progress?.thumb]);
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <canvas ref={canvas} width={320} height={180} className="aspect-video w-full max-w-80 shrink-0 rounded-lg bg-black" aria-label={t("videoAnalysis.progress.thumbnail")} />
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <p className="text-xs text-bpim-muted">{label}</p>
-        <div className="h-1.5 overflow-hidden rounded-full bg-bpim-surface-2">
-          <div className="h-full origin-left bg-bpim-primary transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleX(${ratio})` }} />
-        </div>
-        <dl className="grid grid-cols-3 gap-2">
-          <div className="flex flex-col gap-0.5">
-            <dt className="text-xs text-bpim-muted">{t("videoAnalysis.progress.frames")}</dt>
-            <dd className="font-mono text-sm font-bold tabular-nums">
+    <Flex
+      direction={{ base: "col", sm: "row" }}
+      gap={3}
+      align={{ sm: "center" }}
+    >
+      <Box
+        asChild
+        aspect="video"
+        w="full"
+        maxW={80}
+        shrink={0}
+        rounded="lg"
+        bg="black"
+      >
+        <canvas
+          ref={canvas}
+          width={320}
+          height={180}
+          aria-label={t("videoAnalysis.progress.thumbnail")}
+        />
+      </Box>
+      <Flex minW={0} flex={1} direction="col" gap={2}>
+        <Text as="p" fontSize="xs" color="bpim-muted">
+          {label}
+        </Text>
+        <Box h={1.5} overflow="hidden" rounded="full" bg="bpim-surface-2">
+          <Box
+            h="full"
+            origin="left"
+            bg="bpim-primary"
+            transition="transform"
+            duration={200}
+            _motionReduce={{ transition: "none" }}
+            style={{ transform: `scaleX(${ratio})` }}
+          />
+        </Box>
+        <Grid as="dl" cols={3} gap={2}>
+          <Flex direction="col" gap={0.5}>
+            <Text as="dt" fontSize="xs" color="bpim-muted">
+              {t("videoAnalysis.progress.frames")}
+            </Text>
+            <Text
+              as="dd"
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="bold"
+              tabularNums
+            >
               {done} / {total || "?"}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-0.5">
-            <dt className="text-xs text-bpim-muted">{t("videoAnalysis.progress.speed")}</dt>
-            <dd className="font-mono text-sm font-bold tabular-nums">{fps ? `${Math.round(fps)} frame/s` : t("videoAnalysis.progress.measuring")}</dd>
-          </div>
-          <div className="flex flex-col gap-0.5">
-            <dt className="text-xs text-bpim-muted">{t("videoAnalysis.progress.remaining")}</dt>
-            <dd className="font-mono text-sm font-bold tabular-nums">{etaSec !== null ? tFormat("videoAnalysis.progress.eta", { t: clock(etaSec) }) : t("videoAnalysis.progress.measuring")}</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
+            </Text>
+          </Flex>
+          <Flex direction="col" gap={0.5}>
+            <Text as="dt" fontSize="xs" color="bpim-muted">
+              {t("videoAnalysis.progress.speed")}
+            </Text>
+            <Text
+              as="dd"
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="bold"
+              tabularNums
+            >
+              {fps
+                ? `${Math.round(fps)} frame/s`
+                : t("videoAnalysis.progress.measuring")}
+            </Text>
+          </Flex>
+          <Flex direction="col" gap={0.5}>
+            <Text as="dt" fontSize="xs" color="bpim-muted">
+              {t("videoAnalysis.progress.remaining")}
+            </Text>
+            <Text
+              as="dd"
+              fontFamily="mono"
+              fontSize="sm"
+              fontWeight="bold"
+              tabularNums
+            >
+              {etaSec !== null
+                ? tFormat("videoAnalysis.progress.eta", { t: clock(etaSec) })
+                : t("videoAnalysis.progress.measuring")}
+            </Text>
+          </Flex>
+        </Grid>
+      </Flex>
+    </Flex>
   );
 }

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /** 説明用の譜面。share は難しさのうち皿が占める割合、weight は eBPI での重み（0 は対象外） */
 const CHARTS = [
@@ -10,66 +12,138 @@ const CHARTS = [
 
 type Chart = (typeof CHARTS)[number];
 
-const ROW = "grid grid-cols-[4rem_minmax(0,1fr)_3rem_3.5rem] items-center gap-2";
+const ROW =
+  "grid grid-cols-[4rem_minmax(0,1fr)_3rem_3.5rem] items-center gap-2";
 
 /** 譜面ごとの、皿が占める割合と、それで決まる重み */
 export function ShareChart() {
   return (
-    <div className="flex flex-col gap-2 rounded-lg bg-bpim-surface-2 p-3 text-xs">
-      <div className={cn(ROW, "text-bpim-muted")}>
+    <Flex
+      direction="col"
+      gap={2}
+      rounded="lg"
+      bg="bpim-surface-2"
+      p={3}
+      fontSize="xs"
+    >
+      <Box color="bpim-muted" className={ROW}>
         <span>譜面</span>
         <span>皿の割合</span>
-        <span className="text-right">BPI</span>
-        <span className="text-right">重み</span>
-      </div>
+        <Text textAlign="right">BPI</Text>
+        <Text textAlign="right">重み</Text>
+      </Box>
       {CHARTS.map(({ name, share, bpi, weight }) => (
         <div key={name} className={ROW}>
-          <span className="font-bold text-bpim-text">譜面{name}</span>
-          <span className="flex items-center gap-2">
-            <span className="h-3 flex-1 overflow-hidden rounded-sm bg-bpim-overlay">
-              <span className="block h-full bg-bpim-primary" style={{ width: `${share}%` }} />
-            </span>
-            <span className="w-8 text-right font-mono text-bpim-text">{share}%</span>
-          </span>
-          <span className="text-right font-mono text-bpim-text">{bpi}</span>
-          <span className={cn("text-right", weight > 0 ? "font-mono font-bold text-bpim-primary" : "text-bpim-muted")}>{weight > 0 ? `×${weight}` : "対象外"}</span>
+          <Text fontWeight="bold" color="bpim-text">
+            譜面{name}
+          </Text>
+          <Flex as="span" align="center" gap={2}>
+            <Text
+              h={3}
+              flex={1}
+              overflow="hidden"
+              rounded="sm"
+              bg="bpim-overlay"
+            >
+              <Text
+                display="block"
+                h="full"
+                bg="bpim-primary"
+                style={{ width: `${share}%` }}
+              />
+            </Text>
+            <Text w={8} textAlign="right" fontFamily="mono" color="bpim-text">
+              {share}%
+            </Text>
+          </Flex>
+          <Text textAlign="right" fontFamily="mono" color="bpim-text">
+            {bpi}
+          </Text>
+          <Text
+            textAlign="right"
+            fontFamily={weight > 0 ? "mono" : undefined}
+            fontWeight={weight > 0 ? "bold" : undefined}
+            color={weight > 0 ? "bpim-primary" : "bpim-muted"}
+          >
+            {weight > 0 ? `×${weight}` : "対象外"}
+          </Text>
         </div>
       ))}
-    </div>
+    </Flex>
   );
 }
 
-function AverageBar({ label, note, weightOf }: { label: string; note: ReactNode; weightOf: (chart: Chart) => number }) {
+function AverageBar({
+  label,
+  note,
+  weightOf,
+}: {
+  label: string;
+  note: ReactNode;
+  weightOf: (chart: Chart) => number;
+}) {
   const used = CHARTS.filter((c) => weightOf(c) > 0);
   const sum = used.reduce((acc, c) => acc + weightOf(c), 0);
   const average = used.reduce((acc, c) => acc + weightOf(c) * c.bpi, 0) / sum;
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-end justify-between gap-2">
-        <span className="flex flex-col">
-          <span className="text-sm font-bold text-bpim-text">{label}</span>
-          <span className="text-xs text-bpim-muted">{note}</span>
-        </span>
-        <span className="font-mono text-xl font-bold text-bpim-text">{average.toFixed(0)}</span>
-      </div>
-      <div className="flex gap-0.5 overflow-hidden rounded-md">
+    <Flex direction="col" gap={1.5}>
+      <Flex align="end" justify="between" gap={2}>
+        <Flex as="span" direction="col">
+          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+            {label}
+          </Text>
+          <Text fontSize="xs" color="bpim-muted">
+            {note}
+          </Text>
+        </Flex>
+        <Text
+          fontFamily="mono"
+          fontSize="xl"
+          fontWeight="bold"
+          color="bpim-text"
+        >
+          {average.toFixed(0)}
+        </Text>
+      </Flex>
+      <Flex gap={0.5} overflow="hidden" rounded="md">
         {used.map((c) => (
-          <span key={c.name} className={cn("flex min-w-0 flex-col items-center py-1.5 text-xs text-bpim-text", c.className)} style={{ flexGrow: weightOf(c), flexBasis: 0 }}>
-            <span className="font-bold">譜面{c.name}</span>
-            <span className="font-mono">{Math.round((weightOf(c) / sum) * 100)}%</span>
-          </span>
+          <Flex
+            as="span"
+            key={c.name}
+            minW={0}
+            direction="col"
+            align="center"
+            py={1.5}
+            fontSize="xs"
+            color="bpim-text"
+            className={c.className}
+            style={{ flexGrow: weightOf(c), flexBasis: 0 }}
+          >
+            <Text fontWeight="bold">譜面{c.name}</Text>
+            <Text fontFamily="mono">
+              {Math.round((weightOf(c) / sum) * 100)}%
+            </Text>
+          </Flex>
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }
 
 /** 同じスコアでも、曲の数え方で総合 BPI と eBPI が変わることを見せる */
 export function AverageComparison() {
   return (
-    <div className="flex flex-col gap-4 rounded-lg bg-bpim-surface-2 p-3">
-      <AverageBar label="総合BPI" note="どの譜面も同じ重み" weightOf={() => 1} />
-      <AverageBar label="皿のeBPI" note="皿の割合が大きい譜面ほど重い" weightOf={(c) => c.weight} />
-    </div>
+    <Flex direction="col" gap={4} rounded="lg" bg="bpim-surface-2" p={3}>
+      <AverageBar
+        label="総合BPI"
+        note="どの譜面も同じ重み"
+        weightOf={() => 1}
+      />
+      <AverageBar
+        label="皿のeBPI"
+        note="皿の割合が大きい譜面ほど重い"
+        weightOf={(c) => c.weight}
+      />
+    </Flex>
   );
 }

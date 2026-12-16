@@ -3,16 +3,25 @@
 import { useState, useMemo } from "react";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useAAATable } from "@/hooks/metrics/useAAATable";
-import { GroupingMode, GoalType, AAATableItem, CustomGoalConfig, CardDisplay } from "@/types/metrics/aaa";
+import {
+  GroupingMode,
+  GoalType,
+  AAATableItem,
+  CustomGoalConfig,
+  CardDisplay,
+} from "@/types/metrics/aaa";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import AAATableFilter from "@/components/partials/common/Metrics/AAATable/selector";
 import AAAGridItem from "@/components/partials/common/Metrics/AAATable/table";
 import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 interface AAATableContentProps {
   userId: string | undefined;
@@ -101,30 +110,53 @@ const AAATableContent = ({
   }
 
   const body = (
-    <div className="flex w-full flex-col gap-8">
+    <Flex w="full" direction="col" gap={8}>
       {!userId && (
         <>
-          <section className="mb-8 rounded-xl bg-bpim-surface p-6 shadow-sm border border-bpim-border">
-            <h2 className="mb-4 text-xl font-bold text-bpim-text">
-              {t("aaaTable.whatIsThis")}
-            </h2>
-            <p className="text-sm leading-relaxed text-bpim-muted">
-              {t("aaaTable.whatDesc1")}
-            </p>
-            <p className="mt-2 text-sm text-bpim-text">
-              {t("aaaTable.whatDesc2")}
-            </p>
-            <Button
-              onClick={() => setIsLoginOpen(true)}
-              className={cn(
-                "mt-4 rounded-full font-bold h-9",
-                "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-              )}
+          <Box
+            as="section"
+            mb={8}
+            rounded="xl"
+            bg="bpim-surface"
+            p={6}
+            shadow="sm"
+            border
+            borderColor="bpim-border"
+          >
+            <Text
+              as="h2"
+              mb={4}
+              fontSize="xl"
+              fontWeight="bold"
+              color="bpim-text"
             >
-              {t("aaaTable.loginBtn")}
-            </Button>
-            <LoginDialog isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
-          </section>
+              {t("aaaTable.whatIsThis")}
+            </Text>
+            <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
+              {t("aaaTable.whatDesc1")}
+            </Text>
+            <Text as="p" mt={2} fontSize="sm" color="bpim-text">
+              {t("aaaTable.whatDesc2")}
+            </Text>
+            <Box
+              asChild
+              mt={4}
+              rounded="full"
+              fontWeight="bold"
+              h={9}
+              bg="bpim-primary"
+              color="bpim-bg"
+              _hover={{ bg: "bpim-primary/80" }}
+            >
+              <Button onClick={() => setIsLoginOpen(true)}>
+                {t("aaaTable.loginBtn")}
+              </Button>
+            </Box>
+            <LoginDialog
+              isOpen={isLoginOpen}
+              onClose={() => setIsLoginOpen(false)}
+            />
+          </Box>
         </>
       )}
       <AAATableFilter
@@ -152,29 +184,41 @@ const AAATableContent = ({
       />
 
       {isLoading ? (
-        <SectionLoader className="h-64" size="xl" />
+        <Box asChild h={64}>
+          <SectionLoader size="xl" />
+        </Box>
       ) : (
-        <div className="flex flex-col gap-12">
+        <Flex direction="col" gap={12}>
           {Object.keys(filteredGroupedData)
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
-              <section key={bpiKey} className="flex flex-col gap-4">
-                <div className="border-b border-bpim-border pb-1">
-                  <h3 className="text-xs font-bold text-bpim-muted">
+              <Flex as="section" key={bpiKey} direction="col" gap={4}>
+                <Box borderB borderColor="bpim-border" pb={1}>
+                  <Text
+                    as="h3"
+                    fontSize="xs"
+                    fontWeight="bold"
+                    color="bpim-muted"
+                  >
                     BPI {bpiKey} ~ {Number(bpiKey) + 10}
-                  </h3>
-                </div>
+                  </Text>
+                </Box>
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <Grid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} gap={2}>
                   {filteredGroupedData[Number(bpiKey)].map((item) => (
-                    <AAAGridItem key={item.songId} item={item} goal={goal} cardDisplay={cardDisplay} />
+                    <AAAGridItem
+                      key={item.songId}
+                      item={item}
+                      goal={goal}
+                      cardDisplay={cardDisplay}
+                    />
                   ))}
-                </div>
-              </section>
+                </Grid>
+              </Flex>
             ))}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 
   return (

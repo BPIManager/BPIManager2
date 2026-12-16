@@ -19,7 +19,8 @@ import RivalSongItem from "./ui";
 import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { List, BarChart2 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 type SubTab = "list" | "analysis";
 
@@ -32,27 +33,48 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-1 border-b border-bpim-border px-3 py-2">
+    <Flex
+      align="center"
+      gap={1}
+      borderB
+      borderColor="bpim-border"
+      px={3}
+      py={2}
+    >
       {(["list", "analysis"] as SubTab[]).map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
-        const label = tab === "list" ? t("rivals.table.songList") : t("rivals.table.analysis");
+        const label =
+          tab === "list"
+            ? t("rivals.table.songList")
+            : t("rivals.table.analysis");
         return (
-          <button
+          <Flex
+            as="button"
             key={tab}
             onClick={() => onTabChange(tab)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-              subTab === tab
-                ? "bg-bpim-primary/15 text-bpim-primary"
-                : "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-            )}
+            align="center"
+            gap={1.5}
+            rounded="lg"
+            px={3}
+            py={1.5}
+            fontSize="xs"
+            fontWeight="bold"
+            transition="colors"
+            bg={subTab === tab ? "bpim-primary/15" : undefined}
+            color={subTab === tab ? "bpim-primary" : "bpim-muted"}
+            _hover={{
+              bg: subTab === tab ? undefined : "bpim-overlay/50",
+              color: subTab === tab ? undefined : "bpim-text",
+            }}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Box asChild h={3.5} w={3.5}>
+              <Icon />
+            </Box>
             {label}
-          </button>
+          </Flex>
         );
       })}
-    </div>
+    </Flex>
   );
 };
 
@@ -74,11 +96,8 @@ const RivalSongsTable = ({
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [subTab, setSubTab] = useState<SubTab>("list");
 
-  const { songs, error, isLoading, currentVersion, refresh } = useRivalBothScores(
-    myUserId,
-    rivalUserId,
-    version,
-  );
+  const { songs, error, isLoading, currentVersion, refresh } =
+    useRivalBothScores(myUserId, rivalUserId, version);
 
   const { params, updateParams, page, setPage, visibleSongs, totalCount } =
     useSongFilter(songs);
@@ -91,24 +110,30 @@ const RivalSongsTable = ({
 
   if (subTab === "analysis") {
     return (
-      <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+      <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
         <SubTabBar subTab={subTab} onTabChange={setSubTab} />
         {isLoading ? (
-          <div className="flex h-40 items-center justify-center text-xs text-bpim-muted">
+          <Flex
+            h={40}
+            align="center"
+            justify="center"
+            fontSize="xs"
+            color="bpim-muted"
+          >
             {t("common.loading")}
-          </div>
+          </Flex>
         ) : (
           <RivalAnalysis
             songs={songs as SongWithRival[] | undefined}
             rivalName={rivalName}
           />
         )}
-      </div>
+      </Flex>
     );
   }
 
   return (
-    <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+    <Flex mx="auto" w="full" minH="svh" direction="col" bg="bpim-bg">
       <SubTabBar subTab={subTab} onTabChange={setSubTab} />
       <SongFilterBar
         withRivals="full"
@@ -119,16 +144,16 @@ const RivalSongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box p={4}>
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <div className="w-full p-2 flex flex-col">
+          <Flex w="full" p={2} direction="col">
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (
@@ -142,9 +167,9 @@ const RivalSongsTable = ({
                 />
               );
             })}
-          </div>
+          </Flex>
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -176,7 +201,7 @@ const RivalSongsTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Flex>
   );
 };
 

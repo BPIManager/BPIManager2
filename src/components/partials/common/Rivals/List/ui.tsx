@@ -5,10 +5,12 @@ import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
 import dayjs from "@/lib/dayjs";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const RivalSummaryCard = ({
   rival,
@@ -40,101 +42,181 @@ const RivalSummaryCard = ({
   const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <button
+    <Flex
+      as="button"
       onClick={onClick}
-      className={cn(
-        "group relative flex w-full flex-row items-stretch justify-between gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        rival.role
-          ? cn(
-              "bg-bpim-bg/80 hover:bg-bpim-surface-2/90",
-              getRoleCardStyle(rival.role),
-            )
-          : "border-bpim-border bg-bpim-bg/80 hover:border-bpim-border hover:bg-bpim-surface-2/90",
-      )}
+      group
+      position="relative"
+      w="full"
+      direction="row"
+      align="stretch"
+      justify="between"
+      gap={{ base: 3, md: 6 }}
+      overflow="hidden"
+      rounded="2xl"
+      border
+      p={{ base: 3, md: 5 }}
+      textAlign="left"
+      transition="all"
+      duration={300}
+      bg="bpim-bg/80"
+      borderColor={!rival.role ? "bpim-border" : undefined}
+      _hover={{
+        translateY: -1,
+        bg: "bpim-surface-2/90",
+        borderColor: !rival.role ? "bpim-border" : undefined,
+      }}
+      className={rival.role ? getRoleCardStyle(rival.role) : undefined}
     >
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 opacity-80 transition-transform group-hover:scale-y-110"
+      <Box
+        position="absolute"
+        left={0}
+        top={0}
+        bottom={0}
+        w={1}
+        opacity={80}
+        transition="transform"
+        _groupHover={{ scaleY: 110 }}
         style={{ backgroundColor: bpiStyle.bg }}
       />
       {RoleIcon && (
-        <RoleIcon
-          className={cn(
-            "absolute bottom-2 right-2 h-16 w-16 opacity-[0.07] pointer-events-none",
-            roleIcon!.color,
-          )}
-        />
+        <Box
+          asChild
+          position="absolute"
+          bottom={2}
+          right={2}
+          h={16}
+          w={16}
+          opacity="[0.07]"
+          pointerEvents="none"
+        >
+          <RoleIcon className={roleIcon!.color} />
+        </Box>
       )}
 
-      <div className="flex flex-1 flex-col gap-3 min-w-0">
-        <div className="flex w-full items-center gap-3">
-          <Avatar className="h-8 w-8 border border-bpim-border md:h-12 md:w-12">
-            <AvatarImage src={profileImage ?? ""} />
-            <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-1 flex-col min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-sm font-bold text-bpim-text md:text-base tracking-tight">
+      <Flex flex={1} direction="col" gap={3} minW={0}>
+        <Flex w="full" align="center" gap={3}>
+          <Box
+            asChild
+            h={{ base: 8, md: 12 }}
+            w={{ base: 8, md: 12 }}
+            border
+            borderColor="bpim-border"
+          >
+            <Avatar>
+              <AvatarImage src={profileImage ?? ""} />
+              <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
+            </Avatar>
+          </Box>
+          <Flex flex={1} direction="col" minW={0}>
+            <Flex align="center" gap={1.5} minW={0}>
+              <Text
+                truncate
+                fontSize={{ base: "sm", md: "base" }}
+                fontWeight="bold"
+                color="bpim-text"
+              >
                 {userName}
-              </span>
+              </Text>
               {rival.role && <RoleBadge {...rival.role} />}
-            </div>
-            <div className="flex items-center gap-2">
+            </Flex>
+            <Flex align="center" gap={2}>
               <ArenaClassBadge arenaClass={arenaClass} size="sm" />
-              <span className="font-mono text-2xs text-bpim-muted">
+              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
                 {formatIIDXId(iidxId || "")}
-              </span>
-            </div>
-          </div>
-          <div className="ml-auto text-right">
-            <span className="block text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+              </Text>
+            </Flex>
+          </Flex>
+          <Box ml="auto" textAlign="right">
+            <Text
+              display="block"
+              fontSize="2xs"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
               Total BPI
-            </span>
-            <span className="font-mono text-base font-bold md:text-xl text-bpim-text">
+            </Text>
+            <Text
+              fontFamily="mono"
+              fontSize={{ base: "base", md: "xl" }}
+              fontWeight="bold"
+              color="bpim-text"
+            >
               {totalBpi?.toFixed(2) ?? "-15.00"}
-            </span>
-          </div>
-        </div>
+            </Text>
+          </Box>
+        </Flex>
 
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between text-xs font-bold tracking-tight">
-            <span className="text-bpim-primary">WIN: {stats.win}</span>
-            <span className="text-bpim-muted uppercase">
-              LOSE: {stats.lose}
-            </span>
-          </div>
+        <Flex direction="col" gap={1.5}>
+          <Flex justify="between" fontSize="xs" fontWeight="bold">
+            <Text color="bpim-primary">WIN: {stats.win}</Text>
+            <Text color="bpim-muted">LOSE: {stats.lose}</Text>
+          </Flex>
 
-          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-bpim-surface-2/60">
-            <div
-              className="h-full bg-bpim-primary transition-all duration-500"
+          <Flex
+            h={1.5}
+            w="full"
+            overflow="hidden"
+            rounded="full"
+            bg="bpim-surface-2/60"
+          >
+            <Box
+              h="full"
+              bg="bpim-primary"
+              transition="all"
+              duration={500}
               style={{ width: `${winRate}%` }}
             />
-            <div
-              className="h-full bg-bpim-overlay transition-all duration-500"
+            <Box
+              h="full"
+              bg="bpim-overlay"
+              transition="all"
+              duration={500}
               style={{ width: `${drawRate}%` }}
             />
-            <div
-              className="h-full bg-bpim-danger transition-all duration-500"
+            <Box
+              h="full"
+              bg="bpim-danger"
+              transition="all"
+              duration={500}
               style={{ width: `${loseRate}%` }}
             />
-          </div>
+          </Flex>
 
-          <div className="flex justify-between text-2xs font-bold text-bpim-muted">
+          <Flex
+            justify="between"
+            fontSize="2xs"
+            fontWeight="bold"
+            color="bpim-muted"
+          >
             <span>{winRate.toFixed(1)}% Win</span>
             <span>{stats.totalCount} Songs</span>
-          </div>
+          </Flex>
 
           {lastUpdated && (
-            <span className="text-2xs text-bpim-muted">
+            <Text fontSize="2xs" color="bpim-muted">
               最終更新: {dayjs(lastUpdated).fromNow()}
-            </span>
+            </Text>
           )}
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
-      <div className="flex h-22.5 w-22.5 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-27.5 sm:w-27.5 md:h-32.5 md:w-32.5">
+      <Flex
+        h={{ base: 22.5, sm: 27.5, md: 32.5 }}
+        w={{ base: 22.5, sm: 27.5, md: 32.5 }}
+        shrink={0}
+        self="center"
+        align="center"
+        justify="center"
+        rounded="xl"
+        border
+        borderColor="bpim-border"
+        bg="bpim-bg/40"
+        p={1}
+      >
         <RadarSectionChart data={viewerRadar} rivalData={radar} isMini={true} />
-      </div>
-    </button>
+      </Flex>
+    </Flex>
   );
 };
 

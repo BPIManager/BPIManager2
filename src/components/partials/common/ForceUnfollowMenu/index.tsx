@@ -15,6 +15,8 @@ import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { useForceUnfollow } from "@/hooks/users/useForceUnfollow";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { UserRelationship } from "@/types/users/profile";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 /**
  * 「強制フォロー解除」の三点メニュー。相手が自分をフォローしている場合のみ表示する（解除対象の follows が無ければ出さない）。
@@ -56,30 +58,46 @@ const ForceUnfollowMenu = ({
     <>
       <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-8 w-8 shrink-0 rounded-full"
-            aria-label={t("common.moreActions")}
-          >
-            <MoreVertical className="h-4 w-4" />
-          </Button>
+          <Box asChild h={8} w={8} shrink={0} rounded="full">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={t("common.moreActions")}
+            >
+              <Box as={MoreVertical} h={4} w={4} />
+            </Button>
+          </Box>
         </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-auto border-bpim-border bg-bpim-surface-2 p-1"
+        <Box
+          asChild
+          w="auto"
+          borderColor="bpim-border"
+          bg="bpim-surface-2"
+          p={1}
         >
-          <button
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-bpim-danger hover:bg-bpim-overlay"
-            onClick={() => {
-              setIsPopoverOpen(false);
-              setIsConfirmOpen(true);
-            }}
-          >
-            <UserX className="h-4 w-4" />
-            {t("follow.forceUnfollow.action")}
-          </button>
-        </PopoverContent>
+          <PopoverContent align="end">
+            <Flex
+              as="button"
+              w="full"
+              align="center"
+              gap={2}
+              rounded="md"
+              px={3}
+              py={2}
+              textAlign="left"
+              fontSize="sm"
+              color="bpim-danger"
+              _hover={{ bg: "bpim-overlay" }}
+              onClick={() => {
+                setIsPopoverOpen(false);
+                setIsConfirmOpen(true);
+              }}
+            >
+              <Box as={UserX} h={4} w={4} />
+              {t("follow.forceUnfollow.action")}
+            </Flex>
+          </PopoverContent>
+        </Box>
       </Popover>
 
       <ActionConfirmDialog

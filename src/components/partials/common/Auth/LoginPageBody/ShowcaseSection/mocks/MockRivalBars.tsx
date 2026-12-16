@@ -2,85 +2,103 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
 import CardHeader from "@/components/ui/complex/card-header";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <CardHeader
-        className="mb-4"
-        title={t("login.showcase.rivals.chartTitle")}
-        actions={
-          <>
-          <div className="flex items-center gap-3 text-2xs">
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
-              <span className="text-bpim-primary">WIN</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-sm bg-bpim-overlay" />
-              <span className="text-bpim-muted">DRAW</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-sm bg-bpim-danger" />
-              <span className="text-bpim-danger">LOSE</span>
-            </div>
-          </div>
-          </>
-        }
-      />
-      <div className="flex flex-col gap-4">
+      <Box asChild mb={4}>
+        <CardHeader
+          title={t("login.showcase.rivals.chartTitle")}
+          actions={
+            <>
+              <Flex align="center" gap={3} fontSize="2xs">
+                <Flex align="center" gap={1}>
+                  <Box h={2} w={2} rounded="sm" bg="bpim-primary" />
+                  <Text color="bpim-primary">WIN</Text>
+                </Flex>
+                <Flex align="center" gap={1}>
+                  <Box h={2} w={2} rounded="sm" bg="bpim-overlay" />
+                  <Text color="bpim-muted">DRAW</Text>
+                </Flex>
+                <Flex align="center" gap={1}>
+                  <Box h={2} w={2} rounded="sm" bg="bpim-danger" />
+                  <Text color="bpim-danger">LOSE</Text>
+                </Flex>
+              </Flex>
+            </>
+          }
+        />
+      </Box>
+      <Flex direction="col" gap={4}>
         {RIVAL_ROWS.map((r, idx) => {
           const winRate = (r.win / r.total) * 100;
           const drawRate = (r.draw / r.total) * 100;
           const loseRate = (r.lose / r.total) * 100;
           return (
-            <div key={idx} className="flex flex-col gap-1">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-bpim-text">
+            <Flex key={idx} direction="col" gap={1}>
+              <Flex align="center" justify="between">
+                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
                   {r.name}
-                </span>
-                <span className="text-2xs text-bpim-muted">
+                </Text>
+                <Text fontSize="2xs" color="bpim-muted">
                   {r.total}
                   {t("login.showcase.rivals.compareUnit")}
-                </span>
-              </div>
-              <div className="relative h-4.5 w-full overflow-hidden rounded-sm bg-bpim-surface-2/60">
-                <div className="flex h-full w-full">
-                  <div
-                    className="relative h-full bg-bpim-primary"
+                </Text>
+              </Flex>
+              <Box
+                position="relative"
+                h={4.5}
+                w="full"
+                overflow="hidden"
+                rounded="sm"
+                bg="bpim-surface-2/60"
+              >
+                <Flex h="full" w="full">
+                  <Box
+                    position="relative"
+                    h="full"
+                    bg="bpim-primary"
                     style={{ width: `${winRate}%` }}
                   >
                     {winRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-2xs font-bold text-white">
+                      <Flex h="full" align="center" justify="center">
+                        <Text fontSize="2xs" fontWeight="bold" color="white">
                           {r.win}
-                        </span>
-                      </div>
+                        </Text>
+                      </Flex>
                     )}
-                  </div>
-                  <div
-                    className="relative h-full bg-bpim-overlay"
+                  </Box>
+                  <Box
+                    position="relative"
+                    h="full"
+                    bg="bpim-overlay"
                     style={{ width: `${drawRate}%` }}
                   />
-                  <div
-                    className="relative h-full flex-1 bg-bpim-danger"
+                  <Box
+                    position="relative"
+                    h="full"
+                    flex={1}
+                    bg="bpim-danger"
                     style={{ width: `${loseRate}%` }}
                   >
                     {loseRate > 10 && (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-2xs font-bold text-white">
+                      <Flex h="full" align="center" justify="center">
+                        <Text fontSize="2xs" fontWeight="bold" color="white">
                           {r.lose}
-                        </span>
-                      </div>
+                        </Text>
+                      </Flex>
                     )}
-                  </div>
-                </div>
-              </div>
-            </div>
+                  </Box>
+                </Flex>
+              </Box>
+            </Flex>
           );
         })}
-      </div>
+      </Flex>
     </DashCard>
   );
 };

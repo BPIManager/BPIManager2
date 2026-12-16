@@ -1,14 +1,29 @@
-
-
-import { ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Brush } from "recharts";
+import {
+  ComposedChart,
+  Line,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Brush,
+} from "recharts";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
-
-import { SKILL_COLOR, ChartPoint } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-import { RatchetTooltip, RawDeltaBar } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/tooltip";
+import {
+  SKILL_COLOR,
+  ChartPoint,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  RatchetTooltip,
+  RawDeltaBar,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/tooltip";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
 export interface RatchetChartProps {
   isLoading: boolean;
@@ -39,13 +54,21 @@ export const RatchetChart = ({
   t,
 }: RatchetChartProps) => {
   return (
-    <div className="px-4 py-3 h-80">
+    <Box px={4} py={3} h={80}>
       {isLoading ? (
-        <Skeleton className="h-full w-full" />
+        <Box asChild h="full" w="full">
+          <Skeleton />
+        </Box>
       ) : chartData.length === 0 ? (
-        <div className="flex h-full items-center justify-center text-xs text-bpim-muted">
+        <Flex
+          h="full"
+          align="center"
+          justify="center"
+          fontSize="xs"
+          color="bpim-muted"
+        >
           {t("common.noData")}
-        </div>
+        </Flex>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
@@ -111,10 +134,7 @@ export const RatchetChart = ({
               dataKey="rawDelta"
               barSize={4}
               shape={
-                <RawDeltaBar
-                  successColor={c.success}
-                  dangerColor={c.danger}
-                />
+                <RawDeltaBar successColor={c.success} dangerColor={c.danger} />
               }
             />
             <Line
@@ -164,7 +184,6 @@ export const RatchetChart = ({
           </ComposedChart>
         </ResponsiveContainer>
       )}
-    </div>
-
+    </Box>
   );
 };

@@ -7,6 +7,9 @@ import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
 import { formatDate } from "@/utils/common/formatDate";
 import DashCard from "@/components/ui/complex/dash-card";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 interface SongNoteCardProps {
   note: SongNote;
@@ -19,7 +22,13 @@ interface SongNoteCardProps {
 }
 
 /** 攻略メモ・譜面のコメントの 1 件 */
-function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNoteCardProps) {
+function SongNoteCard({
+  note,
+  isLoggedIn,
+  edit,
+  onToggleUpvote,
+  onSpot,
+}: SongNoteCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editBody, setEditBody] = useState(note.body);
 
@@ -34,7 +43,10 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
     setIsEditing(false);
   };
 
-  const spot = note.measure !== null && note.pos !== null ? { measure: note.measure, pos: note.pos } : null;
+  const spot =
+    note.measure !== null && note.pos !== null
+      ? { measure: note.measure, pos: note.pos }
+      : null;
 
   const bpiLabel =
     note.authorTotalBpi !== null
@@ -42,94 +54,171 @@ function SongNoteCard({ note, isLoggedIn, edit, onToggleUpvote, onSpot }: SongNo
       : "BPI ---";
 
   return (
-    <DashCard className="p-3 flex flex-col gap-2">
-      {spot && onSpot && (
-        <button type="button" onClick={() => onSpot(spot)} className="self-start rounded-md bg-bpim-info/20 px-2 py-0.5 text-xs font-bold text-bpim-info transition-colors hover:bg-bpim-info/40 focus-visible:outline-2 focus-visible:outline-bpim-primary">
-          {formatSpot(spot)}
-        </button>
-      )}
-      {isEditing ? (
-        <>
-          <Textarea
-            value={editBody}
-            onChange={(e) => setEditBody(e.target.value)}
-            rows={4}
-            maxLength={2000}
-            className="resize-none bg-bpim-bg border-bpim-border text-bpim-text text-sm focus-visible:ring-bpim-primary"
-          />
-          <div className="flex items-center justify-between">
-            <span className="text-2xs text-bpim-muted">
-              {editBody.length}/2000
-            </span>
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => setIsEditing(false)}
-                className="h-6 text-xs text-bpim-muted"
-              >
-                キャンセル
-              </Button>
-              <Button
-                size="sm"
-                disabled={!editBody.trim()}
-                onClick={handleSave}
-                className="h-6 rounded-full bg-bpim-primary text-bpim-bg font-bold text-xs hover:bg-bpim-primary/80"
-              >
-                保存
-              </Button>
-            </div>
-          </div>
-        </>
-      ) : (
-        <p className="text-sm text-bpim-text whitespace-pre-wrap wrap-break-word">
-          {note.body}
-        </p>
-      )}
-
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-bpim-border/50">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-bpim-overlay px-2 py-0.5 text-2xs font-mono font-bold text-bpim-muted">
-            {bpiLabel}
-          </span>
-          <span className="text-2xs text-bpim-muted/50">
-            {formatDate(note.updatedAt)}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <button
-            onClick={isLoggedIn ? onToggleUpvote : undefined}
-            disabled={!isLoggedIn}
-            className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
-              note.upvoted
-                ? "bg-bpim-primary/20 text-bpim-primary"
-                : "text-bpim-muted hover:text-bpim-text disabled:opacity-40"
-            }`}
+    <Flex asChild p={3} direction="col" gap={2}>
+      <DashCard>
+        {spot && onSpot && (
+          <Box
+            as="button"
+            type="button"
+            onClick={() => onSpot(spot)}
+            self="start"
+            rounded="md"
+            bg="bpim-info/20"
+            px={2}
+            py={0.5}
+            fontSize="xs"
+            fontWeight="bold"
+            color="bpim-info"
+            transition="colors"
+            _hover={{ bg: "bpim-info/40" }}
+            _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
           >
-            <ThumbsUp className="h-3 w-3" />
-            <span>{note.upvoteCount}</span>
-          </button>
+            {formatSpot(spot)}
+          </Box>
+        )}
+        {isEditing ? (
+          <>
+            <Box
+              asChild
+              resize="none"
+              bg="bpim-bg"
+              borderColor="bpim-border"
+              color="bpim-text"
+              fontSize="sm"
+              _focusVisible={{ ringColor: "bpim-primary" }}
+            >
+              <Textarea
+                value={editBody}
+                onChange={(e) => setEditBody(e.target.value)}
+                rows={4}
+                maxLength={2000}
+              />
+            </Box>
+            <Flex align="center" justify="between">
+              <Text fontSize="2xs" color="bpim-muted">
+                {editBody.length}/2000
+              </Text>
+              <Flex gap={2}>
+                <Box asChild h={6} fontSize="xs" color="bpim-muted">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setIsEditing(false)}
+                  >
+                    キャンセル
+                  </Button>
+                </Box>
+                <Box
+                  asChild
+                  h={6}
+                  rounded="full"
+                  bg="bpim-primary"
+                  color="bpim-bg"
+                  fontWeight="bold"
+                  fontSize="xs"
+                  _hover={{ bg: "bpim-primary/80" }}
+                >
+                  <Button
+                    size="sm"
+                    disabled={!editBody.trim()}
+                    onClick={handleSave}
+                  >
+                    保存
+                  </Button>
+                </Box>
+              </Flex>
+            </Flex>
+          </>
+        ) : (
+          <Text
+            as="p"
+            fontSize="sm"
+            color="bpim-text"
+            whitespace="pre-wrap"
+            overflowWrap="break-word"
+          >
+            {note.body}
+          </Text>
+        )}
 
-          {edit && note.editable && !isEditing && (
-            <>
-              <button
-                onClick={startEdit}
-                className="rounded p-1 text-bpim-muted hover:text-bpim-text transition-colors"
-              >
-                <Pencil className="h-3 w-3" />
-              </button>
-              <button
-                onClick={edit.onDelete}
-                className="rounded p-1 text-bpim-muted hover:text-red-400 transition-colors"
-              >
-                <Trash2 className="h-3 w-3" />
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-    </DashCard>
+        <Flex
+          align="center"
+          justify="between"
+          gap={2}
+          pt={1}
+          borderT
+          borderColor="bpim-border/50"
+        >
+          <Flex align="center" gap={2}>
+            <Text
+              rounded="full"
+              bg="bpim-overlay"
+              px={2}
+              py={0.5}
+              fontSize="2xs"
+              fontFamily="mono"
+              fontWeight="bold"
+              color="bpim-muted"
+            >
+              {bpiLabel}
+            </Text>
+            <Text fontSize="2xs" color="bpim-muted/50">
+              {formatDate(note.updatedAt)}
+            </Text>
+          </Flex>
+
+          <Flex align="center" gap={1}>
+            <Flex
+              as="button"
+              onClick={isLoggedIn ? onToggleUpvote : undefined}
+              disabled={!isLoggedIn}
+              align="center"
+              gap={1}
+              rounded="full"
+              px={2}
+              py={0.5}
+              fontSize="xs"
+              fontWeight="bold"
+              transition="colors"
+              bg={note.upvoted ? "bpim-primary/20" : undefined}
+              color={note.upvoted ? "bpim-primary" : "bpim-muted"}
+              _hover={{ color: note.upvoted ? undefined : "bpim-text" }}
+              _disabled={{ opacity: note.upvoted ? undefined : 40 }}
+            >
+              <Box as={ThumbsUp} h={3} w={3} />
+              <span>{note.upvoteCount}</span>
+            </Flex>
+
+            {edit && note.editable && !isEditing && (
+              <>
+                <Box
+                  as="button"
+                  onClick={startEdit}
+                  rounded
+                  p={1}
+                  color="bpim-muted"
+                  transition="colors"
+                  _hover={{ color: "bpim-text" }}
+                >
+                  <Box as={Pencil} h={3} w={3} />
+                </Box>
+                <Box
+                  as="button"
+                  onClick={edit.onDelete}
+                  rounded
+                  p={1}
+                  color="bpim-muted"
+                  transition="colors"
+                  _hover={{ color: "red-400" }}
+                >
+                  <Box as={Trash2} h={3} w={3} />
+                </Box>
+              </>
+            )}
+          </Flex>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }
 

@@ -1,9 +1,27 @@
 import type { ReactNode } from "react";
 import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
 
-export const PracticeEmpty = ({ children }: { children: ReactNode }) => <li className="py-12 text-center text-sm text-bpim-muted">{children}</li>;
+export const PracticeEmpty = ({ children }: { children: ReactNode }) => (
+  <Box as="li" py={12} textAlign="center" fontSize="sm" color="bpim-muted">
+    {children}
+  </Box>
+);
 
-function PracticeDialogView({ title, description, filter, onClose, children }: { title: string; description: string; filter: ReactNode; onClose: () => void; children: ReactNode }) {
+function PracticeDialogView({
+  title,
+  description,
+  filter,
+  onClose,
+  children,
+}: {
+  title: string;
+  description: string;
+  filter: ReactNode;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   return (
     <ResponsiveSheet
       open
@@ -15,7 +33,9 @@ function PracticeDialogView({ title, description, filter, onClose, children }: {
       height="tall"
       padded={false}
     >
-      <ul className="flex flex-col gap-2 p-4">{children}</ul>
+      <Flex as="ul" direction="col" gap={2} p={4}>
+        {children}
+      </Flex>
     </ResponsiveSheet>
   );
 }

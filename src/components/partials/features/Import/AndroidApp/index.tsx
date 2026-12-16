@@ -7,6 +7,9 @@ import {
 import { Smartphone, ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Notice from "@/components/ui/complex/notice";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
 
@@ -15,14 +18,20 @@ const AndroidAppAccordion = () => {
 
   const steps = [
     <>
-      <a
+      <Box
+        as="a"
         href={ANDROID_APP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
+        color="bpim-primary"
+        underline
+        decorationColor="bpim-primary/30"
+        underlineOffset={4}
+        transition="colors"
+        _hover={{ decorationColor: "bpim-primary" }}
       >
         {t("import.android.step1.linkText")}
-      </a>
+      </Box>
       {t("import.android.step1.suffix")}
     </>,
     <>{t("import.android.step2")}</>,
@@ -30,77 +39,148 @@ const AndroidAppAccordion = () => {
   ];
 
   return (
-    <Accordion
-      type="single"
-      collapsible
-      className="mt-4 overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface-2/40 backdrop-blur-sm"
+    <Box
+      asChild
+      mt={4}
+      overflow="hidden"
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface-2/40"
+      backdropBlur="sm"
     >
-      <AccordionItem value="android-app" className="border-none">
-        <AccordionTrigger className="px-5 py-2 text-sm font-bold text-bpim-text hover:bg-bpim-primary/5 hover:no-underline [&>svg]:text-bpim-muted">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-bpim-primary/10 p-1.5">
-              <Smartphone className="h-4 w-4 text-bpim-primary" />
-            </div>
-            <span>{t("import.android.accordionTitle")}</span>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent className="px-5 pb-5">
-          <div className="flex flex-col gap-4">
-            <Notice tone="warning">
-              <div className="flex flex-col gap-2">
-                <p>{t("import.android.warning.main")}</p>
-                <p className="text-bpim-muted text-xs">
-                  {t("import.android.warning.sourcePrefix")}{" "}
-                  <a
-                    href="https://github.com/BPIManager/BPIM2-Flutter"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 text-bpim-text underline decoration-bpim-text/30 hover:text-bpim-primary hover:decoration-bpim-primary"
+      <Accordion type="single" collapsible>
+        <Box asChild borderStyle="none">
+          <AccordionItem value="android-app">
+            <Box
+              asChild
+              px={5}
+              py={2}
+              fontSize="sm"
+              fontWeight="bold"
+              color="bpim-text"
+              _hover={{ bg: "bpim-primary/5", noUnderline: true }}
+              _svgChild={{ color: "bpim-muted" }}
+            >
+              <AccordionTrigger>
+                <Flex align="center" gap={3}>
+                  <Box rounded="full" bg="bpim-primary/10" p={1.5}>
+                    <Box as={Smartphone} h={4} w={4} color="bpim-primary" />
+                  </Box>
+                  <span>{t("import.android.accordionTitle")}</span>
+                </Flex>
+              </AccordionTrigger>
+            </Box>
+            <Box asChild px={5} pb={5}>
+              <AccordionContent>
+                <Flex direction="col" gap={4}>
+                  <Notice tone="warning">
+                    <Flex direction="col" gap={2}>
+                      <p>{t("import.android.warning.main")}</p>
+                      <Text as="p" color="bpim-muted" fontSize="xs">
+                        {t("import.android.warning.sourcePrefix")}{" "}
+                        <Flex
+                          as="a"
+                          inline
+                          href="https://github.com/BPIManager/BPIM2-Flutter"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          align="center"
+                          gap={0.5}
+                          color="bpim-text"
+                          underline
+                          decorationColor="bpim-text/30"
+                          _hover={{
+                            color: "bpim-primary",
+                            decorationColor: "bpim-primary",
+                          }}
+                        >
+                          GitHub <Box as={ExternalLink} h={3} w={3} />
+                        </Flex>{" "}
+                        {t("import.android.warning.sourceSuffix")}
+                      </Text>
+                    </Flex>
+                  </Notice>
+
+                  <Text
+                    as="p"
+                    fontSize="sm"
+                    leading="relaxed"
+                    color="bpim-muted"
                   >
-                    GitHub <ExternalLink className="h-3 w-3" />
-                  </a>{" "}
-                  {t("import.android.warning.sourceSuffix")}
-                </p>
-              </div>
-            </Notice>
+                    {t("import.android.desc")}
+                    <Text mx={1} fontWeight="bold" color="bpim-text">
+                      {t("import.android.descHighlight")}
+                    </Text>
+                    {t("import.android.descSuffix")}
+                  </Text>
 
-            <p className="text-sm leading-relaxed text-bpim-muted">
-              {t("import.android.desc")}
-              <span className="mx-1 font-bold text-bpim-text">
-                {t("import.android.descHighlight")}
-              </span>
-              {t("import.android.descSuffix")}
-            </p>
+                  <Flex as="ol" direction="col" gap={3}>
+                    {steps.map((text, i) => (
+                      <Flex
+                        as="li"
+                        key={i}
+                        align="start"
+                        gap={3}
+                        fontSize="sm"
+                        leading="relaxed"
+                        color="bpim-text"
+                      >
+                        <Flex
+                          as="span"
+                          h={5}
+                          w={5}
+                          shrink={0}
+                          align="center"
+                          justify="center"
+                          rounded="full"
+                          bg="bpim-primary"
+                          fontSize="2xs"
+                          fontWeight="black"
+                          color="bpim-bg"
+                          shadow="sm"
+                          shadowColor="bpim-primary/20"
+                        >
+                          {i + 1}
+                        </Flex>
+                        <Box pt={0.5}>{text}</Box>
+                      </Flex>
+                    ))}
+                  </Flex>
 
-            <ol className="flex flex-col gap-3">
-              {steps.map((text, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-bpim-text"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bpim-primary text-2xs font-black text-bpim-bg shadow-sm shadow-bpim-primary/20">
-                    {i + 1}
-                  </span>
-                  <div className="pt-0.5">{text}</div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="pt-2">
-              <a
-                href={ANDROID_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-bpim-primary bg-bpim-primary/10 px-5 py-2.5 text-sm font-bold text-bpim-primary transition-all hover:bg-bpim-primary hover:text-bpim-bg active:scale-95"
-              >
-                <Smartphone className="h-4 w-4" />
-                {t("import.android.downloadButton")}
-              </a>
-            </div>
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+                  <Box pt={2}>
+                    <Flex
+                      as="a"
+                      inline
+                      href={ANDROID_APP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      align="center"
+                      gap={2}
+                      rounded="lg"
+                      border
+                      borderColor="bpim-primary"
+                      bg="bpim-primary/10"
+                      px={5}
+                      py={2.5}
+                      fontSize="sm"
+                      fontWeight="bold"
+                      color="bpim-primary"
+                      transition="all"
+                      _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
+                      _active={{ scale: 95 }}
+                    >
+                      <Box as={Smartphone} h={4} w={4} />
+                      {t("import.android.downloadButton")}
+                    </Flex>
+                  </Box>
+                </Flex>
+              </AccordionContent>
+            </Box>
+          </AccordionItem>
+        </Box>
+      </Accordion>
+    </Box>
   );
 };
 

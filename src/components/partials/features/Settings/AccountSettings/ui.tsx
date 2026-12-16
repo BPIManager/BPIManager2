@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Settings2, User } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/setting-row";
+import Box from "@/components/ui/complex/box/box";
 
 export default function AccountSettingsUi() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,14 +15,12 @@ export default function AccountSettingsUi() {
       title={t("settings.profile.title")}
       description={t("settings.profile.desc")}
     >
-      <Button
-        variant="outline"
-        onClick={() => setIsOpen(true)}
-        className="w-full md:w-auto gap-2"
-      >
-        <Settings2 className="h-4 w-4" />
-        {t("common.open")}
-      </Button>
+      <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
+        <Button variant="outline" onClick={() => setIsOpen(true)}>
+          <Box as={Settings2} h={4} w={4} />
+          {t("common.open")}
+        </Button>
+      </Box>
       <AccountSettings isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </SettingRow>
   );

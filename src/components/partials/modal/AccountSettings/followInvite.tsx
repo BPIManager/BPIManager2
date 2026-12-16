@@ -9,6 +9,9 @@ import { toast } from "sonner";
 import { Copy, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 /**
  * 非公開設定中のみ表示する、フォロー招待URLの発行・再発行セクション。プロフィール公開トグルの直下に置き、表示可否は呼び出し元が判断する。
@@ -51,52 +54,89 @@ export default function FollowInviteSection() {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface-2/60 p-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase text-bpim-muted">
+    <Flex
+      direction="col"
+      gap={3}
+      rounded="xl"
+      border
+      borderColor="bpim-border"
+      bg="bpim-surface-2/60"
+      p={4}
+    >
+      <Flex direction="col" gap={1}>
+        <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
           {t("settings.followInvite.title")}
-        </p>
-        <p className="text-xs text-bpim-muted">
+        </Text>
+        <Text as="p" fontSize="xs" color="bpim-muted">
           {t("settings.followInvite.desc")}
-        </p>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="flex items-center">
-        <Input
-          value={inviteUrl}
-          placeholder={
-            isLoading ? "Loading..." : t("settings.followInvite.notIssued")
-          }
-          readOnly
-          className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
-        />
+      <Flex align="center">
+        <Box
+          asChild
+          h={9}
+          flex={1}
+          roundedR="none"
+          borderColor="bpim-border"
+          bg="bpim-bg/40"
+          fontFamily="mono"
+          fontSize="xs"
+          _focusVisible={{ ring: 0 }}
+        >
+          <Input
+            value={inviteUrl}
+            placeholder={
+              isLoading ? "Loading..." : t("settings.followInvite.notIssued")
+            }
+            readOnly
+          />
+        </Box>
         {token && (
+          <Box
+            asChild
+            h={9}
+            rounded="none"
+            borderY
+            borderColor="bpim-border"
+            px={3}
+            _hover={{ bg: "bpim-overlay" }}
+          >
+            <Button
+              type="button"
+              variant="secondary"
+              aria-label={t("settings.followInvite.copy")}
+              onClick={copyToClipboard}
+            >
+              <Box as={Copy} h={4} w={4} />
+            </Button>
+          </Box>
+        )}
+        <Box
+          asChild
+          h={9}
+          shrink={0}
+          roundedL="none"
+          px={4}
+          fontSize="xs"
+          fontWeight="bold"
+        >
           <Button
             type="button"
-            variant="secondary"
-            aria-label={t("settings.followInvite.copy")}
-            className="h-9 rounded-none border-y border-bpim-border px-3 hover:bg-bpim-overlay"
-            onClick={copyToClipboard}
+            disabled={isLoading}
+            onClick={handleGenerateClick}
           >
-            <Copy className="h-4 w-4" />
+            {isLoading ? (
+              <LoadingSpinner size="sm" />
+            ) : token ? (
+              <Box as={RefreshCw} mr={1} h={3} w={3} />
+            ) : (
+              t("settings.followInvite.issue")
+            )}
+            {token && t("settings.followInvite.reissue")}
           </Button>
-        )}
-        <Button
-          type="button"
-          className="h-9 shrink-0 rounded-l-none px-4 text-xs font-bold"
-          disabled={isLoading}
-          onClick={handleGenerateClick}
-        >
-          {isLoading ? (
-            <LoadingSpinner size="sm" />
-          ) : token ? (
-            <RefreshCw className="mr-1 h-3 w-3" />
-          ) : (
-            t("settings.followInvite.issue")
-          )}
-          {token && t("settings.followInvite.reissue")}
-        </Button>
-      </div>
+        </Box>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -108,6 +148,6 @@ export default function FollowInviteSection() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </div>
+    </Flex>
   );
 }

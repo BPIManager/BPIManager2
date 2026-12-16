@@ -9,8 +9,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import AAATableTooltip from "./tooltip";
-import { cn } from "@/lib/utils";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Text from "@/components/ui/complex/box/text";
 
 const AAAGridItem = ({
   item,
@@ -52,60 +54,108 @@ const AAAGridItem = ({
     <TooltipProvider>
       <Tooltip open={open} onOpenChange={setOpen} delayDuration={0}>
         <TooltipTrigger asChild>
-          <div
+          <Flex
             {...clickableProps((e) => {
               e.stopPropagation();
               setOpen(!open);
             })}
-            className={cn(
-              "group relative flex cursor-help flex-col gap-2 rounded-md p-3 transition-all duration-150 ease-out border select-none",
-              bgColorClass,
-              useWhiteText ? "text-bpim-text" : "text-slate-950",
-              open
-                ? "border-white scale-105 z-10 shadow-2xl"
-                : "border-bpim-border hover:scale-[1.04] hover:shadow-xl",
-            )}
+            group
+            position="relative"
+            cursor="help"
+            direction="col"
+            gap={2}
+            rounded="md"
+            p={3}
+            transition="all"
+            duration={150}
+            ease="out"
+            border
+            select="none"
+            color={useWhiteText ? "bpim-text" : "slate-950"}
+            borderColor={open ? "white" : "bpim-border"}
+            scale={open ? 105 : undefined}
+            z={open ? 10 : undefined}
+            shadow={open ? "2xl" : undefined}
+            _hover={{
+              scale: open ? undefined : "[1.04]",
+              shadow: open ? undefined : "xl",
+            }}
+            className={bgColorClass}
             style={{ touchAction: "manipulation" }}
           >
-            <h5 className="truncate text-xs font-black leading-none tracking-tight">
+            <Text
+              as="h5"
+              truncate
+              fontSize="xs"
+              fontWeight="black"
+              leading="none"
+            >
               {item.title}{" "}
-              <span className="opacity-60 font-mono">[{diffChar}]</span>
-            </h5>
+              <Text opacity={60} fontFamily="mono">
+                [{diffChar}]
+              </Text>
+            </Text>
 
-            <div className="flex items-end justify-between">
-              <div className="flex flex-col gap-0">
-                <span className="text-2xs font-black uppercase leading-none opacity-60 tracking-tighter">
+            <Flex align="end" justify="between">
+              <Flex direction="col" gap={0}>
+                <Text
+                  fontSize="2xs"
+                  fontWeight="black"
+                  leading="none"
+                  opacity={60}
+                >
                   Target
-                </span>
-                <span className="font-mono text-sm font-black leading-none">
+                </Text>
+                <Text
+                  fontFamily="mono"
+                  fontSize="sm"
+                  fontWeight="black"
+                  leading="none"
+                >
                   {cardDisplay === "bpi"
                     ? targetBpi.toFixed(2)
                     : target.exScore}
-                </span>
-              </div>
+                </Text>
+              </Flex>
 
-              <div className="flex flex-col items-end gap-0">
-                <span className="text-2xs font-black uppercase leading-none opacity-60 tracking-tighter">
+              <Flex direction="col" align="end" gap={0}>
+                <Text
+                  fontSize="2xs"
+                  fontWeight="black"
+                  leading="none"
+                  opacity={60}
+                >
                   {cardDisplay === "bpi" ? "My BPI" : "My EX"}
-                </span>
-                <span className="font-mono text-sm font-black leading-none">
+                </Text>
+                <Text
+                  fontFamily="mono"
+                  fontSize="sm"
+                  fontWeight="black"
+                  leading="none"
+                >
                   {item.user.exScore > 0
                     ? cardDisplay === "bpi"
                       ? userBpi.toFixed(2)
                       : item.user.exScore
                     : "-"}
-                </span>
-              </div>
-            </div>
-          </div>
+                </Text>
+              </Flex>
+            </Flex>
+          </Flex>
         </TooltipTrigger>
 
-        <TooltipContent
-          side="top"
-          className="border-bpim-border bg-bpim-bg/95 p-3 shadow-2xl backdrop-blur-md"
+        <Box
+          asChild
+          borderColor="bpim-border"
+          bg="bpim-bg/95"
+          p={3}
+          shadow="2xl"
+          backdropBlur="md"
         >
-          <AAATableTooltip item={item} />
-        </TooltipContent>
+          <TooltipContent side="top">
+            <AAATableTooltip item={item} />
+          </TooltipContent>
+        </Box>
       </Tooltip>
     </TooltipProvider>
   );

@@ -7,13 +7,23 @@ import ImportPanel from "../ImportPanel";
 import PrivacyNote from "../StatsConsent";
 import HeroAnimation from "./HeroAnimation";
 import LoopVideo from "./LoopVideo";
+import Box from "@/components/ui/complex/box/box";
+import Flex from "@/components/ui/complex/box/flex";
+import Grid from "@/components/ui/complex/box/grid";
+import Text from "@/components/ui/complex/box/text";
 
 const MEDIA = "/videoAnalysis/intro";
 
 /** できること。素材は実際に書き出した動画・結果画面から、同じ 4:3 で切り出したもの */
 const FEATURES = [
-  { key: "marks", video: { src: `${MEDIA}/lanes.mp4`, poster: `${MEDIA}/lanes.webp` } },
-  { key: "stats", video: { src: `${MEDIA}/stats.mp4`, poster: `${MEDIA}/stats.webp` } },
+  {
+    key: "marks",
+    video: { src: `${MEDIA}/lanes.mp4`, poster: `${MEDIA}/lanes.webp` },
+  },
+  {
+    key: "stats",
+    video: { src: `${MEDIA}/stats.mp4`, poster: `${MEDIA}/stats.webp` },
+  },
   { key: "timeline", image: `${MEDIA}/timeline.webp` },
   { key: "chart", image: `${MEDIA}/result.webp` },
 ] as const;
@@ -33,21 +43,45 @@ const LIMITS = ["frame", "pg", "chord", "miss"] as const;
 const key = (k: string) => k as TranslationKey;
 
 /** 見出しと 1 行の説明を左に、中身を右に置くセクション（狭い画面では縦に積む） */
-function Section({ id, title, lead, children }: { id: string; title: string; lead: string; children: ReactNode }) {
+function Section({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  children: ReactNode;
+}) {
   return (
-    <section
+    <Grid
+      as="section"
       aria-labelledby={id}
-      className="grid gap-6 border-t border-bpim-border pt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12"
+      gap={{ base: 6, lg: 12 }}
+      borderT
+      borderColor="bpim-border"
+      pt={10}
+      cols={{ lg: "[minmax(0,4fr)_minmax(0,8fr)]" }}
     >
-      <div className="flex min-w-0 flex-col gap-3">
-        <span className="h-1 w-8 rounded-full bg-bpim-primary" aria-hidden />
-        <h2 id={id} className="text-2xl font-black text-balance wrap-break-word xl:text-3xl">
+      <Flex minW={0} direction="col" gap={3}>
+        <Text h={1} w={8} rounded="full" bg="bpim-primary" aria-hidden />
+        <Text
+          as="h2"
+          id={id}
+          fontSize={{ base: "2xl", xl: "3xl" }}
+          fontWeight="black"
+          textWrap="balance"
+          overflowWrap="break-word"
+        >
           {title}
-        </h2>
-        <p className="text-sm text-bpim-muted">{lead}</p>
-      </div>
-      <div className="min-w-0">{children}</div>
-    </section>
+        </Text>
+        <Text as="p" fontSize="sm" color="bpim-muted">
+          {lead}
+        </Text>
+      </Flex>
+      <Box minW={0}>{children}</Box>
+    </Grid>
   );
 }
 
@@ -60,65 +94,123 @@ type Props = { onFile: (file: File) => void };
 export default function Intro({ onFile }: Props) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-16 pb-8">
-      <section
+    <Flex direction="col" gap={16} pb={8}>
+      <Grid
+        as="section"
         aria-labelledby="va-intro-head"
-        className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
+        align="center"
+        gap={{ base: 8, lg: 12 }}
+        cols={{ lg: "[minmax(0,5fr)_minmax(0,7fr)]" }}
       >
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <h2 id="va-intro-head" className="text-2xl font-black text-balance wrap-break-word xl:text-3xl">
+        <Flex minW={0} direction="col" gap={6}>
+          <Flex direction="col" gap={3}>
+            <Text
+              as="h2"
+              id="va-intro-head"
+              fontSize={{ base: "2xl", xl: "3xl" }}
+              fontWeight="black"
+              textWrap="balance"
+              overflowWrap="break-word"
+            >
               {t("videoAnalysis.intro.head")}
-            </h2>
-            <p className="text-sm text-bpim-muted">{t("videoAnalysis.intro.lead")}</p>
-          </div>
+            </Text>
+            <Text as="p" fontSize="sm" color="bpim-muted">
+              {t("videoAnalysis.intro.lead")}
+            </Text>
+          </Flex>
           <ImportPanel onFile={onFile} />
           <PrivacyNote />
-        </div>
+        </Flex>
         <HeroAnimation />
-      </section>
+      </Grid>
 
       <Section
         id="va-intro-features"
         title={t("videoAnalysis.intro.features")}
         lead={t("videoAnalysis.intro.featuresLead")}
       >
-        <ul className="flex flex-col gap-6">
+        <Flex as="ul" direction="col" gap={6}>
           {FEATURES.map((f) => {
             const title = t(key(`videoAnalysis.intro.feature.${f.key}.title`));
             return (
-              <li key={f.key} className="group flex min-w-0 items-center gap-5">
+              <Flex as="li" key={f.key} group minW={0} align="center" gap={5}>
                 {"video" in f ? (
-                  <LoopVideo {...f.video} label={title} width={4} height={3} className={`w-40 shrink-0 sm:w-48 ${GRAY}`} />
+                  <Box asChild w={{ base: 40, sm: 48 }} shrink={0}>
+                    <LoopVideo
+                      {...f.video}
+                      label={title}
+                      width={4}
+                      height={3}
+                      className={GRAY}
+                    />
+                  </Box>
                 ) : (
-                  <div className={`aspect-4/3 w-40 shrink-0 overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg sm:w-48 ${GRAY}`}>
+                  <Box
+                    aspect="4/3"
+                    w={{ base: 40, sm: 48 }}
+                    shrink={0}
+                    overflow="hidden"
+                    rounded="xl"
+                    border
+                    borderColor="bpim-border"
+                    bg="bpim-bg"
+                    className={GRAY}
+                  >
                     {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={f.image} width={560} height={420} alt={title} loading="lazy" className="h-full w-full object-cover" />
-                  </div>
+                    <Box asChild h="full" w="full" objectFit="cover">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={f.image}
+                        width={560}
+                        height={420}
+                        alt={title}
+                        loading="lazy"
+                      />
+                    </Box>
+                  </Box>
                 )}
-                <div className="flex min-w-0 flex-col gap-1.5">
-                  <span className="text-base font-bold">{title}</span>
-                  <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.intro.feature.${f.key}.desc`))}</span>
-                </div>
-              </li>
+                <Flex minW={0} direction="col" gap={1.5}>
+                  <Text fontSize="base" fontWeight="bold">
+                    {title}
+                  </Text>
+                  <Text fontSize="sm" color="bpim-muted">
+                    {t(key(`videoAnalysis.intro.feature.${f.key}.desc`))}
+                  </Text>
+                </Flex>
+              </Flex>
             );
           })}
-        </ul>
+        </Flex>
       </Section>
 
-      <Section id="va-intro-steps" title={t("videoAnalysis.intro.steps")} lead={t("videoAnalysis.intro.stepsLead")}>
-        <ol className="grid gap-6 md:grid-cols-3">
+      <Section
+        id="va-intro-steps"
+        title={t("videoAnalysis.intro.steps")}
+        lead={t("videoAnalysis.intro.stepsLead")}
+      >
+        <Grid as="ol" gap={6} cols={{ md: 3 }}>
           {STEPS.map((s, i) => (
-            <li key={s} className="flex flex-col gap-3">
-              <span className="font-mono text-3xl font-black text-bpim-primary tabular-nums">{i + 1}</span>
-              <div className="flex flex-col gap-1.5">
-                <span className="text-base font-bold">{t(key(`videoAnalysis.intro.step.${s}.title`))}</span>
-                <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.intro.step.${s}.desc`))}</span>
-              </div>
-            </li>
+            <Flex as="li" key={s} direction="col" gap={3}>
+              <Text
+                fontFamily="mono"
+                fontSize="3xl"
+                fontWeight="black"
+                color="bpim-primary"
+                tabularNums
+              >
+                {i + 1}
+              </Text>
+              <Flex direction="col" gap={1.5}>
+                <Text fontSize="base" fontWeight="bold">
+                  {t(key(`videoAnalysis.intro.step.${s}.title`))}
+                </Text>
+                <Text fontSize="sm" color="bpim-muted">
+                  {t(key(`videoAnalysis.intro.step.${s}.desc`))}
+                </Text>
+              </Flex>
+            </Flex>
           ))}
-        </ol>
+        </Grid>
       </Section>
 
       <Section
@@ -126,47 +218,87 @@ export default function Intro({ onFile }: Props) {
         title={t("videoAnalysis.intro.requirements")}
         lead={t("videoAnalysis.intro.requirementsLead")}
       >
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <figure className="group flex min-w-0 flex-col gap-3">
-            <div className="overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg px-6 py-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${MEDIA}/judge-panel.webp`}
-                width={300}
-                height={140}
-                alt={t("videoAnalysis.intro.judgeAlt")}
-                loading="lazy"
-                className={`mx-auto h-auto w-full max-w-72 ${GRAY}`}
-              />
-            </div>
-            <figcaption className="text-xs text-bpim-muted">{t("videoAnalysis.intro.judgeCaption")}</figcaption>
-          </figure>
-          <ul className="flex min-w-0 flex-col gap-4">
+        <Grid
+          align="center"
+          gap={8}
+          cols={{ md: "[minmax(0,2fr)_minmax(0,3fr)]" }}
+        >
+          <Flex as="figure" group minW={0} direction="col" gap={3}>
+            <Box
+              overflow="hidden"
+              rounded="xl"
+              border
+              borderColor="bpim-border"
+              bg="bpim-bg"
+              px={6}
+              py={5}
+            >
+              <Box asChild mx="auto" h="auto" w="full" maxW={72}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${MEDIA}/judge-panel.webp`}
+                  width={300}
+                  height={140}
+                  alt={t("videoAnalysis.intro.judgeAlt")}
+                  loading="lazy"
+                  className={GRAY}
+                />
+              </Box>
+            </Box>
+            <Text as="figcaption" fontSize="xs" color="bpim-muted">
+              {t("videoAnalysis.intro.judgeCaption")}
+            </Text>
+          </Flex>
+          <Flex as="ul" minW={0} direction="col" gap={4}>
             {REQUIREMENTS.map((r) => (
-              <li key={r} className="flex items-start gap-3 text-sm">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-bpim-success" aria-hidden />
+              <Flex as="li" key={r} align="start" gap={3} fontSize="sm">
+                <Box
+                  as={Check}
+                  mt={0.5}
+                  h={4}
+                  w={4}
+                  shrink={0}
+                  color="bpim-success"
+                  aria-hidden
+                />
                 <span>{t(key(`videoAnalysis.intro.req.${r}`))}</span>
-              </li>
+              </Flex>
             ))}
-          </ul>
-        </div>
+          </Flex>
+        </Grid>
       </Section>
 
-      <Section id="va-intro-limits" title={t("videoAnalysis.limits.title")} lead={t("videoAnalysis.limits.lead")}>
-        <ul className="grid gap-6 md:grid-cols-2">
+      <Section
+        id="va-intro-limits"
+        title={t("videoAnalysis.limits.title")}
+        lead={t("videoAnalysis.limits.lead")}
+      >
+        <Grid as="ul" gap={6} cols={{ md: 2 }}>
           {LIMITS.map((l) => (
-            <li key={l} className="flex items-start gap-3">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-bpim-muted" aria-hidden />
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <span className="text-base font-bold">{t(key(`videoAnalysis.limits.${l}.title`))}</span>
-                <span className="text-sm text-bpim-muted">{t(key(`videoAnalysis.limits.${l}.desc`))}</span>
-              </div>
-            </li>
+            <Flex as="li" key={l} align="start" gap={3}>
+              <Box
+                as={Info}
+                mt={0.5}
+                h={4}
+                w={4}
+                shrink={0}
+                color="bpim-muted"
+                aria-hidden
+              />
+              <Flex minW={0} direction="col" gap={1.5}>
+                <Text fontSize="base" fontWeight="bold">
+                  {t(key(`videoAnalysis.limits.${l}.title`))}
+                </Text>
+                <Text fontSize="sm" color="bpim-muted">
+                  {t(key(`videoAnalysis.limits.${l}.desc`))}
+                </Text>
+              </Flex>
+            </Flex>
           ))}
-        </ul>
+        </Grid>
       </Section>
 
       <AlphaNotice />
-    </div>
+    </Flex>
   );
 }
