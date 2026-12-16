@@ -233,10 +233,10 @@ export const pagesTranslations = {
     ko: "서버 유지비로 사용하겠습니다.",
   },
   "support.plan.sparkle.desc": {
-    ja: "Claude Code,Gemini Pro等の開発ツール費用に充てさせていただきます",
-    en: "Covers development tools like Claude Code and Gemini Pro.",
-    "zh-TW": "將用於 Claude Code、Gemini Pro 等開發工具費用。",
-    ko: "Claude Code, Gemini Pro 등 개발 도구 비용으로 사용하겠습니다.",
+    ja: "Claude Code,Codex等の開発ツール費用に充てさせていただきます",
+    en: "Covers development tools like Claude Code and Codex.",
+    "zh-TW": "將用於 Claude Code、Codex 等開發工具費用。",
+    ko: "Claude Code, Codex 등 개발 도구 비용으로 사용하겠습니다.",
   },
   "support.whyTitle": {
     ja: "なぜサポートが必要なのですか？",
@@ -245,11 +245,11 @@ export const pagesTranslations = {
     ko: "왜 후원이 필요한가요?",
   },
   "support.whyDesc1": {
-    ja: "BPIM2は個人により運営されているファンメイドツールです。一方で、 サーバー費用（約40ユーロ/月）に加え、開発ツールのライセンス費用などの固定費が毎月発生しています。",
-    en: "BPIM2 is a fan-made tool run by a single developer. Fixed monthly costs like server fees (~€40/mo) and development tool licenses are ongoing.",
+    ja: "BPIM2は個人により運営されているファンメイドツールです。一方で、 サーバー費用（約60ユーロ/月）に加え、開発ツールのライセンス費用などの固定費が毎月発生しています。",
+    en: "BPIM2 is a fan-made tool run by a single developer. Fixed monthly costs like server fees (~€60/mo) and development tool licenses are ongoing.",
     "zh-TW":
-      "BPIM2 是由個人運營的同人工具。每月固定支出包含伺服器費用（約 40 歐元/月）以及開發工具授權費等。",
-    ko: "BPIM2는 개인이 운영하는 팬 제작 도구입니다. 서버 비용(약 €40/월)과 개발 도구 라이선스 비용 등 매달 고정 지출이 발생합니다.",
+      "BPIM2 是由個人運營的同人工具。每月固定支出包含伺服器費用（約 60 歐元/月）以及開發工具授權費等。",
+    ko: "BPIM2는 개인이 운영하는 팬 제작 도구입니다. 서버 비용(약 €60/월)과 개발 도구 라이선스 비용 등 매달 고정 지출이 발생합니다.",
   },
   "support.whyDesc2": {
     ja: "また、サービスの維持・改善には多大な労力を注いでおり、ボランタリーのみでクオリティを維持し続けるのには限界があります。これからも皆様に快適な体験を提供し続けるため、ご支援をいただけると大変ありがたいです。",
@@ -402,11 +402,11 @@ export const pagesTranslations = {
     ko: "OSS에 기여",
   },
   "support.ossDesc1": {
-    ja: "BPIM2はモノレポのOSSとして公開されており、どなたでも開発に参加することができます。コードの改善・バグ修正・翻訳など、あらゆる形の貢献を歓迎しています。",
-    en: "BPIM2 is open-source and anyone can contribute. Code improvements, bug fixes, translations: all are welcome.",
+    ja: "BPIM2は本体のモノレポに加え、計算ライブラリやアプリなどの関連リポジトリをOSSとして公開しており、どなたでも開発に参加することができます。コードの改善・バグ修正・翻訳など、あらゆる形の貢献を歓迎しています。",
+    en: "BPIM2 is open-source: the main monorepo plus related repositories such as libraries and apps. Anyone can contribute. Code improvements, bug fixes, translations: all are welcome.",
     "zh-TW":
-      "BPIM2 以 Monorepo 形式作為 OSS 公開，任何人都可以參與開發。歡迎各種形式的貢獻，包括程式碼改善、Bug 修正、翻譯等。",
-    ko: "BPIM2는 모노레포 OSS로 공개되어 있으며, 누구나 개발에 참여할 수 있습니다. 코드 개선・버그 수정・번역 등 모든 형태의 기여를 환영합니다.",
+      "BPIM2 除了本體的 Monorepo 之外，也將計算函式庫與應用程式等相關儲存庫作為 OSS 公開，任何人都可以參與開發。歡迎各種形式的貢獻，包括程式碼改善、Bug 修正、翻譯等。",
+    ko: "BPIM2는 본체 모노레포와 함께 계산 라이브러리・앱 등 관련 저장소를 OSS로 공개하고 있으며, 누구나 개발에 참여할 수 있습니다. 코드 개선・버그 수정・번역 등 모든 형태의 기여를 환영합니다.",
   },
   "support.ossDesc2": {
     ja: "OSSへの貢献（コード寄稿、バグ報告等）をいただいた方で、コントリビューターロールの付与をご希望される方は、以下のいずれかまでご連絡ください。",
@@ -414,6 +414,60 @@ export const pagesTranslations = {
     "zh-TW":
       "若您已貢獻 OSS（程式碼提交、Bug 回報等），並希望獲得貢獻者標誌，請透過以下其中一種方式聯絡。",
     ko: "OSS에 기여(코드 기고, 버그 보고 등)하셨고 컨트리뷰터 롤 부여를 희망하시는 분은 아래 중 하나로 연락해주세요.",
+  },
+  "support.ossReposTitle": {
+    ja: "リポジトリ一覧",
+    en: "Repositories",
+    "zh-TW": "儲存庫列表",
+    ko: "저장소 목록",
+  },
+  "support.repo.main": {
+    ja: "BPIM2本体（Webアプリ・API）のモノレポ",
+    en: "Monorepo of the BPIM2 web app and API",
+    "zh-TW": "BPIM2 本體（網頁應用程式・API）的 Monorepo",
+    ko: "BPIM2 본체(웹 앱・API) 모노레포",
+  },
+  "support.repo.bpicalc": {
+    ja: "BPI・総合BPI・推定順位の計算ライブラリ",
+    en: "Library for BPI, total BPI and rank estimation",
+    "zh-TW": "BPI・總合 BPI・推定排名的計算函式庫",
+    ko: "BPI・종합 BPI・추정 순위 계산 라이브러리",
+  },
+  "support.repo.textage": {
+    ja: "textageの譜面データを読み取るライブラリ",
+    en: "Library that reads chart data from textage",
+    "zh-TW": "讀取 textage 譜面資料的函式庫",
+    ko: "textage 채보 데이터를 읽는 라이브러리",
+  },
+  "support.repo.chartDetect": {
+    ja: "譜面の要素（縦連・皿・CN等）を解析するライブラリ",
+    en: "Library that analyzes chart elements (jacks, scratches, CNs, etc.)",
+    "zh-TW": "分析譜面要素（縱連・皿・CN 等）的函式庫",
+    ko: "채보 요소(세로연타・스크래치・CN 등)를 분석하는 라이브러리",
+  },
+  "support.repo.laneTicket": {
+    ja: "ランダムレーンチケットの当たり譜面を判別するスクリプト",
+    en: "Script that finds good charts for a Random Lane Ticket",
+    "zh-TW": "判別隨機路線票券中獎譜面的腳本",
+    ko: "랜덤 레인 티켓의 당첨 채보를 판별하는 스크립트",
+  },
+  "support.repo.ocr": {
+    ja: "ブラウザ上で動くOCR（スコアカメラ・動画分析で使用）",
+    en: "In-browser OCR used by the score camera and video analysis",
+    "zh-TW": "在瀏覽器上運作的 OCR（用於分數相機・影片分析）",
+    ko: "브라우저에서 동작하는 OCR(스코어 카메라・영상 분석에서 사용)",
+  },
+  "support.repo.camera": {
+    ja: "リザルト画面を撮影してスコアを読み取るPWA",
+    en: "PWA that reads scores from photos of the result screen",
+    "zh-TW": "拍攝結算畫面並讀取分數的 PWA",
+    ko: "결과 화면을 촬영해 스코어를 읽는 PWA",
+  },
+  "support.repo.flutter": {
+    ja: "eAMUSEMENTからスコアを取り込めるAndroidアプリ",
+    en: "Android app that imports scores from eAMUSEMENT",
+    "zh-TW": "可從 eAMUSEMENT 匯入分數的 Android 應用程式",
+    ko: "eAMUSEMENT에서 스코어를 가져올 수 있는 Android 앱",
   },
   "support.ossCodeTitle": {
     ja: "コードの寄稿",
@@ -988,24 +1042,126 @@ export const pagesTranslations = {
     ko: "이 버전에는 1위 기록이 없습니다",
   },
 
-  // ProfileSideBar
-  "profile.sidebar.currentArenaClass": {
-    ja: "現在のアリーナクラス",
-    en: "Current Arena Class",
-    "zh-TW": "目前競技場等級",
-    ko: "현재 아레나 클래스",
+  // ProfileHeader
+  "profile.sidebar.arenaClass": {
+    ja: "アリーナクラス 現在 / 最高",
+    en: "Arena Class Current / Best",
+    "zh-TW": "競技場等級 目前 / 最高",
+    ko: "아레나 클래스 현재 / 최고",
+  },
+  "profile.sidebar.arenaClassShort": {
+    ja: "アリーナ 現在/最高",
+    en: "Arena Now/Best",
+    "zh-TW": "競技場 目前/最高",
+    ko: "아레나 현재/최고",
+  },
+  "gallery.title": {
+    ja: "ギャラリー",
+    en: "Gallery",
+    "zh-TW": "相簿",
+    ko: "갤러리",
+  },
+  "gallery.add": {
+    ja: "画像を追加",
+    en: "Add images",
+    "zh-TW": "新增圖片",
+    ko: "이미지 추가",
+  },
+  "gallery.upload": {
+    ja: "アップロード",
+    en: "Upload",
+    "zh-TW": "上傳",
+    ko: "업로드",
+  },
+  "gallery.remaining": {
+    ja: "残り",
+    en: "Left",
+    "zh-TW": "剩餘",
+    ko: "남은 수",
+  },
+  "gallery.empty": {
+    ja: "まだ画像がありません",
+    en: "No images yet",
+    "zh-TW": "尚無圖片",
+    ko: "아직 이미지가 없습니다",
+  },
+  "gallery.alt": {
+    ja: "リザルト画像",
+    en: "Result image",
+    "zh-TW": "結算圖片",
+    ko: "결과 이미지",
+  },
+  "gallery.selected": {
+    ja: "選んだ画像",
+    en: "Selected",
+    "zh-TW": "已選擇",
+    ko: "선택한 이미지",
+  },
+  "gallery.captionPlaceholder": {
+    ja: "ひとこと（任意）",
+    en: "Caption (optional)",
+    "zh-TW": "說明（選填）",
+    ko: "한마디(선택)",
+  },
+  "gallery.deleteTitle": {
+    ja: "画像を削除しますか？",
+    en: "Delete this image?",
+    "zh-TW": "要刪除這張圖片嗎？",
+    ko: "이미지를 삭제할까요?",
+  },
+  "gallery.deleteDesc": {
+    ja: "削除した画像は元に戻せません。",
+    en: "Deleted images cannot be restored.",
+    "zh-TW": "刪除後無法復原。",
+    ko: "삭제한 이미지는 되돌릴 수 없습니다.",
+  },
+  "gallery.filter": {
+    ja: "表示する種類",
+    en: "Type",
+    "zh-TW": "類型",
+    ko: "종류",
+  },
+  "gallery.filter.all": {
+    ja: "すべて",
+    en: "All",
+    "zh-TW": "全部",
+    ko: "전체",
+  },
+  "gallery.kind.image": {
+    ja: "画像",
+    en: "Image",
+    "zh-TW": "圖片",
+    ko: "이미지",
+  },
+  "gallery.kind.video": {
+    ja: "動画",
+    en: "Video",
+    "zh-TW": "影片",
+    ko: "동영상",
+  },
+  "gallery.kind.article": {
+    ja: "記事",
+    en: "Article",
+    "zh-TW": "文章",
+    ko: "글",
+  },
+  "profile.trophy.reachedAt": {
+    ja: "達成",
+    en: "Reached",
+    "zh-TW": "達成",
+    ko: "달성",
+  },
+  "profile.trophy.title": {
+    ja: "トロフィー",
+    en: "Trophies",
+    "zh-TW": "獎盃",
+    ko: "트로피",
   },
   "profile.sidebar.totalBpi": {
     ja: "総合BPI",
     en: "Total BPI",
     "zh-TW": "總合 BPI",
     ko: "종합 BPI",
-  },
-  "profile.sidebar.allTimeBest": {
-    ja: "最高クラス",
-    en: "All-Time Best",
-    "zh-TW": "歷史最高等級",
-    ko: "역대 최고 클래스",
   },
   "profile.sidebar.area": {
     ja: "エリア",
@@ -1018,6 +1174,12 @@ export const pagesTranslations = {
     en: "SP/DP Grade",
     "zh-TW": "段位 SP/DP",
     ko: "단위 SP/DP",
+  },
+  "profile.sidebar.gradeShort": {
+    ja: "段位",
+    en: "Grade",
+    "zh-TW": "段位",
+    ko: "단위",
   },
   "profile.sidebar.versionHistory": {
     ja: "バージョン別履歴",
@@ -1071,6 +1233,12 @@ export const pagesTranslations = {
     "zh-TW": "{rank}位/{total}人",
     ko: "{rank}위/{total}명",
   },
+  "profile.areaRank.badgeRank": {
+    ja: "{rank}位",
+    en: "#{rank}",
+    "zh-TW": "{rank}位",
+    ko: "{rank}위",
+  },
   "profile.areaRank.tooltip": {
     ja: "{area}のプレイヤー{total}人中{rank}位",
     en: "Ranked {rank} of {total} players in {area}",
@@ -1108,6 +1276,12 @@ export const pagesTranslations = {
     en: "Scores",
     "zh-TW": "成績比較",
     ko: "점수 비교",
+  },
+  "page.rival.tabTendency": {
+    ja: "得意傾向比較",
+    en: "Strengths",
+    "zh-TW": "擅長傾向比較",
+    ko: "강점 비교",
   },
 
   // AAA Table

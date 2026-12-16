@@ -1,6 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { handleSendMagicLink } from "@/lib/subhandlers/auth";
-import { buildMeta, withMeta, writeV2Result } from "@/middlewares/api/apiResult";
+import {
+  buildMeta,
+  withMeta,
+  writeV2Result,
+} from "@/middlewares/api/apiResult";
 import { withRateLimit } from "@/middlewares/api/withRateLimit";
 
 /** POST /api/v2/auth/magic-link（未ログイン。Turnstile 検証必須） */

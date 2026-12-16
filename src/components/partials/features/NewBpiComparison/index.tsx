@@ -109,7 +109,7 @@ export default function NewBpiComparison({ userId }: Props) {
     latestVersion,
   );
   // 総合BPIの未プレイ埋めには未プレイ曲を含む☆12全曲の一覧が要る。useUserScores はプレイ済みしか返さないため曲マスタを別途取得する。
-   // 曲マスタは閲覧対象ユーザーに依存しない共通データのため viewedUserId とは無関係に取得してよい。
+  // 曲マスタは閲覧対象ユーザーに依存しない共通データのため viewedUserId とは無関係に取得してよい。
   const { songs: songMaster } = useSongList(latestVersion);
   // 「実際の順位(BPIM内)」列用。曲ごとの本人順位 (songRankingCache)。
   const { data: songRankings } = useUserSongRankings(
@@ -117,109 +117,121 @@ export default function NewBpiComparison({ userId }: Props) {
     accessState === "ok" ? viewedUserId : undefined,
   );
 
-  const {
-    rows,
-    currentTotalBpi,
-    newTotalBpi,
-    comparableCount,
-    playedSongMap,
-  } = useMemo(() => {
-    if (!songs)
-      return {
-        rows: [],
-        currentTotalBpi: null,
-        newTotalBpi: null,
-        comparableCount: 0,
-        playedSongMap: new Map<number, SongWithScore>(),
-      };
+  const { rows, currentTotalBpi, newTotalBpi, comparableCount, playedSongMap } =
+    useMemo(() => {
+      if (!songs)
+        return {
+          rows: [],
+          currentTotalBpi: null,
+          newTotalBpi: null,
+          comparableCount: 0,
+          playedSongMap: new Map<number, SongWithScore>(),
+        };
 
-    const played = songs.filter(
-      (s): s is typeof s & { exScore: number } => s.exScore !== null,
-    );
-    const playedSongMap = new Map(played.map((s) => [s.songId, s]));
+      const played = songs.filter(
+        (s): s is typeof s & { exScore: number } => s.exScore !== null,
+      );
+      const playedSongMap = new Map(played.map((s) => [s.songId, s]));
 
-    const actualRankBySong = new Map(
-      (songRankings?.songs ?? []).map((r) => [
-        r.songId,
-        { rank: r.rank, totalPlayers: r.totalPlayers },
-      ]),
-    );
+      const actualRankBySong = new Map(
+        (songRankings?.songs ?? []).map((r) => [
+          r.songId,
+          { rank: r.rank, totalPlayers: r.totalPlayers },
+        ]),
+      );
 
-    const rows: NewBpiRow[] = played.map((s) => {
-      // 本番は V2 へ全面切り替え済みのため s.bpi は V1 ではない。「現行(V1)」列は常に legacyV1 で計算し直した値にする。
-      const currentBpi = legacyV1
-        .chart({ notes: s.notes, kaidenAvg: s.kaidenAvg, wrScore: s.wrScore, coef: s.coef })
-        .bpi(s.exScore);
-      const newBpi = BpiCalculator.calc(s.exScore, s);
-      const actual = actualRankBySong.get(s.songId) ?? null;
-      const bpmRange = parseBpmRange(s.bpm);
-      return {
-        songId: s.songId,
-        title: s.title,
-        difficulty: s.difficulty,
-        difficultyLevel: s.difficultyLevel,
-        exScore: s.exScore,
-        currentBpi,
-        newBpi,
-        delta: currentBpi !== null && newBpi !== null ? newBpi - currentBpi : null,
-        estimatedRank:
-          newBpi !== null ? BpiCalculator.estimateRankFromBpi(newBpi) : null,
-        actualRank: actual?.rank ?? null,
-        actualTotalPlayers: actual?.totalPlayers ?? null,
-        radarTop: topElementMap.get(`${s.title}___${s.difficulty}`) ?? null,
-        bpm: s.bpm,
-        bpmLo: bpmRange?.[0] ?? null,
-        bpmHi: bpmRange?.[1] ?? null,
-      };
-    });
+      const rows: NewBpiRow[] = played.map((s) => {
+        // 本番は V2 へ全面切り替え済みのため s.bpi は V1 ではない。「現行(V1)」列は常に legacyV1 で計算し直した値にする。
+        const currentBpi = legacyV1
+          .chart({
+            notes: s.notes,
+            kaidenAvg: s.kaidenAvg,
+            wrScore: s.wrScore,
+            coef: s.coef,
+          })
+          .bpi(s.exScore);
+        const newBpi = BpiCalculator.calc(s.exScore, s);
+        const actual = actualRankBySong.get(s.songId) ?? null;
+        const bpmRange = parseBpmRange(s.bpm);
+        return {
+          songId: s.songId,
+          title: s.title,
+          difficulty: s.difficulty,
+          difficultyLevel: s.difficultyLevel,
+          exScore: s.exScore,
+          currentBpi,
+          newBpi,
+          delta:
+            currentBpi !== null && newBpi !== null ? newBpi - currentBpi : null,
+          estimatedRank:
+            newBpi !== null ? BpiCalculator.estimateRankFromBpi(newBpi) : null,
+          actualRank: actual?.rank ?? null,
+          actualTotalPlayers: actual?.totalPlayers ?? null,
+          radarTop: topElementMap.get(`${s.title}___${s.difficulty}`) ?? null,
+          bpm: s.bpm,
+          bpmLo: bpmRange?.[0] ?? null,
+          bpmHi: bpmRange?.[1] ?? null,
+        };
+      });
 
-    // 総合BPIは☆12のみを対象にする。V1/V2どちらも同じ☆12スコープに揃える。
-    const level12Played = played.filter((s) => s.difficultyLevel === 12);
-    const allLevel12Songs = songMaster.filter((s) => s.difficultyLevel === 12);
+      // 総合BPIは☆12のみを対象にする。V1/V2どちらも同じ☆12スコープに揃える。
+      const level12Played = played.filter((s) => s.difficultyLevel === 12);
+      const allLevel12Songs = songMaster.filter(
+        (s) => s.difficultyLevel === 12,
+      );
 
-    // 「V1 総合BPI」は現在値ではなく常に legacyV1 で計算し直す（単曲BPI列と同じ理由）。
-     // V1 は未プレイ曲を一律 -15 固定で扱うため、対象曲数は V2 側の分母と揃えて allLevel12Songs.length を渡す。
-    const currentBpisLevel12Desc = level12Played
-      .map((s) =>
-        legacyV1
-          .chart({ notes: s.notes, kaidenAvg: s.kaidenAvg, wrScore: s.wrScore, coef: s.coef })
-          .bpi(s.exScore),
-      )
-      .filter((b): b is number => b !== null)
-      .sort((a, b) => b - a);
-    const currentTotalBpi =
-      allLevel12Songs.length > 0
-        ? legacyV1.total(currentBpisLevel12Desc, allLevel12Songs.length)
-        : null;
-
-    // V2総合BPIは本番と同じ BpiCalculator で計算し、ラチェットは書き込み境界の責務のため適用しない生値を出す。
-     // 未プレイ曲は潜在スキル a_i からの予測で埋めるため、☆12全曲のマスタ（songMaster）が必要。
-    const comparableCount = level12Played.filter(
-      (s) => s.mu !== null && s.mu !== undefined && s.sigma !== null && s.sigma !== undefined,
-    ).length;
-    const newTotalBpi =
-      allLevel12Songs.length > 0
-        ? BpiCalculator.calculateTotalBPI(
-            level12Played.map((s) => ({
-              songId: s.songId,
+      // 「V1 総合BPI」は現在値ではなく常に legacyV1 で計算し直す（単曲BPI列と同じ理由）。
+      // V1 は未プレイ曲を一律 -15 固定で扱うため、対象曲数は V2 側の分母と揃えて allLevel12Songs.length を渡す。
+      const currentBpisLevel12Desc = level12Played
+        .map((s) =>
+          legacyV1
+            .chart({
               notes: s.notes,
-              exScore: s.exScore,
-            })),
-            allLevel12Songs,
-          )
-        : null;
+              kaidenAvg: s.kaidenAvg,
+              wrScore: s.wrScore,
+              coef: s.coef,
+            })
+            .bpi(s.exScore),
+        )
+        .filter((b): b is number => b !== null)
+        .sort((a, b) => b - a);
+      const currentTotalBpi =
+        allLevel12Songs.length > 0
+          ? legacyV1.total(currentBpisLevel12Desc, allLevel12Songs.length)
+          : null;
 
-    return {
-      rows,
-      currentTotalBpi,
-      newTotalBpi,
-      comparableCount,
-      playedSongMap,
-    };
-  }, [songs, songMaster, songRankings]);
+      // V2総合BPIは本番と同じ BpiCalculator で計算し、ラチェットは書き込み境界の責務のため適用しない生値を出す。
+      // 未プレイ曲は潜在スキル a_i からの予測で埋めるため、☆12全曲のマスタ（songMaster）が必要。
+      const comparableCount = level12Played.filter(
+        (s) =>
+          s.mu !== null &&
+          s.mu !== undefined &&
+          s.sigma !== null &&
+          s.sigma !== undefined,
+      ).length;
+      const newTotalBpi =
+        allLevel12Songs.length > 0
+          ? BpiCalculator.calculateTotalBPI(
+              level12Played.map((s) => ({
+                songId: s.songId,
+                notes: s.notes,
+                exScore: s.exScore,
+              })),
+              allLevel12Songs,
+            )
+          : null;
+
+      return {
+        rows,
+        currentTotalBpi,
+        newTotalBpi,
+        comparableCount,
+        playedSongMap,
+      };
+    }, [songs, songMaster, songRankings]);
 
   // 既存のノーツレーダーと同じカテゴリ分け（topElements.json）で、現行/新方式それぞれのカテゴリ別総合BPIを算出する。
-   // 現行側の played/unplayed 内訳を新方式にも流用し、両者の対象曲と分母を一致させる。
+  // 現行側の played/unplayed 内訳を新方式にも流用し、両者の対象曲と分母を一致させる。
   const radarComparison = useMemo(() => {
     if (!songs) return null;
     const played = songs.filter(
@@ -271,7 +283,8 @@ export default function NewBpiComparison({ userId }: Props) {
 
   // 未選択(初回表示)時は候補の先頭曲を暫定表示する。setStateで同期せず
   // render中に導出するだけに留め、effectでの状態同期は行わない。
-  const effectiveSongId = selectedSongId ?? curveEligibleRows[0]?.songId ?? null;
+  const effectiveSongId =
+    selectedSongId ?? curveEligibleRows[0]?.songId ?? null;
 
   const curveData: CurvePoint[] | null = useMemo(() => {
     if (effectiveSongId === null) return null;
@@ -307,14 +320,15 @@ export default function NewBpiComparison({ userId }: Props) {
     };
     const bpi0Rate = (song.kaidenAvg / m) * 100;
 
-    const entries: { rate: number; exScore: number; isBpi0Anchor: boolean }[] = [
-      { rate: bpi0Rate, exScore: song.kaidenAvg, isBpi0Anchor: true },
-      ...SCORE_RATE_STEPS.filter((rate) => rate > bpi0Rate).map((rate) => ({
-        rate,
-        exScore: Math.round((rate / 100) * m),
-        isBpi0Anchor: false,
-      })),
-    ];
+    const entries: { rate: number; exScore: number; isBpi0Anchor: boolean }[] =
+      [
+        { rate: bpi0Rate, exScore: song.kaidenAvg, isBpi0Anchor: true },
+        ...SCORE_RATE_STEPS.filter((rate) => rate > bpi0Rate).map((rate) => ({
+          rate,
+          exScore: Math.round((rate / 100) * m),
+          isBpi0Anchor: false,
+        })),
+      ];
 
     return entries.map(({ rate, exScore, isBpi0Anchor }) => ({
       rate,
@@ -421,10 +435,7 @@ export default function NewBpiComparison({ userId }: Props) {
                   coef: selectedSong.coef,
                 })
                 .bpi(selectedSong.exScore),
-              newBpi: BpiCalculator.calc(
-                selectedSong.exScore,
-                selectedSong,
-              ),
+              newBpi: BpiCalculator.calc(selectedSong.exScore, selectedSong),
             }
           : null
       }

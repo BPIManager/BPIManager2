@@ -1,4 +1,9 @@
-import { accessError, buildMeta, withMeta, writeV2Result } from "@/middlewares/api/apiResult";
+import {
+  accessError,
+  buildMeta,
+  withMeta,
+  writeV2Result,
+} from "@/middlewares/api/apiResult";
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsElementRanking } from "@/lib/subhandlers/stats";
 import { statsElementRankingSchema } from "@/schemas/stats/elementRanking";
@@ -15,7 +20,13 @@ export default withUserApiHandler(
   },
   async (req, res, query, access) => {
     const viewerId = access.viewerId ?? null;
-    writeV2Result(res, withMeta(await handleStatsElementRanking(query, viewerId), buildMeta(viewerId, query.userId)));
+    writeV2Result(
+      res,
+      withMeta(
+        await handleStatsElementRanking(query, viewerId),
+        buildMeta(viewerId, query.userId),
+      ),
+    );
   },
   { onReject: (res, access) => writeV2Result(res, accessError(access)!) },
 );

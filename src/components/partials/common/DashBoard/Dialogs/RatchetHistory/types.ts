@@ -1,5 +1,3 @@
-
-
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 
 // 潜在スキルa(実力指標)はBPIとスケールが異なるので専用の装飾色を使う(design-guidelines.md参照)

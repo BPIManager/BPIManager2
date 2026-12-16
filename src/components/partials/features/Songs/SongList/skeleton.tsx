@@ -1,12 +1,16 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 function SongListSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
+    <Flex direction="col" gap={2}>
       {Array.from({ length: 8 }).map((_, i) => (
-        <Skeleton key={i} className="h-20 w-full rounded-lg" />
+        <Box asChild key={i} h={20} w="full">
+          <Skeleton shape="control" />
+        </Box>
       ))}
-    </div>
+    </Flex>
   );
 }
 

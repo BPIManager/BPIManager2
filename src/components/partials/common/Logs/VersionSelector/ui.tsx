@@ -10,8 +10,12 @@ import {
 } from "@/components/ui/select";
 import { Tabs } from "@/components/ui/tabs";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 interface Props {
   version: string;
@@ -59,67 +63,70 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-stretch gap-4">
-      <div className="flex w-full flex-col items-stretch gap-4 md:flex-row md:items-end md:gap-6">
-        <div className="flex flex-col gap-1.5 min-w-full md:min-w-60">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            Version
-          </label>
-          <Select value={version} onValueChange={handleVersionChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-bg text-bpim-text focus:ring-blue-500">
-              <SelectValue placeholder={t("logs.versionPlaceholder")} />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+    <DashCard padding="md" gap={4}>
+      <Flex
+        w="full"
+        direction={{ base: "col", md: "row" }}
+        align={{ base: "stretch", md: "end" }}
+        gap={{ base: 4, md: 6 }}
+      >
+        <Box asChild minW={{ base: "full", md: 60 }}>
+          <FilterField label={t("filter.label.version")} htmlFor="logs-version">
+            <Select value={version} onValueChange={handleVersionChange}>
+              <Box asChild h={9} tone="default">
+                <SelectTrigger id="logs-version">
+                  <SelectValue placeholder={t("logs.versionPlaceholder")} />
+                </SelectTrigger>
+              </Box>
+              <Box asChild tone="default">
+                <SelectContent>
+                  {versionsNonDisabledCollection.map((v) => (
+                    <SelectItem key={v.value} value={v.value}>
+                      {v.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Box>
+            </Select>
+          </FilterField>
+        </Box>
 
-        <div className="flex flex-1 flex-col gap-1.5 max-w-full md:max-w-100">
-          <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            Group By
-          </label>
-          <Tabs
-            value={groupedBy}
-            onValueChange={handleGroupChange}
-            className="w-full"
-          >
+        <Box asChild flex={1} maxW={{ base: "full", md: 100 }}>
+          <FilterField label={t("logs.groupBy.label")}>
+            <Box asChild w="full">
+              <Tabs value={groupedBy} onValueChange={handleGroupChange}>
+                <AppTabsGroup
+                  visual="flat"
+                  tabs={[
+                    {
+                      value: "lastPlayed",
+                      label: t("logs.groupBy.lastPlayed"),
+                    },
+                    { value: "createdAt", label: t("logs.groupBy.createdAt") },
+                  ]}
+                />
+              </Tabs>
+            </Box>
+          </FilterField>
+        </Box>
+      </Flex>
+
+      <FilterField label={t("logs.granularity.label")}>
+        <Box asChild w="full">
+          <Tabs value={granularity} onValueChange={handleGranularityChange}>
             <AppTabsGroup
               visual="flat"
               tabs={[
-                { value: "lastPlayed", label: t("logs.groupBy.lastPlayed") },
-                { value: "createdAt", label: t("logs.groupBy.createdAt") },
+                { value: "day", label: t("logs.granularity.day") },
+                { value: "week", label: t("logs.granularity.week") },
+                { value: "month", label: t("logs.granularity.month") },
+                { value: "version", label: t("logs.granularity.version") },
               ]}
             />
           </Tabs>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          {t("logs.granularity.label")}
-        </label>
-        <Tabs
-          value={granularity}
-          onValueChange={handleGranularityChange}
-          className="w-full"
-        >
-          <AppTabsGroup
-            visual="flat"
-            tabs={[
-              { value: "day", label: t("logs.granularity.day") },
-              { value: "week", label: t("logs.granularity.week") },
-              { value: "month", label: t("logs.granularity.month") },
-              { value: "version", label: t("logs.granularity.version") },
-            ]}
-          />
-        </Tabs>
-      </div>
-    </div>
+        </Box>
+      </FilterField>
+    </DashCard>
   );
 };
 

@@ -3,30 +3,25 @@ import AccountSettings from "@/components/partials/modal/AccountSettings";
 import { Button } from "@/components/ui/button";
 import { Settings2, User } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export default function AccountSettingsUi() {
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useTranslation();
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <User className="h-4 w-4" />
-          <span className="font-bold">{t("settings.profile.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
-          {t("settings.profile.desc")}
-        </p>
-      </div>
-      <Button
-        variant="outline"
-        onClick={() => setIsOpen(true)}
-        className="w-full md:w-auto gap-2"
-      >
-        <Settings2 className="h-4 w-4" />
-        {t("common.open")}
-      </Button>
+    <SettingRow
+      icon={User}
+      title={t("settings.profile.title")}
+      description={t("settings.profile.desc")}
+    >
+      <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
+        <Button variant="outline" onClick={() => setIsOpen(true)}>
+          <Box as={Settings2} h={4} w={4} />
+          {t("common.open")}
+        </Button>
+      </Box>
       <AccountSettings isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </div>
+    </SettingRow>
   );
 }

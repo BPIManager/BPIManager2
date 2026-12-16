@@ -6,6 +6,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingVersionSelectorProps {
   version: string;
@@ -16,24 +21,29 @@ export function RankingVersionSelector({
   version,
   onChange,
 }: RankingVersionSelectorProps) {
+  const { t } = useTranslation();
   return (
-    <div className="flex items-center justify-end gap-2">
-      <span className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-        Version
-      </span>
+    <Flex align="center" justify="end" gap={2}>
+      <Text textStyle="label" tone="muted">
+        {t("filter.label.version")}
+      </Text>
       <Select value={version} onValueChange={onChange}>
-        <SelectTrigger className="h-7 w-36 border-bpim-border bg-bpim-bg text-bpim-text text-xs">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-          {versionsNonDisabledCollection.map((v) => (
-            <SelectItem key={v.value} value={v.value}>
-              {v.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <Box asChild h={7} w={36} textStyle="body" tone="default">
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Box>
+        <Box asChild tone="default">
+          <SelectContent>
+            {versionsNonDisabledCollection.map((v) => (
+              <SelectItem key={v.value} value={v.value}>
+                {v.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Box>
       </Select>
-    </div>
+    </Flex>
   );
 }
 
@@ -47,17 +57,23 @@ export function RankingSelfRankCard({
   totalCount,
 }: RankingSelfRankCardProps) {
   return (
-    <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-bpim-muted">全 {totalCount} 人中</p>
-        <div className="text-right">
-          <span className="text-xs text-bpim-muted">あなたの順位</span>
-          <div className="font-mono text-lg font-bold text-bpim-text">
-            <span className="text-bpim-primary">{selfRank}</span>
-            <span className="ml-0.5 text-xs">位</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <Surface padding="md">
+      <Flex align="center" justify="between">
+        <Text as="p" textStyle="lead" tone="muted">
+          全 {totalCount} 人中
+        </Text>
+        <Box textAlign="right">
+          <Text textStyle="body" tone="muted">
+            あなたの順位
+          </Text>
+          <Box textStyle="title" numeric tone="default">
+            <Text tone="primary">{selfRank}</Text>
+            <Text ml={0.5} textStyle="body">
+              位
+            </Text>
+          </Box>
+        </Box>
+      </Flex>
+    </Surface>
   );
 }

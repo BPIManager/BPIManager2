@@ -8,6 +8,9 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { GoalSongStep } from "@/types/songs/goal";
 import { ShareGoalModal } from "./ShareGoalModal";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const GoalSummary = ({
   memo,
@@ -22,28 +25,38 @@ const GoalSummary = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   return (
-    <section className="flex flex-col gap-4 border-b border-bpim-border p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button asChild variant="ghost" size="sm" className="gap-1 px-2">
-          <NextLink href="/optimizer">
-            <ChevronLeft className="h-4 w-4" aria-hidden />
-            {t("page.optimizer.title")}
-          </NextLink>
-        </Button>
-        <div className="flex items-center gap-3">
-          <GoalMeta memo={memo} />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="shrink-0 gap-1.5"
-            onClick={() => setIsShareOpen(true)}
-          >
-            <Share2 className="h-3.5 w-3.5" aria-hidden />
-            {t("optimizer.memo.shareShort")}
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="lg"
+      as="section"
+      direction="col"
+      gap={4}
+    >
+      <Flex wrap="wrap" align="center" justify="between" gap={2}>
+        <Box asChild gap={1}>
+          <Button asChild variant="ghost" size="sm">
+            <NextLink href="/optimizer">
+              <Box as={ChevronLeft} h={4} w={4} aria-hidden />
+              {t("page.optimizer.title")}
+            </NextLink>
           </Button>
-        </div>
-      </div>
+        </Box>
+        <Flex align="center" gap={3}>
+          <GoalMeta memo={memo} />
+          <Box asChild shrink={0} gap={1.5}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setIsShareOpen(true)}
+            >
+              <Box as={Share2} h={3.5} w={3.5} aria-hidden />
+              {t("optimizer.memo.shareShort")}
+            </Button>
+          </Box>
+        </Flex>
+      </Flex>
 
       <GoalBpiJourney
         memo={memo}
@@ -56,7 +69,7 @@ const GoalSummary = ({
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
       />
-    </section>
+    </Surface>
   );
 };
 

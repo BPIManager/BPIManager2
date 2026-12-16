@@ -3,17 +3,17 @@ import {
   AuthenticatedNextApiRequest,
   withAuth,
 } from "@/middlewares/api/withAuth";
-import { handleRankingTabsGet, handleRankingTabsPut } from "@/lib/subhandlers/savedComparisons";
+import {
+  handleRankingTabsGet,
+  handleRankingTabsPut,
+} from "@/lib/subhandlers/savedComparisons";
 import {
   buildMeta,
   withMeta,
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET" && req.method !== "PUT") {
     res.setHeader("Allow", ["GET", "PUT"]);
     res.status(405).end();
@@ -21,7 +21,9 @@ async function handler(
   }
 
   const { result, targetUserId, viewerId } =
-    req.method === "GET" ? await handleRankingTabsGet(req) : await handleRankingTabsPut(req);
+    req.method === "GET"
+      ? await handleRankingTabsGet(req)
+      : await handleRankingTabsPut(req);
 
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }

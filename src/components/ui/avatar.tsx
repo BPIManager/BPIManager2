@@ -2,12 +2,27 @@ import * as React from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
+const AVATAR_FRAME = {
+  default: "",
+  /** 一覧・カードの中 */
+  bordered: "border border-bpim-border",
+  /** 太めの枠（プロフィール等） */
+  thick: "border-2 border-bpim-border",
+  /** 選ばれている・自分 */
+  highlight: "border-2 border-bpim-primary shadow-lg shadow-bpim-primary/20",
+  /** 背景画像の上に重ねる */
+  raised: "border-4 border-bpim-bg shadow-lg",
+} as const;
+
 function Avatar({
   className,
   size = "default",
+  frame = "default",
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root> & {
   size?: "default" | "sm" | "lg";
+  /** 枠の付け方 */
+  frame?: keyof typeof AVATAR_FRAME;
 }) {
   return (
     <AvatarPrimitive.Root
@@ -17,6 +32,7 @@ function Avatar({
         "group/avatar relative flex size-8 shrink-0 rounded-full select-none",
         "after:absolute after:inset-0 after:rounded-full after:border after:border-border",
         "data-[size=lg]:size-10 data-[size=sm]:size-6",
+        AVATAR_FRAME[frame],
         className,
       )}
       {...props}

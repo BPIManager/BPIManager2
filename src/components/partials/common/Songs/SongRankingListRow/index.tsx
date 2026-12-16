@@ -1,10 +1,13 @@
 import { Lock } from "lucide-react";
 import type { RowComponentProps } from "react-window";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export const RANKING_ROW_HEIGHT = 48;
 
@@ -26,29 +29,30 @@ export function SongRankingTableHeader({
   rateLabel?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "grid items-center border-b border-bpim-border bg-bpim-surface-2 px-3 py-2",
-        showDiff
-          ? "grid-cols-[40px_1fr_auto_52px]"
-          : "grid-cols-[40px_1fr_auto]",
-      )}
+    <Surface
+      variant="listHeader"
+      display="grid"
+      align="center"
+      padX="md"
+      padY="sm"
+      gapX={2}
+      cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
     >
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      <Text textStyle="label" tone="muted">
         #
-      </span>
-      <span className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text textStyle="label" tone="muted">
         Player
-      </span>
-      <span className="mr-2 text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+      </Text>
+      <Text textAlign="right" textStyle="label" tone="muted">
         {rateLabel}
-      </span>
+      </Text>
       {showDiff && (
-        <span className="text-right text-[10px] font-bold uppercase tracking-wider text-bpim-muted">
+        <Text textAlign="right" textStyle="label" tone="muted">
           Diff
-        </span>
+        </Text>
       )}
-    </div>
+    </Surface>
   );
 }
 
@@ -70,10 +74,11 @@ export function SongRankingListRow({
   const showDiff = selfExScore !== undefined;
   const diff = showDiff ? (row.exScore ?? 0) - (selfExScore ?? 0) : 0;
   const isClickable = !isSelf && !isPrivate && !row.isVirtual;
-  const isHighlighted = !isSelf && !!highlightUserId && row.userId === highlightUserId;
+  const isHighlighted =
+    !isSelf && !!highlightUserId && row.userId === highlightUserId;
 
   return (
-    <div
+    <Surface
       style={style}
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
@@ -88,99 +93,93 @@ export function SongRankingListRow({
             }
           : undefined
       }
-      className={cn(
-        "grid items-center border-b border-bpim-border px-3 transition-colors last:border-b-0",
-        showDiff
-          ? "grid-cols-[40px_1fr_auto_52px]"
-          : "grid-cols-[40px_1fr_auto]",
+      align="center"
+      padX="md"
+      gapX={2}
+      cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
+      variant="divided"
+      interactive={isClickable}
+      display="grid"
+      tint={
         isSelf
-          ? "bg-bpim-primary-dim/30 hover:bg-bpim-primary-dim/40"
+          ? "self"
           : isPrivate
-            ? "opacity-50"
+            ? "none"
             : row.isVirtual
-              ? "bg-bpim-overlay/30"
+              ? "virtual"
               : isHighlighted
-                ? "cursor-pointer bg-bpim-info/15 hover:bg-bpim-info/25"
-                : "cursor-pointer hover:bg-bpim-overlay/50",
-      )}
+                ? "highlight"
+                : "none"
+      }
+      dim={!isSelf && isPrivate ? "medium" : undefined}
     >
-      <span
-        className={cn(
-          "font-mono text-xs font-bold",
-          row.rank <= 3 ? "text-yellow-500" : "text-bpim-muted",
-        )}
+      <Text
+        textStyle="bodyStrong"
+        numeric
+        tone={row.rank <= 3 ? "warning" : "muted"}
       >
         {row.isVirtual ? "-" : `#${row.rank}`}
-      </span>
+      </Text>
 
-      <div className="flex min-w-0 items-center gap-2">
+      <Flex minW={0} align="center" gap={2}>
         {isPrivate ? (
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bpim-border bg-bpim-surface-2/60">
-            <Lock className="h-3 w-3 text-bpim-muted" />
-          </div>
-        ) : (
-          <Avatar className="h-6 w-6 shrink-0 border border-bpim-border">
-            <AvatarImage src={row.profileImage ?? ""} />
-            <AvatarFallback className="text-[9px]">
-              {row.userName?.slice(0, 2)}
-            </AvatarFallback>
-          </Avatar>
-        )}
-        <div className="min-w-0">
-          <p
-            className={cn(
-              "truncate text-xs tracking-tight text-bpim-text",
-              isSelf ? "font-bold" : "font-bold",
-            )}
+          <Surface
+            display="flex"
+            shape="pill"
+            h={6}
+            w={6}
+            shrink={0}
+            align="center"
+            justify="center"
           >
+            <Box as={Lock} h={3} w={3} tone="muted" />
+          </Surface>
+        ) : (
+          <UserAvatar name={row.userName} src={row.profileImage} size={6} />
+        )}
+        <Box minW={0}>
+          <Text as="p" truncate textStyle="bodyStrong" tone="default">
             {isPrivate ? t("common.privateUser") : row.userName}
-          </p>
+          </Text>
           {row.tag ? (
-            <p
-              className="text-[9px] font-bold leading-none"
-              style={{ color: row.tag.color }}
-            >
+            <Text as="p" textStyle="label" style={{ color: row.tag.color }}>
               {row.tag.label === row.userName
                 ? t("songDetail.compareTarget")
                 : row.tag.label}
-            </p>
+            </Text>
           ) : null}
           {isSelf && (
-            <p className="text-[9px] font-bold leading-none text-bpim-primary">
+            <Text as="p" textStyle="label" tone="primary">
               {t("common.you")}
-            </p>
+            </Text>
           )}
           {isHighlighted && !row.tag && (
-            <p className="text-[9px] font-bold leading-none text-bpim-info">
+            <Text as="p" textStyle="label" tone="info">
               {t("songDetail.rivals.viewing")}
-            </p>
+            </Text>
           )}
-        </div>
-      </div>
+        </Box>
+      </Flex>
 
-      <div className="mr-2 flex flex-col items-end gap-0.5">
-        <span className="font-mono text-xs font-bold text-bpim-text">
+      <Flex direction="col" align="end" gap={0.5}>
+        <Text textStyle="bodyStrong" numeric tone="default">
           {row.exScore ?? 0}
-        </span>
-        <span className="font-mono text-[10px] text-bpim-muted">
+        </Text>
+        <Text textStyle="caption" numeric tone="muted">
           {formatRankingRate(row, notes)}
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
       {showDiff && (
-        <span
-          className={cn(
-            "text-right font-mono text-xs font-bold",
-            diff > 0
-              ? "text-bpim-danger"
-              : diff < 0
-                ? "text-bpim-success"
-                : "text-bpim-subtle",
-          )}
+        <Text
+          textAlign="right"
+          textStyle="bodyStrong"
+          numeric
+          tone={diff > 0 ? "danger" : diff < 0 ? "success" : "subtle"}
         >
           {diff > 0 ? `+${diff}` : diff === 0 ? "-" : diff}
-        </span>
+        </Text>
       )}
-    </div>
+    </Surface>
   );
 }

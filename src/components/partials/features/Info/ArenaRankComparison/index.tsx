@@ -1,3 +1,4 @@
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { useState } from "react";
 import {
   Select,
@@ -6,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useOfficialArena } from "@/hooks/siteStats/useOfficialArena";
 import { getArenaClassColor } from "@/utils/arenaClass";
 import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
@@ -14,6 +15,13 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { ArenaRankEntry } from "@/types/siteStats";
 import { AlertCircleIcon } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function ArenaRankComparison({
   selfReported,
@@ -22,8 +30,8 @@ function ArenaRankComparison({
 }) {
   const selfReportedByVersion = selfReported ?? {};
   const { t } = useTranslation();
-  const availableVersions = versionsNonDisabledCollection.filter(
-    (v) => selfReportedByVersion[v.value]?.some((e) => e.count > 0),
+  const availableVersions = versionsNonDisabledCollection.filter((v) =>
+    selfReportedByVersion[v.value]?.some((e) => e.count > 0),
   );
   const [version, setVersion] = useState<string>(
     selfReportedByVersion[arenaDataVersion]
@@ -44,46 +52,50 @@ function ArenaRankComparison({
   );
 
   return (
-    <DashCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.arenaRank.title")}
-        </h3>
-        <Select value={version} onValueChange={setVersion}>
-          <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {versionsNonDisabledCollection.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <DashCard gap={3}>
+      <CardHeader
+        title={t("siteInfo.arenaRank.title")}
+        actions={
+          <>
+            <Select value={version} onValueChange={setVersion}>
+              <Box asChild h={7} w={28} textStyle="body">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <Box asChild key={v.value} textStyle="body">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        }
+      />
 
       {isError ? (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("siteInfo.arenaCompare.notGenerated")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-2">
-          <div className="grid grid-cols-[48px_1fr_52px_52px_52px] gap-x-3 px-1">
-            <span className="text-[8px] font-bold uppercase text-bpim-muted">
+        <Flex direction="col" gap={2}>
+          <Grid cols="[48px_1fr_52px_52px_52px]" gapX={3} padX="xs">
+            <Text textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.rank")}
-            </span>
-            <span className="text-[9px] font-bold uppercase text-bpim-muted" />
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text textStyle="label" tone="muted" />
+            <Text textAlign="right" textStyle="label" tone="muted">
               BPIM2
-            </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text textAlign="right" textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.allPlayers")}
-            </span>
-            <span className="text-right text-[8px] font-bold uppercase text-bpim-muted">
+            </Text>
+            <Text textAlign="right" textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.coverage")}
-            </span>
-          </div>
+            </Text>
+          </Grid>
           {entries.map((entry) => {
             const bpim2 = entry.count;
             const off = officialMap.get(entry.rank) ?? 0;
@@ -94,63 +106,92 @@ function ArenaRankComparison({
             const offPct = (off / maxOfficial) * 100;
 
             return (
-              <div
+              <Grid
                 key={entry.rank}
-                className="grid grid-cols-[48px_1fr_52px_52px_52px] items-center gap-x-3"
+                cols="[48px_1fr_52px_52px_52px]"
+                align="center"
+                gapX={3}
               >
-                <span
-                  className="inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-black"
-                  style={{
-                    backgroundColor: color.bg,
-                    color: color.text,
-                    border: `1px solid ${color.border}`,
-                  }}
-                >
-                  {entry.rank}
-                </span>
+                <ArenaClassBadge arenaClass={entry.rank} />
 
-                <div className="relative h-4 overflow-hidden rounded-sm bg-bpim-surface-2">
+                <Swatch
+                  paint="track"
+                  shape="bar"
+                  position="relative"
+                  h={4}
+                  overflow="hidden"
+                >
                   {!isLoading && off > 0 && (
-                    <div
-                      className="absolute inset-y-0 left-0 rounded-sm bg-bpim-muted/30"
+                    <Surface
+                      variant="tint"
+                      position="absolute"
+                      insetY={0}
+                      left={0}
                       style={{ width: `${offPct}%` }}
                     />
                   )}
                   {bpim2 > 0 && (
-                    <div
-                      className="absolute inset-y-0 left-0 rounded-sm transition-all duration-300"
+                    <Swatch
+                      as="div"
+                      paint="data"
+                      shape="bar"
+                      position="absolute"
+                      insetY={0}
+                      left={0}
                       style={{
                         width: `${bpim2Pct}%`,
                         backgroundColor: color.text + "99",
                       }}
                     />
                   )}
-                </div>
+                </Swatch>
 
-                <span className="text-right font-mono text-xs font-bold text-bpim-text">
+                <Text
+                  textAlign="right"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="default"
+                >
                   {bpim2.toLocaleString()}
-                </span>
-                <span className="text-right font-mono text-xs font-bold text-bpim-text">
+                </Text>
+                <Text
+                  textAlign="right"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="default"
+                >
                   {off.toLocaleString()}
-                </span>
-                <span className="text-right font-mono text-xs font-bold text-bpim-muted">
+                </Text>
+                <Text
+                  textAlign="right"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="muted"
+                >
                   {isLoading
                     ? "..."
                     : coverage != null
                       ? `${coverage.toFixed(1)}%`
                       : "-"}
-                </span>
-              </div>
+                </Text>
+              </Grid>
             );
           })}
-        </div>
+        </Flex>
       )}
-      <div className="flex items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface px-3 py-2 text-xs text-bpim-muted mt-2">
-        <AlertCircleIcon size={12} className="shrink-0" />
-        <span>
-          {t("siteInfo.arenaCompare.note")}
-        </span>
-      </div>
+      <Surface
+        display="flex"
+        padding="sm"
+        align="center"
+        gap={2}
+        textStyle="body"
+        tone="muted"
+      >
+        <Box asChild shrink={0}>
+          <AlertCircleIcon size={12} />
+        </Box>
+        <span>{t("siteInfo.arenaCompare.note")}</span>
+      </Surface>
     </DashCard>
   );
 }

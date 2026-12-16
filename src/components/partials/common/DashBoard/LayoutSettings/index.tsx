@@ -1,26 +1,17 @@
 "use client";
 
-import {
-  DndContext,
-  closestCenter,
-  DragOverlay,
-} from "@dnd-kit/core";
+import { DndContext, closestCenter, DragOverlay } from "@dnd-kit/core";
 import { RotateCcw } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import {
-  DashboardLayoutConfig,
-} from "@/types/dashboard/layout";
+import { DashboardLayoutConfig } from "@/types/dashboard/layout";
 import { ColsPreview, DropZone, WidgetRow } from "./ui";
 import { useDashboardLayoutEditor } from "@/hooks/dashboard/useDashboardLayoutEditor";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface Props {
   isOpen: boolean;
@@ -55,110 +46,101 @@ function DashboardLayoutSettingsModal({
   const { t } = useTranslation();
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex flex-col w-[92vw] max-w-lg max-h-[90dvh] border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
-        <DialogHeader className="shrink-0 p-5 pb-4 border-b border-bpim-border">
-          <DialogTitle className="text-lg font-bold text-bpim-text">
-            {t("dashLayout.title")}
-          </DialogTitle>
-          <p className="text-xs text-bpim-muted mt-1">
-            {t("dashLayout.savedOnDevice")}
-          </p>
-        </DialogHeader>
-
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-6 min-h-0">
-          <section className="flex flex-col gap-3">
-            <h3 className="text-sm font-bold text-bpim-text">
-              {t("dashLayout.columns")}
-            </h3>
-            <div className="flex gap-2">
-              {([1, 2] as const).map((cols) => (
-                <button
-                  key={cols}
-                  onClick={() => setMainCols(cols)}
-                  className={cn(
-                    "flex flex-1 flex-col items-center gap-1.5 rounded-lg border p-3 text-sm transition-colors",
-                    draft.mainCols === cols
-                      ? "border-bpim-primary bg-bpim-primary/10 text-bpim-primary font-bold"
-                      : "border-bpim-border bg-bpim-surface text-bpim-muted hover:border-bpim-primary/50",
-                  )}
-                >
-                  <ColsPreview cols={cols} />
-                  <span>{cols}{t("dashLayout.colUnit")}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragStart={handleDragStart}
-            onDragOver={handleDragOver}
-            onDragEnd={handleDragEnd}
-          >
-            <div className="flex flex-col gap-6">
-              <DropZone
-                sectionId="main"
-                label={t("dashLayout.main")}
-                widgets={mainWidgets}
-                mainCols={draft.mainCols}
-                isDragTarget={dragOverSection === "main"}
-                onToggleVisible={toggleVisible}
-                onToggleWidth={toggleWidth}
-              />
-              <DropZone
-                sectionId="sidebar"
-                label={t("dashLayout.sidebar")}
-                widgets={sidebarWidgets}
-                mainCols={draft.mainCols}
-                isDragTarget={dragOverSection === "sidebar"}
-                onToggleVisible={toggleVisible}
-                onToggleWidth={toggleWidth}
-              />
-            </div>
-
-            <DragOverlay>
-              {activeWidget && (
-                <WidgetRow
-                  widget={activeWidget}
-                  mainCols={draft.mainCols}
-                  onToggleVisible={() => { }}
-                  onToggleWidth={() => { }}
-                  isOverlay
-                />
-              )}
-            </DragOverlay>
-          </DndContext>
-        </div>
-
-        <DialogFooter className="shrink-0 flex flex-row items-center justify-between gap-2 px-5 py-4 border-t border-bpim-border">
-          <Button
-            variant="ghost"
-            onClick={handleReset}
-            className="flex items-center gap-1.5 text-bpim-muted hover:text-bpim-text px-2"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={handleOpenChange}
+      title={t("dashLayout.title")}
+      description={t("dashLayout.savedOnDevice")}
+      size="lg"
+      gap={6}
+      footer={
+        <Flex w="full" align="center" justify="between" gap={2}>
+          <Button variant="ghost" onClick={handleReset}>
+            <Box as={RotateCcw} h={3.5} w={3.5} />
             {t("dashLayout.resetDefault")}
           </Button>
-          <div className="flex gap-2">
-            <Button
-              variant="ghost"
-              onClick={onClose}
-              className="h-9 px-3 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
-            >
+          <Flex gap={2}>
+            <Button variant="ghost" onClick={onClose}>
               {t("common.cancel")}
             </Button>
-            <Button
-              onClick={handleSave}
-              className="h-9 px-5 font-bold bg-bpim-primary hover:bg-bpim-primary text-bpim-text"
+            <Button onClick={handleSave}>{t("common.save")}</Button>
+          </Flex>
+        </Flex>
+      }
+    >
+      <Flex as="section" direction="col" gap={3}>
+        <Text as="h3" textStyle="heading" tone="default">
+          {t("dashLayout.columns")}
+        </Text>
+        <Flex gap={2}>
+          {([1, 2] as const).map((cols) => (
+            <Surface
+              display="flex"
+              padding="md"
+              selected={draft.mainCols === cols}
+              interactive
+              as="button"
+              key={cols}
+              onClick={() => setMainCols(cols)}
+              flex={1}
+              direction="col"
+              align="center"
+              gap={1.5}
+              textStyle={draft.mainCols === cols ? "heading" : "lead"}
+              tone={draft.mainCols === cols ? "primary" : "muted"}
             >
-              {t("common.save")}
-            </Button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+              <ColsPreview cols={cols} />
+              <span>
+                {cols}
+                {t("dashLayout.colUnit")}
+              </span>
+            </Surface>
+          ))}
+        </Flex>
+      </Flex>
+
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDragEnd={handleDragEnd}
+      >
+        {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
+        <Flex data-vaul-no-drag direction="col" gap={6}>
+          <DropZone
+            sectionId="main"
+            label={t("dashLayout.main")}
+            widgets={mainWidgets}
+            mainCols={draft.mainCols}
+            isDragTarget={dragOverSection === "main"}
+            onToggleVisible={toggleVisible}
+            onToggleWidth={toggleWidth}
+          />
+          <DropZone
+            sectionId="sidebar"
+            label={t("dashLayout.sidebar")}
+            widgets={sidebarWidgets}
+            mainCols={draft.mainCols}
+            isDragTarget={dragOverSection === "sidebar"}
+            onToggleVisible={toggleVisible}
+            onToggleWidth={toggleWidth}
+          />
+        </Flex>
+
+        <DragOverlay>
+          {activeWidget && (
+            <WidgetRow
+              widget={activeWidget}
+              mainCols={draft.mainCols}
+              onToggleVisible={() => {}}
+              onToggleWidth={() => {}}
+              isOverlay
+            />
+          )}
+        </DragOverlay>
+      </DndContext>
+    </ResponsiveSheet>
   );
 }
 

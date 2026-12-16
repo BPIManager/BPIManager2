@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { strongRuns, type ElementId } from "@bpim/chart-detect";
 import type { Note } from "@bpim/textage";
-import ChartView, { type ChartFocus, type ChartPin, type MeasureFrame, type SpotAnchor } from "@/components/partials/common/Charts/ChartView";
+import ChartView, {
+  type ChartFocus,
+  type ChartPin,
+  type MeasureFrame,
+  type SpotAnchor,
+} from "@/components/partials/common/Charts/ChartView";
 import { revealInChart } from "@/components/partials/common/Charts/ChartView/reveal";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -14,6 +19,11 @@ import { tempoChanges } from "@/utils/songs/tempoChanges";
 import ElementGraph from "./ElementGraph";
 import SpotComments, { type ChartComments } from "./SpotComments";
 import { MainElements, SelectedSections } from "./ui";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ChartBrowserProps {
   data: SongChart;
@@ -34,11 +44,19 @@ interface ChartBrowserProps {
 /** 選んだ要素の枠の順番。外した枠は null にして、ほかの要素の色を変えない */
 type Slots = (ElementId | null)[];
 
-function initialSlots(elements: ChartElements | null, element?: ElementId): Slots {
+function initialSlots(
+  elements: ChartElements | null,
+  element?: ElementId,
+): Slots {
   const summary = elements?.summary ?? [];
-  const main = rankElements(summary).filter((e) => summary.some((s) => s.element === e && s.main));
+  const main = rankElements(summary).filter((e) =>
+    summary.some((s) => s.element === e && s.main),
+  );
   // 主な要素でないものを選んで開いたときは、主な要素の最後の枠と入れ替える
-  const picked = element && !main.includes(element) ? [...main.slice(0, ELEMENT_SLOTS.length - 1), element] : main;
+  const picked =
+    element && !main.includes(element)
+      ? [...main.slice(0, ELEMENT_SLOTS.length - 1), element]
+      : main;
   return ELEMENT_SLOTS.map((_, i) => picked[i] ?? null);
 }
 
@@ -56,14 +74,29 @@ function toPins(notes: SongNote[]): ChartPin[] {
 }
 
 /** 要素の強弱のグラフと譜面。グラフで選んだ要素の強い区間を、譜面の上で枠で囲む */
-function ChartBrowser({ data: { chart, elements }, element, measure, jump, comments, pattern, ticket }: ChartBrowserProps) {
-  const [slots, setSlots] = useState<Slots>(() => initialSlots(elements, element));
+function ChartBrowser({
+  data: { chart, elements },
+  element,
+  measure,
+  jump,
+  comments,
+  pattern,
+  ticket,
+}: ChartBrowserProps) {
+  const [slots, setSlots] = useState<Slots>(() =>
+    initialSlots(elements, element),
+  );
   const [marked, setMarked] = useState(true);
-  const [focus, setFocus] = useState<ChartFocus | null>(measure ? { kind: "measure", id: measure, at: 0 } : null);
+  const [focus, setFocus] = useState<ChartFocus | null>(
+    measure ? { kind: "measure", id: measure, at: 0 } : null,
+  );
 
   const [spot, setSpot] = useState<SongNoteSpot | null>(null);
   const anchor = useRef<SpotAnchor>(null!);
-  const order = useMemo(() => rankElements(elements?.summary ?? []), [elements]);
+  const order = useMemo(
+    () => rankElements(elements?.summary ?? []),
+    [elements],
+  );
   const notes = comments?.notes ?? NO_NOTES;
   const pins = useMemo(() => toPins(notes), [notes]);
   const shown = jump && jump.at > (focus?.at ?? 0) ? jump : focus;
@@ -97,33 +130,67 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
     if (!elements) return [];
     const { analysis, ranks } = elements;
     return slots.flatMap((e, slot): MeasureFrame[] =>
-      e ? strongRuns(ranks[e]).map(({ from, to }) => ({ from: analysis.measures[from]!, to: analysis.measures[to]!, slot, className: ELEMENT_SLOTS[slot]!.stroke, dash: ELEMENT_SLOTS[slot]!.dash })) : [],
+      e
+        ? strongRuns(ranks[e]).map(({ from, to }) => ({
+            from: analysis.measures[from]!,
+            to: analysis.measures[to]!,
+            slot,
+            className: ELEMENT_SLOTS[slot]!.stroke,
+            dash: ELEMENT_SLOTS[slot]!.dash,
+          }))
+        : [],
     );
   }, [elements, slots]);
 
-  const counted = useMemo(() => slots.map((e) => new Set(e ? elements?.analysis.notes[e] : [])), [elements, slots]);
+  const counted = useMemo(
+    () => slots.map((e) => new Set(e ? elements?.analysis.notes[e] : [])),
+    [elements, slots],
+  );
   const markOf = useCallback(
     (note: Note) => {
       const slot = marked ? counted.findIndex((s) => s.has(note.index)) : -1;
-      return slot >= 0 ? { className: ELEMENT_SLOTS[slot]!.fill, fillOpacity: 0.75 } : null;
+      return slot >= 0
+        ? { className: ELEMENT_SLOTS[slot]!.fill, fillOpacity: 0.75 }
+        : null;
     },
     [marked, counted],
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {elements ? (
-        <section className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-          <MainElements summary={elements.summary} />
-          <ElementGraph elements={elements} order={order} picked={element} slots={slots} onToggle={toggle} onMeasure={show} />
-          <SelectedSections summary={elements.summary} slots={slots} onMeasure={show} />
-        </section>
+        <Flex asChild direction="col" gap={3}>
+          <DashCard padding="md" as="section">
+            <MainElements summary={elements.summary} />
+            <ElementGraph
+              elements={elements}
+              order={order}
+              picked={element}
+              slots={slots}
+              onToggle={toggle}
+              onMeasure={show}
+            />
+            <SelectedSections
+              summary={elements.summary}
+              slots={slots}
+              onMeasure={show}
+            />
+          </DashCard>
+        </Flex>
       ) : (
-        <p className="rounded-xl border border-bpim-border bg-bpim-surface p-4 text-sm text-bpim-muted">BPM の情報を読み取れないため、この譜面の要素は解析できません</p>
+        <Surface padding="lg" as="p" textStyle="lead" tone="muted">
+          BPM の情報を読み取れないため、この譜面の要素は解析できません
+        </Surface>
       )}
-      <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-bpim-text">譜面</h3>
-        {comments && <p className="text-xs text-bpim-muted">譜面を押すと、その場所にコメントを付けられます</p>}
+      <Flex as="section" direction="col" gap={3}>
+        <Text as="h3" textStyle="heading" tone="default">
+          譜面
+        </Text>
+        {comments && (
+          <Text as="p" textStyle="body" tone="muted">
+            譜面を押すと、その場所にコメントを付けられます
+          </Text>
+        )}
         <ChartView
           chart={chart}
           markOf={markOf}
@@ -137,18 +204,29 @@ function ChartBrowser({ data: { chart, elements }, element, measure, jump, comme
           onSpot={comments && openSpot}
           toolbar={
             elements && (
-              <div className="flex items-center gap-2">
-                <Switch id="mark-notes" checked={marked} onCheckedChange={setMarked} />
-                <Label htmlFor="mark-notes" className="text-xs">
-                  対象ノーツをハイライト
-                </Label>
-              </div>
+              <Flex align="center" gap={2}>
+                <Switch
+                  id="mark-notes"
+                  checked={marked}
+                  onCheckedChange={setMarked}
+                />
+                <Box asChild textStyle="body">
+                  <Label htmlFor="mark-notes">対象ノーツをハイライト</Label>
+                </Box>
+              </Flex>
             )
           }
         />
-        {comments && <SpotComments spot={spot} anchor={anchor} comments={comments} onClose={() => setSpot(null)} />}
-      </section>
-    </div>
+        {comments && (
+          <SpotComments
+            spot={spot}
+            anchor={anchor}
+            comments={comments}
+            onClose={() => setSpot(null)}
+          />
+        )}
+      </Flex>
+    </Flex>
   );
 }
 

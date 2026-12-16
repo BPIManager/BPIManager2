@@ -1,9 +1,12 @@
-﻿import { BpiCalculator } from "@/lib/bpi";
-import { TrendingUp, TrendingDown, ChevronRight, Minus } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { DashCard } from "@/components/ui/dashcard";
+import { BpiCalculator } from "@/lib/bpi";
+import { ChevronRight } from "lucide-react";
+import Delta, { DeltaFill } from "@/components/ui/complex/data/delta/delta";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const BatchTotalBpiCard = ({
   pagination,
@@ -22,94 +25,78 @@ const BatchTotalBpiCard = ({
   const currentRank = BpiCalculator.estimateRank(currentBpi);
   const rankDiff = prevRank - currentRank;
 
-  const BpiIcon = bpiDiff > 0 ? TrendingUp : bpiDiff < 0 ? TrendingDown : Minus;
-  const bpiColorClass =
-    bpiDiff > 0
-      ? "text-bpim-primary"
-      : bpiDiff < 0
-        ? "text-bpim-danger"
-        : "text-bpim-muted";
   const bpiIconToken =
     bpiDiff > 0 ? "primary" : bpiDiff < 0 ? "danger" : "text-muted";
-  const bpiBgClass =
-    bpiDiff > 0
-      ? "bg-bpim-primary/10"
-      : bpiDiff < 0
-        ? "bg-bpim-danger/10"
-        : "bg-slate-500/10";
-
-  const RankIcon =
-    rankDiff > 0 ? TrendingUp : rankDiff < 0 ? TrendingDown : Minus;
-  const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
-    <DashCard className="mb-4 p-4 md:p-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
-        <div className="flex w-full items-center gap-4 md:w-auto">
-          <div
-            className={cn("rounded-xl p-3 shrink-0", bpiBgClass, bpiColorClass)}
-          >
+    <DashCard padding="lg">
+      <Flex
+        direction={{ base: "col", md: "row" }}
+        gap={{ base: 4, md: 8 }}
+        align={{ md: "center" }}
+      >
+        <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
+          <DeltaFill value={bpiDiff} up="primary">
             <LordiconAnimation
               src="/lottie/trending-up.json"
               trigger="once"
               colorToken={bpiIconToken}
             />
-          </div>
-        </div>
+          </DeltaFill>
+        </Flex>
 
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex flex={1} direction="col" align="start" gap={1} w="full">
+          <Text textStyle="label" tone="muted">
             {t("logs.totalBpi.cardLabel")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
-            <span className="font-mono text-lg font-bold text-bpim-muted md:text-2xl">
+          </Text>
+          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+            <Text textStyle="title" numeric tone="muted">
               {prevBpi.toFixed(2)}
-            </span>
-            <ChevronRight className="h-3 w-3 text-bpim-subtle" />
-            <span className="font-mono text-3xl font-bold text-bpim-text leading-none md:text-4xl">
+            </Text>
+            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+            <Text textStyle="hero" numeric tone="default">
               {currentBpi.toFixed(2)}
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-1 rounded-full px-2 py-0.5",
-                bpiBgClass,
-                bpiColorClass,
-              )}
-            >
-              <BpiIcon className="h-3 w-3" />
-              <span className="font-mono text-xs font-bold">
-                {bpiDiff >= 0 ? "+" : ""}
-                {bpiDiff.toFixed(2)}
-              </span>
-            </div>
-          </div>
-        </div>
+            </Text>
+            <Delta
+              value={bpiDiff}
+              digits={2}
+              up="primary"
+              variant="pill"
+              size="md"
+            />
+          </Flex>
+        </Flex>
 
-        <div className="flex flex-1 flex-col items-start gap-1 w-full">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+        <Flex flex={1} direction="col" align="start" gap={1} w="full">
+          <Text textStyle="label" tone="muted">
             {t("logs.estimatedRank.label")}
-          </span>
-          <div className="flex flex-wrap items-baseline gap-2 md:gap-3">
-            <div className="font-mono text-md font-bold text-bpim-muted md:text-xl">
+          </Text>
+          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+            <Box textStyle="display" numeric tone="muted">
               {prevRank.toLocaleString()}
-              <span className="ml-0.5 text-[10px]">{t("logs.rank.rankUnit")}</span>
-            </div>
-            <ChevronRight className="h-3 w-3 text-bpim-subtle" />
-            <div className="font-mono text-2xl font-bold text-bpim-warning leading-none md:text-3xl">
+              <Text ml={0.5} textStyle="caption">
+                {t("logs.rank.rankUnit")}
+              </Text>
+            </Box>
+            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+            <Box textStyle="display" numeric tone="warning">
               {currentRank.toLocaleString()}
-              <span className="ml-0.5 text-xs">{t("logs.rank.rankUnit")}</span>
-            </div>
+              <Text ml={0.5} textStyle="body">
+                {t("logs.rank.rankUnit")}
+              </Text>
+            </Box>
             {rankDiff !== 0 && (
-              <div className={cn("flex items-center gap-1", rankColorClass)}>
-                <RankIcon className="h-3 w-3" />
-                <span className="font-mono text-xs font-bold">
-                  {Math.abs(rankDiff)}
-                </span>
-              </div>
+              <Delta
+                value={rankDiff}
+                abs
+                up="warning"
+                downTone={false}
+                size="md"
+              />
             )}
-          </div>
-        </div>
-      </div>
+          </Flex>
+        </Flex>
+      </Flex>
     </DashCard>
   );
 };

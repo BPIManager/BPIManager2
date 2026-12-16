@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { AnalyticsTarget } from "@/types/analytics";
 import type { SavedComparison } from "@/types/analytics/saved";
 import { SaveComparisonDialog, SavedComparisonsDialog } from "./ui";
+import Box from "@/components/ui/complex/layout/box/box";
 
 const NAME_MAX_LENGTH = 50;
 
@@ -22,12 +23,16 @@ const SavedComparisonsActions = ({
   onLoad,
 }: SavedComparisonsActionsProps) => {
   const { t } = useTranslation();
-  const { comparisons, isLoading, create, rename, remove } = useSavedComparisons();
+  const { comparisons, isLoading, create, rename, remove } =
+    useSavedComparisons();
   const [saveOpen, setSaveOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  const run = async (action: () => Promise<unknown>, successKey?: "analytics.saved.toastSaved") => {
+  const run = async (
+    action: () => Promise<unknown>,
+    successKey?: "analytics.saved.toastSaved",
+  ) => {
     try {
       await action();
       if (successKey) toast.success(t(successKey));
@@ -40,7 +45,10 @@ const SavedComparisonsActions = ({
 
   const handleSave = async (name: string) => {
     setIsSaving(true);
-    const ok = await run(() => create(name, targets), "analytics.saved.toastSaved");
+    const ok = await run(
+      () => create(name, targets),
+      "analytics.saved.toastSaved",
+    );
     setIsSaving(false);
     if (ok) setSaveOpen(false);
   };
@@ -48,7 +56,12 @@ const SavedComparisonsActions = ({
   const handleLoad = (item: SavedComparison) => {
     const accessible = item.targets
       .filter((x) => x.accessible)
-      .map(({ kind, param, version, label }) => ({ kind, param, version, label }));
+      .map(({ kind, param, version, label }) => ({
+        kind,
+        param,
+        version,
+        label,
+      }));
     if (accessible.length === 0) return;
     onLoad(accessible);
     setListOpen(false);
@@ -61,25 +74,29 @@ const SavedComparisonsActions = ({
 
   return (
     <>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={targets.length === 0}
-        onClick={() => setSaveOpen(true)}
-        className="rounded-full border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
-      >
-        <BookmarkPlus className="mr-1 h-4 w-4" />
-        {t("analytics.saved.save")}
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => setListOpen(true)}
-        className="rounded-full border-bpim-border bg-bpim-surface text-bpim-text hover:bg-bpim-overlay"
-      >
-        <FolderOpen className="mr-1 h-4 w-4" />
-        {t("analytics.saved.open")}
-      </Button>
+      <Box asChild tone="default">
+        <Button
+          shape="pill"
+          variant="outline"
+          size="sm"
+          disabled={targets.length === 0}
+          onClick={() => setSaveOpen(true)}
+        >
+          <Box as={BookmarkPlus} h={4} w={4} />
+          {t("analytics.saved.save")}
+        </Button>
+      </Box>
+      <Box asChild tone="default">
+        <Button
+          shape="pill"
+          variant="outline"
+          size="sm"
+          onClick={() => setListOpen(true)}
+        >
+          <Box as={FolderOpen} h={4} w={4} />
+          {t("analytics.saved.open")}
+        </Button>
+      </Box>
 
       {saveOpen && (
         <SaveComparisonDialog

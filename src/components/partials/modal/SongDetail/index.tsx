@@ -61,7 +61,9 @@ const SongDetailView = ({
         { value: "history", label: "History", icon: LucideHistory },
         { value: "rivals", label: "Rivals", icon: Users },
         // 傾向の解析は BPI 対象曲だけに出す（全曲のモーダルは songId の体系が違う）
-        ...(SONG_TAB_LEVELS.includes(Number(fullSong.difficultyLevel)) ? [{ value: "song", label: "Song", icon: Music }] : []),
+        ...(SONG_TAB_LEVELS.includes(Number(fullSong.difficultyLevel))
+          ? [{ value: "song", label: "Song", icon: Music }]
+          : []),
       ]
     : [
         { value: "history", label: "History", icon: LucideHistory },
@@ -143,7 +145,11 @@ const SongDetailView = ({
       return { ...fullSong, exScore: draftExScore, bpi: draftBpi };
     }
     if (savedOverride) {
-      return { ...fullSong, exScore: savedOverride.exScore, bpi: savedOverride.bpi };
+      return {
+        ...fullSong,
+        exScore: savedOverride.exScore,
+        bpi: savedOverride.bpi,
+      };
     }
     return fullSong;
   }, [fullSong, isEditing, draftExScore, draftBpi, savedOverride]);
@@ -180,7 +186,12 @@ const SongDetailView = ({
 
   // 保存中に対象(曲・ユーザー・バージョン等)が切り替わった場合、非同期結果を
   // 誤って現在表示中の対象へ適用しないようにするための最新値の参照
-  const targetRef = useRef({ userId, version, songDomain, songId: song?.songId });
+  const targetRef = useRef({
+    userId,
+    version,
+    songDomain,
+    songId: song?.songId,
+  });
   useEffect(() => {
     targetRef.current = { userId, version, songDomain, songId: song?.songId };
   });
@@ -236,7 +247,17 @@ const SongDetailView = ({
       compareTargets={resolvedTargets}
       rankingTargets={compareTargets ? resolvedTargets : undefined}
       scoreOwnerId={scoreOwnerId}
-      predictionOwner={ownerId ? { userId: ownerId, userName: subjectUser?.userId === ownerId ? subjectUser.userName : undefined } : undefined}
+      predictionOwner={
+        ownerId
+          ? {
+              userId: ownerId,
+              userName:
+                subjectUser?.userId === ownerId
+                  ? subjectUser.userName
+                  : undefined,
+            }
+          : undefined
+      }
       edit={{
         canEdit,
         isEditing,

@@ -1,14 +1,13 @@
 import { Check, History } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-} from "@/components/ui/drawer";
-import { cn } from "@/lib/utils";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export type DatasetSource = IIDXVersion | "self-best";
 
@@ -34,64 +33,68 @@ const DatasetPickerDrawer = ({
   };
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="z-1012" overlayClassName="z-1010">
-        <DrawerHeader>
-          <DrawerTitle>{t("optimizer.datasetLabel")}</DrawerTitle>
-        </DrawerHeader>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      stacked
+      height="tall"
+      title={t("optimizer.datasetLabel")}
+    >
+      <Flex direction="col" gap={1}>
+        <Surface
+          display="flex"
+          padding="sm"
+          selected={value === "self-best"}
+          interactive
+          as="button"
+          type="button"
+          onClick={() => handlePick("self-best")}
+          align="center"
+          gap={2}
+          textAlign="left"
+        >
+          <Box
+            as={History}
+            h={4}
+            w={4}
+            shrink={0}
+            tone={value === "self-best" ? "primary" : "subtle"}
+          />
+          <Text flex={1} textStyle="heading" tone="default">
+            {t("optimizer.datasetSelfBestLabel")}
+          </Text>
+          {value === "self-best" && (
+            <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
+          )}
+        </Surface>
 
-        <div className="flex min-h-0 flex-col gap-1 overflow-y-auto px-4 pb-8">
-          <button
+        <Swatch paint="rule" shape="square" h="px" />
+
+        {REVERSED_VERSIONS.map((v) => (
+          <Surface
+            display="flex"
+            variant="sunken"
+            padding="sm"
+            selected={value === v.num}
+            interactive
+            as="button"
+            key={v.num}
             type="button"
-            onClick={() => handlePick("self-best")}
-            className={cn(
-              "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-              value === "self-best"
-                ? "border-bpim-primary/40 bg-bpim-primary/5"
-                : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
-            )}
+            onClick={() => handlePick(v.num)}
+            align="center"
+            gap={2}
+            textAlign="left"
           >
-            <History
-              className={cn(
-                "h-4 w-4 shrink-0",
-                value === "self-best"
-                  ? "text-bpim-primary"
-                  : "text-bpim-subtle",
-              )}
-            />
-            <span className="flex-1 text-sm font-bold text-bpim-text">
-              {t("optimizer.datasetSelfBestLabel")}
-            </span>
-            {value === "self-best" && (
-              <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
+            <Text flex={1} textStyle="heading" tone="default">
+              {v.title}
+            </Text>
+            {value === v.num && (
+              <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
             )}
-          </button>
-
-          <div className="my-2 h-px bg-bpim-border" />
-
-          {REVERSED_VERSIONS.map((v) => (
-            <button
-              key={v.num}
-              type="button"
-              onClick={() => handlePick(v.num)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-                value === v.num
-                  ? "border-bpim-primary/40 bg-bpim-primary/5"
-                  : "border-bpim-border bg-bpim-bg hover:bg-bpim-overlay",
-              )}
-            >
-              <span className="flex-1 text-sm font-bold text-bpim-text">
-                {v.title}
-              </span>
-              {value === v.num && (
-                <Check className="h-4 w-4 shrink-0 text-bpim-primary" />
-              )}
-            </button>
-          ))}
-        </div>
-      </DrawerContent>
-    </Drawer>
+          </Surface>
+        ))}
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

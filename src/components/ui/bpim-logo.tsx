@@ -30,7 +30,9 @@ export function updateFavicon() {
         ? triBarLogoSvgString()
         : BAR_SVG(`hsl(${hsl})`);
   const url = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-  let link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+  let link = document.querySelector<HTMLLinkElement>(
+    'link[rel="icon"][type="image/svg+xml"]',
+  );
   if (!link) {
     link = document.createElement("link");
     link.rel = "icon";
@@ -48,7 +50,7 @@ type BpimLogoProps = {
 const hsl = (v: string) => `hsl(var(${v}))`;
 
 // 円（cx=16, cy=16, r=13）に内接するバーの配置。最外バーの最大高さは約18（角が円周内に収まる上限）。
- // 各バー幅3.5・間隔1.5・startX=6.75・bottom=25 はこの前提で決めている。
+// 各バー幅3.5・間隔1.5・startX=6.75・bottom=25 はこの前提で決めている。
 
 const CX = 16;
 

@@ -21,7 +21,10 @@
     "fetch-topranker": "tsx scripts/topranker/fetchTopRanker.ts",
     "fetch-arena-ranking": "tsx scripts/topranker/fetchArenaRanking.ts",
     "match-topranker": "tsx scripts/topranker/matchTopRanker.ts",
-    "rebuild-song-patterns": "tsx scripts/rebuildSongPatterns.ts"
+    "rebuild-song-patterns": "tsx scripts/rebuildSongPatterns.ts",
+    "gen-box-safelist": "tsx src/components/ui/complex/layout/box/gen-safelist.ts",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "dependencies": {
     "@bpim/bpicalc": "^0.3.0",
@@ -77,6 +80,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@storybook/nextjs-vite": "11.0.5",
     "@tailwindcss/typography": "^0.5.20",
     "@testing-library/jest-dom": "^6.10.0",
     "@testing-library/react": "^16.3.3",
@@ -91,10 +95,12 @@
     "jsdom": "^29.1.1",
     "kysely-codegen": "^0.20.0",
     "sharp": "^0.35.5",
+    "storybook": "11.0.5",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
+    "vite": "^8.4.2",
     "vitest": "^4.1.12"
   }
 }

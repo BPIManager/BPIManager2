@@ -16,7 +16,9 @@ export default withUserApiHandler(
     }
     const userId = req.query.userId as string;
     const version = req.query.version as string;
-    const isValidVersion = (IIDX_VERSIONS as readonly string[]).includes(version);
+    const isValidVersion = (IIDX_VERSIONS as readonly string[]).includes(
+      version,
+    );
     if (!userId || typeof userId !== "string") {
       res.status(400).json({ message: "Invalid userId" });
       return null;

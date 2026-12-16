@@ -1,5 +1,8 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import { useUser } from "@/contexts/users/UserContext";

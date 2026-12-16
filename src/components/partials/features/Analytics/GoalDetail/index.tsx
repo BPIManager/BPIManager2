@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { useRouter } from "next/router";
 import SongsTable from "@/components/partials/common/Table";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useUser } from "@/contexts/users/UserContext";
 import { latestVersion } from "@/constants/iidx/iidxVersions";

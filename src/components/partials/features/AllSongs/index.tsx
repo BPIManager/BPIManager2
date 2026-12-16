@@ -7,10 +7,10 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import { SongWithScore } from "@/types/songs/score";
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
-import { AllSongList } from "./Table";
+import SongList from "@/components/partials/common/Table/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useAllScores } from "@/hooks/allScores/useAllScores";
 import { useAllUnplayedScores } from "@/hooks/allScores/useAllUnplayedScores";
 import {
@@ -23,6 +23,9 @@ import { useMergedCompareSongs } from "@/hooks/table/useMergedCompareSongs";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const AllSongsTable = ({
   userId,
@@ -97,7 +100,9 @@ const AllSongsTable = ({
   }
 
   const showCompareLoading =
-    isCompareLoading && params.compareVersion && params.compareVersion !== "none";
+    isCompareLoading &&
+    params.compareVersion &&
+    params.compareVersion !== "none";
   const showCompareError =
     !isCompareLoading &&
     compareError &&
@@ -105,7 +110,7 @@ const AllSongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <div className="flex w-full min-h-svh flex-col p-0">
+    <Flex w="full" minH="svh" direction="col" pad="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -121,38 +126,57 @@ const AllSongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box pad="lg">
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
       {showCompareLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs text-bpim-muted border-b border-bpim-border">
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
+          align="center"
+          justify="center"
+          gap={2}
+          textStyle="body"
+          tone="muted"
+        >
           <LoadingSpinner size="xs" />
           {t("table.loadingPrevVersion")}
-        </div>
+        </Surface>
       )}
 
       {showCompareError && (
-        <div className="flex items-center justify-center gap-2 py-2 text-xs font-bold text-bpim-danger border-b border-bpim-border">
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
+          align="center"
+          justify="center"
+          gap={2}
+          textStyle="bodyStrong"
+          tone="danger"
+        >
           {t("common.error.fetchFailed")}
-        </div>
+        </Surface>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <AllSongList
+          <SongList
             songs={mergedVisible}
             compareVersion={params.compareVersion}
+            metric="rate"
             onSongSelect={(s) => {
               setSelected(s);
               setIsDetailOpen(true);
             }}
           />
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -184,7 +208,7 @@ const AllSongsTable = ({
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
       />
-    </div>
+    </Flex>
   );
 };
 

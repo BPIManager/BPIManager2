@@ -10,10 +10,7 @@ import { parseBody } from "@/services/nextRequest/parseBody";
 
 const CODE_TTL_MS = 60_000;
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
     return res.status(405).json({ message: "Method Not Allowed" });
@@ -54,8 +51,7 @@ async function handler(
     return res.status(200).json({ redirectUrl: redirectUrl.toString() });
   } catch (error: unknown) {
     console.error("OAuth Consent Error:", error);
-    const errorMessage =
-      "Internal Server Error";
+    const errorMessage = "Internal Server Error";
     return res.status(500).json({ message: errorMessage });
   }
 }

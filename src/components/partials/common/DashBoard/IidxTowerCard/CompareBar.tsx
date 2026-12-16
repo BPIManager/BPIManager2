@@ -1,3 +1,7 @@
+import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 const fmt = (n: number) => n.toLocaleString("ja-JP");
 
 function CompareBar({
@@ -22,37 +26,38 @@ function CompareBar({
   const rivalPct = 100 - myPct;
 
   return (
-    <div>
-      <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-bpim-muted">
+    <Flex direction="col" gap={1}>
+      <Flex align="center" justify="between" textStyle="label" tone="muted">
         <span>{label}</span>
-      </div>
-      <div className="flex items-center gap-2 text-[11px]">
-        <span className="tabular-nums w-16 truncate text-right font-bold text-bpim-text">
+      </Flex>
+      <Flex align="center" gap={2} textStyle="body">
+        <Text
+          textStyle="strong"
+          numeric
+          tone="default"
+          w={16}
+          truncate
+          textAlign="right"
+        >
           {fmt(myValue)}
-        </span>
-        <div className="flex h-2 flex-1 overflow-hidden rounded-full bg-bpim-surface-3">
-          <div
-            className="transition-all duration-500"
-            style={{ width: `${myPct}%`, backgroundColor: myColor }}
-          />
-          <div
-            className="transition-all duration-500"
-            style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }}
-          />
-        </div>
-        <span className="tabular-nums w-16 truncate font-bold text-bpim-text">
+        </Text>
+        <Swatch paint="data" display="flex" h={2} flex={1} overflow="hidden">
+          <Box style={{ width: `${myPct}%`, backgroundColor: myColor }} />
+          <Box style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }} />
+        </Swatch>
+        <Text textStyle="strong" numeric tone="default" w={16} truncate>
           {fmt(rivalValue)}
-        </span>
-      </div>
-      <div className="mt-0.5 flex items-center justify-between text-[9px]">
+        </Text>
+      </Flex>
+      <Flex align="center" justify="between" textStyle="caption">
         <span style={{ color: myColor }}>
           {myName} ({myPct}%)
         </span>
         <span style={{ color: rivalColor }}>
           ({rivalPct}%) {rivalName}
         </span>
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }
 

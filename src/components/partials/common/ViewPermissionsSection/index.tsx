@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /**
  * 「閲覧権限の管理」の説明つきセクション（タイトル・説明・管理ボタン）。ボタンで管理モーダルを開く。
@@ -22,30 +24,29 @@ export default function ViewPermissionsSection({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
-        className,
-      )}
+    <Flex
+      direction={{ base: "col", md: "row" }}
+      gap={4}
+      align={{ md: "center" }}
+      justify={{ md: "between" }}
+      className={className}
     >
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <ShieldCheck className="h-4 w-4" />
-          <span className="font-bold">{t("viewPermissions.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
+      <Flex direction="col" gap={1}>
+        <Flex align="center" gap={2} tone="primary">
+          <Box as={ShieldCheck} h={4} w={4} />
+          <Text textStyle="strong">{t("viewPermissions.title")}</Text>
+        </Flex>
+        <Text as="p" textStyle="lead" tone="muted">
           {t("viewPermissions.section.desc")}
-        </p>
-      </div>
-      <Button
-        type="button"
-        className="h-9 shrink-0 rounded-lg px-6 font-bold"
-        onClick={() => setIsOpen(true)}
-      >
-        {t("common.manage")}
-      </Button>
+        </Text>
+      </Flex>
+      <Box asChild h={9} shrink={0} textStyle="strong">
+        <Button type="button" onClick={() => setIsOpen(true)}>
+          {t("common.manage")}
+        </Button>
+      </Box>
 
       <ViewPermissionsModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </div>
+    </Flex>
   );
 }

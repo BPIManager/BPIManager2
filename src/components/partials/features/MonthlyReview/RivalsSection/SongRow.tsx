@@ -13,7 +13,7 @@ const SongRow = ({
     style={{ animation: `songIn 0.4s ease-out ${delay}s both` }}
   >
     <span
-      className="shrink-0 rounded px-1 py-0.5 text-[9px] font-black"
+      className="shrink-0 rounded px-1 py-0.5 text-2xs font-black"
       style={{
         background: `${DIFF_COLORS[song.difficulty] ?? "#94a3b8"}22`,
         color: DIFF_COLORS[song.difficulty] ?? "#94a3b8",
@@ -28,24 +28,24 @@ const SongRow = ({
       {song.title}
     </span>
     <span
-      className="shrink-0 font-mono text-[10px] tabular-nums"
+      className="shrink-0 font-mono text-2xs tabular-nums"
       style={{ color: "rgba(255,255,255,0.5)" }}
     >
       {song.userExScore}
     </span>
     <span
-      className="shrink-0 text-[9px]"
+      className="shrink-0 text-2xs"
       style={{ color: "rgba(255,255,255,0.2)" }}
     >
       vs
     </span>
     <span
-      className="shrink-0 font-mono text-[10px] tabular-nums"
+      className="shrink-0 font-mono text-2xs tabular-nums"
       style={{ color: "rgba(255,255,255,0.35)" }}
     >
       {song.rivalExScore}
     </span>
-    <span className="shrink-0 font-mono text-[10px] font-bold text-emerald-400">
+    <span className="shrink-0 font-mono text-2xs font-bold text-emerald-400">
       +{song.margin}
     </span>
   </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { useState, type CSSProperties } from "react";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { PAGE_SIZE } from "@/constants/logic/pagination";
@@ -12,7 +13,7 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalSongItem, {
   rivalRowMinWidth,
 } from "@/components/partials/common/Rivals/Table/ui";
@@ -22,8 +23,10 @@ import { buildComparisonCsv } from "@/utils/analytics/comparisonCsv";
 import { downloadTextFile } from "@/utils/common/downloadTextFile";
 import { List, BarChart2, Download, X } from "lucide-react";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type SubTab = "list" | "analysis";
 
@@ -42,37 +45,53 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-1 border-b border-bpim-border px-3 py-2">
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
+      align="center"
+      gap={1}
+    >
       {tabs.map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
         const label =
-          tab === "list" ? t("analyticsTable.songList") : t("analyticsTable.analysis");
+          tab === "list"
+            ? t("analyticsTable.songList")
+            : t("analyticsTable.analysis");
         return (
-          <button
+          <ToggleChip
             key={tab}
+            appearance="tab"
+            pressed={subTab === tab}
             onClick={() => onTabChange(tab)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-              subTab === tab
-                ? "bg-bpim-primary/15 text-bpim-primary"
-                : "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
-            )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Box asChild h={3.5} w={3.5}>
+              <Icon />
+            </Box>
             {label}
-          </button>
+          </ToggleChip>
         );
       })}
       {onDownloadCsv && (
-        <button
+        <Surface
+          display="flex"
+          variant="ghost"
+          padding="sm"
+          interactive
+          hoverTone="default"
+          as="button"
           onClick={onDownloadCsv}
-          className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-bpim-muted transition-colors hover:bg-bpim-overlay/50 hover:text-bpim-text"
+          ml="auto"
+          align="center"
+          gap={1.5}
+          textStyle="bodyStrong"
+          tone="muted"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Box as={Download} h={3.5} w={3.5} />
           {t("analyticsTable.downloadCsv")}
-        </button>
+        </Surface>
       )}
-    </div>
+    </Surface>
   );
 };
 
@@ -148,28 +167,30 @@ const AnalyticsComparisonTable = ({
 
   if (activeTab === "analysis") {
     return (
-      <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
-        <SubTabBar
-          subTab={activeTab}
-          onTabChange={setSubTab}
-          tabs={tabs}
-        />
+      <Flex mx="auto" w="full" minH="svh" direction="col">
+        <SubTabBar subTab={activeTab} onTabChange={setSubTab} tabs={tabs} />
         {isLoading ? (
-          <div className="flex h-40 items-center justify-center text-xs text-bpim-muted">
+          <Flex
+            h={40}
+            align="center"
+            justify="center"
+            textStyle="body"
+            tone="muted"
+          >
             {translate("common.loading")}
-          </div>
+          </Flex>
         ) : (
           <RivalAnalysis
             songs={songs as SongWithRival[] | undefined}
             rivalName={rivalLabel}
           />
         )}
-      </div>
+      </Flex>
     );
   }
 
   return (
-    <div className="mx-auto w-full min-h-svh flex flex-col bg-background">
+    <Flex mx="auto" w="full" minH="svh" direction="col">
       <SubTabBar
         subTab={activeTab}
         onTabChange={setSubTab}
@@ -190,39 +211,65 @@ const AnalyticsComparisonTable = ({
       />
 
       {withBestVersionFilter && params.bestVersion && (
-        <div className="flex items-center gap-2 border-b border-bpim-border px-3 py-2">
-          <span className="rounded-full border border-bpim-primary/40 bg-bpim-primary/10 px-3 py-1 text-xs font-bold text-bpim-primary">
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
+          align="center"
+          gap={2}
+        >
+          <Surface
+            as="span"
+            variant="accent"
+            padding="sm"
+            shape="pill"
+            textStyle="bodyStrong"
+            tone="primary"
+          >
             {tFormat("analyticsTable.bestVersionFilter", {
               version: getVersionNameFromNumber(params.bestVersion),
             })}
-          </span>
-          <button
+          </Surface>
+          <Surface
+            display="flex"
+            variant="ghost"
+            interactive
+            shape="pill"
+            hoverTone="default"
+            as="button"
             type="button"
             onClick={() => updateParams({ bestVersion: undefined })}
             aria-label={translate("common.cancel")}
-            className="flex h-5 w-5 items-center justify-center rounded-full text-bpim-muted transition-colors hover:bg-bpim-overlay hover:text-bpim-text"
+            h={5}
+            w={5}
+            align="center"
+            justify="center"
+            tone="muted"
           >
-            <X className="h-3 w-3" />
-          </button>
-        </div>
+            <Box as={X} h={3} w={3} />
+          </Surface>
+        </Surface>
       )}
 
       {!isLoading && songs && songs.length === 0 && (
-        <div className="p-4">
+        <Box pad="lg">
           <NoDataAlert />
-        </div>
+        </Box>
       )}
 
-      <main className="flex-1">
+      <Box as="main" flex={1}>
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <div className={cn(isMulti && "overflow-x-auto")}>
-            <div
-              className={cn(
-                "w-full p-2 flex flex-col",
-                isMulti && "min-w-(--rival-min-sm) lg:min-w-(--rival-min-lg)",
-              )}
+          <Box overflowX={isMulti ? "auto" : undefined}>
+            <Flex
+              w="full"
+              pad="sm"
+              direction="col"
+              minW={{
+                base: isMulti ? "(--rival-min-sm)" : undefined,
+                lg: isMulti ? "(--rival-min-lg)" : undefined,
+              }}
               style={
                 isMulti
                   ? ({
@@ -246,10 +293,10 @@ const AnalyticsComparisonTable = ({
                   />
                 );
               })}
-            </div>
-          </div>
+            </Flex>
+          </Box>
         )}
-      </main>
+      </Box>
 
       <AdvancedFilterModal
         isOpen={isAdvancedOpen}
@@ -281,7 +328,7 @@ const AnalyticsComparisonTable = ({
         page={page}
         onPageChange={setPage}
       />
-    </div>
+    </Flex>
   );
 };
 

@@ -32,7 +32,6 @@ describe("userProfileUpsertOrchestrator.upsertUserProfile", () => {
         profileText: null,
         profileImage: null,
         isPublic: 1,
-        xId: null,
         version: "33",
         batchId: "batch-1",
       }),
@@ -50,7 +49,6 @@ describe("userProfileUpsertOrchestrator.upsertUserProfile", () => {
       profileText: null,
       profileImage: null,
       isPublic: 1,
-      xId: null,
       version: "33",
       batchId: "batch-1",
     });

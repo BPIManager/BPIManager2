@@ -1,11 +1,13 @@
 import type { ElementId } from "@bpim/chart-detect";
 import type { ChartFocus } from "@/components/partials/common/Charts/ChartView";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SongChartProps {
   /** songs の songId。楽曲ページのない譜面（☆10 など）は null で、コメントは出さない */
@@ -24,13 +26,39 @@ interface SongChartProps {
   ticket?: string;
 }
 
-function SongChart({ songId, textage, difficulty, element, measure, jump, pattern, ticket }: SongChartProps) {
+function SongChart({
+  songId,
+  textage,
+  difficulty,
+  element,
+  measure,
+  jump,
+  pattern,
+  ticket,
+}: SongChartProps) {
   const { fbUser } = useUser();
-  const { data, isLoading, isError, noPage } = useSongChart(textage, difficulty);
-  const { notes, createNote, toggleUpvote } = useSongNotes(songId, fbUser ?? null);
+  const { data, isLoading, isError, noPage } = useSongChart(
+    textage,
+    difficulty,
+  );
+  const { notes, createNote, toggleUpvote } = useSongNotes(
+    songId,
+    fbUser ?? null,
+  );
 
-  if (noPage) return <p className="py-8 text-center text-sm text-bpim-muted">この曲の譜面は、まだ textage にありません</p>;
-  if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
+  if (noPage)
+    return (
+      <EmptyState
+        size="compact"
+        title="この曲の譜面は、まだ textage にありません"
+      />
+    );
+  if (isError)
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
   if (isLoading || !data) return <SongChartSkeleton />;
 
   return (
@@ -42,7 +70,16 @@ function SongChart({ songId, textage, difficulty, element, measure, jump, patter
       jump={jump}
       pattern={pattern}
       ticket={ticket}
-      comments={songId === null ? undefined : { notes, isLoggedIn: !!fbUser, onCreate: createNote, onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted) }}
+      comments={
+        songId === null
+          ? undefined
+          : {
+              notes,
+              isLoggedIn: !!fbUser,
+              onCreate: createNote,
+              onToggleUpvote: (n) => toggleUpvote(n.id, n.upvoted),
+            }
+      }
     />
   );
 }

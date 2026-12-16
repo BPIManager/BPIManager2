@@ -1,13 +1,16 @@
-import { HelpTooltip } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type {
   RadarGrowthSong,
   RadarGrowthSongScore,
 } from "@/types/logs/radarGrowth";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const formatImpact = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
 
@@ -21,53 +24,65 @@ const ScoreCell = ({
   const { t } = useTranslation();
   if (!score) {
     return (
-      <span className="font-mono text-[10px] font-bold text-bpim-subtle">
+      <Text textStyle="label" numeric tone="subtle">
         {isNew ? t("logs.detail.radarGrowth.songs.new") : "-"}
-      </span>
+      </Text>
     );
   }
   return (
-    <div className="flex flex-col items-end font-mono">
-      <span className="text-sm font-bold leading-tight text-bpim-text">{score.exScore}</span>
-      <span className="text-[10px] leading-none text-bpim-muted">
+    <Flex direction="col" align="end" numeric>
+      <Text textStyle="heading" tone="default">
+        {score.exScore}
+      </Text>
+      <Text textStyle="caption" tone="muted">
         {score.bpi !== null ? score.bpi.toFixed(2) : "-"}
-      </span>
-    </div>
+      </Text>
+    </Flex>
   );
 };
 
 const SongRow = ({ song }: { song: RadarGrowthSong }) => (
-  <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_4.5rem] items-center gap-3 border-b border-bpim-border px-3 py-2">
-    <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="truncate text-sm font-bold tracking-tight text-bpim-text">
+  <Surface
+    display="grid"
+    variant="divided"
+    padding="sm"
+    cols="[minmax(0,1fr)_4.5rem_4.5rem_4.5rem]"
+    align="center"
+    gap={3}
+  >
+    <Flex minW={0} direction="col" gap={0.5}>
+      <Text truncate textStyle="heading" tone="default">
         {song.title}
-      </span>
-      <Badge
-        className={cn(
-          "flex h-3.5 w-fit items-center rounded-sm border-none px-1 text-[9px] text-white",
-          diffColors[song.difficulty ?? ""] || "bg-bpim-surface-2",
-        )}
-      >
-        {String(song.difficulty ?? "").charAt(0).toUpperCase()}
-      </Badge>
-    </div>
-    <div className="flex justify-end">
+      </Text>
+      <DifficultyChip difficulty={String(song.difficulty ?? "")} shape="tag">
+        {String(song.difficulty ?? "")
+          .charAt(0)
+          .toUpperCase()}
+      </DifficultyChip>
+    </Flex>
+    <Flex justify="end">
       <ScoreCell score={song.before} isNew />
-    </div>
-    <div className="flex justify-end">
+    </Flex>
+    <Flex justify="end">
       <ScoreCell score={song.after} />
-    </div>
-    <span
-      className={cn(
-        "text-right font-mono text-sm font-bold",
-        song.impact > 0 && "text-bpim-success",
-        song.impact < 0 && "text-bpim-danger",
-        song.impact === 0 && "text-bpim-subtle",
-      )}
+    </Flex>
+    <Text
+      textAlign="right"
+      textStyle="heading"
+      numeric
+      tone={
+        song.impact === 0
+          ? "subtle"
+          : song.impact < 0
+            ? "danger"
+            : song.impact > 0
+              ? "success"
+              : undefined
+      }
     >
       {formatImpact(song.impact)}
-    </span>
-  </div>
+    </Text>
+  </Surface>
 );
 
 export const SongsTable = ({
@@ -79,31 +94,55 @@ export const SongsTable = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex max-h-[60dvh] flex-col overflow-y-auto rounded-lg border border-bpim-border">
-      <div className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_4.5rem] items-center gap-3 border-b border-bpim-border bg-bpim-surface-2 px-3 py-2 text-[10px] font-bold uppercase text-bpim-muted">
+    <Surface
+      display="flex"
+      variant="outline"
+      maxH="[60dvh]"
+      direction="col"
+      overflowY="auto"
+    >
+      <Surface
+        variant="listHeader"
+        display="grid"
+        position="sticky"
+        top={0}
+        z={10}
+        cols="[minmax(0,1fr)_4.5rem_4.5rem_4.5rem]"
+        align="center"
+        gap={3}
+        padX="md"
+        padY="sm"
+        textStyle="label"
+        tone="muted"
+      >
         <span>{t("logs.detail.radarGrowth.songs.song")}</span>
-        <span className="text-right">{t("logs.detail.radarGrowth.before")}</span>
-        <span className="text-right">{t("logs.detail.radarGrowth.after")}</span>
-        <span className="flex items-center justify-end gap-1">
+        <Text textAlign="right">{t("logs.detail.radarGrowth.before")}</Text>
+        <Text textAlign="right">{t("logs.detail.radarGrowth.after")}</Text>
+        <Flex as="span" align="center" justify="end" gap={2}>
           {t("logs.detail.radarGrowth.songs.impact")}
           <HelpTooltip align="right">
             {t("logs.detail.radarGrowth.songs.impactHelp")}
           </HelpTooltip>
-        </span>
-      </div>
+        </Flex>
+      </Surface>
       {isLoading ? (
-        <div className="flex flex-col gap-2 p-3">
+        <Flex direction="col" gap={2} pad="md">
           {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-10 w-full" />
+            <Box asChild key={i} h={10} w="full">
+              <Skeleton />
+            </Box>
           ))}
-        </div>
+        </Flex>
       ) : songs.length === 0 ? (
-        <p className="p-6 text-center text-sm text-bpim-muted">
-          {t("logs.detail.radarGrowth.songs.empty")}
-        </p>
+        <EmptyState
+          size="compact"
+          title={t("logs.detail.radarGrowth.songs.empty")}
+        />
       ) : (
-        songs.map((song) => <SongRow key={`${song.songId}-${song.difficulty}`} song={song} />)
+        songs.map((song) => (
+          <SongRow key={`${song.songId}-${song.difficulty}`} song={song} />
+        ))
       )}
-    </div>
+    </Surface>
   );
 };

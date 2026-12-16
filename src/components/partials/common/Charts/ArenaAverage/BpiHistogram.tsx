@@ -1,6 +1,11 @@
 import { useMemo } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const BpiHistogram = ({
   songs,
@@ -31,40 +36,42 @@ const BpiHistogram = ({
   const maxCount = Math.max(...buckets.map((b) => b.count), 1);
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
-        {t("arenaAnalysis.bpiDistribution")}
-      </h3>
-      <div className="flex h-32 items-end gap-1">
-        {buckets.map((b) => (
-          <div
-            key={b.label}
-            className="flex flex-1 flex-col items-center gap-1"
-          >
-            <span className="text-[9px] font-bold text-bpim-muted">
-              {b.count > 0 ? b.count : ""}
-            </span>
-            <div
-              className="flex w-full flex-col justify-end"
-              style={{ height: "80px" }}
-            >
-              <div
-                className="w-full rounded-t-sm transition-all"
-                style={{
-                  height: `${(b.count / maxCount) * 100}%`,
-                  backgroundColor: rankColor,
-                  opacity: b.count > 0 ? 0.8 : 0.1,
-                  minHeight: b.count > 0 ? "2px" : "0",
-                }}
-              />
-            </div>
-            <span className="whitespace-nowrap text-[8px] text-bpim-muted">
-              {b.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <Flex asChild direction="col" gap={4}>
+      <DashCard>
+        <CardHeader title={t("arenaAnalysis.bpiDistribution")} />
+        <Flex h={32} align="end" gap={1}>
+          {buckets.map((b) => (
+            <Flex key={b.label} flex={1} direction="col" align="center" gap={1}>
+              <Text textStyle="label" tone="muted">
+                {b.count > 0 ? b.count : ""}
+              </Text>
+              <Flex
+                w="full"
+                direction="col"
+                justify="end"
+                style={{ height: "80px" }}
+              >
+                <Swatch
+                  as="div"
+                  paint="data"
+                  shape="bar"
+                  w="full"
+                  style={{
+                    height: `${(b.count / maxCount) * 100}%`,
+                    backgroundColor: rankColor,
+                    opacity: b.count > 0 ? 0.8 : 0.1,
+                    minHeight: b.count > 0 ? "2px" : "0",
+                  }}
+                />
+              </Flex>
+              <Text whitespace="nowrap" textStyle="caption" tone="muted">
+                {b.label}
+              </Text>
+            </Flex>
+          ))}
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 };
 

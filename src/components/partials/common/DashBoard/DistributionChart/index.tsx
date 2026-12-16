@@ -10,8 +10,8 @@ import { useDjRankDistribution } from "@/hooks/stats/useDJRankDistribution";
 import { useBPIDistribution } from "@/hooks/stats/useBPIDistribution";
 import { useScoreRateDistribution } from "@/hooks/stats/useScoreRateDistribution";
 import DistributionChart from "./ui";
-import { DashCard } from "@/components/ui/dashcard";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { getRankColorFromTheme } from "@/constants/theme/djRankColor";
 import { getBpiColorFromTheme } from "@/constants/theme/bpiColor";
 import { getScoreRateColorFromTheme } from "@/constants/theme/scoreRateColor";
@@ -160,8 +160,7 @@ const DistributionSection = ({
     },
   }[type];
 
-  const displayMode =
-    mode && onModeChange ? { mode, onModeChange } : undefined;
+  const displayMode = mode && onModeChange ? { mode, onModeChange } : undefined;
 
   // 分布の1区間に該当する譜面だけを絞り込んだスコア一覧(/my/[version])を開く
   const getAction = showListAction

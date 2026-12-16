@@ -33,7 +33,6 @@ describe("usersRepo.upsertUserProfile", () => {
         profileText: null,
         profileImage: null,
         isPublic: 1,
-        xId: null,
       }),
     ).rejects.toMatchObject({ status: 409 });
   });
@@ -48,7 +47,6 @@ describe("usersRepo.upsertUserProfile", () => {
       profileText: null,
       profileImage: null,
       isPublic: 1,
-      xId: null,
     });
 
     expect(callsFor(calls, "insertInto").map((c) => c.args[0])).toEqual([

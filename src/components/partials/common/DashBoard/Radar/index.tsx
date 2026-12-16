@@ -1,4 +1,4 @@
-﻿import {
+import {
   Radar,
   RadarChart,
   PolarGrid,
@@ -8,8 +8,13 @@
   Tooltip,
 } from "recharts";
 import { useMemo } from "react";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
+import { Badge } from "@/components/ui/badge";
 
 const RadarDefs = ({
   primaryColor,
@@ -115,76 +120,79 @@ const RadarCustomTooltip = ({
   const hasRival = rivalVal !== undefined;
 
   return (
-    <div className="min-w-40 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold text-bpim-text uppercase">
+    <Surface variant="floating" padding="md" minW={40}>
+      <Flex direction="col" gap={1}>
+        <Text as="p" textStyle="bodyStrong" tone="default">
           {data.category}
-        </p>
-        <div className="my-1 h-px w-full bg-bpim-overlay/60" />
+        </Text>
+        <Swatch paint="track" shape="square" h="px" w="full" />
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
+        <Flex align="center" justify="between">
+          <Flex align="center" gap={2}>
+            <Swatch paint="primary" h={2} w={2} />
+            <Text textStyle="bodyStrong" tone="primary">
               {labels?.me ?? "YOU"}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="font-mono text-xs font-bold text-bpim-text">
+            </Text>
+          </Flex>
+          <Flex align="center" gap={1}>
+            <Text textStyle="bodyStrong" numeric tone="default">
               {meVal.toFixed(digits)}
-            </span>
-            {data.isMeMax && (
-              <span className="rounded bg-bpim-primary px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
-                BEST
-              </span>
-            )}
-          </div>
-        </div>
+            </Text>
+            {data.isMeMax && <Badge size="sm">BEST</Badge>}
+          </Flex>
+        </Flex>
 
         {hasRival && (
           <>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-bpim-warning" />
-                <span className="text-xs font-bold text-bpim-warning">
+            <Flex align="center" justify="between">
+              <Flex align="center" gap={2}>
+                <Swatch paint="warning" h={2} w={2} />
+                <Text textStyle="bodyStrong" tone="warning">
                   {labels?.rival ?? "RIVAL"}
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="font-mono text-xs font-bold text-bpim-text">
+                </Text>
+              </Flex>
+              <Flex align="center" gap={1}>
+                <Text textStyle="bodyStrong" numeric tone="default">
                   {rivalVal.toFixed(digits)}
-                </span>
+                </Text>
                 {data.isRivalMax && (
-                  <span className="rounded bg-bpim-warning px-1 py-0.5 text-[8px] font-bold text-bpim-bg">
+                  <Surface
+                    as="span"
+                    variant="warning"
+                    padding="xs"
+                    textStyle="label"
+                    tone="inverse"
+                  >
                     BEST
-                  </span>
+                  </Surface>
                 )}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
 
-            <div
-              className={cn(
-                "mt-1 flex w-full justify-center rounded-sm py-0.5",
-                meVal >= rivalVal ? "bg-bpim-success/20" : "bg-bpim-danger/20",
-              )}
+            <Surface
+              variant={meVal >= rivalVal ? "success" : "danger"}
+              display="flex"
+              mt={1}
+              w="full"
+              justify="center"
+              padY="xs"
             >
-              <p
-                className={cn(
-                  "text-[9px] font-bold",
-                  meVal >= rivalVal ? "text-bpim-success" : "text-bpim-danger",
-                )}
+              <Text
+                as="p"
+                textStyle="label"
+                tone={meVal >= rivalVal ? "success" : "danger"}
               >
                 {labels?.growth
                   ? `${meVal >= rivalVal ? "+" : ""}${(meVal - rivalVal).toFixed(digits)}`
                   : meVal >= rivalVal
                     ? `WIN (+${(meVal - rivalVal).toFixed(2)})`
                     : `LOSE (${(meVal - rivalVal).toFixed(2)})`}
-              </p>
-            </div>
+              </Text>
+            </Surface>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -270,8 +278,10 @@ const RadarSectionChart = ({
   const chartHeight = isMini ? miniHeight : 330;
 
   return (
-    <div
-      className={cn("relative w-full overflow-visible")}
+    <Box
+      position="relative"
+      w="full"
+      overflow="visible"
       style={{ height: chartHeight }}
     >
       <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
@@ -324,7 +334,7 @@ const RadarSectionChart = ({
           )}
         </RadarChart>
       </ResponsiveContainer>
-    </div>
+    </Box>
   );
 };
 

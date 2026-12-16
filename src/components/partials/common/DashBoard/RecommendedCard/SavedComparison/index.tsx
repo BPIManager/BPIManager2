@@ -8,6 +8,7 @@ import { pickBehindSongs } from "@/lib/dashboard/rankingTabs";
 import type { SavedTarget } from "@/types/analytics/saved";
 import type { SongWithScore } from "@/types/songs/score";
 import { PanelMessage, SavedComparisonList } from "./ui";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SavedComparisonPanelProps {
   /** ダッシュボードに出すターゲット（保存済み比較の複数ターゲットから選択済み） */
@@ -15,7 +16,10 @@ interface SavedComparisonPanelProps {
   onSelect: (song: SongWithScore) => void;
 }
 
-const SavedComparisonPanel = ({ target, onSelect }: SavedComparisonPanelProps) => {
+const SavedComparisonPanel = ({
+  target,
+  onSelect,
+}: SavedComparisonPanelProps) => {
   const { t } = useTranslation();
   const { version, levels, diffs } = useStatsFilter();
   const accessible = !!target && target.accessible;
@@ -36,7 +40,7 @@ const SavedComparisonPanel = ({ target, onSelect }: SavedComparisonPanelProps) =
   if (!target) return null;
   if (!target.accessible) {
     return (
-      <PanelMessage icon={<Lock className="h-4 w-4" />}>
+      <PanelMessage icon={<Box as={Lock} h={4} w={4} />}>
         {t("analytics.saved.inaccessible")}
       </PanelMessage>
     );

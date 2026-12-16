@@ -15,11 +15,17 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Loader, Pencil } from "lucide-react";
-import { cn } from "@/lib/utils";
 import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 function useDistToGoalDraft(
   maxDiffFilter: number | undefined,
@@ -92,8 +98,7 @@ const AAATableFilter = ({
   const { showAbove, onShowAboveChange, showBelow, onShowBelowChange } =
     achievement;
   const { maxDiffFilter, onMaxDiffFilterChange } = distToGoal;
-  const { value: cardDisplay, onChange: onCardDisplayChange } =
-    cardDisplayProp;
+  const { value: cardDisplay, onChange: onCardDisplayChange } = cardDisplayProp;
   const { value: radarCategories, onChange: onRadarCategoriesChange } = radar;
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
@@ -104,18 +109,20 @@ const AAATableFilter = ({
   const sections = [
     {
       id: "version",
-      label: t("aaa.filter.version"),
-      className: "min-w-40",
+      label: t("filter.label.version"),
+      minW: 40 as const,
       render: () => (
         <Select value={version} onValueChange={onVersionChange}>
-          <SelectTrigger className="h-8 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text focus:ring-blue-500">
-            <SelectValue placeholder="Version" />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
+          <Box asChild h={9} textStyle="body" tone="default">
+            <SelectTrigger>
+              <SelectValue placeholder="Version" />
+            </SelectTrigger>
+          </Box>
+          <SelectContent>
             {versionsNonDisabledCollection.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
+              <Box asChild key={v.value} textStyle="body">
+                <SelectItem value={v.value}>{v.label}</SelectItem>
+              </Box>
             ))}
           </SelectContent>
         </Select>
@@ -123,29 +130,30 @@ const AAATableFilter = ({
     },
     {
       id: "level",
-      label: t("aaa.filter.level"),
+      label: t("filter.label.level"),
       render: () => (
-        <RadioGroup
-          value={level.toString()}
-          onValueChange={(v) => onLevelChange(Number(v))}
-          className="flex h-8 items-center gap-4"
-        >
-          {[11, 12].map((lv) => (
-            <div key={lv} className="flex items-center gap-1.5">
-              <RadioGroupItem
-                value={lv.toString()}
-                id={`level-${lv}`}
-                className="border-bpim-primary text-bpim-text"
-              />
-              <Label
-                htmlFor={`level-${lv}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
-              >
-                ☆{lv}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
+        <Flex asChild h={9} align="center" gap={4}>
+          <RadioGroup
+            value={level.toString()}
+            onValueChange={(v) => onLevelChange(Number(v))}
+          >
+            {[11, 12].map((lv) => (
+              <Flex key={lv} align="center" gap={1.5}>
+                <Box asChild tone="default">
+                  <RadioGroupItem value={lv.toString()} id={`level-${lv}`} />
+                </Box>
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`level-${lv}`}>☆{lv}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </RadioGroup>
+        </Flex>
       ),
     },
     {
@@ -165,50 +173,63 @@ const AAATableFilter = ({
 
         return (
           <>
-            <RadioGroup
-              value={goal}
-              onValueChange={(v) => {
-                if (v === "custom" && !customGoal) {
-                  setModalOpen(true);
-                }
-                onGoalChange(v as GoalType);
-              }}
-              className="flex h-8 items-center gap-4"
-            >
-              {[
-                { id: "aaa", label: "AAA" },
-                { id: "maxMinus", label: "MAX-" },
-                { id: "custom", label: t("aaa.filter.goal.custom") },
-              ].map((g) => (
-                <div key={g.id} className="flex items-center gap-1.5">
-                  <RadioGroupItem
-                    value={g.id}
-                    id={`goal-${g.id}`}
-                    className="border-bpim-primary text-bpim-text"
-                  />
-                  <Label
-                    htmlFor={`goal-${g.id}`}
-                    className="text-xs font-bold text-bpim-text cursor-pointer"
-                  >
-                    {g.label}
-                    {g.id === "custom" && customLabel && (
-                      <span className="ml-1 font-mono text-bpim-muted">
-                        ({customLabel})
-                      </span>
-                    )}
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
+            <Flex asChild h={9} align="center" gap={4}>
+              <RadioGroup
+                value={goal}
+                onValueChange={(v) => {
+                  if (v === "custom" && !customGoal) {
+                    setModalOpen(true);
+                  }
+                  onGoalChange(v as GoalType);
+                }}
+              >
+                {[
+                  { id: "aaa", label: "AAA" },
+                  { id: "maxMinus", label: "MAX-" },
+                  { id: "custom", label: t("aaa.filter.goal.custom") },
+                ].map((g) => (
+                  <Flex key={g.id} align="center" gap={1.5}>
+                    <Box asChild tone="default">
+                      <RadioGroupItem value={g.id} id={`goal-${g.id}`} />
+                    </Box>
+                    <Box
+                      asChild
+                      textStyle="bodyStrong"
+                      tone="default"
+                      cursor="pointer"
+                    >
+                      <Label htmlFor={`goal-${g.id}`}>
+                        {g.label}
+                        {g.id === "custom" && customLabel && (
+                          <Text ml={1} numeric tone="muted">
+                            ({customLabel})
+                          </Text>
+                        )}
+                      </Label>
+                    </Box>
+                  </Flex>
+                ))}
+              </RadioGroup>
+            </Flex>
             {goal === "custom" && (
-              <button
+              <Surface
+                display="flex"
+                variant="outline"
+                padding="xs"
+                interactive
+                as="button"
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="ml-2 flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-bpim-muted border border-bpim-border hover:border-bpim-primary hover:text-bpim-text transition-colors whitespace-nowrap"
+                shrink={0}
+                align="center"
+                gap={1}
+                textStyle="label"
+                tone="muted"
+                whitespace="nowrap"
               >
-                <Pencil className="h-2.5 w-2.5" />
+                <Box as={Pencil} h={2.5} w={2.5} />
                 {t("common.edit")}
-              </button>
+              </Surface>
             )}
             <CustomGoalModal
               open={modalOpen}
@@ -224,37 +245,38 @@ const AAATableFilter = ({
       id: "grouping",
       label: t("aaa.filter.grouping"),
       render: () => (
-        <RadioGroup
-          value={groupingMode}
-          onValueChange={(v) => onGroupingModeChange(v as GroupingMode)}
-          className="flex h-8 items-center gap-4"
-        >
-          {[
-            { id: "target", label: t("aaa.filter.grouping.target") },
-            { id: "self", label: t("aaa.filter.grouping.myScore") },
-          ].map((m) => (
-            <div key={m.id} className="flex items-center gap-1.5">
-              <RadioGroupItem
-                value={m.id}
-                id={`mode-${m.id}`}
-                className="border-bpim-primary text-bpim-text"
-              />
-              <Label
-                htmlFor={`mode-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
-              >
-                {m.label}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
+        <Flex asChild h={9} align="center" gap={4}>
+          <RadioGroup
+            value={groupingMode}
+            onValueChange={(v) => onGroupingModeChange(v as GroupingMode)}
+          >
+            {[
+              { id: "target", label: t("aaa.filter.grouping.target") },
+              { id: "self", label: t("aaa.filter.grouping.myScore") },
+            ].map((m) => (
+              <Flex key={m.id} align="center" gap={1.5}>
+                <Box asChild tone="default">
+                  <RadioGroupItem value={m.id} id={`mode-${m.id}`} />
+                </Box>
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`mode-${m.id}`}>{m.label}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </RadioGroup>
+        </Flex>
       ),
     },
     {
       id: "achievement",
       label: t("aaa.filter.achievement"),
       render: () => (
-        <div className="flex h-8 items-center gap-4">
+        <Flex h={9} align="center" gap={4}>
           {[
             {
               id: "above",
@@ -269,83 +291,95 @@ const AAATableFilter = ({
               onChange: onShowBelowChange,
             },
           ].map((item) => (
-            <div key={item.id} className="flex items-center gap-1.5">
+            <Flex key={item.id} align="center" gap={1.5}>
               <Checkbox
                 id={`filter-${item.id}`}
                 checked={item.checked}
                 onCheckedChange={(v) => item.onChange(v === true)}
-                className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
               />
-              <Label
-                htmlFor={`filter-${item.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer font-mono"
+              <Box
+                asChild
+                textStyle="bodyStrong"
+                numeric
+                tone="default"
+                cursor="pointer"
               >
-                {item.label}
-              </Label>
-            </div>
+                <Label htmlFor={`filter-${item.id}`}>{item.label}</Label>
+              </Box>
+            </Flex>
           ))}
-        </div>
+        </Flex>
       ),
     },
     {
       id: "distToGoal",
       label: t("aaa.filter.distToGoal"),
       render: () => (
-        <div className="flex h-8 items-center gap-1.5">
-          <div className="relative">
-            <Input
-              type="number"
-              min={0}
-              placeholder=""
-              value={draftDiff}
-              onChange={(e) => setDraftDiff(e.target.value)}
-              className="h-8 w-24 border-bpim-border bg-bpim-bg/20 pr-6 text-xs text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
-            />
+        <Flex h={9} align="center" gap={1.5}>
+          <Box position="relative">
+            <Box asChild h={9} w={24} padR="xl" textStyle="body" tone="default">
+              <Input
+                type="number"
+                min={0}
+                placeholder=""
+                value={draftDiff}
+                onChange={(e) => setDraftDiff(e.target.value)}
+              />
+            </Box>
             {isPending && (
-              <Loader className="absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-bpim-muted" />
+              <InlineSpinner
+                icon={Loader}
+                size="xs"
+                position="absolute"
+                right={1.5}
+                top="1/2"
+                translateY="-1/2"
+                tone="muted"
+              />
             )}
-          </div>
-          <span className="text-xs font-bold text-bpim-muted">
+          </Box>
+          <Text textStyle="bodyStrong" tone="muted">
             {t("aaa.filter.distToGoal.unit")}
-          </span>
-        </div>
+          </Text>
+        </Flex>
       ),
     },
     {
       id: "cardDisplay",
       label: t("aaa.filter.cardDisplay"),
       render: () => (
-        <RadioGroup
-          value={cardDisplay}
-          onValueChange={(v) => onCardDisplayChange(v as CardDisplay)}
-          className="flex h-8 items-center gap-4"
-        >
-          {[
-            { id: "bpi", label: "BPI" },
-            { id: "exScore", label: t("sort.exScore") },
-          ].map((m) => (
-            <div key={m.id} className="flex items-center gap-1.5">
-              <RadioGroupItem
-                value={m.id}
-                id={`card-${m.id}`}
-                className="border-bpim-primary text-bpim-text"
-              />
-              <Label
-                htmlFor={`card-${m.id}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
-              >
-                {m.label}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
+        <Flex asChild h={9} align="center" gap={4}>
+          <RadioGroup
+            value={cardDisplay}
+            onValueChange={(v) => onCardDisplayChange(v as CardDisplay)}
+          >
+            {[
+              { id: "bpi", label: "BPI" },
+              { id: "exScore", label: t("sort.exScore") },
+            ].map((m) => (
+              <Flex key={m.id} align="center" gap={1.5}>
+                <Box asChild tone="default">
+                  <RadioGroupItem value={m.id} id={`card-${m.id}`} />
+                </Box>
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`card-${m.id}`}>{m.label}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </RadioGroup>
+        </Flex>
       ),
     },
     {
       id: "radar",
       label: t("filter.radarCategory"),
       render: () => (
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <Flex wrap="wrap" gapX={4} gapY={2}>
           {ALL_RADAR_CATEGORIES.map((cat) => {
             const toggle = () => {
               const next = radarCategories.includes(cat)
@@ -354,24 +388,24 @@ const AAATableFilter = ({
               onRadarCategoriesChange(next);
             };
             return (
-              <div key={cat} className="flex items-center gap-1.5">
+              <Flex key={cat} align="center" gap={1.5}>
                 <Checkbox
                   id={`aaa-radar-${cat}`}
                   checked={radarCategories.includes(cat)}
                   onCheckedChange={toggle}
-                  className="border-bpim-primary data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
                 />
-                <Label
-                  htmlFor={`aaa-radar-${cat}`}
-                  className="text-xs font-bold cursor-pointer"
-                  style={{ color: RADAR_COLORS[cat] }}
-                >
-                  {cat}
-                </Label>
-              </div>
+                <Box asChild textStyle="bodyStrong" cursor="pointer">
+                  <Label
+                    htmlFor={`aaa-radar-${cat}`}
+                    style={{ color: RADAR_COLORS[cat] }}
+                  >
+                    {cat}
+                  </Label>
+                </Box>
+              </Flex>
             );
           })}
-        </div>
+        </Flex>
       ),
     },
   ];
@@ -379,49 +413,42 @@ const AAATableFilter = ({
   const renderSection = (id: string) => {
     const section = sections.find((s) => s.id === id)!;
     return (
-      <div key={id} className={cn("flex flex-col gap-2", section.className)}>
-        <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
-          {section.label}
-        </span>
-        <div className="flex items-center">{section.render()}</div>
-      </div>
+      <Box asChild key={id} minW={"minW" in section ? section.minW : undefined}>
+        <FilterField label={section.label}>
+          <Flex align="center">{section.render()}</Flex>
+        </FilterField>
+      </Box>
     );
   };
 
-  const row = "flex flex-wrap items-start gap-x-8 gap-y-3";
-
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-sm backdrop-blur-md">
-      <div className="flex flex-col gap-4 md:hidden">
-        <div className={row}>
+    <DashCard padding="md">
+      <Box display={{ base: "flex", md: "hidden" }} direction="col" gap={4}>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("version")}
           {renderSection("level")}
-        </div>
+        </Flex>
         <div>{renderSection("goal")}</div>
-        <div className={row}>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("grouping")}
           {renderSection("achievement")}
-        </div>
-        <div className={row}>
+        </Flex>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("distToGoal")}
           {renderSection("cardDisplay")}
-        </div>
+        </Flex>
         <div>{renderSection("radar")}</div>
-      </div>
-      <div className="hidden md:flex md:flex-wrap md:items-start md:gap-x-10 md:gap-y-6">
-        {sections.map((section) => (
-          <div
-            key={section.label}
-            className={cn("flex flex-col gap-2", section.className)}
-          >
-            <span className="px-1 text-[10px] font-black tracking-widest text-bpim-muted uppercase">
-              {section.label}
-            </span>
-            <div className="flex items-center">{section.render()}</div>
-          </div>
-        ))}
-      </div>
-    </div>
+      </Box>
+      <Box
+        display={{ base: "hidden", md: "flex" }}
+        wrap={{ md: "wrap" }}
+        align={{ md: "start" }}
+        gapX={{ md: 8 }}
+        gapY={{ md: 6 }}
+      >
+        {sections.map((section) => renderSection(section.id))}
+      </Box>
+    </DashCard>
   );
 };
 

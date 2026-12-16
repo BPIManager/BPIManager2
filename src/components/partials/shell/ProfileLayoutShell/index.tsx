@@ -2,26 +2,28 @@ import { ReactNode } from "react";
 import { useProfile } from "@/hooks/users/useProfile";
 import { useUser } from "@/contexts/users/UserContext";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer } from "@/components/partials/common/PageChrome/Header";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import { PageContainer } from "@/components/ui/complex/layout/page-header/page-header";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { Lock, UserMinus } from "lucide-react";
 import ModeSwitchBanner from "@/components/partials/common/Rivals/ModeSwitch/ui";
-import ProfileSideBar from "@/components/partials/common/Profile/Sidebar";
+import ProfileHeaderSection from "@/components/partials/common/Profile/Header";
+import ProfileStatsSection from "@/components/partials/common/Profile/Stats";
 import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface ProfileLayoutShellProps {
   userId: string;
   bannerType: "user" | "rival";
-  /** サイドバーの隣(lg:col-span-3)に描画するタブ本体。profileは`useStaticProfile()`で取得する */
+  /** 見出しの下に描画するタブ本体。profileは`useStaticProfile()`で取得する */
   children: () => ReactNode;
 }
 
 /**
- * 本人・ライバルのプロフィールで共通の「ローディング → 非公開/未発見/エラー → サイドバー＋タブのグリッド」シェル。
- * サイドバー隣のタブ本体のみ children（render prop）で渡す。
+ * 本人・ライバルのプロフィールで共通の「ローディング → 非公開/未発見/エラー → 見出し＋タブ」シェル。
+ * 見出し下のタブ本体のみ children（render prop）で渡す。
  */
 const ProfileLayoutShell = ({
   userId,
@@ -87,26 +89,25 @@ const ProfileLayoutShell = ({
     <FilterProvider>
       <ProfileProvider profile={profile}>
         <DashboardLayout>
+          <ProfileHeaderSection
+            onFollowToggle={toggleFollow}
+            isUpdating={isUpdating}
+            onRelationshipChange={() => mutate()}
+          />
           <PageContainer>
-            {user && (
-              <ModeSwitchBanner
-                type={bannerType}
-                targetUserId={profile.userId}
-                isMe={user.userId === profile.userId}
-              />
-            )}
-
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-              <aside className="lg:col-span-1">
-                <ProfileSideBar
-                  onFollowToggle={toggleFollow}
-                  isUpdating={isUpdating}
-                  onRelationshipChange={() => mutate()}
+            <Flex direction="col" gap={4}>
+              {user && (
+                <ModeSwitchBanner
+                  type={bannerType}
+                  targetUserId={profile.userId}
+                  isMe={user.userId === profile.userId}
                 />
-              </aside>
+              )}
 
-              <div className="lg:col-span-3">{children()}</div>
-            </div>
+              <ProfileStatsSection />
+
+              {children()}
+            </Flex>
           </PageContainer>
         </DashboardLayout>
       </ProfileProvider>

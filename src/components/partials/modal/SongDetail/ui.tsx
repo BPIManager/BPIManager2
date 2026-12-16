@@ -1,27 +1,29 @@
 "use client";
 
 import { LineChart, PencilIcon, XIcon } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { cn } from "@/lib/utils";
 
 import type { SongCompareTarget } from "@/types/songs/compareTarget";
 import type { SongDetailSubject } from "@/utils/songs/songDetailMode";
 import type { SongWithScore } from "@/types/songs/score";
 import SongHistoryPanel from "./History";
 import RivalsRanking from "./Rivals";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import SongTab from "./Song";
 import StatsTab from "./Stats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface RankInfo {
   label: string;
@@ -99,59 +101,70 @@ const SongDetailModalView = ({
   const { maxScore, displayEx, rankInfo, draftBpi, bpiInfo } = display;
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden"
-      >
-        <DialogHeader className="border-b p-4 flex flex-row items-center justify-between space-y-0">
-          <DialogTitle className="text-lg font-black tracking-tight">
-            {song.title}
-            <span className="ml-2 font-mono text-bpim-muted">
-              [{song.difficulty.charAt(0)}]
-            </span>
-          </DialogTitle>
-          {edit.isEditing && (
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 px-2 text-bpim-muted hover:text-bpim-text"
-                onClick={edit.onCancelEditing}
-                disabled={edit.isSaving}
-              >
-                <XIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                size="sm"
-                className="h-8 bg-bpim-primary px-4 font-bold hover:bg-bpim-primary"
-                onClick={edit.onSave}
-                disabled={!edit.canSave || edit.isSaving}
-              >
-                {edit.isSaving ? <LoadingSpinner size="sm" /> : t("common.save")}
-              </Button>
-            </div>
-          )}
-        </DialogHeader>
-
-        <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
-          <div className="mb-4 grid grid-cols-3 gap-4 text-center">
-            <div className="flex flex-col gap-1">
-              <span className="flex items-center justify-center gap-1 text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-                EX Score
-                {edit.canEdit && !edit.isEditing && (
-                  <button
-                    type="button"
-                    onClick={edit.onStartEditing}
-                    className="text-bpim-muted hover:text-bpim-primary"
-                    aria-label={t("songDetail.editExScore")}
-                  >
-                    <PencilIcon className="h-3 w-3" />
-                  </button>
-                )}
-              </span>
-              {edit.isEditing ? (
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      title={
+        <>
+          {song.title}
+          <Text numeric tone="muted">
+            [{song.difficulty.charAt(0)}]
+          </Text>
+        </>
+      }
+      size="xl"
+      height="tall"
+      padded={false}
+      actions={
+        edit.isEditing && (
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={edit.onCancelEditing}
+              disabled={edit.isSaving}
+              aria-label={t("common.cancel")}
+            >
+              <Box as={XIcon} h={4} w={4} />
+            </Button>
+            <Button
+              size="sm"
+              onClick={edit.onSave}
+              disabled={!edit.canSave || edit.isSaving}
+            >
+              {edit.isSaving ? <LoadingSpinner size="sm" /> : t("common.save")}
+            </Button>
+          </>
+        )
+      }
+    >
+      <Flex gap={4} minH={0} direction="col" overflowY="auto" pad="sm">
+        <Grid cols={3} gap={4} textAlign="center">
+          <Flex direction="col" gap={1}>
+            <Flex
+              as="span"
+              align="center"
+              justify="center"
+              gap={1}
+              textStyle="label"
+              tone="muted"
+            >
+              EX Score
+              {edit.canEdit && !edit.isEditing && (
+                <TextLink
+                  variant="quiet"
+                  as="button"
+                  type="button"
+                  onClick={edit.onStartEditing}
+                  tone="muted"
+                  aria-label={t("songDetail.editExScore")}
+                >
+                  <Box as={PencilIcon} h={3} w={3} />
+                </TextLink>
+              )}
+            </Flex>
+            {edit.isEditing ? (
+              <Box asChild h={8} textStyle="title" numeric>
                 <Input
                   type="number"
                   autoFocus
@@ -161,89 +174,94 @@ const SongDetailModalView = ({
                   onChange={(e) =>
                     edit.onDraftExScoreChange(
                       e.target.value
-                        ? Math.min(maxScore, Math.max(0, Number(e.target.value)))
+                        ? Math.min(
+                            maxScore,
+                            Math.max(0, Number(e.target.value)),
+                          )
                         : null,
                     )
                   }
-                  className="h-8 font-mono text-lg font-black"
                 />
-              ) : (
-                <span
-                  className={cn(
-                    "font-mono text-lg font-black text-bpim-text leading-none",
-                    edit.canEdit && "cursor-pointer hover:text-bpim-primary",
-                  )}
-                  onClick={edit.onStartEditing}
-                >
-                  {displayEx}
-                </span>
-              )}
-              <span className="mt-1 font-mono text-[10px] font-bold text-bpim-muted">
-                {((displayEx / maxScore) * 100).toFixed(2)}%
-              </span>
-            </div>
-
-            {fullSong ? (
-              <div className="flex flex-col gap-1 border-x border-bpim-border">
-                <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-                  BPI
-                </span>
-                <span
-                  className={cn(
-                    "font-mono text-lg font-black leading-none",
-                    edit.isEditing ? "text-bpim-success" : "text-bpim-primary",
-                  )}
-                >
-                  {draftBpi != null ? draftBpi.toFixed(2) : "-"}
-                </span>
-                <span className="mt-1 text-[10px] font-bold text-bpim-primary/60">
-                  {draftBpi != null
-                    ? tFormat("songDetail.bpiToNext", {
-                        next: bpiInfo.next,
-                        diff: bpiInfo.diff,
-                      })
-                    : "-"}
-                </span>
-              </div>
+              </Box>
             ) : (
-              <div className="flex flex-col gap-1 border-x border-bpim-border">
-                <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-                  Miss Count
-                </span>
-                <span
-                  className={cn(
-                    "font-mono text-lg font-black leading-none",
-                    song.missCount === 0
-                      ? "text-bpim-success"
-                      : song.missCount !== null
-                        ? "text-bpim-danger"
-                        : "text-bpim-subtle",
-                  )}
-                >
-                  {song.missCount !== null ? song.missCount : "---"}
-                </span>
-              </div>
+              <Text
+                hoverTone={edit.canEdit ? "primary" : undefined}
+                textStyle="title"
+                numeric
+                tone="default"
+                cursor={edit.canEdit ? "pointer" : undefined}
+                onClick={edit.onStartEditing}
+              >
+                {displayEx}
+              </Text>
             )}
+            <Text textStyle="label" numeric tone="muted">
+              {((displayEx / maxScore) * 100).toFixed(2)}%
+            </Text>
+          </Flex>
 
-            <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-                DJ Rank
-              </span>
-              <span className="font-mono text-lg font-black text-yellow-500 leading-none">
-                {rankInfo.label === "MAX-"
-                  ? `MAX - ${maxScore - displayEx}`
-                  : `${rankInfo.label} + ${rankInfo.surplus}`}
-              </span>
-              <span className="mt-1 text-[10px] font-bold text-bpim-danger/80">
-                {tFormat("songDetail.untilRank", {
-                  label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
-                })}{" "}
-                {rankInfo.shortage}
-              </span>
-            </div>
-          </div>
+          {fullSong ? (
+            <Flex direction="col" gap={1} rule="x">
+              <Text textStyle="label" tone="muted">
+                BPI
+              </Text>
+              <Text
+                textStyle="title"
+                numeric
+                tone={edit.isEditing ? "success" : "primary"}
+              >
+                {draftBpi != null ? draftBpi.toFixed(2) : "-"}
+              </Text>
+              <Text textStyle="label" tone="primary">
+                {draftBpi != null
+                  ? tFormat("songDetail.bpiToNext", {
+                      next: bpiInfo.next,
+                      diff: bpiInfo.diff,
+                    })
+                  : "-"}
+              </Text>
+            </Flex>
+          ) : (
+            <Flex direction="col" gap={1} rule="x">
+              <Text textStyle="label" tone="muted">
+                Miss Count
+              </Text>
+              <Text
+                textStyle="title"
+                numeric
+                tone={
+                  song.missCount === 0
+                    ? "success"
+                    : song.missCount !== null
+                      ? "danger"
+                      : "subtle"
+                }
+              >
+                {song.missCount !== null ? song.missCount : "---"}
+              </Text>
+            </Flex>
+          )}
 
-          <Tabs value={tab} onValueChange={onTabChange} className="w-full">
+          <Flex direction="col" gap={1}>
+            <Text textStyle="label" tone="muted">
+              DJ Rank
+            </Text>
+            <Text textStyle="title" numeric tone="warning">
+              {rankInfo.label === "MAX-"
+                ? `MAX - ${maxScore - displayEx}`
+                : `${rankInfo.label} + ${rankInfo.surplus}`}
+            </Text>
+            <Text textStyle="label" tone="danger">
+              {tFormat("songDetail.untilRank", {
+                label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
+              })}{" "}
+              {rankInfo.shortage}
+            </Text>
+          </Flex>
+        </Grid>
+
+        <Box asChild w="full">
+          <Tabs value={tab} onValueChange={onTabChange}>
             <AppTabsList visual="card" cols={tabs.length}>
               {tabs.map((t) => (
                 <AppTabsTrigger
@@ -259,7 +277,7 @@ const SongDetailModalView = ({
             </AppTabsList>
 
             {displaySong && (
-              <TabsContent value="stats" className="mt-0 outline-none">
+              <TabsContent value="stats">
                 <StatsTab
                   song={displaySong}
                   compare={
@@ -274,7 +292,7 @@ const SongDetailModalView = ({
               </TabsContent>
             )}
 
-            <TabsContent value="history" className="mt-0 outline-none">
+            <TabsContent value="history">
               <SongHistoryPanel
                 songId={song.songId}
                 maxScore={song.notes * 2}
@@ -283,7 +301,7 @@ const SongDetailModalView = ({
               />
             </TabsContent>
 
-            <TabsContent value="rivals" className="mt-0 outline-none">
+            <TabsContent value="rivals">
               <RivalsRanking
                 song={song}
                 highlightUserId={subjectUser?.userId}
@@ -293,14 +311,19 @@ const SongDetailModalView = ({
             </TabsContent>
 
             {tabs.some((t) => t.value === "song") && (
-              <TabsContent value="song" className="mt-0 outline-none">
-                <SongTab song={song} version={version} owner={predictionOwner} exScore={displayEx || null} />
+              <TabsContent value="song">
+                <SongTab
+                  song={song}
+                  version={version}
+                  owner={predictionOwner}
+                  exScore={displayEx || null}
+                />
               </TabsContent>
             )}
           </Tabs>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </Box>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

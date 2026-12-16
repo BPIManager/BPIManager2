@@ -1,13 +1,17 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { UpdateLog } from "@/types/logs/batches";
 import dayjs from "@/lib/dayjs";
 import { useRouter } from "next/router";
 import { useMemo } from "react";
-import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Calendar, ListMusic } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const LogsCard = ({ log }: { log: UpdateLog }) => {
   const router = useRouter();
@@ -30,80 +34,90 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
   }, [userId, log.version, log.batchId, groupedBy]);
 
   return (
-    <Link href={linkHref} className="block mb-4 group">
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg p-4 transition-all duration-200",
-          "hover:-translate-y-0.5 hover:border-bpim-primary hover:bg-bpim-bg hover:shadow-lg hover:shadow-bpim-primary/10",
-          "cursor-pointer",
-        )}
-      >
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex flex-col gap-0">
-            <div className="flex items-center gap-1 mb-1 text-bpim-muted">
-              <Calendar className="w-3 h-3" />
-              <span className="text-[10px] font-bold md:text-xs">
-                {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold text-bpim-text md:text-xl">
-                {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
-              </span>
-              <Badge
-                className={cn(
-                  "px-2 py-0 font-bold border-none",
-                  isPositive
-                    ? "bg-bpim-primary/10 text-bpim-primary"
-                    : "bg-bpim-danger/10 text-bpim-danger",
-                )}
-              >
-                {isPositive ? "+" : ""}
-                {log.diff.toFixed(2)}
-              </Badge>
-            </div>
-          </div>
+    <Box asChild display="block" group>
+      <Link href={linkHref}>
+        <Surface
+          display="flex"
+          variant="sunken"
+          padding="lg"
+          interactive
+          direction="col"
+          gap={3}
+          position="relative"
+          overflow="hidden"
+          cursor="pointer"
+        >
+          <Flex align="start" justify="between">
+            <Flex direction="col" gap={0}>
+              <Flex align="center" gap={1} tone="muted">
+                <Box as={Calendar} w={3} h={3} />
+                <Text textStyle="label">
+                  {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
+                </Text>
+              </Flex>
+              <Flex align="center" gap={2}>
+                <Text textStyle="title" numeric tone="default">
+                  {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
+                </Text>
+                <Badge variant={isPositive ? "accent" : "danger"}>
+                  {isPositive ? "+" : ""}
+                  {log.diff.toFixed(2)}
+                </Badge>
+              </Flex>
+            </Flex>
 
-          <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-bpim-bg border border-bpim-border">
-            <ListMusic className="w-3.5 h-3.5 text-bpim-muted" />
-            <span className="text-sm font-bold text-bpim-text leading-none">
-              {log.songCount}
-            </span>
-            <span className="text-[10px] font-bold text-bpim-subtle tracking-tighter">
-              SONGS
-            </span>
-          </div>
-        </div>
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="sm"
+              align="center"
+              gap={2}
+            >
+              <Box as={ListMusic} w={3.5} h={3.5} tone="muted" />
+              <Text textStyle="heading" tone="default">
+                {log.songCount}
+              </Text>
+              <Text textStyle="label" tone="subtle">
+                SONGS
+              </Text>
+            </Surface>
+          </Flex>
 
-        <Separator className="bg-bpim-surface-2/60 mb-3" />
+          <Separator />
 
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-bold tracking-[0.15em] text-bpim-subtle uppercase">
-            Top Updates
-          </span>
-          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-            {log.topScores.map((score, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between gap-3 p-2 rounded-sm bg-bpim-card/50 border border-white/[0.02]"
-              >
-                <span className="flex-1 text-xs font-bold text-bpim-text truncate leading-tight">
-                  {score.title}
-                </span>
-                <div className="w-11.25 shrink-0 text-right font-mono leading-none">
-                  <div className="text-[8px] font-bold text-bpim-text/60 uppercase">
-                    BPI
-                  </div>
-                  <div className="text-xs font-bold text-bpim-primary">
-                    {score.bpi.toFixed(1)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Link>
+          <Flex direction="col" gap={1.5}>
+            <Text textStyle="label" tone="subtle">
+              Top Updates
+            </Text>
+            <Grid cols={{ base: 1, md: 2 }} gap={2}>
+              {log.topScores.map((score, i) => (
+                <Surface
+                  display="flex"
+                  variant="outline"
+                  padding="md"
+                  key={i}
+                  align="center"
+                  justify="between"
+                  gap={3}
+                >
+                  <Text flex={1} textStyle="bodyStrong" tone="default" truncate>
+                    {score.title}
+                  </Text>
+                  <Box w={11.25} shrink={0} textAlign="right" numeric>
+                    <Box textStyle="label" tone="default">
+                      BPI
+                    </Box>
+                    <Box textStyle="bodyStrong" tone="primary">
+                      {score.bpi.toFixed(1)}
+                    </Box>
+                  </Box>
+                </Surface>
+              ))}
+            </Grid>
+          </Flex>
+        </Surface>
+      </Link>
+    </Box>
   );
 };
 

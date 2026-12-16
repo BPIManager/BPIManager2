@@ -1,12 +1,14 @@
+import SidebarItem from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 import { ReactNode } from "react";
 import { ChevronRight, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface SidebarSectionProps {
   label: string;
@@ -30,29 +32,24 @@ const SidebarSection = ({
   badge,
   children,
 }: SidebarSectionProps) => (
-  <Collapsible open={isOpen} onOpenChange={onOpenChange} className="w-full">
-    <CollapsibleTrigger asChild>
-      <Button
-        variant="ghost"
-        size="sm"
-        className={cn(
-          "w-full justify-start gap-3 px-3 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text data-[state=open]:bg-transparent",
-          !expanded && "hidden group-hover/sidebar:flex",
-        )}
-      >
-        {isOpen ? (
-          <ChevronDown className="h-5 w-5 shrink-0" />
-        ) : (
-          <ChevronRight className="h-5 w-5 shrink-0" />
-        )}
-        <span className="text-xs font-bold tracking-wider">{label}</span>
-        {badge}
-      </Button>
-    </CollapsibleTrigger>
-    <CollapsibleContent className="flex flex-col gap-1 mt-1">
-      {children}
-    </CollapsibleContent>
-  </Collapsible>
+  <Box asChild w="full">
+    <Collapsible open={isOpen} onOpenChange={onOpenChange}>
+      <CollapsibleTrigger asChild>
+        <SidebarItem section revealOnHover={!expanded}>
+          {isOpen ? (
+            <Box as={ChevronDown} h={5} w={5} shrink={0} />
+          ) : (
+            <Box as={ChevronRight} h={5} w={5} shrink={0} />
+          )}
+          <Text textStyle="bodyStrong">{label}</Text>
+          {badge}
+        </SidebarItem>
+      </CollapsibleTrigger>
+      <Flex asChild direction="col" gap={1} mt={1}>
+        <CollapsibleContent>{children}</CollapsibleContent>
+      </Flex>
+    </Collapsible>
+  </Box>
 );
 
 export default SidebarSection;

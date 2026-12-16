@@ -1,25 +1,10 @@
-﻿import { cn } from "@/lib/utils";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
+import BpiChipBase from "@/components/ui/complex/iidx/bpi-chip/bpi-chip";
 
-const BpiChip = ({
-  bpi,
-  size = "sm",
-}: {
-  bpi: number;
-  size?: "xs" | "sm";
-}) => {
-  const { bg, color } = getBpiColorStyle(bpi);
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center justify-center rounded font-mono font-bold",
-        size === "xs" ? "px-1 py-0 text-xs" : "px-1.5 py-0.5 text-xs",
-      )}
-      style={{ backgroundColor: bg, color }}
-    >
-      {bpi <= -15 ? "未" : bpi.toFixed(1)}
-    </span>
-  );
-};
+/** 最適化の BPI。未プレイ（-15）は「未」と出す */
+const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => (
+  <BpiChipBase bpi={bpi} size={size} digits={1}>
+    {bpi <= -15 ? "未" : undefined}
+  </BpiChipBase>
+);
 
 export default BpiChip;

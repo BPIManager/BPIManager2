@@ -34,7 +34,7 @@ function ImprovedSongRow({
           {rank}
         </span>
         <span
-          className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black"
+          className="shrink-0 rounded px-1.5 py-0.5 text-2xs font-black"
           style={{ background: `${diffColor}33`, color: diffColor }}
         >
           {DIFF_LABELS[song.difficulty] ?? song.difficulty}
@@ -53,7 +53,9 @@ function ImprovedSongRow({
             >
               {song.bpiBefore.toFixed(2)}
             </span>
-            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>→</span>
+            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10 }}>
+              →
+            </span>
             <span
               className="font-mono text-sm font-bold tabular-nums"
               style={{ color: accent }}

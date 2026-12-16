@@ -17,8 +17,11 @@ import {
 } from "recharts";
 import { SongWithScore } from "@/types/songs/score";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ChartDataItem {
   label: string;
@@ -143,25 +146,27 @@ const DataLabel = (props: CustomLabelProps) => {
 
   return (
     <g>
-      <text
-        x={_x + _width / 2}
-        y={_y - 18}
-        fill={isYou ? "#fbbf24" : (item.color ?? "#3b82f6")}
-        textAnchor="middle"
-        className="text-[10px] font-bold font-mono"
-      >
-        {value}
-      </text>
-      {!isYou && (
+      <Box asChild textStyle="label" numeric>
         <text
           x={_x + _width / 2}
-          y={_y - 6}
-          fill={diffColor}
+          y={_y - 18}
+          fill={isYou ? "#fbbf24" : (item.color ?? "#3b82f6")}
           textAnchor="middle"
-          className="text-[9px] font-bold font-mono"
         >
-          {diff > 0 ? `+${diff}` : diff}
+          {value}
         </text>
+      </Box>
+      {!isYou && (
+        <Box asChild textStyle="label" numeric>
+          <text
+            x={_x + _width / 2}
+            y={_y - 6}
+            fill={diffColor}
+            textAnchor="middle"
+          >
+            {diff > 0 ? `+${diff}` : diff}
+          </text>
+        </Box>
       )}
     </g>
   );
@@ -189,42 +194,44 @@ const ChartTooltip = ({
   const refDiff = isYou && refScore != null ? score - refScore : null;
 
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-surface/90 p-3 shadow-2xl backdrop-blur-md">
-      <div className="flex flex-col gap-1.5">
-        <p className="text-[10px] tracking-widest text-bpim-primary">
+    <Surface variant="floating" padding="md">
+      <Flex direction="col" gap={1.5}>
+        <Text as="p" textStyle="caption" tone="primary">
           {isYou
             ? `BPI: ${data.bpi.toFixed(2)}`
             : isTarget
               ? `${data.name ?? data.label} BPI: ${data.bpi.toFixed(2)}`
               : `TARGET BPI: ${data.label}`}
-        </p>
-        <Separator className="bg-bpim-overlay/60" />
-        <div className="flex flex-col gap-0.5">
-          <p className="text-sm font-bold text-bpim-text">Score: {score}</p>
-          <p className="text-[10px] text-bpim-muted">Rate: {rate}%</p>
-        </div>
+        </Text>
+        <Separator />
+        <Flex direction="col" gap={0.5}>
+          <Text as="p" textStyle="heading" tone="default">
+            Score: {score}
+          </Text>
+          <Text as="p" textStyle="caption" tone="muted">
+            Rate: {rate}%
+          </Text>
+        </Flex>
         {!isYou && (
-          <p
-            className={cn(
-              "mt-1 text-[11px] font-black",
-              diff > 0 ? "text-bpim-danger" : "text-bpim-success",
-            )}
+          <Text
+            as="p"
+            textStyle="bodyStrong"
+            tone={diff > 0 ? "danger" : "success"}
           >
             {diff > 0 ? `あと ${diff} 点` : `${Math.abs(diff)} 点超過`}
-          </p>
+          </Text>
         )}
         {isYou && refDiff != null && (
-          <p
-            className={cn(
-              "mt-1 text-[11px] font-black",
-              refDiff >= 0 ? "text-bpim-success" : "text-bpim-danger",
-            )}
+          <Text
+            as="p"
+            textStyle="bodyStrong"
+            tone={refDiff >= 0 ? "success" : "danger"}
           >
             {refLabel}: {refDiff >= 0 ? `+${refDiff}` : refDiff}
-          </p>
+          </Text>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -284,8 +291,8 @@ export const BPIChart = ({
   );
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      <div className="h-85 w-full">
+    <Flex w="full" direction="col" gap={2}>
+      <Box h={85} w="full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 36, right: 16, left: 16 }}>
             <XAxis
@@ -373,20 +380,16 @@ export const BPIChart = ({
             </Bar>
           </BarChart>
         </ResponsiveContainer>
-      </div>
+      </Box>
       {legend.length > 0 && (
-        <div className="flex flex-wrap gap-x-3 gap-y-1 px-1">
+        <Flex wrap="wrap" gapX={3} gapY={1} padX="xs">
           {legend.map((d) => (
-            <span
-              key={d.label}
-              className="text-[10px] font-bold"
-              style={{ color: d.color }}
-            >
+            <Text key={d.label} textStyle="label" style={{ color: d.color }}>
               {d.tick} {d.name ?? d.label}
-            </span>
+            </Text>
           ))}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };

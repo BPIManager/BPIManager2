@@ -2,10 +2,14 @@ import { JSX } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { ExternalLink, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import SidebarItem, {
+  SidebarLabel,
+  SidebarReveal,
+} from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 export interface SidebarMenuItem {
   label: string;
@@ -18,9 +22,6 @@ export interface SidebarMenuItem {
   /** ページを移らずに実行する操作（指定すると href へはリンクしない） */
   onSelect?: () => void;
 }
-
-const labelCn =
-  "flex-1 text-left whitespace-nowrap overflow-hidden opacity-0 transition-opacity duration-150 group-hover/sidebar:opacity-100";
 
 interface MenuItemButtonProps {
   item: SidebarMenuItem;
@@ -40,10 +41,6 @@ export const MenuItemButton = ({
   const router = useRouter();
   const { t } = useTranslation();
 
-  const labelStyle = expanded ? { opacity: 1 } : undefined;
-  const showFlex = !expanded ? "hidden group-hover/sidebar:flex" : "";
-  const showBlock = !expanded ? "hidden group-hover/sidebar:block" : "";
-
   const isActive =
     !item.isExternal &&
     !item.onSelect &&
@@ -54,58 +51,41 @@ export const MenuItemButton = ({
         router.asPath.startsWith(item.href + "?"));
 
   const content = (
-    <div className="flex w-full items-center gap-3">
-      <item.icon className="h-5 w-5 shrink-0" />
-      <span className={labelCn} style={labelStyle}>
-        {item.label}
-      </span>
+    <Flex w="full" align="center" gap={3}>
+      <Box asChild h={5} w={5} shrink={0}>
+        <item.icon />
+      </Box>
+      <SidebarLabel expanded={expanded}>{item.label}</SidebarLabel>
       {item.isBeta && (
-        <Badge
-          variant="secondary"
-          className={cn(
-            "text-[9px] px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter",
-            showFlex,
-          )}
-        >
-          BETA
-        </Badge>
+        <SidebarReveal expanded={expanded}>
+          <Badge variant="info" size="sm">
+            BETA
+          </Badge>
+        </SidebarReveal>
       )}
       {item.isComingSoon && (
-        <Badge
-          variant="outline"
-          className={cn(
-            "text-[10px] py-0 border-bpim-border text-bpim-muted",
-            showFlex,
-          )}
-        >
-          {t("common.comingSoon")}
-        </Badge>
+        <SidebarReveal expanded={expanded}>
+          <Box asChild tone="muted">
+            <Badge variant="outline" size="sm">
+              {t("common.comingSoon")}
+            </Badge>
+          </Box>
+        </SidebarReveal>
       )}
       {item.isExternal && (
-        <ExternalLink
-          className={cn("h-3 w-3 shrink-0 opacity-40", showBlock)}
-        />
+        <SidebarReveal expanded={expanded}>
+          <Box as={ExternalLink} h={3} w={3} dim="strong" />
+        </SidebarReveal>
       )}
-    </div>
+    </Flex>
   );
 
   return (
-    <Button
+    <SidebarItem
       asChild
-      variant={isActive ? "secondary" : "ghost"}
-      size="sm"
-      className={cn(
-        "w-full justify-start px-3 transition-all",
-        isNested
-          ? expanded
-            ? "pl-9"
-            : "pl-3 group-hover/sidebar:pl-9"
-          : "pl-3",
-        isActive
-          ? "bg-bpim-overlay/60 font-bold"
-          : "font-bold text-bpim-text",
-        item.isComingSoon && "opacity-50 cursor-not-allowed",
-      )}
+      active={isActive}
+      unavailable={item.isComingSoon}
+      indent={isNested ? (expanded ? "nested" : "nestedCollapsed") : "none"}
       onClick={item.isComingSoon ? undefined : onClose}
     >
       {item.isComingSoon ? (
@@ -121,6 +101,6 @@ export const MenuItemButton = ({
       ) : (
         <Link href={item.href}>{content}</Link>
       )}
-    </Button>
+    </SidebarItem>
   );
 };

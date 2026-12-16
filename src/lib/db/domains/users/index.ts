@@ -43,12 +43,18 @@ class UsersRepository {
       profileText: string | null;
       profileImage: string | null;
       isPublic: number;
-      xId: string | null;
       optionStats?: number;
     },
   ) {
-    const { userId, userName, iidxId, profileText, profileImage, isPublic, xId, optionStats } =
-      params;
+    const {
+      userId,
+      userName,
+      iidxId,
+      profileText,
+      profileImage,
+      isPublic,
+      optionStats,
+    } = params;
     const optionStatsField = optionStats !== undefined ? { optionStats } : {};
 
     const existingUser = await trx
@@ -73,7 +79,6 @@ class UsersRepository {
         profileText,
         profileImage,
         isPublic,
-        xId,
         ...optionStatsField,
         updatedAt: new Date(),
       })
@@ -83,7 +88,6 @@ class UsersRepository {
         profileText,
         profileImage,
         isPublic,
-        xId,
         ...optionStatsField,
         updatedAt: new Date(),
       })

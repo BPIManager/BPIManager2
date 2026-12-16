@@ -3,14 +3,7 @@ import { Link2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -24,6 +17,11 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { feedbackLogText } from "@/lib/feedback/log";
 import { sendFeedback } from "@/services/swr/feedback";
 import type { FeedbackKind, FeedbackOpenOptions } from "@/types/feedback";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type Props = {
   open: boolean;
@@ -87,130 +85,25 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90svh] flex-col sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>{t("feedback.title")}</DialogTitle>
-          <DialogDescription>
-            <a
-              href={FEEDBACK_FAQ_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-bpim-text"
-            >
-              {t("feedback.desc")}
-            </a>
-          </DialogDescription>
-        </DialogHeader>
-        <form
-          id="feedback-form"
-          className="-mx-1 flex min-h-0 flex-col gap-4 overflow-y-auto px-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (canSend) void submit();
-          }}
-        >
-          <div className="flex flex-col gap-2">
-            <p id="feedback-kind" className="text-sm font-bold">
-              {t("feedback.kind")}
-            </p>
-            <RadioGroup
-              aria-labelledby="feedback-kind"
-              value={kind}
-              onValueChange={(v) => setKind(v as FeedbackKind)}
-              className="flex flex-wrap gap-4"
-            >
-              {KINDS.map((k) => (
-                <Label
-                  key={k}
-                  className="flex cursor-pointer items-center gap-2 text-sm font-normal"
-                >
-                  <RadioGroupItem value={k} />
-                  {t(`feedback.kind.${k}`)}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
-          {options.target === undefined && (
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="feedback-target" className="text-sm font-bold">
-                {t("feedback.target")}
-              </Label>
-              <div className="flex gap-2">
-                <Input
-                  id="feedback-target"
-                  value={target}
-                  maxLength={FEEDBACK_LIMITS.target}
-                  required
-                  onChange={(e) => setTarget(e.target.value)}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="shrink-0"
-                  onClick={() => setTarget(window.location.href)}
-                >
-                  <Link2 aria-hidden />
-                  {t("feedback.currentPage")}
-                </Button>
-              </div>
-            </div>
-          )}
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="feedback-detail" className="text-sm font-bold">
-              {t("feedback.detail")}
-            </Label>
-            <Textarea
-              id="feedback-detail"
-              value={detail}
-              maxLength={FEEDBACK_LIMITS.detail}
-              required
-              rows={5}
-              placeholder={t("feedback.detailPlaceholder")}
-              onChange={(e) => setDetail(e.target.value)}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="feedback-contact" className="text-sm font-bold">
-              {t("feedback.contact")}
-            </Label>
-            <Input
-              id="feedback-contact"
-              value={contact}
-              maxLength={FEEDBACK_LIMITS.contact}
-              placeholder={t("feedback.contactPlaceholder")}
-              onChange={(e) => setContact(e.target.value)}
-            />
-            <p className="text-xs text-bpim-muted">
-              {t("feedback.contactHint")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label className="flex cursor-pointer items-center gap-2 text-sm font-normal">
-              <Checkbox
-                checked={withLog}
-                onCheckedChange={(v) => setWithLog(v === true)}
-              />
-              {t("feedback.withLog")}
-            </Label>
-            {withLog && (
-              <details className="rounded-lg bg-bpim-surface-2 px-3 py-2 text-xs">
-                <summary className="cursor-pointer text-bpim-muted">
-                  {t("feedback.showLog")}
-                </summary>
-                <pre className="mt-2 max-h-48 overflow-auto font-mono break-all whitespace-pre-wrap text-bpim-muted">
-                  {log}
-                </pre>
-              </details>
-            )}
-          </div>
-          {error && (
-            <p className="text-sm text-bpim-danger" role="alert">
-              {error}
-            </p>
-          )}
-        </form>
-        <DialogFooter>
+    <ResponsiveSheet
+      size="lg"
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("feedback.title")}
+      description={
+        <>
+          <TextLink
+            variant="inline"
+            href={FEEDBACK_FAQ_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("feedback.desc")}
+          </TextLink>
+        </>
+      }
+      footer={
+        <>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             {t("feedback.cancel")}
           </Button>
@@ -218,8 +111,148 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             <Send aria-hidden />
             {t(sending ? "feedback.sending" : "feedback.send")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <Flex
+        as="form"
+        id="feedback-form"
+        mx={-1}
+        minH={0}
+        direction="col"
+        gap={4}
+        overflowY="auto"
+        padX="xs"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (canSend) void submit();
+        }}
+      >
+        <Flex direction="col" gap={2}>
+          <Text as="p" id="feedback-kind" textStyle="heading">
+            {t("feedback.kind")}
+          </Text>
+          <Flex asChild wrap="wrap" gap={4}>
+            <RadioGroup
+              aria-labelledby="feedback-kind"
+              value={kind}
+              onValueChange={(v) => setKind(v as FeedbackKind)}
+            >
+              {KINDS.map((k) => (
+                <Flex
+                  asChild
+                  key={k}
+                  cursor="pointer"
+                  align="center"
+                  gap={2}
+                  textStyle="lead"
+                >
+                  <Label>
+                    <RadioGroupItem value={k} />
+                    {t(`feedback.kind.${k}`)}
+                  </Label>
+                </Flex>
+              ))}
+            </RadioGroup>
+          </Flex>
+        </Flex>
+        {options.target === undefined && (
+          <Flex direction="col" gap={2}>
+            <Box asChild textStyle="heading">
+              <Label htmlFor="feedback-target">{t("feedback.target")}</Label>
+            </Box>
+            <Flex gap={2}>
+              <Input
+                id="feedback-target"
+                value={target}
+                maxLength={FEEDBACK_LIMITS.target}
+                required
+                onChange={(e) => setTarget(e.target.value)}
+              />
+              <Box asChild shrink={0}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setTarget(window.location.href)}
+                >
+                  <Link2 aria-hidden />
+                  {t("feedback.currentPage")}
+                </Button>
+              </Box>
+            </Flex>
+          </Flex>
+        )}
+        <Flex direction="col" gap={2}>
+          <Box asChild textStyle="heading">
+            <Label htmlFor="feedback-detail">{t("feedback.detail")}</Label>
+          </Box>
+          <Textarea
+            id="feedback-detail"
+            value={detail}
+            maxLength={FEEDBACK_LIMITS.detail}
+            required
+            rows={5}
+            placeholder={t("feedback.detailPlaceholder")}
+            onChange={(e) => setDetail(e.target.value)}
+          />
+        </Flex>
+        <Flex direction="col" gap={2}>
+          <Box asChild textStyle="heading">
+            <Label htmlFor="feedback-contact">{t("feedback.contact")}</Label>
+          </Box>
+          <Input
+            id="feedback-contact"
+            value={contact}
+            maxLength={FEEDBACK_LIMITS.contact}
+            placeholder={t("feedback.contactPlaceholder")}
+            onChange={(e) => setContact(e.target.value)}
+          />
+          <Text as="p" textStyle="body" tone="muted">
+            {t("feedback.contactHint")}
+          </Text>
+        </Flex>
+        <Flex direction="col" gap={2}>
+          <Flex
+            asChild
+            cursor="pointer"
+            align="center"
+            gap={2}
+            textStyle="lead"
+          >
+            <Label>
+              <Checkbox
+                checked={withLog}
+                onCheckedChange={(v) => setWithLog(v === true)}
+              />
+              {t("feedback.withLog")}
+            </Label>
+          </Flex>
+          {withLog && (
+            <Surface variant="tint" padding="sm" as="details" textStyle="body">
+              <Box as="summary" cursor="pointer" tone="muted">
+                {t("feedback.showLog")}
+              </Box>
+              <Text
+                as="pre"
+                padT="sm"
+                maxH={48}
+                overflow="auto"
+                numeric
+                tone="muted"
+                wordBreak="all"
+                whitespace="pre-wrap"
+              >
+                {log}
+              </Text>
+            </Surface>
+          )}
+        </Flex>
+        {error && (
+          <Text as="p" textStyle="lead" tone="danger" role="alert">
+            {error}
+          </Text>
+        )}
+      </Flex>
+    </ResponsiveSheet>
   );
 }

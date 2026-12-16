@@ -1,7 +1,18 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function SongPopulationTable({
   order,
@@ -10,59 +21,89 @@ function SongPopulationTable({
   order: "top" | "bottom";
   title: string;
 }) {
-  const { songs, isLoading, loadMore, hasMore, total } = useSongPopulation(order);
+  const { songs, isLoading, loadMore, hasMore, total } =
+    useSongPopulation(order);
   const { t, tFormat } = useTranslation();
 
   return (
-    <DashCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
-        <span className="text-[10px] text-bpim-muted">
-          {tFormat("siteInfo.songPop.total", { total: total.toLocaleString() })}
-        </span>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-xs">
-          <thead>
-            <tr className="border-b border-bpim-border">
-              <th className="pb-2 text-left font-bold text-bpim-muted">#</th>
-              <th className="pb-2 text-left font-bold text-bpim-muted">
-                {t("siteInfo.songPop.song")}
-              </th>
-              <th className="pb-2 text-left font-bold text-bpim-muted">
-                {t("siteInfo.songPop.difficulty")}
-              </th>
-              <th className="pb-2 text-right font-bold text-bpim-muted">
-                {t("siteInfo.songPop.players")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {songs.map((s, i) => (
-              <tr key={s.songId} className="border-b border-bpim-border/40">
-                <td className="py-1.5 text-bpim-muted">{i + 1}</td>
-                <td className="py-1.5 font-bold text-bpim-text max-w-40 truncate">
-                  {s.title}
-                </td>
-                <td className="py-1.5 text-bpim-muted">{s.difficulty}</td>
-                <td className="py-1.5 text-right font-mono font-bold text-bpim-primary">
-                  {s.playerCount.toLocaleString()}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <DashCard gap={3}>
+      <CardHeader
+        title={title}
+        actions={
+          <>
+            <Text textStyle="caption" tone="muted">
+              {tFormat("siteInfo.songPop.total", {
+                total: total.toLocaleString(),
+              })}
+            </Text>
+          </>
+        }
+      />
+      <Box overflowX="auto">
+        <Box asChild w="full" textStyle="body">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>#</TableHead>
+                </Box>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.song")}</TableHead>
+                </Box>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.difficulty")}</TableHead>
+                </Box>
+                <Box asChild textAlign="right" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.players")}</TableHead>
+                </Box>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {songs.map((s, i) => (
+                <Box asChild key={s.songId}>
+                  <TableRow>
+                    <Box asChild tone="muted">
+                      <TableCell>{i + 1}</TableCell>
+                    </Box>
+                    <Box
+                      asChild
+                      textStyle="strong"
+                      tone="default"
+                      maxW={40}
+                      truncate
+                    >
+                      <TableCell>{s.title}</TableCell>
+                    </Box>
+                    <Box asChild tone="muted">
+                      <TableCell>{s.difficulty}</TableCell>
+                    </Box>
+                    <Box
+                      asChild
+                      textAlign="right"
+                      textStyle="strong"
+                      numeric
+                      tone="primary"
+                    >
+                      <TableCell>{s.playerCount.toLocaleString()}</TableCell>
+                    </Box>
+                  </TableRow>
+                </Box>
+              ))}
+            </TableBody>
+          </Table>
+        </Box>
+      </Box>
       {hasMore && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mt-3 w-full text-xs text-bpim-muted"
-          onClick={loadMore}
-          disabled={isLoading}
-        >
-          {isLoading ? t("common.loading") : t("siteInfo.songPop.showMore")}
-        </Button>
+        <Box asChild w="full" textStyle="body" tone="muted">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={loadMore}
+            disabled={isLoading}
+          >
+            {isLoading ? t("common.loading") : t("siteInfo.songPop.showMore")}
+          </Button>
+        </Box>
       )}
     </DashCard>
   );

@@ -17,7 +17,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
   useEffect(() => {
     const id = getStoredTheme();
     // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-     // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMode(id.startsWith("light") ? "light" : "dark");
 
     const observer = new MutationObserver(() => {

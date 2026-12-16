@@ -1,6 +1,8 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import HelpTooltip, {
+  HelpSection,
+} from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import dayjs from "@/lib/dayjs";
 import ArenaChart from "./chart";
@@ -15,6 +17,14 @@ import type {
   ArenaEventEntry,
   ArenaVersionMetadata,
 } from "@/lib/cron/arena/types";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -33,59 +43,52 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
     },
   ];
   return (
-    <div className="mb-4 grid grid-cols-3 gap-2">
+    <Grid cols={3} gap={2}>
       {items.map(({ label, value }) => (
-        <div
+        <Surface
+          display="flex"
+          padding="sm"
+          direction="col"
+          gap={0.5}
           key={label}
-          className="rounded-lg border border-bpim-border bg-bpim-surface-2 px-3 py-2 text-center"
+          textAlign="center"
         >
-          <p className="text-[9px] text-bpim-muted">{label}</p>
-          <p className="mt-0.5 text-sm font-black text-bpim-text">{value}</p>
-        </div>
+          <Text as="p" textStyle="caption" tone="muted">
+            {label}
+          </Text>
+          <Text as="p" textStyle="heading" tone="default">
+            {value}
+          </Text>
+        </Surface>
       ))}
-    </div>
+    </Grid>
   );
 };
 
 const ArenaHistoryHelpContent = () => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.overviewTitle")}
-        </p>
+    <>
+      <HelpSection title={t("dashboard.arenaHistory.help.overviewTitle")}>
         <p>{t("dashboard.arenaHistory.help.overviewDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.dataTitle")}
-        </p>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.dataTitle")}>
         <p>{t("dashboard.arenaHistory.help.dataDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.chartTitle")}
-        </p>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.chartTitle")}>
         <p>{t("dashboard.arenaHistory.help.chartDesc")}</p>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.granularityTitle")}
-        </p>
-        <ul className="space-y-1">
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.granularityTitle")}>
+        <Flex as="ul" direction="col" gap={1}>
           <li>{t("dashboard.arenaHistory.help.granularityDay")}</li>
           <li>{t("dashboard.arenaHistory.help.granularityWeek")}</li>
           <li>{t("dashboard.arenaHistory.help.granularitySeason")}</li>
-        </ul>
-      </section>
-      <section className="flex flex-col gap-1">
-        <p className="border-b border-bpim-primary/30 font-bold text-bpim-primary">
-          {t("dashboard.arenaHistory.help.aggregationTitle")}
-        </p>
+        </Flex>
+      </HelpSection>
+      <HelpSection title={t("dashboard.arenaHistory.help.aggregationTitle")}>
         <p>{t("dashboard.arenaHistory.help.aggregationDesc")}</p>
-      </section>
-    </div>
+      </HelpSection>
+    </>
   );
 };
 
@@ -137,23 +140,24 @@ const OfficialArenaHistoryCardUI = ({
   ];
 
   return (
-    <DashCard>
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-1">
-          <p className="text-sm font-black text-bpim-text">
+    <DashCard gap={4}>
+      <Flex align="center" justify="between">
+        <Flex align="center" gap={2}>
+          <Text as="p" textStyle="heading" tone="default">
             {t("dashboard.arenaHistory.title")}
-          </p>
+          </Text>
           <HelpTooltip align="right">
             <ArenaHistoryHelpContent />
           </HelpTooltip>
-        </div>
+        </Flex>
         {metaLoading ? (
-          <Skeleton className="h-7 w-40 rounded-md" />
+          <Box asChild h={7} w={40}>
+            <Skeleton />
+          </Box>
         ) : events.length > 0 ? (
-          <select
+          <NativeSelect
             value={selectedIndex}
             onChange={(e) => onSelectIndex(Number(e.target.value))}
-            className="rounded-md border border-bpim-border bg-bpim-surface-2 px-2 py-1 text-[11px] font-bold text-bpim-text focus:outline-none"
           >
             {events.map((ev, i) => (
               <option key={ev.round} value={i}>
@@ -163,44 +167,46 @@ const OfficialArenaHistoryCardUI = ({
                 )}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         ) : null}
-      </div>
+      </Flex>
 
       {selectedEvent && (
-        <div className="mb-4 flex items-center justify-between">
-          <p className="text-[10px] text-bpim-muted">
+        <Flex align="center" justify="between">
+          <Text as="p" textStyle="caption" tone="muted">
             {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
-          </p>
-          <div className="flex gap-1">
-            {GRANULARITY_OPTIONS.map(({ id, label }) => (
-              <button
-                key={id}
-                onClick={() => setGranularity(id)}
-                className={`rounded px-2 py-1 text-[10px] font-bold transition-colors ${
-                  granularity === id
-                    ? "bg-bpim-primary text-white"
-                    : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+          </Text>
+          <SegmentedControl
+            size="sm"
+            label={t("dashboard.arenaHistory.granularity.day")}
+            value={granularity}
+            onChange={setGranularity}
+            options={GRANULARITY_OPTIONS.map(({ id, label }) => ({
+              value: id,
+              label,
+            }))}
+          />
+        </Flex>
       )}
 
       {isUpcoming && countdown && (
-        <div className="mb-5 rounded-xl border border-bpim-primary/20 bg-bpim-primary/5 px-4 py-4 text-center">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-bpim-primary/70">
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="lg"
+          direction="col"
+          gap={2}
+          textAlign="center"
+        >
+          <Text as="p" textStyle="label" tone="primary">
             {t("dashboard.arenaHistory.countdown.until").replace(
               "{n}",
               String(selectedEvent?.round ?? ""),
             )}
-          </p>
-          <div className="flex items-end justify-center gap-1">
+          </Text>
+          <Flex align="end" justify="center" gap={1}>
             {[
               {
                 value: countdown.d,
@@ -219,31 +225,35 @@ const OfficialArenaHistoryCardUI = ({
                 key: "dashboard.arenaHistory.countdown.sec" as const,
               },
             ].map(({ value, key }, i) => (
-              <div key={key} className="flex items-end gap-0.5">
+              <Flex key={key} align="end" gap={0.5}>
                 {i > 0 && (
-                  <span className="mb-1 text-lg font-black text-bpim-primary/40">
+                  <Text mb={1} textStyle="title" tone="primary">
                     :
-                  </span>
+                  </Text>
                 )}
-                <div className="flex flex-col items-center">
-                  <span className="font-mono text-2xl font-black tabular-nums text-bpim-primary">
+                <Flex direction="col" align="center">
+                  <Text textStyle="display" numeric tone="primary">
                     {value}
-                  </span>
-                  <span className="text-[9px] text-bpim-muted">{t(key)}</span>
-                </div>
-              </div>
+                  </Text>
+                  <Text textStyle="caption" tone="muted">
+                    {t(key)}
+                  </Text>
+                </Flex>
+              </Flex>
             ))}
-          </div>
-        </div>
+          </Flex>
+        </Surface>
       )}
 
       {!isUpcoming && hasNoData && !dataLoading && (
-        <p className="py-8 text-center text-xs text-bpim-muted">
-          {t("dashboard.arenaHistory.noData")}
-        </p>
+        <EmptyState size="compact" title={t("dashboard.arenaHistory.noData")} />
       )}
 
-      {dataLoading && <Skeleton className="h-56 w-full rounded-lg" />}
+      {dataLoading && (
+        <Box asChild h={56} w="full">
+          <Skeleton shape="control" />
+        </Box>
+      )}
 
       {!isUpcoming && summaryStats && !dataLoading && (
         <ArenaSummaryCards stats={summaryStats} />

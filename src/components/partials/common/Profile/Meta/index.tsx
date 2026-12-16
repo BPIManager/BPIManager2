@@ -9,11 +9,7 @@ interface ProfileMetaProps {
   noIndex?: boolean;
 }
 
-const ProfileMeta = ({
-  title,
-  description,
-  noIndex,
-}: ProfileMetaProps) => {
+const ProfileMeta = ({ title, description, noIndex }: ProfileMetaProps) => {
   const { profile } = useStaticProfile();
   const { t } = useTranslation();
 

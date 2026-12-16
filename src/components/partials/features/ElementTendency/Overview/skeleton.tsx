@@ -1,12 +1,16 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 function TendencyOverviewSkeleton() {
   return (
-    <div className="grid gap-2 @3xl/tendency:grid-cols-2">
+    <Grid gap={2} cols={{ "@3xl/tendency": 2 }}>
       {Array.from({ length: 10 }).map((_, i) => (
-        <Skeleton key={i} className="h-22 w-full rounded-lg" />
+        <Box asChild key={i} h={22} w="full">
+          <Skeleton shape="control" />
+        </Box>
       ))}
-    </div>
+    </Grid>
   );
 }
 

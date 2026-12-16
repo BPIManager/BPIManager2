@@ -1,11 +1,17 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 function SongChartSkeleton() {
   return (
-    <div className="flex flex-col gap-4">
-      <Skeleton className="h-96 w-full rounded-xl" />
-      <Skeleton className="h-96 w-full rounded-lg" />
-    </div>
+    <Flex direction="col" gap={4}>
+      <Box asChild h={96} w="full">
+        <Skeleton shape="card" />
+      </Box>
+      <Box asChild h={96} w="full">
+        <Skeleton shape="control" />
+      </Box>
+    </Flex>
   );
 }
 

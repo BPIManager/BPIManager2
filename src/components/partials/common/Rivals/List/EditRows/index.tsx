@@ -10,6 +10,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RivalListEditRow from "./ui";
 import type { FollowListSummary } from "@/types/users/followList";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   userId: string;
@@ -60,20 +63,28 @@ const RivalListEditRows = ({ userId, lists }: Props) => {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       <Alert variant="info">
         <Info />
         <AlertDescription>{t("rivals.list.editModeAlert")}</AlertDescription>
       </Alert>
 
       {isLoading ? (
-        <SectionLoader className="py-10" />
+        <Box asChild padY="2xl">
+          <SectionLoader />
+        </Box>
       ) : following.length === 0 ? (
-        <p className="py-10 text-center text-sm font-bold text-bpim-muted">
+        <Text
+          as="p"
+          padY="2xl"
+          textAlign="center"
+          textStyle="heading"
+          tone="muted"
+        >
           {t("rivals.list.editRowsEmpty")}
-        </p>
+        </Text>
       ) : (
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {following.map((user) => {
             const pending = lists.some((l) =>
               pendingKeys.has(`${user.userId}:${l.id}`),
@@ -97,9 +108,9 @@ const RivalListEditRows = ({ userId, lists }: Props) => {
               />
             );
           })}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 };
 

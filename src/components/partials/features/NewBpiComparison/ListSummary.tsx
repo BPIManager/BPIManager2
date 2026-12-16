@@ -9,13 +9,18 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import type { NewBpiRow } from "./ui";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** BPI帯の分布集計に使うバケット幅。既存のBPI分布グラフ(step=10)に合わせる。 */
 const BPI_BUCKET_STEP = 10;
@@ -40,7 +45,9 @@ const bucketByBpi = (values: number[]): ChartData[] => {
 /** 差分(新−現行)のヒストグラム用バケット幅 */
 const DELTA_BUCKET_STEP = 5;
 
-const bucketByDelta = (deltas: number[]): { label: string; count: number }[] => {
+const bucketByDelta = (
+  deltas: number[],
+): { label: string; count: number }[] => {
   if (deltas.length === 0) return [];
   const min = Math.min(...deltas);
   const max = Math.max(...deltas);
@@ -81,85 +88,96 @@ export default function ListSummary({ rows }: Props) {
   const { t } = useTranslation();
   const colors = useChartColors();
 
-  const { increaseCount, decreaseCount, unchangedCount, noParamCount, deltaBuckets, bpiCurrent, bpiNew } =
-    useMemo(() => {
-      let increaseCount = 0;
-      let decreaseCount = 0;
-      let unchangedCount = 0;
-      let noParamCount = 0;
-      const deltas: number[] = [];
-      const currentBpis: number[] = [];
-      const newBpis: number[] = [];
+  const {
+    increaseCount,
+    decreaseCount,
+    unchangedCount,
+    noParamCount,
+    deltaBuckets,
+    bpiCurrent,
+    bpiNew,
+  } = useMemo(() => {
+    let increaseCount = 0;
+    let decreaseCount = 0;
+    let unchangedCount = 0;
+    let noParamCount = 0;
+    const deltas: number[] = [];
+    const currentBpis: number[] = [];
+    const newBpis: number[] = [];
 
-      for (const row of rows) {
-        if (row.currentBpi !== null) currentBpis.push(row.currentBpi);
-        if (row.newBpi !== null) newBpis.push(row.newBpi);
-        if (row.delta === null) {
-          noParamCount++;
-          continue;
-        }
-        deltas.push(row.delta);
-        if (row.delta > 0.005) increaseCount++;
-        else if (row.delta < -0.005) decreaseCount++;
-        else unchangedCount++;
+    for (const row of rows) {
+      if (row.currentBpi !== null) currentBpis.push(row.currentBpi);
+      if (row.newBpi !== null) newBpis.push(row.newBpi);
+      if (row.delta === null) {
+        noParamCount++;
+        continue;
       }
+      deltas.push(row.delta);
+      if (row.delta > 0.005) increaseCount++;
+      else if (row.delta < -0.005) decreaseCount++;
+      else unchangedCount++;
+    }
 
-      return {
-        increaseCount,
-        decreaseCount,
-        unchangedCount,
-        noParamCount,
-        deltaBuckets: bucketByDelta(deltas),
-        bpiCurrent: bucketByBpi(currentBpis),
-        bpiNew: bucketByBpi(newBpis),
-      };
-    }, [rows]);
+    return {
+      increaseCount,
+      decreaseCount,
+      unchangedCount,
+      noParamCount,
+      deltaBuckets: bucketByDelta(deltas),
+      bpiCurrent: bucketByBpi(currentBpis),
+      bpiNew: bucketByBpi(newBpis),
+    };
+  }, [rows]);
 
   if (rows.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <DashCard>
-          <div className="text-xs text-muted-foreground">
+    <Flex direction="col" gap={4}>
+      <Grid cols={{ base: 2, sm: 4 }} gap={4}>
+        <DashCard gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.increase")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+          </Box>
+          <Box textStyle="display" tone="success">
             {increaseCount}
-          </div>
+          </Box>
         </DashCard>
-        <DashCard>
-          <div className="text-xs text-muted-foreground">
+        <DashCard gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.decrease")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-rose-600 dark:text-rose-400">
+          </Box>
+          <Box textStyle="display" tone="danger">
             {decreaseCount}
-          </div>
+          </Box>
         </DashCard>
-        <DashCard>
-          <div className="text-xs text-muted-foreground">
+        <DashCard gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.unchanged")}
-          </div>
-          <div className="mt-1 text-2xl font-bold">{unchangedCount}</div>
+          </Box>
+          <Box textStyle="display">{unchangedCount}</Box>
         </DashCard>
-        <DashCard>
-          <div className="text-xs text-muted-foreground">
+        <DashCard gap={1}>
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.noParam")}
-          </div>
-          <div className="mt-1 text-2xl font-bold text-muted-foreground">
+          </Box>
+          <Box textStyle="display" tone="muted">
             {noParamCount}
-          </div>
+          </Box>
         </DashCard>
-      </div>
+      </Grid>
 
-      <DashCard>
-        <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
-          {t("newBpi.listSummary.deltaHistogram")}
-        </h3>
+      <DashCard gap={4}>
+        <CardHeader title={t("newBpi.listSummary.deltaHistogram")} />
         {deltaBuckets.length > 0 ? (
           <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={deltaBuckets} margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+            <BarChart
+              data={deltaBuckets}
+              margin={{ top: 10, right: 10, bottom: 10, left: 10 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="rgba(255,255,255,0.05)"
+              />
               <XAxis
                 dataKey="label"
                 tick={{ fontSize: 10, fill: "#64748b" }}
@@ -168,7 +186,10 @@ export default function ListSummary({ rows }: Props) {
                 textAnchor="end"
                 height={60}
               />
-              <YAxis tick={{ fontSize: 10, fill: "#64748b" }} allowDecimals={false} />
+              <YAxis
+                tick={{ fontSize: 10, fill: "#64748b" }}
+                allowDecimals={false}
+              />
               <Tooltip
                 contentStyle={{
                   backgroundColor: "var(--bpim-bg)",
@@ -180,16 +201,20 @@ export default function ListSummary({ rows }: Props) {
                 {deltaBuckets.map((b, i) => (
                   <Cell
                     key={i}
-                    fill={b.label.startsWith("+") || b.label.startsWith("0") ? colors.primary : colors.warning}
+                    fill={
+                      b.label.startsWith("+") || b.label.startsWith("0")
+                        ? colors.primary
+                        : colors.warning
+                    }
                   />
                 ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <p className="text-center text-sm text-muted-foreground">
+          <Text as="p" textAlign="center" textStyle="lead" tone="muted">
             {t("newBpi.empty")}
-          </p>
+          </Text>
         )}
       </DashCard>
 
@@ -199,8 +224,11 @@ export default function ListSummary({ rows }: Props) {
         isLoading={false}
         getColor={getBpiColor}
         myName={t("newBpi.table.currentBpi")}
-        rivalComparison={{ rivalData: bpiNew, rivalName: t("newBpi.table.newBpi") }}
+        rivalComparison={{
+          rivalData: bpiNew,
+          rivalName: t("newBpi.table.newBpi"),
+        }}
       />
-    </div>
+    </Flex>
   );
 }

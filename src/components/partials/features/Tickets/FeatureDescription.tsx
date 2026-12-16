@@ -7,6 +7,12 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const METHOD_URL = {
   ja: "https://github.com/BPIManager/BPIM-lane-ticket/blob/master/README-ja.md",
@@ -15,14 +21,18 @@ const METHOD_URL = {
 
 function LabeledList({ items }: { items: { label: string; desc: string }[] }) {
   return (
-    <ul className="flex flex-col gap-2">
+    <Flex as="ul" direction="col" gap={2}>
       {items.map(({ label, desc }) => (
-        <li key={label} className="flex flex-col gap-0.5">
-          <span className="text-[11px] font-bold text-bpim-text">{label}</span>
-          <span className="text-[11px] leading-relaxed text-bpim-muted">{desc}</span>
-        </li>
+        <Flex as="li" key={label} direction="col" gap={0.5}>
+          <Text textStyle="bodyStrong" tone="default">
+            {label}
+          </Text>
+          <Text textStyle="body" prose tone="muted">
+            {desc}
+          </Text>
+        </Flex>
       ))}
-    </ul>
+    </Flex>
   );
 }
 
@@ -30,11 +40,26 @@ function TicketFeatureDescription() {
   const { t, locale } = useTranslation();
 
   const readingItems = [
-    { label: t("tickets.feature.topRatioLabel"), desc: t("tickets.feature.topRatioDesc") },
-    { label: t("tickets.feature.rankLabel"), desc: t("tickets.feature.rankDesc") },
-    { label: t("tickets.feature.sideLabel"), desc: t("tickets.feature.sideDesc") },
-    { label: t("tickets.feature.focusLabel"), desc: t("tickets.feature.focusDesc") },
-    { label: t("tickets.feature.pointLabel"), desc: t("tickets.feature.pointDesc") },
+    {
+      label: t("tickets.feature.topRatioLabel"),
+      desc: t("tickets.feature.topRatioDesc"),
+    },
+    {
+      label: t("tickets.feature.rankLabel"),
+      desc: t("tickets.feature.rankDesc"),
+    },
+    {
+      label: t("tickets.feature.sideLabel"),
+      desc: t("tickets.feature.sideDesc"),
+    },
+    {
+      label: t("tickets.feature.focusLabel"),
+      desc: t("tickets.feature.focusDesc"),
+    },
+    {
+      label: t("tickets.feature.pointLabel"),
+      desc: t("tickets.feature.pointDesc"),
+    },
   ];
 
   const sortOptions = [
@@ -53,83 +78,87 @@ function TicketFeatureDescription() {
   ];
 
   return (
-    <div className="flex flex-col gap-5 rounded-xl border border-bpim-border bg-bpim-surface/40 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-3 border-b border-bpim-border pb-4">
-        <HelpCircle className="h-5 w-5 text-bpim-primary" />
-        <h3 className="text-base font-bold text-bpim-text">
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
+      <Flex align="center" gap={3} rule="bottom" padB="lg">
+        <Box as={HelpCircle} h={5} w={5} tone="primary" />
+        <Text as="h3" textStyle="title" tone="default">
           {t("tickets.feature.title")}
-        </h3>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <Ticket className="h-4 w-4 text-bpim-primary" />
-            <h4 className="text-sm font-bold text-bpim-text">
+      <Grid gap={6} cols={{ md: 2 }}>
+        <Flex direction="col" gap={3}>
+          <Flex align="center" gap={2}>
+            <Box as={Ticket} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.whatYouCan")}
-            </h4>
-          </div>
-          <p className="text-xs leading-relaxed text-bpim-muted">
+            </Text>
+          </Flex>
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.whatYouCanDesc1")}
-          </p>
-          <p className="text-xs leading-relaxed text-bpim-muted">
+          </Text>
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.whatYouCanDesc2Pre")}
             <br />
             {t("tickets.feature.whatYouCanDesc2Post")}
-          </p>
-        </div>
+          </Text>
+        </Flex>
 
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <BarChart2 className="h-4 w-4 text-bpim-primary" />
-            <h4 className="text-sm font-bold text-bpim-text">
+        <Flex direction="col" gap={3}>
+          <Flex align="center" gap={2}>
+            <Box as={BarChart2} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.readingTitle")}
-            </h4>
-          </div>
+            </Text>
+          </Flex>
           <LabeledList items={readingItems} />
-          <a
+          <TextLink
             href={locale === "ja" ? METHOD_URL.ja : METHOD_URL.other}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-bpim-primary hover:underline"
+            align="center"
+            gap={1}
+            self="start"
+            textStyle="body"
+            tone="primary"
           >
             {t("tickets.feature.methodLink")}
-            <ExternalLink className="h-3 w-3" aria-hidden />
-          </a>
-        </div>
+            <Box as={ExternalLink} h={3} w={3} aria-hidden />
+          </TextLink>
+        </Flex>
 
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-4 w-4 text-bpim-primary" />
-            <h4 className="text-sm font-bold text-bpim-text">
+        <Flex direction="col" gap={3}>
+          <Flex align="center" gap={2}>
+            <Box as={ArrowUpDown} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.sortTitle")}
-            </h4>
-          </div>
+            </Text>
+          </Flex>
           <LabeledList items={sortOptions} />
-        </div>
+        </Flex>
 
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <ThumbsUp className="h-4 w-4 text-bpim-primary" />
-            <h4 className="text-sm font-bold text-bpim-text">
+        <Flex direction="col" gap={3}>
+          <Flex align="center" gap={2}>
+            <Box as={ThumbsUp} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.voteTitle")}
-            </h4>
-          </div>
-          <p className="text-xs leading-relaxed text-bpim-muted">
+            </Text>
+          </Flex>
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.voteDesc1")}
             <br />
             {t("tickets.feature.voteNote")}
-          </p>
-          <p className="text-xs leading-relaxed text-bpim-muted">
+          </Text>
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.voteDesc2")}
-          </p>
-        </div>
-      </div>
+          </Text>
+        </Flex>
+      </Grid>
 
-      <p className="border-t border-bpim-border pt-4 text-[11px] text-bpim-muted">
+      <Text as="p" rule="top" padT="lg" textStyle="body" tone="muted">
         {t("tickets.feature.disclaimer")}
-      </p>
-    </div>
+      </Text>
+    </Surface>
   );
 }
 

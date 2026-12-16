@@ -3,17 +3,17 @@ import {
   AuthenticatedNextApiRequest,
   withAuth,
 } from "@/middlewares/api/withAuth";
-import { handleSavedComparisonsList, handleCreateSavedComparison } from "@/lib/subhandlers/savedComparisons";
+import {
+  handleSavedComparisonsList,
+  handleCreateSavedComparison,
+} from "@/lib/subhandlers/savedComparisons";
 import {
   buildMeta,
   withMeta,
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-async function handler(
-  req: AuthenticatedNextApiRequest,
-  res: NextApiResponse,
-) {
+async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET" && req.method !== "POST") {
     res.setHeader("Allow", ["GET", "POST"]);
     res.status(405).end();
@@ -21,7 +21,9 @@ async function handler(
   }
 
   const { result, targetUserId, viewerId } =
-    req.method === "GET" ? await handleSavedComparisonsList(req) : await handleCreateSavedComparison(req);
+    req.method === "GET"
+      ? await handleSavedComparisonsList(req)
+      : await handleCreateSavedComparison(req);
 
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }

@@ -7,13 +7,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { IIDX_LEVELS, IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import {
+  IIDX_LEVELS,
+  IIDX_DIFFICULTIES,
+} from "@/constants/iidx/bpiDifficulties";
 import {
   type RivalSortOrder,
   RIVAL_SORT_LABELS,
 } from "@/hooks/social/useRivalListFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 interface RivalFilterProps {
   levels: string[];
@@ -40,109 +48,116 @@ const RivalFilter = ({
 }: RivalFilterProps) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 lg:flex-row lg:items-start lg:gap-10">
-      {lists && lists.length > 0 && onChangeListId && (
-        <div className="flex flex-col gap-2.5">
-          <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-            List
-          </span>
-          <Select
-            value={listId != null ? String(listId) : "all"}
-            onValueChange={(v) => onChangeListId(v === "all" ? null : Number(v))}
-          >
-            <SelectTrigger
-              size="sm"
-              className="h-8 min-w-32 border-bpim-border bg-bpim-bg/20 text-xs text-bpim-text"
+    <Flex
+      asChild
+      direction={{ base: "col", lg: "row" }}
+      gap={{ base: 6, lg: 8 }}
+      align={{ lg: "start" }}
+    >
+      <DashCard padding="md">
+        {lists && lists.length > 0 && onChangeListId && (
+          <FilterField label={t("filter.label.list")} htmlFor="rival-list">
+            <Select
+              value={listId != null ? String(listId) : "all"}
+              onValueChange={(v) =>
+                onChangeListId(v === "all" ? null : Number(v))
+              }
             >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              <SelectItem value="all" className="text-xs">
-                {t("rivals.list.filterAll")}
-              </SelectItem>
-              {lists.map((list) => (
-                <SelectItem key={list.id} value={String(list.id)} className="text-xs">
-                  {list.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Level
-        </span>
-        <div className="flex flex-wrap gap-4">
-          {IIDX_LEVELS.map((l) => (
-            <div key={l} className="flex items-center gap-2">
-              <Checkbox
-                id={`lv-${l}`}
-                checked={levels.includes(l)}
-                onCheckedChange={() => onToggleLevel(l)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Label
-                htmlFor={`lv-${l}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
-              >
-                ☆{l}
-              </Label>
-            </div>
-          ))}
-        </div>
-      </div>
+              <Box asChild h={8} minW={32} textStyle="body" tone="default">
+                <SelectTrigger size="sm" id="rival-list">
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                <Box asChild textStyle="body">
+                  <SelectItem value="all">
+                    {t("rivals.list.filterAll")}
+                  </SelectItem>
+                </Box>
+                {lists.map((list) => (
+                  <Box asChild key={list.id} textStyle="body">
+                    <SelectItem value={String(list.id)}>{list.name}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterField>
+        )}
+        <FilterField label={t("filter.label.level")}>
+          <Flex wrap="wrap" gap={4}>
+            {IIDX_LEVELS.map((l) => (
+              <Flex key={l} align="center" gap={2}>
+                <Box asChild h={4} w={4}>
+                  <Checkbox
+                    id={`lv-${l}`}
+                    checked={levels.includes(l)}
+                    onCheckedChange={() => onToggleLevel(l)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`lv-${l}`}>☆{l}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </Flex>
+        </FilterField>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Difficulty
-        </span>
-        <div className="flex flex-wrap gap-4">
-          {IIDX_DIFFICULTIES.map((d) => (
-            <div key={d} className="flex items-center gap-2">
-              <Checkbox
-                id={`diff-${d}`}
-                checked={difficulties.includes(d)}
-                onCheckedChange={() => onToggleDifficulty(d)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Label
-                htmlFor={`diff-${d}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer uppercase"
-              >
-                {d}
-              </Label>
-            </div>
-          ))}
-        </div>
-      </div>
+        <FilterField label={t("filter.label.difficulty")}>
+          <Flex wrap="wrap" gap={4}>
+            {IIDX_DIFFICULTIES.map((d) => (
+              <Flex key={d} align="center" gap={2}>
+                <Box asChild h={4} w={4}>
+                  <Checkbox
+                    id={`diff-${d}`}
+                    checked={difficulties.includes(d)}
+                    onCheckedChange={() => onToggleDifficulty(d)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`diff-${d}`}>{d}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </Flex>
+        </FilterField>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-          Sort
-        </span>
-        <div className="flex flex-wrap gap-4">
-          {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
-            <div key={key} className="flex items-center gap-2">
-              <input
-                type="radio"
-                id={`sort-${key}`}
-                name="rivalSort"
-                checked={sortOrder === key}
-                onChange={() => onChangeSortOrder(key)}
-                className="accent-bpim-primary"
-              />
-              <Label
-                htmlFor={`sort-${key}`}
-                className="text-xs font-bold text-bpim-text cursor-pointer"
-              >
-                {t(RIVAL_SORT_LABELS[key])}
-              </Label>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+        <FilterField label={t("filter.label.sort")}>
+          <Flex wrap="wrap" gap={4}>
+            {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
+              <Flex key={key} align="center" gap={2}>
+                <NativeInput
+                  type="radio"
+                  id={`sort-${key}`}
+                  name="rivalSort"
+                  checked={sortOrder === key}
+                  onChange={() => onChangeSortOrder(key)}
+                />
+                <Box
+                  asChild
+                  textStyle="bodyStrong"
+                  tone="default"
+                  cursor="pointer"
+                >
+                  <Label htmlFor={`sort-${key}`}>
+                    {t(RIVAL_SORT_LABELS[key])}
+                  </Label>
+                </Box>
+              </Flex>
+            ))}
+          </Flex>
+        </FilterField>
+      </DashCard>
+    </Flex>
   );
 };
 

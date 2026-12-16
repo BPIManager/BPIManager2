@@ -25,7 +25,7 @@ export function RankLabel({ rank }: { rank: number }) {
   const { tFormat } = useTranslation();
   return (
     <span
-      className="text-[9px] tabular-nums"
+      className="text-2xs tabular-nums"
       style={{ color: "rgba(255,255,255,0.3)" }}
     >
       {tFormat("monthlyReview.topSongs.rankLabel", { rank: String(rank) })}
@@ -54,14 +54,14 @@ export function ScoreSubline({
       </span>
       {isAaaOrAbove ? (
         <span
-          className="rounded px-1 py-0.5 text-[9px] font-bold"
+          className="rounded px-1 py-0.5 text-2xs font-bold"
           style={{ background: `${accent}22`, color: accent }}
         >
           AAA +{aboveAaa}
         </span>
       ) : (
         <span
-          className="rounded px-1 py-0.5 text-[9px] font-bold"
+          className="rounded px-1 py-0.5 text-2xs font-bold"
           style={{
             background: "rgba(255,255,255,0.06)",
             color: "rgba(255,255,255,0.4)",

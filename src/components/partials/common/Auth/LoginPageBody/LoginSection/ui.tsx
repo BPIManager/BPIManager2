@@ -1,9 +1,15 @@
 import { useState } from "react";
-import { ChevronRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import ProviderButton from "@/components/ui/complex/user/provider-button/provider-button";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -48,49 +54,44 @@ const LoginSection = () => {
   const { t } = useTranslation();
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   return (
-    <div className="mx-auto w-full max-w-sm">
-      <button
+    <Flex direction="col" gap={4} mx="auto" w="full" maxW="sm">
+      <ProviderButton
+        brand="google"
+        size="lg"
+        layout="row"
+        icon={<GoogleIcon />}
+        label={t("login.btnGoogle")}
         onClick={() => authActions.signInWithGoogle()}
-        className="group relative flex h-14 w-full items-center gap-4 overflow-hidden rounded-xl bg-white px-6 shadow-lg transition-all duration-200 hover:brightness-95 active:scale-[0.98]"
-      >
-        <GoogleIcon className="h-5 w-5 shrink-0 text-gray-500" />
-        <span className="flex-1 text-left text-sm font-bold text-gray-800">
-          {t("login.btnGoogle")}
-        </span>
-        <ChevronRight className="h-4 w-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
-      </button>
+      />
 
-      <div className="my-4 flex items-center gap-3">
-        <div className="flex-1 border-t border-bpim-border" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-bpim-muted/50">
+      <Flex align="center" gap={3}>
+        <Box flex={1} rule="top" />
+        <Text textStyle="bodyStrong" tone="subtle">
           {t("login.or")}
-        </span>
-        <div className="flex-1 border-t border-bpim-border" />
-      </div>
+        </Text>
+        <Box flex={1} rule="top" />
+      </Flex>
 
-      <div className="grid grid-cols-2 gap-3">
-        <button
+      <Grid cols={2} gap={3}>
+        <ProviderButton
+          icon={<XProviderIcon />}
+          label="X"
           onClick={() => authActions.signInWithTwitter()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
-        >
-          <XProviderIcon className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">X</span>
-        </button>
-        <button
+        />
+        <ProviderButton
+          brand="line"
+          icon={<LineProviderIcon />}
+          label="LINE"
           onClick={() => authActions.signInWithLINE()}
-          className="group flex h-12 items-center justify-center gap-2.5 rounded-xl border border-[#00B900]/30 bg-[#00B900]/5 px-4 transition-all duration-200 hover:border-[#00B900]/50 hover:bg-[#00B900]/10 active:scale-[0.98]"
-        >
-          <LineProviderIcon className="h-4 w-4 text-[#4ade80]" />
-          <span className="text-sm font-bold text-[#4ade80]">LINE</span>
-        </button>
-        <button
-          onClick={() => setIsEmailModalOpen(true)}
-          className="group col-span-2 flex h-12 items-center justify-center gap-2.5 rounded-xl border border-bpim-border bg-bpim-surface px-4 transition-all duration-200 hover:border-white/30 hover:bg-bpim-overlay active:scale-[0.98]"
-        >
-          <Mail className="h-4 w-4 text-bpim-text" />
-          <span className="text-sm font-bold text-bpim-text">{t("login.btnEmail")}</span>
-        </button>
-      </div>
+        />
+        <Box colSpan={2}>
+          <ProviderButton
+            icon={<Mail />}
+            label={t("login.btnEmail")}
+            onClick={() => setIsEmailModalOpen(true)}
+          />
+        </Box>
+      </Grid>
 
       <EmailLoginModal
         open={isEmailModalOpen}
@@ -98,18 +99,19 @@ const LoginSection = () => {
         mode="login"
       />
 
-      <p className="mt-5 text-center text-[11px] leading-relaxed text-bpim-muted/60">
+      <Text as="p" textAlign="center" textStyle="body" prose tone="muted">
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
-        <Link
-          target="_blank"
-          className="underline underline-offset-2 hover:text-bpim-muted"
-          href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
-        >
-          {t("login.policyLinkText")}
-        </Link>
+        <TextLink variant="inline" asChild>
+          <Link
+            target="_blank"
+            href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
+          >
+            {t("login.policyLinkText")}
+          </Link>
+        </TextLink>
         {t("login.policyNote").split(t("login.policyLinkText"))[1]}
-      </p>
-    </div>
+      </Text>
+    </Flex>
   );
 };
 

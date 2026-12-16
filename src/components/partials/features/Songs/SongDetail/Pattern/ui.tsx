@@ -1,9 +1,18 @@
 import { useEffect } from "react";
-import { ChevronDown, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { appTabsListVariants, appTabsTriggerVariants } from "@/components/ui/complex/tabs";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
+import {
+  appTabsListVariants,
+  appTabsTriggerVariants,
+} from "@/components/ui/complex/navigation/tabs/tabs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import type { RowComponentProps } from "react-window";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -18,13 +27,20 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
-const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
-  normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  mirror: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-  "r-ran": "bg-orange-500/20 text-orange-400 border-orange-500/30",
-};
-const BADGE_LABEL_KEY: Record<NonNullable<PatternBadge>, TranslationKey | null> = {
+const BADGE_VARIANT = {
+  normal: "success",
+  mirror: "info",
+  "r-ran": "warning",
+} as const satisfies Record<NonNullable<PatternBadge>, string>;
+const BADGE_LABEL_KEY: Record<
+  NonNullable<PatternBadge>,
+  TranslationKey | null
+> = {
   normal: "songPattern.normal",
   mirror: "songPattern.mirror",
   "r-ran": null,
@@ -35,12 +51,11 @@ export function PatternBadgeLabel({ badge }: { badge: PatternBadge }) {
   if (!badge) return null;
   const labelKey = BADGE_LABEL_KEY[badge];
   return (
-    <Badge
-      variant="outline"
-      className={`text-[10px] px-1.5 py-0 ${BADGE_CLASS[badge]}`}
-    >
-      {labelKey ? t(labelKey) : "R-RAN"}
-    </Badge>
+    <Box asChild textStyle="caption" padX="sm" padY="none">
+      <Badge variant={BADGE_VARIANT[badge]}>
+        {labelKey ? t(labelKey) : "R-RAN"}
+      </Badge>
+    </Box>
   );
 }
 
@@ -58,17 +73,29 @@ export interface PatternRowProps {
   onLoadMore: () => void;
 }
 
-function PatternSentinelRow({ style, onLoadMore }: { style: React.CSSProperties; onLoadMore: () => void }) {
+function PatternSentinelRow({
+  style,
+  onLoadMore,
+}: {
+  style: React.CSSProperties;
+  onLoadMore: () => void;
+}) {
   const { t } = useTranslation();
   useEffect(() => {
     onLoadMore();
     // センチネルのマウント時にのみ読み込みを発火させるため、onLoadMore の参照変化では再実行しない（空配列）。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <div style={style} className="flex items-center justify-center text-xs text-bpim-muted">
+    <Flex
+      style={style}
+      align="center"
+      justify="center"
+      textStyle="body"
+      tone="muted"
+    >
       {t("common.loading")}
-    </div>
+    </Flex>
   );
 }
 
@@ -103,57 +130,45 @@ export function PatternListRow({
   }
 
   return (
-    <div
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
       style={style}
-      className="flex items-center gap-2 px-3 border-b border-bpim-border text-xs"
+      align="center"
+      gap={2}
+      textStyle="body"
     >
-      <span className="w-7 shrink-0 text-right text-bpim-muted tabular-nums">
+      <Text w={7} shrink={0} textAlign="right" numeric tone="muted">
         {item.patternRank}
-      </span>
+      </Text>
 
-      <span className="font-mono font-bold tracking-widest w-14.5 shrink-0">
+      <Text textStyle="strong" numeric w={14.5} shrink={0}>
         {ticket}
-      </span>
+      </Text>
 
-      <div className="w-13.5 shrink-0">
+      <Box w={13.5} shrink={0}>
         <PatternBadgeLabel badge={badge} />
-      </div>
+      </Box>
 
-      <span className="flex-1 text-right tabular-nums text-bpim-muted">
+      <Text flex={1} textAlign="right" numeric tone="muted">
         {formatTopRatio(item.topRatio)}%
-      </span>
+      </Text>
 
-      <div className="flex items-center gap-1 shrink-0">
-        <button
-          disabled={!isLoggedIn}
-          onClick={() => handleVote("upvote")}
-          className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-            item.myVote === "upvote"
-              ? "text-emerald-400"
-              : "text-bpim-muted hover:text-bpim-text"
-          } disabled:opacity-40 disabled:cursor-not-allowed`}
-        >
-          <ThumbsUp className="h-3 w-3" />
-          <span className="tabular-nums">{item.upvoteCount}</span>
-        </button>
-        <button
-          disabled={!isLoggedIn}
-          onClick={() => handleVote("downvote")}
-          className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded transition-colors ${
-            item.myVote === "downvote"
-              ? "text-rose-400"
-              : "text-bpim-muted hover:text-bpim-text"
-          } disabled:opacity-40 disabled:cursor-not-allowed`}
-        >
-          <ThumbsDown className="h-3 w-3" />
-          <span className="tabular-nums">{item.downvoteCount}</span>
-        </button>
-      </div>
+      <VoteButtons
+        upvoteCount={item.upvoteCount}
+        downvoteCount={item.downvoteCount}
+        myVote={item.myVote}
+        disabled={!isLoggedIn}
+        onVote={handleVote}
+      />
 
-      <div className="flex w-12 shrink-0 justify-center">
-        {onOpenChart && <ChartButton onClick={() => onOpenChart(item.pattern)} />}
-      </div>
-    </div>
+      <Flex w={12} shrink={0} justify="center">
+        {onOpenChart && (
+          <ChartButton onClick={() => onOpenChart(item.pattern)} />
+        )}
+      </Flex>
+    </Surface>
   );
 }
 
@@ -167,34 +182,65 @@ interface FocusTabsProps {
 }
 
 /** 重視する要素のタブ。主な要素と全体のほかは「その他」から選び、選んだ要素がそのタブの名前になる */
-export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) {
+export function FocusTabs({
+  value,
+  choices,
+  others,
+  onChange,
+}: FocusTabsProps) {
   const otherPicked = others.find((e) => e === value);
-  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
   return (
     <div
       role="radiogroup"
       aria-label="重視する要素"
       className={appTabsListVariants({ visual: "flat" })}
-      style={{ gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))` }}
+      style={{
+        gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))`,
+      }}
     >
       {choices.map((c) => (
-        <button key={c.value} type="button" role="radio" aria-checked={value === c.value} data-state={value === c.value ? "active" : "inactive"} onClick={() => onChange(c.value)} className={trigger(value === c.value)}>
-          <span className="min-w-0 truncate">{c.label}</span>
+        <button
+          key={c.value}
+          type="button"
+          role="radio"
+          aria-checked={value === c.value}
+          data-state={value === c.value ? "active" : "inactive"}
+          onClick={() => onChange(c.value)}
+          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
+        >
+          <Text minW={0} truncate>
+            {c.label}
+          </Text>
         </button>
       ))}
       {others.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" role="radio" aria-checked={!!otherPicked} data-state={otherPicked ? "active" : "inactive"} className={cn(trigger(!!otherPicked), "gap-1")}>
-              <span className="min-w-0 truncate">{otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}</span>
-              <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            </button>
+            <Box
+              as="button"
+              type="button"
+              role="radio"
+              aria-checked={!!otherPicked}
+              data-state={otherPicked ? "active" : "inactive"}
+              gap={1}
+              className={appTabsTriggerVariants({
+                visual: "flat",
+                radio: true,
+              })}
+            >
+              <Text minW={0} truncate>
+                {otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}
+              </Text>
+              <Box as={ChevronDown} h={3.5} w={3.5} shrink={0} aria-hidden />
+            </Box>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {others.map((e) => (
-              <DropdownMenuItem key={e} onSelect={() => onChange(e)} className="text-xs">
-                {ELEMENT_LABELS[e]}
-              </DropdownMenuItem>
+              <Box asChild key={e} textStyle="body">
+                <DropdownMenuItem onSelect={() => onChange(e)}>
+                  {ELEMENT_LABELS[e]}
+                </DropdownMenuItem>
+              </Box>
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
@@ -203,16 +249,42 @@ export function FocusTabs({ value, choices, others, onChange }: FocusTabsProps) 
   );
 }
 
-const FILTER_LABELS: Record<PatternFilter, string> = { random: "RANDOM", regular: "正規系", rRandom: "R-RANDOM" };
+const FILTER_LABELS: Record<PatternFilter, string> = {
+  random: "RANDOM",
+  regular: "正規系",
+  rRandom: "R-RANDOM",
+};
 
 /** 当たり譜面を、オプションで出る並びに絞るタブ */
-export function OptionFilterTabs({ value, onChange }: { value: PatternFilter; onChange: (v: PatternFilter) => void }) {
-  const trigger = (active: boolean) => cn(appTabsTriggerVariants({ visual: "flat" }), "focus-visible:outline-2 focus-visible:outline-bpim-primary", !active && "text-bpim-muted hover:text-bpim-text");
+export function OptionFilterTabs({
+  value,
+  onChange,
+}: {
+  value: PatternFilter;
+  onChange: (v: PatternFilter) => void;
+}) {
   return (
-    <div role="radiogroup" aria-label="オプション" className={appTabsListVariants({ visual: "flat" })} style={{ gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))` }}>
+    <div
+      role="radiogroup"
+      aria-label="オプション"
+      className={appTabsListVariants({ visual: "flat" })}
+      style={{
+        gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))`,
+      }}
+    >
       {PATTERN_FILTERS.map((f) => (
-        <button key={f} type="button" role="radio" aria-checked={value === f} data-state={value === f ? "active" : "inactive"} onClick={() => onChange(f)} className={trigger(value === f)}>
-          <span className="min-w-0 truncate">{FILTER_LABELS[f]}</span>
+        <button
+          key={f}
+          type="button"
+          role="radio"
+          aria-checked={value === f}
+          data-state={value === f ? "active" : "inactive"}
+          onClick={() => onChange(f)}
+          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
+        >
+          <Text minW={0} truncate>
+            {FILTER_LABELS[f]}
+          </Text>
         </button>
       ))}
     </div>
@@ -222,29 +294,43 @@ export function OptionFilterTabs({ value, onChange }: { value: PatternFilter; on
 /** その配置で譜面を開くボタン */
 export function ChartButton({ onClick }: { onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="shrink-0 rounded-md border border-bpim-border px-2 py-0.5 text-xs font-bold text-bpim-muted transition-colors hover:border-bpim-text hover:text-bpim-text focus-visible:outline-2 focus-visible:outline-bpim-primary"
-    >
+    <Button variant="outline" size="xs" onClick={onClick}>
       譜面
-    </button>
+    </Button>
   );
 }
 
 export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-2 px-3 text-[10px] text-bpim-muted border-b border-bpim-border bg-bpim-surface-2 py-2">
-      <span className="w-7 shrink-0 text-right">#</span>
-      <span className="w-14.5 shrink-0">{t("songPattern.colPattern")}</span>
-      <span className="w-13.5 shrink-0">{t("songPattern.colType")}</span>
-      <span className="flex-1 text-right">
+    <Surface
+      variant="listHeader"
+      padding="sm"
+      display="flex"
+      align="center"
+      gap={2}
+      textStyle="caption"
+      tone="muted"
+    >
+      <Text w={7} shrink={0} textAlign="right">
+        #
+      </Text>
+      <Text w={14.5} shrink={0}>
+        {t("songPattern.colPattern")}
+      </Text>
+      <Text w={13.5} shrink={0}>
+        {t("songPattern.colType")}
+      </Text>
+      <Text flex={1} textAlign="right">
         {t("songPattern.colTopRatio")}（{focusLabel}）
-      </span>
-      <span className="w-22 shrink-0 text-center">{t("songPattern.colVote")}</span>
-      <span className="w-12 shrink-0 text-center">譜面</span>
-    </div>
+      </Text>
+      <Text w={22} shrink={0} textAlign="center">
+        {t("songPattern.colVote")}
+      </Text>
+      <Text w={12} shrink={0} textAlign="center">
+        譜面
+      </Text>
+    </Surface>
   );
 }
 
@@ -276,40 +362,46 @@ export function PatternSearchBar({
   const isReady = value.length === 7;
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <Input
-          value={value}
-          onChange={(e) =>
-            onChange(e.target.value.replace(/[^1-7]/g, "").slice(0, 7))
-          }
-          placeholder={t("songPattern.placeholder")}
-          className="font-mono tracking-widest h-8 text-sm"
-          maxLength={7}
-        />
+    <Flex direction="col" gap={2}>
+      <Flex align="center" gap={2}>
+        <Box asChild textStyle="lead" numeric h={8}>
+          <Input
+            value={value}
+            onChange={(e) =>
+              onChange(e.target.value.replace(/[^1-7]/g, "").slice(0, 7))
+            }
+            placeholder={t("songPattern.placeholder")}
+            maxLength={7}
+          />
+        </Box>
         {isReady && <PatternBadgeLabel badge={badge} />}
         {onOpenChart && <ChartButton onClick={onOpenChart} />}
         {actions}
-      </div>
+      </Flex>
       {isReady && (
-        <p className="text-xs text-bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {result.topRatio !== null ? (
             <>
               {t("songPattern.resultTopRatio")}{" "}
-              <span className="text-bpim-text font-bold tabular-nums">
+              <Text textStyle="strong" numeric tone="default">
                 {formatTopRatio(result.topRatio)}%
-              </span>
+              </Text>
               　{t("songPattern.resultRank")}{" "}
-              <span className="text-bpim-text font-bold tabular-nums">
-                {tFormat("songPattern.resultRankValue", { rank: result.rank ?? "" })}
-              </span>
-              　{tFormat("songPattern.resultTotal", { total: result.total ?? "" })}
+              <Text textStyle="strong" numeric tone="default">
+                {tFormat("songPattern.resultRankValue", {
+                  rank: result.rank ?? "",
+                })}
+              </Text>
+              　
+              {tFormat("songPattern.resultTotal", {
+                total: result.total ?? "",
+              })}
             </>
           ) : (
             t("songPattern.notInList")
           )}
-        </p>
+        </Text>
       )}
-    </div>
+    </Flex>
   );
 }

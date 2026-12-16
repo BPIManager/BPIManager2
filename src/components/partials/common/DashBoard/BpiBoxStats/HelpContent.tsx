@@ -1,94 +1,113 @@
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { HelpSection } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
 
 const BpiBoxHelpContent = () => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.bpiBoxStats.help.scopeTitle")}
-        </p>
+    <Flex direction="col" gap={3}>
+      <HelpSection title={t("dashboard.bpiBoxStats.help.scopeTitle")}>
         <p>
           {t("dashboard.bpiBoxStats.help.scopeBefore")}
-          <span className="text-bpim-warning">
+          <Text tone="warning">
             {t("dashboard.bpiBoxStats.help.scopeHighlight")}
-          </span>
+          </Text>
           {t("dashboard.bpiBoxStats.help.scopeAfter")}
         </p>
-      </section>
+      </HelpSection>
 
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.bpiBoxStats.help.itemsTitle")}
-        </p>
-        <ul className="list-disc list-inside space-y-1.5">
+      <HelpSection title={t("dashboard.bpiBoxStats.help.itemsTitle")}>
+        <Flex as="ul" listStyle="inside" direction="col" gap={1.5}>
           <li>
-            <span className="font-bold">
+            <Text textStyle="strong">
               {t("dashboard.bpiBoxStats.help.periodBpiLabel")}
-            </span>
+            </Text>
             :{t("dashboard.bpiBoxStats.help.periodBpiDesc")}
-            <a
+            <TextLink
               href={BPICALC_NPM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 flex w-fit items-center gap-1 font-medium text-bpim-primary hover:underline"
+              mt={1}
+              w="fit"
+              align="center"
+              gap={1}
+              tone="primary"
             >
               {t("common.bpicalcLink")}
-              <ExternalLink className="h-3 w-3" />
-            </a>
+              <Box as={ExternalLink} h={3} w={3} />
+            </TextLink>
           </li>
           <li>
-            <span className="font-bold text-bpim-primary">
+            <Text textStyle="strong" tone="primary">
               {t("dashboard.bpiBoxStats.help.bandLabel")}
-            </span>
+            </Text>
             : {t("dashboard.bpiBoxStats.help.bandDesc")}
-            <ul className="list-none pl-4 mt-1 space-y-1 text-bpim-muted">
+            <Flex
+              as="ul"
+              listStyle="none"
+              padL="lg"
+              mt={1}
+              tone="muted"
+              direction="col"
+              gap={1}
+            >
               <li>
-                ・
-                <span className="italic">
-                  {t("dashboard.bpiBoxStats.help.bandTopLabel")}
-                </span>
-                ：{t("dashboard.bpiBoxStats.help.bandTopDesc")}
+                ・<Text>{t("dashboard.bpiBoxStats.help.bandTopLabel")}</Text>：
+                {t("dashboard.bpiBoxStats.help.bandTopDesc")}
               </li>
-            </ul>
+            </Flex>
           </li>
           <li>
-            <span className="font-bold text-bpim-warning">
+            <Text textStyle="strong" tone="warning">
               {t("dashboard.bpiBoxStats.help.efficiencyLabel")}
-            </span>
+            </Text>
             : {t("dashboard.bpiBoxStats.help.efficiencyDesc")}
-            <span className="text-bpim-warning">
+            <Text tone="warning">
               {t("dashboard.bpiBoxStats.help.efficiencyHighlight")}
-            </span>
+            </Text>
             {t("dashboard.bpiBoxStats.help.efficiencyAfter")}
           </li>
           <li>
-            <span className="font-bold">
+            <Text textStyle="strong">
               {t("dashboard.bpiBoxStats.help.minMaxLabel")}
-            </span>
+            </Text>
             : {t("dashboard.bpiBoxStats.help.minMaxDesc")}
           </li>
-        </ul>
-      </section>
+        </Flex>
+      </HelpSection>
 
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
+      <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>
-      </section>
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px] space-y-1.5">
-        <p className="flex items-start gap-1">
-          <span className="text-bpim-danger font-bold">※</span>
-          <span className="font-bold border-b border-bpim-danger/50">
+      </Surface>
+      <Surface
+        display="flex"
+        variant="tint"
+        padding="md"
+        as="section"
+        textStyle="caption"
+        direction="col"
+        gap={1.5}
+      >
+        <Flex as="p" align="start" gap={1}>
+          <Text textStyle="strong" tone="danger">
+            ※
+          </Text>
+          <Text textStyle="strong" tone="danger">
             {t("dashboard.bpiBoxStats.help.warningLabel")}
-          </span>
-        </p>
-        <p className="text-bpim-muted italic">
+          </Text>
+        </Flex>
+        <Text as="p" tone="muted">
           {t("dashboard.bpiBoxStats.help.note2")}
-        </p>
-      </section>
-    </div>
+        </Text>
+      </Surface>
+    </Flex>
   );
 };
 

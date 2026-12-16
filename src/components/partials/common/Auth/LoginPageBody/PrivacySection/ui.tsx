@@ -1,7 +1,12 @@
 import { ReactNode } from "react";
 import { ShieldCheck, Globe, LockIcon, Eye, EyeOff } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const PrivacyStatusCard = ({
   active,
@@ -14,86 +19,92 @@ const PrivacyStatusCard = ({
   description: string;
   icon: ReactNode;
 }) => (
-  <div
-    className={cn(
-      "flex items-center gap-3 rounded-lg border p-3 transition-all",
-      active
-        ? "border-bpim-primary/40 bg-bpim-primary/5 shadow-sm shadow-bpim-primary/5"
-        : "border-bpim-border bg-bpim-surface/50 opacity-60",
-    )}
+  <Surface
+    align="center"
+    gap={3}
+    variant={active ? "accent" : "inset"}
+    padding="md"
+    display="flex"
+    dim={active ? undefined : "medium"}
   >
-    <div
-      className={cn(
-        "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
-        active
-          ? "bg-bpim-primary text-bpim-bg"
-          : "bg-bpim-surface-2 text-bpim-muted",
-      )}
+    <Swatch
+      h={8}
+      w={8}
+      shrink={0}
+      align="center"
+      justify="center"
+      tone={active ? "inverse" : "muted"}
+      paint={active ? "primary" : "track"}
+      shape="bar"
+      display="flex"
     >
-      {active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-    </div>
-    <div className="flex flex-col">
-      <div className="flex items-center gap-1.5 font-bold text-sm text-bpim-text">
-        <span
-          className={cn(
-            "text-xs",
-            active ? "text-bpim-primary" : "text-bpim-muted",
-          )}
-        >
+      {active ? <Box as={Eye} h={4} w={4} /> : <Box as={EyeOff} h={4} w={4} />}
+    </Swatch>
+    <Flex gap={1} direction="col">
+      <Flex align="center" gap={1.5} textStyle="heading" tone="default">
+        <Text textStyle="body" tone={active ? "primary" : "muted"}>
           {icon}
-        </span>
+        </Text>
         {label}
-      </div>
-      <span className="text-[10px] text-bpim-muted leading-none mt-1">
+      </Flex>
+      <Text textStyle="caption" tone="muted">
         {description}
-      </span>
-    </div>
-  </div>
+      </Text>
+    </Flex>
+  </Surface>
 );
 
 const PrivacySection = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-5 rounded-xl border border-bpim-border bg-bpim-surface-2/30 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-4">
-        <div className="flex shrink-0 items-center justify-center rounded-xl bg-bpim-primary/10 p-3 text-bpim-primary shadow-inner">
-          <ShieldCheck className="h-6 w-6" />
-        </div>
+    <Surface display="flex" padding="xl" direction="col" gap={4}>
+      <Flex align="center" gap={4}>
+        <Surface
+          display="flex"
+          variant="accent"
+          padding="md"
+          shrink={0}
+          align="center"
+          justify="center"
+          tone="primary"
+        >
+          <Box as={ShieldCheck} h={6} w={6} />
+        </Surface>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-bpim-primary/80">
+          <Text textStyle="label" tone="primary">
             {t("login.privacy.tag")}
-          </span>
-          <h3 className="text-xl font-bold leading-tight text-bpim-text md:text-2xl">
+          </Text>
+          <Text as="h3" textStyle="display" tone="default">
             {t("login.privacy.title")}
-          </h3>
+          </Text>
         </div>
-      </div>
+      </Flex>
 
-      <p className="text-sm leading-relaxed text-bpim-muted">
+      <Text as="p" textStyle="lead" prose tone="muted">
         {t("login.privacy.desc")}
-      </p>
+      </Text>
 
-      <div className="flex flex-col gap-3">
-        <div className="text-[10px] font-bold uppercase tracking-wider text-bpim-muted/70 ml-1">
+      <Flex direction="col" gap={3}>
+        <Box textStyle="label" tone="muted" ml={1}>
           {t("login.privacy.states")}
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        </Box>
+        <Grid gap={3} cols={{ sm: 2 }}>
           <PrivacyStatusCard
             active={true}
             label={t("login.privacy.public.label")}
             description={t("login.privacy.public.desc")}
-            icon={<Globe className="h-4 w-4" />}
+            icon={<Box as={Globe} h={4} w={4} />}
           />
           <PrivacyStatusCard
             active={false}
             label={t("login.privacy.private.label")}
             description={t("login.privacy.private.desc")}
-            icon={<LockIcon className="h-4 w-4" />}
+            icon={<Box as={LockIcon} h={4} w={4} />}
           />
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Flex>
+    </Surface>
   );
 };
 

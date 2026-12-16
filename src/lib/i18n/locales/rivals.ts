@@ -246,18 +246,6 @@ export const rivalsTranslations = {
   },
 
   // RivalAnalysis component
-  "rivals.analysis.level": {
-    ja: "レベル",
-    en: "Level",
-    "zh-TW": "等級",
-    ko: "레벨",
-  },
-  "rivals.analysis.difficulty": {
-    ja: "難易度",
-    en: "Difficulty",
-    "zh-TW": "難度",
-    ko: "난이도",
-  },
   "rivals.analysis.noSongs": {
     ja: "該当曲なし",
     en: "No songs",
@@ -326,16 +314,16 @@ export const rivalsTranslations = {
     ko: "이 팔로워를 삭제하시겠습니까？",
   },
   "follow.forceUnfollow.dialogDescPrivate": {
-    ja: "このユーザーはあなたのプロフィールを閲覧できなくなります。恒久的なブロックではないため、招待URLがあれば再度リクエストできます。",
-    en: "This user will lose access to your profile. This isn't a permanent block — they can send a new request if they still have your invite link.",
-    "zh-TW": "此使用者將無法再查看你的個人檔案。這並非永久封鎖，若對方仍持有你的邀請連結，可再次傳送請求。",
-    ko: "이 사용자는 더 이상 회원님의 프로필을 볼 수 없게 됩니다. 영구 차단이 아니므로 초대 URL이 있으면 다시 요청할 수 있습니다.",
+    ja: "このユーザーからあなたへのフォローを解除し、相手はあなたのプロフィールを閲覧できなくなります。あなたから相手へのフォローはそのまま残ります。恒久的なブロックではないため、招待URLがあれば再度リクエストできます。",
+    en: "This user will stop following you and lose access to your profile. Your follow of them stays as it is. This isn't a permanent block, so they can send a new request if they still have your invite link.",
+    "zh-TW": "此使用者對你的追蹤將被取消，且無法再查看你的個人檔案。你對對方的追蹤會保留。這並非永久封鎖，若對方仍持有你的邀請連結，可再次傳送請求。",
+    ko: "이 사용자의 회원님에 대한 팔로우가 해제되고, 회원님의 프로필을 볼 수 없게 됩니다. 회원님이 상대를 팔로우한 상태는 그대로 유지됩니다. 영구 차단이 아니므로 초대 URL이 있으면 다시 요청할 수 있습니다.",
   },
   "follow.forceUnfollow.dialogDescPublic": {
-    ja: "このユーザーをフォロワーから削除します。恒久的なブロックではないため、いつでも再びフォローできます。",
-    en: "This user will be removed from your followers. This isn't a permanent block — they can follow you again at any time.",
-    "zh-TW": "此使用者將從你的追蹤者中移除。這並非永久封鎖，對方隨時可以再次追蹤你。",
-    ko: "이 사용자를 팔로워에서 삭제합니다. 영구 차단이 아니므로 언제든 다시 팔로우할 수 있습니다.",
+    ja: "このユーザーからあなたへのフォローを解除します。あなたから相手へのフォローはそのまま残ります。恒久的なブロックではないため、相手はいつでも再びフォローできます。フォローは残したままスコアだけを見せたくない場合は、プロフィールを非公開にし、相手の閲覧リクエストを承認しないでください（承認済みの場合は取り消してください）。",
+    en: "This user will stop following you. Your follow of them stays as it is. This isn't a permanent block, so they can follow you again at any time. To keep the follow but hide your scores from them, make your profile private and don't approve their view request (or revoke it if already approved).",
+    "zh-TW": "此使用者對你的追蹤將被取消。你對對方的追蹤會保留。這並非永久封鎖，對方隨時可以再次追蹤你。若想保留追蹤關係、只是不讓對方看到分數，請將個人檔案設為非公開，並且不要核准對方的查看請求（已核准的話請撤銷）。",
+    ko: "이 사용자의 회원님에 대한 팔로우를 해제합니다. 회원님이 상대를 팔로우한 상태는 그대로 유지됩니다. 영구 차단이 아니므로 상대는 언제든 다시 팔로우할 수 있습니다. 팔로우는 유지하면서 스코어만 숨기고 싶다면 프로필을 비공개로 하고 상대의 열람 요청을 승인하지 마세요(이미 승인했다면 취소하세요).",
   },
   "follow.forceUnfollow.failed": {
     ja: "解除に失敗しました",

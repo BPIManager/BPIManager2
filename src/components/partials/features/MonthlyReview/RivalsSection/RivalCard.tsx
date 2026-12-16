@@ -47,7 +47,7 @@ function RivalCard({
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           {rival.bpiGrowth !== null && (
             <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums"
+              className="rounded-full px-2 py-0.5 text-2xs font-bold tabular-nums"
               style={{
                 background:
                   rival.bpiGrowth >= 0
@@ -63,7 +63,7 @@ function RivalCard({
           )}
           {rival.newWins > 0 && (
             <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-black"
+              className="rounded-full px-2 py-0.5 text-2xs font-black"
               style={{
                 background: "rgba(52,211,153,0.15)",
                 color: "#34d399",
@@ -75,7 +75,7 @@ function RivalCard({
           )}
           {rival.newLosses > 0 && (
             <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-black"
+              className="rounded-full px-2 py-0.5 text-2xs font-black"
               style={{
                 background: "rgba(248,113,113,0.15)",
                 color: "#f87171",

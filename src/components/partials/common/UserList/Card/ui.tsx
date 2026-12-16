@@ -1,16 +1,19 @@
-﻿import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown } from "lucide-react";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { getRoleCardStyle } from "@/constants/theme/roleCardStyle";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const UserRecommendationCard = ({
   user,
@@ -49,110 +52,114 @@ const UserRecommendationCard = ({
   const diff = displayValue - viewerCompareValue;
   const isTarget = diff > 0;
   const roleIcon = user.role ? ROLE_ICON[user.role.role] : null;
-  const RoleIcon = roleIcon?.icon ?? null;
 
   return (
-    <button
+    <UserCardFrame
       onClick={onClick}
-      className={cn(
-        "group relative flex w-full flex-row items-stretch justify-between gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 md:gap-6 md:p-5",
-        user.role
-          ? cn(
-              "bg-bpim-bg/80 hover:bg-bpim-surface-2/90",
-              getRoleCardStyle(user.role),
-            )
-          : "border-bpim-border bg-bpim-bg/80 hover:border-bpim-border hover:bg-bpim-surface-2/90",
-      )}
+      stripeColor={getBpiColorStyle(user.totalBpi).bg}
+      role={user.role?.role}
+      roleIcon={roleIcon ?? undefined}
     >
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 opacity-80"
-        style={{ backgroundColor: getBpiColorStyle(user.totalBpi).bg }}
-      />
-      {RoleIcon && (
-        <RoleIcon
-          className={cn(
-            "absolute bottom-2 right-2 h-16 w-16 opacity-[0.07] pointer-events-none",
-            roleIcon!.color,
-          )}
-        />
-      )}
+      <Flex
+        flex={1}
+        direction="col"
+        gap={{ base: 2, md: 4 }}
+        padY="xs"
+        minW={0}
+      >
+        <Flex w="full" align="center" gap={{ base: 2, md: 3 }}>
+          <UserAvatar
+            name={user.userName}
+            src={user.profileImage}
+            size="fluid"
+            frame="thick"
+          />
 
-      <div className="flex flex-1 flex-col gap-2 py-1 min-w-0 md:gap-4">
-        <div className="flex w-full items-center gap-2 md:gap-3">
-          <Avatar className="h-8 w-8 border-2 border-bpim-border md:h-12 md:w-12">
-            <AvatarImage src={user.profileImage ?? ""} />
-            <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-
-          <div className="flex flex-1 flex-col gap-0 min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-xs font-bold text-bpim-text tracking-tight md:text-base">
+          <Flex flex={1} direction="col" gap={0} minW={0}>
+            <Flex align="center" gap={1.5} minW={0}>
+              <Text truncate textStyle="bodyStrong" tone="default">
                 {user.userName}
-              </span>
+              </Text>
               {user.role && <RoleBadge {...user.role} />}
-            </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
+            </Flex>
+            <Flex align="center" gap={1.5} wrap="wrap">
               <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-              <span className="font-mono text-[10px] text-bpim-muted md:text-[12px]">
+              <Text textStyle="caption" numeric tone="muted">
                 ID: {formatIIDXId(user.iidxId)}
-              </span>
-            </div>
-            <span className="text-[10px] text-bpim-muted md:text-[12px]">
-              {t("common.lastUpdated")}{timeAgo}
-            </span>
-          </div>
-        </div>
+              </Text>
+            </Flex>
+            <Text textStyle="caption" tone="muted">
+              {t("common.lastUpdated")}
+              {timeAgo}
+            </Text>
+          </Flex>
+        </Flex>
 
-        <div>
-          <span
-            className={cn(
-              "block text-[9px] font-bold tracking-wider mb-0.5",
-              isTotalBpi ? "text-bpim-muted" : "text-bpim-primary",
-            )}
+        <Flex direction="col" gap={0.5}>
+          <Text
+            display="block"
+            textStyle="label"
+            tone={isTotalBpi ? "muted" : "primary"}
           >
             {displayLabel}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-lg font-bold text-bpim-text md:text-2xl leading-none">
+          </Text>
+          <Flex align="baseline" gap={1.5}>
+            <Text textStyle="title" numeric tone="default">
               {displayValue.toFixed(2)}
-            </span>
-            <div
-              className={cn(
-                "flex items-center gap-0.5 pb-0.5",
-                isTarget ? "text-bpim-warning" : "text-bpim-primary",
-              )}
+            </Text>
+            <Flex
+              align="center"
+              gap={0.5}
+              padB="xs"
+              tone={isTarget ? "warning" : "primary"}
             >
               {isTarget ? (
-                <TrendingUp className="h-2.5 w-2.5" />
+                <Box as={TrendingUp} h={2.5} w={2.5} />
               ) : (
-                <TrendingDown className="h-2.5 w-2.5" />
+                <Box as={TrendingDown} h={2.5} w={2.5} />
               )}
-              <span className="font-mono text-[10px] font-bold md:text-[12px]">
+              <Text textStyle="label" numeric>
                 {isTarget ? "+" : ""}
                 {diff.toFixed(2)}
-              </span>
-            </div>
-          </div>
-        </div>
+              </Text>
+            </Flex>
+          </Flex>
+        </Flex>
 
-        <div className="w-full">
-          <span className="block text-[9px] font-bold tracking-wider text-bpim-muted mb-0.5">
+        <Flex direction="col" gap={0.5} w="full">
+          <Text display="block" textStyle="label" tone="muted">
             COMMENT
-          </span>
-          <p className="line-clamp-1 text-[10px] leading-relaxed text-bpim-muted md:line-clamp-2 md:text-[11px]">
+          </Text>
+          <Text
+            as="p"
+            lineClamp={{ base: 1, md: 2 }}
+            textStyle="caption"
+            prose
+            tone="muted"
+          >
             {user.profileText || "-"}
-          </p>
-        </div>
-      </div>
+          </Text>
+        </Flex>
+      </Flex>
 
-      <div className="flex h-25 w-25 shrink-0 self-center items-center justify-center rounded-xl border border-bpim-border bg-bpim-bg/40 p-1 sm:h-30 sm:w-30 md:h-35 md:w-35">
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="xs"
+        h={{ base: 25, sm: 30, md: 35 }}
+        w={{ base: 25, sm: 30, md: 35 }}
+        shrink={0}
+        self="center"
+        align="center"
+        justify="center"
+      >
         <RadarSectionChart
           data={viewerRadar}
           rivalData={user.radar}
           isMini={true}
         />
-      </div>
-    </button>
+      </Surface>
+    </UserCardFrame>
   );
 };
 

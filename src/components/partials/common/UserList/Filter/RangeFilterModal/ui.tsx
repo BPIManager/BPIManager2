@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +9,9 @@ import { Separator } from "@/components/ui/separator";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RadarFilterKey, RadarFilterRange } from "@/types/users/list";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const RADAR_KEY_BY_CATEGORY: Record<string, RadarFilterKey> = {
   NOTES: "notes",
@@ -37,44 +34,51 @@ interface RangeRowProps {
 }
 
 const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
-  <div className="flex items-center gap-3">
-    <Label className="w-20 shrink-0 text-xs font-bold" style={color ? { color } : undefined}>
-      {label}
-    </Label>
-    <Input
-      placeholder="Min"
-      type="number"
-      className="h-9 border-bpim-border bg-bpim-surface-2/60"
-      value={range?.min ?? ""}
-      onChange={(e) =>
-        onChange({
-          ...range,
-          min: e.target.value ? Number(e.target.value) : undefined,
-        })
-      }
-    />
-    <span className="text-bpim-subtle">~</span>
-    <Input
-      placeholder="Max"
-      type="number"
-      className="h-9 border-bpim-border bg-bpim-surface-2/60"
-      value={range?.max ?? ""}
-      onChange={(e) =>
-        onChange({
-          ...range,
-          max: e.target.value ? Number(e.target.value) : undefined,
-        })
-      }
-    />
-  </div>
+  <Flex align="center" gap={3}>
+    <Box asChild w={20} shrink={0} textStyle="bodyStrong">
+      <Label style={color ? { color } : undefined}>{label}</Label>
+    </Box>
+    <Box asChild h={9}>
+      <Input
+        placeholder="Min"
+        type="number"
+        value={range?.min ?? ""}
+        onChange={(e) =>
+          onChange({
+            ...range,
+            min: e.target.value ? Number(e.target.value) : undefined,
+          })
+        }
+      />
+    </Box>
+    <Text tone="subtle">~</Text>
+    <Box asChild h={9}>
+      <Input
+        placeholder="Max"
+        type="number"
+        value={range?.max ?? ""}
+        onChange={(e) =>
+          onChange({
+            ...range,
+            max: e.target.value ? Number(e.target.value) : undefined,
+          })
+        }
+      />
+    </Box>
+  </Flex>
 );
 
 interface RangeFilterModalBodyProps {
   initialFilters: RangeFilters;
   onApply: (filters: RangeFilters) => void;
+  onClose: () => void;
 }
 
-const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyProps) => {
+const RangeFilterModalBody = ({
+  initialFilters,
+  onApply,
+  onClose,
+}: RangeFilterModalBodyProps) => {
   const { t } = useTranslation();
   const [local, setLocal] = useState<RangeFilters>(initialFilters);
 
@@ -83,22 +87,33 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
   };
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle className="text-base font-bold">
-          {t("rivals.rangeFilter.title")}
-        </DialogTitle>
-      </DialogHeader>
-
-      <p className="text-xs text-bpim-muted">{t("rivals.rangeFilter.desc")}</p>
-
-      <div className="flex flex-col gap-3 py-2">
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("rivals.rangeFilter.title")}
+      description={t("rivals.rangeFilter.desc")}
+      footer={
+        <>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLocal(EMPTY_FILTERS)}
+          >
+            {t("filter.reset")}
+          </Button>
+          <Button size="sm" onClick={() => onApply(local)}>
+            {t("filter.apply")}
+          </Button>
+        </>
+      }
+    >
+      <Flex direction="col" gap={3}>
         <RangeRow
           label={t("rivals.rangeFilter.totalBpi")}
           range={local.totalBpi}
           onChange={(range) => setRange("totalBpi", range)}
         />
-        <Separator className="bg-bpim-surface-2/60" />
+        <Separator />
         {ALL_RADAR_CATEGORIES.map((cat) => {
           const key = RADAR_KEY_BY_CATEGORY[cat];
           return (
@@ -111,26 +126,8 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
             />
           );
         })}
-      </div>
-
-      <DialogFooter className="gap-2 sm:gap-0">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocal(EMPTY_FILTERS)}
-          className="text-bpim-muted"
-        >
-          {t("filter.reset")}
-        </Button>
-        <Button
-          className="bg-bpim-primary font-bold hover:bg-bpim-primary"
-          size="sm"
-          onClick={() => onApply(local)}
-        >
-          {t("filter.apply")}
-        </Button>
-      </DialogFooter>
-    </>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 
@@ -147,19 +144,17 @@ const RangeFilterModal = ({
   filters,
   onFiltersChange,
 }: RangeFilterModalProps) => {
+  if (!isOpen) return null;
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md border-bpim-border p-6 text-bpim-text">
-        <RangeFilterModalBody
-          key={isOpen ? JSON.stringify(filters) : "closed"}
-          initialFilters={filters}
-          onApply={(next) => {
-            onFiltersChange(next);
-            onClose();
-          }}
-        />
-      </DialogContent>
-    </Dialog>
+    <RangeFilterModalBody
+      key={JSON.stringify(filters)}
+      initialFilters={filters}
+      onClose={onClose}
+      onApply={(next) => {
+        onFiltersChange(next);
+        onClose();
+      }}
+    />
   );
 };
 

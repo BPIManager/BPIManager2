@@ -1,5 +1,6 @@
 import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -14,6 +15,10 @@ import { towerDownloadUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import StepCard from "../StepCard";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface TowerImportProps {
   csvData: string;
@@ -49,117 +54,136 @@ const TowerImportView = ({
   const isValid = csvData.trim() ? isValidTowerCsv(csvData) : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <Flex direction="col" gap={6}>
       <StepCard
         step={1}
         title={
-          <Label
-            htmlFor="tower-csv"
-            className="text-sm font-bold text-bpim-text"
-          >
-            {t("import.towerCsv.label")}(
-            <a
-              href={towerDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-bpim-primary underline decoration-bpim-primary/30 underline-offset-4 transition-colors hover:decoration-bpim-primary"
-            >
-              {t("import.csv.officialDownload")}
-            </a>
-            )
-          </Label>
+          <Box asChild textStyle="heading" tone="default">
+            <Label htmlFor="tower-csv">
+              {t("import.towerCsv.label")}(
+              <TextLink
+                variant="inline"
+                href={towerDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tone="primary"
+              >
+                {t("import.csv.officialDownload")}
+              </TextLink>
+              )
+            </Label>
+          </Box>
         }
       >
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
-        </p>
-        <Textarea
-          id="tower-csv"
-          placeholder={
-            "プレー日,鍵盤,スクラッチ\n2026/04/20,14419,1296\n2026/04/18,85630,7091"
-          }
-          className="max-h-12.5 border-bpim-border bg-bpim-surface-2 p-4 font-mono text-sm transition-colors focus:border-bpim-primary focus:ring-0"
-          value={csvData}
-          onChange={(e) => setCsvData(e.target.value)}
-        />
+        </Text>
+        <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
+          <Textarea
+            id="tower-csv"
+            placeholder={
+              "プレー日,鍵盤,スクラッチ\n2026/04/20,14419,1296\n2026/04/18,85630,7091"
+            }
+            value={csvData}
+            onChange={(e) => setCsvData(e.target.value)}
+          />
+        </Box>
         {csvData.trim() && (
-          <div className="flex items-center gap-1.5">
+          <Flex align="center" gap={1.5}>
             {isValid ? (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-bpim-success" />
+              <Box
+                as={CheckCircle2}
+                h={3.5}
+                w={3.5}
+                shrink={0}
+                tone="success"
+              />
             ) : (
-              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-bpim-danger" />
+              <Box as={AlertCircle} h={3.5} w={3.5} shrink={0} tone="danger" />
             )}
-            <span
-              className={`text-xs font-bold ${
-                isValid ? "text-bpim-success" : "text-bpim-danger"
-              }`}
-            >
+            <Text textStyle="bodyStrong" tone={isValid ? "success" : "danger"}>
               {isValid
                 ? t("import.towerCsv.detected")
                 : t("import.towerCsv.unsupported")}
-            </span>
-          </div>
+            </Text>
+          </Flex>
         )}
         <BookmarkletAccordion />
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <p className="text-[10px] text-bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.version.desc")}
-        </p>
+        </Text>
         <Select
           value={selectedVersion[0]}
           onValueChange={(value) => setSelectedVersion([value])}
         >
-          <SelectTrigger className="w-full border-bpim-border bg-bpim-surface-2 text-sm md:w-75">
-            <SelectValue placeholder={t("import.version.placeholder")} />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-            {versionsOptions.map((v) => (
-              <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
+          <Box asChild w={{ base: "full", md: 75 }} textStyle="lead">
+            <SelectTrigger>
+              <SelectValue placeholder={t("import.version.placeholder")} />
+            </SelectTrigger>
+          </Box>
+          <Box asChild tone="default">
+            <SelectContent>
+              {versionsOptions.map((v) => (
+                <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Box>
         </Select>
       </StepCard>
 
       <StepCard step={3} title={t("import.step.run.title")}>
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <Button
-            variant="ghost"
-            className="w-full text-bpim-danger hover:bg-bpim-danger/10 hover:text-bpim-danger sm:w-auto"
-            onClick={() => setCsvData("")}
-            disabled={!csvData || isProcessing}
+        <Flex
+          direction={{ base: "col", sm: "row" }}
+          align="center"
+          justify="between"
+          gap={4}
+        >
+          <Box asChild w={{ base: "full", sm: "auto" }}>
+            <Button
+              variant="ghostDanger"
+              onClick={() => setCsvData("")}
+              disabled={!csvData || isProcessing}
+            >
+              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
+            </Button>
+          </Box>
+          <Box
+            asChild
+            w={{ base: "full", sm: "auto" }}
+            textStyle="strong"
+            tone="onAccent"
           >
-            <Trash2 className="mr-2 h-4 w-4" /> {t("import.button.clear")}
-          </Button>
-          <Button
-            className="w-full bg-bpim-primary px-8 font-bold text-white hover:bg-bpim-primary sm:w-auto"
-            size="lg"
-            disabled={
-              isProcessing ||
-              !selectedVersion[0] ||
-              (!!csvData.trim() && !isValid)
-            }
-            onClick={onStartImport}
-          >
-            {isProcessing ? (
-              <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-bpim-border border-t-white" />
-                {processStatus}
-              </>
-            ) : (
-              <>
-                <Upload className="mr-2 h-4 w-4" /> {t("import.button.start")}
-              </>
-            )}
-          </Button>
-        </div>
+            <Button
+              size="lg"
+              disabled={
+                isProcessing ||
+                !selectedVersion[0] ||
+                (!!csvData.trim() && !isValid)
+              }
+              onClick={onStartImport}
+            >
+              {isProcessing ? (
+                <>
+                  <InlineSpinner />
+                  {processStatus}
+                </>
+              ) : (
+                <>
+                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
+                </>
+              )}
+            </Button>
+          </Box>
+        </Flex>
       </StepCard>
-    </div>
+    </Flex>
   );
 };
 

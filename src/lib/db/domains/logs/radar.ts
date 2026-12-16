@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
-import type { Kysely, Transaction } from "kysely";
+import { sql, type Kysely, type Transaction } from "kysely";
 import type { Database } from "@/types/db";
+import type { TrophyCategory } from "@/types/users/profileSettings";
 import {
   radarValuesFromRow,
   radarValuesToColumns,
@@ -104,13 +105,17 @@ class LogRadarRepository {
    * @param options.versions - 対象バージョン（省略時は全バージョン）
    * @param options.all - true なら算出済みのみのものも含める（単調性の再点検用）。既定は未算出のバッチを持つものだけ
    */
-  async listUserVersionsForBackfill(options: { versions?: string[]; all?: boolean } = {}) {
+  async listUserVersionsForBackfill(
+    options: { versions?: string[]; all?: boolean } = {},
+  ) {
     const { versions, all = false } = options;
     return await db
       .selectFrom("logs")
       .select(["userId", "version"])
       .$if(!all, (qb) => qb.where("radarNotes", "is", null))
-      .$if(!!versions && versions.length > 0, (qb) => qb.where("version", "in", versions!))
+      .$if(!!versions && versions.length > 0, (qb) =>
+        qb.where("version", "in", versions!),
+      )
       .distinct()
       .orderBy("userId")
       .orderBy("version")
@@ -126,7 +131,11 @@ class LogRadarRepository {
       .where("version", "=", version)
       .orderBy("id", "asc")
       .execute();
-    return rows.map((r) => ({ id: r.id, batchId: r.batchId, values: toValues(r) }));
+    return rows.map((r) => ({
+      id: r.id,
+      batchId: r.batchId,
+      values: toValues(r),
+    }));
   }
 
   private selectSnapshot() {
@@ -137,7 +146,8 @@ class LogRadarRepository {
   }
 
   private toSnapshot(
-    row: ({ id: number; batchId: string; createdAt: Date } & RadarRow) | undefined,
+    row:
+      ({ id: number; batchId: string; createdAt: Date } & RadarRow) | undefined,
   ): LogRadarSnapshot | null {
     const values = toValues(row);
     return row && values
@@ -194,7 +204,11 @@ class LogRadarRepository {
   }
 
   /** 指定バッチより前（logs.id が小さい）で最新のスナップショット */
-  async findLatestBeforeBatch(userId: string, version: string, beforeId: number) {
+  async findLatestBeforeBatch(
+    userId: string,
+    version: string,
+    beforeId: number,
+  ) {
     const row = await this.selectSnapshot()
       .where("userId", "=", userId)
       .where("version", "=", version)
@@ -225,6 +239,82 @@ class LogRadarRepository {
       .executeTakeFirst();
     return this.toSnapshot(row);
   }
+
+  /**
+   * バージョンごとの、総合 BPI とレーダー各カテゴリの最高値（トロフィー用）。idx_user_version で引く
+   */
+  async getBestByVersion(userId: string) {
+    const rows = await db
+      .selectFrom("logs")
+      .select((eb) => [
+        "version",
+        eb.fn.max("totalBpi").as("total"),
+        eb.fn.max("radarNotes").as("NOTES"),
+        eb.fn.max("radarChord").as("CHORD"),
+        eb.fn.max("radarPeak").as("PEAK"),
+        eb.fn.max("radarCharge").as("CHARGE"),
+        eb.fn.max("radarScratch").as("SCRATCH"),
+        eb.fn.max("radarSoflan").as("SOFLAN"),
+      ])
+      .where("userId", "=", userId)
+      .groupBy("version")
+      .execute();
+    const num = (v: unknown) =>
+      v === null || v === undefined ? null : Number(v);
+    return rows.map((r) => ({
+      version: r.version,
+      values: {
+        total: num(r.total),
+        NOTES: num(r.NOTES),
+        CHORD: num(r.CHORD),
+        PEAK: num(r.PEAK),
+        CHARGE: num(r.CHARGE),
+        SCRATCH: num(r.SCRATCH),
+        SOFLAN: num(r.SOFLAN),
+      },
+    }));
+  }
+
+  /**
+   * 部門ごとに、値が初めて threshold 以上になったバッチの日時（トロフィーの達成日）
+   *
+   * @param thresholds - 部門ごとの段。渡さなかった部門は結果に含めない
+   */
+  async getFirstReachedAt(
+    userId: string,
+    thresholds: Partial<Record<TrophyCategory, number>>,
+  ): Promise<Partial<Record<TrophyCategory, Date | null>>> {
+    const entries = Object.entries(thresholds) as [TrophyCategory, number][];
+    if (entries.length === 0) return {};
+    const row = await db
+      .selectFrom("logs")
+      .select(
+        entries.map(([category, threshold]) =>
+          sql<Date | null>`MIN(CASE WHEN ${sql.ref(TROPHY_COLUMNS[category])} >= ${threshold} THEN createdAt END)`.as(
+            category,
+          ),
+        ),
+      )
+      .where("userId", "=", userId)
+      .executeTakeFirst();
+    const record = (row ?? {}) as Record<string, unknown>;
+    return Object.fromEntries(
+      entries.map(([category]) => {
+        const v = record[category];
+        return [category, v ? new Date(v as string | Date) : null];
+      }),
+    );
+  }
 }
+
+const TROPHY_COLUMNS: Record<TrophyCategory, string> = {
+  total: "totalBpi",
+  NOTES: "radarNotes",
+  CHORD: "radarChord",
+  PEAK: "radarPeak",
+  CHARGE: "radarCharge",
+  SCRATCH: "radarScratch",
+  SOFLAN: "radarSoflan",
+};
 
 export const logRadarRepo = new LogRadarRepository();

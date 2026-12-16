@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 /** 処理の速さ（frame/s）と残り時間（秒）。直近の進み方を指数移動平均でならす */
-export function useRate(done: number, total: number): { fps: number | null; etaSec: number | null } {
+export function useRate(
+  done: number,
+  total: number,
+): { fps: number | null; etaSec: number | null } {
   const last = useRef<{ done: number; at: number } | null>(null);
   const [fps, setFps] = useState<number | null>(null);
   useEffect(() => {

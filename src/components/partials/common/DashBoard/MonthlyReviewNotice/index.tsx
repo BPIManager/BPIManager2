@@ -7,6 +7,9 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
+import Box from "@/components/ui/complex/layout/box/box";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import { Button } from "@/components/ui/button";
 
 /** 一度閉じたら対象月の間は再表示しないためのキープレフィックス。月ごとに対象期間が変わるため末尾に対象月を付与する。 */
 const DISMISSED_KEY_PREFIX = "bpim2-monthly-review-notice-dismissed-v1";
@@ -50,32 +53,35 @@ function MonthlyReviewNotice() {
   };
 
   return (
-    <Alert variant="info" className="pr-10">
-      <Sparkles />
-      <AlertTitle>
-        {tFormat("dashboard.monthlyReviewNotice.title", {
-          year: lastMonth.format("YYYY"),
-          month: lastMonth.format("M"),
-        })}
-      </AlertTitle>
-      <AlertDescription>
-        <Link
-          href={reviewUrl}
-          className="inline-flex items-center gap-1 font-medium text-bpim-primary hover:underline"
-        >
-          {t("dashboard.monthlyReviewNotice.linkText")}
-          <ArrowRight className="h-3 w-3" />
-        </Link>
-      </AlertDescription>
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
-        className="absolute right-2 top-2 rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-bg/60 hover:text-bpim-text"
-      >
-        <X className="h-4 w-4" />
-      </button>
-    </Alert>
+    <Box asChild padR="2xl">
+      <Alert variant="info">
+        <Sparkles />
+        <AlertTitle>
+          {tFormat("dashboard.monthlyReviewNotice.title", {
+            year: lastMonth.format("YYYY"),
+            month: lastMonth.format("M"),
+          })}
+        </AlertTitle>
+        <AlertDescription>
+          <TextLink asChild>
+            <Link href={reviewUrl}>
+              {t("dashboard.monthlyReviewNotice.linkText")}
+              <Box as={ArrowRight} h={3} w={3} />
+            </Link>
+          </TextLink>
+        </AlertDescription>
+        <Box asChild position="absolute" right={2} top={2}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={dismiss}
+            aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
+          >
+            <X aria-hidden />
+          </Button>
+        </Box>
+      </Alert>
+    </Box>
   );
 }
 

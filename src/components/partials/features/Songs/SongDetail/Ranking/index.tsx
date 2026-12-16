@@ -13,7 +13,11 @@ import {
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
 import RankingTabSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface RankingTabProps {
   songId: number;
@@ -63,7 +67,7 @@ function RankingTab({ songId }: RankingTabProps) {
   }, [data, songId, version]);
 
   return (
-    <div className="flex flex-col gap-3 mt-2">
+    <Flex direction="col" gap={3}>
       <RankingVersionSelector
         version={version}
         onChange={handleVersionChange}
@@ -72,7 +76,9 @@ function RankingTab({ songId }: RankingTabProps) {
       {isLoading ? (
         <RankingTabSkeleton />
       ) : isError ? (
-        <FetchErrorState error={isError} className="min-h-64" />
+        <Box asChild minH={64}>
+          <FetchErrorState error={isError} />
+        </Box>
       ) : !data ? null : (
         <>
           {data.selfRank > 0 && (
@@ -83,26 +89,28 @@ function RankingTab({ songId }: RankingTabProps) {
           )}
 
           {data.rankings.length === 0 ? (
-            <p className="py-8 text-center text-sm text-bpim-muted">
-              まだランキングデータがありません
-            </p>
+            <EmptyState
+              size="compact"
+              title={<>まだランキングデータがありません</>}
+            />
           ) : (
-            <div className="w-full overflow-hidden rounded-md border border-bpim-border">
+            <Surface variant="outline" w="full" overflow="hidden">
               <SongRankingTableHeader showDiff={showDiff} />
-              <List
-                listRef={listRef}
-                rowCount={data.rankings.length}
-                rowHeight={RANKING_ROW_HEIGHT}
-                rowComponent={SongRankingListRow}
-                rowProps={{
-                  rankings: data.rankings,
-                  selfExScore,
-                  onNavigate: handleRowClick,
-                }}
-                style={{ height: "40svh" }}
-                className="overscroll-contain custom-scrollbar"
-              />
-            </div>
+              <Box asChild overscroll="contain">
+                <List
+                  listRef={listRef}
+                  rowCount={data.rankings.length}
+                  rowHeight={RANKING_ROW_HEIGHT}
+                  rowComponent={SongRankingListRow}
+                  rowProps={{
+                    rankings: data.rankings,
+                    selfExScore,
+                    onNavigate: handleRowClick,
+                  }}
+                  style={{ height: "40svh" }}
+                />
+              </Box>
+            </Surface>
           )}
         </>
       )}
@@ -114,7 +122,7 @@ function RankingTab({ songId }: RankingTabProps) {
         viewerRadar={viewerRadar ?? {}}
         version={version}
       />
-    </div>
+    </Flex>
   );
 }
 

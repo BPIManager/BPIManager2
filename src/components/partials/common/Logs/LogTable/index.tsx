@@ -14,6 +14,8 @@ import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongList from "@/components/partials/common/Table/ui";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const BatchSongsTable = ({
   songs,
@@ -80,7 +82,7 @@ const BatchSongsTable = ({
     useSongFilter(comparedSongs);
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <Flex w="full" direction="col" gap={4}>
       <SongFilterBar
         disableVersionSelect
         withSelfCompare
@@ -93,7 +95,7 @@ const BatchSongsTable = ({
         onOpenAdvancedFilter={() => setIsAdvancedOpen(true)}
       />
 
-      <div className="min-h-100">
+      <Box minH={100}>
         <SongList
           songs={visibleSongs}
           compareVersion={params.compareVersion}
@@ -103,7 +105,7 @@ const BatchSongsTable = ({
           }}
           listRef={listRef}
         />
-      </div>
+      </Box>
 
       {isDetailOpen && (
         <SongDetailView
@@ -124,15 +126,15 @@ const BatchSongsTable = ({
         onParamsChange={updateParams}
       />
 
-      <div className="mt-4 flex justify-center pb-8">
+      <Flex justify="center" padB="2xl">
         <CustomPagination
           count={totalCount}
           pageSize={PAGE_SIZE}
           page={page}
           onPageChange={setPage}
         />
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

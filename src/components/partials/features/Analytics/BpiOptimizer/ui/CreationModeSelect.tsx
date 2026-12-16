@@ -9,6 +9,12 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const MODE_CARDS: {
   key: "auto" | "custom" | "selfBestSet" | "import" | "singleBpiTarget";
@@ -64,11 +70,12 @@ const CreationModeSelect = ({
   const { t } = useTranslation();
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={4}>
       {MODE_CARDS.map((card) => {
         const isLoading = card.key === "selfBestSet" && isSelfBestSetLoading;
         return (
-          <button
+          <Surface
+            as="button"
             key={card.key}
             disabled={isLoading}
             onClick={() => {
@@ -78,27 +85,46 @@ const CreationModeSelect = ({
                 return onSingleBpiTargetClick();
               return onSelect(card.key);
             }}
-            className="group flex flex-col items-start gap-2 rounded-xl border border-bpim-border bg-bpim-surface p-4 text-left transition-all hover:border-bpim-primary/50 hover:ring-2 hover:ring-bpim-primary/20 disabled:opacity-50"
+            direction="col"
+            align="start"
+            gap={2}
+            textAlign="left"
+            variant="raised"
+            padding="lg"
+            interactive
+            display="flex"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bpim-primary/10 text-bpim-primary transition-transform group-hover:scale-110">
+            <Flex align="center" gap={2}>
+              <Surface
+                h={8}
+                w={8}
+                shrink={0}
+                align="center"
+                justify="center"
+                tone="primary"
+                variant="accent"
+                shape="circle"
+                display="flex"
+              >
                 {isLoading ? (
-                  <CircleDashed className="h-4 w-4 animate-spin" />
+                  <InlineSpinner icon={CircleDashed} />
                 ) : (
-                  <card.icon className="h-4 w-4" />
+                  <Box asChild h={4} w={4}>
+                    <card.icon />
+                  </Box>
                 )}
-              </div>
-              <span className="text-sm font-bold text-bpim-text">
+              </Surface>
+              <Text textStyle="heading" tone="default">
                 {t(card.titleKey)}
-              </span>
-            </div>
-            <span className="text-xs leading-relaxed text-bpim-muted">
+              </Text>
+            </Flex>
+            <Text textStyle="body" prose tone="muted">
               {t(card.descKey)}
-            </span>
-          </button>
+            </Text>
+          </Surface>
         );
       })}
-    </div>
+    </Grid>
   );
 };
 

@@ -21,7 +21,10 @@ import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import AccountSwitcher from "./AccountSwitcher";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type MenuItemProps = {
   label: string;
@@ -30,21 +33,24 @@ type MenuItemProps = {
 };
 
 const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
-  <button
+  <Surface
+    display="flex"
+    variant="ghost"
+    padding="sm"
+    interactive
+    as="button"
     onClick={onClick}
-    className={`
-      group flex w-full cursor-pointer items-center justify-between
-      rounded-md px-3 py-1.5 text-xs transition-all duration-150
-      ${
-        danger
-          ? "font-bold text-bpim-danger hover:bg-bpim-danger/10"
-          : "font-normal text-bpim-text hover:bg-bpim-overlay"
-      }
-    `}
+    group
+    w="full"
+    cursor="pointer"
+    align="center"
+    justify="between"
+    textStyle={danger ? "bodyStrong" : "body"}
+    tone={danger ? "danger" : "default"}
   >
     <span>{label}</span>
-    <ChevronRight className="h-3 w-3 opacity-40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-80" />
-  </button>
+    <Box as={ChevronRight} h={3} w={3} dim="strong" />
+  </Surface>
 );
 
 const UserMenu = () => {
@@ -84,121 +90,149 @@ const UserMenu = () => {
     <>
       <Popover open={popoverOpen} onOpenChange={setPopoverOpenAndResetView}>
         <PopoverTrigger asChild>
-          <button className="cursor-pointer rounded-full outline-none ring-offset-2 ring-offset-bpim-surface focus-visible:ring-2 focus-visible:ring-bpim-primary">
-            <Avatar className="h-8 w-8">
-              <AvatarImage
-                src={user?.profileImage || ""}
-                alt={user?.userName || "User"}
-              />
-              <AvatarFallback className="bg-bpim-overlay text-bpim-text text-xs">
-                {user?.userName?.slice(0, 2) || "U"}
-              </AvatarFallback>
-            </Avatar>
-          </button>
+          <Button variant="ghost" size="icon" shape="pill">
+            <Box asChild h={8} w={8}>
+              <Avatar>
+                <AvatarImage
+                  src={user?.profileImage || ""}
+                  alt={user?.userName || "User"}
+                />
+                <Box asChild textStyle="body" tone="default">
+                  <AvatarFallback>
+                    {user?.userName?.slice(0, 2) || "U"}
+                  </AvatarFallback>
+                </Box>
+              </Avatar>
+            </Box>
+          </Button>
         </PopoverTrigger>
 
-        <PopoverContent
-          align="end"
-          sideOffset={8}
-          className={cn(
-            "p-0 overflow-hidden",
-            view === "accounts" ? "w-64" : "w-52",
-          )}
+        <Box
+          asChild
+          pad="none"
+          overflow="hidden"
+          w={view === "accounts" ? 64 : 52}
         >
-          <div className="bg-bpim-overlay/60 px-4 py-3 flex flex-col gap-1">
-            <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-bold text-bpim-text">
-                {user?.userName || "Guest"}
-              </p>
-              {user?.role && (
-                <RoleBadge {...user.role} variant="full" size="small" />
-              )}
-            </div>
-            <p className="font-mono text-[11px] font-bold text-bpim-warning">
-              ☆12 BPI {user?.totalBpi ?? -15}
-            </p>
-          </div>
+          <PopoverContent align="end" sideOffset={8}>
+            <Surface
+              display="flex"
+              variant="tint"
+              padding="lg"
+              direction="col"
+              gap={1}
+            >
+              <Flex align="center" justify="between" gap={2}>
+                <Text as="p" truncate textStyle="heading" tone="default">
+                  {user?.userName || "Guest"}
+                </Text>
+                {user?.role && (
+                  <RoleBadge {...user.role} variant="full" size="small" />
+                )}
+              </Flex>
+              <Text as="p" textStyle="bodyStrong" numeric tone="warning">
+                ☆12 BPI {user?.totalBpi ?? -15}
+              </Text>
+            </Surface>
 
-          {user?.userId && (
-            <div className="flex items-center gap-2 px-4 py-2 border-b border-bpim-border">
-              <Link
-                href={`/users/${user.userId}/following`}
-                onClick={close}
-                className="group flex items-baseline gap-1 cursor-pointer"
+            {user?.userId && (
+              <Surface
+                display="flex"
+                variant="divided"
+                padding="sm"
+                align="center"
+                gap={2}
               >
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-primary transition-colors">
-                  {user.followingCount ?? 0}
-                </span>
-                <span className="text-[10px] text-bpim-text-muted group-hover:text-bpim-text transition-colors">
-                  {t("nav.user.following")}
-                </span>
-              </Link>
-              <span className="text-bpim-border text-xs select-none">·</span>
-              <Link
-                href={`/users/${user.userId}/followers`}
-                onClick={close}
-                className="group flex items-baseline gap-1 cursor-pointer"
-              >
-                <span className="text-xs font-bold text-bpim-text group-hover:text-bpim-primary transition-colors">
-                  {user.followerCount ?? 0}
-                </span>
-                <span className="text-[10px] text-bpim-text-muted group-hover:text-bpim-text transition-colors">
-                  {t("nav.user.followers")}
-                </span>
-              </Link>
-            </div>
-          )}
+                <Flex asChild group align="baseline" gap={1} cursor="pointer">
+                  <Link
+                    href={`/users/${user.userId}?follows=following`}
+                    onClick={close}
+                  >
+                    <Text
+                      hoverTone="primary"
+                      textStyle="bodyStrong"
+                      tone="default"
+                    >
+                      {user.followingCount ?? 0}
+                    </Text>
+                    <Text hoverTone="default" textStyle="caption">
+                      {t("nav.user.following")}
+                    </Text>
+                  </Link>
+                </Flex>
+                <Text textStyle="body" tone="subtle" select="none">
+                  ·
+                </Text>
+                <Flex asChild group align="baseline" gap={1} cursor="pointer">
+                  <Link
+                    href={`/users/${user.userId}?follows=followers`}
+                    onClick={close}
+                  >
+                    <Text
+                      hoverTone="primary"
+                      textStyle="bodyStrong"
+                      tone="default"
+                    >
+                      {user.followerCount ?? 0}
+                    </Text>
+                    <Text hoverTone="default" textStyle="caption">
+                      {t("nav.user.followers")}
+                    </Text>
+                  </Link>
+                </Flex>
+              </Surface>
+            )}
 
-          {view === "accounts" ? (
-            <AccountSwitcher
-              currentUid={fbUser?.uid}
-              onBack={() => setView("menu")}
-              onRequestAddAccount={() => {
-                setPopoverOpenAndResetView(false);
-                setLoginDialogOpen(true);
-              }}
-              onSwitched={() => setPopoverOpenAndResetView(false)}
-            />
-          ) : (
-            <div className="flex flex-col p-1">
-              {user?.userId && (
+            {view === "accounts" ? (
+              <AccountSwitcher
+                currentUid={fbUser?.uid}
+                onBack={() => setView("menu")}
+                onRequestAddAccount={() => {
+                  setPopoverOpenAndResetView(false);
+                  setLoginDialogOpen(true);
+                }}
+                onSwitched={() => setPopoverOpenAndResetView(false)}
+              />
+            ) : (
+              <Flex gap={1} direction="col" pad="xs">
+                {user?.userId && (
+                  <MenuItem
+                    label={t("nav.user.viewProfile")}
+                    onClick={() => {
+                      close();
+                      navigate(`/users/${user.userId}`);
+                    }}
+                  />
+                )}
                 <MenuItem
-                  label={t("nav.user.viewProfile")}
+                  label={t("settings.profile.title")}
                   onClick={() => {
                     close();
-                    navigate(`/users/${user.userId}`);
+                    setAccountSettingsOpen(true);
                   }}
                 />
-              )}
-              <MenuItem
-                label={t("settings.profile.title")}
-                onClick={() => {
-                  close();
-                  setAccountSettingsOpen(true);
-                }}
-              />
-              <MenuItem
-                label={t("nav.settings")}
-                onClick={() => {
-                  close();
-                  navigate("/settings");
-                }}
-              />
-              <MenuItem
-                label={t("nav.switchAccount")}
-                onClick={() => setView("accounts")}
-              />
+                <MenuItem
+                  label={t("nav.settings")}
+                  onClick={() => {
+                    close();
+                    navigate("/settings");
+                  }}
+                />
+                <MenuItem
+                  label={t("nav.switchAccount")}
+                  onClick={() => setView("accounts")}
+                />
 
-              <Separator className="bg-bpim-border my-1" />
+                <Separator />
 
-              <MenuItem
-                label={t("nav.signOut")}
-                onClick={() => authActions.logout()}
-                danger
-              />
-            </div>
-          )}
-        </PopoverContent>
+                <MenuItem
+                  label={t("nav.signOut")}
+                  onClick={() => authActions.logout()}
+                  danger
+                />
+              </Flex>
+            )}
+          </PopoverContent>
+        </Box>
       </Popover>
 
       <AccountSettings

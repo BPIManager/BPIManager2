@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
-import { DashCard } from "@/components/ui/dashcard";
-import { Button } from "@/components/ui/button";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
 import type { ChartData } from "@/types/ui/chart";
@@ -13,6 +14,7 @@ import type { RankDisplayMode } from "@/types/ui/distribution";
 import ChartBarUnit from "./ChartBarUnit";
 import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const animationStyles = `
   @keyframes bounceGrow {
@@ -48,7 +50,9 @@ interface DistributionChartProps {
   /** 棒の下に出す短い表示名。指定時は全ての棒にラベルを出す */
   formatAxisLabel?: (label: string) => string;
   /** 棒・円のツールチップに出す操作ボタン（ラベルごとに生成。undefined ならボタン無し） */
-  getAction?: (label: string) => { label: string; onClick: () => void } | undefined;
+  getAction?: (
+    label: string,
+  ) => { label: string; onClick: () => void } | undefined;
 }
 
 const DistributionChart = ({
@@ -109,99 +113,74 @@ const DistributionChart = ({
         : "bpi";
 
   return (
-    <DashCard>
+    <DashCard gap={6}>
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
-        <div className="flex items-center gap-3">
-          {rivalData && chartType === "bar" && (
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1">
-                <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-                <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-                <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
-              </div>
-            </div>
-          )}
-          {displayMode && (
-            <div className="flex items-center rounded-md border border-bpim-border">
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => displayMode.onModeChange("rank")}
-                className={cn(
-                  "rounded-r-none border-r border-bpim-border",
-                  displayMode.mode === "rank" && "bg-bpim-overlay",
-                )}
-                aria-pressed={displayMode.mode === "rank"}
-                aria-label={t("dashboard.distribution.modeRank")}
-                title={t("dashboard.distribution.modeRank")}
-              >
-                <Medal />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => displayMode.onModeChange("scoreRate")}
-                className={cn(
-                  "rounded-l-none",
-                  displayMode.mode === "scoreRate" && "bg-bpim-overlay",
-                )}
-                aria-pressed={displayMode.mode === "scoreRate"}
-                aria-label={t("dashboard.distribution.modeScoreRate")}
-                title={t("dashboard.distribution.modeScoreRate")}
-              >
-                <Percent />
-              </Button>
-            </div>
-          )}
-          {stepControl && <HistogramStepControl {...stepControl} />}
-          <div className="flex items-center rounded-md border border-bpim-border">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setChartType("bar")}
-              className={cn(
-                "rounded-r-none border-r border-bpim-border",
-                chartType === "bar" && "bg-bpim-overlay",
-              )}
-              aria-pressed={chartType === "bar"}
-              aria-label={t("dashboard.distribution.chartBar")}
-            >
-              <BarChart2 />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setChartType("pie")}
-              className={cn(
-                "rounded-l-none",
-                chartType === "pie" && "bg-bpim-overlay",
-              )}
-              aria-pressed={chartType === "pie"}
-              aria-label={t("dashboard.distribution.chartPie")}
-            >
-              <PieChartIcon />
-            </Button>
-          </div>
-        </div>
-      </div>
+      <CardHeader
+        title={title}
+        actions={
+          <>
+            {rivalData && chartType === "bar" && (
+              <RivalLegend
+                myName={effectiveMyName}
+                rivalName={effectiveRivalName}
+              />
+            )}
+            {displayMode && (
+              <SegmentedControl
+                size="sm"
+                iconOnly
+                label={title}
+                value={displayMode.mode}
+                onChange={displayMode.onModeChange}
+                options={[
+                  {
+                    value: "rank",
+                    label: t("dashboard.distribution.modeRank"),
+                    icon: Medal,
+                  },
+                  {
+                    value: "scoreRate",
+                    label: t("dashboard.distribution.modeScoreRate"),
+                    icon: Percent,
+                  },
+                ]}
+              />
+            )}
+            {stepControl && <HistogramStepControl {...stepControl} />}
+            <SegmentedControl
+              size="sm"
+              iconOnly
+              label={title}
+              value={chartType}
+              onChange={setChartType}
+              options={[
+                {
+                  value: "bar",
+                  label: t("dashboard.distribution.chartBar"),
+                  icon: BarChart2,
+                },
+                {
+                  value: "pie",
+                  label: t("dashboard.distribution.chartPie"),
+                  icon: PieChartIcon,
+                },
+              ]}
+            />
+          </>
+        }
+      />
 
       {chartType === "bar" ? (
         <TooltipProvider>
-          <div
+          <Flex
             ref={containerRef}
             onMouseLeave={closeBars}
-            className={cn(
-              "overflow-x-auto px-1",
-              myData.length > 30
-                ? "flex items-start gap-0"
-                : "flex items-start justify-between gap-1",
-            )}
+            overflowX="auto"
+            padX="xs"
+            align="start"
+            gap={myData.length > 30 ? 0 : 1}
+            justify={myData.length > 30 ? undefined : "between"}
           >
             {myData.map((item, i) => {
               const numVal = parseFloat(item.label);
@@ -240,10 +219,10 @@ const DistributionChart = ({
                 />
               );
             })}
-          </div>
+          </Flex>
         </TooltipProvider>
       ) : (
-        <div className="flex items-start justify-center gap-2">
+        <Flex align="start" justify="center" gap={2}>
           <DistributionPie
             data={myData}
             getColor={getColor}
@@ -257,12 +236,12 @@ const DistributionChart = ({
               data={rivalData}
               getColor={getColor}
               formatLabel={formatLabel}
-            getAction={getAction}
+              getAction={getAction}
               label={effectiveRivalName}
               labelColor={c.warning}
             />
           )}
-        </div>
+        </Flex>
       )}
     </DashCard>
   );

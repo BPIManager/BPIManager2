@@ -1,8 +1,6 @@
 import type { BpmBand } from "@/hooks/songs/useSongSearch";
 import type { SongSearchResult } from "@/hooks/songs/useSongSearch";
 
-
-
 export type SearchMode = "title" | "radar" | "bpm";
 
 export const SEARCH_MODES: SearchMode[] = ["title", "radar", "bpm"];

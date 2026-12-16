@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SongSearchStep } from "./search";
 import { SongEditStep } from "./edit";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
 import { Button } from "@/components/ui/button";
 
@@ -12,11 +12,21 @@ import { BpiCalculator } from "@/lib/bpi";
 
 import type { RadarCategory } from "@/types/stats/radar";
 
-
-import { useSongSearch, type SongSearchResult, type BpmBand } from "@/hooks/songs/useSongSearch";
+import {
+  useSongSearch,
+  type SongSearchResult,
+  type BpmBand,
+} from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { SearchMode, SongSortOrder, CustomGoalTargetInput } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
-import { toBpiSongData, scoreRate } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/quickOptions";
+import {
+  SearchMode,
+  SongSortOrder,
+  CustomGoalTargetInput,
+} from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
+import {
+  toBpiSongData,
+  scoreRate,
+} from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/quickOptions";
 
 export const SongTargetModal = ({
   isOpen,
@@ -112,7 +122,9 @@ export const SongTargetModal = ({
     const rows = filteredSongs.map((song) => {
       const currentEx = currentScores.get(song.songId) ?? null;
       const currentBpi =
-        currentEx != null ? BpiCalculator.calc(currentEx, toBpiSongData(song)) : null;
+        currentEx != null
+          ? BpiCalculator.calc(currentEx, toBpiSongData(song))
+          : null;
       return { song, currentEx, currentBpi };
     });
     if (sortOrder === "title") return rows;
@@ -178,52 +190,16 @@ export const SongTargetModal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-[90vw] sm:max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle>
-            {selectedSong
-              ? t("optimizer.customGoal.scoreStepTitle")
-              : t("optimizer.customGoal.searchStepTitle")}
-          </DialogTitle>
-        </DialogHeader>
-
-        {!selectedSong ? (
-          <SongSearchStep
-            query={query}
-            setQuery={setQuery}
-            searchMode={searchMode}
-            setSearchMode={setSearchMode}
-            radarCategory={radarCategory}
-            setRadarCategory={setRadarCategory}
-            bpmBand={bpmBand}
-            setBpmBand={setBpmBand}
-            sortOrder={sortOrder}
-            setSortOrder={setSortOrder}
-            hasBrowseSelection={hasBrowseSelection}
-            isLoading={isLoading}
-            displaySongRows={displaySongRows}
-            setSelectedSong={setSelectedSong}
-            t={t}
-          />
-        ) : (
-          <SongEditStep
-            selectedSong={selectedSong}
-            setSelectedSong={setSelectedSong}
-            exScoreInput={exScoreInput}
-            setExScoreInput={setExScoreInput}
-            currentExScore={currentExScore}
-            maxScore={maxScore}
-            enteredRate={enteredRate}
-            enteredBpi={enteredBpi}
-            diffFromCurrent={diffFromCurrent}
-            rankDetailText={rankDetailText}
-            t={t}
-            tFormat={tFormat}
-          />
-        )}
-
-        <DialogFooter>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={
+        selectedSong
+          ? t("optimizer.customGoal.scoreStepTitle")
+          : t("optimizer.customGoal.searchStepTitle")
+      }
+      footer={
+        <>
           <Button variant="ghost" onClick={onClose}>
             {t("optimizer.customGoal.cancel")}
           </Button>
@@ -235,9 +211,44 @@ export const SongTargetModal = ({
               ? t("optimizer.customGoal.updateTarget")
               : t("optimizer.customGoal.addTarget")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      {!selectedSong ? (
+        <SongSearchStep
+          query={query}
+          setQuery={setQuery}
+          searchMode={searchMode}
+          setSearchMode={setSearchMode}
+          radarCategory={radarCategory}
+          setRadarCategory={setRadarCategory}
+          bpmBand={bpmBand}
+          setBpmBand={setBpmBand}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
+          hasBrowseSelection={hasBrowseSelection}
+          isLoading={isLoading}
+          displaySongRows={displaySongRows}
+          setSelectedSong={setSelectedSong}
+          t={t}
+        />
+      ) : (
+        <SongEditStep
+          selectedSong={selectedSong}
+          setSelectedSong={setSelectedSong}
+          exScoreInput={exScoreInput}
+          setExScoreInput={setExScoreInput}
+          currentExScore={currentExScore}
+          maxScore={maxScore}
+          enteredRate={enteredRate}
+          enteredBpi={enteredBpi}
+          diffFromCurrent={diffFromCurrent}
+          rankDetailText={rankDetailText}
+          t={t}
+          tFormat={tFormat}
+        />
+      )}
+    </ResponsiveSheet>
   );
 };
 

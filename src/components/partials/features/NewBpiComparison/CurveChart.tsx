@@ -13,6 +13,10 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useChartColors } from "@/hooks/common/useChartColors";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface CurvePoint {
   bpi: number;
@@ -45,10 +49,14 @@ const CurveTooltip = ({
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="rounded-lg border border-bpim-border bg-bpim-bg px-3 py-2 text-xs shadow-xl">
-      <p className="font-mono font-bold text-bpim-text">BPI {d.bpi}</p>
-      <p className="font-mono text-bpim-muted">{Math.round(d.score)}</p>
-    </div>
+    <Surface variant="floating" padding="sm" textStyle="body">
+      <Text as="p" textStyle="strong" numeric tone="default">
+        BPI {d.bpi}
+      </Text>
+      <Text as="p" numeric tone="muted">
+        {Math.round(d.score)}
+      </Text>
+    </Surface>
   );
 };
 
@@ -94,10 +102,13 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
   }, [currentSeries, newSeries, userPoint]);
 
   return (
-    <div>
+    <Flex direction="col" gap={2}>
       <ResponsiveContainer width="100%" height={360}>
         <LineChart margin={{ top: 10, right: 20, bottom: 30, left: 10 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="rgba(255,255,255,0.05)"
+          />
           <XAxis
             dataKey="score"
             type="number"
@@ -131,7 +142,9 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
               <CurveTooltip
                 active={props.active}
                 payload={
-                  props.payload as unknown as CurveTooltipPayloadItem[] | undefined
+                  props.payload as unknown as
+                    | CurveTooltipPayloadItem[]
+                    | undefined
                 }
               />
             )}
@@ -179,21 +192,40 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
           )}
         </LineChart>
       </ResponsiveContainer>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-bpim-muted">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-bpim-primary" />
+      <Flex
+        wrap="wrap"
+        align="center"
+        gapX={4}
+        gapY={1}
+        textStyle="caption"
+        tone="muted"
+      >
+        <Flex as="span" align="center" gap={1}>
+          <Swatch
+            as="span"
+            paint="primary"
+            display="inline-block"
+            h={2}
+            w={2}
+          />
           {t("newBpi.table.currentBpi")}
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-amber-500" />
+        </Flex>
+        <Flex as="span" align="center" gap={1}>
+          <Swatch
+            as="span"
+            paint="warning"
+            display="inline-block"
+            h={2}
+            w={2}
+          />
           {t("newBpi.table.newBpi")}
-        </span>
+        </Flex>
         {userPoint && (
-          <span className="flex items-center gap-1">
+          <Flex as="span" align="center" gap={1}>
             {t("newBpi.chart.userPoint")}
-          </span>
+          </Flex>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 }

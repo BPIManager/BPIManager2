@@ -8,8 +8,9 @@ import type { SongHistoryResponse } from "@/types/songs/score";
 import { useScoreHistory } from "@/hooks/scores/useScoreLogs";
 import { useAllScoreHistory } from "@/hooks/allScores/useAllScoresHistory";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SongHistoryView from "./ui";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface SongHistoryTabProps {
   songId: number;
@@ -55,11 +56,18 @@ const SongHistoryTab = ({
     const patch = (groups: SongHistoryResponse | undefined) =>
       groups &&
       (Object.fromEntries(
-        Object.entries(groups).map(([v, rs]) => [v, rs.map((r) => (r.logId === logId ? { ...r, useOption } : r))]),
+        Object.entries(groups).map(([v, rs]) => [
+          v,
+          rs.map((r) => (r.logId === logId ? { ...r, useOption } : r)),
+        ]),
       ) as SongHistoryResponse);
     // 先に画面へ反映し、保存できなければ取り直す
     void mutate(patch, { revalidate: false });
-    const res = await saveUseOption(targetUserId, { logId, songDomain: isAllScores ? "allSongs" : "bpi", useOption }, fbUser);
+    const res = await saveUseOption(
+      targetUserId,
+      { logId, songDomain: isAllScores ? "allSongs" : "bpi", useOption },
+      fbUser,
+    );
     if (!res.ok) {
       toast.error(res.message ?? "使用オプションを保存できませんでした");
       void mutate();
@@ -75,9 +83,19 @@ const SongHistoryTab = ({
     );
   }, [historyGroups]);
 
-  if (isLoading) return <SectionLoader className="h-64" />;
+  if (isLoading)
+    return (
+      <Box asChild h={64}>
+        <SectionLoader />
+      </Box>
+    );
 
-  if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
+  if (isError)
+    return (
+      <Box asChild minH={64}>
+        <FetchErrorState error={isError} />
+      </Box>
+    );
 
   return (
     <SongHistoryView

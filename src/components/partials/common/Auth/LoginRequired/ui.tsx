@@ -1,8 +1,12 @@
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 import LoginPageBody from "@/components/partials/common/Auth/LoginPageBody";
-import { cn } from "@/lib/utils";
 import { LockIcon } from "lucide-react";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export const LoginRequiredCard = ({
   className,
@@ -19,58 +23,96 @@ export const LoginRequiredCard = ({
   const { t } = useTranslation();
   if (isModal) {
     const titleKey =
-      variant === "addAccount" ? "auth.addAccountTitle" : "auth.loginRequiredTitle";
+      variant === "addAccount"
+        ? "auth.addAccountTitle"
+        : "auth.loginRequiredTitle";
     const descKey =
-      variant === "addAccount" ? "auth.addAccountDesc" : "auth.loginRequiredModal";
+      variant === "addAccount"
+        ? "auth.addAccountDesc"
+        : "auth.loginRequiredModal";
     return (
-      <div
-        className={cn(
-          "relative flex flex-col items-center overflow-hidden rounded-xl border border-bpim-border bg-bpim-bg p-8 text-center",
-          className,
-        )}
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="xl"
+        position="relative"
+        direction="col"
+        align="center"
+        overflow="hidden"
+        textAlign="center"
+        className={className}
       >
-        <LockIcon
-          className="pointer-events-none absolute -right-2 -top-2 rotate-12 text-[120px] text-bpim-text/5"
-          aria-hidden="true"
-        />
+        <RoleWatermark icon={LockIcon} color="text-bpim-subtle" size="tilted" />
 
-        <div className="relative z-10 flex flex-col items-center gap-6">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/20 bg-bpim-primary/10 text-bpim-primary">
+        <Flex position="relative" z={10} direction="col" align="center" gap={6}>
+          <Surface
+            display="flex"
+            variant="accent"
+            shape="pill"
+            h={16}
+            w={16}
+            align="center"
+            justify="center"
+            tone="primary"
+          >
             <LockIcon size={32} />
-          </div>
+          </Surface>
 
-          <div className="flex flex-col gap-1">
-            <h3 className="text-lg font-bold text-bpim-text">{t(titleKey)}</h3>
-            <p className="max-w-70 text-sm text-bpim-muted">{t(descKey)}</p>
-          </div>
+          <Flex direction="col" gap={1}>
+            <Text as="h3" textStyle="title" tone="default">
+              {t(titleKey)}
+            </Text>
+            <Text as="p" maxW={70} textStyle="lead" tone="muted">
+              {t(descKey)}
+            </Text>
+          </Flex>
 
-          <div className="w-full min-w-70">
+          <Box w="full" minW={70}>
             <LoginButtons onSuccess={onSuccess} />
-          </div>
-        </div>
-      </div>
+          </Box>
+        </Flex>
+      </Surface>
     );
   }
   return (
-    <div
-      className={cn(
-        "rounded-2xl border border-bpim-border bg-bpim-bg p-6 shadow-xl",
-        className,
-      )}
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="xl"
+      direction="col"
+      gap={4}
+      className={className}
     >
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-bpim-primary/30 bg-bpim-primary/8 px-4 py-3 text-bpim-primary">
-        <LockIcon className="mt-0.5 h-4 w-4 shrink-0" />
-        <span className="text-sm font-bold">{t("auth.loginRequired")}</span>
-      </div>
+      <Surface
+        display="flex"
+        variant="accent"
+        padding="lg"
+        align="start"
+        gap={3}
+        tone="primary"
+      >
+        <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
+        <Text textStyle="heading">{t("auth.loginRequired")}</Text>
+      </Surface>
       <LoginPageBody />
-    </div>
+    </Surface>
   );
 };
 
 export const LoginRequiredBox = () => {
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto p-4">
-      <LoginRequiredCard className="w-full max-w-sm" />
-    </div>
+    <Flex
+      position="absolute"
+      inset={0}
+      z={50}
+      align="center"
+      justify="center"
+      overflowY="auto"
+      pad="lg"
+    >
+      <Box asChild w="full" maxW="sm">
+        <LoginRequiredCard />
+      </Box>
+    </Flex>
   );
 };

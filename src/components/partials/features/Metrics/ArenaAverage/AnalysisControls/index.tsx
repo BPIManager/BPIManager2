@@ -10,6 +10,11 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const AnalysisControls = ({
   version,
@@ -28,72 +33,69 @@ const AnalysisControls = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
-            Version
-          </span>
+    <DashCard padding="md">
+      <Grid cols={{ base: 1, sm: 3 }} gap={4}>
+        <FilterField
+          label={t("filter.label.version")}
+          htmlFor="arena-analysis-version"
+        >
           <Select value={version} onValueChange={onVersionChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-xs text-bpim-text focus:ring-blue-500">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
+            <Box asChild h={9} textStyle="body" tone="default">
+              <SelectTrigger id="arena-analysis-version">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
               {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
+                <Box asChild key={v.value} textStyle="body">
+                  <SelectItem value={v.value}>{v.label}</SelectItem>
+                </Box>
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </FilterField>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
-            {t("page.arenaAverage.rank")}
-          </span>
+        <FilterField
+          label={t("page.arenaAverage.rank")}
+          htmlFor="arena-analysis-rank"
+        >
           <Select value={rank} onValueChange={onRankChange}>
-            <SelectTrigger className="h-9 border-bpim-border bg-bpim-surface-2/60 text-sm font-bold text-bpim-text">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
+            <Box asChild h={9} textStyle="heading" tone="default">
+              <SelectTrigger id="arena-analysis-rank">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
               {A_RANKS.map((r) => (
-                <SelectItem key={r} value={r} className="text-sm font-bold">
-                  {r}
-                </SelectItem>
+                <Box asChild key={r} textStyle="heading">
+                  <SelectItem value={r}>{r}</SelectItem>
+                </Box>
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </FilterField>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] font-black tracking-widest text-bpim-muted uppercase px-1">
-            Level
-          </span>
-          <RadioGroup
-            value={level}
-            onValueChange={onLevelChange}
-            className="flex h-9 items-center gap-8"
-          >
-            {["11", "12"].map((lv) => (
-              <div key={lv} className="flex items-center gap-2">
-                <RadioGroupItem
-                  value={lv}
-                  id={`analysis-lv-${lv}`}
-                  className="border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`analysis-lv-${lv}`}
-                  className="cursor-pointer text-sm font-bold text-bpim-text"
-                >
-                  ☆{lv}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-        </div>
-      </div>
-    </div>
+        <FilterField label={t("filter.label.level")}>
+          <Flex asChild h={9} align="center" gap={8}>
+            <RadioGroup value={level} onValueChange={onLevelChange}>
+              {["11", "12"].map((lv) => (
+                <Flex key={lv} align="center" gap={2}>
+                  <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
+                  <Box
+                    asChild
+                    cursor="pointer"
+                    textStyle="heading"
+                    tone="default"
+                  >
+                    <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
+                  </Box>
+                </Flex>
+              ))}
+            </RadioGroup>
+          </Flex>
+        </FilterField>
+      </Grid>
+    </DashCard>
   );
 };
 

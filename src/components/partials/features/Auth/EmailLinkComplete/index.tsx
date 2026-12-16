@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { useRouter } from "next/router";
 import {
   applyActionCode,
@@ -19,6 +25,10 @@ import { PENDING_EMAIL_STORAGE_KEY } from "@/components/partials/modal/EmailLogi
 import { syncLinkedAccounts } from "@/services/swr/auth/linkedAccounts";
 import { normalizeEmail, isValidEmail } from "@/utils/common/email";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Intent = "login" | "link" | "change";
 type Phase = "processing" | "needEmail" | "done" | "error";
@@ -60,7 +70,9 @@ export default function EmailLinkComplete() {
   const startedRef = useRef(false);
   const [phase, setPhase] = useState<Phase>("processing");
   const [intent, setIntent] = useState<Intent>("login");
-  const [errorKey, setErrorKey] = useState<TranslationKey>("email.complete.error");
+  const [errorKey, setErrorKey] = useState<TranslationKey>(
+    "email.complete.error",
+  );
   const [emailInput, setEmailInput] = useState("");
 
   const fail = useCallback((key: TranslationKey) => {
@@ -96,7 +108,10 @@ export default function EmailLinkComplete() {
             try {
               await applyActionCode(auth, oobCode);
             } catch (error: unknown) {
-              if ((error as { code?: string }).code !== "auth/invalid-action-code") throw error;
+              if (
+                (error as { code?: string }).code !== "auth/invalid-action-code"
+              )
+                throw error;
             }
           }
           await auth.currentUser?.reload();
@@ -127,11 +142,17 @@ export default function EmailLinkComplete() {
         await finish();
       } catch (error: unknown) {
         const code = (error as { code?: string }).code ?? "";
-        if (code === "auth/email-already-in-use" || code === "auth/credential-already-in-use") {
+        if (
+          code === "auth/email-already-in-use" ||
+          code === "auth/credential-already-in-use"
+        ) {
           fail("email.complete.emailInUse");
         } else if (code === "auth/provider-already-linked") {
           fail("email.complete.alreadyLinked");
-        } else if (code.startsWith("auth/invalid-action-code") || code.startsWith("auth/expired-action-code")) {
+        } else if (
+          code.startsWith("auth/invalid-action-code") ||
+          code.startsWith("auth/expired-action-code")
+        ) {
           fail("email.complete.invalidLink");
         } else {
           console.error("Email link completion failed:", code);
@@ -175,49 +196,82 @@ export default function EmailLinkComplete() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 text-bpim-text">
-      <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl border border-bpim-border bg-bpim-surface p-6 text-center">
-        {phase === "processing" && (
-          <div className="flex flex-col items-center gap-3">
-            <LoadingSpinner size="lg" className="text-bpim-text" />
-            <p className="text-sm text-bpim-muted">{t("email.complete.processing")}</p>
-          </div>
-        )}
+    <Flex
+      minH="screen"
+      align="center"
+      justify="center"
+      padX="lg"
+      tone="default"
+    >
+      <Flex
+        asChild
+        maxW="sm"
+        direction="col"
+        align="center"
+        gap={4}
+        textAlign="center"
+      >
+        <DashCard padding="lg">
+          {phase === "processing" && (
+            <Flex direction="col" align="center" gap={3}>
+              <Box asChild tone="default">
+                <LoadingSpinner size="lg" />
+              </Box>
+              <Text as="p" textStyle="lead" tone="muted">
+                {t("email.complete.processing")}
+              </Text>
+            </Flex>
+          )}
 
-        {phase === "needEmail" && (
-          <form onSubmit={handleSubmitEmail} className="flex flex-col gap-4">
-            <p className="text-xs leading-relaxed text-bpim-muted">{t("email.complete.needEmail")}</p>
-            <Input
-              type="email"
-              autoComplete="email"
-              required
-              value={emailInput}
-              onChange={(e) => setEmailInput(e.target.value)}
-              className="h-10 bg-bpim-surface-2/60 border-bpim-border"
-            />
-            <Button type="submit" className="h-11 rounded-xl font-bold">
-              {t("email.modal.submit")}
-            </Button>
-          </form>
-        )}
+          {phase === "needEmail" && (
+            <Flex
+              as="form"
+              onSubmit={handleSubmitEmail}
+              direction="col"
+              gap={4}
+            >
+              <Text as="p" textStyle="body" prose tone="muted">
+                {t("email.complete.needEmail")}
+              </Text>
+              <Box asChild h={10}>
+                <Input
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                />
+              </Box>
+              <Box asChild h={11} textStyle="strong">
+                <Button type="submit">{t("email.modal.submit")}</Button>
+              </Box>
+            </Flex>
+          )}
 
-        {phase === "done" && (
-          <div className="flex flex-col items-center gap-3">
-            <CheckCircle2 className="h-10 w-10 text-bpim-success" />
-            <p className="text-sm font-bold text-bpim-success">{t(DONE_KEYS[intent])}</p>
-          </div>
-        )}
+          {phase === "done" && (
+            <Flex direction="col" align="center" gap={3}>
+              <Box as={CheckCircle2} h={10} w={10} tone="success" />
+              <Text as="p" textStyle="heading" tone="success">
+                {t(DONE_KEYS[intent])}
+              </Text>
+            </Flex>
+          )}
 
-        {phase === "error" && (
-          <div className="flex flex-col items-center gap-4">
-            <XCircle className="h-10 w-10 text-bpim-danger" />
-            <p className="text-sm font-bold text-bpim-danger">{t(errorKey)}</p>
-            <Button variant="outline" className="h-10 rounded-xl" onClick={() => router.replace("/")}>
-              {t("common.error.backHome")}
-            </Button>
-          </div>
-        )}
-      </div>
-    </div>
+          {phase === "error" && (
+            <Flex direction="col" align="center" gap={4}>
+              <Box as={XCircle} h={10} w={10} tone="danger" />
+              <Text as="p" textStyle="heading" tone="danger">
+                {t(errorKey)}
+              </Text>
+              <Box asChild h={10}>
+                <Button variant="outline" onClick={() => router.replace("/")}>
+                  {t("common.error.backHome")}
+                </Button>
+              </Box>
+            </Flex>
+          )}
+        </DashCard>
+      </Flex>
+    </Flex>
   );
 }

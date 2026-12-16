@@ -1,106 +1,329 @@
 import type { ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ChevronDown, ChevronRight, Dumbbell, Target } from "lucide-react";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import { Button } from "@/components/ui/button";
-import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
-import { RankText, VerdictBadge } from "../parts";
+import type {
+  ElementTendency,
+  ElementTendencyResponse,
+} from "@/types/stats/elementTendency";
+import { formatBpiGap } from "@/utils/stats/elementTendency";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import { RankText, SERIES, VerdictBadges, type Series } from "../parts";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
 
 /** 練習曲の一覧と、目標への追加 */
-export function SongListActions({ needsMoreScores, onPractice, onImport }: { needsMoreScores: boolean; onPractice: () => void; onImport?: () => void }) {
+export function SongListActions({
+  needsMoreScores,
+  onPractice,
+  onImport,
+}: {
+  needsMoreScores: boolean;
+  onPractice: () => void;
+  onImport?: () => void;
+}) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2">
-      {needsMoreScores && <p className="mr-auto text-xs text-bpim-muted">☆12のスコアが20曲以上になると、予想スコアが出ます</p>}
-      <Button size="sm" variant="outline" className="border-bpim-border font-bold" onClick={onPractice}>
-        <Dumbbell className="h-4 w-4" aria-hidden="true" />
-        練習曲一覧
-      </Button>
-      {onImport && (
-        <Button size="sm" className="font-bold" onClick={onImport}>
-          <Target className="h-4 w-4" aria-hidden="true" />
-          目標に追加
-        </Button>
+    <Flex wrap="wrap" align="center" justify="end" gap={2}>
+      {needsMoreScores && (
+        <Text as="p" mr="auto" textStyle="body" tone="muted">
+          ☆12のスコアが20曲以上になると、予想スコアが出ます
+        </Text>
       )}
-    </div>
+      <Box asChild textStyle="strong">
+        <Button size="sm" variant="outline" onClick={onPractice}>
+          <Box as={Dumbbell} h={4} w={4} aria-hidden="true" />
+          練習曲一覧
+        </Button>
+      </Box>
+      {onImport && (
+        <Box asChild textStyle="strong">
+          <Button size="sm" onClick={onImport}>
+            <Box as={Target} h={4} w={4} aria-hidden="true" />
+            目標に追加
+          </Button>
+        </Box>
+      )}
+    </Flex>
   );
 }
 
-function Stat({ label, children }: { label: string; children: ReactNode }) {
+function Stat({
+  label,
+  sub,
+  children,
+}: {
+  label: ReactNode;
+  /** 値の下に添える補足 */
+  sub?: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="text-xs text-bpim-muted">{label}</span>
-      <span className="flex items-center gap-1.5 text-base font-bold text-bpim-text">{children}</span>
-    </div>
+    <Flex minW={0} direction="col" gap={0.5}>
+      <Flex as="span" align="center" gap={1} textStyle="body" tone="muted">
+        {label}
+      </Flex>
+      <Flex as="span" align="center" gap={1.5} textStyle="title" tone="default">
+        {children}
+      </Flex>
+      {sub && (
+        <Text textStyle="body" tone="muted">
+          {sub}
+        </Text>
+      )}
+    </Flex>
+  );
+}
+
+/** 比較のときの、誰の値かを示す見出し */
+function SeriesLabel({ series, name }: { series: Series; name: string }) {
+  return (
+    <>
+      <Box
+        as={SERIES[series].icon}
+        h={3.5}
+        w={3.5}
+        shrink={0}
+        tone={SERIES[series].paint}
+        aria-hidden="true"
+      />
+      <Text truncate tone={SERIES[series].paint}>
+        {name}
+      </Text>
+      の eBPI
+    </>
   );
 }
 
 /** 押すと詳しく見られる値 */
-function StatButton({ onClick, ...stat }: { label: string; children: ReactNode; onClick: () => void }) {
+function StatButton({
+  onClick,
+  ...stat
+}: {
+  label: ReactNode;
+  sub?: ReactNode;
+  children: ReactNode;
+  onClick: () => void;
+}) {
   return (
-    <button
+    <Surface
+      as="button"
       type="button"
       onClick={onClick}
-      className="flex items-center justify-between gap-2 rounded-lg bg-bpim-surface-2 px-3 py-2 text-left transition-colors hover:bg-bpim-overlay focus-visible:outline-2 focus-visible:outline-bpim-primary"
+      variant="tint"
+      padding="sm"
+      interactive
+      display="flex"
+      align="center"
+      justify="between"
+      gap={2}
+      textAlign="left"
     >
       <Stat {...stat} />
-      <ChevronRight className="h-4 w-4 shrink-0 text-bpim-muted" aria-hidden="true" />
-    </button>
+      <Box
+        as={ChevronRight}
+        h={4}
+        w={4}
+        shrink={0}
+        tone="muted"
+        aria-hidden="true"
+      />
+    </Surface>
+  );
+}
+
+/** 比べる相手の同じ傾向 */
+export interface TendencyDetailRival {
+  tendency: ElementTendency;
+  name: string;
+}
+
+/** 自分と相手の eBPI・その差・自分の順位 */
+function CompareStats({
+  tendency,
+  rival,
+  onRanking,
+  onContribution,
+}: {
+  tendency: ElementTendency;
+  rival: TendencyDetailRival;
+  onRanking: () => void;
+  onContribution: () => void;
+}) {
+  const { t } = useTranslation();
+  const r = rival.tendency;
+  const played = (e: ElementTendency) => `${e.playedCount}/${e.songCount}曲`;
+  const diff =
+    tendency.playedCount > 0 && r.playedCount > 0
+      ? tendency.totalBpi - r.totalBpi
+      : null;
+  const myLabel = <SeriesLabel series="me" name={t("page.rival.me")} />;
+  return (
+    <Grid
+      flex={1}
+      cols={{ base: 2, "@3xl": 4 }}
+      align="center"
+      gap={4}
+      pad="lg"
+    >
+      {tendency.playedCount === 0 ? (
+        <Stat label={myLabel} sub={played(tendency)}>
+          -
+        </Stat>
+      ) : (
+        <StatButton
+          label={myLabel}
+          sub={played(tendency)}
+          onClick={onContribution}
+        >
+          <Text numeric>{tendency.totalBpi.toFixed(2)}</Text>
+        </StatButton>
+      )}
+      <Box padX="md">
+        <Stat
+          label={<SeriesLabel series="rival" name={rival.name} />}
+          sub={played(r)}
+        >
+          <Text numeric>{r.playedCount > 0 ? r.totalBpi.toFixed(2) : "-"}</Text>
+        </Stat>
+      </Box>
+      <Box padX="md">
+        <Stat label="差">
+          <Text
+            numeric
+            tone={diff === null ? "muted" : diff >= 0 ? "success" : "danger"}
+          >
+            {diff === null ? "-" : formatBpiGap(diff)}
+          </Text>
+        </Stat>
+      </Box>
+      {tendency.rank === null ? (
+        <Stat label="順位">-</Stat>
+      ) : (
+        <StatButton label="順位" onClick={onRanking}>
+          <RankText rank={tendency.rank} total={tendency.total} />
+        </StatButton>
+      )}
+    </Grid>
   );
 }
 
 interface TendencyDetailViewProps {
   data: ElementTendencyResponse;
   element: ElementId;
+  /** 渡すと、相手の同じ傾向と並べて比べる */
+  rival?: TendencyDetailRival;
   onRanking: () => void;
   onContribution: () => void;
   onPick: () => void;
 }
 
-function TendencyDetailView({ data, element, onRanking, onContribution, onPick }: TendencyDetailViewProps) {
+function TendencyDetailView({
+  data,
+  element,
+  rival,
+  onRanking,
+  onContribution,
+  onPick,
+}: TendencyDetailViewProps) {
   const tendency = data.elements.find((e) => e.element === element);
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
-    <section className="@container rounded-2xl border border-bpim-border bg-bpim-surface">
-      <div className="flex flex-col @3xl:flex-row @3xl:items-stretch">
-        <button
-          type="button"
-          onClick={onPick}
-          aria-haspopup="dialog"
-          className="element-preview-host flex items-center gap-4 rounded-t-2xl p-4 text-left transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary @3xl:rounded-l-2xl @3xl:rounded-tr-none"
+    <Box asChild container>
+      <DashCard padding="none" as="section">
+        <Flex
+          direction={{ base: "col", "@3xl": "row" }}
+          align={{ "@3xl": "stretch" }}
+          rule="betweenFlip"
         >
-          <ElementPreview element={element} className="h-20" />
-          <div className="flex flex-col items-start gap-1.5">
-            <span className="flex items-center gap-1 text-base font-bold text-bpim-text">
-              {ELEMENT_LABELS[element]}
-              <ChevronDown className="h-4 w-4 text-bpim-muted" aria-hidden="true" />
-            </span>
-            <VerdictBadge verdict={verdict} />
-          </div>
-        </button>
-        <div className="grid flex-1 grid-cols-2 items-center gap-4 border-t border-bpim-border p-4 @3xl:grid-cols-3 @3xl:border-t-0 @3xl:border-l @3xl:px-6">
-          {playedCount === 0 ? (
-            <Stat label="eBPI">-</Stat>
+          <Surface
+            as="button"
+            type="button"
+            onClick={onPick}
+            aria-haspopup="dialog"
+            variant="ghost"
+            padding="lg"
+            interactive
+            display="flex"
+            align="center"
+            gap={4}
+            textAlign="left"
+          >
+            <Box asChild h={20}>
+              <ElementPreview element={element} />
+            </Box>
+            <Flex direction="col" align="start" gap={1.5}>
+              <Flex
+                as="span"
+                align="center"
+                gap={1}
+                textStyle="title"
+                tone="default"
+              >
+                {ELEMENT_LABELS[element]}
+                <Box
+                  as={ChevronDown}
+                  h={4}
+                  w={4}
+                  tone="muted"
+                  aria-hidden="true"
+                />
+              </Flex>
+              <VerdictBadges
+                verdict={verdict}
+                rival={
+                  rival && {
+                    verdict: rival.tendency.verdict,
+                    name: rival.name,
+                  }
+                }
+              />
+            </Flex>
+          </Surface>
+          {rival ? (
+            <CompareStats
+              tendency={tendency}
+              rival={rival}
+              onRanking={onRanking}
+              onContribution={onContribution}
+            />
           ) : (
-            <StatButton label="eBPI" onClick={onContribution}>
-              <span className="font-mono">{totalBpi.toFixed(2)}</span>
-            </StatButton>
+            <Grid
+              flex={1}
+              cols={{ base: 2, "@3xl": 3 }}
+              align="center"
+              gap={4}
+              pad="lg"
+            >
+              {playedCount === 0 ? (
+                <Stat label="eBPI">-</Stat>
+              ) : (
+                <StatButton label="eBPI" onClick={onContribution}>
+                  <Text numeric>{totalBpi.toFixed(2)}</Text>
+                </StatButton>
+              )}
+              {rank === null ? (
+                <Stat label="順位">-</Stat>
+              ) : (
+                <StatButton label="順位" onClick={onRanking}>
+                  <RankText rank={rank} total={total} />
+                </StatButton>
+              )}
+              <Box padX="md">
+                <Stat label="プレー済み">
+                  {playedCount}/{songCount}曲
+                </Stat>
+              </Box>
+            </Grid>
           )}
-          {rank === null ? (
-            <Stat label="順位">-</Stat>
-          ) : (
-            <StatButton label="順位" onClick={onRanking}>
-              <RankText rank={rank} total={total} />
-            </StatButton>
-          )}
-          <div className="px-3">
-            <Stat label="プレー済み">
-              {playedCount}/{songCount}曲
-            </Stat>
-          </div>
-        </div>
-      </div>
-    </section>
+        </Flex>
+      </DashCard>
+    </Box>
   );
 }
 

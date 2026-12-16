@@ -6,11 +6,11 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import NearLoseList from "./NearLose";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { HelpTooltip } from "@/components/ui/tooltip";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { invalidateDashboardRankingCache } from "@/hooks/stats/dashboardRankingCache";
 import { Settings2 } from "lucide-react";
@@ -19,55 +19,63 @@ import { useRankingTabs } from "@/hooks/dashboard/useRankingTabs";
 import { isSavedTabKey } from "@/lib/dashboard/rankingTabs";
 import SavedComparisonPanel from "./SavedComparison";
 import TabSettingsDialog from "./TabSettings";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import { HelpSection } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const RankingCardHelpContent = () => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.mechanismTitle")}
-        </p>
+    <Flex direction="col" gap={3}>
+      <HelpSection title={t("dashboard.ranking.help.mechanismTitle")}>
         <p>
           {t("dashboard.ranking.help.mechanismBefore")}
-          <span className="text-bpim-primary font-bold">{t("dashboard.ranking.help.mechanismBpiLabel")}</span>
+          <Text textStyle="strong" tone="primary">
+            {t("dashboard.ranking.help.mechanismBpiLabel")}
+          </Text>
           {t("dashboard.ranking.help.mechanismMiddle")}
-          <span className="text-bpim-warning font-bold">{t("dashboard.ranking.help.mechanismHighlight")}</span>
+          <Text textStyle="strong" tone="warning">
+            {t("dashboard.ranking.help.mechanismHighlight")}
+          </Text>
           {t("dashboard.ranking.help.mechanismAfter")}
         </p>
-      </section>
+      </HelpSection>
 
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.tabsTitle")}
-        </p>
-        <ul className="space-y-2">
+      <HelpSection title={t("dashboard.ranking.help.tabsTitle")}>
+        <Flex as="ul" direction="col" gap={2}>
           <li>
-            <span className="font-bold">{t("dashboard.ranking.help.weaponsLabel")}</span>
+            <Text textStyle="strong">
+              {t("dashboard.ranking.help.weaponsLabel")}
+            </Text>
             ：{t("dashboard.ranking.help.weaponsDesc")}
           </li>
           <li>
-            <span className="font-bold">{t("dashboard.ranking.help.potentialLabel")}</span>
+            <Text textStyle="strong">
+              {t("dashboard.ranking.help.potentialLabel")}
+            </Text>
             ：{t("dashboard.ranking.help.potentialDesc")}
           </li>
-        </ul>
-      </section>
+        </Flex>
+      </HelpSection>
 
-      <section>
-        <p className="font-bold text-bpim-primary border-b border-bpim-primary/30 mb-1">
-          {t("dashboard.ranking.help.nTitle")}
-        </p>
+      <HelpSection title={t("dashboard.ranking.help.nTitle")}>
         <p>
           {t("dashboard.ranking.help.nBefore")}
-          <span className="font-bold">{t("dashboard.ranking.help.nHighlight")}</span>
+          <Text textStyle="strong">
+            {t("dashboard.ranking.help.nHighlight")}
+          </Text>
           {t("dashboard.ranking.help.nAfter")}
         </p>
-      </section>
+      </HelpSection>
 
-      <section className="bg-bpim-overlay/40 p-2 rounded text-[10px]">
+      <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.ranking.help.note")}</p>
-      </section>
-    </div>
+      </Surface>
+    </Flex>
   );
 };
 
@@ -145,129 +153,132 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
   };
 
   return (
-    <DashCard className="flex flex-col p-0 overflow-hidden border border-bpim-border">
-      <Tabs value={activeTab} onValueChange={setTab} className="flex flex-col w-full">
-        <div className="flex items-stretch">
-          <div className="min-w-0 flex-1">
-            {visibleTabs.length > 0 && (
-              <AppTabsGroup
-                visual="minimal"
-                listClassName="overflow-x-auto"
-                tabs={visibleTabs.map((e) => ({
-                  value: e.key,
-                  label: tabLabel(e.key),
-                }))}
-              />
-            )}
-          </div>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="m-1 shrink-0 text-bpim-muted hover:text-bpim-text"
-            onClick={() => setIsSettingsOpen(true)}
-            disabled={tabsLoading}
-            aria-label={t("dashboard.ranking.settings.open")}
-            title={t("dashboard.ranking.settings.open")}
-          >
-            <Settings2 />
-          </Button>
-        </div>
+    <Flex asChild direction="col" overflow="hidden">
+      <DashCard padding="none">
+        <Flex asChild direction="col" gap={0} w="full">
+          <Tabs value={activeTab} onValueChange={setTab}>
+            <Flex align="stretch">
+              <Box minW={0} flex={1}>
+                {visibleTabs.length > 0 && (
+                  <AppTabsGroup
+                    visual="minimal"
+                    listClassName="overflow-x-auto"
+                    tabs={visibleTabs.map((e) => ({
+                      value: e.key,
+                      label: tabLabel(e.key),
+                    }))}
+                  />
+                )}
+              </Box>
+              <Box asChild m={1} shrink={0} tone="muted">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => setIsSettingsOpen(true)}
+                  disabled={tabsLoading}
+                  aria-label={t("dashboard.ranking.settings.open")}
+                  title={t("dashboard.ranking.settings.open")}
+                >
+                  <Settings2 />
+                </Button>
+              </Box>
+            </Flex>
 
-        {(activeTab === "weapons" || activeTab === "potential") && (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-bpim-border bg-bpim-surface-1">
-            <span className="text-[10px] font-bold text-bpim-subtle">
-              {t("dashboard.ranking.neighbor")}
-            </span>
-            {NEIGHBOR_OPTIONS.map((opt) => (
-              <button
-                key={opt}
-                onClick={() => setNeighborN(opt)}
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded transition-colors ${
-                  neighborN === opt
-                    ? "bg-bpim-primary text-white"
-                    : "text-bpim-muted hover:text-bpim-text"
-                }`}
+            {(activeTab === "weapons" || activeTab === "potential") && (
+              <Surface
+                display="flex"
+                variant="listHeader"
+                padX="md"
+                padY="sm"
+                align="center"
+                gap={1.5}
               >
-                {opt}{t("dashboard.ranking.neighborUnit")}
-              </button>
-            ))}
-            <div className="ml-auto">
-              <HelpTooltip align="right"><RankingCardHelpContent /></HelpTooltip>
-            </div>
-          </div>
+                <Text textStyle="label" tone="subtle">
+                  {t("dashboard.ranking.neighbor")}
+                </Text>
+                <SegmentedControl
+                  size="xs"
+                  label={t("dashboard.ranking.neighbor")}
+                  value={neighborN}
+                  onChange={setNeighborN}
+                  options={NEIGHBOR_OPTIONS.map((opt) => ({
+                    value: opt,
+                    label: `${opt}${t("dashboard.ranking.neighborUnit")}`,
+                  }))}
+                />
+                <Box ml="auto">
+                  <HelpTooltip align="right">
+                    <RankingCardHelpContent />
+                  </HelpTooltip>
+                </Box>
+              </Surface>
+            )}
+
+            <Box flex={1} overflowY="auto" h={112.5}>
+              <TabsContent value="weapons">
+                <NeighborInfiniteList
+                  userId={userId}
+                  type="weapons"
+                  n={neighborN}
+                  onSelect={handleSongSelect}
+                />
+              </TabsContent>
+              <TabsContent value="potential">
+                <NeighborInfiniteList
+                  userId={userId}
+                  type="potential"
+                  n={neighborN}
+                  onSelect={handleSongSelect}
+                />
+              </TabsContent>
+              <TabsContent value="nearLose">
+                <NearLoseList userId={userId} onSelect={handleSongSelect} />
+              </TabsContent>
+              {visibleTabs
+                .filter((e) => isSavedTabKey(e.key))
+                .map((e) => (
+                  <Box asChild key={e.key}>
+                    <TabsContent value={e.key}>
+                      <SavedComparisonPanel
+                        target={e.comparison?.targets[e.targetIndex]}
+                        onSelect={handleSongSelect}
+                      />
+                    </TabsContent>
+                  </Box>
+                ))}
+              {visibleTabs.length === 0 && (
+                <EmptyState
+                  size="compact"
+                  title={t("dashboard.ranking.noTabs")}
+                />
+              )}
+            </Box>
+          </Tabs>
+        </Flex>
+
+        {isSettingsOpen && (
+          <TabSettingsDialog
+            isOpen
+            entries={entries}
+            onSave={save}
+            onClose={() => setIsSettingsOpen(false)}
+          />
         )}
 
-        <div className="flex-1 overflow-y-auto custom-scrollbar h-112.5">
-          <TabsContent
-            value="weapons"
-            className="m-0 p-0 focus-visible:outline-none"
-          >
-            <NeighborInfiniteList
-              userId={userId}
-              type="weapons"
-              n={neighborN}
-              onSelect={handleSongSelect}
-            />
-          </TabsContent>
-          <TabsContent
-            value="potential"
-            className="m-0 p-0 focus-visible:outline-none"
-          >
-            <NeighborInfiniteList
-              userId={userId}
-              type="potential"
-              n={neighborN}
-              onSelect={handleSongSelect}
-            />
-          </TabsContent>
-          <TabsContent
-            value="nearLose"
-            className="m-0 p-0 focus-visible:outline-none"
-          >
-            <NearLoseList userId={userId} onSelect={handleSongSelect} />
-          </TabsContent>
-          {visibleTabs.filter((e) => isSavedTabKey(e.key)).map((e) => (
-            <TabsContent
-              key={e.key}
-              value={e.key}
-              className="m-0 p-0 focus-visible:outline-none"
-            >
-              <SavedComparisonPanel
-                target={e.comparison?.targets[e.targetIndex]}
-                onSelect={handleSongSelect}
-              />
-            </TabsContent>
-          ))}
-          {visibleTabs.length === 0 && (
-            <p className="p-6 text-center text-sm text-bpim-muted">
-              {t("dashboard.ranking.noTabs")}
-            </p>
-          )}
-        </div>
-      </Tabs>
-
-      {isSettingsOpen && (
-        <TabSettingsDialog
-          isOpen
-          entries={entries}
-          onSave={save}
-          onClose={() => setIsSettingsOpen(false)}
-        />
-      )}
-
-      {isDetailOpen && selectedSong && (
-        <SongDetailView
-          song={selectedSong}
-          isOpen={isDetailOpen}
-          onClose={() => setIsDetailOpen(false)}
-          defaultTab={activeTab === "nearLose" ? "rivals" : "stats"}
-          userId={userId}
-          version={version}
-          songDomain="bpi"
-          onSaved={() => invalidateDashboardRankingCache(userId)}
-        />
-      )}
-    </DashCard>
+        {isDetailOpen && selectedSong && (
+          <SongDetailView
+            song={selectedSong}
+            isOpen={isDetailOpen}
+            onClose={() => setIsDetailOpen(false)}
+            defaultTab={activeTab === "nearLose" ? "rivals" : "stats"}
+            userId={userId}
+            version={version}
+            songDomain="bpi"
+            onSaved={() => invalidateDashboardRankingCache(userId)}
+          />
+        )}
+      </DashCard>
+    </Flex>
   );
 };
 

@@ -18,10 +18,18 @@ import TopRankersRanking from "./TopRankersRanking";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useUser } from "@/contexts/users/UserContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import GlobalRankingContainerSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
 
@@ -80,10 +88,8 @@ const GlobalRankingContainer = () => {
     version,
   );
   // 自前でデータ取得するカテゴリ（グローバルランキングAPIは叩かない）
-  const hasOwnData =
-    isSongsCategory || isTowerCategory || isTopRankersCategory;
-  const isRadarCategory =
-    category !== "totalBpi" && !hasOwnData;
+  const hasOwnData = isSongsCategory || isTowerCategory || isTopRankersCategory;
+  const isRadarCategory = category !== "totalBpi" && !hasOwnData;
   const isLatestVersion = version === latestVersion;
   const isTotalBpiCategory = category === "totalBpi";
 
@@ -239,89 +245,99 @@ const GlobalRankingContainer = () => {
         description={t("page.ranking.desc")}
       />
       <PageContainer>
-        <RankingFilters
-          version={{ value: version, onChange: handleVersionChange }}
-          category={{
-            value: category,
-            onChange: handleCategoryChange,
-            options: radarCategories,
-            isLatestVersion,
-            hasTopRankers,
-          }}
-          areaArenaFilter={
-            isTotalBpiCategory
-              ? {
-                  area: filterArea,
-                  onAreaChange: handleAreaChange,
-                  arenaClass: filterArenaClass,
-                  onArenaClassChange: handleArenaClassChange,
-                }
-              : undefined
-          }
-        />
+        <Flex direction="col" gap={4}>
+          <RankingFilters
+            version={{ value: version, onChange: handleVersionChange }}
+            category={{
+              value: category,
+              onChange: handleCategoryChange,
+              options: radarCategories,
+              isLatestVersion,
+              hasTopRankers,
+            }}
+            areaArenaFilter={
+              isTotalBpiCategory
+                ? {
+                    area: filterArea,
+                    onAreaChange: handleAreaChange,
+                    arenaClass: filterArenaClass,
+                    onArenaClassChange: handleArenaClassChange,
+                  }
+                : undefined
+            }
+          />
 
-        {isTopRankersCategory ? (
-          <TopRankersRanking version={version} />
-        ) : isTowerCategory ? (
-          <TowerRanking version={version} />
-        ) : isSongsCategory ? (
-          <>
-            <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span>{t("ranking.songs.delayNotice")}</span>
-            </div>
-            <SongRankingList version={version} />
-          </>
-        ) : (
-          <>
-            {isRadarCategory && isLatestVersion && (
-              <div className="mb-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                <span>{t("ranking.radar.delayNotice")}</span>
-              </div>
-            )}
+          {isTopRankersCategory ? (
+            <TopRankersRanking version={version} />
+          ) : isTowerCategory ? (
+            <TowerRanking version={version} />
+          ) : isSongsCategory ? (
+            <Flex direction="col" gap={4}>
+              <Notice tone="warning" icon={Info}>
+                {t("ranking.songs.delayNotice")}
+              </Notice>
+              <SongRankingList version={version} />
+            </Flex>
+          ) : (
+            <Flex direction="col" gap={4}>
+              {isRadarCategory && isLatestVersion && (
+                <Notice tone="warning" icon={Info}>
+                  {t("ranking.radar.delayNotice")}
+                </Notice>
+              )}
 
-            {selfRank > 0 && (
-              <div className="rounded-xl border border-bpim-muted/20 bg-bpim-overlay/40 p-4 shadow-sm mb-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-md text-bpim-muted">
-                      {t("ranking.selfRank.outOf")}{totalCount}{t("ranking.selfRank.people")}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-xs text-bpim-muted">{t("ranking.selfRank.label")}</span>
-                    <div className="font-mono text-xl font-bold text-bpim-text">
-                      <span className="text-bpim-primary">{selfRank}</span>
-                      <span className="ml-0.5 text-sm">{t("ranking.selfRank.suffix")}</span>
+              {selfRank > 0 && (
+                <Surface padding="lg">
+                  <Flex align="center" justify="between">
+                    <div>
+                      <Text as="p" tone="muted">
+                        {t("ranking.selfRank.outOf")}
+                        {totalCount}
+                        {t("ranking.selfRank.people")}
+                      </Text>
                     </div>
-                  </div>
-                </div>
-              </div>
-            )}
+                    <Box textAlign="right">
+                      <Text textStyle="body" tone="muted">
+                        {t("ranking.selfRank.label")}
+                      </Text>
+                      <Box textStyle="display" numeric tone="default">
+                        <Text tone="primary">{selfRank}</Text>
+                        <Text ml={0.5} textStyle="lead">
+                          {t("ranking.selfRank.suffix")}
+                        </Text>
+                      </Box>
+                    </Box>
+                  </Flex>
+                </Surface>
+              )}
 
-            <List
-              listRef={listRef}
-              rowComponent={VirtualRow}
-              rowCount={rowProps.rankings.length}
-              rowHeight={ITEM_SIZE}
-              rowProps={rowProps}
-              defaultHeight={500}
-              overscanCount={5}
-              className="rounded-xl border border-bpim-border"
-              style={{ height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`, minHeight: "350px" }}
-            />
+              <Surface asChild variant="outline" shape="card">
+                <List
+                  listRef={listRef}
+                  rowComponent={VirtualRow}
+                  rowCount={rowProps.rankings.length}
+                  rowHeight={ITEM_SIZE}
+                  rowProps={rowProps}
+                  defaultHeight={500}
+                  overscanCount={5}
+                  style={{
+                    height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
+                    minHeight: "350px",
+                  }}
+                />
+              </Surface>
 
-            {selectedUserId && (
-              <RivalComparisonModal
-                rivalId={selectedUserId}
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                viewerRadar={viewerRadar}
-              />
-            )}
-          </>
-        )}
+              {selectedUserId && (
+                <RivalComparisonModal
+                  rivalId={selectedUserId}
+                  isOpen={isModalOpen}
+                  onClose={() => setIsModalOpen(false)}
+                  viewerRadar={viewerRadar}
+                />
+              )}
+            </Flex>
+          )}
+        </Flex>
       </PageContainer>
     </>
   );

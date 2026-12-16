@@ -1,14 +1,16 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useApiKey } from "@/hooks/users/useAPIKey";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { toast } from "sonner";
-import { Key, Copy, RefreshCw } from "lucide-react";
+import { Key, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import CopyField from "@/components/ui/complex/form/copy-field/copy-field";
 
 export default function ApiKeyUi() {
   const { keyInfo, generate, isLoading } = useApiKey();
@@ -44,55 +46,41 @@ export default function ApiKeyUi() {
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg p-6 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Key className="h-4 w-4" />
-          <span className="font-bold">{t("settings.apiKey.title")}</span>
-        </div>
-        <p className="text-sm text-bpim-muted">
-          {t("settings.apiKey.desc")}
-        </p>
-      </div>
-
-      <div className="flex w-full flex-col gap-2 md:w-auto">
-        <div className="flex w-full items-center md:w-112.5">
-          <Input
+    <SettingRow
+      icon={Key}
+      title={t("settings.apiKey.title")}
+      description={t("settings.apiKey.desc")}
+    >
+      <Flex w={{ base: "full", md: "auto" }} direction="col" gap={2}>
+        <Flex w={{ base: "full", md: 112.5 }} align="center">
+          <CopyField
             value={rawKey || keyInfo?.key || ""}
-            placeholder={isLoading ? "Loading..." : t("settings.apiKey.notIssued")}
-            readOnly
-            className="h-9 flex-1 rounded-r-none border-bpim-border bg-bpim-bg/40 font-mono text-xs focus-visible:ring-0"
+            placeholder={
+              isLoading ? "Loading..." : t("settings.apiKey.notIssued")
+            }
+            onCopy={rawKey || keyInfo?.exists ? copyToClipboard : undefined}
+            actionDisabled={isLoading}
+            onAction={handleGenerateClick}
+            action={
+              isLoading ? (
+                <LoadingSpinner size="sm" />
+              ) : keyInfo?.exists ? (
+                <>
+                  <RefreshCw aria-hidden />
+                  {t("settings.apiKey.reissue")}
+                </>
+              ) : (
+                t("settings.apiKey.issue")
+              )
+            }
           />
-          {(rawKey || keyInfo?.exists) && (
-            <Button
-              variant="secondary"
-              className="h-9 rounded-none border-y border-bpim-border px-3 hover:bg-bpim-overlay"
-              onClick={copyToClipboard}
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
-          )}
-          <Button
-            className="h-9 rounded-l-none px-6 font-bold"
-            disabled={isLoading}
-            onClick={handleGenerateClick}
-          >
-            {isLoading ? (
-              <LoadingSpinner size="sm" />
-            ) : keyInfo?.exists ? (
-              <RefreshCw className="mr-1 h-3 w-3" />
-            ) : (
-              t("settings.apiKey.issue")
-            )}
-            {keyInfo?.exists && t("settings.apiKey.reissue")}
-          </Button>
-        </div>
+        </Flex>
         {rawKey && (
-          <p className="text-[10px] font-bold text-bpim-warning">
+          <Text as="p" textStyle="label" tone="warning">
             {t("settings.apiKey.warning")}
-          </p>
+          </Text>
         )}
-      </div>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}
@@ -104,6 +92,6 @@ export default function ApiKeyUi() {
         confirmLabel={t("common.reissue")}
         isDestructive
       />
-    </div>
+    </SettingRow>
   );
 }

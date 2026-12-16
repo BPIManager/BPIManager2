@@ -7,12 +7,14 @@ import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { useRivalAnalysis } from "@/hooks/social/useRivalAnalysis";
 import BpiScatterChart from "@/components/partials/common/Charts/BpiScatterChart";
-import StatCard from "@/components/partials/common/Metrics/StatCard";
 import RadarCategoryFilter from "@/components/partials/common/Metrics/RadarCategoryFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SongFilter, { type DifficultyName } from "./SongFilter";
 import DiffRankingList from "./DiffRankingList";
 import CategoryBpiComparison from "./CategoryBpiComparison";
+import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -90,7 +92,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
   const label = rivalName ?? t("rivals.analysis.rival");
 
   return (
-    <div className="flex flex-col gap-6 p-4">
+    <Flex direction="col" gap={6} pad="lg">
       <SongFilter
         selectedLevels={selectedLevels}
         selectedDifficulties={selectedDifficulties}
@@ -103,33 +105,33 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         idPrefix="rival-cat"
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard
+      <Grid cols={{ base: 1, sm: 3 }} gap={3}>
+        <StatTile
           label={t("rivals.analysis.winCount")}
           value={songs ? String(winCount) : "-"}
-          accent="text-green-400"
+          tone="success"
         />
-        <StatCard
+        <StatTile
           label={t("rivals.analysis.lossCount")}
           value={songs ? String(lossCount) : "-"}
-          accent="text-red-400"
+          tone="danger"
         />
-        <StatCard
+        <StatTile
           label={t("rivals.analysis.avgBpiDiff")}
           value={
             avgBpiDiff !== null
               ? `${avgBpiDiff >= 0 ? "+" : ""}${avgBpiDiff.toFixed(2)}`
               : "-"
           }
-          accent={
+          tone={
             avgBpiDiff === null
-              ? undefined
+              ? "default"
               : avgBpiDiff >= 0
-                ? "text-green-400"
-                : "text-red-400"
+                ? "success"
+                : "danger"
           }
         />
-      </div>
+      </Grid>
 
       <BpiScatterChart
         rank={label}
@@ -143,7 +145,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         userLoading={songs === undefined}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Grid cols={{ base: 1, lg: 2 }} gap={6}>
         <DiffRankingList
           title={tFormat("rivals.analysis.topWins", { count: topWins.length })}
           items={topWins}
@@ -157,10 +159,10 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
           items={topLosses}
           isWin={false}
         />
-      </div>
+      </Grid>
 
       <CategoryBpiComparison stats={categoryStats} rivalName={label} />
-    </div>
+    </Flex>
   );
 };
 

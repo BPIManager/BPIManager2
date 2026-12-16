@@ -3,18 +3,12 @@
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
-import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import {
   useFollowRequests,
   type PendingFollowRequest,
@@ -26,6 +20,11 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteSection from "@/components/partials/modal/AccountSettings/followInvite";
 import { PermissionRow } from "./ui";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Tab = "pending" | "approved";
 
@@ -100,23 +99,16 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
 
   return (
     <>
-      <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="flex max-h-[85vh] flex-col gap-0 overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 sm:max-w-lg">
-          <DialogHeader className="shrink-0 gap-1 border-b border-bpim-border px-6 py-4">
-            <DialogTitle className="flex items-center gap-2 text-lg font-bold text-bpim-text">
-              <ShieldCheck className="h-5 w-5 text-bpim-muted" />
-              {t("viewPermissions.title")}
-            </DialogTitle>
-            <DialogDescription className="text-xs text-bpim-muted">
-              {t("viewPermissions.desc")}
-            </DialogDescription>
-          </DialogHeader>
-
-          <Tabs
-            value={tab}
-            onValueChange={(v) => setTab(v as Tab)}
-            className="flex min-h-0 flex-1 flex-col gap-3 p-4"
-          >
+      <ResponsiveSheet
+        size="lg"
+        open={isOpen}
+        onOpenChange={(open) => !open && onClose()}
+        icon={<Box as={ShieldCheck} h={5} w={5} tone="muted" />}
+        title={t("viewPermissions.title")}
+        description={t("viewPermissions.desc")}
+      >
+        <Flex asChild minH={0} flex={1} direction="col" gap={3} pad="lg">
+          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
             <AppTabsGroup
               visual="flat"
               tabs={[
@@ -130,28 +122,30 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 },
               ]}
             />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("viewPermissions.search")}
-              className="h-9 border-bpim-border bg-bpim-bg text-bpim-text"
-            />
+            <Box asChild h={9} tone="default">
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t("viewPermissions.search")}
+              />
+            </Box>
 
-            <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-bpim-border">
+            <Surface variant="outline" minH={0} flex={1} overflowY="auto">
               {tab === "pending" ? (
                 pending.length === 0 ? (
                   search.trim() === "" ? (
                     // 承認待ちが無いときは、リクエストの受け口である招待URLをその場で確認・発行できるようにする
-                    <div className="flex flex-col gap-3 p-4">
-                      <p className="text-sm text-bpim-muted">
+                    <Flex direction="col" gap={3} pad="lg">
+                      <Text as="p" textStyle="lead" tone="muted">
                         {t("viewPermissions.empty.pendingInvite")}
-                      </p>
+                      </Text>
                       <FollowInviteSection />
-                    </div>
+                    </Flex>
                   ) : (
-                    <p className="p-6 text-center text-sm text-bpim-muted">
-                      {t("viewPermissions.empty.pending")}
-                    </p>
+                    <EmptyState
+                      size="compact"
+                      title={t("viewPermissions.empty.pending")}
+                    />
                   )
                 ) : (
                   pending.map((r) => (
@@ -162,30 +156,30 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       date={r.createdAt}
                       actions={
                         <>
-                          <Button
-                            size="sm"
-                            className="h-7 px-3 text-xs"
-                            onClick={() => handleApprove(r)}
-                          >
-                            {t("notifications.requests.approve")}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 px-3 text-xs"
-                            onClick={() => handleReject(r)}
-                          >
-                            {t("notifications.requests.reject")}
-                          </Button>
+                          <Box asChild h={7} textStyle="body">
+                            <Button size="sm" onClick={() => handleApprove(r)}>
+                              {t("notifications.requests.approve")}
+                            </Button>
+                          </Box>
+                          <Box asChild h={7} textStyle="body">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleReject(r)}
+                            >
+                              {t("notifications.requests.reject")}
+                            </Button>
+                          </Box>
                         </>
                       }
                     />
                   ))
                 )
               ) : approvedList.length === 0 ? (
-                <p className="p-6 text-center text-sm text-bpim-muted">
-                  {t("viewPermissions.empty.approved")}
-                </p>
+                <EmptyState
+                  size="compact"
+                  title={t("viewPermissions.empty.approved")}
+                />
               ) : (
                 approvedList.map((f) => (
                   <PermissionRow
@@ -194,22 +188,23 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                     image={f.followerImage}
                     date={f.approvedAt}
                     actions={
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-7 px-3 text-xs"
-                        onClick={() => setRevokeTarget(f)}
-                      >
-                        {t("viewPermissions.revoke")}
-                      </Button>
+                      <Box asChild h={7} textStyle="body">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setRevokeTarget(f)}
+                        >
+                          {t("viewPermissions.revoke")}
+                        </Button>
+                      </Box>
                     }
                   />
                 ))
               )}
-            </div>
+            </Surface>
           </Tabs>
-        </DialogContent>
-      </Dialog>
+        </Flex>
+      </ResponsiveSheet>
 
       <ActionConfirmDialog
         isOpen={revokeTarget !== null}

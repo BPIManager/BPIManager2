@@ -1,33 +1,60 @@
-﻿import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const RadarSkeleton = () => {
   return (
-    <DashCard>
-      <Skeleton className="mb-4 h-3.5 w-25" />
+    <DashCard gap={4}>
+      <Box asChild h={3.5} w={25}>
+        <Skeleton />
+      </Box>
 
-      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
-        <div className="flex h-75 items-center justify-center">
-          <div className="relative h-50 w-50">
-            <div className="absolute inset-0 rounded-full border border-bpim-border" />
-            <div className="absolute inset-7.5 rounded-full border border-bpim-border" />
-            <div className="absolute inset-15 rounded-full border border-bpim-border" />
-            <div
-              className="h-full w-full bg-bpim-primary/10"
+      <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
+        <Flex h={75} align="center" justify="center">
+          <Box position="relative" h={50} w={50}>
+            <Surface
+              variant="outline"
+              shape="pill"
+              position="absolute"
+              inset={0}
+            />
+            <Surface
+              variant="outline"
+              shape="pill"
+              position="absolute"
+              inset={7.5}
+            />
+            <Surface
+              variant="outline"
+              shape="pill"
+              position="absolute"
+              inset={15}
+            />
+            <Swatch
+              paint="primarySoft"
+              shape="square"
+              h="full"
+              w="full"
               style={{
                 clipPath:
                   "polygon(50% 10%, 90% 40%, 80% 80%, 30% 90%, 10% 50%)",
               }}
             />
-          </div>
-        </div>
+          </Box>
+        </Flex>
 
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {[...Array(6)].map((_, i) => (
-            <Skeleton key={i} className="h-9 w-full rounded-md" />
+            <Box asChild key={i} h={9} w="full">
+              <Skeleton />
+            </Box>
           ))}
-        </div>
-      </div>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 };

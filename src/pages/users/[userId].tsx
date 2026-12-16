@@ -21,7 +21,14 @@ import { TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
+import ProfileOverviewSections from "@/components/partials/common/Profile/Overview";
+import ProfileTrophiesSection from "@/components/partials/common/Profile/Trophies";
+import GallerySummary from "@/components/partials/common/Profile/GallerySummary";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   return { props: {} };
@@ -61,79 +68,92 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         }
       />
 
-      <TabsContent
-        value="overview"
-        className="mt-0 border-none p-0 outline-none"
-      >
+      <TabsContent value="overview">
         {defaultView === "overview" && (
-          <div className="flex flex-col gap-6">
+          <Flex direction="col" gap={6}>
             <DashBoardFilter />
 
-            <ActivitySection setNodata={setNodata} userId={userId} />
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <RankDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-              <BpiDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <VersionCountDistributionSection myUserId={userId} />
-              <BpmBpiDistributionSection
-                myUserId={userId}
-                showListAction
-                listLink={userScoreListLink}
-              />
-            </div>
-
-            <BpiHistorySection myUserId={userId} />
-            <BpiBoxStatsSection userId={userId} />
-            <IidxTowerSection
-              userId={userId}
-              showImportAlert={false}
-              defaultPeriod={0}
+            <ProfileOverviewSections
+              sections={{
+                trophies: <ProfileTrophiesSection />,
+                gallery: <GallerySummary userId={userId} />,
+                activity: (
+                  <ActivitySection setNodata={setNodata} userId={userId} />
+                ),
+                distribution: (
+                  <Grid cols={{ base: 1, md: 2 }} gap={4}>
+                    <RankDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                    <BpiDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                  </Grid>
+                ),
+                versionBpm: (
+                  <Grid cols={{ base: 1, md: 2 }} gap={4}>
+                    <VersionCountDistributionSection myUserId={userId} />
+                    <BpmBpiDistributionSection
+                      myUserId={userId}
+                      showListAction
+                      listLink={userScoreListLink}
+                    />
+                  </Grid>
+                ),
+                bpiHistory: <BpiHistorySection myUserId={userId} />,
+                bpiBox: <BpiBoxStatsSection userId={userId} />,
+                tower: (
+                  <IidxTowerSection
+                    userId={userId}
+                    showImportAlert={false}
+                    defaultPeriod={0}
+                  />
+                ),
+                radar: (
+                  <RadarSection
+                    userId={userId}
+                    showListAction
+                    listLink={userScoreListLink}
+                  />
+                ),
+                arenaHistory: <OfficialArenaHistorySection userId={userId} />,
+              }}
             />
-            <RadarSection
-              userId={userId}
-              showListAction
-              listLink={userScoreListLink}
-            />
-            <OfficialArenaHistorySection userId={userId} />
-          </div>
+          </Flex>
         )}
       </TabsContent>
 
-      <TabsContent value="songs" className="mt-0 border-none p-0 outline-none">
+      <TabsContent value="songs">
         {defaultView === "songs" && (
-          <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-1 shadow-xl backdrop-blur-md overflow-hidden">
-            <SongsTable userId={userId} version={version} />
-          </div>
+          <Box asChild overflow="hidden">
+            <DashCard padding="sm">
+              <SongsTable userId={userId} version={version} />
+            </DashCard>
+          </Box>
         )}
       </TabsContent>
 
-      <TabsContent value="logs" className="mt-0 border-none p-0 outline-none">
+      <TabsContent value="logs">
         {defaultView === "logs" && (
-          <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md">
+          <Flex direction="col" gap={4}>
             <LogFilterSection
               version={version}
               groupedBy={groupedBy}
               granularity={granularity}
             />
-            <div className="mt-6">
+            <DashCard padding="lg">
               <LogsList
                 userId={userId}
                 version={version}
                 groupedBy={groupedBy}
                 granularity={granularity}
               />
-            </div>
-          </div>
+            </DashCard>
+          </Flex>
         )}
       </TabsContent>
     </UserProfileLayout>

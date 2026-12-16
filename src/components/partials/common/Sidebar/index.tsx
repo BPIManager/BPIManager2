@@ -31,10 +31,18 @@ import {
   getBetaMenuItems,
   getInfoMenuItems,
 } from "./menuConfig";
+import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import { SidebarLabel } from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
-  expanded ? <div className="mx-3 my-0.5 h-px bg-bpim-border/50" /> : null;
+  expanded ? (
+    <Box padX="md">
+      <Swatch paint="rule" shape="square" my={0.5} h="px" />
+    </Box>
+  ) : null;
 
 const SidebarContent = ({
   onClose,
@@ -54,11 +62,6 @@ const SidebarContent = ({
   const [isBetaOpen, setIsBetaOpen] = useState<boolean>(true);
   const [isAnalyticsOpen, setIsAnalyticsOpen] = useState<boolean>(true);
 
-  // Text labels: opacity-0 by default, opacity-1 on hover; when expanded force-show via inline style
-  const labelStyle = expanded ? { opacity: 1 } : undefined;
-  const labelCn =
-    "flex-1 text-left whitespace-nowrap overflow-hidden opacity-0 transition-opacity duration-150 group-hover/sidebar:opacity-100";
-
   const rivalMenuItems = getRivalMenuItems(t);
   const analyticsMenuItems = getAnalyticsMenuItems(t, user?.userId);
   const betaMenuItems = getBetaMenuItems(t);
@@ -66,27 +69,23 @@ const SidebarContent = ({
   const infoMenuItems = getInfoMenuItems(t);
 
   return (
-    <div className="flex h-full flex-col gap-1 overflow-y-auto scrollbar-hide py-2 px-2">
+    <Flex h="full" direction="col" gap={1} overflowY="auto" pad="sm">
       {/* Support */}
-      <Button
-        asChild
-        variant="ghost"
-        size="sm"
-        className="mb-1 w-full justify-start px-3 font-bold text-pink-400 hover:bg-pink-400/10 hover:text-pink-300 border border-pink-400/20 bg-pink-600/10"
-        onClick={onClose}
-      >
-        <Link href="/support">
-          <div className="flex w-full items-center gap-3">
-            <HeartHandshake className="h-5 w-5 shrink-0" />
-            <span className={labelCn} style={labelStyle}>
-              {t("nav.support")}
-            </span>
-          </div>
-        </Link>
-      </Button>
+      <Box asChild mb={1} w="full" justify="start" textStyle="strong">
+        <Button asChild variant="cheer" size="sm" onClick={onClose}>
+          <Link href="/support">
+            <Flex w="full" align="center" gap={3}>
+              <Box as={HeartHandshake} h={5} w={5} shrink={0} />
+              <SidebarLabel expanded={expanded}>
+                {t("nav.support")}
+              </SidebarLabel>
+            </Flex>
+          </Link>
+        </Button>
+      </Box>
 
       {/* Nav items */}
-      <nav className="flex flex-1 flex-col gap-1">
+      <Flex as="nav" flex={1} direction="col" gap={1}>
         <MenuItemButton
           item={{ label: t("nav.dashboard"), icon: LayoutDashboard, href: "/" }}
           expanded={expanded}
@@ -132,7 +131,9 @@ const SidebarContent = ({
           item={{
             label: t("nav.tendency"),
             icon: ScanSearch,
-            href: user?.userId ? `/users/${user.userId}/tendency/${latestVersion}` : "/tendency",
+            href: user?.userId
+              ? `/users/${user.userId}/tendency/${latestVersion}`
+              : "/tendency",
           }}
           expanded={expanded}
           onClose={onClose}
@@ -184,10 +185,7 @@ const SidebarContent = ({
           onOpenChange={setIsBetaOpen}
           expanded={expanded}
           badge={
-            <Badge
-              variant="secondary"
-              className="text-[9px] px-1.5 py-0 bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold tracking-tighter"
-            >
+            <Badge variant="info" size="sm">
               BETA
             </Badge>
           }
@@ -224,7 +222,12 @@ const SidebarContent = ({
 
         <Sep expanded={expanded} />
         <MenuItemButton
-          item={{ label: t("nav.reportIssue"), icon: Mail, href: "#feedback", onSelect: () => feedback.open() }}
+          item={{
+            label: t("nav.reportIssue"),
+            icon: Mail,
+            href: "#feedback",
+            onSelect: () => feedback.open(),
+          }}
           expanded={expanded}
           onClose={onClose}
         />
@@ -233,31 +236,28 @@ const SidebarContent = ({
           expanded={expanded}
           onClose={onClose}
         />
-      </nav>
+      </Flex>
 
       {/* Pin/unpin toggle — desktop only (only rendered when onTogglePin is provided) */}
       {onTogglePin && (
-        <div className="mt-auto border-t border-bpim-border pt-1">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start px-3 text-bpim-muted hover:text-bpim-text"
-            onClick={onTogglePin}
-          >
-            <div className="flex w-full items-center gap-3">
-              {pinned ? (
-                <PanelLeftClose className="h-5 w-5 shrink-0" />
-              ) : (
-                <PanelLeftOpen className="h-5 w-5 shrink-0" />
-              )}
-              <span className={labelCn} style={labelStyle}>
-                {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
-              </span>
-            </div>
-          </Button>
-        </div>
+        <Box mt="auto" rule="top" padT="xs">
+          <Box asChild w="full" justify="start" tone="muted">
+            <Button variant="ghost" size="sm" onClick={onTogglePin}>
+              <Flex w="full" align="center" gap={3}>
+                {pinned ? (
+                  <Box as={PanelLeftClose} h={5} w={5} shrink={0} />
+                ) : (
+                  <Box as={PanelLeftOpen} h={5} w={5} shrink={0} />
+                )}
+                <SidebarLabel expanded={expanded}>
+                  {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
+                </SidebarLabel>
+              </Flex>
+            </Button>
+          </Box>
+        </Box>
       )}
-    </div>
+    </Flex>
   );
 };
 

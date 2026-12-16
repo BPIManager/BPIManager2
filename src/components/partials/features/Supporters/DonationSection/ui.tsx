@@ -14,6 +14,15 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import { Button } from "@/components/ui/button";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -59,43 +68,58 @@ type PlanCardProps = Omit<(typeof PLANS)[number], "descKey"> & {
 
 const PlanCard = (props: PlanCardProps) => {
   const { t } = useTranslation();
-  const { icon: Icon, label, price, description, color, border, bg, glow } =
-    props;
+  const {
+    icon: Icon,
+    label,
+    price,
+    description,
+    color,
+    border,
+    bg,
+    glow,
+  } = props;
   return (
-    <div
-      className={cn(
-        "relative flex flex-col gap-5 rounded-2xl border p-6 transition-all",
-        border,
-        bg,
-        glow,
-      )}
+    <Surface
+      display="flex"
+      variant="outline"
+      padding="xl"
+      position="relative"
+      direction="col"
+      gap={4}
+      className={cn(border, bg, glow)}
     >
-      <div className="flex items-start justify-between">
-        <div
-          className={cn(
-            "rounded-xl p-3 bg-bpim-bg/50 border border-current/10",
-            color,
-          )}
-        >
-          <Icon className="h-6 w-6" />
-        </div>
-        <div className="text-right">
-          <p className="text-[10px] font-black uppercase tracking-tighter text-bpim-muted">
+      <Flex align="start" justify="between">
+        <Surface variant="sunken" padding="md" className={color}>
+          <Box asChild h={6} w={6}>
+            <Icon />
+          </Box>
+        </Surface>
+        <Box textAlign="right">
+          <Text as="p" textStyle="label" tone="muted">
             {t("support.perMonth")}
-          </p>
-          <p className="text-xl font-black text-bpim-text">¥{price}</p>
-        </div>
-      </div>
+          </Text>
+          <Text as="p" textStyle="display" tone="default">
+            ¥{price}
+          </Text>
+        </Box>
+      </Flex>
 
-      <div className="space-y-1.5">
-        <h3 className="text-lg font-black tracking-tight text-bpim-text">
+      <Flex direction="col" gap={1.5}>
+        <Text as="h3" textStyle="title" tone="default">
           {label}
-        </h3>
-        <p className="text-xs leading-relaxed text-bpim-muted h-12 overflow-hidden">
+        </Text>
+        <Text
+          as="p"
+          textStyle="body"
+          prose
+          tone="muted"
+          h={12}
+          overflow="hidden"
+        >
           {description}
-        </p>
-      </div>
-    </div>
+        </Text>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -103,52 +127,54 @@ const DonationSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="section-donation" className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bpim-primary/10 text-bpim-primary shadow-inner">
-          <Heart className="h-6 w-6" />
-        </div>
-        <h2 className="text-xl font-bold tracking-tight text-bpim-text">
+    <Flex as="section" id="section-donation" direction="col" gap={6}>
+      <Flex align="center" gap={3}>
+        <Surface
+          display="flex"
+          variant="accent"
+          h={10}
+          w={10}
+          align="center"
+          justify="center"
+          tone="primary"
+        >
+          <Box as={Heart} h={6} w={6} />
+        </Surface>
+        <Text as="h2" textStyle="display" tone="default">
           {t("support.donationSectionTitle")}
-        </h2>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <Grid cols={{ base: 1, md: 3 }} gap={6}>
         {PLANS.map((plan) => (
           <PlanCard key={plan.id} {...plan} description={t(plan.descKey)} />
         ))}
-      </div>
+      </Grid>
 
-      <div className="flex flex-col gap-6">
-        <div className="space-y-3 text-center">
-          <p className="text-xs font-bold text-bpim-muted">
+      <Flex direction="col" gap={6}>
+        <Flex textAlign="center" direction="col" gap={3}>
+          <Text as="p" textStyle="bodyStrong" tone="muted">
             {t("support.ciEnPayment")}
-          </p>
-          <a
-            href={CI_EN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              "flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-black text-white transition-all active:scale-95",
-              "bg-bpim-primary shadow-lg shadow-bpim-primary/20 hover:brightness-110",
-            )}
-          >
-            {t("support.ciEnBtn")}
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
+          </Text>
+          <Button asChild size="cta">
+            <a href={CI_EN_URL} target="_blank" rel="noopener noreferrer">
+              {t("support.ciEnBtn")}
+              <Box as={ExternalLink} h={4} w={4} />
+            </a>
+          </Button>
+        </Flex>
 
-        <div className="rounded-2xl border border-bpim-border bg-bpim-surface p-6 md:p-8">
-          <p className="mb-6 text-xs text-bpim-muted text-center">
+        <DashCard gap={6} padding="xl">
+          <Text as="p" textStyle="body" tone="muted" textAlign="center">
             {t("support.otherMethods")}
-          </p>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                <Bitcoin className="h-4 w-4 text-bpim-primary" />
+          </Text>
+          <Grid gap={8} cols={{ lg: 2 }}>
+            <Flex direction="col" gap={4}>
+              <Flex align="center" gap={2} textStyle="heading" tone="default">
+                <Box as={Bitcoin} h={4} w={4} tone="primary" />
                 {t("support.crypto")}
-              </div>
-              <div className="space-y-3 font-mono text-[11px]">
+              </Flex>
+              <Flex textStyle="body" numeric direction="col" gap={3}>
                 {(
                   [
                     {
@@ -165,7 +191,11 @@ const DonationSection = () => {
                     },
                   ] as const
                 ).map(({ label, address }) => (
-                  <button
+                  <Surface
+                    variant="sunken"
+                    padding="md"
+                    interactive
+                    as="button"
                     key={label}
                     type="button"
                     onClick={() => {
@@ -174,91 +204,129 @@ const DonationSection = () => {
                         t("support.copyAddress").replace("$label$", label),
                       );
                     }}
-                    className="cursor-pointer w-full text-left rounded-lg bg-bpim-bg/50 p-3 border border-bpim-border hover:border-bpim-primary/50 hover:bg-bpim-primary/5 transition-colors group"
+                    cursor="pointer"
+                    w="full"
+                    textAlign="left"
+                    group
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-sm font-bold text-bpim-muted uppercase tracking-tighter">
+                    <Flex align="center" justify="between" mb={1}>
+                      <Text as="p" textStyle="heading" tone="muted">
                         {label}
-                      </p>
-                      <Copy className="h-3 w-3 text-bpim-muted group-hover:text-bpim-primary transition-colors" />
-                    </div>
-                    <p className="break-all text-bpim-text">{address}</p>
-                  </button>
+                      </Text>
+                      <Box
+                        hoverTone="primary"
+                        as={Copy}
+                        h={3}
+                        w={3}
+                        tone="muted"
+                      />
+                    </Flex>
+                    <Text as="p" wordBreak="all" tone="default">
+                      {address}
+                    </Text>
+                  </Surface>
                 ))}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
 
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-sm font-bold text-bpim-text">
-                  <Gift className="h-4 w-4 text-bpim-primary" />
-                  <a
+            <Flex direction="col" gap={6}>
+              <Flex direction="col" gap={4}>
+                <Flex align="center" gap={2} textStyle="heading" tone="default">
+                  <Box as={Gift} h={4} w={4} tone="primary" />
+                  <TextLink
+                    variant="inline"
                     href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 underline"
+                    align="center"
+                    gap={1}
                   >
                     {t("support.amazonGift")}
-                    <ExternalLink className="h-3.5 w-3.5 text-bpim-muted" />
-                  </a>
-                </div>
-                <button
+                    <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
+                  </TextLink>
+                </Flex>
+                <Surface
+                  variant="sunken"
+                  padding="lg"
+                  interactive
+                  as="button"
                   type="button"
                   onClick={() => {
                     navigator.clipboard.writeText("msqkn310+bpim@gmail.com");
                     toast.success(t("support.copyEmail"));
                   }}
-                  className="cursor-pointer w-full text-left rounded-lg bg-bpim-bg/50 p-4 border border-bpim-border hover:border-bpim-primary/50 hover:bg-bpim-primary/5 transition-colors group"
+                  cursor="pointer"
+                  w="full"
+                  textAlign="left"
+                  group
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <p className="text-[11px] text-bpim-muted font-bold tracking-widest uppercase">
+                  <Flex align="center" justify="between" mb={1}>
+                    <Text as="p" textStyle="bodyStrong" tone="muted">
                       {t("support.toAddress")}
-                    </p>
-                    <Copy className="h-3 w-3 text-bpim-muted group-hover:text-bpim-primary transition-colors" />
-                  </div>
-                  <p className="text-sm font-bold text-bpim-text">
+                    </Text>
+                    <Box
+                      hoverTone="primary"
+                      as={Copy}
+                      h={3}
+                      w={3}
+                      tone="muted"
+                    />
+                  </Flex>
+                  <Text as="p" textStyle="heading" tone="default">
                     msqkn310+bpim@gmail.com
-                  </p>
-                </button>
-              </div>
+                  </Text>
+                </Surface>
+              </Flex>
 
-              <div className="rounded-xl border border-bpim-warning/30 bg-bpim-warning/5 p-4 shadow-sm">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold text-bpim-warning">
-                  <AlertCircle className="h-4 w-4" />
-                  {t("support.roleTitle")}
-                </div>
-                <p className="text-[11px] leading-relaxed text-bpim-text/80">
+              <Notice
+                tone="warning"
+                icon={AlertCircle}
+                title={t("support.roleTitle")}
+              >
+                <Text as="p" textStyle="body" prose tone="default">
                   {t("support.roleDesc")}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-4">
-                  <a
+                </Text>
+                <Flex wrap="wrap" gap={4}>
+                  <TextLink
                     href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
                   >
-                    <ExternalLink className="h-3 w-3" /> {t("support.form")}
-                  </a>
-                  <a
+                    <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
+                  </TextLink>
+                  <TextLink
                     href="https://twitter.com/BPIManager"
                     target="_blank"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
                   >
-                    <XIcon className="h-3 w-3" /> @BPIManager
-                  </a>
-                  <a
+                    <Box asChild h={3} w={3}>
+                      <XIcon />
+                    </Box>{" "}
+                    @BPIManager
+                  </TextLink>
+                  <TextLink
                     href="mailto:msqkn310+bpim@gmail.com"
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-bpim-primary hover:underline"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
                   >
-                    <Mail className="h-3 w-3" /> Email
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                    <Box as={Mail} h={3} w={3} /> Email
+                  </TextLink>
+                </Flex>
+              </Notice>
+            </Flex>
+          </Grid>
+        </DashCard>
+      </Flex>
+    </Flex>
   );
 };
 

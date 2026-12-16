@@ -12,7 +12,11 @@ export default function TendencyPage() {
   const { userId, version } = router.query as Record<string, string>;
 
   return (
-    <TendencyShell userId={userId} title={t("page.tendency.title")} description={t("page.tendency.desc")}>
+    <TendencyShell
+      userId={userId}
+      title={t("page.tendency.title")}
+      description={t("page.tendency.desc")}
+    >
       <TendencyOverview userId={userId} version={version} />
     </TendencyShell>
   );

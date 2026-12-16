@@ -1,9 +1,7 @@
 import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Switch } from "@/components/ui/switch";
-import { HelpTooltip } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -11,6 +9,13 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { relativeRadarDomain, toRelativeBpi } from "@/lib/radar/relative";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const formatDiff = (diff: number, digits: number) =>
   `${diff > 0 ? "+" : ""}${diff.toFixed(digits)}`;
@@ -47,56 +52,54 @@ const LogRadarGrowthCard = ({
   const domain = useMemo(
     () =>
       isRelative
-        ? relativeRadarDomain(data.categories.map((c) => toRelativeBpi(c.before, c.after)))
+        ? relativeRadarDomain(
+            data.categories.map((c) => toRelativeBpi(c.before, c.after)),
+          )
         : undefined,
     [isRelative, data],
   );
 
   return (
-    <DashCard>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
-            {t("logs.detail.radarGrowth")}
-          </h3>
-          <HelpTooltip>{t("logs.detail.radarGrowth.mode.help")}</HelpTooltip>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <label className="flex cursor-pointer items-center gap-2">
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                !isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.absolute")}
-            </span>
-            <Switch checked={isRelative} onCheckedChange={setIsRelative} />
-            <span
-              className={cn(
-                "whitespace-nowrap text-xs font-bold",
-                isRelative ? "text-bpim-text" : "text-bpim-subtle",
-              )}
-            >
-              {t("logs.detail.radarGrowth.mode.relative")}
-            </span>
-          </label>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-bpim-warning" />
-            <span className="text-xs font-bold text-bpim-warning">
-              {t("logs.detail.radarGrowth.before")}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-            <span className="text-xs font-bold text-bpim-primary">
-              {t("logs.detail.radarGrowth.after")}
-            </span>
-          </div>
-        </div>
-      </div>
+    <DashCard gap={4}>
+      <CardHeader
+        title={t("logs.detail.radarGrowth")}
+        help={t("logs.detail.radarGrowth.mode.help")}
+        actions={
+          <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+            <Flex as="label" cursor="pointer" align="center" gap={2}>
+              <Text
+                whitespace="nowrap"
+                textStyle="bodyStrong"
+                tone={!isRelative ? "default" : "subtle"}
+              >
+                {t("logs.detail.radarGrowth.mode.absolute")}
+              </Text>
+              <Switch checked={isRelative} onCheckedChange={setIsRelative} />
+              <Text
+                whitespace="nowrap"
+                textStyle="bodyStrong"
+                tone={isRelative ? "default" : "subtle"}
+              >
+                {t("logs.detail.radarGrowth.mode.relative")}
+              </Text>
+            </Flex>
+            <Flex align="center" gap={1.5}>
+              <Swatch paint="warning" h={2.5} w={2.5} />
+              <Text textStyle="bodyStrong" tone="warning">
+                {t("logs.detail.radarGrowth.before")}
+              </Text>
+            </Flex>
+            <Flex align="center" gap={1.5}>
+              <Swatch paint="primary" h={2.5} w={2.5} />
+              <Text textStyle="bodyStrong" tone="primary">
+                {t("logs.detail.radarGrowth.after")}
+              </Text>
+            </Flex>
+          </Flex>
+        }
+      />
 
-      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+      <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
         <RadarSectionChart
           data={chartAfter}
           rivalData={chartBefore}
@@ -108,38 +111,60 @@ const LogRadarGrowthCard = ({
             digits,
           }}
         />
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {sorted.map((c) => {
             const style = getBpiColorStyle(c.after);
             return (
-              <div
+              <Surface
                 key={c.category}
-                {...clickableProps(() => (onOpenList ?? onOpenSongs)(c.category))}
-                title={onOpenList ? t("logs.detail.radarGrowth.openList") : undefined}
-                className={cn(
-                  "flex cursor-pointer items-center justify-between rounded-md border border-bpim-border bg-bpim-surface-2/60 p-2.5 transition-all duration-200",
-                  "hover:translate-x-1 hover:bg-bpim-overlay",
+                {...clickableProps(() =>
+                  (onOpenList ?? onOpenSongs)(c.category),
                 )}
+                title={
+                  onOpenList ? t("logs.detail.radarGrowth.openList") : undefined
+                }
+                cursor="pointer"
+                align="center"
+                justify="between"
+                variant="inset"
+                padding="sm"
+                interactive
+                display="flex"
               >
-                <span className="text-xs font-bold text-bpim-text">
+                <Text textStyle="bodyStrong" tone="default">
                   {c.category}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-bpim-muted">
+                </Text>
+                <Flex align="center" gap={2}>
+                  <Text textStyle="body" numeric tone="muted">
                     {c.before.toFixed(2)}
-                  </span>
-                  <span className="text-xs text-bpim-subtle">→</span>
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
+                  </Text>
+                  <Text textStyle="body" tone="subtle">
+                    →
+                  </Text>
+                  <Surface
+                    display="inline-flex"
+                    variant="outline"
+                    padding="sm"
+                    minW={16}
+                    align="center"
+                    justify="center"
+                    textStyle="heading"
+                    numeric
+                    tone="default"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,
                     }}
                   >
                     {c.after.toFixed(2)}
-                  </div>
+                  </Surface>
                   {onOpenList && (
-                    <button
+                    <Surface
+                      variant="ghost"
+                      padding="xs"
+                      interactive
+                      hoverTone="default"
+                      as="button"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -148,27 +173,35 @@ const LogRadarGrowthCard = ({
                       onKeyDown={(e) => e.stopPropagation()}
                       aria-label={t("logs.detail.radarGrowth.openSongs")}
                       title={t("logs.detail.radarGrowth.openSongs")}
-                      className="order-last rounded-md p-1 text-bpim-muted transition-colors hover:bg-bpim-overlay hover:text-bpim-text"
+                      order="last"
+                      tone="muted"
                     >
-                      <TrendingUp className="h-3.5 w-3.5" />
-                    </button>
+                      <Box as={TrendingUp} h={3.5} w={3.5} />
+                    </Surface>
                   )}
-                  <span
-                    className={cn(
-                      "min-w-14 text-right font-mono text-xs font-bold",
-                      c.diff > 0 && "text-bpim-success",
-                      c.diff < 0 && "text-bpim-danger",
-                      c.diff === 0 && "text-bpim-subtle",
-                    )}
+                  <Text
+                    minW={14}
+                    textAlign="right"
+                    textStyle="bodyStrong"
+                    numeric
+                    tone={
+                      c.diff === 0
+                        ? "subtle"
+                        : c.diff < 0
+                          ? "danger"
+                          : c.diff > 0
+                            ? "success"
+                            : undefined
+                    }
                   >
                     {formatDiff(c.diff, 2)}
-                  </span>
-                </div>
-              </div>
+                  </Text>
+                </Flex>
+              </Surface>
             );
           })}
-        </div>
-      </div>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 };

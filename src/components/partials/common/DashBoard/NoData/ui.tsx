@@ -1,8 +1,14 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import NextLink from "next/link";
 import { Import, Settings, BookOpenText } from "lucide-react";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const NoDataAlert = () => {
   const { t } = useTranslation();
@@ -10,60 +16,76 @@ const NoDataAlert = () => {
     "https://www.notion.so/BPIM2-32a9989ca87a80829561f4b9618f1d6f";
 
   return (
-    <DashCard className="my-6 border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 p-8 text-center transition-all hover:border-bpim-primary/50">
-      <div className="flex flex-col items-center">
-        <div className="relative mb-4 flex h-18 w-18 items-center justify-center overflow-hidden rounded-full bg-bpim-primary/10">
-          <LordiconAnimation
-            src="/lottie/ghost.json"
-            trigger="loop"
-            size={40}
-          />
-        </div>
-
-        <h3 className="text-xl font-black text-bpim-text tracking-tight">
-          {t("dashboard.noData.title")}
-        </h3>
-
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-bpim-muted">
-          {t("dashboard.noData.desc")}
-        </p>
-
-        <p className="mt-3 max-w-lg text-xs leading-relaxed text-bpim-muted/80">
-          {t("dashboard.noData.desc2")}
-        </p>
-
-        <div className="mt-8 grid w-full max-w-2xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <ActionLink
-            href="/import"
-            icon={<Import className="h-5 w-5" />}
-            title={t("dashboard.noData.import")}
-            description={t("dashboard.noData.importDesc")}
-          />
-          <ActionLink
-            href="/settings"
-            icon={<Settings className="h-5 w-5" />}
-            title={t("dashboard.noData.migrate")}
-            description={t("dashboard.noData.migrateDesc")}
-          />
-          <a
-            href={DOCS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-2 rounded-xl border border-bpim-border bg-bpim-surface-2/40 p-4 transition-all hover:bg-bpim-surface-2 hover:ring-2 hover:ring-bpim-info/50"
+    <Box asChild textAlign="center">
+      <DashCard variant="dashed" padding="xl">
+        <Flex gap={3} direction="col" align="center">
+          <Swatch
+            display="flex"
+            paint="primarySoft"
+            position="relative"
+            h={18}
+            w={18}
+            align="center"
+            justify="center"
+            overflow="hidden"
           >
-            <div className="text-bpim-info group-hover:scale-110 transition-transform">
-              <BookOpenText className="h-5 w-5" />
-            </div>
-            <span className="text-sm font-bold text-bpim-text">
-              {t("dashboard.noData.docs")}
-            </span>
-            <span className="text-[10px] text-bpim-muted leading-tight">
-              {t("dashboard.noData.docsDesc")}
-            </span>
-          </a>
-        </div>
-      </div>
-    </DashCard>
+            <LordiconAnimation
+              src="/lottie/ghost.json"
+              trigger="loop"
+              size={40}
+            />
+          </Swatch>
+
+          <Text as="h3" textStyle="display" tone="default">
+            {t("dashboard.noData.title")}
+          </Text>
+
+          <Text as="p" maxW="lg" textStyle="lead" prose tone="muted">
+            {t("dashboard.noData.desc")}
+          </Text>
+
+          <Text as="p" maxW="lg" textStyle="body" prose tone="muted">
+            {t("dashboard.noData.desc2")}
+          </Text>
+
+          <Grid w="full" maxW="2xl" gap={4} cols={{ sm: 2, lg: 3 }}>
+            <ActionLink
+              href="/import"
+              icon={<Box as={Import} h={5} w={5} />}
+              title={t("dashboard.noData.import")}
+              description={t("dashboard.noData.importDesc")}
+            />
+            <ActionLink
+              href="/settings"
+              icon={<Box as={Settings} h={5} w={5} />}
+              title={t("dashboard.noData.migrate")}
+              description={t("dashboard.noData.migrateDesc")}
+            />
+            <Surface
+              display="flex"
+              padding="lg"
+              interactive
+              as="a"
+              href={DOCS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              group
+              direction="col"
+              align="center"
+              gap={2}
+            >
+              <Box as={BookOpenText} h={5} w={5} tone="info" aria-hidden />
+              <Text textStyle="heading" tone="default">
+                {t("dashboard.noData.docs")}
+              </Text>
+              <Text textStyle="caption" tone="muted">
+                {t("dashboard.noData.docsDesc")}
+              </Text>
+            </Surface>
+          </Grid>
+        </Flex>
+      </DashCard>
+    </Box>
   );
 };
 
@@ -78,18 +100,26 @@ const ActionLink = ({
   title: string;
   description: string;
 }) => (
-  <NextLink
-    href={href}
-    className="group flex flex-col items-center gap-2 rounded-xl border border-bpim-border bg-bpim-surface-2/40 p-4 transition-all hover:bg-bpim-surface-2 hover:ring-2 hover:ring-bpim-primary/50"
+  <Surface
+    asChild
+    variant="inset"
+    padding="lg"
+    interactive
+    display="flex"
+    direction="col"
+    align="center"
+    gap={2}
   >
-    <div className="text-bpim-primary group-hover:scale-110 transition-transform">
-      {icon}
-    </div>
-    <span className="text-sm font-bold text-bpim-text">{title}</span>
-    <span className="text-[10px] text-bpim-muted leading-tight">
-      {description}
-    </span>
-  </NextLink>
+    <NextLink href={href}>
+      <Box tone="primary">{icon}</Box>
+      <Text textStyle="heading" tone="default">
+        {title}
+      </Text>
+      <Text textStyle="caption" tone="muted">
+        {description}
+      </Text>
+    </NextLink>
+  </Surface>
 );
 
 export default NoDataAlert;

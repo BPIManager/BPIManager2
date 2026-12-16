@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/translations";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const DISMISSED_KEY = "bpim2-locale-modal-dismissed";
 
@@ -32,7 +30,7 @@ function LocaleDetectionModal() {
     const primaryLang = navigator.languages?.[0] ?? navigator.language ?? "ja";
     if (!primaryLang.startsWith("ja")) {
       // navigator・localStorage は SSR で無いため、hydration 後にのみ判定してハイドレーションミスマッチを避ける。
-       // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpen(true);
     }
   }, []);
@@ -56,53 +54,42 @@ function LocaleDetectionModal() {
   ];
 
   return (
-    <Dialog
+    <ResponsiveSheet
       open={open}
       onOpenChange={(v) => {
         if (!v) handleDismiss();
       }}
+      title="Language"
     >
-      <DialogContent className="max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle className="text-base font-bold text-bpim-text">
-            Language
-          </DialogTitle>
-        </DialogHeader>
+      <Flex direction="col" gap={1}>
+        {MULTILANG_DESC.map(({ lang, text }) => (
+          <Text as="p" key={lang} textStyle="lead" tone="default">
+            {text}
+          </Text>
+        ))}
+      </Flex>
 
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            {MULTILANG_DESC.map(({ lang, text }) => (
-              <p key={lang} className="text-sm text-bpim-text">
-                {text}
-              </p>
-            ))}
-          </div>
+      <Flex direction="col" gap={2}>
+        {options.map((opt) => (
+          <Box asChild key={opt.value} w="full">
+            <Button onClick={() => handleSelect(opt.value)} variant="soft">
+              {opt.label}
+            </Button>
+          </Box>
+        ))}
+      </Flex>
 
-          <div className="flex flex-col gap-2">
-            {options.map((opt) => (
-              <Button
-                key={opt.value}
-                onClick={() => handleSelect(opt.value)}
-                className={cn(
-                  "w-full rounded-lg border font-bold transition-colors",
-                  "border-bpim-primary bg-bpim-primary/10 text-bpim-primary hover:bg-bpim-primary/20",
-                )}
-                variant="ghost"
-              >
-                {opt.label}
-              </Button>
-            ))}
-          </div>
-
-          <button
-            onClick={handleDismiss}
-            className="text-center text-[11px] text-bpim-muted hover:text-bpim-text transition-colors"
-          >
-            {t("common.close")} / {t("settings.language.desc")}
-          </button>
-        </div>
-      </DialogContent>
-    </Dialog>
+      <TextLink
+        variant="quiet"
+        as="button"
+        onClick={handleDismiss}
+        textAlign="center"
+        textStyle="body"
+        tone="muted"
+      >
+        {t("common.close")} / {t("settings.language.desc")}
+      </TextLink>
+    </ResponsiveSheet>
   );
 }
 

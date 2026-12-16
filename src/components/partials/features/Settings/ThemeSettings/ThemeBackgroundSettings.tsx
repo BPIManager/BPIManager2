@@ -1,5 +1,4 @@
 import { Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
@@ -7,6 +6,10 @@ import {
   BG_SPEEDS,
   type BgSettingsStore,
 } from "@/hooks/themeBackground/createBgSettingsStore";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface Props {
   store: BgSettingsStore;
@@ -18,53 +21,60 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
   const { enabled, speed } = store.useSettings();
 
   return (
-    <div className="flex flex-col gap-4 border-t border-bpim-border pt-6">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2 text-bpim-primary">
-          <Sparkles className="h-4 w-4" />
-          <span className="text-sm font-bold">
-            {t("settings.theme.bgAnim.title")}
-          </span>
-        </div>
-        <p className="text-xs text-bpim-muted">{t(descKey)}</p>
-      </div>
+    <Flex direction="col" gap={4} rule="top" padT="xl">
+      <Flex direction="col" gap={1}>
+        <Flex align="center" gap={2} tone="primary">
+          <Box as={Sparkles} h={4} w={4} />
+          <Text textStyle="heading">{t("settings.theme.bgAnim.title")}</Text>
+        </Flex>
+        <Text as="p" textStyle="body" tone="muted">
+          {t(descKey)}
+        </Text>
+      </Flex>
 
-      <label className="flex items-center justify-between gap-4 text-sm text-bpim-text">
+      <Flex
+        as="label"
+        align="center"
+        justify="between"
+        gap={4}
+        textStyle="lead"
+        tone="default"
+      >
         {t("settings.theme.bgAnim.enabled")}
         <Switch
           checked={enabled}
           onCheckedChange={(v) => store.setSettings({ enabled: v })}
         />
-      </label>
+      </Flex>
 
-      <div
-        className={cn(
-          "flex items-center justify-between gap-4",
-          !enabled && "opacity-50",
-        )}
+      <Flex
+        align="center"
+        justify="between"
+        gap={4}
+        dim={!enabled ? "medium" : undefined}
       >
-        <span className="text-sm text-bpim-text">
+        <Text textStyle="lead" tone="default">
           {t("settings.theme.bgAnim.speed")}
-        </span>
-        <div className="flex gap-2">
+        </Text>
+        <Flex gap={2}>
           {BG_SPEEDS.map((s) => (
-            <button
+            <Surface
+              padding="sm"
+              selected={speed === s}
+              interactive
+              as="button"
               key={s}
               type="button"
               disabled={!enabled}
               onClick={() => store.setSettings({ speed: s })}
-              className={cn(
-                "rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition-colors duration-200",
-                speed === s
-                  ? "border-bpim-primary bg-bpim-surface text-bpim-text shadow-[0_0_0_3px] shadow-bpim-primary/20"
-                  : "border-bpim-border bg-bpim-surface text-bpim-muted hover:border-bpim-primary/50",
-              )}
+              textStyle="bodyStrong"
+              tone={speed === s ? "default" : "muted"}
             >
               {t(`settings.theme.bgAnim.speed.${s}`)}
-            </button>
+            </Surface>
           ))}
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Flex>
+    </Flex>
   );
 }

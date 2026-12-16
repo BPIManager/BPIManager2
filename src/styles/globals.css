@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./box-safelist.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @plugin "tailwindcss-animate";
@@ -627,6 +628,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* text-xs より小さい唯一の段。バッジ・チャート軸など密な表示に限って使う */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
 
   --color-bpim-bg: hsl(var(--bpim-bg));
@@ -758,6 +763,12 @@ body {
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes bpimBarInX {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -1047,8 +1058,45 @@ body {
   animation-duration: 2.4s;
 }
 
+/* 押せる要素の中に置いた譜面は、その要素に乗せたときにも流れる */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.element-preview, .element-preview-host):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
+  :is(.element-preview, a, button):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
     animation-play-state: running;
+  }
+}
+
+/* 横スクロールの細いスクロールバー（WebKit 系） */
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: var(--color-bpim-overlay);
+  }
+}
+
+/* トロフィーの表面を斜めの光が通る。4.2 秒のうち最初の 1/3 で通り過ぎ、残りは止まって見せる */
+@keyframes trophyShine {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  33%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+/* 棚に並ぶときに、少し大きく出てから落ち着く */
+@keyframes trophyIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) scale(1);
   }
 }

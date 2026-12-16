@@ -1,3 +1,4 @@
+import DropZone from "@/components/ui/complex/form/drop-zone/drop-zone";
 import { useState } from "react";
 import { LogIn, Upload } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -5,7 +6,9 @@ import LoginDialog from "@/components/partials/modal/LoginDialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useLoginDialog } from "@/hooks/common/useLoginDialog";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = { onFile: (file: File) => void };
 
@@ -19,41 +22,36 @@ export default function ImportPanel({ onFile }: Props) {
   return <FilePanel onFile={onFile} />;
 }
 
-const PANEL_CN =
-  "flex w-full cursor-pointer flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-bpim-primary/40 bg-bpim-primary/5 px-6 py-10 text-center transition-colors hover:border-bpim-primary/70 hover:bg-bpim-primary/10";
-
 /** ログインしていなければ、選ぶ欄の代わりにログインのモーダルを開くボタンを出す */
 function LoginPanel() {
   const { t } = useTranslation();
   const { isOpen, open, close } = useLoginDialog();
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        className={cn(
-          PANEL_CN,
-          "focus-visible:ring-2 focus-visible:ring-bpim-primary focus-visible:outline-none",
-        )}
-      >
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-bpim-primary/15 text-bpim-primary">
-          <LogIn className="h-6 w-6" aria-hidden />
-        </span>
-        <span className="text-base font-black">
-          {t("videoAnalysis.import.loginDesc")}
-        </span>
-        <span
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "pointer-events-none px-5",
-          )}
+      <DropZone as="button" type="button" onClick={open}>
+        <Swatch
+          display="grid"
+          paint="primarySoft"
+          as="span"
+          h={14}
+          w={14}
+          placeItems="center"
+          tone="primary"
+        >
+          <Box as={LogIn} h={6} w={6} aria-hidden />
+        </Swatch>
+        <Text textStyle="title">{t("videoAnalysis.import.loginDesc")}</Text>
+        <Text
+          pointerEvents="none"
+          padX="lg"
+          className={buttonVariants({ size: "lg" })}
         >
           {t("videoAnalysis.import.login")}
-        </span>
-        <span className="text-xs text-bpim-muted">
+        </Text>
+        <Text textStyle="body" tone="muted">
           {t("videoAnalysis.import.desc")}
-        </span>
-      </button>
+        </Text>
+      </DropZone>
       <LoginDialog isOpen={isOpen} onClose={close} />
     </>
   );
@@ -63,7 +61,7 @@ function FilePanel({ onFile }: Props) {
   const { t } = useTranslation();
   const [over, setOver] = useState(false);
   return (
-    <label
+    <DropZone
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -75,35 +73,37 @@ function FilePanel({ onFile }: Props) {
         const f = e.dataTransfer.files[0];
         if (f) onFile(f);
       }}
-      className={cn(
-        PANEL_CN,
-        "focus-within:ring-2 focus-within:ring-bpim-primary",
-        over && "border-bpim-primary bg-bpim-primary/15",
-      )}
+      active={over}
     >
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-bpim-primary/15 text-bpim-primary">
-        <Upload className="h-6 w-6" aria-hidden />
-      </span>
-      <span className="text-base font-black">
-        {t("videoAnalysis.import.drop")}
-      </span>
-      <span
-        className={cn(
-          buttonVariants({ size: "lg" }),
-          "pointer-events-none px-5",
-        )}
+      <Swatch
+        display="grid"
+        paint="primarySoft"
+        as="span"
+        h={14}
+        w={14}
+        placeItems="center"
+        tone="primary"
+      >
+        <Box as={Upload} h={6} w={6} aria-hidden />
+      </Swatch>
+      <Text textStyle="title">{t("videoAnalysis.import.drop")}</Text>
+      <Text
+        pointerEvents="none"
+        padX="lg"
+        className={buttonVariants({ size: "lg" })}
       >
         {t("videoAnalysis.import.title")}
-      </span>
-      <span className="text-xs text-bpim-muted">
+      </Text>
+      <Text textStyle="body" tone="muted">
         {t("videoAnalysis.import.desc")}
-      </span>
-      <input
-        type="file"
-        accept="video/*"
-        className="sr-only"
-        onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
-      />
-    </label>
+      </Text>
+      <Box asChild srOnly>
+        <input
+          type="file"
+          accept="video/*"
+          onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
+        />
+      </Box>
+    </DropZone>
   );
 }

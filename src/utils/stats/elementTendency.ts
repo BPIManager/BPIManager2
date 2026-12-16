@@ -5,6 +5,12 @@ import type { ElementTendency, TendencySong } from "@/types/stats/elementTendenc
 
 export const tendencyHref = (userId: string, version: string, element?: ElementId) => `/users/${userId}/tendency/${version}${element ? `/${element}` : ""}`;
 
+/** ライバルと比べる傾向のページ */
+export const rivalTendencyHref = (rivalUserId: string, version: string, element?: ElementId) => `/rivals/${rivalUserId}/tendency/${version}${element ? `/${element}` : ""}`;
+
+/** 傾向のページの行き先。一覧（element なし）と個別の傾向を、表示している場所に合わせて作る */
+export type TendencyHrefOf = (version: string, element?: ElementId) => string;
+
 /** 差を符号付きで表す。EXスコアと同じくカンマ区切りにしない */
 export const formatGap = (gap: number): string => (gap > 0 ? `+${gap}` : String(gap));
 

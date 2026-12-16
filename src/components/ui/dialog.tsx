@@ -56,11 +56,14 @@ function DialogContent({
   showCloseButton = true,
   placement = "center",
   disableScrollWrapper = false,
+  bare = false,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
   placement?: "center" | "bottom-sheet";
   disableScrollWrapper?: boolean;
+  /** 中身が自分でカードを描くとき、外側の塗り・枠・余白を消す */
+  bare?: boolean;
 }) {
   return (
     <DialogPortal>
@@ -90,6 +93,7 @@ function DialogContent({
             "md:data-open:zoom-in-95 md:data-closed:zoom-out-95",
           ],
 
+          bare && "bg-transparent p-0 shadow-none ring-0",
           className,
         )}
         {...props}

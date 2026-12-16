@@ -1,10 +1,13 @@
-
-
 import { Rectangle } from "recharts";
 
-import { cn } from "@/lib/utils";
-
-import { SKILL_COLOR, ChartPoint } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import {
+  SKILL_COLOR,
+  ChartPoint,
+} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 export interface TooltipProps {
   active?: boolean;
@@ -30,71 +33,77 @@ export const RatchetTooltip = ({
   const gap = raw - ratcheted;
 
   return (
-    <div className="min-w-45 rounded-md border border-bpim-border bg-bpim-surface p-3 shadow-xl">
-      <p className="mb-2 text-[10px] font-bold text-bpim-muted">{label}</p>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-warning">
+    <Surface
+      display="flex"
+      variant="floating"
+      padding="md"
+      direction="col"
+      gap={2}
+      minW={45}
+    >
+      <Text as="p" textStyle="label" tone="muted">
+        {label}
+      </Text>
+      <Flex direction="col" gap={1}>
+        <Flex align="center" justify="between" gap={4}>
+          <Text textStyle="bodyStrong" tone="warning">
             {rawLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-warning">
+          </Text>
+          <Text textStyle="heading" numeric tone="warning">
             {raw.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         {rawDelta !== 0 && (
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-[10px] text-bpim-muted">{rawDeltaLabel}</span>
-            <span
-              className={cn(
-                "font-mono text-xs font-bold",
-                rawDelta > 0 ? "text-bpim-success" : "text-bpim-danger",
-              )}
+          <Flex align="center" justify="between" gap={4}>
+            <Text textStyle="caption" tone="muted">
+              {rawDeltaLabel}
+            </Text>
+            <Text
+              textStyle="bodyStrong"
+              numeric
+              tone={rawDelta > 0 ? "success" : "danger"}
             >
               {rawDelta > 0 ? "+" : ""}
               {rawDelta.toFixed(2)}
-            </span>
-          </div>
+            </Text>
+          </Flex>
         )}
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-bold text-bpim-primary">
+        <Flex align="center" justify="between" gap={4}>
+          <Text textStyle="bodyStrong" tone="primary">
             {ratchetedLabel}
-          </span>
-          <span className="font-mono text-sm font-bold text-bpim-primary">
+          </Text>
+          <Text textStyle="heading" numeric tone="primary">
             {ratcheted.toFixed(2)}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         {gap < 0 && (
           <>
-            <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-bpim-muted">gap</span>
-              <span className="font-mono text-xs font-bold text-bpim-danger">
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
+            <Flex align="center" justify="between" gap={4}>
+              <Text textStyle="caption" tone="muted">
+                gap
+              </Text>
+              <Text textStyle="bodyStrong" numeric tone="danger">
                 {gap.toFixed(2)}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           </>
         )}
         {skill != null && (
           <>
-            <div className="my-1 h-px w-full bg-bpim-overlay/60" />
-            <div className="flex items-center justify-between gap-4">
-              <span
-                className="text-xs font-bold"
-                style={{ color: SKILL_COLOR }}
-              >
+            <Swatch paint="track" shape="square" my={1} h="px" w="full" />
+            <Flex align="center" justify="between" gap={4}>
+              <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
                 {skillLabel}
-              </span>
-              <span
-                className="font-mono text-sm font-bold"
-                style={{ color: SKILL_COLOR }}
-              >
+              </Text>
+              <Text textStyle="heading" numeric style={{ color: SKILL_COLOR }}>
                 {skill.toFixed(3)}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
 

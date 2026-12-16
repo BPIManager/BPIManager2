@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "@/hooks/common/useTranslation";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
 import {
   getBpiDistribution,
@@ -12,7 +12,7 @@ import BatchSongsTable from "../LogTable";
 import LogNavigator from "../LogsNav/ui";
 import BatchTotalBpiCard from "../TotalBPI/ui";
 import LogsDetailContentSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,13 +25,18 @@ import DistributionChart from "@/components/partials/common/DashBoard/Distributi
 import { RANK_COLORS } from "@/constants/theme/djRankColor";
 import { getBpiColor } from "@/constants/theme/bpiColor";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
-import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import {
+  AppTabsList,
+  AppTabsTrigger,
+} from "@/components/ui/complex/navigation/tabs/tabs";
 import { useBpiStep } from "@/hooks/common/useBpiStep";
 import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanner";
 import dayjs from "@/lib/dayjs";
 import PerformanceTab from "../Performance";
 import LogRadarGrowth from "../LogRadarGrowth";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 const LogsDetailContent = ({
   userId,
@@ -177,7 +182,7 @@ const LogsDetailContent = ({
   const rankData = getRankDistribution(details.songs);
 
   return (
-    <div className="flex flex-col gap-6 w-full">
+    <Flex direction="col" gap={6} w="full">
       <LogNavigator
         pagination={details.pagination}
         type={type as "batch" | "daily" | "weekly" | "monthly"}
@@ -223,177 +228,193 @@ const LogsDetailContent = ({
         }
       />
 
-      <Tabs
-        value={activeTab}
-        onValueChange={handleTabChange}
-        className="w-full"
-      >
-        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          {/* タブは文字幅に合わせて並べ、狭い画面で収まらない場合は横スクロールにして重なりを防ぐ */}
-          <AppTabsList
-            visual="minimal"
-            className="w-full justify-start overflow-x-auto sm:max-w-md"
-            style={{
-              gridTemplateColumns: `repeat(${showPerformanceTab ? 3 : 2}, max-content)`,
-            }}
+      <Box asChild w="full">
+        <Tabs value={activeTab} onValueChange={handleTabChange}>
+          <Flex
+            w="full"
+            direction={{ base: "col", sm: "row" }}
+            gap={{ base: 3, sm: 4 }}
+            align={{ sm: "center" }}
+            justify={{ sm: "between" }}
           >
-            <AppTabsTrigger visual="minimal" value="summary" className="whitespace-nowrap px-3">
-              {t("logs.detail.tab.summary")}
-            </AppTabsTrigger>
-            <AppTabsTrigger visual="minimal" value="songs" className="whitespace-nowrap px-3">
-              {tFormat("logs.detail.tab.songs", { count: details.songs.length })}
-            </AppTabsTrigger>
-            {showPerformanceTab && (
-              <AppTabsTrigger
+            {/* タブは文字幅に合わせて並べ、狭い画面で収まらない場合は横スクロールにして重なりを防ぐ */}
+            <Box
+              asChild
+              w="full"
+              justify="start"
+              overflowX="auto"
+              maxW={{ sm: "md" }}
+            >
+              <AppTabsList
                 visual="minimal"
-                value="performance"
-                className="whitespace-nowrap px-3"
-              >
-                {t("logs.detail.tab.performance")}
-              </AppTabsTrigger>
-            )}
-          </AppTabsList>
-
-          {!isPublicPage && (
-            <div className="shrink-0 self-end sm:self-auto">
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-full border-bpim-border bg-transparent px-4 text-xs font-bold hover:bg-bpim-overlay/50"
-                onClick={() => setIsModalOpen(true)}
-              >
-                <XIcon className="mr-2 h-4 w-4" />
-                {t("logs.detail.share")}
-              </Button>
-            </div>
-          )}
-        </div>
-
-        <TabsContent
-          value="summary"
-          className="mt-0 py-6 focus-visible:outline-none"
-        >
-          <div ref={summaryRef} className={cn(isModalOpen ? "p-4" : "p-0")}>
-            <BatchTotalBpiCard pagination={details.pagination} />
-            {summary && (
-              <BatchSummaryCards
-                isSharing={isModalOpen}
-                summary={summary}
-                recordCounts={details.recordCounts}
-                version={version}
-                onOpenList={handleOpenList}
-              />
-            )}
-            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <DistributionChart
-                title={t("logs.detail.bpiDist")}
-                myData={bpiData}
-                isLoading={isLoading}
-                getColor={getBpiColor}
-                stepControl={{
-                  step: bpiStep,
-                  onStepFiner: handleStepFiner,
-                  onStepCoarser: handleStepCoarser,
-                  canStepFiner: true,
-                  canStepCoarser: true,
+                style={{
+                  gridTemplateColumns: `repeat(${showPerformanceTab ? 3 : 2}, max-content)`,
                 }}
-              />
-              <DistributionChart
-                title={t("logs.detail.rankDist")}
-                myData={rankData}
-                isLoading={isLoading}
-                getColor={(l) => RANK_COLORS[l]}
-              />
-            </div>
-            <div className="mt-4">
-              <LogRadarGrowth
-                userId={userId}
-                version={version}
-                periodKey={type === "batch" ? batchId : date}
-                type={type === "batch" ? "batch" : apiType}
-                groupedBy={groupedBy}
-                onOpenCategoryList={handleOpenRadarCategory}
-              />
-            </div>
-          </div>
-          <div
-            ref={rankRef}
-            className={cn(
-              "mt-4 flex flex-col gap-4",
-              isModalOpen ? "p-4" : "p-0",
+              >
+                <Box asChild whitespace="nowrap" padX="md">
+                  <AppTabsTrigger visual="minimal" value="summary">
+                    {t("logs.detail.tab.summary")}
+                  </AppTabsTrigger>
+                </Box>
+                <Box asChild whitespace="nowrap" padX="md">
+                  <AppTabsTrigger visual="minimal" value="songs">
+                    {tFormat("logs.detail.tab.songs", {
+                      count: details.songs.length,
+                    })}
+                  </AppTabsTrigger>
+                </Box>
+                {showPerformanceTab && (
+                  <Box asChild whitespace="nowrap" padX="md">
+                    <AppTabsTrigger visual="minimal" value="performance">
+                      {t("logs.detail.tab.performance")}
+                    </AppTabsTrigger>
+                  </Box>
+                )}
+              </AppTabsList>
+            </Box>
+
+            {!isPublicPage && (
+              <Box shrink={0} self={{ base: "end", sm: "auto" }}>
+                <Box asChild textStyle="bodyStrong">
+                  <Button
+                    shape="pill"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsModalOpen(true)}
+                  >
+                    <Box as={XIcon} h={4} w={4} />
+                    {t("logs.detail.share")}
+                  </Button>
+                </Box>
+              </Box>
             )}
-          >
-            <LogRank
-              details={details.songs}
-              type="top"
-              userId={userId}
-              version={version}
-              onScoreSaved={() => mutate()}
-            />
-            <LogRank
-              isSharing={isModalOpen}
-              details={details.songs}
-              type="growth"
-              userId={userId}
-              version={version}
-              onScoreSaved={() => mutate()}
-            />
-          </div>
-          {overtakenSongs && overtakenSongs.length > 0 && (
-            <div className={cn("mt-4", isModalOpen ? "p-4" : "p-0")}>
-              <LogRank
-                isSharing={isModalOpen}
-                details={details.songs}
-                type="overtake"
-                userId={userId}
-                version={version}
-                onScoreSaved={() => mutate()}
-              />
-            </div>
-          )}
-          {versionOvertakenSongs && versionOvertakenSongs.length > 0 && (
-            <div className={cn("mt-4", isModalOpen ? "p-4" : "p-0")}>
-              <LogRank
-                isSharing={isModalOpen}
-                details={details.songs}
-                type="versionOvertake"
-                userId={userId}
-                version={version}
-                onScoreSaved={() => mutate()}
-              />
-            </div>
-          )}
-        </TabsContent>
+          </Flex>
 
-        <TabsContent
-          value="songs"
-          className="mt-4 p-0 focus-visible:outline-none"
-        >
-          <BatchSongsTable
-            songs={details.songs}
-            userId={userId}
-            version={version}
-            listRef={listRef}
-            onScoreSaved={() => mutate()}
-          />
-        </TabsContent>
+          <Box asChild padY="xl">
+            <TabsContent value="summary">
+              <Flex direction="col" gap={4}>
+                <Flex
+                  ref={summaryRef}
+                  direction="col"
+                  gap={4}
+                  pad={isModalOpen ? "lg" : "none"}
+                >
+                  <BatchTotalBpiCard pagination={details.pagination} />
+                  {summary && (
+                    <BatchSummaryCards
+                      isSharing={isModalOpen}
+                      summary={summary}
+                      recordCounts={details.recordCounts}
+                      version={version}
+                      onOpenList={handleOpenList}
+                    />
+                  )}
+                  <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+                    <DistributionChart
+                      title={t("logs.detail.bpiDist")}
+                      myData={bpiData}
+                      isLoading={isLoading}
+                      getColor={getBpiColor}
+                      stepControl={{
+                        step: bpiStep,
+                        onStepFiner: handleStepFiner,
+                        onStepCoarser: handleStepCoarser,
+                        canStepFiner: true,
+                        canStepCoarser: true,
+                      }}
+                    />
+                    <DistributionChart
+                      title={t("logs.detail.rankDist")}
+                      myData={rankData}
+                      isLoading={isLoading}
+                      getColor={(l) => RANK_COLORS[l]}
+                    />
+                  </Grid>
+                  <LogRadarGrowth
+                    userId={userId}
+                    version={version}
+                    periodKey={type === "batch" ? batchId : date}
+                    type={type === "batch" ? "batch" : apiType}
+                    groupedBy={groupedBy}
+                    onOpenCategoryList={handleOpenRadarCategory}
+                  />
+                </Flex>
+                <Flex
+                  ref={rankRef}
+                  direction="col"
+                  gap={4}
+                  pad={isModalOpen ? "lg" : "none"}
+                >
+                  <LogRank
+                    details={details.songs}
+                    type="top"
+                    userId={userId}
+                    version={version}
+                    onScoreSaved={() => mutate()}
+                  />
+                  <LogRank
+                    isSharing={isModalOpen}
+                    details={details.songs}
+                    type="growth"
+                    userId={userId}
+                    version={version}
+                    onScoreSaved={() => mutate()}
+                  />
+                </Flex>
+                {overtakenSongs && overtakenSongs.length > 0 && (
+                  <Box pad={isModalOpen ? "lg" : "none"}>
+                    <LogRank
+                      isSharing={isModalOpen}
+                      details={details.songs}
+                      type="overtake"
+                      userId={userId}
+                      version={version}
+                      onScoreSaved={() => mutate()}
+                    />
+                  </Box>
+                )}
+                {versionOvertakenSongs && versionOvertakenSongs.length > 0 && (
+                  <Box pad={isModalOpen ? "lg" : "none"}>
+                    <LogRank
+                      isSharing={isModalOpen}
+                      details={details.songs}
+                      type="versionOvertake"
+                      userId={userId}
+                      version={version}
+                      onScoreSaved={() => mutate()}
+                    />
+                  </Box>
+                )}
+              </Flex>
+            </TabsContent>
+          </Box>
 
-        {showPerformanceTab && (
-          <TabsContent
-            value="performance"
-            className="mt-0 py-6 focus-visible:outline-none"
-          >
-            <PerformanceTab
+          <TabsContent value="songs">
+            <BatchSongsTable
+              songs={details.songs}
               userId={userId}
               version={version}
-              date={date}
-              canImport={!isPublicPage}
-              active={activeTab === "performance"}
-              onOpenSongs={handleOpenUpdatedSongs}
+              listRef={listRef}
+              onScoreSaved={() => mutate()}
             />
           </TabsContent>
-        )}
-      </Tabs>
+
+          {showPerformanceTab && (
+            <Box asChild padY="xl">
+              <TabsContent value="performance">
+                <PerformanceTab
+                  userId={userId}
+                  version={version}
+                  date={date}
+                  canImport={!isPublicPage}
+                  active={activeTab === "performance"}
+                  onOpenSongs={handleOpenUpdatedSongs}
+                />
+              </TabsContent>
+            </Box>
+          )}
+        </Tabs>
+      </Box>
 
       {!isPublicPage && type === "batch" && (
         <BatchDeleteSection
@@ -403,7 +424,7 @@ const LogsDetailContent = ({
           isLatest={!details.pagination.next}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

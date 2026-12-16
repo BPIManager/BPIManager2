@@ -1,11 +1,18 @@
-import { ChevronLeft, Search } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
-import { DIFFICULTY_INITIAL, DIFFICULTY_TONE } from "@/constants/videoAnalysis/difficulty";
-import { cn } from "@/lib/utils";
+import {
+  DIFFICULTY_INITIAL,
+  DIFFICULTY_TONE,
+} from "@/constants/videoAnalysis/difficulty";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type Props = {
   query: string;
@@ -23,74 +30,154 @@ type Props = {
   onChart: (difficulty: Difficulty, level: number) => void;
 };
 
-export default function ChartPickerView({ query, onQuery, searching, loading, error, songs, song, onSong, charts, current, judged, onChart }: Props) {
+export default function ChartPickerView({
+  query,
+  onQuery,
+  searching,
+  loading,
+  error,
+  songs,
+  song,
+  onSong,
+  charts,
+  current,
+  judged,
+  onChart,
+}: Props) {
   const { t, tFormat } = useTranslation();
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-bpim-border bg-bpim-surface p-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-sm font-bold">{t("videoAnalysis.picker.title")}</h2>
-        {judged !== null && <p className="text-xs text-bpim-muted">{tFormat("videoAnalysis.picker.judged", { n: judged })}</p>}
-      </div>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md" as="section">
+        <Flex direction="col" gap={1}>
+          <Text as="h2" textStyle="heading">
+            {t("videoAnalysis.picker.title")}
+          </Text>
+          {judged !== null && (
+            <Text as="p" textStyle="body" tone="muted">
+              {tFormat("videoAnalysis.picker.judged", { n: judged })}
+            </Text>
+          )}
+        </Flex>
 
-      <label className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-bpim-muted" aria-hidden />
-        <Input value={query} onChange={(e) => onQuery(e.target.value)} placeholder={t("videoAnalysis.picker.search")} aria-label={t("videoAnalysis.picker.search")} className="pl-8" />
-      </label>
+        <SearchField
+          value={query}
+          onChange={onQuery}
+          label={t("videoAnalysis.picker.search")}
+        />
 
-      {song ? (
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => onSong(null)} aria-label={t("videoAnalysis.picker.back")}>
-              <ChevronLeft aria-hidden />
-            </Button>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold">
-                {song.title}
-                {song.subtitle && <span className="ml-1 text-xs font-normal text-bpim-muted">{song.subtitle}</span>}
-              </p>
-              <p className="truncate text-xs text-bpim-muted">{song.artist}</p>
-            </div>
-          </div>
-          {loading && charts.length === 0 && <p className="text-xs text-bpim-muted">{t("videoAnalysis.picker.loading")}</p>}
-          <div className="flex flex-wrap gap-2">
-            {charts.map(({ difficulty, level }) => {
-              const selected = current?.song.tag === song.tag && current.difficulty === difficulty;
-              return (
-                <button
-                  key={difficulty}
-                  type="button"
-                  disabled={selected}
-                  onClick={() => onChart(difficulty, level)}
-                  className={cn("rounded-lg border px-3 py-1.5 text-sm font-bold transition-opacity hover:opacity-80 disabled:opacity-50", DIFFICULTY_TONE[difficulty])}
-                >
-                  SP{DIFFICULTY_INITIAL[difficulty]}
-                  {level > 0 && ` ☆${level}`}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-1">
-          <p className="text-xs text-bpim-muted">{searching ? t("videoAnalysis.picker.results") : t("videoAnalysis.candidates")}</p>
-          {error && <p className="text-xs text-bpim-danger">{t("videoAnalysis.picker.loadFailed")}</p>}
-          {searching && loading && <p className="text-xs text-bpim-muted">{t("videoAnalysis.picker.loading")}</p>}
-          {searching && !loading && !error && songs.length === 0 && <p className="text-xs text-bpim-muted">{t("videoAnalysis.picker.noResult")}</p>}
-          <ul className="flex max-h-72 flex-col overflow-y-auto">
-            {songs.map((s) => (
-              <li key={s.tag}>
-                <button type="button" onClick={() => onSong(s)} className="flex w-full min-w-0 flex-col items-start rounded-lg px-2 py-1.5 text-left hover:bg-bpim-overlay/50">
-                  <span className="w-full truncate text-sm font-medium">
-                    {s.title}
-                    {s.subtitle && <span className="ml-1 text-xs font-normal text-bpim-muted">{s.subtitle}</span>}
-                  </span>
-                  <span className="w-full truncate text-xs text-bpim-muted">{s.artist}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </section>
+        {song ? (
+          <Flex direction="col" gap={2}>
+            <Flex align="center" gap={2}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onSong(null)}
+                aria-label={t("videoAnalysis.picker.back")}
+              >
+                <ChevronLeft aria-hidden />
+              </Button>
+              <Box minW={0}>
+                <Text as="p" truncate textStyle="heading">
+                  {song.title}
+                  {song.subtitle && (
+                    <Text ml={1} textStyle="body" tone="muted">
+                      {song.subtitle}
+                    </Text>
+                  )}
+                </Text>
+                <Text as="p" truncate textStyle="body" tone="muted">
+                  {song.artist}
+                </Text>
+              </Box>
+            </Flex>
+            {loading && charts.length === 0 && (
+              <Text as="p" textStyle="body" tone="muted">
+                {t("videoAnalysis.picker.loading")}
+              </Text>
+            )}
+            <Flex wrap="wrap" gap={2}>
+              {charts.map(({ difficulty, level }) => {
+                const selected =
+                  current?.song.tag === song.tag &&
+                  current.difficulty === difficulty;
+                return (
+                  <Surface
+                    as="button"
+                    key={difficulty}
+                    type="button"
+                    disabled={selected}
+                    onClick={() => onChart(difficulty, level)}
+                    variant="outline"
+                    interactive
+                    padX="md"
+                    padY="sm"
+                    textStyle="heading"
+                    className={DIFFICULTY_TONE[difficulty]}
+                  >
+                    SP{DIFFICULTY_INITIAL[difficulty]}
+                    {level > 0 && ` ☆${level}`}
+                  </Surface>
+                );
+              })}
+            </Flex>
+          </Flex>
+        ) : (
+          <Flex direction="col" gap={1}>
+            <Text as="p" textStyle="body" tone="muted">
+              {searching
+                ? t("videoAnalysis.picker.results")
+                : t("videoAnalysis.candidates")}
+            </Text>
+            {error && (
+              <Text as="p" textStyle="body" tone="danger">
+                {t("videoAnalysis.picker.loadFailed")}
+              </Text>
+            )}
+            {searching && loading && (
+              <Text as="p" textStyle="body" tone="muted">
+                {t("videoAnalysis.picker.loading")}
+              </Text>
+            )}
+            {searching && !loading && !error && songs.length === 0 && (
+              <Text as="p" textStyle="body" tone="muted">
+                {t("videoAnalysis.picker.noResult")}
+              </Text>
+            )}
+            <Flex as="ul" maxH={72} direction="col" overflowY="auto">
+              {songs.map((s) => (
+                <li key={s.tag}>
+                  <Surface
+                    display="flex"
+                    variant="ghost"
+                    padding="sm"
+                    interactive
+                    as="button"
+                    type="button"
+                    onClick={() => onSong(s)}
+                    w="full"
+                    minW={0}
+                    direction="col"
+                    align="start"
+                    textAlign="left"
+                  >
+                    <Text w="full" truncate textStyle="lead">
+                      {s.title}
+                      {s.subtitle && (
+                        <Text ml={1} textStyle="body" tone="muted">
+                          {s.subtitle}
+                        </Text>
+                      )}
+                    </Text>
+                    <Text w="full" truncate textStyle="body" tone="muted">
+                      {s.artist}
+                    </Text>
+                  </Surface>
+                </li>
+              ))}
+            </Flex>
+          </Flex>
+        )}
+      </DashCard>
+    </Flex>
   );
 }

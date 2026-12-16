@@ -24,13 +24,17 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
 import { areasInVersion, summarizeByArea } from "./summary";
-
-const sectionClass =
-  "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import Box from "@/components/ui/complex/layout/box/box";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const TopRankersContent = ({
   userId,
@@ -73,57 +77,73 @@ const TopRankersContent = ({
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-12">
+      <Flex justify="center" padY="3xl">
         <LoadingSpinner />
-      </div>
+      </Flex>
     );
   }
   if (error || !summary) return <FetchErrorState error={error} />;
 
   if (!summary.hasIidxId) {
     return (
-      <p className={`${sectionClass} text-center text-sm text-bpim-muted`}>
-        {t("topRankers.noIidxId")}
-      </p>
+      <DashCard padding="lg">
+        <Text as="p" textAlign="center" textStyle="lead" tone="muted">
+          {t("topRankers.noIidxId")}
+        </Text>
+      </DashCard>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <section className={sectionClass}>
-        <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-bpim-text">
+    <Flex direction="col" gap={4}>
+      <DashCard as="section" padding="lg" gap={3}>
+        <Flex
+          as="h2"
+          align="center"
+          gap={1.5}
+          textStyle="heading"
+          tone="default"
+        >
           {t("topRankers.summary.title")}
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button
+                <TextLink
+                  variant="quiet"
+                  as="button"
                   type="button"
                   aria-label={t("topRankers.help.source")}
-                  className="text-bpim-muted transition-colors duration-200 hover:text-bpim-text"
+                  tone="muted"
                 >
-                  <HelpCircle className="h-4 w-4" />
-                </button>
+                  <Box as={HelpCircle} h={4} w={4} />
+                </TextLink>
               </TooltipTrigger>
-              <TooltipContent
-                side="bottom"
-                className="max-w-72 flex-col items-start gap-1.5 text-left font-normal"
+              <Box
+                asChild
+                maxW={72}
+                direction="col"
+                align="start"
+                gap={1.5}
+                textAlign="left"
               >
-                {(
-                  [
-                    "topRankers.help.source",
-                    "topRankers.help.matching",
-                    "topRankers.help.duplicate",
-                    "topRankers.help.notShown",
-                  ] as const
-                ).map((key) => (
-                  <span key={key} className="block">
-                    ・{t(key)}
-                  </span>
-                ))}
-              </TooltipContent>
+                <TooltipContent side="bottom">
+                  {(
+                    [
+                      "topRankers.help.source",
+                      "topRankers.help.matching",
+                      "topRankers.help.duplicate",
+                      "topRankers.help.notShown",
+                    ] as const
+                  ).map((key) => (
+                    <Text key={key} display="block">
+                      ・{t(key)}
+                    </Text>
+                  ))}
+                </TooltipContent>
+              </Box>
             </Tooltip>
           </TooltipProvider>
-        </h2>
+        </Flex>
         <SummaryTable
           rows={rows}
           currentVersion={version}
@@ -133,18 +153,20 @@ const TopRankersContent = ({
             listRef.current?.scrollIntoView({ behavior: "smooth" });
           }}
         />
-      </section>
+      </DashCard>
 
-      <section ref={listRef} className={`${sectionClass} flex flex-col gap-4`}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <DashCard as="section" ref={listRef} padding="lg" gap={4}>
+        <Grid cols={{ base: 1, sm: 2 }} gap={3}>
+          <Flex minW={0} direction="col" gap={1}>
+            <Text as="label" textStyle="label" tone="muted">
               {t("topRankers.version.label")}
-            </label>
+            </Text>
             <Select value={version} onValueChange={handleVersionChange}>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
+              <Box asChild w="full">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
               <SelectContent>
                 {[...TOP_RANKER_VERSIONS].reverse().map((v) => (
                   <SelectItem key={v} value={v}>
@@ -153,19 +175,21 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="flex min-w-0 flex-col gap-1">
-            <label className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+          </Flex>
+          <Flex minW={0} direction="col" gap={1}>
+            <Text as="label" textStyle="label" tone="muted">
               {t("topRankers.area.label")}
-            </label>
+            </Text>
             <Select
               value={areaId === null ? "" : String(areaId)}
               onValueChange={handleAreaChange}
               disabled={versionAreas.length === 0}
             >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
+              <Box asChild w="full">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
               <SelectContent>
                 {versionAreas.map((a) => (
                   <SelectItem key={a.areaId} value={String(a.areaId)}>
@@ -175,17 +199,15 @@ const TopRankersContent = ({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Flex>
+        </Grid>
         {areaId === null ? (
-          <p className="py-6 text-center text-sm text-bpim-muted">
-            {t("topRankers.list.empty")}
-          </p>
+          <EmptyState size="compact" title={t("topRankers.list.empty")} />
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}
-      </section>
-    </div>
+      </DashCard>
+    </Flex>
   );
 };
 

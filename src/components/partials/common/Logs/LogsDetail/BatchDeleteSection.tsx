@@ -1,8 +1,10 @@
 import { Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useBatchDelete } from "@/hooks/batches/useBatchDelete";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface Props {
   userId: string;
@@ -21,17 +23,17 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
 
   return (
     <>
-      <div className="mt-8 flex justify-end border-t border-bpim-border pt-6">
+      <Flex justify="end" rule="top" padT="xl">
         <Button
-          variant="outline"
+          shape="pill"
+          variant="destructive"
           size="sm"
-          className="rounded-full border-bpim-danger/50 bg-transparent px-4 text-xs font-bold text-bpim-danger hover:bg-bpim-danger/10"
           onClick={() => setIsOpen(true)}
         >
-          <Trash2Icon className="mr-2 h-4 w-4" />
+          <Box as={Trash2Icon} h={4} w={4} />
           {t("logs.detail.delete.button")}
         </Button>
-      </div>
+      </Flex>
 
       <ActionConfirmDialog
         isOpen={isOpen}

@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
 import { CircleDashed } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerFooter,
-} from "@/components/ui/drawer";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 const SingleBpiTargetDrawer = ({
   open,
@@ -43,49 +39,39 @@ const SingleBpiTargetDrawer = ({
   };
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="z-1012" overlayClassName="z-1010">
-        <DrawerHeader>
-          <DrawerTitle>{t("optimizer.singleBpiTarget.drawerTitle")}</DrawerTitle>
-        </DrawerHeader>
-
-        <div className="flex min-h-0 flex-col gap-2 px-4 pb-8">
-          <Label className="text-xs font-black text-bpim-muted uppercase tracking-tighter">
-            {t("optimizer.singleBpiTarget.inputLabel")}
-          </Label>
-          <Input
-            type="number"
-            autoFocus
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-            placeholder="50"
-            className={cn(
-              "h-12 text-lg font-mono pl-4 bg-bpim-bg border-2 transition-all",
-              value.trim() !== "" && !isValid
-                ? "border-bpim-danger"
-                : "border-bpim-border focus:border-bpim-primary",
-            )}
-          />
-          {value.trim() !== "" && !isValid && (
-            <p className="text-xs text-bpim-danger">
-              {t("optimizer.singleBpiTarget.invalidInput")}
-            </p>
-          )}
-        </div>
-
-        <DrawerFooter className="border-t border-bpim-border pt-4">
-          <Button
-            onClick={handleSubmit}
-            disabled={!isValid || isLoading}
-            className="w-full gap-2"
-          >
-            {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
-            {t("optimizer.singleBpiTarget.submit")}
-          </Button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      stacked
+      gap={2}
+      title={t("optimizer.singleBpiTarget.drawerTitle")}
+      footer={
+        <Button onClick={handleSubmit} disabled={!isValid || isLoading}>
+          {isLoading && <InlineSpinner icon={CircleDashed} />}
+          {t("optimizer.singleBpiTarget.submit")}
+        </Button>
+      }
+    >
+      <Box asChild textStyle="bodyStrong" tone="muted">
+        <Label>{t("optimizer.singleBpiTarget.inputLabel")}</Label>
+      </Box>
+      <Box asChild h={12} textStyle="title" numeric padL="lg">
+        <Input
+          aria-invalid={value.trim() !== "" && !isValid}
+          type="number"
+          autoFocus
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+          placeholder="50"
+        />
+      </Box>
+      {value.trim() !== "" && !isValid && (
+        <Text as="p" textStyle="body" tone="danger">
+          {t("optimizer.singleBpiTarget.invalidInput")}
+        </Text>
+      )}
+    </ResponsiveSheet>
   );
 };
 

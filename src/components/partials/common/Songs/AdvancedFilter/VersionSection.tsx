@@ -7,6 +7,9 @@ import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface Props {
   versions: number[] | undefined;
@@ -16,35 +19,37 @@ interface Props {
 const VersionSection = ({ versions, onChange }: Props) => {
   const { t } = useTranslation();
   return (
-  <section className="flex flex-col gap-3">
-    <SectionTitle>{t("filter.songVersion")}</SectionTitle>
-    <ScrollArea className="h-50 w-full pr-4">
-      <div className="grid grid-cols-2 gap-2">
-        {verNameArr.map((name, index) => {
-          if (!name) return null;
-          const isChecked = versions?.includes(index);
-          return (
-            <div key={index} className="flex items-center gap-2">
-              <Checkbox
-                id={`ver-${index}`}
-                checked={isChecked}
-                onCheckedChange={() => {
-                  const current = versions || [];
-                  const next = isChecked
-                    ? current.filter((i) => i !== index)
-                    : [...current, index];
-                  onChange({ versions: next });
-                }}
-              />
-              <Label htmlFor={`ver-${index}`} className="text-xs truncate">
-                {name}
-              </Label>
-            </div>
-          );
-        })}
-      </div>
-    </ScrollArea>
-  </section>
+    <Flex as="section" direction="col" gap={3}>
+      <SectionTitle>{t("filter.songVersion")}</SectionTitle>
+      <Box asChild h={50} w="full" padR="lg">
+        <ScrollArea>
+          <Grid cols={2} gap={2}>
+            {verNameArr.map((name, index) => {
+              if (!name) return null;
+              const isChecked = versions?.includes(index);
+              return (
+                <Flex key={index} align="center" gap={2}>
+                  <Checkbox
+                    id={`ver-${index}`}
+                    checked={isChecked}
+                    onCheckedChange={() => {
+                      const current = versions || [];
+                      const next = isChecked
+                        ? current.filter((i) => i !== index)
+                        : [...current, index];
+                      onChange({ versions: next });
+                    }}
+                  />
+                  <Box asChild textStyle="body" truncate>
+                    <Label htmlFor={`ver-${index}`}>{name}</Label>
+                  </Box>
+                </Flex>
+              );
+            })}
+          </Grid>
+        </ScrollArea>
+      </Box>
+    </Flex>
   );
 };
 

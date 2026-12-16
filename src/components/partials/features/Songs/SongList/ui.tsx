@@ -7,13 +7,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import SongInfoRow, {
+  SongInfoTag,
+} from "@/components/ui/complex/iidx/song-info-row/song-info-row";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 // ---- SortIcon ---------------------------------------------------------------
 
@@ -25,11 +34,11 @@ interface SortIconProps {
 
 export function SortIcon({ sortKey, currentKey, dir }: SortIconProps) {
   if (sortKey !== currentKey)
-    return <ChevronsUpDown className="h-3 w-3 opacity-30" />;
+    return <Box as={ChevronsUpDown} h={3} w={3} dim="strong" />;
   return dir === "asc" ? (
-    <ChevronUp className="h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronUp} h={3} w={3} tone="primary" />
   ) : (
-    <ChevronDown className="h-3 w-3 text-bpim-primary" />
+    <Box as={ChevronDown} h={3} w={3} tone="primary" />
   );
 }
 
@@ -54,59 +63,69 @@ export function SongFilterControls({
   sortDir,
   onSortClick,
 }: SongFilterControlsProps) {
+  const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-bpim-border bg-bpim-surface p-4">
-      <Input
-        placeholder="楽曲名で検索..."
-        value={localSearch}
-        onChange={(e) => onSearchChange(e.target.value)}
-        className="h-8 border-bpim-border bg-bpim-bg text-bpim-text text-xs placeholder:text-bpim-muted"
-      />
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
-          Difficulty
-        </span>
-        <div className="flex h-8 items-center flex-wrap gap-x-4 gap-y-2">
-          {IIDX_DIFFICULTIES.map((diff) => (
-            <div key={diff} className="flex items-center gap-2">
-              <Checkbox
-                id={`diff-${diff}`}
-                checked={difficulties.has(diff)}
-                onCheckedChange={() => onToggleDifficulty(diff)}
-                className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary"
-              />
-              <Label
-                htmlFor={`diff-${diff}`}
-                className="cursor-pointer text-xs font-bold leading-none text-bpim-text"
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md">
+        <Box asChild h={9} textStyle="body" tone="default">
+          <Input
+            aria-label={t("filter.label.search")}
+            placeholder={t("filter.searchPlaceholder")}
+            value={localSearch}
+            onChange={(e) => onSearchChange(e.target.value)}
+          />
+        </Box>
+        <FilterField label={t("filter.label.difficulty")}>
+          <Flex h={9} align="center" wrap="wrap" gapX={4} gapY={2}>
+            {IIDX_DIFFICULTIES.map((diff) => (
+              <Flex key={diff} align="center" gap={2}>
+                <Box asChild h={4} w={4}>
+                  <Checkbox
+                    id={`diff-${diff}`}
+                    checked={difficulties.has(diff)}
+                    onCheckedChange={() => onToggleDifficulty(diff)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  textStyle="bodyStrong"
+                  tone="default"
+                >
+                  <Label htmlFor={`diff-${diff}`}>{diff.slice(0, 1)}</Label>
+                </Box>
+              </Flex>
+            ))}
+          </Flex>
+        </FilterField>
+        <FilterField label={t("filter.label.sort")}>
+          <Flex wrap="wrap" gap={1}>
+            {SORT_OPTIONS.map((opt) => (
+              <Surface
+                display="flex"
+                padding="sm"
+                selected={sortKey === opt.value}
+                interactive
+                as="button"
+                key={opt.value}
+                onClick={() => onSortClick(opt.value)}
+                align="center"
+                gap={0.5}
+                textStyle="label"
+                tone={sortKey === opt.value ? "primary" : "muted"}
               >
-                {diff.slice(0, 1)}
-              </Label>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase w-20 shrink-0">
-          Sort
-        </span>
-        <div className="flex flex-wrap gap-1">
-          {SORT_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => onSortClick(opt.value)}
-              className={`flex items-center gap-0.5 rounded px-2 py-0.5 text-[10px] font-bold border transition-colors ${
-                sortKey === opt.value
-                  ? "bg-bpim-primary/20 text-bpim-primary border-bpim-primary/40"
-                  : "bg-bpim-overlay text-bpim-muted border-bpim-border hover:border-bpim-primary/30"
-              }`}
-            >
-              {opt.label}
-              <SortIcon sortKey={opt.value} currentKey={sortKey} dir={sortDir} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+                {opt.label}
+                <SortIcon
+                  sortKey={opt.value}
+                  currentKey={sortKey}
+                  dir={sortDir}
+                />
+              </Surface>
+            ))}
+          </Flex>
+        </FilterField>
+      </DashCard>
+    </Flex>
   );
 }
 
@@ -122,32 +141,25 @@ export function SongRow({ song, sortKey }: SongRowProps) {
   const share = sortElement && song.elements?.[sortElement.element];
 
   return (
-    <Link
+    <SongInfoRow
+      as={Link}
       href={`/songs/${song.songId}/chart`}
-      className="flex h-full items-center gap-3 rounded-lg border border-bpim-border bg-bpim-surface px-4 py-3 hover:bg-bpim-overlay/60 transition-colors"
-    >
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="text-sm font-bold text-bpim-text truncate">{song.title}</p>
-        <div className="flex flex-wrap items-center gap-2">
-          <DifficultyBadge
-            difficulty={song.difficulty}
-            level={song.difficultyLevel}
-          />
-          <span className="text-xs text-bpim-muted font-mono">
-            {song.notes} NOTES
-          </span>
-          <span className="text-xs text-bpim-muted font-mono">
-            {song.bpm} BPM
-          </span>
-          {sortElement && share !== undefined && (
-            <span className="rounded bg-bpim-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-bpim-primary">
-              {sortElement.label} {sharePercent(share)}%
-            </span>
-          )}
-        </div>
-        <ElementChips elements={song.elements} />
-      </div>
-    </Link>
+      h="full"
+      title={song.title}
+      difficulty={song.difficulty}
+      difficultyLevel={song.difficultyLevel}
+      notes={song.notes}
+      bpm={song.bpm}
+      meta={
+        sortElement &&
+        share !== undefined && (
+          <SongInfoTag>
+            {sortElement.label} {sharePercent(share)}%
+          </SongInfoTag>
+        )
+      }
+      footer={<ElementChips elements={song.elements} />}
+    />
   );
 }
 
@@ -160,7 +172,12 @@ interface VirtualRowProps {
   sortKey: SortKey;
 }
 
-function VirtualRow({ index, style, songs, sortKey }: RowComponentProps<VirtualRowProps>) {
+function VirtualRow({
+  index,
+  style,
+  songs,
+  sortKey,
+}: RowComponentProps<VirtualRowProps>) {
   const song = songs[index];
   return (
     <div style={{ ...style, paddingBottom: 8 }}>
@@ -188,7 +205,11 @@ interface SongVirtualListProps {
   sortKey: SortKey;
 }
 
-export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListProps) {
+export function SongVirtualList({
+  songs,
+  isLoading,
+  sortKey,
+}: SongVirtualListProps) {
   const listHeight = useListHeight();
 
   if (isLoading) {
@@ -197,9 +218,9 @@ export function SongVirtualList({ songs, isLoading, sortKey }: SongVirtualListPr
 
   if (songs.length === 0) {
     return (
-      <p className="py-12 text-center text-sm text-bpim-muted">
+      <Text as="p" padY="3xl" textAlign="center" textStyle="lead" tone="muted">
         条件に一致する楽曲が見つかりませんでした
-      </p>
+      </Text>
     );
   }
 

@@ -1,13 +1,12 @@
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RadarSkeleton from "./skeleton";
 import RadarSectionChart from "./index";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
-import { DashCard } from "@/components/ui/dashcard";
-import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useRouter } from "next/router";
@@ -17,6 +16,12 @@ import {
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface RadarSectionProps {
   userId?: string;
@@ -47,7 +52,12 @@ const RadarSection = ({
     ? (rivalName ?? t("dashboard.rival"))
     : getVersionNameFromNumber(compareVersion);
 
-  const { radar, isLoading, isError } = useRadar(userId, levels, diffs, version);
+  const { radar, isLoading, isError } = useRadar(
+    userId,
+    levels,
+    diffs,
+    version,
+  );
   const {
     radar: rivalRadar,
     isLoading: rivalLoading,
@@ -90,73 +100,87 @@ const RadarSection = ({
     : undefined;
 
   return (
-    <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-bpim-muted uppercase">
-          {t("dashboard.radar.title")}
-        </h3>
-        {isRivalMode && (
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary font-bold">
-                {t("dashboard.radar.me")}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-              <span className="text-xs text-bpim-warning font-bold">
-                {effectiveRivalName}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+    <DashCard gap={4}>
+      <CardHeader
+        title={t("dashboard.radar.title")}
+        actions={
+          isRivalMode && (
+            <RivalLegend
+              myName={t("dashboard.radar.me")}
+              rivalName={effectiveRivalName}
+            />
+          )
+        }
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <Grid cols={{ base: 1, md: 2 }} gap={8} align="center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
 
-        <div className="flex flex-col gap-2">
+        <Flex direction="col" gap={2}>
           {sortedData.map((key) => {
             const bpi = radar[key].totalBpi;
             const rivalBpi = rivalRadar ? rivalRadar[key]?.totalBpi : undefined;
             const style = getBpiColorStyle(bpi);
 
             return (
-              <div
+              <Surface
                 key={key}
                 {...(showListAction ? clickableProps(() => goToList(key)) : {})}
-                title={showListAction ? t("dashboard.distribution.showList") : undefined}
-                className={cn(
-                  "flex items-center justify-between p-2.5 rounded-md",
-                  "bg-bpim-surface-2/60 border border-bpim-border transition-all duration-200",
-                  showListAction &&
-                    "cursor-pointer hover:bg-bpim-overlay hover:translate-x-1 hover:border-bpim-border",
-                )}
+                title={
+                  showListAction
+                    ? t("dashboard.distribution.showList")
+                    : undefined
+                }
+                align="center"
+                justify="between"
+                variant="inset"
+                padding="sm"
+                interactive={showListAction}
+                display="flex"
               >
-                <span className="text-xs font-bold text-bpim-text">{key}</span>
+                <Text textStyle="bodyStrong" tone="default">
+                  {key}
+                </Text>
 
-                <div className="flex items-center gap-2">
+                <Flex align="center" gap={2}>
                   {isRivalMode && rivalBpi !== undefined && (
-                    <div className="inline-flex min-w-16 items-center justify-center rounded-sm border border-orange-500/50 bg-orange-500/10 px-2 py-0.5 font-mono text-sm font-bold text-bpim-warning">
+                    <Surface
+                      display="inline-flex"
+                      variant="warning"
+                      padding="sm"
+                      minW={16}
+                      align="center"
+                      justify="center"
+                      textStyle="heading"
+                      numeric
+                      tone="warning"
+                    >
                       {rivalBpi.toFixed(2)}
-                    </div>
+                    </Surface>
                   )}
-                  <div
-                    className="inline-flex min-w-16 items-center justify-center rounded-sm border px-2 py-0.5 font-mono text-sm font-bold text-bpim-text"
+                  <Surface
+                    display="inline-flex"
+                    variant="outline"
+                    padding="sm"
+                    minW={16}
+                    align="center"
+                    justify="center"
+                    textStyle="heading"
+                    numeric
+                    tone="default"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,
                     }}
                   >
                     {bpi.toFixed(2)}
-                  </div>
-                </div>
-              </div>
+                  </Surface>
+                </Flex>
+              </Surface>
             );
           })}
-        </div>
-      </div>
+        </Flex>
+      </Grid>
     </DashCard>
   );
 };

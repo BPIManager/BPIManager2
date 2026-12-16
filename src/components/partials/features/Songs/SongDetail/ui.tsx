@@ -1,9 +1,14 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 // ---- helpers ----------------------------------------------------------------
 
@@ -24,106 +29,163 @@ interface SongMetaCardProps {
 function SongMetaCard({ song, elements }: SongMetaCardProps) {
   const textage1pUrl = useMemo(() => buildTextageUrl(song.textage, 1), [song]);
   const textage2pUrl = useMemo(() => buildTextageUrl(song.textage, 2), [song]);
-  const chartViewerUrl = useMemo(() => buildChartViewerUrl(song.textage, song.difficulty), [song]);
+  const chartViewerUrl = useMemo(
+    () => buildChartViewerUrl(song.textage, song.difficulty),
+    [song],
+  );
   const youtubeUrl = useMemo(() => buildYouTubeUrl(song), [song]);
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-surface p-4 flex flex-col gap-4 sm:flex-row sm:items-start">
-      <div className="flex-1 flex flex-col gap-3">
-        <div>
-          <p className="text-lg font-bold text-bpim-text">{song.title}</p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <DifficultyBadge
-              difficulty={song.difficulty}
-              level={song.difficultyLevel}
-              size="md"
-            />
-            {textage1pUrl && textage2pUrl && (
-              <div className="inline-flex rounded border border-bpim-border overflow-hidden">
-                <a
-                  href={textage1pUrl}
+    <Flex
+      asChild
+      direction={{ base: "col", sm: "row" }}
+      gap={4}
+      align={{ sm: "start" }}
+    >
+      <DashCard padding="md">
+        <Flex flex={1} direction="col" gap={3}>
+          <Flex direction="col" gap={1.5}>
+            <Text as="p" textStyle="title" tone="default">
+              {song.title}
+            </Text>
+            <Flex wrap="wrap" align="center" gap={2}>
+              <DifficultyBadge
+                difficulty={song.difficulty}
+                level={song.difficultyLevel}
+                size="md"
+              />
+              {textage1pUrl && textage2pUrl && (
+                <Surface
+                  display="inline-flex"
+                  variant="outline"
+                  overflow="hidden"
+                >
+                  <Surface
+                    variant="tint"
+                    shape="square"
+                    padding="sm"
+                    interactive
+                    rule="right"
+                    as="a"
+                    href={textage1pUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    textStyle="label"
+                    tone="muted"
+                  >
+                    textage 1P
+                  </Surface>
+                  <Surface
+                    variant="tint"
+                    shape="square"
+                    padding="sm"
+                    interactive
+                    as="a"
+                    href={textage2pUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    textStyle="label"
+                    tone="muted"
+                  >
+                    2P
+                  </Surface>
+                </Surface>
+              )}
+              {chartViewerUrl && (
+                <Surface
+                  display="inline-flex"
+                  padding="sm"
+                  interactive
+                  as="a"
+                  href={chartViewerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors border-r border-bpim-border"
+                  align="center"
+                  gap={1}
+                  textStyle="label"
+                  tone="muted"
                 >
-                  textage 1P
-                </a>
-                <a
-                  href={textage2pUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
-                >
-                  2P
-                </a>
-              </div>
-            )}
-            {chartViewerUrl && (
-              <a
-                href={chartViewerUrl}
+                  Chart Viewer
+                </Surface>
+              )}
+              <Surface
+                display="inline-flex"
+                padding="sm"
+                interactive
+                as="a"
+                href={youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
+                align="center"
+                gap={1}
+                textStyle="label"
+                tone="muted"
               >
-                Chart Viewer
-              </a>
+                YouTube
+              </Surface>
+            </Flex>
+          </Flex>
+
+          <Grid cols={2} gap={2} textStyle="body">
+            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
+              <Text as="p" textStyle="label" tone="muted">
+                Notes
+              </Text>
+              <Text as="p" textStyle="strong" numeric tone="default">
+                {song.notes}
+              </Text>
+            </Surface>
+            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
+              <Text as="p" textStyle="label" tone="muted">
+                BPM
+              </Text>
+              <Text as="p" textStyle="strong" numeric tone="default">
+                {song.bpm}
+              </Text>
+            </Surface>
+            {song.wrScore && (
+              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
+                <Text as="p" textStyle="label" tone="muted">
+                  WR Score
+                </Text>
+                <Text as="p" textStyle="strong" numeric tone="default">
+                  {song.wrScore}
+                </Text>
+              </Surface>
             )}
-            <a
-              href={youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border border-bpim-border bg-bpim-overlay/40 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay transition-colors"
-            >
-              YouTube
-            </a>
-          </div>
-        </div>
+            {song.kaidenAvg && (
+              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
+                <Text as="p" textStyle="label" tone="muted">
+                  皆伝平均
+                </Text>
+                <Text as="p" textStyle="strong" numeric tone="default">
+                  {song.kaidenAvg}
+                </Text>
+              </Surface>
+            )}
+          </Grid>
+        </Flex>
 
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-            <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-              Notes
-            </p>
-            <p className="mt-0.5 font-mono font-bold text-bpim-text">
-              {song.notes}
-            </p>
-          </div>
-          <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-            <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-              BPM
-            </p>
-            <p className="mt-0.5 font-mono font-bold text-bpim-text">
-              {song.bpm}
-            </p>
-          </div>
-          {song.wrScore && (
-            <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-              <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-                WR Score
-              </p>
-              <p className="mt-0.5 font-mono font-bold text-bpim-text">
-                {song.wrScore}
-              </p>
-            </div>
+        <Flex
+          as="section"
+          w={{ base: "full", sm: 96 }}
+          shrink={0}
+          direction="col"
+          gap={2}
+        >
+          <Text as="h3" textStyle="bodyStrong" tone="default">
+            楽曲内評価
+          </Text>
+          {song.elements ? (
+            <ElementBars elements={elements} songId={song.songId} />
+          ) : (
+            <Text as="p" textStyle="body" tone="muted">
+              この譜面はまだ解析していません
+            </Text>
           )}
-          {song.kaidenAvg && (
-            <div className="rounded-lg border border-bpim-border bg-bpim-overlay/40 px-3 py-2">
-              <p className="text-[10px] font-bold text-bpim-muted uppercase tracking-widest">
-                皆伝平均
-              </p>
-              <p className="mt-0.5 font-mono font-bold text-bpim-text">
-                {song.kaidenAvg}
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <section className="flex w-full shrink-0 flex-col gap-2 sm:w-96">
-        <h3 className="text-xs font-bold text-bpim-text">楽曲内評価</h3>
-        {song.elements ? <ElementBars elements={elements} songId={song.songId} /> : <p className="text-xs text-bpim-muted">この譜面はまだ解析していません</p>}
-      </section>
-    </div>
+        </Flex>
+      </DashCard>
+    </Flex>
   );
 }
 

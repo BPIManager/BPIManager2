@@ -15,12 +15,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiHistogramBucket } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 function TotalBpiHistogramChart({
   data,
@@ -32,8 +36,8 @@ function TotalBpiHistogramChart({
   // cronが未再生成のstats.jsonにはこのキー自体が無いことがあるため、型上は必須でも
   // 実行時は無いものとして扱う
   const histogramByVersion = data ?? {};
-  const availableVersions = versionsNonDisabledCollection.filter(
-    (v) => histogramByVersion[v.value]?.some((b) => b.count > 0),
+  const availableVersions = versionsNonDisabledCollection.filter((v) =>
+    histogramByVersion[v.value]?.some((b) => b.count > 0),
   );
   const [version, setVersion] = useState<string>(
     histogramByVersion[latestVersion]
@@ -49,68 +53,92 @@ function TotalBpiHistogramChart({
   }));
 
   return (
-    <DashCard className="flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0 gap-2">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.histogram.title")}
-        </h3>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] text-bpim-muted">
-            {tFormat("siteInfo.histogram.total", { total: total.toLocaleString() })}
-          </span>
-          <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-      <div className="h-56">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke={c.grid} vertical={false} />
-            <XAxis
-              dataKey="label"
-              stroke={c.muted}
-              fontSize={9}
-              tickLine={false}
-              axisLine={false}
-              interval={1}
-            />
-            <YAxis stroke={c.muted} fontSize={9} tickLine={false} axisLine={false} />
-            <Tooltip
-              contentStyle={{
-                background: c.surface,
-                border: `1px solid ${c.grid}`,
-                borderRadius: 6,
-                fontSize: 11,
-              }}
-              labelFormatter={(_, payload) => {
-                const b = payload?.[0]?.payload as TotalBpiHistogramBucket | undefined;
-                return b ? `${b.bucketStart}〜${b.bucketEnd}` : "";
-              }}
-              formatter={(v) => [
-                Number(v).toLocaleString(),
-                t("siteInfo.histogram.users"),
-              ]}
-            />
-            <Bar
-              dataKey="count"
-              name={t("siteInfo.histogram.users")}
-              fill={c.primary}
-              radius={[2, 2, 0, 0]}
-            />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    </DashCard>
+    <Flex asChild direction="col">
+      <DashCard gap={3}>
+        <Box asChild shrink={0}>
+          <CardHeader
+            title={t("siteInfo.histogram.title")}
+            actions={
+              <>
+                <Flex align="center" gap={2}>
+                  <Text textStyle="caption" tone="muted">
+                    {tFormat("siteInfo.histogram.total", {
+                      total: total.toLocaleString(),
+                    })}
+                  </Text>
+                  <Select value={version} onValueChange={setVersion}>
+                    <Box asChild h={7} w={28} textStyle="body">
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                    </Box>
+                    <SelectContent>
+                      {versionsNonDisabledCollection.map((v) => (
+                        <Box asChild key={v.value} textStyle="body">
+                          <SelectItem value={v.value}>{v.label}</SelectItem>
+                        </Box>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Flex>
+              </>
+            }
+          />
+        </Box>
+        <Box h={56}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={chartData}
+              margin={{ top: 0, right: 16, left: 0, bottom: 0 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={c.grid}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="label"
+                stroke={c.muted}
+                fontSize={9}
+                tickLine={false}
+                axisLine={false}
+                interval={1}
+              />
+              <YAxis
+                stroke={c.muted}
+                fontSize={9}
+                tickLine={false}
+                axisLine={false}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: c.surface,
+                  border: `1px solid ${c.grid}`,
+                  borderRadius: 6,
+                  fontSize: 11,
+                }}
+                labelFormatter={(_, payload) => {
+                  const b = payload?.[0]?.payload as
+                    | TotalBpiHistogramBucket
+                    | undefined;
+                  return b ? `${b.bucketStart}〜${b.bucketEnd}` : "";
+                }}
+                formatter={(v) => [
+                  Number(v).toLocaleString(),
+                  t("siteInfo.histogram.users"),
+                ]}
+              />
+              <Bar
+                dataKey="count"
+                name={t("siteInfo.histogram.users")}
+                fill={c.primary}
+                radius={[2, 2, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </Box>
+      </DashCard>
+    </Flex>
   );
 }
 

@@ -3,17 +3,29 @@
 import { useState, useMemo } from "react";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useAAATable } from "@/hooks/metrics/useAAATable";
-import { GroupingMode, GoalType, AAATableItem, CustomGoalConfig, CardDisplay } from "@/types/metrics/aaa";
+import {
+  GroupingMode,
+  GoalType,
+  AAATableItem,
+  CustomGoalConfig,
+  CardDisplay,
+} from "@/types/metrics/aaa";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import AAATableFilter from "@/components/partials/common/Metrics/AAATable/selector";
 import AAAGridItem from "@/components/partials/common/Metrics/AAATable/table";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageContainer,
+  PageHeader,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
-import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import LoginDialog from "@/components/partials/modal/LoginDialog";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface AAATableContentProps {
   userId: string | undefined;
@@ -29,6 +41,7 @@ const AAATableContent = ({
   const { t } = useTranslation();
   const [version, setVersion] = useState(defaultVersion);
   const [level, setLevel] = useState(12);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [goal, setGoal] = useState<GoalType>("aaa");
   const [groupingMode, setGroupingMode] = useState<GroupingMode>("target");
   const [showAbove, setShowAbove] = useState(true);
@@ -101,35 +114,37 @@ const AAATableContent = ({
   }
 
   const body = (
-    <div className="flex w-full flex-col gap-8">
+    <Flex w="full" direction="col" gap={8}>
       {!userId && (
         <>
-          <section className="mb-8 rounded-xl bg-bpim-surface p-6 shadow-sm border border-bpim-border">
-            <h2 className="mb-4 text-xl font-bold text-bpim-text">
+          <Surface
+            display="flex"
+            direction="col"
+            align="start"
+            gap={2}
+            variant="floating"
+            padding="xl"
+            as="section"
+          >
+            <Text as="h2" textStyle="display" tone="default">
               {t("aaaTable.whatIsThis")}
-            </h2>
-            <p className="text-sm leading-relaxed text-bpim-muted">
+            </Text>
+            <Text as="p" textStyle="lead" prose tone="muted">
               {t("aaaTable.whatDesc1")}
-            </p>
-            <p className="mt-2 text-sm text-bpim-text">
+            </Text>
+            <Text as="p" textStyle="lead" tone="default">
               {t("aaaTable.whatDesc2")}
-            </p>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button
-                  className={cn(
-                    "mt-4 rounded-full font-bold h-9",
-                    "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-                  )}
-                >
-                  {t("aaaTable.loginBtn")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-md border-none bg-transparent p-0 shadow-none outline-none">
-                <LoginRequiredCard isModal />
-              </DialogContent>
-            </Dialog>
-          </section>
+            </Text>
+            <Box asChild textStyle="strong" tone="inverse" h={9}>
+              <Button shape="pill" onClick={() => setIsLoginOpen(true)}>
+                {t("aaaTable.loginBtn")}
+              </Button>
+            </Box>
+            <LoginDialog
+              isOpen={isLoginOpen}
+              onClose={() => setIsLoginOpen(false)}
+            />
+          </Surface>
         </>
       )}
       <AAATableFilter
@@ -157,29 +172,36 @@ const AAATableContent = ({
       />
 
       {isLoading ? (
-        <SectionLoader className="h-64" size="xl" />
+        <Box asChild h={64}>
+          <SectionLoader size="xl" />
+        </Box>
       ) : (
-        <div className="flex flex-col gap-12">
+        <Flex direction="col" gap={8}>
           {Object.keys(filteredGroupedData)
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
-              <section key={bpiKey} className="flex flex-col gap-4">
-                <div className="border-b border-bpim-border pb-1">
-                  <h3 className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+              <Flex as="section" key={bpiKey} direction="col" gap={4}>
+                <Box rule="bottom" padB="xs">
+                  <Text as="h3" textStyle="bodyStrong" tone="muted">
                     BPI {bpiKey} ~ {Number(bpiKey) + 10}
-                  </h3>
-                </div>
+                  </Text>
+                </Box>
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <Grid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} gap={2}>
                   {filteredGroupedData[Number(bpiKey)].map((item) => (
-                    <AAAGridItem key={item.songId} item={item} goal={goal} cardDisplay={cardDisplay} />
+                    <AAAGridItem
+                      key={item.songId}
+                      item={item}
+                      goal={goal}
+                      cardDisplay={cardDisplay}
+                    />
                   ))}
-                </div>
-              </section>
+                </Grid>
+              </Flex>
             ))}
-        </div>
+        </Flex>
       )}
-    </div>
+    </Flex>
   );
 
   return (

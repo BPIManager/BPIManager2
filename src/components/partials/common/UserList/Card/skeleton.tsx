@@ -1,30 +1,64 @@
+import { UserCardFrameSkeleton } from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import { Skeleton } from "@/components/ui/skeleton";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 const UserRecommendationCardSkeleton = () => {
   return (
-    <div className="flex min-h-35 w-full items-stretch justify-between gap-3 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-3 md:min-h-45 md:gap-6 md:p-5">
-      <div className="flex flex-1 flex-col justify-start gap-3 py-1 md:gap-4">
-        <div className="flex w-full items-center gap-3">
-          <Skeleton className="h-10 w-10 rounded-full md:h-12 md:w-12" />
-          <div className="flex flex-1 flex-col gap-2">
-            <Skeleton className="h-3.5 w-[60%]" />
-            <Skeleton className="h-2.5 w-[40%]" />
-          </div>
-        </div>
-        <div className="w-full">
-          <Skeleton className="mb-2 h-2 w-7.5" />
-          <div className="flex items-end gap-2">
-            <Skeleton className="h-6 w-15" />
-            <Skeleton className="h-3 w-7.5" />
-          </div>
-        </div>
-        <div className="w-full">
-          <Skeleton className="mb-2 h-2 w-10" />
-          <Skeleton className="h-2.5 w-full" />
-        </div>
-      </div>
-      <Skeleton className="h-25 w-25 self-center rounded-xl sm:h-30 sm:w-30 md:h-35 md:w-35" />
-    </div>
+    <Box asChild minH={{ base: 35, md: 45 }}>
+      <UserCardFrameSkeleton>
+        <Flex
+          flex={1}
+          direction="col"
+          justify="start"
+          gap={{ base: 3, md: 4 }}
+          padY="xs"
+        >
+          <Flex w="full" align="center" gap={3}>
+            <Box asChild h={{ base: 10, md: 12 }} w={{ base: 10, md: 12 }}>
+              <Skeleton shape="circle" />
+            </Box>
+            <Flex flex={1} direction="col" gap={2}>
+              <Box asChild h={3.5} w="[60%]">
+                <Skeleton />
+              </Box>
+              <Box asChild h={2.5} w="[40%]">
+                <Skeleton />
+              </Box>
+            </Flex>
+          </Flex>
+          <Flex direction="col" gap={2} w="full">
+            <Box asChild h={2} w={7.5}>
+              <Skeleton />
+            </Box>
+            <Flex align="end" gap={2}>
+              <Box asChild h={6} w={15}>
+                <Skeleton />
+              </Box>
+              <Box asChild h={3} w={7.5}>
+                <Skeleton />
+              </Box>
+            </Flex>
+          </Flex>
+          <Flex direction="col" gap={2} w="full">
+            <Box asChild h={2} w={10}>
+              <Skeleton />
+            </Box>
+            <Box asChild h={2.5} w="full">
+              <Skeleton />
+            </Box>
+          </Flex>
+        </Flex>
+        <Box
+          asChild
+          h={{ base: 25, sm: 30, md: 35 }}
+          w={{ base: 25, sm: 30, md: 35 }}
+          self="center"
+        >
+          <Skeleton shape="card" />
+        </Box>
+      </UserCardFrameSkeleton>
+    </Box>
   );
 };
 

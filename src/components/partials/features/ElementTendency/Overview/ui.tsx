@@ -2,101 +2,258 @@ import { useId } from "react";
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { ChevronRight } from "lucide-react";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import type { ElementTendency, ElementTendencyResponse } from "@/types/stats/elementTendency";
-import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
-import { cn } from "@/lib/utils";
-import { GapBar, RankText, VerdictBadge } from "../parts";
+import type {
+  ElementTendency,
+  ElementTendencyResponse,
+} from "@/types/stats/elementTendency";
+import {
+  sortTendencies,
+  type TendencyHrefOf,
+} from "@/utils/stats/elementTendency";
+import { GapBar, RankText } from "../parts";
+import VerdictBadge from "@/components/ui/complex/iidx/verdict-badge/verdict-badge";
+import { CompareHeader, CompareRow } from "./compare";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
-export function VersionSelect({ version, onChange }: { version: string; onChange: (v: string) => void }) {
+export function VersionSelect({
+  version,
+  onChange,
+}: {
+  version: string;
+  onChange: (v: string) => void;
+}) {
   const id = useId();
+  const { t } = useTranslation();
   return (
-    <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-60">
-      <label htmlFor={id} className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
-        Version
-      </label>
-      <Select value={version} onValueChange={onChange}>
-        <SelectTrigger id={id} className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-bpim-border bg-bpim-bg text-bpim-text">
-          {versionsNonDisabledCollection.map((v) => (
-            <SelectItem key={v.value} value={v.value}>
-              {v.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+    <Box asChild w={{ base: "full", sm: 60 }}>
+      <FilterField label={t("filter.label.version")} htmlFor={id}>
+        <Select value={version} onValueChange={onChange}>
+          <Box asChild h={9} w="full" tone="default">
+            <SelectTrigger id={id}>
+              <SelectValue />
+            </SelectTrigger>
+          </Box>
+          <Box asChild tone="default">
+            <SelectContent>
+              {versionsNonDisabledCollection.map((v) => (
+                <SelectItem key={v.value} value={v.value}>
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Box>
+        </Select>
+      </FilterField>
+    </Box>
   );
 }
 
 /** 棒の端にあたる BPI の差の下限。差が小さい人の棒が大げさに伸びないようにする */
 const MIN_GAP_SCALE = 5;
 
-const ROW_GRID = "grid grid-cols-[auto_minmax(0,1fr)_auto_1rem] items-center gap-x-4 px-4 @2xl:grid-cols-[auto_minmax(0,1fr)_minmax(10rem,18rem)_9rem_1rem]";
+const ROW_TEMPLATE = {
+  base: "auto minmax(0,1fr) auto 1rem",
+  "@2xl": "auto minmax(0,1fr) minmax(10rem,18rem) 9rem 1rem",
+};
 
-function ElementRow({ tendency, max, href }: { tendency: ElementTendency; max: number; href: string }) {
-  const { element, bpiGap, verdict, totalBpi, rank, total, songCount, playedCount } = tendency;
+function ElementRow({
+  tendency,
+  max,
+  href,
+}: {
+  tendency: ElementTendency;
+  max: number;
+  href: string;
+}) {
+  const {
+    element,
+    bpiGap,
+    verdict,
+    totalBpi,
+    rank,
+    total,
+    songCount,
+    playedCount,
+  } = tendency;
   return (
     <li>
-      <Link href={href} className={`element-preview-host ${ROW_GRID} gap-y-1 py-3 transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary`}>
-        <ElementPreview element={element} className="row-span-2 @2xl:row-span-1" />
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-bpim-text">{ELEMENT_LABELS[element]}</span>
-            <VerdictBadge verdict={verdict} />
-          </div>
-          <span className="text-xs text-bpim-muted">
-            {playedCount}/{songCount}曲
-          </span>
-        </div>
-        <div className="order-last col-span-3 @2xl:order-none @2xl:col-span-1">
-          <GapBar gap={bpiGap} verdict={verdict} max={max} />
-        </div>
-        <div className="flex flex-col items-end">
-          <p className="font-mono text-sm font-bold text-bpim-text">{playedCount > 0 ? totalBpi.toFixed(2) : "-"}</p>
-          <p className="text-sm">
-            <RankText rank={rank} total={total} />
-          </p>
-        </div>
-        <ChevronRight className="h-4 w-4 text-bpim-muted" aria-hidden="true" />
-      </Link>
+      <Surface
+        asChild
+        variant="ghost"
+        interactive
+        display="grid"
+        template={ROW_TEMPLATE}
+        align="center"
+        gapX={4}
+        gapY={1}
+        padX="lg"
+        padY="md"
+      >
+        <Link href={href}>
+          <Box asChild rowSpan={{ base: 2, "@2xl": 1 }}>
+            <ElementPreview element={element} />
+          </Box>
+          <Flex minW={0} direction="col" gap={0.5}>
+            <Flex align="center" gap={2}>
+              <Text textStyle="heading" tone="default">
+                {ELEMENT_LABELS[element]}
+              </Text>
+              <VerdictBadge verdict={verdict} />
+            </Flex>
+            <Text textStyle="body" tone="muted">
+              {playedCount}/{songCount}曲
+            </Text>
+          </Flex>
+          <Box
+            order={{ base: "last", "@2xl": "none" }}
+            colSpan={{ base: 3, "@2xl": 1 }}
+          >
+            <GapBar gap={bpiGap} verdict={verdict} max={max} />
+          </Box>
+          <Flex direction="col" align="end">
+            <Text as="p" textStyle="heading" numeric tone="default">
+              {playedCount > 0 ? totalBpi.toFixed(2) : "-"}
+            </Text>
+            <Text as="p" textStyle="lead">
+              <RankText rank={rank} total={total} />
+            </Text>
+          </Flex>
+          <Box as={ChevronRight} h={4} w={4} tone="muted" aria-hidden="true" />
+        </Link>
+      </Surface>
     </li>
   );
 }
 
 function ListHeader({ className }: { className?: string }) {
   return (
-    <div className={cn(ROW_GRID, "border-b border-bpim-border py-2 text-xs text-bpim-muted", className)}>
-      <span className="col-span-2">傾向</span>
-      <span className="hidden @2xl:block">☆12全体の平均BPIとの差</span>
-      <span className="text-right">eBPI</span>
+    <Surface
+      variant="divided"
+      textStyle="body"
+      tone="muted"
+      display="grid"
+      template={ROW_TEMPLATE}
+      align="center"
+      gapX={4}
+      padX="lg"
+      padY="sm"
+      className={className}
+    >
+      <Text colSpan={2}>傾向</Text>
+      <Text display={{ base: "hidden", "@2xl": "block" }}>
+        ☆12全体の平均BPIとの差
+      </Text>
+      <Text textAlign="right">eBPI</Text>
       <span />
-    </div>
+    </Surface>
   );
 }
 
+/** 比べる相手。渡すと各傾向に相手の BPI 差と eBPI を並べ、相手の得意な順に並べる */
+export interface TendencyRival {
+  data: ElementTendencyResponse;
+  name: string;
+}
+
+interface OverviewRow {
+  tendency: ElementTendency;
+  rival?: ElementTendency;
+}
+
+/** 相手がいれば相手の得意な順、いなければ自分の得意な順 */
+function toRows(
+  data: ElementTendencyResponse,
+  rival?: TendencyRival,
+): OverviewRow[] {
+  if (!rival)
+    return sortTendencies(data.elements).map((tendency) => ({ tendency }));
+  const mine = new Map(data.elements.map((e) => [e.element, e]));
+  return sortTendencies(rival.data.elements).flatMap((r) => {
+    const tendency = mine.get(r.element);
+    return tendency ? [{ tendency, rival: r }] : [];
+  });
+}
+
 /** 広い画面では、並び順の前半を左、後半を右の 2 列に分ける。狭い画面では 1 列につなげる */
-function TendencyOverviewView({ data, userId }: { data: ElementTendencyResponse; userId: string }) {
-  const rows = sortTendencies(data.elements);
-  const max = Math.max(MIN_GAP_SCALE, ...rows.map((e) => Math.abs(e.bpiGap ?? 0)));
+function TendencyOverviewView({
+  data,
+  hrefOf,
+  rival,
+}: {
+  data: ElementTendencyResponse;
+  hrefOf: TendencyHrefOf;
+  rival?: TendencyRival;
+}) {
+  const rows = toRows(data, rival);
+  const max = Math.max(
+    MIN_GAP_SCALE,
+    ...rows.flatMap((r) =>
+      [r.tendency, r.rival].map((e) => Math.abs(e?.bpiGap ?? 0)),
+    ),
+  );
   const half = Math.ceil(rows.length / 2);
+  const Header = rival ? CompareHeader : ListHeader;
   return (
-    <div className="grid overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface @3xl/tendency:grid-cols-2 @3xl/tendency:divide-x @3xl/tendency:divide-bpim-border">
-      {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
-        <div key={i} className="@container min-w-0">
-          <ListHeader className={i === 1 ? "hidden @3xl/tendency:grid" : undefined} />
-          <ul className={cn("flex flex-col divide-y divide-bpim-border", i === 1 && "border-t border-bpim-border @3xl/tendency:border-t-0")}>
-            {column.map((e) => (
-              <ElementRow key={e.element} tendency={e} max={max} href={tendencyHref(userId, data.version, e.element)} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    <Grid
+      asChild
+      overflow="hidden"
+      cols={{ "@3xl/tendency": 2 }}
+      rule="betweenFlip"
+    >
+      <DashCard padding="none">
+        {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
+          <Box key={i} container minW={0}>
+            <Box
+              asChild
+              display={{
+                base: i === 1 ? "hidden" : undefined,
+                "@3xl/tendency": i === 1 ? "grid" : undefined,
+              }}
+            >
+              <Header />
+            </Box>
+            <Flex as="ul" direction="col" rule="betweenY">
+              {column.map(({ tendency, rival: r }) => {
+                const href = hrefOf(data.version, tendency.element);
+                return r && rival ? (
+                  <CompareRow
+                    key={tendency.element}
+                    tendency={tendency}
+                    rival={r}
+                    rivalName={rival.name}
+                    max={max}
+                    href={href}
+                  />
+                ) : (
+                  <ElementRow
+                    key={tendency.element}
+                    tendency={tendency}
+                    max={max}
+                    href={href}
+                  />
+                );
+              })}
+            </Flex>
+          </Box>
+        ))}
+      </DashCard>
+    </Grid>
   );
 }
 

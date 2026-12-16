@@ -1,7 +1,10 @@
-﻿import { Swords, User, ChevronRight } from "lucide-react";
+import { Swords, User, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface ModeSwitchBannerProps {
   type: "user" | "rival";
@@ -19,57 +22,55 @@ const ModeSwitchBanner = ({
   const isRivalMode = type === "rival";
 
   return (
-    <div
-      className={cn(
-        "mb-4 flex flex-wrap items-center gap-4 rounded-lg border p-3",
-        isRivalMode
-          ? "border-orange-500/30 bg-orange-500/10"
-          : "border-blue-500/30 bg-bpim-primary/10",
-      )}
+    <Surface
+      variant={isRivalMode ? "warning" : "accent"}
+      padding="md"
+      display="flex"
+      wrap="wrap"
+      align="center"
+      gap={4}
     >
-      <div className="flex flex-1 items-center gap-2 min-w-fit">
-        <Swords
-          className={cn(
-            "h-4 w-4",
-            isRivalMode ? "text-bpim-warning" : "text-bpim-text",
-          )}
+      <Flex flex={1} align="center" gap={2} minW="fit">
+        <Box
+          as={Swords}
+          h={4}
+          w={4}
+          tone={isRivalMode ? "warning" : "default"}
         />
-        <span
-          className={cn(
-            "text-xs font-bold whitespace-nowrap",
-            isRivalMode ? "text-bpim-warning" : "text-bpim-primary",
-          )}
+        <Text
+          textStyle="bodyStrong"
+          tone={isRivalMode ? "warning" : "primary"}
+          whitespace="nowrap"
         >
           {isRivalMode ? "ライバル比較モード" : "スコアを比較しますか?"}
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
-      <Button
+      <Box
         asChild
-        variant="outline"
-        size="xs"
-        className={cn(
-          "h-7 px-2 font-bold transition-all",
-          isRivalMode
-            ? "border-orange-500/50 text-bpim-warning hover:bg-orange-500/20"
-            : "border-blue-500/50 text-bpim-primary hover:bg-bpim-primary/20",
-        )}
+        h={7}
+        textStyle="strong"
+        tone={isRivalMode ? "warning" : "primary"}
       >
-        <Link
-          href={
-            isRivalMode ? `/users/${targetUserId}` : `/rivals/${targetUserId}`
-          }
-        >
-          {isRivalMode ? (
-            <User className="mr-1 h-3.5 w-3.5" />
-          ) : (
-            <Swords className="mr-1 h-3.5 w-3.5" />
-          )}
-          <span>{isRivalMode ? "プロフィールを表示" : "スコア比較モード"}</span>
-          <ChevronRight className="ml-1 h-3.5 w-3.5" />
-        </Link>
-      </Button>
-    </div>
+        <Button asChild variant="outline" size="xs">
+          <Link
+            href={
+              isRivalMode ? `/users/${targetUserId}` : `/rivals/${targetUserId}`
+            }
+          >
+            {isRivalMode ? (
+              <Box as={User} mr={1} h={3.5} w={3.5} />
+            ) : (
+              <Box as={Swords} mr={1} h={3.5} w={3.5} />
+            )}
+            <span>
+              {isRivalMode ? "プロフィールを表示" : "スコア比較モード"}
+            </span>
+            <Box as={ChevronRight} ml={1} h={3.5} w={3.5} />
+          </Link>
+        </Button>
+      </Box>
+    </Surface>
   );
 };
 

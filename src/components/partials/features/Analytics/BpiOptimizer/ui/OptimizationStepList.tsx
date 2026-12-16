@@ -4,6 +4,9 @@ import OptimizationSummary from "./OptimizationSummary";
 import OptimizationStepCard from "./OptimizationStepCard";
 import ColdCategoryNotice from "./ColdCategoryNotice";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface OptimizationStepListProps {
   result: OptimizationResult;
@@ -14,7 +17,7 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
   const maxGain = Math.max(...result.steps.map((s) => s.bpiGain), 0.01);
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       <OptimizationSummary result={result} />
 
       {result.coldCategories && result.coldCategories.length > 0 && (
@@ -22,15 +25,12 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
       )}
 
       {result.steps.length > 0 && (
-        <div className="grid grid-cols-1 gap-3">
-          <div className="flex items-center gap-2 px-2">
-            <Badge
-              variant="outline"
-              className="text-xs border-bpim-border text-bpim-subtle"
-            >
-              {t("optimizer.steps.routeLabel")}
-            </Badge>
-          </div>
+        <Grid cols={1} gap={3}>
+          <Flex align="center" gap={2} padX="sm">
+            <Box asChild textStyle="body" tone="subtle">
+              <Badge variant="outline">{t("optimizer.steps.routeLabel")}</Badge>
+            </Box>
+          </Flex>
           {result.steps.map((step) => (
             <OptimizationStepCard
               key={`${step.songId}-${step.rank}`}
@@ -38,9 +38,9 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
               maxGain={maxGain}
             />
           ))}
-        </div>
+        </Grid>
       )}
-    </div>
+    </Flex>
   );
 };
 

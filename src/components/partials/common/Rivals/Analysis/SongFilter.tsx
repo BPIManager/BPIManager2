@@ -2,6 +2,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -20,59 +25,65 @@ const SongFilter = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
-            {t("rivals.analysis.level")}
-          </span>
+    <DashCard padding="md">
+      <Flex wrap="wrap" align="center" gapX={6} gapY={3}>
+        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+          <Text shrink={0} textStyle="label" tone="muted">
+            {t("filter.label.level")}
+          </Text>
           {LEVELS.map((level) => {
             const active = selectedLevels.has(level);
             return (
-              <div key={level} className="flex items-center gap-1.5">
-                <Checkbox
-                  id={`filter-level-${level}`}
-                  checked={active}
-                  onCheckedChange={() => onLevelToggle(level)}
-                  className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`filter-level-${level}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
+              <Flex key={level} align="center" gap={1.5}>
+                <Box asChild h={4} w={4}>
+                  <Checkbox
+                    id={`filter-level-${level}`}
+                    checked={active}
+                    onCheckedChange={() => onLevelToggle(level)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  textStyle="bodyStrong"
+                  tone="default"
                 >
-                  ☆{level}
-                </Label>
-              </div>
+                  <Label htmlFor={`filter-level-${level}`}>☆{level}</Label>
+                </Box>
+              </Flex>
             );
           })}
-        </div>
-        <div className="h-4 w-px bg-bpim-border" />
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-bpim-muted">
-            {t("rivals.analysis.difficulty")}
-          </span>
+        </Flex>
+        <Swatch paint="rule" shape="square" h={4} w="px" />
+        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+          <Text shrink={0} textStyle="label" tone="muted">
+            {t("filter.label.difficulty")}
+          </Text>
           {DIFFICULTIES.map((diff) => {
             const active = selectedDifficulties.has(diff);
             return (
-              <div key={diff} className="flex items-center gap-1.5">
-                <Checkbox
-                  id={`filter-diff-${diff}`}
-                  checked={active}
-                  onCheckedChange={() => onDifficultyToggle(diff)}
-                  className="h-4 w-4 border-bpim-border data-[state=checked]:bg-bpim-primary data-[state=checked]:border-bpim-primary"
-                />
-                <Label
-                  htmlFor={`filter-diff-${diff}`}
-                  className="cursor-pointer text-xs font-bold text-bpim-text"
+              <Flex key={diff} align="center" gap={1.5}>
+                <Box asChild h={4} w={4}>
+                  <Checkbox
+                    id={`filter-diff-${diff}`}
+                    checked={active}
+                    onCheckedChange={() => onDifficultyToggle(diff)}
+                  />
+                </Box>
+                <Box
+                  asChild
+                  cursor="pointer"
+                  textStyle="bodyStrong"
+                  tone="default"
                 >
-                  {diff}
-                </Label>
-              </div>
+                  <Label htmlFor={`filter-diff-${diff}`}>{diff}</Label>
+                </Box>
+              </Flex>
             );
           })}
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Flex>
+    </DashCard>
   );
 };
 

@@ -1,8 +1,11 @@
 import { useRouter } from "next/router";
 import dayjs from "@/lib/dayjs";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface BatchRef {
   batchId: string;
@@ -103,58 +106,94 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           : "対象日";
 
   return (
-    <nav className="mb-4 flex w-full items-center justify-between gap-0 rounded-xl border border-bpim-border bg-bpim-bg p-2">
-      <div className="flex flex-1 justify-start">
-        <Button
-          variant="ghost"
-          size="sm"
-          className={cn(
-            "group flex h-auto items-center px-2 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-primary",
-            !hasPrev && "opacity-30",
-          )}
-          disabled={!hasPrev}
-          onClick={() => prevVal && navigateTo(prevVal)}
+    <Surface
+      display="flex"
+      variant="sunken"
+      padding="md"
+      as="nav"
+      w="full"
+      align="center"
+      justify="between"
+      gap={0}
+    >
+      <Flex flex={1} justify="start">
+        <Flex
+          asChild
+          group
+          h="auto"
+          align="center"
+          tone="muted"
+          dim={!hasPrev ? "strong" : undefined}
         >
-          <ChevronLeft className="h-5 w-5 shrink-0" />
-          <div className="ml-2 hidden flex-col items-start gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
-              {prevUnitLabel}
-            </span>
-            <span className="text-xs font-bold leading-tight">{prevLabel}</span>
-          </div>
-        </Button>
-      </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={!hasPrev}
+            onClick={() => prevVal && navigateTo(prevVal)}
+          >
+            <Box as={ChevronLeft} h={5} w={5} shrink={0} />
+            <Box
+              display={{ base: "hidden", md: "flex" }}
+              direction="col"
+              align="start"
+              gap={0}
+            >
+              <Text textStyle="caption" tone="subtle">
+                {prevUnitLabel}
+              </Text>
+              <Text textStyle="bodyStrong">{prevLabel}</Text>
+            </Box>
+          </Button>
+        </Flex>
+      </Flex>
 
-      <div className="flex flex-col items-center gap-0 px-4 text-center shrink-0">
-        <span className="text-[10px] font-bold tracking-widest text-bpim-muted uppercase">
+      <Flex
+        direction="col"
+        align="center"
+        gap={0}
+        padX="lg"
+        textAlign="center"
+        shrink={0}
+      >
+        <Text textStyle="label" tone="muted">
           {currentUnitLabel}
-        </span>
-        <span className="font-mono text-sm font-bold text-bpim-text whitespace-nowrap">
+        </Text>
+        <Text textStyle="heading" numeric tone="default" whitespace="nowrap">
           {formatCurrentLabel(pagination.current.createdAt)}
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className="flex flex-1 justify-end">
-        <Button
-          variant="ghost"
-          size="sm"
-          className={cn(
-            "group flex h-auto items-center px-2 text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-primary",
-            !hasNext && "opacity-30",
-          )}
-          disabled={!hasNext}
-          onClick={() => nextVal && navigateTo(nextVal)}
+      <Flex flex={1} justify="end">
+        <Flex
+          asChild
+          group
+          h="auto"
+          align="center"
+          tone="muted"
+          dim={!hasNext ? "strong" : undefined}
         >
-          <div className="mr-2 hidden flex-col items-end gap-0 md:flex">
-            <span className="text-[10px] tracking-tighter text-bpim-subtle uppercase">
-              {nextUnitLabel}
-            </span>
-            <span className="text-xs font-bold leading-tight">{nextLabel}</span>
-          </div>
-          <ChevronRight className="h-5 w-5 shrink-0" />
-        </Button>
-      </div>
-    </nav>
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={!hasNext}
+            onClick={() => nextVal && navigateTo(nextVal)}
+          >
+            <Box
+              display={{ base: "hidden", md: "flex" }}
+              direction="col"
+              align="end"
+              gap={0}
+            >
+              <Text textStyle="caption" tone="subtle">
+                {nextUnitLabel}
+              </Text>
+              <Text textStyle="bodyStrong">{nextLabel}</Text>
+            </Box>
+            <Box as={ChevronRight} h={5} w={5} shrink={0} />
+          </Button>
+        </Flex>
+      </Flex>
+    </Surface>
   );
 };
 

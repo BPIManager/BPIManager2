@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -14,6 +14,9 @@ import FormulaCard from "../FormulaCard";
 import ScoreSimulatorCard from "../ScoreSimulatorCard";
 import ScoreRateTable from "../ScoreRateTable";
 import type { Props } from "../types";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 const ChartTab = ({
   curveEligibleRows,
@@ -44,9 +47,9 @@ const ChartTab = ({
 
   if (curveEligibleRows.length === 0) {
     return (
-      <DashCard className="text-center text-sm text-muted-foreground">
-        {t("newBpi.empty")}
-      </DashCard>
+      <Box asChild textAlign="center" textStyle="lead" tone="muted">
+        <DashCard>{t("newBpi.empty")}</DashCard>
+      </Box>
     );
   }
 
@@ -56,10 +59,12 @@ const ChartTab = ({
     : curveEligibleRows;
 
   return (
-    <div className="flex flex-col gap-4">
-      <DashCard>
-        <div className="mb-4 flex flex-col gap-1">
-          <p className="text-xs text-muted-foreground">{t("newBpi.chart.desc")}</p>
+    <Flex direction="col" gap={4}>
+      <DashCard gap={4}>
+        <Flex direction="col" gap={1}>
+          <Text as="p" textStyle="body" tone="muted">
+            {t("newBpi.chart.desc")}
+          </Text>
           <Select
             value={selectedSongId !== null ? String(selectedSongId) : undefined}
             onValueChange={(v) => onSelectedSongIdChange(Number(v))}
@@ -67,24 +72,33 @@ const ChartTab = ({
               if (!open) setSongSearch("");
             }}
           >
-            <SelectTrigger size="sm" className="mt-2 w-full sm:w-80">
-              <SelectValue />
-            </SelectTrigger>
+            <Box asChild w={{ base: "full", sm: 80 }}>
+              <SelectTrigger size="sm">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
             <SelectContent>
-              <div className="p-1">
-                <Input
-                  value={songSearch}
-                  onChange={(e) => setSongSearch(e.target.value)}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  placeholder={t("newBpi.chart.songSearchPlaceholder")}
-                  className="h-8"
-                  autoFocus
-                />
-              </div>
+              <Box pad="xs">
+                <Box asChild h={8}>
+                  <Input
+                    value={songSearch}
+                    onChange={(e) => setSongSearch(e.target.value)}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    placeholder={t("newBpi.chart.songSearchPlaceholder")}
+                    autoFocus
+                  />
+                </Box>
+              </Box>
               {filteredSongOptions.length === 0 ? (
-                <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                <Box
+                  padX="sm"
+                  padY="lg"
+                  textAlign="center"
+                  textStyle="body"
+                  tone="muted"
+                >
                   {t("newBpi.empty")}
-                </div>
+                </Box>
               ) : (
                 filteredSongOptions.map((row) => (
                   <SelectItem key={row.songId} value={String(row.songId)}>
@@ -94,7 +108,7 @@ const ChartTab = ({
               )}
             </SelectContent>
           </Select>
-        </div>
+        </Flex>
 
         {curveData && (
           <CurveChart data={curveData} userPoint={selectedSongUserPoint} />
@@ -113,7 +127,7 @@ const ChartTab = ({
           initialScore={selectedSongInitialScore}
         />
       )}
-    </div>
+    </Flex>
   );
 };
 

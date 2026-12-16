@@ -8,7 +8,11 @@ export default function TendencySharePage() {
   const { t } = useTranslation();
   return (
     <>
-      <Meta noIndex title={t("page.tendency.title")} description={t("page.tendency.desc")} />
+      <Meta
+        noIndex
+        title={t("page.tendency.title")}
+        description={t("page.tendency.desc")}
+      />
       <DashboardLayout>
         <TendencyShare />
       </DashboardLayout>

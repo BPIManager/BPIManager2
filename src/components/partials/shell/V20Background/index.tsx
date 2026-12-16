@@ -3,6 +3,7 @@ import { useCurrentThemeId } from "@/hooks/common/useTheme";
 import { BG_SPEED_FACTOR } from "@/hooks/themeBackground/createBgSettingsStore";
 import { useV20BgSettings } from "@/hooks/v20/useV20Background";
 import { createRings, drawRings, type Ring } from "@/lib/v20/rings";
+import BackdropCanvas from "@/components/ui/complex/media/backdrop-canvas/backdrop-canvas";
 
 const SMALL_SCREEN_PX = 640;
 const MAX_DPR = 2;
@@ -28,7 +29,14 @@ function V20Canvas() {
     let width = 0;
     let height = 0;
     const render = () => {
-      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      ctx.setTransform(
+        canvas.width / width,
+        0,
+        0,
+        canvas.height / height,
+        0,
+        0,
+      );
       drawRings(ctx, rings, width, height, timeRef.current);
     };
     const resize = () => {
@@ -68,11 +76,9 @@ function V20Canvas() {
   }, [enabled]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 -z-1 h-full w-full"
-      aria-hidden="true"
-    />
+    <BackdropCanvas>
+      <canvas ref={canvasRef} />
+    </BackdropCanvas>
   );
 }
 

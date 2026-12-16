@@ -3,10 +3,13 @@
 import { Coffee, Fish, Sparkle, Code2, Trophy } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 type RoleKey = "pro" | "iidx" | "saba" | "developer" | "coffee";
 
@@ -67,23 +70,30 @@ const ROLE_CONFIG: Record<
 };
 
 const SupporterRow = ({ user }: { user: SupporterUser }) => (
-  <Link
-    href={`/users/${user.userId}`}
-    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-bpim-surface-2/60"
+  <Surface
+    asChild
+    variant="ghost"
+    interactive
+    display="flex"
+    w="full"
+    align="center"
+    gap={3}
+    padX="md"
+    padY="sm"
+    textAlign="left"
   >
-    <Avatar className="h-8 w-8 shrink-0 border border-bpim-border">
-      <AvatarImage src={user.profileImage ?? ""} />
-      <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
-    </Avatar>
-    <div className="flex min-w-0 flex-1 flex-col">
-      <div className="flex items-center gap-1.5">
-        <span className="truncate text-sm font-bold text-bpim-text">
-          {user.userName}
-        </span>
-        <RoleBadge {...user.role} size="small" />
-      </div>
-    </div>
-  </Link>
+    <Link href={`/users/${user.userId}`}>
+      <UserAvatar name={user.userName} src={user.profileImage} size={8} />
+      <Flex minW={0} flex={1} direction="col">
+        <Flex align="center" gap={1.5}>
+          <Text truncate textStyle="heading" tone="default">
+            {user.userName}
+          </Text>
+          <RoleBadge {...user.role} size="small" />
+        </Flex>
+      </Flex>
+    </Link>
+  </Surface>
 );
 
 const RoleGroup = ({
@@ -94,38 +104,48 @@ const RoleGroup = ({
   users: SupporterUser[];
 }) => {
   if (users.length === 0) return null;
-  const { label, icon: Icon, color, tint, border, divider } =
-    ROLE_CONFIG[roleKey];
+  const {
+    label,
+    icon: Icon,
+    color,
+    tint,
+    border,
+    divider,
+  } = ROLE_CONFIG[roleKey];
   return (
-    <div
-      className={cn(
-        "relative isolate overflow-hidden rounded-xl border bg-bpim-surface",
-        border,
-      )}
-    >
-      <div
+    <Surface position="relative" isolate overflow="hidden" className={border}>
+      <Box
         aria-hidden="true"
-        className={cn("pointer-events-none absolute inset-0 -z-10", tint)}
+        pointerEvents="none"
+        position="absolute"
+        inset={0}
+        z={-10}
+        className={tint}
       />
-      <div
-        className={cn("flex items-center gap-2 border-b px-4 py-2.5", divider)}
+      <Flex
+        align="center"
+        gap={2}
+        rule="bottom"
+        padX="lg"
+        padY="sm"
+        className={divider}
       >
-        <Icon className={cn("h-4 w-4", color)} />
-        <span
-          className={cn("text-xs font-bold tracking-wider uppercase", color)}
-        >
+        <Box asChild h={4} w={4}>
+          <Icon className={color} />
+        </Box>
+        <Text textStyle="bodyStrong" className={color}>
           {label}
-        </span>
-        <span className="ml-auto text-[10px] text-bpim-muted">
+        </Text>
+        <Text ml="auto" textStyle="caption" tone="muted">
           {users.length}名
-        </span>
-      </div>
-      <div className="flex flex-col divide-y divide-bpim-border/30 px-1 py-1">
+        </Text>
+      </Flex>
+      <Flex direction="col" rule="betweenY" pad="xs">
         {users.map((user) => (
           <SupporterRow key={user.userId} user={user} />
         ))}
-      </div>
-    </div>
+      </Flex>
+    </Surface>
   );
 };
 
@@ -138,7 +158,7 @@ export const SupporterListView = ({ users }: { users: SupporterUser[] }) => {
   }, {});
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {SUPPORTER_ORDER.map((roleKey) => (
         <RoleGroup
           key={roleKey}
@@ -146,7 +166,7 @@ export const SupporterListView = ({ users }: { users: SupporterUser[] }) => {
           users={grouped[roleKey] ?? []}
         />
       ))}
-    </div>
+    </Flex>
   );
 };
 
@@ -154,10 +174,10 @@ export const ContributorListView = ({ users }: { users: SupporterUser[] }) => {
   const contributors = users.filter((u) => u.role.role === "developer");
 
   return (
-    <div className="flex flex-col gap-4">
+    <Flex direction="col" gap={4}>
       {CONTRIBUTOR_ORDER.map((roleKey) => (
         <RoleGroup key={roleKey} roleKey={roleKey} users={contributors} />
       ))}
-    </div>
+    </Flex>
   );
 };

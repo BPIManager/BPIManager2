@@ -1,16 +1,14 @@
-﻿import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface ShareTarget {
   elements: {
@@ -78,73 +76,74 @@ const ShareResultModal = ({
   ];
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-sm border-bpim-border bg-bpim-bg text-bpim-text shadow-2xl rounded-2xl">
-        <DialogHeader className="border-b border-bpim-border pb-4">
-          <DialogTitle className="text-lg font-bold">{t("share.title")}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveSheet
+      size="sm"
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("share.title")}
+      footer={
+        <>
+          <Box asChild flex={1} tone="muted">
+            <Button variant="ghost" onClick={onClose} disabled={isSharing}>
+              {t("common.cancel")}
+            </Button>
+          </Box>
+          <Box asChild flex={1} textStyle="strong">
+            <Button disabled={isSharing} onClick={handleExecute}>
+              {isSharing ? <LoadingSpinner size="sm" /> : null}
+              {isSharing ? t("share.processing") : t("share.share")}
+            </Button>
+          </Box>
+        </>
+      }
+    >
+      <Flex padY="lg" direction="col" gap={4}>
+        <Text as="p" textStyle="body" prose tone="muted">
+          {t("share.description")}
+        </Text>
 
-        <div className="py-4 flex flex-col gap-4">
-          <p className="text-[11px] leading-relaxed text-bpim-muted">
-            {t("share.description")}
-          </p>
-
+        <Flex asChild direction="col" gap={4}>
           <RadioGroup
             value={shareType}
             onValueChange={(val) => {
               setShareType(val);
               onShareTypeChange?.(val);
             }}
-            className="flex flex-col gap-4"
           >
             {options.map((opt) => (
-              <div
+              <Surface
+                display="flex"
+                padding="md"
+                interactive
                 key={opt.id}
-                className="flex items-start gap-3 space-x-2 rounded-lg border border-bpim-border bg-bpim-surface-2/60 p-3 transition-colors hover:bg-bpim-overlay"
+                align="start"
+                gap={4}
               >
-                <RadioGroupItem
-                  value={opt.id}
-                  id={opt.id}
-                  className="mt-1 border-bpim-primary text-bpim-text"
-                />
-                <Label
-                  htmlFor={opt.id}
-                  className="flex flex-col gap-1 cursor-pointer items-start"
+                <Box asChild mt={1} tone="default">
+                  <RadioGroupItem value={opt.id} id={opt.id} />
+                </Box>
+                <Flex
+                  asChild
+                  direction="col"
+                  gap={1}
+                  cursor="pointer"
+                  align="start"
                 >
-                  <span className="text-sm font-bold text-bpim-text">
-                    {opt.label}
-                  </span>
-                  <span className="text-[10px] text-bpim-muted leading-tight">
-                    {opt.desc}
-                  </span>
-                </Label>
-              </div>
+                  <Label htmlFor={opt.id}>
+                    <Text textStyle="heading" tone="default">
+                      {opt.label}
+                    </Text>
+                    <Text textStyle="caption" tone="muted">
+                      {opt.desc}
+                    </Text>
+                  </Label>
+                </Flex>
+              </Surface>
             ))}
           </RadioGroup>
-        </div>
-
-        <DialogFooter className="flex gap-2">
-          <Button
-            variant="ghost"
-            onClick={onClose}
-            disabled={isSharing}
-            className="flex-1 text-bpim-muted"
-          >
-            {t("common.cancel")}
-          </Button>
-          <Button
-            disabled={isSharing}
-            onClick={handleExecute}
-            className="flex-1 bg-bpim-primary font-bold hover:bg-bpim-primary"
-          >
-            {isSharing ? (
-              <LoadingSpinner size="sm" className="mr-2" />
-            ) : null}
-            {isSharing ? t("share.processing") : t("share.share")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </Flex>
+      </Flex>
+    </ResponsiveSheet>
   );
 };
 

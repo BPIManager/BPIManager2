@@ -6,6 +6,9 @@ import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { type TowerImportResult } from "@/hooks/import/useIidxTowerImport";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ResultModalShell from "../ResultModalShell";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import Text from "@/components/ui/complex/layout/box/text";
 
 interface Props {
   result: TowerImportResult | null;
@@ -21,54 +24,56 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
   return (
     <ResultModalShell
       showFireworks
-      icon={<LordiconAnimation src="/lottie/trending-up.json" trigger="loop" colorToken="primary" />}
+      icon={
+        <LordiconAnimation
+          src="/lottie/trending-up.json"
+          trigger="loop"
+          colorToken="primary"
+        />
+      }
       title={t("import.towerSuccess.title")}
       subtitle={`${result.upsertedCount} ${t("import.towerSuccess.updated")}`}
       actions={
         <>
-          <Button
-            size="lg"
-            className="w-full bg-bpim-primary font-black text-bpim-text hover:bg-bpim-primary active:scale-95 transition-all"
-            onClick={() => router.push("/")}
-          >
-            {t("import.towerSuccess.backToDashboard")}
-          </Button>
+          <Box asChild w="full" textStyle="strong" tone="default">
+            <Button size="lg" onClick={() => router.push("/")}>
+              {t("import.towerSuccess.backToDashboard")}
+            </Button>
+          </Box>
 
-          <Button
-            variant="ghost"
-            className="text-bpim-muted hover:text-bpim-text"
-            onClick={onClose}
-          >
-            {t("common.close")}
-          </Button>
+          <Box asChild tone="muted">
+            <Button variant="ghost" onClick={onClose}>
+              {t("common.close")}
+            </Button>
+          </Box>
         </>
       }
     >
-      <div className="flex w-full flex-col gap-4 py-2 border-t border-b border-bpim-border/50 my-2">
-        <span className="text-[10px] font-black tracking-[0.2em] text-bpim-muted uppercase">
+      <Flex w="full" direction="col" gap={4} padY="sm" rule="y">
+        <Text textStyle="label" tone="muted">
           {t("import.towerSuccess.notesImported")}
-        </span>
+        </Text>
 
-        <div className="flex items-center justify-center gap-8">
-          <div className="flex flex-col items-center gap-1">
-            <span className="text-xs font-bold text-bpim-subtle">
+        <Flex align="center" justify="center" gap={8}>
+          <Flex direction="col" align="center" gap={1}>
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("import.towerSuccess.keys")}
-            </span>
-            <span className="font-mono text-3xl font-black text-bpim-text tabular-nums leading-none">
+            </Text>
+            <Text textStyle="hero" numeric tone="default">
               +{result.addedKeyCount.toLocaleString()}
-            </span>
-          </div>
+            </Text>
+          </Flex>
 
-          <div className="flex flex-col items-center gap-1">
-            <span className="text-xs font-bold text-bpim-subtle">
+          <Flex direction="col" align="center" gap={1}>
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("import.towerSuccess.scratch")}
-            </span>
-            <span className="font-mono text-3xl font-black text-bpim-text tabular-nums leading-none">
+            </Text>
+            <Text textStyle="hero" numeric tone="default">
               +{result.addedScratchCount.toLocaleString()}
-            </span>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Flex>
+        </Flex>
+      </Flex>
     </ResultModalShell>
   );
 };

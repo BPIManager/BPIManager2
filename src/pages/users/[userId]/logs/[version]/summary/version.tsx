@@ -3,7 +3,10 @@ import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
-import { PageHeader, PageContainer } from "@/components/partials/common/PageChrome/Header";
+import {
+  PageHeader,
+  PageContainer,
+} from "@/components/ui/complex/layout/page-header/page-header";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import VersionCompareContent from "@/components/partials/features/Logs/VersionCompare";
 import { useTranslation } from "@/hooks/common/useTranslation";

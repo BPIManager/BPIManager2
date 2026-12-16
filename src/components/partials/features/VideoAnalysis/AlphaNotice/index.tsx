@@ -1,7 +1,14 @@
 import { FlaskConical } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 
 /** α版のあいだ、使う前に知っておいてほしい制約 */
 const ALPHA_LIMITS = [
@@ -14,11 +21,11 @@ function Limits() {
   const { t } = useTranslation();
   return (
     <>
-      <ul className="list-disc pl-4">
+      <Box as="ul" listStyle="disc" padL="lg">
         {ALPHA_LIMITS.map((key) => (
           <li key={key}>{t(key)}</li>
         ))}
-      </ul>
+      </Box>
       <p>{t("videoAnalysis.alpha.announce")}</p>
     </>
   );
@@ -32,17 +39,19 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
   const { t } = useTranslation();
   if (folded)
     return (
-      <Accordion type="single" collapsible className="rounded-xl border border-bpim-border px-4">
-        <AccordionItem value="alpha" className="border-b-0">
-          <AccordionTrigger className="gap-2 text-sm">
-            <span className="flex items-center gap-2">
-              <FlaskConical className="h-4 w-4 text-bpim-info" aria-hidden />
+      <Accordion type="single" collapsible framed>
+        <AccordionItem value="alpha">
+          <AccordionTrigger padded>
+            <Flex as="span" align="center" gap={2}>
+              <Box as={FlaskConical} h={4} w={4} tone="info" aria-hidden />
               {t("videoAnalysis.alpha.title")}
-            </span>
+            </Flex>
           </AccordionTrigger>
-          <AccordionContent className="flex flex-col gap-2 text-sm text-bpim-muted">
-            <Limits />
-          </AccordionContent>
+          <Flex asChild direction="col" gap={2} textStyle="body" tone="muted">
+            <AccordionContent padded>
+              <Limits />
+            </AccordionContent>
+          </Flex>
         </AccordionItem>
       </Accordion>
     );

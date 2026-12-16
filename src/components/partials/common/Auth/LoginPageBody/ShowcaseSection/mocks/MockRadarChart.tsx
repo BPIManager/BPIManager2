@@ -1,4 +1,4 @@
-import { DashCard } from "@/components/ui/dashcard";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
   ResponsiveContainer,
@@ -10,33 +10,29 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RADAR_MOCK_DATA } from "../mocks";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import Box from "@/components/ui/complex/layout/box/box";
 
 export const MockRadarChart = () => {
   const c = useChartColors();
   const { t } = useTranslation();
 
   return (
-    <DashCard>
-      <div className="mb-1 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
-          {t("login.showcase.weakness.radarTitle")}
-        </h3>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1">
-            <div className="h-0.5 w-3 bg-bpim-primary" />
-            <span className="text-[10px] text-bpim-primary">
-              {t("login.showcase.weakness.me")}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning" />
-            <span className="text-[10px] text-bpim-warning">
-              {t("login.showcase.weakness.rival")}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div className="h-55">
+    <DashCard gap={1}>
+      <CardHeader
+        title={t("login.showcase.weakness.radarTitle")}
+        actions={
+          <>
+            <RivalLegend
+              marker="line"
+              myName={t("login.showcase.weakness.me")}
+              rivalName={t("login.showcase.weakness.rival")}
+            />
+          </>
+        }
+      />
+      <Box h={55}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart
             cx="50%"
@@ -72,7 +68,7 @@ export const MockRadarChart = () => {
             />
           </RadarChart>
         </ResponsiveContainer>
-      </div>
+      </Box>
     </DashCard>
   );
 };
