@@ -37,6 +37,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Small: Story = { args: { size: "sm" } };
+export const ExtraSmall: Story = { args: { size: "xs" } };
 export const FullWidth: Story = {
   args: { fullWidth: true },
   decorators: [

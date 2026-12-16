@@ -15,7 +15,8 @@ export interface SegmentedControlProps<T extends string | number> {
   onChange: (value: T) => void;
   /** グループの読み上げ名 */
   label: string;
-  size?: "sm" | "md";
+  /** xs は枠と内側の余白を持たない細身。一覧の見出し行に置く */
+  size?: "xs" | "sm" | "md";
   /** 親の幅いっぱいに等分して並べる */
   fullWidth?: boolean;
   /** アイコンだけを表示し、ラベルは読み上げ名に回す */
@@ -56,7 +57,10 @@ export default function SegmentedControl<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "items-center gap-0.5 rounded-lg border border-bpim-border bg-bpim-surface-2 p-0.5",
+        "items-center gap-0.5",
+        size === "xs"
+          ? ""
+          : "rounded-lg border border-bpim-border bg-bpim-surface-2 p-0.5",
         fullWidth ? "grid w-full" : "inline-flex",
         className,
       )}
@@ -87,10 +91,17 @@ export default function SegmentedControl<T extends string | number>({
               "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
               described
                 ? "flex-col gap-0.5 px-3 py-2 text-xs"
-                : size === "sm"
-                  ? "h-7 px-2.5 text-xs"
-                  : "h-8 px-3 text-xs",
-              iconOnly && (size === "sm" ? "w-7 px-0" : "w-8 px-0"),
+                : size === "xs"
+                  ? "h-6 px-2 text-xs"
+                  : size === "sm"
+                    ? "h-7 px-2.5 text-xs"
+                    : "h-8 px-3 text-xs",
+              iconOnly &&
+                (size === "xs"
+                  ? "w-6 px-0"
+                  : size === "sm"
+                    ? "w-7 px-0"
+                    : "w-8 px-0"),
               selected
                 ? "bg-bpim-primary text-white shadow-sm"
                 : "text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",

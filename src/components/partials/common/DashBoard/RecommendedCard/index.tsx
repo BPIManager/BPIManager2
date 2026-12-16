@@ -155,7 +155,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
   return (
     <Flex asChild direction="col" overflow="hidden">
       <DashCard padding="none">
-        <Flex asChild direction="col" w="full">
+        <Flex asChild direction="col" gap={0} w="full">
           <Tabs value={activeTab} onValueChange={setTab}>
             <Flex align="stretch">
               <Box minW={0} flex={1}>
@@ -187,8 +187,9 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             {(activeTab === "weapons" || activeTab === "potential") && (
               <Surface
                 display="flex"
-                variant="divided"
-                padding="sm"
+                variant="listHeader"
+                padX="md"
+                padY="sm"
                 align="center"
                 gap={1.5}
               >
@@ -196,7 +197,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                   {t("dashboard.ranking.neighbor")}
                 </Text>
                 <SegmentedControl
-                  size="sm"
+                  size="xs"
                   label={t("dashboard.ranking.neighbor")}
                   value={neighborN}
                   onChange={setNeighborN}
