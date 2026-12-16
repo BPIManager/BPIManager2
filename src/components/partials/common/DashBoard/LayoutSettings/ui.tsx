@@ -85,7 +85,7 @@ export function WidgetRow({
         {...(isOverlay ? {} : { ...attributes, ...listeners })}
         cursor="grab"
         touch="none"
-        color="bpim-muted"
+        tone="muted"
         _active={{ cursor: "grabbing" }}
         aria-label={t("dashboard.layoutSettings.reorderAria")}
         tabIndex={-1}
@@ -95,7 +95,7 @@ export function WidgetRow({
 
       {WIDGET_PREVIEWS[widget.id]}
 
-      <Text flex={1} truncate fontSize="sm" color="bpim-text">
+      <Text flex={1} truncate textStyle="lead" tone="default">
         {t(meta.label)}
       </Text>
 
@@ -109,10 +109,10 @@ export function WidgetRow({
           rounded
           px={2}
           py={1}
-          fontSize="xs"
+          textStyle="body"
+          tone={widget.width === "half" ? "primary" : "muted"}
           transition="colors"
           bg={widget.width === "half" ? "bpim-primary/20" : "bpim-overlay/30"}
-          color={widget.width === "half" ? "bpim-primary" : "bpim-muted"}
           pointerEvents={!widget.visible ? "none" : undefined}
           title={
             widget.width === "half"
@@ -136,7 +136,7 @@ export function WidgetRow({
       <Box
         as="button"
         onClick={onToggleVisible}
-        color="bpim-muted"
+        tone="muted"
         transition="colors"
         _hover={{ color: "bpim-text" }}
         aria-label={
@@ -177,14 +177,13 @@ export function DropZone({
     <Flex direction="col" gap={2}>
       <Text
         as="h3"
-        fontSize="sm"
-        fontWeight="bold"
-        color={isDragTarget ? "bpim-primary" : "bpim-text"}
+        textStyle="heading"
+        tone={isDragTarget ? "primary" : "default"}
         transition="colors"
       >
         {label}
         {sectionId === "main" && (
-          <Text ml={2} fontSize="xs" fontWeight="normal" color="bpim-muted">
+          <Text ml={2} textStyle="body" tone="muted">
             {t("dashboard.layoutSettings.reorder")}
           </Text>
         )}
@@ -210,8 +209,8 @@ export function DropZone({
               align="center"
               justify="center"
               py={3}
-              fontSize="xs"
-              color="bpim-muted"
+              textStyle="body"
+              tone="muted"
             >
               {t("dashboard.layoutSettings.dropHere")}
             </Flex>

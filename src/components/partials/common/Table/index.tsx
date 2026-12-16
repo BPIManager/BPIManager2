@@ -170,8 +170,8 @@ const SongsTable = ({
           justify="center"
           gap={2}
           py={2}
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           borderB
           borderColor="bpim-border"
         >
@@ -186,9 +186,8 @@ const SongsTable = ({
           justify="center"
           gap={2}
           py={2}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-danger"
+          textStyle="bodyStrong"
+          tone="danger"
           borderB
           borderColor="bpim-border"
         >

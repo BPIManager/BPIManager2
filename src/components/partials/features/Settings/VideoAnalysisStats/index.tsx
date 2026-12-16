@@ -29,13 +29,13 @@ export default function VideoAnalysisStatsUi() {
           justify={{ md: "between" }}
         >
           <Flex direction="col" gap={1}>
-            <Flex align="center" gap={2} color="bpim-primary">
+            <Flex align="center" gap={2} tone="primary">
               <Box as={Film} h={4} w={4} aria-hidden />
-              <Text as="h2" fontWeight="bold">
+              <Text as="h2" textStyle="strong">
                 {t("settings.videoAnalysisStats.title")}
               </Text>
             </Flex>
-            <Text as="p" fontSize="sm" color="bpim-muted">
+            <Text as="p" textStyle="lead" tone="muted">
               {t("settings.videoAnalysisStats.desc")}
             </Text>
           </Flex>
@@ -45,7 +45,7 @@ export default function VideoAnalysisStatsUi() {
               checked={consent === true}
               onCheckedChange={setStatsConsent}
             />
-            <Box asChild fontSize="sm">
+            <Box asChild textStyle="lead">
               <Label htmlFor="video-analysis-stats-switch">
                 {t("videoAnalysis.stats.agree")}
               </Label>
@@ -58,8 +58,8 @@ export default function VideoAnalysisStatsUi() {
           direction="col"
           gap={1}
           pl={5}
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
         >
           {POINTS.map((p) => (
             <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>

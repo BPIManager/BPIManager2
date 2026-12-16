@@ -49,15 +49,10 @@ const Row = ({
   bold?: boolean;
 }) => (
   <Flex align="center" justify="between" gap={4}>
-    <Text fontSize="2xs" className={color}>
+    <Text textStyle="caption" className={color}>
       {label}
     </Text>
-    <Text
-      fontFamily="mono"
-      fontSize="xs"
-      fontWeight={bold ? "bold" : undefined}
-      className={color}
-    >
+    <Text numeric textStyle={bold ? "bodyStrong" : "body"} className={color}>
       {typeof value === "number" ? value.toFixed(2) : "0.00"}
     </Text>
   </Flex>
@@ -78,7 +73,7 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
       p={3}
       shadow="xl"
     >
-      <Text as="p" mb={2} fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text as="p" mb={2} textStyle="label" tone="muted">
         {label}
       </Text>
       <Flex direction="col" gap={1}>
@@ -110,19 +105,14 @@ const BpiBoxTooltip = ({ active, payload, label }: TooltipProps) => {
         />
         <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
         <Flex align="center" justify="between" gap={4}>
-          <Text fontSize="2xs" color="bpim-warning" fontWeight="bold">
+          <Text textStyle="label" tone="warning">
             {t("dashboard.bpiBoxStats.efficiency")}
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-warning"
-            fontWeight="bold"
-          >
+          <Text textStyle="bodyStrong" numeric tone="warning">
             {d.efficiency?.toFixed(1)}%
           </Text>
         </Flex>
-        <Text as="p" textAlign="right" fontSize="2xs" color="bpim-muted">
+        <Text as="p" textAlign="right" textStyle="caption" tone="muted">
           {t("dashboard.bpiBoxStats.count")}: {d.count}
           {t("dashboard.songUnit")}
         </Text>
@@ -219,8 +209,8 @@ const BpiBoxStatsChart = ({
                   justify="end"
                   gapX={3}
                   gapY={1.5}
-                  fontSize="2xs"
-                  color="bpim-muted"
+                  textStyle="caption"
+                  tone="muted"
                 >
                   <Flex
                     as="button"

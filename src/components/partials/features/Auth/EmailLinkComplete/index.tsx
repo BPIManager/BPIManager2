@@ -196,29 +196,23 @@ export default function EmailLinkComplete() {
   };
 
   return (
-    <Flex
-      minH="screen"
-      align="center"
-      justify="center"
-      px={4}
-      color="bpim-text"
-    >
+    <Flex minH="screen" align="center" justify="center" px={4} tone="default">
       <Flex
         asChild
         maxW="sm"
         direction="col"
         align="center"
-        gap={5}
+        gap={4}
         p={6}
         textAlign="center"
       >
         <DashCard>
           {phase === "processing" && (
             <Flex direction="col" align="center" gap={3}>
-              <Box asChild color="bpim-text">
+              <Box asChild tone="default">
                 <LoadingSpinner size="lg" />
               </Box>
-              <Text as="p" fontSize="sm" color="bpim-muted">
+              <Text as="p" textStyle="lead" tone="muted">
                 {t("email.complete.processing")}
               </Text>
             </Flex>
@@ -231,7 +225,7 @@ export default function EmailLinkComplete() {
               direction="col"
               gap={4}
             >
-              <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+              <Text as="p" textStyle="body" prose tone="muted">
                 {t("email.complete.needEmail")}
               </Text>
               <Box
@@ -248,7 +242,7 @@ export default function EmailLinkComplete() {
                   onChange={(e) => setEmailInput(e.target.value)}
                 />
               </Box>
-              <Box asChild h={11} rounded="xl" fontWeight="bold">
+              <Box asChild h={11} rounded="xl" textStyle="strong">
                 <Button type="submit">{t("email.modal.submit")}</Button>
               </Box>
             </Flex>
@@ -256,8 +250,8 @@ export default function EmailLinkComplete() {
 
           {phase === "done" && (
             <Flex direction="col" align="center" gap={3}>
-              <Box as={CheckCircle2} h={10} w={10} color="bpim-success" />
-              <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-success">
+              <Box as={CheckCircle2} h={10} w={10} tone="success" />
+              <Text as="p" textStyle="heading" tone="success">
                 {t(DONE_KEYS[intent])}
               </Text>
             </Flex>
@@ -265,8 +259,8 @@ export default function EmailLinkComplete() {
 
           {phase === "error" && (
             <Flex direction="col" align="center" gap={4}>
-              <Box as={XCircle} h={10} w={10} color="bpim-danger" />
-              <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-danger">
+              <Box as={XCircle} h={10} w={10} tone="danger" />
+              <Text as="p" textStyle="heading" tone="danger">
                 {t(errorKey)}
               </Text>
               <Box asChild h={10} rounded="xl">

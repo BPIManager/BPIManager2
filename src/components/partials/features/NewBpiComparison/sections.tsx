@@ -21,8 +21,8 @@ export const NoticeCard = () => {
       asChild
       borderColor="amber-500/40"
       bg="amber-500/5"
-      fontSize="sm"
-      color="bpim-muted"
+      textStyle="lead"
+      tone="muted"
     >
       <DashCard>
         <p>{t("newBpi.notice")}</p>
@@ -35,8 +35,7 @@ export const NoticeCard = () => {
             rel="noopener noreferrer"
             align="center"
             gap={1}
-            fontWeight="medium"
-            color="bpim-primary"
+            tone="primary"
             _hover={{ underline: true }}
           >
             {t("newBpi.notice.theoryLink")}
@@ -50,8 +49,7 @@ export const NoticeCard = () => {
             rel="noopener noreferrer"
             align="center"
             gap={1}
-            fontWeight="medium"
-            color="bpim-primary"
+            tone="primary"
             _hover={{ underline: true }}
           >
             {t("newBpi.notice.issueLink")}
@@ -72,26 +70,26 @@ export const SummaryCards = ({
   return (
     <Grid cols={{ base: 1, sm: 3 }} gap={4}>
       <DashCard>
-        <Box fontSize="xs" color="bpim-muted">
+        <Box textStyle="body" tone="muted">
           {t("newBpi.summary.currentTotal")}
         </Box>
-        <Box mt={1} fontSize="2xl" fontWeight="bold">
+        <Box mt={1} textStyle="display">
           {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
         </Box>
       </DashCard>
       <DashCard>
-        <Box fontSize="xs" color="bpim-muted">
+        <Box textStyle="body" tone="muted">
           {t("newBpi.summary.newTotal")}
         </Box>
-        <Box mt={1} fontSize="2xl" fontWeight="bold">
+        <Box mt={1} textStyle="display">
           {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
         </Box>
       </DashCard>
       <DashCard>
-        <Box fontSize="xs" color="bpim-muted">
+        <Box textStyle="body" tone="muted">
           {t("newBpi.summary.songCount")}
         </Box>
-        <Box mt={1} fontSize="2xl" fontWeight="bold">
+        <Box mt={1} textStyle="display">
           {comparableCount}
         </Box>
       </DashCard>
@@ -107,7 +105,7 @@ export const RadarComparisonCard = ({
   if (!radarCurrent || !radarNew) return null;
   return (
     <DashCard>
-      <Text as="p" mb={2} fontSize="xs" color="bpim-muted">
+      <Text as="p" mb={2} textStyle="body" tone="muted">
         {t("newBpi.radar.desc")}
       </Text>
       <RadarSectionChart data={radarCurrent} rivalData={radarNew} />

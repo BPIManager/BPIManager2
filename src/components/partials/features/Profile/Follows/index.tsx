@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRouter } from "next/router";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
@@ -103,22 +103,17 @@ export default function FollowPage({
                       p={3}
                     >
                       <Flex wrap="wrap" align="center" gap={2}>
-                        <Box
-                          as={ShieldCheck}
-                          h={4}
-                          w={4}
-                          color="bpim-primary"
-                        />
-                        <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                        <Box as={ShieldCheck} h={4} w={4} tone="primary" />
+                        <Text textStyle="heading" tone="default">
                           {t("viewPermissions.title")}
                         </Text>
-                        <Box asChild px={1.5} fontSize="2xs" fontWeight="bold">
+                        <Box asChild px={1.5} textStyle="label">
                           <Badge variant="secondary">
                             {t("viewPermissions.badge.approved")}{" "}
                             {approved.length}
                           </Badge>
                         </Box>
-                        <Box asChild px={1.5} fontSize="2xs" fontWeight="bold">
+                        <Box asChild px={1.5} textStyle="label">
                           <Badge variant="outline">
                             {t("viewPermissions.badge.pending")}{" "}
                             {requests.length}
@@ -130,8 +125,7 @@ export default function FollowPage({
                         h={8}
                         shrink={0}
                         px={4}
-                        fontSize="xs"
-                        fontWeight="bold"
+                        textStyle="bodyStrong"
                       >
                         <Button
                           size="sm"
@@ -152,12 +146,7 @@ export default function FollowPage({
                       py={16}
                       gap={2}
                     >
-                      <Text
-                        as="p"
-                        fontSize="sm"
-                        fontWeight="bold"
-                        color="bpim-muted"
-                      >
+                      <Text as="p" textStyle="heading" tone="muted">
                         {t("profile.follow.noUsers")}
                       </Text>
                     </Flex>
@@ -177,7 +166,7 @@ export default function FollowPage({
                         <Flex justify="center" pt={4}>
                           <Box
                             asChild
-                            color="bpim-muted"
+                            tone="muted"
                             _hover={{
                               bg: "bpim-overlay/50",
                               color: "bpim-text",

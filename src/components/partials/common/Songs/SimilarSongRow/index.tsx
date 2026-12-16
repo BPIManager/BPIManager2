@@ -15,7 +15,7 @@ function SimilarSongRow({
 }) {
   const inner = (
     <Flex minW={0} flex={1} direction="col" gap={1.5}>
-      <Text as="p" truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text as="p" truncate textStyle="heading" tone="default">
         {song.title}
       </Text>
       <Flex wrap="wrap" align="center" gapX={3} gapY={1}>
@@ -23,16 +23,16 @@ function SimilarSongRow({
           difficulty={song.difficulty}
           level={song.difficultyLevel}
         />
-        <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" numeric tone="muted">
           {song.notes} NOTES
         </Text>
-        <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" numeric tone="muted">
           {song.bpm} BPM
         </Text>
       </Flex>
       {song.common.length > 0 && (
-        <Flex wrap="wrap" align="center" gap={1.5} fontSize="xs">
-          <Text color="bpim-muted">共通</Text>
+        <Flex wrap="wrap" align="center" gap={1.5} textStyle="body">
+          <Text tone="muted">共通</Text>
           {song.common.map((e) => (
             <Text
               key={e}
@@ -40,8 +40,8 @@ function SimilarSongRow({
               bg="bpim-primary/20"
               px={1.5}
               py={0.5}
-              fontWeight="bold"
-              color="bpim-primary"
+              textStyle="strong"
+              tone="primary"
             >
               {ELEMENT_LABELS[e]}
             </Text>

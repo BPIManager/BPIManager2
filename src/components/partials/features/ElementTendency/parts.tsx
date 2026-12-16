@@ -23,8 +23,7 @@ export function VerdictBadge({ verdict }: { verdict: TendencyVerdict | null }) {
       rounded
       px={1.5}
       py={0.5}
-      fontSize="xs"
-      fontWeight="bold"
+      textStyle="bodyStrong"
       className={v.className}
     >
       {v.label}
@@ -45,7 +44,7 @@ export function GapBar({
   const width = gap === null ? 0 : Math.min(Math.abs(gap) / max, 1) * 50;
   return (
     <Flex align="center" gap={3}>
-      <Text fontSize="xs" color="bpim-muted" display={{ "@2xl": "hidden" }}>
+      <Text textStyle="body" tone="muted" display={{ "@2xl": "hidden" }}>
         BPI差
       </Text>
       <Box position="relative" h={2} flex={1} rounded="full" bg="bpim-overlay">
@@ -77,10 +76,9 @@ export function GapBar({
         w={12}
         shrink={0}
         textAlign="right"
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-text"
+        textStyle="bodyStrong"
+        numeric
+        tone="default"
       >
         {gap === null ? "" : formatBpiGap(gap)}
       </Text>
@@ -90,13 +88,13 @@ export function GapBar({
 
 /** 全ユーザーの中での順位 */
 export function RankText({ rank, total }: TendencyRank) {
-  if (rank === null) return <Text color="bpim-muted">-</Text>;
+  if (rank === null) return <Text tone="muted">-</Text>;
   return (
     <>
-      <Text fontWeight="bold" color="bpim-text">
+      <Text textStyle="strong" tone="default">
         {rank}位
       </Text>{" "}
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         / {total}人
       </Text>
     </>

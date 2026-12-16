@@ -125,9 +125,9 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
               mb={3}
               h={8}
               w={8}
-              color="bpim-primary"
+              tone="primary"
             />
-            <Text as="p" fontSize="sm" color="bpim-muted" mb={4}>
+            <Text as="p" textStyle="lead" tone="muted" mb={4}>
               {t("logs.versionCompareDesc")}
             </Text>
             <Box asChild w="full">
@@ -149,7 +149,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
 
   return (
     <Box position="relative" minH="[50vh]" pb={24}>
-      <Flex position="relative" direction="col" gap={10} p={4}>
+      <Flex position="relative" direction="col" gap={8} p={4}>
         <Box
           position="absolute"
           left={10}
@@ -178,15 +178,10 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                     ml={5.25}
                     aria-hidden="true"
                   />
-                  <Text
-                    as="h2"
-                    fontSize="xl"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text as="h2" textStyle="display" tone="default">
                     {group.label}
                   </Text>
-                  <Box asChild px={2} py={0} fontFamily="mono" fontSize="2xs">
+                  <Box asChild px={2} py={0} textStyle="caption" numeric>
                     <Badge variant="secondary">{group.logs.length} logs</Badge>
                   </Box>
                 </Flex>
@@ -216,43 +211,24 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                       >
                         <Flex gap={8}>
                           <Flex direction="col">
-                            <Text
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              color="bpim-muted"
-                            >
+                            <Text textStyle="label" tone="muted">
                               {t("logs.totalUpdates")}
                             </Text>
-                            <Text
-                              fontSize="lg"
-                              fontWeight="bold"
-                              color="bpim-text"
-                            >
+                            <Text textStyle="title" tone="default">
                               {group.totalUpdates}{" "}
-                              <Text
-                                fontSize="xs"
-                                fontWeight="normal"
-                                color="bpim-muted"
-                              >
+                              <Text textStyle="body" tone="muted">
                                 songs
                               </Text>
                             </Text>
                           </Flex>
                           <Flex direction="col">
-                            <Text
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              color="bpim-muted"
-                            >
+                            <Text textStyle="label" tone="muted">
                               {t("logs.totalBpiDelta")}
                             </Text>
                             <Text
-                              fontSize="lg"
-                              fontWeight="bold"
-                              color={
-                                group.totalBpiDelta >= 0
-                                  ? "bpim-success"
-                                  : "bpim-danger"
+                              textStyle="title"
+                              tone={
+                                group.totalBpiDelta >= 0 ? "success" : "danger"
                               }
                             >
                               {group.totalBpiDelta >= 0 ? "+" : ""}
@@ -282,43 +258,24 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                       >
                         <Flex gap={8}>
                           <Flex direction="col">
-                            <Text
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              color="bpim-muted"
-                            >
+                            <Text textStyle="label" tone="muted">
                               {t("logs.totalUpdates")}
                             </Text>
-                            <Text
-                              fontSize="lg"
-                              fontWeight="bold"
-                              color="bpim-text"
-                            >
+                            <Text textStyle="title" tone="default">
                               {group.totalUpdates}{" "}
-                              <Text
-                                fontSize="xs"
-                                fontWeight="normal"
-                                color="bpim-muted"
-                              >
+                              <Text textStyle="body" tone="muted">
                                 songs
                               </Text>
                             </Text>
                           </Flex>
                           <Flex direction="col">
-                            <Text
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              color="bpim-muted"
-                            >
+                            <Text textStyle="label" tone="muted">
                               {t("logs.totalBpiDelta")}
                             </Text>
                             <Text
-                              fontSize="lg"
-                              fontWeight="bold"
-                              color={
-                                group.totalBpiDelta >= 0
-                                  ? "bpim-success"
-                                  : "bpim-danger"
+                              textStyle="title"
+                              tone={
+                                group.totalBpiDelta >= 0 ? "success" : "danger"
                               }
                             >
                               {group.totalBpiDelta >= 0 ? "+" : ""}

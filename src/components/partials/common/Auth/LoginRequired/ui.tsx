@@ -49,8 +49,8 @@ export const LoginRequiredCard = ({
           right={-2}
           top={-2}
           rotate={12}
-          fontSize="[120px]"
-          color="bpim-text/5"
+          textStyle="hero"
+          tone="subtle"
           aria-hidden="true"
         />
 
@@ -64,16 +64,16 @@ export const LoginRequiredCard = ({
             border
             borderColor="blue-500/20"
             bg="bpim-primary/10"
-            color="bpim-primary"
+            tone="primary"
           >
             <LockIcon size={32} />
           </Flex>
 
           <Flex direction="col" gap={1}>
-            <Text as="h3" fontSize="lg" fontWeight="bold" color="bpim-text">
+            <Text as="h3" textStyle="title" tone="default">
               {t(titleKey)}
             </Text>
-            <Text as="p" maxW={70} fontSize="sm" color="bpim-muted">
+            <Text as="p" maxW={70} textStyle="lead" tone="muted">
               {t(descKey)}
             </Text>
           </Flex>
@@ -105,12 +105,10 @@ export const LoginRequiredCard = ({
         bg="bpim-primary/8"
         px={4}
         py={3}
-        color="bpim-primary"
+        tone="primary"
       >
         <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
-        <Text fontSize="sm" fontWeight="bold">
-          {t("auth.loginRequired")}
-        </Text>
+        <Text textStyle="heading">{t("auth.loginRequired")}</Text>
       </Flex>
       <LoginPageBody />
     </Box>

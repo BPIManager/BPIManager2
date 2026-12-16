@@ -1,4 +1,4 @@
-﻿import { ReactNode } from "react";
+import { ReactNode } from "react";
 import { PlusCircle, MusicIcon, ExternalLink } from "lucide-react";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -25,13 +25,7 @@ export const LabelWithTooltip = ({
 }) => {
   if (!tooltipText) {
     return (
-      <Text
-        fontSize="sm"
-        fontWeight="bold"
-        color="bpim-text"
-        leading="[1.2]"
-        whitespace="nowrap"
-      >
+      <Text textStyle="heading" tone="default" whitespace="nowrap">
         {label}
       </Text>
     );
@@ -39,12 +33,7 @@ export const LabelWithTooltip = ({
 
   return (
     <Flex align="center" gap={2}>
-      <Text
-        fontSize="sm"
-        fontWeight="bold"
-        color="bpim-text"
-        whitespace="nowrap"
-      >
+      <Text textStyle="heading" tone="default" whitespace="nowrap">
         {label}
       </Text>
       {!isSharing && <HelpTooltip>{tooltipText}</HelpTooltip>}
@@ -92,8 +81,7 @@ export const BatchSummaryCards = ({
             mt={1}
             align="center"
             gap={1}
-            fontWeight="medium"
-            color="bpim-primary"
+            tone="primary"
             _hover={{ underline: true }}
           >
             {t("common.bpicalcLink")}
@@ -154,13 +142,7 @@ export const BatchSummaryCards = ({
             tooltipText={"tooltip" in stat ? stat.tooltip : undefined}
           />
           <Flex w="full" align="center" justify="between" gap={2}>
-            <Box
-              fontSize="2xl"
-              fontWeight="bold"
-              fontFamily="mono"
-              leading="tight"
-              className={stat.color}
-            >
+            <Box textStyle="display" numeric className={stat.color}>
               {stat.value}
             </Box>
             {"compareTarget" in stat && onOpenList && !isSharing && (
@@ -172,8 +154,7 @@ export const BatchSummaryCards = ({
                 borderColor="bpim-border"
                 bg="transparent"
                 px={3}
-                fontSize="xs"
-                fontWeight="bold"
+                textStyle="bodyStrong"
               >
                 <Button
                   variant="outline"

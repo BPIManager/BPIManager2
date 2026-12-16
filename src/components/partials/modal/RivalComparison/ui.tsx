@@ -57,7 +57,7 @@ export const RivalHeader = ({
             justify={{ base: "center", md: "start" }}
             gap={2}
           >
-            <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
+            <Text as="h2" textStyle="display" tone="default">
               {profile?.userName}
             </Text>
             {profile?.role && <RoleBadge {...profile.role} />}
@@ -65,17 +65,17 @@ export const RivalHeader = ({
               <Box
                 asChild
                 bg="bpim-primary/10"
-                color="bpim-primary"
+                textStyle="caption"
+                tone="primary"
                 borderColor="bpim-border"
                 px={2}
                 py={0}
-                fontSize="2xs"
               >
                 <Badge variant="secondary">{t("rivals.mutual")}</Badge>
               </Box>
             )}
           </Flex>
-          <Text as="p" fontFamily="mono" fontSize="xs" color="bpim-muted">
+          <Text as="p" textStyle="body" numeric tone="muted">
             ID: {formatIIDXId(profile?.iidxId ?? "")}
           </Text>
           <Flex mt={1} justify={{ base: "center", md: "start" }} gap={2}>
@@ -85,7 +85,7 @@ export const RivalHeader = ({
             <Box
               asChild
               bg="bpim-primary/10"
-              color="bpim-primary"
+              tone="primary"
               borderColor="bpim-border"
               rounded="sm"
               px={2}
@@ -121,9 +121,9 @@ export const RivalHeader = ({
           <Text
             as="p"
             whitespace="pre-wrap"
-            fontSize="xs"
-            color="bpim-text"
-            leading="relaxed"
+            textStyle="body"
+            prose
+            tone="default"
           >
             {profile.profileText}
           </Text>
@@ -135,10 +135,10 @@ export const RivalHeader = ({
 
 export const SectionTitle = ({ icon: Icon, label }: SectionTitleProps) => (
   <Flex align="center" gap={2}>
-    <Box asChild h={3} w={3} color="bpim-muted">
+    <Box asChild h={3} w={3} tone="muted">
       <Icon />
     </Box>
-    <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+    <Text textStyle="label" tone="muted">
       {label}
     </Text>
   </Flex>

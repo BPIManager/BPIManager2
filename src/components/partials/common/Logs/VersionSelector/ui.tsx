@@ -70,7 +70,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
         gap={{ base: 4, md: 6 }}
       >
         <Flex direction="col" gap={1.5} minW={{ base: "full", md: 60 }}>
-          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="label" tone="muted">
             Version
           </Text>
           <Select value={version} onValueChange={handleVersionChange}>
@@ -79,19 +79,14 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
               h={9}
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
               _focus={{ ringColor: "blue-500" }}
             >
               <SelectTrigger>
                 <SelectValue placeholder={t("logs.versionPlaceholder")} />
               </SelectTrigger>
             </Box>
-            <Box
-              asChild
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              color="bpim-text"
-            >
+            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
               <SelectContent>
                 {versionsNonDisabledCollection.map((v) => (
                   <SelectItem key={v.value} value={v.value}>
@@ -109,7 +104,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
           gap={1.5}
           maxW={{ base: "full", md: 100 }}
         >
-          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="label" tone="muted">
             Group By
           </Text>
           <Box asChild w="full">
@@ -127,7 +122,7 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
       </Flex>
 
       <Flex direction="col" gap={1.5}>
-        <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text as="label" textStyle="label" tone="muted">
           {t("logs.granularity.label")}
         </Text>
         <Box asChild w="full">

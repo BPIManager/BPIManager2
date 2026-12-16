@@ -37,12 +37,12 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
       href={iidxUrl}
       target="_blank"
       rel="noopener noreferrer"
-      color="bpim-primary"
+      textStyle="strong"
+      tone="primary"
       underline
       decorationColor="bpim-primary/30"
       underlineOffset={4}
       transition="colors"
-      fontWeight="bold"
       _hover={{ decorationColor: "bpim-primary" }}
     >
       {t("import.instruction.iidxSiteLink")}
@@ -94,16 +94,15 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
               asChild
               px={5}
               py={2}
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="heading"
+              tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
               _svgChild={{ color: "bpim-muted" }}
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
                   <Box rounded="full" bg="bpim-primary/10" p={1.5}>
-                    <Box as={Bookmark} h={4} w={4} color="bpim-primary" />
+                    <Box as={Bookmark} h={4} w={4} tone="primary" />
                   </Box>
                   <span>{t("import.bookmarklet.accordionTitle")}</span>
                 </Flex>
@@ -115,7 +114,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                   <Notice tone="warning">
                     <Flex direction="col" gap={2}>
                       <p>{t("import.bookmarklet.warning.main")}</p>
-                      <Text as="p" color="bpim-muted" fontSize="xs">
+                      <Text as="p" textStyle="body" tone="muted">
                         {t("import.bookmarklet.warning.detailPrefix")}{" "}
                         <Flex
                           as="a"
@@ -125,7 +124,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                           rel="noopener noreferrer"
                           align="center"
                           gap={0.5}
-                          color="bpim-text"
+                          tone="default"
                           underline
                           decorationColor="bpim-text/30"
                           _hover={{
@@ -142,12 +141,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                     </Flex>
                   </Notice>
 
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    leading="relaxed"
-                    color="bpim-muted"
-                  >
+                  <Text as="p" textStyle="lead" prose tone="muted">
                     {t("import.bookmarklet.desc")}
                   </Text>
 
@@ -158,9 +152,9 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                         key={i}
                         align="start"
                         gap={3}
-                        fontSize="sm"
-                        leading="relaxed"
-                        color="bpim-text"
+                        textStyle="lead"
+                        prose
+                        tone="default"
                       >
                         <Flex
                           as="span"
@@ -171,9 +165,8 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                           justify="center"
                           rounded="full"
                           bg="bpim-primary"
-                          fontSize="2xs"
-                          fontWeight="black"
-                          color="bpim-bg"
+                          textStyle="label"
+                          tone="inverse"
                           shadow="sm"
                           shadowColor="bpim-primary/20"
                         >
@@ -193,12 +186,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                     pt={4}
                   >
                     <Flex direction="col" gap={2}>
-                      <Text
-                        as="label"
-                        fontSize="2xs"
-                        fontWeight="bold"
-                        color="bpim-muted"
-                      >
+                      <Text as="label" textStyle="label" tone="muted">
                         {t("import.bookmarklet.codeLabel")}
                       </Text>
                       <Flex align="center" gap={2}>
@@ -212,9 +200,9 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                           bg="bpim-surface"
                           px={3}
                           py={2}
-                          fontFamily="mono"
-                          fontSize="xs"
-                          color="bpim-muted"
+                          textStyle="body"
+                          numeric
+                          tone="muted"
                           outline="none"
                           _focus={{ borderColor: "bpim-primary/50" }}
                         >
@@ -243,19 +231,18 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                           <Flex
                             align="center"
                             gap={1.5}
-                            fontSize="xs"
-                            fontWeight="bold"
-                            color="bpim-text"
+                            textStyle="bodyStrong"
+                            tone="default"
                           >
                             <Box
                               as={MousePointer2}
                               h={3.5}
                               w={3.5}
-                              color="bpim-primary"
+                              tone="primary"
                             />
                             {t("import.bookmarklet.dragLabel")}
                           </Flex>
-                          <Text as="p" fontSize="xs" color="bpim-muted">
+                          <Text as="p" textStyle="body" tone="muted">
                             {t("import.bookmarklet.dragHint")}
                           </Text>
                         </Flex>
@@ -294,9 +281,8 @@ const CopyCodeButton = () => {
       bg="bpim-primary/10"
       px={4}
       py={2}
-      fontSize="sm"
-      fontWeight="bold"
-      color="bpim-primary"
+      textStyle="heading"
+      tone="primary"
       transition="all"
       select="none"
       _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
@@ -330,9 +316,8 @@ const BookmarkletButton = () => {
       bg="bpim-primary/10"
       px={6}
       py={3}
-      fontSize="sm"
-      fontWeight="black"
-      color="bpim-primary"
+      textStyle="heading"
+      tone="primary"
       transition="all"
       cursor="grab"
       select="none"

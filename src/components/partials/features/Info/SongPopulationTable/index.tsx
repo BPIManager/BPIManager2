@@ -24,7 +24,7 @@ function SongPopulationTable({
           title={title}
           actions={
             <>
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {tFormat("siteInfo.songPop.total", {
                   total: total.toLocaleString(),
                 })}
@@ -34,7 +34,7 @@ function SongPopulationTable({
         />
       </Box>
       <Box overflowX="auto">
-        <Box asChild w="full" fontSize="xs">
+        <Box asChild w="full" textStyle="body">
           <table>
             <thead>
               <Box asChild borderB borderColor="bpim-border">
@@ -43,8 +43,8 @@ function SongPopulationTable({
                     asChild
                     pb={2}
                     textAlign="left"
-                    fontWeight="bold"
-                    color="bpim-muted"
+                    textStyle="strong"
+                    tone="muted"
                   >
                     <th>#</th>
                   </Box>
@@ -52,8 +52,8 @@ function SongPopulationTable({
                     asChild
                     pb={2}
                     textAlign="left"
-                    fontWeight="bold"
-                    color="bpim-muted"
+                    textStyle="strong"
+                    tone="muted"
                   >
                     <th>{t("siteInfo.songPop.song")}</th>
                   </Box>
@@ -61,8 +61,8 @@ function SongPopulationTable({
                     asChild
                     pb={2}
                     textAlign="left"
-                    fontWeight="bold"
-                    color="bpim-muted"
+                    textStyle="strong"
+                    tone="muted"
                   >
                     <th>{t("siteInfo.songPop.difficulty")}</th>
                   </Box>
@@ -70,8 +70,8 @@ function SongPopulationTable({
                     asChild
                     pb={2}
                     textAlign="right"
-                    fontWeight="bold"
-                    color="bpim-muted"
+                    textStyle="strong"
+                    tone="muted"
                   >
                     <th>{t("siteInfo.songPop.players")}</th>
                   </Box>
@@ -87,29 +87,29 @@ function SongPopulationTable({
                   borderColor="bpim-border/40"
                 >
                   <tr>
-                    <Box asChild py={1.5} color="bpim-muted">
+                    <Box asChild py={1.5} tone="muted">
                       <td>{i + 1}</td>
                     </Box>
                     <Box
                       asChild
                       py={1.5}
-                      fontWeight="bold"
-                      color="bpim-text"
+                      textStyle="strong"
+                      tone="default"
                       maxW={40}
                       truncate
                     >
                       <td>{s.title}</td>
                     </Box>
-                    <Box asChild py={1.5} color="bpim-muted">
+                    <Box asChild py={1.5} tone="muted">
                       <td>{s.difficulty}</td>
                     </Box>
                     <Box
                       asChild
                       py={1.5}
                       textAlign="right"
-                      fontFamily="mono"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="strong"
+                      numeric
+                      tone="primary"
                     >
                       <td>{s.playerCount.toLocaleString()}</td>
                     </Box>
@@ -121,7 +121,7 @@ function SongPopulationTable({
         </Box>
       </Box>
       {hasMore && (
-        <Box asChild mt={3} w="full" fontSize="xs" color="bpim-muted">
+        <Box asChild mt={3} w="full" textStyle="body" tone="muted">
           <Button
             variant="ghost"
             size="sm"

@@ -69,8 +69,8 @@ export default function DataExportUi() {
             {isExporting && progress && (
               <Text
                 as="p"
-                fontSize="xs"
-                color="bpim-muted"
+                textStyle="body"
+                tone="muted"
                 animate="pulse"
                 flex={{ sm: 1 }}
               >
@@ -82,7 +82,7 @@ export default function DataExportUi() {
                 asChild
                 h={9}
                 px={4}
-                color="bpim-muted"
+                tone="muted"
                 _hover={{ color: "bpim-text", bg: "bpim-overlay/50" }}
               >
                 <Button
@@ -93,7 +93,7 @@ export default function DataExportUi() {
                   {t("common.cancel")}
                 </Button>
               </Box>
-              <Box asChild h={9} px={6} fontWeight="bold" gap={2}>
+              <Box asChild h={9} px={6} textStyle="strong" gap={2}>
                 <Button
                   onClick={onExport}
                   disabled={
@@ -119,26 +119,26 @@ export default function DataExportUi() {
         <Flex overflowY="auto" maxH="[65vh]" p={6} direction="col" gap={6}>
           <Flex as="section" direction="col" gap={3}>
             <Flex align="center" justify="between">
-              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {t("settings.export.version")}
               </Text>
               <Flex gap={2}>
                 <Box
                   as="button"
-                  fontSize="xs"
-                  color="bpim-primary"
+                  textStyle="body"
+                  tone="primary"
                   _hover={{ underline: true }}
                   onClick={selectAll}
                 >
                   {t("common.selectAll")}
                 </Box>
-                <Text fontSize="xs" color="bpim-muted">
+                <Text textStyle="body" tone="muted">
                   /
                 </Text>
                 <Box
                   as="button"
-                  fontSize="xs"
-                  color="bpim-muted"
+                  textStyle="body"
+                  tone="muted"
                   _hover={{ underline: true }}
                   onClick={clearAll}
                 >
@@ -179,12 +179,7 @@ export default function DataExportUi() {
                         id={`ver-${v}`}
                       />
                     </Box>
-                    <Box
-                      asChild
-                      cursor="pointer"
-                      fontSize="xs"
-                      fontWeight="bold"
-                    >
+                    <Box asChild cursor="pointer" textStyle="bodyStrong">
                       <Label htmlFor={`ver-${v}`}>{name}</Label>
                     </Box>
                   </Flex>
@@ -195,26 +190,26 @@ export default function DataExportUi() {
 
           <Flex as="section" direction="col" gap={3}>
             <Flex align="center" justify="between">
-              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {t("settings.export.fields")}
               </Text>
               <Flex gap={2}>
                 <Box
                   as="button"
-                  fontSize="xs"
-                  color="bpim-primary"
+                  textStyle="body"
+                  tone="primary"
                   _hover={{ underline: true }}
                   onClick={selectAllFields}
                 >
                   {t("common.selectAll")}
                 </Box>
-                <Text fontSize="xs" color="bpim-muted">
+                <Text textStyle="body" tone="muted">
                   /
                 </Text>
                 <Box
                   as="button"
-                  fontSize="xs"
-                  color="bpim-muted"
+                  textStyle="body"
+                  tone="muted"
                   _hover={{ underline: true }}
                   onClick={clearAllFields}
                 >
@@ -257,9 +252,8 @@ export default function DataExportUi() {
                     <Box
                       asChild
                       cursor="pointer"
-                      fontFamily="mono"
-                      fontSize="xs"
-                      fontWeight="bold"
+                      textStyle="bodyStrong"
+                      numeric
                     >
                       <Label htmlFor={`field-${f}`}>{f}</Label>
                     </Box>
@@ -283,8 +277,8 @@ export default function DataExportUi() {
                   <Box
                     asChild
                     key={f}
-                    fontSize="2xs"
-                    fontFamily="mono"
+                    textStyle="caption"
+                    numeric
                     py={0}
                     bg="bpim-overlay"
                   >

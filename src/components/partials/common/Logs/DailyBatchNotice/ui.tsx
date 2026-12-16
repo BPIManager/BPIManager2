@@ -1,4 +1,4 @@
-﻿import { Info, LayoutGrid } from "lucide-react";
+import { Info, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
 import { useRouter } from "next/router";
@@ -45,7 +45,7 @@ const DailyBatchNotice = ({
         position="absolute"
         right={-5}
         top={-5}
-        color="bpim-text/10"
+        tone="muted"
         aria-hidden="true"
       >
         <LayoutGrid size={120} />
@@ -70,18 +70,14 @@ const DailyBatchNotice = ({
             border
             borderColor="blue-700/50"
             bg="bpim-primary-dim/60"
-            color="bpim-primary"
+            tone="primary"
           >
             <Box as={Info} h={{ base: 5, md: 6 }} w={{ base: 5, md: 6 }} />
           </Flex>
 
           <Box flex={1}>
             <Flex mb={1} wrap="wrap" align="center" gap={3}>
-              <Text
-                fontSize={{ base: "base", md: "lg" }}
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text textStyle="title" tone="default">
                 {dateStr}
               </Text>
               <Box
@@ -90,9 +86,8 @@ const DailyBatchNotice = ({
                 bg="bpim-primary-dim"
                 px={3}
                 py={0.5}
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-primary"
+                textStyle="bodyStrong"
+                tone="primary"
                 _hover={{ bg: "bpim-primary-dim" }}
               >
                 <Badge>
@@ -102,8 +97,8 @@ const DailyBatchNotice = ({
             </Flex>
             <Text
               as="p"
-              fontSize={{ base: "xs", md: "sm" }}
-              color="bpim-muted"
+              textStyle="body"
+              tone="muted"
               whitespace={{ md: "nowrap" }}
             >
               合計{dailyBatchIds.length}回のスコア更新が記録されています。
@@ -116,8 +111,8 @@ const DailyBatchNotice = ({
           group
           w={{ base: "full", md: "auto" }}
           bg="bpim-primary"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="strong"
+          tone="default"
           shadow="md"
           transition="all"
           duration={200}

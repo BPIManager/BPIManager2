@@ -46,29 +46,15 @@ const NoDataAlert = () => {
             />
           </Flex>
 
-          <Text as="h3" fontSize="xl" fontWeight="black" color="bpim-text">
+          <Text as="h3" textStyle="display" tone="default">
             {t("dashboard.noData.title")}
           </Text>
 
-          <Text
-            as="p"
-            mt={3}
-            maxW="lg"
-            fontSize="sm"
-            leading="relaxed"
-            color="bpim-muted"
-          >
+          <Text as="p" mt={3} maxW="lg" textStyle="lead" prose tone="muted">
             {t("dashboard.noData.desc")}
           </Text>
 
-          <Text
-            as="p"
-            mt={3}
-            maxW="lg"
-            fontSize="xs"
-            leading="relaxed"
-            color="bpim-muted/80"
-          >
+          <Text as="p" mt={3} maxW="lg" textStyle="body" prose tone="muted">
             {t("dashboard.noData.desc2")}
           </Text>
 
@@ -107,16 +93,16 @@ const NoDataAlert = () => {
               }}
             >
               <Box
-                color="bpim-info"
+                tone="info"
                 transition="transform"
                 _groupHover={{ scale: 110 }}
               >
                 <Box as={BookOpenText} h={5} w={5} />
               </Box>
-              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {t("dashboard.noData.docs")}
               </Text>
-              <Text fontSize="2xs" color="bpim-muted" leading="tight">
+              <Text textStyle="caption" tone="muted">
                 {t("dashboard.noData.docsDesc")}
               </Text>
             </Flex>
@@ -153,17 +139,13 @@ const ActionLink = ({
     _hover={{ bg: "bpim-surface-2", ring: 2, ringColor: "bpim-primary/50" }}
   >
     <NextLink href={href}>
-      <Box
-        color="bpim-primary"
-        transition="transform"
-        _groupHover={{ scale: 110 }}
-      >
+      <Box tone="primary" transition="transform" _groupHover={{ scale: 110 }}>
         {icon}
       </Box>
-      <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text textStyle="heading" tone="default">
         {title}
       </Text>
-      <Text fontSize="2xs" color="bpim-muted" leading="tight">
+      <Text textStyle="caption" tone="muted">
         {description}
       </Text>
     </NextLink>

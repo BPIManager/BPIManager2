@@ -1,4 +1,4 @@
-﻿import { A_RANKS } from "@/constants/iidx/arenaRanks";
+import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { getArenaClassColor } from "@/utils/arenaClass";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
@@ -34,7 +34,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
     <Box mt={3}>
       <Flex mb={1.5} align="center" justify="between">
         <Flex align="center" gap={2}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             {t("dashboard.arenaHistory.active.title")}
           </Text>
           <HelpTooltip>
@@ -45,7 +45,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           </HelpTooltip>
         </Flex>
         {data?.prevFetchedAt && (
-          <Text fontSize="2xs" color="bpim-muted" opacity={60}>
+          <Text textStyle="caption" tone="muted" opacity={60}>
             {t("dashboard.arenaHistory.active.interval")}
           </Text>
         )}
@@ -67,18 +67,12 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
               py={0.5}
               style={{ borderColor: border }}
             >
-              <Text fontSize="xs" fontWeight="black" style={{ color: text }}>
+              <Text textStyle="bodyStrong" style={{ color: text }}>
                 {cls}
               </Text>
-              <Text
-                ml="auto"
-                fontSize="xs"
-                fontWeight="black"
-                tabularNums
-                className={cc}
-              >
+              <Text ml="auto" textStyle="bodyStrong" numeric className={cc}>
                 {isLoading ? "…" : count}
-                <Text fontSize="2xs" fontWeight="normal">
+                <Text textStyle="caption">
                   {t("dashboard.arenaHistory.active.unit")}
                 </Text>
               </Text>

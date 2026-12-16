@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import NextLink from "next/link";
@@ -62,18 +62,18 @@ const ReusableMenuItem = ({
           </Box>
 
           <Flex flex={1} direction="col" align="start" gap={0} textAlign="left">
-            <Text fontSize="base" fontWeight="bold" color="bpim-text">
+            <Text textStyle="title" tone="default">
               {title}
             </Text>
             {subtitle && (
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {subtitle}
               </Text>
             )}
           </Flex>
 
           <Box
-            color="bpim-subtle"
+            tone="subtle"
             transition="transform"
             duration={300}
             ease="out"

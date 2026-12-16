@@ -43,11 +43,10 @@ const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
     rounded="md"
     px={3}
     py={1.5}
-    fontSize="xs"
+    textStyle={danger ? "bodyStrong" : "body"}
+    tone={danger ? "danger" : "default"}
     transition="all"
     duration={150}
-    fontWeight={danger ? "bold" : "normal"}
-    color={danger ? "bpim-danger" : "bpim-text"}
     _hover={{ bg: danger ? "bpim-danger/10" : "bpim-overlay" }}
   >
     <span>{label}</span>
@@ -115,7 +114,7 @@ const UserMenu = () => {
                   src={user?.profileImage || ""}
                   alt={user?.userName || "User"}
                 />
-                <Box asChild bg="bpim-overlay" color="bpim-text" fontSize="xs">
+                <Box asChild bg="bpim-overlay" textStyle="body" tone="default">
                   <AvatarFallback>
                     {user?.userName?.slice(0, 2) || "U"}
                   </AvatarFallback>
@@ -129,26 +128,14 @@ const UserMenu = () => {
           <PopoverContent align="end" sideOffset={8}>
             <Flex bg="bpim-overlay/60" px={4} py={3} direction="col" gap={1}>
               <Flex align="center" justify="between" gap={2}>
-                <Text
-                  as="p"
-                  truncate
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text as="p" truncate textStyle="heading" tone="default">
                   {user?.userName || "Guest"}
                 </Text>
                 {user?.role && (
                   <RoleBadge {...user.role} variant="full" size="small" />
                 )}
               </Flex>
-              <Text
-                as="p"
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-warning"
-              >
+              <Text as="p" textStyle="bodyStrong" numeric tone="warning">
                 ☆12 BPI {user?.totalBpi ?? -15}
               </Text>
             </Flex>
@@ -168,16 +155,15 @@ const UserMenu = () => {
                     onClick={close}
                   >
                     <Text
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-text"
+                      textStyle="bodyStrong"
+                      tone="default"
                       transition="colors"
                       _groupHover={{ color: "bpim-primary" }}
                     >
                       {user.followingCount ?? 0}
                     </Text>
                     <Text
-                      fontSize="2xs"
+                      textStyle="caption"
                       transition="colors"
                       _groupHover={{ color: "bpim-text" }}
                     >
@@ -185,7 +171,7 @@ const UserMenu = () => {
                     </Text>
                   </Link>
                 </Flex>
-                <Text color="bpim-border" fontSize="xs" select="none">
+                <Text textStyle="body" tone="subtle" select="none">
                   ·
                 </Text>
                 <Flex asChild group align="baseline" gap={1} cursor="pointer">
@@ -194,16 +180,15 @@ const UserMenu = () => {
                     onClick={close}
                   >
                     <Text
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-text"
+                      textStyle="bodyStrong"
+                      tone="default"
                       transition="colors"
                       _groupHover={{ color: "bpim-primary" }}
                     >
                       {user.followerCount ?? 0}
                     </Text>
                     <Text
-                      fontSize="2xs"
+                      textStyle="caption"
                       transition="colors"
                       _groupHover={{ color: "bpim-text" }}
                     >

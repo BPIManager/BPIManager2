@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
 import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
@@ -46,7 +46,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
       <DashCard>
         <Flex flex={1} direction="col" gap={3}>
           <div>
-            <Text as="p" fontSize="lg" fontWeight="bold" color="bpim-text">
+            <Text as="p" textStyle="title" tone="default">
               {song.title}
             </Text>
             <Flex mt={1.5} wrap="wrap" align="center" gap={2}>
@@ -70,10 +70,9 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                     rel="noopener noreferrer"
                     px={2}
                     py={0.5}
-                    fontSize="2xs"
-                    fontWeight="bold"
+                    textStyle="label"
+                    tone="muted"
                     bg="bpim-overlay/40"
-                    color="bpim-muted"
                     transition="colors"
                     borderR
                     borderColor="bpim-border"
@@ -88,10 +87,9 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                     rel="noopener noreferrer"
                     px={2}
                     py={0.5}
-                    fontSize="2xs"
-                    fontWeight="bold"
+                    textStyle="label"
+                    tone="muted"
                     bg="bpim-overlay/40"
-                    color="bpim-muted"
                     transition="colors"
                     _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                   >
@@ -111,12 +109,11 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                   rounded
                   px={2}
                   py={0.5}
-                  fontSize="2xs"
-                  fontWeight="bold"
+                  textStyle="label"
+                  tone="muted"
                   border
                   borderColor="bpim-border"
                   bg="bpim-overlay/40"
-                  color="bpim-muted"
                   transition="colors"
                   _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                 >
@@ -134,12 +131,11 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 rounded
                 px={2}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
+                textStyle="label"
+                tone="muted"
                 border
                 borderColor="bpim-border"
                 bg="bpim-overlay/40"
-                color="bpim-muted"
                 transition="colors"
                 _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
               >
@@ -148,7 +144,7 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
             </Flex>
           </div>
 
-          <Grid cols={2} gap={2} fontSize="xs">
+          <Grid cols={2} gap={2} textStyle="body">
             <Box
               rounded="lg"
               border
@@ -157,16 +153,10 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
               px={3}
               py={2}
             >
-              <Text as="p" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text as="p" textStyle="label" tone="muted">
                 Notes
               </Text>
-              <Text
-                as="p"
-                mt={0.5}
-                fontFamily="mono"
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
                 {song.notes}
               </Text>
             </Box>
@@ -178,16 +168,10 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
               px={3}
               py={2}
             >
-              <Text as="p" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text as="p" textStyle="label" tone="muted">
                 BPM
               </Text>
-              <Text
-                as="p"
-                mt={0.5}
-                fontFamily="mono"
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
                 {song.bpm}
               </Text>
             </Box>
@@ -200,21 +184,10 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 px={3}
                 py={2}
               >
-                <Text
-                  as="p"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-muted"
-                >
+                <Text as="p" textStyle="label" tone="muted">
                   WR Score
                 </Text>
-                <Text
-                  as="p"
-                  mt={0.5}
-                  fontFamily="mono"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
                   {song.wrScore}
                 </Text>
               </Box>
@@ -228,21 +201,10 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                 px={3}
                 py={2}
               >
-                <Text
-                  as="p"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-muted"
-                >
+                <Text as="p" textStyle="label" tone="muted">
                   皆伝平均
                 </Text>
-                <Text
-                  as="p"
-                  mt={0.5}
-                  fontFamily="mono"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text as="p" mt={0.5} textStyle="strong" numeric tone="default">
                   {song.kaidenAvg}
                 </Text>
               </Box>
@@ -257,13 +219,13 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
           direction="col"
           gap={2}
         >
-          <Text as="h3" fontSize="xs" fontWeight="bold" color="bpim-text">
+          <Text as="h3" textStyle="bodyStrong" tone="default">
             楽曲内評価
           </Text>
           {song.elements ? (
             <ElementBars elements={elements} songId={song.songId} />
           ) : (
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               この譜面はまだ解析していません
             </Text>
           )}

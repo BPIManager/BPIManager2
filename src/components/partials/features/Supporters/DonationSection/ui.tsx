@@ -79,7 +79,7 @@ const PlanCard = (props: PlanCardProps) => {
     <Flex
       position="relative"
       direction="col"
-      gap={5}
+      gap={4}
       rounded="2xl"
       border
       p={6}
@@ -100,24 +100,24 @@ const PlanCard = (props: PlanCardProps) => {
           </Box>
         </Box>
         <Box textAlign="right">
-          <Text as="p" fontSize="2xs" fontWeight="black" color="bpim-muted">
+          <Text as="p" textStyle="label" tone="muted">
             {t("support.perMonth")}
           </Text>
-          <Text as="p" fontSize="xl" fontWeight="black" color="bpim-text">
+          <Text as="p" textStyle="display" tone="default">
             ¥{price}
           </Text>
         </Box>
       </Flex>
 
       <Flex direction="col" gap={1.5}>
-        <Text as="h3" fontSize="lg" fontWeight="black" color="bpim-text">
+        <Text as="h3" textStyle="title" tone="default">
           {label}
         </Text>
         <Text
           as="p"
-          fontSize="xs"
-          leading="relaxed"
-          color="bpim-muted"
+          textStyle="body"
+          prose
+          tone="muted"
           h={12}
           overflow="hidden"
         >
@@ -141,12 +141,12 @@ const DonationSection = () => {
           justify="center"
           rounded="xl"
           bg="bpim-primary/10"
-          color="bpim-primary"
+          tone="primary"
           shadow="inner"
         >
           <Box as={Heart} h={6} w={6} />
         </Flex>
-        <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
+        <Text as="h2" textStyle="display" tone="default">
           {t("support.donationSectionTitle")}
         </Text>
       </Flex>
@@ -159,7 +159,7 @@ const DonationSection = () => {
 
       <Flex direction="col" gap={6}>
         <Flex textAlign="center" direction="col" gap={3}>
-          <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+          <Text as="p" textStyle="bodyStrong" tone="muted">
             {t("support.ciEnPayment")}
           </Text>
           <Flex
@@ -173,9 +173,8 @@ const DonationSection = () => {
             gap={2}
             rounded="xl"
             py={4}
-            fontSize="sm"
-            fontWeight="black"
-            color="white"
+            textStyle="heading"
+            tone="onAccent"
             transition="all"
             bg="bpim-primary"
             shadow="lg"
@@ -193,25 +192,19 @@ const DonationSection = () => {
             <Text
               as="p"
               mb={6}
-              fontSize="xs"
-              color="bpim-muted"
+              textStyle="body"
+              tone="muted"
               textAlign="center"
             >
               {t("support.otherMethods")}
             </Text>
             <Grid gap={8} cols={{ lg: 2 }}>
               <Flex direction="col" gap={4}>
-                <Flex
-                  align="center"
-                  gap={2}
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
-                  <Box as={Bitcoin} h={4} w={4} color="bpim-primary" />
+                <Flex align="center" gap={2} textStyle="heading" tone="default">
+                  <Box as={Bitcoin} h={4} w={4} tone="primary" />
                   {t("support.crypto")}
                 </Flex>
-                <Flex fontFamily="mono" fontSize="xs" direction="col" gap={3}>
+                <Flex textStyle="body" numeric direction="col" gap={3}>
                   {(
                     [
                       {
@@ -254,24 +247,19 @@ const DonationSection = () => {
                       }}
                     >
                       <Flex align="center" justify="between" mb={1}>
-                        <Text
-                          as="p"
-                          fontSize="sm"
-                          fontWeight="bold"
-                          color="bpim-muted"
-                        >
+                        <Text as="p" textStyle="heading" tone="muted">
                           {label}
                         </Text>
                         <Box
                           as={Copy}
                           h={3}
                           w={3}
-                          color="bpim-muted"
+                          tone="muted"
                           transition="colors"
                           _groupHover={{ color: "bpim-primary" }}
                         />
                       </Flex>
-                      <Text as="p" wordBreak="all" color="bpim-text">
+                      <Text as="p" wordBreak="all" tone="default">
                         {address}
                       </Text>
                     </Box>
@@ -284,11 +272,10 @@ const DonationSection = () => {
                   <Flex
                     align="center"
                     gap={2}
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="heading"
+                    tone="default"
                   >
-                    <Box as={Gift} h={4} w={4} color="bpim-primary" />
+                    <Box as={Gift} h={4} w={4} tone="primary" />
                     <Flex
                       as="a"
                       href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
@@ -299,12 +286,7 @@ const DonationSection = () => {
                       underline
                     >
                       {t("support.amazonGift")}
-                      <Box
-                        as={ExternalLink}
-                        h={3.5}
-                        w={3.5}
-                        color="bpim-muted"
-                      />
+                      <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
                     </Flex>
                   </Flex>
                   <Box
@@ -330,29 +312,19 @@ const DonationSection = () => {
                     }}
                   >
                     <Flex align="center" justify="between" mb={1}>
-                      <Text
-                        as="p"
-                        fontSize="xs"
-                        color="bpim-muted"
-                        fontWeight="bold"
-                      >
+                      <Text as="p" textStyle="bodyStrong" tone="muted">
                         {t("support.toAddress")}
                       </Text>
                       <Box
                         as={Copy}
                         h={3}
                         w={3}
-                        color="bpim-muted"
+                        tone="muted"
                         transition="colors"
                         _groupHover={{ color: "bpim-primary" }}
                       />
                     </Flex>
-                    <Text
-                      as="p"
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-text"
-                    >
+                    <Text as="p" textStyle="heading" tone="default">
                       msqkn310+bpim@gmail.com
                     </Text>
                   </Box>
@@ -363,12 +335,7 @@ const DonationSection = () => {
                   icon={AlertCircle}
                   title={t("support.roleTitle")}
                 >
-                  <Text
-                    as="p"
-                    fontSize="xs"
-                    leading="relaxed"
-                    color="bpim-text/80"
-                  >
+                  <Text as="p" textStyle="body" prose tone="default">
                     {t("support.roleDesc")}
                   </Text>
                   <Flex wrap="wrap" gap={4}>
@@ -379,9 +346,8 @@ const DonationSection = () => {
                       rel="noopener noreferrer"
                       align="center"
                       gap={1.5}
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="bodyStrong"
+                      tone="primary"
                       _hover={{ underline: true }}
                     >
                       <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
@@ -392,9 +358,8 @@ const DonationSection = () => {
                       target="_blank"
                       align="center"
                       gap={1.5}
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="bodyStrong"
+                      tone="primary"
                       _hover={{ underline: true }}
                     >
                       <Box asChild h={3} w={3}>
@@ -407,9 +372,8 @@ const DonationSection = () => {
                       href="mailto:msqkn310+bpim@gmail.com"
                       align="center"
                       gap={1.5}
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="bodyStrong"
+                      tone="primary"
                       _hover={{ underline: true }}
                     >
                       <Box as={Mail} h={3} w={3} /> Email

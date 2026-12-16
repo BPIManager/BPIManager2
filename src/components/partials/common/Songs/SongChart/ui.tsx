@@ -16,22 +16,16 @@ export function MainElements({ summary }: { summary: ElementSummary[] }) {
   );
   return (
     <Flex wrap="wrap" align="center" gapX={4} gapY={1.5}>
-      <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text as="h3" textStyle="heading" tone="default">
         主な要素
       </Text>
       {main.length === 0 && (
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           とくに多い要素はありません
         </Text>
       )}
       {main.map((s) => (
-        <Text
-          as="p"
-          key={s.element}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-text"
-        >
+        <Text as="p" key={s.element} textStyle="bodyStrong" tone="default">
           {ELEMENT_LABELS[s.element]}
         </Text>
       ))}
@@ -72,11 +66,11 @@ export function SelectedSections({
                 className={ELEMENT_SLOTS[slot]!.stroke}
               />
             </svg>
-            <Text w={20} fontSize="xs" fontWeight="bold" color="bpim-text">
+            <Text w={20} textStyle="bodyStrong" tone="default">
               {ELEMENT_LABELS[e]}
             </Text>
             {s.sections.length === 0 && (
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 強い区間はありません
               </Text>
             )}
@@ -90,9 +84,9 @@ export function SelectedSections({
                 bg="bpim-overlay"
                 px={2}
                 py={1}
-                fontFamily="mono"
-                fontSize="xs"
-                color="bpim-text"
+                textStyle="body"
+                numeric
+                tone="default"
                 transition="colors"
                 _hover={{ bg: "bpim-primary/20" }}
                 _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}

@@ -21,25 +21,18 @@ const ShareDataRow = ({
   diffColor: string;
   isBpi?: boolean;
 }) => (
-  <Flex
-    w="full"
-    align="center"
-    justify="between"
-    fontFamily="mono"
-    fontSize="sm"
-    leading="none"
-  >
-    <Text w={7.5} fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+  <Flex w="full" align="center" justify="between" textStyle="lead" numeric>
+    <Text w={7.5} textStyle="label" tone="subtle">
       {label}
     </Text>
-    <Text w={13.75} textAlign="right" color="bpim-muted">
+    <Text w={13.75} textAlign="right" tone="muted">
       {isBpi ? prev.toFixed(2) : prev}
     </Text>
-    <Box as={ChevronRight} mx={1} h={3} w={3} color="bpim-subtle" />
-    <Text w={13.75} textAlign="right" fontWeight="bold" color="bpim-text">
+    <Box as={ChevronRight} mx={1} h={3} w={3} tone="subtle" />
+    <Text w={13.75} textAlign="right" textStyle="strong" tone="default">
       {isBpi ? current.toFixed(2) : current}
     </Text>
-    <Text w={15} textAlign="right" fontWeight="bold" className={diffColor}>
+    <Text w={15} textAlign="right" textStyle="strong" className={diffColor}>
       +{isBpi ? diff.toFixed(2) : diff}
     </Text>
   </Flex>
@@ -68,39 +61,25 @@ const ScoreRow = ({
       align="center"
       justify="end"
       gap={1}
-      fontFamily="mono"
-      leading="none"
+      numeric
       h={isGrowth || isTopBpi ? 6.5 : 5}
     >
-      <Text
-        w={6.25}
-        textAlign="left"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-subtle"
-      >
+      <Text w={6.25} textAlign="left" textStyle="label" tone="subtle">
         {label}
       </Text>
       {isGrowth ? (
         <>
-          <Text w={11.25} textAlign="right" fontSize="xs" color="bpim-muted">
+          <Text w={11.25} textAlign="right" textStyle="body" tone="muted">
             {isBpi ? prev.toFixed(2) : prev}
           </Text>
-          <Box as={ChevronRight} h={2} w={2} color="bpim-subtle" />
-          <Text
-            w={11.25}
-            textAlign="right"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
-          >
+          <Box as={ChevronRight} h={2} w={2} tone="subtle" />
+          <Text w={11.25} textAlign="right" textStyle="bodyStrong" tone="muted">
             {isBpi ? current.toFixed(2) : current}
           </Text>
           <Text
             w={15}
             textAlign="right"
-            fontWeight="bold"
-            fontSize={isBpi ? "lg" : "sm"}
+            textStyle={isBpi ? "title" : "heading"}
             className={diffColor}
           >
             +{isBpi ? diff.toFixed(2) : diff}
@@ -110,10 +89,9 @@ const ScoreRow = ({
         <Flex w={15} justify="end" align="baseline">
           <Text
             textAlign="right"
-            fontFamily="mono"
-            fontSize={isTopBpi ? "lg" : "xs"}
-            fontWeight={isTopBpi ? "black" : "bold"}
-            color={!isTopBpi ? "bpim-text" : undefined}
+            numeric
+            textStyle={isTopBpi ? "title" : "bodyStrong"}
+            tone={!isTopBpi ? "default" : undefined}
             className={isTopBpi ? diffColor : undefined}
           >
             {isBpi ? current.toFixed(2) : current}
@@ -176,31 +154,24 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
       <Box w="full" borderB borderColor="bpim-border" bg="bpim-bg" p={4}>
         <Flex direction="col" gap={2}>
           <Flex align="baseline" gap={3}>
-            <Text
-              fontFamily="mono"
-              fontSize="xl"
-              fontWeight="bold"
-              leading="none"
-              className={rankColor}
-            >
+            <Text textStyle="display" numeric className={rankColor}>
               {rank}
             </Text>
-            <Text lineClamp={2} fontWeight="bold" color="bpim-text">
+            <Text lineClamp={2} textStyle="strong" tone="default">
               {item.title}
             </Text>
           </Flex>
 
           <Flex align="center" gap={2}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               ☆{item.level}
             </Text>
             <Text
               rounded="sm"
               px={1.5}
               py={0.5}
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="label"
+              tone="default"
               bg={
                 fullDiff === "LEGGENDARIA"
                   ? "bpim-danger"
@@ -217,9 +188,8 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
                 bg="purple-600"
                 px={1.5}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="label"
+                tone="default"
               >
                 {t("logs.rank.newBadge")}
               </Text>
@@ -272,24 +242,12 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
         <Box w={5} shrink={0} textAlign="center">
-          <Text
-            fontFamily="mono"
-            fontSize="lg"
-            fontWeight="bold"
-            leading="none"
-            className={rankColor}
-          >
+          <Text textStyle="title" numeric className={rankColor}>
             {rank}
           </Text>
         </Box>
         <Flex minW={0} direction="col">
-          <Text
-            truncate
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            leading="tight"
-          >
+          <Text truncate textStyle="heading" tone="default">
             {item.title}
           </Text>
           <Flex mt={0.5} wrap="wrap" align="center" gap={1.5}>
@@ -297,22 +255,16 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
               rounded="sm"
               bg="bpim-surface-2"
               px={1}
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="label"
+              tone="muted"
             >
               {String(item.difficulty || "").slice(0, 1)}
             </Text>
-            <Text
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-subtle"
-              fontFamily="mono"
-            >
+            <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>
             {!isGrowth && rankDetail && (
-              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" numeric tone="muted">
                 {rankDetail.label === "MAX-"
                   ? `MAX - ${rankDetail.shortage}`
                   : `${rankDetail.label} + ${rankDetail.surplus}`}
@@ -323,10 +275,8 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
                 rounded="sm"
                 bg="purple-600"
                 px={1}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="white"
-                leading="none"
+                textStyle="label"
+                tone="onAccent"
                 py={0.5}
               >
                 NEW

@@ -21,7 +21,7 @@ export default function OAuthClientUi() {
       title={t("settings.oauthClient.title")}
       description={t("settings.oauthClient.desc")}
     >
-      <Box asChild h={9} shrink={0} rounded="lg" px={6} fontWeight="bold">
+      <Box asChild h={9} shrink={0} rounded="lg" px={6} textStyle="strong">
         <Button onClick={() => setIsOpen(true)}>{t("common.manage")}</Button>
       </Box>
 

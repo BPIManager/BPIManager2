@@ -50,7 +50,7 @@ export default function AnnouncementBell() {
           h={9}
           w={9}
           cursor="pointer"
-          color="bpim-muted"
+          tone="muted"
           _hover={{ color: "bpim-text" }}
         >
           <Button
@@ -76,10 +76,9 @@ export default function AnnouncementBell() {
                 rounded="full"
                 bg="bpim-primary"
                 px={1}
-                fontFamily="mono"
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="label"
+                numeric
+                tone="default"
                 ring={2}
                 ringColor="bpim-bg"
               >
@@ -105,9 +104,8 @@ export default function AnnouncementBell() {
             bg="bpim-bg/50"
             px={4}
             py={3}
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="heading"
+            tone="default"
           >
             {t("announcements.title")}
           </Box>
@@ -160,13 +158,13 @@ function AnnouncementBody({
     <>
       <Flex align="start" justify="between" gap={2}>
         <Flex minW={0} direction="col" gap={0.5}>
-          <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text as="h3" textStyle="heading" tone="default">
             {a.title}
           </Text>
           <Text
             as="time"
-            fontSize="xs"
-            color="bpim-muted"
+            textStyle="body"
+            tone="muted"
             dateTime={a.publishedAt}
           >
             {new Date(a.publishedAt).toLocaleDateString(locale)}
@@ -175,17 +173,11 @@ function AnnouncementBody({
         <Flex shrink={0} align="center" gap={1.5}>
           {!a.isRead && <Text h={2} w={2} rounded="full" bg="bpim-primary" />}
           {showExternalIcon && (
-            <Box as={ExternalLink} h={3.5} w={3.5} color="bpim-muted" />
+            <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
           )}
         </Flex>
       </Flex>
-      <Text
-        as="p"
-        whitespace="pre-line"
-        fontSize="xs"
-        leading="relaxed"
-        color="bpim-muted"
-      >
+      <Text as="p" whitespace="pre-line" textStyle="body" prose tone="muted">
         {a.body}
       </Text>
     </>

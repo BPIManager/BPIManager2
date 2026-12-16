@@ -48,11 +48,11 @@ export default function ChartPickerView({
     <Flex asChild direction="col" gap={3} p={4}>
       <DashCard as="section">
         <Flex direction="col" gap={1}>
-          <Text as="h2" fontSize="sm" fontWeight="bold">
+          <Text as="h2" textStyle="heading">
             {t("videoAnalysis.picker.title")}
           </Text>
           {judged !== null && (
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {tFormat("videoAnalysis.picker.judged", { n: judged })}
             </Text>
           )}
@@ -76,26 +76,21 @@ export default function ChartPickerView({
                 <ChevronLeft aria-hidden />
               </Button>
               <Box minW={0}>
-                <Text as="p" truncate fontSize="sm" fontWeight="bold">
+                <Text as="p" truncate textStyle="heading">
                   {song.title}
                   {song.subtitle && (
-                    <Text
-                      ml={1}
-                      fontSize="xs"
-                      fontWeight="normal"
-                      color="bpim-muted"
-                    >
+                    <Text ml={1} textStyle="body" tone="muted">
                       {song.subtitle}
                     </Text>
                   )}
                 </Text>
-                <Text as="p" truncate fontSize="xs" color="bpim-muted">
+                <Text as="p" truncate textStyle="body" tone="muted">
                   {song.artist}
                 </Text>
               </Box>
             </Flex>
             {loading && charts.length === 0 && (
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("videoAnalysis.picker.loading")}
               </Text>
             )}
@@ -115,8 +110,7 @@ export default function ChartPickerView({
                     border
                     px={3}
                     py={1.5}
-                    fontSize="sm"
-                    fontWeight="bold"
+                    textStyle="heading"
                     transition="opacity"
                     _hover={{ opacity: 80 }}
                     _disabled={{ opacity: 50 }}
@@ -131,23 +125,23 @@ export default function ChartPickerView({
           </Flex>
         ) : (
           <Flex direction="col" gap={1}>
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {searching
                 ? t("videoAnalysis.picker.results")
                 : t("videoAnalysis.candidates")}
             </Text>
             {error && (
-              <Text as="p" fontSize="xs" color="bpim-danger">
+              <Text as="p" textStyle="body" tone="danger">
                 {t("videoAnalysis.picker.loadFailed")}
               </Text>
             )}
             {searching && loading && (
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("videoAnalysis.picker.loading")}
               </Text>
             )}
             {searching && !loading && !error && songs.length === 0 && (
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("videoAnalysis.picker.noResult")}
               </Text>
             )}
@@ -168,20 +162,15 @@ export default function ChartPickerView({
                     textAlign="left"
                     _hover={{ bg: "bpim-overlay/50" }}
                   >
-                    <Text w="full" truncate fontSize="sm" fontWeight="medium">
+                    <Text w="full" truncate textStyle="lead">
                       {s.title}
                       {s.subtitle && (
-                        <Text
-                          ml={1}
-                          fontSize="xs"
-                          fontWeight="normal"
-                          color="bpim-muted"
-                        >
+                        <Text ml={1} textStyle="body" tone="muted">
                           {s.subtitle}
                         </Text>
                       )}
                     </Text>
-                    <Text w="full" truncate fontSize="xs" color="bpim-muted">
+                    <Text w="full" truncate textStyle="body" tone="muted">
                       {s.artist}
                     </Text>
                   </Flex>

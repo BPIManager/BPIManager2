@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import {
   ComposedChart,
   Line,
@@ -87,51 +87,40 @@ const HistoryTooltip = ({
       shadow="xl"
     >
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text as="p" textStyle="label" tone="muted">
           {label}
         </Text>
 
         {isComparison ? (
           <>
             <Flex align="center" justify="between">
-              <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+              <Text textStyle="bodyStrong" tone="primary">
                 {myName}
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-primary"
-              >
+              <Text textStyle="heading" numeric tone="primary">
                 {data.myBpi?.toFixed(2)}
               </Text>
             </Flex>
             <Flex align="center" justify="between">
-              <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+              <Text textStyle="bodyStrong" tone="warning">
                 {rivalName}
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-warning"
-              >
+              <Text textStyle="heading" numeric tone="warning">
                 {data.rivalBpi?.toFixed(2)}
               </Text>
             </Flex>
             <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
             <Flex align="center" justify="between">
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {t("dashboard.bpiHistory.diff")}
               </Text>
               <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color={
+                textStyle="bodyStrong"
+                numeric
+                tone={
                   (data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0
-                    ? "bpim-success"
-                    : "bpim-danger"
+                    ? "success"
+                    : "danger"
                 }
               >
                 {(data.myBpi ?? 0) - (data.rivalBpi ?? 0) > 0 ? "+" : ""}
@@ -142,10 +131,10 @@ const HistoryTooltip = ({
         ) : (
           <>
             <Flex align="center" justify="between" gap={4}>
-              <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-primary">
+              <Text as="p" textStyle="heading" tone="primary">
                 {t("dashboard.bpiHistory.totalBpi")}: {data.myBpi?.toFixed(2)}
               </Text>
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {t("dashboard.bpiHistory.cumulative")}: {data.count}
                 {t("dashboard.songUnit")}
               </Text>
@@ -153,12 +142,7 @@ const HistoryTooltip = ({
             {data.updateCount > 0 && (
               <>
                 <Box my={2} h="px" w="full" bg="bpim-overlay/60" />
-                <Text
-                  as="p"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-success"
-                >
+                <Text as="p" textStyle="label" tone="success">
                   UPDATED: {data.updateCount} items
                 </Text>
                 <Flex
@@ -173,34 +157,34 @@ const HistoryTooltip = ({
                     const bpiDiff = song.newBpi - (song.prevBpi ?? song.newBpi);
                     return (
                       <Flex key={idx} direction="col">
-                        <Text as="p" fontSize="2xs" color="bpim-text/70">
+                        <Text as="p" textStyle="caption" tone="default">
                           • {song.title}
                         </Text>
                         <Flex
                           align="center"
                           gap={1}
                           pl={2.5}
-                          fontFamily="mono"
-                          fontSize="2xs"
-                          color="bpim-muted"
+                          textStyle="caption"
+                          numeric
+                          tone="muted"
                         >
                           <span>
                             {song.prevExScore ?? "-"} → {song.newExScore}
                           </span>
-                          <Text color="bpim-text/40">/</Text>
+                          <Text tone="muted">/</Text>
                           <span>
                             {song.prevBpi?.toFixed(2) ?? "-"} →{" "}
                             {song.newBpi.toFixed(2)}
                           </span>
                           {song.prevBpi !== null && (
                             <Text
-                              fontWeight="bold"
-                              color={
+                              textStyle="strong"
+                              tone={
                                 bpiDiff > 0
-                                  ? "bpim-success"
+                                  ? "success"
                                   : bpiDiff < 0
-                                    ? "bpim-danger"
-                                    : "bpim-muted"
+                                    ? "danger"
+                                    : "muted"
                               }
                             >
                               ({bpiDiff > 0 ? "+" : ""}

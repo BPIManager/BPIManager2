@@ -51,14 +51,14 @@ const SingleBpiTargetDrawer = ({
         </Button>
       }
     >
-      <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+      <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.singleBpiTarget.inputLabel")}</Label>
       </Box>
       <Box
         asChild
         h={12}
-        fontSize="lg"
-        fontFamily="mono"
+        textStyle="title"
+        numeric
         pl={4}
         bg="bpim-bg"
         border={2}
@@ -81,7 +81,7 @@ const SingleBpiTargetDrawer = ({
         />
       </Box>
       {value.trim() !== "" && !isValid && (
-        <Text as="p" fontSize="xs" color="bpim-danger">
+        <Text as="p" textStyle="body" tone="danger">
           {t("optimizer.singleBpiTarget.invalidInput")}
         </Text>
       )}

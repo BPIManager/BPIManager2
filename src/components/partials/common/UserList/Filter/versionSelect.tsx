@@ -28,17 +28,17 @@ const VersionSelect = ({
         w="full"
         borderStyle="none"
         bg="bpim-bg/50"
-        color="bpim-text"
+        tone="default"
         _focus={{ ringColor: "blue-500" }}
       >
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.version.label")} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+      <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
         <SelectContent>
           {versionsNonDisabledCollection.map((v) => (
-            <Box asChild key={v.value} fontSize="xs">
+            <Box asChild key={v.value} textStyle="body">
               <SelectItem value={v.value}>{v.label}</SelectItem>
             </Box>
           ))}

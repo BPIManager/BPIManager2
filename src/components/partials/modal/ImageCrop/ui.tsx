@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef } from "react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -128,7 +128,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
               </Button>
             </Box>
           )}
-          <Box asChild h={9} color="bpim-muted">
+          <Box asChild h={9} tone="muted">
             <Button
               variant="ghost"
               onClick={handleClose}
@@ -175,8 +175,8 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
               transition="colors"
               _hover={{ bg: "bpim-overlay" }}
             >
-              <Box as={Upload} h={8} w={8} color="bpim-muted" />
-              <Text fontSize="sm" color="bpim-muted" fontWeight="bold">
+              <Box as={Upload} h={8} w={8} tone="muted" />
+              <Text textStyle="heading" tone="muted">
                 {t("imageCrop.clickToSelect")}
               </Text>
             </Flex>

@@ -126,7 +126,7 @@ function IidxTowerComparisonCard({
                 size={36}
               />
             </Flex>
-            <Text as="h3" fontSize="base" fontWeight="black" color="bpim-text">
+            <Text as="h3" textStyle="title" tone="default">
               {t("dashboard.iidxTower.noData")}
             </Text>
           </Flex>
@@ -138,7 +138,7 @@ function IidxTowerComparisonCard({
   return (
     <DashCard>
       <Flex mb={4} align="center" justify="between">
-        <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text as="p" textStyle="bodyStrong" tone="muted">
           {t("dashboard.iidxTower.strokeCompare")}
         </Text>
         <SegmentedControl
@@ -160,14 +160,13 @@ function IidxTowerComparisonCard({
             border
             px={2}
             py={0.5}
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
+            tone={granularity === g.value ? "primary" : "subtle"}
             transition="all"
             borderColor={
               granularity === g.value ? "bpim-primary/50" : "transparent"
             }
             bg={granularity === g.value ? "bpim-primary/10" : undefined}
-            color={granularity === g.value ? "bpim-primary" : "bpim-subtle"}
             _hover={{
               color: granularity === g.value ? undefined : "bpim-text",
             }}
@@ -274,14 +273,14 @@ function IidxTowerComparisonCard({
                           ? payload.rawMyScr
                           : payload.rawRivalScr;
                         return [
-                          <Text key="v" tabularNums fontWeight="bold">
+                          <Text key="v" textStyle="strong" numeric>
                             {fmt(rawVal)}
                           </Text>,
                           name,
                         ];
                       }
                       return [
-                        <Text key="v" tabularNums fontWeight="bold">
+                        <Text key="v" textStyle="strong" numeric>
                           {fmt(Number(v))}
                         </Text>,
                         nameStr,

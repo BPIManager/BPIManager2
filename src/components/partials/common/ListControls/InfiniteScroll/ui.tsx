@@ -1,4 +1,4 @@
-﻿import { useCallback, ReactNode } from "react";
+import { useCallback, ReactNode } from "react";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -76,12 +76,12 @@ function InfiniteScrollContainer<T>({
         py={4}
       >
         {isLoadingMore && (
-          <Box asChild color="bpim-text">
+          <Box asChild tone="default">
             <LoadingSpinner size="md" />
           </Box>
         )}
         {!isLoadingMore && isReachingEnd && items.length > 0 && (
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+          <Text textStyle="label" tone="subtle">
             {t("common.allDataLoaded")}
           </Text>
         )}
@@ -95,7 +95,7 @@ function InfiniteScrollContainer<T>({
           py={10}
           textAlign="center"
         >
-          <Text as="p" fontSize="sm" color="bpim-muted">
+          <Text as="p" textStyle="lead" tone="muted">
             {emptyMessage ?? t("common.noData")}
           </Text>
         </Flex>

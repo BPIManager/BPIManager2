@@ -42,7 +42,7 @@ const BpiHistogram = ({
         <Flex h={32} align="end" gap={1}>
           {buckets.map((b) => (
             <Flex key={b.label} flex={1} direction="col" align="center" gap={1}>
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 {b.count > 0 ? b.count : ""}
               </Text>
               <Flex
@@ -63,7 +63,7 @@ const BpiHistogram = ({
                   }}
                 />
               </Flex>
-              <Text whitespace="nowrap" fontSize="2xs" color="bpim-muted">
+              <Text whitespace="nowrap" textStyle="caption" tone="muted">
                 {b.label}
               </Text>
             </Flex>

@@ -52,12 +52,12 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
           justify="center"
           rounded="xl"
           bg="emerald-400/10"
-          color="emerald-400"
+          tone="success"
           shadow="inner"
         >
           <Box as={GitPullRequest} h={6} w={6} />
         </Flex>
-        <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
+        <Text as="h2" textStyle="display" tone="default">
           {t("support.ossSectionTitle")}
         </Text>
       </Flex>
@@ -72,17 +72,11 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
             h={24}
             w={24}
             opacity="[0.03]"
-            color="emerald-400"
+            tone="success"
           />
 
           <Grid gap={8} cols={{ lg: 2 }}>
-            <Flex
-              fontSize="sm"
-              leading="relaxed"
-              color="bpim-muted"
-              direction="col"
-              gap={4}
-            >
+            <Flex textStyle="lead" prose tone="muted" direction="col" gap={4}>
               <p>{t("support.ossDesc1")}</p>
               <p>{t("support.ossDesc2")}</p>
               <Flex wrap="wrap" gap={4}>
@@ -93,9 +87,8 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   rel="noopener noreferrer"
                   align="center"
                   gap={1.5}
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="emerald-400"
+                  textStyle="bodyStrong"
+                  tone="success"
                   _hover={{ underline: true }}
                 >
                   <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
@@ -107,9 +100,8 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   rel="noopener noreferrer"
                   align="center"
                   gap={1.5}
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="emerald-400"
+                  textStyle="bodyStrong"
+                  tone="success"
                   _hover={{ underline: true }}
                 >
                   <Box asChild h={3} w={3}>
@@ -122,9 +114,8 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   href="mailto:msqkn310+bpim@gmail.com"
                   align="center"
                   gap={1.5}
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="emerald-400"
+                  textStyle="bodyStrong"
+                  tone="success"
                   _hover={{ underline: true }}
                 >
                   <Box as={Mail} h={3} w={3} /> Email
@@ -138,8 +129,8 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                 rel="noopener noreferrer"
                 align="center"
                 gap={1.5}
-                fontWeight="bold"
-                color="emerald-400"
+                textStyle="strong"
+                tone="success"
                 _hover={{ underline: true }}
               >
                 github.com/BPIManager/BPIManager2
@@ -175,22 +166,17 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                     justify="center"
                     rounded="full"
                     bg="emerald-400"
-                    color="bpim-bg"
+                    tone="inverse"
                   >
                     <Box asChild h={3} w={3}>
                       <Icon />
                     </Box>
                   </Flex>
                   <Flex direction="col" gap={1}>
-                    <Text
-                      as="p"
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-text"
-                    >
+                    <Text as="p" textStyle="heading" tone="default">
                       {t(titleKey)}
                     </Text>
-                    <Text as="p" fontSize="sm" color="bpim-muted">
+                    <Text as="p" textStyle="lead" tone="muted">
                       {t(descKey)}
                     </Text>
                   </Flex>

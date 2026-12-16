@@ -96,20 +96,14 @@ const TargetSelectorModal = ({
                 bg="yellow-500/5"
                 p={4}
               >
-                <Box
-                  as={AlertCircle}
-                  h={5}
-                  w={5}
-                  shrink={0}
-                  color="yellow-500/80"
-                />
-                <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+                <Box as={AlertCircle} h={5} w={5} shrink={0} tone="warning" />
+                <Text as="p" textStyle="body" prose tone="muted">
                   <Text
                     as="strong"
                     display="block"
                     mb={0.5}
-                    color="yellow-500/90"
-                    fontWeight="bold"
+                    textStyle="strong"
+                    tone="warning"
                   >
                     {t("common.note")}
                   </Text>
@@ -121,7 +115,7 @@ const TargetSelectorModal = ({
 
           {step === "self-version-pick" && (
             <>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("analytics.selfVersionNote")}
               </Text>
               <SelfVersionPickStep

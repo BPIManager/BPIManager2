@@ -55,13 +55,13 @@ const CurveTooltip = ({
       bg="bpim-bg"
       px={3}
       py={2}
-      fontSize="xs"
+      textStyle="body"
       shadow="xl"
     >
-      <Text as="p" fontFamily="mono" fontWeight="bold" color="bpim-text">
+      <Text as="p" textStyle="strong" numeric tone="default">
         BPI {d.bpi}
       </Text>
-      <Text as="p" fontFamily="mono" color="bpim-muted">
+      <Text as="p" numeric tone="muted">
         {Math.round(d.score)}
       </Text>
     </Box>
@@ -206,8 +206,8 @@ export default function CurveChart({ data, userPoint }: CurveChartProps) {
         align="center"
         gapX={4}
         gapY={1}
-        fontSize="2xs"
-        color="bpim-muted"
+        textStyle="caption"
+        tone="muted"
       >
         <Flex as="span" align="center" gap={1}>
           <Text

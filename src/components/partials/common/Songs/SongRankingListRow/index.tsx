@@ -38,28 +38,17 @@ export function SongRankingTableHeader({
       py={2}
       cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
     >
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         #
       </Text>
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         Player
       </Text>
-      <Text
-        mr={2}
-        textAlign="right"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
-      >
+      <Text mr={2} textAlign="right" textStyle="label" tone="muted">
         {rateLabel}
       </Text>
       {showDiff && (
-        <Text
-          textAlign="right"
-          fontSize="2xs"
-          fontWeight="bold"
-          color="bpim-muted"
-        >
+        <Text textAlign="right" textStyle="label" tone="muted">
           Diff
         </Text>
       )}
@@ -157,10 +146,9 @@ export function SongRankingListRow({
       }}
     >
       <Text
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color={row.rank <= 3 ? "yellow-500" : "bpim-muted"}
+        textStyle="bodyStrong"
+        numeric
+        tone={row.rank <= 3 ? "warning" : "muted"}
       >
         {row.isVirtual ? "-" : `#${row.rank}`}
       </Text>
@@ -178,60 +166,36 @@ export function SongRankingListRow({
             borderColor="bpim-border"
             bg="bpim-surface-2/60"
           >
-            <Box as={Lock} h={3} w={3} color="bpim-muted" />
+            <Box as={Lock} h={3} w={3} tone="muted" />
           </Flex>
         ) : (
           <Box asChild h={6} w={6} shrink={0} border borderColor="bpim-border">
             <Avatar>
               <AvatarImage src={row.profileImage ?? ""} />
-              <Box asChild fontSize="2xs">
+              <Box asChild textStyle="caption">
                 <AvatarFallback>{row.userName?.slice(0, 2)}</AvatarFallback>
               </Box>
             </Avatar>
           </Box>
         )}
         <Box minW={0}>
-          <Text
-            as="p"
-            truncate
-            fontSize="xs"
-            color="bpim-text"
-            fontWeight="bold"
-          >
+          <Text as="p" truncate textStyle="bodyStrong" tone="default">
             {isPrivate ? t("common.privateUser") : row.userName}
           </Text>
           {row.tag ? (
-            <Text
-              as="p"
-              fontSize="2xs"
-              fontWeight="bold"
-              leading="none"
-              style={{ color: row.tag.color }}
-            >
+            <Text as="p" textStyle="label" style={{ color: row.tag.color }}>
               {row.tag.label === row.userName
                 ? t("songDetail.compareTarget")
                 : row.tag.label}
             </Text>
           ) : null}
           {isSelf && (
-            <Text
-              as="p"
-              fontSize="2xs"
-              fontWeight="bold"
-              leading="none"
-              color="bpim-primary"
-            >
+            <Text as="p" textStyle="label" tone="primary">
               {t("common.you")}
             </Text>
           )}
           {isHighlighted && !row.tag && (
-            <Text
-              as="p"
-              fontSize="2xs"
-              fontWeight="bold"
-              leading="none"
-              color="bpim-info"
-            >
+            <Text as="p" textStyle="label" tone="info">
               {t("songDetail.rivals.viewing")}
             </Text>
           )}
@@ -239,15 +203,10 @@ export function SongRankingListRow({
       </Flex>
 
       <Flex mr={2} direction="col" align="end" gap={0.5}>
-        <Text
-          fontFamily="mono"
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-text"
-        >
+        <Text textStyle="bodyStrong" numeric tone="default">
           {row.exScore ?? 0}
         </Text>
-        <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+        <Text textStyle="caption" numeric tone="muted">
           {formatRankingRate(row, notes)}
         </Text>
       </Flex>
@@ -255,12 +214,9 @@ export function SongRankingListRow({
       {showDiff && (
         <Text
           textAlign="right"
-          fontFamily="mono"
-          fontSize="xs"
-          fontWeight="bold"
-          color={
-            diff > 0 ? "bpim-danger" : diff < 0 ? "bpim-success" : "bpim-subtle"
-          }
+          textStyle="bodyStrong"
+          numeric
+          tone={diff > 0 ? "danger" : diff < 0 ? "success" : "subtle"}
         >
           {diff > 0 ? `+${diff}` : diff === 0 ? "-" : diff}
         </Text>

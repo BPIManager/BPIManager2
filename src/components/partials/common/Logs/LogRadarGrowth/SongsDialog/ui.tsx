@@ -25,22 +25,17 @@ const ScoreCell = ({
   const { t } = useTranslation();
   if (!score) {
     return (
-      <Text
-        fontFamily="mono"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-subtle"
-      >
+      <Text textStyle="label" numeric tone="subtle">
         {isNew ? t("logs.detail.radarGrowth.songs.new") : "-"}
       </Text>
     );
   }
   return (
-    <Flex direction="col" align="end" fontFamily="mono">
-      <Text fontSize="sm" fontWeight="bold" leading="tight" color="bpim-text">
+    <Flex direction="col" align="end" numeric>
+      <Text textStyle="heading" tone="default">
         {score.exScore}
       </Text>
-      <Text fontSize="2xs" leading="none" color="bpim-muted">
+      <Text textStyle="caption" tone="muted">
         {score.bpi !== null ? score.bpi.toFixed(2) : "-"}
       </Text>
     </Flex>
@@ -58,7 +53,7 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
     py={2}
   >
     <Flex minW={0} direction="col" gap={0.5}>
-      <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text truncate textStyle="heading" tone="default">
         {song.title}
       </Text>
       <Flex
@@ -69,8 +64,8 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
         rounded="sm"
         borderStyle="none"
         px={1}
-        fontSize="2xs"
-        color="white"
+        textStyle="caption"
+        tone="onAccent"
         bg={
           !diffColors[song.difficulty as keyof typeof diffColors]
             ? "bpim-surface-2"
@@ -94,16 +89,15 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
     </Flex>
     <Text
       textAlign="right"
-      fontFamily="mono"
-      fontSize="sm"
-      fontWeight="bold"
-      color={
+      textStyle="heading"
+      numeric
+      tone={
         song.impact === 0
-          ? "bpim-subtle"
+          ? "subtle"
           : song.impact < 0
-            ? "bpim-danger"
+            ? "danger"
             : song.impact > 0
-              ? "bpim-success"
+              ? "success"
               : undefined
       }
     >
@@ -141,9 +135,8 @@ export const SongsTable = ({
         bg="bpim-surface-2"
         px={3}
         py={2}
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
+        textStyle="label"
+        tone="muted"
       >
         <span>{t("logs.detail.radarGrowth.songs.song")}</span>
         <Text textAlign="right">{t("logs.detail.radarGrowth.before")}</Text>

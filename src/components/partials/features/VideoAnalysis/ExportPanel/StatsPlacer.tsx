@@ -139,10 +139,10 @@ export default function StatsPlacer({
   return (
     <Flex direction="col" gap={3} rounded="xl" bg="bpim-surface-2" p={3}>
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="xs" fontWeight="bold">
+        <Text as="p" textStyle="bodyStrong">
           {t("videoAnalysis.export.place.title")}
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("videoAnalysis.export.place.desc")}
         </Text>
       </Flex>
@@ -230,12 +230,10 @@ export default function StatsPlacer({
           />
         </Box>
         <Flex minW={0} direction="col" gap={4}>
-          <Flex as="label" direction="col" gap={2} fontSize="xs">
+          <Flex as="label" direction="col" gap={2} textStyle="body">
             <Flex as="span" align="center" justify="between" gap={2}>
-              <Text color="bpim-muted">
-                {t("videoAnalysis.export.place.size")}
-              </Text>
-              <Text fontFamily="mono" tabularNums>
+              <Text tone="muted">{t("videoAnalysis.export.place.size")}</Text>
+              <Text numeric>
                 {tFormat("videoAnalysis.export.place.percent", { n: percent })}
               </Text>
             </Flex>

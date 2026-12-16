@@ -157,7 +157,7 @@ export const OptimizerCreateDrawer = ({
                 {t("optimizer.customGoal.save")}
               </Button>
             </Box>
-            <Text as="p" textAlign="center" fontSize="xs" color="bpim-subtle">
+            <Text as="p" textAlign="center" textStyle="body" tone="subtle">
               {t("optimizer.customGoal.saveHint")}
             </Text>
           </Flex>
@@ -179,7 +179,7 @@ export const OptimizerCreateDrawer = ({
               </Button>
             </Box>
             {!editingMemo && (
-              <Text as="p" textAlign="center" fontSize="xs" color="bpim-subtle">
+              <Text as="p" textAlign="center" textStyle="body" tone="subtle">
                 {t("optimizer.customGoal.saveHint")}
               </Text>
             )}
@@ -208,8 +208,8 @@ export const OptimizerCreateDrawer = ({
             align="center"
             gap={1}
             self="start"
-            fontSize="xs"
-            color="bpim-muted"
+            textStyle="body"
+            tone="muted"
             _hover={{ color: "bpim-text" }}
           >
             <Box as={ArrowLeft} h={3.5} w={3.5} />

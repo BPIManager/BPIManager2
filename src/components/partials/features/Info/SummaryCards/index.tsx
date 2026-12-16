@@ -17,15 +17,15 @@ export function SummaryCard({
   const { t } = useTranslation();
   return (
     <DashCard>
-      <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+      <Text as="p" textStyle="bodyStrong" tone="muted">
         {label}
       </Text>
-      <Text as="p" mt={1} fontSize="3xl" fontWeight="bold" className={color}>
+      <Text as="p" mt={1} textStyle="hero" className={color}>
         {total.toLocaleString()}
       </Text>
-      <Text as="p" mt={1} fontSize="xs" color="bpim-muted">
+      <Text as="p" mt={1} textStyle="body" tone="muted">
         {t("siteInfo.summary.prevDay")}:{" "}
-        <Text fontWeight="bold" color="bpim-text">
+        <Text textStyle="strong" tone="default">
           +{today.toLocaleString()}
         </Text>
       </Text>

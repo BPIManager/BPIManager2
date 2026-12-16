@@ -23,25 +23,19 @@ const GoalEndpoint = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
-      align="baseline"
-      gap={1.5}
-      whitespace="nowrap"
-      fontSize="xs"
-      leading="none"
-    >
-      <Text color="bpim-muted">{label}</Text>
+    <Flex align="baseline" gap={1.5} whitespace="nowrap" textStyle="body">
+      <Text tone="muted">{label}</Text>
       {exScore != null ? (
         <>
-          <Text fontFamily="mono" fontWeight="bold" color="bpim-text">
+          <Text textStyle="strong" numeric tone="default">
             {exScore}
           </Text>
-          <Text fontFamily="mono" color="bpim-muted">
+          <Text numeric tone="muted">
             BPI {bpi.toFixed(2)}
           </Text>
         </>
       ) : (
-        <Text color="bpim-subtle">{t("optimizer.customGoal.unplayed")}</Text>
+        <Text tone="subtle">{t("optimizer.customGoal.unplayed")}</Text>
       )}
     </Flex>
   );
@@ -88,7 +82,7 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
                 {tFormat("optimizer.bpiJourney.gainedPoints", { diff: gained })}
               </span>
               {contribution >= MIN_VISIBLE_CONTRIBUTION && (
-                <Text color="bpim-primary">
+                <Text tone="primary">
                   {tFormat("optimizer.bpiJourney.contribution", {
                     value: contribution.toFixed(2),
                   })}

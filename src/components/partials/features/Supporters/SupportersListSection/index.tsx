@@ -27,7 +27,7 @@ const SupportersListSection = ({
         direction="col"
         gap={1}
       >
-        <Text as="p" color="bpim-muted" fontWeight="bold">
+        <Text as="p" textStyle="strong" tone="muted">
           {t("support.supportersTitle")}
         </Text>
       </Flex>
@@ -39,12 +39,12 @@ const SupportersListSection = ({
         borderColor="bpim-info/30"
         bg="bpim-surface"
         p={4}
-        fontSize="sm"
-        leading="relaxed"
-        color="bpim-muted"
+        textStyle="lead"
+        prose
+        tone="muted"
         shadow="sm"
       >
-        <Box as={Info} mt={0.5} h={4} w={4} shrink={0} color="bpim-info" />
+        <Box as={Info} mt={0.5} h={4} w={4} shrink={0} tone="info" />
         <p>
           {t("support.supportersInfoPart1")}
           <Box as="br" display={{ base: "hidden", md: "block" }} />

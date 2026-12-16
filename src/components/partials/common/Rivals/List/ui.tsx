@@ -1,4 +1,4 @@
-﻿import { formatIIDXId } from "@/utils/common/formatIidxId";
+import { formatIIDXId } from "@/utils/common/formatIidxId";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -110,47 +110,32 @@ const RivalSummaryCard = ({
           </Box>
           <Flex flex={1} direction="col" minW={0}>
             <Flex align="center" gap={1.5} minW={0}>
-              <Text
-                truncate
-                fontSize={{ base: "sm", md: "base" }}
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text truncate textStyle="heading" tone="default">
                 {userName}
               </Text>
               {rival.role && <RoleBadge {...rival.role} />}
             </Flex>
             <Flex align="center" gap={2}>
               <ArenaClassBadge arenaClass={arenaClass} size="sm" />
-              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" numeric tone="muted">
                 {formatIIDXId(iidxId || "")}
               </Text>
             </Flex>
           </Flex>
           <Box ml="auto" textAlign="right">
-            <Text
-              display="block"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text display="block" textStyle="label" tone="muted">
               Total BPI
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize={{ base: "base", md: "xl" }}
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text textStyle="title" numeric tone="default">
               {totalBpi?.toFixed(2) ?? "-15.00"}
             </Text>
           </Box>
         </Flex>
 
         <Flex direction="col" gap={1.5}>
-          <Flex justify="between" fontSize="xs" fontWeight="bold">
-            <Text color="bpim-primary">WIN: {stats.win}</Text>
-            <Text color="bpim-muted">LOSE: {stats.lose}</Text>
+          <Flex justify="between" textStyle="bodyStrong">
+            <Text tone="primary">WIN: {stats.win}</Text>
+            <Text tone="muted">LOSE: {stats.lose}</Text>
           </Flex>
 
           <Flex
@@ -183,18 +168,13 @@ const RivalSummaryCard = ({
             />
           </Flex>
 
-          <Flex
-            justify="between"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-muted"
-          >
+          <Flex justify="between" textStyle="label" tone="muted">
             <span>{winRate.toFixed(1)}% Win</span>
             <span>{stats.totalCount} Songs</span>
           </Flex>
 
           {lastUpdated && (
-            <Text fontSize="2xs" color="bpim-muted">
+            <Text textStyle="caption" tone="muted">
               最終更新: {dayjs(lastUpdated).fromNow()}
             </Text>
           )}

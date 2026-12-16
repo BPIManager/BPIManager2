@@ -47,7 +47,7 @@ const ChartTab = ({
 
   if (curveEligibleRows.length === 0) {
     return (
-      <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+      <Box asChild textAlign="center" textStyle="lead" tone="muted">
         <DashCard>{t("newBpi.empty")}</DashCard>
       </Box>
     );
@@ -62,7 +62,7 @@ const ChartTab = ({
     <Flex direction="col" gap={4}>
       <DashCard>
         <Flex mb={4} direction="col" gap={1}>
-          <Text as="p" fontSize="xs" color="bpim-muted">
+          <Text as="p" textStyle="body" tone="muted">
             {t("newBpi.chart.desc")}
           </Text>
           <Select
@@ -94,8 +94,8 @@ const ChartTab = ({
                   px={2}
                   py={4}
                   textAlign="center"
-                  fontSize="xs"
-                  color="bpim-muted"
+                  textStyle="body"
+                  tone="muted"
                 >
                   {t("newBpi.empty")}
                 </Box>

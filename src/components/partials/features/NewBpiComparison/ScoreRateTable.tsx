@@ -56,7 +56,7 @@ export default function ScoreRateTable({
   return (
     <Box asChild p={0}>
       <DashCard>
-        <Text as="h3" p={3} fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text as="h3" p={3} textStyle="heading" tone="default">
           {t("newBpi.chart.tableTitle")}
         </Text>
         <Table>
@@ -83,42 +83,41 @@ export default function ScoreRateTable({
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.rate}>
-                <Box asChild fontWeight="medium">
+                <Box asChild>
                   <TableCell>
                     {formatRate(row.rate)}%
                     {row.isBpi0Anchor && (
-                      <Text ml={1} fontSize="2xs" color="bpim-muted">
+                      <Text ml={1} textStyle="caption" tone="muted">
                         ({t("newBpi.chart.table.bpi0Anchor")})
                       </Text>
                     )}
                   </TableCell>
                 </Box>
-                <Box asChild textAlign="right" tabularNums>
+                <Box asChild textAlign="right" numeric>
                   <TableCell>{row.exScore}</TableCell>
                 </Box>
                 <Box
                   asChild
                   textAlign="right"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  tabularNums
-                  color="bpim-muted"
+                  textStyle="body"
+                  numeric
+                  tone="muted"
                 >
                   <TableCell>{getBestDJRank(row.exScore, maxScore)}</TableCell>
                 </Box>
-                <Box asChild textAlign="right" tabularNums>
+                <Box asChild textAlign="right" numeric>
                   <TableCell>
                     {row.current !== null ? row.current.toFixed(2) : "—"}
                   </TableCell>
                 </Box>
-                <Box asChild textAlign="right" tabularNums>
+                <Box asChild textAlign="right" numeric>
                   <TableCell>
                     {row.new !== null
                       ? row.new.toFixed(2)
                       : t("newBpi.table.noParam")}
                   </TableCell>
                 </Box>
-                <Box asChild textAlign="right" tabularNums>
+                <Box asChild textAlign="right" numeric>
                   <TableCell>
                     <DeltaCell
                       delta={

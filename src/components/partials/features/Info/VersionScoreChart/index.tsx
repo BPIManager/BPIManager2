@@ -28,7 +28,7 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
             title={t("siteInfo.versionScore.title")}
             actions={
               <>
-                <Text fontSize="2xs" color="bpim-muted">
+                <Text textStyle="caption" tone="muted">
                   {tFormat("siteInfo.versionScore.total", {
                     total: data.total.toLocaleString(),
                   })}

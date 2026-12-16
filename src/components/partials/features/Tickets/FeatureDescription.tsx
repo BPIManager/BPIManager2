@@ -22,10 +22,10 @@ function LabeledList({ items }: { items: { label: string; desc: string }[] }) {
     <Flex as="ul" direction="col" gap={2}>
       {items.map(({ label, desc }) => (
         <Flex as="li" key={label} direction="col" gap={0.5}>
-          <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+          <Text textStyle="bodyStrong" tone="default">
             {label}
           </Text>
-          <Text fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text textStyle="body" prose tone="muted">
             {desc}
           </Text>
         </Flex>
@@ -78,7 +78,7 @@ function TicketFeatureDescription() {
   return (
     <Flex
       direction="col"
-      gap={5}
+      gap={4}
       rounded="xl"
       border
       borderColor="bpim-border"
@@ -87,8 +87,8 @@ function TicketFeatureDescription() {
       backdropBlur="sm"
     >
       <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
-        <Box as={HelpCircle} h={5} w={5} color="bpim-primary" />
-        <Text as="h3" fontSize="base" fontWeight="bold" color="bpim-text">
+        <Box as={HelpCircle} h={5} w={5} tone="primary" />
+        <Text as="h3" textStyle="title" tone="default">
           {t("tickets.feature.title")}
         </Text>
       </Flex>
@@ -96,15 +96,15 @@ function TicketFeatureDescription() {
       <Grid gap={6} cols={{ md: 2 }}>
         <Flex direction="col" gap={3}>
           <Flex align="center" gap={2}>
-            <Box as={Ticket} h={4} w={4} color="bpim-primary" />
-            <Text as="h4" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Box as={Ticket} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.whatYouCan")}
             </Text>
           </Flex>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.whatYouCanDesc1")}
           </Text>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.whatYouCanDesc2Pre")}
             <br />
             {t("tickets.feature.whatYouCanDesc2Post")}
@@ -113,8 +113,8 @@ function TicketFeatureDescription() {
 
         <Flex direction="col" gap={3}>
           <Flex align="center" gap={2}>
-            <Box as={BarChart2} h={4} w={4} color="bpim-primary" />
-            <Text as="h4" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Box as={BarChart2} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.readingTitle")}
             </Text>
           </Flex>
@@ -128,9 +128,8 @@ function TicketFeatureDescription() {
             align="center"
             gap={1}
             self="start"
-            fontSize="xs"
-            fontWeight="medium"
-            color="bpim-primary"
+            textStyle="body"
+            tone="primary"
             _hover={{ underline: true }}
           >
             {t("tickets.feature.methodLink")}
@@ -140,8 +139,8 @@ function TicketFeatureDescription() {
 
         <Flex direction="col" gap={3}>
           <Flex align="center" gap={2}>
-            <Box as={ArrowUpDown} h={4} w={4} color="bpim-primary" />
-            <Text as="h4" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Box as={ArrowUpDown} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.sortTitle")}
             </Text>
           </Flex>
@@ -150,17 +149,17 @@ function TicketFeatureDescription() {
 
         <Flex direction="col" gap={3}>
           <Flex align="center" gap={2}>
-            <Box as={ThumbsUp} h={4} w={4} color="bpim-primary" />
-            <Text as="h4" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Box as={ThumbsUp} h={4} w={4} tone="primary" />
+            <Text as="h4" textStyle="heading" tone="default">
               {t("tickets.feature.voteTitle")}
             </Text>
           </Flex>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.voteDesc1")}
             <br />
             {t("tickets.feature.voteNote")}
           </Text>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("tickets.feature.voteDesc2")}
           </Text>
         </Flex>
@@ -171,8 +170,8 @@ function TicketFeatureDescription() {
         borderT
         borderColor="bpim-border"
         pt={4}
-        fontSize="xs"
-        color="bpim-muted"
+        textStyle="body"
+        tone="muted"
       >
         {t("tickets.feature.disclaimer")}
       </Text>

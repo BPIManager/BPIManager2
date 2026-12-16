@@ -68,31 +68,29 @@ const LogRadarGrowthCard = ({
               <Flex as="label" cursor="pointer" align="center" gap={2}>
                 <Text
                   whitespace="nowrap"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color={!isRelative ? "bpim-text" : "bpim-subtle"}
+                  textStyle="bodyStrong"
+                  tone={!isRelative ? "default" : "subtle"}
                 >
                   {t("logs.detail.radarGrowth.mode.absolute")}
                 </Text>
                 <Switch checked={isRelative} onCheckedChange={setIsRelative} />
                 <Text
                   whitespace="nowrap"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color={isRelative ? "bpim-text" : "bpim-subtle"}
+                  textStyle="bodyStrong"
+                  tone={isRelative ? "default" : "subtle"}
                 >
                   {t("logs.detail.radarGrowth.mode.relative")}
                 </Text>
               </Flex>
               <Flex align="center" gap={1.5}>
                 <Box h={2.5} w={2.5} rounded="full" bg="bpim-warning" />
-                <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+                <Text textStyle="bodyStrong" tone="warning">
                   {t("logs.detail.radarGrowth.before")}
                 </Text>
               </Flex>
               <Flex align="center" gap={1.5}>
                 <Box h={2.5} w={2.5} rounded="full" bg="bpim-primary" />
-                <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+                <Text textStyle="bodyStrong" tone="primary">
                   {t("logs.detail.radarGrowth.after")}
                 </Text>
               </Flex>
@@ -137,14 +135,14 @@ const LogRadarGrowthCard = ({
                 duration={200}
                 _hover={{ translateX: 1, bg: "bpim-overlay" }}
               >
-                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                <Text textStyle="bodyStrong" tone="default">
                   {c.category}
                 </Text>
                 <Flex align="center" gap={2}>
-                  <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+                  <Text textStyle="body" numeric tone="muted">
                     {c.before.toFixed(2)}
                   </Text>
-                  <Text fontSize="xs" color="bpim-subtle">
+                  <Text textStyle="body" tone="subtle">
                     →
                   </Text>
                   <Flex
@@ -156,10 +154,9 @@ const LogRadarGrowthCard = ({
                     border
                     px={2}
                     py={0.5}
-                    fontFamily="mono"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="heading"
+                    numeric
+                    tone="default"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,
@@ -181,7 +178,7 @@ const LogRadarGrowthCard = ({
                       order="last"
                       rounded="md"
                       p={1}
-                      color="bpim-muted"
+                      tone="muted"
                       transition="colors"
                       _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
                     >
@@ -191,16 +188,15 @@ const LogRadarGrowthCard = ({
                   <Text
                     minW={14}
                     textAlign="right"
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color={
+                    textStyle="bodyStrong"
+                    numeric
+                    tone={
                       c.diff === 0
-                        ? "bpim-subtle"
+                        ? "subtle"
                         : c.diff < 0
-                          ? "bpim-danger"
+                          ? "danger"
                           : c.diff > 0
-                            ? "bpim-success"
+                            ? "success"
                             : undefined
                     }
                   >

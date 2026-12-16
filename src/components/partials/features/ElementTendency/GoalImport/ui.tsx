@@ -55,13 +55,13 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
           <Checkbox checked={isSelected} onCheckedChange={onToggle} />
         </Box>
         <Flex as="span" minW={0} flex={1} direction="col" gap={1.5}>
-          <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text truncate textStyle="heading" tone="default">
             {title}{" "}
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {difficulty.charAt(0)}
             </Text>
           </Text>
-          <Flex as="span" align="center" gap={2} fontSize="xs">
+          <Flex as="span" align="center" gap={2} textStyle="body">
             <Text
               h={1.5}
               w={20}
@@ -77,7 +77,7 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
                 style={{ width: `${(tendency?.ratio ?? 0) * 100}%` }}
               />
             </Text>
-            <Text fontFamily="mono" color="bpim-muted">
+            <Text numeric tone="muted">
               {Math.round((tendency?.ratio ?? 0) * 100)}%
             </Text>
           </Flex>
@@ -88,16 +88,16 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
           direction="col"
           align="end"
           gap={0.5}
-          fontSize="xs"
+          textStyle="body"
         >
-          <Text fontFamily="mono" color="bpim-muted">
+          <Text numeric tone="muted">
             {exScore ?? "未プレー"} →{" "}
-            <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text textStyle="heading" tone="default">
               {toExScore}
             </Text>
           </Text>
           {gain !== null && (
-            <Text fontFamily="mono" fontWeight="bold" color="bpim-primary">
+            <Text textStyle="strong" numeric tone="primary">
               {formatGap(gain)}
             </Text>
           )}
@@ -164,7 +164,7 @@ function GoalImportView({
       headerExtra={
         <Flex wrap="wrap" gap={1.5} pt={2}>
           {quickPicks.map(({ name, songs }) => (
-            <Box asChild key={name} borderColor="bpim-border" fontSize="xs">
+            <Box asChild key={name} borderColor="bpim-border" textStyle="body">
               <Button
                 type="button"
                 variant="outline"
@@ -186,7 +186,7 @@ function GoalImportView({
               w="full"
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
             >
               <SelectTrigger aria-label="追加先">
                 <SelectValue />
@@ -197,7 +197,7 @@ function GoalImportView({
               z={1010}
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
             >
               <SelectContent>
                 <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
@@ -209,7 +209,7 @@ function GoalImportView({
               </SelectContent>
             </Box>
           </Select>
-          <Box asChild w="full" fontWeight="bold">
+          <Box asChild w="full" textStyle="strong">
             <Button disabled={selected.size === 0 || isSaving} onClick={onSave}>
               {isSaving ? (
                 <LoadingSpinner size="sm" />

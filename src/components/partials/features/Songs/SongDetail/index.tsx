@@ -57,8 +57,8 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
           asChild
           align="center"
           gap={1}
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           transition="colors"
           _hover={{ color: "bpim-text" }}
         >
@@ -133,9 +133,9 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
           </Tabs>
         </>
       ) : (
-        <Flex direction="col" align="center" gap={3} py={16} color="bpim-muted">
+        <Flex direction="col" align="center" gap={3} py={16} tone="muted">
           <Box as={Music} h={10} w={10} opacity={30} />
-          <Text as="p" fontSize="sm">
+          <Text as="p" textStyle="lead">
             楽曲が見つかりませんでした
           </Text>
         </Flex>

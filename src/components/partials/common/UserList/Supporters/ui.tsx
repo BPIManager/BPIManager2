@@ -90,7 +90,7 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
       </Box>
       <Flex minW={0} flex={1} direction="col">
         <Flex align="center" gap={1.5}>
-          <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text truncate textStyle="heading" tone="default">
             {user.userName}
           </Text>
           <RoleBadge {...user.role} size="small" />
@@ -138,10 +138,10 @@ const RoleGroup = ({
         <Box asChild h={4} w={4}>
           <Icon className={color} />
         </Box>
-        <Text fontSize="xs" fontWeight="bold" className={color}>
+        <Text textStyle="bodyStrong" className={color}>
           {label}
         </Text>
-        <Text ml="auto" fontSize="2xs" color="bpim-muted">
+        <Text ml="auto" textStyle="caption" tone="muted">
           {users.length}名
         </Text>
       </Flex>

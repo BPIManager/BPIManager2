@@ -70,7 +70,7 @@ export default function ScoreSimulatorCard({
       <Box asChild mb={3}>
         <CardHeader title={t("newBpi.simulator.title")} />
       </Box>
-      <Text as="label" mb={1} display="block" fontSize="xs" color="bpim-muted">
+      <Text as="label" mb={1} display="block" textStyle="body" tone="muted">
         {t("newBpi.simulator.inputLabel")}
       </Text>
       <Box asChild mb={4} w={40}>
@@ -84,18 +84,18 @@ export default function ScoreSimulatorCard({
       </Box>
       <Grid cols={2} gap={4}>
         <div>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.table.currentBpi")}
           </Box>
-          <Box mt={1} fontSize="2xl" fontWeight="bold" color="bpim-primary">
+          <Box mt={1} textStyle="display" tone="primary">
             {currentBpi !== null ? currentBpi.toFixed(2) : "—"}
           </Box>
         </div>
         <div>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.table.newBpi")}
           </Box>
-          <Box mt={1} fontSize="2xl" fontWeight="bold" color="amber-500">
+          <Box mt={1} textStyle="display" tone="warning">
             {newBpi !== null
               ? newBpi.toFixed(2)
               : hasNewParams

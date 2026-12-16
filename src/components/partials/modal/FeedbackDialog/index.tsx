@@ -130,7 +130,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
         }}
       >
         <Flex direction="col" gap={2}>
-          <Text as="p" id="feedback-kind" fontSize="sm" fontWeight="bold">
+          <Text as="p" id="feedback-kind" textStyle="heading">
             {t("feedback.kind")}
           </Text>
           <Flex asChild wrap="wrap" gap={4}>
@@ -146,8 +146,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
                   cursor="pointer"
                   align="center"
                   gap={2}
-                  fontSize="sm"
-                  fontWeight="normal"
+                  textStyle="lead"
                 >
                   <Label>
                     <RadioGroupItem value={k} />
@@ -160,7 +159,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
         </Flex>
         {options.target === undefined && (
           <Flex direction="col" gap={2}>
-            <Box asChild fontSize="sm" fontWeight="bold">
+            <Box asChild textStyle="heading">
               <Label htmlFor="feedback-target">{t("feedback.target")}</Label>
             </Box>
             <Flex gap={2}>
@@ -185,7 +184,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
           </Flex>
         )}
         <Flex direction="col" gap={2}>
-          <Box asChild fontSize="sm" fontWeight="bold">
+          <Box asChild textStyle="heading">
             <Label htmlFor="feedback-detail">{t("feedback.detail")}</Label>
           </Box>
           <Textarea
@@ -199,7 +198,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
           />
         </Flex>
         <Flex direction="col" gap={2}>
-          <Box asChild fontSize="sm" fontWeight="bold">
+          <Box asChild textStyle="heading">
             <Label htmlFor="feedback-contact">{t("feedback.contact")}</Label>
           </Box>
           <Input
@@ -209,7 +208,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             placeholder={t("feedback.contactPlaceholder")}
             onChange={(e) => setContact(e.target.value)}
           />
-          <Text as="p" fontSize="xs" color="bpim-muted">
+          <Text as="p" textStyle="body" tone="muted">
             {t("feedback.contactHint")}
           </Text>
         </Flex>
@@ -219,8 +218,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             cursor="pointer"
             align="center"
             gap={2}
-            fontSize="sm"
-            fontWeight="normal"
+            textStyle="lead"
           >
             <Label>
               <Checkbox
@@ -237,9 +235,9 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
               bg="bpim-surface-2"
               px={3}
               py={2}
-              fontSize="xs"
+              textStyle="body"
             >
-              <Box as="summary" cursor="pointer" color="bpim-muted">
+              <Box as="summary" cursor="pointer" tone="muted">
                 {t("feedback.showLog")}
               </Box>
               <Text
@@ -247,10 +245,10 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
                 mt={2}
                 maxH={48}
                 overflow="auto"
-                fontFamily="mono"
+                numeric
+                tone="muted"
                 wordBreak="all"
                 whitespace="pre-wrap"
-                color="bpim-muted"
               >
                 {log}
               </Text>
@@ -258,7 +256,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
           )}
         </Flex>
         {error && (
-          <Text as="p" fontSize="sm" color="bpim-danger" role="alert">
+          <Text as="p" textStyle="lead" tone="danger" role="alert">
             {error}
           </Text>
         )}

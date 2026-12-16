@@ -36,7 +36,7 @@ function SongListContent() {
         onSortClick={handleSortClick}
       />
 
-      <Text as="p" fontSize="xs" color="bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         {isLoading ? "読み込み中..." : `${filteredSongs.length} 曲`}
       </Text>
 

@@ -35,24 +35,18 @@ export default function JudgeSummary({ analysis }: Props) {
   ];
   const timed = f.fast + f.slow;
   return (
-    <Flex as="section" direction="col" gap={5}>
+    <Flex as="section" direction="col" gap={4}>
       <Grid
         as="dl"
-        gap={{ base: 6, lg: 10 }}
+        gap={{ base: 6, lg: 8 }}
         cols={{ lg: "[auto_minmax(0,1fr)]" }}
         align={{ lg: "end" }}
       >
         <Flex direction="col" gap={1}>
-          <Text as="dt" fontSize="sm" color="bpim-muted">
+          <Text as="dt" textStyle="lead" tone="muted">
             {t("videoAnalysis.summary.ex")}
           </Text>
-          <Text
-            as="dd"
-            fontFamily="mono"
-            fontSize="5xl"
-            fontWeight="black"
-            tabularNums
-          >
+          <Text as="dd" textStyle="hero" numeric>
             {f.pg * 2 + f.gr}
           </Text>
         </Flex>
@@ -67,17 +61,10 @@ export default function JudgeSummary({ analysis }: Props) {
               borderColor="bpim-border"
               pl={3}
             >
-              <Text as="dt" truncate fontSize="xs" color="bpim-muted">
+              <Text as="dt" truncate textStyle="body" tone="muted">
                 {it.label}
               </Text>
-              <Text
-                as="dd"
-                fontFamily="mono"
-                fontSize="xl"
-                fontWeight="bold"
-                tabularNums
-                className={it.tone}
-              >
+              <Text as="dd" textStyle="display" numeric className={it.tone}>
                 {it.value}
               </Text>
             </Flex>
@@ -85,23 +72,12 @@ export default function JudgeSummary({ analysis }: Props) {
         </Grid>
       </Grid>
       <Flex direction="col" gap={2}>
-        <Flex
-          align="baseline"
-          justify="between"
-          fontSize="sm"
-          fontWeight="bold"
-        >
+        <Flex align="baseline" justify="between" textStyle="heading">
           <span className={TIMING_TEXT.fast}>
-            FAST{" "}
-            <Text fontFamily="mono" tabularNums>
-              {f.fast}
-            </Text>
+            FAST <Text numeric>{f.fast}</Text>
           </span>
           <span className={TIMING_TEXT.slow}>
-            SLOW{" "}
-            <Text fontFamily="mono" tabularNums>
-              {f.slow}
-            </Text>
+            SLOW <Text numeric>{f.slow}</Text>
           </span>
         </Flex>
         <Flex

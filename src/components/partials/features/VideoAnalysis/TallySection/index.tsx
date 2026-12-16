@@ -38,14 +38,7 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
     <>
       {rows.map(([label, t]) => (
         <tr key={label}>
-          <Box
-            asChild
-            borderB
-            borderColor="bpim-border"
-            px={2}
-            py={1.5}
-            fontFamily="sans"
-          >
+          <Box asChild borderB borderColor="bpim-border" px={2} py={1.5}>
             <td>{label}</td>
           </Box>
           <Box
@@ -112,7 +105,7 @@ export default function TallySection({ result }: Props) {
             checked={played}
             onCheckedChange={setPlayed}
           />
-          <Box asChild fontSize="xs">
+          <Box asChild textStyle="body">
             <Label htmlFor="tally-played">
               {t("videoAnalysis.tally.played")}
             </Label>
@@ -120,7 +113,7 @@ export default function TallySection({ result }: Props) {
         </Flex>
       </Flex>
       {notes.length > 0 && (
-        <Flex as="ul" direction="col" gap={1} fontSize="xs">
+        <Flex as="ul" direction="col" gap={1} textStyle="body">
           {notes.map((h) => (
             <li key={`${h.kind}-${"lane" in h ? h.lane : h.pattern}`}>
               {highlightText(h)}
@@ -133,12 +126,11 @@ export default function TallySection({ result }: Props) {
           asChild
           w="full"
           borderCollapse="collapse"
-          fontFamily="mono"
-          fontSize="xs"
-          tabularNums
+          textStyle="body"
+          numeric
         >
           <table>
-            <Box asChild bg="bpim-surface" color="bpim-muted">
+            <Box asChild bg="bpim-surface" tone="muted">
               <thead>
                 <tr>
                   <Box
@@ -148,7 +140,6 @@ export default function TallySection({ result }: Props) {
                     px={2}
                     py={1.5}
                     textAlign="left"
-                    fontWeight="medium"
                   >
                     <th>
                       {played
@@ -163,7 +154,6 @@ export default function TallySection({ result }: Props) {
                     px={2}
                     py={1.5}
                     textAlign="right"
-                    fontWeight="medium"
                   >
                     <th>{t("videoAnalysis.tally.notes")}</th>
                   </Box>
@@ -176,7 +166,6 @@ export default function TallySection({ result }: Props) {
                       px={2}
                       py={1.5}
                       textAlign="right"
-                      fontWeight="medium"
                     >
                       <th>{label}</th>
                     </Box>
@@ -188,7 +177,6 @@ export default function TallySection({ result }: Props) {
                     px={2}
                     py={1.5}
                     textAlign="right"
-                    fontWeight="medium"
                   >
                     <th>{t("videoAnalysis.tally.loss")}</th>
                   </Box>

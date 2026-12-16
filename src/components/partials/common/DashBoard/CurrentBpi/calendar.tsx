@@ -87,7 +87,7 @@ const CalendarPicker = ({
         >
           <Box as={ChevronLeftIcon} size={4} />
         </Button>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+        <Text textStyle="bodyStrong" tone="default">
           {new Intl.DateTimeFormat(locale, {
             year: "numeric",
             month: "long",
@@ -111,9 +111,8 @@ const CalendarPicker = ({
             h={6}
             align="center"
             justify="center"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="label"
+            tone="muted"
           >
             {d}
           </Flex>
@@ -141,20 +140,19 @@ const CalendarPicker = ({
               align="center"
               justify="center"
               rounded
-              fontSize="xs"
+              textStyle={isToday ? "bodyStrong" : "body"}
+              tone={
+                isSelected
+                  ? "onAccent"
+                  : isToday
+                    ? "primary"
+                    : isActive
+                      ? "default"
+                      : "subtle"
+              }
               transition="colors"
               cursor={isActive ? "pointer" : "default"}
               bg={isSelected ? "bpim-primary" : undefined}
-              color={
-                isSelected
-                  ? "white"
-                  : isToday
-                    ? "bpim-primary"
-                    : isActive
-                      ? "bpim-text"
-                      : "bpim-muted/25"
-              }
-              fontWeight={isToday ? "bold" : undefined}
               ring={isToday ? 1 : undefined}
               ringColor={isToday ? "bpim-primary/50" : undefined}
               _hover={{

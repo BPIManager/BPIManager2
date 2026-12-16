@@ -68,22 +68,22 @@ export const KindCard = ({
       borderColor={selected ? "bpim-primary" : "bpim-border"}
       bg={selected ? "bpim-primary/10" : "bpim-bg"}
     >
-      <Box asChild h={5} w={5} color={selected ? "bpim-primary" : "bpim-muted"}>
+      <Box asChild h={5} w={5} tone={selected ? "primary" : "muted"}>
         <Icon />
       </Box>
     </Flex>
     <Box flex={1} minW={0}>
-      <Text as="p" fontWeight="bold" color="bpim-text" fontSize="sm">
+      <Text as="p" textStyle="heading" tone="default">
         {label}
       </Text>
-      <Text as="p" fontSize="xs" color="bpim-muted" mt={0.5}>
+      <Text as="p" textStyle="body" tone="muted" mt={0.5}>
         {description}
       </Text>
     </Box>
     {hasNext ? (
-      <Box as={ChevronRight} h={4} w={4} shrink={0} color="bpim-muted" />
+      <Box as={ChevronRight} h={4} w={4} shrink={0} tone="muted" />
     ) : (
-      selected && <Box as={Check} h={4} w={4} shrink={0} color="bpim-primary" />
+      selected && <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
     )}
   </Flex>
 );
@@ -151,8 +151,8 @@ export const RivalPickList = ({
             h={24}
             align="center"
             justify="center"
-            fontSize="sm"
-            color="bpim-muted"
+            textStyle="lead"
+            tone="muted"
           >
             {t("analytics.noRivalsFound")}
           </Flex>
@@ -201,47 +201,25 @@ export const RivalPickList = ({
                   </Avatar>
                 </Box>
                 <Box flex={1} minW={0}>
-                  <Text
-                    as="p"
-                    fontWeight="bold"
-                    fontSize="sm"
-                    color="bpim-text"
-                    truncate
-                  >
+                  <Text as="p" textStyle="heading" tone="default" truncate>
                     {rival.userName}
                   </Text>
                   <Flex align="center" gap={2} mt={0.5}>
                     <ArenaClassBadge arenaClass={rival.arenaClass} size="sm" />
-                    <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                    <Text textStyle="caption" numeric tone="muted">
                       {formatIIDXId(rival.iidxId || "")}
                     </Text>
                   </Flex>
                 </Box>
                 <Box textAlign="right" shrink={0}>
-                  <Text
-                    display="block"
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-muted"
-                  >
+                  <Text display="block" textStyle="label" tone="muted">
                     BPI
                   </Text>
-                  <Text
-                    fontFamily="mono"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text textStyle="heading" numeric tone="default">
                     {rival.totalBpi?.toFixed(1) ?? "-15.0"}
                   </Text>
                 </Box>
-                <Box
-                  as={ChevronRight}
-                  h={4}
-                  w={4}
-                  color="bpim-muted"
-                  shrink={0}
-                />
+                <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
               </Flex>
             );
           })
@@ -283,10 +261,10 @@ export const ArenaRankStep = ({
           borderColor: selected === r.id ? undefined : "bpim-primary/50",
         }}
       >
-        <Text fontWeight="bold" fontSize="sm" color="bpim-text">
+        <Text textStyle="heading" tone="default">
           {r.label}
         </Text>
-        <Box as={ChevronRight} h={4} w={4} color="bpim-muted" />
+        <Box as={ChevronRight} h={4} w={4} tone="muted" />
       </Flex>
     ))}
   </Flex>
@@ -309,8 +287,8 @@ export const SelfVersionPickStep = ({
           h={24}
           align="center"
           justify="center"
-          fontSize="sm"
-          color="bpim-muted"
+          textStyle="lead"
+          tone="muted"
         >
           {t("analytics.noPastVersions")}
         </Flex>
@@ -338,12 +316,12 @@ export const SelfVersionPickStep = ({
             }}
           >
             <div>
-              <Text fontWeight="bold" fontSize="sm" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {v.title}
               </Text>
             </div>
             {selected === v.num && (
-              <Box as={Check} h={4} w={4} color="bpim-primary" shrink={0} />
+              <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
             )}
           </Flex>
         ))
@@ -394,19 +372,19 @@ const OptionButton = ({
     }}
   >
     <div>
-      <Text fontWeight="bold" fontSize="sm" color="bpim-text">
+      <Text textStyle="heading" tone="default">
         {label}
       </Text>
       {sub && (
-        <Text ml={2} fontSize="2xs" fontFamily="mono" color="bpim-muted">
+        <Text ml={2} textStyle="caption" numeric tone="muted">
           {sub}
         </Text>
       )}
     </div>
     {hasNext ? (
-      <Box as={ChevronRight} h={4} w={4} color="bpim-muted" shrink={0} />
+      <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
     ) : (
-      selected && <Box as={Check} h={4} w={4} color="bpim-primary" shrink={0} />
+      selected && <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
     )}
   </Flex>
 );

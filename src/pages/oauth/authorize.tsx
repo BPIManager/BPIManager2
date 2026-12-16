@@ -88,7 +88,7 @@ export default function OAuthAuthorizePage() {
         textAlign="center"
       >
         <Meta noIndex title="接続の許可" />
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           リクエストされた接続情報が不正です。接続元のアプリケーションから
           やり直してください。
         </Text>
@@ -110,7 +110,7 @@ export default function OAuthAuthorizePage() {
         textAlign="center"
       >
         <Meta noIndex title="接続の許可" />
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           接続元のアプリケーションが見つかりませんでした。
           リクエストされたclient_idが登録されていません。
         </Text>
@@ -203,17 +203,17 @@ export default function OAuthAuthorizePage() {
         p={6}
         textAlign="center"
       >
-        <Text as="h1" mb={2} fontSize="lg" fontWeight="bold" color="bpim-text">
+        <Text as="h1" mb={2} textStyle="title" tone="default">
           {clientIdentity.clientName ?? "名称未設定のアプリケーション"}
           からの接続
         </Text>
-        <Text as="p" mb={1} fontSize="sm" color="bpim-muted">
+        <Text as="p" mb={1} textStyle="lead" tone="muted">
           上記のアプリケーションが、あなたのBPIM2データの読み取りと
           スコアの更新をリクエストしています。許可すると、そのアプリケーションは
           あなた自身のスコア情報を取得・更新できるようになります。
         </Text>
         {clientIdentity.redirectHosts.length > 0 && (
-          <Text as="p" mb={6} fontSize="xs" color="bpim-muted">
+          <Text as="p" mb={6} textStyle="body" tone="muted">
             接続先: {clientIdentity.redirectHosts.join(", ")}
           </Text>
         )}
@@ -232,21 +232,16 @@ export default function OAuthAuthorizePage() {
                 </Avatar>
               </Box>
               <Flex direction="col" minW={0}>
-                <Text fontSize="xs" color="bpim-muted">
+                <Text textStyle="body" tone="muted">
                   ログイン中のアカウント
                 </Text>
-                <Text
-                  truncate
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text truncate textStyle="heading" tone="default">
                   {user?.userName ?? fbUser.uid}
                 </Text>
               </Flex>
             </Flex>
             {error && (
-              <Text as="p" fontSize="sm" color="bpim-danger">
+              <Text as="p" textStyle="lead" tone="danger">
                 {error}
               </Text>
             )}

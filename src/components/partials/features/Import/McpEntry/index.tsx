@@ -41,16 +41,15 @@ const McpEntryAccordion = () => {
               asChild
               px={5}
               py={2}
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="heading"
+              tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
               _svgChild={{ color: "bpim-muted" }}
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
                   <Box rounded="full" bg="bpim-primary/10" p={1.5}>
-                    <Box as={Sparkles} h={4} w={4} color="bpim-primary" />
+                    <Box as={Sparkles} h={4} w={4} tone="primary" />
                   </Box>
                   <span>{t("import.mcp.accordionTitle")}</span>
                 </Flex>
@@ -59,12 +58,7 @@ const McpEntryAccordion = () => {
             <Box asChild px={5} pb={5}>
               <AccordionContent>
                 <Flex direction="col" gap={4}>
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    leading="relaxed"
-                    color="bpim-muted"
-                  >
+                  <Text as="p" textStyle="lead" prose tone="muted">
                     {t("import.mcp.desc")}
                   </Text>
 
@@ -75,9 +69,9 @@ const McpEntryAccordion = () => {
                         key={i}
                         align="start"
                         gap={3}
-                        fontSize="sm"
-                        leading="relaxed"
-                        color="bpim-text"
+                        textStyle="lead"
+                        prose
+                        tone="default"
                       >
                         <Flex
                           as="span"
@@ -88,9 +82,8 @@ const McpEntryAccordion = () => {
                           justify="center"
                           rounded="full"
                           bg="bpim-primary"
-                          fontSize="2xs"
-                          fontWeight="black"
-                          color="bpim-bg"
+                          textStyle="label"
+                          tone="inverse"
                           shadow="sm"
                           shadowColor="bpim-primary/20"
                         >
@@ -101,7 +94,7 @@ const McpEntryAccordion = () => {
                     ))}
                   </Flex>
 
-                  <Flex wrap="wrap" gapX={5} gapY={2}>
+                  <Flex wrap="wrap" gapX={4} gapY={2}>
                     <Flex
                       as="a"
                       inline
@@ -111,8 +104,8 @@ const McpEntryAccordion = () => {
                       w="fit"
                       align="center"
                       gap={1}
-                      fontSize="sm"
-                      color="bpim-primary"
+                      textStyle="lead"
+                      tone="primary"
                       underline
                       decorationColor="bpim-primary/30"
                       underlineOffset={4}
@@ -129,8 +122,8 @@ const McpEntryAccordion = () => {
                       w="fit"
                       align="center"
                       gap={1}
-                      fontSize="sm"
-                      color="bpim-primary"
+                      textStyle="lead"
+                      tone="primary"
                       underline
                       decorationColor="bpim-primary/30"
                       underlineOffset={4}

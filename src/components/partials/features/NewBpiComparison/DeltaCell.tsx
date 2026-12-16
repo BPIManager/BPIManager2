@@ -5,12 +5,12 @@ import Text from "@/components/ui/complex/layout/box/text";
 export default function DeltaCell({ delta }: { delta: number | null }) {
   const { t } = useTranslation();
   if (delta === null) {
-    return <Text color="bpim-muted">{t("newBpi.table.noParam")}</Text>;
+    return <Text tone="muted">{t("newBpi.table.noParam")}</Text>;
   }
   return (
     <Text
-      fontWeight="bold"
-      color={delta < 0 ? "rose-600" : delta > 0 ? "emerald-600" : undefined}
+      textStyle="strong"
+      tone={delta < 0 ? "danger" : delta > 0 ? "success" : undefined}
       _dark={{
         color: delta < 0 ? "rose-400" : delta > 0 ? "emerald-400" : undefined,
       }}

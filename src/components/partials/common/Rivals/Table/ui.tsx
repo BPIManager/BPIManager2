@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Fragment } from "react";
 
@@ -18,15 +18,7 @@ const f = (val: number | null | undefined, p?: number) => {
 
 const SongInfo = ({ song }: { song: SongWithRival }) => (
   <Flex direction="col" align="start" gap={1} minW={0} w="full">
-    <Text
-      as="h3"
-      fontSize="sm"
-      fontWeight="bold"
-      color="bpim-text"
-      truncate
-      leading="tight"
-      w="full"
-    >
+    <Text as="h3" textStyle="heading" tone="default" truncate w="full">
       {song.title}
     </Text>
     <Flex align="center" gap={2}>
@@ -39,11 +31,11 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
         bg={!diffColors[song.difficulty] ? "bpim-surface-2" : undefined}
         className={diffColors[song.difficulty]}
       >
-        <Text fontSize="xs" fontWeight="bold" color="white" leading="none">
+        <Text textStyle="bodyStrong" tone="onAccent">
           {song.difficultyLevel}
         </Text>
       </Flex>
-      <Text fontSize="xs" fontWeight="bold" color="bpim-muted" leading="none">
+      <Text textStyle="bodyStrong" tone="muted">
         {song.difficulty.charAt(0)}
       </Text>
     </Flex>
@@ -66,35 +58,27 @@ const DiffBox = ({ exDiff, bpiDiff }: DiffBoxProps) => {
       transition="opacity"
       opacity={!hasDiff ? 10 : undefined}
     >
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+      <Text textStyle="label" tone="subtle">
         DIFF
       </Text>
       <Text
-        fontWeight="bold"
-        leading="none"
-        fontSize="xs"
-        color={
-          (exDiff ?? 0) > 0
-            ? "bpim-success"
-            : (exDiff ?? 0) < 0
-              ? "bpim-danger"
-              : "bpim-muted"
+        textStyle="bodyStrong"
+        tone={
+          (exDiff ?? 0) > 0 ? "success" : (exDiff ?? 0) < 0 ? "danger" : "muted"
         }
       >
         {(exDiff ?? 0) > 0 ? `+${exDiff}` : (exDiff ?? "---")}
       </Text>
       <Text
-        fontSize="2xs"
-        fontWeight="bold"
-        leading="none"
-        mt={0.5}
-        color={
+        textStyle="label"
+        tone={
           (bpiDiff ?? 0) > 0
-            ? "green-300"
+            ? "success"
             : (bpiDiff ?? 0) < 0
-              ? "red-300"
-              : "bpim-subtle"
+              ? "danger"
+              : "subtle"
         }
+        mt={0.5}
       >
         {(bpiDiff ?? 0) > 0
           ? `+${bpiDiff!.toFixed(2)}`
@@ -141,33 +125,23 @@ const ScoreBox = ({
         className={lampClass}
       />
 
-      <Text fontSize="2xs" fontWeight="bold" mb={1} className={colorClass}>
+      <Text textStyle="label" mb={1} className={colorClass}>
         {label}
       </Text>
-      <Flex align="baseline" gap={4} fontFamily="mono">
+      <Flex align="baseline" gap={4} numeric>
         <Flex direction="col" align={isRival ? "start" : "end"}>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             EX
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            leading="none"
-          >
+          <Text textStyle="heading" tone="default">
             {f(ex)}
           </Text>
         </Flex>
         <Flex direction="col" align={isRival ? "start" : "end"}>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             BPI
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            leading="none"
-          >
+          <Text textStyle="heading" tone="default">
             {f(bpi, 2)}
           </Text>
         </Flex>
@@ -202,25 +176,15 @@ const MobileScoreView = ({
     >
       <Flex align="center" gap={2}>
         <Box w={0.75} h={2.5} rounded="full" className={lampClass} />
-        <Text
-          fontSize="2xs"
-          fontWeight="bold"
-          color={label === "YOU" ? "bpim-primary" : "bpim-warning"}
-        >
+        <Text textStyle="label" tone={label === "YOU" ? "primary" : "warning"}>
           {label}
         </Text>
       </Flex>
       <Flex direction="col" align={align === "end" ? "end" : "start"}>
-        <Text
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
-          leading="none"
-          fontFamily="mono"
-        >
+        <Text textStyle="heading" numeric tone="default">
           {f(ex)}
         </Text>
-        <Text fontSize="2xs" color="bpim-muted" fontFamily="mono" mt={0.5}>
+        <Text textStyle="caption" numeric tone="muted" mt={0.5}>
           {f(bpi, 1)}
         </Text>
       </Flex>

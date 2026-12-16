@@ -202,14 +202,14 @@ const RivalComparisonModal = ({
               h={12.5}
               w="full"
               rounded="xl"
-              fontWeight="bold"
+              textStyle="strong"
               _active={{ scale: 95 }}
             >
               <Button asChild>
                 <Link href={`/users/${rivalId}`}>
                   <Flex align="center" justify="center" gap={2}>
                     <Box as={User} h={5} w={5} />
-                    <Text fontSize="sm">
+                    <Text textStyle="lead">
                       {t("rivalComparison.viewProfile")}
                     </Text>
                     <Box as={ChevronRight} h={5} w={5} />
@@ -248,14 +248,14 @@ const RivalComparisonModal = ({
               h={12.5}
               w="full"
               rounded="xl"
-              fontWeight="bold"
+              textStyle="strong"
               _active={{ scale: 95 }}
             >
               <Button asChild>
                 <Link href={`/users/${rivalId}`}>
                   <Flex align="center" justify="center" gap={2}>
                     <Box as={User} h={5} w={5} />
-                    <Text fontSize="sm">
+                    <Text textStyle="lead">
                       {t("rivalComparison.viewProfile")}
                     </Text>
                     <Box as={ChevronRight} h={5} w={5} />

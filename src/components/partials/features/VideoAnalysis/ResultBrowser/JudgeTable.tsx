@@ -41,22 +41,9 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
       border
       borderColor="bpim-border"
     >
-      <Box
-        asChild
-        w="full"
-        borderCollapse="collapse"
-        fontFamily="mono"
-        fontSize="xs"
-        tabularNums
-      >
+      <Box asChild w="full" borderCollapse="collapse" textStyle="body" numeric>
         <table>
-          <Box
-            asChild
-            position="sticky"
-            top={0}
-            bg="bpim-surface"
-            color="bpim-muted"
-          >
+          <Box asChild position="sticky" top={0} bg="bpim-surface" tone="muted">
             <thead>
               <tr>
                 {headers.map((h) => (
@@ -68,7 +55,6 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     px={2}
                     py={1.5}
                     textAlign="right"
-                    fontWeight="medium"
                     _first={{ textAlign: "left" }}
                     _last={{ whitespace: "nowrap" }}
                   >
@@ -98,13 +84,13 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     borderColor="bpim-border"
                     px={2}
                     py={1.5}
-                    fontWeight="bold"
+                    textStyle="strong"
                   >
                     <td className={JUDGE_TEXT[judged.judge]}>
                       {JUDGE_NAME[judged.judge]}
                       {judged.group.length > 0 && (
                         <Text
-                          color="bpim-muted"
+                          tone="muted"
                           title={t("videoAnalysis.browser.ambiguous")}
                         >
                           {" "}
@@ -172,7 +158,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                         ? "?"
                         : laneName(played ? screenLane! : note.lane)}
                       {played && note.lane !== 0 && (
-                        <Text color="bpim-muted">（{note.lane}）</Text>
+                        <Text tone="muted">（{note.lane}）</Text>
                       )}
                     </td>
                   </Box>

@@ -67,8 +67,7 @@ function MonthlyReviewNotice() {
             inline
             align="center"
             gap={1}
-            fontWeight="medium"
-            color="bpim-primary"
+            tone="primary"
             _hover={{ underline: true }}
           >
             <Link href={reviewUrl}>
@@ -87,7 +86,7 @@ function MonthlyReviewNotice() {
           top={2}
           rounded="md"
           p={1}
-          color="bpim-muted"
+          tone="muted"
           transition="colors"
           _hover={{ bg: "bpim-bg/60", color: "bpim-text" }}
         >

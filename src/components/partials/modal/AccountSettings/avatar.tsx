@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,7 @@ const AvatarSection = ({
             <Box asChild objectFit="cover">
               <AvatarImage src={image} alt="Avatar Preview" />
             </Box>
-            <Box asChild bg="bpim-surface-2" color="bpim-muted" fontSize="xs">
+            <Box asChild bg="bpim-surface-2" textStyle="body" tone="muted">
               <AvatarFallback>Preview</AvatarFallback>
             </Box>
           </Avatar>
@@ -55,8 +55,7 @@ const AvatarSection = ({
             h={7}
             borderColor="bpim-border"
             px={3}
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
             _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
           >
             <Button
@@ -72,8 +71,7 @@ const AvatarSection = ({
             h={7}
             borderColor="bpim-border"
             px={3}
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
             _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
           >
             <Button variant="outline" size="xs" onClick={useDiceBearIcon}>
@@ -86,8 +84,7 @@ const AvatarSection = ({
             h={7}
             shrink={0}
             borderColor="bpim-border"
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
             _hover={{ bg: "bpim-overlay/50" }}
           >
             <Button

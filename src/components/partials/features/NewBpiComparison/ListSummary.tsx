@@ -135,46 +135,44 @@ export default function ListSummary({ rows }: Props) {
     <Flex direction="col" gap={4}>
       <Grid cols={{ base: 2, sm: 4 }} gap={4}>
         <DashCard>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.increase")}
           </Box>
           <Box
             mt={1}
-            fontSize="2xl"
-            fontWeight="bold"
-            color="emerald-600"
+            textStyle="display"
+            tone="success"
             _dark={{ color: "emerald-400" }}
           >
             {increaseCount}
           </Box>
         </DashCard>
         <DashCard>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.decrease")}
           </Box>
           <Box
             mt={1}
-            fontSize="2xl"
-            fontWeight="bold"
-            color="rose-600"
+            textStyle="display"
+            tone="danger"
             _dark={{ color: "rose-400" }}
           >
             {decreaseCount}
           </Box>
         </DashCard>
         <DashCard>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.unchanged")}
           </Box>
-          <Box mt={1} fontSize="2xl" fontWeight="bold">
+          <Box mt={1} textStyle="display">
             {unchangedCount}
           </Box>
         </DashCard>
         <DashCard>
-          <Box fontSize="xs" color="bpim-muted">
+          <Box textStyle="body" tone="muted">
             {t("newBpi.listSummary.noParam")}
           </Box>
-          <Box mt={1} fontSize="2xl" fontWeight="bold" color="bpim-muted">
+          <Box mt={1} textStyle="display" tone="muted">
             {noParamCount}
           </Box>
         </DashCard>
@@ -228,7 +226,7 @@ export default function ListSummary({ rows }: Props) {
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <Text as="p" textAlign="center" fontSize="sm" color="bpim-muted">
+          <Text as="p" textAlign="center" textStyle="lead" tone="muted">
             {t("newBpi.empty")}
           </Text>
         )}

@@ -68,7 +68,7 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
         description={t("rivals.list.manageDesc")}
       >
         <Flex align="center" gap={2}>
-          <Box asChild h={8} fontSize="xs">
+          <Box asChild h={8} textStyle="body">
             <Input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}

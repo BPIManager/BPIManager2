@@ -1,4 +1,4 @@
-﻿import { SongWithScore } from "@/types/songs/score";
+import { SongWithScore } from "@/types/songs/score";
 import { getDJRank } from "@/utils/songs/djRank";
 import { RefObject } from "react";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
@@ -48,9 +48,8 @@ export const DiffBadge = ({
         as="span"
         align="center"
         gap={0.5}
-        fontSize="2xs"
-        fontWeight="bold"
-        color="green-400"
+        textStyle="label"
+        tone="success"
         mt={0.5}
       >
         <Box as={TrendingUp} h={2.5} w={2.5} />+
@@ -64,9 +63,8 @@ export const DiffBadge = ({
         as="span"
         align="center"
         gap={0.5}
-        fontSize="2xs"
-        fontWeight="bold"
-        color="red-400"
+        textStyle="label"
+        tone="danger"
         mt={0.5}
       >
         <Box as={TrendingDown} h={2.5} w={2.5} />
@@ -79,9 +77,8 @@ export const DiffBadge = ({
       as="span"
       align="center"
       gap={0.5}
-      fontSize="2xs"
-      fontWeight="bold"
-      color="bpim-muted"
+      textStyle="label"
+      tone="muted"
       mt={0.5}
     >
       <Box as={Minus} h={2.5} w={2.5} />0
@@ -101,15 +98,14 @@ export const DjRankLabels = ({
     {(["current", "next"] as const).map((mode) => (
       <Text
         key={mode}
-        fontSize={{ base: "2xs", "max-[380px]": "2xs" }}
-        color="bpim-text"
+        textStyle="caption"
+        numeric
+        tone="default"
         whitespace="nowrap"
-        leading="none"
-        fontFamily="mono"
         display={{ "max-[340px]": mode === "next" ? "hidden" : undefined }}
       >
         {getDJRank(exScore, maxScore, { mode, output: "label" })}
-        <Text ml={0.5} color="bpim-muted">
+        <Text ml={0.5} tone="muted">
           {getDJRank(exScore, maxScore, { mode, output: "value" })}
         </Text>
       </Text>
@@ -165,14 +161,7 @@ const SongItem = ({
       <Grid cols="[1fr_auto]">
         <Flex align="center" pl={4} pr={3} py={2} minW={0}>
           <Flex direction="col" gap={0.5} w="full">
-            <Text
-              as="h3"
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
-              truncate
-              leading="tight"
-            >
+            <Text as="h3" textStyle="heading" tone="default" truncate>
               {song.title}
             </Text>
 
@@ -192,22 +181,15 @@ const SongItem = ({
                 bg={!diffColors[song.difficulty] ? "bpim-surface-2" : undefined}
                 className={diffColors[song.difficulty]}
               >
-                <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="white"
-                  leading="none"
-                >
+                <Text textStyle="bodyStrong" tone="onAccent">
                   {song.difficultyLevel}
                 </Text>
               </Flex>
 
               <Text
                 shrink={0}
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-muted"
-                leading="none"
+                textStyle="bodyStrong"
+                tone="muted"
                 textAlign={{ sm: "center" }}
               >
                 {song.difficulty.charAt(0)}
@@ -224,31 +206,26 @@ const SongItem = ({
         </Flex>
 
         <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
-          <Flex align="end" gap={3} fontFamily="mono">
+          <Flex align="end" gap={3} numeric>
             <Flex direction="col" align="end" minW={12}>
-              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
+              <Text textStyle="caption" tone="muted" mb={0.5}>
                 EX
               </Text>
-              <Text
-                fontSize={{ base: "sm", lg: "lg" }}
-                fontWeight="bold"
-                color="bpim-text"
-                leading="none"
-              >
+              <Text textStyle="heading" tone="default">
                 {song.exScore !== null ? song.exScore : "---"}
               </Text>
               {showCompare && (
                 <Flex direction="col" align="end">
                   {prevEx !== null && prevEx !== undefined ? (
                     <>
-                      <Text fontSize="2xs" color="bpim-muted" leading="none">
+                      <Text textStyle="caption" tone="muted">
                         {t("table.prevLabel")}
                         {prevEx}
                       </Text>
                       <DiffBadge diff={song.exDiff} />
                     </>
                   ) : (
-                    <Text fontSize="2xs" color="bpim-muted">
+                    <Text textStyle="caption" tone="muted">
                       {t("table.prevLabel")}
                       {t("table.noData")}
                     </Text>
@@ -256,41 +233,31 @@ const SongItem = ({
                 </Flex>
               )}
               {!showCompare && song.exDiff !== undefined && song.exDiff > 0 && (
-                <Text
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-success"
-                  mt={0.5}
-                >
+                <Text textStyle="label" tone="success" mt={0.5}>
                   +{song.exDiff}
                 </Text>
               )}
             </Flex>
 
             <Flex direction="col" align="end" minW={13}>
-              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
+              <Text textStyle="caption" tone="muted" mb={0.5}>
                 BPI
               </Text>
-              <Text
-                fontSize={{ base: "sm", lg: "lg" }}
-                fontWeight="bold"
-                color="bpim-text"
-                leading="none"
-              >
+              <Text textStyle="heading" tone="default">
                 {song.bpi != null ? song.bpi.toFixed(2) : "---"}
               </Text>
               {showCompare && (
                 <Flex direction="col" align="end">
                   {prevBpi !== null && prevBpi !== undefined ? (
                     <>
-                      <Text fontSize="2xs" color="bpim-muted" leading="none">
+                      <Text textStyle="caption" tone="muted">
                         {t("table.prevLabel")}
                         {prevBpi.toFixed(2)}
                       </Text>
                       <DiffBadge diff={song.bpiDiff} unit="bpi" />
                     </>
                   ) : (
-                    <Text fontSize="2xs" color="bpim-muted">
+                    <Text textStyle="caption" tone="muted">
                       {t("table.prevLabel")}
                       {t("table.noData")}
                     </Text>
@@ -300,12 +267,7 @@ const SongItem = ({
               {!showCompare &&
                 song.bpiDiff !== undefined &&
                 song.bpiDiff > 0 && (
-                  <Text
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-success"
-                    mt={0.5}
-                  >
+                  <Text textStyle="label" tone="success" mt={0.5}>
                     +{song.bpiDiff.toFixed(2)}
                   </Text>
                 )}

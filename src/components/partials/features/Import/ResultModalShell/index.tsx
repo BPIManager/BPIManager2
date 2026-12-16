@@ -52,7 +52,7 @@ const ResultModalShell = ({
         maxW={100}
         direction="col"
         align="center"
-        gap={7}
+        gap={6}
         rounded="2xl"
         border
         borderColor="bpim-border"
@@ -68,16 +68,16 @@ const ResultModalShell = ({
           justify="center"
           rounded="full"
           bg="bpim-primary/10"
-          color="bpim-primary"
+          tone="primary"
         >
           {icon}
         </Flex>
 
         <Flex direction="col" gap={1}>
-          <Text as="h2" fontSize="xl" fontWeight="black" color="bpim-text">
+          <Text as="h2" textStyle="display" tone="default">
             {title}
           </Text>
-          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
+          <Text as="p" textStyle="heading" tone="muted">
             {subtitle}
           </Text>
         </Flex>

@@ -1,4 +1,4 @@
-﻿import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -83,9 +83,9 @@ const CustomPagination = ({
             borderColor="bpim-border"
             bg="bpim-bg"
             px={2}
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-text"
+            textStyle="body"
+            numeric
+            tone="default"
             _focus={{ outline: "none" }}
           >
             <select
@@ -131,7 +131,7 @@ const CustomPagination = ({
                   w={8}
                   align="center"
                   justify="center"
-                  color="bpim-muted"
+                  tone="muted"
                 >
                   <Box as={MoreHorizontal} h={4} w={4} />
                 </Flex>
@@ -141,11 +141,10 @@ const CustomPagination = ({
                   key={p}
                   h={8}
                   w={8}
-                  fontFamily="mono"
-                  fontSize="xs"
+                  numeric
+                  textStyle={p === page ? "bodyStrong" : "body"}
+                  tone={p === page ? "primary" : "muted"}
                   bg={p === page ? "bpim-primary/20" : undefined}
-                  color={p === page ? "bpim-primary" : "bpim-muted"}
-                  fontWeight={p === page ? "bold" : undefined}
                   _hover={{ color: p === page ? undefined : "bpim-text" }}
                 >
                   <Button

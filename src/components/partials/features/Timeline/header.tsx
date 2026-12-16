@@ -1,4 +1,4 @@
-﻿import Box from "@/components/ui/complex/layout/box/box";
+import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -48,12 +48,7 @@ const HeaderText = ({
   children?: React.ReactNode;
   className?: string;
 }) => (
-  <Text
-    fontSize="2xs"
-    fontWeight="bold"
-    color="bpim-muted"
-    className={className}
-  >
+  <Text textStyle="label" tone="muted" className={className}>
     {children}
   </Text>
 );

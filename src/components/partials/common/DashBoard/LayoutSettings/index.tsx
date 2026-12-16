@@ -68,7 +68,7 @@ function DashboardLayoutSettingsModal({
       }
     >
       <Flex as="section" direction="col" gap={3}>
-        <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text as="h3" textStyle="heading" tone="default">
           {t("dashLayout.columns")}
         </Text>
         <Flex gap={2}>
@@ -84,14 +84,13 @@ function DashboardLayoutSettingsModal({
               rounded="lg"
               border
               p={3}
-              fontSize="sm"
+              textStyle={draft.mainCols === cols ? "heading" : "lead"}
+              tone={draft.mainCols === cols ? "primary" : "muted"}
               transition="colors"
               borderColor={
                 draft.mainCols === cols ? "bpim-primary" : "bpim-border"
               }
               bg={draft.mainCols === cols ? "bpim-primary/10" : "bpim-surface"}
-              color={draft.mainCols === cols ? "bpim-primary" : "bpim-muted"}
-              fontWeight={draft.mainCols === cols ? "bold" : undefined}
               _hover={{
                 borderColor:
                   draft.mainCols === cols ? undefined : "bpim-primary/50",

@@ -42,13 +42,7 @@ function LevelCheckboxes({ levels, selected, onToggle }: LevelCheckboxesProps) {
               onCheckedChange={() => onToggle(l)}
             />
           </Box>
-          <Box
-            asChild
-            cursor="pointer"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Box asChild cursor="pointer" textStyle="bodyStrong" tone="default">
             <Label htmlFor={`${id}-${l}`}>☆{l}</Label>
           </Box>
         </Flex>

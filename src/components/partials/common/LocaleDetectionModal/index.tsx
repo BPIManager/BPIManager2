@@ -62,7 +62,7 @@ function LocaleDetectionModal() {
     >
       <Flex direction="col" gap={1}>
         {MULTILANG_DESC.map(({ lang, text }) => (
-          <Text as="p" key={lang} fontSize="sm" color="bpim-text">
+          <Text as="p" key={lang} textStyle="lead" tone="default">
             {text}
           </Text>
         ))}
@@ -76,11 +76,11 @@ function LocaleDetectionModal() {
             w="full"
             rounded="lg"
             border
-            fontWeight="bold"
+            textStyle="strong"
+            tone="primary"
             transition="colors"
             borderColor="bpim-primary"
             bg="bpim-primary/10"
-            color="bpim-primary"
             _hover={{ bg: "bpim-primary/20" }}
           >
             <Button onClick={() => handleSelect(opt.value)} variant="ghost">
@@ -94,8 +94,8 @@ function LocaleDetectionModal() {
         as="button"
         onClick={handleDismiss}
         textAlign="center"
-        fontSize="xs"
-        color="bpim-muted"
+        textStyle="body"
+        tone="muted"
         transition="colors"
         _hover={{ color: "bpim-text" }}
       >

@@ -44,10 +44,10 @@ interface StatBoxProps {
 
 const StatBox = ({ label, value, color }: StatBoxProps) => (
   <Flex direction="col" align="center" gap={0}>
-    <Text fontSize="xl" fontWeight="black" leading="none" className={color}>
+    <Text textStyle="display" className={color}>
       {value}
     </Text>
-    <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+    <Text textStyle="label" tone="subtle">
       {label}
     </Text>
   </Flex>
@@ -139,13 +139,13 @@ const WinLossHistoryChart = ({
       <Flex align="center" gap={3}>
         <Flex align="center" gap={1}>
           <Box h={2} w={2} rounded="sm" bg="red-400/70" />
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             {myName ?? t("winLoss.me")}
           </Text>
         </Flex>
         <Flex align="center" gap={1}>
           <Box h={2} w={2} rounded="sm" bg="blue-400/70" />
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             {rivalName ?? t("winLoss.rival")}
           </Text>
         </Flex>
@@ -153,7 +153,7 @@ const WinLossHistoryChart = ({
 
       {chartData.length === 0 ? (
         <Flex h={36} align="center" justify="center">
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             {t("winLoss.noData")}
           </Text>
         </Flex>
@@ -237,21 +237,21 @@ const WinLossHistoryChart = ({
                       bg="bpim-surface"
                       p={2}
                       shadow="xl"
-                      fontSize="2xs"
+                      textStyle="caption"
                     >
-                      <Text as="p" fontWeight="bold" color="bpim-muted" mb={1}>
+                      <Text as="p" textStyle="strong" tone="muted" mb={1}>
                         {label}
                       </Text>
                       <Text
                         as="p"
-                        fontFamily="mono"
-                        fontWeight="bold"
-                        color={d.cumulative >= 0 ? "red-400" : "blue-400"}
+                        textStyle="strong"
+                        numeric
+                        tone={d.cumulative >= 0 ? "danger" : "info"}
                       >
                         {t("winLoss.cumulative")}: {d.cumulative > 0 ? "+" : ""}
                         {d.cumulative}
                       </Text>
-                      <Text as="p" color="bpim-muted">
+                      <Text as="p" tone="muted">
                         {t("winLoss.daily")}: {d.delta > 0 ? "+" : ""}
                         {d.delta}
                       </Text>
@@ -305,8 +305,8 @@ const WinLossStats = ({
   return (
     <Flex direction="col" gap={3}>
       <Flex align="center" gap={2}>
-        <Box as={Swords} h={3} w={3} color="bpim-muted" />
-        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Box as={Swords} h={3} w={3} tone="muted" />
+        <Text textStyle="label" tone="muted">
           WIN / LOSS STATS
         </Text>
       </Flex>
@@ -333,10 +333,10 @@ const WinLossStats = ({
               p={4}
             >
               <Flex mb={3} justify="between" align="center">
-                <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+                <Text textStyle="bodyStrong" tone="primary">
                   LEVEL {lv}
                 </Text>
-                <Text fontSize="2xs" fontWeight="bold" color="bpim-success">
+                <Text textStyle="label" tone="success">
                   {winRate}%
                 </Text>
               </Flex>
@@ -389,7 +389,7 @@ const WinLossStats = ({
                     borderColor="bpim-border"
                     bg="bpim-overlay/30"
                     p={1}
-                    color="bpim-muted"
+                    tone="muted"
                     transition="colors"
                     _hover={{ bg: "bpim-overlay/60" }}
                     aria-label={

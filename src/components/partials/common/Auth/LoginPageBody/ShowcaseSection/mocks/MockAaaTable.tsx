@@ -40,52 +40,26 @@ export const MockAaaTable = () => {
               p={2.5}
               className={cn(bg, text)}
             >
-              <Text
-                as="h5"
-                truncate
-                fontSize="2xs"
-                fontWeight="black"
-                leading="none"
-              >
+              <Text as="h5" truncate textStyle="label">
                 {item.title}{" "}
-                <Text fontFamily="mono" opacity={60}>
+                <Text numeric opacity={60}>
                   [{item.difficulty}]
                 </Text>
               </Text>
               <Flex align="end" justify="between">
                 <Flex direction="col" gap={0}>
-                  <Text
-                    fontSize="2xs"
-                    fontWeight="black"
-                    leading="none"
-                    opacity={60}
-                  >
+                  <Text textStyle="label" opacity={60}>
                     Target
                   </Text>
-                  <Text
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="black"
-                    leading="none"
-                  >
+                  <Text textStyle="bodyStrong" numeric>
                     {item.target}
                   </Text>
                 </Flex>
                 <Flex direction="col" align="end" gap={0}>
-                  <Text
-                    fontSize="2xs"
-                    fontWeight="black"
-                    leading="none"
-                    opacity={60}
-                  >
+                  <Text textStyle="label" opacity={60}>
                     My EX
                   </Text>
-                  <Text
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="black"
-                    leading="none"
-                  >
+                  <Text textStyle="bodyStrong" numeric>
                     {item.my > 0 ? item.my : "-"}
                   </Text>
                 </Flex>

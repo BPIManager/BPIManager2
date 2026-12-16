@@ -58,7 +58,7 @@ function Section({
     <Grid
       as="section"
       aria-labelledby={id}
-      gap={{ base: 6, lg: 12 }}
+      gap={{ base: 6, lg: 8 }}
       borderT
       borderColor="bpim-border"
       pt={10}
@@ -69,14 +69,13 @@ function Section({
         <Text
           as="h2"
           id={id}
-          fontSize={{ base: "2xl", xl: "3xl" }}
-          fontWeight="black"
+          textStyle="display"
           textWrap="balance"
           overflowWrap="break-word"
         >
           {title}
         </Text>
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           {lead}
         </Text>
       </Flex>
@@ -94,12 +93,12 @@ type Props = { onFile: (file: File) => void };
 export default function Intro({ onFile }: Props) {
   const { t } = useTranslation();
   return (
-    <Flex direction="col" gap={16} pb={8}>
+    <Flex direction="col" gap={8} pb={8}>
       <Grid
         as="section"
         aria-labelledby="va-intro-head"
         align="center"
-        gap={{ base: 8, lg: 12 }}
+        gap={{ base: 8, lg: 8 }}
         cols={{ lg: "[minmax(0,5fr)_minmax(0,7fr)]" }}
       >
         <Flex minW={0} direction="col" gap={6}>
@@ -107,14 +106,13 @@ export default function Intro({ onFile }: Props) {
             <Text
               as="h2"
               id="va-intro-head"
-              fontSize={{ base: "2xl", xl: "3xl" }}
-              fontWeight="black"
+              textStyle="display"
               textWrap="balance"
               overflowWrap="break-word"
             >
               {t("videoAnalysis.intro.head")}
             </Text>
-            <Text as="p" fontSize="sm" color="bpim-muted">
+            <Text as="p" textStyle="lead" tone="muted">
               {t("videoAnalysis.intro.lead")}
             </Text>
           </Flex>
@@ -133,7 +131,7 @@ export default function Intro({ onFile }: Props) {
           {FEATURES.map((f) => {
             const title = t(key(`videoAnalysis.intro.feature.${f.key}.title`));
             return (
-              <Flex as="li" key={f.key} group minW={0} align="center" gap={5}>
+              <Flex as="li" key={f.key} group minW={0} align="center" gap={4}>
                 {"video" in f ? (
                   <Box asChild w={{ base: 40, sm: 48 }} shrink={0}>
                     <LoopVideo
@@ -170,10 +168,8 @@ export default function Intro({ onFile }: Props) {
                   </Box>
                 )}
                 <Flex minW={0} direction="col" gap={1.5}>
-                  <Text fontSize="base" fontWeight="bold">
-                    {title}
-                  </Text>
-                  <Text fontSize="sm" color="bpim-muted">
+                  <Text textStyle="title">{title}</Text>
+                  <Text textStyle="lead" tone="muted">
                     {t(key(`videoAnalysis.intro.feature.${f.key}.desc`))}
                   </Text>
                 </Flex>
@@ -191,20 +187,14 @@ export default function Intro({ onFile }: Props) {
         <Grid as="ol" gap={6} cols={{ md: 3 }}>
           {STEPS.map((s, i) => (
             <Flex as="li" key={s} direction="col" gap={3}>
-              <Text
-                fontFamily="mono"
-                fontSize="3xl"
-                fontWeight="black"
-                color="bpim-primary"
-                tabularNums
-              >
+              <Text textStyle="hero" numeric tone="primary">
                 {i + 1}
               </Text>
               <Flex direction="col" gap={1.5}>
-                <Text fontSize="base" fontWeight="bold">
+                <Text textStyle="title">
                   {t(key(`videoAnalysis.intro.step.${s}.title`))}
                 </Text>
-                <Text fontSize="sm" color="bpim-muted">
+                <Text textStyle="lead" tone="muted">
                   {t(key(`videoAnalysis.intro.step.${s}.desc`))}
                 </Text>
               </Flex>
@@ -245,20 +235,20 @@ export default function Intro({ onFile }: Props) {
                 />
               </Box>
             </Box>
-            <Text as="figcaption" fontSize="xs" color="bpim-muted">
+            <Text as="figcaption" textStyle="body" tone="muted">
               {t("videoAnalysis.intro.judgeCaption")}
             </Text>
           </Flex>
           <Flex as="ul" minW={0} direction="col" gap={4}>
             {REQUIREMENTS.map((r) => (
-              <Flex as="li" key={r} align="start" gap={3} fontSize="sm">
+              <Flex as="li" key={r} align="start" gap={3} textStyle="lead">
                 <Box
                   as={Check}
                   mt={0.5}
                   h={4}
                   w={4}
                   shrink={0}
-                  color="bpim-success"
+                  tone="success"
                   aria-hidden
                 />
                 <span>{t(key(`videoAnalysis.intro.req.${r}`))}</span>
@@ -282,14 +272,14 @@ export default function Intro({ onFile }: Props) {
                 h={4}
                 w={4}
                 shrink={0}
-                color="bpim-muted"
+                tone="muted"
                 aria-hidden
               />
               <Flex minW={0} direction="col" gap={1.5}>
-                <Text fontSize="base" fontWeight="bold">
+                <Text textStyle="title">
                   {t(key(`videoAnalysis.limits.${l}.title`))}
                 </Text>
-                <Text fontSize="sm" color="bpim-muted">
+                <Text textStyle="lead" tone="muted">
                   {t(key(`videoAnalysis.limits.${l}.desc`))}
                 </Text>
               </Flex>

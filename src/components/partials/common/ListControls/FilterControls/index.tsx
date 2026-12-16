@@ -42,7 +42,7 @@ export const FilterSearchInput = ({
         left={3}
         top="1/2"
         translateY="-1/2"
-        color="bpim-muted"
+        tone="muted"
         pointerEvents="none"
       >
         <Search size={16} />
@@ -54,7 +54,7 @@ export const FilterSearchInput = ({
         pr={10}
         borderColor="bpim-border"
         bg="bpim-surface-2/60"
-        fontSize={{ base: "base", md: "xs" }}
+        textStyle="lead"
         _placeholder={{ fontSize: "xs" }}
         _focusVisible={{ ringColor: "gray-500" }}
       >
@@ -66,7 +66,7 @@ export const FilterSearchInput = ({
       </Box>
       {isTyping && (
         <Box position="absolute" right={3} top="1/2" translateY="-1/2">
-          <Box asChild color="bpim-text">
+          <Box asChild tone="default">
             <LoadingSpinner size="sm" />
           </Box>
         </Box>
@@ -91,7 +91,7 @@ export const FilterCheckboxGroup = <T extends string | number>({
   getLabel,
 }: FilterCheckboxGroupProps<T>) => (
   <Flex direction="col" gap={1.5}>
-    <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+    <Text textStyle="label" tone="muted">
       {label}
     </Text>
     <Flex direction="row" wrap="wrap" align="center" gap={4}>
@@ -114,9 +114,8 @@ export const FilterCheckboxGroup = <T extends string | number>({
             </Box>
             <Box
               asChild
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="bodyStrong"
+              tone="default"
               cursor="pointer"
               select="none"
             >
@@ -144,7 +143,7 @@ export const FilterStickyToggle = ({
       w={8}
       rounded="md"
       transition="colors"
-      color={isSticky ? "bpim-primary" : "bpim-muted"}
+      tone={isSticky ? "primary" : "muted"}
       bg={isSticky ? "bpim-primary/10" : undefined}
       _hover={{
         color: isSticky ? undefined : "bpim-text",
@@ -192,7 +191,7 @@ export const FilterBarContainer = ({
     >
       {children}
       <Flex align="center" justify="between" h={6} mt={2}>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-text" leading="none">
+        <Text textStyle="bodyStrong" tone="default">
           {totalCount.toLocaleString()}
           {t("filter.songUnit")}
         </Text>
@@ -221,7 +220,7 @@ export const FilterSelect = ({
     <Select value={value} onValueChange={onValueChange}>
       <Box
         asChild
-        fontSize="xs"
+        textStyle="body"
         w="full"
         borderColor="bpim-border"
         bg="bpim-surface-2/60"
@@ -231,10 +230,10 @@ export const FilterSelect = ({
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" color="bpim-text">
+      <Box asChild borderColor="bpim-border" tone="default">
         <SelectContent>
           {options.map((opt) => (
-            <Box asChild key={opt.value} fontSize="xs" p={2}>
+            <Box asChild key={opt.value} textStyle="body" p={2}>
               <SelectItem value={opt.value} disabled={opt.disabled}>
                 {opt.label}
               </SelectItem>

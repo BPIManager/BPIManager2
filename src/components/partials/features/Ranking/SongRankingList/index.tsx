@@ -134,23 +134,17 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
         _hover={{ bg: "bpim-overlay/50" }}
       >
         <Box minW={0} flex={1}>
-          <Text
-            display="block"
-            truncate
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text display="block" truncate textStyle="bodyStrong" tone="default">
             {entry.title}
           </Text>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             ☆{entry.difficultyLevel} {entry.difficulty}
           </Text>
         </Box>
 
         <Flex shrink={0} align="center" gap={2}>
-          <Text fontSize="2xs" color="bpim-muted" whitespace="nowrap">
-            <Text as="b" color="bpim-text">
+          <Text textStyle="caption" tone="muted" whitespace="nowrap">
+            <Text as="b" tone="default">
               {tFormat("songRankingList.rankValue", { rank: entry.rank })}
             </Text>{" "}
             {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
@@ -164,9 +158,8 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
             border
             px={2}
             py={0.5}
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
+            textStyle="bodyStrong"
+            numeric
             style={{
               borderColor: pctColor.border,
               backgroundColor: pctColor.bg,
@@ -282,12 +275,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
       <Flex direction="col" gap={3}>
         <Flex gap={2}>
           <Flex direction="col" gap={1} style={{ minWidth: 90 }}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               Level
             </Text>
             <Select value={levelFilter} onValueChange={setLevelFilter}>
@@ -296,7 +284,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
                 _focus={{ ringColor: "blue-500" }}
               >
                 <SelectTrigger>
@@ -307,7 +295,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 asChild
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
               >
                 <SelectContent>
                   <SelectItem value="all">{t("common.all")}</SelectItem>
@@ -322,12 +310,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           </Flex>
 
           <Flex direction="col" gap={1} flex={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               Sort
             </Text>
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
@@ -337,7 +320,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
                 _focus={{ ringColor: "blue-500" }}
               >
                 <SelectTrigger>
@@ -348,7 +331,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
                 asChild
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
               >
                 <SelectContent>
                   {SORT_OPTIONS.map((o) => (
@@ -362,12 +345,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           </Flex>
 
           <Flex direction="col" gap={1} flex={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               Search
             </Text>
             <SearchField
@@ -380,17 +358,12 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
         <Flex align="center" gap={3} px={3} py={1}>
           <Box minW={0} flex={1}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("songRankingList.colTitle")}
             </Text>
           </Box>
           <Flex shrink={0} align="center" gap={2}>
-            <Text
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-              whitespace="nowrap"
-            >
+            <Text textStyle="label" tone="muted" whitespace="nowrap">
               {t("songRankingList.colRank")}
             </Text>
             <Flex
@@ -399,9 +372,8 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               minW={15}
               align="center"
               justify="center"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="label"
+              tone="muted"
             >
               {t("songRankingList.colPct")}
             </Flex>
@@ -412,8 +384,8 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           <Flex
             align="center"
             justify="center"
-            fontSize="sm"
-            color="bpim-muted"
+            textStyle="lead"
+            tone="muted"
             style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
           >
             {debouncedQuery || levelFilter !== "all"

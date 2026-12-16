@@ -26,12 +26,12 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
       p={10}
       textAlign="center"
     >
-      <Box as={Lock} h={8} w={8} color="bpim-muted" opacity={40} />
+      <Box as={Lock} h={8} w={8} tone="muted" opacity={40} />
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text as="p" textStyle="heading" tone="default">
           ログインして全機能を使おう
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {feature}を利用するにはBPIMアカウントへのログインが必要です
         </Text>
       </Flex>
@@ -39,8 +39,8 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
         asChild
         rounded="full"
         bg="bpim-primary"
-        fontWeight="bold"
-        color="bpim-bg"
+        textStyle="strong"
+        tone="inverse"
         _hover={{ bg: "bpim-primary/80" }}
       >
         <Button onClick={open} size="sm">

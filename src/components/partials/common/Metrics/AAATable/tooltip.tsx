@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { AAATableItem } from "@/types/metrics/aaa";
 import { Badge } from "@/components/ui/badge";
@@ -28,59 +28,43 @@ const TargetSection = ({
   return (
     <Flex direction="col" gap={1}>
       <Flex align="center" justify="between">
-        <Text fontSize="2xs" fontWeight="black" className={colorClass}>
+        <Text textStyle="label" className={colorClass}>
           {label}
         </Text>
         <Box
           asChild
           h={4}
           px={1}
-          fontSize="2xs"
-          fontWeight="bold"
+          textStyle="label"
+          tone="default"
           borderStyle="none"
           bg={data.diff >= 0 ? "bpim-primary" : "bpim-danger"}
-          color="bpim-text"
         >
           <Badge>{data.diff >= 0 ? `+${data.diff}` : data.diff}</Badge>
         </Box>
       </Flex>
       <Grid cols={3} gap={1} textAlign="center">
         <Flex direction="col">
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             BPI
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text textStyle="bodyStrong" numeric tone="default">
             {data.targetBpi.toFixed(2)}
           </Text>
         </Flex>
         <Flex direction="col" borderX borderColor="bpim-border">
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             %
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text textStyle="bodyStrong" numeric tone="default">
             {targetRate}%
           </Text>
         </Flex>
         <Flex direction="col">
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             EX
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text textStyle="bodyStrong" numeric tone="default">
             {data.exScore}
           </Text>
         </Flex>
@@ -96,11 +80,11 @@ const AAATableTooltip = ({ item }: Props) => {
   const scoreRate = ((item.user.exScore / maxScore) * 100).toFixed(2);
 
   return (
-    <Flex minW={60} direction="col" gap={3} p={1} color="bpim-text">
+    <Flex minW={60} direction="col" gap={3} p={1} tone="default">
       <div>
-        <Text as="h4" fontSize="sm" fontWeight="black" leading="tight">
+        <Text as="h4" textStyle="heading">
           {item.title}{" "}
-          <Text color="bpim-muted" fontFamily="mono">
+          <Text numeric tone="muted">
             [{diffChar}]
           </Text>
         </Text>
@@ -134,46 +118,31 @@ const AAATableTooltip = ({ item }: Props) => {
           maxScore={maxScore}
         />
         <Flex direction="col" gap={2}>
-          <Text fontSize="2xs" fontWeight="black" color="bpim-primary">
+          <Text textStyle="label" tone="primary">
             {t("common.you")}
           </Text>
           <Grid cols={3} gap={1} textAlign="center">
             <Flex direction="col">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 BPI
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="black"
-                color="bpim-primary"
-              >
+              <Text textStyle="bodyStrong" numeric tone="primary">
                 {item.user.bpi.toFixed(2)}
               </Text>
             </Flex>
             <Flex direction="col" borderX borderColor="bpim-border">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 %
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="black"
-                color="bpim-text"
-              >
+              <Text textStyle="bodyStrong" numeric tone="default">
                 {scoreRate}%
               </Text>
             </Flex>
             <Flex direction="col">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 EX
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="black"
-                color="bpim-text"
-              >
+              <Text textStyle="bodyStrong" numeric tone="default">
                 {item.user.exScore > 0 ? item.user.exScore : "-"}
               </Text>
             </Flex>

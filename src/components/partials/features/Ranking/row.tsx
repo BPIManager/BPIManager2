@@ -1,4 +1,4 @@
-﻿import { memo } from "react";
+import { memo } from "react";
 import { Lock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -38,10 +38,9 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
         w={8}
         shrink={0}
         textAlign="right"
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-muted"
+        textStyle="bodyStrong"
+        numeric
+        tone="muted"
       >
         #{entry.rank}
       </Text>
@@ -58,13 +57,13 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
         >
-          <Box as={Lock} h={3.5} w={3.5} color="bpim-muted" />
+          <Box as={Lock} h={3.5} w={3.5} tone="muted" />
         </Flex>
       ) : (
         <Box asChild h={8} w={8} shrink={0} border borderColor="bpim-border">
           <Avatar>
             <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-            <Box asChild fontSize="2xs">
+            <Box asChild textStyle="caption">
               <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
             </Box>
           </Avatar>
@@ -75,9 +74,8 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
         <Text
           display="block"
           truncate
-          fontSize="xs"
-          fontWeight="bold"
-          color={entry.isSelf ? "bpim-primary" : "bpim-text"}
+          textStyle="bodyStrong"
+          tone={entry.isSelf ? "primary" : "default"}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
         </Text>
@@ -95,9 +93,8 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
         border
         px={2}
         py={0.5}
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
+        textStyle="bodyStrong"
+        numeric
         style={{
           borderColor: bpiStyle.bg,
           backgroundColor: `${bpiStyle.bg}22`,

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
@@ -36,7 +36,7 @@ const RadarSection = ({ radarCategories, onChange }: Props) => {
               checked={radarCategories?.includes(cat)}
               onCheckedChange={() => toggle(cat)}
             />
-            <Box asChild fontSize="xs" fontWeight="bold">
+            <Box asChild textStyle="bodyStrong">
               <Label
                 htmlFor={`radar-${cat}`}
                 style={{

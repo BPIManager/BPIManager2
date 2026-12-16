@@ -25,12 +25,12 @@ const WhySection = () => {
           justify="center"
           rounded="xl"
           bg="bpim-primary/10"
-          color="bpim-primary"
+          tone="primary"
           shadow="inner"
         >
           <Box as={HandHeart} h={6} w={6} />
         </Flex>
-        <Text as="h2" fontSize="xl" fontWeight="bold" color="bpim-text">
+        <Text as="h2" textStyle="display" tone="default">
           {t("support.whyTitle")}
         </Text>
       </Flex>
@@ -45,17 +45,11 @@ const WhySection = () => {
             h={24}
             w={24}
             opacity="[0.03]"
-            color="bpim-primary"
+            tone="primary"
           />
 
           <Grid gap={8} cols={{ lg: 2 }}>
-            <Flex
-              fontSize="sm"
-              leading="relaxed"
-              color="bpim-muted"
-              direction="col"
-              gap={4}
-            >
+            <Flex textStyle="lead" prose tone="muted" direction="col" gap={4}>
               <p>{t("support.whyDesc1")}</p>
               <p>{t("support.whyDesc2")}</p>
               <Flex wrap="wrap" gap={3} pt={2}>
@@ -75,9 +69,8 @@ const WhySection = () => {
                   bg="bpim-primary/5"
                   px={4}
                   py={2}
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="bpim-primary"
+                  textStyle="heading"
+                  tone="primary"
                   transition="colors"
                   _hover={{ bg: "bpim-primary/10" }}
                 >
@@ -100,9 +93,8 @@ const WhySection = () => {
                   bg="emerald-400/5"
                   px={4}
                   py={2}
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="emerald-400"
+                  textStyle="heading"
+                  tone="success"
                   transition="colors"
                   _hover={{ bg: "emerald-400/10" }}
                 >
@@ -132,22 +124,17 @@ const WhySection = () => {
                   justify="center"
                   rounded="full"
                   bg="bpim-primary"
-                  color="bpim-bg"
+                  tone="inverse"
                 >
                   <Box as={ShieldCheck} h={3} w={3} />
                 </Flex>
                 <Flex direction="col" gap={1}>
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text as="p" textStyle="heading" tone="default">
                     {t("support.fairnessTitle")}
                   </Text>
-                  <Text as="p" fontSize="sm" color="bpim-muted">
+                  <Text as="p" textStyle="lead" tone="muted">
                     {t("support.fairnessDesc1")}
-                    <Text fontWeight="bold" color="bpim-primary">
+                    <Text textStyle="strong" tone="primary">
                       {t("support.fairnessHighlight")}
                     </Text>
                     {t("support.fairnessDesc2")}
@@ -171,20 +158,15 @@ const WhySection = () => {
                   justify="center"
                   rounded="full"
                   bg="bpim-primary"
-                  color="bpim-bg"
+                  tone="inverse"
                 >
                   <Box as={Heart} h={3} w={3} />
                 </Flex>
                 <Flex direction="col" gap={1}>
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text as="p" textStyle="heading" tone="default">
                     {t("support.howTitle")}
                   </Text>
-                  <Text as="p" fontSize="sm" color="bpim-muted">
+                  <Text as="p" textStyle="lead" tone="muted">
                     {t("support.howDesc")}
                   </Text>
                 </Flex>

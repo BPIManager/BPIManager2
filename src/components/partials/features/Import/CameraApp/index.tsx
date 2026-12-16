@@ -25,7 +25,7 @@ const CameraAppAccordion = () => {
         href={BPIM2_CAMERA_URL}
         target="_blank"
         rel="noopener noreferrer"
-        color="bpim-primary"
+        tone="primary"
         underline
         decorationColor="bpim-primary/30"
         underlineOffset={4}
@@ -58,16 +58,15 @@ const CameraAppAccordion = () => {
               asChild
               px={5}
               py={2}
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="heading"
+              tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
               _svgChild={{ color: "bpim-muted" }}
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
                   <Box rounded="full" bg="bpim-primary/10" p={1.5}>
-                    <Box as={Camera} h={4} w={4} color="bpim-primary" />
+                    <Box as={Camera} h={4} w={4} tone="primary" />
                   </Box>
                   <span>{t("import.camera.accordionTitle")}</span>
                 </Flex>
@@ -76,12 +75,7 @@ const CameraAppAccordion = () => {
             <Box asChild px={5} pb={5}>
               <AccordionContent>
                 <Flex direction="col" gap={4}>
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    leading="relaxed"
-                    color="bpim-muted"
-                  >
+                  <Text as="p" textStyle="lead" prose tone="muted">
                     {t("import.camera.desc")}
                   </Text>
 
@@ -92,9 +86,9 @@ const CameraAppAccordion = () => {
                         key={i}
                         align="start"
                         gap={3}
-                        fontSize="sm"
-                        leading="relaxed"
-                        color="bpim-text"
+                        textStyle="lead"
+                        prose
+                        tone="default"
                       >
                         <Flex
                           as="span"
@@ -105,9 +99,8 @@ const CameraAppAccordion = () => {
                           justify="center"
                           rounded="full"
                           bg="bpim-primary"
-                          fontSize="2xs"
-                          fontWeight="black"
-                          color="bpim-bg"
+                          textStyle="label"
+                          tone="inverse"
                           shadow="sm"
                           shadowColor="bpim-primary/20"
                         >
@@ -125,9 +118,9 @@ const CameraAppAccordion = () => {
                     borderColor="bpim-border"
                     bg="bpim-bg/40"
                     p={4}
-                    fontSize="xs"
-                    leading="relaxed"
-                    color="bpim-muted"
+                    textStyle="body"
+                    prose
+                    tone="muted"
                   >
                     <Box
                       as={Info}
@@ -135,7 +128,7 @@ const CameraAppAccordion = () => {
                       h={4}
                       w={4}
                       shrink={0}
-                      color="bpim-primary"
+                      tone="primary"
                     />
                     <Flex direction="col" gap={1}>
                       <p>{t("import.camera.note")}</p>
@@ -147,7 +140,7 @@ const CameraAppAccordion = () => {
                         rel="noopener noreferrer"
                         align="center"
                         gap={0.5}
-                        color="bpim-text"
+                        tone="default"
                         underline
                         decorationColor="bpim-text/30"
                         _hover={{
@@ -175,9 +168,8 @@ const CameraAppAccordion = () => {
                       bg="bpim-primary/10"
                       px={5}
                       py={2.5}
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="heading"
+                      tone="primary"
                       transition="all"
                       _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
                       _active={{ scale: 95 }}

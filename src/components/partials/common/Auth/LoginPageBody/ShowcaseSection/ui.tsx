@@ -27,32 +27,20 @@ export const ShowcaseSection = ({
   visual: ReactNode;
   flip?: boolean;
 }) => (
-  <Grid cols={{ base: 1, lg: 5 }} align="center" gap={{ base: 8, lg: 14 }}>
+  <Grid cols={{ base: 1, lg: 5 }} align="center" gap={{ base: 8, lg: 8 }}>
     <Flex
       direction="col"
       gap={4}
       colSpan={{ lg: 2 }}
       order={{ lg: flip ? "last" : undefined }}
     >
-      <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+      <Text textStyle="bodyStrong" tone="primary">
         {tag}
       </Text>
-      <Text
-        as="h3"
-        fontSize={{ base: "xl", md: "2xl" }}
-        fontWeight="bold"
-        leading="snug"
-        color="bpim-text"
-      >
+      <Text as="h3" textStyle="display" tone="default">
         {title}
       </Text>
-      <Flex
-        fontSize="sm"
-        leading="relaxed"
-        color="bpim-muted"
-        direction="col"
-        gap={2}
-      >
+      <Flex textStyle="lead" prose tone="muted" direction="col" gap={2}>
         {children}
       </Flex>
     </Flex>

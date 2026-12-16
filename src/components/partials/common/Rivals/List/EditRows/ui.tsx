@@ -45,7 +45,7 @@ const RivalListEditRow = ({
             <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
           </Avatar>
         </Box>
-        <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text truncate textStyle="heading" tone="default">
           {user.userName ?? t("rivals.list.unclassified")}
         </Text>
       </Flex>

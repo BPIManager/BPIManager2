@@ -101,7 +101,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
   return (
     <Flex direction="col" gap={4}>
       <Flex direction="col" gap={1}>
-        <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text as="label" textStyle="label" tone="muted">
           {t("ranking.filter.area")}
         </Text>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
@@ -111,14 +111,14 @@ const TopRankersRanking = ({ version }: { version: string }) => {
             w="full"
             borderColor="bpim-border"
             bg="bpim-bg"
-            color="bpim-text"
+            tone="default"
             _focus={{ ringColor: "blue-500" }}
           >
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+          <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
             <SelectContent>
               {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
                 <SelectItem key={areaId} value={String(areaId)}>
@@ -166,23 +166,18 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           shadow="sm"
         >
           <Flex align="center" justify="between">
-            <Text as="p" color="bpim-muted">
+            <Text as="p" tone="muted">
               {t("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {t("ranking.selfRank.people")}
             </Text>
             <Box textAlign="right">
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {t("ranking.selfRank.label")}
               </Text>
-              <Box
-                fontFamily="mono"
-                fontSize="xl"
-                fontWeight="bold"
-                color="bpim-text"
-              >
-                <Text color="bpim-primary">{selfRank}</Text>
-                <Text ml={0.5} fontSize="sm">
+              <Box textStyle="display" numeric tone="default">
+                <Text tone="primary">{selfRank}</Text>
+                <Text ml={0.5} textStyle="lead">
                   {t("ranking.selfRank.suffix")}
                 </Text>
               </Box>
@@ -209,8 +204,8 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           border
           borderColor="bpim-border"
           py={12}
-          fontSize="sm"
-          color="bpim-muted"
+          textStyle="lead"
+          tone="muted"
         >
           {t("ranking.topRankers.noData")}
         </Flex>

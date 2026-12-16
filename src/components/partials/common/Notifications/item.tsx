@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
@@ -37,18 +37,18 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
           </Box>
 
           <Flex flex={1} direction="col" gap={0.5} minW={0}>
-            <Text fontSize="2xs" color="bpim-muted">
+            <Text textStyle="caption" tone="muted">
               {dayjs(n.timestamp).fromNow()}
             </Text>
 
-            <Box fontSize="sm" color="bpim-text" leading="snug">
-              <Text fontWeight="bold" color="bpim-text">
+            <Box textStyle="lead" tone="default">
+              <Text textStyle="strong" tone="default">
                 {n.senderName}
               </Text>
               {isOvertaken ? (
                 <>
                   {t("notifications.overtaken.pre")}
-                  <Text fontWeight="bold" color="bpim-primary">
+                  <Text textStyle="strong" tone="primary">
                     {n.songTitle}[
                     {(n.songDifficulty || "").charAt(0).toUpperCase()}]
                   </Text>
@@ -57,8 +57,8 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
                     mt={1}
                     align="center"
                     gap={2}
-                    fontSize="xs"
-                    color="bpim-primary/80"
+                    textStyle="body"
+                    tone="primary"
                   >
                     <span>
                       {t("notifications.myScore")}
@@ -68,13 +68,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
                       {t("notifications.rivalScore")}
                       {n.rivalScore || 0}
                     </span>
-                    <Box
-                      asChild
-                      h={4}
-                      px={1.5}
-                      fontSize="2xs"
-                      fontWeight="bold"
-                    >
+                    <Box asChild h={4} px={1.5} textStyle="label">
                       <Badge variant="destructive">-{diff}</Badge>
                     </Box>
                   </Flex>

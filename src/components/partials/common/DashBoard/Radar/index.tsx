@@ -1,4 +1,4 @@
-﻿import {
+import {
   Radar,
   RadarChart,
   PolarGrid,
@@ -127,7 +127,7 @@ const RadarCustomTooltip = ({
       shadow="xl"
     >
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-text">
+        <Text as="p" textStyle="bodyStrong" tone="default">
           {data.category}
         </Text>
         <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
@@ -135,17 +135,12 @@ const RadarCustomTooltip = ({
         <Flex align="center" justify="between">
           <Flex align="center" gap={2}>
             <Box h={2} w={2} rounded="full" bg="bpim-primary" />
-            <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+            <Text textStyle="bodyStrong" tone="primary">
               {labels?.me ?? "YOU"}
             </Text>
           </Flex>
           <Flex align="center" gap={1}>
-            <Text
-              fontFamily="mono"
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text textStyle="bodyStrong" numeric tone="default">
               {meVal.toFixed(digits)}
             </Text>
             {data.isMeMax && (
@@ -154,9 +149,8 @@ const RadarCustomTooltip = ({
                 bg="bpim-primary"
                 px={1}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-bg"
+                textStyle="label"
+                tone="inverse"
               >
                 BEST
               </Text>
@@ -169,17 +163,12 @@ const RadarCustomTooltip = ({
             <Flex align="center" justify="between">
               <Flex align="center" gap={2}>
                 <Box h={2} w={2} rounded="full" bg="bpim-warning" />
-                <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+                <Text textStyle="bodyStrong" tone="warning">
                   {labels?.rival ?? "RIVAL"}
                 </Text>
               </Flex>
               <Flex align="center" gap={1}>
-                <Text
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text textStyle="bodyStrong" numeric tone="default">
                   {rivalVal.toFixed(digits)}
                 </Text>
                 {data.isRivalMax && (
@@ -188,9 +177,8 @@ const RadarCustomTooltip = ({
                     bg="bpim-warning"
                     px={1}
                     py={0.5}
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-bg"
+                    textStyle="label"
+                    tone="inverse"
                   >
                     BEST
                   </Text>
@@ -208,9 +196,8 @@ const RadarCustomTooltip = ({
             >
               <Text
                 as="p"
-                fontSize="2xs"
-                fontWeight="bold"
-                color={meVal >= rivalVal ? "bpim-success" : "bpim-danger"}
+                textStyle="label"
+                tone={meVal >= rivalVal ? "success" : "danger"}
               >
                 {labels?.growth
                   ? `${meVal >= rivalVal ? "+" : ""}${(meVal - rivalVal).toFixed(digits)}`

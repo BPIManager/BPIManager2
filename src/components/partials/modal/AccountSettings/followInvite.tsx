@@ -64,10 +64,10 @@ export default function FollowInviteSection() {
       p={4}
     >
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text as="p" textStyle="bodyStrong" tone="muted">
           {t("settings.followInvite.title")}
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("settings.followInvite.desc")}
         </Text>
       </Flex>
@@ -80,8 +80,8 @@ export default function FollowInviteSection() {
           roundedR="none"
           borderColor="bpim-border"
           bg="bpim-bg/40"
-          fontFamily="mono"
-          fontSize="xs"
+          textStyle="body"
+          numeric
           _focusVisible={{ ring: 0 }}
         >
           <Input
@@ -118,8 +118,7 @@ export default function FollowInviteSection() {
           shrink={0}
           roundedL="none"
           px={4}
-          fontSize="xs"
-          fontWeight="bold"
+          textStyle="bodyStrong"
         >
           <Button
             type="button"

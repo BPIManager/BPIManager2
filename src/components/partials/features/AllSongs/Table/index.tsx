@@ -76,14 +76,7 @@ export const AllSongItem = ({
       <Grid cols="[1fr_auto]">
         <Flex align="center" pl={4} pr={3} py={2} minW={0}>
           <Flex direction="col" gap={0.5} w="full">
-            <Text
-              as="h3"
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
-              truncate
-              leading="tight"
-            >
+            <Text as="h3" textStyle="heading" tone="default" truncate>
               {song.title}
             </Text>
             <Box
@@ -104,21 +97,14 @@ export const AllSongItem = ({
                 }
                 className={diffColorAll[song.difficulty]}
               >
-                <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="white"
-                  leading="none"
-                >
+                <Text textStyle="bodyStrong" tone="onAccent">
                   {song.difficultyLevel}
                 </Text>
               </Flex>
               <Text
                 shrink={0}
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-muted"
-                leading="none"
+                textStyle="bodyStrong"
+                tone="muted"
                 textAlign={{ sm: "center" }}
               >
                 {diffShort[song.difficulty]}
@@ -134,43 +120,31 @@ export const AllSongItem = ({
         </Flex>
 
         <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
-          <Flex align="end" gap={3} fontFamily="mono">
+          <Flex align="end" gap={3} numeric>
             <Flex direction="col" align="end" minW={12}>
-              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
+              <Text textStyle="caption" tone="muted" mb={0.5}>
                 EX
               </Text>
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
-                leading="none"
-              >
+              <Text textStyle="heading" tone="default">
                 {song.exScore !== null ? song.exScore : "---"}
               </Text>
               {showCompare && <DiffBadge diff={song.exDiff} />}
             </Flex>
             <Flex direction="col" align="end" minW={10}>
-              <Text fontSize="2xs" color="bpim-muted" leading="none" mb={0.5}>
+              <Text textStyle="caption" tone="muted" mb={0.5}>
                 Rate
               </Text>
               <Text
-                fontSize="sm"
-                fontWeight="bold"
-                leading="none"
-                color={
+                textStyle="heading"
+                tone={
                   song.missCount === 0
-                    ? "bpim-success"
+                    ? "success"
                     : song.missCount !== null
-                      ? "bpim-danger"
-                      : "bpim-subtle"
+                      ? "danger"
+                      : "subtle"
                 }
               >
-                <Text
-                  fontSize="sm"
-                  fontWeight="bold"
-                  color="bpim-text"
-                  leading="none"
-                >
+                <Text textStyle="heading" tone="default">
                   {rate}%
                 </Text>
               </Text>

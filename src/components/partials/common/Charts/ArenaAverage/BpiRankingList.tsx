@@ -32,28 +32,21 @@ const BpiRankingList = ({
                   w={4}
                   shrink={0}
                   textAlign="right"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-muted"
+                  textStyle="label"
+                  tone="muted"
                 >
                   {i + 1}
                 </Text>
               )}
               <Flex minW={0} flex={1} direction="col" gap={0.5}>
                 <Flex align="center" justify="between" gap={2}>
-                  <Text
-                    truncate
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text truncate textStyle="bodyStrong" tone="default">
                     {song.title}
                   </Text>
                   <Text
                     shrink={0}
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="black"
+                    textStyle="bodyStrong"
+                    numeric
                     style={{
                       color: reverse ? "#64748b" : getBpiBarColor(song.bpi),
                     }}

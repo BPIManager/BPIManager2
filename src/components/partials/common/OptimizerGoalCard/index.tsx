@@ -16,9 +16,8 @@ export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
       rounded
       px={1.5}
       py={0.5}
-      fontFamily="mono"
-      fontSize="xs"
-      fontWeight="bold"
+      textStyle="bodyStrong"
+      numeric
       style={{ backgroundColor: bg, color }}
     >
       {bpi.toFixed(2)}
@@ -63,18 +62,14 @@ export const BpiJourneyBar = ({
       <Flex align="center" justify="between" gap={2}>
         {from !== undefined && (
           <Flex direction="col" align="start" gap={0.5}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+            <Text textStyle="label" tone="subtle">
               {t("optimizer.bpiJourney.created")}
             </Text>
             <MiniBpiChip bpi={from} />
           </Flex>
         )}
         <Flex direction="col" align="center" gap={0.5}>
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            color={isAchieved ? "bpim-success" : "bpim-subtle"}
-          >
+          <Text textStyle="label" tone={isAchieved ? "success" : "subtle"}>
             {t("optimizer.bpiJourney.current")}
             {isAchieved
               ? ` (${t("dashboard.optimizerProgress.achieved")})`
@@ -83,7 +78,7 @@ export const BpiJourneyBar = ({
           <MiniBpiChip bpi={current} />
         </Flex>
         <Flex direction="col" align="end" gap={0.5}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+          <Text textStyle="label" tone="subtle">
             {t("optimizer.bpiJourney.target")}
           </Text>
           <MiniBpiChip bpi={to} />

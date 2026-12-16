@@ -30,20 +30,19 @@ function CompareBar({
         mb={1}
         align="center"
         justify="between"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
+        textStyle="label"
+        tone="muted"
       >
         <span>{label}</span>
       </Flex>
-      <Flex align="center" gap={2} fontSize="xs">
+      <Flex align="center" gap={2} textStyle="body">
         <Text
-          tabularNums
+          textStyle="strong"
+          numeric
+          tone="default"
           w={16}
           truncate
           textAlign="right"
-          fontWeight="bold"
-          color="bpim-text"
         >
           {fmt(myValue)}
         </Text>
@@ -59,11 +58,11 @@ function CompareBar({
             style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }}
           />
         </Flex>
-        <Text tabularNums w={16} truncate fontWeight="bold" color="bpim-text">
+        <Text textStyle="strong" numeric tone="default" w={16} truncate>
           {fmt(rivalValue)}
         </Text>
       </Flex>
-      <Flex mt={0.5} align="center" justify="between" fontSize="2xs">
+      <Flex mt={0.5} align="center" justify="between" textStyle="caption">
         <span style={{ color: myColor }}>
           {myName} ({myPct}%)
         </span>

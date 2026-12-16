@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "@/hooks/common/useTranslation";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
 import {
   getBpiDistribution,
@@ -281,8 +281,7 @@ const LogsDetailContent = ({
                   borderColor="bpim-border"
                   bg="transparent"
                   px={4}
-                  fontSize="xs"
-                  fontWeight="bold"
+                  textStyle="bodyStrong"
                   _hover={{ bg: "bpim-overlay/50" }}
                 >
                   <Button

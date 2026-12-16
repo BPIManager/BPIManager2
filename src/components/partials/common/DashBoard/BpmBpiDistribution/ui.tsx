@@ -107,14 +107,13 @@ const BpmBpiChart = ({
                 w={16}
                 shrink={0}
                 textAlign="right"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-muted"
+                textStyle="bodyStrong"
+                tone="muted"
               >
                 {row.label}
               </Text>
 
-              <Flex flex={1} direction="col" gap={0.75}>
+              <Flex flex={1} direction="col" gap={0.5}>
                 {row.myBpi !== null && (
                   <HorizontalBar
                     bpi={row.myBpi}
@@ -134,22 +133,15 @@ const BpmBpiChart = ({
                 )}
               </Flex>
 
-              <Flex w={13} shrink={0} direction="col" gap={0.75}>
+              <Flex w={13} shrink={0} direction="col" gap={0.5}>
                 {row.myBpi !== null && (
-                  <Text
-                    fontSize="xs"
-                    fontWeight="bold"
-                    leading="[10px]"
-                    style={{ color: myColor }}
-                  >
+                  <Text textStyle="bodyStrong" style={{ color: myColor }}>
                     {row.myBpi.toFixed(1)}
                   </Text>
                 )}
                 {rivalMap && row.rivalBpi !== null && (
                   <Text
-                    fontSize="xs"
-                    fontWeight="bold"
-                    leading="[10px]"
+                    textStyle="bodyStrong"
                     opacity={70}
                     style={{ color: rivalColor }}
                   >
@@ -162,13 +154,13 @@ const BpmBpiChart = ({
         })}
 
         <Flex mt={1} justify="between" px={17}>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             {BPI_MIN}
           </Text>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             0
           </Text>
-          <Text fontSize="2xs" color="bpim-muted">
+          <Text textStyle="caption" tone="muted">
             {scaleMax}
           </Text>
         </Flex>

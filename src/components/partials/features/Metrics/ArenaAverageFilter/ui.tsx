@@ -93,7 +93,7 @@ const ArenaAverageFilter = ({
         <Flex direction="col" gap={4}>
           <Grid cols={{ base: 1, md: 4 }} gap={4}>
             <Flex direction="col" gap={2}>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              <Text textStyle="label" tone="muted" px={1}>
                 Version
               </Text>
               <Select value={version} onValueChange={onVersionChange}>
@@ -102,8 +102,8 @@ const ArenaAverageFilter = ({
                   h={9}
                   borderColor="bpim-border"
                   bg="bpim-surface-2/60"
-                  fontSize="xs"
-                  color="bpim-text"
+                  textStyle="body"
+                  tone="default"
                   _focus={{ ringColor: "blue-500" }}
                 >
                   <SelectTrigger>
@@ -113,7 +113,7 @@ const ArenaAverageFilter = ({
                 <Box asChild borderColor="bpim-border" bg="bpim-bg">
                   <SelectContent>
                     {versionsNonDisabledCollection.map((v) => (
-                      <Box asChild key={v.value} fontSize="xs">
+                      <Box asChild key={v.value} textStyle="body">
                         <SelectItem value={v.value}>{v.label}</SelectItem>
                       </Box>
                     ))}
@@ -123,21 +123,20 @@ const ArenaAverageFilter = ({
             </Flex>
 
             <Flex direction="col" gap={2}>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              <Text textStyle="label" tone="muted" px={1}>
                 Level
               </Text>
               <Flex asChild h={9} align="center" gap={8}>
                 <RadioGroup value={level} onValueChange={onLevelChange}>
                   {["11", "12"].map((lv) => (
                     <Flex key={lv} align="center" gap={2}>
-                      <Box asChild borderColor="bpim-primary" color="bpim-text">
+                      <Box asChild borderColor="bpim-primary" tone="default">
                         <RadioGroupItem value={lv} id={`lv-${lv}`} />
                       </Box>
                       <Box
                         asChild
-                        fontSize="sm"
-                        fontWeight="bold"
-                        color="bpim-text"
+                        textStyle="heading"
+                        tone="default"
                         cursor="pointer"
                       >
                         <Label htmlFor={`lv-${lv}`}>☆{lv}</Label>
@@ -149,7 +148,7 @@ const ArenaAverageFilter = ({
             </Flex>
 
             <Flex direction="col" gap={2}>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              <Text textStyle="label" tone="muted" px={1}>
                 Difficulty
               </Text>
               <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
@@ -171,10 +170,8 @@ const ArenaAverageFilter = ({
                     <Box
                       asChild
                       cursor="pointer"
-                      fontSize={{ base: "xs", md: "sm" }}
-                      fontWeight="medium"
-                      leading="none"
-                      color="bpim-text"
+                      textStyle="body"
+                      tone="default"
                     >
                       <Label htmlFor={`diff-${str}`}>{str[0]}</Label>
                     </Box>
@@ -184,7 +181,7 @@ const ArenaAverageFilter = ({
             </Flex>
 
             <Flex direction="col" gap={2}>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+              <Text textStyle="label" tone="muted" px={1}>
                 {t("arenaAvg.filter.songName")}
               </Text>
               <Box
@@ -192,8 +189,8 @@ const ArenaAverageFilter = ({
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                fontSize="xs"
-                color="bpim-text"
+                textStyle="body"
+                tone="default"
                 _placeholder={{ color: "bpim-muted" }}
               >
                 <Input
@@ -257,7 +254,7 @@ const DetailFilterSection = ({
   return (
     <Flex direction="col" gap={2}>
       <Flex align="center" gap={3} px={1}>
-        <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
+        <Text textStyle="label" tone="muted">
           {t("arenaAvg.filter.label")}
         </Text>
         <Flex
@@ -265,9 +262,8 @@ const DetailFilterSection = ({
           onClick={addFilter}
           align="center"
           gap={1}
-          fontSize="2xs"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="label"
+          tone="primary"
           transition="colors"
           _hover={{ color: "bpim-primary/70" }}
         >
@@ -309,13 +305,7 @@ const DisplayMetricToggle = ({
   return (
     <Box borderT borderColor="bpim-border" pt={3}>
       <Flex wrap="wrap" align="center" gapX={6} gapY={2}>
-        <Text
-          fontSize="2xs"
-          fontWeight="black"
-          color="bpim-muted"
-          px={1}
-          shrink={0}
-        >
+        <Text textStyle="label" tone="muted" px={1} shrink={0}>
           {t("arenaAvg.filter.display")}
         </Text>
         <Flex asChild wrap="nowrap" align="center" gap={6}>
@@ -334,9 +324,8 @@ const DisplayMetricToggle = ({
                 <Box
                   asChild
                   cursor="pointer"
-                  fontSize="xs"
-                  fontWeight="medium"
-                  color="bpim-text"
+                  textStyle="body"
+                  tone="default"
                   whitespace="nowrap"
                 >
                   <Label htmlFor={`metric-${opt.value}`}>{opt.label}</Label>
@@ -374,8 +363,8 @@ const DetailFilterRow = ({
           w={18}
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
-          fontSize="xs"
-          color="bpim-text"
+          textStyle="body"
+          tone="default"
         >
           <SelectTrigger>
             <SelectValue />
@@ -384,7 +373,7 @@ const DetailFilterRow = ({
         <Box asChild borderColor="bpim-border" bg="bpim-bg">
           <SelectContent>
             {A_RANKS.map((r) => (
-              <Box asChild key={r} fontSize="xs">
+              <Box asChild key={r} textStyle="body">
                 <SelectItem value={r}>{r}</SelectItem>
               </Box>
             ))}
@@ -392,7 +381,7 @@ const DetailFilterRow = ({
         </Box>
       </Select>
 
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {t("arenaAvg.filter.rankOf")}
       </Text>
 
@@ -408,8 +397,8 @@ const DetailFilterRow = ({
           w={28}
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
-          fontSize="xs"
-          color="bpim-text"
+          textStyle="body"
+          tone="default"
         >
           <SelectTrigger>
             <SelectValue />
@@ -418,7 +407,7 @@ const DetailFilterRow = ({
         <Box asChild borderColor="bpim-border" bg="bpim-bg">
           <SelectContent>
             {METRICS.map((m) => (
-              <Box asChild key={m.value} fontSize="xs">
+              <Box asChild key={m.value} textStyle="body">
                 <SelectItem value={m.value}>{m.label}</SelectItem>
               </Box>
             ))}
@@ -426,7 +415,7 @@ const DetailFilterRow = ({
         </Box>
       </Select>
 
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {t("filter.scoreConditionParticle")}
       </Text>
 
@@ -441,8 +430,8 @@ const DetailFilterRow = ({
             w={20}
             borderColor="bpim-border"
             bg="bpim-surface-2/60"
-            fontSize="xs"
-            color="bpim-text"
+            textStyle="body"
+            tone="default"
           >
             <SelectTrigger>
               <SelectValue placeholder={t("arenaAvg.filter.rankPlaceholder")} />
@@ -451,7 +440,7 @@ const DetailFilterRow = ({
           <Box asChild borderColor="bpim-border" bg="bpim-bg">
             <SelectContent>
               {DJRANK_OPTIONS.map((r) => (
-                <Box asChild key={r} fontSize="xs">
+                <Box asChild key={r} textStyle="body">
                   <SelectItem value={r}>{r}</SelectItem>
                 </Box>
               ))}
@@ -465,8 +454,8 @@ const DetailFilterRow = ({
           w={24}
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
-          fontSize="xs"
-          color="bpim-text"
+          textStyle="body"
+          tone="default"
           _placeholder={{ color: "bpim-muted" }}
         >
           <Input
@@ -493,8 +482,8 @@ const DetailFilterRow = ({
           w={16}
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
-          fontSize="xs"
-          color="bpim-text"
+          textStyle="body"
+          tone="default"
         >
           <SelectTrigger>
             <SelectValue />
@@ -502,10 +491,10 @@ const DetailFilterRow = ({
         </Box>
         <Box asChild borderColor="bpim-border" bg="bpim-bg">
           <SelectContent>
-            <Box asChild fontSize="xs">
+            <Box asChild textStyle="body">
               <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
             </Box>
-            <Box asChild fontSize="xs">
+            <Box asChild textStyle="body">
               <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
             </Box>
           </SelectContent>
@@ -515,7 +504,7 @@ const DetailFilterRow = ({
       <Box
         as="button"
         onClick={onRemove}
-        color="bpim-muted"
+        tone="muted"
         transition="colors"
         _hover={{ color: "red-400" }}
       >

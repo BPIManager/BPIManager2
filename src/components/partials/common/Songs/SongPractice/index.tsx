@@ -34,7 +34,7 @@ function SongPractice({ practice, level, onOpen }: SongPracticeProps) {
     .filter((g) => g.songs.length > 0);
   return (
     <Flex direction="col" gap={4}>
-      <Text as="p" fontSize="xs" color="bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         この曲の主な要素ごとに、その要素が中心の曲を選び、練習に向いている順に並べています。☆
         {level}からは、この曲より簡単な曲だけを選びます。
       </Text>

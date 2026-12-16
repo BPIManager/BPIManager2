@@ -1,4 +1,4 @@
-﻿import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useState, type RefObject } from "react";
@@ -82,7 +82,7 @@ const ShareResultModal = ({
       title={t("share.title")}
       footer={
         <>
-          <Box asChild flex={1} color="bpim-muted">
+          <Box asChild flex={1} tone="muted">
             <Button variant="ghost" onClick={onClose} disabled={isSharing}>
               {t("common.cancel")}
             </Button>
@@ -91,7 +91,7 @@ const ShareResultModal = ({
             asChild
             flex={1}
             bg="bpim-primary"
-            fontWeight="bold"
+            textStyle="strong"
             _hover={{ bg: "bpim-primary" }}
           >
             <Button disabled={isSharing} onClick={handleExecute}>
@@ -107,7 +107,7 @@ const ShareResultModal = ({
       }
     >
       <Flex py={4} direction="col" gap={4}>
-        <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+        <Text as="p" textStyle="body" prose tone="muted">
           {t("share.description")}
         </Text>
 
@@ -123,7 +123,7 @@ const ShareResultModal = ({
               <Flex
                 key={opt.id}
                 align="start"
-                gap={5}
+                gap={4}
                 rounded="lg"
                 border
                 borderColor="bpim-border"
@@ -132,12 +132,7 @@ const ShareResultModal = ({
                 transition="colors"
                 _hover={{ bg: "bpim-overlay" }}
               >
-                <Box
-                  asChild
-                  mt={1}
-                  borderColor="bpim-primary"
-                  color="bpim-text"
-                >
+                <Box asChild mt={1} borderColor="bpim-primary" tone="default">
                   <RadioGroupItem value={opt.id} id={opt.id} />
                 </Box>
                 <Flex
@@ -148,10 +143,10 @@ const ShareResultModal = ({
                   align="start"
                 >
                   <Label htmlFor={opt.id}>
-                    <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                    <Text textStyle="heading" tone="default">
                       {opt.label}
                     </Text>
-                    <Text fontSize="2xs" color="bpim-muted" leading="tight">
+                    <Text textStyle="caption" tone="muted">
                       {opt.desc}
                     </Text>
                   </Label>

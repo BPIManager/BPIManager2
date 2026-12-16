@@ -65,13 +65,12 @@ export const MenuItemButton = ({
       {item.isBeta && (
         <Box
           asChild
-          fontSize="2xs"
+          textStyle="label"
+          tone="info"
           px={1.5}
           py={0}
           bg="blue-500/10"
-          color="blue-400"
           borderColor="blue-500/20"
-          fontWeight="bold"
         >
           <Badge variant="secondary" className={showFlex}>
             BETA
@@ -81,10 +80,10 @@ export const MenuItemButton = ({
       {item.isComingSoon && (
         <Box
           asChild
-          fontSize="2xs"
+          textStyle="caption"
+          tone="muted"
           py={0}
           borderColor="bpim-border"
-          color="bpim-muted"
         >
           <Badge variant="outline" className={showFlex}>
             {t("common.comingSoon")}
@@ -113,8 +112,8 @@ export const MenuItemButton = ({
       transition="all"
       pl={isNested ? (expanded ? 9 : 3) : 3}
       bg={isActive ? "bpim-overlay/60" : undefined}
-      fontWeight="bold"
-      color={isActive ? undefined : "bpim-text"}
+      textStyle="strong"
+      tone={isActive ? undefined : "default"}
       opacity={item.isComingSoon ? 50 : undefined}
       cursor={item.isComingSoon ? "not-allowed" : undefined}
       _sidebarHover={{ pl: isNested ? (expanded ? undefined : 9) : undefined }}

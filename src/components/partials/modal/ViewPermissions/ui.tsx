@@ -35,10 +35,10 @@ export const PermissionRow = ({
       </Avatar>
     </Box>
     <Flex minW={0} flex={1} direction="col" gap={0.5}>
-      <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text truncate textStyle="heading" tone="default">
         {name}
       </Text>
-      <Text fontSize="2xs" color="bpim-muted">
+      <Text textStyle="caption" tone="muted">
         {dayjs(date).fromNow()}
       </Text>
     </Flex>

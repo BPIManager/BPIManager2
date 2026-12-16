@@ -56,7 +56,7 @@ const TowerImportView = ({
       <StepCard
         step={1}
         title={
-          <Box asChild fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Box asChild textStyle="heading" tone="default">
             <Label htmlFor="tower-csv">
               {t("import.towerCsv.label")}(
               <Box
@@ -64,7 +64,7 @@ const TowerImportView = ({
                 href={towerDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                color="bpim-primary"
+                tone="primary"
                 underline
                 decorationColor="bpim-primary/30"
                 underlineOffset={4}
@@ -78,7 +78,7 @@ const TowerImportView = ({
           </Box>
         }
       >
-        <Text as="p" fontSize="2xs" color="bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.csv.pasteHint")}
           <br />
           {t("import.csv.clipboardHint")}
@@ -89,8 +89,8 @@ const TowerImportView = ({
           borderColor="bpim-border"
           bg="bpim-surface-2"
           p={4}
-          fontFamily="mono"
-          fontSize="sm"
+          textStyle="lead"
+          numeric
           transition="colors"
           _focus={{ borderColor: "bpim-primary", ring: 0 }}
         >
@@ -111,22 +111,12 @@ const TowerImportView = ({
                 h={3.5}
                 w={3.5}
                 shrink={0}
-                color="bpim-success"
+                tone="success"
               />
             ) : (
-              <Box
-                as={AlertCircle}
-                h={3.5}
-                w={3.5}
-                shrink={0}
-                color="bpim-danger"
-              />
+              <Box as={AlertCircle} h={3.5} w={3.5} shrink={0} tone="danger" />
             )}
-            <Text
-              fontSize="xs"
-              fontWeight="bold"
-              color={isValid ? "bpim-success" : "bpim-danger"}
-            >
+            <Text textStyle="bodyStrong" tone={isValid ? "success" : "danger"}>
               {isValid
                 ? t("import.towerCsv.detected")
                 : t("import.towerCsv.unsupported")}
@@ -137,7 +127,7 @@ const TowerImportView = ({
       </StepCard>
 
       <StepCard step={2} title={t("import.version.label")}>
-        <Text as="p" fontSize="2xs" color="bpim-muted">
+        <Text as="p" textStyle="caption" tone="muted">
           {t("import.version.desc")}
         </Text>
         <Select
@@ -149,13 +139,13 @@ const TowerImportView = ({
             w={{ base: "full", md: 75 }}
             borderColor="bpim-border"
             bg="bpim-surface-2"
-            fontSize="sm"
+            textStyle="lead"
           >
             <SelectTrigger>
               <SelectValue placeholder={t("import.version.placeholder")} />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+          <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
             <SelectContent>
               {versionsOptions.map((v) => (
                 <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
@@ -177,7 +167,7 @@ const TowerImportView = ({
           <Box
             asChild
             w={{ base: "full", sm: "auto" }}
-            color="bpim-danger"
+            tone="danger"
             _hover={{ bg: "bpim-danger/10", color: "bpim-danger" }}
           >
             <Button
@@ -193,8 +183,8 @@ const TowerImportView = ({
             w={{ base: "full", sm: "auto" }}
             bg="bpim-primary"
             px={8}
-            fontWeight="bold"
-            color="white"
+            textStyle="strong"
+            tone="onAccent"
             _hover={{ bg: "bpim-primary" }}
           >
             <Button

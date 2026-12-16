@@ -1,4 +1,4 @@
-﻿import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import { List, type ListImperativeAPI } from "react-window";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
@@ -182,7 +182,7 @@ function PatternTab({
             RANDOM で出うる 5040
             通りの配置を、押しやすさで順位づけしています。上位 % は、普通の
             RANDOM でその配置以上を引く確率です。
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               本機能はベータ版のため、正確ではない可能性があります。
             </Text>
           </p>
@@ -192,14 +192,14 @@ function PatternTab({
       <Flex asChild direction="col" gap={3} p={4}>
         <DashCard as="section">
           <Flex direction="col" gap={2}>
-            <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text as="h3" textStyle="heading" tone="default">
               オプション
             </Text>
             <OptionFilterTabs value={filter} onChange={setFilter} />
           </Flex>
           {focusOptions.length > 0 && (
             <Flex direction="col" gap={2}>
-              <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text as="h3" textStyle="heading" tone="default">
                 重視する要素
               </Text>
               <FocusTabs
@@ -245,7 +245,7 @@ function PatternTab({
             borderB
             borderColor="bpim-border"
           >
-            <Text fontSize="2xs" color="bpim-muted" mr={1}>
+            <Text textStyle="caption" tone="muted" mr={1}>
               並び替え:
             </Text>
             {(["score", "upvote"] as const).map((s) => (
@@ -253,14 +253,14 @@ function PatternTab({
                 as="button"
                 key={s}
                 onClick={() => setSortBy(s)}
-                fontSize="2xs"
+                textStyle="caption"
+                tone={sortBy === s ? "default" : "muted"}
                 px={2}
                 py={0.5}
                 rounded
                 border
                 transition="colors"
                 borderColor={sortBy === s ? "bpim-text" : "bpim-border"}
-                color={sortBy === s ? "bpim-text" : "bpim-muted"}
                 _hover={{
                   color: sortBy === s ? undefined : "bpim-text",
                   borderColor: sortBy === s ? undefined : "bpim-text",
@@ -283,19 +283,13 @@ function PatternTab({
           </Box>
         </Box>
       ) : (
-        <Text
-          as="p"
-          py={12}
-          textAlign="center"
-          fontSize="sm"
-          color="bpim-muted"
-        >
+        <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
           データがありません
         </Text>
       )}
 
       {!isLoggedIn && allItems.length > 0 && (
-        <Text as="p" textAlign="center" fontSize="xs" color="bpim-muted">
+        <Text as="p" textAlign="center" textStyle="body" tone="muted">
           投票するにはログインが必要です
         </Text>
       )}

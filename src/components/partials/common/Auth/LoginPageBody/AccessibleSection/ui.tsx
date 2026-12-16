@@ -32,15 +32,15 @@ const FeatureRow = ({
       justify="center"
       rounded="md"
       bg="bpim-primary/10"
-      color="bpim-primary"
+      tone="primary"
     >
       {icon}
     </Flex>
     <Flex direction="col">
-      <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text textStyle="heading" tone="default">
         {title}
       </Text>
-      <Text mt={0.5} fontSize="xs" leading="relaxed" color="bpim-muted">
+      <Text mt={0.5} textStyle="body" prose tone="muted">
         {description}
       </Text>
     </Flex>
@@ -53,7 +53,7 @@ const AccessibleSection = () => {
   return (
     <Flex
       direction="col"
-      gap={5}
+      gap={4}
       rounded="xl"
       border
       borderColor="bpim-border"
@@ -69,28 +69,22 @@ const AccessibleSection = () => {
           rounded="xl"
           bg="bpim-primary/10"
           p={3}
-          color="bpim-primary"
+          tone="primary"
           shadow="inner"
         >
           <Box as={Sparkles} h={6} w={6} />
         </Flex>
         <div>
-          <Text fontSize="2xs" fontWeight="black" color="bpim-primary/80">
+          <Text textStyle="label" tone="primary">
             {t("login.accessible.tag")}
           </Text>
-          <Text
-            as="h3"
-            fontSize={{ base: "xl", md: "2xl" }}
-            fontWeight="bold"
-            leading="tight"
-            color="bpim-text"
-          >
+          <Text as="h3" textStyle="display" tone="default">
             {t("login.accessible.title")}
           </Text>
         </div>
       </Flex>
 
-      <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
+      <Text as="p" textStyle="lead" prose tone="muted">
         {t("login.accessible.desc")}
       </Text>
 

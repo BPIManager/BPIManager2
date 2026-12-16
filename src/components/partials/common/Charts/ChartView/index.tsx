@@ -178,7 +178,7 @@ function ChartView({
         bg="bpim-surface"
         p={3}
       >
-        <Flex w="max" align="end" gap={3.5}>
+        <Flex w="max" align="end" gap={3}>
           {columns.map((cols) => {
             const h = cols.reduce(
               (s, m) => s + chart.measureLens[m]! * SCALE,
@@ -286,8 +286,8 @@ function ChartView({
                           <Box
                             asChild
                             fill="bpim-muted"
-                            fontFamily="mono"
-                            fontSize="xs"
+                            textStyle="body"
+                            numeric
                           >
                             <text x={LANE_W + 4} y={bottom - 3}>
                               {m}
@@ -409,7 +409,7 @@ function ChartView({
                     rounded="md"
                     bg="bpim-info/20"
                     px={1}
-                    color="bpim-info"
+                    tone="info"
                     transition="colors"
                     _hover={{ bg: "bpim-info/40" }}
                     _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -426,7 +426,7 @@ function ChartView({
                       aria-hidden
                     />
                     {p.count > 1 && (
-                      <Text fontFamily="mono" fontSize="xs" fontWeight="bold">
+                      <Text textStyle="bodyStrong" numeric>
                         {p.count}
                       </Text>
                     )}
@@ -447,8 +447,8 @@ function ChartView({
         gap={1}
         self="end"
         rounded="sm"
-        fontSize="xs"
-        color="bpim-muted"
+        textStyle="body"
+        tone="muted"
         transition="colors"
         _hover={{ color: "bpim-text" }}
         _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -544,13 +544,7 @@ function TempoMarks({
               strokeWidth={1.5}
             />
           </Box>
-          <Box
-            asChild
-            fill="bpim-warning"
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-          >
+          <Box asChild fill="bpim-warning" textStyle="bodyStrong" numeric>
             <text x={LANE_W + 2} y={label}>
               {bpm}
             </text>

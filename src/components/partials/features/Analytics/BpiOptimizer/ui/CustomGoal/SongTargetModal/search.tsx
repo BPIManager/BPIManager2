@@ -161,23 +161,11 @@ export const SongSearchStep = ({
       >
         {isLoading && (
           <Flex align="center" justify="center" py={8}>
-            <Box
-              as={CircleDashed}
-              h={4}
-              w={4}
-              animate="spin"
-              color="bpim-muted"
-            />
+            <Box as={CircleDashed} h={4} w={4} animate="spin" tone="muted" />
           </Flex>
         )}
         {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (
-          <Text
-            as="p"
-            py={8}
-            textAlign="center"
-            fontSize="xs"
-            color="bpim-subtle"
-          >
+          <Text as="p" py={8} textAlign="center" textStyle="body" tone="subtle">
             {t("optimizer.customGoal.noResults")}
           </Text>
         )}
@@ -198,19 +186,14 @@ export const SongSearchStep = ({
             _hover={{ bg: "bpim-overlay/50" }}
           >
             <DifficultyBadge difficulty={song.difficulty} size="xs" />
-            <Text minW={0} flex={1} truncate fontSize="sm" color="bpim-text">
+            <Text minW={0} flex={1} truncate textStyle="lead" tone="default">
               {song.title}
             </Text>
             <Flex w={14} shrink={0} direction="col" align="end" gap={0.5}>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text textStyle="bodyStrong" numeric tone="default">
                 {currentEx != null ? currentEx : "-"}
               </Text>
-              <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" numeric tone="muted">
                 {currentBpi != null ? `BPI ${currentBpi.toFixed(2)}` : "-"}
               </Text>
             </Flex>

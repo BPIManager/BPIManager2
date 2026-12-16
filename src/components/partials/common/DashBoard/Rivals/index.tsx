@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useRivalSummary } from "@/hooks/social/useRivalSummary";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
@@ -53,8 +53,8 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
           align="center"
           justify="center"
           gap={2}
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           transition="colors"
           _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >

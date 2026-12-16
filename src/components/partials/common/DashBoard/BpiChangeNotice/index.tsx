@@ -63,8 +63,7 @@ function BpiChangeNotice() {
               inline
               align="center"
               gap={1}
-              fontWeight="medium"
-              color="bpim-primary"
+              tone="primary"
               _hover={{ underline: true }}
             >
               <Link href="/new-bpi">
@@ -80,8 +79,7 @@ function BpiChangeNotice() {
               rel="noopener noreferrer"
               align="center"
               gap={1}
-              fontWeight="medium"
-              color="bpim-primary"
+              tone="primary"
               _hover={{ underline: true }}
             >
               {t("dashboard.bpiChangeNotice.theoryLink")}
@@ -95,8 +93,7 @@ function BpiChangeNotice() {
               rel="noopener noreferrer"
               align="center"
               gap={1}
-              fontWeight="medium"
-              color="bpim-primary"
+              tone="primary"
               _hover={{ underline: true }}
             >
               {t("dashboard.bpiChangeNotice.feedbackLink")}
@@ -114,7 +111,7 @@ function BpiChangeNotice() {
           top={2}
           rounded="md"
           p={1}
-          color="bpim-muted"
+          tone="muted"
           transition="colors"
           _hover={{ bg: "bpim-bg/60", color: "bpim-text" }}
         >

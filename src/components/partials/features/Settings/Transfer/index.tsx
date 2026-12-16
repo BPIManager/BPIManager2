@@ -63,7 +63,7 @@ export default function TransferUi() {
       description={
         <>
           {t("settings.transfer.desc")}
-          <Flex as="span" direction="col" gap={0.5} pt={1} color="bpim-warning">
+          <Flex as="span" direction="col" gap={0.5} pt={1} tone="warning">
             <span>{t("settings.transfer.warning1")}</span>
             <span>{t("settings.transfer.warning2")}</span>
           </Flex>
@@ -92,7 +92,7 @@ export default function TransferUi() {
         isLoading={isSyncing}
         description={
           <Flex direction="col" gap={4} textAlign="left">
-            <Text as="p" fontSize="sm" color="bpim-text">
+            <Text as="p" textStyle="lead" tone="default">
               {t("settings.transfer.dialogDesc")}
             </Text>
 
@@ -103,17 +103,11 @@ export default function TransferUi() {
               bg="bpim-surface-2/60"
               p={3}
             >
-              <Text
-                mb={2}
-                display="block"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-muted"
-              >
+              <Text mb={2} display="block" textStyle="bodyStrong" tone="muted">
                 {t("settings.transfer.migratableData")}
               </Text>
               {isChecking ? (
-                <Flex align="center" gap={2} fontSize="xs" color="bpim-text">
+                <Flex align="center" gap={2} textStyle="body" tone="default">
                   <LoadingSpinner size="xs" />
                   <span>{t("common.scanning")}</span>
                 </Flex>
@@ -124,7 +118,7 @@ export default function TransferUi() {
                       asChild
                       key={v}
                       bg="bpim-primary/10"
-                      color="bpim-primary"
+                      tone="primary"
                       _hover={{ bg: "bpim-primary/20" }}
                     >
                       <Badge variant="secondary">
@@ -135,27 +129,16 @@ export default function TransferUi() {
                   ))}
                 </Flex>
               ) : (
-                <Text
-                  as="p"
-                  fontSize="xs"
-                  color="bpim-danger"
-                  fontWeight="bold"
-                >
+                <Text as="p" textStyle="bodyStrong" tone="danger">
                   {t("settings.transfer.noData")}
                 </Text>
               )}
             </Box>
 
-            <Text
-              as="p"
-              fontSize="xs"
-              color="bpim-warning"
-              fontWeight="bold"
-              leading="tight"
-            >
+            <Text as="p" textStyle="bodyStrong" tone="warning">
               {t("settings.transfer.overwriteWarning")}
             </Text>
-            <Text as="p" fontSize="xs" color="bpim-danger" leading="tight">
+            <Text as="p" textStyle="body" tone="danger">
               {t("settings.transfer.timeWarning")}
             </Text>
           </Flex>

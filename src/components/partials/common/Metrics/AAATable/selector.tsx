@@ -115,8 +115,8 @@ const AAATableFilter = ({
             h={8}
             borderColor="bpim-border"
             bg="bpim-bg/20"
-            fontSize="xs"
-            color="bpim-text"
+            textStyle="body"
+            tone="default"
             _focus={{ ringColor: "blue-500" }}
           >
             <SelectTrigger>
@@ -126,7 +126,7 @@ const AAATableFilter = ({
           <Box asChild borderColor="bpim-border" bg="bpim-bg">
             <SelectContent>
               {versionsNonDisabledCollection.map((v) => (
-                <Box asChild key={v.value} fontSize="xs">
+                <Box asChild key={v.value} textStyle="body">
                   <SelectItem value={v.value}>{v.label}</SelectItem>
                 </Box>
               ))}
@@ -146,14 +146,13 @@ const AAATableFilter = ({
           >
             {[11, 12].map((lv) => (
               <Flex key={lv} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" color="bpim-text">
+                <Box asChild borderColor="bpim-primary" tone="default">
                   <RadioGroupItem value={lv.toString()} id={`level-${lv}`} />
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`level-${lv}`}>☆{lv}</Label>
@@ -197,20 +196,19 @@ const AAATableFilter = ({
                   { id: "custom", label: t("aaa.filter.goal.custom") },
                 ].map((g) => (
                   <Flex key={g.id} align="center" gap={1.5}>
-                    <Box asChild borderColor="bpim-primary" color="bpim-text">
+                    <Box asChild borderColor="bpim-primary" tone="default">
                       <RadioGroupItem value={g.id} id={`goal-${g.id}`} />
                     </Box>
                     <Box
                       asChild
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="bpim-text"
+                      textStyle="bodyStrong"
+                      tone="default"
                       cursor="pointer"
                     >
                       <Label htmlFor={`goal-${g.id}`}>
                         {g.label}
                         {g.id === "custom" && customLabel && (
-                          <Text ml={1} fontFamily="mono" color="bpim-muted">
+                          <Text ml={1} numeric tone="muted">
                             ({customLabel})
                           </Text>
                         )}
@@ -232,9 +230,8 @@ const AAATableFilter = ({
                 rounded
                 px={1.5}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-muted"
+                textStyle="label"
+                tone="muted"
                 border
                 borderColor="bpim-border"
                 transition="colors"
@@ -269,14 +266,13 @@ const AAATableFilter = ({
               { id: "self", label: t("aaa.filter.grouping.myScore") },
             ].map((m) => (
               <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" color="bpim-text">
+                <Box asChild borderColor="bpim-primary" tone="default">
                   <RadioGroupItem value={m.id} id={`mode-${m.id}`} />
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`mode-${m.id}`}>{m.label}</Label>
@@ -320,11 +316,10 @@ const AAATableFilter = ({
               </Box>
               <Box
                 asChild
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="bodyStrong"
+                numeric
+                tone="default"
                 cursor="pointer"
-                fontFamily="mono"
               >
                 <Label htmlFor={`filter-${item.id}`}>{item.label}</Label>
               </Box>
@@ -346,8 +341,8 @@ const AAATableFilter = ({
               borderColor="bpim-border"
               bg="bpim-bg/20"
               pr={6}
-              fontSize="xs"
-              color="bpim-text"
+              textStyle="body"
+              tone="default"
               _placeholder={{ color: "bpim-muted" }}
               _focusVisible={{ ringColor: "blue-500" }}
             >
@@ -369,11 +364,11 @@ const AAATableFilter = ({
                 w={3}
                 translateY="-1/2"
                 animate="spin"
-                color="bpim-muted"
+                tone="muted"
               />
             )}
           </Box>
-          <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="bodyStrong" tone="muted">
             {t("aaa.filter.distToGoal.unit")}
           </Text>
         </Flex>
@@ -393,14 +388,13 @@ const AAATableFilter = ({
               { id: "exScore", label: t("sort.exScore") },
             ].map((m) => (
               <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" color="bpim-text">
+                <Box asChild borderColor="bpim-primary" tone="default">
                   <RadioGroupItem value={m.id} id={`card-${m.id}`} />
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`card-${m.id}`}>{m.label}</Label>
@@ -436,7 +430,7 @@ const AAATableFilter = ({
                     onCheckedChange={toggle}
                   />
                 </Box>
-                <Box asChild fontSize="xs" fontWeight="bold" cursor="pointer">
+                <Box asChild textStyle="bodyStrong" cursor="pointer">
                   <Label
                     htmlFor={`aaa-radar-${cat}`}
                     style={{ color: RADAR_COLORS[cat] }}
@@ -456,7 +450,7 @@ const AAATableFilter = ({
     const section = sections.find((s) => s.id === id)!;
     return (
       <Flex key={id} direction="col" gap={2} className={section.className}>
-        <Text px={1} fontSize="2xs" fontWeight="black" color="bpim-muted">
+        <Text px={1} textStyle="label" tone="muted">
           {section.label}
         </Text>
         <Flex align="center">{section.render()}</Flex>
@@ -489,7 +483,7 @@ const AAATableFilter = ({
           display={{ base: "hidden", md: "flex" }}
           wrap={{ md: "wrap" }}
           align={{ md: "start" }}
-          gapX={{ md: 10 }}
+          gapX={{ md: 8 }}
           gapY={{ md: 6 }}
         >
           {sections.map((section) => (
@@ -499,7 +493,7 @@ const AAATableFilter = ({
               gap={2}
               className={section.className}
             >
-              <Text px={1} fontSize="2xs" fontWeight="black" color="bpim-muted">
+              <Text px={1} textStyle="label" tone="muted">
                 {section.label}
               </Text>
               <Flex align="center">{section.render()}</Flex>

@@ -35,7 +35,7 @@ interface RangeRowProps {
 
 const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
   <Flex align="center" gap={3}>
-    <Box asChild w={20} shrink={0} fontSize="xs" fontWeight="bold">
+    <Box asChild w={20} shrink={0} textStyle="bodyStrong">
       <Label style={color ? { color } : undefined}>{label}</Label>
     </Box>
     <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
@@ -51,7 +51,7 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
         }
       />
     </Box>
-    <Text color="bpim-subtle">~</Text>
+    <Text tone="subtle">~</Text>
     <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
       <Input
         placeholder="Max"

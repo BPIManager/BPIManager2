@@ -78,9 +78,8 @@ const RivalListEditRows = ({ userId, lists }: Props) => {
           as="p"
           py={10}
           textAlign="center"
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-muted"
+          textStyle="heading"
+          tone="muted"
         >
           {t("rivals.list.editRowsEmpty")}
         </Text>

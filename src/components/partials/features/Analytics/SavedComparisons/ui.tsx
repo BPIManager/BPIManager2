@@ -43,8 +43,8 @@ export const SaveComparisonDialog = ({
           <Box
             asChild
             bg="bpim-primary"
-            fontWeight="bold"
-            color="white"
+            textStyle="strong"
+            tone="onAccent"
             _hover={{ bg: "bpim-primary/80" }}
           >
             <Button
@@ -68,7 +68,7 @@ export const SaveComparisonDialog = ({
           }}
           autoFocus
         />
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("analytics.saved.conditionOnly")}
         </Text>
       </Flex>
@@ -136,14 +136,7 @@ const SavedRow = ({
           </>
         ) : (
           <>
-            <Text
-              minW={0}
-              flex={1}
-              truncate
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
               {item.name}
             </Text>
             <Button
@@ -174,8 +167,8 @@ const SavedRow = ({
             borderColor={target.accessible ? "bpim-border" : "bpim-danger/40"}
             px={2}
             py={0.5}
-            fontSize="xs"
-            color={target.accessible ? "bpim-text" : "bpim-danger"}
+            textStyle="body"
+            tone={target.accessible ? "default" : "danger"}
           >
             {target.accessible
               ? target.label
@@ -187,8 +180,8 @@ const SavedRow = ({
         <Box
           asChild
           bg="bpim-primary"
-          fontWeight="bold"
-          color="white"
+          textStyle="strong"
+          tone="onAccent"
           _hover={{ bg: "bpim-primary/80" }}
         >
           <Button size="sm" disabled={accessibleCount === 0} onClick={onLoad}>

@@ -76,8 +76,8 @@ const SidebarContent = ({
         w="full"
         justify="start"
         px={3}
-        fontWeight="bold"
-        color="pink-400"
+        textStyle="strong"
+        tone="danger"
         border
         borderColor="pink-400/20"
         bg="pink-600/10"
@@ -198,13 +198,12 @@ const SidebarContent = ({
           badge={
             <Box
               asChild
-              fontSize="2xs"
+              textStyle="label"
+              tone="info"
               px={1.5}
               py={0}
               bg="blue-500/10"
-              color="blue-400"
               borderColor="blue-500/20"
-              fontWeight="bold"
             >
               <Badge variant="secondary">BETA</Badge>
             </Box>
@@ -266,7 +265,7 @@ const SidebarContent = ({
             w="full"
             justify="start"
             px={3}
-            color="bpim-muted"
+            tone="muted"
             _hover={{ color: "bpim-text" }}
           >
             <Button variant="ghost" size="sm" onClick={onTogglePin}>

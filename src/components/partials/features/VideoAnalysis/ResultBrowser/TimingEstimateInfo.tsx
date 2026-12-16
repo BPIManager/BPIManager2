@@ -32,17 +32,17 @@ export default function TimingEstimateInfo() {
       <Flex direction="col" gap={6}>
         {GROUPS.map((g) => (
           <Flex as="section" key={g.key} direction="col" gap={3}>
-            <Text as="h3" fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text as="h3" textStyle="bodyStrong" tone="muted">
               {t(key(`videoAnalysis.timingInfo.${g.key}`))}
             </Text>
             {g.titled ? (
               <Flex as="ol" direction="col" gap={3}>
                 {g.rows.map((r) => (
                   <Flex as="li" key={r} direction="col" gap={0.5}>
-                    <Text fontSize="sm" fontWeight="bold">
+                    <Text textStyle="heading">
                       {t(key(`videoAnalysis.timingInfo.${g.key}.${r}.title`))}
                     </Text>
-                    <Text fontSize="xs" color="bpim-muted">
+                    <Text textStyle="body" tone="muted">
                       {t(key(`videoAnalysis.timingInfo.${g.key}.${r}.desc`))}
                     </Text>
                   </Flex>
@@ -55,8 +55,8 @@ export default function TimingEstimateInfo() {
                 direction="col"
                 gap={1.5}
                 pl={4}
-                fontSize="xs"
-                color="bpim-muted"
+                textStyle="body"
+                tone="muted"
               >
                 {g.rows.map((r) => (
                   <li key={r}>

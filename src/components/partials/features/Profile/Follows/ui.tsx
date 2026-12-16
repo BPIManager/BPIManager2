@@ -1,4 +1,4 @@
-﻿import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -42,14 +42,13 @@ const UserFollowCard = ({
           as="span"
           align="center"
           gap={1.5}
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="heading"
+          tone="default"
         >
           {user.userName}
           {!isMasked && !user.isPublic && <PrivateAccountBadge size="xs" />}
           {permission && (
-            <Box asChild h={4} px={1.5} fontSize="2xs" fontWeight="bold">
+            <Box asChild h={4} px={1.5} textStyle="label">
               <Badge
                 variant={permission === "approved" ? "secondary" : "outline"}
               >
@@ -64,12 +63,7 @@ const UserFollowCard = ({
         </Flex>
         <Flex align="center" gap={2}>
           <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-primary"
-          >
+          <Text textStyle="bodyStrong" numeric tone="primary">
             総合BPI: {user.totalBpi?.toFixed(2) ?? "N/A"}
           </Text>
         </Flex>

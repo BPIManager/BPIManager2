@@ -280,8 +280,8 @@ const GlobalRankingContainer = () => {
               bg="amber-500/10"
               px={3}
               py={2}
-              fontSize="xs"
-              color="amber-400"
+              textStyle="body"
+              tone="warning"
             >
               <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
               <span>{t("ranking.songs.delayNotice")}</span>
@@ -301,8 +301,8 @@ const GlobalRankingContainer = () => {
                 bg="amber-500/10"
                 px={3}
                 py={2}
-                fontSize="xs"
-                color="amber-400"
+                textStyle="body"
+                tone="warning"
               >
                 <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
                 <span>{t("ranking.radar.delayNotice")}</span>
@@ -321,24 +321,19 @@ const GlobalRankingContainer = () => {
               >
                 <Flex align="center" justify="between">
                   <div>
-                    <Text as="p" color="bpim-muted">
+                    <Text as="p" tone="muted">
                       {t("ranking.selfRank.outOf")}
                       {totalCount}
                       {t("ranking.selfRank.people")}
                     </Text>
                   </div>
                   <Box textAlign="right">
-                    <Text fontSize="xs" color="bpim-muted">
+                    <Text textStyle="body" tone="muted">
                       {t("ranking.selfRank.label")}
                     </Text>
-                    <Box
-                      fontFamily="mono"
-                      fontSize="xl"
-                      fontWeight="bold"
-                      color="bpim-text"
-                    >
-                      <Text color="bpim-primary">{selfRank}</Text>
-                      <Text ml={0.5} fontSize="sm">
+                    <Box textStyle="display" numeric tone="default">
+                      <Text tone="primary">{selfRank}</Text>
+                      <Text ml={0.5} textStyle="lead">
                         {t("ranking.selfRank.suffix")}
                       </Text>
                     </Box>

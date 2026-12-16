@@ -89,7 +89,7 @@ export default function ResultBrowser({ result }: Props) {
       />
       <Flex as="section" aria-labelledby="va-browser" direction="col" gap={4}>
         <Flex wrap="wrap" align="center" justify="between" gap={3}>
-          <Text as="h3" id="va-browser" fontSize="base" fontWeight="bold">
+          <Text as="h3" id="va-browser" textStyle="title">
             {t("videoAnalysis.browser.title")}
           </Text>
           <Flex wrap="wrap" align="center" gap={2}>
@@ -100,7 +100,7 @@ export default function ResultBrowser({ result }: Props) {
                 checked={played}
                 onCheckedChange={setPlayed}
               />
-              <Box asChild fontSize="xs">
+              <Box asChild textStyle="body">
                 <Label htmlFor="played-layout">
                   {t("videoAnalysis.browser.played")}
                 </Label>

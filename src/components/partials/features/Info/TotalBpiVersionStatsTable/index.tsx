@@ -27,17 +27,17 @@ function TotalBpiVersionStatsTable({
         <CardHeader title={t("siteInfo.versionStats.title")} />
       </Box>
       <Box overflowX="auto">
-        <Box asChild w="full" minW="xl" fontSize="xs">
+        <Box asChild w="full" minW="xl" textStyle="body">
           <table>
             <thead>
-              <Box asChild borderB borderColor="bpim-border" color="bpim-muted">
+              <Box asChild borderB borderColor="bpim-border" tone="muted">
                 <tr>
                   <Box
                     asChild
                     px={2}
                     py={1.5}
                     textAlign="left"
-                    fontWeight="bold"
+                    textStyle="strong"
                   >
                     <th>{t("siteInfo.versionStats.version")}</th>
                   </Box>
@@ -46,7 +46,7 @@ function TotalBpiVersionStatsTable({
                     px={2}
                     py={1.5}
                     textAlign="right"
-                    fontWeight="bold"
+                    textStyle="strong"
                   >
                     <th>{t("siteInfo.versionStats.users")}</th>
                   </Box>
@@ -57,7 +57,7 @@ function TotalBpiVersionStatsTable({
                       px={2}
                       py={1.5}
                       textAlign="right"
-                      fontWeight="bold"
+                      textStyle="strong"
                     >
                       <th>{t(`siteInfo.versionStats.${c}`)}</th>
                     </Box>
@@ -80,7 +80,7 @@ function TotalBpiVersionStatsTable({
                       px={2}
                       py={1.5}
                       textAlign="left"
-                      color="bpim-text"
+                      tone="default"
                     >
                       <td>{VERSION_LABELS.get(r.version) ?? r.version}</td>
                     </Box>
@@ -89,8 +89,8 @@ function TotalBpiVersionStatsTable({
                       px={2}
                       py={1.5}
                       textAlign="right"
-                      fontFamily="mono"
-                      color="bpim-text"
+                      numeric
+                      tone="default"
                     >
                       <td>{r.userCount.toLocaleString()}</td>
                     </Box>
@@ -101,14 +101,12 @@ function TotalBpiVersionStatsTable({
                         px={2}
                         py={1.5}
                         textAlign="right"
-                        fontFamily="mono"
-                        fontWeight={
-                          c === "mean" || c === "median" ? "bold" : undefined
+                        numeric
+                        textStyle={
+                          c === "mean" || c === "median" ? "strong" : undefined
                         }
-                        color={
-                          c === "mean" || c === "median"
-                            ? "bpim-text"
-                            : "bpim-muted"
+                        tone={
+                          c === "mean" || c === "median" ? "default" : "muted"
                         }
                       >
                         <td>{r[c].toFixed(2)}</td>

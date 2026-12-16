@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Mail } from "lucide-react";
@@ -133,9 +133,8 @@ export const LoginButtons = ({
                   <Text
                     flex={1}
                     textAlign="left"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="heading"
+                    tone="default"
                   >
                     {t(provider.labelKey)}
                   </Text>
@@ -144,7 +143,7 @@ export const LoginButtons = ({
                     transition="opacity"
                     _groupHover={{ opacity: 100 }}
                   >
-                    <Box as={ChevronRightIcon} h={4} w={4} color="bpim-muted" />
+                    <Box as={ChevronRightIcon} h={4} w={4} tone="muted" />
                   </Box>
                 </Button>
               </Box>
@@ -181,9 +180,8 @@ export const LoginButtons = ({
               <Text
                 flex={1}
                 textAlign="left"
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="heading"
+                tone="default"
               >
                 {t("login.btnEmail")}
               </Text>
@@ -192,7 +190,7 @@ export const LoginButtons = ({
                 transition="opacity"
                 _groupHover={{ opacity: 100 }}
               >
-                <Box as={ChevronRightIcon} h={4} w={4} color="bpim-muted" />
+                <Box as={ChevronRightIcon} h={4} w={4} tone="muted" />
               </Box>
             </Button>
           </Flex>
@@ -207,9 +205,9 @@ export const LoginButtons = ({
           as="p"
           px={4}
           textAlign="center"
-          fontSize="xs"
-          leading="relaxed"
-          color="bpim-muted"
+          textStyle="body"
+          prose
+          tone="muted"
         >
           {t("loginTerms.prefix")}
           <Box asChild underline>

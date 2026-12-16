@@ -234,7 +234,7 @@ const ListTab = ({
           </Grid>
 
           {sorted.length === 0 ? (
-            <Box p={6} textAlign="center" fontSize="sm" color="bpim-muted">
+            <Box p={6} textAlign="center" textStyle="lead" tone="muted">
               {t("newBpi.empty")}
             </Box>
           ) : (
@@ -285,14 +285,14 @@ const ListTab = ({
                             }
                           }}
                         >
-                          <Box asChild maxW={60} truncate fontWeight="medium">
+                          <Box asChild maxW={60} truncate>
                             <TableCell>
                               <Flex
                                 as="span"
                                 inline
                                 mr={1}
                                 verticalAlign="middle"
-                                color="bpim-muted"
+                                tone="muted"
                               >
                                 {isExpanded ? (
                                   <Box as={ChevronDown} h={3.5} w={3.5} />
@@ -306,8 +306,7 @@ const ListTab = ({
                           <TableCell>
                             {row.radarTop ? (
                               <Text
-                                fontSize="xs"
-                                fontWeight="bold"
+                                textStyle="bodyStrong"
                                 style={{
                                   color:
                                     RADAR_COLORS[
@@ -318,7 +317,7 @@ const ListTab = ({
                                 {row.radarTop}
                               </Text>
                             ) : (
-                              <Text fontSize="xs" color="bpim-muted">
+                              <Text textStyle="body" tone="muted">
                                 —
                               </Text>
                             )}
@@ -328,46 +327,36 @@ const ListTab = ({
                               {row.difficultyLevel} {row.difficulty}
                             </Badge>
                           </TableCell>
-                          <Box asChild textAlign="right" tabularNums>
+                          <Box asChild textAlign="right" numeric>
                             <TableCell>{row.exScore}</TableCell>
                           </Box>
-                          <Box asChild textAlign="right" tabularNums>
+                          <Box asChild textAlign="right" numeric>
                             <TableCell>
                               {row.currentBpi !== null
                                 ? row.currentBpi.toFixed(2)
                                 : "—"}
                             </TableCell>
                           </Box>
-                          <Box asChild textAlign="right" tabularNums>
+                          <Box asChild textAlign="right" numeric>
                             <TableCell>
                               {row.newBpi !== null
                                 ? row.newBpi.toFixed(2)
                                 : t("newBpi.table.noParam")}
                             </TableCell>
                           </Box>
-                          <Box asChild textAlign="right" tabularNums>
+                          <Box asChild textAlign="right" numeric>
                             <TableCell>
                               <DeltaCell delta={row.delta} />
                             </TableCell>
                           </Box>
-                          <Box
-                            asChild
-                            textAlign="right"
-                            tabularNums
-                            color="bpim-muted"
-                          >
+                          <Box asChild textAlign="right" numeric tone="muted">
                             <TableCell>
                               {row.estimatedRank !== null
                                 ? `#${row.estimatedRank.toLocaleString()}`
                                 : "—"}
                             </TableCell>
                           </Box>
-                          <Box
-                            asChild
-                            textAlign="right"
-                            tabularNums
-                            color="bpim-muted"
-                          >
+                          <Box asChild textAlign="right" numeric tone="muted">
                             <TableCell>
                               {row.actualRank !== null
                                 ? `#${row.actualRank.toLocaleString()}${
@@ -394,8 +383,8 @@ const ListTab = ({
                                       <Text
                                         as="p"
                                         mb={2}
-                                        fontSize="xs"
-                                        color="bpim-muted"
+                                        textStyle="body"
+                                        tone="muted"
                                       >
                                         {t("newBpi.chart.desc")}
                                       </Text>

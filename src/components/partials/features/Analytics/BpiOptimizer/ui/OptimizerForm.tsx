@@ -75,14 +75,14 @@ const TargetInputSection = ({
   return (
     <Grid cols={{ base: 1, md: 2 }} gap={6}>
       <Flex direction="col" gap={2}>
-        <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+        <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.targetBpiLabel")}</Label>
         </Box>
         <Box
           asChild
           h={12}
-          fontSize="lg"
-          fontFamily="mono"
+          textStyle="title"
+          numeric
           pl={4}
           bg="bpim-bg"
           border={2}
@@ -100,14 +100,14 @@ const TargetInputSection = ({
       </Flex>
 
       <Flex direction="col" gap={2}>
-        <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+        <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.maxStepsLabel")}</Label>
         </Box>
         <Box
           asChild
           h={12}
-          fontSize="lg"
-          fontFamily="mono"
+          textStyle="title"
+          numeric
           bg="bpim-bg"
           border={2}
           borderColor="bpim-border"
@@ -142,7 +142,7 @@ const DatasetSection = ({
 
   return (
     <Flex direction="col" gap={3}>
-      <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+      <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.datasetLabel")}</Label>
       </Box>
       <Flex
@@ -167,16 +167,13 @@ const DatasetSection = ({
           as="span"
           align="center"
           gap={2}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="bodyStrong"
+          tone="default"
         >
-          {isSelfBest && (
-            <Box as={History} h={3.5} w={3.5} color="bpim-primary" />
-          )}
+          {isSelfBest && <Box as={History} h={3.5} w={3.5} tone="primary" />}
           {label}
         </Flex>
-        <Box as={ChevronRight} h={4} w={4} shrink={0} color="bpim-subtle" />
+        <Box as={ChevronRight} h={4} w={4} shrink={0} tone="subtle" />
       </Flex>
       <DatasetPickerDrawer
         open={pickerOpen}
@@ -202,7 +199,7 @@ const AlgorithmSection = ({
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+      <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.algorithmLabel")}</Label>
       </Box>
       <Flex p={1} bg="bpim-bg" rounded="xl" border borderColor="bpim-border">
@@ -228,20 +225,19 @@ const AlgorithmSection = ({
             py={2}
             px={3}
             rounded="lg"
-            fontSize="xs"
-            fontWeight="bold"
+            textStyle="bodyStrong"
+            tone={searchMode === mode.id ? "primary" : "subtle"}
             transition="all"
             direction="col"
             align="center"
             bg={searchMode === mode.id ? "bpim-surface" : undefined}
-            color={searchMode === mode.id ? "bpim-primary" : "bpim-subtle"}
             shadow={searchMode === mode.id ? "sm" : undefined}
             ring={searchMode === mode.id ? 1 : undefined}
             ringColor={searchMode === mode.id ? "bpim-border" : undefined}
             _hover={{ color: searchMode === mode.id ? undefined : "bpim-text" }}
           >
             <span>{mode.label}</span>
-            <Text fontSize="xs" opacity={60} fontWeight="normal">
+            <Text textStyle="body" opacity={60}>
               {mode.desc}
             </Text>
           </Flex>
@@ -274,9 +270,9 @@ const AlgorithmSection = ({
           as={TrendingUp}
           h={3.5}
           w={3.5}
-          color={considerCurrentTotalBpi ? "bpim-primary" : "bpim-subtle"}
+          tone={considerCurrentTotalBpi ? "primary" : "subtle"}
         />
-        <Text fontSize="xs" fontWeight="bold">
+        <Text textStyle="bodyStrong">
           {t("optimizer.considerCurrentBpiLabel")}
         </Text>
       </Flex>
@@ -292,7 +288,7 @@ const PlayStyleSection = ({
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+      <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.playStyleLabel")}</Label>
       </Box>
       <Grid cols={1} gap={2}>
@@ -348,17 +344,15 @@ const PlayStyleSection = ({
               asChild
               h={3.5}
               w={3.5}
-              color={
+              tone={
                 strategies.value.includes(item.key as OptimizerStrategy)
-                  ? "bpim-primary"
-                  : "bpim-subtle"
+                  ? "primary"
+                  : "subtle"
               }
             >
               <item.icon />
             </Box>
-            <Text fontSize="xs" fontWeight="bold">
-              {item.label}
-            </Text>
+            <Text textStyle="bodyStrong">{item.label}</Text>
           </Flex>
         ))}
       </Grid>
@@ -379,10 +373,10 @@ const RadarFilterSection = ({
   return (
     <Flex direction="col" gap={3}>
       <Flex align="center" gap={2}>
-        <Box asChild fontSize="xs" fontWeight="black" color="bpim-muted">
+        <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.radarFilterLabel")}</Label>
         </Box>
-        <Text fontSize="xs" color="bpim-subtle">
+        <Text textStyle="body" tone="subtle">
           {t("optimizer.radarFilterHint")}
         </Text>
       </Flex>
@@ -413,24 +407,22 @@ const RadarFilterSection = ({
                 />
               </Box>
               <Text
-                fontSize="xs"
-                fontWeight="bold"
-                color={isChecked ? "bpim-text" : "bpim-subtle"}
+                textStyle="bodyStrong"
+                tone={isChecked ? "default" : "subtle"}
               >
                 {RADAR_LABELS[cat]}
               </Text>
               {isStrong && (
                 <Box
                   asChild
-                  fontSize="xs"
+                  textStyle="bodyStrong"
+                  tone="warning"
                   h={4}
                   px={1.5}
                   ml="auto"
                   bg="bpim-warning/15"
-                  color="bpim-warning"
                   border
                   borderColor="bpim-warning/30"
-                  fontWeight="bold"
                 >
                   <Badge>{t("optimizer.strong")}</Badge>
                 </Box>
@@ -438,15 +430,14 @@ const RadarFilterSection = ({
               {isWeak && !isStrong && (
                 <Box
                   asChild
-                  fontSize="xs"
+                  textStyle="bodyStrong"
+                  tone="info"
                   h={4}
                   px={1.5}
                   ml="auto"
                   bg="bpim-info/15"
-                  color="bpim-info"
                   border
                   borderColor="bpim-info/30"
-                  fontWeight="bold"
                 >
                   <Badge>{t("optimizer.weak")}</Badge>
                 </Box>
@@ -491,16 +482,15 @@ const OptimizerForm = ({
           borderColor="bpim-border"
           pb={2}
         >
-          <Flex as="h2" fontSize="sm" fontWeight="bold" align="center" gap={2}>
+          <Flex as="h2" textStyle="heading" align="center" gap={2}>
             {t("optimizer.form.settings")}
           </Flex>
           {currentTotalBpi !== null && (
             <Flex
               align="center"
               gap={2}
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="bodyStrong"
+              tone="muted"
               bg="bpim-bg"
               px={2}
               py={2}
@@ -549,9 +539,8 @@ const OptimizerForm = ({
           w="full"
           h={12}
           bg="bpim-primary"
-          color="white"
-          fontWeight="black"
-          fontSize="sm"
+          textStyle="heading"
+          tone="onAccent"
           _hover={{ bg: "bpim-primary/90" }}
         >
           <Button

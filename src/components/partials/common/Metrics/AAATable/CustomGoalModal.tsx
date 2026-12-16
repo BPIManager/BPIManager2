@@ -125,10 +125,10 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   onChange={() => setSelection(rank.label as Selection)}
                 />
               </Box>
-              <Text w={12} fontSize="sm" fontWeight="black" color="bpim-text">
+              <Text w={12} textStyle="heading" tone="default">
                 {rank.label}
               </Text>
-              <Text w={12} fontFamily="mono" fontSize="2xs" color="bpim-muted">
+              <Text w={12} textStyle="caption" numeric tone="muted">
                 {Math.round(rank.ratio * 1000) / 10}%
               </Text>
               <Flex
@@ -149,8 +149,8 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                     w={14}
                     borderColor="bpim-border"
                     bg="bpim-bg/30"
-                    fontSize="xs"
-                    color="bpim-text"
+                    textStyle="body"
+                    tone="default"
                     _focus={{ ringColor: "blue-500" }}
                   >
                     <SelectTrigger>
@@ -159,10 +159,10 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   </Box>
                   <Box asChild borderColor="bpim-border" bg="bpim-bg">
                     <SelectContent>
-                      <Box asChild fontSize="xs" fontFamily="mono">
+                      <Box asChild textStyle="body" numeric>
                         <SelectItem value="+">+</SelectItem>
                       </Box>
-                      <Box asChild fontSize="xs" fontFamily="mono">
+                      <Box asChild textStyle="body" numeric>
                         <SelectItem value="-">-</SelectItem>
                       </Box>
                     </SelectContent>
@@ -174,8 +174,8 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   w={20}
                   borderColor="bpim-border"
                   bg="bpim-bg/20"
-                  fontSize="xs"
-                  color="bpim-text"
+                  textStyle="body"
+                  tone="default"
                   _placeholder={{ color: "bpim-muted" }}
                   _focusVisible={{ ringColor: "blue-500" }}
                 >
@@ -192,7 +192,7 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                     }}
                   />
                 </Box>
-                <Text fontSize="2xs" color="bpim-muted">
+                <Text textStyle="caption" tone="muted">
                   pt
                 </Text>
               </Flex>
@@ -228,7 +228,7 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
               onChange={() => setSelection("percentage")}
             />
           </Box>
-          <Text flex={1} fontSize="sm" fontWeight="black" color="bpim-text">
+          <Text flex={1} textStyle="heading" tone="default">
             スコアレート
           </Text>
           <Flex
@@ -250,8 +250,8 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   : "bpim-border"
               }
               bg="bpim-bg/20"
-              fontSize="xs"
-              color="bpim-text"
+              textStyle="body"
+              tone="default"
               _placeholder={{ color: "bpim-muted" }}
               _focusVisible={{ ringColor: "blue-500" }}
             >
@@ -269,7 +269,7 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                 }}
               />
             </Box>
-            <Box asChild fontSize="2xs" color="bpim-muted">
+            <Box asChild textStyle="caption" tone="muted">
               <Label>%</Label>
             </Box>
           </Flex>

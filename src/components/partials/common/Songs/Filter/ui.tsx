@@ -318,10 +318,8 @@ const SongFilterBar = ({
                 rounded="full"
                 bg="bpim-primary"
                 px={1}
-                fontSize="2xs"
-                fontWeight="bold"
-                leading="none"
-                color="white"
+                textStyle="label"
+                tone="onAccent"
               >
                 {advancedCount}
               </Flex>
@@ -365,7 +363,7 @@ const SongFilterBar = ({
           borderColor="bpim-border"
         >
           <Flex direction="col" gap={1.5}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("filter.playState")}
             </Text>
             <Flex align="center" gap={4}>
@@ -379,9 +377,8 @@ const SongFilterBar = ({
                   }
                 />
                 <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   transition="colors"
                   _groupHover={{ color: "bpim-text" }}
                 >
@@ -398,9 +395,8 @@ const SongFilterBar = ({
                   }
                 />
                 <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   transition="colors"
                   _groupHover={{ color: "bpim-text" }}
                 >

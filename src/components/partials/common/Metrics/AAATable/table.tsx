@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { AAATableItem, GoalType, CardDisplay } from "@/types/metrics/aaa";
@@ -71,7 +71,7 @@ const AAAGridItem = ({
             ease="out"
             border
             select="none"
-            color={useWhiteText ? "bpim-text" : "slate-950"}
+            tone={useWhiteText ? "default" : "muted"}
             borderColor={open ? "white" : "bpim-border"}
             scale={open ? 105 : undefined}
             z={open ? 10 : undefined}
@@ -83,35 +83,19 @@ const AAAGridItem = ({
             className={bgColorClass}
             style={{ touchAction: "manipulation" }}
           >
-            <Text
-              as="h5"
-              truncate
-              fontSize="xs"
-              fontWeight="black"
-              leading="none"
-            >
+            <Text as="h5" truncate textStyle="bodyStrong">
               {item.title}{" "}
-              <Text opacity={60} fontFamily="mono">
+              <Text opacity={60} numeric>
                 [{diffChar}]
               </Text>
             </Text>
 
             <Flex align="end" justify="between">
               <Flex direction="col" gap={0}>
-                <Text
-                  fontSize="2xs"
-                  fontWeight="black"
-                  leading="none"
-                  opacity={60}
-                >
+                <Text textStyle="label" opacity={60}>
                   Target
                 </Text>
-                <Text
-                  fontFamily="mono"
-                  fontSize="sm"
-                  fontWeight="black"
-                  leading="none"
-                >
+                <Text textStyle="heading" numeric>
                   {cardDisplay === "bpi"
                     ? targetBpi.toFixed(2)
                     : target.exScore}
@@ -119,20 +103,10 @@ const AAAGridItem = ({
               </Flex>
 
               <Flex direction="col" align="end" gap={0}>
-                <Text
-                  fontSize="2xs"
-                  fontWeight="black"
-                  leading="none"
-                  opacity={60}
-                >
+                <Text textStyle="label" opacity={60}>
                   {cardDisplay === "bpi" ? "My BPI" : "My EX"}
                 </Text>
-                <Text
-                  fontFamily="mono"
-                  fontSize="sm"
-                  fontWeight="black"
-                  leading="none"
-                >
+                <Text textStyle="heading" numeric>
                   {item.user.exScore > 0
                     ? cardDisplay === "bpi"
                       ? userBpi.toFixed(2)

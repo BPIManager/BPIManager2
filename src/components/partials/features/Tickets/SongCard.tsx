@@ -1,4 +1,4 @@
-﻿import { useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { ThumbsUp, ThumbsDown } from "lucide-react";
 import { useUser } from "@/contexts/users/UserContext";
 import ElementChips from "@/components/partials/common/Songs/ElementChips";
@@ -80,16 +80,16 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
         <Flex align="start" justify="between" gap={2}>
           <Flex direction="col" gap={1} minW={0}>
             <Flex align="center" gap={2} wrap="wrap">
-              <Text fontSize="xs" color="bpim-muted" fontFamily="mono">
+              <Text textStyle="body" numeric tone="muted">
                 {song.difficulty} ☆{song.difficultyLevel}
               </Text>
               {bpiGapPositive && (
                 <Box
                   asChild
                   bg="amber-500/15"
-                  color="amber-400"
+                  textStyle="caption"
+                  tone="warning"
                   borderColor="amber-500/30"
-                  fontSize="2xs"
                   px={1.5}
                   py={0}
                 >
@@ -101,14 +101,7 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 </Box>
               )}
             </Flex>
-            <Text
-              as="p"
-              fontWeight="bold"
-              color="bpim-text"
-              fontSize="sm"
-              leading="snug"
-              truncate
-            >
+            <Text as="p" textStyle="heading" tone="default" truncate>
               {song.title}
             </Text>
             <Flex align="center" gap={1} wrap="wrap">
@@ -123,10 +116,9 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                   borderColor="bpim-border"
                   px={2}
                   py={0.5}
-                  fontSize="2xs"
-                  fontWeight="bold"
+                  textStyle="label"
+                  tone="muted"
                   bg="bpim-overlay/40"
-                  color="bpim-muted"
                   transition="colors"
                   _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                   _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -146,10 +138,9 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                   borderColor="bpim-border"
                   px={2}
                   py={0.5}
-                  fontSize="2xs"
-                  fontWeight="bold"
+                  textStyle="label"
+                  tone="muted"
                   bg="bpim-overlay/40"
-                  color="bpim-muted"
                   transition="colors"
                   _hover={{ color: "bpim-text", bg: "bpim-overlay" }}
                 >
@@ -159,33 +150,28 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             </Flex>
           </Flex>
           <Flex direction="col" align="end" shrink={0} gap={1}>
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {t("tickets.scoreLabel")}
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.bpi != null ? song.bpi.toFixed(2) : t("tickets.notPlayed")}
             </Text>
             {song.exScore != null && (
-              <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" numeric tone="muted">
                 EX: {song.exScore}
               </Text>
             )}
           </Flex>
         </Flex>
 
-        <Flex align="center" justify="between" fontSize="xs" color="bpim-muted">
+        <Flex align="center" justify="between" textStyle="body" tone="muted">
           <Flex align="center" gap={2}>
             <Flex as="span" align="baseline" gap={1}>
               {t("tickets.topRatio")}
-              <Text fontFamily="mono" color="bpim-text" fontWeight="bold">
+              <Text textStyle="strong" numeric tone="default">
                 {formatTopRatio(song.topRatio)}%
               </Text>
-              <Text tabularNums>
+              <Text numeric>
                 {tFormat("tickets.rankOf", { rank: song.patternRank })}
               </Text>
               {song.focusElement && (
@@ -203,14 +189,14 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 py={0.5}
                 rounded
                 transition="colors"
-                color={myVote === "upvote" ? "emerald-400" : "bpim-muted"}
+                tone={myVote === "upvote" ? "success" : "muted"}
                 _hover={{
                   color: myVote === "upvote" ? undefined : "bpim-text",
                 }}
                 _disabled={{ opacity: 40, cursor: "not-allowed" }}
               >
                 <Box as={ThumbsUp} h={3} w={3} />
-                <Text tabularNums>{upvoteCount}</Text>
+                <Text numeric>{upvoteCount}</Text>
               </Flex>
               <Flex
                 as="button"
@@ -222,14 +208,14 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 py={0.5}
                 rounded
                 transition="colors"
-                color={myVote === "downvote" ? "rose-400" : "bpim-muted"}
+                tone={myVote === "downvote" ? "danger" : "muted"}
                 _hover={{
                   color: myVote === "downvote" ? undefined : "bpim-text",
                 }}
                 _disabled={{ opacity: 40, cursor: "not-allowed" }}
               >
                 <Box as={ThumbsDown} h={3} w={3} />
-                <Text tabularNums>{downvoteCount}</Text>
+                <Text numeric>{downvoteCount}</Text>
               </Flex>
             </Flex>
           </Flex>
@@ -237,9 +223,9 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
             <span>
               {t("tickets.singleBpi")}{" "}
               <Text
-                fontFamily="mono"
-                fontWeight="bold"
-                color={bpiGapPositive ? "amber-400" : "bpim-text"}
+                textStyle="strong"
+                numeric
+                tone={bpiGapPositive ? "warning" : "default"}
               >
                 {song.bpi.toFixed(2)}
               </Text>

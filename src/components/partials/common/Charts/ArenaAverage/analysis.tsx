@@ -57,8 +57,8 @@ const ArenaAnalysis = ({
           align="center"
           justify="center"
           py={20}
-          fontSize="sm"
-          color="bpim-muted"
+          textStyle="lead"
+          tone="muted"
         >
           {t("arenaAnalysis.noData")}
         </Flex>

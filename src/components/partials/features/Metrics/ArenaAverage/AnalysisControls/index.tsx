@@ -37,7 +37,7 @@ const AnalysisControls = ({
       <DashCard>
         <Grid cols={{ base: 1, sm: 3 }} gap={4}>
           <Flex direction="col" gap={2}>
-            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+            <Text textStyle="label" tone="muted" px={1}>
               Version
             </Text>
             <Select value={version} onValueChange={onVersionChange}>
@@ -46,8 +46,8 @@ const AnalysisControls = ({
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                fontSize="xs"
-                color="bpim-text"
+                textStyle="body"
+                tone="default"
                 _focus={{ ringColor: "blue-500" }}
               >
                 <SelectTrigger>
@@ -57,7 +57,7 @@ const AnalysisControls = ({
               <Box asChild borderColor="bpim-border" bg="bpim-bg">
                 <SelectContent>
                   {versionsNonDisabledCollection.map((v) => (
-                    <Box asChild key={v.value} fontSize="xs">
+                    <Box asChild key={v.value} textStyle="body">
                       <SelectItem value={v.value}>{v.label}</SelectItem>
                     </Box>
                   ))}
@@ -67,7 +67,7 @@ const AnalysisControls = ({
           </Flex>
 
           <Flex direction="col" gap={2}>
-            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+            <Text textStyle="label" tone="muted" px={1}>
               {t("page.arenaAverage.rank")}
             </Text>
             <Select value={rank} onValueChange={onRankChange}>
@@ -76,9 +76,8 @@ const AnalysisControls = ({
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="heading"
+                tone="default"
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -87,7 +86,7 @@ const AnalysisControls = ({
               <Box asChild borderColor="bpim-border" bg="bpim-bg">
                 <SelectContent>
                   {A_RANKS.map((r) => (
-                    <Box asChild key={r} fontSize="sm" fontWeight="bold">
+                    <Box asChild key={r} textStyle="heading">
                       <SelectItem value={r}>{r}</SelectItem>
                     </Box>
                   ))}
@@ -97,7 +96,7 @@ const AnalysisControls = ({
           </Flex>
 
           <Flex direction="col" gap={2}>
-            <Text fontSize="2xs" fontWeight="black" color="bpim-muted" px={1}>
+            <Text textStyle="label" tone="muted" px={1}>
               Level
             </Text>
             <Flex asChild h={9} align="center" gap={8}>
@@ -110,9 +109,8 @@ const AnalysisControls = ({
                     <Box
                       asChild
                       cursor="pointer"
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-text"
+                      textStyle="heading"
+                      tone="default"
                     >
                       <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
                     </Box>

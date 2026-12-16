@@ -35,7 +35,7 @@ const MissCountSection = ({ missCountMin, missCountMax, onChange }: Props) => {
             }
           />
         </Box>
-        <Text color="bpim-subtle">~</Text>
+        <Text tone="subtle">~</Text>
         <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
           <Input
             placeholder={t("filter.missMax")}

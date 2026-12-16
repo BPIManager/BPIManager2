@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -17,7 +17,7 @@ const FollowStats = ({
     <Flex
       justify={{ lg: "center" }}
       align="center"
-      gap={5}
+      gap={4}
       py={1}
       className={className}
     >
@@ -30,18 +30,12 @@ const FollowStats = ({
         _hover={{ opacity: 80 }}
       >
         <Link href={`/users/${userId}/following`}>
-          <Text
-            fontFamily="mono"
-            fontSize="base"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text textStyle="title" numeric tone="default">
             {follows.following}
           </Text>
           <Text
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="bodyStrong"
+            tone="muted"
             transition="colors"
             _groupHover={{ color: "bpim-text" }}
           >
@@ -59,18 +53,12 @@ const FollowStats = ({
         _hover={{ opacity: 80 }}
       >
         <Link href={`/users/${userId}/followers`}>
-          <Text
-            fontFamily="mono"
-            fontSize="base"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text textStyle="title" numeric tone="default">
             {follows.followers}
           </Text>
           <Text
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="bodyStrong"
+            tone="muted"
             transition="colors"
             _groupHover={{ color: "bpim-text" }}
           >

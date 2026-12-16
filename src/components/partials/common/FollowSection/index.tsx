@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Check, Plus, Settings2 } from "lucide-react";
@@ -39,7 +39,7 @@ const FollowSection = ({
   if (isMe) {
     return (
       <>
-        <Box asChild w="full" rounded="full" fontWeight="bold" h={9}>
+        <Box asChild w="full" rounded="full" textStyle="strong" h={9}>
           <Button
             onClick={() => setIsSettingsOpen(true)}
             variant="outline"
@@ -81,11 +81,11 @@ const FollowSection = ({
           asChild
           w="full"
           rounded="full"
-          fontWeight="bold"
+          textStyle="strong"
+          tone="inverse"
           h={9}
           transition="all"
           bg={relationship.isFollowing ? "bpim-success" : "bpim-primary"}
-          color="bpim-bg"
           _hover={{
             bg: relationship.isFollowing
               ? "bpim-success/80"
@@ -106,10 +106,10 @@ const FollowSection = ({
             asChild
             w="full"
             rounded="full"
-            fontWeight="bold"
+            textStyle="strong"
+            tone="inverse"
             h={9}
             bg="bpim-primary"
-            color="bpim-bg"
             _hover={{ bg: "bpim-primary/80" }}
           >
             <Button onClick={() => setIsLoginOpen(true)} className={className}>
@@ -129,11 +129,11 @@ const FollowSection = ({
             <Box
               asChild
               bg="bpim-primary/10"
-              color="bpim-primary"
+              textStyle="caption"
+              tone="primary"
               borderColor="bpim-border"
               px={2}
               py={0}
-              fontSize="2xs"
             >
               <Badge variant="secondary">{t("followSection.mutual")}</Badge>
             </Box>
@@ -141,11 +141,11 @@ const FollowSection = ({
             <Box
               asChild
               bg="bpim-primary/10"
-              color="bpim-primary"
+              textStyle="caption"
+              tone="primary"
               borderColor="bpim-border"
               px={2}
               py={0}
-              fontSize="2xs"
             >
               <Badge variant="secondary">{t("followSection.followedBy")}</Badge>
             </Box>

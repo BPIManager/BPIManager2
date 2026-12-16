@@ -47,37 +47,25 @@ function ContributionRow({ song }: { song: TendencySong }) {
             <Text
               w="full"
               truncate
-              fontSize="sm"
-              fontWeight="bold"
-              color={isPlayed ? "bpim-text" : "bpim-muted"}
+              textStyle="heading"
+              tone={isPlayed ? "default" : "muted"}
             >
               {title}
             </Text>
             <DifficultyBadge difficulty={difficulty} level={difficultyLevel} />
           </Flex>
-          <Text
-            textAlign="right"
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-muted"
-          >
+          <Text textAlign="right" textStyle="body" numeric tone="muted">
             {(isPlayed && bpi?.toFixed(2)) || "-"}
           </Text>
           <Text
             textAlign="right"
-            fontFamily="mono"
-            fontSize="sm"
-            fontWeight="bold"
-            color={isPlayed ? "bpim-primary" : "bpim-muted"}
+            textStyle="heading"
+            numeric
+            tone={isPlayed ? "primary" : "muted"}
           >
             {contribution.value?.toFixed(2) ?? "-"}
           </Text>
-          <Text
-            textAlign="right"
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-muted"
-          >
+          <Text textAlign="right" textStyle="body" numeric tone="muted">
             {(contribution.ratio * 100).toFixed(1)}%
           </Text>
         </Link>
@@ -101,7 +89,7 @@ function SortHeader({
       borderB
       borderColor="bpim-border"
       bg="bpim-surface-2"
-      fontSize="xs"
+      textStyle="body"
       className={ROW_GRID}
     >
       {COLUMNS.map(({ key, label }) => {
@@ -118,8 +106,8 @@ function SortHeader({
             py={3}
             transition="colors"
             justify={key !== "title" ? "end" : undefined}
-            fontWeight={isActive ? "bold" : undefined}
-            color={isActive ? "bpim-text" : "bpim-muted"}
+            textStyle={isActive ? "strong" : undefined}
+            tone={isActive ? "default" : "muted"}
             _hover={{ color: "bpim-text" }}
             _focusVisible={{
               outline: 2,
@@ -143,10 +131,10 @@ function SortHeader({
 function Part({ label, value }: { label: string; value: number }) {
   return (
     <Flex as="span" direction="col" gap={0.5}>
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {label}
       </Text>
-      <Text fontFamily="mono" fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text textStyle="heading" numeric tone="default">
         {value.toFixed(2)}
       </Text>
     </Flex>
@@ -185,13 +173,13 @@ function ContributionDialogView({
       headerExtra={
         <Flex align="end" justify="between" gap={2} pt={2}>
           <Part label="eBPI" value={totalBpi} />
-          <Text color="bpim-muted">=</Text>
+          <Text tone="muted">=</Text>
           <Part label="基準" value={BPI_FLOOR} />
-          <Text color="bpim-muted">+</Text>
+          <Text tone="muted">+</Text>
           <Part label="プレー済み" value={played} />
           {hasUnplayed && (
             <>
-              <Text color="bpim-muted">+</Text>
+              <Text tone="muted">+</Text>
               <Part
                 label="未プレー予測"
                 value={Math.max(totalBpi - BPI_FLOOR - played, 0)}

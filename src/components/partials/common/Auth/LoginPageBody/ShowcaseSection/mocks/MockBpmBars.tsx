@@ -19,7 +19,7 @@ export const MockBpmBars = () => {
       <Box asChild mb={4}>
         <CardHeader title={t("login.showcase.weakness.bpmTitle")} />
       </Box>
-      <Flex direction="col" gap={2.5}>
+      <Flex direction="col" gap={2}>
         {BPM_MOCK_DATA.map((row, i) => {
           const myColor = getBpiColorStyle(row.myBpi).bg;
           const rivalColor = getBpiColorStyle(row.rivalBpi).bg;
@@ -31,13 +31,12 @@ export const MockBpmBars = () => {
                 w={15}
                 shrink={0}
                 textAlign="right"
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-muted"
+                textStyle="label"
+                tone="muted"
               >
                 {row.label}
               </Text>
-              <Flex flex={1} direction="col" gap={0.75}>
+              <Flex flex={1} direction="col" gap={0.5}>
                 <Box
                   h={2.25}
                   roundedR="sm"
@@ -59,11 +58,7 @@ export const MockBpmBars = () => {
                 />
               </Flex>
               <Box w={10} shrink={0}>
-                <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  style={{ color: myColor }}
-                >
+                <Text textStyle="bodyStrong" style={{ color: myColor }}>
                   {row.myBpi}
                 </Text>
               </Box>

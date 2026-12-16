@@ -130,13 +130,13 @@ export const RatchetHistoryDialog = ({
               borderColor="bpim-warning"
               bg="transparent"
             />
-            <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+            <Text textStyle="bodyStrong" tone="warning">
               {rawLabel}
             </Text>
           </Flex>
           <Flex align="center" gap={1.5}>
             <Box h={0.5} w={3} bg="bpim-primary" />
-            <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+            <Text textStyle="bodyStrong" tone="primary">
               {ratchetedLabel}
             </Text>
           </Flex>
@@ -145,7 +145,7 @@ export const RatchetHistoryDialog = ({
               <Box h="full" w={1} rounded="sm" bg="bpim-success/60" />
               <Box h={1} w={1} rounded="sm" bg="bpim-danger/60" />
             </Flex>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               {rawDeltaLabel}
             </Text>
           </Flex>
@@ -157,11 +157,7 @@ export const RatchetHistoryDialog = ({
               borderStyle="dotted"
               style={{ borderColor: SKILL_COLOR }}
             />
-            <Text
-              fontSize="xs"
-              fontWeight="bold"
-              style={{ color: SKILL_COLOR }}
-            >
+            <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
               {skillLabel}
             </Text>
           </Flex>
@@ -180,15 +176,10 @@ export const RatchetHistoryDialog = ({
             px={3}
             py={2}
           >
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("dashboard.currentBpi.ratchetHistory.currentGap")}
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-danger"
-            >
+            <Text textStyle="heading" numeric tone="danger">
               {latestGap.toFixed(2)}
             </Text>
           </Flex>
@@ -204,7 +195,7 @@ export const RatchetHistoryDialog = ({
               px={3}
               py={2}
             >
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted/70">
+              <Text textStyle="label" tone="muted">
                 {t("dashboard.currentBpi.ratchetHistory.noGap")}
               </Text>
             </Flex>

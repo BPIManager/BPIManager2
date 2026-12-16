@@ -145,7 +145,7 @@ const DataLabel = (props: CustomLabelProps) => {
 
   return (
     <g>
-      <Box asChild fontSize="2xs" fontWeight="bold" fontFamily="mono">
+      <Box asChild textStyle="label" numeric>
         <text
           x={_x + _width / 2}
           y={_y - 18}
@@ -156,7 +156,7 @@ const DataLabel = (props: CustomLabelProps) => {
         </text>
       </Box>
       {!isYou && (
-        <Box asChild fontSize="2xs" fontWeight="bold" fontFamily="mono">
+        <Box asChild textStyle="label" numeric>
           <text
             x={_x + _width / 2}
             y={_y - 6}
@@ -203,7 +203,7 @@ const ChartTooltip = ({
       backdropBlur="md"
     >
       <Flex direction="col" gap={1.5}>
-        <Text as="p" fontSize="2xs" color="bpim-primary">
+        <Text as="p" textStyle="caption" tone="primary">
           {isYou
             ? `BPI: ${data.bpi.toFixed(2)}`
             : isTarget
@@ -214,10 +214,10 @@ const ChartTooltip = ({
           <Separator />
         </Box>
         <Flex direction="col" gap={0.5}>
-          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text as="p" textStyle="heading" tone="default">
             Score: {score}
           </Text>
-          <Text as="p" fontSize="2xs" color="bpim-muted">
+          <Text as="p" textStyle="caption" tone="muted">
             Rate: {rate}%
           </Text>
         </Flex>
@@ -225,9 +225,8 @@ const ChartTooltip = ({
           <Text
             as="p"
             mt={1}
-            fontSize="xs"
-            fontWeight="black"
-            color={diff > 0 ? "bpim-danger" : "bpim-success"}
+            textStyle="bodyStrong"
+            tone={diff > 0 ? "danger" : "success"}
           >
             {diff > 0 ? `あと ${diff} 点` : `${Math.abs(diff)} 点超過`}
           </Text>
@@ -236,9 +235,8 @@ const ChartTooltip = ({
           <Text
             as="p"
             mt={1}
-            fontSize="xs"
-            fontWeight="black"
-            color={refDiff >= 0 ? "bpim-success" : "bpim-danger"}
+            textStyle="bodyStrong"
+            tone={refDiff >= 0 ? "success" : "danger"}
           >
             {refLabel}: {refDiff >= 0 ? `+${refDiff}` : refDiff}
           </Text>
@@ -397,12 +395,7 @@ export const BPIChart = ({
       {legend.length > 0 && (
         <Flex wrap="wrap" gapX={3} gapY={1} px={1}>
           {legend.map((d) => (
-            <Text
-              key={d.label}
-              fontSize="2xs"
-              fontWeight="bold"
-              style={{ color: d.color }}
-            >
+            <Text key={d.label} textStyle="label" style={{ color: d.color }}>
               {d.tick} {d.name ?? d.label}
             </Text>
           ))}

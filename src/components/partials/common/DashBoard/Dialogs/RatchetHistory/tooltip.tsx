@@ -41,33 +41,27 @@ export const RatchetTooltip = ({
       p={3}
       shadow="xl"
     >
-      <Text as="p" mb={2} fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text as="p" mb={2} textStyle="label" tone="muted">
         {label}
       </Text>
       <Flex direction="col" gap={1}>
         <Flex align="center" justify="between" gap={4}>
-          <Text fontSize="xs" fontWeight="bold" color="bpim-warning">
+          <Text textStyle="bodyStrong" tone="warning">
             {rawLabel}
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-warning"
-          >
+          <Text textStyle="heading" numeric tone="warning">
             {raw.toFixed(2)}
           </Text>
         </Flex>
         {rawDelta !== 0 && (
           <Flex align="center" justify="between" gap={4}>
-            <Text fontSize="2xs" color="bpim-muted">
+            <Text textStyle="caption" tone="muted">
               {rawDeltaLabel}
             </Text>
             <Text
-              fontFamily="mono"
-              fontSize="xs"
-              fontWeight="bold"
-              color={rawDelta > 0 ? "bpim-success" : "bpim-danger"}
+              textStyle="bodyStrong"
+              numeric
+              tone={rawDelta > 0 ? "success" : "danger"}
             >
               {rawDelta > 0 ? "+" : ""}
               {rawDelta.toFixed(2)}
@@ -75,15 +69,10 @@ export const RatchetTooltip = ({
           </Flex>
         )}
         <Flex align="center" justify="between" gap={4}>
-          <Text fontSize="xs" fontWeight="bold" color="bpim-primary">
+          <Text textStyle="bodyStrong" tone="primary">
             {ratchetedLabel}
           </Text>
-          <Text
-            fontFamily="mono"
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-primary"
-          >
+          <Text textStyle="heading" numeric tone="primary">
             {ratcheted.toFixed(2)}
           </Text>
         </Flex>
@@ -91,15 +80,10 @@ export const RatchetTooltip = ({
           <>
             <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
             <Flex align="center" justify="between" gap={4}>
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 gap
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-danger"
-              >
+              <Text textStyle="bodyStrong" numeric tone="danger">
                 {gap.toFixed(2)}
               </Text>
             </Flex>
@@ -109,19 +93,10 @@ export const RatchetTooltip = ({
           <>
             <Box my={1} h="px" w="full" bg="bpim-overlay/60" />
             <Flex align="center" justify="between" gap={4}>
-              <Text
-                fontSize="xs"
-                fontWeight="bold"
-                style={{ color: SKILL_COLOR }}
-              >
+              <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
                 {skillLabel}
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="sm"
-                fontWeight="bold"
-                style={{ color: SKILL_COLOR }}
-              >
+              <Text textStyle="heading" numeric style={{ color: SKILL_COLOR }}>
                 {skill.toFixed(3)}
               </Text>
             </Flex>

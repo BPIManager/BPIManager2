@@ -24,12 +24,12 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
       gap={3}
     >
       <Flex align="start" gap={2}>
-        <Box as={Info} h={4} w={4} color="bpim-primary" shrink={0} mt={0.5} />
+        <Box as={Info} h={4} w={4} tone="primary" shrink={0} mt={0.5} />
         <Flex direction="col" gap={1}>
-          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-primary">
+          <Text as="p" textStyle="heading" tone="primary">
             {t("optimizer.coldStart.title")}
           </Text>
-          <Text as="p" fontSize="xs" color="bpim-muted" leading="snug">
+          <Text as="p" textStyle="body" tone="muted">
             {t("optimizer.coldStart.description")}
           </Text>
         </Flex>
@@ -47,10 +47,10 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
             gap={1}
           >
             <Flex align="center" justify="between">
-              <Text fontSize="xs" fontWeight="bold">
+              <Text textStyle="bodyStrong">
                 {RADAR_LABELS[advisory.category]}
               </Text>
-              <Text fontSize="xs" color="bpim-subtle">
+              <Text textStyle="body" tone="subtle">
                 {tFormat("optimizer.coldStart.playedCount", {
                   count: advisory.playedCount,
                 })}
@@ -58,10 +58,10 @@ const ColdCategoryNotice = ({ coldCategories }: ColdCategoryNoticeProps) => {
             </Flex>
             {advisory.suggestions.length > 0 && (
               <Flex direction="col" gap={0.5}>
-                <Text fontSize="xs" color="bpim-subtle">
+                <Text textStyle="body" tone="subtle">
                   {t("optimizer.coldStart.suggestionsLabel")}
                 </Text>
-                <Box as="ul" fontSize="xs" color="bpim-text" listStyle="inside">
+                <Box as="ul" textStyle="body" tone="default" listStyle="inside">
                   {advisory.suggestions.map((s) => (
                     <li key={s.songId}>
                       {s.title} [{s.difficulty}]

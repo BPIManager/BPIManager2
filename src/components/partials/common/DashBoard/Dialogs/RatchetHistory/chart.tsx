@@ -64,8 +64,8 @@ export const RatchetChart = ({
           h="full"
           align="center"
           justify="center"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
         >
           {t("common.noData")}
         </Flex>

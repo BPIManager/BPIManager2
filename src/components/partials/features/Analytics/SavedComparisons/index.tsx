@@ -79,7 +79,7 @@ const SavedComparisonsActions = ({
         rounded="full"
         borderColor="bpim-border"
         bg="bpim-surface"
-        color="bpim-text"
+        tone="default"
         _hover={{ bg: "bpim-overlay" }}
       >
         <Button
@@ -97,7 +97,7 @@ const SavedComparisonsActions = ({
         rounded="full"
         borderColor="bpim-border"
         bg="bpim-surface"
-        color="bpim-text"
+        tone="default"
         _hover={{ bg: "bpim-overlay" }}
       >
         <Button variant="outline" size="sm" onClick={() => setListOpen(true)}>

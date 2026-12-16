@@ -21,7 +21,7 @@ export function RankingVersionSelector({
 }: RankingVersionSelectorProps) {
   return (
     <Flex align="center" justify="end" gap={2}>
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         Version
       </Text>
       <Select value={version} onValueChange={onChange}>
@@ -31,14 +31,14 @@ export function RankingVersionSelector({
           w={36}
           borderColor="bpim-border"
           bg="bpim-bg"
-          color="bpim-text"
-          fontSize="xs"
+          textStyle="body"
+          tone="default"
         >
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+        <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
           <SelectContent>
             {versionsNonDisabledCollection.map((v) => (
               <SelectItem key={v.value} value={v.value}>
@@ -70,21 +70,16 @@ export function RankingSelfRankCard({
       p={3}
     >
       <Flex align="center" justify="between">
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           全 {totalCount} 人中
         </Text>
         <Box textAlign="right">
-          <Text fontSize="xs" color="bpim-muted">
+          <Text textStyle="body" tone="muted">
             あなたの順位
           </Text>
-          <Box
-            fontFamily="mono"
-            fontSize="lg"
-            fontWeight="bold"
-            color="bpim-text"
-          >
-            <Text color="bpim-primary">{selfRank}</Text>
-            <Text ml={0.5} fontSize="xs">
+          <Box textStyle="title" numeric tone="default">
+            <Text tone="primary">{selfRank}</Text>
+            <Text ml={0.5} textStyle="body">
               位
             </Text>
           </Box>

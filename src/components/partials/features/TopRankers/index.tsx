@@ -90,8 +90,8 @@ const TopRankersContent = ({
       <Text
         as="p"
         textAlign="center"
-        fontSize="sm"
-        color="bpim-muted"
+        textStyle="lead"
+        tone="muted"
         className={sectionClass}
       >
         {t("topRankers.noIidxId")}
@@ -107,9 +107,8 @@ const TopRankersContent = ({
           mb={3}
           align="center"
           gap={1.5}
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="heading"
+          tone="default"
         >
           {t("topRankers.summary.title")}
           <TooltipProvider>
@@ -119,7 +118,7 @@ const TopRankersContent = ({
                   as="button"
                   type="button"
                   aria-label={t("topRankers.help.source")}
-                  color="bpim-muted"
+                  tone="muted"
                   transition="colors"
                   duration={200}
                   _hover={{ color: "bpim-text" }}
@@ -134,7 +133,6 @@ const TopRankersContent = ({
                 align="start"
                 gap={1.5}
                 textAlign="left"
-                fontWeight="normal"
               >
                 <TooltipContent side="bottom">
                   {(
@@ -174,12 +172,7 @@ const TopRankersContent = ({
       >
         <Grid cols={{ base: 1, sm: 2 }} gap={3}>
           <Flex minW={0} direction="col" gap={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               {t("topRankers.version.label")}
             </Text>
             <Select value={version} onValueChange={handleVersionChange}>
@@ -198,12 +191,7 @@ const TopRankersContent = ({
             </Select>
           </Flex>
           <Flex minW={0} direction="col" gap={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               {t("topRankers.area.label")}
             </Text>
             <Select

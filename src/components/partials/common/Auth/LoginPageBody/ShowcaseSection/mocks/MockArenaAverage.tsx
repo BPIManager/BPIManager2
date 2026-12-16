@@ -41,9 +41,8 @@ export const MockArenaAverage = () => {
                     bg="bpim-bg"
                     px={2}
                     py={2}
-                    fontSize="2xs"
-                    fontWeight="black"
-                    color="bpim-muted"
+                    textStyle="label"
+                    tone="muted"
                   >
                     <TableHead>{t("arenaAverage.songTitle")}</TableHead>
                   </Box>
@@ -54,9 +53,8 @@ export const MockArenaAverage = () => {
                       px={1}
                       py={2}
                       textAlign="center"
-                      fontSize="2xs"
-                      fontWeight="black"
-                      color="bpim-muted"
+                      textStyle="label"
+                      tone="muted"
                     >
                       <TableHead>{rank}</TableHead>
                     </Box>
@@ -69,9 +67,8 @@ export const MockArenaAverage = () => {
                     px={2}
                     py={2}
                     textAlign="center"
-                    fontSize="2xs"
-                    fontWeight="black"
-                    color="bpim-primary"
+                    textStyle="label"
+                    tone="primary"
                   >
                     <TableHead>{t("login.showcase.arena.myScore")}</TableHead>
                   </Box>
@@ -95,17 +92,12 @@ export const MockArenaAverage = () => {
                           <Flex direction="col" gap={0.5}>
                             <Text
                               truncate
-                              fontSize="xs"
-                              fontWeight="bold"
-                              color="bpim-text"
+                              textStyle="bodyStrong"
+                              tone="default"
                             >
                               {row.title}
                             </Text>
-                            <Text
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              color="bpim-muted"
-                            >
+                            <Text textStyle="label" tone="muted">
                               {row.difficulty}
                             </Text>
                           </Flex>
@@ -127,20 +119,10 @@ export const MockArenaAverage = () => {
                               className={cn(rankInfo.bg, rankInfo.text)}
                             >
                               <Flex direction="col" align="center" gap={0}>
-                                <Text
-                                  fontFamily="mono"
-                                  fontSize="xs"
-                                  fontWeight="black"
-                                  leading="tight"
-                                >
+                                <Text textStyle="bodyStrong" numeric>
                                   {avgScore}
                                 </Text>
-                                <Text
-                                  fontFamily="mono"
-                                  fontSize="2xs"
-                                  fontWeight="bold"
-                                  opacity={70}
-                                >
+                                <Text textStyle="label" numeric opacity={70}>
                                   {rate.toFixed(1)}%
                                 </Text>
                               </Flex>
@@ -160,20 +142,10 @@ export const MockArenaAverage = () => {
                           className={cn(myRankInfo.bg, myRankInfo.text)}
                         >
                           <Flex direction="col" align="center" gap={0}>
-                            <Text
-                              fontFamily="mono"
-                              fontSize="xs"
-                              fontWeight="black"
-                              leading="tight"
-                            >
+                            <Text textStyle="bodyStrong" numeric>
                               {row.you}
                             </Text>
-                            <Text
-                              fontFamily="mono"
-                              fontSize="2xs"
-                              fontWeight="bold"
-                              opacity={70}
-                            >
+                            <Text textStyle="label" numeric opacity={70}>
                               {myRate.toFixed(1)}%
                             </Text>
                           </Flex>

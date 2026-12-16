@@ -106,7 +106,7 @@ const SongDetailModalView = ({
       title={
         <>
           {song.title}
-          <Text fontFamily="mono" color="bpim-muted">
+          <Text numeric tone="muted">
             [{song.difficulty.charAt(0)}]
           </Text>
         </>
@@ -145,9 +145,8 @@ const SongDetailModalView = ({
               align="center"
               justify="center"
               gap={1}
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="label"
+              tone="muted"
             >
               EX Score
               {edit.canEdit && !edit.isEditing && (
@@ -155,7 +154,7 @@ const SongDetailModalView = ({
                   as="button"
                   type="button"
                   onClick={edit.onStartEditing}
-                  color="bpim-muted"
+                  tone="muted"
                   _hover={{ color: "bpim-primary" }}
                   aria-label={t("songDetail.editExScore")}
                 >
@@ -164,13 +163,7 @@ const SongDetailModalView = ({
               )}
             </Flex>
             {edit.isEditing ? (
-              <Box
-                asChild
-                h={8}
-                fontFamily="mono"
-                fontSize="lg"
-                fontWeight="black"
-              >
+              <Box asChild h={8} textStyle="title" numeric>
                 <Input
                   type="number"
                   autoFocus
@@ -191,11 +184,9 @@ const SongDetailModalView = ({
               </Box>
             ) : (
               <Text
-                fontFamily="mono"
-                fontSize="lg"
-                fontWeight="black"
-                color="bpim-text"
-                leading="none"
+                textStyle="title"
+                numeric
+                tone="default"
                 cursor={edit.canEdit ? "pointer" : undefined}
                 _hover={{ color: edit.canEdit ? "bpim-primary" : undefined }}
                 onClick={edit.onStartEditing}
@@ -203,37 +194,24 @@ const SongDetailModalView = ({
                 {displayEx}
               </Text>
             )}
-            <Text
-              mt={1}
-              fontFamily="mono"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text mt={1} textStyle="label" numeric tone="muted">
               {((displayEx / maxScore) * 100).toFixed(2)}%
             </Text>
           </Flex>
 
           {fullSong ? (
             <Flex direction="col" gap={1} borderX borderColor="bpim-border">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 BPI
               </Text>
               <Text
-                fontFamily="mono"
-                fontSize="lg"
-                fontWeight="black"
-                leading="none"
-                color={edit.isEditing ? "bpim-success" : "bpim-primary"}
+                textStyle="title"
+                numeric
+                tone={edit.isEditing ? "success" : "primary"}
               >
                 {draftBpi != null ? draftBpi.toFixed(2) : "-"}
               </Text>
-              <Text
-                mt={1}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-primary/60"
-              >
+              <Text mt={1} textStyle="label" tone="primary">
                 {draftBpi != null
                   ? tFormat("songDetail.bpiToNext", {
                       next: bpiInfo.next,
@@ -244,20 +222,18 @@ const SongDetailModalView = ({
             </Flex>
           ) : (
             <Flex direction="col" gap={1} borderX borderColor="bpim-border">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 Miss Count
               </Text>
               <Text
-                fontFamily="mono"
-                fontSize="lg"
-                fontWeight="black"
-                leading="none"
-                color={
+                textStyle="title"
+                numeric
+                tone={
                   song.missCount === 0
-                    ? "bpim-success"
+                    ? "success"
                     : song.missCount !== null
-                      ? "bpim-danger"
-                      : "bpim-subtle"
+                      ? "danger"
+                      : "subtle"
                 }
               >
                 {song.missCount !== null ? song.missCount : "---"}
@@ -266,26 +242,15 @@ const SongDetailModalView = ({
           )}
 
           <Flex direction="col" gap={1}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               DJ Rank
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="lg"
-              fontWeight="black"
-              color="yellow-500"
-              leading="none"
-            >
+            <Text textStyle="title" numeric tone="warning">
               {rankInfo.label === "MAX-"
                 ? `MAX - ${maxScore - displayEx}`
                 : `${rankInfo.label} + ${rankInfo.surplus}`}
             </Text>
-            <Text
-              mt={1}
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-danger/80"
-            >
+            <Text mt={1} textStyle="label" tone="danger">
               {tFormat("songDetail.untilRank", {
                 label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
               })}{" "}

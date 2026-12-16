@@ -104,7 +104,7 @@ export default function LoopVideo({
         border
         borderColor="bpim-border"
         bg="bpim-overlay/80"
-        color="bpim-text"
+        tone="default"
         backdropBlur="md"
         transition="colors"
         _hover={{ bg: "bpim-overlay" }}

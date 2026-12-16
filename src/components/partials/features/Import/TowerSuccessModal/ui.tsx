@@ -39,8 +39,8 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
             asChild
             w="full"
             bg="bpim-primary"
-            fontWeight="black"
-            color="bpim-text"
+            textStyle="strong"
+            tone="default"
             transition="all"
             _hover={{ bg: "bpim-primary" }}
             _active={{ scale: 95 }}
@@ -50,7 +50,7 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
             </Button>
           </Box>
 
-          <Box asChild color="bpim-muted" _hover={{ color: "bpim-text" }}>
+          <Box asChild tone="muted" _hover={{ color: "bpim-text" }}>
             <Button variant="ghost" onClick={onClose}>
               {t("common.close")}
             </Button>
@@ -68,39 +68,25 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
         borderColor="bpim-border/50"
         my={2}
       >
-        <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
+        <Text textStyle="label" tone="muted">
           {t("import.towerSuccess.notesImported")}
         </Text>
 
         <Flex align="center" justify="center" gap={8}>
           <Flex direction="col" align="center" gap={1}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-subtle">
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("import.towerSuccess.keys")}
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="3xl"
-              fontWeight="black"
-              color="bpim-text"
-              tabularNums
-              leading="none"
-            >
+            <Text textStyle="hero" numeric tone="default">
               +{result.addedKeyCount.toLocaleString()}
             </Text>
           </Flex>
 
           <Flex direction="col" align="center" gap={1}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-subtle">
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("import.towerSuccess.scratch")}
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="3xl"
-              fontWeight="black"
-              color="bpim-text"
-              tabularNums
-              leading="none"
-            >
+            <Text textStyle="hero" numeric tone="default">
               +{result.addedScratchCount.toLocaleString()}
             </Text>
           </Flex>

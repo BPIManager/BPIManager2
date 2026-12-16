@@ -41,12 +41,10 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
             <>
               <DrawerHandle />
               <DrawerHeader row>
-                <Box asChild minW={0} flex={1} truncate fontWeight="bold">
+                <Box asChild minW={0} flex={1} truncate textStyle="strong">
                   <DrawerTitle>
                     {target.title}{" "}
-                    <Text color="bpim-muted">
-                      [{target.difficulty.charAt(0)}]
-                    </Text>
+                    <Text tone="muted">[{target.difficulty.charAt(0)}]</Text>
                   </DrawerTitle>
                 </Box>
                 <Box asChild srOnly>
@@ -55,13 +53,7 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
                   </DrawerDescription>
                 </Box>
                 {shownTicket && (
-                  <Text
-                    shrink={0}
-                    fontFamily="mono"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text shrink={0} textStyle="heading" numeric tone="default">
                     {shownTicket}
                   </Text>
                 )}
@@ -72,9 +64,8 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
                     rounded="md"
                     px={2}
                     py={1}
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-primary"
+                    textStyle="bodyStrong"
+                    tone="primary"
                     transition="colors"
                     _hover={{ bg: "bpim-primary/10" }}
                     _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}

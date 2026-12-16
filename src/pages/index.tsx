@@ -138,7 +138,7 @@ export default function DashboardPage() {
               asChild
               align="center"
               gap={1.5}
-              color="bpim-muted"
+              tone="muted"
               _hover={{ color: "bpim-text" }}
             >
               <Button

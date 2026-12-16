@@ -58,18 +58,18 @@ const NotificationRequestItem = ({
       </Box>
 
       <Flex minW={0} flex={1} direction="col" gap={1}>
-        <Text fontSize="2xs" color="bpim-muted">
+        <Text textStyle="caption" tone="muted">
           {dayjs(request.createdAt).fromNow()}
         </Text>
-        <Box fontSize="sm" leading="snug" color="bpim-text">
-          <Text fontWeight="bold" color="bpim-text">
+        <Box textStyle="lead" tone="default">
+          <Text textStyle="strong" tone="default">
             {request.requesterName}
           </Text>
           {request.kind === "legacy"
             ? t("notifications.requests.legacyMsg")
             : t("notifications.requests.msg")}
           {request.kind === "legacy" && (
-            <Box asChild ml={2} h={4} px={1.5} fontSize="2xs" fontWeight="bold">
+            <Box asChild ml={2} h={4} px={1.5} textStyle="label">
               <Badge variant="secondary">
                 {t("notifications.requests.legacyBadge")}
               </Badge>
@@ -77,7 +77,7 @@ const NotificationRequestItem = ({
           )}
         </Box>
         <Flex mt={1} gap={2}>
-          <Box asChild h={7} px={3} fontSize="xs">
+          <Box asChild h={7} px={3} textStyle="body">
             <Button
               size="sm"
               disabled={isUpdating}
@@ -86,7 +86,7 @@ const NotificationRequestItem = ({
               {t("notifications.requests.approve")}
             </Button>
           </Box>
-          <Box asChild h={7} px={3} fontSize="xs">
+          <Box asChild h={7} px={3} textStyle="body">
             <Button
               size="sm"
               variant="outline"

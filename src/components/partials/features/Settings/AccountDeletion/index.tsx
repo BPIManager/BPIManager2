@@ -37,14 +37,14 @@ export default function AccountDeletionUi() {
         justify={{ md: "between" }}
       >
         <Flex direction="col" gap={1}>
-          <Flex align="center" gap={2} color="bpim-danger">
+          <Flex align="center" gap={2} tone="danger">
             <Box as={BadgeX} h={4} w={4} />
-            <Text fontWeight="bold">{t("settings.deletion.title")}</Text>
+            <Text textStyle="strong">{t("settings.deletion.title")}</Text>
           </Flex>
-          <Text as="p" fontSize="sm" color="bpim-muted">
+          <Text as="p" textStyle="lead" tone="muted">
             {t("settings.deletion.desc")}
           </Text>
-          <Text as="p" fontSize="2xs" color="bpim-muted" italic>
+          <Text as="p" textStyle="caption" tone="muted" italic>
             {t("settings.deletion.irreversible")}
           </Text>
         </Flex>
@@ -67,11 +67,11 @@ export default function AccountDeletionUi() {
         confirmLabel={t("common.delete")}
         description={
           <Flex direction="col" gap={4}>
-            <Flex direction="col" gap={2} fontSize="sm" color="bpim-muted">
+            <Flex direction="col" gap={2} textStyle="lead" tone="muted">
               <span>{t("settings.deletion.warning")}</span>
               <span>
                 {t("settings.deletion.confirmPrompt")}
-                <Text as="strong" color="bpim-text" fontFamily="mono">
+                <Text as="strong" numeric tone="default">
                   {userName}
                 </Text>
                 {t("settings.deletion.confirmPromptSuffix")}

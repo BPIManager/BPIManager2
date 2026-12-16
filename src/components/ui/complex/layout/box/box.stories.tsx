@@ -4,6 +4,12 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import {
+  TEXT_STYLES,
+  TONES,
+  type TextStyle,
+  type Tone,
+} from "@/components/ui/complex/layout/box/typography";
 
 const meta = {
   title: "Layout/Box",
@@ -86,5 +92,34 @@ export const AsChild: Story = {
     >
       <a href="#as-child">リンクにクラスを渡す</a>
     </Box>
+  ),
+};
+
+/** 画面側の文字は textStyle（役割）と tone（色の意味）で選ぶ（決定記録 0018） */
+export const Typography: Story = {
+  render: () => (
+    <Flex direction="col" gap={6}>
+      <Flex direction="col" gap={2}>
+        {(Object.keys(TEXT_STYLES) as TextStyle[]).map((s) => (
+          <Flex key={s} align="baseline" gap={4}>
+            <Box w={24} shrink={0}>
+              <Text textStyle="caption" tone="muted">
+                {s}
+              </Text>
+            </Box>
+            <Text textStyle={s} tone="default">
+              総合BPI 34.12
+            </Text>
+          </Flex>
+        ))}
+      </Flex>
+      <Flex wrap="wrap" gap={4}>
+        {(Object.keys(TONES) as Tone[]).map((t) => (
+          <Text key={t} textStyle="bodyStrong" tone={t}>
+            {t}
+          </Text>
+        ))}
+      </Flex>
+    </Flex>
   ),
 };

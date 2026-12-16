@@ -72,23 +72,17 @@ const LoginSection = () => {
         _hover={{ brightness: 95 }}
         _active={{ scale: "[0.98]" }}
       >
-        <Box asChild h={5} w={5} shrink={0} color="gray-500">
+        <Box asChild h={5} w={5} shrink={0} tone="muted">
           <GoogleIcon />
         </Box>
-        <Text
-          flex={1}
-          textAlign="left"
-          fontSize="sm"
-          fontWeight="bold"
-          color="gray-800"
-        >
+        <Text flex={1} textAlign="left" textStyle="heading" tone="muted">
           {t("login.btnGoogle")}
         </Text>
         <Box
           as={ChevronRight}
           h={4}
           w={4}
-          color="gray-400"
+          tone="muted"
           opacity={0}
           transition="opacity"
           _groupHover={{ opacity: 100 }}
@@ -97,7 +91,7 @@ const LoginSection = () => {
 
       <Flex my={4} align="center" gap={3}>
         <Box flex={1} borderT borderColor="bpim-border" />
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted/50">
+        <Text textStyle="bodyStrong" tone="subtle">
           {t("login.or")}
         </Text>
         <Box flex={1} borderT borderColor="bpim-border" />
@@ -111,7 +105,7 @@ const LoginSection = () => {
           h={12}
           align="center"
           justify="center"
-          gap={2.5}
+          gap={2}
           rounded="xl"
           border
           borderColor="bpim-border"
@@ -122,10 +116,10 @@ const LoginSection = () => {
           _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
           _active={{ scale: "[0.98]" }}
         >
-          <Box asChild h={4} w={4} color="bpim-text">
+          <Box asChild h={4} w={4} tone="default">
             <XProviderIcon />
           </Box>
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text textStyle="heading" tone="default">
             X
           </Text>
         </Flex>
@@ -136,7 +130,7 @@ const LoginSection = () => {
           h={12}
           align="center"
           justify="center"
-          gap={2.5}
+          gap={2}
           rounded="xl"
           border
           borderColor="[#00B900]/30"
@@ -147,10 +141,10 @@ const LoginSection = () => {
           _hover={{ borderColor: "[#00B900]/50", bg: "[#00B900]/10" }}
           _active={{ scale: "[0.98]" }}
         >
-          <Box asChild h={4} w={4} fontSize="[#4ade80]">
+          <Box asChild h={4} w={4} tone="success">
             <LineProviderIcon />
           </Box>
-          <Text fontSize="[#4ade80]" fontWeight="bold">
+          <Text textStyle="strong" tone="success">
             LINE
           </Text>
         </Flex>
@@ -162,7 +156,7 @@ const LoginSection = () => {
           h={12}
           align="center"
           justify="center"
-          gap={2.5}
+          gap={2}
           rounded="xl"
           border
           borderColor="bpim-border"
@@ -173,8 +167,8 @@ const LoginSection = () => {
           _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
           _active={{ scale: "[0.98]" }}
         >
-          <Box as={Mail} h={4} w={4} color="bpim-text" />
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Box as={Mail} h={4} w={4} tone="default" />
+          <Text textStyle="heading" tone="default">
             {t("login.btnEmail")}
           </Text>
         </Flex>
@@ -190,9 +184,9 @@ const LoginSection = () => {
         as="p"
         mt={5}
         textAlign="center"
-        fontSize="xs"
-        leading="relaxed"
-        color="bpim-muted/60"
+        textStyle="body"
+        prose
+        tone="muted"
       >
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
         <Box

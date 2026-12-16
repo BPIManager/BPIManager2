@@ -141,8 +141,7 @@ export default function MonthlyReviewPage() {
         rounded="full"
         px={3}
         py={2}
-        fontSize="xs"
-        fontWeight="bold"
+        textStyle="bodyStrong"
         backdropBlur="sm"
         transition="colors"
         _hover={{ bg: "white/10" }}
@@ -163,8 +162,7 @@ export default function MonthlyReviewPage() {
           rounded="full"
           px={3}
           py={2}
-          fontSize="xs"
-          fontWeight="bold"
+          textStyle="bodyStrong"
           backdropBlur="sm"
           transition="colors"
           _hover={{ bg: "white/10" }}

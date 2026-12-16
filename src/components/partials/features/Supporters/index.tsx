@@ -25,7 +25,7 @@ const SupportersPage = () => {
       />
 
       <PageContainer>
-        <Flex direction="col" gap={16}>
+        <Flex direction="col" gap={8}>
           <WhySection />
           <DonationSection />
           <SupportersListSection {...supporters} />

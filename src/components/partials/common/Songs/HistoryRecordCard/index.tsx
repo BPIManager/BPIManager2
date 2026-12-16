@@ -28,12 +28,7 @@ const UseOptionField = ({
 }) => {
   if (!onChange)
     return value ? (
-      <Text
-        fontFamily="mono"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
-      >
+      <Text textStyle="label" numeric tone="muted">
         {value}
       </Text>
     ) : null;
@@ -47,25 +42,17 @@ const UseOptionField = ({
       value={value ?? UNSET}
       onValueChange={(v) => onChange(v === UNSET ? null : v)}
     >
-      <Box
-        asChild
-        h={5}
-        w={24}
-        px={1.5}
-        py={0}
-        fontSize="2xs"
-        fontWeight="bold"
-      >
+      <Box asChild h={5} w={24} px={1.5} py={0} textStyle="label">
         <SelectTrigger aria-label="使用オプション">
           <SelectValue />
         </SelectTrigger>
       </Box>
       <SelectContent>
-        <Box asChild fontSize="xs" color="bpim-muted">
+        <Box asChild textStyle="body" tone="muted">
           <SelectItem value={UNSET}>オプション未設定</SelectItem>
         </Box>
         {choices.map((c) => (
-          <Box asChild key={c} fontSize="xs">
+          <Box asChild key={c} textStyle="body">
             <SelectItem value={c}>{c}</SelectItem>
           </Box>
         ))}
@@ -117,9 +104,9 @@ const HistoryRecordCard = ({
       _hover={{ bg: "bpim-overlay" }}
     >
       <Flex align="center" justify="between">
-        <Flex align="center" gap={1.5} color="bpim-muted">
+        <Flex align="center" gap={1.5} tone="muted">
           <Box as={Calendar} h={3} w={3} />
-          <Text fontFamily="mono" fontSize="2xs" fontWeight="bold">
+          <Text textStyle="label" numeric>
             {dayjs(record.lastPlayed).tz().format("YYYY/MM/DD HH:mm")}
           </Text>
           <UseOptionField
@@ -133,11 +120,10 @@ const HistoryRecordCard = ({
               asChild
               h={4}
               bg="green-500/10"
-              color="bpim-success"
+              textStyle="label"
+              tone="success"
               borderColor="green-500/20"
               px={1.5}
-              fontSize="2xs"
-              fontWeight="bold"
             >
               <Badge variant="secondary">
                 <Box as={TrendingUp} mr={0.5} h={2.5} w={2.5} />+{scoreDiff}
@@ -150,8 +136,7 @@ const HistoryRecordCard = ({
               h={4}
               bg="bpim-warning"
               px={1.5}
-              fontSize="2xs"
-              fontWeight="black"
+              textStyle="label"
               borderStyle="none"
             >
               <Badge>
@@ -165,43 +150,21 @@ const HistoryRecordCard = ({
 
       <Flex align="end" justify="between">
         <Flex direction="col" gap={0}>
-          <Text
-            fontFamily="mono"
-            fontSize="lg"
-            fontWeight="black"
-            leading="none"
-            className={scoreColor}
-          >
+          <Text textStyle="title" numeric className={scoreColor}>
             {record.exScore}
           </Text>
           {notes != null ? (
-            <Text
-              fontFamily="mono"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-              mt={0.5}
-            >
+            <Text textStyle="label" numeric tone="muted" mt={0.5}>
               {((record.exScore / (notes * 2)) * 100).toFixed(1)}%{"  "}
               {record.clearState || "NO PLAY"}
             </Text>
           ) : (
-            <Text
-              fontFamily="mono"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" numeric tone="muted">
               BPI: {(record.bpi || -15).toFixed(2)}
             </Text>
           )}
           {maxScore != null && maxScore > 0 && (
-            <Text
-              fontFamily="mono"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" numeric tone="muted">
               {djRankText("current", record.exScore, maxScore)} /{" "}
               {djRankText("next", record.exScore, maxScore)}
             </Text>
@@ -212,14 +175,11 @@ const HistoryRecordCard = ({
           {notes != null ? (
             record.missCount !== null && (
               <Flex align="center" gap={1}>
-                <Box as={AlertCircle} h={2.5} w={2.5} color="bpim-danger" />
+                <Box as={AlertCircle} h={2.5} w={2.5} tone="danger" />
                 <Text
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color={
-                    record.missCount === 0 ? "bpim-success" : "bpim-danger"
-                  }
+                  textStyle="bodyStrong"
+                  numeric
+                  tone={record.missCount === 0 ? "success" : "danger"}
                 >
                   MISS: {record.missCount}
                 </Text>
@@ -227,16 +187,11 @@ const HistoryRecordCard = ({
             )
           ) : (
             <>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-text">
+              <Text textStyle="label" tone="default">
                 {record.clearState || "NO PLAY"}
               </Text>
               {record.missCount !== null && (
-                <Text
-                  fontFamily="mono"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-danger/80"
-                >
+                <Text textStyle="label" numeric tone="danger">
                   MISS: {record.missCount}
                 </Text>
               )}

@@ -25,14 +25,13 @@ const StepCard = ({ step, title, children }: StepCardProps) => (
             justify="center"
             rounded="full"
             bg="bpim-primary"
-            fontSize="xs"
-            fontWeight="black"
-            color="white"
+            textStyle="bodyStrong"
+            tone="onAccent"
           >
             {step}
           </Flex>
         )}
-        <Box fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Box textStyle="heading" tone="default">
           {title}
         </Box>
       </Flex>

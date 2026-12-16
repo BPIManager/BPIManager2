@@ -73,26 +73,19 @@ const ListMultiSelect = ({
           justify="between"
           borderColor="bpim-border"
           bg="bpim-bg/20"
-          fontSize="xs"
-          fontWeight="normal"
-          color="bpim-text"
+          textStyle="body"
+          tone="default"
         >
           <Button type="button" variant="outline" size="sm" disabled={disabled}>
             <Text truncate>{label}</Text>
-            <Box
-              as={ChevronDown}
-              h={3.5}
-              w={3.5}
-              shrink={0}
-              color="bpim-muted"
-            />
+            <Box as={ChevronDown} h={3.5} w={3.5} shrink={0} tone="muted" />
           </Button>
         </Box>
       </PopoverTrigger>
       <Box asChild w={48} borderColor="bpim-border" bg="bpim-bg" p={1}>
         <PopoverContent align="end">
           {lists.length === 0 ? (
-            <Box px={2} py={1.5} fontSize="xs" color="bpim-muted">
+            <Box px={2} py={1.5} textStyle="body" tone="muted">
               {t("rivals.list.empty")}
             </Box>
           ) : (
@@ -112,8 +105,8 @@ const ListMultiSelect = ({
                     px={2}
                     py={1.5}
                     textAlign="left"
-                    fontSize="xs"
-                    color="bpim-text"
+                    textStyle="body"
+                    tone="default"
                     _hover={{ bg: "bpim-overlay" }}
                   >
                     <Box asChild pointerEvents="none">
@@ -133,7 +126,7 @@ const ListMultiSelect = ({
           )}
 
           <Flex align="center" gap={1.5} p={1}>
-            <Box asChild h={7} fontSize="xs">
+            <Box asChild h={7} textStyle="body">
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}

@@ -50,7 +50,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
             rounded="full"
             borderColor="bpim-border"
             bg={since === opt.value ? "bpim-primary" : "transparent"}
-            color={since === opt.value ? undefined : "bpim-muted"}
+            tone={since === opt.value ? undefined : "muted"}
           >
             <Button
               size="xs"
@@ -76,7 +76,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
           rounded="full"
           borderColor="bpim-border"
           bg={isCustomActive ? "bpim-primary" : "transparent"}
-          color={isCustomActive ? undefined : "bpim-muted"}
+          tone={isCustomActive ? undefined : "muted"}
         >
           <Button
             size="xs"
@@ -99,7 +99,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
         <Flex direction="col" gap={3} rounded="lg" bg="bpim-surface-2/60" p={3}>
           <Grid cols="[1fr_auto_1fr]" align="end" gap={2}>
             <Flex direction="col" gap={1.5}>
-              <Box asChild fontSize="2xs" color="bpim-muted">
+              <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.startDate")}</Label>
               </Box>
               <Box
@@ -107,7 +107,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
                 h={8}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                fontSize="xs"
+                textStyle="body"
                 scheme="dark"
               >
                 <Input
@@ -117,11 +117,11 @@ const DateSection = ({ since, until, onChange }: Props) => {
                 />
               </Box>
             </Flex>
-            <Text mb={2} color="bpim-subtle" fontSize="xs">
+            <Text mb={2} textStyle="body" tone="subtle">
               ~
             </Text>
             <Flex direction="col" gap={1.5}>
-              <Box asChild fontSize="2xs" color="bpim-muted">
+              <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.endDate")}</Label>
               </Box>
               <Box
@@ -129,7 +129,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
                 h={8}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                fontSize="xs"
+                textStyle="body"
                 scheme="dark"
               >
                 <Input

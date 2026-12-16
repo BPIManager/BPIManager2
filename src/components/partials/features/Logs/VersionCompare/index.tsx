@@ -132,7 +132,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
     return (
       <Flex direction="col" align="center" gap={4} py={12}>
         <NoDataAlert />
-        <Text as="p" fontSize="sm" color="bpim-muted" textAlign="center">
+        <Text as="p" textStyle="lead" tone="muted" textAlign="center">
           比較可能な前作データが見つかりませんでした
         </Text>
       </Flex>
@@ -148,22 +148,14 @@ const VersionCompareContent = ({ userId, version }: Props) => {
     <Flex direction="col" gap={6} w="full">
       <Flex asChild align="center" gap={3} p={4}>
         <DashCard>
-          <Box
-            as={ArrowRightLeft}
-            h={5}
-            w={5}
-            color="bpim-primary"
-            shrink={0}
-          />
+          <Box as={ArrowRightLeft} h={5} w={5} tone="primary" shrink={0} />
           <div>
-            <Text as="p" fontSize="xs" color="bpim-muted" fontWeight="bold">
+            <Text as="p" textStyle="bodyStrong" tone="muted">
               バージョン比較
             </Text>
-            <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text as="p" textStyle="heading" tone="default">
               {getVersionNameFromNumber(data.currentVersion)}{" "}
-              <Text color="bpim-muted" fontWeight="normal">
-                vs
-              </Text>{" "}
+              <Text tone="muted">vs</Text>{" "}
               {data.compareVersionLabel ??
                 getVersionNameFromNumber(data.compareVersion)}
             </Text>

@@ -73,12 +73,7 @@ function ElementPicker({
                   align="start"
                   gap={1}
                 >
-                  <Text
-                    fontSize="sm"
-                    leading="tight"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text textStyle="heading" tone="default">
                     {ELEMENT_LABELS[e.element]}
                   </Text>
                   <VerdictBadge verdict={e.verdict} />

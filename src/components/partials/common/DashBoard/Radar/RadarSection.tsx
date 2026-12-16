@@ -149,7 +149,7 @@ const RadarSection = ({
                   borderColor: showListAction ? "bpim-border" : undefined,
                 }}
               >
-                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                <Text textStyle="bodyStrong" tone="default">
                   {key}
                 </Text>
 
@@ -166,10 +166,9 @@ const RadarSection = ({
                       bg="orange-500/10"
                       px={2}
                       py={0.5}
-                      fontFamily="mono"
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-warning"
+                      textStyle="heading"
+                      numeric
+                      tone="warning"
                     >
                       {rivalBpi.toFixed(2)}
                     </Flex>
@@ -183,10 +182,9 @@ const RadarSection = ({
                     border
                     px={2}
                     py={0.5}
-                    fontFamily="mono"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="heading"
+                    numeric
+                    tone="default"
                     style={{
                       borderColor: style.bg,
                       backgroundColor: `${style.bg}15`,

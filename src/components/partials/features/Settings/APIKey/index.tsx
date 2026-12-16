@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useApiKey } from "@/hooks/users/useAPIKey";
@@ -62,8 +62,8 @@ export default function ApiKeyUi() {
             roundedR="none"
             borderColor="bpim-border"
             bg="bpim-bg/40"
-            fontFamily="mono"
-            fontSize="xs"
+            textStyle="body"
+            numeric
             _focusVisible={{ ring: 0 }}
           >
             <Input
@@ -89,7 +89,7 @@ export default function ApiKeyUi() {
               </Button>
             </Box>
           )}
-          <Box asChild h={9} roundedL="none" px={6} fontWeight="bold">
+          <Box asChild h={9} roundedL="none" px={6} textStyle="strong">
             <Button disabled={isLoading} onClick={handleGenerateClick}>
               {isLoading ? (
                 <LoadingSpinner size="sm" />
@@ -103,7 +103,7 @@ export default function ApiKeyUi() {
           </Box>
         </Flex>
         {rawKey && (
-          <Text as="p" fontSize="2xs" fontWeight="bold" color="bpim-warning">
+          <Text as="p" textStyle="label" tone="warning">
             {t("settings.apiKey.warning")}
           </Text>
         )}

@@ -39,13 +39,7 @@ function SimilarSongsView({
         <>
           <Flex align="center" gap={3} py={2}>
             <Text h={0.5} flex={1} bg="bpim-muted/40" aria-hidden />
-            <Text
-              as="h4"
-              shrink={0}
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="h4" shrink={0} textStyle="bodyStrong" tone="muted">
               ここから下は、似ているかもしれない曲
             </Text>
             <Text h={0.5} flex={1} bg="bpim-muted/40" aria-hidden />
@@ -55,7 +49,7 @@ function SimilarSongsView({
       )}
       {!isReachingEnd && (
         <Flex ref={endRef} minH={10} align="center" justify="center">
-          <Box asChild color="bpim-text">
+          <Box asChild tone="default">
             <LoadingSpinner size="md" />
           </Box>
         </Flex>

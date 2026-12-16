@@ -1,4 +1,4 @@
-﻿import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown } from "lucide-react";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -121,27 +121,18 @@ const UserRecommendationCard = ({
 
           <Flex flex={1} direction="col" gap={0} minW={0}>
             <Flex align="center" gap={1.5} minW={0}>
-              <Text
-                truncate
-                fontSize={{ base: "xs", md: "base" }}
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text truncate textStyle="bodyStrong" tone="default">
                 {user.userName}
               </Text>
               {user.role && <RoleBadge {...user.role} />}
             </Flex>
             <Flex align="center" gap={1.5} wrap="wrap">
               <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: "2xs", md: "xs" }}
-                color="bpim-muted"
-              >
+              <Text textStyle="caption" numeric tone="muted">
                 ID: {formatIIDXId(user.iidxId)}
               </Text>
             </Flex>
-            <Text fontSize={{ base: "2xs", md: "xs" }} color="bpim-muted">
+            <Text textStyle="caption" tone="muted">
               {t("common.lastUpdated")}
               {timeAgo}
             </Text>
@@ -151,39 +142,28 @@ const UserRecommendationCard = ({
         <div>
           <Text
             display="block"
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
+            tone={isTotalBpi ? "muted" : "primary"}
             mb={0.5}
-            color={isTotalBpi ? "bpim-muted" : "bpim-primary"}
           >
             {displayLabel}
           </Text>
           <Flex align="baseline" gap={1.5}>
-            <Text
-              fontFamily="mono"
-              fontSize={{ base: "lg", md: "2xl" }}
-              fontWeight="bold"
-              color="bpim-text"
-              leading="none"
-            >
+            <Text textStyle="title" numeric tone="default">
               {displayValue.toFixed(2)}
             </Text>
             <Flex
               align="center"
               gap={0.5}
               pb={0.5}
-              color={isTarget ? "bpim-warning" : "bpim-primary"}
+              tone={isTarget ? "warning" : "primary"}
             >
               {isTarget ? (
                 <Box as={TrendingUp} h={2.5} w={2.5} />
               ) : (
                 <Box as={TrendingDown} h={2.5} w={2.5} />
               )}
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: "2xs", md: "xs" }}
-                fontWeight="bold"
-              >
+              <Text textStyle="label" numeric>
                 {isTarget ? "+" : ""}
                 {diff.toFixed(2)}
               </Text>
@@ -192,21 +172,15 @@ const UserRecommendationCard = ({
         </div>
 
         <Box w="full">
-          <Text
-            display="block"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-muted"
-            mb={0.5}
-          >
+          <Text display="block" textStyle="label" tone="muted" mb={0.5}>
             COMMENT
           </Text>
           <Text
             as="p"
             lineClamp={{ base: 1, md: 2 }}
-            fontSize={{ base: "2xs", md: "xs" }}
-            leading="relaxed"
-            color="bpim-muted"
+            textStyle="caption"
+            prose
+            tone="muted"
           >
             {user.profileText || "-"}
           </Text>

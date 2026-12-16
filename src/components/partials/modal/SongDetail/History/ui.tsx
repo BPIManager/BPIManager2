@@ -29,8 +29,8 @@ const SongHistoryView = ({
   if (!historyGroups || Object.keys(historyGroups).length === 0)
     return (
       <Flex direction="col" align="center" justify="center" gap={3} py={20}>
-        <Box as={History} h={10} w={10} color="bpim-subtle" />
-        <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
+        <Box as={History} h={10} w={10} tone="subtle" />
+        <Text as="p" textStyle="heading" tone="muted">
           履歴データが見つかりません
         </Text>
       </Flex>
@@ -51,7 +51,7 @@ const SongHistoryView = ({
         return (
           <Flex key={version} direction="col">
             <Flex mb={3} align="center" gap={4} px={1}>
-              <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 {displayTitle}
               </Text>
               <Box asChild flex={1} bg="bpim-overlay/60">
@@ -59,7 +59,7 @@ const SongHistoryView = ({
               </Box>
             </Flex>
 
-            <Flex direction="col" gap={2.5}>
+            <Flex direction="col" gap={2}>
               {records.map((record, idx) => {
                 const prev = records[idx + 1];
                 return (

@@ -39,18 +39,18 @@ const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
       textAlign="center"
     >
       <Flex direction="col" gap={2}>
-        <Text as="h2" fontSize="lg" fontWeight="bold" color="bpim-text">
+        <Text as="h2" textStyle="title" tone="default">
           {t("page.analytics.noTarget")}
         </Text>
-        <Text as="p" fontSize="sm" color="bpim-muted" maxW="xs">
+        <Text as="p" textStyle="lead" tone="muted" maxW="xs">
           {t("page.analytics.targetDesc")}
         </Text>
       </Flex>
       <Box
         asChild
         bg="bpim-primary"
-        fontWeight="bold"
-        color="white"
+        textStyle="strong"
+        tone="onAccent"
         px={8}
         _hover={{ bg: "bpim-primary/80" }}
       >
@@ -81,9 +81,8 @@ const TargetBadge = ({
       border
       borderColor="bpim-border"
       bg="bpim-surface"
-      fontSize="sm"
-      fontWeight="bold"
-      color="bpim-text"
+      textStyle="heading"
+      tone="default"
       transition="all"
       _hover={{ borderColor: "bpim-primary/60", bg: "bpim-overlay" }}
     >
@@ -97,12 +96,12 @@ const TargetBadge = ({
         pr={onRemove ? 2 : 4}
       >
         {indexLabel && (
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-warning">
+          <Text textStyle="label" tone="warning">
             {indexLabel}
           </Text>
         )}
-        <Text color="bpim-text">{target.label}</Text>
-        <Box as={ChevronDown} h={3.5} w={3.5} color="bpim-muted" />
+        <Text tone="default">{target.label}</Text>
+        <Box as={ChevronDown} h={3.5} w={3.5} tone="muted" />
       </Flex>
       {onRemove && (
         <Flex
@@ -115,7 +114,7 @@ const TargetBadge = ({
           align="center"
           justify="center"
           rounded="full"
-          color="bpim-muted"
+          tone="muted"
           transition="colors"
           duration={200}
           _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
@@ -205,7 +204,7 @@ export default function AnalyticsPage() {
                   asChild
                   borderColor="bpim-border"
                   bg="bpim-surface"
-                  color="bpim-text"
+                  tone="default"
                   _hover={{ bg: "bpim-overlay" }}
                 >
                   <Button onClick={() => setEditing("new")} variant="outline">
@@ -244,7 +243,7 @@ export default function AnalyticsPage() {
                   rounded="full"
                   borderColor="bpim-border"
                   bg="bpim-surface"
-                  color="bpim-text"
+                  tone="default"
                   _hover={{ bg: "bpim-overlay" }}
                 >
                   <Button

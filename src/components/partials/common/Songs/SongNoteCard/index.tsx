@@ -66,9 +66,8 @@ function SongNoteCard({
             bg="bpim-info/20"
             px={2}
             py={0.5}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-info"
+            textStyle="bodyStrong"
+            tone="info"
             transition="colors"
             _hover={{ bg: "bpim-info/40" }}
             _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -83,8 +82,8 @@ function SongNoteCard({
               resize="none"
               bg="bpim-bg"
               borderColor="bpim-border"
-              color="bpim-text"
-              fontSize="sm"
+              textStyle="lead"
+              tone="default"
               _focusVisible={{ ringColor: "bpim-primary" }}
             >
               <Textarea
@@ -95,11 +94,11 @@ function SongNoteCard({
               />
             </Box>
             <Flex align="center" justify="between">
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {editBody.length}/2000
               </Text>
               <Flex gap={2}>
-                <Box asChild h={6} fontSize="xs" color="bpim-muted">
+                <Box asChild h={6} textStyle="body" tone="muted">
                   <Button
                     size="sm"
                     variant="ghost"
@@ -113,9 +112,8 @@ function SongNoteCard({
                   h={6}
                   rounded="full"
                   bg="bpim-primary"
-                  color="bpim-bg"
-                  fontWeight="bold"
-                  fontSize="xs"
+                  textStyle="bodyStrong"
+                  tone="inverse"
                   _hover={{ bg: "bpim-primary/80" }}
                 >
                   <Button
@@ -132,8 +130,8 @@ function SongNoteCard({
         ) : (
           <Text
             as="p"
-            fontSize="sm"
-            color="bpim-text"
+            textStyle="lead"
+            tone="default"
             whitespace="pre-wrap"
             overflowWrap="break-word"
           >
@@ -155,14 +153,13 @@ function SongNoteCard({
               bg="bpim-overlay"
               px={2}
               py={0.5}
-              fontSize="2xs"
-              fontFamily="mono"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="label"
+              numeric
+              tone="muted"
             >
               {bpiLabel}
             </Text>
-            <Text fontSize="2xs" color="bpim-muted/50">
+            <Text textStyle="caption" tone="subtle">
               {formatDate(note.updatedAt)}
             </Text>
           </Flex>
@@ -177,11 +174,10 @@ function SongNoteCard({
               rounded="full"
               px={2}
               py={0.5}
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
+              tone={note.upvoted ? "primary" : "muted"}
               transition="colors"
               bg={note.upvoted ? "bpim-primary/20" : undefined}
-              color={note.upvoted ? "bpim-primary" : "bpim-muted"}
               _hover={{ color: note.upvoted ? undefined : "bpim-text" }}
               _disabled={{ opacity: note.upvoted ? undefined : 40 }}
             >
@@ -196,7 +192,7 @@ function SongNoteCard({
                   onClick={startEdit}
                   rounded
                   p={1}
-                  color="bpim-muted"
+                  tone="muted"
                   transition="colors"
                   _hover={{ color: "bpim-text" }}
                 >
@@ -207,7 +203,7 @@ function SongNoteCard({
                   onClick={edit.onDelete}
                   rounded
                   p={1}
-                  color="bpim-muted"
+                  tone="muted"
                   transition="colors"
                   _hover={{ color: "red-400" }}
                 >

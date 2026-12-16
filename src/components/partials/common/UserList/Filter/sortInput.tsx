@@ -93,14 +93,14 @@ const SortSelector = ({
         w="full"
         borderStyle="none"
         bg="bpim-bg/50"
-        color="bpim-text"
+        tone="default"
         _focus={{ ringColor: "blue-500" }}
       >
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.sort.placeholder")} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+      <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
         <SelectContent>
           {GROUPS.map((group, index) => {
             const items = SORT_ITEMS.filter((i) => i.group === group.id);
@@ -114,18 +114,11 @@ const SortSelector = ({
                   </Box>
                 )}
                 <SelectGroup>
-                  <Box
-                    asChild
-                    px={2}
-                    py={1.5}
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-muted"
-                  >
+                  <Box asChild px={2} py={1.5} textStyle="label" tone="muted">
                     <SelectLabel>{group.label}</SelectLabel>
                   </Box>
                   {items.map((item) => (
-                    <Box asChild key={item.value} fontSize="xs">
+                    <Box asChild key={item.value} textStyle="body">
                       <SelectItem value={item.value}>{item.label}</SelectItem>
                     </Box>
                   ))}

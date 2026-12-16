@@ -23,11 +23,11 @@ function SongTendencyBar({
       pr={{ base: 2, lg: 4 }}
       pb={2.5}
       pl={4}
-      fontSize="xs"
+      textStyle="body"
       align={{ "@lg": "center" }}
     >
       <Flex minW={0} flex={1} align="center" gap={2}>
-        <Text shrink={0} color="bpim-muted">
+        <Text shrink={0} tone="muted">
           {label}
         </Text>
         <Box
@@ -49,9 +49,9 @@ function SongTendencyBar({
           w={9}
           shrink={0}
           textAlign="right"
-          fontFamily="mono"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="strong"
+          numeric
+          tone="default"
         >
           {Math.round(ratio * 100)}%
         </Text>
@@ -65,24 +65,24 @@ function SongTendencyBar({
           w={{ "@lg": 68 }}
         >
           <Flex as="span" align="baseline" gap={1.5}>
-            <Text color="bpim-muted">予想</Text>
-            <Text fontFamily="mono" fontWeight="bold" color="bpim-text">
+            <Text tone="muted">予想</Text>
+            <Text textStyle="strong" numeric tone="default">
               {predicted.exScore}
             </Text>
             {predicted.bpi !== null && (
-              <Text fontFamily="mono" color="bpim-muted">
+              <Text numeric tone="muted">
                 BPI {predicted.bpi.toFixed(2)}
               </Text>
             )}
           </Flex>
           <Flex as="span" align="baseline" gap={1.5}>
-            <Text color="bpim-muted">伸びしろ</Text>
+            <Text tone="muted">伸びしろ</Text>
             <Text
               minW={9}
               textAlign="right"
-              fontFamily="mono"
-              fontWeight="bold"
-              color={gain !== null && gain > 0 ? "bpim-primary" : "bpim-muted"}
+              textStyle="strong"
+              numeric
+              tone={gain !== null && gain > 0 ? "primary" : "muted"}
             >
               {gain === null ? "-" : formatGap(gain)}
             </Text>

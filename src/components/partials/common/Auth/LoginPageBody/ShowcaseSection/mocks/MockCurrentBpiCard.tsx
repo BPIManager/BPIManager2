@@ -9,27 +9,20 @@ export const MockCurrentBpiCard = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         {t("login.showcase.growth.cardTitle")}
       </Text>
       <Flex mt={4} direction="row" align="end" gap={6}>
-        <Text
-          fontFamily="mono"
-          fontSize="4xl"
-          fontWeight="bold"
-          tabularNums
-          leading="none"
-          color="bpim-text"
-        >
+        <Text textStyle="hero" numeric tone="default">
           47.83
         </Text>
         <Flex direction="col" gap={1}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             {t("login.showcase.growth.rankLabel")}
           </Text>
-          <Text fontSize="lg" fontWeight="bold" color="bpim-text">
+          <Text textStyle="title" tone="default">
             ~62
-            <Text ml={1} fontSize="xs" fontWeight="normal" color="bpim-muted">
+            <Text ml={1} textStyle="body" tone="muted">
               {t("login.showcase.growth.rankUnit")}
             </Text>
           </Text>
@@ -46,10 +39,10 @@ export const MockCurrentBpiCard = () => {
         px={3}
         py={2}
       >
-        <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+        <Text textStyle="caption" numeric tone="muted">
           2025-04-01
         </Text>
-        <Text fontFamily="mono" fontSize="sm" color="bpim-muted">
+        <Text textStyle="lead" numeric tone="muted">
           38.21
         </Text>
         <Flex
@@ -57,10 +50,9 @@ export const MockCurrentBpiCard = () => {
           ml="auto"
           align="center"
           gap={1}
-          fontFamily="mono"
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-success"
+          textStyle="heading"
+          numeric
+          tone="success"
         >
           <Box as={TrendingUp} h={3} w={3} />
           +9.62

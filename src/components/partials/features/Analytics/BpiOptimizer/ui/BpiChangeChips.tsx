@@ -14,7 +14,7 @@ const BpiChangeChips = ({
 }) => (
   <Flex align="center" gap={2}>
     <BpiChip bpi={fromBpi} size={size} />
-    <Box as={ArrowRight} h={3} w={3} color="bpim-primary/50" />
+    <Box as={ArrowRight} h={3} w={3} tone="primary" />
     <BpiChip bpi={toBpi} size={size} />
   </Flex>
 );

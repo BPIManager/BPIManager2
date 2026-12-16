@@ -20,7 +20,7 @@ const InstructionSection = () => {
             href="https://github.com/kaktuswald/inf-notebook/wiki"
             target="_blank"
             rel="noopener noreferrer"
-            color="bpim-primary"
+            tone="primary"
             underline
             decorationColor="bpim-primary/30"
             underlineOffset={4}
@@ -35,7 +35,7 @@ const InstructionSection = () => {
             href="https://github.com/olji/Reflux"
             target="_blank"
             rel="noopener noreferrer"
-            color="bpim-primary"
+            tone="primary"
             underline
             decorationColor="bpim-primary/30"
             underlineOffset={4}
@@ -50,7 +50,7 @@ const InstructionSection = () => {
             href="https://github.com/dj-kata/inf_daken_counter_obsw"
             target="_blank"
             rel="noopener noreferrer"
-            color="bpim-primary"
+            tone="primary"
             underline
             decorationColor="bpim-primary/30"
             underlineOffset={4}
@@ -72,8 +72,8 @@ const InstructionSection = () => {
     <Flex asChild direction="col" gap={6} p={{ base: 4, md: 6 }}>
       <DashCard>
         <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
-          <Box as={HelpCircle} h={6} w={6} color="bpim-primary" />
-          <Text as="h3" fontSize="xl" fontWeight="bold" color="bpim-text">
+          <Box as={HelpCircle} h={6} w={6} tone="primary" />
+          <Text as="h3" textStyle="display" tone="default">
             {t("import.instruction.title")}
           </Text>
         </Flex>
@@ -86,7 +86,7 @@ const InstructionSection = () => {
           </Flex>
 
           <Notice tone="warning">
-            <Text as="p" color="bpim-muted">
+            <Text as="p" tone="muted">
               {t("import.instruction.infinitas.note")}
             </Text>
           </Notice>
@@ -97,14 +97,7 @@ const InstructionSection = () => {
 };
 
 const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
-  <Flex
-    as="li"
-    align="start"
-    gap={3}
-    fontSize="sm"
-    leading="relaxed"
-    color="bpim-text"
-  >
+  <Flex as="li" align="start" gap={3} textStyle="lead" prose tone="default">
     <Flex
       as="span"
       h={5}
@@ -114,9 +107,8 @@ const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
       justify="center"
       rounded="full"
       bg="bpim-primary"
-      fontSize="2xs"
-      fontWeight="black"
-      color="bpim-bg"
+      textStyle="label"
+      tone="inverse"
       shadow="sm"
       shadowColor="bpim-primary/20"
     >

@@ -101,7 +101,7 @@ const CreationModeSelect = ({
             }}
             _disabled={{ opacity: 50 }}
           >
-            <Flex align="center" gap={2.5}>
+            <Flex align="center" gap={2}>
               <Flex
                 h={8}
                 w={8}
@@ -110,7 +110,7 @@ const CreationModeSelect = ({
                 justify="center"
                 rounded="full"
                 bg="bpim-primary/10"
-                color="bpim-primary"
+                tone="primary"
                 transition="transform"
                 _groupHover={{ scale: 110 }}
               >
@@ -122,11 +122,11 @@ const CreationModeSelect = ({
                   </Box>
                 )}
               </Flex>
-              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {t(card.titleKey)}
               </Text>
             </Flex>
-            <Text fontSize="xs" leading="relaxed" color="bpim-muted">
+            <Text textStyle="body" prose tone="muted">
               {t(card.descKey)}
             </Text>
           </Flex>

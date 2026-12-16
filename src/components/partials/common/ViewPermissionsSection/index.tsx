@@ -32,15 +32,15 @@ export default function ViewPermissionsSection({
       className={className}
     >
       <Flex direction="col" gap={1}>
-        <Flex align="center" gap={2} color="bpim-primary">
+        <Flex align="center" gap={2} tone="primary">
           <Box as={ShieldCheck} h={4} w={4} />
-          <Text fontWeight="bold">{t("viewPermissions.title")}</Text>
+          <Text textStyle="strong">{t("viewPermissions.title")}</Text>
         </Flex>
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           {t("viewPermissions.section.desc")}
         </Text>
       </Flex>
-      <Box asChild h={9} shrink={0} rounded="lg" px={6} fontWeight="bold">
+      <Box asChild h={9} shrink={0} rounded="lg" px={6} textStyle="strong">
         <Button type="button" onClick={() => setIsOpen(true)}>
           {t("common.manage")}
         </Button>

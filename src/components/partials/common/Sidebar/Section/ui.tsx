@@ -41,7 +41,7 @@ const SidebarSection = ({
           justify="start"
           gap={3}
           px={3}
-          color="bpim-muted"
+          tone="muted"
           display={!expanded ? "hidden" : undefined}
           _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
           _open={{ bg: "transparent" }}
@@ -53,9 +53,7 @@ const SidebarSection = ({
             ) : (
               <Box as={ChevronRight} h={5} w={5} shrink={0} />
             )}
-            <Text fontSize="xs" fontWeight="bold">
-              {label}
-            </Text>
+            <Text textStyle="bodyStrong">{label}</Text>
             {badge}
           </Button>
         </Box>

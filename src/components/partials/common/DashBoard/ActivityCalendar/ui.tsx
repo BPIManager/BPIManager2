@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import dayjs from "@/lib/dayjs";
@@ -105,14 +105,13 @@ const ActivityCell = ({
             <Text
               as="p"
               whitespace="nowrap"
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="bodyStrong"
+              tone="default"
             >
               {day.date}: {day.count}
               {t("dashboard.activity.countUnit")}
             </Text>
-            <Box asChild h={6} fontSize="2xs">
+            <Box asChild h={6} textStyle="caption">
               <Button asChild size="sm" variant="secondary">
                 <NextLink
                   href={`/users/${userId}/logs/${version}/summary/${day.date}?groupedBy=lastPlayed`}
@@ -160,10 +159,10 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
   return (
     <DashCard>
       <Flex mb={4} align="center" justify="between">
-        <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-muted">
+        <Text as="p" textStyle="heading" tone="muted">
           {t("dashboard.activity.title")}
         </Text>
-        <Box asChild bg="bpim-bg" h={6} fontSize="2xs" px={2}>
+        <Box asChild bg="bpim-bg" h={6} textStyle="caption" px={2}>
           <Button asChild size="sm" variant="outline">
             <NextLink
               href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
@@ -177,8 +176,8 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
       <Box ref={scrollRef} fx="scrollbar-slim" overflowX="auto" pb={2}>
         <Flex align="start" gap={3} style={{ minWidth: "720px" }}>
           <Grid
-            fontSize="2xs"
-            color="bpim-subtle"
+            textStyle="caption"
+            tone="subtle"
             style={{
               gridTemplateRows: "repeat(7, 11px)",
               gap: "3px",
@@ -231,8 +230,8 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         align="center"
         justify="end"
         gap={1}
-        fontSize="2xs"
-        color="bpim-muted"
+        textStyle="caption"
+        tone="muted"
       >
         <span>Less</span>
         {[0, 5, 15, 30, 50].map((v) => (

@@ -51,14 +51,14 @@ function TicketsSection() {
       <Flex asChild direction="col" gap={3}>
         <DashCard>
           <Flex direction="col" gap={1}>
-            <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text as="p" textStyle="heading" tone="default">
               {t("tickets.pasteCsv")}
             </Text>
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {t("tickets.pasteCsvDesc")}
             </Text>
           </Flex>
-          <Box asChild fontFamily="mono" fontSize="xs" resize="y" minH={28}>
+          <Box asChild textStyle="body" numeric resize="y" minH={28}>
             <Textarea
               placeholder={t("tickets.placeholder")}
               value={csvInput}
@@ -67,42 +67,42 @@ function TicketsSection() {
           </Box>
           <BookmarkletAccordion lastStep={<>{t("tickets.lastStep")}</>} />
           {error && (
-            <Text as="p" fontSize="xs" color="red-400">
+            <Text as="p" textStyle="body" tone="danger">
               {error}
             </Text>
           )}
           <Flex align="center" gap={3} wrap="wrap">
             <Flex align="center" gap={2}>
-              <Text fontSize="xs" color="bpim-muted" shrink={0}>
+              <Text textStyle="body" tone="muted" shrink={0}>
                 {t("tickets.side")}
               </Text>
               <PlaySideToggle />
             </Flex>
             <Flex align="center" gap={2}>
-              <Text fontSize="xs" color="bpim-muted" shrink={0}>
+              <Text textStyle="body" tone="muted" shrink={0}>
                 {t("tickets.focus")}
               </Text>
               <Select
                 value={focus}
                 onValueChange={(v) => handleFocusChange(v as TicketFocus)}
               >
-                <Box asChild w={40} h={8} fontSize="xs">
+                <Box asChild w={40} h={8} textStyle="body">
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                 </Box>
                 <SelectContent>
-                  <Box asChild fontSize="xs">
+                  <Box asChild textStyle="body">
                     <SelectItem value="auto">
                       {t("tickets.focusAuto")}
                     </SelectItem>
                   </Box>
-                  <Box asChild fontSize="xs">
+                  <Box asChild textStyle="body">
                     <SelectItem value="main">
                       {t("tickets.focusMain")}
                     </SelectItem>
                   </Box>
-                  <Box asChild fontSize="xs">
+                  <Box asChild textStyle="body">
                     <SelectItem value="all">{t("tickets.focusAll")}</SelectItem>
                   </Box>
                 </SelectContent>
@@ -119,13 +119,13 @@ function TicketsSection() {
       </Flex>
 
       {isLoading ? (
-        <Flex direction="col" gap={5}>
+        <Flex direction="col" gap={4}>
           {Array.from({ length: skeletonCount }).map((_, i) => (
             <TicketCardSkeleton key={i} />
           ))}
         </Flex>
       ) : orderedTicketIds.length > 0 ? (
-        <Flex direction="col" gap={5}>
+        <Flex direction="col" gap={4}>
           {orderedTicketIds.map((ticketId) => {
             const state = cardStates.get(ticketId);
             if (!state) return null;

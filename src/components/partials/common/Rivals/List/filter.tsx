@@ -50,14 +50,14 @@ const RivalFilter = ({
     <Flex
       asChild
       direction={{ base: "col", lg: "row" }}
-      gap={{ base: 6, lg: 10 }}
+      gap={{ base: 6, lg: 8 }}
       p={4}
       align={{ lg: "start" }}
     >
       <DashCard>
         {lists && lists.length > 0 && onChangeListId && (
-          <Flex direction="col" gap={2.5}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Flex direction="col" gap={2}>
+            <Text textStyle="label" tone="muted">
               List
             </Text>
             <Select
@@ -72,8 +72,8 @@ const RivalFilter = ({
                 minW={32}
                 borderColor="bpim-border"
                 bg="bpim-bg/20"
-                fontSize="xs"
-                color="bpim-text"
+                textStyle="body"
+                tone="default"
               >
                 <SelectTrigger size="sm">
                   <SelectValue />
@@ -81,13 +81,13 @@ const RivalFilter = ({
               </Box>
               <Box asChild borderColor="bpim-border" bg="bpim-bg">
                 <SelectContent>
-                  <Box asChild fontSize="xs">
+                  <Box asChild textStyle="body">
                     <SelectItem value="all">
                       {t("rivals.list.filterAll")}
                     </SelectItem>
                   </Box>
                   {lists.map((list) => (
-                    <Box asChild key={list.id} fontSize="xs">
+                    <Box asChild key={list.id} textStyle="body">
                       <SelectItem value={String(list.id)}>
                         {list.name}
                       </SelectItem>
@@ -98,8 +98,8 @@ const RivalFilter = ({
             </Select>
           </Flex>
         )}
-        <Flex direction="col" gap={2.5}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted">
             Level
           </Text>
           <Flex wrap="wrap" gap={4}>
@@ -120,9 +120,8 @@ const RivalFilter = ({
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`lv-${l}`}>☆{l}</Label>
@@ -132,8 +131,8 @@ const RivalFilter = ({
           </Flex>
         </Flex>
 
-        <Flex direction="col" gap={2.5}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted">
             Difficulty
           </Text>
           <Flex wrap="wrap" gap={4}>
@@ -154,9 +153,8 @@ const RivalFilter = ({
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`diff-${d}`}>{d}</Label>
@@ -166,8 +164,8 @@ const RivalFilter = ({
           </Flex>
         </Flex>
 
-        <Flex direction="col" gap={2.5}>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted">
             Sort
           </Text>
           <Flex wrap="wrap" gap={4}>
@@ -184,9 +182,8 @@ const RivalFilter = ({
                 </Box>
                 <Box
                   asChild
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                   cursor="pointer"
                 >
                   <Label htmlFor={`sort-${key}`}>

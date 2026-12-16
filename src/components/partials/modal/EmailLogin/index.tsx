@@ -119,7 +119,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
     <ResponsiveSheet
       open={open}
       onOpenChange={handleOpenChange}
-      icon={<Box as={Mail} h={5} w={5} color="bpim-muted" />}
+      icon={<Box as={Mail} h={5} w={5} tone="muted" />}
       title={t(TITLE_KEYS[mode])}
       description={t(DESC_KEYS[mode])}
     >
@@ -132,11 +132,11 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           py={8}
           textAlign="center"
         >
-          <Box as={Check} h={8} w={8} color="bpim-success" />
-          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Box as={Check} h={8} w={8} tone="success" />
+          <Text as="p" textStyle="heading" tone="default">
             {t("email.modal.sentTitle")}
           </Text>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("email.modal.sentBody")}
           </Text>
           <Box asChild mt={2} h={10} rounded="xl">
@@ -150,11 +150,11 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           as="form"
           onSubmit={handleSubmit}
           direction="col"
-          gap={5}
+          gap={4}
           px={6}
           py={6}
         >
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t(DESC_KEYS[mode])}
           </Text>
 
@@ -162,9 +162,8 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
             <Text
               as="label"
               htmlFor="email-login-input"
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="bodyStrong"
+              tone="muted"
             >
               {t("email.modal.label")}
             </Text>
@@ -197,15 +196,14 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
               bg="bpim-danger/8"
               px={4}
               py={3}
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-danger"
+              textStyle="bodyStrong"
+              tone="danger"
             >
               {errorMessage}
             </Box>
           )}
 
-          <Box asChild h={11} rounded="xl" fontWeight="bold">
+          <Box asChild h={11} rounded="xl" textStyle="strong">
             <Button type="submit" disabled={status === "sending"}>
               {status === "sending"
                 ? t("email.modal.sending")

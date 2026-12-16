@@ -131,9 +131,8 @@ const ChartBarUnit = ({
                 {showCount && (
                   <Text
                     whitespace="nowrap"
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-primary"
+                    textStyle="label"
+                    tone="primary"
                     visibility={myCount > 0 ? "visible" : undefined}
                     display={myCount > 0 ? undefined : "hidden"}
                     position={hasRival ? "absolute" : "relative"}
@@ -197,9 +196,8 @@ const ChartBarUnit = ({
                 left="1/2"
                 translateX="-1/2"
                 whitespace="nowrap"
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-warning"
+                textStyle="label"
+                tone="warning"
                 visibility={rivalCount! > 0 ? "visible" : undefined}
                 display={rivalCount! > 0 ? undefined : "hidden"}
               >
@@ -211,13 +209,7 @@ const ChartBarUnit = ({
           <Box h="px" w="full" bg="bpim-overlay/60" />
           <Flex h={7.5} justify="center">
             {showLabel && (
-              <Text
-                mt={2}
-                whitespace="nowrap"
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-muted"
-              >
+              <Text mt={2} whitespace="nowrap" textStyle="label" tone="muted">
                 {axisLabel ?? label}
               </Text>
             )}
@@ -226,7 +218,7 @@ const ChartBarUnit = ({
       </TooltipTrigger>
       <Flex asChild direction="col" gap={0.5}>
         <TooltipContent side="top">
-          <Text fontWeight="bold">
+          <Text textStyle="strong">
             {displayLabel ?? tooltipHeader(label, step, unit)}
           </Text>
           <span style={{ color: primaryColor }}>
@@ -247,9 +239,8 @@ const ChartBarUnit = ({
               bg="bpim-primary"
               px={2}
               py={1}
-              fontSize="xs"
-              fontWeight="bold"
-              color="white"
+              textStyle="bodyStrong"
+              tone="onAccent"
               transition="colors"
               _hover={{ bg: "bpim-primary/80" }}
             >

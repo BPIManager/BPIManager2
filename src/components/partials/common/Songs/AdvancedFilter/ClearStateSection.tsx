@@ -36,7 +36,7 @@ const ClearStateSection = ({ clearStates, onChange }: Props) => {
               checked={clearStates?.includes(state.value)}
               onCheckedChange={() => toggle(state.value)}
             />
-            <Box asChild fontSize="xs" fontWeight="bold">
+            <Box asChild textStyle="bodyStrong">
               <Label
                 htmlFor={`state-${state.value}`}
                 style={{ color: state.color }}

@@ -55,35 +55,28 @@ const StatHeader = ({
     <Flex direction="col" justify="between">
       <Flex align="end" justify="between">
         <div>
-          <Text
-            as="h4"
-            mb={1}
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-subtle"
-          >
+          <Text as="h4" mb={1} textStyle="label" tone="subtle">
             {title}
           </Text>
           <Flex align="baseline" gap={2}>
-            <Text
-              as="p"
-              fontSize="xl"
-              fontWeight="black"
-              leading="none"
-              className={textColorClass}
-            >
+            <Text as="p" textStyle="display" className={textColorClass}>
               {fmt(latestCount)}
             </Text>
-            <Text as="p" fontSize="2xs" opacity={70} className={textColorClass}>
+            <Text
+              as="p"
+              textStyle="caption"
+              opacity={70}
+              className={textColorClass}
+            >
               #{rank}
             </Text>
           </Flex>
         </div>
         <Box textAlign="right">
-          <Text as="p" fontSize="2xs" color="bpim-subtle">
+          <Text as="p" textStyle="caption" tone="subtle">
             {t("dashboard.iidxTower.periodTotal")}
           </Text>
-          <Text as="p" fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text as="p" textStyle="heading" tone="default">
             {fmt(totalCount)}
           </Text>
         </Box>
@@ -205,17 +198,10 @@ const IidxTowerCard = ({
                 size={36}
               />
             </Flex>
-            <Text as="h3" fontSize="base" fontWeight="black" color="bpim-text">
+            <Text as="h3" textStyle="title" tone="default">
               {t("dashboard.iidxTower.noData")}
             </Text>
-            <Text
-              as="p"
-              mt={2}
-              maxW="full"
-              fontSize="xs"
-              leading="relaxed"
-              color="bpim-muted"
-            >
+            <Text as="p" mt={2} maxW="full" textStyle="body" prose tone="muted">
               {t("dashboard.iidxTower.noDataDesc")}
             </Text>
             {showImportAlert && (
@@ -228,9 +214,8 @@ const IidxTowerCard = ({
                 bg="bpim-primary/10"
                 px={2}
                 py={2}
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-primary"
+                textStyle="bodyStrong"
+                tone="primary"
                 transition="all"
                 _hover={{ bg: "bpim-primary/20" }}
               >
@@ -263,7 +248,7 @@ const IidxTowerCard = ({
   return (
     <DashCard>
       <Flex mb={4} align="start" justify="between">
-        <Text as="p" mt={1} fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text as="p" mt={1} textStyle="label" tone="muted">
           {t("dashboard.iidxTower.lastPlayed")}:{" "}
           {dayjs(latest.playDate).format("YYYY/MM/DD")}
         </Text>
@@ -359,14 +344,14 @@ const IidxTowerCard = ({
                     if (nameStr === scratchLabel) {
                       const payload = props.payload as { rawScr: number };
                       return [
-                        <Text key="v" tabularNums fontWeight="bold">
+                        <Text key="v" textStyle="strong" numeric>
                           {fmt(payload.rawScr)}
                         </Text>,
                         nameStr,
                       ];
                     }
                     return [
-                      <Text key="v" tabularNums fontWeight="bold">
+                      <Text key="v" textStyle="strong" numeric>
                         {fmt(Number(v))}
                       </Text>,
                       nameStr,
@@ -405,8 +390,8 @@ const IidxTowerCard = ({
           rounded="full"
           px={3}
           py={1}
-          fontSize="2xs"
-          color="bpim-text"
+          textStyle="caption"
+          tone="default"
           transition="all"
           _hover={{ brightness: 110 }}
         >
@@ -425,30 +410,18 @@ const IidxTowerCard = ({
           border
           borderColor="bpim-border"
         >
-          <Box asChild w="full" textAlign="left" fontSize="xs">
+          <Box asChild w="full" textAlign="left" textStyle="body">
             <table>
-              <Box asChild fontSize="2xs" color="bpim-subtle">
+              <Box asChild textStyle="caption" tone="subtle">
                 <thead>
                   <tr>
-                    <Box asChild px={3} py={2} fontWeight="medium">
+                    <Box asChild px={3} py={2}>
                       <th>{t("dashboard.iidxTower.date")}</th>
                     </Box>
-                    <Box
-                      asChild
-                      px={3}
-                      py={2}
-                      textAlign="right"
-                      fontWeight="medium"
-                    >
+                    <Box asChild px={3} py={2} textAlign="right">
                       <th>{t("dashboard.iidxTower.keyRank")}</th>
                     </Box>
-                    <Box
-                      asChild
-                      px={3}
-                      py={2}
-                      textAlign="right"
-                      fontWeight="medium"
-                    >
+                    <Box asChild px={3} py={2} textAlign="right">
                       <th>{t("dashboard.iidxTower.scratchRank")}</th>
                     </Box>
                   </tr>
@@ -464,13 +437,7 @@ const IidxTowerCard = ({
                       _hover={{ bg: "white/5" }}
                     >
                       <tr>
-                        <Box
-                          asChild
-                          px={3}
-                          py={2}
-                          fontFamily="mono"
-                          color="bpim-muted"
-                        >
+                        <Box asChild px={3} py={2} numeric tone="muted">
                           <td>{dayjs(day.playDate).format("MM/DD")}</td>
                         </Box>
 
@@ -483,14 +450,13 @@ const IidxTowerCard = ({
                             )}
                           >
                             <Flex inline align="baseline" gap={1}>
-                              <Text tabularNums fontWeight="bold">
+                              <Text textStyle="strong" numeric>
                                 {fmt(day.keyCount)}
                               </Text>
                               <Text
                                 w={7}
                                 textAlign="left"
-                                fontSize="2xs"
-                                fontWeight="normal"
+                                textStyle="caption"
                                 opacity={60}
                               >
                                 #{keyRanks.get(day.playDate)}
@@ -508,14 +474,13 @@ const IidxTowerCard = ({
                             )}
                           >
                             <Flex inline align="baseline" gap={1}>
-                              <Text tabularNums fontWeight="bold">
+                              <Text textStyle="strong" numeric>
                                 {fmt(day.scratchCount)}
                               </Text>
                               <Text
                                 w={7}
                                 textAlign="left"
-                                fontSize="2xs"
-                                fontWeight="normal"
+                                textStyle="caption"
                                 opacity={60}
                               >
                                 #{scrRanks.get(day.playDate)}
@@ -545,9 +510,8 @@ const IidxTowerCard = ({
             bg="bpim-surface-2"
             px={3}
             py={2}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
             transition="all"
             _hover={{ brightness: 110 }}
           >
@@ -570,9 +534,8 @@ const IidxTowerCard = ({
             bg="bpim-surface-2"
             px={3}
             py={2}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
             transition="all"
             _hover={{ brightness: 110 }}
           >

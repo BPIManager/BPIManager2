@@ -1,6 +1,6 @@
 # 0017: 画面側の見た目は Box・Flex・Grid・Text の props で書く
 
-- **ステータス**: 採用（[0015](0015-storybook-component-foundation.md) の「レイアウトは各画面の className のまま」を上書き）
+- **ステータス**: 採用（[0015](0015-storybook-component-foundation.md) の「レイアウトは各画面の className のまま」を上書き）。画面側の見た目の props は [0018](0018-screen-props-layout-only.md) により上書き
 - **記録日**: 2026-12-16
 - **対応**: [#757](https://github.com/BPIManager/BPIManager2/issues/757)
 

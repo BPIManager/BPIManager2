@@ -48,8 +48,8 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
       bg="bpim-surface"
       px={3}
       py={2}
-      fontSize="xs"
-      color="bpim-muted"
+      textStyle="body"
+      tone="muted"
     >
       <Box asChild shrink={0}>
         <Clock size={12} />

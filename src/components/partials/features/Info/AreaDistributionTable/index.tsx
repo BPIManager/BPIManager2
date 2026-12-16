@@ -61,7 +61,7 @@ function AreaDistributionTable({
                   w={28}
                   borderColor="bpim-border"
                   bg="bpim-surface-2/60"
-                  fontSize="xs"
+                  textStyle="body"
                   _hover={{ bg: "bpim-overlay" }}
                   _focus={{ ring: 0 }}
                 >
@@ -72,7 +72,7 @@ function AreaDistributionTable({
                 <Box asChild borderColor="bpim-border" bg="bpim-bg">
                   <SelectContent>
                     {availableVersions.map((v) => (
-                      <Box asChild key={v.value} fontSize="xs">
+                      <Box asChild key={v.value} textStyle="body">
                         <SelectItem value={v.value}>{v.label}</SelectItem>
                       </Box>
                     ))}
@@ -91,13 +91,13 @@ function AreaDistributionTable({
               w={5}
               shrink={0}
               textAlign="right"
-              fontFamily="mono"
-              fontSize="2xs"
-              color="bpim-muted"
+              textStyle="caption"
+              numeric
+              tone="muted"
             >
               {i + 1}
             </Text>
-            <Text w={24} shrink={0} truncate fontSize="xs" color="bpim-text">
+            <Text w={24} shrink={0} truncate textStyle="body" tone="default">
               {entry.area}
             </Text>
             <Flex flex={1} align="center" gap={2}>
@@ -122,10 +122,9 @@ function AreaDistributionTable({
                 w={10}
                 shrink={0}
                 textAlign="right"
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="bodyStrong"
+                numeric
+                tone="default"
               >
                 {entry.count.toLocaleString()}
               </Text>
@@ -139,8 +138,8 @@ function AreaDistributionTable({
           asChild
           mt={3}
           w="full"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           _hover={{ color: "bpim-text" }}
         >
           <Button

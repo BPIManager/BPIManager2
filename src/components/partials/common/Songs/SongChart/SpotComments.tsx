@@ -83,7 +83,7 @@ function SpotBody({
 
   return (
     <>
-      <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-text">
+      <Text as="p" textStyle="bodyStrong" tone="default">
         {formatSpot(spot)}
       </Text>
       {here.length > 0 && (
@@ -111,8 +111,8 @@ function SpotBody({
             resize="none"
             borderColor="bpim-border"
             bg="bpim-bg"
-            fontSize="sm"
-            color="bpim-text"
+            textStyle="lead"
+            tone="default"
           >
             <Textarea
               value={body}
@@ -134,7 +134,7 @@ function SpotBody({
           </Box>
         </Flex>
       ) : (
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           コメントを書くにはログインが必要です
         </Text>
       )}

@@ -92,13 +92,8 @@ const HistoricalComparison = ({
           bg={selectedDate ? "bpim-primary/5" : "bpim-surface-2/60"}
         >
           <Flex align="center" gap={2} shrink={0}>
-            <Box as={HistoryIcon} size={3} color="bpim-muted" />
-            <Text
-              fontFamily="mono"
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Box as={HistoryIcon} size={3} tone="muted" />
+            <Text textStyle="bodyStrong" numeric tone="muted">
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
             </Text>
           </Flex>
@@ -110,22 +105,17 @@ const HistoricalComparison = ({
             ) : (
               comparison.stats && (
                 <>
-                  <Text fontFamily="mono" fontSize="sm" color="bpim-muted">
+                  <Text textStyle="lead" numeric tone="muted">
                     {comparison.stats.totalBpi.toFixed(2)}
                   </Text>
                   <Flex
                     as="span"
                     align="center"
                     gap={1}
-                    fontFamily="mono"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    color={
-                      delta! > 0
-                        ? "bpim-success"
-                        : delta! < 0
-                          ? "bpim-danger"
-                          : "bpim-muted"
+                    textStyle="heading"
+                    numeric
+                    tone={
+                      delta! > 0 ? "success" : delta! < 0 ? "danger" : "muted"
                     }
                   >
                     {delta! > 0 ? (
@@ -146,7 +136,7 @@ const HistoricalComparison = ({
               onClick={() => onDateSelect(null)}
               ml="auto"
               p={1}
-              color="bpim-muted"
+              tone="muted"
               _hover={{ color: "bpim-danger" }}
             >
               <Box as={XIcon} size={3.5} />
@@ -164,7 +154,7 @@ const HistoricalComparison = ({
           borderColor="bpim-border/50"
           py={2.5}
         >
-          <Text fontSize="2xs" color="bpim-muted/40" fontWeight="bold">
+          <Text textStyle="label" tone="subtle">
             {t("dashboard.currentBpi.setDateHint")}
           </Text>
         </Flex>
@@ -221,7 +211,7 @@ const CurrentBpiCard = ({
     >
       <DashCard>
         <Flex align="start" justify="between">
-          <Text fontSize="sm" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="heading" tone="muted">
             {t("dashboard.currentBpi.label")}
           </Text>
 
@@ -274,8 +264,8 @@ const CurrentBpiCard = ({
                         px={1}
                         pb={2}
                       >
-                        <Box as={HistoryIcon} size={3} color="bpim-primary" />
-                        <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                        <Box as={HistoryIcon} size={3} tone="primary" />
+                        <Text textStyle="bodyStrong" tone="default">
                           {t("dashboard.currentBpi.compareHistory")}
                         </Text>
                       </Flex>
@@ -299,24 +289,17 @@ const CurrentBpiCard = ({
 
         <Flex mt={4} direction="row" align="start" gap={4}>
           <div>
-            <Text
-              fontFamily="mono"
-              fontSize="5xl"
-              fontWeight="bold"
-              tabularNums
-              leading="none"
-              color="bpim-text"
-            >
+            <Text textStyle="hero" numeric tone="default">
               {bpi.toFixed(2)}
             </Text>
           </div>
           <Flex direction="col" gap={1}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("dashboard.currentBpi.estimatedRank")}
             </Text>
-            <Text fontSize="xl" fontWeight="bold" color="bpim-text">
+            <Text textStyle="display" tone="default">
               ~{rank.toLocaleString()}
-              <Text ml={1} fontSize="sm" fontWeight="normal" color="bpim-muted">
+              <Text ml={1} textStyle="lead" tone="muted">
                 {t("dashboard.currentBpi.rankUnit")}
               </Text>
             </Text>
@@ -325,7 +308,7 @@ const CurrentBpiCard = ({
             areaRank.area != null &&
             areaRank.totalInArea != null && (
               <Flex direction="col" gap={1}>
-                <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+                <Text textStyle="label" tone="muted">
                   {areaRank.area}
                 </Text>
                 <AreaRankBadge

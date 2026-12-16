@@ -49,8 +49,7 @@ export default function SongHeader({
               border
               px={1.5}
               py={0.5}
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
               className={DIFFICULTY_TONE[ref.difficulty]}
             >
               SP{DIFFICULTY_INITIAL[ref.difficulty]} ☆{ref.level}
@@ -61,16 +60,14 @@ export default function SongHeader({
               borderColor="bpim-border"
               px={1.5}
               py={0.5}
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
             >
               {lanes}
             </Text>
           </Flex>
           <Text
             as="h2"
-            fontSize={{ base: "2xl", xl: "3xl" }}
-            fontWeight="black"
+            textStyle="display"
             textWrap="balance"
             overflowWrap="break-word"
           >
@@ -81,12 +78,12 @@ export default function SongHeader({
             wrap="wrap"
             gapX={4}
             gapY={1}
-            fontSize="sm"
-            color="bpim-muted"
+            textStyle="lead"
+            tone="muted"
           >
             <span>{chart.artist}</span>
-            <Text tabularNums>BPM {chart.bpm}</Text>
-            <Text tabularNums>
+            <Text numeric>BPM {chart.bpm}</Text>
+            <Text numeric>
               {tFormat("videoAnalysis.song.notes", { n: chart.notes.length })}
             </Text>
           </Flex>
@@ -103,9 +100,8 @@ export default function SongHeader({
             gap={1.5}
             rounded="lg"
             px={3}
-            fontSize="xs"
-            fontWeight="medium"
-            color="bpim-primary"
+            textStyle="body"
+            tone="primary"
             _hover={{ bg: "bpim-overlay" }}
             _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
           >

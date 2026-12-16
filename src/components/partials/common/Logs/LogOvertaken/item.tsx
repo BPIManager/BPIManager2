@@ -1,4 +1,4 @@
-﻿import { OvertakenRivalInfo } from "@/types/logs/overtaken";
+import { OvertakenRivalInfo } from "@/types/logs/overtaken";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronRight } from "lucide-react";
@@ -39,43 +39,29 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
     >
       <Flex align="center" justify="between" w="full">
         <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            truncate
-            w="full"
-          >
+          <Text textStyle="heading" tone="default" truncate w="full">
             {item.title}
           </Text>
           <Flex align="center" gap={2}>
             <Text
               px={1}
-              fontSize="2xs"
-              fontWeight="bold"
+              textStyle="label"
+              tone="muted"
               bg="bpim-overlay/60"
-              color="bpim-muted"
               rounded="sm"
             >
               {String(item.difficulty || "").slice(0, 1)}
             </Text>
-            <Text
-              fontSize="2xs"
-              color="bpim-subtle"
-              fontWeight="bold"
-              fontFamily="mono"
-            >
+            <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>
             {isNew && (
               <Text
                 px={1}
-                fontSize="2xs"
-                fontWeight="bold"
+                textStyle="label"
+                tone="onAccent"
                 bg="purple-600"
-                color="white"
                 rounded="sm"
-                leading="tight"
               >
                 NEW
               </Text>
@@ -87,14 +73,14 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
           <Flex
             align="center"
             gap={1.5}
-            fontSize="xs"
-            color="bpim-muted"
-            fontFamily="mono"
+            textStyle="body"
+            numeric
+            tone="muted"
             justify="end"
           >
-            <Text fontWeight="bold">{previous?.exScore || 0}</Text>
+            <Text textStyle="strong">{previous?.exScore || 0}</Text>
             <Box as={ChevronRight} w={3} h={3} />
-            <Text fontWeight="black" color="bpim-text" fontSize="base">
+            <Text textStyle="title" tone="default">
               {current.exScore}
             </Text>
           </Flex>
@@ -105,9 +91,8 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
             rounded="sm"
             bg="bpim-primary"
             px={2}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
           >
             +{scoreDiff}
           </Flex>
@@ -116,11 +101,11 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
               <Flex
                 align="center"
                 gap={1}
-                fontFamily="mono"
-                fontSize="xs"
+                textStyle="body"
+                numeric
                 justify="end"
               >
-                <Text color="bpim-muted">
+                <Text tone="muted">
                   {rivalRankInfo.myRankBefore}
                   {t("logs.rank.rankUnit")}
                 </Text>
@@ -128,20 +113,15 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                   as={ChevronRight}
                   w={2.5}
                   h={2.5}
-                  fontSize="xs"
-                  color="bpim-subtle"
+                  textStyle="body"
+                  tone="subtle"
                 />
-                <Text fontWeight="bold" color="yellow-400">
+                <Text textStyle="strong" tone="warning">
                   {rivalRankInfo.myRankAfter}
                   {t("logs.rank.rankUnit")}
                 </Text>
               </Flex>
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                color="bpim-muted"
-                textAlign="center"
-              >
+              <Text textStyle="body" numeric tone="muted" textAlign="center">
                 {tFormat("logs.rank.totalRivalsOf", {
                   count: rivalRankInfo.totalRivals + 1,
                 })}
@@ -181,30 +161,29 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                         <AvatarImage
                           src={rival.rivalProfileImage ?? undefined}
                         />
-                        <Box asChild fontSize="2xs">
+                        <Box asChild textStyle="caption">
                           <AvatarFallback>
                             {rival.rivalName.slice(0, 2)}
                           </AvatarFallback>
                         </Box>
                       </Avatar>
                     </Box>
-                    <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                    <Text textStyle="bodyStrong" tone="default">
                       {rival.rivalName}
                     </Text>
                   </Flex>
 
-                  <Flex align="center" gap={3} fontFamily="mono">
-                    <Text fontSize="xs" color="bpim-muted">
+                  <Flex align="center" gap={3} numeric>
+                    <Text textStyle="body" tone="muted">
                       {rival.rivalScore}
                     </Text>
                     <Box
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color="yellow-400"
+                      textStyle="bodyStrong"
+                      tone="warning"
                       minW={10}
                       textAlign="right"
                     >
-                      <Text fontSize="2xs" mr={0.5} opacity={80}>
+                      <Text textStyle="caption" mr={0.5} opacity={80}>
                         +
                       </Text>
                       {current.exScore - rival.rivalScore}

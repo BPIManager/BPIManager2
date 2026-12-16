@@ -12,7 +12,7 @@ const ApiSection = () => {
   return (
     <Flex
       direction="col"
-      gap={5}
+      gap={4}
       rounded="xl"
       border
       borderColor="bpim-border"
@@ -28,28 +28,22 @@ const ApiSection = () => {
           rounded="xl"
           bg="bpim-primary/10"
           p={3}
-          color="bpim-primary"
+          tone="primary"
           shadow="inner"
         >
           <Box as={Wrench} h={6} w={6} />
         </Flex>
         <div>
-          <Text fontSize="2xs" fontWeight="black" color="bpim-primary/80">
+          <Text textStyle="label" tone="primary">
             {t("login.api.tag")}
           </Text>
-          <Text
-            as="h3"
-            fontSize={{ base: "xl", md: "2xl" }}
-            fontWeight="bold"
-            leading="tight"
-            color="bpim-text"
-          >
+          <Text as="h3" textStyle="display" tone="default">
             {t("login.api.title")}
           </Text>
         </div>
       </Flex>
 
-      <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
+      <Text as="p" textStyle="lead" prose tone="muted">
         {t("login.api.desc")}
       </Text>
 
@@ -60,46 +54,46 @@ const ApiSection = () => {
         borderColor="bpim-border"
         bg="bpim-surface"
         p={4}
-        fontFamily="mono"
-        fontSize="xs"
-        leading="relaxed"
+        textStyle="body"
+        numeric
+        prose
         shadow="inner"
       >
         <Flex direction="col" gap={1}>
           <Flex gap={2}>
-            <Text shrink={0} select="none" color="bpim-primary">
+            <Text shrink={0} select="none" tone="primary">
               $
             </Text>
-            <Text color="bpim-text">
-              curl <Text color="bpim-success">GET</Text>{" "}
+            <Text tone="default">
+              curl <Text tone="success">GET</Text>{" "}
               {`"${SITE_URL}/api/v1/users/abc123uid/scores?version=32"`}
             </Text>
           </Flex>
 
-          <Text as="pre" mt={2} color="bpim-muted">
+          <Text as="pre" mt={2} tone="muted">
             {`[`}
             <br />
             {`  {`}
             <br />
             {`    `}
-            <Text color="bpim-info">{`"songId"`}</Text>:{" "}
-            <Text color="bpim-danger">1024</Text>,
+            <Text tone="info">{`"songId"`}</Text>:{" "}
+            <Text tone="danger">1024</Text>,
             <br />
             {`    `}
-            <Text color="bpim-info">{`"title"`}</Text>:{" "}
-            <Text color="bpim-warning">{`"V"`}</Text>,
+            <Text tone="info">{`"title"`}</Text>:{" "}
+            <Text tone="warning">{`"V"`}</Text>,
             <br />
             {`    `}
-            <Text color="bpim-info">{`"difficulty"`}</Text>:{" "}
-            <Text color="bpim-warning">{`"ANOTHER"`}</Text>,
+            <Text tone="info">{`"difficulty"`}</Text>:{" "}
+            <Text tone="warning">{`"ANOTHER"`}</Text>,
             <br />
             {`    `}
-            <Text color="bpim-info">{`"exScore"`}</Text>:{" "}
-            <Text color="bpim-danger">2805</Text>,
+            <Text tone="info">{`"exScore"`}</Text>:{" "}
+            <Text tone="danger">2805</Text>,
             <br />
             {`    `}
-            <Text color="bpim-info">{`"bpi"`}</Text>:{" "}
-            <Text color="bpim-danger">52.45</Text>,
+            <Text tone="info">{`"bpi"`}</Text>: <Text tone="danger">52.45</Text>
+            ,
             <br />
             {`    ...`}
             <br />
@@ -109,7 +103,7 @@ const ApiSection = () => {
           </Text>
         </Flex>
 
-        <Text as="p" px={1} fontSize="2xs" color="bpim-muted/60">
+        <Text as="p" px={1} textStyle="caption" tone="muted">
           {t("login.api.note")}
         </Text>
       </Box>
@@ -131,9 +125,8 @@ const ApiSection = () => {
           bg="bpim-primary/10"
           px={6}
           py={3}
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="heading"
+          tone="primary"
           transition="all"
           _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
           _active={{ scale: "[0.98]" }}

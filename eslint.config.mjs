@@ -2,6 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import noClassnameStyle from "./eslint-rules/no-classname-style.mjs";
+import noBoxVisualProps from "./eslint-rules/no-box-visual-props.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -19,8 +20,18 @@ const eslintConfig = defineConfig([
     files: ["src/components/partials/**/*.tsx", "src/pages/**/*.tsx"],
     // 月間レビューは共有画像用の独自デザインのため対象外（docs/design-guidelines/color.md）
     ignores: ["src/components/partials/features/MonthlyReview/**"],
-    plugins: { bpim: { rules: { "no-classname-style": noClassnameStyle } } },
-    rules: { "bpim/no-classname-style": "warn" },
+    plugins: {
+      bpim: {
+        rules: {
+          "no-classname-style": noClassnameStyle,
+          "no-box-visual-props": noBoxVisualProps,
+        },
+      },
+    },
+    rules: {
+      "bpim/no-classname-style": "warn",
+      "bpim/no-box-visual-props": "warn",
+    },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

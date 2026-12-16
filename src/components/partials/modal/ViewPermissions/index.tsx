@@ -102,7 +102,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
         size="lg"
         open={isOpen}
         onOpenChange={(open) => !open && onClose()}
-        icon={<Box as={ShieldCheck} h={5} w={5} color="bpim-muted" />}
+        icon={<Box as={ShieldCheck} h={5} w={5} tone="muted" />}
         title={t("viewPermissions.title")}
         description={t("viewPermissions.desc")}
       >
@@ -126,7 +126,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
               h={9}
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
             >
               <Input
                 value={search}
@@ -148,7 +148,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                   search.trim() === "" ? (
                     // 承認待ちが無いときは、リクエストの受け口である招待URLをその場で確認・発行できるようにする
                     <Flex direction="col" gap={3} p={4}>
-                      <Text as="p" fontSize="sm" color="bpim-muted">
+                      <Text as="p" textStyle="lead" tone="muted">
                         {t("viewPermissions.empty.pendingInvite")}
                       </Text>
                       <FollowInviteSection />
@@ -168,12 +168,12 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       date={r.createdAt}
                       actions={
                         <>
-                          <Box asChild h={7} px={3} fontSize="xs">
+                          <Box asChild h={7} px={3} textStyle="body">
                             <Button size="sm" onClick={() => handleApprove(r)}>
                               {t("notifications.requests.approve")}
                             </Button>
                           </Box>
-                          <Box asChild h={7} px={3} fontSize="xs">
+                          <Box asChild h={7} px={3} textStyle="body">
                             <Button
                               size="sm"
                               variant="outline"
@@ -200,7 +200,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                     image={f.followerImage}
                     date={f.approvedAt}
                     actions={
-                      <Box asChild h={7} px={3} fontSize="xs">
+                      <Box asChild h={7} px={3} textStyle="body">
                         <Button
                           size="sm"
                           variant="outline"

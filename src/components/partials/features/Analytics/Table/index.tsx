@@ -68,11 +68,10 @@ const SubTabBar = ({
             rounded="lg"
             px={3}
             py={1.5}
-            fontSize="xs"
-            fontWeight="bold"
+            textStyle="bodyStrong"
+            tone={subTab === tab ? "primary" : "muted"}
             transition="colors"
             bg={subTab === tab ? "bpim-primary/15" : undefined}
-            color={subTab === tab ? "bpim-primary" : "bpim-muted"}
             _hover={{
               bg: subTab === tab ? undefined : "bpim-overlay/50",
               color: subTab === tab ? undefined : "bpim-text",
@@ -95,9 +94,8 @@ const SubTabBar = ({
           rounded="lg"
           px={3}
           py={1.5}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-muted"
+          textStyle="bodyStrong"
+          tone="muted"
           transition="colors"
           _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
@@ -188,8 +186,8 @@ const AnalyticsComparisonTable = ({
             h={40}
             align="center"
             justify="center"
-            fontSize="xs"
-            color="bpim-muted"
+            textStyle="body"
+            tone="muted"
           >
             {translate("common.loading")}
           </Flex>
@@ -240,9 +238,8 @@ const AnalyticsComparisonTable = ({
             bg="bpim-primary/10"
             px={3}
             py={1}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-primary"
+            textStyle="bodyStrong"
+            tone="primary"
           >
             {tFormat("analyticsTable.bestVersionFilter", {
               version: getVersionNameFromNumber(params.bestVersion),
@@ -258,7 +255,7 @@ const AnalyticsComparisonTable = ({
             align="center"
             justify="center"
             rounded="full"
-            color="bpim-muted"
+            tone="muted"
             transition="colors"
             _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
           >

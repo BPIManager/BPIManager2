@@ -53,7 +53,7 @@ const TargetRow = ({
         <DashCard>
           <Flex minW={0} align="center" gap={2}>
             <DifficultyBadge difficulty={target.difficulty} />
-            <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text truncate textStyle="heading" tone="default">
               {target.title}
             </Text>
           </Flex>
@@ -68,7 +68,7 @@ const TargetRow = ({
             </Button>
             <Box
               asChild
-              color="bpim-muted"
+              tone="muted"
               _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
             >
               <Button
@@ -127,8 +127,8 @@ const CustomGoalCreatorUi = ({
           align="center"
           gap={1}
           self="start"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           _hover={{ color: "bpim-text" }}
         >
           <Box as={ArrowLeft} h={3.5} w={3.5} />
@@ -146,8 +146,8 @@ const CustomGoalCreatorUi = ({
             borderColor="bpim-border"
             py={8}
             textAlign="center"
-            fontSize="xs"
-            color="bpim-subtle"
+            textStyle="body"
+            tone="subtle"
           >
             {t("optimizer.customGoal.empty")}
           </Text>
@@ -174,17 +174,17 @@ const CustomGoalCreatorUi = ({
       {targets.length > 0 && (
         <Flex asChild p={4} direction="col" gap={3}>
           <DashCard>
-            <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text as="p" textStyle="bodyStrong" tone="muted">
               {t("optimizer.customGoal.bpiImpact")}
             </Text>
             {previewError ? (
-              <Text as="p" fontSize="xs" color="bpim-danger">
+              <Text as="p" textStyle="body" tone="danger">
                 {t("optimizer.customGoal.previewFailed")}
               </Text>
             ) : isPreviewLoading || !preview ? (
-              <Flex align="center" gap={2} color="bpim-muted">
+              <Flex align="center" gap={2} tone="muted">
                 <Box as={CircleDashed} h={4} w={4} animate="spin" />
-                <Text fontSize="xs">
+                <Text textStyle="body">
                   {t("optimizer.customGoal.calculating")}
                 </Text>
               </Flex>

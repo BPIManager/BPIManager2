@@ -24,7 +24,7 @@ function Axis({
 }) {
   return (
     <Flex wrap="wrap" align="center" gap={1.5} role="group" aria-label={label}>
-      <Text mr={0.5} fontSize="xs" color="bpim-muted">
+      <Text mr={0.5} textStyle="body" tone="muted">
         {label}
       </Text>
       {chips.map((c) => (
@@ -41,13 +41,13 @@ function Axis({
           border
           px={2.5}
           py={1}
-          fontFamily="mono"
-          fontSize="xs"
+          textStyle="body"
+          numeric
+          tone={!value[c.key] ? "muted" : undefined}
           transition="colors"
           borderColor={!value[c.key] ? "bpim-border" : "current"}
           bg={value[c.key] ? "bpim-overlay" : undefined}
           borderStyle={!value[c.key] ? "dashed" : undefined}
-          color={!value[c.key] ? "bpim-muted" : undefined}
           _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
           className={value[c.key] ? c.tone : undefined}
         >
@@ -67,14 +67,7 @@ export default function FilterChips({ value, onChange }: Props) {
   const { t } = useTranslation();
   return (
     <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-      <Flex
-        as="span"
-        inline
-        align="center"
-        gap={1}
-        fontSize="xs"
-        fontWeight="bold"
-      >
+      <Flex as="span" inline align="center" gap={1} textStyle="bodyStrong">
         <Box as={ListFilter} h={3.5} w={3.5} aria-hidden />
         {t("videoAnalysis.browser.filters")}
       </Flex>

@@ -35,11 +35,11 @@ const PieTooltipContent = ({
       bg="bpim-surface"
       px={2}
       py={1}
-      fontSize="xs"
+      textStyle="body"
       shadow
     >
-      <Text fontWeight="bold">{name}</Text>
-      <Text ml={2} color="bpim-muted">
+      <Text textStyle="strong">{name}</Text>
+      <Text ml={2} tone="muted">
         {value} ({percent.toFixed(1)}%)
       </Text>
       {action && (
@@ -54,9 +54,8 @@ const PieTooltipContent = ({
           bg="bpim-primary"
           px={2}
           py={1}
-          fontSize="xs"
-          fontWeight="bold"
-          color="white"
+          textStyle="bodyStrong"
+          tone="onAccent"
           transition="colors"
           _hover={{ bg: "bpim-primary/80" }}
         >
@@ -118,7 +117,7 @@ const DistributionPie = ({
           />
         </PieChart>
       </ResponsiveContainer>
-      <Text fontSize="xs" fontWeight="bold" style={{ color: labelColor }}>
+      <Text textStyle="bodyStrong" style={{ color: labelColor }}>
         {label}
       </Text>
     </Flex>

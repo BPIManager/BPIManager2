@@ -34,13 +34,7 @@ export function VersionSelect({
   const id = useId();
   return (
     <Flex w={{ base: "full", sm: 60 }} minW={0} direction="col" gap={1.5}>
-      <Text
-        as="label"
-        htmlFor={id}
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
-      >
+      <Text as="label" htmlFor={id} textStyle="label" tone="muted">
         Version
       </Text>
       <Select value={version} onValueChange={onChange}>
@@ -50,13 +44,13 @@ export function VersionSelect({
           w="full"
           borderColor="bpim-border"
           bg="bpim-bg"
-          color="bpim-text"
+          tone="default"
         >
           <SelectTrigger id={id}>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg" color="bpim-text">
+        <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
           <SelectContent>
             {versionsNonDisabledCollection.map((v) => (
               <SelectItem key={v.value} value={v.value}>
@@ -112,12 +106,12 @@ function ElementRow({
           </Box>
           <Flex minW={0} direction="col" gap={0.5}>
             <Flex align="center" gap={2}>
-              <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text textStyle="heading" tone="default">
                 {ELEMENT_LABELS[element]}
               </Text>
               <VerdictBadge verdict={verdict} />
             </Flex>
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {playedCount}/{songCount}曲
             </Text>
           </Flex>
@@ -128,26 +122,14 @@ function ElementRow({
             <GapBar gap={bpiGap} verdict={verdict} max={max} />
           </Box>
           <Flex direction="col" align="end">
-            <Text
-              as="p"
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text as="p" textStyle="heading" numeric tone="default">
               {playedCount > 0 ? totalBpi.toFixed(2) : "-"}
             </Text>
-            <Text as="p" fontSize="sm">
+            <Text as="p" textStyle="lead">
               <RankText rank={rank} total={total} />
             </Text>
           </Flex>
-          <Box
-            as={ChevronRight}
-            h={4}
-            w={4}
-            color="bpim-muted"
-            aria-hidden="true"
-          />
+          <Box as={ChevronRight} h={4} w={4} tone="muted" aria-hidden="true" />
         </Link>
       </Box>
     </li>
@@ -160,8 +142,8 @@ function ListHeader({ className }: { className?: string }) {
       borderB
       borderColor="bpim-border"
       py={2}
-      fontSize="xs"
-      color="bpim-muted"
+      textStyle="body"
+      tone="muted"
       className={cn(ROW_GRID, className)}
     >
       <Text colSpan={2}>傾向</Text>

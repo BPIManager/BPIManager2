@@ -83,7 +83,7 @@ const ImportGoalModal = ({
         </>
       }
     >
-      <Box asChild h={9} fontFamily="mono">
+      <Box asChild h={9} numeric>
         <Input
           autoFocus
           value={reportId}

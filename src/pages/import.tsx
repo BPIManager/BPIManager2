@@ -134,14 +134,14 @@ export default function ImportPage() {
                 date: latestVersionReleaseDate,
               })}
             </p>
-            <Text as="p" color="bpim-muted">
+            <Text as="p" tone="muted">
               {t("import.legacyConfirm.deleteHintPrefix")}
               <Box
                 as="a"
                 href={LEGACY_IMPORT_DELETE_GUIDE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                color="bpim-primary"
+                tone="primary"
                 _hover={{ underline: true }}
               >
                 {t("import.legacyConfirm.deleteHintLinkText")}

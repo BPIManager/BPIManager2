@@ -13,15 +13,20 @@ import {
   resolveStyleProps,
   type StyleProps,
 } from "@/components/ui/complex/layout/box/classes";
+import {
+  resolveTypography,
+  type TypographyProps,
+} from "@/components/ui/complex/layout/box/typography";
 
-export type OwnProps<T extends ElementType> = StyleProps & {
-  /** 描く要素（"section"・"button" や lucide のアイコン等）。既定は div */
-  as?: T;
-  /** 子の要素 1 つにクラスを渡す（Button・Link 等、props 名がぶつかる部品に使う） */
-  asChild?: boolean;
-  className?: string;
-  style?: CSSProperties;
-};
+export type OwnProps<T extends ElementType> = StyleProps &
+  TypographyProps & {
+    /** 描く要素（"section"・"button" や lucide のアイコン等）。既定は div */
+    as?: T;
+    /** 子の要素 1 つにクラスを渡す（Button・Link 等、props 名がぶつかる部品に使う） */
+    asChild?: boolean;
+    className?: string;
+    style?: CSSProperties;
+  };
 
 export type BoxProps<T extends ElementType = "div"> = OwnProps<T> &
   Omit<ComponentPropsWithRef<T>, keyof OwnProps<T>>;
@@ -36,7 +41,12 @@ export default function Box<T extends ElementType = "div">({
   className,
   ...props
 }: BoxProps<T>) {
-  const resolved = resolveStyleProps(props as Record<string, unknown>);
+  const typo = resolveTypography(props as TypographyProps);
+  const styled = resolveStyleProps(typo.rest as Record<string, unknown>);
+  const resolved = {
+    className: [typo.className, styled.className].filter(Boolean).join(" "),
+    rest: styled.rest,
+  };
   if (asChild) {
     // 子の className とも cn で合わせ、ぶつかるクラスは子の側を残す（Slot の連結では残らない）
     const { children, ...rest } = resolved.rest as { children?: ReactNode };

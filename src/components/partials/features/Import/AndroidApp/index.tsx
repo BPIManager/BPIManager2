@@ -23,7 +23,7 @@ const AndroidAppAccordion = () => {
         href={ANDROID_APP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        color="bpim-primary"
+        tone="primary"
         underline
         decorationColor="bpim-primary/30"
         underlineOffset={4}
@@ -56,16 +56,15 @@ const AndroidAppAccordion = () => {
               asChild
               px={5}
               py={2}
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="heading"
+              tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
               _svgChild={{ color: "bpim-muted" }}
             >
               <AccordionTrigger>
                 <Flex align="center" gap={3}>
                   <Box rounded="full" bg="bpim-primary/10" p={1.5}>
-                    <Box as={Smartphone} h={4} w={4} color="bpim-primary" />
+                    <Box as={Smartphone} h={4} w={4} tone="primary" />
                   </Box>
                   <span>{t("import.android.accordionTitle")}</span>
                 </Flex>
@@ -77,7 +76,7 @@ const AndroidAppAccordion = () => {
                   <Notice tone="warning">
                     <Flex direction="col" gap={2}>
                       <p>{t("import.android.warning.main")}</p>
-                      <Text as="p" color="bpim-muted" fontSize="xs">
+                      <Text as="p" textStyle="body" tone="muted">
                         {t("import.android.warning.sourcePrefix")}{" "}
                         <Flex
                           as="a"
@@ -87,7 +86,7 @@ const AndroidAppAccordion = () => {
                           rel="noopener noreferrer"
                           align="center"
                           gap={0.5}
-                          color="bpim-text"
+                          tone="default"
                           underline
                           decorationColor="bpim-text/30"
                           _hover={{
@@ -102,14 +101,9 @@ const AndroidAppAccordion = () => {
                     </Flex>
                   </Notice>
 
-                  <Text
-                    as="p"
-                    fontSize="sm"
-                    leading="relaxed"
-                    color="bpim-muted"
-                  >
+                  <Text as="p" textStyle="lead" prose tone="muted">
                     {t("import.android.desc")}
-                    <Text mx={1} fontWeight="bold" color="bpim-text">
+                    <Text mx={1} textStyle="strong" tone="default">
                       {t("import.android.descHighlight")}
                     </Text>
                     {t("import.android.descSuffix")}
@@ -122,9 +116,9 @@ const AndroidAppAccordion = () => {
                         key={i}
                         align="start"
                         gap={3}
-                        fontSize="sm"
-                        leading="relaxed"
-                        color="bpim-text"
+                        textStyle="lead"
+                        prose
+                        tone="default"
                       >
                         <Flex
                           as="span"
@@ -135,9 +129,8 @@ const AndroidAppAccordion = () => {
                           justify="center"
                           rounded="full"
                           bg="bpim-primary"
-                          fontSize="2xs"
-                          fontWeight="black"
-                          color="bpim-bg"
+                          textStyle="label"
+                          tone="inverse"
                           shadow="sm"
                           shadowColor="bpim-primary/20"
                         >
@@ -163,9 +156,8 @@ const AndroidAppAccordion = () => {
                       bg="bpim-primary/10"
                       px={5}
                       py={2.5}
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color="bpim-primary"
+                      textStyle="heading"
+                      tone="primary"
                       transition="all"
                       _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
                       _active={{ scale: 95 }}

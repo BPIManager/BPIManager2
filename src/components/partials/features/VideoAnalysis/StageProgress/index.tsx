@@ -40,16 +40,10 @@ export default function StageProgress({
     <Flex asChild direction="col" gap={6} p={{ base: 4, sm: 6 }}>
       <DashCard as="section" aria-live="polite">
         <Flex minW={0} align="baseline" justify="between" gap={4}>
-          <Text as="h2" minW={0} truncate fontSize="base" fontWeight="bold">
+          <Text as="h2" minW={0} truncate textStyle="title">
             {fileName}
           </Text>
-          <Text
-            shrink={0}
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-muted"
-            tabularNums
-          >
+          <Text shrink={0} textStyle="body" numeric tone="muted">
             {Math.max(current, 0) + 1} / {STEPS.length}
           </Text>
         </Flex>
@@ -79,11 +73,8 @@ export default function StageProgress({
                 />
                 <Text
                   display={{ base: "hidden", sm: "block" }}
-                  fontSize="xs"
-                  fontWeight={active ? "bold" : done ? undefined : undefined}
-                  color={
-                    active ? "bpim-text" : done ? "bpim-muted" : "bpim-subtle"
-                  }
+                  textStyle={active ? "bodyStrong" : "body"}
+                  tone={active ? "default" : done ? "muted" : "subtle"}
                 >
                   {t(`videoAnalysis.stage.${s}`)}
                 </Text>
@@ -93,13 +84,13 @@ export default function StageProgress({
         </Grid>
         {children ?? (
           <Flex direction="col" gap={4}>
-            <Flex as="p" align="center" gap={2} fontSize="sm" fontWeight="bold">
+            <Flex as="p" align="center" gap={2} textStyle="heading">
               <Box
                 as={Loader2}
                 h={4}
                 w={4}
                 animate="spin"
-                color="bpim-primary"
+                tone="primary"
                 _motionReduce={{ animate: "none" }}
                 aria-hidden
               />

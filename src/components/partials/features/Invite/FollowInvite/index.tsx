@@ -134,22 +134,22 @@ const FollowInviteContent = ({
             <AvatarFallback>{preview.userName.slice(0, 2)}</AvatarFallback>
           </Avatar>
         </Box>
-        <Text as="h1" mb={2} fontSize="lg" fontWeight="bold" color="bpim-text">
+        <Text as="h1" mb={2} textStyle="title" tone="default">
           {preview.userName}
         </Text>
-        <Text as="p" mb={6} fontSize="sm" color="bpim-muted">
+        <Text as="p" mb={6} textStyle="lead" tone="muted">
           {t("invite.desc")}
         </Text>
 
         {isSelf ? (
-          <Text as="p" fontSize="sm" color="bpim-muted">
+          <Text as="p" textStyle="lead" tone="muted">
             {t("invite.self")}
           </Text>
         ) : !fbUser ? (
           <LoginButtons />
         ) : result?.status === "followed" ? (
           <Flex direction="col" gap={3}>
-            <Text as="p" fontSize="sm" color="bpim-success">
+            <Text as="p" textStyle="lead" tone="success">
               {t("invite.alreadyApproved")}
             </Text>
             <Link href={`/users/${preview.userId}`}>
@@ -160,7 +160,7 @@ const FollowInviteContent = ({
           </Flex>
         ) : result?.status === "requested" ? (
           <Flex direction="col" gap={3}>
-            <Text as="p" fontSize="sm" color="bpim-success">
+            <Text as="p" textStyle="lead" tone="success">
               {t("invite.requested")}
             </Text>
             <Button
@@ -174,7 +174,7 @@ const FollowInviteContent = ({
         ) : (
           <Flex direction="col" gap={3}>
             {result?.status === "error" && (
-              <Text as="p" fontSize="sm" color="bpim-danger">
+              <Text as="p" textStyle="lead" tone="danger">
                 {result.message}
               </Text>
             )}

@@ -73,7 +73,7 @@ export default function InvitePage() {
           p={6}
           textAlign="center"
         >
-          <Text as="p" fontSize="sm" color="bpim-muted">
+          <Text as="p" textStyle="lead" tone="muted">
             {t("invite.invalid")}
           </Text>
         </Flex>
@@ -100,7 +100,7 @@ export default function InvitePage() {
             p={6}
             textAlign="center"
           >
-            <Text as="p" fontSize="sm" color="bpim-muted">
+            <Text as="p" textStyle="lead" tone="muted">
               {t("invite.invalid")}
             </Text>
           </Flex>

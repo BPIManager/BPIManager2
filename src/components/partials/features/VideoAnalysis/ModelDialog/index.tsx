@@ -80,13 +80,7 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
               style={{ transform: `scaleX(${ratio ?? 0})` }}
             />
           </Box>
-          <Text
-            as="p"
-            fontFamily="mono"
-            fontSize="xs"
-            color="bpim-muted"
-            tabularNums
-          >
+          <Text as="p" textStyle="body" numeric tone="muted">
             {progress.total
               ? tFormat("videoAnalysis.model.progress", {
                   done: mb(progress.done),

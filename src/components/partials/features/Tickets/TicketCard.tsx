@@ -73,24 +73,19 @@ function TicketCard({
         <Flex align="center" justify="between" wrap="wrap" gap={3}>
           <Flex direction="col" gap={1}>
             <Flex align="center" gap={2} wrap="wrap">
-              <Text
-                fontFamily="mono"
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
-              >
+              <Text textStyle="heading" numeric tone="default">
                 #{result.ticketId}
               </Text>
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {result.side}
               </Text>
               <Box
                 asChild
-                fontSize="2xs"
+                textStyle="caption"
+                tone={daysLeft <= 7 ? "danger" : "muted"}
                 px={1.5}
                 py={0}
                 borderColor={daysLeft <= 7 ? "red-500/50" : "bpim-border"}
-                color={daysLeft <= 7 ? "red-400" : "bpim-muted"}
               >
                 <Badge variant="outline">
                   {result.expiresAt} {t("tickets.expiresUntil")}
@@ -101,9 +96,9 @@ function TicketCard({
               </Box>
             </Flex>
             {result.totalBpi != null && (
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {t("tickets.currentTotalBpi")}{" "}
-                <Text fontFamily="mono" fontWeight="bold" color="bpim-text">
+                <Text textStyle="strong" numeric tone="default">
                   {result.totalBpi.toFixed(2)}
                 </Text>
               </Text>
@@ -116,14 +111,14 @@ function TicketCard({
               onSortChange(result.ticketId, v as TicketSortKey)
             }
           >
-            <Box asChild w={44} h={8} fontSize="xs">
+            <Box asChild w={44} h={8} textStyle="body">
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
             <SelectContent>
               {SORT_OPTIONS.map((o) => (
-                <Box asChild key={o.value} fontSize="xs">
+                <Box asChild key={o.value} textStyle="body">
                   <SelectItem value={o.value}>{o.label}</SelectItem>
                 </Box>
               ))}
@@ -132,13 +127,7 @@ function TicketCard({
         </Flex>
 
         {sorted.length === 0 ? (
-          <Text
-            as="p"
-            fontSize="sm"
-            color="bpim-muted"
-            textAlign="center"
-            py={6}
-          >
+          <Text as="p" textStyle="lead" tone="muted" textAlign="center" py={6}>
             {t("tickets.noSongData")}
           </Text>
         ) : (

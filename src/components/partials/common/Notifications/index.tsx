@@ -60,7 +60,7 @@ const NotificationBell = () => {
             h={9}
             w={9}
             cursor="pointer"
-            color="bpim-muted"
+            tone="muted"
             _hover={{ color: "bpim-text" }}
           >
             <Button
@@ -86,10 +86,9 @@ const NotificationBell = () => {
                   rounded="full"
                   bg="bpim-danger"
                   px={1}
-                  fontFamily="mono"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="label"
+                  numeric
+                  tone="default"
                   ring={2}
                   ringColor="bpim-bg"
                 >
@@ -146,15 +145,15 @@ const NotificationBell = () => {
                           <Text
                             as="p"
                             textAlign="center"
-                            fontSize="sm"
-                            color="bpim-muted"
+                            textStyle="lead"
+                            tone="muted"
                           >
                             {isLoadingRequests
                               ? ""
                               : t("notifications.requests.empty")}
                           </Text>
                           {canManagePermissions && !isLoadingRequests && (
-                            <Box asChild h={8} px={3} fontSize="xs">
+                            <Box asChild h={8} px={3} textStyle="body">
                               <Button
                                 variant="outline"
                                 size="sm"
@@ -206,8 +205,8 @@ const NotificationBell = () => {
                         justify="start"
                         gap={1.5}
                         px={3}
-                        fontSize="xs"
-                        color="bpim-muted"
+                        textStyle="body"
+                        tone="muted"
                         _hover={{ color: "bpim-text" }}
                       >
                         <Button

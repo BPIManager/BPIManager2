@@ -126,29 +126,23 @@ const AAATableContent = ({
             border
             borderColor="bpim-border"
           >
-            <Text
-              as="h2"
-              mb={4}
-              fontSize="xl"
-              fontWeight="bold"
-              color="bpim-text"
-            >
+            <Text as="h2" mb={4} textStyle="display" tone="default">
               {t("aaaTable.whatIsThis")}
             </Text>
-            <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
+            <Text as="p" textStyle="lead" prose tone="muted">
               {t("aaaTable.whatDesc1")}
             </Text>
-            <Text as="p" mt={2} fontSize="sm" color="bpim-text">
+            <Text as="p" mt={2} textStyle="lead" tone="default">
               {t("aaaTable.whatDesc2")}
             </Text>
             <Box
               asChild
               mt={4}
               rounded="full"
-              fontWeight="bold"
+              textStyle="strong"
+              tone="inverse"
               h={9}
               bg="bpim-primary"
-              color="bpim-bg"
               _hover={{ bg: "bpim-primary/80" }}
             >
               <Button onClick={() => setIsLoginOpen(true)}>
@@ -191,18 +185,13 @@ const AAATableContent = ({
           <SectionLoader size="xl" />
         </Box>
       ) : (
-        <Flex direction="col" gap={12}>
+        <Flex direction="col" gap={8}>
           {Object.keys(filteredGroupedData)
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
               <Flex as="section" key={bpiKey} direction="col" gap={4}>
                 <Box borderB borderColor="bpim-border" pb={1}>
-                  <Text
-                    as="h3"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-muted"
-                  >
+                  <Text as="h3" textStyle="bodyStrong" tone="muted">
                     BPI {bpiKey} ~ {Number(bpiKey) + 10}
                   </Text>
                 </Box>

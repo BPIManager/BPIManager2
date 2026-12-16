@@ -45,7 +45,7 @@ const BpmSection = ({
             }
           />
         </Box>
-        <Text color="bpim-subtle">~</Text>
+        <Text tone="subtle">~</Text>
         <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
           <Input
             placeholder="Max"
@@ -65,7 +65,7 @@ const BpmSection = ({
           checked={!!isSofran}
           onCheckedChange={(checked) => onChange({ isSofran: !!checked })}
         />
-        <Box asChild fontSize="sm" fontWeight="medium">
+        <Box asChild textStyle="lead">
           <Label htmlFor="isSofran">{t("filter.sofranOnly")}</Label>
         </Box>
       </Flex>
@@ -78,7 +78,7 @@ const BpmSection = ({
               onChange({ excludeSofran: !!checked })
             }
           />
-          <Box asChild fontSize="sm" fontWeight="medium">
+          <Box asChild textStyle="lead">
             <Label htmlFor="excludeSofran">{t("filter.sofranExclude")}</Label>
           </Box>
         </Flex>

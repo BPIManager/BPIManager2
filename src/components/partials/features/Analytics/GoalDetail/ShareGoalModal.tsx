@@ -65,9 +65,9 @@ export const ShareGoalModal = ({
           minW={0}
           flex={1}
           truncate
-          fontFamily="mono"
-          fontSize="xs"
-          color="bpim-text"
+          textStyle="body"
+          numeric
+          tone="default"
         >
           {reportId}
         </Text>

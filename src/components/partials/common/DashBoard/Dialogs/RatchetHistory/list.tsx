@@ -66,7 +66,7 @@ export const ContributionList = ({
         borderColor="bpim-border"
         pt={3}
       >
-        <Text as="h4" fontSize="xs" fontWeight="bold" color="bpim-text">
+        <Text as="h4" textStyle="bodyStrong" tone="default">
           {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
         </Text>
         <Flex align="center" gap={2}>
@@ -136,7 +136,7 @@ export const ContributionList = ({
           <Skeleton />
         </Box>
       ) : displaySteps.length === 0 ? (
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("dashboard.currentBpi.ratchetHistory.contributionEmpty")}
         </Text>
       ) : (
@@ -164,33 +164,19 @@ export const ContributionList = ({
                 py={2}
               >
                 <Box minW={0} flex={1}>
-                  <Text
-                    as="p"
-                    truncate
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-text"
-                  >
+                  <Text as="p" truncate textStyle="bodyStrong" tone="default">
                     {step.title}
                   </Text>
-                  <Text as="p" fontSize="xs" color="bpim-muted">
+                  <Text as="p" textStyle="body" tone="muted">
                     {step.date}
                   </Text>
-                  <Text
-                    as="p"
-                    mt={0.5}
-                    fontFamily="mono"
-                    fontSize="xs"
-                    color="bpim-muted"
-                  >
+                  <Text as="p" mt={0.5} textStyle="body" numeric tone="muted">
                     {ratchetedLabel} {step.bestAfter.toFixed(2)}
                     {step.bestDelta != null && step.bestDelta !== 0 && (
                       <Text
                         ml={1}
-                        fontWeight="bold"
-                        color={
-                          step.bestDelta > 0 ? "bpim-success" : "bpim-danger"
-                        }
+                        textStyle="strong"
+                        tone={step.bestDelta > 0 ? "success" : "danger"}
                       >
                         ({step.bestDelta > 0 ? "+" : ""}
                         {step.bestDelta.toFixed(2)})
@@ -201,18 +187,16 @@ export const ContributionList = ({
                     <Text
                       as="p"
                       mt={0.5}
-                      fontFamily="mono"
-                      fontSize="xs"
+                      textStyle="body"
+                      numeric
                       style={{ color: SKILL_COLOR }}
                     >
                       {skillLabel} {step.skillAfter.toFixed(3)}
                       {step.skillDelta != null && step.skillDelta !== 0 && (
                         <Text
                           ml={1}
-                          fontWeight="bold"
-                          color={
-                            step.skillDelta > 0 ? "bpim-success" : "bpim-danger"
-                          }
+                          textStyle="strong"
+                          tone={step.skillDelta > 0 ? "success" : "danger"}
                         >
                           ({step.skillDelta > 0 ? "+" : ""}
                           {step.skillDelta.toFixed(3)})
@@ -224,20 +208,15 @@ export const ContributionList = ({
                 <Flex shrink={0} direction="col" align="end" gap={1}>
                   {step.newExScore !== undefined &&
                     step.newBpi !== undefined && (
-                      <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                      <Text textStyle="caption" numeric tone="muted">
                         EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
                       </Text>
                     )}
                   <Text
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color={
-                      !hasDelta
-                        ? "bpim-text"
-                        : isPositive
-                          ? "bpim-success"
-                          : "bpim-danger"
+                    textStyle="bodyStrong"
+                    numeric
+                    tone={
+                      !hasDelta ? "default" : isPositive ? "success" : "danger"
                     }
                   >
                     {rawTotalLabel} {step.rawAfter.toFixed(2)}
@@ -261,17 +240,16 @@ export const ContributionList = ({
                       <Text
                         w={14}
                         textAlign="right"
-                        fontFamily="mono"
-                        fontSize="xs"
-                        fontWeight="bold"
-                        color={isPositive ? "bpim-success" : "bpim-danger"}
+                        textStyle="bodyStrong"
+                        numeric
+                        tone={isPositive ? "success" : "danger"}
                       >
                         {isPositive ? "+" : ""}
                         {(step.rawDelta as number).toFixed(2)}
                       </Text>
                     </Flex>
                   ) : (
-                    <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+                    <Text textStyle="label" tone="muted">
                       {t("dashboard.currentBpi.ratchetHistory.initialEntry")}
                     </Text>
                   )}
@@ -284,8 +262,8 @@ export const ContributionList = ({
               as="p"
               pt={1}
               textAlign="center"
-              fontSize="2xs"
-              color="bpim-muted"
+              textStyle="caption"
+              tone="muted"
             >
               {tFormat(
                 "dashboard.currentBpi.ratchetHistory.contributionTruncated",

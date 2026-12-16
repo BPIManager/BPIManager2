@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Badge } from "@/components/ui/badge";
 import { getLampClass } from "@/components/partials/common/Table/ui";
@@ -49,10 +49,9 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
       <Flex flex={1} align="center" gap={3} minW={0}>
         <Box w={4} shrink={0}>
           <Text
-            fontFamily="mono"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-subtle"
+            textStyle="label"
+            numeric
+            tone="subtle"
             display="block"
             textAlign="center"
           >
@@ -61,7 +60,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
         </Box>
 
         <Flex direction="col" gap={0.5} minW={0}>
-          <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text truncate textStyle="heading" tone="default">
             {item.title}
           </Text>
           <Flex align="center" gap={1.5}>
@@ -69,10 +68,10 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
               asChild
               h={3.5}
               px={1}
-              fontSize="2xs"
+              textStyle="caption"
+              tone="onAccent"
               borderStyle="none"
               rounded="sm"
-              color="white"
               align="center"
             >
               <Badge className={difficultyBg}>
@@ -81,47 +80,27 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
                   .toUpperCase()}
               </Badge>
             </Flex>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               ☆{item.difficultyLevel}
             </Text>
           </Flex>
         </Flex>
       </Flex>
 
-      <Flex shrink={0} align="center" gap={4} fontFamily="mono">
+      <Flex shrink={0} align="center" gap={4} numeric>
         <Flex direction="col" align="end" gap={0}>
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-subtle"
-            leading="none"
-          >
+          <Text textStyle="label" tone="subtle">
             EX
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            leading="tight"
-          >
+          <Text textStyle="heading" tone="default">
             {item.current.exScore}
           </Text>
         </Flex>
         <Flex direction="col" align="end" gap={0}>
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-subtle"
-            leading="none"
-          >
+          <Text textStyle="label" tone="subtle">
             BPI
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-primary"
-            leading="tight"
-          >
+          <Text textStyle="heading" tone="primary">
             {(item.current.bpi ?? -15).toFixed(2)}
           </Text>
         </Flex>

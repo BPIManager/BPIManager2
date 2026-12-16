@@ -43,7 +43,7 @@ export function StatsConsentDialog({ open, onAnswer }: DialogProps) {
         direction="col"
         gap={2}
         pl={5}
-        fontSize="sm"
+        textStyle="lead"
       >
         {POINTS.map((p) => (
           <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
@@ -61,7 +61,7 @@ export default function PrivacyNote() {
   const { t } = useTranslation();
   const consent = useStatsConsent();
   return (
-    <Flex direction="col" gap={2} fontSize="xs" color="bpim-muted">
+    <Flex direction="col" gap={2} textStyle="body" tone="muted">
       <p>{t("videoAnalysis.privacy")}</p>
       <Flex shrink={0} align="center" gap={2}>
         <Switch
@@ -69,7 +69,7 @@ export default function PrivacyNote() {
           checked={consent === true}
           onCheckedChange={setStatsConsent}
         />
-        <Box asChild fontSize="xs" fontWeight="normal" color="bpim-text">
+        <Box asChild textStyle="body" tone="default">
           <Label htmlFor="video-analysis-stats-inline">
             {t("videoAnalysis.stats.toggle")}
           </Label>

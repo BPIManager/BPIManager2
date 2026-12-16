@@ -22,13 +22,11 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
   return (
     <Flex direction="col" gap={4} borderT borderColor="bpim-border" pt={6}>
       <Flex direction="col" gap={1}>
-        <Flex align="center" gap={2} color="bpim-primary">
+        <Flex align="center" gap={2} tone="primary">
           <Box as={Sparkles} h={4} w={4} />
-          <Text fontSize="sm" fontWeight="bold">
-            {t("settings.theme.bgAnim.title")}
-          </Text>
+          <Text textStyle="heading">{t("settings.theme.bgAnim.title")}</Text>
         </Flex>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t(descKey)}
         </Text>
       </Flex>
@@ -38,8 +36,8 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
         align="center"
         justify="between"
         gap={4}
-        fontSize="sm"
-        color="bpim-text"
+        textStyle="lead"
+        tone="default"
       >
         {t("settings.theme.bgAnim.enabled")}
         <Switch
@@ -54,7 +52,7 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
         gap={4}
         opacity={!enabled ? 50 : undefined}
       >
-        <Text fontSize="sm" color="bpim-text">
+        <Text textStyle="lead" tone="default">
           {t("settings.theme.bgAnim.speed")}
         </Text>
         <Flex gap={2}>
@@ -69,13 +67,12 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
               border={2}
               px={3}
               py={1.5}
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
+              tone={speed === s ? "default" : "muted"}
               transition="colors"
               duration={200}
               borderColor={speed === s ? "bpim-primary" : "bpim-border"}
               bg="bpim-surface"
-              color={speed === s ? "bpim-text" : "bpim-muted"}
               shadow={speed === s ? "[0_0_0_3px]" : undefined}
               shadowColor={speed === s ? "bpim-primary/20" : undefined}
               _hover={{

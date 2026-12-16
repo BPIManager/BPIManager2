@@ -158,21 +158,13 @@ const ProfileSideBar = ({
         >
           <Avatar>
             <AvatarImage src={profile.profileImage ?? undefined} />
-            <Box asChild fontSize="2xl">
+            <Box asChild textStyle="display">
               <AvatarFallback>{profile.userName?.slice(0, 2)}</AvatarFallback>
             </Box>
           </Avatar>
         </Box>
         <Flex align="center" gap={2} pb={1}>
-          <Box
-            asChild
-            h={8}
-            w="auto"
-            minW={25}
-            px={4}
-            fontSize="sm"
-            fontWeight="bold"
-          >
+          <Box asChild h={8} w="auto" minW={25} px={4} textStyle="heading">
             <FollowSection
               userId={profile.userId}
               isUpdating={isUpdating}
@@ -191,13 +183,7 @@ const ProfileSideBar = ({
       <Flex direction="col" gap={3} px={4} pb={5} pt={3}>
         <Flex direction="col" gap={0.5}>
           <Flex align="center" gap={2}>
-            <Text
-              as="h2"
-              fontSize="xl"
-              fontWeight="extrabold"
-              leading="tight"
-              color="bpim-text"
-            >
+            <Text as="h2" textStyle="display" tone="default">
               {profile.userName}
             </Text>
             {!profile.isPublic && <PrivateAccountBadge />}
@@ -205,12 +191,7 @@ const ProfileSideBar = ({
               <RoleBadge {...profile.role} variant="full" size="small" />
             )}
           </Flex>
-          <Flex
-            direction="row"
-            gap={4}
-            fontSize={{ base: "xs", lg: "2xs" }}
-            color="bpim-muted"
-          >
+          <Flex direction="row" gap={4} textStyle="body" tone="muted">
             {profile.iidxId && (
               <Box
                 as="form"
@@ -232,7 +213,7 @@ const ProfileSideBar = ({
                   align="center"
                   gap={1}
                   cursor="pointer"
-                  color="bpim-primary"
+                  tone="primary"
                   _hover={{ underline: true }}
                 >
                   IIDX: {formatIIDXId(profile.iidxId)}
@@ -248,7 +229,7 @@ const ProfileSideBar = ({
                 rel="noopener noreferrer"
                 align="center"
                 gap={1}
-                color="bpim-primary"
+                tone="primary"
                 _hover={{ underline: true }}
               >
                 <Box asChild h={3} w={3} fill="current">
@@ -262,13 +243,7 @@ const ProfileSideBar = ({
         </Flex>
 
         {profile.profileText && (
-          <Text
-            as="p"
-            whitespace="pre-wrap"
-            fontSize="sm"
-            leading="normal"
-            color="bpim-text"
-          >
+          <Text as="p" whitespace="pre-wrap" textStyle="lead" tone="default">
             {profile.profileText}
           </Text>
         )}
@@ -290,22 +265,16 @@ const ProfileSideBar = ({
         >
           <Flex align="center" justify="between" px={4} py={3}>
             <Flex direction="col" gap={1.5}>
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 {t("profile.sidebar.currentArenaClass")}
               </Text>
               <ArenaClassBadge arenaClass={current?.arenaClass} contained />
             </Flex>
             <Flex direction="col" align="end" gap={0.5}>
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 {t("profile.sidebar.totalBpi")}
               </Text>
-              <Text
-                fontFamily="mono"
-                fontSize="2xl"
-                fontWeight="black"
-                leading="none"
-                color="bpim-primary"
-              >
+              <Text textStyle="display" numeric tone="primary">
                 {current?.totalBpi?.toFixed(2) ?? "N/A"}
               </Text>
             </Flex>
@@ -334,11 +303,7 @@ const ProfileSideBar = ({
                         py={2.5}
                         cursor="default"
                       >
-                        <Text
-                          fontSize="2xs"
-                          fontWeight="bold"
-                          color="bpim-muted"
-                        >
+                        <Text textStyle="label" tone="muted">
                           {t("profile.sidebar.allTimeBest")}
                         </Text>
                         <ArenaClassBadge
@@ -348,7 +313,7 @@ const ProfileSideBar = ({
                       </Flex>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      <Text fontFamily="mono" textAlign="center">
+                      <Text numeric textAlign="center">
                         IIDX {allTimeBest.version}
                         {allTimeBest.at
                           ? ` · ${dayjs(allTimeBest.at).format("YYYY-MM-DD")}`
@@ -371,10 +336,10 @@ const ProfileSideBar = ({
                 px={2}
                 py={2.5}
               >
-                <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+                <Text textStyle="label" tone="muted">
                   {t("profile.sidebar.area")}
                 </Text>
-                <Text fontSize="xs" leading="none" color="bpim-text">
+                <Text textStyle="body" tone="default">
                   {current?.area ?? "-"}
                 </Text>
                 {profile.areaRank && (
@@ -394,10 +359,10 @@ const ProfileSideBar = ({
                 px={2}
                 py={2.5}
               >
-                <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+                <Text textStyle="label" tone="muted">
                   {t("profile.sidebar.grade")}
                 </Text>
-                <Text fontSize="xs" color="bpim-text">
+                <Text textStyle="body" tone="default">
                   {current?.gradeSp ? `${current.gradeSp}` : "-"}
                   &nbsp;/&nbsp;
                   {current?.gradeDp && current.gradeDp !== "---"
@@ -418,9 +383,8 @@ const ProfileSideBar = ({
             rounded="lg"
             px={3}
             py={2}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="bodyStrong"
+            tone="muted"
             transition="colors"
             _hover={{ bg: "bpim-overlay" }}
           >
@@ -443,13 +407,7 @@ const ProfileSideBar = ({
           </Box>
         </Collapsible>
         {profile.stats[0]?.updatedAt && (
-          <Text
-            as="p"
-            mt={3}
-            textAlign="center"
-            fontSize="xs"
-            color="bpim-muted/60"
-          >
+          <Text as="p" mt={3} textAlign="center" textStyle="body" tone="muted">
             {t("profile.sidebar.lastUpdated")}
             {dayjs(profile.stats[0].updatedAt).format("YYYY-MM-DD HH:mm:ss")}
           </Text>

@@ -23,7 +23,7 @@ const DiffRankingList = ({
       <DashCard>
         <CardHeader title={title} />
         {items.length === 0 ? (
-          <Text as="p" textAlign="center" fontSize="xs" color="bpim-muted">
+          <Text as="p" textAlign="center" textStyle="body" tone="muted">
             {t("rivals.analysis.noSongs")}
           </Text>
         ) : (
@@ -37,24 +37,18 @@ const DiffRankingList = ({
                     w={4}
                     shrink={0}
                     textAlign="right"
-                    fontSize="2xs"
-                    fontWeight="bold"
-                    color="bpim-muted"
+                    textStyle="label"
+                    tone="muted"
                   >
                     {i + 1}
                   </Text>
                   <Flex minW={0} flex={1} direction="col" gap={0.5}>
                     <Flex align="center" justify="between" gap={2}>
                       <Flex minW={0} direction="col">
-                        <Text
-                          truncate
-                          fontSize="xs"
-                          fontWeight="bold"
-                          color="bpim-text"
-                        >
+                        <Text truncate textStyle="bodyStrong" tone="default">
                           {item.title}
                         </Text>
-                        <Text fontSize="2xs" color="bpim-muted">
+                        <Text textStyle="caption" tone="muted">
                           {item.difficulty}
                           {item.radarCategory && (
                             <Text
@@ -72,14 +66,14 @@ const DiffRankingList = ({
                         shrink={0}
                         direction="col"
                         align="end"
-                        fontFamily="mono"
-                        fontSize="2xs"
+                        textStyle="caption"
+                        numeric
                       >
-                        <Text fontWeight="black" style={{ color }}>
+                        <Text textStyle="strong" style={{ color }}>
                           {isWin ? "+" : "-"}
                           {item.diff.toFixed(1)}
                         </Text>
-                        <Text color="bpim-muted">
+                        <Text tone="muted">
                           {item.myBpi.toFixed(1)} / {item.rivalBpi.toFixed(1)}
                         </Text>
                       </Flex>

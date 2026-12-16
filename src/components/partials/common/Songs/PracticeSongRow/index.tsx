@@ -28,9 +28,8 @@ function PracticeSongRow({
           as="p"
           align="center"
           gap={1.5}
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="heading"
+          tone="default"
         >
           <Text truncate>{song.title}</Text>
           {!onOpen && song.bpiSongId === null && (
@@ -39,7 +38,7 @@ function PracticeSongRow({
               h={3.5}
               w={3.5}
               shrink={0}
-              color="bpim-muted"
+              tone="muted"
               aria-label="textage で開く"
             />
           )}
@@ -49,18 +48,18 @@ function PracticeSongRow({
             difficulty={song.difficulty}
             level={song.difficultyLevel}
           />
-          <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+          <Text textStyle="body" numeric tone="muted">
             {song.notes} NOTES
           </Text>
-          <Text fontFamily="mono" fontSize="xs" color="bpim-muted">
+          <Text textStyle="body" numeric tone="muted">
             {song.bpm} BPM
           </Text>
         </Flex>
         {song.sections.length > 0 && (
-          <Flex wrap="wrap" align="center" gapX={2} gapY={1} fontSize="xs">
-            <Text color="bpim-muted">強い所</Text>
+          <Flex wrap="wrap" align="center" gapX={2} gapY={1} textStyle="body">
+            <Text tone="muted">強い所</Text>
             {song.sections.slice(0, MAX_SECTIONS).map((s) => (
-              <Text key={s.from} color="bpim-text">
+              <Text key={s.from} tone="default">
                 {formatSection(s)}
               </Text>
             ))}
@@ -74,9 +73,8 @@ function PracticeSongRow({
           bg="bpim-primary/20"
           px={1.5}
           py={0.5}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="bodyStrong"
+          tone="primary"
         >
           主な要素
         </Text>

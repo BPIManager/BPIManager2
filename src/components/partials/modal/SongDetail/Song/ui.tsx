@@ -29,7 +29,7 @@ function Section({
   return (
     <Flex as="section" direction="col" gap={3}>
       <Flex align="center" gap={2}>
-        <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text as="h3" textStyle="heading" tone="default">
           {title}
         </Text>
         {actions}
@@ -40,7 +40,7 @@ function Section({
 }
 
 const Note = ({ children }: { children: ReactNode }) => (
-  <Text as="p" fontSize="xs" color="bpim-muted">
+  <Text as="p" textStyle="body" tone="muted">
     {children}
   </Text>
 );
@@ -58,20 +58,14 @@ function Value({
 }) {
   return (
     <Flex direction="col" gap={0.5}>
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {label}
       </Text>
-      <Text
-        fontFamily="mono"
-        fontSize="lg"
-        fontWeight="black"
-        color="bpim-text"
-        className={className}
-      >
+      <Text textStyle="title" numeric tone="default" className={className}>
         {children}
       </Text>
       {sub && (
-        <Text fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" tone="muted">
           {sub}
         </Text>
       )}
@@ -110,14 +104,11 @@ function Prediction({
           {predicted.exScore}
         </Value>
         <Value label="現在">{exScore ?? "-"}</Value>
-        <Box
-          asChild
-          color={gap !== null && gap > 0 ? "bpim-primary" : "bpim-muted"}
-        >
+        <Box asChild tone={gap !== null && gap > 0 ? "primary" : "muted"}>
           <Value label="伸びしろ">{gap === null ? "-" : formatGap(gap)}</Value>
         </Box>
       </Grid>
-      <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+      <Text as="p" textStyle="body" prose tone="muted">
         同じ譜面傾向の曲から予測した、到達可能なスコア範囲は{predicted.low}〜
         {predicted.high}です（確度70%）
       </Text>

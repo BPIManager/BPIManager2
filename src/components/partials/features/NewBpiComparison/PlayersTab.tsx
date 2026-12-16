@@ -48,21 +48,21 @@ const ValueWithDeltaCell = ({
   value: number | null;
   delta: number | null;
 }) => {
-  if (value === null) return <Text color="bpim-muted">—</Text>;
+  if (value === null) return <Text tone="muted">—</Text>;
   return (
     <span>
       {value.toFixed(2)}
       {delta !== null && (
         <Text
           ml={1}
-          fontSize="xs"
-          color={
+          textStyle="body"
+          tone={
             Math.abs(delta) <= 0.005
-              ? "bpim-muted"
+              ? "muted"
               : delta < -0.005
-                ? "rose-600"
+                ? "danger"
                 : delta > 0.005
-                  ? "emerald-600"
+                  ? "success"
                   : undefined
           }
           _dark={{
@@ -112,7 +112,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   if (isError) {
     return (
-      <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+      <Box asChild textAlign="center" textStyle="lead" tone="muted">
         <DashCard>{t("newBpi.players.error")}</DashCard>
       </Box>
     );
@@ -120,14 +120,14 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
 
   return (
     <Flex direction="col" gap={4}>
-      <Box asChild fontSize="xs" color="bpim-muted">
+      <Box asChild textStyle="body" tone="muted">
         <DashCard>{t("newBpi.players.privacyNotice")}</DashCard>
       </Box>
 
       <Box asChild p={0}>
         <DashCard>
           <Flex wrap="wrap" align="center" gap={2} p={3}>
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {t("newBpi.players.desc")}
             </Text>
             <Select
@@ -160,7 +160,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
               <SectionLoader />
             </Box>
           ) : players.length === 0 ? (
-            <Box p={6} textAlign="center" fontSize="sm" color="bpim-muted">
+            <Box p={6} textAlign="center" textStyle="lead" tone="muted">
               {t("newBpi.empty")}
             </Box>
           ) : (
@@ -185,7 +185,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
               <TableBody>
                 {players.map((p) => (
                   <TableRow key={p.userId}>
-                    <Box asChild maxW={40} truncate fontWeight="medium">
+                    <Box asChild maxW={40} truncate>
                       <TableCell>
                         <Box
                           as="button"
@@ -199,10 +199,10 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                         </Box>
                       </TableCell>
                     </Box>
-                    <Box asChild textAlign="right" tabularNums>
+                    <Box asChild textAlign="right" numeric>
                       <TableCell>{p.currentTotal.toFixed(2)}</TableCell>
                     </Box>
-                    <Box asChild textAlign="right" tabularNums>
+                    <Box asChild textAlign="right" numeric>
                       <TableCell>
                         <ValueWithDeltaCell
                           value={p.fullNewTotal}
@@ -217,8 +217,8 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                     <Box
                       asChild
                       textAlign="right"
-                      tabularNums
-                      color="emerald-600"
+                      numeric
+                      tone="success"
                       _dark={{ color: "emerald-400" }}
                     >
                       <TableCell>{p.increaseCount}</TableCell>
@@ -226,8 +226,8 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                     <Box
                       asChild
                       textAlign="right"
-                      tabularNums
-                      color="rose-600"
+                      numeric
+                      tone="danger"
                       _dark={{ color: "rose-400" }}
                     >
                       <TableCell>{p.decreaseCount}</TableCell>
@@ -249,7 +249,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         >
           {t("newBpi.players.prevPage")}
         </Button>
-        <Text fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" tone="muted">
           {page} / {totalPages}
         </Text>
         <Button

@@ -31,9 +31,9 @@ export function SortIcon({ sortKey, currentKey, dir }: SortIconProps) {
   if (sortKey !== currentKey)
     return <Box as={ChevronsUpDown} h={3} w={3} opacity={30} />;
   return dir === "asc" ? (
-    <Box as={ChevronUp} h={3} w={3} color="bpim-primary" />
+    <Box as={ChevronUp} h={3} w={3} tone="primary" />
   ) : (
-    <Box as={ChevronDown} h={3} w={3} color="bpim-primary" />
+    <Box as={ChevronDown} h={3} w={3} tone="primary" />
   );
 }
 
@@ -66,8 +66,8 @@ export function SongFilterControls({
           h={8}
           borderColor="bpim-border"
           bg="bpim-bg"
-          color="bpim-text"
-          fontSize="xs"
+          textStyle="body"
+          tone="default"
           _placeholder={{ color: "bpim-muted" }}
         >
           <Input
@@ -77,13 +77,7 @@ export function SongFilterControls({
           />
         </Box>
         <Flex align="center" gap={2} wrap="wrap">
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-muted"
-            w={20}
-            shrink={0}
-          >
+          <Text textStyle="label" tone="muted" w={20} shrink={0}>
             Difficulty
           </Text>
           <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
@@ -105,10 +99,8 @@ export function SongFilterControls({
                 <Box
                   asChild
                   cursor="pointer"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  leading="none"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                 >
                   <Label htmlFor={`diff-${diff}`}>{diff.slice(0, 1)}</Label>
                 </Box>
@@ -117,13 +109,7 @@ export function SongFilterControls({
           </Flex>
         </Flex>
         <Flex align="center" gap={2} wrap="wrap">
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-muted"
-            w={20}
-            shrink={0}
-          >
+          <Text textStyle="label" tone="muted" w={20} shrink={0}>
             Sort
           </Text>
           <Flex wrap="wrap" gap={1}>
@@ -137,12 +123,11 @@ export function SongFilterControls({
                 rounded
                 px={2}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
+                textStyle="label"
+                tone={sortKey === opt.value ? "primary" : "muted"}
                 border
                 transition="colors"
                 bg={sortKey === opt.value ? "bpim-primary/20" : "bpim-overlay"}
-                color={sortKey === opt.value ? "bpim-primary" : "bpim-muted"}
                 borderColor={
                   sortKey === opt.value ? "bpim-primary/40" : "bpim-border"
                 }
@@ -194,13 +179,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
     >
       <Link href={`/songs/${song.songId}/chart`}>
         <Flex minW={0} flex={1} direction="col" gap={1.5}>
-          <Text
-            as="p"
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            truncate
-          >
+          <Text as="p" textStyle="heading" tone="default" truncate>
             {song.title}
           </Text>
           <Flex wrap="wrap" align="center" gap={2}>
@@ -208,10 +187,10 @@ export function SongRow({ song, sortKey }: SongRowProps) {
               difficulty={song.difficulty}
               level={song.difficultyLevel}
             />
-            <Text fontSize="xs" color="bpim-muted" fontFamily="mono">
+            <Text textStyle="body" numeric tone="muted">
               {song.notes} NOTES
             </Text>
-            <Text fontSize="xs" color="bpim-muted" fontFamily="mono">
+            <Text textStyle="body" numeric tone="muted">
               {song.bpm} BPM
             </Text>
             {sortElement && share !== undefined && (
@@ -220,9 +199,8 @@ export function SongRow({ song, sortKey }: SongRowProps) {
                 bg="bpim-primary/20"
                 px={1.5}
                 py={0.5}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-primary"
+                textStyle="label"
+                tone="primary"
               >
                 {sortElement.label} {sharePercent(share)}%
               </Text>
@@ -290,7 +268,7 @@ export function SongVirtualList({
 
   if (songs.length === 0) {
     return (
-      <Text as="p" py={12} textAlign="center" fontSize="sm" color="bpim-muted">
+      <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
         条件に一致する楽曲が見つかりませんでした
       </Text>
     );

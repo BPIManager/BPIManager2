@@ -55,7 +55,7 @@ export default function ProgressView({ progress, label }: Props) {
         />
       </Box>
       <Flex minW={0} flex={1} direction="col" gap={2}>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {label}
         </Text>
         <Box h={1.5} overflow="hidden" rounded="full" bg="bpim-surface-2">
@@ -71,46 +71,28 @@ export default function ProgressView({ progress, label }: Props) {
         </Box>
         <Grid as="dl" cols={3} gap={2}>
           <Flex direction="col" gap={0.5}>
-            <Text as="dt" fontSize="xs" color="bpim-muted">
+            <Text as="dt" textStyle="body" tone="muted">
               {t("videoAnalysis.progress.frames")}
             </Text>
-            <Text
-              as="dd"
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              tabularNums
-            >
+            <Text as="dd" textStyle="heading" numeric>
               {done} / {total || "?"}
             </Text>
           </Flex>
           <Flex direction="col" gap={0.5}>
-            <Text as="dt" fontSize="xs" color="bpim-muted">
+            <Text as="dt" textStyle="body" tone="muted">
               {t("videoAnalysis.progress.speed")}
             </Text>
-            <Text
-              as="dd"
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              tabularNums
-            >
+            <Text as="dd" textStyle="heading" numeric>
               {fps
                 ? `${Math.round(fps)} frame/s`
                 : t("videoAnalysis.progress.measuring")}
             </Text>
           </Flex>
           <Flex direction="col" gap={0.5}>
-            <Text as="dt" fontSize="xs" color="bpim-muted">
+            <Text as="dt" textStyle="body" tone="muted">
               {t("videoAnalysis.progress.remaining")}
             </Text>
-            <Text
-              as="dd"
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="bold"
-              tabularNums
-            >
+            <Text as="dd" textStyle="heading" numeric>
               {etaSec !== null
                 ? tFormat("videoAnalysis.progress.eta", { t: clock(etaSec) })
                 : t("videoAnalysis.progress.measuring")}

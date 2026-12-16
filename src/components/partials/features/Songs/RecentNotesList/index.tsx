@@ -44,7 +44,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
               difficulty={note.difficulty}
               level={note.difficultyLevel}
             />
-            <Text fontSize="sm" fontWeight="bold" color="bpim-text" truncate>
+            <Text textStyle="heading" tone="default" truncate>
               {note.songTitle}
             </Text>
             {spot && (
@@ -53,9 +53,8 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
                 bg="bpim-info/20"
                 px={2}
                 py={0.5}
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-info"
+                textStyle="bodyStrong"
+                tone="info"
               >
                 {formatSpot(spot)}
               </Text>
@@ -65,8 +64,8 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
 
         <Text
           as="p"
-          fontSize="sm"
-          color="bpim-text"
+          textStyle="lead"
+          tone="default"
           whitespace="pre-wrap"
           overflowWrap="break-word"
           lineClamp={3}
@@ -88,14 +87,13 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
               bg="bpim-overlay"
               px={2}
               py={0.5}
-              fontSize="2xs"
-              fontFamily="mono"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="label"
+              numeric
+              tone="muted"
             >
               {bpiLabel}
             </Text>
-            <Text fontSize="2xs" color="bpim-muted/50">
+            <Text textStyle="caption" tone="subtle">
               {formatDate(note.createdAt)}
             </Text>
           </Flex>
@@ -103,9 +101,8 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
             as="span"
             align="center"
             gap={1}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="bodyStrong"
+            tone="muted"
           >
             <Box as={ThumbsUp} h={3} w={3} />
             {note.upvoteCount}
@@ -142,11 +139,11 @@ function RecentNotesList() {
 
   const header = (
     <Flex p={3} direction="col" gap={2} borderB borderColor="bpim-border">
-      <Text as="h2" fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text as="h2" textStyle="heading" tone="default">
         最新の攻略メモ
       </Text>
       <Flex align="center" gap={2}>
-        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="label" tone="muted">
           並び替え
         </Text>
         <SortButton
@@ -177,7 +174,7 @@ function RecentNotesList() {
               borderB
               borderColor="bpim-border"
             >
-              <Text as="h2" fontSize="sm" fontWeight="bold" color="bpim-text">
+              <Text as="h2" textStyle="heading" tone="default">
                 最新の攻略メモ
               </Text>
             </Flex>

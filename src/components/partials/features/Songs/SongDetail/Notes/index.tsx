@@ -61,11 +61,11 @@ function Notes({ songId, onSpot }: NotesProps) {
 
   return (
     <Flex as="section" direction="col" gap={4}>
-      <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+      <Text as="h3" textStyle="heading" tone="default">
         攻略メモ
       </Text>
       <Flex align="center" gap={2}>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="bodyStrong" tone="muted">
           並び替え
         </Text>
         <SortButton
@@ -90,8 +90,8 @@ function Notes({ songId, onSpot }: NotesProps) {
               resize="none"
               bg="bpim-bg"
               borderColor="bpim-border"
-              color="bpim-text"
-              fontSize="sm"
+              textStyle="lead"
+              tone="default"
               _placeholder={{ color: "bpim-muted/50" }}
               _focusVisible={{ ringColor: "bpim-primary" }}
             >
@@ -104,7 +104,7 @@ function Notes({ songId, onSpot }: NotesProps) {
               />
             </Box>
             <Flex align="center" justify="between">
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {composeBody.length}/2000
               </Text>
               <Box
@@ -112,9 +112,8 @@ function Notes({ songId, onSpot }: NotesProps) {
                 h={7}
                 rounded="full"
                 bg="bpim-primary"
-                color="bpim-bg"
-                fontWeight="bold"
-                fontSize="xs"
+                textStyle="bodyStrong"
+                tone="inverse"
                 _hover={{ bg: "bpim-primary/80" }}
                 _disabled={{ opacity: 40 }}
               >

@@ -41,7 +41,7 @@ export default function OAuthClientModal({ open, onOpenChange }: Props) {
       size="xl"
       open={open}
       onOpenChange={onOpenChange}
-      icon={<Box as={KeyRound} h={5} w={5} color="bpim-muted" />}
+      icon={<Box as={KeyRound} h={5} w={5} tone="muted" />}
       title={t("settings.oauthClient.title")}
       description={t("settings.oauthClient.desc")}
     >
@@ -105,7 +105,7 @@ function OAuthClientContent() {
   return (
     <Flex direction="col" gap={6}>
       <Flex direction="col" gap={2}>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="bodyStrong" tone="muted">
           {t("settings.oauthClient.mcpEndpointLabel")}
         </Text>
         <Flex w={{ base: "full", md: 112.5 }} align="center">
@@ -116,8 +116,8 @@ function OAuthClientContent() {
             roundedR="none"
             borderColor="bpim-border"
             bg="bpim-bg/40"
-            fontFamily="mono"
-            fontSize="xs"
+            textStyle="body"
+            numeric
             _focusVisible={{ ring: 0 }}
           >
             <Input value={MCP_ENDPOINT_URL} readOnly />
@@ -148,7 +148,7 @@ function OAuthClientContent() {
       </Flex>
 
       <Flex direction="col" gap={2}>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="bodyStrong" tone="muted">
           {t("settings.oauthClient.redirectUriLabel")}
         </Text>
         <Box
@@ -157,8 +157,8 @@ function OAuthClientContent() {
           w={{ base: "full", md: 112.5 }}
           borderColor="bpim-border"
           bg="bpim-bg/40"
-          fontFamily="mono"
-          fontSize="xs"
+          textStyle="body"
+          numeric
         >
           <Textarea
             value={redirectUrisInput}
@@ -178,7 +178,7 @@ function OAuthClientContent() {
           p={4}
         >
           <Flex direction="col" gap={1}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               {t("settings.oauthClient.clientIdLabel")}
             </Text>
             <Flex w={{ base: "full", md: 112.5 }} align="center">
@@ -189,8 +189,8 @@ function OAuthClientContent() {
                 roundedR="none"
                 borderColor="bpim-border"
                 bg="bpim-bg/40"
-                fontFamily="mono"
-                fontSize="xs"
+                textStyle="body"
+                numeric
                 _focusVisible={{ ring: 0 }}
               >
                 <Input value={clientInfo?.clientId ?? ""} readOnly />
@@ -222,7 +222,7 @@ function OAuthClientContent() {
           </Flex>
 
           <Flex direction="col" gap={1}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               {t("settings.oauthClient.clientSecretLabel")}
             </Text>
             <Flex w={{ base: "full", md: 112.5 }} align="center">
@@ -233,8 +233,8 @@ function OAuthClientContent() {
                 roundedR="none"
                 borderColor="bpim-border"
                 bg="bpim-bg/40"
-                fontFamily="mono"
-                fontSize="xs"
+                textStyle="body"
+                numeric
                 _focusVisible={{ ring: 0 }}
               >
                 <Input
@@ -268,12 +268,7 @@ function OAuthClientContent() {
               )}
             </Flex>
             {issuedSecret && (
-              <Text
-                as="p"
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-warning"
-              >
+              <Text as="p" textStyle="label" tone="warning">
                 {t("settings.oauthClient.warning")}
               </Text>
             )}
@@ -282,7 +277,7 @@ function OAuthClientContent() {
       )}
 
       <Flex wrap="wrap" gap={2}>
-        <Box asChild h={9} px={6} fontWeight="bold">
+        <Box asChild h={9} px={6} textStyle="strong">
           <Button disabled={isLoading} onClick={handleIssueClick}>
             {isLoading ? (
               <LoadingSpinner size="sm" />
@@ -296,7 +291,7 @@ function OAuthClientContent() {
         </Box>
 
         {clientInfo?.exists && (
-          <Box asChild h={9} px={6} fontWeight="bold" color="bpim-danger">
+          <Box asChild h={9} px={6} textStyle="strong" tone="danger">
             <Button
               variant="outline"
               disabled={isLoading}

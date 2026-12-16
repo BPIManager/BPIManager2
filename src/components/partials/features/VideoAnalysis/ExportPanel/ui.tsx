@@ -65,7 +65,7 @@ function Toggle({
         disabled={disabled}
         onCheckedChange={onChange}
       />
-      <Box asChild fontSize="xs" _ariaDisabled={{ opacity: 50 }}>
+      <Box asChild textStyle="body" _ariaDisabled={{ opacity: 50 }}>
         <Label htmlFor={id} aria-disabled={disabled}>
           {label}
         </Label>
@@ -97,7 +97,7 @@ export default function ExportPanelView({
 
       <Grid gap={4} cols={{ md: 3 }}>
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} fontSize="xs" color="bpim-muted">
+          <Text as="legend" pb={2} textStyle="body" tone="muted">
             {t("videoAnalysis.export.marks")}
           </Text>
           {MARKS.map((k) => (
@@ -114,7 +114,7 @@ export default function ExportPanelView({
         </Flex>
 
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} fontSize="xs" color="bpim-muted">
+          <Text as="legend" pb={2} textStyle="body" tone="muted">
             {t("videoAnalysis.export.layers")}
           </Text>
           {LAYERS.map((k) => (
@@ -133,7 +133,7 @@ export default function ExportPanelView({
         </Flex>
 
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} fontSize="xs" color="bpim-muted">
+          <Text as="legend" pb={2} textStyle="body" tone="muted">
             {t("videoAnalysis.export.claps")}
           </Text>
           <Toggle
@@ -142,8 +142,8 @@ export default function ExportPanelView({
             checked={options.claps}
             onChange={(v) => onOptions({ ...options, claps: v })}
           />
-          <Flex as="label" align="center" gap={2} fontSize="xs">
-            <Text w={16} shrink={0} color="bpim-muted">
+          <Flex as="label" align="center" gap={2} textStyle="body">
+            <Text w={16} shrink={0} tone="muted">
               {t("videoAnalysis.export.claps.volume")}
             </Text>
             <Box asChild w="full" accent="bpim-primary">
@@ -159,12 +159,12 @@ export default function ExportPanelView({
                 }
               />
             </Box>
-            <Text w={10} textAlign="right" fontFamily="mono" tabularNums>
+            <Text w={10} textAlign="right" numeric>
               {Math.round(options.clapVolume * 100)}
             </Text>
           </Flex>
-          <Flex as="label" align="center" gap={2} fontSize="xs">
-            <Text w={16} shrink={0} color="bpim-muted">
+          <Flex as="label" align="center" gap={2} textStyle="body">
+            <Text w={16} shrink={0} tone="muted">
               {t("videoAnalysis.export.claps.offset")}
             </Text>
             <Box
@@ -176,8 +176,8 @@ export default function ExportPanelView({
               borderColor="bpim-border"
               bg="bpim-bg"
               px={2}
-              fontFamily="mono"
-              fontSize="xs"
+              textStyle="body"
+              numeric
             >
               <input
                 type="number"
@@ -192,7 +192,7 @@ export default function ExportPanelView({
                 }
               />
             </Box>
-            <Text color="bpim-muted">
+            <Text tone="muted">
               {t("videoAnalysis.export.claps.offsetUnit")}
             </Text>
           </Flex>
@@ -200,10 +200,10 @@ export default function ExportPanelView({
       </Grid>
 
       <Flex direction="col" gap={2} rounded="xl" bg="bpim-surface-2" p={3}>
-        <Text as="p" fontSize="xs" fontWeight="bold">
+        <Text as="p" textStyle="bodyStrong">
           {t("videoAnalysis.export.clips.title")}
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("videoAnalysis.export.clips.desc")}
         </Text>
         <Flex wrap="wrap" align="center" gap={4}>
@@ -213,10 +213,8 @@ export default function ExportPanelView({
             checked={clip.good}
             onChange={(v) => onClip({ ...clip, good: v })}
           />
-          <Flex as="label" align="center" gap={2} fontSize="xs">
-            <Text color="bpim-muted">
-              {t("videoAnalysis.export.clips.pad")}
-            </Text>
+          <Flex as="label" align="center" gap={2} textStyle="body">
+            <Text tone="muted">{t("videoAnalysis.export.clips.pad")}</Text>
             <Box
               asChild
               h={8}
@@ -225,7 +223,7 @@ export default function ExportPanelView({
               borderColor="bpim-border"
               bg="bpim-bg"
               px={2}
-              fontSize="xs"
+              textStyle="body"
             >
               <select
                 value={clip.padMs}
@@ -243,10 +241,8 @@ export default function ExportPanelView({
               </select>
             </Box>
           </Flex>
-          <Flex as="label" align="center" gap={2} fontSize="xs">
-            <Text color="bpim-muted">
-              {t("videoAnalysis.export.clips.rate")}
-            </Text>
+          <Flex as="label" align="center" gap={2} textStyle="body">
+            <Text tone="muted">{t("videoAnalysis.export.clips.rate")}</Text>
             <Box
               asChild
               h={8}
@@ -255,7 +251,7 @@ export default function ExportPanelView({
               borderColor="bpim-border"
               bg="bpim-bg"
               px={2}
-              fontSize="xs"
+              textStyle="body"
             >
               <select
                 value={clip.rate}
@@ -297,7 +293,7 @@ export default function ExportPanelView({
           </>
         )}
         {state.status === "error" && (
-          <Text as="p" fontSize="xs" color="bpim-danger">
+          <Text as="p" textStyle="body" tone="danger">
             {errorText(state.message)}
           </Text>
         )}

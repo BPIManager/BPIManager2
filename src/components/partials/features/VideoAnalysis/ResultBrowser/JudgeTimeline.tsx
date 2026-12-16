@@ -83,7 +83,7 @@ function Tooltip({
       bg="bpim-overlay"
       px={2.5}
       py={1.5}
-      fontSize="xs"
+      textStyle="body"
       shadow="lg"
       style={{
         left: `clamp(4.5rem, ${left}%, calc(100% - 4.5rem))`,
@@ -222,7 +222,7 @@ export default function JudgeTimeline({
   return (
     <Flex as="section" aria-labelledby="va-timeline" direction="col" gap={4}>
       <Flex wrap="wrap" align="center" justify="between" gap={3}>
-        <Text as="h3" id="va-timeline" fontSize="base" fontWeight="bold">
+        <Text as="h3" id="va-timeline" textStyle="title">
           {t("videoAnalysis.timeline.title")}
         </Text>
         <Flex wrap="wrap" align="center" gap={2}>
@@ -244,8 +244,8 @@ export default function JudgeTimeline({
           justify="between"
           py={1}
           textAlign="right"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
         >
           <span>FAST</span>
           <span>±0</span>
@@ -339,7 +339,7 @@ export default function JudgeTimeline({
               top={noteTip.top}
               below={noteTip.top < 64}
             >
-              <Flex as="span" gap={2} fontWeight="bold">
+              <Flex as="span" gap={2} textStyle="strong">
                 <span className={JUDGE_TEXT[noteTip.hit.j.judge]}>
                   {JUDGE_NAME[noteTip.hit.j.judge]}
                 </span>
@@ -349,11 +349,11 @@ export default function JudgeTimeline({
                     {noteTip.hit.j.timing.toUpperCase()}
                   </span>
                 )}
-                <Text fontFamily="mono" tabularNums>
+                <Text numeric>
                   {delta(noteTip.hit.j.judge, noteTip.hit.j.deltaMs)}
                 </Text>
               </Flex>
-              <Flex as="span" gap={2} color="bpim-muted">
+              <Flex as="span" gap={2} tone="muted">
                 <span>
                   {tFormat("videoAnalysis.timeline.measure", {
                     n: noteTip.hit.note.measure,
@@ -370,8 +370,8 @@ export default function JudgeTimeline({
           justify="end"
           pb={0.5}
           textAlign="right"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
         >
           {t("videoAnalysis.timeline.notes")}
         </Flex>
@@ -444,38 +444,29 @@ export default function JudgeTimeline({
               top={0}
               below={false}
             >
-              <Flex as="span" gap={2} fontWeight="bold">
+              <Flex as="span" gap={2} textStyle="strong">
                 <span>
                   {tFormat("videoAnalysis.timeline.measure", { n: barTip.m })}
                 </span>
-                <Text
-                  fontFamily="mono"
-                  fontWeight="normal"
-                  color="bpim-muted"
-                  tabularNums
-                >
+                <Text numeric tone="muted">
                   {tFormat("videoAnalysis.song.notes", { n: barTip.notes })}
                 </Text>
               </Flex>
               {LOSS_ORDER.some((k) => barTip.loss[k]) ? (
-                <Flex as="span" wrap="wrap" gapX={2.5}>
+                <Flex as="span" wrap="wrap" gapX={2}>
                   {[...LOSS_ORDER].reverse().map((k) =>
                     barTip.loss[k] ? (
                       <span key={k} className={JUDGE_TEXT[k]}>
                         {k === "poor"
                           ? t("videoAnalysis.summary.missPoor")
                           : JUDGE_NAME[k]}{" "}
-                        <Text fontFamily="mono" tabularNums>
-                          {barTip.loss[k]}
-                        </Text>
+                        <Text numeric>{barTip.loss[k]}</Text>
                       </span>
                     ) : null,
                   )}
                 </Flex>
               ) : (
-                <Text color="bpim-muted">
-                  {t("videoAnalysis.timeline.noLoss")}
-                </Text>
+                <Text tone="muted">{t("videoAnalysis.timeline.noLoss")}</Text>
               )}
             </Tooltip>
           )}
@@ -485,9 +476,9 @@ export default function JudgeTimeline({
         <Box
           position="relative"
           h={4}
-          fontFamily="mono"
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          numeric
+          tone="muted"
           aria-hidden
         >
           {ticks.map((m) => (

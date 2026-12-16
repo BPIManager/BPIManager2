@@ -59,30 +59,30 @@ const CategoryBpiComparison = ({
                       rounded="full"
                       style={{ backgroundColor: color }}
                     />
-                    <Text fontSize="xs" fontWeight="bold" style={{ color }}>
+                    <Text textStyle="bodyStrong" style={{ color }}>
                       {cat}
                     </Text>
-                    <Text fontSize="2xs" color="bpim-muted">
+                    <Text textStyle="caption" tone="muted">
                       ({songCount}曲)
                     </Text>
                   </Flex>
-                  <Flex align="center" gap={3} fontFamily="mono" fontSize="xs">
-                    <Text color="bpim-muted">
+                  <Flex align="center" gap={3} textStyle="body" numeric>
+                    <Text tone="muted">
                       {t("arenaAnalysis.mine")}:{" "}
-                      <Text fontWeight="black" color="bpim-primary">
+                      <Text textStyle="strong" tone="primary">
                         {myTotal !== null ? myTotal.toFixed(2) : "-"}
                       </Text>
                     </Text>
-                    <Text color="bpim-muted">
+                    <Text tone="muted">
                       {rivalName ?? t("rivals.analysis.rival")}:{" "}
-                      <Text fontWeight="black" color="bpim-warning">
+                      <Text textStyle="strong" tone="warning">
                         {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
                       </Text>
                     </Text>
                     {diff !== null && (
                       <Text
-                        fontWeight="black"
-                        color={diff >= 0 ? "green-400" : "red-400"}
+                        textStyle="strong"
+                        tone={diff >= 0 ? "success" : "danger"}
                       >
                         {diff >= 0 ? "+" : ""}
                         {diff.toFixed(2)}
@@ -129,7 +129,7 @@ const CategoryBpiComparison = ({
             );
           })}
         </Flex>
-        <Flex mt={3} align="center" gap={4} fontSize="2xs" color="bpim-muted">
+        <Flex mt={3} align="center" gap={4} textStyle="caption" tone="muted">
           <Flex as="span" align="center" gap={1}>
             <Text
               display="inline-block"

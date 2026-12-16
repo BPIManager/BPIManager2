@@ -49,10 +49,9 @@ function RankingRow({
   const inner = (
     <>
       <Text
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color={rank <= 3 ? "yellow-500" : "bpim-muted"}
+        textStyle="bodyStrong"
+        numeric
+        tone={rank <= 3 ? "warning" : "muted"}
       >
         #{rank}
       </Text>
@@ -70,49 +69,37 @@ function RankingRow({
             borderColor="bpim-border"
             bg="bpim-surface-2/60"
           >
-            <Box as={Lock} h={3} w={3} color="bpim-muted" aria-hidden />
+            <Box as={Lock} h={3} w={3} tone="muted" aria-hidden />
           </Flex>
         ) : (
           <Box asChild h={6} w={6} shrink={0} border borderColor="bpim-border">
             <Avatar>
               <AvatarImage src={profileImage ?? ""} />
-              <Box asChild fontSize="2xs">
+              <Box asChild textStyle="caption">
                 <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
               </Box>
             </Avatar>
           </Box>
         )}
         <Flex as="span" minW={0} direction="col">
-          <Text truncate fontSize="xs" fontWeight="bold" color="bpim-text">
+          <Text truncate textStyle="bodyStrong" tone="default">
             {isPrivate ? "非公開ユーザー" : userName}
           </Text>
           {isSelf && (
-            <Text
-              fontSize="2xs"
-              leading="none"
-              fontWeight="bold"
-              color="bpim-primary"
-            >
+            <Text textStyle="label" tone="primary">
               あなた
             </Text>
           )}
         </Flex>
       </Flex>
-      <Text
-        textAlign="right"
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-text"
-      >
+      <Text textAlign="right" textStyle="bodyStrong" numeric tone="default">
         {totalBpi.toFixed(2)}
       </Text>
       <Text
         textAlign="right"
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color={!gap ? "bpim-muted" : gap > 0 ? "bpim-danger" : "bpim-success"}
+        textStyle="bodyStrong"
+        numeric
+        tone={!gap ? "muted" : gap > 0 ? "danger" : "success"}
       >
         {!gap ? "-" : formatBpiGap(gap)}
       </Text>
@@ -182,21 +169,16 @@ export function RankingPanel({
           bg="bpim-overlay/40"
           p={4}
         >
-          <Text fontSize="sm" color="bpim-muted">
+          <Text textStyle="lead" tone="muted">
             {rankings.length}人中
           </Text>
           <Flex as="span" direction="col" align="end">
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {target.isSelf ? "あなた" : `${target.userName}さん`}の順位
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="xl"
-              fontWeight="bold"
-              color="bpim-text"
-            >
-              <Text color="bpim-primary">{target.rank}</Text>
-              <Text fontSize="sm">位</Text>
+            <Text textStyle="display" numeric tone="default">
+              <Text tone="primary">{target.rank}</Text>
+              <Text textStyle="lead">位</Text>
             </Text>
           </Flex>
         </Flex>
@@ -207,9 +189,8 @@ export function RankingPanel({
           borderColor="bpim-border"
           bg="bpim-surface-2"
           py={2}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-muted"
+          textStyle="bodyStrong"
+          tone="muted"
           className={ROW_GRID}
         >
           <span>#</span>

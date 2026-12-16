@@ -72,9 +72,8 @@ const AccountSwitcher = ({
         rounded="md"
         px={3}
         py={1.5}
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-muted"
+        textStyle="bodyStrong"
+        tone="muted"
         _hover={{ bg: "bpim-overlay" }}
       >
         <Box as={ChevronLeft} h={3} w={3} />
@@ -83,7 +82,7 @@ const AccountSwitcher = ({
 
       <Flex maxH={60} direction="col" gap={0.5} overflowY="auto" py={1}>
         {accounts.length === 0 && (
-          <Text as="p" px={3} py={2} fontSize="xs" color="bpim-muted">
+          <Text as="p" px={3} py={2} textStyle="body" tone="muted">
             {t("nav.noRememberedAccounts")}
           </Text>
         )}
@@ -119,8 +118,8 @@ const AccountSwitcher = ({
                     <Box
                       asChild
                       bg="bpim-overlay"
-                      fontSize="2xs"
-                      color="bpim-text"
+                      textStyle="caption"
+                      tone="default"
                     >
                       <AvatarFallback>
                         {account.displayName.slice(0, 2)}
@@ -128,22 +127,16 @@ const AccountSwitcher = ({
                     </Box>
                   </Avatar>
                 </Box>
-                <Text flex={1} truncate fontSize="xs" color="bpim-text">
+                <Text flex={1} truncate textStyle="body" tone="default">
                   {account.displayName}
                   {isCurrent && (
-                    <Text ml={1} fontSize="2xs" color="bpim-muted">
+                    <Text ml={1} textStyle="caption" tone="muted">
                       ({t("nav.currentAccount")})
                     </Text>
                   )}
                 </Text>
                 {!account.isPublic && (
-                  <Box
-                    as={LockIcon}
-                    h={3}
-                    w={3}
-                    shrink={0}
-                    color="bpim-muted"
-                  />
+                  <Box as={LockIcon} h={3} w={3} shrink={0} tone="muted" />
                 )}
               </Flex>
               <Box
@@ -153,7 +146,7 @@ const AccountSwitcher = ({
                 shrink={0}
                 rounded
                 p={0.5}
-                color="bpim-muted"
+                tone="muted"
                 opacity={0}
                 transition="opacity"
                 _hover={{ bg: "bpim-danger/10", color: "bpim-danger" }}
@@ -174,9 +167,8 @@ const AccountSwitcher = ({
         rounded="md"
         px={3}
         py={1.5}
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-primary"
+        textStyle="bodyStrong"
+        tone="primary"
         _hover={{ bg: "bpim-primary/10" }}
       >
         <Box as={Plus} h={3} w={3} />

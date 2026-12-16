@@ -28,12 +28,7 @@ const SongFilter = ({
       <DashCard>
         <Flex wrap="wrap" align="center" gapX={6} gapY={3}>
           <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-            <Text
-              shrink={0}
-              fontSize="2xs"
-              fontWeight="black"
-              color="bpim-muted"
-            >
+            <Text shrink={0} textStyle="label" tone="muted">
               {t("rivals.analysis.level")}
             </Text>
             {LEVELS.map((level) => {
@@ -59,9 +54,8 @@ const SongFilter = ({
                   <Box
                     asChild
                     cursor="pointer"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="bodyStrong"
+                    tone="default"
                   >
                     <Label htmlFor={`filter-level-${level}`}>☆{level}</Label>
                   </Box>
@@ -71,12 +65,7 @@ const SongFilter = ({
           </Flex>
           <Box h={4} w="px" bg="bpim-border" />
           <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-            <Text
-              shrink={0}
-              fontSize="2xs"
-              fontWeight="black"
-              color="bpim-muted"
-            >
+            <Text shrink={0} textStyle="label" tone="muted">
               {t("rivals.analysis.difficulty")}
             </Text>
             {DIFFICULTIES.map((diff) => {
@@ -102,9 +91,8 @@ const SongFilter = ({
                   <Box
                     asChild
                     cursor="pointer"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-text"
+                    textStyle="bodyStrong"
+                    tone="default"
                   >
                     <Label htmlFor={`filter-diff-${diff}`}>{diff}</Label>
                   </Box>

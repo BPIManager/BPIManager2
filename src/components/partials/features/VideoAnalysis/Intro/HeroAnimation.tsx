@@ -483,18 +483,11 @@ export default function HeroAnimation() {
                 fx="va-hero-caption"
                 align="baseline"
                 gap={3}
-                fontSize="sm"
-                fontWeight="bold"
+                textStyle="heading"
                 textWrap="balance"
                 style={{ animationDelay: `${i * SLIDE + 0.2}s` }}
               >
-                <Text
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="normal"
-                  color="bpim-subtle"
-                  tabularNums
-                >
+                <Text textStyle="body" numeric tone="subtle">
                   {i + 1}/{SLIDES.length}
                 </Text>
                 <span>

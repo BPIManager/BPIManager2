@@ -44,13 +44,11 @@ function LoginPanel() {
           placeItems="center"
           rounded="full"
           bg="bpim-primary/15"
-          color="bpim-primary"
+          tone="primary"
         >
           <Box as={LogIn} h={6} w={6} aria-hidden />
         </Grid>
-        <Text fontSize="base" fontWeight="black">
-          {t("videoAnalysis.import.loginDesc")}
-        </Text>
+        <Text textStyle="title">{t("videoAnalysis.import.loginDesc")}</Text>
         <Text
           pointerEvents="none"
           px={5}
@@ -58,7 +56,7 @@ function LoginPanel() {
         >
           {t("videoAnalysis.import.login")}
         </Text>
-        <Text fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" tone="muted">
           {t("videoAnalysis.import.desc")}
         </Text>
       </Box>
@@ -96,13 +94,11 @@ function FilePanel({ onFile }: Props) {
         placeItems="center"
         rounded="full"
         bg="bpim-primary/15"
-        color="bpim-primary"
+        tone="primary"
       >
         <Box as={Upload} h={6} w={6} aria-hidden />
       </Grid>
-      <Text fontSize="base" fontWeight="black">
-        {t("videoAnalysis.import.drop")}
-      </Text>
+      <Text textStyle="title">{t("videoAnalysis.import.drop")}</Text>
       <Text
         pointerEvents="none"
         px={5}
@@ -110,7 +106,7 @@ function FilePanel({ onFile }: Props) {
       >
         {t("videoAnalysis.import.title")}
       </Text>
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {t("videoAnalysis.import.desc")}
       </Text>
       <Box asChild srOnly>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
@@ -44,7 +44,7 @@ const SearchInput = ({
         insetY={0}
         left={3}
         align="center"
-        color="bpim-muted"
+        tone="muted"
       >
         <Box as={Search} h={4} w={4} />
       </Flex>
@@ -54,7 +54,7 @@ const SearchInput = ({
         pl={10}
         borderStyle="none"
         bg="bpim-bg/40"
-        color="bpim-text"
+        tone="default"
         _focusVisible={{ ringColor: "blue-500" }}
       >
         <Input

@@ -42,16 +42,16 @@ const ParamItem = ({
   badge?: string;
 }) => (
   <Flex direction="col" gap={0.5} rounded="md" bg="bpim-surface-2" p={2}>
-    <Flex as="span" align="center" gap={1} fontSize="xs" color="bpim-muted">
+    <Flex as="span" align="center" gap={1} textStyle="body" tone="muted">
       {label}
       <HelpTooltip label={label}>{hint}</HelpTooltip>
       {badge && (
-        <Box asChild ml="auto" fontSize="2xs">
+        <Box asChild ml="auto" textStyle="caption">
           <Badge variant="outline">{badge}</Badge>
         </Box>
       )}
     </Flex>
-    <Text fontFamily="mono" fontSize="sm" tabularNums>
+    <Text textStyle="lead" numeric>
       {value}
     </Text>
   </Flex>
@@ -67,7 +67,7 @@ const Group = ({
   children: ReactNode;
 }) => (
   <>
-    <Text as="p" mb={1} fontSize="xs" fontWeight="bold" className={titleClass}>
+    <Text as="p" mb={1} textStyle="bodyStrong" className={titleClass}>
       {title}
     </Text>
     <Grid mb={3} cols={{ base: 2, sm: 3 }} gap={2} _last={{ mb: 0 }}>

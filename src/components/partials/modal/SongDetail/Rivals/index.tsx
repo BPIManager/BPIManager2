@@ -58,7 +58,7 @@ export default function RivalsRanking({
     <Flex direction="col" gap={4}>
       <Box rounded="xl" border borderColor="bpim-border" bg="bpim-bg/40" p={4}>
         <Flex direction="col" gap={2}>
-          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="label" tone="muted">
             Version
           </Text>
           <Select value={version} onValueChange={setVersion}>
@@ -68,8 +68,8 @@ export default function RivalsRanking({
               h={8}
               borderColor="bpim-border"
               bg="bpim-bg/20"
-              fontSize="xs"
-              color="bpim-text"
+              textStyle="body"
+              tone="default"
               _focus={{ ringColor: "blue-500" }}
             >
               <SelectTrigger>
@@ -79,7 +79,7 @@ export default function RivalsRanking({
             <Box asChild borderColor="bpim-border" bg="bpim-bg">
               <SelectContent>
                 {versionsNonDisabledCollection.map((v) => (
-                  <Box asChild key={v.value} fontSize="xs">
+                  <Box asChild key={v.value} textStyle="body">
                     <SelectItem value={v.value}>{v.label}</SelectItem>
                   </Box>
                 ))}

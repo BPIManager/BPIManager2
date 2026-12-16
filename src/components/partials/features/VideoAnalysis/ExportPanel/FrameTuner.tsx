@@ -191,10 +191,10 @@ export default function FrameTuner({
   return (
     <Flex direction="col" gap={3} rounded="xl" bg="bpim-surface-2" p={3}>
       <Flex direction="col" gap={1}>
-        <Text as="p" fontSize="xs" fontWeight="bold">
+        <Text as="p" textStyle="bodyStrong">
           {tr("videoAnalysis.export.tune.title")}
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {tr("videoAnalysis.export.tune.desc")}
         </Text>
       </Flex>
@@ -259,14 +259,10 @@ export default function FrameTuner({
           />
         </Box>
         <Flex minW={0} direction="col" gap={4}>
-          <Flex as="label" direction="col" gap={2} fontSize="xs">
+          <Flex as="label" direction="col" gap={2} textStyle="body">
             <Flex as="span" align="center" justify="between" gap={2}>
-              <Text color="bpim-muted">
-                {tr("videoAnalysis.export.tune.time")}
-              </Text>
-              <Text fontFamily="mono" tabularNums>
-                {clock(time)}
-              </Text>
+              <Text tone="muted">{tr("videoAnalysis.export.tune.time")}</Text>
+              <Text numeric>{clock(time)}</Text>
             </Flex>
             <Flex as="span" align="center" gap={1}>
               <Button
@@ -300,7 +296,7 @@ export default function FrameTuner({
 
           {tune.speeds.length > 1 && (
             <Flex direction="col" gap={2}>
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {tr("videoAnalysis.export.tune.spans")}
               </Text>
               <Flex wrap="wrap" gap={1.5}>
@@ -315,7 +311,7 @@ export default function FrameTuner({
                       aria-pressed={i === span}
                       onClick={() => setTime(Math.min(to - 500, from + 1500))}
                     >
-                      <Text fontFamily="mono" tabularNums>
+                      <Text numeric>
                         {clock(from)}–{clock(to)}
                       </Text>
                     </Button>
@@ -325,12 +321,10 @@ export default function FrameTuner({
             </Flex>
           )}
 
-          <Flex direction="col" gap={2} fontSize="xs">
+          <Flex direction="col" gap={2} textStyle="body">
             <Flex as="span" align="center" justify="between" gap={2}>
-              <Text color="bpim-muted">
-                {tr("videoAnalysis.export.tune.speed")}
-              </Text>
-              <Text fontFamily="mono" tabularNums>
+              <Text tone="muted">{tr("videoAnalysis.export.tune.speed")}</Text>
+              <Text numeric>
                 {tFormat("videoAnalysis.export.tune.percent", { n: percent })}
               </Text>
             </Flex>

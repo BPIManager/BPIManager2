@@ -49,7 +49,7 @@ export function PatternBadgeLabel({ badge }: { badge: PatternBadge }) {
   if (!badge) return null;
   const labelKey = BADGE_LABEL_KEY[badge];
   return (
-    <Box asChild fontSize="2xs" px={1.5} py={0}>
+    <Box asChild textStyle="caption" px={1.5} py={0}>
       <Badge variant="outline" className={BADGE_CLASS[badge]}>
         {labelKey ? t(labelKey) : "R-RAN"}
       </Badge>
@@ -89,8 +89,8 @@ function PatternSentinelRow({
       style={style}
       align="center"
       justify="center"
-      fontSize="xs"
-      color="bpim-muted"
+      textStyle="body"
+      tone="muted"
     >
       {t("common.loading")}
     </Flex>
@@ -135,13 +135,13 @@ export function PatternListRow({
       px={3}
       borderB
       borderColor="bpim-border"
-      fontSize="xs"
+      textStyle="body"
     >
-      <Text w={7} shrink={0} textAlign="right" color="bpim-muted" tabularNums>
+      <Text w={7} shrink={0} textAlign="right" numeric tone="muted">
         {item.patternRank}
       </Text>
 
-      <Text fontFamily="mono" fontWeight="bold" w={14.5} shrink={0}>
+      <Text textStyle="strong" numeric w={14.5} shrink={0}>
         {ticket}
       </Text>
 
@@ -149,7 +149,7 @@ export function PatternListRow({
         <PatternBadgeLabel badge={badge} />
       </Box>
 
-      <Text flex={1} textAlign="right" tabularNums color="bpim-muted">
+      <Text flex={1} textAlign="right" numeric tone="muted">
         {formatTopRatio(item.topRatio)}%
       </Text>
 
@@ -164,12 +164,12 @@ export function PatternListRow({
           py={0.5}
           rounded
           transition="colors"
-          color={item.myVote === "upvote" ? "emerald-400" : "bpim-muted"}
+          tone={item.myVote === "upvote" ? "success" : "muted"}
           _hover={{ color: item.myVote === "upvote" ? undefined : "bpim-text" }}
           _disabled={{ opacity: 40, cursor: "not-allowed" }}
         >
           <Box as={ThumbsUp} h={3} w={3} />
-          <Text tabularNums>{item.upvoteCount}</Text>
+          <Text numeric>{item.upvoteCount}</Text>
         </Flex>
         <Flex
           as="button"
@@ -181,14 +181,14 @@ export function PatternListRow({
           py={0.5}
           rounded
           transition="colors"
-          color={item.myVote === "downvote" ? "rose-400" : "bpim-muted"}
+          tone={item.myVote === "downvote" ? "danger" : "muted"}
           _hover={{
             color: item.myVote === "downvote" ? undefined : "bpim-text",
           }}
           _disabled={{ opacity: 40, cursor: "not-allowed" }}
         >
           <Box as={ThumbsDown} h={3} w={3} />
-          <Text tabularNums>{item.downvoteCount}</Text>
+          <Text numeric>{item.downvoteCount}</Text>
         </Flex>
       </Flex>
 
@@ -268,7 +268,7 @@ export function FocusTabs({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {others.map((e) => (
-              <Box asChild key={e} fontSize="xs">
+              <Box asChild key={e} textStyle="body">
                 <DropdownMenuItem onSelect={() => onChange(e)}>
                   {ELEMENT_LABELS[e]}
                 </DropdownMenuItem>
@@ -342,9 +342,8 @@ export function ChartButton({ onClick }: { onClick: () => void }) {
       borderColor="bpim-border"
       px={2}
       py={0.5}
-      fontSize="xs"
-      fontWeight="bold"
-      color="bpim-muted"
+      textStyle="bodyStrong"
+      tone="muted"
       transition="colors"
       _hover={{ borderColor: "bpim-text", color: "bpim-text" }}
       _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -361,8 +360,8 @@ export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
       align="center"
       gap={2}
       px={3}
-      fontSize="2xs"
-      color="bpim-muted"
+      textStyle="caption"
+      tone="muted"
       borderB
       borderColor="bpim-border"
       bg="bpim-surface-2"
@@ -420,7 +419,7 @@ export function PatternSearchBar({
   return (
     <Flex direction="col" gap={2}>
       <Flex align="center" gap={2}>
-        <Box asChild fontFamily="mono" h={8} fontSize="sm">
+        <Box asChild textStyle="lead" numeric h={8}>
           <Input
             value={value}
             onChange={(e) =>
@@ -435,15 +434,15 @@ export function PatternSearchBar({
         {actions}
       </Flex>
       {isReady && (
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {result.topRatio !== null ? (
             <>
               {t("songPattern.resultTopRatio")}{" "}
-              <Text color="bpim-text" fontWeight="bold" tabularNums>
+              <Text textStyle="strong" numeric tone="default">
                 {formatTopRatio(result.topRatio)}%
               </Text>
               　{t("songPattern.resultRank")}{" "}
-              <Text color="bpim-text" fontWeight="bold" tabularNums>
+              <Text textStyle="strong" numeric tone="default">
                 {tFormat("songPattern.resultRankValue", {
                   rank: result.rank ?? "",
                 })}

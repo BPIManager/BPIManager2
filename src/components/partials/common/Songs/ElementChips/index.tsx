@@ -17,8 +17,8 @@ function ElementChips({ elements }: { elements: SongElements }) {
           bg="bpim-overlay"
           px={1.5}
           py={0.5}
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
         >
           {ELEMENT_LABELS[element]} {sharePercent(share)}%
         </Text>

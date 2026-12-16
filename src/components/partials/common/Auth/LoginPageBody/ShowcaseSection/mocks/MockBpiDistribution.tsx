@@ -17,7 +17,7 @@ export const MockBpiDistribution = () => {
       <Box asChild mb={4}>
         <CardHeader title={t("login.showcase.dist.chartTitle")} />
       </Box>
-      <Flex h={35} align="end" justify="between" gap={0.75} px={1}>
+      <Flex h={35} align="end" justify="between" gap={0.5} px={1}>
         {BPI_DIST_MOCK.map((item, i) => {
           const color = getBpiColorStyle(item.bpi).bg;
           const heightPct = (BPI_DIST_COUNTS[i] / maxCount) * 100;
@@ -45,9 +45,8 @@ export const MockBpiDistribution = () => {
               <Text
                 mt={1}
                 truncate
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-muted"
+                textStyle="label"
+                tone="muted"
                 style={{ maxWidth: "100%" }}
               >
                 {item.label}

@@ -29,9 +29,9 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
           <Flex align="center" gap={2} px={2}>
             <Box
               asChild
-              fontSize="xs"
+              textStyle="body"
+              tone="subtle"
               borderColor="bpim-border"
-              color="bpim-subtle"
             >
               <Badge variant="outline">{t("optimizer.steps.routeLabel")}</Badge>
             </Box>

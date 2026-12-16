@@ -24,8 +24,8 @@ const RadarCategoryFilter = ({
   return (
     <Box asChild p={4}>
       <DashCard>
-        <Flex wrap="wrap" align="center" gapX={5} gapY={2}>
-          <Text shrink={0} fontSize="2xs" fontWeight="black" color="bpim-muted">
+        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+          <Text shrink={0} textStyle="label" tone="muted">
             {t("arenaAnalysis.radarCategory")}
           </Text>
           {ALL_RADAR_CATEGORIES.map((cat) => {
@@ -51,9 +51,8 @@ const RadarCategoryFilter = ({
                   asChild
                   cursor="pointer"
                   whitespace="nowrap"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  tone="default"
                 >
                   <Label
                     htmlFor={`${idPrefix}-${cat}`}

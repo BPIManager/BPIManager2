@@ -125,7 +125,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           h="auto"
           align="center"
           px={2}
-          color="bpim-muted"
+          tone="muted"
           opacity={!hasPrev ? 30 : undefined}
           _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
         >
@@ -143,12 +143,10 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
               align="start"
               gap={0}
             >
-              <Text fontSize="2xs" color="bpim-subtle">
+              <Text textStyle="caption" tone="subtle">
                 {prevUnitLabel}
               </Text>
-              <Text fontSize="xs" fontWeight="bold" leading="tight">
-                {prevLabel}
-              </Text>
+              <Text textStyle="bodyStrong">{prevLabel}</Text>
             </Box>
           </Button>
         </Flex>
@@ -162,16 +160,10 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
         textAlign="center"
         shrink={0}
       >
-        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="label" tone="muted">
           {currentUnitLabel}
         </Text>
-        <Text
-          fontFamily="mono"
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
-          whitespace="nowrap"
-        >
+        <Text textStyle="heading" numeric tone="default" whitespace="nowrap">
           {formatCurrentLabel(pagination.current.createdAt)}
         </Text>
       </Flex>
@@ -183,7 +175,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           h="auto"
           align="center"
           px={2}
-          color="bpim-muted"
+          tone="muted"
           opacity={!hasNext ? 30 : undefined}
           _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
         >
@@ -200,12 +192,10 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
               align="end"
               gap={0}
             >
-              <Text fontSize="2xs" color="bpim-subtle">
+              <Text textStyle="caption" tone="subtle">
                 {nextUnitLabel}
               </Text>
-              <Text fontSize="xs" fontWeight="bold" leading="tight">
-                {nextLabel}
-              </Text>
+              <Text textStyle="bodyStrong">{nextLabel}</Text>
             </Box>
             <Box as={ChevronRight} h={5} w={5} shrink={0} />
           </Button>

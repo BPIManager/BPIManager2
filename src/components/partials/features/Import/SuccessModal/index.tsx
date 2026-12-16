@@ -86,8 +86,8 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             asChild
             w="full"
             bg="bpim-primary"
-            fontWeight="black"
-            color="bpim-text"
+            textStyle="strong"
+            tone="default"
             transition="all"
             _hover={{ bg: "bpim-primary" }}
             _active={{ scale: 95 }}
@@ -108,8 +108,8 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             asChild
             w="full"
             borderColor="bpim-border"
-            color="bpim-muted"
-            fontWeight="bold"
+            textStyle="strong"
+            tone="muted"
             _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
           >
             <Button
@@ -121,7 +121,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             </Button>
           </Box>
 
-          <Box asChild color="bpim-muted" _hover={{ color: "bpim-text" }}>
+          <Box asChild tone="muted" _hover={{ color: "bpim-text" }}>
             <Button variant="ghost" onClick={onClose}>
               {t("common.close")}
             </Button>
@@ -131,34 +131,22 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
     >
       {result.newTotalBpi !== undefined && (
         <Flex w="full" direction="col" gap={4} py={2}>
-          <Text fontSize="2xs" fontWeight="black" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             {t("import.success.bpiChange")}
           </Text>
 
           <Flex align="center" justify="center" gap={6}>
             {result.previousTotalBpi !== undefined && (
-              <Text
-                fontFamily="mono"
-                fontSize="xl"
-                fontWeight="bold"
-                color="bpim-subtle"
-              >
+              <Text textStyle="display" numeric tone="subtle">
                 {result.previousTotalBpi.toFixed(2)}
               </Text>
             )}
 
-            <Box asChild color="bpim-subtle">
+            <Box asChild tone="subtle">
               <ChevronRight size={20} />
             </Box>
 
-            <Text
-              fontFamily="mono"
-              fontSize="4xl"
-              fontWeight="black"
-              color="bpim-text"
-              tabularNums
-              leading="none"
-            >
+            <Text textStyle="hero" numeric tone="default">
               {displayBpi.toFixed(2)}
             </Text>
           </Flex>
@@ -172,8 +160,16 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
               px={4}
               py={1}
               borderStyle="none"
-              fontWeight="black"
-              fontSize="xs"
+              textStyle="bodyStrong"
+              tone={
+                !isImproved && !isUnchanged
+                  ? "danger"
+                  : isUnchanged
+                    ? "muted"
+                    : isImproved
+                      ? "success"
+                      : undefined
+              }
               bg={
                 !isImproved && !isUnchanged
                   ? "bpim-danger/10"
@@ -181,15 +177,6 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
                     ? "slate-500/10"
                     : isImproved
                       ? "green-500/10"
-                      : undefined
-              }
-              color={
-                !isImproved && !isUnchanged
-                  ? "bpim-danger"
-                  : isUnchanged
-                    ? "bpim-muted"
-                    : isImproved
-                      ? "bpim-success"
                       : undefined
               }
             >

@@ -82,8 +82,8 @@ export default function ThemeSettingsUi() {
                 pt={1}
                 align="center"
                 gap={2}
-                fontSize="xs"
-                color="bpim-muted"
+                textStyle="body"
+                tone="muted"
               >
                 <Text
                   display="inline-block"
@@ -97,7 +97,7 @@ export default function ThemeSettingsUi() {
                 <span>{currentTheme.label}</span>
                 {currentFontLabel && (
                   <>
-                    <Text color="bpim-border">·</Text>
+                    <Text tone="subtle">·</Text>
                     <Box as={Type} h={3} w={3} />
                     <span>{currentFontLabel}</span>
                   </>
@@ -169,13 +169,11 @@ export default function ThemeSettingsUi() {
             gap={4}
           >
             <Flex direction="col" gap={1}>
-              <Flex align="center" gap={2} color="bpim-primary">
+              <Flex align="center" gap={2} tone="primary">
                 <Box as={Type} h={4} w={4} />
-                <Text fontWeight="bold" fontSize="sm">
-                  {t("settings.theme.font")}
-                </Text>
+                <Text textStyle="heading">{t("settings.theme.font")}</Text>
               </Flex>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("settings.theme.fontDesc")}
               </Text>
             </Flex>
@@ -209,7 +207,7 @@ function ThemeGroup({
 }) {
   return (
     <Flex direction="col" gap={2}>
-      <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-subtle">
+      <Text as="p" textStyle="bodyStrong" tone="subtle">
         {label}
       </Text>
       <Box
@@ -312,13 +310,7 @@ function ThemeCard({
       </Flex>
 
       <Flex align="center" justify="between" gap={1}>
-        <Text
-          truncate
-          fontSize="2xs"
-          fontWeight="bold"
-          leading="tight"
-          style={{ color: preview.text }}
-        >
+        <Text truncate textStyle="label" style={{ color: preview.text }}>
           {theme.label}
         </Text>
         {selected && (
@@ -332,7 +324,7 @@ function ThemeCard({
             rounded="full"
             style={{ background: preview.primary }}
           >
-            <Box as={Check} h={2} w={2} color="white" />
+            <Box as={Check} h={2} w={2} tone="onAccent" />
           </Flex>
         )}
       </Flex>
@@ -373,9 +365,8 @@ function FontCard({
     >
       <Flex direction="col" gap={0.5}>
         <Text
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="heading"
+          tone="default"
           style={
             font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
           }
@@ -383,8 +374,8 @@ function FontCard({
           {font.label}
         </Text>
         <Text
-          fontSize="xs"
-          color="bpim-muted"
+          textStyle="body"
+          tone="muted"
           style={
             font.id !== "default" ? { fontFamily: font.cssFamily } : undefined
           }
@@ -403,7 +394,7 @@ function FontCard({
           rounded="full"
           bg="bpim-primary"
         >
-          <Box as={Check} h={3} w={3} color="white" />
+          <Box as={Check} h={3} w={3} tone="onAccent" />
         </Flex>
       )}
     </Flex>

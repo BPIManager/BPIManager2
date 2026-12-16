@@ -1,4 +1,4 @@
-﻿import { BpiCalculator } from "@/lib/bpi";
+import { BpiCalculator } from "@/lib/bpi";
 import { TrendingUp, TrendingDown, ChevronRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -50,7 +50,7 @@ const BatchTotalBpiCard = ({
       <DashCard>
         <Flex
           direction={{ base: "col", md: "row" }}
-          gap={{ base: 4, md: 10 }}
+          gap={{ base: 4, md: 8 }}
           align={{ md: "center" }}
         >
           <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
@@ -69,26 +69,15 @@ const BatchTotalBpiCard = ({
           </Flex>
 
           <Flex flex={1} direction="col" align="start" gap={1} w="full">
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("logs.totalBpi.cardLabel")}
             </Text>
             <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: "lg", md: "2xl" }}
-                fontWeight="bold"
-                color="bpim-muted"
-              >
+              <Text textStyle="title" numeric tone="muted">
                 {prevBpi.toFixed(2)}
               </Text>
-              <Box as={ChevronRight} h={3} w={3} color="bpim-subtle" />
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: "3xl", md: "4xl" }}
-                fontWeight="bold"
-                color="bpim-text"
-                leading="none"
-              >
+              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+              <Text textStyle="hero" numeric tone="default">
                 {currentBpi.toFixed(2)}
               </Text>
               <Flex
@@ -102,7 +91,7 @@ const BatchTotalBpiCard = ({
                 <Box asChild h={3} w={3}>
                   <BpiIcon />
                 </Box>
-                <Text fontFamily="mono" fontSize="xs" fontWeight="bold">
+                <Text textStyle="bodyStrong" numeric>
                   {bpiDiff >= 0 ? "+" : ""}
                   {bpiDiff.toFixed(2)}
                 </Text>
@@ -111,31 +100,20 @@ const BatchTotalBpiCard = ({
           </Flex>
 
           <Flex flex={1} direction="col" align="start" gap={1} w="full">
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("logs.estimatedRank.label")}
             </Text>
             <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-              <Box
-                fontFamily="mono"
-                fontWeight="bold"
-                color="bpim-muted"
-                fontSize={{ md: "xl" }}
-              >
+              <Box textStyle="display" numeric tone="muted">
                 {prevRank.toLocaleString()}
-                <Text ml={0.5} fontSize="2xs">
+                <Text ml={0.5} textStyle="caption">
                   {t("logs.rank.rankUnit")}
                 </Text>
               </Box>
-              <Box as={ChevronRight} h={3} w={3} color="bpim-subtle" />
-              <Box
-                fontFamily="mono"
-                fontSize={{ base: "2xl", md: "3xl" }}
-                fontWeight="bold"
-                color="bpim-warning"
-                leading="none"
-              >
+              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+              <Box textStyle="display" numeric tone="warning">
                 {currentRank.toLocaleString()}
-                <Text ml={0.5} fontSize="xs">
+                <Text ml={0.5} textStyle="body">
                   {t("logs.rank.rankUnit")}
                 </Text>
               </Box>
@@ -144,7 +122,7 @@ const BatchTotalBpiCard = ({
                   <Box asChild h={3} w={3}>
                     <RankIcon />
                   </Box>
-                  <Text fontFamily="mono" fontSize="xs" fontWeight="bold">
+                  <Text textStyle="bodyStrong" numeric>
                     {Math.abs(rankDiff)}
                   </Text>
                 </Flex>

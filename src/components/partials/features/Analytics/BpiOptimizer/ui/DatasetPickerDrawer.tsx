@@ -44,7 +44,7 @@ const DatasetPickerDrawer = ({
           type="button"
           onClick={() => handlePick("self-best")}
           align="center"
-          gap={2.5}
+          gap={2}
           rounded="lg"
           border
           px={3}
@@ -62,13 +62,13 @@ const DatasetPickerDrawer = ({
             h={4}
             w={4}
             shrink={0}
-            color={value === "self-best" ? "bpim-primary" : "bpim-subtle"}
+            tone={value === "self-best" ? "primary" : "subtle"}
           />
-          <Text flex={1} fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text flex={1} textStyle="heading" tone="default">
             {t("optimizer.datasetSelfBestLabel")}
           </Text>
           {value === "self-best" && (
-            <Box as={Check} h={4} w={4} shrink={0} color="bpim-primary" />
+            <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
           )}
         </Flex>
 
@@ -81,7 +81,7 @@ const DatasetPickerDrawer = ({
             type="button"
             onClick={() => handlePick(v.num)}
             align="center"
-            gap={2.5}
+            gap={2}
             rounded="lg"
             border
             px={3}
@@ -92,11 +92,11 @@ const DatasetPickerDrawer = ({
             bg={value === v.num ? "bpim-primary/5" : "bpim-bg"}
             _hover={{ bg: value === v.num ? undefined : "bpim-overlay" }}
           >
-            <Text flex={1} fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text flex={1} textStyle="heading" tone="default">
               {v.title}
             </Text>
             {value === v.num && (
-              <Box as={Check} h={4} w={4} shrink={0} color="bpim-primary" />
+              <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
             )}
           </Flex>
         ))}

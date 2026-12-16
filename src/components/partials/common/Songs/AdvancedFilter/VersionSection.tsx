@@ -40,7 +40,7 @@ const VersionSection = ({ versions, onChange }: Props) => {
                       onChange({ versions: next });
                     }}
                   />
-                  <Box asChild fontSize="xs" truncate>
+                  <Box asChild textStyle="body" truncate>
                     <Label htmlFor={`ver-${index}`}>{name}</Label>
                   </Box>
                 </Flex>

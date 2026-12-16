@@ -125,13 +125,12 @@ const RoleBadge = ({
             gap={1.5}
             rounded="full"
             border
-            fontWeight="bold"
+            textStyle={size === "small" ? "label" : "heading"}
             transition="colors"
             px={isFull ? 3 : 2}
             py={isFull ? 1 : 0.5}
             my={isFull ? 2 : undefined}
             ml={isFull ? undefined : 1}
-            fontSize={size === "small" ? "2xs" : "sm"}
             className={cn(bg, color)}
           >
             <Icon className={isFull ? fullIconSize : compactIconSize} />
@@ -146,11 +145,11 @@ const RoleBadge = ({
           textAlign="center"
         >
           <TooltipContent>
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               {t("role.supporterLevel")}
               {tooltipText}
             </Text>
-            <Text fontSize="2xs" color="bpim-muted">
+            <Text textStyle="caption" tone="muted">
               {days} {t("role.supportingDays")}
               <br />
               {date}より

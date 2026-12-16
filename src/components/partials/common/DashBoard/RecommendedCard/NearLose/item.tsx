@@ -1,4 +1,4 @@
-﻿import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { NearLoseSongItem } from "@/types/stats/nearLose";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -53,7 +53,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
               src={String(item.rival.profileImage || "")}
               alt={item.rival.userName}
             />
-            <Box asChild fontSize="2xs">
+            <Box asChild textStyle="caption">
               <AvatarFallback>
                 {item.rival.userName.slice(0, 2).toUpperCase()}
               </AvatarFallback>
@@ -62,7 +62,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
         </Box>
 
         <Flex minW={0} direction="col" gap={0}>
-          <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text truncate textStyle="heading" tone="default">
             {item.title}
           </Text>
           <Flex align="center" gap={1}>
@@ -72,9 +72,8 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
               align="center"
               rounded="sm"
               px={2}
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="label"
+              tone="default"
               bg={
                 diffColors[item.difficulty] == null ? "bpim-overlay" : undefined
               }
@@ -82,32 +81,27 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
             >
               {String(item.difficulty).charAt(0)}
             </Flex>
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {item.rival.userName}
             </Text>
           </Flex>
         </Flex>
       </Flex>
 
-      <Flex shrink={0} align="center" gap={4} fontFamily="mono">
+      <Flex shrink={0} align="center" gap={4} numeric>
         <Flex direction="col" align="end" gap={0}>
-          <Text fontSize="xs" leading="none" color="bpim-muted">
+          <Text textStyle="body" tone="muted">
             My EX
           </Text>
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text textStyle="heading" tone="default">
             {item.exScore}
           </Text>
         </Flex>
         <Flex direction="col" align="end" gap={0}>
-          <Text
-            fontSize="xs"
-            fontWeight="bold"
-            leading="none"
-            color="bpim-warning"
-          >
+          <Text textStyle="bodyStrong" tone="warning">
             {t("dashboard.ranking.toBeat")}
           </Text>
-          <Text fontSize="sm" fontWeight="bold" color="bpim-warning">
+          <Text textStyle="heading" tone="warning">
             {item.exDiff}
             {t("dashboard.ranking.scoreUnit")}
           </Text>

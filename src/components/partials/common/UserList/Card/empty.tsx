@@ -26,18 +26,18 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
       bg="bpim-bg/20"
       py={10}
     >
-      <Box as={SearchX} h={12} w={12} color="bpim-subtle" />
+      <Box as={SearchX} h={12} w={12} tone="subtle" />
       <Flex direction="col" align="center" gap={1} textAlign="center">
-        <Text as="p" fontSize="lg" fontWeight="bold" color="bpim-text">
+        <Text as="p" textStyle="title" tone="default">
           {t("rivals.search.empty.title")}
         </Text>
-        <Text as="p" fontSize="sm" color="bpim-muted">
+        <Text as="p" textStyle="lead" tone="muted">
           {t("rivals.search.empty.hint")}
         </Text>
       </Flex>
       <Box
         asChild
-        color="bpim-primary"
+        tone="primary"
         _hover={{ bg: "bpim-primary/10", color: "bpim-primary" }}
       >
         <Button variant="ghost" size="sm" onClick={onReset}>

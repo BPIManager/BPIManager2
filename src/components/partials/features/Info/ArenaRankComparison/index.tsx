@@ -62,7 +62,7 @@ function ArenaRankComparison({
                   w={28}
                   borderColor="bpim-border"
                   bg="bpim-surface-2/60"
-                  fontSize="xs"
+                  textStyle="body"
                   _hover={{ bg: "bpim-overlay" }}
                   _focus={{ ring: 0 }}
                 >
@@ -73,7 +73,7 @@ function ArenaRankComparison({
                 <Box asChild borderColor="bpim-border" bg="bpim-bg">
                   <SelectContent>
                     {versionsNonDisabledCollection.map((v) => (
-                      <Box asChild key={v.value} fontSize="xs">
+                      <Box asChild key={v.value} textStyle="body">
                         <SelectItem value={v.value}>{v.label}</SelectItem>
                       </Box>
                     ))}
@@ -86,38 +86,23 @@ function ArenaRankComparison({
       </Box>
 
       {isError ? (
-        <Text as="p" fontSize="xs" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted">
           {t("siteInfo.arenaCompare.notGenerated")}
         </Text>
       ) : (
         <Flex direction="col" gap={2}>
           <Grid cols="[48px_1fr_52px_52px_52px]" gapX={3} px={1}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.rank")}
             </Text>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted" />
-            <Text
-              textAlign="right"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" tone="muted" />
+            <Text textAlign="right" textStyle="label" tone="muted">
               BPIM2
             </Text>
-            <Text
-              textAlign="right"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textAlign="right" textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.allPlayers")}
             </Text>
-            <Text
-              textAlign="right"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textAlign="right" textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.coverage")}
             </Text>
           </Grid>
@@ -145,8 +130,7 @@ function ArenaRankComparison({
                   rounded
                   px={1.5}
                   py={0.5}
-                  fontSize="2xs"
-                  fontWeight="black"
+                  textStyle="label"
                   style={{
                     backgroundColor: color.bg,
                     color: color.text,
@@ -191,28 +175,25 @@ function ArenaRankComparison({
 
                 <Text
                   textAlign="right"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="default"
                 >
                   {bpim2.toLocaleString()}
                 </Text>
                 <Text
                   textAlign="right"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="default"
                 >
                   {off.toLocaleString()}
                 </Text>
                 <Text
                   textAlign="right"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-muted"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="muted"
                 >
                   {isLoading
                     ? "..."
@@ -234,8 +215,8 @@ function ArenaRankComparison({
         bg="bpim-surface"
         px={3}
         py={2}
-        fontSize="xs"
-        color="bpim-muted"
+        textStyle="body"
+        tone="muted"
         mt={2}
       >
         <Box asChild shrink={0}>

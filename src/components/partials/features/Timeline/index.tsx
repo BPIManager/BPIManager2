@@ -91,7 +91,7 @@ const TimelineContainer = () => {
                 <Flex direction="col" gap={1}>
                   <FilterHeader label={t("timeline.version.label")} />
                   <Select value={version} onValueChange={setVersion}>
-                    <Box asChild h={8} fontSize="xs" w="full">
+                    <Box asChild h={8} textStyle="body" w="full">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -100,7 +100,7 @@ const TimelineContainer = () => {
                       {versionTitles
                         .filter((v) => !v.disabled)
                         .map((v) => (
-                          <Box asChild key={v.num} fontSize="xs">
+                          <Box asChild key={v.num} textStyle="body">
                             <SelectItem value={v.num}>{v.title}</SelectItem>
                           </Box>
                         ))}
@@ -202,7 +202,7 @@ const TimelineContainer = () => {
 };
 
 const FilterHeader = ({ label }: { label: string }) => (
-  <Text mb={1} px={1} fontSize="2xs" fontWeight="bold" color="bpim-muted">
+  <Text mb={1} px={1} textStyle="label" tone="muted">
     {label}
   </Text>
 );
@@ -227,9 +227,9 @@ const MenuButton = ({
     gap={3}
     px={3}
     transition="all"
-    fontWeight="bold"
+    textStyle="strong"
+    tone={isActive ? undefined : "muted"}
     shadow={isActive ? "sm" : undefined}
-    color={isActive ? undefined : "bpim-muted"}
     _hover={{
       bg: isActive ? undefined : "bpim-overlay/50",
       color: isActive ? undefined : "bpim-text",
@@ -243,7 +243,7 @@ const MenuButton = ({
       <Box asChild h={4} w={4} opacity={isActive ? undefined : 70}>
         <Icon />
       </Box>
-      <Text fontSize="xs">{label}</Text>
+      <Text textStyle="body">{label}</Text>
     </Button>
   </Box>
 );

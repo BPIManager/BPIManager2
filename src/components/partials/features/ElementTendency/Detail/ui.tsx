@@ -24,18 +24,18 @@ export function SongListActions({
   return (
     <Flex wrap="wrap" align="center" justify="end" gap={2}>
       {needsMoreScores && (
-        <Text as="p" mr="auto" fontSize="xs" color="bpim-muted">
+        <Text as="p" mr="auto" textStyle="body" tone="muted">
           ☆12のスコアが20曲以上になると、予想スコアが出ます
         </Text>
       )}
-      <Box asChild borderColor="bpim-border" fontWeight="bold">
+      <Box asChild borderColor="bpim-border" textStyle="strong">
         <Button size="sm" variant="outline" onClick={onPractice}>
           <Box as={Dumbbell} h={4} w={4} aria-hidden="true" />
           練習曲一覧
         </Button>
       </Box>
       {onImport && (
-        <Box asChild fontWeight="bold">
+        <Box asChild textStyle="strong">
           <Button size="sm" onClick={onImport}>
             <Box as={Target} h={4} w={4} aria-hidden="true" />
             目標に追加
@@ -49,17 +49,10 @@ export function SongListActions({
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Flex minW={0} direction="col" gap={0.5}>
-      <Text fontSize="xs" color="bpim-muted">
+      <Text textStyle="body" tone="muted">
         {label}
       </Text>
-      <Flex
-        as="span"
-        align="center"
-        gap={1.5}
-        fontSize="base"
-        fontWeight="bold"
-        color="bpim-text"
-      >
+      <Flex as="span" align="center" gap={1.5} textStyle="title" tone="default">
         {children}
       </Flex>
     </Flex>
@@ -98,7 +91,7 @@ function StatButton({
         h={4}
         w={4}
         shrink={0}
-        color="bpim-muted"
+        tone="muted"
         aria-hidden="true"
       />
     </Flex>
@@ -155,16 +148,15 @@ function TendencyDetailView({
                 as="span"
                 align="center"
                 gap={1}
-                fontSize="base"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="title"
+                tone="default"
               >
                 {ELEMENT_LABELS[element]}
                 <Box
                   as={ChevronDown}
                   h={4}
                   w={4}
-                  color="bpim-muted"
+                  tone="muted"
                   aria-hidden="true"
                 />
               </Flex>
@@ -186,7 +178,7 @@ function TendencyDetailView({
               <Stat label="eBPI">-</Stat>
             ) : (
               <StatButton label="eBPI" onClick={onContribution}>
-                <Text fontFamily="mono">{totalBpi.toFixed(2)}</Text>
+                <Text numeric>{totalBpi.toFixed(2)}</Text>
               </StatButton>
             )}
             {rank === null ? (

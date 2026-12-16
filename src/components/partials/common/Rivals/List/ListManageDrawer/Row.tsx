@@ -56,7 +56,7 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
       <Flex minW={0} flex={1} align="center" gap={2}>
         {isEditingName ? (
           <>
-            <Box asChild h={7} fontSize="xs">
+            <Box asChild h={7} textStyle="body">
               <Input
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
@@ -88,10 +88,10 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
           </>
         ) : (
           <>
-            <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+            <Text truncate textStyle="heading" tone="default">
               {list.name}
             </Text>
-            <Text shrink={0} fontSize="xs" color="bpim-muted">
+            <Text shrink={0} textStyle="body" tone="muted">
               {tFormat("rivals.list.memberCount", { count: list.memberCount })}
             </Text>
             <Button
@@ -107,7 +107,7 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
       </Flex>
 
       <Flex shrink={0} align="center" gap={3}>
-        <Box asChild color="bpim-danger" _hover={{ bg: "bpim-danger/10" }}>
+        <Box asChild tone="danger" _hover={{ bg: "bpim-danger/10" }}>
           <Button
             size="icon-xs"
             variant="ghost"

@@ -38,24 +38,18 @@ const PrivacyStatusCard = ({
       justify="center"
       rounded="md"
       bg={active ? "bpim-primary" : "bpim-surface-2"}
-      color={active ? "bpim-bg" : "bpim-muted"}
+      tone={active ? "inverse" : "muted"}
     >
       {active ? <Box as={Eye} h={4} w={4} /> : <Box as={EyeOff} h={4} w={4} />}
     </Flex>
     <Flex direction="col">
-      <Flex
-        align="center"
-        gap={1.5}
-        fontWeight="bold"
-        fontSize="sm"
-        color="bpim-text"
-      >
-        <Text fontSize="xs" color={active ? "bpim-primary" : "bpim-muted"}>
+      <Flex align="center" gap={1.5} textStyle="heading" tone="default">
+        <Text textStyle="body" tone={active ? "primary" : "muted"}>
           {icon}
         </Text>
         {label}
       </Flex>
-      <Text fontSize="2xs" color="bpim-muted" leading="none" mt={1}>
+      <Text textStyle="caption" tone="muted" mt={1}>
         {description}
       </Text>
     </Flex>
@@ -68,7 +62,7 @@ const PrivacySection = () => {
   return (
     <Flex
       direction="col"
-      gap={5}
+      gap={4}
       rounded="xl"
       border
       borderColor="bpim-border"
@@ -84,33 +78,27 @@ const PrivacySection = () => {
           rounded="xl"
           bg="bpim-primary/10"
           p={3}
-          color="bpim-primary"
+          tone="primary"
           shadow="inner"
         >
           <Box as={ShieldCheck} h={6} w={6} />
         </Flex>
         <div>
-          <Text fontSize="2xs" fontWeight="black" color="bpim-primary/80">
+          <Text textStyle="label" tone="primary">
             {t("login.privacy.tag")}
           </Text>
-          <Text
-            as="h3"
-            fontSize={{ base: "xl", md: "2xl" }}
-            fontWeight="bold"
-            leading="tight"
-            color="bpim-text"
-          >
+          <Text as="h3" textStyle="display" tone="default">
             {t("login.privacy.title")}
           </Text>
         </div>
       </Flex>
 
-      <Text as="p" fontSize="sm" leading="relaxed" color="bpim-muted">
+      <Text as="p" textStyle="lead" prose tone="muted">
         {t("login.privacy.desc")}
       </Text>
 
       <Flex direction="col" gap={3}>
-        <Box fontSize="2xs" fontWeight="bold" color="bpim-muted/70" ml={1}>
+        <Box textStyle="label" tone="muted" ml={1}>
           {t("login.privacy.states")}
         </Box>
         <Grid gap={3} cols={{ sm: 2 }}>

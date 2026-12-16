@@ -7,23 +7,13 @@ import Text from "@/components/ui/complex/layout/box/text";
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
   <Flex direction="col" gap={1} w="full">
     <Grid cols="[1fr_2fr_2fr]" gap={3} px={4} py={1}>
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         Ver
       </Text>
-      <Text
-        textAlign="center"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
-      >
+      <Text textAlign="center" textStyle="label" tone="muted">
         Arena
       </Text>
-      <Text
-        textAlign="right"
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-muted"
-      >
+      <Text textAlign="right" textStyle="label" tone="muted">
         Total BPI
       </Text>
     </Grid>
@@ -44,24 +34,13 @@ const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
           transition="colors"
           _hover={{ bg: "bpim-overlay" }}
         >
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
-          >
+          <Text textStyle="bodyStrong" numeric tone="muted">
             {stat.version}
           </Text>
           <Flex justify="center">
             <ArenaClassBadge arenaClass={stat.arenaClass} size="sm" />
           </Flex>
-          <Text
-            textAlign="right"
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="black"
-            color="bpim-primary"
-          >
+          <Text textAlign="right" textStyle="bodyStrong" numeric tone="primary">
             {stat.totalBpi != null ? stat.totalBpi.toFixed(2) : "-"}
           </Text>
         </Grid>

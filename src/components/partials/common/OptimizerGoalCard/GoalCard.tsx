@@ -21,9 +21,8 @@ export const AchievedBadge = () => {
       bg="bpim-success"
       px={2}
       py={0.5}
-      fontSize="xs"
-      fontWeight="black"
-      color="white"
+      textStyle="bodyStrong"
+      tone="onAccent"
     >
       {t("dashboard.optimizerProgress.achieved")}
     </Text>
@@ -79,12 +78,11 @@ export const JourneyTrack = ({
           align="center"
           justify="between"
           gap={2}
-          fontSize="xs"
-          fontFamily="mono"
-          fontWeight="bold"
+          textStyle="bodyStrong"
+          numeric
         >
-          <Text color="bpim-success">{auxLeft}</Text>
-          <Text shrink={0} color="bpim-muted">
+          <Text tone="success">{auxLeft}</Text>
+          <Text shrink={0} tone="muted">
             {auxRight}
           </Text>
         </Flex>
@@ -103,18 +101,13 @@ const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
       align="center"
       gap={1}
       rounded="md"
-      fontFamily="mono"
-      fontWeight="black"
+      numeric
+      textStyle={size === "lg" ? "title" : "bodyStrong"}
       px={size === "lg" ? 2.5 : 1.5}
       py={size === "lg" ? 1 : 0.5}
-      fontSize={size === "lg" ? "base" : "xs"}
       style={{ backgroundColor: bg, color }}
     >
-      <Text
-        fontWeight="bold"
-        opacity={80}
-        fontSize={size === "lg" ? "xs" : "2xs"}
-      >
+      <Text textStyle={size === "lg" ? "bodyStrong" : "label"} opacity={80}>
         BPI
       </Text>
       {bpi.toFixed(2)}
@@ -146,11 +139,7 @@ const JourneyColumn = ({
     bg={emphasize ? "bpim-bg" : "bpim-bg/60"}
     borderColor={emphasize && achieved ? "bpim-success" : "bpim-primary/60"}
   >
-    <Text
-      fontSize="xs"
-      fontWeight="bold"
-      color={emphasize ? "bpim-text" : "bpim-muted"}
-    >
+    <Text textStyle="bodyStrong" tone={emphasize ? "default" : "muted"}>
       {label}
     </Text>
     {children}
@@ -216,7 +205,7 @@ export const GoalBpiJourney = ({
         bg="bpim-surface"
         p={4}
       >
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="bodyStrong" tone="muted">
           {t("optimizer.bpiJourney.target")}
         </Text>
         <BpiTag bpi={targetTotalBpi} size="lg" />
@@ -233,7 +222,7 @@ export const GoalBpiJourney = ({
       {steps.length > 0 && (
         <Flex direction="col" gap={1.5}>
           <Flex align="center" justify="between" gap={2}>
-            <Text fontSize="xs" fontWeight="black" color="bpim-text">
+            <Text textStyle="bodyStrong" tone="default">
               {tFormat("optimizer.bpiJourney.songsAchieved", {
                 achieved: achievedCount,
                 total: steps.length,

@@ -50,10 +50,9 @@ const TopRankersRankingRowComponent = ({
         w={7}
         shrink={0}
         textAlign="right"
-        fontFamily="mono"
-        fontSize="xs"
-        fontWeight="bold"
-        color="bpim-muted"
+        textStyle="bodyStrong"
+        numeric
+        tone="muted"
       >
         #{entry.rank}
       </Text>
@@ -70,13 +69,13 @@ const TopRankersRankingRowComponent = ({
           borderColor="bpim-border"
           bg="bpim-surface-2/60"
         >
-          <Box as={Lock} h={3} w={3} color="bpim-muted" />
+          <Box as={Lock} h={3} w={3} tone="muted" />
         </Flex>
       ) : (
         <Box asChild h={7} w={7} shrink={0} border borderColor="bpim-border">
           <Avatar>
             <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-            <Box asChild fontSize="2xs">
+            <Box asChild textStyle="caption">
               <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
             </Box>
           </Avatar>
@@ -87,9 +86,8 @@ const TopRankersRankingRowComponent = ({
         <Text
           display="block"
           truncate
-          fontSize="xs"
-          fontWeight="bold"
-          color={entry.isSelf ? "bpim-primary" : "bpim-text"}
+          textStyle="bodyStrong"
+          tone={entry.isSelf ? "primary" : "default"}
         >
           {isPrivate ? "非公開ユーザー" : entry.userName}
         </Text>
@@ -99,7 +97,7 @@ const TopRankersRankingRowComponent = ({
       </Box>
 
       <Flex shrink={0} direction="col" align="center">
-        <Text mb={0.5} fontSize="2xs" leading="none" color="bpim-muted">
+        <Text mb={0.5} textStyle="caption" tone="muted">
           {t("ranking.topRankers.holdCount")}
         </Text>
         <Flex
@@ -113,10 +111,9 @@ const TopRankersRankingRowComponent = ({
           bg="bpim-overlay/40"
           px={1.5}
           py={0.5}
-          fontFamily="mono"
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-text"
+          textStyle="bodyStrong"
+          numeric
+          tone="default"
         >
           {entry.holdCount.toLocaleString()}
         </Flex>

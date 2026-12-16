@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { UpdateLog } from "@/types/logs/batches";
 import dayjs from "@/lib/dayjs";
 import { useRouter } from "next/router";
@@ -56,29 +56,24 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
         >
           <Flex align="start" justify="between" mb={3}>
             <Flex direction="col" gap={0}>
-              <Flex align="center" gap={1} mb={1} color="bpim-muted">
+              <Flex align="center" gap={1} mb={1} tone="muted">
                 <Box as={Calendar} w={3} h={3} />
-                <Text fontSize={{ base: "2xs", md: "xs" }} fontWeight="bold">
+                <Text textStyle="label">
                   {dayjs(log.createdAt).tz().format("YYYY/MM/DD HH:mm")}
                 </Text>
               </Flex>
               <Flex align="center" gap={2}>
-                <Text
-                  fontFamily="mono"
-                  fontSize={{ base: "lg", md: "xl" }}
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text textStyle="title" numeric tone="default">
                   {t("logs.totalBpiLabel")} {log.totalBpi.toFixed(2)}
                 </Text>
                 <Box
                   asChild
                   px={2}
                   py={0}
-                  fontWeight="bold"
+                  textStyle="strong"
+                  tone={isPositive ? "primary" : "danger"}
                   borderStyle="none"
                   bg={isPositive ? "bpim-primary/10" : "bpim-danger/10"}
-                  color={isPositive ? "bpim-primary" : "bpim-danger"}
                 >
                   <Badge>
                     {isPositive ? "+" : ""}
@@ -98,16 +93,11 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
               border
               borderColor="bpim-border"
             >
-              <Box as={ListMusic} w={3.5} h={3.5} color="bpim-muted" />
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
-                leading="none"
-              >
+              <Box as={ListMusic} w={3.5} h={3.5} tone="muted" />
+              <Text textStyle="heading" tone="default">
                 {log.songCount}
               </Text>
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+              <Text textStyle="label" tone="subtle">
                 SONGS
               </Text>
             </Flex>
@@ -118,7 +108,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
           </Box>
 
           <Flex direction="col" gap={1.5}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+            <Text textStyle="label" tone="subtle">
               Top Updates
             </Text>
             <Grid cols={{ base: 1, md: 2 }} gap={2}>
@@ -133,27 +123,14 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                   border
                   borderColor="white/[0.02]"
                 >
-                  <Text
-                    flex={1}
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-text"
-                    truncate
-                    leading="tight"
-                  >
+                  <Text flex={1} textStyle="bodyStrong" tone="default" truncate>
                     {score.title}
                   </Text>
-                  <Box
-                    w={11.25}
-                    shrink={0}
-                    textAlign="right"
-                    fontFamily="mono"
-                    leading="none"
-                  >
-                    <Box fontSize="2xs" fontWeight="bold" color="bpim-text/60">
+                  <Box w={11.25} shrink={0} textAlign="right" numeric>
+                    <Box textStyle="label" tone="default">
                       BPI
                     </Box>
-                    <Box fontSize="xs" fontWeight="bold" color="bpim-primary">
+                    <Box textStyle="bodyStrong" tone="primary">
                       {score.bpi.toFixed(1)}
                     </Box>
                   </Box>

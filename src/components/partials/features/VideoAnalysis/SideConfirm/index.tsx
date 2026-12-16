@@ -35,10 +35,10 @@ export default function SideConfirm({ side, preview, onConfirm }: Props) {
       </Box>
       <Flex minW={0} direction="col" gap={4}>
         <Flex direction="col" gap={1.5}>
-          <Text as="h3" fontSize="lg" fontWeight="bold">
+          <Text as="h3" textStyle="title">
             {t("videoAnalysis.side.title")}
           </Text>
-          <Text as="p" fontSize="sm" color="bpim-muted">
+          <Text as="p" textStyle="lead" tone="muted">
             {side
               ? tFormat("videoAnalysis.side.detected", { side })
               : t("videoAnalysis.side.unknown")}

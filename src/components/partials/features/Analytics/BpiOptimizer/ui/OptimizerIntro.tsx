@@ -29,12 +29,12 @@ const OptimizerIntro = () => {
   return (
     <Alert variant="info">
       <Sparkles />
-      <Box asChild fontSize="sm" fontWeight="black" color="bpim-text">
+      <Box asChild textStyle="heading" tone="default">
         <AlertTitle>{t("optimizer.intro.title")}</AlertTitle>
       </Box>
-      <Box asChild w="full" gap={5}>
+      <Box asChild w="full" gap={4}>
         <AlertDescription>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("optimizer.intro.desc")}
           </Text>
 
@@ -67,25 +67,19 @@ const OptimizerIntro = () => {
                   border
                   borderColor="bpim-primary/30"
                   bg="bpim-bg"
-                  color="bpim-primary"
+                  tone="primary"
                 >
                   <Box asChild h={3.5} w={3.5}>
                     <step.icon />
                   </Box>
                 </Flex>
-                <Text
-                  fontSize="xs"
-                  fontWeight="bold"
-                  leading="tight"
-                  color="bpim-text"
-                >
+                <Text textStyle="bodyStrong" tone="default">
                   {t(step.titleKey)}
                 </Text>
                 <Text
                   display={{ base: "hidden", sm: "block" }}
-                  fontSize="2xs"
-                  leading="snug"
-                  color="bpim-muted"
+                  textStyle="caption"
+                  tone="muted"
                 >
                   {t(step.descKey)}
                 </Text>

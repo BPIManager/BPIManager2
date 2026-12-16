@@ -53,16 +53,10 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
           py={2}
           textAlign="center"
         >
-          <Text as="p" fontSize="2xs" color="bpim-muted">
+          <Text as="p" textStyle="caption" tone="muted">
             {label}
           </Text>
-          <Text
-            as="p"
-            mt={0.5}
-            fontSize="sm"
-            fontWeight="black"
-            color="bpim-text"
-          >
+          <Text as="p" mt={0.5} textStyle="heading" tone="default">
             {value}
           </Text>
         </Box>
@@ -149,7 +143,7 @@ const OfficialArenaHistoryCardUI = ({
     <DashCard>
       <Flex mb={3} align="center" justify="between">
         <Flex align="center" gap={2}>
-          <Text as="p" fontSize="sm" fontWeight="black" color="bpim-text">
+          <Text as="p" textStyle="heading" tone="default">
             {t("dashboard.arenaHistory.title")}
           </Text>
           <HelpTooltip align="right">
@@ -169,9 +163,8 @@ const OfficialArenaHistoryCardUI = ({
             bg="bpim-surface-2"
             px={2}
             py={1}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
             _focus={{ outline: "none" }}
           >
             <select
@@ -193,7 +186,7 @@ const OfficialArenaHistoryCardUI = ({
 
       {selectedEvent && (
         <Flex mb={4} align="center" justify="between">
-          <Text as="p" fontSize="2xs" color="bpim-muted">
+          <Text as="p" textStyle="caption" tone="muted">
             {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
@@ -222,13 +215,7 @@ const OfficialArenaHistoryCardUI = ({
           py={4}
           textAlign="center"
         >
-          <Text
-            as="p"
-            mb={2}
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-primary/70"
-          >
+          <Text as="p" mb={2} textStyle="label" tone="primary">
             {t("dashboard.arenaHistory.countdown.until").replace(
               "{n}",
               String(selectedEvent?.round ?? ""),
@@ -255,26 +242,15 @@ const OfficialArenaHistoryCardUI = ({
             ].map(({ value, key }, i) => (
               <Flex key={key} align="end" gap={0.5}>
                 {i > 0 && (
-                  <Text
-                    mb={1}
-                    fontSize="lg"
-                    fontWeight="black"
-                    color="bpim-primary/40"
-                  >
+                  <Text mb={1} textStyle="title" tone="primary">
                     :
                   </Text>
                 )}
                 <Flex direction="col" align="center">
-                  <Text
-                    fontFamily="mono"
-                    fontSize="2xl"
-                    fontWeight="black"
-                    tabularNums
-                    color="bpim-primary"
-                  >
+                  <Text textStyle="display" numeric tone="primary">
                     {value}
                   </Text>
-                  <Text fontSize="2xs" color="bpim-muted">
+                  <Text textStyle="caption" tone="muted">
                     {t(key)}
                   </Text>
                 </Flex>

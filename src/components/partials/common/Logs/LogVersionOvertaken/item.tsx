@@ -46,43 +46,29 @@ const VersionOvertakeRankItem = ({
     >
       <Flex align="center" justify="between" w="full">
         <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-            truncate
-            w="full"
-          >
+          <Text textStyle="heading" tone="default" truncate w="full">
             {item.title}
           </Text>
           <Flex align="center" gap={2}>
             <Text
               px={1}
-              fontSize="2xs"
-              fontWeight="bold"
+              textStyle="label"
+              tone="muted"
               bg="bpim-overlay/60"
-              color="bpim-muted"
               rounded="sm"
             >
               {String(item.difficulty || "").slice(0, 1)}
             </Text>
-            <Text
-              fontSize="2xs"
-              color="bpim-subtle"
-              fontWeight="bold"
-              fontFamily="mono"
-            >
+            <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>
             {isNew && (
               <Text
                 px={1}
-                fontSize="2xs"
-                fontWeight="bold"
+                textStyle="label"
+                tone="onAccent"
                 bg="purple-600"
-                color="white"
                 rounded="sm"
-                leading="tight"
               >
                 NEW
               </Text>
@@ -94,14 +80,14 @@ const VersionOvertakeRankItem = ({
           <Flex
             align="center"
             gap={1.5}
-            fontSize="xs"
-            color="bpim-muted"
-            fontFamily="mono"
+            textStyle="body"
+            numeric
+            tone="muted"
             justify="end"
           >
-            <Text fontWeight="bold">{previous?.exScore || 0}</Text>
+            <Text textStyle="strong">{previous?.exScore || 0}</Text>
             <Box as={ChevronRight} w={3} h={3} />
-            <Text fontWeight="black" color="bpim-text" fontSize="base">
+            <Text textStyle="title" tone="default">
               {current.exScore}
             </Text>
           </Flex>
@@ -112,9 +98,8 @@ const VersionOvertakeRankItem = ({
             rounded="sm"
             bg="bpim-primary"
             px={2}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
           >
             +{scoreDiff}
           </Flex>
@@ -133,28 +118,21 @@ const VersionOvertakeRankItem = ({
       >
         {sortedRows.map((v) => (
           <Flex key={v.targetVersion} align="center" justify="between" pr={2}>
-            <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+            <Text textStyle="bodyStrong" tone="default">
               {v.targetVersionLabel}
             </Text>
-            <Flex align="center" gap={3} fontFamily="mono">
-              <Text fontSize="xs" color="bpim-muted">
+            <Flex align="center" gap={3} numeric>
+              <Text textStyle="body" tone="muted">
                 {v.targetScore}
               </Text>
               <Box
-                fontSize="xs"
-                fontWeight="bold"
+                textStyle="bodyStrong"
+                tone={v.diff > 0 ? "warning" : v.diff < 0 ? "danger" : "muted"}
                 minW={10}
                 textAlign="right"
-                color={
-                  v.diff > 0
-                    ? "yellow-400"
-                    : v.diff < 0
-                      ? "bpim-danger"
-                      : "bpim-muted"
-                }
               >
                 {v.diff > 0 && (
-                  <Text fontSize="2xs" mr={0.5} opacity={80}>
+                  <Text textStyle="caption" mr={0.5} opacity={80}>
                     +
                   </Text>
                 )}

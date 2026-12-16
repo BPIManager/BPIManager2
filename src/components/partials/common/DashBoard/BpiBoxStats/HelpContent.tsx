@@ -13,8 +13,8 @@ const BpiBoxHelpContent = () => {
       <section>
         <Text
           as="p"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="strong"
+          tone="primary"
           borderB
           borderColor="bpim-primary/30"
           mb={1}
@@ -23,7 +23,7 @@ const BpiBoxHelpContent = () => {
         </Text>
         <p>
           {t("dashboard.bpiBoxStats.help.scopeBefore")}
-          <Text color="bpim-warning">
+          <Text tone="warning">
             {t("dashboard.bpiBoxStats.help.scopeHighlight")}
           </Text>
           {t("dashboard.bpiBoxStats.help.scopeAfter")}
@@ -33,8 +33,8 @@ const BpiBoxHelpContent = () => {
       <section>
         <Text
           as="p"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="strong"
+          tone="primary"
           borderB
           borderColor="bpim-primary/30"
           mb={1}
@@ -43,7 +43,7 @@ const BpiBoxHelpContent = () => {
         </Text>
         <Flex as="ul" listStyle="inside" direction="col" gap={1.5}>
           <li>
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               {t("dashboard.bpiBoxStats.help.periodBpiLabel")}
             </Text>
             :{t("dashboard.bpiBoxStats.help.periodBpiDesc")}
@@ -56,8 +56,7 @@ const BpiBoxHelpContent = () => {
               w="fit"
               align="center"
               gap={1}
-              fontWeight="medium"
-              color="bpim-primary"
+              tone="primary"
               _hover={{ underline: true }}
             >
               {t("common.bpicalcLink")}
@@ -65,7 +64,7 @@ const BpiBoxHelpContent = () => {
             </Flex>
           </li>
           <li>
-            <Text fontWeight="bold" color="bpim-primary">
+            <Text textStyle="strong" tone="primary">
               {t("dashboard.bpiBoxStats.help.bandLabel")}
             </Text>
             : {t("dashboard.bpiBoxStats.help.bandDesc")}
@@ -74,7 +73,7 @@ const BpiBoxHelpContent = () => {
               listStyle="none"
               pl={4}
               mt={1}
-              color="bpim-muted"
+              tone="muted"
               direction="col"
               gap={1}
             >
@@ -88,17 +87,17 @@ const BpiBoxHelpContent = () => {
             </Flex>
           </li>
           <li>
-            <Text fontWeight="bold" color="bpim-warning">
+            <Text textStyle="strong" tone="warning">
               {t("dashboard.bpiBoxStats.help.efficiencyLabel")}
             </Text>
             : {t("dashboard.bpiBoxStats.help.efficiencyDesc")}
-            <Text color="bpim-warning">
+            <Text tone="warning">
               {t("dashboard.bpiBoxStats.help.efficiencyHighlight")}
             </Text>
             {t("dashboard.bpiBoxStats.help.efficiencyAfter")}
           </li>
           <li>
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               {t("dashboard.bpiBoxStats.help.minMaxLabel")}
             </Text>
             : {t("dashboard.bpiBoxStats.help.minMaxDesc")}
@@ -106,7 +105,7 @@ const BpiBoxHelpContent = () => {
         </Flex>
       </section>
 
-      <Box as="section" bg="bpim-overlay/40" p={2} rounded fontSize="2xs">
+      <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>
       </Box>
       <Flex
@@ -114,19 +113,19 @@ const BpiBoxHelpContent = () => {
         bg="bpim-overlay/40"
         p={2}
         rounded
-        fontSize="2xs"
+        textStyle="caption"
         direction="col"
         gap={1.5}
       >
         <Flex as="p" align="start" gap={1}>
-          <Text color="bpim-danger" fontWeight="bold">
+          <Text textStyle="strong" tone="danger">
             ※
           </Text>
-          <Text fontWeight="bold" borderB borderColor="bpim-danger/50">
+          <Text textStyle="strong" borderB borderColor="bpim-danger/50">
             {t("dashboard.bpiBoxStats.help.warningLabel")}
           </Text>
         </Flex>
-        <Text as="p" color="bpim-muted" italic>
+        <Text as="p" tone="muted" italic>
           {t("dashboard.bpiBoxStats.help.note2")}
         </Text>
       </Flex>

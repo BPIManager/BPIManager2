@@ -22,7 +22,7 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
   const present = elements.filter((e) => sharePercent(e.share) > 0);
   if (present.length === 0)
     return (
-      <Text as="p" fontSize="xs" color="bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         目立つ傾向はありません
       </Text>
     );
@@ -56,8 +56,8 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
             e,
             <>
               <Text
-                fontWeight={e.isMain ? "bold" : undefined}
-                color={e.isMain ? "bpim-text" : "bpim-muted"}
+                textStyle={e.isMain ? "strong" : undefined}
+                tone={e.isMain ? "default" : "muted"}
               >
                 {ELEMENT_LABELS[e.element]}
               </Text>
@@ -70,7 +70,7 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
                   style={{ width: `${sharePercent(e.share)}%` }}
                 />
               </Text>
-              <Text textAlign="right" fontFamily="mono" color="bpim-text">
+              <Text textAlign="right" numeric tone="default">
                 {sharePercent(e.share)}%
               </Text>
             </>,

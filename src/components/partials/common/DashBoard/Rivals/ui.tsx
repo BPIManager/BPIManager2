@@ -1,4 +1,4 @@
-﻿import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -35,7 +35,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           <Box asChild h={5} w={5}>
             <Avatar>
               <AvatarImage src={profileImage || ""} alt={userName} />
-              <Box asChild fontSize="2xs">
+              <Box asChild textStyle="caption">
                 <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
               </Box>
             </Avatar>
@@ -43,21 +43,15 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           <Box
             asChild
             truncate
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-text"
+            textStyle="bodyStrong"
+            tone="default"
             transition="colors"
             _hover={{ color: "bpim-primary" }}
           >
             <Link href={`/rivals/${userId}`}>{userName}</Link>
           </Box>
         </Flex>
-        <Text
-          fontSize="2xs"
-          fontWeight="bold"
-          color="bpim-muted"
-          whitespace="nowrap"
-        >
+        <Text textStyle="label" tone="muted" whitespace="nowrap">
           {totalCount}
           {t("dashboard.songUnit")}
         </Text>
@@ -83,7 +77,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {winRate > 10 && (
               <Flex h="full" align="center" justify="center">
-                <Text fontSize="2xs" fontWeight="bold" color="white">
+                <Text textStyle="label" tone="onAccent">
                   {win}
                 </Text>
               </Flex>
@@ -101,7 +95,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {drawRate > 15 && (
               <Flex h="full" align="center" justify="center">
-                <Text fontSize="2xs" fontWeight="bold" color="white">
+                <Text textStyle="label" tone="onAccent">
                   {draw}
                 </Text>
               </Flex>
@@ -119,7 +113,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
           >
             {loseRate > 10 && (
               <Flex h="full" align="center" justify="center">
-                <Text fontSize="2xs" fontWeight="bold" color="white">
+                <Text textStyle="label" tone="onAccent">
                   {lose}
                 </Text>
               </Flex>
@@ -134,9 +128,8 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             left={0.5}
             top="1/2"
             translateY="-1/2"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="yellow-400"
+            textStyle="label"
+            tone="warning"
           >
             {win}
           </Text>
@@ -148,9 +141,8 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             right={0.5}
             top="1/2"
             translateY="-1/2"
-            fontSize="2xs"
-            fontWeight="bold"
-            color="bpim-primary"
+            textStyle="label"
+            tone="primary"
           >
             {lose}
           </Text>

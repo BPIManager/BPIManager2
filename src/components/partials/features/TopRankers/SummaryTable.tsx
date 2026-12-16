@@ -80,13 +80,7 @@ const BreakdownBar = ({
         <Box asChild direction="col" align="stretch" gap={1}>
           <TooltipContent side="top">
             {segments.map((seg) => (
-              <Flex
-                as="span"
-                key={seg.key}
-                align="center"
-                gap={2}
-                fontFamily="mono"
-              >
+              <Flex as="span" key={seg.key} align="center" gap={2} numeric>
                 <Text
                   h={2}
                   w={2}
@@ -94,10 +88,10 @@ const BreakdownBar = ({
                   rounded="full"
                   style={{ backgroundColor: seg.color }}
                 />
-                <Text flex={1} color="bpim-muted">
+                <Text flex={1} tone="muted">
                   {seg.name}
                 </Text>
-                <Text fontWeight="bold" color="bpim-text">
+                <Text textStyle="strong" tone="default">
                   {seg.count}
                   {unit}
                 </Text>
@@ -131,9 +125,8 @@ const Legend = ({
           key={seg.key}
           align="center"
           gap={1}
-          fontSize="2xs"
-          fontWeight="bold"
-          color="bpim-muted"
+          textStyle="label"
+          tone="muted"
         >
           <Text
             h={2}
@@ -189,15 +182,15 @@ const SummaryTable = ({
         </Flex>
 
         <Box overflowX="clip">
-          <Box asChild w="full" fontSize="sm">
+          <Box asChild w="full" textStyle="lead">
             <table>
               <thead>
                 <Box
                   asChild
                   borderB
                   borderColor="bpim-border"
-                  fontSize="xs"
-                  color="bpim-muted"
+                  textStyle="body"
+                  tone="muted"
                 >
                   <tr>
                     <Box
@@ -205,7 +198,7 @@ const SummaryTable = ({
                       py={2}
                       pr={3}
                       textAlign="left"
-                      fontWeight="bold"
+                      textStyle="strong"
                     >
                       <th>{t("topRankers.summary.area")}</th>
                     </Box>
@@ -214,11 +207,11 @@ const SummaryTable = ({
                       py={2}
                       pr={3}
                       textAlign="right"
-                      fontWeight="bold"
+                      textStyle="strong"
                     >
                       <th>{t("topRankers.summary.total")}</th>
                     </Box>
-                    <Box asChild py={2} textAlign="right" fontWeight="bold">
+                    <Box asChild py={2} textAlign="right" textStyle="strong">
                       <th>{t("topRankers.summary.bestVersion")}</th>
                     </Box>
                     <Box asChild w={6}>
@@ -251,8 +244,8 @@ const SummaryTable = ({
                             asChild
                             py={2}
                             pr={3}
-                            fontWeight="bold"
-                            color="bpim-text"
+                            textStyle="strong"
+                            tone="default"
                           >
                             <td>{getTopRankerAreaName(row.areaId)}</td>
                           </Box>
@@ -262,7 +255,7 @@ const SummaryTable = ({
                                 align="center"
                                 justify="end"
                                 gap={2}
-                                fontFamily="mono"
+                                numeric
                               >
                                 <Box
                                   asChild
@@ -279,7 +272,7 @@ const SummaryTable = ({
                                 <Text
                                   minW={12}
                                   textAlign="right"
-                                  color="bpim-text"
+                                  tone="default"
                                 >
                                   {row.total}
                                   {unit}
@@ -291,12 +284,12 @@ const SummaryTable = ({
                             asChild
                             py={2}
                             textAlign="right"
-                            fontFamily="mono"
-                            color="bpim-text"
+                            numeric
+                            tone="default"
                           >
                             <td>
                               IIDX{row.bestVersion}
-                              <Text ml={1} color="bpim-muted">
+                              <Text ml={1} tone="muted">
                                 ({row.bestCount}
                                 {unit})
                               </Text>
@@ -308,7 +301,7 @@ const SummaryTable = ({
                                 as={ChevronDown}
                                 h={4}
                                 w={4}
-                                color="bpim-muted"
+                                tone="muted"
                                 transition="transform"
                                 duration={200}
                                 rotate={isOpen ? 180 : undefined}
@@ -352,7 +345,7 @@ const SummaryTable = ({
                                         }
                                         px={2}
                                         py={1.5}
-                                        fontFamily="mono"
+                                        numeric
                                         transition="colors"
                                         duration={200}
                                         bg={
@@ -362,8 +355,8 @@ const SummaryTable = ({
                                       >
                                         <Text
                                           w={8}
-                                          fontSize="xs"
-                                          color="bpim-muted"
+                                          textStyle="body"
+                                          tone="muted"
                                         >
                                           v{v}
                                         </Text>
@@ -383,9 +376,8 @@ const SummaryTable = ({
                                         <Text
                                           minW={12}
                                           textAlign="right"
-                                          fontSize="sm"
-                                          fontWeight="bold"
-                                          color="bpim-text"
+                                          textStyle="heading"
+                                          tone="default"
                                         >
                                           {count}
                                           {unit}

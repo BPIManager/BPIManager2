@@ -14,7 +14,7 @@ const ActivityCalendarSkeleton = () => {
 
         <Flex align="start" gap={2}>
           <Grid
-            gap={0.75}
+            gap={0.5}
             style={{
               gridTemplateRows: "repeat(7, 11px)",
               marginTop: "2px",

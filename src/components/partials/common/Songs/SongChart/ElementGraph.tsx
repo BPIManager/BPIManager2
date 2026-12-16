@@ -69,7 +69,7 @@ function ElementGraph({
 
   return (
     <Flex direction="col" gap={2} onMouseLeave={() => setHover(null)}>
-      <Text as="p" fontSize="xs" color="bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         {hover
           ? `${analysis.measures[hover.at]}小節 ${ELEMENT_LABELS[hover.element]} ${rank > 0 ? `強さ ${rank}` : "なし"}`
           : "要素名を押すと譜面に枠が出ます（3つまで）。グラフを押すとその小節へ移ります。点線より上が強い小節です。"}
@@ -87,9 +87,8 @@ function ElementGraph({
           gap={1.5}
           rounded="md"
           px={1}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-muted"
+          textStyle="bodyStrong"
+          tone="muted"
           transition="colors"
           _hover={{ color: "bpim-text" }}
           _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
@@ -161,9 +160,8 @@ const Row = memo(function Row({
         rounded="md"
         px={1}
         textAlign="left"
-        fontSize="xs"
-        color="bpim-text"
-        fontWeight={slot >= 0 ? "bold" : undefined}
+        textStyle={slot >= 0 ? "bodyStrong" : "body"}
+        tone="default"
         _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
       >
         <Text
@@ -222,7 +220,7 @@ const Row = memo(function Row({
           </Box>
         </svg>
       </Box>
-      <Text textAlign="right" fontSize="xs" color="bpim-muted">
+      <Text textAlign="right" textStyle="body" tone="muted">
         {strong > 0 ? `${strong}小節` : ""}
       </Text>
     </Grid>

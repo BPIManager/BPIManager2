@@ -61,7 +61,7 @@ function TotalBpiHistogramChart({
             actions={
               <>
                 <Flex align="center" gap={2}>
-                  <Text fontSize="2xs" color="bpim-muted">
+                  <Text textStyle="caption" tone="muted">
                     {tFormat("siteInfo.histogram.total", {
                       total: total.toLocaleString(),
                     })}
@@ -73,7 +73,7 @@ function TotalBpiHistogramChart({
                       w={28}
                       borderColor="bpim-border"
                       bg="bpim-surface-2/60"
-                      fontSize="xs"
+                      textStyle="body"
                       _hover={{ bg: "bpim-overlay" }}
                       _focus={{ ring: 0 }}
                     >
@@ -84,7 +84,7 @@ function TotalBpiHistogramChart({
                     <Box asChild borderColor="bpim-border" bg="bpim-bg">
                       <SelectContent>
                         {versionsNonDisabledCollection.map((v) => (
-                          <Box asChild key={v.value} fontSize="xs">
+                          <Box asChild key={v.value} textStyle="body">
                             <SelectItem value={v.value}>{v.label}</SelectItem>
                           </Box>
                         ))}

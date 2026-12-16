@@ -57,11 +57,10 @@ const SubTabBar = ({
             rounded="lg"
             px={3}
             py={1.5}
-            fontSize="xs"
-            fontWeight="bold"
+            textStyle="bodyStrong"
+            tone={subTab === tab ? "primary" : "muted"}
             transition="colors"
             bg={subTab === tab ? "bpim-primary/15" : undefined}
-            color={subTab === tab ? "bpim-primary" : "bpim-muted"}
             _hover={{
               bg: subTab === tab ? undefined : "bpim-overlay/50",
               color: subTab === tab ? undefined : "bpim-text",
@@ -117,8 +116,8 @@ const RivalSongsTable = ({
             h={40}
             align="center"
             justify="center"
-            fontSize="xs"
-            color="bpim-muted"
+            textStyle="body"
+            tone="muted"
           >
             {t("common.loading")}
           </Flex>

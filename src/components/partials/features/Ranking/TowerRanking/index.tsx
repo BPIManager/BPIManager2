@@ -236,7 +236,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   return (
     <Flex direction="col" gap={3}>
       <Flex direction="col" gap={1}>
-        <Text as="label" fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text as="label" textStyle="bodyStrong" tone="muted">
           Period
         </Text>
         <SegmentedControl
@@ -252,7 +252,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       </Flex>
 
       <Flex direction="col" gap={1}>
-        <Text as="label" fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text as="label" textStyle="bodyStrong" tone="muted">
           Type
         </Text>
         <SegmentedControl
@@ -298,9 +298,8 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
               px={2}
               py={1}
               textAlign="center"
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="bodyStrong"
+              tone="default"
               _focus={{ outline: "none", ring: 1, ringColor: "bpim-primary" }}
             >
               <input
@@ -311,7 +310,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
               />
             </Box>
           ) : (
-            <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+            <Text textStyle="bodyStrong" tone="default">
               {label}
             </Text>
           )}
@@ -347,23 +346,18 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           shadow="sm"
         >
           <Flex align="center" justify="between">
-            <Text as="p" color="bpim-muted">
+            <Text as="p" tone="muted">
               {translate("ranking.selfRank.outOf")}
               {data?.totalCount ?? 0}
               {translate("ranking.selfRank.people")}
             </Text>
             <Box textAlign="right">
-              <Text fontSize="xs" color="bpim-muted">
+              <Text textStyle="body" tone="muted">
                 {translate("ranking.selfRank.label")}
               </Text>
-              <Box
-                fontFamily="mono"
-                fontSize="xl"
-                fontWeight="bold"
-                color="bpim-text"
-              >
-                <Text color="bpim-primary">{selfRank}</Text>
-                <Text ml={0.5} fontSize="sm">
+              <Box textStyle="display" numeric tone="default">
+                <Text tone="primary">{selfRank}</Text>
+                <Text ml={0.5} textStyle="lead">
                   {translate("ranking.selfRank.suffix")}
                 </Text>
               </Box>
@@ -390,8 +384,8 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           border
           borderColor="bpim-border"
           py={12}
-          fontSize="sm"
-          color="bpim-muted"
+          textStyle="lead"
+          tone="muted"
         >
           {translate("towerRanking.noData")}
         </Flex>

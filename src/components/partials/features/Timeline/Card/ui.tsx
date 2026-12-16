@@ -1,4 +1,4 @@
-﻿import { Swords, Crown } from "lucide-react";
+import { Swords, Crown } from "lucide-react";
 import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
@@ -63,11 +63,11 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
         <Box minW={0}>
           <Flex direction="col" gap={1.5}>
             <Flex align="center" justify="between">
-              <Flex align="center" gap={2} fontSize="xs">
+              <Flex align="center" gap={2} textStyle="body">
                 <Box
                   asChild
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="strong"
+                  tone="default"
                   truncate
                   maxW={30}
                   _hover={{ underline: true }}
@@ -80,7 +80,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                     asChild
                     h={4}
                     px={1.5}
-                    fontSize="2xs"
+                    textStyle="caption"
                     rounded="full"
                     gap={1}
                   >
@@ -95,11 +95,11 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                     asChild
                     h={4}
                     px={1.5}
-                    fontSize="2xs"
+                    textStyle="caption"
+                    tone="default"
                     rounded="full"
                     gap={1}
                     bg="green-600"
-                    color="bpim-text"
                     borderStyle="none"
                     _hover={{ bg: "green-600" }}
                   >
@@ -109,7 +109,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                   </Box>
                 )}
               </Flex>
-              <Text fontSize="2xs" color="bpim-muted">
+              <Text textStyle="caption" tone="muted">
                 {dayjs(entry.lastPlayed).fromNow()}
               </Text>
             </Flex>
@@ -124,21 +124,15 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
               p={2}
             >
               <Flex align="center" justify="between">
-                <Text
-                  truncate
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-text"
-                >
+                <Text truncate textStyle="bodyStrong" tone="default">
                   {entry.title}
                 </Text>
                 <Text
                   px={1.5}
                   py={0.5}
                   rounded="sm"
-                  fontSize="2xs"
-                  fontWeight="bold"
-                  color="bpim-text"
+                  textStyle="label"
+                  tone="default"
                   bg={!diffColors[entry.difficulty] ? "slate-700" : undefined}
                   className={diffColors[entry.difficulty]}
                 >
@@ -198,33 +192,30 @@ const ComparisonRow = ({
       gap={1}
       align="center"
       w="full"
-      fontFamily="mono"
+      numeric
     >
-      <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="label" tone="muted">
         {label}
       </Text>
 
-      <Text fontSize="xs" fontWeight="bold" textAlign="right" className={color}>
+      <Text textStyle="bodyStrong" textAlign="right" className={color}>
         {format(oppValue)}
       </Text>
 
-      <Flex justify="end" color="bpim-success">
+      <Flex justify="end" tone="success">
         {oppGrowth && oppGrowth > 0 ? (
-          <Text fontSize="2xs" fontWeight="bold">
-            +{format(oppGrowth)}
-          </Text>
+          <Text textStyle="label">+{format(oppGrowth)}</Text>
         ) : (
-          <Text fontSize="2xs" opacity={20}>
+          <Text textStyle="caption" opacity={20}>
             -
           </Text>
         )}
       </Flex>
 
       <Text
-        fontSize="xs"
-        fontWeight="bold"
+        textStyle="bodyStrong"
+        tone={hasViewer ? "muted" : "subtle"}
         textAlign="right"
-        color={hasViewer ? "bpim-muted" : "bpim-subtle"}
       >
         {hasViewer ? format(viewerValue) : "---"}
       </Text>
@@ -240,11 +231,10 @@ const ComparisonRow = ({
             minW={9.5}
             px={1}
             rounded="sm"
-            fontSize="2xs"
-            fontWeight="bold"
+            textStyle="label"
+            tone={(diff ?? 0) >= 0 ? "success" : "danger"}
             border
             borderColor={(diff ?? 0) >= 0 ? "green-900" : "red-900"}
-            color={(diff ?? 0) >= 0 ? "bpim-success" : "bpim-danger"}
             bg={(diff ?? 0) >= 0 ? "green-500/5" : "bpim-danger/5"}
           >
             {(diff ?? 0) >= 0 ? "+" : ""}

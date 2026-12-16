@@ -30,9 +30,8 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
           borderColor="bpim-danger/50"
           bg="transparent"
           px={4}
-          fontSize="xs"
-          fontWeight="bold"
-          color="bpim-danger"
+          textStyle="bodyStrong"
+          tone="danger"
           _hover={{ bg: "bpim-danger/10" }}
         >
           <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>

@@ -78,9 +78,8 @@ const StepProgressRow = ({
               rounded
               px={1}
               py={0.5}
-              fontSize="2xs"
-              fontWeight="black"
-              color="white"
+              textStyle="label"
+              tone="onAccent"
               className={DIFF_COLORS[step.difficulty]}
             >
               {step.difficulty.charAt(0)}
@@ -89,19 +88,17 @@ const StepProgressRow = ({
               minW={0}
               flex={1}
               truncate
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="bodyStrong"
+              tone="default"
             >
               {step.title}
             </Text>
           </Flex>
           <Text
             shrink={0}
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color={isAchieved ? "bpim-success" : "bpim-muted"}
+            textStyle="bodyStrong"
+            numeric
+            tone={isAchieved ? "success" : "muted"}
           >
             {isAchieved
               ? t("dashboard.optimizerProgress.achieved")
@@ -139,7 +136,7 @@ const OptimizerProgressEmpty = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <Text fontSize="sm" fontWeight="bold" color="bpim-muted">
+      <Text textStyle="heading" tone="muted">
         {t("dashboard.optimizerProgress.title")}
       </Text>
       <Flex direction="col" align="center" gap={3} py={6} textAlign="center">
@@ -150,15 +147,15 @@ const OptimizerProgressEmpty = () => {
           justify="center"
           rounded="full"
           bg="bpim-primary/10"
-          color="bpim-primary"
+          tone="primary"
         >
           <Box as={Target} h={6} w={6} />
         </Flex>
         <Flex direction="col" gap={1}>
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text textStyle="heading" tone="default">
             {t("dashboard.optimizerProgress.emptyTitle")}
           </Text>
-          <Text maxW="xs" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text maxW="xs" textStyle="body" prose tone="muted">
             {t("dashboard.optimizerProgress.emptyDesc")}
           </Text>
         </Flex>
@@ -200,7 +197,7 @@ const OptimizerProgressCard = ({
   return (
     <DashCard>
       <Flex align="center" justify="between" gap={2}>
-        <Text fontSize="sm" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="heading" tone="muted">
           {t("dashboard.optimizerProgress.title")}
         </Text>
         <Flex align="center" gap={1}>
@@ -218,10 +215,9 @@ const OptimizerProgressCard = ({
               <Text
                 minW={11}
                 textAlign="center"
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-muted"
+                textStyle="bodyStrong"
+                numeric
+                tone="muted"
               >
                 {tFormat("dashboard.optimizerProgress.pager", {
                   current: clampedIndex + 1,

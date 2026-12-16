@@ -72,30 +72,25 @@ const FilterSelectField = ({ filter }: { filter: FilterSelect }) => {
         asChild
         h={8}
         w="full"
-        fontSize="xs"
+        textStyle="body"
+        tone="default"
         bg="bpim-surface-2"
         borderColor="bpim-border"
-        color="bpim-text"
       >
         <SelectTrigger>
           <SelectValue placeholder={t("logs.rank.all")} />
         </SelectTrigger>
       </Box>
-      <Box
-        asChild
-        bg="bpim-surface-2"
-        borderColor="bpim-border"
-        color="bpim-text"
-      >
+      <Box asChild bg="bpim-surface-2" borderColor="bpim-border" tone="default">
         <SelectContent>
-          <Box asChild fontSize="xs">
+          <Box asChild textStyle="body">
             <SelectItem value="all">
               {t("logs.rank.all")}
               {tFormat("logs.rank.countSuffix", { count: filter.allCount })}
             </SelectItem>
           </Box>
           {filter.options.map((o) => (
-            <Box asChild key={o.value} fontSize="xs">
+            <Box asChild key={o.value} textStyle="body">
               <SelectItem value={o.value}>
                 {o.label}
                 {tFormat("logs.rank.countSuffix", { count: o.count })}
@@ -131,14 +126,14 @@ const LogRankView = ({
           <Box asChild h={4} w={4}>
             <Icon className={config.accentColor} />
           </Box>
-          <Box fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Box textStyle="heading" tone="default">
             {config.title}
           </Box>
         </Flex>
 
         {hideNew.visible && (
           <Flex align="center" gap={2}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("logs.rank.hideNew")}
             </Text>
             <Switch
@@ -150,7 +145,7 @@ const LogRankView = ({
 
         {newOnly.visible && (
           <Flex align="center" gap={2}>
-            <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="label" tone="muted">
               {t("logs.rank.versionOvertake.newOnly")}
             </Text>
             <Switch
@@ -179,7 +174,7 @@ const LogRankView = ({
       >
         {visibleSongs.length === 0 ? (
           <Flex align="center" justify="center" p={8} bg="bpim-surface-2/60">
-            <Text fontSize="xs" color="bpim-muted">
+            <Text textStyle="body" tone="muted">
               {t("logs.rank.empty")}
             </Text>
           </Flex>
@@ -219,7 +214,7 @@ const LogRankView = ({
       {pagination.hasMore && (
         <Box
           asChild
-          color="bpim-muted"
+          tone="muted"
           _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
           <Button variant="ghost" size="sm" onClick={pagination.onLoadMore}>

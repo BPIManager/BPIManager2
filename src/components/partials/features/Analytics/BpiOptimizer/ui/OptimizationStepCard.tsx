@@ -46,7 +46,7 @@ const OptimizationStepCard = ({
                 {onRemove && (
                   <Box
                     asChild
-                    color="bpim-muted"
+                    tone="muted"
                     _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
                   >
                     <Button
@@ -71,31 +71,23 @@ const OptimizationStepCard = ({
                 shrink={0}
                 border
                 borderColor="bpim-border"
-                fontWeight="black"
-                color="bpim-muted"
+                textStyle="strong"
+                tone="muted"
                 transition="colors"
               >
                 {step.rank}
               </Flex>
             )}
             <Flex minW={0} direction="col" gap={1}>
-              <Text
-                as="h3"
-                fontSize="sm"
-                fontWeight="black"
-                color="bpim-text"
-                truncate
-                leading="tight"
-              >
+              <Text as="h3" textStyle="heading" tone="default" truncate>
                 {step.title}
               </Text>
               <Flex align="center" gap={2}>
                 <DifficultyBadge difficulty={step.difficulty} />
                 {step.radarCategory && (
                   <Text
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-subtle"
+                    textStyle="bodyStrong"
+                    tone="subtle"
                     px={2}
                     py={0.5}
                     bg="bpim-bg"
@@ -110,9 +102,9 @@ const OptimizationStepCard = ({
                   <Box
                     asChild
                     bg="bpim-warning/15"
-                    color="bpim-warning"
+                    textStyle="body"
+                    tone="warning"
                     borderColor="bpim-warning/30"
-                    fontSize="xs"
                     h={4}
                   >
                     <Badge>
@@ -126,10 +118,10 @@ const OptimizationStepCard = ({
           </Flex>
 
           <Box textAlign="right" shrink={0}>
-            <Box fontSize="xs" fontWeight="black" color="bpim-primary">
+            <Box textStyle="bodyStrong" tone="primary">
               EX +{step.exScoreGap}
             </Box>
-            <Box fontSize="xs" color="bpim-muted" fontWeight="bold">
+            <Box textStyle="bodyStrong" tone="muted">
               {t("optimizer.step.targetLabel")}: {step.toExScore}
             </Box>
           </Box>
@@ -137,15 +129,10 @@ const OptimizationStepCard = ({
 
         <Flex direction="col" gap={1.5}>
           <Flex justify="between" align="end">
-            <Text fontSize="xs" fontWeight="black" color="bpim-subtle">
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("optimizer.step.impact")}
             </Text>
-            <Text
-              fontSize="xs"
-              fontFamily="mono"
-              fontWeight="bold"
-              color="bpim-primary"
-            >
+            <Text textStyle="bodyStrong" numeric tone="primary">
               +{step.bpiGain.toFixed(2)}
             </Text>
           </Flex>
@@ -175,39 +162,22 @@ const OptimizationStepCard = ({
           borderColor="bpim-border/50"
         >
           <Flex direction="col" gap={1}>
-            <Text
-              fontSize="xs"
-              fontWeight="black"
-              color="bpim-subtle"
-              leading="none"
-            >
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("optimizer.step.bpiChange")}
             </Text>
             <Flex align="center" gap={2}>
               <BpiChangeChips fromBpi={step.fromBpi} toBpi={step.toBpi} />
-              <Text fontSize="xs" fontWeight="bold" color="bpim-primary" ml={1}>
+              <Text textStyle="bodyStrong" tone="primary" ml={1}>
                 (+{(step.toBpi - step.fromBpi).toFixed(1)})
               </Text>
             </Flex>
           </Flex>
 
           <Flex textAlign="right" direction="col" justify="end">
-            <Text
-              fontSize="xs"
-              fontWeight="black"
-              color="bpim-subtle"
-              leading="none"
-            >
+            <Text textStyle="bodyStrong" tone="subtle">
               {t("optimizer.step.totalBpiAfter")}
             </Text>
-            <Box
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-              fontFamily="mono"
-              leading="tight"
-              mt={1}
-            >
+            <Box textStyle="heading" numeric tone="default" mt={1}>
               {step.cumulativeTotalBpi.toFixed(2)}
             </Box>
           </Flex>

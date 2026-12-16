@@ -18,9 +18,9 @@ export const GoalMeta = ({
       <Box
         asChild
         shrink={0}
-        fontSize="xs"
+        textStyle="body"
+        tone={isAuto ? undefined : "primary"}
         bg={isAuto ? "bpim-overlay" : "bpim-primary/15"}
-        color={isAuto ? undefined : "bpim-primary"}
       >
         <Badge variant="secondary">
           {isAuto
@@ -33,8 +33,8 @@ export const GoalMeta = ({
         shrink={0}
         align="center"
         gap={1}
-        fontSize="xs"
-        color="bpim-subtle"
+        textStyle="body"
+        tone="subtle"
       >
         <Box as={Calendar} h={3} w={3} aria-hidden />
         {new Date(memo.createdAt).toLocaleDateString()}

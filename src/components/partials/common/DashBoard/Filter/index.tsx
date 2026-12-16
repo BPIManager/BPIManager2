@@ -46,11 +46,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
             gap={2}
             minW={{ lg: 60 }}
           >
-            <Text
-              fontSize={{ base: "2xs", md: "xs" }}
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" tone="muted">
               VERSION
             </Text>
             <Select value={version} onValueChange={(val) => setVersion(val)}>
@@ -60,7 +56,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                 w="full"
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                fontSize="xs"
+                textStyle="body"
                 _hover={{ bg: "bpim-overlay" }}
                 _focus={{ ring: 0 }}
               >
@@ -71,7 +67,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
               <Box asChild borderColor="bpim-border" bg="bpim-bg">
                 <SelectContent>
                   {versionsNonDisabledCollection.map((v) => (
-                    <Box asChild key={v.value} fontSize="xs">
+                    <Box asChild key={v.value} textStyle="body">
                       <SelectItem value={v.value}>{v.label}</SelectItem>
                     </Box>
                   ))}
@@ -87,11 +83,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
               gap={2}
               minW={{ lg: 60 }}
             >
-              <Text
-                fontSize={{ base: "2xs", md: "xs" }}
-                fontWeight="bold"
-                color="bpim-muted"
-              >
+              <Text textStyle="label" tone="muted">
                 COMPARE
               </Text>
               <Select
@@ -106,7 +98,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                   w="full"
                   borderColor="bpim-border"
                   bg="bpim-surface-2/60"
-                  fontSize="xs"
+                  textStyle="body"
                   _hover={{ bg: "bpim-overlay" }}
                   _focus={{ ring: 0 }}
                 >
@@ -118,7 +110,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                 </Box>
                 <Box asChild borderColor="bpim-border" bg="bpim-bg">
                   <SelectContent>
-                    <Box asChild fontSize="xs" color="bpim-muted">
+                    <Box asChild textStyle="body" tone="muted">
                       <SelectItem value="_none">
                         {t("dashboard.filter.noCompare")}
                       </SelectItem>
@@ -126,7 +118,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                     {versionsNonDisabledCollection
                       .filter((v) => v.value !== version)
                       .map((v) => (
-                        <Box asChild key={v.value} fontSize="xs">
+                        <Box asChild key={v.value} textStyle="body">
                           <SelectItem value={v.value}>{v.label}</SelectItem>
                         </Box>
                       ))}
@@ -137,11 +129,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
           )}
 
           <Flex w="full" direction="col" gap={2}>
-            <Text
-              fontSize={{ base: "2xs", md: "xs" }}
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" tone="muted">
               LEVEL
             </Text>
             <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
@@ -160,14 +148,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                       onCheckedChange={() => toggleLevel(l)}
                     />
                   </Box>
-                  <Box
-                    asChild
-                    cursor="pointer"
-                    fontSize={{ base: "xs", md: "sm" }}
-                    fontWeight="medium"
-                    leading="none"
-                    color="bpim-text"
-                  >
+                  <Box asChild cursor="pointer" textStyle="body" tone="default">
                     <Label htmlFor={`level-${l}`}>☆{l}</Label>
                   </Box>
                 </Flex>
@@ -176,11 +157,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
           </Flex>
 
           <Flex w="full" direction="col" gap={2}>
-            <Text
-              fontSize={{ base: "2xs", md: "xs" }}
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text textStyle="label" tone="muted">
               DIFFICULTY
             </Text>
             <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
@@ -199,14 +176,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                       onCheckedChange={() => toggleDiff(d)}
                     />
                   </Box>
-                  <Box
-                    asChild
-                    cursor="pointer"
-                    fontSize={{ base: "xs", md: "sm" }}
-                    fontWeight="medium"
-                    leading="none"
-                    color="bpim-text"
-                  >
+                  <Box asChild cursor="pointer" textStyle="body" tone="default">
                     <Label htmlFor={`diff-${d}`}>
                       {d.slice(0, 1).toUpperCase()}
                     </Label>

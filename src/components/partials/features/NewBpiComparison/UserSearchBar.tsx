@@ -31,7 +31,7 @@ export default function UserSearchBar({
 
   return (
     <DashCard>
-      <Text as="label" mb={1} display="block" fontSize="xs" color="bpim-muted">
+      <Text as="label" mb={1} display="block" textStyle="body" tone="muted">
         {t("newBpi.userSearch.label")}
       </Text>
       <Flex direction={{ base: "col", sm: "row" }} gap={2}>

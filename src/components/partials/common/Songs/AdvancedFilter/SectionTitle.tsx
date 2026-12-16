@@ -3,7 +3,7 @@
 import Text from "@/components/ui/complex/layout/box/text";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <Text as="h3" fontSize="xs" fontWeight="bold" color="bpim-text">
+  <Text as="h3" textStyle="bodyStrong" tone="default">
     {children}
   </Text>
 );

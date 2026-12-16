@@ -24,9 +24,9 @@ export function ShareChart() {
       rounded="lg"
       bg="bpim-surface-2"
       p={3}
-      fontSize="xs"
+      textStyle="body"
     >
-      <Box color="bpim-muted" className={ROW}>
+      <Box tone="muted" className={ROW}>
         <span>譜面</span>
         <span>皿の割合</span>
         <Text textAlign="right">BPI</Text>
@@ -34,7 +34,7 @@ export function ShareChart() {
       </Box>
       {CHARTS.map(({ name, share, bpi, weight }) => (
         <div key={name} className={ROW}>
-          <Text fontWeight="bold" color="bpim-text">
+          <Text textStyle="strong" tone="default">
             譜面{name}
           </Text>
           <Flex as="span" align="center" gap={2}>
@@ -52,18 +52,18 @@ export function ShareChart() {
                 style={{ width: `${share}%` }}
               />
             </Text>
-            <Text w={8} textAlign="right" fontFamily="mono" color="bpim-text">
+            <Text w={8} textAlign="right" numeric tone="default">
               {share}%
             </Text>
           </Flex>
-          <Text textAlign="right" fontFamily="mono" color="bpim-text">
+          <Text textAlign="right" numeric tone="default">
             {bpi}
           </Text>
           <Text
             textAlign="right"
-            fontFamily={weight > 0 ? "mono" : undefined}
-            fontWeight={weight > 0 ? "bold" : undefined}
-            color={weight > 0 ? "bpim-primary" : "bpim-muted"}
+            numeric={weight > 0}
+            textStyle={weight > 0 ? "strong" : undefined}
+            tone={weight > 0 ? "primary" : "muted"}
           >
             {weight > 0 ? `×${weight}` : "対象外"}
           </Text>
@@ -89,19 +89,14 @@ function AverageBar({
     <Flex direction="col" gap={1.5}>
       <Flex align="end" justify="between" gap={2}>
         <Flex as="span" direction="col">
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text textStyle="heading" tone="default">
             {label}
           </Text>
-          <Text fontSize="xs" color="bpim-muted">
+          <Text textStyle="body" tone="muted">
             {note}
           </Text>
         </Flex>
-        <Text
-          fontFamily="mono"
-          fontSize="xl"
-          fontWeight="bold"
-          color="bpim-text"
-        >
+        <Text textStyle="display" numeric tone="default">
           {average.toFixed(0)}
         </Text>
       </Flex>
@@ -114,15 +109,13 @@ function AverageBar({
             direction="col"
             align="center"
             py={1.5}
-            fontSize="xs"
-            color="bpim-text"
+            textStyle="body"
+            tone="default"
             className={c.className}
             style={{ flexGrow: weightOf(c), flexBasis: 0 }}
           >
-            <Text fontWeight="bold">譜面{c.name}</Text>
-            <Text fontFamily="mono">
-              {Math.round((weightOf(c) / sum) * 100)}%
-            </Text>
+            <Text textStyle="strong">譜面{c.name}</Text>
+            <Text numeric>{Math.round((weightOf(c) / sum) * 100)}%</Text>
           </Flex>
         ))}
       </Flex>

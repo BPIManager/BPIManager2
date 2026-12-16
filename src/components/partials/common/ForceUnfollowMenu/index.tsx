@@ -85,8 +85,8 @@ const ForceUnfollowMenu = ({
               px={3}
               py={2}
               textAlign="left"
-              fontSize="sm"
-              color="bpim-danger"
+              textStyle="lead"
+              tone="danger"
               _hover={{ bg: "bpim-overlay" }}
               onClick={() => {
                 setIsPopoverOpen(false);

@@ -110,7 +110,7 @@ export default function TimelineLegend() {
       <Flex direction="col" gap={6}>
         {GROUPS.map((g) => (
           <Flex as="section" key={g.key} direction="col" gap={3}>
-            <Text as="h3" fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text as="h3" textStyle="bodyStrong" tone="muted">
               {t(key(`videoAnalysis.timeline.legend.${g.key}`))}
             </Text>
             <Flex as="ul" direction="col" gap={3}>
@@ -127,10 +127,10 @@ export default function TimelineLegend() {
                     </svg>
                   </Box>
                   <Flex as="span" minW={0} direction="col" gap={0.5}>
-                    <Text fontSize="sm" fontWeight="bold">
+                    <Text textStyle="heading">
                       {t(key(`videoAnalysis.timeline.legend.${r}.title`))}
                     </Text>
-                    <Text fontSize="xs" color="bpim-muted">
+                    <Text textStyle="body" tone="muted">
                       {t(key(`videoAnalysis.timeline.legend.${r}.desc`))}
                     </Text>
                   </Flex>

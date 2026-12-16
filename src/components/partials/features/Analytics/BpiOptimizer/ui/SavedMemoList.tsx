@@ -93,10 +93,10 @@ const SavedMemoList = ({
         {memos.length > 0 && visibleGoals.length === 0 && (
           <Text
             as="p"
-            fontSize="xs"
+            textStyle="body"
+            tone="subtle"
             textAlign="center"
             py={8}
-            color="bpim-subtle"
             border
             borderStyle="dashed"
             borderColor="bpim-border"
@@ -131,7 +131,7 @@ const SavedMemoList = ({
                   asChild
                   h={7}
                   w={7}
-                  color="bpim-muted"
+                  tone="muted"
                   _hover={{ color: "bpim-primary", bg: "bpim-primary/10" }}
                 >
                   <Button
@@ -155,7 +155,7 @@ const SavedMemoList = ({
                   asChild
                   h={7}
                   w={7}
-                  color="bpim-muted"
+                  tone="muted"
                   _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
                 >
                   <Button
@@ -175,19 +175,13 @@ const SavedMemoList = ({
                     )}
                   </Button>
                 </Box>
-                <Box as={ChevronRight} h={4} w={4} color="bpim-muted" />
+                <Box as={ChevronRight} h={4} w={4} tone="muted" />
               </Flex>
             </Flex>
 
             {steps.length > 0 && (
               <Flex align="center" gap={2}>
-                <Text
-                  shrink={0}
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  color="bpim-muted"
-                >
+                <Text shrink={0} textStyle="bodyStrong" numeric tone="muted">
                   {tFormat("optimizer.bpiJourney.songsAchieved", {
                     achieved: countAchievedGoals(steps),
                     total: steps.length,

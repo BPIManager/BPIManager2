@@ -9,7 +9,7 @@ export const MockActivityCalendar = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <Text as="p" mb={4} fontSize="xs" fontWeight="bold" color="bpim-muted">
+      <Text as="p" mb={4} textStyle="bodyStrong" tone="muted">
         {t("login.showcase.dist.calendarTitle")}
       </Text>
       <Box overflow="hidden">
@@ -40,8 +40,8 @@ export const MockActivityCalendar = () => {
         align="center"
         justify="end"
         gap={1}
-        fontSize="2xs"
-        color="bpim-muted"
+        textStyle="caption"
+        tone="muted"
       >
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((v) => (

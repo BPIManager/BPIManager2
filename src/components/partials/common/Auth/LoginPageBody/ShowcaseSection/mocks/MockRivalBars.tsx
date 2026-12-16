@@ -15,18 +15,18 @@ export const MockRivalBars = () => {
           title={t("login.showcase.rivals.chartTitle")}
           actions={
             <>
-              <Flex align="center" gap={3} fontSize="2xs">
+              <Flex align="center" gap={3} textStyle="caption">
                 <Flex align="center" gap={1}>
                   <Box h={2} w={2} rounded="sm" bg="bpim-primary" />
-                  <Text color="bpim-primary">WIN</Text>
+                  <Text tone="primary">WIN</Text>
                 </Flex>
                 <Flex align="center" gap={1}>
                   <Box h={2} w={2} rounded="sm" bg="bpim-overlay" />
-                  <Text color="bpim-muted">DRAW</Text>
+                  <Text tone="muted">DRAW</Text>
                 </Flex>
                 <Flex align="center" gap={1}>
                   <Box h={2} w={2} rounded="sm" bg="bpim-danger" />
-                  <Text color="bpim-danger">LOSE</Text>
+                  <Text tone="danger">LOSE</Text>
                 </Flex>
               </Flex>
             </>
@@ -41,10 +41,10 @@ export const MockRivalBars = () => {
           return (
             <Flex key={idx} direction="col" gap={1}>
               <Flex align="center" justify="between">
-                <Text fontSize="xs" fontWeight="bold" color="bpim-text">
+                <Text textStyle="bodyStrong" tone="default">
                   {r.name}
                 </Text>
-                <Text fontSize="2xs" color="bpim-muted">
+                <Text textStyle="caption" tone="muted">
                   {r.total}
                   {t("login.showcase.rivals.compareUnit")}
                 </Text>
@@ -66,7 +66,7 @@ export const MockRivalBars = () => {
                   >
                     {winRate > 10 && (
                       <Flex h="full" align="center" justify="center">
-                        <Text fontSize="2xs" fontWeight="bold" color="white">
+                        <Text textStyle="label" tone="onAccent">
                           {r.win}
                         </Text>
                       </Flex>
@@ -87,7 +87,7 @@ export const MockRivalBars = () => {
                   >
                     {loseRate > 10 && (
                       <Flex h="full" align="center" justify="center">
-                        <Text fontSize="2xs" fontWeight="bold" color="white">
+                        <Text textStyle="label" tone="onAccent">
                           {r.lose}
                         </Text>
                       </Flex>

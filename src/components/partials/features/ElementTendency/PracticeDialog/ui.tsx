@@ -4,7 +4,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 export const PracticeEmpty = ({ children }: { children: ReactNode }) => (
-  <Box as="li" py={12} textAlign="center" fontSize="sm" color="bpim-muted">
+  <Box as="li" py={12} textAlign="center" textStyle="lead" tone="muted">
     {children}
   </Box>
 );

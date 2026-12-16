@@ -27,23 +27,17 @@ const MonthlyReviewBannerUI = ({ href, title, desc, buttonLabel }: Props) => (
     py={3}
   >
     <Flex align="center" gap={2} minW={0}>
-      <Box as={Sparkles} h={4} w={4} shrink={0} color="amber-400" />
+      <Box as={Sparkles} h={4} w={4} shrink={0} tone="warning" />
       <Box minW={0}>
-        <Text
-          as="p"
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
-          leading="tight"
-        >
+        <Text as="p" textStyle="heading" tone="default">
           {title}
         </Text>
-        <Text as="p" fontSize="xs" color="bpim-muted" truncate>
+        <Text as="p" textStyle="body" tone="muted" truncate>
           {desc}
         </Text>
       </Box>
     </Flex>
-    <Box asChild shrink={0} fontSize="xs" h={7}>
+    <Box asChild shrink={0} textStyle="body" h={7}>
       <Button asChild size="sm" variant="secondary">
         <NextLink href={href}>{buttonLabel}</NextLink>
       </Button>

@@ -40,12 +40,12 @@ export default function NewBpiComparisonUi(props: Props) {
           />
 
           {props.accessState === "not-found" && (
-            <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+            <Box asChild textAlign="center" textStyle="lead" tone="muted">
               <DashCard>{t("newBpi.userSearch.notFound")}</DashCard>
             </Box>
           )}
           {props.accessState === "private" && (
-            <Box asChild textAlign="center" fontSize="sm" color="bpim-muted">
+            <Box asChild textAlign="center" textStyle="lead" tone="muted">
               <DashCard>{t("newBpi.userSearch.private")}</DashCard>
             </Box>
           )}

@@ -120,7 +120,7 @@ const PerformanceView = ({
 
   if (data.plays.length === 0) {
     return (
-      <Box asChild p={6} textAlign="center" fontSize="sm" color="bpim-muted">
+      <Box asChild p={6} textAlign="center" textStyle="lead" tone="muted">
         <DashCard>{t("logs.perf.empty")}</DashCard>
       </Box>
     );
@@ -135,7 +135,7 @@ const PerformanceView = ({
   return (
     <Flex direction="col" gap={4}>
       <Flex align="center" justify="between" gap={2}>
-        <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="bodyStrong" tone="muted">
           {tFormat("logs.perf.compare.label", { count: pastDays })}
         </Text>
         <Flex align="center" gap={1}>
@@ -146,8 +146,7 @@ const PerformanceView = ({
               h={7}
               rounded="full"
               px={3}
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
             >
               <Button
                 size="sm"
@@ -178,41 +177,34 @@ const PerformanceView = ({
               p={{ base: 3, md: 4 }}
             >
               <DashCard>
-                <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                <Text textStyle="heading" tone="default">
                   {t(m.labelKey)}
                 </Text>
-                <Text
-                  fontFamily="mono"
-                  fontSize="2xl"
-                  fontWeight="bold"
-                  leading="tight"
-                  color="bpim-text"
-                >
+                <Text textStyle="display" numeric tone="default">
                   {c.value === null ? "-" : m.format(c.value)}
                 </Text>
                 {c.average === null || c.diff === null ? (
-                  <Text fontSize="2xs" color="bpim-subtle">
+                  <Text textStyle="caption" tone="subtle">
                     {t("logs.perf.compare.none")}
                   </Text>
                 ) : (
                   <Flex direction="col" gap={0.5}>
-                    <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                    <Text textStyle="caption" numeric tone="muted">
                       {t("logs.perf.compare.avg")} {m.format(c.average)}
                     </Text>
                     <Flex
                       as="span"
                       align="center"
                       gap={1}
-                      fontFamily="mono"
-                      fontSize="xs"
-                      fontWeight="bold"
-                      color={
+                      textStyle="bodyStrong"
+                      numeric
+                      tone={
                         !up && !down
-                          ? "bpim-muted"
+                          ? "muted"
                           : down
-                            ? "bpim-danger"
+                            ? "danger"
                             : up
-                              ? "bpim-primary"
+                              ? "primary"
                               : undefined
                       }
                     >
@@ -222,7 +214,7 @@ const PerformanceView = ({
                       {up ? "+" : ""}
                       {c.diff.toFixed(m.digits)}
                       {c.percent !== null && (
-                        <Text fontWeight="normal">
+                        <Text>
                           ({up ? "+" : ""}
                           {c.percent.toFixed(0)}%)
                         </Text>
@@ -246,7 +238,7 @@ const PerformanceView = ({
           p={4}
         >
           <DashCard>
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {t("logs.perf.tower.missing")}
             </Text>
             <Box
@@ -254,8 +246,7 @@ const PerformanceView = ({
               shrink={0}
               rounded="full"
               borderColor="bpim-border"
-              fontSize="xs"
-              fontWeight="bold"
+              textStyle="bodyStrong"
             >
               <Button size="sm" variant="outline" onClick={onOpenTowerImport}>
                 <Box as={Upload} mr={2} h={3.5} w={3.5} />
@@ -268,7 +259,7 @@ const PerformanceView = ({
 
       <Flex asChild direction="col" gap={3} p={4}>
         <DashCard>
-          <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text textStyle="heading" tone="default">
             {t("logs.perf.chart.title")}
           </Text>
           <Box h={64} w="full">
@@ -322,7 +313,7 @@ const PerformanceView = ({
               </ComposedChart>
             </ResponsiveContainer>
           </Box>
-          <Text as="p" fontSize="2xs" color="bpim-subtle">
+          <Text as="p" textStyle="caption" tone="subtle">
             {t("logs.perf.note")}
           </Text>
         </DashCard>
@@ -334,8 +325,7 @@ const PerformanceView = ({
             asChild
             rounded="full"
             borderColor="bpim-border"
-            fontSize="xs"
-            fontWeight="bold"
+            textStyle="bodyStrong"
           >
             <Button size="sm" variant="outline" onClick={onOpenSongs}>
               <Box as={ListMusic} mr={2} h={3.5} w={3.5} />

@@ -43,7 +43,7 @@ function TendencyShell({
       <ProfileMeta title={title} noIndex />
       <Flex asChild direction="col" gap={4} p={{ base: 4, md: 6 }}>
         <DashCard as="section">
-          <Text as="h1" fontSize="sm" fontWeight="bold" color="bpim-text">
+          <Text as="h1" textStyle="heading" tone="default">
             {title}
           </Text>
           {children}

@@ -43,7 +43,7 @@ function SimilarSongs({ songId, version, onOpen }: SimilarSongsProps) {
   const split = groups.some((g) => g.group !== "other");
   return (
     <Flex direction="col" gap={4}>
-      <Text as="p" fontSize="xs" color="bpim-muted">
+      <Text as="p" textStyle="body" tone="muted">
         皿・階段などの要素の強さと量が近い曲を、同じレベルから選んで似ている順に並べています。
         {split && "どちらの曲でも主な要素になっているものごとに分けています。"}
       </Text>

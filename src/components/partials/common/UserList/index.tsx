@@ -102,8 +102,7 @@ const UserRecommendationList = () => {
                     bg="bpim-bg"
                     px={3}
                     py={1.5}
-                    fontSize="sm"
-                    fontWeight="bold"
+                    textStyle="heading"
                     transition="colors"
                     _hover={{ bg: "bpim-border" }}
                     title={t("rivals.search.shuffleTitle")}
@@ -133,7 +132,7 @@ const UserRecommendationList = () => {
                   shrink={0}
                   borderColor="bpim-border"
                   bg="bpim-bg/50"
-                  color="bpim-text"
+                  tone="default"
                   _hover={{ bg: "bpim-border" }}
                 >
                   <Button

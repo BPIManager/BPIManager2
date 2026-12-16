@@ -1,4 +1,4 @@
-﻿import { Swords, User, ChevronRight } from "lucide-react";
+import { Swords, User, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -37,13 +37,12 @@ const ModeSwitchBanner = ({
           as={Swords}
           h={4}
           w={4}
-          color={isRivalMode ? "bpim-warning" : "bpim-text"}
+          tone={isRivalMode ? "warning" : "default"}
         />
         <Text
-          fontSize="xs"
-          fontWeight="bold"
+          textStyle="bodyStrong"
+          tone={isRivalMode ? "warning" : "primary"}
           whitespace="nowrap"
-          color={isRivalMode ? "bpim-warning" : "bpim-primary"}
         >
           {isRivalMode ? "ライバル比較モード" : "スコアを比較しますか?"}
         </Text>
@@ -53,10 +52,10 @@ const ModeSwitchBanner = ({
         asChild
         h={7}
         px={2}
-        fontWeight="bold"
+        textStyle="strong"
+        tone={isRivalMode ? "warning" : "primary"}
         transition="all"
         borderColor={isRivalMode ? "orange-500/50" : "blue-500/50"}
-        color={isRivalMode ? "bpim-warning" : "bpim-primary"}
         _hover={{ bg: isRivalMode ? "orange-500/20" : "bpim-primary/20" }}
       >
         <Button asChild variant="outline" size="xs">

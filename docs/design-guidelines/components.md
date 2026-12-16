@@ -4,16 +4,17 @@
 
 画面を作るときは、手書きする前にここにある部品で足りるかを確かめる。部品は Tailwind の className で書き、データ取得（SWR・Firebase・API）を持たず props で受け取る。
 
-## 画面側（`partials/`・`pages/`）の並べ方と細かな見た目
+## 画面側（`partials/`・`pages/`）で書いてよいもの
 
-画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。並べ方や部品にない細かな見た目は `ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` の props で書く（決定記録 0017）。
+画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。`ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` には並べ方と文字の役割だけを渡し、面・余白・状態の見た目は部品に持たせる（決定記録 0018、lint の `bpim/no-box-visual-props`）。
 
-- props 名は CSS の性質、値は Tailwind の値そのまま: `<Flex direction="col" gap={4}>` → `flex flex-col gap-4`、`<Text fontSize="xs" color="bpim-muted">` → `text-xs text-bpim-muted`
-- 画面幅ごとは `p={{ base: 3, md: 5 }}`、状態ごとは `_hover={{ bg: "bpim-overlay" }}`・`_groupHover`・`_focusVisible` 等
-- 要素は `as="section"`・`as={Icon}`、部品や props 名がぶつかる要素（`Button`・`Link`・`img`・`svg` 等）には `asChild` でクラスを渡す
-- 値はリテラルで書く（三項演算子・`&&` は可）。Tailwind はコードの文字列しか拾わないため、`pnpm gen-box-safelist` が使われた値を `src/styles/box-safelist.css` に書き出す。新しい値を使ったら実行する（古いと unit テストが落ちる）
-- 色は `bpim-*` トークン、例外の生の色は `spec.ts` の `PALETTE_COLORS` にあるものだけ。props で書けない見た目（グラデーション等）は部品に書く
-- 対応表から作ったクラスの文字列を変数に入れて渡す（`className={ROW_GRID}`・`className={DIFF_COLORS[x]}`）のは許される。繰り返すなら部品にする
+- 並べ方: `direction`・`align`・`justify`・`wrap`・`gap`・`cols`・`colSpan`・`w`・`h`・`minW`・`maxW`・`position`・`inset`・`z`・`overflow`・`truncate`・`lineClamp`・`whitespace`・`textAlign` 等。`<Flex direction="col" gap={4}>` → `flex flex-col gap-4`
+- `gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` だけ（兄弟との間隔は親の `gap`）
+- 文字: `textStyle`（`caption`・`label`・`body`・`bodyStrong`・`lead`・`heading`・`title`・`display`・`hero`・`strong`）、`tone`（`default`・`muted`・`subtle`・`primary`・`success`・`warning`・`danger`・`info`・`inverse`・`onAccent`）、`numeric`（数値の書体）、`prose`（複数行の行間）。中身は `layout/box/typography.ts` で決まる
+- 画面では使わない: `p*`・`bg`・`border*`・`rounded*`・`shadow`・`opacity`・`transition`・`_hover` 等の状態・`fontSize`・`fontWeight`・`color`。必要なら部品を作るか、既存の部品に variant を足す
+- 画面幅ごとは `gap={{ base: 3, md: 4 }}`。要素は `as="section"`・`as={Icon}`、部品には `asChild` でクラスを渡す
+- 値はリテラルで書く（三項演算子・`&&` は可）。`pnpm gen-box-safelist` が使われた値を `src/styles/box-safelist.css` に書き出す。新しい値を使ったら実行する（古いと unit テストが落ちる）
+- 部品（`ui/`）の中では className も Box 系の全 props も使ってよい
 
 ## 置き場所
 

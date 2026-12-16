@@ -48,7 +48,7 @@ const RankingFilters = ({
     <>
       <Flex gap={3} mb={4}>
         <Flex direction="col" gap={1} flex={1}>
-          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="label" tone="muted">
             Version
           </Text>
           <Select value={version.value} onValueChange={version.onChange}>
@@ -58,19 +58,14 @@ const RankingFilters = ({
               h={9}
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
               _focus={{ ringColor: "blue-500" }}
             >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box
-              asChild
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              color="bpim-text"
-            >
+            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
               <SelectContent>
                 {versionsNonDisabledCollection.map((v) => (
                   <SelectItem key={v.value} value={v.value}>
@@ -83,7 +78,7 @@ const RankingFilters = ({
         </Flex>
 
         <Flex direction="col" gap={1} flex={1}>
-          <Text as="label" fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="label" tone="muted">
             Category
           </Text>
           <Select value={category.value} onValueChange={category.onChange}>
@@ -93,19 +88,14 @@ const RankingFilters = ({
               h={9}
               borderColor="bpim-border"
               bg="bpim-bg"
-              color="bpim-text"
+              tone="default"
               _focus={{ ringColor: "blue-500" }}
             >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box
-              asChild
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              color="bpim-text"
-            >
+            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
               <SelectContent>
                 {category.options
                   .filter((c) =>
@@ -129,12 +119,7 @@ const RankingFilters = ({
       {areaArenaFilter && (
         <Flex gap={3} mb={4}>
           <Flex direction="col" gap={1} flex={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               {t("ranking.filter.area")}
             </Text>
             <Select
@@ -147,7 +132,7 @@ const RankingFilters = ({
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
                 _focus={{ ringColor: "blue-500" }}
               >
                 <SelectTrigger>
@@ -158,7 +143,7 @@ const RankingFilters = ({
                 asChild
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
               >
                 <SelectContent>
                   <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
@@ -173,12 +158,7 @@ const RankingFilters = ({
           </Flex>
 
           <Flex direction="col" gap={1} flex={1}>
-            <Text
-              as="label"
-              fontSize="2xs"
-              fontWeight="bold"
-              color="bpim-muted"
-            >
+            <Text as="label" textStyle="label" tone="muted">
               {t("ranking.filter.arenaClass")}
             </Text>
             <Select
@@ -191,7 +171,7 @@ const RankingFilters = ({
                 h={9}
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
                 _focus={{ ringColor: "blue-500" }}
               >
                 <SelectTrigger>
@@ -202,7 +182,7 @@ const RankingFilters = ({
                 asChild
                 borderColor="bpim-border"
                 bg="bpim-bg"
-                color="bpim-text"
+                tone="default"
               >
                 <SelectContent>
                   <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>

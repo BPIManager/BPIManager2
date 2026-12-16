@@ -13,11 +13,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       as="section"
       direction="col"
       gap={2}
-      fontSize="sm"
-      leading="relaxed"
-      color="bpim-muted"
+      textStyle="lead"
+      prose
+      tone="muted"
     >
-      <Text as="h3" fontWeight="bold" color="bpim-text">
+      <Text as="h3" textStyle="strong" tone="default">
         {title}
       </Text>
       {children}
@@ -39,7 +39,7 @@ function EbpiGuide() {
           h={9}
           shrink={0}
           borderColor="bpim-border"
-          fontWeight="bold"
+          textStyle="strong"
         >
           <Button variant="outline">
             <Box as={CircleHelp} h={4} w={4} aria-hidden="true" />
@@ -60,7 +60,7 @@ function EbpiGuide() {
           同じスコアでも、eBPIには皿の多い譜面のBPIが強く表れます。この例では、皿が中心の譜面AのBPIが低いため、皿のeBPIは総合BPIより低くなります。
         </p>
         <AverageComparison />
-        <Text as="p" fontSize="xs">
+        <Text as="p" textStyle="body">
           例は単純な平均で計算しています。実際の総合BPIとeBPIは、高いBPIほど結果に強く影響する計算です。
         </Text>
       </Section>

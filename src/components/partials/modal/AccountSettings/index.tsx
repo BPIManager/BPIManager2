@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { User2, Check, X, LogOut } from "lucide-react";
@@ -67,7 +67,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         onOpenChange={(open) => {
           if (!open && user && onClose) onClose();
         }}
-        icon={<Box as={User2} h={5} w={5} color="bpim-muted" />}
+        icon={<Box as={User2} h={5} w={5} tone="muted" />}
         title={t("settings.profile.title")}
         footer={
           <>
@@ -77,8 +77,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               w="full"
               rounded="xl"
               bg="bpim-primary"
-              fontSize="sm"
-              fontWeight="black"
+              textStyle="heading"
               _hover={{ bg: "bpim-primary/90" }}
               _active={{ scale: "[0.98]" }}
               _disabled={{ opacity: 50 }}
@@ -114,7 +113,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 bg="bpim-danger/8"
                 px={4}
                 py={3}
-                color="bpim-danger"
+                tone="danger"
               >
                 <Box as={LogOut} mt={0.5} h={4} w={4} shrink={0} />
                 <Flex
@@ -125,15 +124,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   gapX={4}
                   gapY={1}
                 >
-                  <Text as="p" fontSize="sm" fontWeight="bold">
+                  <Text as="p" textStyle="heading">
                     {t("settings.profile.wrongAccountAlert")}
                   </Text>
                   <Box
                     as="button"
                     onClick={() => authActions.logout()}
                     shrink={0}
-                    fontSize="xs"
-                    fontWeight="bold"
+                    textStyle="bodyStrong"
                     underline
                     _hover={{ noUnderline: true }}
                   >
@@ -153,9 +151,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               p={4}
             >
               <Flex align="center" justify="between">
-                <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+                <Text as="p" textStyle="bodyStrong" tone="muted">
                   {t("settings.profile.icon.label")}{" "}
-                  <Text color="bpim-danger">*</Text>
+                  <Text tone="danger">*</Text>
                 </Text>
               </Flex>
               <Flex align="center" gap={4}>
@@ -167,17 +165,17 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   setIsImageModalOpen={setIsImageModalOpen}
                 />
               </Flex>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.icon.hint")}
               </Text>
             </Flex>
 
             <Grid cols={{ base: 1, sm: 2 }} gap={4}>
               <Flex direction="col" gap={2}>
-                <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                <Box asChild textStyle="bodyStrong" tone="muted">
                   <Label>
                     {t("settings.profile.displayName.label")}{" "}
-                    <Text color="bpim-danger">*</Text>
+                    <Text tone="danger">*</Text>
                   </Label>
                 </Box>
                 <Box position="relative">
@@ -208,27 +206,22 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     translateY="-1/2"
                   >
                     {nameStatus.isChecking ? (
-                      <Box asChild color="bpim-muted">
+                      <Box asChild tone="muted">
                         <LoadingSpinner size="sm" />
                       </Box>
                     ) : formData.userName && !nameStatus.error ? (
-                      <Box as={Check} h={4} w={4} color="bpim-success" />
+                      <Box as={Check} h={4} w={4} tone="success" />
                     ) : nameStatus.error ? (
-                      <Box as={X} h={4} w={4} color="bpim-danger" />
+                      <Box as={X} h={4} w={4} tone="danger" />
                     ) : null}
                   </Box>
                 </Box>
                 {nameStatus.error ? (
-                  <Text
-                    as="p"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-danger"
-                  >
+                  <Text as="p" textStyle="bodyStrong" tone="danger">
                     {nameStatus.error}
                   </Text>
                 ) : (
-                  <Text as="p" fontSize="xs" color="bpim-muted">
+                  <Text as="p" textStyle="body" tone="muted">
                     {nameStatus.isChecking
                       ? t("settings.profile.displayName.checking")
                       : t("settings.profile.displayName.hint")}
@@ -237,9 +230,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               </Flex>
 
               <Flex direction="col" gap={2}>
-                <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+                <Box asChild textStyle="bodyStrong" tone="muted">
                   <Label>
-                    IIDX ID <Text color="bpim-danger">*</Text>
+                    IIDX ID <Text tone="danger">*</Text>
                   </Label>
                 </Box>
                 <Box
@@ -251,7 +244,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                       ? "bpim-danger"
                       : "bpim-border"
                   }
-                  fontFamily="mono"
+                  numeric
                   _focusVisible={{
                     ringColor: !validateIidxId(formData.iidxId)
                       ? "bpim-danger"
@@ -267,16 +260,11 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   />
                 </Box>
                 {!validateIidxId(formData.iidxId) ? (
-                  <Text
-                    as="p"
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-danger"
-                  >
+                  <Text as="p" textStyle="bodyStrong" tone="danger">
                     {t("settings.profile.iidxId.error")}
                   </Text>
                 ) : (
-                  <Text as="p" fontSize="xs" color="bpim-muted">
+                  <Text as="p" textStyle="body" tone="muted">
                     {t("settings.profile.iidxId.hint")}
                   </Text>
                 )}
@@ -284,7 +272,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
             </Grid>
 
             <Flex direction="col" gap={2}>
-              <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+              <Box asChild textStyle="bodyStrong" tone="muted">
                 <Label>{t("settings.profile.xId.label")}</Label>
               </Box>
               <Flex
@@ -301,8 +289,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   borderR
                   borderColor="bpim-border"
                   px={3}
-                  fontSize="sm"
-                  color="bpim-muted"
+                  textStyle="lead"
+                  tone="muted"
                 >
                   @
                 </Flex>
@@ -312,8 +300,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   bg="transparent"
                   px={3}
                   py={2}
-                  fontSize="sm"
-                  color="bpim-text"
+                  textStyle="lead"
+                  tone="default"
                   outline="none"
                   _placeholder={{ color: "bpim-subtle" }}
                 >
@@ -324,13 +312,13 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   />
                 </Box>
               </Flex>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.xId.hint")}
               </Text>
             </Flex>
 
             <Flex direction="col" gap={2}>
-              <Box asChild fontSize="xs" fontWeight="bold" color="bpim-muted">
+              <Box asChild textStyle="bodyStrong" tone="muted">
                 <Label>{t("settings.profile.bio.label")}</Label>
               </Box>
               <Box
@@ -353,11 +341,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               <Text
                 as="p"
                 textAlign="right"
-                fontSize="xs"
-                fontWeight={formData.bio.length > 1000 ? "bold" : undefined}
-                color={
-                  formData.bio.length > 1000 ? "bpim-danger" : "bpim-muted"
-                }
+                textStyle={formData.bio.length > 1000 ? "bodyStrong" : "body"}
+                tone={formData.bio.length > 1000 ? "danger" : "muted"}
               >
                 {formData.bio.length} / 1000
               </Text>
@@ -372,10 +357,10 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               bg="bpim-surface-2/60"
               p={4}
             >
-              <Text as="p" fontSize="xs" fontWeight="bold" color="bpim-muted">
+              <Text as="p" textStyle="bodyStrong" tone="muted">
                 {t("settings.profile.privacy.title")}
               </Text>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.privacy.desc1")}
                 <br />
                 {t("settings.profile.privacy.desc2")}
@@ -399,7 +384,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 ] as const
               ).map(({ key, labelKey }) => (
                 <Flex key={key} align="center" justify="between">
-                  <Text fontSize="sm" color="bpim-text">
+                  <Text textStyle="lead" tone="default">
                     {t(labelKey)}
                   </Text>
                   <Box asChild shrink={0} _checked={{ bg: "bpim-primary" }}>
@@ -425,19 +410,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               p={4}
             >
               <Flex direction="col" gap={1}>
-                <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                <Text textStyle="heading" tone="default">
                   {t("settings.profile.public.title")}
                 </Text>
-                <Text fontSize="xs" color="bpim-muted">
+                <Text textStyle="body" tone="muted">
                   {t("settings.profile.public.desc")}
                 </Text>
                 {!formData.isPublic && (
-                  <Text
-                    mt={0.5}
-                    fontSize="xs"
-                    fontWeight="bold"
-                    color="bpim-danger"
-                  >
+                  <Text mt={0.5} textStyle="bodyStrong" tone="danger">
                     {t("settings.profile.public.warning")}
                   </Text>
                 )}
@@ -463,10 +443,10 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               p={4}
             >
               <Flex direction="col" gap={1}>
-                <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                <Text textStyle="heading" tone="default">
                   {t("settings.profile.optionStats.title")}
                 </Text>
-                <Text fontSize="xs" color="bpim-muted">
+                <Text textStyle="body" tone="muted">
                   {t("settings.profile.optionStats.desc")}
                 </Text>
               </Flex>

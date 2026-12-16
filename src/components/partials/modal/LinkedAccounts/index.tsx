@@ -85,7 +85,7 @@ export default function LinkedAccountsModal({ open, onOpenChange }: Props) {
       size="lg"
       open={open}
       onOpenChange={onOpenChange}
-      icon={<Box as={Link2} h={5} w={5} color="bpim-muted" />}
+      icon={<Box as={Link2} h={5} w={5} tone="muted" />}
       title={t("settings.linked.title")}
       description={t("settings.linked.desc")}
     >
@@ -163,8 +163,8 @@ function LinkedAccountsList() {
       rounded="lg"
       borderColor="bpim-danger"
       px={3}
-      fontSize="xs"
-      color="bpim-danger"
+      textStyle="body"
+      tone="danger"
     >
       <Button
         variant="outline"
@@ -190,9 +190,8 @@ function LinkedAccountsList() {
             bg="bpim-danger/8"
             px={4}
             py={3}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-danger"
+            textStyle="bodyStrong"
+            tone="danger"
           >
             {errorMessage}
           </Box>
@@ -213,15 +212,14 @@ function LinkedAccountsList() {
               as="span"
               align="center"
               gap={2}
-              fontSize="sm"
-              fontWeight="bold"
-              color="bpim-text"
+              textStyle="heading"
+              tone="default"
             >
-              <Box as={Mail} h={4} w={4} color="bpim-muted" />
+              <Box as={Mail} h={4} w={4} tone="muted" />
               {t("settings.linked.provider.email")}
             </Flex>
             {emailAccount?.email && (
-              <Text truncate fontSize="xs" color="bpim-muted">
+              <Text truncate textStyle="body" tone="muted">
                 {emailAccount.email}
               </Text>
             )}
@@ -235,7 +233,7 @@ function LinkedAccountsList() {
                   rounded="lg"
                   borderColor="bpim-primary"
                   px={3}
-                  fontSize="xs"
+                  textStyle="body"
                 >
                   <Button
                     variant="outline"
@@ -255,7 +253,7 @@ function LinkedAccountsList() {
                 rounded="lg"
                 borderColor="bpim-primary"
                 px={3}
-                fontSize="xs"
+                textStyle="body"
               >
                 <Button
                   variant="outline"
@@ -289,11 +287,10 @@ function LinkedAccountsList() {
                 as="span"
                 align="center"
                 gap={2}
-                fontSize="sm"
-                fontWeight="bold"
-                color="bpim-text"
+                textStyle="heading"
+                tone="default"
               >
-                <Box asChild h={4} w={4} color="bpim-muted">
+                <Box asChild h={4} w={4} tone="muted">
                   <provider.Icon />
                 </Box>
                 {t(provider.labelKey)}
@@ -308,7 +305,7 @@ function LinkedAccountsList() {
                     rounded="lg"
                     borderColor="bpim-primary"
                     px={3}
-                    fontSize="xs"
+                    textStyle="body"
                   >
                     <Button
                       variant="outline"
@@ -335,21 +332,21 @@ function LinkedAccountsList() {
           px={4}
           py={3}
         >
-          <Flex align="center" gap={2} color="bpim-primary">
+          <Flex align="center" gap={2} tone="primary">
             <Box as={ShieldCheck} h={4} w={4} />
-            <Text fontSize="sm" fontWeight="bold">
+            <Text textStyle="heading">
               {t("settings.linked.security.title")}
             </Text>
           </Flex>
-          <Text as="p" fontSize="xs" leading="relaxed" color="bpim-muted">
+          <Text as="p" textStyle="body" prose tone="muted">
             {t("settings.linked.security.body")}
           </Text>
-          <Flex wrap="wrap" gapX={4} gapY={1} fontSize="xs">
+          <Flex wrap="wrap" gapX={4} gapY={1} textStyle="body">
             <Box
               asChild
               underline
               underlineOffset={2}
-              color="bpim-muted"
+              tone="muted"
               _hover={{ color: "bpim-text" }}
             >
               <Link
@@ -363,7 +360,7 @@ function LinkedAccountsList() {
               asChild
               underline
               underlineOffset={2}
-              color="bpim-muted"
+              tone="muted"
               _hover={{ color: "bpim-text" }}
             >
               <Link

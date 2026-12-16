@@ -75,7 +75,7 @@ export default function ResultView({
     });
   return (
     <>
-      <Flex direction="col" gap={10}>
+      <Flex direction="col" gap={8}>
         <SongHeader
           result={result}
           candidates={candidates}
@@ -87,7 +87,7 @@ export default function ResultView({
         <Box asChild rounded="xl" border borderColor="bpim-border" px={4}>
           <Accordion type="single" collapsible>
             <AccordionItem value="tally">
-              <Box asChild fontSize="sm" fontWeight="bold">
+              <Box asChild textStyle="heading">
                 <AccordionTrigger>
                   {t("videoAnalysis.tally.title")}
                 </AccordionTrigger>
@@ -120,13 +120,7 @@ export default function ResultView({
       >
         <Flex wrap="wrap" align="center" justify="end" gap={2}>
           {shareText && (
-            <Text
-              as="p"
-              mr="auto"
-              fontSize="xs"
-              color="bpim-muted"
-              role="status"
-            >
+            <Text as="p" mr="auto" textStyle="body" tone="muted" role="status">
               {shareText}
             </Text>
           )}

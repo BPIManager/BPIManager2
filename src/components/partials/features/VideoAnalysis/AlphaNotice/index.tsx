@@ -43,14 +43,14 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
         <Accordion type="single" collapsible>
           <Box asChild borderB={0}>
             <AccordionItem value="alpha">
-              <Box asChild gap={2} fontSize="sm">
+              <Box asChild gap={2} textStyle="lead">
                 <AccordionTrigger>
                   <Flex as="span" align="center" gap={2}>
                     <Box
                       as={FlaskConical}
                       h={4}
                       w={4}
-                      color="bpim-info"
+                      tone="info"
                       aria-hidden
                     />
                     {t("videoAnalysis.alpha.title")}
@@ -61,8 +61,8 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
                 asChild
                 direction="col"
                 gap={2}
-                fontSize="sm"
-                color="bpim-muted"
+                textStyle="lead"
+                tone="muted"
               >
                 <AccordionContent>
                   <Limits />

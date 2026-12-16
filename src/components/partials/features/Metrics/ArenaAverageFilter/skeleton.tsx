@@ -8,7 +8,7 @@ const ArenaAverageFilterSkeleton = () => (
     <DashCard>
       <Flex
         direction={{ base: "col", md: "row" }}
-        gap={{ base: 6, md: 10 }}
+        gap={{ base: 6, md: 8 }}
         align={{ md: "start" }}
       >
         <Flex direction="col" gap={2} minW={{ base: "full", md: 60 }}>

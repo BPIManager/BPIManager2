@@ -52,38 +52,32 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
           })}
         >
           {maxAchievableBpi !== undefined && steps.length > 0 && (
-            <Text as="p" color="bpim-muted">
+            <Text as="p" tone="muted">
               {tFormat("optimizer.summary.maxAchievable", {
                 count: steps.length,
                 bpi: maxAchievableBpi.toFixed(2),
               })}
             </Text>
           )}
-          <Text as="p" color="bpim-subtle">
+          <Text as="p" tone="subtle">
             {t("optimizer.summary.tryMore")}
           </Text>
         </Notice>
         {steps.length > 0 && (
           <Flex asChild p={4} direction="col" gap={3}>
             <DashCard>
-              <Text as="p" fontSize="xs" color="bpim-muted" fontWeight="bold">
+              <Text as="p" textStyle="bodyStrong" tone="muted">
                 {t("optimizer.summary.partialRoute")}
               </Text>
               <Flex align="center" gap={2} wrap="wrap">
                 <BpiChip bpi={currentTotalBpi} />
-                <Box
-                  as={ArrowRight}
-                  h={4}
-                  w={4}
-                  color="bpim-muted"
-                  shrink={0}
-                />
+                <Box as={ArrowRight} h={4} w={4} tone="muted" shrink={0} />
                 <BpiChip bpi={finalBpi} />
                 <Box
                   asChild
                   borderColor="bpim-warning/50"
-                  color="bpim-warning"
-                  fontSize="xs"
+                  textStyle="body"
+                  tone="warning"
                 >
                   <Badge variant="outline">
                     {tFormat("optimizer.summary.remaining", {
@@ -92,7 +86,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
                   </Badge>
                 </Box>
               </Flex>
-              <Text as="p" fontSize="xs" color="bpim-muted">
+              <Text as="p" textStyle="body" tone="muted">
                 {tFormat("optimizer.summary.bpiGain", {
                   count: steps.length,
                   gain: (finalBpi - currentTotalBpi).toFixed(2),
@@ -110,10 +104,10 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
       {autoAdjustmentNote && (
         <Box asChild p={3}>
           <Notice tone="primary">
-            <Text as="p" color="bpim-primary">
+            <Text as="p" tone="primary">
               {autoAdjustmentNote}
               {originalTargetTotalBpi !== undefined && (
-                <Text ml={1} color="bpim-muted">
+                <Text ml={1} tone="muted">
                   （
                   {tFormat("optimizer.summary.originalTarget", {
                     bpi: originalTargetTotalBpi.toFixed(2),
@@ -129,15 +123,15 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
         <DashCard>
           <Flex align="center" gap={2} wrap="wrap">
             <BpiChip bpi={currentTotalBpi} />
-            <Box as={ArrowRight} h={4} w={4} color="bpim-muted" shrink={0} />
+            <Box as={ArrowRight} h={4} w={4} tone="muted" shrink={0} />
             <BpiChip bpi={finalBpi} />
             {finalBpi >= targetTotalBpi ? (
               <Box
                 asChild
                 bg="bpim-success/20"
-                color="bpim-success"
+                textStyle="body"
+                tone="success"
                 borderColor="bpim-success/30"
-                fontSize="xs"
               >
                 <Badge>{t("optimizer.summary.achieved")}</Badge>
               </Box>
@@ -145,8 +139,8 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
               <Box
                 asChild
                 borderColor="bpim-warning/50"
-                color="bpim-warning"
-                fontSize="xs"
+                textStyle="body"
+                tone="warning"
               >
                 <Badge variant="outline">
                   {tFormat("optimizer.summary.remaining", {
@@ -156,7 +150,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
               </Box>
             )}
           </Flex>
-          <Text as="p" fontSize="xs" color="bpim-muted">
+          <Text as="p" textStyle="body" tone="muted">
             {tFormat("optimizer.summary.bpiGain", {
               count: steps.length,
               gain: (finalBpi - currentTotalBpi).toFixed(2),

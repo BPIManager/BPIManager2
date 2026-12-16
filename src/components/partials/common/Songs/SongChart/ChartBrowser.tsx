@@ -184,18 +184,18 @@ function ChartBrowser({
           borderColor="bpim-border"
           bg="bpim-surface"
           p={4}
-          fontSize="sm"
-          color="bpim-muted"
+          textStyle="lead"
+          tone="muted"
         >
           BPM の情報を読み取れないため、この譜面の要素は解析できません
         </Text>
       )}
       <Flex as="section" direction="col" gap={3}>
-        <Text as="h3" fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text as="h3" textStyle="heading" tone="default">
           譜面
         </Text>
         {comments && (
-          <Text as="p" fontSize="xs" color="bpim-muted">
+          <Text as="p" textStyle="body" tone="muted">
             譜面を押すと、その場所にコメントを付けられます
           </Text>
         )}
@@ -218,7 +218,7 @@ function ChartBrowser({
                   checked={marked}
                   onCheckedChange={setMarked}
                 />
-                <Box asChild fontSize="xs">
+                <Box asChild textStyle="body">
                   <Label htmlFor="mark-notes">対象ノーツをハイライト</Label>
                 </Box>
               </Flex>

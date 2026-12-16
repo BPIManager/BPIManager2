@@ -44,13 +44,7 @@ export default function FormulaCard({
       </Box>
       <Grid cols={{ base: 1, md: 2 }} gap={4}>
         <div>
-          <Text
-            as="p"
-            mb={1}
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-primary"
-          >
+          <Text as="p" mb={1} textStyle="bodyStrong" tone="primary">
             {t("newBpi.formula.currentTitle")}
           </Text>
           <Text
@@ -59,8 +53,8 @@ export default function FormulaCard({
             rounded="md"
             bg="bpim-surface-2"
             p={3}
-            fontSize="xs"
-            leading="relaxed"
+            textStyle="body"
+            prose
             whitespace="pre-wrap"
           >
             {`m = ${m} (ノーツ数×2)
@@ -73,7 +67,7 @@ BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
           </Text>
         </div>
         <div>
-          <Text as="p" mb={1} fontSize="xs" fontWeight="bold" color="amber-500">
+          <Text as="p" mb={1} textStyle="bodyStrong" tone="warning">
             {t("newBpi.formula.newTitle")}
           </Text>
           {mu !== null &&
@@ -87,8 +81,8 @@ BPI(s) = sign(s−k) × 100 × |ln(PGF(s)/PGF(k)) / ln(PGF(z)/PGF(k))|^coef`}
               rounded="md"
               bg="bpim-surface-2"
               p={3}
-              fontSize="xs"
-              leading="relaxed"
+              textStyle="body"
+              prose
               whitespace="pre-wrap"
             >
               {`mu = ${mu}
@@ -106,7 +100,7 @@ BPI(s) = sign(z−z0) × 100 × |(z(s) − z0) / (z100 − z0)|^k　※下限−
 　 coef(BPI定義 BpiCalculator の per-song カーブ指数)の積`}
             </Text>
           ) : (
-            <Text as="p" fontSize="xs" color="bpim-muted">
+            <Text as="p" textStyle="body" tone="muted">
               {t("newBpi.formula.noParam")}
             </Text>
           )}

@@ -43,11 +43,11 @@ export default function FailureDialog({ failure, onClose }: Props) {
         </>
       }
     >
-      <Text as="p" fontSize="sm" color="bpim-text">
+      <Text as="p" textStyle="lead" tone="default">
         {failure && errorText(failure.message)}
       </Text>
       {failure && (
-        <Text as="p" fontSize="xs" wordBreak="all" color="bpim-muted">
+        <Text as="p" textStyle="body" tone="muted" wordBreak="all">
           {failure.fileName}
         </Text>
       )}

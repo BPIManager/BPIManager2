@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   ScatterChart,
@@ -41,27 +41,26 @@ const ScatterTooltip = ({
       bg="bpim-bg"
       px={3}
       py={2}
-      fontSize="xs"
+      textStyle="body"
       shadow="xl"
     >
-      <Text as="p" fontWeight="bold" color="bpim-text">
+      <Text as="p" textStyle="strong" tone="default">
         {d.title}
       </Text>
-      <Text as="p" color="bpim-muted">
+      <Text as="p" tone="muted">
         {d.difficulty}
       </Text>
-      <Text as="p" mt={1} fontFamily="mono" color="bpim-muted">
-        {xLabel}: <Text color="bpim-text">{d.bpi.toFixed(2)}</Text>
+      <Text as="p" mt={1} numeric tone="muted">
+        {xLabel}: <Text tone="default">{d.bpi.toFixed(2)}</Text>
       </Text>
-      <Text as="p" fontFamily="mono" color="bpim-muted">
-        {t("scatter.myBpi")}:{" "}
-        <Text color="bpim-primary">{d.userBpi.toFixed(2)}</Text>
+      <Text as="p" numeric tone="muted">
+        {t("scatter.myBpi")}: <Text tone="primary">{d.userBpi.toFixed(2)}</Text>
       </Text>
       <Text
         as="p"
-        fontFamily="mono"
-        fontWeight="bold"
-        color={diff >= 0 ? "green-400" : "red-400"}
+        textStyle="strong"
+        numeric
+        tone={diff >= 0 ? "success" : "danger"}
       >
         {t("scatter.diff")}: {diff >= 0 ? "+" : ""}
         {diff.toFixed(2)}
@@ -218,8 +217,8 @@ const BpiScatterChart = ({
               align="center"
               gapX={4}
               gapY={1}
-              fontSize="2xs"
-              color="bpim-muted"
+              textStyle="caption"
+              tone="muted"
             >
               <Flex as="span" align="center" gap={1}>
                 <Text
@@ -268,8 +267,8 @@ const BpiScatterChart = ({
             border
             borderStyle="dashed"
             borderColor="bpim-border"
-            fontSize="xs"
-            color="bpim-muted"
+            textStyle="body"
+            tone="muted"
           >
             {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
           </Flex>

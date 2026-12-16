@@ -56,8 +56,8 @@ export const SongEditStep = ({
         align="center"
         gap={1}
         self="start"
-        fontSize="xs"
-        color="bpim-muted"
+        textStyle="body"
+        tone="muted"
         _hover={{ color: "bpim-text" }}
       >
         <Box as={ArrowLeft} h={3.5} w={3.5} />
@@ -76,18 +76,11 @@ export const SongEditStep = ({
       >
         <Flex minW={0} align="center" gap={2}>
           <DifficultyBadge difficulty={selectedSong.difficulty} />
-          <Text
-            minW={0}
-            flex={1}
-            truncate
-            fontSize="sm"
-            fontWeight="bold"
-            color="bpim-text"
-          >
+          <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
             {selectedSong.title}
           </Text>
         </Flex>
-        <Text fontSize="xs" color="bpim-muted">
+        <Text textStyle="body" tone="muted">
           {currentExScore != null
             ? tFormat("optimizer.customGoal.currentScore", {
                 score: currentExScore,
@@ -99,17 +92,12 @@ export const SongEditStep = ({
 
       <Flex minW={0} direction="col" gap={2}>
         <Flex minW={0} align="center" justify="between" gap={2}>
-          <Text as="label" fontSize="xs" fontWeight="bold" color="bpim-muted">
+          <Text as="label" textStyle="bodyStrong" tone="muted">
             {t("optimizer.customGoal.targetExScore")}
           </Text>
           <Flex align="center" gap={1.5}>
             {rankDetailText && (
-              <Text
-                fontFamily="mono"
-                fontSize="xs"
-                fontWeight="bold"
-                color="bpim-primary"
-              >
+              <Text textStyle="bodyStrong" numeric tone="primary">
                 {rankDetailText}
               </Text>
             )}
@@ -118,9 +106,8 @@ export const SongEditStep = ({
                 as="span"
                 align="center"
                 gap={1}
-                fontSize="2xs"
-                fontWeight="bold"
-                color="bpim-subtle"
+                textStyle="label"
+                tone="subtle"
               >
                 BPI
                 <MiniBpiChip bpi={enteredBpi} />
@@ -151,17 +138,16 @@ export const SongEditStep = ({
             w={16}
             shrink={0}
             textAlign="right"
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="bold"
-            color="bpim-muted"
+            textStyle="bodyStrong"
+            numeric
+            tone="muted"
           >
             {enteredRate != null ? `${enteredRate.toFixed(2)}%` : "-"}
           </Text>
         </Flex>
 
         <Flex wrap="wrap" align="center" gap={2}>
-          <Box asChild h={9} fontFamily="mono">
+          <Box asChild h={9} numeric>
             <Input
               type="number"
               inputMode="numeric"
@@ -171,23 +157,23 @@ export const SongEditStep = ({
               onChange={(e) => setExScoreInput(e.target.value)}
             />
           </Box>
-          <Text shrink={0} fontFamily="mono" fontSize="xs" color="bpim-muted">
+          <Text shrink={0} textStyle="body" numeric tone="muted">
             MAX {maxScore}
           </Text>
           {diffFromCurrent != null && (
-            <Flex as="span" shrink={0} align="center" gap={1} fontSize="xs">
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+            <Flex as="span" shrink={0} align="center" gap={1} textStyle="body">
+              <Text textStyle="label" tone="subtle">
                 {t("optimizer.customGoal.diffFromCurrent")}
               </Text>
               <Text
-                fontFamily="mono"
-                fontWeight="bold"
-                color={
+                textStyle="strong"
+                numeric
+                tone={
                   diffFromCurrent > 0
-                    ? "bpim-primary"
+                    ? "primary"
                     : diffFromCurrent < 0
-                      ? "bpim-danger"
-                      : "bpim-muted"
+                      ? "danger"
+                      : "muted"
                 }
               >
                 {diffFromCurrent > 0 ? "+" : ""}
@@ -214,14 +200,12 @@ export const SongEditStep = ({
                 size="sm"
                 onClick={() => setExScoreInput(String(opt.score))}
               >
-                <Text fontSize="xs" fontWeight="bold">
-                  {opt.label}
-                </Text>
-                <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                <Text textStyle="bodyStrong">{opt.label}</Text>
+                <Text textStyle="caption" numeric tone="muted">
                   {opt.score}
                 </Text>
                 {opt.bpi != null && (
-                  <Text fontFamily="mono" fontSize="2xs" color="bpim-primary">
+                  <Text textStyle="caption" numeric tone="primary">
                     BPI {opt.bpi.toFixed(1)}
                   </Text>
                 )}
@@ -247,10 +231,8 @@ export const SongEditStep = ({
                 size="sm"
                 onClick={() => setExScoreInput(String(opt.score))}
               >
-                <Text fontSize="xs" fontWeight="bold">
-                  BPI {opt.bpi}
-                </Text>
-                <Text fontFamily="mono" fontSize="2xs" color="bpim-muted">
+                <Text textStyle="bodyStrong">BPI {opt.bpi}</Text>
+                <Text textStyle="caption" numeric tone="muted">
                   {opt.score}
                 </Text>
               </Button>

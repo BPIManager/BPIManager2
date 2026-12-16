@@ -16,11 +16,10 @@ function SortButton({ active, icon, label, onClick }: SortButtonProps) {
       rounded="full"
       px={2.5}
       py={1}
-      fontSize="xs"
-      fontWeight="bold"
+      textStyle="bodyStrong"
+      tone={active ? "inverse" : "muted"}
       transition="colors"
       bg={active ? "bpim-primary" : "bpim-overlay"}
-      color={active ? "bpim-bg" : "bpim-muted"}
       _hover={{ color: active ? undefined : "bpim-text" }}
     >
       {icon}

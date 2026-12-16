@@ -80,21 +80,14 @@ export const TabSettingRow = ({
           {...(isOverlay ? {} : { ...attributes, ...listeners })}
           cursor="grab"
           touch="none"
-          color="bpim-muted"
+          tone="muted"
           _active={{ cursor: "grabbing" }}
           aria-label={t("dashboard.layoutSettings.reorderAria")}
           tabIndex={-1}
         >
           <Box as={GripVertical} h={4} w={4} />
         </Box>
-        <Text
-          minW={0}
-          flex={1}
-          truncate
-          fontSize="sm"
-          fontWeight="bold"
-          color="bpim-text"
-        >
+        <Text minW={0} flex={1} truncate textStyle="heading" tone="default">
           {label}
         </Text>
         <Switch
@@ -105,22 +98,22 @@ export const TabSettingRow = ({
       </Flex>
       {targets.length > 1 && (
         <Flex align="center" gap={2}>
-          <Text shrink={0} fontSize="xs" color="bpim-muted">
+          <Text shrink={0} textStyle="body" tone="muted">
             {t("dashboard.ranking.settings.target")}
           </Text>
           <Select
             value={String(entry.targetIndex)}
             onValueChange={(v) => onTargetChange(Number(v))}
           >
-            <Box asChild h={8} w="full" fontSize="xs">
+            <Box asChild h={8} w="full" textStyle="body">
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" color="bpim-text">
+            <Box asChild borderColor="bpim-border" tone="default">
               <SelectContent>
                 {targets.map((target, i) => (
-                  <Box asChild key={i} fontSize="xs">
+                  <Box asChild key={i} textStyle="body">
                     <SelectItem value={String(i)}>
                       {target.accessible
                         ? target.label

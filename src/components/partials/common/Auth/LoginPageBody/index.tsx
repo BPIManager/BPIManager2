@@ -32,7 +32,7 @@ const LoginPageBody = ({
   const { t } = useTranslation();
 
   return (
-    <Box minH="screen" py={16} color="bpim-text">
+    <Box minH="screen" py={16} tone="default">
       <PageContainer>
         {requiredMessage && (
           <Flex
@@ -45,30 +45,17 @@ const LoginPageBody = ({
             bg="bpim-primary/8"
             px={4}
             py={3}
-            color="bpim-primary"
+            tone="primary"
           >
             <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
-            <Text fontSize="sm" fontWeight="bold">
-              {requiredMessage}
-            </Text>
+            <Text textStyle="heading">{requiredMessage}</Text>
           </Flex>
         )}
         <Flex direction="col" align="center" gap={6} textAlign="center">
-          <Text
-            as="h1"
-            fontSize={{ base: "6xl", md: "8xl" }}
-            fontWeight="bold"
-            leading="none"
-            color="bpim-text"
-          >
+          <Text as="h1" textStyle="hero" tone="default">
             {t("login.title")}
           </Text>
-          <Text
-            as="p"
-            maxW="2xl"
-            fontSize={{ base: "base", md: "lg" }}
-            color="bpim-muted"
-          >
+          <Text as="p" maxW="2xl" textStyle="lead" tone="muted">
             {t("login.subTitle")}
           </Text>
         </Flex>
@@ -204,7 +191,7 @@ const LoginPageBody = ({
           <Separator />
         </Box>
 
-        <Grid cols={{ base: 1, md: 2 }} gap={12}>
+        <Grid cols={{ base: 1, md: 2 }} gap={8}>
           <ApiSection />
           <PrivacySection />
         </Grid>

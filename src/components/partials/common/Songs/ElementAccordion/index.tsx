@@ -49,10 +49,10 @@ function ElementAccordion({ items }: { items: ElementAccordionItem[] }) {
                       <ElementPreview element={key} />
                     </Box>
                   )}
-                  <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+                  <Text textStyle="heading" tone="default">
                     {key === "other" ? "そのほか" : ELEMENT_LABELS[key]}
                   </Text>
-                  <Text fontSize="xs" color="bpim-muted">
+                  <Text textStyle="body" tone="muted">
                     {count}曲
                   </Text>
                 </AccordionTrigger>

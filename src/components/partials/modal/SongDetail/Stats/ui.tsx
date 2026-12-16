@@ -57,33 +57,33 @@ export const StatsTabView = ({
   return (
     <>
       <Flex align="center" justify="end" px={1} gap={2} pt={2}>
-        <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+        <Text textStyle="label" tone="muted">
           比較
         </Text>
         <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-          <Box asChild h={6} w={30} fontSize="2xs" px={2} py={0}>
+          <Box asChild h={6} w={30} textStyle="caption" px={2} py={0}>
             <SelectTrigger>
               <SelectValue placeholder="-" />
             </SelectTrigger>
           </Box>
           <SelectContent>
-            <Box asChild fontSize="xs" color="bpim-muted">
+            <Box asChild textStyle="body" tone="muted">
               <SelectItem value="none">非表示</SelectItem>
             </Box>
             {["A1", "A2", "A3", "A4", "A5"].map((rank) => (
-              <Box asChild key={rank} fontSize="xs">
+              <Box asChild key={rank} textStyle="body">
                 <SelectItem value={rank} disabled={!arenaAverages}>
                   {rank}平均
                 </SelectItem>
               </Box>
             ))}
-            <Box asChild fontSize="xs">
+            <Box asChild textStyle="body">
               <SelectItem value="rival-avg">ライバル平均</SelectItem>
             </Box>
-            <Box asChild fontSize="xs">
+            <Box asChild textStyle="body">
               <SelectItem value="rival-top">ライバルトップ</SelectItem>
             </Box>
-            <Box asChild fontSize="xs">
+            <Box asChild textStyle="body">
               <SelectItem value="personal-best">自己歴代</SelectItem>
             </Box>
           </SelectContent>
@@ -109,30 +109,20 @@ export const StatsTabView = ({
       >
         <Flex direction="col" gap={3}>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               Notes / Max
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.notes} / {song.notes * 2}
             </Text>
           </Flex>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               WR
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.wrScore ?? 0}
-              <Text color="bpim-muted">
+              <Text tone="muted">
                 {" / "}
                 {Number(((song.wrScore ?? 0) / (song.notes * 2)) * 100).toFixed(
                   2,
@@ -142,17 +132,12 @@ export const StatsTabView = ({
             </Text>
           </Flex>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               スコア平均
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.kaidenAvg ?? 0}
-              <Text color="bpim-muted">
+              <Text tone="muted">
                 {" / "}
                 {Number(
                   ((song.kaidenAvg ?? 0) / (song.notes * 2)) * 100,
@@ -162,15 +147,10 @@ export const StatsTabView = ({
             </Text>
           </Flex>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               譜面係数
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.coef ?? -1}
             </Text>
           </Flex>
@@ -179,21 +159,15 @@ export const StatsTabView = ({
               as="span"
               align="center"
               gap={1}
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="bodyStrong"
+              tone="muted"
             >
               {t("newBpi.params.mu.label")}
               <HelpTooltip label={t("newBpi.params.mu.label")}>
                 {t("newBpi.params.mu.hint")}
               </HelpTooltip>
             </Flex>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.mu !== null && song.mu !== undefined
                 ? song.mu.toFixed(4)
                 : "—"}
@@ -204,21 +178,15 @@ export const StatsTabView = ({
               as="span"
               align="center"
               gap={1}
-              fontSize="xs"
-              fontWeight="bold"
-              color="bpim-muted"
+              textStyle="bodyStrong"
+              tone="muted"
             >
               {t("newBpi.params.sigma.label")}
               <HelpTooltip label={t("newBpi.params.sigma.label")}>
                 {t("newBpi.params.sigma.hint")}
               </HelpTooltip>
             </Flex>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.sigma !== null && song.sigma !== undefined
                 ? song.sigma.toFixed(4)
                 : "—"}
@@ -228,50 +196,35 @@ export const StatsTabView = ({
             <Separator />
           </Box>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               使用オプション
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.useOption ?? "-"}
             </Text>
           </Flex>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               クリアランプ
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-text"
-            >
+            <Text textStyle="heading" numeric tone="default">
               {song.clearState || "NO PLAY"}
             </Text>
           </Flex>
           <Flex align="center" justify="between">
-            <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+            <Text textStyle="bodyStrong" tone="muted">
               BP
             </Text>
-            <Text
-              fontFamily="mono"
-              fontSize="sm"
-              fontWeight="black"
-              color="bpim-danger"
-            >
+            <Text textStyle="heading" numeric tone="danger">
               {song.missCount ?? "-"}
             </Text>
           </Flex>
           {song.scoreAt && (
             <Flex align="center" justify="between">
-              <Text fontSize="xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="bodyStrong" tone="muted">
                 最終更新
               </Text>
-              <Text fontFamily="mono" fontSize="sm" fontWeight="black">
+              <Text textStyle="heading" numeric>
                 {dayjs(song.scoreAt).format("YYYY/MM/DD HH:mm")} (
                 {dayjs(song.scoreAt).fromNow()})
               </Text>

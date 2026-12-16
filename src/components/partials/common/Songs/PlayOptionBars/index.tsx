@@ -37,7 +37,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
             cols="[1fr_2.5rem]"
             align="center"
             gap={2}
-            fontSize="xs"
+            textStyle="body"
           >
             <Grid
               as="button"
@@ -56,8 +56,8 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               _disabled={{ cursor: "default" }}
             >
               <Text
-                fontWeight={isBest ? "bold" : undefined}
-                color={isBest ? "bpim-text" : "bpim-muted"}
+                textStyle={isBest ? "strong" : undefined}
+                tone={isBest ? "default" : "muted"}
               >
                 {r.option}
               </Text>
@@ -85,7 +85,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                   style={{ width: `${miss}%` }}
                 />
               </Text>
-              <Text textAlign="right" fontFamily="mono" color="bpim-text">
+              <Text textAlign="right" numeric tone="default">
                 当たり {hit}%
               </Text>
             </Grid>
@@ -103,12 +103,12 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               px={1}
               py={0.5}
               transition="colors"
-              color={r.myVote ? "bpim-success" : "bpim-muted"}
+              tone={r.myVote ? "success" : "muted"}
               _disabled={{ cursor: "not-allowed", opacity: 40 }}
               _hover={{ color: r.myVote ? undefined : "bpim-text" }}
             >
               <Box as={ThumbsUp} h={3} w={3} />
-              <Text tabularNums>{r.upvotes ?? 0}</Text>
+              <Text numeric>{r.upvotes ?? 0}</Text>
             </Flex>
           </Grid>
         );

@@ -24,8 +24,8 @@ export const PanelMessage = ({
     justify="center"
     gap={2}
     p={6}
-    fontSize="sm"
-    color="bpim-muted"
+    textStyle="lead"
+    tone="muted"
   >
     {icon}
     {children}
@@ -68,7 +68,7 @@ const SavedComparisonRow = ({
         className={getLampClass(row.clearState)}
       />
       <Flex minW={0} direction="col" gap={0.5}>
-        <Text truncate fontSize="sm" fontWeight="bold" color="bpim-text">
+        <Text truncate textStyle="heading" tone="default">
           {row.title}
         </Text>
         <Flex align="center" gap={1.5}>
@@ -79,53 +79,33 @@ const SavedComparisonRow = ({
             rounded="sm"
             borderStyle="none"
             px={1}
-            fontSize="2xs"
-            color="white"
+            textStyle="caption"
+            tone="onAccent"
             bg={!diffColors[row.difficulty] ? "bpim-surface-2" : undefined}
           >
             <Badge className={diffColors[row.difficulty]}>
               {String(row.difficulty).charAt(0).toUpperCase()}
             </Badge>
           </Flex>
-          <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+          <Text textStyle="label" tone="muted">
             ☆{row.difficultyLevel}
           </Text>
         </Flex>
       </Flex>
-      <Flex shrink={0} align="center" gap={4} fontFamily="mono">
+      <Flex shrink={0} align="center" gap={4} numeric>
         <Flex direction="col" align="end">
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            leading="none"
-            color="bpim-subtle"
-          >
+          <Text textStyle="label" tone="subtle">
             EX
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            leading="tight"
-            color="bpim-text"
-          >
+          <Text textStyle="heading" tone="default">
             {row.exScore}
           </Text>
         </Flex>
         <Flex direction="col" align="end">
-          <Text
-            fontSize="2xs"
-            fontWeight="bold"
-            leading="none"
-            color="bpim-warning"
-          >
+          <Text textStyle="label" tone="warning">
             {t("dashboard.ranking.toBeat")}
           </Text>
-          <Text
-            fontSize="sm"
-            fontWeight="bold"
-            leading="tight"
-            color="bpim-warning"
-          >
+          <Text textStyle="heading" tone="warning">
             {row.remaining}
             {t("dashboard.ranking.scoreUnit")}
           </Text>
@@ -162,16 +142,15 @@ export const SavedComparisonList = ({
         backdropBlur="sm"
         px={3}
         py={1.5}
-        fontSize="2xs"
-        fontWeight="bold"
-        color="bpim-subtle"
+        textStyle="label"
+        tone="subtle"
         align="center"
         justify="between"
         gap={2}
       >
         <Text minW={0} truncate>
           {t("dashboard.ranking.savedTarget")}
-          <Text ml={1} color="bpim-text">
+          <Text ml={1} tone="default">
             {label}
           </Text>
         </Text>
@@ -180,7 +159,7 @@ export const SavedComparisonList = ({
           shrink={0}
           align="center"
           gap={0.5}
-          color="bpim-primary"
+          tone="primary"
           _hover={{ underline: true }}
         >
           <Link href={href}>

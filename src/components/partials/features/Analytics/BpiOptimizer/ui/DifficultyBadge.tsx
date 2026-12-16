@@ -14,11 +14,10 @@ const DifficultyBadge = ({
   <Text
     shrink={0}
     rounded
-    fontWeight="black"
-    color="white"
+    textStyle={size === "xs" ? "label" : "bodyStrong"}
+    tone="onAccent"
     px={size === "xs" ? 1 : 1.5}
     py={0.5}
-    fontSize={size === "xs" ? "2xs" : "xs"}
     className={cn(DIFF_COLORS[difficulty], className)}
   >
     {difficulty.charAt(0)}

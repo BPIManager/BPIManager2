@@ -32,8 +32,8 @@ const RankingCardHelpContent = () => {
       <section>
         <Text
           as="p"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="strong"
+          tone="primary"
           borderB
           borderColor="bpim-primary/30"
           mb={1}
@@ -42,11 +42,11 @@ const RankingCardHelpContent = () => {
         </Text>
         <p>
           {t("dashboard.ranking.help.mechanismBefore")}
-          <Text color="bpim-primary" fontWeight="bold">
+          <Text textStyle="strong" tone="primary">
             {t("dashboard.ranking.help.mechanismBpiLabel")}
           </Text>
           {t("dashboard.ranking.help.mechanismMiddle")}
-          <Text color="bpim-warning" fontWeight="bold">
+          <Text textStyle="strong" tone="warning">
             {t("dashboard.ranking.help.mechanismHighlight")}
           </Text>
           {t("dashboard.ranking.help.mechanismAfter")}
@@ -56,8 +56,8 @@ const RankingCardHelpContent = () => {
       <section>
         <Text
           as="p"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="strong"
+          tone="primary"
           borderB
           borderColor="bpim-primary/30"
           mb={1}
@@ -66,13 +66,13 @@ const RankingCardHelpContent = () => {
         </Text>
         <Flex as="ul" direction="col" gap={2}>
           <li>
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               {t("dashboard.ranking.help.weaponsLabel")}
             </Text>
             ：{t("dashboard.ranking.help.weaponsDesc")}
           </li>
           <li>
-            <Text fontWeight="bold">
+            <Text textStyle="strong">
               {t("dashboard.ranking.help.potentialLabel")}
             </Text>
             ：{t("dashboard.ranking.help.potentialDesc")}
@@ -83,8 +83,8 @@ const RankingCardHelpContent = () => {
       <section>
         <Text
           as="p"
-          fontWeight="bold"
-          color="bpim-primary"
+          textStyle="strong"
+          tone="primary"
           borderB
           borderColor="bpim-primary/30"
           mb={1}
@@ -93,14 +93,14 @@ const RankingCardHelpContent = () => {
         </Text>
         <p>
           {t("dashboard.ranking.help.nBefore")}
-          <Text fontWeight="bold">
+          <Text textStyle="strong">
             {t("dashboard.ranking.help.nHighlight")}
           </Text>
           {t("dashboard.ranking.help.nAfter")}
         </p>
       </section>
 
-      <Box as="section" bg="bpim-overlay/40" p={2} rounded fontSize="2xs">
+      <Box as="section" bg="bpim-overlay/40" p={2} rounded textStyle="caption">
         <p>{t("dashboard.ranking.help.note")}</p>
       </Box>
     </Flex>
@@ -209,7 +209,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                 asChild
                 m={1}
                 shrink={0}
-                color="bpim-muted"
+                tone="muted"
                 _hover={{ color: "bpim-text" }}
               >
                 <Button
@@ -234,7 +234,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                 borderB
                 borderColor="bpim-border"
               >
-                <Text fontSize="2xs" fontWeight="bold" color="bpim-subtle">
+                <Text textStyle="label" tone="subtle">
                   {t("dashboard.ranking.neighbor")}
                 </Text>
                 <SegmentedControl

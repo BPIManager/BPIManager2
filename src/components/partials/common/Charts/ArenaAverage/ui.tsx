@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo, memo } from "react";
 import { ArenaAverageData } from "@/types/metrics/arena";
@@ -51,9 +51,9 @@ const SortIcon = ({
   if (sortKey !== k)
     return <Box as={ArrowUpDown} ml={1} h={3} w={3} opacity={30} />;
   return sortOrder === "asc" ? (
-    <Box as={ChevronUp} ml={1} h={3} w={3} color="bpim-primary" />
+    <Box as={ChevronUp} ml={1} h={3} w={3} tone="primary" />
   ) : (
-    <Box as={ChevronDown} ml={1} h={3} w={3} color="bpim-primary" />
+    <Box as={ChevronDown} ml={1} h={3} w={3} tone="primary" />
   );
 };
 
@@ -87,10 +87,10 @@ const ArenaRow = memo(function ArenaRow({
         >
           <TableCell>
             <Flex direction="col" gap={0.5}>
-              <Text truncate fontSize="xs" fontWeight="bold" color="bpim-text">
+              <Text truncate textStyle="bodyStrong" tone="default">
                 {item.title}
               </Text>
-              <Text fontSize="2xs" fontWeight="bold" color="bpim-muted">
+              <Text textStyle="label" tone="muted">
                 {item.difficulty}
               </Text>
             </Flex>
@@ -101,12 +101,7 @@ const ArenaRow = memo(function ArenaRow({
           const stats = item.averages[rankName];
           if (!stats) {
             return (
-              <Box
-                asChild
-                key={rankName}
-                textAlign="center"
-                color="bpim-subtle"
-              >
+              <Box asChild key={rankName} textAlign="center" tone="subtle">
                 <TableCell>-</TableCell>
               </Box>
             );
@@ -116,12 +111,7 @@ const ArenaRow = memo(function ArenaRow({
             const bpi = stats.avgBpi;
             if (bpi === undefined) {
               return (
-                <Box
-                  asChild
-                  key={rankName}
-                  textAlign="center"
-                  color="bpim-subtle"
-                >
+                <Box asChild key={rankName} textAlign="center" tone="subtle">
                   <TableCell>-</TableCell>
                 </Box>
               );
@@ -138,12 +128,7 @@ const ArenaRow = memo(function ArenaRow({
                 _hover={{ opacity: 80 }}
               >
                 <TableCell className={cn(bg, text)}>
-                  <Text
-                    fontFamily="mono"
-                    fontSize="xs"
-                    fontWeight="black"
-                    leading="tight"
-                  >
+                  <Text textStyle="bodyStrong" numeric>
                     {bpi.toFixed(1)}
                   </Text>
                 </TableCell>
@@ -166,39 +151,19 @@ const ArenaRow = memo(function ArenaRow({
                 <Flex direction="col" align="center" gap={0}>
                   {displayMetric === "exScore" ? (
                     <>
-                      <Text
-                        fontFamily="mono"
-                        fontSize="xs"
-                        fontWeight="black"
-                        leading="tight"
-                      >
+                      <Text textStyle="bodyStrong" numeric>
                         {Math.round(stats.avgExScore)}
                       </Text>
-                      <Text
-                        fontFamily="mono"
-                        fontSize="2xs"
-                        fontWeight="bold"
-                        opacity={70}
-                      >
+                      <Text textStyle="label" numeric opacity={70}>
                         {stats.rate.toFixed(1)}%
                       </Text>
                     </>
                   ) : (
                     <>
-                      <Text
-                        fontFamily="mono"
-                        fontSize="xs"
-                        fontWeight="black"
-                        leading="tight"
-                      >
+                      <Text textStyle="bodyStrong" numeric>
                         {stats.rate.toFixed(1)}%
                       </Text>
-                      <Text
-                        fontFamily="mono"
-                        fontSize="2xs"
-                        fontWeight="bold"
-                        opacity={70}
-                      >
+                      <Text textStyle="label" numeric opacity={70}>
                         {Math.round(stats.avgExScore)}
                       </Text>
                     </>
@@ -310,9 +275,8 @@ const ArenaAverageTable = ({
                         cursor="pointer"
                         bg="bpim-bg"
                         px={3}
-                        fontSize="2xs"
-                        fontWeight="black"
-                        color="bpim-muted"
+                        textStyle="label"
+                        tone="muted"
                         _hover={{ color: "bpim-text" }}
                       >
                         <TableHead onClick={() => handleSort("title")}>
@@ -336,9 +300,8 @@ const ArenaAverageTable = ({
                           textAlign="center"
                           px={2}
                           py={3}
-                          fontSize="2xs"
-                          fontWeight="black"
-                          color="bpim-muted"
+                          textStyle="label"
+                          tone="muted"
                           transition="colors"
                           _hover={{ color: "bpim-text" }}
                         >
