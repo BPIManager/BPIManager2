@@ -4,7 +4,6 @@ import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimi
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 
@@ -15,6 +14,7 @@ import DifficultyBadge from "../../DifficultyBadge";
 import { type SongSearchResult, type BpmBand } from "@/hooks/songs/useSongSearch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SearchMode, SEARCH_MODES, BPM_BANDS, SongSortOrder, SONG_SORT_ORDERS } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 export interface SongSearchStepProps {
   query: string;
@@ -54,23 +54,16 @@ export const SongSearchStep = ({
 }: SongSearchStepProps) => {
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-w-0 gap-1 rounded-lg bg-bpim-overlay/30 p-1">
-        {SEARCH_MODES.map((mode) => (
-          <button
-            key={mode}
-            type="button"
-            onClick={() => setSearchMode(mode)}
-            className={cn(
-              "flex-1 truncate rounded-md py-1.5 text-xs font-bold transition-colors",
-              searchMode === mode
-                ? "bg-bpim-primary text-white"
-                : "text-bpim-muted hover:text-bpim-text",
-            )}
-          >
-            {t(`optimizer.customGoal.searchMode.${mode}`)}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        fullWidth
+        label={t("optimizer.customGoal.searchMode.title")}
+        value={searchMode}
+        onChange={setSearchMode}
+        options={SEARCH_MODES.map((mode) => ({
+          value: mode,
+          label: t(`optimizer.customGoal.searchMode.${mode}`),
+        }))}
+      />
 
       {searchMode === "title" && (
         <div className="relative">

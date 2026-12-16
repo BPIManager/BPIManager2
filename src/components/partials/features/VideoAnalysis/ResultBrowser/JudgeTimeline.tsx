@@ -8,6 +8,7 @@ import { JUDGE_FILL, JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColo
 import { cn } from "@/lib/utils";
 import TimelineLegend from "./TimelineLegend";
 import TimingEstimateInfo from "./TimingEstimateInfo";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
 const RANGE_MS = 60;
@@ -146,22 +147,13 @@ export default function JudgeTimeline({ chart, judged, onNote, onMeasure }: Prop
         <div className="flex flex-wrap items-center gap-2">
           <TimingEstimateInfo />
           <TimelineLegend />
-          <div className="inline-flex rounded-lg border border-bpim-border p-0.5" role="group" aria-label={t("videoAnalysis.timeline.part")}>
-            {parts.map(([k, label]) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={part === k}
-                onClick={() => setPart(k)}
-                className={cn(
-                  "h-7 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-bpim-primary",
-                  part === k ? "bg-bpim-surface-2 text-bpim-text" : "text-bpim-muted hover:text-bpim-text",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            label={t("videoAnalysis.timeline.part")}
+            value={part}
+            onChange={setPart}
+            options={parts.map(([value, label]) => ({ value, label }))}
+          />
         </div>
       </div>
 

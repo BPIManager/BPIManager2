@@ -18,6 +18,7 @@ import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useComparisonChartData } from "./useComparisonChartData";
 import CompareBar from "./CompareBar";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
 
@@ -118,21 +119,13 @@ function IidxTowerComparisonCard({
         <p className="text-xs font-bold uppercase tracking-wide text-bpim-muted">
           {t("dashboard.iidxTower.strokeCompare")}
         </p>
-        <div className="flex gap-1">
-          {PERIODS.map((p) => (
-            <button
-              key={p.days}
-              onClick={() => setPeriodDays(p.days)}
-              className={`rounded px-2 py-1 text-2xs font-bold transition-colors ${
-                periodDays === p.days
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          size="sm"
+          label={t("dashboard.iidxTower.strokeCompare")}
+          value={periodDays}
+          onChange={setPeriodDays}
+          options={PERIODS.map((p) => ({ value: p.days, label: p.label }))}
+        />
       </div>
 
       <div className="mb-4 flex gap-2">

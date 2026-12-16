@@ -1,6 +1,7 @@
 import type { SiteStatsPeriod } from "@/types/siteStats";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 const PERIOD_LABEL_KEYS: Record<SiteStatsPeriod, TranslationKey> = {
   all: "siteInfo.period.all",
@@ -19,21 +20,13 @@ function PeriodTabs({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
-      {PERIODS.map((p) => (
-        <button
-          key={p}
-          onClick={() => onChange(p)}
-          className={`px-2 py-0.5 transition-colors ${
-            value === p
-              ? "bg-bpim-primary text-bpim-surface"
-              : "text-bpim-muted hover:bg-bpim-overlay"
-          }`}
-        >
-          {t(PERIOD_LABEL_KEYS[p])}
-        </button>
-      ))}
-    </div>
+    <SegmentedControl
+      size="sm"
+      label="期間"
+      value={value}
+      onChange={onChange}
+      options={PERIODS.map((p) => ({ value: p, label: t(PERIOD_LABEL_KEYS[p]) }))}
+    />
   );
 }
 

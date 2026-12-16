@@ -1,13 +1,13 @@
 import { useRef, type ComponentType, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
 
-export interface SegmentedOption<T extends string> {
+export interface SegmentedOption<T extends string | number> {
   value: T;
   label: string;
   icon?: ComponentType<{ className?: string }>;
 }
 
-export interface SegmentedControlProps<T extends string> {
+export interface SegmentedControlProps<T extends string | number> {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -25,7 +25,7 @@ export interface SegmentedControlProps<T extends string> {
  * 画面内の表示を切り替える択一ボタン群（日/週/シーズン、棒/円など）。
  * ページ遷移を伴う切り替えには AppTabs を使う。
  */
-export default function SegmentedControl<T extends string>({
+export default function SegmentedControl<T extends string | number>({
   options,
   value,
   onChange,

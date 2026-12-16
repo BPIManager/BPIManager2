@@ -11,7 +11,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import {
   AchievedBadge,
@@ -27,6 +26,7 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerIntro from "./OptimizerIntro";
 import { clickableProps } from "@/utils/common/clickableProps";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -73,27 +73,17 @@ const SavedMemoList = ({
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-w-0 gap-1 rounded-lg bg-bpim-overlay/30 p-1">
-        {STATUS_FILTERS.map((filter) => {
-          const Icon = STATUS_FILTER_ICONS[filter];
-          return (
-            <button
-              key={filter}
-              type="button"
-              onClick={() => setStatusFilter(filter)}
-              className={cn(
-                "flex flex-1 items-center justify-center gap-1.5 truncate rounded-md py-1.5 text-xs font-bold transition-colors",
-                statusFilter === filter
-                  ? "bg-bpim-primary text-white"
-                  : "text-bpim-muted hover:text-bpim-text",
-              )}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              {t(`optimizer.memo.statusFilter.${filter}`)}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedControl
+        fullWidth
+        label={t("optimizer.memo.statusFilter.all")}
+        value={statusFilter}
+        onChange={setStatusFilter}
+        options={STATUS_FILTERS.map((filter) => ({
+          value: filter,
+          label: t(`optimizer.memo.statusFilter.${filter}`),
+          icon: STATUS_FILTER_ICONS[filter],
+        }))}
+      />
       {headerAction && <div className="flex justify-end">{headerAction}</div>}
 
       <div className="flex w-full flex-col gap-2">

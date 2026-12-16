@@ -19,6 +19,7 @@ import { useRankingTabs } from "@/hooks/dashboard/useRankingTabs";
 import { isSavedTabKey } from "@/lib/dashboard/rankingTabs";
 import SavedComparisonPanel from "./SavedComparison";
 import TabSettingsDialog from "./TabSettings";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 const RankingCardHelpContent = () => {
   const { t } = useTranslation();
@@ -178,19 +179,16 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             <span className="text-2xs font-bold text-bpim-subtle">
               {t("dashboard.ranking.neighbor")}
             </span>
-            {NEIGHBOR_OPTIONS.map((opt) => (
-              <button
-                key={opt}
-                onClick={() => setNeighborN(opt)}
-                className={`text-2xs font-bold px-1.5 py-0.5 rounded transition-colors ${
-                  neighborN === opt
-                    ? "bg-bpim-primary text-white"
-                    : "text-bpim-muted hover:text-bpim-text"
-                }`}
-              >
-                {opt}{t("dashboard.ranking.neighborUnit")}
-              </button>
-            ))}
+            <SegmentedControl
+              size="sm"
+              label={t("dashboard.ranking.neighbor")}
+              value={neighborN}
+              onChange={setNeighborN}
+              options={NEIGHBOR_OPTIONS.map((opt) => ({
+                value: opt,
+                label: `${opt}${t("dashboard.ranking.neighborUnit")}`,
+              }))}
+            />
             <div className="ml-auto">
               <HelpTooltip align="right"><RankingCardHelpContent /></HelpTooltip>
             </div>

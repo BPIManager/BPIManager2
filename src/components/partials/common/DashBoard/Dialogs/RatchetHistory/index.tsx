@@ -7,10 +7,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { cn } from "@/lib/utils";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import { SKILL_COLOR, GROUP_BY_VALUES, ListGranularity, ContributionSortOrder } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 export interface Props {
   isOpen: boolean;
@@ -107,22 +107,13 @@ export const RatchetHistoryDialog = ({
         </DialogHeader>
 
         <div className="shrink-0 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                className={cn(
-                  "px-2 py-1 transition-colors",
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            label={t("dashboard.bpiHistory.day")}
+            value={groupBy}
+            onChange={onGroupByChange}
+            options={GROUP_BY_OPTIONS}
+          />
 
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">

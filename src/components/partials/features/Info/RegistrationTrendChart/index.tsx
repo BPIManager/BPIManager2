@@ -13,6 +13,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/card-header";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 type TrendEntry = {
   date: string;
@@ -57,27 +58,17 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
         title={t("siteInfo.registration.title")}
         actions={
           <>
-          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
-            {(["day", "week", "month"] as const).map((g) => (
-              <button
-                key={g}
-                onClick={() => setGroupBy(g)}
-                className={`px-2 py-0.5 transition-colors ${
-                  groupBy === g
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
-              >
-                {t(
-                  g === "day"
-                    ? "siteInfo.registration.day"
-                    : g === "week"
-                      ? "siteInfo.registration.week"
-                      : "siteInfo.registration.month",
-                )}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            label={t("siteInfo.registration.title")}
+            value={groupBy}
+            onChange={setGroupBy}
+            options={[
+              { value: "day", label: t("siteInfo.registration.day") },
+              { value: "week", label: t("siteInfo.registration.week") },
+              { value: "month", label: t("siteInfo.registration.month") },
+            ]}
+          />
           </>
         }
       />

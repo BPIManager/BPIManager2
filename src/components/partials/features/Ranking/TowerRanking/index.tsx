@@ -6,7 +6,6 @@ import type { RowComponentProps } from "react-window";
 import { useRouter } from "next/router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import dayjs from "dayjs";
 import { useIidxTowerRanking } from "@/hooks/stats/useIidxTowerRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -20,6 +19,7 @@ import type {
   TowerRankingEntry,
 } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 const ITEM_SIZE = 58;
 
@@ -230,51 +230,29 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-xs font-bold text-bpim-muted">
           Period
         </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
-          {PERIODS.map((p, i) => (
-            <button
-              key={p.value}
-              type="button"
-              onClick={() => handlePeriodChange(p.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                period === p.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
-            >
-              {translate(p.labelKey)}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          fullWidth
+          label="Period"
+          value={period}
+          onChange={handlePeriodChange}
+          options={PERIODS.map((p) => ({ value: p.value, label: translate(p.labelKey) }))}
+        />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
+        <label className="text-xs font-bold text-bpim-muted">
           Type
         </label>
-        <div className="flex rounded-lg border border-bpim-border overflow-hidden">
-          {TOWER_TYPES.map((t, i) => (
-            <button
-              key={t.value}
-              type="button"
-              onClick={() => handleTypeChange(t.value)}
-              className={cn(
-                "flex-1 py-1.5 text-xs font-bold transition-colors",
-                i > 0 && "border-l border-bpim-border",
-                towerType === t.value
-                  ? "bg-bpim-primary text-white"
-                  : "bg-bpim-surface-2/40 text-bpim-muted hover:bg-bpim-overlay/50",
-              )}
-            >
-              {translate(t.labelKey)}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          fullWidth
+          label="Type"
+          value={towerType}
+          onChange={handleTypeChange}
+          options={TOWER_TYPES.map((t) => ({ value: t.value, label: translate(t.labelKey) }))}
+        />
       </div>
 
       <div className="flex items-center gap-2">

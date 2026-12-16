@@ -15,6 +15,7 @@ import type {
   ArenaEventEntry,
   ArenaVersionMetadata,
 } from "@/lib/cron/arena/types";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -159,21 +160,13 @@ const OfficialArenaHistoryCardUI = ({
             {" 〜 "}
             {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
           </p>
-          <div className="flex gap-1">
-            {GRANULARITY_OPTIONS.map(({ id, label }) => (
-              <button
-                key={id}
-                onClick={() => setGranularity(id)}
-                className={`rounded px-2 py-1 text-2xs font-bold transition-colors ${
-                  granularity === id
-                    ? "bg-bpim-primary text-white"
-                    : "bg-bpim-surface-2 text-bpim-muted hover:bg-bpim-surface-3"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            label={t("dashboard.arenaHistory.granularity.day")}
+            value={granularity}
+            onChange={setGranularity}
+            options={GRANULARITY_OPTIONS.map(({ id, label }) => ({ value: id, label }))}
+          />
         </div>
       )}
 
