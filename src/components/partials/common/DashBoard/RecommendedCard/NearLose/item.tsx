@@ -48,10 +48,10 @@ const NearLoseRankItem = ({
           </span>
           <div className="flex items-center gap-1">
             <span
-              className="flex h-3.5 items-center rounded-sm px-2 text-2xs font-bold text-bpim-text uppercase"
-              style={{
-                backgroundColor: diffColors[item.difficulty] || "#1f2937",
-              }}
+              className={cn(
+                "flex h-3.5 items-center rounded-sm px-2 text-2xs font-bold text-bpim-text uppercase",
+                diffColors[item.difficulty] ?? "bg-bpim-overlay",
+              )}
             >
               {String(item.difficulty).charAt(0)}
             </span>
