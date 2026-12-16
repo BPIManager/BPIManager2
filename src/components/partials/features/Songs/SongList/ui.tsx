@@ -150,8 +150,8 @@ export function SongRow({ song, sortKey }: SongRowProps) {
       border
       borderColor="bpim-border"
       bg="bpim-surface"
-      px={4}
-      py={3}
+      padX="lg"
+      padY="md"
       transition="colors"
       _hover={{ bg: "bpim-overlay/60" }}
     >
@@ -245,7 +245,7 @@ export function SongVirtualList({
 
   if (songs.length === 0) {
     return (
-      <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
+      <Text as="p" padY="3xl" textAlign="center" textStyle="lead" tone="muted">
         条件に一致する楽曲が見つかりませんでした
       </Text>
     );

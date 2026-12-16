@@ -57,12 +57,12 @@ export const StatsTabView = ({
 
   return (
     <>
-      <Flex align="center" justify="end" px={1} gap={2} pt={2}>
+      <Flex align="center" justify="end" padX="xs" gap={2} padT="sm">
         <Text textStyle="label" tone="muted">
           比較
         </Text>
         <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-          <Box asChild h={6} w={30} textStyle="caption" px={2}>
+          <Box asChild h={6} w={30} textStyle="caption" padX="sm">
             <SelectTrigger>
               <SelectValue placeholder="-" />
             </SelectTrigger>
@@ -100,7 +100,7 @@ export const StatsTabView = ({
         refLabel={refLabel}
       />
 
-      <Surface padding="lg" mt={4}>
+      <Surface padding="lg">
         <Flex direction="col" gap={3}>
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
@@ -186,9 +186,7 @@ export const StatsTabView = ({
                 : "—"}
             </Text>
           </Flex>
-          <Box asChild>
-            <Separator />
-          </Box>
+          <Separator />
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
               使用オプション

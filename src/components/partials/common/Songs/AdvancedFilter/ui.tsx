@@ -16,7 +16,6 @@ import RadarSection from "./RadarSection";
 import ScoreFilterSection from "./ScoreFilterSection";
 import MissCountSection from "./MissCountSection";
 import PlayStateSection from "./PlayStateSection";
-import Box from "@/components/ui/complex/layout/box/box";
 
 const EMPTY_PARAMS: FilterParamsFrontend = {
   bpmMin: undefined,

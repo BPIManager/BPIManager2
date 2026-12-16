@@ -152,8 +152,8 @@ const SavedRow = ({
             rounded="full"
             border
             borderColor={target.accessible ? "bpim-border" : "bpim-danger/40"}
-            px={2}
-            py={0.5}
+            padX="sm"
+            padY="xs"
             textStyle="body"
             tone={target.accessible ? "default" : "danger"}
           >

@@ -117,7 +117,7 @@ const BpiScatterChart = ({
         />
 
         {scatterPoints.length > 0 ? (
-          <>
+          <Flex direction="col" gap={2}>
             <ResponsiveContainer width="100%" height={360}>
               <ScatterChart
                 margin={{ top: 10, right: 20, bottom: 30, left: 10 }}
@@ -210,7 +210,6 @@ const BpiScatterChart = ({
             </ResponsiveContainer>
 
             <Flex
-              mt={2}
               wrap="wrap"
               align="center"
               gapX={4}
@@ -255,7 +254,7 @@ const BpiScatterChart = ({
                 </Flex>
               ))}
             </Flex>
-          </>
+          </Flex>
         ) : (
           <Flex
             h={40}

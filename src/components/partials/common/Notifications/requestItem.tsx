@@ -68,8 +68,9 @@ const NotificationRequestItem = ({
           {request.kind === "legacy"
             ? t("notifications.requests.legacyMsg")
             : t("notifications.requests.msg")}
+          {request.kind === "legacy" && " "}
           {request.kind === "legacy" && (
-            <Box asChild ml={2} h={4} px={1.5} textStyle="label">
+            <Box asChild h={4} padX="sm" textStyle="label">
               <Badge variant="secondary">
                 {t("notifications.requests.legacyBadge")}
               </Badge>

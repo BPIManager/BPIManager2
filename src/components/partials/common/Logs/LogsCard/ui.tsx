@@ -34,7 +34,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
   }, [userId, log.version, log.batchId, groupedBy]);
 
   return (
-    <Box asChild display="block" mb={4} group>
+    <Box asChild display="block" group>
       <Link href={linkHref}>
         <Surface
           display="flex"
@@ -61,8 +61,8 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
                 </Text>
                 <Box
                   asChild
-                  px={2}
-                  py={0}
+                  padX="sm"
+                  padY="none"
                   textStyle="strong"
                   tone={isPositive ? "primary" : "danger"}
                   borderStyle="none"
@@ -93,9 +93,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             </Surface>
           </Flex>
 
-          <Box asChild>
-            <Separator />
-          </Box>
+          <Separator />
 
           <Flex direction="col" gap={1.5}>
             <Text textStyle="label" tone="subtle">

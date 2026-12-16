@@ -55,7 +55,7 @@ export default function ScoreRateTable({
   const { t } = useTranslation();
   return (
     <DashCard padding="none">
-      <Text as="h3" p={3} textStyle="heading" tone="default">
+      <Text as="h3" pad="md" textStyle="heading" tone="default">
         {t("newBpi.chart.tableTitle")}
       </Text>
       <Table>
@@ -82,16 +82,14 @@ export default function ScoreRateTable({
         <TableBody>
           {rows.map((row) => (
             <TableRow key={row.rate}>
-              <Box asChild>
-                <TableCell>
-                  {formatRate(row.rate)}%
-                  {row.isBpi0Anchor && (
-                    <Text ml={1} textStyle="caption" tone="muted">
-                      ({t("newBpi.chart.table.bpi0Anchor")})
-                    </Text>
-                  )}
-                </TableCell>
-              </Box>
+              <TableCell>
+                {formatRate(row.rate)}%
+                {row.isBpi0Anchor && (
+                  <Text ml={1} textStyle="caption" tone="muted">
+                    ({t("newBpi.chart.table.bpi0Anchor")})
+                  </Text>
+                )}
+              </TableCell>
               <Box asChild textAlign="right" numeric>
                 <TableCell>{row.exScore}</TableCell>
               </Box>

@@ -47,7 +47,7 @@ export const FilterSearchInput = ({
       >
         <Search size={16} />
       </Box>
-      <Box asChild h={9} pl={10} pr={10} textStyle="lead">
+      <Box asChild h={9} padX="2xl" textStyle="lead">
         <Input
           placeholder={placeholder ?? t("filter.searchPlaceholder")}
           value={localSearch}
@@ -155,10 +155,10 @@ export const FilterBarContainer = ({
   return (
     <Flex
       direction="col"
-      gap={2}
-      px={4}
-      pt={4}
-      pb={2}
+      gap={3}
+      padX="lg"
+      padT="lg"
+      padB="sm"
       borderB
       borderColor="bpim-border"
       transition="all"
@@ -206,7 +206,7 @@ export const FilterSelect = ({
       <Box asChild tone="default">
         <SelectContent>
           {options.map((opt) => (
-            <Box asChild key={opt.value} textStyle="body" p={2}>
+            <Box asChild key={opt.value} textStyle="body" pad="sm">
               <SelectItem value={opt.value} disabled={opt.disabled}>
                 {opt.label}
               </SelectItem>

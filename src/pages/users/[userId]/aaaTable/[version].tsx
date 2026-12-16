@@ -43,7 +43,7 @@ export default function UserAAATablePage() {
           border
           borderColor="bpim-border"
           bg="bpim-bg/40"
-          p={{ base: 4, md: 6 }}
+          pad={{ base: "lg", md: "xl" }}
           shadow="xl"
           backdropBlur="md"
         >

@@ -208,9 +208,9 @@ const ChartBarUnit = ({
           </Box>
 
           <Swatch paint="track" shape="square" h="px" w="full" />
-          <Flex h={7.5} justify="center">
+          <Flex h={7.5} align="center" justify="center">
             {showLabel && (
-              <Text mt={2} whitespace="nowrap" textStyle="label" tone="muted">
+              <Text whitespace="nowrap" textStyle="label" tone="muted">
                 {axisLabel ?? label}
               </Text>
             )}
@@ -238,8 +238,8 @@ const ChartBarUnit = ({
               mt={1}
               rounded="md"
               bg="bpim-primary"
-              px={2}
-              py={1}
+              padX="sm"
+              padY="xs"
               textStyle="bodyStrong"
               tone="onAccent"
               transition="colors"

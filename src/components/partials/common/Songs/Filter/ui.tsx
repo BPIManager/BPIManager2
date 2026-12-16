@@ -179,7 +179,7 @@ const SongFilterBar = ({
 
   return (
     <FilterBarContainer totalCount={totalCount}>
-      <Flex w="full" gap={2} mb={3} wrap="wrap">
+      <Flex w="full" gap={2} wrap="wrap">
         {!disableVersionSelect && (
           <Box asChild flex={1} minW={27.5}>
             <FilterSelect
@@ -222,7 +222,7 @@ const SongFilterBar = ({
         </Box>
       </Flex>
 
-      <Flex w="full" gap={2} align="center" mb={3}>
+      <Flex w="full" gap={2} align="center">
         <FilterSearchInput
           value={params.search || ""}
           onChange={(val) => onParamsChange({ search: val })}
@@ -309,7 +309,7 @@ const SongFilterBar = ({
                 justify="center"
                 rounded="full"
                 bg="bpim-primary"
-                px={1}
+                padX="xs"
                 textStyle="label"
                 tone="onAccent"
               >
@@ -346,14 +346,7 @@ const SongFilterBar = ({
       </Flex>
 
       {withRivals === "full" && (
-        <Flex
-          gap={6}
-          wrap="wrap"
-          mt={3}
-          pt={3}
-          borderT
-          borderColor="bpim-border"
-        >
+        <Flex gap={6} wrap="wrap" padT="md" borderT borderColor="bpim-border">
           <Flex direction="col" gap={1.5}>
             <Text textStyle="label" tone="muted">
               {t("filter.playState")}

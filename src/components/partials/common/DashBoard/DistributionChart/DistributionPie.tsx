@@ -38,7 +38,7 @@ const PieTooltipContent = ({
       textStyle="body"
     >
       <Text textStyle="strong">{name}</Text>
-      <Text ml={2} tone="muted">
+      <Text tone="muted">
         {value} ({percent.toFixed(1)}%)
       </Text>
       {action && (
@@ -50,8 +50,8 @@ const PieTooltipContent = ({
           w="full"
           rounded="md"
           bg="bpim-primary"
-          px={2}
-          py={1}
+          padX="sm"
+          padY="xs"
           textStyle="bodyStrong"
           tone="onAccent"
           transition="colors"

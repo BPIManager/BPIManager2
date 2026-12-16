@@ -54,7 +54,7 @@ export const RatchetChart = ({
   t,
 }: RatchetChartProps) => {
   return (
-    <Box px={4} py={3} h={80}>
+    <Box padX="lg" padY="md" h={80}>
       {isLoading ? (
         <Box asChild h="full" w="full">
           <Skeleton />

@@ -18,7 +18,7 @@ const FollowStats = ({
       justify={{ lg: "center" }}
       align="center"
       gap={4}
-      py={1}
+      padY="xs"
       className={className}
     >
       <Flex

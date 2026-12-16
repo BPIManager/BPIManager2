@@ -92,7 +92,7 @@ const CreationModeSelect = ({
             border
             borderColor="bpim-border"
             bg="bpim-surface"
-            p={4}
+            pad="lg"
             textAlign="left"
             transition="all"
             _hover={{

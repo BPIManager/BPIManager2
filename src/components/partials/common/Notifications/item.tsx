@@ -67,7 +67,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
                       {t("notifications.rivalScore")}
                       {n.rivalScore || 0}
                     </span>
-                    <Box asChild h={4} px={1.5} textStyle="label">
+                    <Box asChild h={4} padX="sm" textStyle="label">
                       <Badge variant="destructive">-{diff}</Badge>
                     </Box>
                   </Flex>

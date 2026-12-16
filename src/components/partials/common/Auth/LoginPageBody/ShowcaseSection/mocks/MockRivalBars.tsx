@@ -2,7 +2,6 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -11,29 +10,27 @@ export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader
-          title={t("login.showcase.rivals.chartTitle")}
-          actions={
-            <>
-              <Flex align="center" gap={3} textStyle="caption">
-                <Flex align="center" gap={1}>
-                  <Swatch paint="primary" shape="bar" h={2} w={2} />
-                  <Text tone="primary">WIN</Text>
-                </Flex>
-                <Flex align="center" gap={1}>
-                  <Swatch paint="track" shape="bar" h={2} w={2} />
-                  <Text tone="muted">DRAW</Text>
-                </Flex>
-                <Flex align="center" gap={1}>
-                  <Swatch paint="danger" shape="bar" h={2} w={2} />
-                  <Text tone="danger">LOSE</Text>
-                </Flex>
+      <CardHeader
+        title={t("login.showcase.rivals.chartTitle")}
+        actions={
+          <>
+            <Flex align="center" gap={3} textStyle="caption">
+              <Flex align="center" gap={1}>
+                <Swatch paint="primary" shape="bar" h={2} w={2} />
+                <Text tone="primary">WIN</Text>
               </Flex>
-            </>
-          }
-        />
-      </Box>
+              <Flex align="center" gap={1}>
+                <Swatch paint="track" shape="bar" h={2} w={2} />
+                <Text tone="muted">DRAW</Text>
+              </Flex>
+              <Flex align="center" gap={1}>
+                <Swatch paint="danger" shape="bar" h={2} w={2} />
+                <Text tone="danger">LOSE</Text>
+              </Flex>
+            </Flex>
+          </>
+        }
+      />
       <Flex direction="col" gap={4}>
         {RIVAL_ROWS.map((r, idx) => {
           const winRate = (r.win / r.total) * 100;

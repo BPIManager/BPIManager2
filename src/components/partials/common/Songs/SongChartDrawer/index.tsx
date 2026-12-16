@@ -62,8 +62,8 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
                     asChild
                     shrink={0}
                     rounded="md"
-                    px={2}
-                    py={1}
+                    padX="sm"
+                    padY="xs"
                     textStyle="bodyStrong"
                     tone="primary"
                     transition="colors"
@@ -86,8 +86,8 @@ function SongChartDrawer({ target, open, onOpenChange }: SongChartDrawerProps) {
                 flex={1}
                 overflowY="auto"
                 overscroll="contain"
-                px={4}
-                pb={6}
+                padX="lg"
+                padB="xl"
               >
                 <SongChart
                   songId={target.songId}

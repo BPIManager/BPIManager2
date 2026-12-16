@@ -17,8 +17,8 @@
 
 2 を採用した。
 
-- 画面側（`partials/`・`pages/`）の Box 系で使えるのは並べ方の props（`direction`・`align`・`gap`・`cols`・幅と高さ・位置・`overflow`・`truncate` 等）だけ。`gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` と整列用の小さなずらし（px・0.5・1）だけ
+- 画面側（`partials/`・`pages/`）の Box 系で使えるのは並べ方の props（`direction`・`align`・`gap`・`cols`・幅と高さ・位置・`overflow`・`truncate` 等）だけ。`gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` と整列用の小さなずらし（px・0.5・1 とその負の値）だけ。枠を持たない入れ物の内側の余白は `pad`・`padX`・`padY`・`padT`・`padB`・`padL`・`padR` に段の名前（`none`・`xs`・`sm`・`md`・`lg`・`xl`・`2xl`・`3xl`・`4xl`）で渡す
 - 文字は `textStyle`（役割: `caption`・`label`・`body`・`bodyStrong`・`lead`・`heading`・`title`・`display`・`hero`・`strong`）、`tone`（色の意味: `default`・`muted`・`subtle`・`primary`・`success`・`warning`・`danger`・`info`・`inverse`・`onAccent`）、`numeric`（数値の書体）、`prose`（複数行の文の行間）で選ぶ。サイズ・太さ・行間の組み合わせは `textStyle` の定義 1 か所で決まる
-- 背景・枠・角丸・影・内側の余白・hover 等の状態は `ui/complex/` の部品が持つ。画面側で足りないときは部品を作るか、既存の部品に variant を足す
+- 背景・枠・角丸・影・面（枠や背景を持つもの）の内側の余白・hover 等の状態は `ui/complex/` の部品が持つ。画面側で足りないときは部品を作るか、既存の部品に variant を足す
 - lint の `bpim/no-box-visual-props` が画面側の見た目の props を指摘する
 - 部品（`ui/`）の中では従来どおり className と Box 系の全 props を使ってよい

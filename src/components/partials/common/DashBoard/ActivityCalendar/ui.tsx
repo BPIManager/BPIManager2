@@ -100,7 +100,7 @@ const ActivityCell = ({
         />
       </TooltipTrigger>
       {!day.isFuture && (
-        <Flex asChild direction="col" align="stretch" gap={2} p={2}>
+        <Flex asChild direction="col" align="stretch" gap={2} pad="sm">
           <TooltipContent side="top">
             <Text
               as="p"
@@ -173,7 +173,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         </Box>
       </Flex>
 
-      <Box ref={scrollRef} fx="scrollbar-slim" overflowX="auto" pb={2}>
+      <Box ref={scrollRef} fx="scrollbar-slim" overflowX="auto" padB="sm">
         <Flex align="start" gap={3} style={{ minWidth: "720px" }}>
           <Grid
             textStyle="caption"

@@ -56,7 +56,7 @@ const ArenaAnalysis = ({
         <Flex
           align="center"
           justify="center"
-          py={20}
+          padY="4xl"
           textStyle="lead"
           tone="muted"
         >

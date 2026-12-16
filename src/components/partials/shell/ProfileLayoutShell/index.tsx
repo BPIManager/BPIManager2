@@ -12,6 +12,7 @@ import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface ProfileLayoutShellProps {
@@ -90,25 +91,27 @@ const ProfileLayoutShell = ({
       <ProfileProvider profile={profile}>
         <DashboardLayout>
           <PageContainer>
-            {user && (
-              <ModeSwitchBanner
-                type={bannerType}
-                targetUserId={profile.userId}
-                isMe={user.userId === profile.userId}
-              />
-            )}
-
-            <Grid cols={{ base: 1, lg: 4 }} gap={8}>
-              <Box as="aside" colSpan={{ lg: 1 }}>
-                <ProfileSideBar
-                  onFollowToggle={toggleFollow}
-                  isUpdating={isUpdating}
-                  onRelationshipChange={() => mutate()}
+            <Flex direction="col" gap={4}>
+              {user && (
+                <ModeSwitchBanner
+                  type={bannerType}
+                  targetUserId={profile.userId}
+                  isMe={user.userId === profile.userId}
                 />
-              </Box>
+              )}
 
-              <Box colSpan={{ lg: 3 }}>{children()}</Box>
-            </Grid>
+              <Grid cols={{ base: 1, lg: 4 }} gap={8}>
+                <Box as="aside" colSpan={{ lg: 1 }}>
+                  <ProfileSideBar
+                    onFollowToggle={toggleFollow}
+                    isUpdating={isUpdating}
+                    onRelationshipChange={() => mutate()}
+                  />
+                </Box>
+
+                <Box colSpan={{ lg: 3 }}>{children()}</Box>
+              </Grid>
+            </Flex>
           </PageContainer>
         </DashboardLayout>
       </ProfileProvider>

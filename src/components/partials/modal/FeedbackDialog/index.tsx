@@ -122,7 +122,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
         direction="col"
         gap={4}
         overflowY="auto"
-        px={1}
+        padX="xs"
         onSubmit={(e) => {
           e.preventDefault();
           if (canSend) void submit();
@@ -234,7 +234,7 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
               </Box>
               <Text
                 as="pre"
-                mt={2}
+                padT="sm"
                 maxH={48}
                 overflow="auto"
                 numeric

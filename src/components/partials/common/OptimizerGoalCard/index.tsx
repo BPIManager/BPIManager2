@@ -15,8 +15,8 @@ export const MiniBpiChip = ({ bpi }: { bpi: number }) => {
       align="center"
       justify="center"
       rounded
-      px={1.5}
-      py={0.5}
+      padX="sm"
+      padY="xs"
       textStyle="bodyStrong"
       numeric
       style={{ backgroundColor: bg, color }}

@@ -152,7 +152,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
     const fullDiff = String(item.difficulty || "").toUpperCase();
 
     return (
-      <Box w="full" borderB borderColor="bpim-border" bg="bpim-bg" p={4}>
+      <Box w="full" borderB borderColor="bpim-border" bg="bpim-bg" pad="lg">
         <Flex direction="col" gap={2}>
           <Flex align="baseline" gap={3}>
             <Text textStyle="display" numeric className={rankColor}>
@@ -169,8 +169,8 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             </Text>
             <Text
               rounded="sm"
-              px={1.5}
-              py={0.5}
+              padX="sm"
+              padY="xs"
               textStyle="label"
               tone="default"
               bg={
@@ -187,8 +187,8 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
               <Text
                 rounded="sm"
                 bg="purple-600"
-                px={1.5}
-                py={0.5}
+                padX="sm"
+                padY="xs"
                 textStyle="label"
                 tone="default"
               >
@@ -235,7 +235,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
       gap={2}
       borderB
       borderColor="bpim-border"
-      p={{ base: 3, md: 4 }}
+      pad={{ base: "md", md: "lg" }}
       transition="colors"
       cursor="pointer"
       bg={rank <= 3 ? undefined : "transparent"}
@@ -275,10 +275,9 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
               <Text
                 rounded="sm"
                 bg="purple-600"
-                px={1}
+                pad="xs"
                 textStyle="label"
                 tone="onAccent"
-                py={0.5}
               >
                 NEW
               </Text>

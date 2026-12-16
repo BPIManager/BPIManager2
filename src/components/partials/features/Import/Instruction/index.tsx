@@ -57,7 +57,13 @@ const InstructionSection = () => {
   return (
     <Flex asChild direction="col" gap={6}>
       <DashCard padding="lg">
-        <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
+        <Flex
+          align="center"
+          gap={3}
+          borderB
+          borderColor="bpim-border"
+          padB="lg"
+        >
           <Box as={HelpCircle} h={6} w={6} tone="primary" />
           <Text as="h3" textStyle="display" tone="default">
             {t("import.instruction.title")}
@@ -100,7 +106,7 @@ const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
     >
       {step}
     </Flex>
-    <Box pt={0.5}>{text}</Box>
+    <Box padT="xs">{text}</Box>
   </Flex>
 );
 

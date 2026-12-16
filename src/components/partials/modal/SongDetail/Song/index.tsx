@@ -77,7 +77,7 @@ function SongTab({
       </Box>
     );
   return (
-    <Flex direction="col" gap={4} px={2} py={4}>
+    <Flex direction="col" gap={4} padX="sm" padY="lg">
       <Flex asChild direction="col" gap={4}>
         <Tabs value={tab} onValueChange={setTab}>
           <AppTabsGroup visual="flat" tabs={TABS} />

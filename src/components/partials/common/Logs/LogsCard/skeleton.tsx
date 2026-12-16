@@ -66,40 +66,42 @@ export const LogsGroupSkeleton = () => {
         </Box>
       </Flex>
 
-      <Surface padding="lg" ml={{ md: 8 }}>
-        <Flex
-          direction={{ base: "col", sm: "row" }}
-          gap={4}
-          align={{ sm: "center" }}
-          justify={{ sm: "between" }}
-        >
-          <Flex gap={8}>
-            <Flex direction="col" gap={2}>
-              <Box asChild h={2.5} w={12}>
-                <Skeleton />
-              </Box>
-              <Box asChild h={5} w={24}>
-                <Skeleton />
-              </Box>
+      <Flex direction="col" gap={4} padL={{ md: "2xl" }}>
+        <Surface padding="lg">
+          <Flex
+            direction={{ base: "col", sm: "row" }}
+            gap={4}
+            align={{ sm: "center" }}
+            justify={{ sm: "between" }}
+          >
+            <Flex gap={8}>
+              <Flex direction="col" gap={2}>
+                <Box asChild h={2.5} w={12}>
+                  <Skeleton />
+                </Box>
+                <Box asChild h={5} w={24}>
+                  <Skeleton />
+                </Box>
+              </Flex>
+              <Flex direction="col" gap={2}>
+                <Box asChild h={2.5} w={12}>
+                  <Skeleton />
+                </Box>
+                <Box asChild h={5} w={20}>
+                  <Skeleton />
+                </Box>
+              </Flex>
             </Flex>
-            <Flex direction="col" gap={2}>
-              <Box asChild h={2.5} w={12}>
-                <Skeleton />
-              </Box>
-              <Box asChild h={5} w={20}>
-                <Skeleton />
-              </Box>
-            </Flex>
+            <Box asChild display={{ base: "hidden", sm: "block" }} h={9} w={32}>
+              <Skeleton />
+            </Box>
           </Flex>
-          <Box asChild display={{ base: "hidden", sm: "block" }} h={9} w={32}>
-            <Skeleton />
-          </Box>
-        </Flex>
-      </Surface>
+        </Surface>
 
-      <Flex direction="col" gap={3} ml={{ md: 8 }}>
-        <LogsCardSkeleton />
-        <LogsCardSkeleton />
+        <Flex direction="col" gap={3}>
+          <LogsCardSkeleton />
+          <LogsCardSkeleton />
+        </Flex>
       </Flex>
     </Flex>
   );

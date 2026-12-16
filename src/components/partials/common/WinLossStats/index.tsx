@@ -137,7 +137,7 @@ const WinLossHistoryChart = ({
     );
 
   return (
-    <Flex mt={3} direction="col" gap={2}>
+    <Flex direction="col" gap={2}>
       <Flex align="center" gap={3}>
         <Flex align="center" gap={1}>
           <Swatch paint="danger" shape="bar" h={2} w={2} />
@@ -371,7 +371,7 @@ const WinLossStats = ({
               </Swatch>
 
               <>
-                <Flex mt={3} justify="center">
+                <Flex justify="center">
                   <Surface
                     display="flex"
                     padding="xs"

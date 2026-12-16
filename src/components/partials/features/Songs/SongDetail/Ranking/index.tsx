@@ -67,7 +67,7 @@ function RankingTab({ songId }: RankingTabProps) {
   }, [data, songId, version]);
 
   return (
-    <Flex direction="col" gap={3} mt={2}>
+    <Flex direction="col" gap={3}>
       <RankingVersionSelector
         version={version}
         onChange={handleVersionChange}

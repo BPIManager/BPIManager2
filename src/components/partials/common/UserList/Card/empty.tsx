@@ -24,7 +24,7 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
       borderStyle="dashed"
       borderColor="bpim-border"
       bg="bpim-bg/20"
-      py={10}
+      padY="2xl"
     >
       <Box as={SearchX} h={12} w={12} tone="subtle" />
       <Flex direction="col" align="center" gap={1} textAlign="center">

@@ -64,7 +64,7 @@ export default function TransferUi() {
       description={
         <>
           {t("settings.transfer.desc")}
-          <Flex as="span" direction="col" gap={0.5} pt={1} tone="warning">
+          <Flex as="span" direction="col" gap={0.5} padT="xs" tone="warning">
             <span>{t("settings.transfer.warning1")}</span>
             <span>{t("settings.transfer.warning2")}</span>
           </Flex>

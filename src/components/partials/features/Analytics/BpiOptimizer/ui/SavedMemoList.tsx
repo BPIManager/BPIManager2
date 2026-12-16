@@ -97,7 +97,7 @@ const SavedMemoList = ({
             textStyle="body"
             tone="subtle"
             textAlign="center"
-            py={8}
+            padY="2xl"
             border
             borderStyle="dashed"
             borderColor="bpim-border"
@@ -120,7 +120,7 @@ const SavedMemoList = ({
             border
             borderColor="bpim-border"
             bg="bpim-bg"
-            p={3}
+            pad="md"
             transition="colors"
             _hover={{ borderColor: "bpim-primary/40" }}
           >

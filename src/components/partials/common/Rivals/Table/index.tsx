@@ -56,8 +56,8 @@ const SubTabBar = ({
             align="center"
             gap={1.5}
             rounded="lg"
-            px={3}
-            py={1.5}
+            padX="md"
+            padY="sm"
             textStyle="bodyStrong"
             tone={subTab === tab ? "primary" : "muted"}
             transition="colors"
@@ -160,7 +160,7 @@ const RivalSongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <Box p={4}>
+        <Box pad="lg">
           <NoDataAlert />
         </Box>
       )}
@@ -169,7 +169,7 @@ const RivalSongsTable = ({
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <Flex w="full" p={2} direction="col">
+          <Flex w="full" pad="sm" direction="col">
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (

@@ -30,13 +30,11 @@ import TopRankersList from "./List";
 import { areasInVersion, summarizeByArea } from "./summary";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-
-const sectionClass =
-  "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
 
 const TopRankersContent = ({
   userId,
@@ -79,7 +77,7 @@ const TopRankersContent = ({
 
   if (isLoading) {
     return (
-      <Flex justify="center" py={12}>
+      <Flex justify="center" padY="3xl">
         <LoadingSpinner />
       </Flex>
     );
@@ -88,24 +86,19 @@ const TopRankersContent = ({
 
   if (!summary.hasIidxId) {
     return (
-      <Text
-        as="p"
-        textAlign="center"
-        textStyle="lead"
-        tone="muted"
-        className={sectionClass}
-      >
-        {t("topRankers.noIidxId")}
-      </Text>
+      <DashCard padding="lg">
+        <Text as="p" textAlign="center" textStyle="lead" tone="muted">
+          {t("topRankers.noIidxId")}
+        </Text>
+      </DashCard>
     );
   }
 
   return (
     <Flex direction="col" gap={4}>
-      <section className={sectionClass}>
+      <DashCard as="section" padding="lg" gap={3}>
         <Flex
           as="h2"
-          mb={3}
           align="center"
           gap={1.5}
           textStyle="heading"
@@ -160,15 +153,9 @@ const TopRankersContent = ({
             listRef.current?.scrollIntoView({ behavior: "smooth" });
           }}
         />
-      </section>
+      </DashCard>
 
-      <Flex
-        as="section"
-        ref={listRef}
-        direction="col"
-        gap={4}
-        className={sectionClass}
-      >
+      <DashCard as="section" ref={listRef} padding="lg" gap={4}>
         <Grid cols={{ base: 1, sm: 2 }} gap={3}>
           <Flex minW={0} direction="col" gap={1}>
             <Text as="label" textStyle="label" tone="muted">
@@ -219,7 +206,7 @@ const TopRankersContent = ({
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}
-      </Flex>
+      </DashCard>
     </Flex>
   );
 };

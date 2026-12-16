@@ -58,7 +58,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                 w={70}
                 borderRColor="bpim-border"
                 bg="bpim-surface"
-                p={0}
+                pad="none"
               >
                 <SheetContent side="left">
                   <SidebarContent

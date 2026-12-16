@@ -190,8 +190,8 @@ const SummaryTable = ({
                   <tr>
                     <Box
                       asChild
-                      py={2}
-                      pr={3}
+                      padY="sm"
+                      padR="md"
                       textAlign="left"
                       textStyle="strong"
                     >
@@ -199,14 +199,14 @@ const SummaryTable = ({
                     </Box>
                     <Box
                       asChild
-                      py={2}
-                      pr={3}
+                      padY="sm"
+                      padR="md"
                       textAlign="right"
                       textStyle="strong"
                     >
                       <th>{t("topRankers.summary.total")}</th>
                     </Box>
-                    <Box asChild py={2} textAlign="right" textStyle="strong">
+                    <Box asChild padY="sm" textAlign="right" textStyle="strong">
                       <th>{t("topRankers.summary.bestVersion")}</th>
                     </Box>
                     <Box asChild w={6}>
@@ -237,14 +237,14 @@ const SummaryTable = ({
                         >
                           <Box
                             asChild
-                            py={2}
-                            pr={3}
+                            padY="sm"
+                            padR="md"
                             textStyle="strong"
                             tone="default"
                           >
                             <td>{getTopRankerAreaName(row.areaId)}</td>
                           </Box>
-                          <Box asChild py={2} pr={3}>
+                          <Box asChild padY="sm" padR="md">
                             <td>
                               <Flex
                                 align="center"
@@ -277,7 +277,7 @@ const SummaryTable = ({
                           </Box>
                           <Box
                             asChild
-                            py={2}
+                            padY="sm"
                             textAlign="right"
                             numeric
                             tone="default"
@@ -290,7 +290,7 @@ const SummaryTable = ({
                               </Text>
                             </td>
                           </Box>
-                          <Box asChild py={2} pl={2}>
+                          <Box asChild padY="sm" padL="sm">
                             <td>
                               <Box
                                 as={ChevronDown}
@@ -313,7 +313,7 @@ const SummaryTable = ({
                           bg="bpim-surface"
                         >
                           <tr>
-                            <Box asChild p={3}>
+                            <Box asChild pad="md">
                               <td colSpan={4}>
                                 <Flex direction="col" gap={2}>
                                   {TOP_RANKER_VERSIONS.map((v) => {
@@ -338,8 +338,7 @@ const SummaryTable = ({
                                             ? "bpim-primary"
                                             : "transparent"
                                         }
-                                        px={2}
-                                        py={1.5}
+                                        pad="sm"
                                         numeric
                                         transition="colors"
                                         duration={200}

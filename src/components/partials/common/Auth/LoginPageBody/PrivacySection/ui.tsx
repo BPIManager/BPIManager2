@@ -23,7 +23,7 @@ const PrivacyStatusCard = ({
     gap={3}
     rounded="lg"
     border
-    p={3}
+    pad="md"
     transition="all"
     borderColor={active ? "bpim-primary/40" : "bpim-border"}
     bg={active ? "bpim-primary/5" : "bpim-surface/50"}

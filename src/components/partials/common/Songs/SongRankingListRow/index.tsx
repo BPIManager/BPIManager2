@@ -35,8 +35,9 @@ export function SongRankingTableHeader({
       borderB
       borderColor="bpim-border"
       bg="bpim-surface-2"
-      px={3}
-      py={2}
+      padX="md"
+      padY="sm"
+      gapX={2}
       cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
     >
       <Text textStyle="label" tone="muted">
@@ -45,7 +46,7 @@ export function SongRankingTableHeader({
       <Text textStyle="label" tone="muted">
         Player
       </Text>
-      <Text mr={2} textAlign="right" textStyle="label" tone="muted">
+      <Text textAlign="right" textStyle="label" tone="muted">
         {rateLabel}
       </Text>
       {showDiff && (
@@ -97,8 +98,9 @@ export function SongRankingListRow({
       align="center"
       borderB
       borderColor="bpim-border"
-      px={3}
+      padX="md"
       transition="colors"
+      gapX={2}
       cols={showDiff ? "[40px_1fr_auto_52px]" : "[40px_1fr_auto]"}
       bg={
         isSelf
@@ -201,7 +203,7 @@ export function SongRankingListRow({
         </Box>
       </Flex>
 
-      <Flex mr={2} direction="col" align="end" gap={0.5}>
+      <Flex direction="col" align="end" gap={0.5}>
         <Text textStyle="bodyStrong" numeric tone="default">
           {row.exScore ?? 0}
         </Text>

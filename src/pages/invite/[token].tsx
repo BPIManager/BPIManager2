@@ -70,7 +70,7 @@ export default function InvitePage() {
           align="center"
           justify="center"
           gap={2}
-          p={6}
+          pad="xl"
           textAlign="center"
         >
           <Text as="p" textStyle="lead" tone="muted">
@@ -97,7 +97,7 @@ export default function InvitePage() {
             align="center"
             justify="center"
             gap={2}
-            p={6}
+            pad="xl"
             textAlign="center"
           >
             <Text as="p" textStyle="lead" tone="muted">

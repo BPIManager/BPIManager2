@@ -161,12 +161,18 @@ export const SongSearchStep = ({
         overflowY="auto"
       >
         {isLoading && (
-          <Flex align="center" justify="center" py={8}>
+          <Flex align="center" justify="center" padY="2xl">
             <InlineSpinner icon={CircleDashed} tone="muted" />
           </Flex>
         )}
         {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (
-          <Text as="p" py={8} textAlign="center" textStyle="body" tone="subtle">
+          <Text
+            as="p"
+            padY="2xl"
+            textAlign="center"
+            textStyle="body"
+            tone="subtle"
+          >
             {t("optimizer.customGoal.noResults")}
           </Text>
         )}

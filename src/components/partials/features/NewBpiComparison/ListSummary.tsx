@@ -171,9 +171,7 @@ export default function ListSummary({ rows }: Props) {
       </Grid>
 
       <DashCard gap={4}>
-        <Box asChild>
-          <CardHeader title={t("newBpi.listSummary.deltaHistogram")} />
-        </Box>
+        <CardHeader title={t("newBpi.listSummary.deltaHistogram")} />
         {deltaBuckets.length > 0 ? (
           <ResponsiveContainer width="100%" height={220}>
             <BarChart

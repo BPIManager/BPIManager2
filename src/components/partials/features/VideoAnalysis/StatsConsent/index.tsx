@@ -42,7 +42,7 @@ export function StatsConsentDialog({ open, onAnswer }: DialogProps) {
         listStyle="disc"
         direction="col"
         gap={2}
-        pl={5}
+        padL="lg"
         textStyle="lead"
       >
         {POINTS.map((p) => (

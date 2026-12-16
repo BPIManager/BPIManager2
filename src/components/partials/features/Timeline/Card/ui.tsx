@@ -27,7 +27,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
 
   return (
     <Box
-      p={3}
+      pad="md"
       borderB
       transition="all"
       duration={200}
@@ -80,7 +80,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                   <Box
                     asChild
                     h={4}
-                    px={1.5}
+                    padX="sm"
                     textStyle="caption"
                     rounded="full"
                     gap={1}
@@ -95,7 +95,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                   <Box
                     asChild
                     h={4}
-                    px={1.5}
+                    padX="sm"
                     textStyle="caption"
                     tone="default"
                     rounded="full"
@@ -127,8 +127,8 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                   {entry.title}
                 </Text>
                 <Text
-                  px={1.5}
-                  py={0.5}
+                  padX="sm"
+                  padY="xs"
                   rounded="sm"
                   textStyle="label"
                   tone="default"
@@ -228,7 +228,7 @@ const ComparisonRow = ({
             justify="center"
             h={3.5}
             minW={9.5}
-            px={1}
+            padX="xs"
             rounded="sm"
             textStyle="label"
             tone={(diff ?? 0) >= 0 ? "success" : "danger"}

@@ -196,7 +196,7 @@ function IidxTowerComparisonCard({
         </Flex>
 
         {chartData.length > 0 && (
-          <Box h={64} mx={-3}>
+          <Box h={64}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}

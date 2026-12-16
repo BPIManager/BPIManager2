@@ -53,7 +53,7 @@ function BpiChangeNotice() {
   };
 
   return (
-    <Box asChild pr={10}>
+    <Box asChild padR="2xl">
       <Alert variant="info">
         <Megaphone />
         <AlertTitle>{t("dashboard.bpiChangeNotice.title")}</AlertTitle>

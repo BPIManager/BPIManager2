@@ -18,7 +18,6 @@ import {
 import { clickableProps } from "@/utils/common/clickableProps";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -102,19 +101,17 @@ const RadarSection = ({
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader
-          title={t("dashboard.radar.title")}
-          actions={
-            isRivalMode && (
-              <RivalLegend
-                myName={t("dashboard.radar.me")}
-                rivalName={effectiveRivalName}
-              />
-            )
-          }
-        />
-      </Box>
+      <CardHeader
+        title={t("dashboard.radar.title")}
+        actions={
+          isRivalMode && (
+            <RivalLegend
+              myName={t("dashboard.radar.me")}
+              rivalName={effectiveRivalName}
+            />
+          )
+        }
+      />
 
       <Grid cols={{ base: 1, md: 2 }} gap={8} align="center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
@@ -136,7 +133,7 @@ const RadarSection = ({
                 }
                 align="center"
                 justify="between"
-                p={2.5}
+                pad="sm"
                 rounded="md"
                 bg="bpim-surface-2/60"
                 border

@@ -14,14 +14,14 @@ const UserRecommendationCardSkeleton = () => {
       border
       borderColor="bpim-border"
       bg="bpim-bg/40"
-      p={{ base: 3, md: 5 }}
+      pad={{ base: "md", md: "lg" }}
     >
       <Flex
         flex={1}
         direction="col"
         justify="start"
         gap={{ base: 3, md: 4 }}
-        py={1}
+        padY="xs"
       >
         <Flex w="full" align="center" gap={3}>
           <Box asChild h={{ base: 10, md: 12 }} w={{ base: 10, md: 12 }}>

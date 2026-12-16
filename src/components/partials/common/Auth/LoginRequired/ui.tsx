@@ -117,7 +117,7 @@ export const LoginRequiredBox = () => {
       align="center"
       justify="center"
       overflowY="auto"
-      p={4}
+      pad="lg"
     >
       <Box asChild w="full" maxW="sm">
         <LoginRequiredCard />

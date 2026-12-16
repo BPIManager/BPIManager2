@@ -18,7 +18,6 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
     <Surface
       display="flex"
       padding="xl"
-      mt={4}
       direction="col"
       align="center"
       gap={4}

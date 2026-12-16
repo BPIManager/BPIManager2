@@ -55,7 +55,7 @@ const BatchTotalBpiCard = ({
         <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
           <Box
             rounded="xl"
-            p={3}
+            pad="md"
             shrink={0}
             className={cn(bpiBgClass, bpiColorClass)}
           >
@@ -83,8 +83,8 @@ const BatchTotalBpiCard = ({
               align="center"
               gap={1}
               rounded="full"
-              px={2}
-              py={0.5}
+              padX="sm"
+              padY="xs"
               className={cn(bpiBgClass, bpiColorClass)}
             >
               <Box asChild h={3} w={3}>

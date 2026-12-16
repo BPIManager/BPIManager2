@@ -244,7 +244,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
 
   if (isLoading) {
     return (
-      <Flex mt={2} direction="col" gap={1.5}>
+      <Flex direction="col" gap={1.5}>
         {Array.from({ length: 10 }).map((_, i) => (
           <Box asChild key={i} h={12} w="full">
             <Skeleton shape="control" />
@@ -319,7 +319,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
           </Flex>
         </Flex>
 
-        <Flex align="center" gap={3} px={3} py={1}>
+        <Flex align="center" gap={3} padX="md" padY="xs">
           <Box minW={0} flex={1}>
             <Text textStyle="label" tone="muted">
               {t("songRankingList.colTitle")}

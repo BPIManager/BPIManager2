@@ -94,7 +94,7 @@ export default function ResultBrowser({ result }: Props) {
           </Text>
           <Flex wrap="wrap" align="center" gap={2}>
             <ColorLegend />
-            <Flex align="center" gap={2} px={2}>
+            <Flex align="center" gap={2} padX="sm">
               <Switch
                 id="played-layout"
                 checked={played}

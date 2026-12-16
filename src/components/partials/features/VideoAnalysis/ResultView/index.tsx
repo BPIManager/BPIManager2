@@ -22,6 +22,7 @@ import ResultBrowser from "../ResultBrowser";
 import SongHeader from "../SongHeader";
 import TallySection from "../TallySection";
 import Box from "@/components/ui/complex/layout/box/box";
+import StickyActionBar from "@/components/ui/complex/layout/sticky-action-bar/sticky-action-bar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -74,7 +75,7 @@ export default function ResultView({
       target: `動画分析 ${window.location.href} (${song.title} ${difficulty} / ${file.name})`,
     });
   return (
-    <>
+    <Flex direction="col" gap={6}>
       <Flex direction="col" gap={8}>
         <SongHeader
           result={result}
@@ -84,7 +85,7 @@ export default function ResultView({
         />
         <JudgeSummary analysis={result.analysis} />
         <ResultBrowser result={result} />
-        <Box asChild rounded="xl" border borderColor="bpim-border" px={4}>
+        <Box asChild rounded="xl" border borderColor="bpim-border" padX="lg">
           <Accordion type="single" collapsible>
             <AccordionItem value="tally">
               <Box asChild textStyle="heading">
@@ -93,7 +94,7 @@ export default function ResultView({
                 </AccordionTrigger>
               </Box>
               <AccordionContent>
-                <Box pb={4}>
+                <Box padB="lg">
                   <TallySection result={result} />
                 </Box>
               </AccordionContent>
@@ -102,22 +103,7 @@ export default function ResultView({
         </Box>
         {notes}
       </Flex>
-      {/* ページはこの外側の領域がスクロールするので、fixed ではなく sticky で下に留める（左のメニューにかぶらない） */}
-      <Box
-        position="sticky"
-        bottom={0}
-        z={30}
-        mx={{ base: -3, md: -8, lg: -16 }}
-        mb={-4}
-        mt={6}
-        borderT
-        borderColor="bpim-border"
-        bg="bpim-surface/95"
-        px={{ base: 3, md: 8, lg: 16 }}
-        py={3}
-        pb="[max(0.75rem,env(safe-area-inset-bottom))]"
-        backdropBlur
-      >
+      <StickyActionBar>
         <Flex wrap="wrap" align="center" justify="end" gap={2}>
           {shareText && (
             <Text as="p" mr="auto" textStyle="body" tone="muted" role="status">
@@ -139,7 +125,7 @@ export default function ResultView({
             result={result}
           />
         </Flex>
-      </Box>
-    </>
+      </StickyActionBar>
+    </Flex>
   );
 }

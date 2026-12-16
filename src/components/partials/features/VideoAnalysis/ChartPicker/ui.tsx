@@ -109,8 +109,8 @@ export default function ChartPickerView({
                     onClick={() => onChart(difficulty, level)}
                     rounded="lg"
                     border
-                    px={3}
-                    py={1.5}
+                    padX="md"
+                    padY="sm"
                     textStyle="heading"
                     transition="opacity"
                     _hover={{ opacity: 80 }}

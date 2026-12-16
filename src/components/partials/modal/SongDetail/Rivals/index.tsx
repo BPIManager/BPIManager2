@@ -88,34 +88,30 @@ export default function RivalsRanking({
           ]}
         />
 
-        <Box asChild mt={4}>
-          <TabsContent value="rivals">
-            <RivalRankingBody
-              songId={song.songId}
-              version={version}
-              myScore={myScore}
-              song={song}
-              notes={notes}
-              onNavigate={handleNavigate}
-              highlightUserId={highlightUserId}
-              compareTargets={compareTargets}
-            />
-          </TabsContent>
-        </Box>
+        <TabsContent value="rivals">
+          <RivalRankingBody
+            songId={song.songId}
+            version={version}
+            myScore={myScore}
+            song={song}
+            notes={notes}
+            onNavigate={handleNavigate}
+            highlightUserId={highlightUserId}
+            compareTargets={compareTargets}
+          />
+        </TabsContent>
 
-        <Box asChild mt={4}>
-          <TabsContent value="global">
-            <GlobalRankingBody
-              songId={song.songId}
-              version={version}
-              notes={notes}
-              onNavigate={handleNavigate}
-              highlightUserId={highlightUserId}
-              compareTargets={compareTargets}
-              song={song}
-            />
-          </TabsContent>
-        </Box>
+        <TabsContent value="global">
+          <GlobalRankingBody
+            songId={song.songId}
+            version={version}
+            notes={notes}
+            onNavigate={handleNavigate}
+            highlightUserId={highlightUserId}
+            compareTargets={compareTargets}
+            song={song}
+          />
+        </TabsContent>
       </Tabs>
 
       {selectedUserId && (

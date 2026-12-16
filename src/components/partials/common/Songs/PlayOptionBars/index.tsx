@@ -50,7 +50,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               align="center"
               gap={2}
               rounded="md"
-              py={1}
+              padY="xs"
               textAlign="left"
               transition="colors"
               _enabledHover={{ bg: "bpim-surface-2" }}
@@ -103,8 +103,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               justify="end"
               gap={0.5}
               rounded
-              px={1}
-              py={0.5}
+              pad="xs"
               transition="colors"
               tone={r.myVote ? "success" : "muted"}
               _disabled={{ cursor: "not-allowed", opacity: 40 }}

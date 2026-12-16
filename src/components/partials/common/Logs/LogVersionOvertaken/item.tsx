@@ -37,7 +37,7 @@ const VersionOvertakeRankItem = ({
     <Flex
       {...clickableProps(onClick)}
       w="full"
-      p={4}
+      pad="lg"
       cursor="pointer"
       transition="colors"
       direction="col"
@@ -65,7 +65,7 @@ const VersionOvertakeRankItem = ({
             </Text>
             {isNew && (
               <Text
-                px={1}
+                padX="xs"
                 textStyle="label"
                 tone="onAccent"
                 bg="purple-600"
@@ -98,7 +98,7 @@ const VersionOvertakeRankItem = ({
             justify="center"
             rounded="sm"
             bg="bpim-primary"
-            px={2}
+            padX="sm"
             textStyle="bodyStrong"
             tone="default"
           >
@@ -110,15 +110,20 @@ const VersionOvertakeRankItem = ({
       <Flex
         direction="col"
         gap={1}
-        pl={3}
-        py={2}
+        padL="md"
+        padY="sm"
         borderL={2}
         borderColor="yellow-600/50"
         bg="yellow-950/10"
         roundedR="sm"
       >
         {sortedRows.map((v) => (
-          <Flex key={v.targetVersion} align="center" justify="between" pr={2}>
+          <Flex
+            key={v.targetVersion}
+            align="center"
+            justify="between"
+            padR="sm"
+          >
             <Text textStyle="bodyStrong" tone="default">
               {v.targetVersionLabel}
             </Text>

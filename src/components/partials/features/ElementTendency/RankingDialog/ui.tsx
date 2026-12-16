@@ -182,7 +182,7 @@ export function RankingPanel({
           borderB
           borderColor="bpim-border"
           bg="bpim-surface-2"
-          py={2}
+          padY="sm"
           textStyle="bodyStrong"
           tone="muted"
           className={ROW_GRID}

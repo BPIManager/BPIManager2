@@ -17,7 +17,7 @@ const OfficialArenaHistoryCardSkeleton = () => (
       <Skeleton />
     </Box>
     {[0, 1, 2].map((i) => (
-      <Flex direction="col" gap={2} key={i} mb={4}>
+      <Flex direction="col" gap={2} key={i}>
         <Box asChild h={3} w={20}>
           <Skeleton />
         </Box>

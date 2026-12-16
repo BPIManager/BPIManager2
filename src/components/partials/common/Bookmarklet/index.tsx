@@ -76,7 +76,6 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
   return (
     <Box
       asChild
-      mt={4}
       overflow="hidden"
       rounded="xl"
       border
@@ -89,8 +88,8 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
           <AccordionItem value="bookmarklet">
             <Box
               asChild
-              px={5}
-              py={2}
+              padX="lg"
+              padY="sm"
               textStyle="heading"
               tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
@@ -105,7 +104,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                 </Flex>
               </AccordionTrigger>
             </Box>
-            <Box asChild px={5} pb={5}>
+            <Box asChild padX="lg" padB="lg">
               <AccordionContent>
                 <Flex direction="col" gap={4}>
                   <Notice tone="warning">
@@ -162,7 +161,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                         >
                           {i + 1}
                         </Flex>
-                        <Box pt={0.5}>{text}</Box>
+                        <Box padT="xs">{text}</Box>
                       </Flex>
                     ))}
                   </Flex>
@@ -172,7 +171,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                     gap={4}
                     borderT
                     borderColor="bpim-border"
-                    pt={4}
+                    padT="lg"
                   >
                     <Flex direction="col" gap={2}>
                       <Text as="label" textStyle="label" tone="muted">
@@ -187,8 +186,8 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                           border
                           borderColor="bpim-border"
                           bg="bpim-surface"
-                          px={3}
-                          py={2}
+                          padX="md"
+                          padY="sm"
                           textStyle="body"
                           numeric
                           tone="muted"
@@ -265,8 +264,8 @@ const CopyCodeButton = () => {
       border
       borderColor="bpim-primary"
       bg="bpim-primary/10"
-      px={4}
-      py={2}
+      padX="lg"
+      padY="sm"
       textStyle="heading"
       tone="primary"
       transition="all"
@@ -300,8 +299,8 @@ const BookmarkletButton = () => {
       border
       borderColor="bpim-primary"
       bg="bpim-primary/10"
-      px={6}
-      py={3}
+      padX="xl"
+      padY="md"
       textStyle="heading"
       tone="primary"
       transition="all"

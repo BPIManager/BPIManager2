@@ -34,7 +34,7 @@ const TargetSection = ({
         <Box
           asChild
           h={4}
-          px={1}
+          padX="xs"
           textStyle="label"
           tone="default"
           borderStyle="none"
@@ -80,7 +80,7 @@ const AAATableTooltip = ({ item }: Props) => {
   const scoreRate = ((item.user.exScore / maxScore) * 100).toFixed(2);
 
   return (
-    <Flex minW={60} direction="col" gap={3} p={1} tone="default">
+    <Flex minW={60} direction="col" gap={3} pad="xs" tone="default">
       <div>
         <Text as="h4" textStyle="heading">
           {item.title}{" "}

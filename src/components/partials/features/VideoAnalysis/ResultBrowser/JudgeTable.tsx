@@ -47,8 +47,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     key={h}
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                     _first={{ textAlign: "left" }}
                     _last={{ whitespace: "nowrap" }}
@@ -77,8 +76,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textStyle="strong"
                   >
                     <td className={JUDGE_TEXT[judged.judge]}>
@@ -98,8 +96,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td
@@ -114,8 +111,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td>{note.index}</td>
@@ -124,8 +120,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td>{note.measure}</td>
@@ -134,8 +129,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td>{+(1 + note.pos / 32).toFixed(2)}</td>
@@ -144,8 +138,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td>
@@ -161,8 +154,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <td>{delta(judged.judge, judged.deltaMs)}</td>

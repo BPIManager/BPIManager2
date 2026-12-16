@@ -52,7 +52,7 @@ function LoginPanel() {
         <Text textStyle="title">{t("videoAnalysis.import.loginDesc")}</Text>
         <Text
           pointerEvents="none"
-          px={5}
+          padX="lg"
           className={buttonVariants({ size: "lg" })}
         >
           {t("videoAnalysis.import.login")}
@@ -102,7 +102,7 @@ function FilePanel({ onFile }: Props) {
       <Text textStyle="title">{t("videoAnalysis.import.drop")}</Text>
       <Text
         pointerEvents="none"
-        px={5}
+        padX="lg"
         className={buttonVariants({ size: "lg" })}
       >
         {t("videoAnalysis.import.title")}

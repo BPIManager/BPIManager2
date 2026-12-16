@@ -15,8 +15,8 @@ const TimelineHeader = () => {
       borderColor="bpim-border"
       bg="bpim-bg/80"
       backdropBlur="md"
-      px={3}
-      py={2}
+      padX="md"
+      padY="sm"
     >
       <Grid cols="[32px_1fr]" gap={3}>
         <Box w={8} />

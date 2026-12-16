@@ -25,8 +25,8 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
       gap={3}
       rounded="lg"
       border
-      px={3}
-      py={2.5}
+      padX="md"
+      padY="sm"
       transition="colors"
       borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
       bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}

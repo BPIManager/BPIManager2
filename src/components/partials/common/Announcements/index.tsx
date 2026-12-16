@@ -76,7 +76,7 @@ export default function AnnouncementBell() {
                 justify="center"
                 rounded="full"
                 bg="bpim-primary"
-                px={1}
+                padX="xs"
                 textStyle="label"
                 numeric
                 tone="default"
@@ -95,7 +95,7 @@ export default function AnnouncementBell() {
         overflow="hidden"
         borderColor="bpim-border"
         bg="bpim-surface-2"
-        p={0}
+        pad="none"
         shadow="2xl"
       >
         <PopoverContent align="end">
@@ -103,8 +103,8 @@ export default function AnnouncementBell() {
             borderB
             borderColor="bpim-border"
             bg="bpim-bg/50"
-            px={4}
-            py={3}
+            padX="lg"
+            padY="md"
             textStyle="heading"
             tone="default"
           >

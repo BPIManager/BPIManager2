@@ -382,7 +382,7 @@ export const BPIChart = ({
         </ResponsiveContainer>
       </Box>
       {legend.length > 0 && (
-        <Flex wrap="wrap" gapX={3} gapY={1} px={1}>
+        <Flex wrap="wrap" gapX={3} gapY={1} padX="xs">
           {legend.map((d) => (
             <Text key={d.label} textStyle="label" style={{ color: d.color }}>
               {d.tick} {d.name ?? d.label}

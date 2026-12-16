@@ -69,7 +69,7 @@ const BpiBoxHelpContent = () => {
             <Flex
               as="ul"
               listStyle="none"
-              pl={4}
+              padL="lg"
               mt={1}
               tone="muted"
               direction="col"

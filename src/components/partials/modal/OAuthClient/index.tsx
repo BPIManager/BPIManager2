@@ -46,7 +46,7 @@ export default function OAuthClientModal({ open, onOpenChange }: Props) {
       title={t("settings.oauthClient.title")}
       description={t("settings.oauthClient.desc")}
     >
-      <Box flex={1} overflowY="auto" p={6}>
+      <Box flex={1} overflowY="auto" pad="xl">
         <OAuthClientContent />
       </Box>
     </ResponsiveSheet>

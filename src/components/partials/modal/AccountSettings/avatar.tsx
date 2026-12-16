@@ -29,7 +29,7 @@ const AvatarSection = ({
 
   return (
     <>
-      <Flex align="center" gap={6} py={2}>
+      <Flex align="center" gap={6} padY="sm">
         <Box asChild h={18} w={18}>
           <Avatar frame="highlight">
             <Box asChild objectFit="cover">

@@ -196,7 +196,13 @@ export default function EmailLinkComplete() {
   };
 
   return (
-    <Flex minH="screen" align="center" justify="center" px={4} tone="default">
+    <Flex
+      minH="screen"
+      align="center"
+      justify="center"
+      padX="lg"
+      tone="default"
+    >
       <Flex
         asChild
         maxW="sm"

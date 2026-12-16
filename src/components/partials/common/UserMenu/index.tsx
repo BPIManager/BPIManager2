@@ -123,7 +123,12 @@ const UserMenu = () => {
           </Box>
         </PopoverTrigger>
 
-        <Box asChild p={0} overflow="hidden" w={view === "accounts" ? 64 : 52}>
+        <Box
+          asChild
+          pad="none"
+          overflow="hidden"
+          w={view === "accounts" ? 64 : 52}
+        >
           <PopoverContent align="end" sideOffset={8}>
             <Surface
               display="flex"
@@ -204,7 +209,7 @@ const UserMenu = () => {
                 onSwitched={() => setPopoverOpenAndResetView(false)}
               />
             ) : (
-              <Flex gap={1} direction="col" p={1}>
+              <Flex gap={1} direction="col" pad="xs">
                 {user?.userId && (
                   <MenuItem
                     label={t("nav.user.viewProfile")}
@@ -233,9 +238,7 @@ const UserMenu = () => {
                   onClick={() => setView("accounts")}
                 />
 
-                <Box asChild>
-                  <Separator />
-                </Box>
+                <Separator />
 
                 <MenuItem
                   label={t("nav.signOut")}

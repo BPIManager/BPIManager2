@@ -210,8 +210,7 @@ const IidxTowerCard = ({
                 gap={2}
                 rounded="lg"
                 bg="bpim-primary/10"
-                px={2}
-                py={2}
+                pad="sm"
                 textStyle="bodyStrong"
                 tone="primary"
                 transition="all"
@@ -260,7 +259,7 @@ const IidxTowerCard = ({
       </Flex>
 
       <Grid cols={2} gap={4} divideX divideColor="bpim-border">
-        <Box pr={2}>
+        <Box padR="sm">
           <StatHeader
             title={keyLabel}
             latestCount={latest.keyCount}
@@ -269,7 +268,7 @@ const IidxTowerCard = ({
             textColorClass="text-bpim-primary"
           />
         </Box>
-        <Box pl={4}>
+        <Box padL="lg">
           <StatHeader
             title={scratchLabel}
             latestCount={latest.scratchCount}
@@ -281,7 +280,7 @@ const IidxTowerCard = ({
       </Grid>
 
       {chartData.length > 0 && (
-        <Box h={48} mx={-3}>
+        <Box h={48}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
@@ -386,8 +385,8 @@ const IidxTowerCard = ({
           align="center"
           gap={1}
           rounded="full"
-          px={3}
-          py={1}
+          padX="md"
+          padY="xs"
           textStyle="caption"
           tone="default"
           transition="all"
@@ -407,13 +406,13 @@ const IidxTowerCard = ({
               <Box asChild textStyle="caption" tone="subtle">
                 <thead>
                   <tr>
-                    <Box asChild px={3} py={2}>
+                    <Box asChild padX="md" padY="sm">
                       <th>{t("dashboard.iidxTower.date")}</th>
                     </Box>
-                    <Box asChild px={3} py={2} textAlign="right">
+                    <Box asChild padX="md" padY="sm" textAlign="right">
                       <th>{t("dashboard.iidxTower.keyRank")}</th>
                     </Box>
-                    <Box asChild px={3} py={2} textAlign="right">
+                    <Box asChild padX="md" padY="sm" textAlign="right">
                       <th>{t("dashboard.iidxTower.scratchRank")}</th>
                     </Box>
                   </tr>
@@ -429,11 +428,11 @@ const IidxTowerCard = ({
                       _hover={{ bg: "white/5" }}
                     >
                       <tr>
-                        <Box asChild px={3} py={2} numeric tone="muted">
+                        <Box asChild padX="md" padY="sm" numeric tone="muted">
                           <td>{dayjs(day.playDate).format("MM/DD")}</td>
                         </Box>
 
-                        <Box asChild px={3} py={2} textAlign="right">
+                        <Box asChild padX="md" padY="sm" textAlign="right">
                           <td
                             style={getIntensityStyle(
                               day.keyCount,
@@ -457,7 +456,7 @@ const IidxTowerCard = ({
                           </td>
                         </Box>
 
-                        <Box asChild px={3} py={2} textAlign="right">
+                        <Box asChild padX="md" padY="sm" textAlign="right">
                           <td
                             style={getIntensityStyle(
                               day.scratchCount,
@@ -500,8 +499,8 @@ const IidxTowerCard = ({
             gap={1.5}
             rounded="lg"
             bg="bpim-surface-2"
-            px={3}
-            py={2}
+            padX="md"
+            padY="sm"
             textStyle="bodyStrong"
             tone="default"
             transition="all"
@@ -524,8 +523,8 @@ const IidxTowerCard = ({
             gap={1.5}
             rounded="lg"
             bg="bpim-surface-2"
-            px={3}
-            py={2}
+            padX="md"
+            padY="sm"
             textStyle="bodyStrong"
             tone="default"
             transition="all"

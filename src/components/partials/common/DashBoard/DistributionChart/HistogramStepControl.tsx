@@ -34,7 +34,7 @@ const HistogramStepControl = ({
           <ZoomOut />
         </Button>
       </Box>
-      <Text px={2} textStyle="bodyStrong" numeric tone="muted">
+      <Text padX="sm" textStyle="bodyStrong" numeric tone="muted">
         {step}
       </Text>
       <Box asChild roundedL="none" borderL>

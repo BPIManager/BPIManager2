@@ -48,7 +48,7 @@ const UserFollowCard = ({
           {user.userName}
           {!isMasked && !user.isPublic && <PrivateAccountBadge size="xs" />}
           {permission && (
-            <Box asChild h={4} px={1.5} textStyle="label">
+            <Box asChild h={4} padX="sm" textStyle="label">
               <Badge
                 variant={permission === "approved" ? "secondary" : "outline"}
               >

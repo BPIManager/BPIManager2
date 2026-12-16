@@ -50,7 +50,7 @@ export function PatternBadgeLabel({ badge }: { badge: PatternBadge }) {
   if (!badge) return null;
   const labelKey = BADGE_LABEL_KEY[badge];
   return (
-    <Box asChild textStyle="caption" px={1.5} py={0}>
+    <Box asChild textStyle="caption" padX="sm" padY="none">
       <Badge variant="outline" className={BADGE_CLASS[badge]}>
         {labelKey ? t(labelKey) : "R-RAN"}
       </Badge>
@@ -161,8 +161,8 @@ export function PatternListRow({
           onClick={() => handleVote("upvote")}
           align="center"
           gap={0.5}
-          px={1.5}
-          py={0.5}
+          padX="sm"
+          padY="xs"
           rounded
           transition="colors"
           tone={item.myVote === "upvote" ? "success" : "muted"}
@@ -178,8 +178,8 @@ export function PatternListRow({
           onClick={() => handleVote("downvote")}
           align="center"
           gap={0.5}
-          px={1.5}
-          py={0.5}
+          padX="sm"
+          padY="xs"
           rounded
           transition="colors"
           tone={item.myVote === "downvote" ? "danger" : "muted"}
@@ -341,8 +341,8 @@ export function ChartButton({ onClick }: { onClick: () => void }) {
       rounded="md"
       border
       borderColor="bpim-border"
-      px={2}
-      py={0.5}
+      padX="sm"
+      padY="xs"
       textStyle="bodyStrong"
       tone="muted"
       transition="colors"
@@ -360,13 +360,13 @@ export function PatternTableHeader({ focusLabel }: { focusLabel: string }) {
     <Flex
       align="center"
       gap={2}
-      px={3}
+      padX="md"
+      padY="sm"
       textStyle="caption"
       tone="muted"
       borderB
       borderColor="bpim-border"
       bg="bpim-surface-2"
-      py={2}
     >
       <Text w={7} shrink={0} textAlign="right">
         #

@@ -78,8 +78,8 @@ function StatButton({
       gap={2}
       rounded="lg"
       bg="bpim-surface-2"
-      px={3}
-      py={2}
+      padX="md"
+      padY="sm"
       textAlign="left"
       transition="colors"
       _hover={{ bg: "bpim-overlay" }}
@@ -132,7 +132,7 @@ function TendencyDetailView({
             align="center"
             gap={4}
             roundedT="2xl"
-            p={4}
+            pad="lg"
             textAlign="left"
             transition="colors"
             roundedL={{ "@3xl": "2xl" }}
@@ -170,7 +170,7 @@ function TendencyDetailView({
             gap={4}
             borderT={{ base: true, "@3xl": 0 }}
             borderColor="bpim-border"
-            p={4}
+            pad="lg"
             borderL={{ "@3xl": true }}
             px={{ "@3xl": 6 }}
           >
@@ -188,7 +188,7 @@ function TendencyDetailView({
                 <RankText rank={rank} total={total} />
               </StatButton>
             )}
-            <Box px={3}>
+            <Box padX="md">
               <Stat label="プレー済み">
                 {playedCount}/{songCount}曲
               </Stat>

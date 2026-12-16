@@ -111,7 +111,7 @@ const ScoreBox = ({
       position="relative"
       direction="col"
       justify="center"
-      px={5}
+      padX="lg"
       bg={isRival ? "bpim-bg/40" : undefined}
       align={isRival ? "start" : "end"}
     >
@@ -239,7 +239,7 @@ const RivalSongItem = ({
         align="stretch"
         style={{ gridTemplateColumns: desktopCols }}
       >
-        <Flex align="center" px={4} minW={0}>
+        <Flex align="center" padX="lg" minW={0}>
           <SongInfo song={song} />
         </Flex>
         <ScoreBox
@@ -268,8 +268,8 @@ const RivalSongItem = ({
         display={{ base: "flex", lg: "hidden" }}
         direction="col"
         gap={0}
-        py={4}
-        px={3}
+        padX="md"
+        padY="lg"
       >
         <Box>
           <SongInfo song={song} />

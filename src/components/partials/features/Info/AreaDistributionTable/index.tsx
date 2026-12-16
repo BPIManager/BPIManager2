@@ -44,35 +44,33 @@ function AreaDistributionTable({
 
   return (
     <DashCard gap={3}>
-      <Box asChild>
-        <CardHeader
-          title={t("siteInfo.areaDist.title")}
-          actions={
-            <>
-              <Select
-                value={version}
-                onValueChange={(v) => {
-                  setVersion(v);
-                  setVisibleCount(PAGE_SIZE);
-                }}
-              >
-                <Box asChild h={7} w={28} textStyle="body">
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                </Box>
-                <SelectContent>
-                  {availableVersions.map((v) => (
-                    <Box asChild key={v.value} textStyle="body">
-                      <SelectItem value={v.value}>{v.label}</SelectItem>
-                    </Box>
-                  ))}
-                </SelectContent>
-              </Select>
-            </>
-          }
-        />
-      </Box>
+      <CardHeader
+        title={t("siteInfo.areaDist.title")}
+        actions={
+          <>
+            <Select
+              value={version}
+              onValueChange={(v) => {
+                setVersion(v);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              <Box asChild h={7} w={28} textStyle="body">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                {availableVersions.map((v) => (
+                  <Box asChild key={v.value} textStyle="body">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        }
+      />
 
       <Flex direction="col" gap={1.5}>
         {visible.map((entry, i) => (

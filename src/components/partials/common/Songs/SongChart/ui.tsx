@@ -82,8 +82,8 @@ export function SelectedSections({
                 onClick={() => onMeasure(section.from)}
                 rounded="md"
                 bg="bpim-overlay"
-                px={2}
-                py={1}
+                padX="sm"
+                padY="xs"
                 textStyle="body"
                 numeric
                 tone="default"

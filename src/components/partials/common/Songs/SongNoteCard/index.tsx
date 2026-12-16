@@ -65,8 +65,8 @@ function SongNoteCard({
             self="start"
             rounded="md"
             bg="bpim-info/20"
-            px={2}
-            py={0.5}
+            padX="sm"
+            padY="xs"
             textStyle="bodyStrong"
             tone="info"
             transition="colors"
@@ -129,7 +129,7 @@ function SongNoteCard({
           align="center"
           justify="between"
           gap={2}
-          pt={1}
+          padT="xs"
           borderT
           borderColor="bpim-border/50"
         >
@@ -158,8 +158,8 @@ function SongNoteCard({
               align="center"
               gap={1}
               rounded="full"
-              px={2}
-              py={0.5}
+              padX="sm"
+              padY="xs"
               textStyle="bodyStrong"
               tone={note.upvoted ? "primary" : "muted"}
               transition="colors"

@@ -35,7 +35,7 @@ const ImportView = (props: Props) => {
           />
           <PageContainer>
             <Tabs defaultValue={defaultTab}>
-              <Box asChild mb={4} w={{ base: "full", sm: "auto" }}>
+              <Box asChild w={{ base: "full", sm: "auto" }}>
                 <TabsList>
                   <TabsTrigger value="score">
                     {t("import.tab.score")}

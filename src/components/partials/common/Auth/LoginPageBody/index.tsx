@@ -33,166 +33,147 @@ const LoginPageBody = ({
   const { t } = useTranslation();
 
   return (
-    <Box minH="screen" py={16} tone="default">
+    <Box minH="screen" padY="4xl" tone="default">
       <PageContainer>
-        {requiredMessage && (
-          <Surface
-            display="flex"
-            variant="accent"
-            padding="lg"
-            mb={10}
-            align="start"
-            gap={3}
-            tone="primary"
-          >
-            <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
-            <Text textStyle="heading">{requiredMessage}</Text>
-          </Surface>
-        )}
-        <Flex direction="col" align="center" gap={6} textAlign="center">
-          <Text as="h1" textStyle="hero" tone="default">
-            {t("login.title")}
-          </Text>
-          <Text as="p" maxW="2xl" textStyle="lead" tone="muted">
-            {t("login.subTitle")}
-          </Text>
-        </Flex>
+        <Flex direction="col" gap={8}>
+          {requiredMessage && (
+            <Surface
+              display="flex"
+              variant="accent"
+              padding="lg"
+              align="start"
+              gap={3}
+              tone="primary"
+            >
+              <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
+              <Text textStyle="heading">{requiredMessage}</Text>
+            </Surface>
+          )}
+          <Flex direction="col" align="center" gap={6} textAlign="center">
+            <Text as="h1" textStyle="hero" tone="default">
+              {t("login.title")}
+            </Text>
+            <Text as="p" maxW="2xl" textStyle="lead" tone="muted">
+              {t("login.subTitle")}
+            </Text>
+          </Flex>
 
-        <Box my={10}>
           <LoginSection />
-        </Box>
 
-        <Box asChild mb={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <BpiExplainSection />
+          <BpiExplainSection />
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.growth.tag")}
-          title={t("login.showcase.growth.title")}
-          visual={
-            <Flex direction="col" gap={4}>
-              <MockBpiHistoryChart />
-              <MockCurrentBpiCard />
-            </Flex>
-          }
-        >
-          {t("login.showcase.growth.desc1")
-            .split("<br />")
-            .map((text, i) => (
-              <p key={i}>{text}</p>
-            ))}
-          <p>{t("login.showcase.growth.desc2")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.growth.tag")}
+            title={t("login.showcase.growth.title")}
+            visual={
+              <Flex direction="col" gap={4}>
+                <MockBpiHistoryChart />
+                <MockCurrentBpiCard />
+              </Flex>
+            }
+          >
+            {t("login.showcase.growth.desc1")
+              .split("<br />")
+              .map((text, i) => (
+                <p key={i}>{text}</p>
+              ))}
+            <p>{t("login.showcase.growth.desc2")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.weakness.tag")}
-          title={t("login.showcase.weakness.title")}
-          flip
-          visual={
-            <Box
-              display={{ base: "flex", md: "grid" }}
-              direction="col"
-              gap={4}
-              cols={{ md: 2 }}
-            >
-              <MockRadarChart />
-              <MockBpmBars />
-            </Box>
-          }
-        >
-          <p>{t("login.showcase.weakness.desc1")}</p>
-          <p>{t("login.showcase.weakness.desc2")}</p>
-          <p>{t("login.showcase.weakness.desc3")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.weakness.tag")}
+            title={t("login.showcase.weakness.title")}
+            flip
+            visual={
+              <Box
+                display={{ base: "flex", md: "grid" }}
+                direction="col"
+                gap={4}
+                cols={{ md: 2 }}
+              >
+                <MockRadarChart />
+                <MockBpmBars />
+              </Box>
+            }
+          >
+            <p>{t("login.showcase.weakness.desc1")}</p>
+            <p>{t("login.showcase.weakness.desc2")}</p>
+            <p>{t("login.showcase.weakness.desc3")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.dist.tag")}
-          title={t("login.showcase.dist.title")}
-          visual={
-            <Box
-              display={{ base: "flex", md: "grid" }}
-              direction="col"
-              gap={4}
-              cols={{ md: 2 }}
-            >
-              <MockBpiDistribution />
-              <MockActivityCalendar />
-            </Box>
-          }
-        >
-          <p>{t("login.showcase.dist.desc1")}</p>
-          <p>{t("login.showcase.dist.desc2")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.dist.tag")}
+            title={t("login.showcase.dist.title")}
+            visual={
+              <Box
+                display={{ base: "flex", md: "grid" }}
+                direction="col"
+                gap={4}
+                cols={{ md: 2 }}
+              >
+                <MockBpiDistribution />
+                <MockActivityCalendar />
+              </Box>
+            }
+          >
+            <p>{t("login.showcase.dist.desc1")}</p>
+            <p>{t("login.showcase.dist.desc2")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.rivals.tag")}
-          title={t("login.showcase.rivals.title")}
-          flip
-          visual={<MockRivalBars />}
-        >
-          <p>{t("login.showcase.rivals.desc1")}</p>
-          <p>{t("login.showcase.rivals.desc2")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.rivals.tag")}
+            title={t("login.showcase.rivals.title")}
+            flip
+            visual={<MockRivalBars />}
+          >
+            <p>{t("login.showcase.rivals.desc1")}</p>
+            <p>{t("login.showcase.rivals.desc2")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.arena.tag")}
-          title={t("login.showcase.arena.title")}
-          visual={<MockArenaAverage />}
-        >
-          <p>{t("login.showcase.arena.desc1")}</p>
-          <p>{t("login.showcase.arena.desc2")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.arena.tag")}
+            title={t("login.showcase.arena.title")}
+            visual={<MockArenaAverage />}
+          >
+            <p>{t("login.showcase.arena.desc1")}</p>
+            <p>{t("login.showcase.arena.desc2")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <ShowcaseSection
-          tag={t("login.showcase.aaa.tag")}
-          title={t("login.showcase.aaa.title")}
-          flip
-          visual={<MockAaaTable />}
-        >
-          <p>{t("login.showcase.aaa.desc1")}</p>
-          <p>{t("login.showcase.aaa.desc2")}</p>
-        </ShowcaseSection>
+          <ShowcaseSection
+            tag={t("login.showcase.aaa.tag")}
+            title={t("login.showcase.aaa.title")}
+            flip
+            visual={<MockAaaTable />}
+          >
+            <p>{t("login.showcase.aaa.desc1")}</p>
+            <p>{t("login.showcase.aaa.desc2")}</p>
+          </ShowcaseSection>
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <AccessibleSection />
+          <AccessibleSection />
 
-        <Box asChild my={20}>
-          <Separator />
-        </Box>
+          <Separator spacing="page" />
 
-        <Grid cols={{ base: 1, md: 2 }} gap={8}>
-          <ApiSection />
-          <PrivacySection />
-        </Grid>
+          <Grid cols={{ base: 1, md: 2 }} gap={8}>
+            <ApiSection />
+            <PrivacySection />
+          </Grid>
+        </Flex>
       </PageContainer>
     </Box>
   );

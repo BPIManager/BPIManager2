@@ -52,29 +52,27 @@ function ArenaRankComparison({
 
   return (
     <DashCard gap={3}>
-      <Box asChild>
-        <CardHeader
-          title={t("siteInfo.arenaRank.title")}
-          actions={
-            <>
-              <Select value={version} onValueChange={setVersion}>
-                <Box asChild h={7} w={28} textStyle="body">
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                </Box>
-                <SelectContent>
-                  {versionsNonDisabledCollection.map((v) => (
-                    <Box asChild key={v.value} textStyle="body">
-                      <SelectItem value={v.value}>{v.label}</SelectItem>
-                    </Box>
-                  ))}
-                </SelectContent>
-              </Select>
-            </>
-          }
-        />
-      </Box>
+      <CardHeader
+        title={t("siteInfo.arenaRank.title")}
+        actions={
+          <>
+            <Select value={version} onValueChange={setVersion}>
+              <Box asChild h={7} w={28} textStyle="body">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <Box asChild key={v.value} textStyle="body">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        }
+      />
 
       {isError ? (
         <Text as="p" textStyle="body" tone="muted">
@@ -82,7 +80,7 @@ function ArenaRankComparison({
         </Text>
       ) : (
         <Flex direction="col" gap={2}>
-          <Grid cols="[48px_1fr_52px_52px_52px]" gapX={3} px={1}>
+          <Grid cols="[48px_1fr_52px_52px_52px]" gapX={3} padX="xs">
             <Text textStyle="label" tone="muted">
               {t("siteInfo.arenaCompare.rank")}
             </Text>
@@ -119,8 +117,8 @@ function ArenaRankComparison({
                   align="center"
                   justify="center"
                   rounded
-                  px={1.5}
-                  py={0.5}
+                  padX="sm"
+                  padY="xs"
                   textStyle="label"
                   style={{
                     backgroundColor: color.bg,

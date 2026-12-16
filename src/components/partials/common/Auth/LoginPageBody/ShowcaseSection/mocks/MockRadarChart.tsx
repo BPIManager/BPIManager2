@@ -20,20 +20,18 @@ export const MockRadarChart = () => {
 
   return (
     <DashCard gap={1}>
-      <Box asChild>
-        <CardHeader
-          title={t("login.showcase.weakness.radarTitle")}
-          actions={
-            <>
-              <RivalLegend
-                marker="line"
-                myName={t("login.showcase.weakness.me")}
-                rivalName={t("login.showcase.weakness.rival")}
-              />
-            </>
-          }
-        />
-      </Box>
+      <CardHeader
+        title={t("login.showcase.weakness.radarTitle")}
+        actions={
+          <>
+            <RivalLegend
+              marker="line"
+              myName={t("login.showcase.weakness.me")}
+              rivalName={t("login.showcase.weakness.rival")}
+            />
+          </>
+        }
+      />
       <Box h={55}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart

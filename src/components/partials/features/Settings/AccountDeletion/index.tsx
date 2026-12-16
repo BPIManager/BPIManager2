@@ -29,7 +29,6 @@ export default function AccountDeletionUi() {
         display="flex"
         variant="danger"
         padding="xl"
-        mt={4}
         direction={{ base: "col", md: "row" }}
         gap={6}
         align={{ md: "center" }}

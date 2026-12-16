@@ -68,7 +68,7 @@ const UserRecommendationCard = ({
       overflow="hidden"
       rounded="2xl"
       border
-      p={{ base: 3, md: 5 }}
+      pad={{ base: "md", md: "lg" }}
       textAlign="left"
       transition="all"
       duration={300}
@@ -105,7 +105,13 @@ const UserRecommendationCard = ({
         </Box>
       )}
 
-      <Flex flex={1} direction="col" gap={{ base: 2, md: 4 }} py={1} minW={0}>
+      <Flex
+        flex={1}
+        direction="col"
+        gap={{ base: 2, md: 4 }}
+        padY="xs"
+        minW={0}
+      >
         <Flex w="full" align="center" gap={{ base: 2, md: 3 }}>
           <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
             <Avatar frame="thick">
@@ -149,7 +155,7 @@ const UserRecommendationCard = ({
             <Flex
               align="center"
               gap={0.5}
-              pb={0.5}
+              padB="xs"
               tone={isTarget ? "warning" : "primary"}
             >
               {isTarget ? (

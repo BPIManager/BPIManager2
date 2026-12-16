@@ -138,7 +138,6 @@ const SongItem = ({
       {...clickableProps(onClick)}
       position="relative"
       w="full"
-      mb={2}
       cursor="pointer"
       transition="colors"
       duration={200}
@@ -159,7 +158,7 @@ const SongItem = ({
       />
 
       <Grid cols="[1fr_auto]">
-        <Flex align="center" pl={4} pr={3} py={2} minW={0}>
+        <Flex align="center" padL="lg" padR="md" padY="sm" minW={0}>
           <Flex direction="col" gap={0.5} w="full">
             <Text as="h3" textStyle="heading" tone="default" truncate>
               {song.title}
@@ -205,7 +204,12 @@ const SongItem = ({
           </Flex>
         </Flex>
 
-        <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
+        <Flex
+          align="center"
+          bg="bpim-bg/30"
+          pad={{ base: "sm", lg: "lg" }}
+          shrink={0}
+        >
           <Flex align="end" gap={3} numeric>
             <Flex gap={0.5} direction="col" align="end" minW={12}>
               <Text textStyle="caption" tone="muted">
@@ -296,7 +300,7 @@ const SongList = ({
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
   return (
-    <Flex container w="full" p={2} direction="col" ref={listRef}>
+    <Flex container w="full" pad="sm" direction="col" gap={2} ref={listRef}>
       {songs.map((song) => (
         <SongItem
           key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}

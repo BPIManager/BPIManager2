@@ -102,7 +102,7 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
   return (
     <Flex direction="col" gap={3}>
       {autoAdjustmentNote && (
-        <Box asChild p={3}>
+        <Box asChild pad="md">
           <Notice tone="primary">
             <Text as="p" tone="primary">
               {autoAdjustmentNote}

@@ -90,12 +90,12 @@ const ApiSection = () => {
           </Text>
         </Flex>
 
-        <Text as="p" px={1} textStyle="caption" tone="muted">
+        <Text as="p" padX="xs" textStyle="caption" tone="muted">
           {t("login.api.note")}
         </Text>
       </Surface>
 
-      <Box pt={2}>
+      <Box padT="sm">
         <Flex
           as="a"
           inline
@@ -110,8 +110,8 @@ const ApiSection = () => {
           border
           borderColor="bpim-primary"
           bg="bpim-primary/10"
-          px={6}
-          py={3}
+          padX="xl"
+          padY="md"
           textStyle="heading"
           tone="primary"
           transition="all"

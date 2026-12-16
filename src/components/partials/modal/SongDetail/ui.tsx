@@ -138,7 +138,7 @@ const SongDetailModalView = ({
         )
       }
     >
-      <Flex gap={4} minH={0} direction="col" overflowY="auto" p={2}>
+      <Flex gap={4} minH={0} direction="col" overflowY="auto" pad="sm">
         <Grid cols={3} gap={4} textAlign="center">
           <Flex direction="col" gap={1}>
             <Flex

@@ -68,9 +68,7 @@ export default function ScoreSimulatorCard({
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader title={t("newBpi.simulator.title")} />
-      </Box>
+      <CardHeader title={t("newBpi.simulator.title")} />
       <Text as="label" display="block" textStyle="body" tone="muted">
         {t("newBpi.simulator.inputLabel")}
       </Text>

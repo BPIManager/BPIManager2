@@ -142,7 +142,7 @@ const SongsTable = ({
     params.compareVersion !== "none";
 
   return (
-    <Flex w="full" minH="svh" direction="col" p={0}>
+    <Flex w="full" minH="svh" direction="col" pad="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}
@@ -160,7 +160,7 @@ const SongsTable = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <Box p={4}>
+        <Box pad="lg">
           <NoDataAlert />
         </Box>
       )}

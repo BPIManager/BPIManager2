@@ -70,13 +70,13 @@ const RivalListEditRows = ({ userId, lists }: Props) => {
       </Alert>
 
       {isLoading ? (
-        <Box asChild py={10}>
+        <Box asChild padY="2xl">
           <SectionLoader />
         </Box>
       ) : following.length === 0 ? (
         <Text
           as="p"
-          py={10}
+          padY="2xl"
           textAlign="center"
           textStyle="heading"
           tone="muted"

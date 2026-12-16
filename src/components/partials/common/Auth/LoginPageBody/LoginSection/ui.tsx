@@ -66,7 +66,7 @@ const LoginSection = () => {
         overflow="hidden"
         rounded="xl"
         bg="white"
-        px={6}
+        padX="xl"
         shadow="lg"
         transition="all"
         duration={200}
@@ -111,7 +111,7 @@ const LoginSection = () => {
           border
           borderColor="bpim-border"
           bg="bpim-surface"
-          px={4}
+          padX="lg"
           transition="all"
           duration={200}
           _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
@@ -136,7 +136,7 @@ const LoginSection = () => {
           border
           borderColor="[#00B900]/30"
           bg="[#00B900]/5"
-          px={4}
+          padX="lg"
           transition="all"
           duration={200}
           _hover={{ borderColor: "[#00B900]/50", bg: "[#00B900]/10" }}
@@ -162,7 +162,7 @@ const LoginSection = () => {
           border
           borderColor="bpim-border"
           bg="bpim-surface"
-          px={4}
+          padX="lg"
           transition="all"
           duration={200}
           _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}

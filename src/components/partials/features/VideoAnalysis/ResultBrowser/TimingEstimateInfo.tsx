@@ -54,7 +54,7 @@ export default function TimingEstimateInfo() {
                 listStyle="disc"
                 direction="col"
                 gap={1.5}
-                pl={4}
+                padL="lg"
                 textStyle="body"
                 tone="muted"
               >

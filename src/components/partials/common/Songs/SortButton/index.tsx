@@ -14,8 +14,8 @@ function SortButton({ active, icon, label, onClick }: SortButtonProps) {
       align="center"
       gap={1}
       rounded="full"
-      px={2.5}
-      py={1}
+      padX="sm"
+      padY="xs"
       textStyle="bodyStrong"
       tone={active ? "inverse" : "muted"}
       transition="colors"

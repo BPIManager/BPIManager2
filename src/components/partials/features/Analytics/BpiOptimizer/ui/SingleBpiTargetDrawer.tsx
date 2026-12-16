@@ -55,7 +55,7 @@ const SingleBpiTargetDrawer = ({
       <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.singleBpiTarget.inputLabel")}</Label>
       </Box>
-      <Box asChild h={12} textStyle="title" numeric pl={4}>
+      <Box asChild h={12} textStyle="title" numeric padL="lg">
         <Input
           aria-invalid={value.trim() !== "" && !isValid}
           type="number"

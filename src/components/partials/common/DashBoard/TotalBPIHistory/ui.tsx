@@ -134,7 +134,7 @@ const HistoryTooltip = ({
             </Flex>
             {data.updateCount > 0 && (
               <>
-                <Swatch paint="track" shape="square" my={2} h="px" w="full" />
+                <Swatch paint="track" shape="square" h="px" w="full" />
                 <Text as="p" textStyle="label" tone="success">
                   UPDATED: {data.updateCount} items
                 </Text>
@@ -144,7 +144,7 @@ const HistoryTooltip = ({
                   direction="col"
                   gap={1}
                   overflowY="auto"
-                  pr={1}
+                  padR="xs"
                 >
                   {data.updatedSongs?.map((song, idx) => {
                     const bpiDiff = song.newBpi - (song.prevBpi ?? song.newBpi);
@@ -156,7 +156,7 @@ const HistoryTooltip = ({
                         <Flex
                           align="center"
                           gap={1}
-                          pl={2.5}
+                          padL="sm"
                           textStyle="caption"
                           numeric
                           tone="muted"

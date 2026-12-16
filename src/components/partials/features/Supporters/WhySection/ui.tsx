@@ -53,7 +53,7 @@ const WhySection = () => {
             <Flex textStyle="lead" prose tone="muted" direction="col" gap={4}>
               <p>{t("support.whyDesc1")}</p>
               <p>{t("support.whyDesc2")}</p>
-              <Flex wrap="wrap" gap={3} pt={2}>
+              <Flex wrap="wrap" gap={3} padT="sm">
                 <Flex
                   as="button"
                   type="button"
@@ -68,8 +68,8 @@ const WhySection = () => {
                   border
                   borderColor="bpim-primary/30"
                   bg="bpim-primary/5"
-                  px={4}
-                  py={2}
+                  padX="lg"
+                  padY="sm"
                   textStyle="heading"
                   tone="primary"
                   transition="colors"
@@ -92,8 +92,8 @@ const WhySection = () => {
                   border
                   borderColor="emerald-400/30"
                   bg="emerald-400/5"
-                  px={4}
-                  py={2}
+                  padX="lg"
+                  padY="sm"
                   textStyle="heading"
                   tone="success"
                   transition="colors"
@@ -146,7 +146,7 @@ const WhySection = () => {
                 gap={3}
                 borderT
                 borderColor="bpim-border"
-                pt={4}
+                padT="lg"
               >
                 <Swatch
                   display="flex"

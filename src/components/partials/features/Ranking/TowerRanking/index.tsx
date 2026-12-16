@@ -289,8 +289,8 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
               border
               borderColor="bpim-border"
               bg="bpim-surface-2/40"
-              px={2}
-              py={1}
+              padX="sm"
+              padY="xs"
               textAlign="center"
               textStyle="bodyStrong"
               tone="default"

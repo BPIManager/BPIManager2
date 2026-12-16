@@ -146,7 +146,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   gap={3}
                   borderT={i > 0 ? true : undefined}
                   borderColor={i > 0 ? "bpim-border" : undefined}
-                  pt={i > 0 ? 4 : undefined}
+                  padT={i > 0 ? "lg" : undefined}
                 >
                   <Swatch
                     display="flex"
@@ -178,7 +178,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
         </DashCard>
       </Box>
 
-      <Box py={1}>
+      <Box padY="xs">
         {isLoading ? (
           <Grid cols={{ base: 1, sm: 2 }} gap={4}>
             {Array.from({ length: 2 }).map((_, i) => (

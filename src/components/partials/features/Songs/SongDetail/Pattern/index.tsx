@@ -176,8 +176,8 @@ function PatternTab({
   if (isLoading) return <PatternTabSkeleton />;
 
   return (
-    <Flex direction="col" gap={3} mt={3}>
-      <Box asChild px={3} py={2.5}>
+    <Flex direction="col" gap={3}>
+      <Box asChild padX="md" padY="sm">
         <Notice tone="info" icon={null}>
           <p>
             RANDOM で出うる 5040
@@ -234,8 +234,8 @@ function PatternTab({
           <Flex
             align="center"
             gap={1}
-            px={3}
-            py={1.5}
+            padX="md"
+            padY="sm"
             bg="bpim-surface-2"
             borderB
             borderColor="bpim-border"
@@ -250,8 +250,8 @@ function PatternTab({
                 onClick={() => setSortBy(s)}
                 textStyle="caption"
                 tone={sortBy === s ? "default" : "muted"}
-                px={2}
-                py={0.5}
+                padX="sm"
+                padY="xs"
                 rounded
                 border
                 transition="colors"
@@ -278,7 +278,13 @@ function PatternTab({
           </Box>
         </Surface>
       ) : (
-        <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
+        <Text
+          as="p"
+          padY="3xl"
+          textAlign="center"
+          textStyle="lead"
+          tone="muted"
+        >
           データがありません
         </Text>
       )}

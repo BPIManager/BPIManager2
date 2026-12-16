@@ -18,7 +18,6 @@ const NoDataAlert = () => {
   return (
     <Box
       asChild
-      my={6}
       border={2}
       borderStyle="dashed"
       borderColor="bpim-primary/30"
@@ -125,7 +124,7 @@ const ActionLink = ({
     border
     borderColor="bpim-border"
     bg="bpim-surface-2/40"
-    p={4}
+    pad="lg"
     transition="all"
     _hover={{ bg: "bpim-surface-2", ring: 2, ringColor: "bpim-primary/50" }}
   >

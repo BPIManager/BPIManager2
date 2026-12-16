@@ -106,7 +106,7 @@ const SortSelector = ({
                   </Box>
                 )}
                 <SelectGroup>
-                  <Box asChild px={2} py={1.5} textStyle="label" tone="muted">
+                  <Box asChild pad="sm" textStyle="label" tone="muted">
                     <SelectLabel>{group.label}</SelectLabel>
                   </Box>
                   {items.map((item) => (

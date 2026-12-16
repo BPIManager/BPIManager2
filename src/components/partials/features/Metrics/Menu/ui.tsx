@@ -38,10 +38,9 @@ const ReusableMenuItem = ({
       border
       borderColor="bpim-border"
       bg="bpim-bg/40"
-      p={4}
+      pad="lg"
       transition="all"
       duration={200}
-      mt={4}
       _hover={{
         borderColor: "bpim-border",
         bg: "bpim-surface-2/60",

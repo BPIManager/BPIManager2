@@ -38,8 +38,8 @@ function ElementAccordion({ items }: { items: ElementAccordionItem[] }) {
                 align="center"
                 gap={3}
                 rounded="none"
-                px={4}
-                py={3}
+                padX="lg"
+                padY="md"
                 transition="colors"
                 _hover={{ bg: "bpim-overlay/60", noUnderline: true }}
               >
@@ -57,7 +57,7 @@ function ElementAccordion({ items }: { items: ElementAccordionItem[] }) {
                   </Text>
                 </AccordionTrigger>
               </Box>
-              <Box asChild px={4} pt={1} pb={4}>
+              <Box asChild padX="lg" padT="xs" padB="lg">
                 <AccordionContent plain>{content}</AccordionContent>
               </Box>
             </AccordionItem>

@@ -113,7 +113,14 @@ export const RatchetHistoryDialog = ({
       gap={0}
       padded={false}
     >
-      <Flex wrap="wrap" align="center" justify="between" gap={2} px={4} pt={3}>
+      <Flex
+        wrap="wrap"
+        align="center"
+        justify="between"
+        gap={2}
+        padX="lg"
+        padT="md"
+      >
         <SegmentedControl
           size="sm"
           label={t("dashboard.bpiHistory.day")}
@@ -166,7 +173,7 @@ export const RatchetHistoryDialog = ({
         </Flex>
       </Flex>
 
-      <Box px={4} pt={3}>
+      <Box padX="lg" padT="md">
         {latestGap != null && latestGap < 0 ? (
           <Surface
             display="flex"
@@ -191,8 +198,8 @@ export const RatchetHistoryDialog = ({
               border
               borderStyle="dashed"
               borderColor="bpim-border/50"
-              px={3}
-              py={2}
+              padX="md"
+              padY="sm"
             >
               <Text textStyle="label" tone="muted">
                 {t("dashboard.currentBpi.ratchetHistory.noGap")}

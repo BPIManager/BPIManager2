@@ -29,9 +29,7 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader title={t("dashboard.rivals.title")} />
-      </Box>
+      <CardHeader title={t("dashboard.rivals.title")} />
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />

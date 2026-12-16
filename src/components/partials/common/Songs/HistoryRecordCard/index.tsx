@@ -42,7 +42,7 @@ const UseOptionField = ({
       value={value ?? UNSET}
       onValueChange={(v) => onChange(v === UNSET ? null : v)}
     >
-      <Box asChild h={5} w={24} px={1.5} textStyle="label">
+      <Box asChild h={5} w={24} padX="sm" textStyle="label">
         <SelectTrigger aria-label="使用オプション">
           <SelectValue />
         </SelectTrigger>
@@ -97,7 +97,7 @@ const HistoryRecordCard = ({
       rounded="lg"
       borderL={3}
       bg="bpim-surface-2/60"
-      p={3}
+      pad="md"
       transition="colors"
       borderColor={isGlobalBest ? "yellow-500" : "bpim-border"}
       shadow={isGlobalBest ? "[0_0_15px_rgba(234,179,8,0.1)]" : undefined}
@@ -123,7 +123,7 @@ const HistoryRecordCard = ({
               textStyle="label"
               tone="success"
               borderColor="green-500/20"
-              px={1.5}
+              padX="sm"
             >
               <Badge variant="secondary">
                 <Box as={TrendingUp} h={2.5} w={2.5} />+{scoreDiff}
@@ -135,7 +135,7 @@ const HistoryRecordCard = ({
               asChild
               h={4}
               bg="bpim-warning"
-              px={1.5}
+              padX="sm"
               textStyle="label"
               borderStyle="none"
             >

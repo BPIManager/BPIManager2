@@ -25,7 +25,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
       : "BPI ---";
 
   return (
-    <Flex asChild mb={2} direction="col" gap={2}>
+    <Flex asChild direction="col" gap={2}>
       <DashCard padding="sm">
         <Flex
           asChild
@@ -77,7 +77,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
           align="center"
           justify="between"
           gap={2}
-          pt={1}
+          padT="xs"
           borderT
           borderColor="bpim-border/50"
         >
@@ -115,7 +115,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
 
 function LoadingSkeleton() {
   return (
-    <Flex direction="col" gap={2} p={1}>
+    <Flex direction="col" gap={2} pad="xs">
       {Array.from({ length: 5 }).map((_, i) => (
         <Box asChild key={i} h={27.5} w="full">
           <Skeleton shape="card" />
@@ -187,7 +187,7 @@ function RecentNotesList() {
             <LoadingSkeleton />
           </>
         ) : (
-          <Box asChild p={2}>
+          <Box asChild pad="sm">
             <InfiniteScrollContainer
               items={notes}
               renderItem={(note) => (

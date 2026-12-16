@@ -24,9 +24,7 @@ export const MockArenaAverage = () => {
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader title={t("login.showcase.arena.chartTitle")} />
-      </Box>
+      <CardHeader title={t("login.showcase.arena.chartTitle")} />
       <Surface variant="outline" overflow="hidden">
         <Box asChild borderCollapse="collapse">
           <Table>
@@ -40,8 +38,7 @@ export const MockArenaAverage = () => {
                   <Box
                     asChild
                     bg="bpim-bg"
-                    px={2}
-                    py={2}
+                    pad="sm"
                     textStyle="label"
                     tone="muted"
                   >
@@ -51,8 +48,8 @@ export const MockArenaAverage = () => {
                     <Box
                       asChild
                       key={rank}
-                      px={1}
-                      py={2}
+                      padX="xs"
+                      padY="sm"
                       textAlign="center"
                       textStyle="label"
                       tone="muted"
@@ -65,8 +62,7 @@ export const MockArenaAverage = () => {
                     borderL
                     borderColor="bpim-primary/30"
                     bg="bpim-primary/8"
-                    px={2}
-                    py={2}
+                    pad="sm"
                     textAlign="center"
                     textStyle="label"
                     tone="primary"
@@ -88,7 +84,7 @@ export const MockArenaAverage = () => {
                     _hover={{ bg: "bpim-overlay/50" }}
                   >
                     <TableRow>
-                      <Box asChild p={2}>
+                      <Box asChild pad="sm">
                         <TableCell>
                           <Flex direction="col" gap={0.5}>
                             <Text
@@ -112,8 +108,8 @@ export const MockArenaAverage = () => {
                           <Box
                             asChild
                             key={rank}
-                            px={1}
-                            py={1.5}
+                            padX="xs"
+                            padY="sm"
                             textAlign="center"
                           >
                             <TableCell
@@ -135,8 +131,8 @@ export const MockArenaAverage = () => {
                         asChild
                         borderL
                         borderColor="bpim-primary/30"
-                        px={1}
-                        py={1.5}
+                        padX="xs"
+                        padY="sm"
                         textAlign="center"
                       >
                         <TableCell

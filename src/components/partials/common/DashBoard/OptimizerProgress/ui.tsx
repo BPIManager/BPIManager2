@@ -77,8 +77,7 @@ const StepProgressRow = ({
             <Text
               shrink={0}
               rounded
-              px={1}
-              py={0.5}
+              pad="xs"
               textStyle="label"
               tone="onAccent"
               className={DIFF_COLORS[step.difficulty]}
@@ -134,7 +133,7 @@ const OptimizerProgressEmpty = () => {
       <Text textStyle="heading" tone="muted">
         {t("dashboard.optimizerProgress.title")}
       </Text>
-      <Flex direction="col" align="center" gap={3} py={6} textAlign="center">
+      <Flex direction="col" align="center" gap={3} padY="xl" textAlign="center">
         <Swatch
           display="flex"
           paint="primarySoft"
@@ -268,7 +267,7 @@ const OptimizerProgressCard = ({
         </Flex>
       </Flex>
 
-      <Flex maxH={56} direction="col" gap={3} overflowY="auto" pr={1}>
+      <Flex maxH={56} direction="col" gap={3} overflowY="auto" padR="xs">
         {steps.map((step) => (
           <StepProgressRow
             key={step.songId}

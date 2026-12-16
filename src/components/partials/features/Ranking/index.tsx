@@ -27,6 +27,7 @@ import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -244,117 +245,99 @@ const GlobalRankingContainer = () => {
         description={t("page.ranking.desc")}
       />
       <PageContainer>
-        <RankingFilters
-          version={{ value: version, onChange: handleVersionChange }}
-          category={{
-            value: category,
-            onChange: handleCategoryChange,
-            options: radarCategories,
-            isLatestVersion,
-            hasTopRankers,
-          }}
-          areaArenaFilter={
-            isTotalBpiCategory
-              ? {
-                  area: filterArea,
-                  onAreaChange: handleAreaChange,
-                  arenaClass: filterArenaClass,
-                  onArenaClassChange: handleArenaClassChange,
-                }
-              : undefined
-          }
-        />
+        <Flex direction="col" gap={4}>
+          <RankingFilters
+            version={{ value: version, onChange: handleVersionChange }}
+            category={{
+              value: category,
+              onChange: handleCategoryChange,
+              options: radarCategories,
+              isLatestVersion,
+              hasTopRankers,
+            }}
+            areaArenaFilter={
+              isTotalBpiCategory
+                ? {
+                    area: filterArea,
+                    onAreaChange: handleAreaChange,
+                    arenaClass: filterArenaClass,
+                    onArenaClassChange: handleArenaClassChange,
+                  }
+                : undefined
+            }
+          />
 
-        {isTopRankersCategory ? (
-          <TopRankersRanking version={version} />
-        ) : isTowerCategory ? (
-          <TowerRanking version={version} />
-        ) : isSongsCategory ? (
-          <>
-            <Surface
-              display="flex"
-              variant="warning"
-              padding="sm"
-              mb={3}
-              align="start"
-              gap={2}
-              textStyle="body"
-              tone="warning"
-            >
-              <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
-              <span>{t("ranking.songs.delayNotice")}</span>
-            </Surface>
-            <SongRankingList version={version} />
-          </>
-        ) : (
-          <>
-            {isRadarCategory && isLatestVersion && (
-              <Surface
-                display="flex"
-                variant="warning"
-                padding="sm"
-                mb={3}
-                align="start"
-                gap={2}
-                textStyle="body"
-                tone="warning"
-              >
-                <Box as={Info} mt={0.5} h={3.5} w={3.5} shrink={0} />
-                <span>{t("ranking.radar.delayNotice")}</span>
-              </Surface>
-            )}
+          {isTopRankersCategory ? (
+            <TopRankersRanking version={version} />
+          ) : isTowerCategory ? (
+            <TowerRanking version={version} />
+          ) : isSongsCategory ? (
+            <Flex direction="col" gap={4}>
+              <Notice tone="warning" icon={Info}>
+                {t("ranking.songs.delayNotice")}
+              </Notice>
+              <SongRankingList version={version} />
+            </Flex>
+          ) : (
+            <Flex direction="col" gap={4}>
+              {isRadarCategory && isLatestVersion && (
+                <Notice tone="warning" icon={Info}>
+                  {t("ranking.radar.delayNotice")}
+                </Notice>
+              )}
 
-            {selfRank > 0 && (
-              <Surface padding="lg" mb={4}>
-                <Flex align="center" justify="between">
-                  <div>
-                    <Text as="p" tone="muted">
-                      {t("ranking.selfRank.outOf")}
-                      {totalCount}
-                      {t("ranking.selfRank.people")}
-                    </Text>
-                  </div>
-                  <Box textAlign="right">
-                    <Text textStyle="body" tone="muted">
-                      {t("ranking.selfRank.label")}
-                    </Text>
-                    <Box textStyle="display" numeric tone="default">
-                      <Text tone="primary">{selfRank}</Text>
-                      <Text ml={0.5} textStyle="lead">
-                        {t("ranking.selfRank.suffix")}
+              {selfRank > 0 && (
+                <Surface padding="lg">
+                  <Flex align="center" justify="between">
+                    <div>
+                      <Text as="p" tone="muted">
+                        {t("ranking.selfRank.outOf")}
+                        {totalCount}
+                        {t("ranking.selfRank.people")}
                       </Text>
+                    </div>
+                    <Box textAlign="right">
+                      <Text textStyle="body" tone="muted">
+                        {t("ranking.selfRank.label")}
+                      </Text>
+                      <Box textStyle="display" numeric tone="default">
+                        <Text tone="primary">{selfRank}</Text>
+                        <Text ml={0.5} textStyle="lead">
+                          {t("ranking.selfRank.suffix")}
+                        </Text>
+                      </Box>
                     </Box>
-                  </Box>
-                </Flex>
-              </Surface>
-            )}
+                  </Flex>
+                </Surface>
+              )}
 
-            <Box asChild rounded="xl" border borderColor="bpim-border">
-              <List
-                listRef={listRef}
-                rowComponent={VirtualRow}
-                rowCount={rowProps.rankings.length}
-                rowHeight={ITEM_SIZE}
-                rowProps={rowProps}
-                defaultHeight={500}
-                overscanCount={5}
-                style={{
-                  height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
-                  minHeight: "350px",
-                }}
-              />
-            </Box>
+              <Box asChild rounded="xl" border borderColor="bpim-border">
+                <List
+                  listRef={listRef}
+                  rowComponent={VirtualRow}
+                  rowCount={rowProps.rankings.length}
+                  rowHeight={ITEM_SIZE}
+                  rowProps={rowProps}
+                  defaultHeight={500}
+                  overscanCount={5}
+                  style={{
+                    height: `calc(100svh - ${isTotalBpiCategory ? 440 : 380}px)`,
+                    minHeight: "350px",
+                  }}
+                />
+              </Box>
 
-            {selectedUserId && (
-              <RivalComparisonModal
-                rivalId={selectedUserId}
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                viewerRadar={viewerRadar}
-              />
-            )}
-          </>
-        )}
+              {selectedUserId && (
+                <RivalComparisonModal
+                  rivalId={selectedUserId}
+                  isOpen={isModalOpen}
+                  onClose={() => setIsModalOpen(false)}
+                  viewerRadar={viewerRadar}
+                />
+              )}
+            </Flex>
+          )}
+        </Flex>
       </PageContainer>
     </>
   );

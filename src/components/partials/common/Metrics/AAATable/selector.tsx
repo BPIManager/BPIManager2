@@ -219,7 +219,6 @@ const AAATableFilter = ({
                 as="button"
                 type="button"
                 onClick={() => setModalOpen(true)}
-                ml={2}
                 shrink={0}
                 align="center"
                 gap={1}
@@ -317,7 +316,7 @@ const AAATableFilter = ({
       render: () => (
         <Flex h={8} align="center" gap={1.5}>
           <Box position="relative">
-            <Box asChild h={8} w={24} pr={6} textStyle="body" tone="default">
+            <Box asChild h={8} w={24} padR="xl" textStyle="body" tone="default">
               <Input
                 type="number"
                 min={0}
@@ -414,7 +413,7 @@ const AAATableFilter = ({
     const section = sections.find((s) => s.id === id)!;
     return (
       <Flex key={id} direction="col" gap={2} className={section.className}>
-        <Text px={1} textStyle="label" tone="muted">
+        <Text padX="xs" textStyle="label" tone="muted">
           {section.label}
         </Text>
         <Flex align="center">{section.render()}</Flex>
@@ -456,7 +455,7 @@ const AAATableFilter = ({
             gap={2}
             className={section.className}
           >
-            <Text px={1} textStyle="label" tone="muted">
+            <Text padX="xs" textStyle="label" tone="muted">
               {section.label}
             </Text>
             <Flex align="center">{section.render()}</Flex>

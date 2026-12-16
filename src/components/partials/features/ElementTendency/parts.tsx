@@ -22,8 +22,8 @@ export function VerdictBadge({ verdict }: { verdict: TendencyVerdict | null }) {
     <Text
       shrink={0}
       rounded
-      px={1.5}
-      py={0.5}
+      padX="sm"
+      padY="xs"
       textStyle="bodyStrong"
       className={v.className}
     >

@@ -55,10 +55,10 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
     <Flex
       direction="col"
       gap={1.5}
-      pt={1.5}
-      pr={{ base: 2, lg: 4 }}
-      pb={2}
-      pl={4}
+      padT="sm"
+      padR={{ base: "sm", lg: "lg" }}
+      padB="sm"
+      padL="lg"
     >
       <Flex align="center" justify="between" gap={2}>
         <GoalEndpoint

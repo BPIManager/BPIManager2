@@ -1,7 +1,6 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -41,9 +40,7 @@ export default function FormulaCard({
 
   return (
     <DashCard gap={3}>
-      <Box asChild>
-        <CardHeader title={t("newBpi.formula.title")} />
-      </Box>
+      <CardHeader title={t("newBpi.formula.title")} />
       <Grid cols={{ base: 1, md: 2 }} gap={4}>
         <Flex direction="col" gap={1}>
           <Text as="p" textStyle="bodyStrong" tone="primary">

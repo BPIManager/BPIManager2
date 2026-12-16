@@ -118,7 +118,7 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
 
   if (granularity === "version") {
     return (
-      <Flex direction="col" align="center" justify="center" gap={4} py={12}>
+      <Flex direction="col" align="center" justify="center" gap={4} padY="3xl">
         <Box asChild textAlign="center" maxW="md">
           <DashCard gap={4} padding="lg">
             <Box as={ArrowRightLeft} mx="auto" h={8} w={8} tone="primary" />
@@ -143,8 +143,8 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   }
 
   return (
-    <Flex direction="col" gap={8} position="relative" minH="[50vh]" pb={24}>
-      <Flex position="relative" direction="col" gap={8} p={4}>
+    <Flex direction="col" gap={8} position="relative" minH="[50vh]" padB="4xl">
+      <Flex position="relative" direction="col" gap={8} pad="lg">
         <Swatch
           paint="track"
           shape="square"
@@ -161,131 +161,151 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
           ? [...new Array(3)].map((_, i) => <LogsGroupSkeleton key={i} />)
           : displayGroups.map((group) => (
               <Flex direction="col" gap={4} key={group.key} position="relative">
-                <Flex position="relative" z={10} align="center" gap={4}>
+                <Flex position="relative" z={10} align="center">
                   <Box
-                    display={{ base: "hidden", md: "block" }}
-                    h={3}
-                    w={3}
+                    display={{ base: "hidden", md: "flex" }}
+                    w={12}
                     shrink={0}
-                    rounded="full"
-                    border={2}
-                    borderColor="slate-950"
-                    bg="bpim-primary"
-                    ml={5.25}
+                    justify="center"
                     aria-hidden="true"
-                  />
-                  <Text as="h2" textStyle="display" tone="default">
-                    {group.label}
-                  </Text>
-                  <Box asChild px={2} py={0} textStyle="caption" numeric>
-                    <Badge variant="secondary">{group.logs.length} logs</Badge>
+                  >
+                    <Box
+                      h={3}
+                      w={3}
+                      rounded="full"
+                      border={2}
+                      borderColor="slate-950"
+                      bg="bpim-primary"
+                    />
                   </Box>
+                  <Flex align="center" gap={4}>
+                    <Text as="h2" textStyle="display" tone="default">
+                      {group.label}
+                    </Text>
+                    <Box
+                      asChild
+                      padX="sm"
+                      padY="none"
+                      textStyle="caption"
+                      numeric
+                    >
+                      <Badge variant="secondary">
+                        {group.logs.length} logs
+                      </Badge>
+                    </Box>
+                  </Flex>
                 </Flex>
 
-                {granularity !== "day" ? (
-                  <Box asChild display="block" ml={{ md: 12 }}>
-                    <Link
-                      href={{
-                        pathname: getSummaryPath(
-                          userId ?? "",
-                          version,
-                          granularity,
-                          group.representativeDate,
-                        ),
-                        query: { groupedBy },
-                      }}
-                    >
-                      <Surface padding="lg" interactive cursor="pointer">
-                        <Flex gap={8}>
-                          <Flex direction="col">
-                            <Text textStyle="label" tone="muted">
-                              {t("logs.totalUpdates")}
-                            </Text>
-                            <Text textStyle="title" tone="default">
-                              {group.totalUpdates}{" "}
-                              <Text textStyle="body" tone="muted">
-                                songs
+                <Flex direction="col" gap={4} padL={{ md: "3xl" }}>
+                  {granularity !== "day" ? (
+                    <Box asChild display="block">
+                      <Link
+                        href={{
+                          pathname: getSummaryPath(
+                            userId ?? "",
+                            version,
+                            granularity,
+                            group.representativeDate,
+                          ),
+                          query: { groupedBy },
+                        }}
+                      >
+                        <Surface padding="lg" interactive cursor="pointer">
+                          <Flex gap={8}>
+                            <Flex direction="col">
+                              <Text textStyle="label" tone="muted">
+                                {t("logs.totalUpdates")}
                               </Text>
-                            </Text>
+                              <Text textStyle="title" tone="default">
+                                {group.totalUpdates}{" "}
+                                <Text textStyle="body" tone="muted">
+                                  songs
+                                </Text>
+                              </Text>
+                            </Flex>
+                            <Flex direction="col">
+                              <Text textStyle="label" tone="muted">
+                                {t("logs.totalBpiDelta")}
+                              </Text>
+                              <Text
+                                textStyle="title"
+                                tone={
+                                  group.totalBpiDelta >= 0
+                                    ? "success"
+                                    : "danger"
+                                }
+                              >
+                                {group.totalBpiDelta >= 0 ? "+" : ""}
+                                {group.totalBpiDelta.toFixed(2)}
+                              </Text>
+                            </Flex>
                           </Flex>
-                          <Flex direction="col">
-                            <Text textStyle="label" tone="muted">
-                              {t("logs.totalBpiDelta")}
-                            </Text>
-                            <Text
-                              textStyle="title"
-                              tone={
-                                group.totalBpiDelta >= 0 ? "success" : "danger"
-                              }
+                        </Surface>
+                      </Link>
+                    </Box>
+                  ) : (
+                    <>
+                      <Surface padding="lg">
+                        <Flex
+                          wrap="wrap"
+                          align="center"
+                          justify="between"
+                          gap={4}
+                        >
+                          <Flex gap={8}>
+                            <Flex direction="col">
+                              <Text textStyle="label" tone="muted">
+                                {t("logs.totalUpdates")}
+                              </Text>
+                              <Text textStyle="title" tone="default">
+                                {group.totalUpdates}{" "}
+                                <Text textStyle="body" tone="muted">
+                                  songs
+                                </Text>
+                              </Text>
+                            </Flex>
+                            <Flex direction="col">
+                              <Text textStyle="label" tone="muted">
+                                {t("logs.totalBpiDelta")}
+                              </Text>
+                              <Text
+                                textStyle="title"
+                                tone={
+                                  group.totalBpiDelta >= 0
+                                    ? "success"
+                                    : "danger"
+                                }
+                              >
+                                {group.totalBpiDelta >= 0 ? "+" : ""}
+                                {group.totalBpiDelta.toFixed(2)}
+                              </Text>
+                            </Flex>
+                          </Flex>
+                          <Button
+                            shape="pill"
+                            asChild
+                            variant="outline"
+                            size="sm"
+                          >
+                            <Link
+                              href={{
+                                pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
+                                query: { groupedBy },
+                              }}
                             >
-                              {group.totalBpiDelta >= 0 ? "+" : ""}
-                              {group.totalBpiDelta.toFixed(2)}
-                            </Text>
-                          </Flex>
+                              {t("logs.viewDetail")}
+                            </Link>
+                          </Button>
                         </Flex>
                       </Surface>
-                    </Link>
-                  </Box>
-                ) : (
-                  <>
-                    <Surface padding="lg" mb={4} ml={{ md: 12 }}>
-                      <Flex
-                        wrap="wrap"
-                        align="center"
-                        justify="between"
-                        gap={4}
-                      >
-                        <Flex gap={8}>
-                          <Flex direction="col">
-                            <Text textStyle="label" tone="muted">
-                              {t("logs.totalUpdates")}
-                            </Text>
-                            <Text textStyle="title" tone="default">
-                              {group.totalUpdates}{" "}
-                              <Text textStyle="body" tone="muted">
-                                songs
-                              </Text>
-                            </Text>
-                          </Flex>
-                          <Flex direction="col">
-                            <Text textStyle="label" tone="muted">
-                              {t("logs.totalBpiDelta")}
-                            </Text>
-                            <Text
-                              textStyle="title"
-                              tone={
-                                group.totalBpiDelta >= 0 ? "success" : "danger"
-                              }
-                            >
-                              {group.totalBpiDelta >= 0 ? "+" : ""}
-                              {group.totalBpiDelta.toFixed(2)}
-                            </Text>
-                          </Flex>
-                        </Flex>
-                        <Button
-                          shape="pill"
-                          asChild
-                          variant="outline"
-                          size="sm"
-                        >
-                          <Link
-                            href={{
-                              pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
-                              query: { groupedBy },
-                            }}
-                          >
-                            {t("logs.viewDetail")}
-                          </Link>
-                        </Button>
+                      <Flex direction="col" gap={3}>
+                        {group.logs.map((log) => (
+                          <LogsCard key={log.batchId} log={log} />
+                        ))}
                       </Flex>
-                    </Surface>
-                    <Flex direction="col" gap={3} ml={{ md: 12 }}>
-                      {group.logs.map((log) => (
-                        <LogsCard key={log.batchId} log={log} />
-                      ))}
-                    </Flex>
-                  </>
-                )}
+                    </>
+                  )}
+                </Flex>
               </Flex>
             ))}
       </Flex>

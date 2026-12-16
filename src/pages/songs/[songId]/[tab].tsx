@@ -119,7 +119,7 @@ export default function SongDetailPage({ tab, songId, songMeta }: Props) {
         {!isNaN(songId) ? (
           <SongDetailContent songId={songId} activeTab={tab} />
         ) : (
-          <Box py={16} textAlign="center" textStyle="lead" tone="muted">
+          <Box padY="4xl" textAlign="center" textStyle="lead" tone="muted">
             楽曲が見つかりませんでした
           </Box>
         )}

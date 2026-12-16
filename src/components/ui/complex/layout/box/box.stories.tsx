@@ -96,6 +96,25 @@ export const AsChild: Story = {
 };
 
 /** 画面側の文字は textStyle（役割）と tone（色の意味）で選ぶ（決定記録 0018） */
+export const Pad: Story = {
+  render: () => (
+    <Flex direction="col" gap={2}>
+      {(["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((step) => (
+        <Flex key={step} align="center" gap={3}>
+          <Text w={10} textStyle="caption" tone="muted">
+            {step}
+          </Text>
+          <Box pad={step} bg="bpim-primary/10">
+            <Box textStyle="body" bg="bpim-surface">
+              pad=&quot;{step}&quot;
+            </Box>
+          </Box>
+        </Flex>
+      ))}
+    </Flex>
+  ),
+};
+
 export const Typography: Story = {
   render: () => (
     <Flex direction="col" gap={6}>

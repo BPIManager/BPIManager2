@@ -99,8 +99,8 @@ const UserRecommendationList = () => {
                   border
                   borderColor="bpim-border"
                   bg="bpim-bg"
-                  px={3}
-                  py={1.5}
+                  padX="md"
+                  padY="sm"
                   textStyle="heading"
                   transition="colors"
                   _hover={{ bg: "bpim-border" }}

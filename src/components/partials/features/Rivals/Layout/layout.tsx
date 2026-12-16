@@ -38,28 +38,26 @@ const RivalProfileLayout = ({
       {() => (
         <Box asChild w="full">
           <Tabs value={currentTab}>
-            <Box asChild mb={6}>
-              <AppTabsList visual="card" cols={2}>
-                <AppTabsTrigger
-                  value="overview"
-                  visual="card"
-                  icon={LayoutDashboard}
-                  href={`/rivals/${rivalUserId}`}
-                  iconOnly
-                >
-                  {t("page.rival.tabOverview")}
-                </AppTabsTrigger>
-                <AppTabsTrigger
-                  value="scores"
-                  visual="card"
-                  icon={Music}
-                  href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
-                  iconOnly
-                >
-                  {t("page.rival.tabScores")}
-                </AppTabsTrigger>
-              </AppTabsList>
-            </Box>
+            <AppTabsList visual="card" cols={2}>
+              <AppTabsTrigger
+                value="overview"
+                visual="card"
+                icon={LayoutDashboard}
+                href={`/rivals/${rivalUserId}`}
+                iconOnly
+              >
+                {t("page.rival.tabOverview")}
+              </AppTabsTrigger>
+              <AppTabsTrigger
+                value="scores"
+                visual="card"
+                icon={Music}
+                href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
+                iconOnly
+              >
+                {t("page.rival.tabScores")}
+              </AppTabsTrigger>
+            </AppTabsList>
             {children}
           </Tabs>
         </Box>

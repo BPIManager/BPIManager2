@@ -48,7 +48,7 @@ function ElementPicker({
                 e.element === element ? "bpim-primary" : "bpim-border"
               }
               bg="bpim-surface"
-              p={2}
+              pad="sm"
               transition="colors"
               shadow={e.element === element ? "[0_0_0_3px]" : undefined}
               shadowColor={

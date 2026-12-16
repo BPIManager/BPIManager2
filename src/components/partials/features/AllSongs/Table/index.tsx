@@ -57,7 +57,6 @@ export const AllSongItem = ({
       }}
       position="relative"
       w="full"
-      mb={2}
       cursor="pointer"
       overflow="hidden"
     >
@@ -72,7 +71,7 @@ export const AllSongItem = ({
       />
 
       <Grid cols="[1fr_auto]">
-        <Flex align="center" pl={4} pr={3} py={2} minW={0}>
+        <Flex align="center" padL="lg" padR="md" padY="sm" minW={0}>
           <Flex direction="col" gap={0.5} w="full">
             <Text as="h3" textStyle="heading" tone="default" truncate>
               {song.title}
@@ -117,7 +116,12 @@ export const AllSongItem = ({
           </Flex>
         </Flex>
 
-        <Flex align="center" bg="bpim-bg/30" p={{ base: 2, lg: 4 }} shrink={0}>
+        <Flex
+          align="center"
+          bg="bpim-bg/30"
+          pad={{ base: "sm", lg: "lg" }}
+          shrink={0}
+        >
           <Flex align="end" gap={3} numeric>
             <Flex gap={0.5} direction="col" align="end" minW={12}>
               <Text textStyle="caption" tone="muted">
@@ -163,7 +167,7 @@ export const AllSongList = ({
   compareVersion?: string;
   onSongSelect: (s: SongWithScore) => void;
 }) => (
-  <Flex w="full" p={2} direction="col">
+  <Flex w="full" pad="sm" direction="col">
     {songs.map((song) => (
       <AllSongItem
         key={`${song.songId}-${song.difficulty}`}

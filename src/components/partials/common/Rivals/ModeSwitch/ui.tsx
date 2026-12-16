@@ -22,13 +22,12 @@ const ModeSwitchBanner = ({
 
   return (
     <Flex
-      mb={4}
       wrap="wrap"
       align="center"
       gap={4}
       rounded="lg"
       border
-      p={3}
+      pad="md"
       borderColor={isRivalMode ? "orange-500/30" : "blue-500/30"}
       bg={isRivalMode ? "orange-500/10" : "bpim-primary/10"}
     >

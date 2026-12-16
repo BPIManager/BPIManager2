@@ -26,7 +26,7 @@ const OptimizationStepList = ({ result }: OptimizationStepListProps) => {
 
       {result.steps.length > 0 && (
         <Grid cols={1} gap={3}>
-          <Flex align="center" gap={2} px={2}>
+          <Flex align="center" gap={2} padX="sm">
             <Box
               asChild
               textStyle="body"

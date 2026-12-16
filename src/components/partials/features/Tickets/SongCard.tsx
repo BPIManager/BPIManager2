@@ -91,8 +91,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                   textStyle="caption"
                   tone="warning"
                   borderColor="amber-500/30"
-                  px={1.5}
-                  py={0}
+                  padX="sm"
+                  padY="none"
                 >
                   <Badge>
                     {t("tickets.bpiBelowPre")}
@@ -115,8 +115,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                   rounded
                   border
                   borderColor="bpim-border"
-                  px={2}
-                  py={0.5}
+                  padX="sm"
+                  padY="xs"
                   textStyle="label"
                   tone="muted"
                   bg="bpim-overlay/40"
@@ -180,8 +180,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 onClick={() => handleVote("upvote")}
                 align="center"
                 gap={0.5}
-                px={1.5}
-                py={0.5}
+                padX="sm"
+                padY="xs"
                 rounded
                 transition="colors"
                 tone={myVote === "upvote" ? "success" : "muted"}
@@ -199,8 +199,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
                 onClick={() => handleVote("downvote")}
                 align="center"
                 gap={0.5}
-                px={1.5}
-                py={0.5}
+                padX="sm"
+                padY="xs"
                 rounded
                 transition="colors"
                 tone={myVote === "downvote" ? "danger" : "muted"}

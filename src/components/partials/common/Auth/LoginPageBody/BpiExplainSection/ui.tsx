@@ -224,19 +224,19 @@ const BpiCurveChart = () => {
         gapY={1}
         textStyle="caption"
       >
-        <div>
+        <Flex align="baseline" gap={1.5}>
           <Text tone="muted">{t("login.bpi.diff.low")}</Text>
-          <Text ml={1.5} textStyle="strong" tone="default">
+          <Text textStyle="strong" tone="default">
             +141点
           </Text>
-        </div>
+        </Flex>
         <Box tone="subtle">vs</Box>
-        <div>
+        <Flex align="baseline" gap={1.5}>
           <Text tone="muted">{t("login.bpi.diff.high")}</Text>
-          <Text ml={1.5} textStyle="strong" tone="warning">
+          <Text textStyle="strong" tone="warning">
             +3点
           </Text>
-        </div>
+        </Flex>
         <Text ml="auto" textStyle="caption" tone="subtle" italic>
           {t("login.bpi.exponential")}
         </Text>

@@ -165,7 +165,7 @@ const DonationSection = () => {
             justify="center"
             gap={2}
             rounded="xl"
-            py={4}
+            padY="lg"
             textStyle="heading"
             tone="onAccent"
             transition="all"

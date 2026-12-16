@@ -71,7 +71,7 @@ const Group = ({
     <Text as="p" mb={1} textStyle="bodyStrong" className={titleClass}>
       {title}
     </Text>
-    <Grid mb={3} cols={{ base: 2, sm: 3 }} gap={2} _last={{ mb: 0 }}>
+    <Grid cols={{ base: 2, sm: 3 }} gap={2} _last={{ mb: 0 }}>
       {children}
     </Grid>
   </>
@@ -100,9 +100,7 @@ export default function SongParamsPanel({
 
   return (
     <DashCard gap={2}>
-      <Box asChild>
-        <CardHeader title={t("newBpi.params.title")} />
-      </Box>
+      <CardHeader title={t("newBpi.params.title")} />
 
       <Group
         title={t("newBpi.params.group.current")}

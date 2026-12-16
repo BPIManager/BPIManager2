@@ -62,7 +62,7 @@ export const TabSettingRow = ({
       border
       borderColor="bpim-border"
       bg={isOverlay ? "bpim-surface" : "bpim-surface-2/60"}
-      p={3}
+      pad="md"
       opacity={
         !entry.visible && !isOverlay
           ? 50

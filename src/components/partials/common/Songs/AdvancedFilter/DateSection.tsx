@@ -12,7 +12,6 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const PERIOD_VALUES = [
   "today",
@@ -107,9 +106,9 @@ const DateSection = ({ since, until, onChange }: Props) => {
                 />
               </Box>
             </Flex>
-            <Text mb={2} textStyle="body" tone="subtle">
+            <Flex h={8} align="center" textStyle="body" tone="subtle">
               ~
-            </Text>
+            </Flex>
             <Flex direction="col" gap={1.5}>
               <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.endDate")}</Label>

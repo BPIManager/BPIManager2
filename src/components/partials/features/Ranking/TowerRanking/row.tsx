@@ -32,8 +32,8 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       gap={2}
       rounded="lg"
       border
-      px={3}
-      py={2}
+      padX="md"
+      padY="sm"
       transition="colors"
       borderColor={entry.isSelf ? "bpim-primary/50" : "bpim-border"}
       bg={entry.isSelf ? "bpim-primary/10" : "bpim-surface-2/40"}

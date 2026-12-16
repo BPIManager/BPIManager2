@@ -39,15 +39,14 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
     <>
       {rows.map(([label, t]) => (
         <tr key={label}>
-          <Box asChild borderB borderColor="bpim-border" px={2} py={1.5}>
+          <Box asChild borderB borderColor="bpim-border" pad="sm">
             <td>{label}</td>
           </Box>
           <Box
             asChild
             borderB
             borderColor="bpim-border"
-            px={2}
-            py={1.5}
+            pad="sm"
             textAlign="right"
           >
             <td>{t.notes}</td>
@@ -58,8 +57,7 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
               key={k}
               borderB
               borderColor="bpim-border"
-              px={2}
-              py={1.5}
+              pad="sm"
               textAlign="right"
             >
               <td className={tone}>{t[k]}</td>
@@ -69,8 +67,7 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
             asChild
             borderB
             borderColor="bpim-border"
-            px={2}
-            py={1.5}
+            pad="sm"
             textAlign="right"
           >
             <td>{(lossRate(t) * 100).toFixed(1)}%</td>
@@ -138,8 +135,7 @@ export default function TallySection({ result }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="left"
                   >
                     <th>
@@ -152,8 +148,7 @@ export default function TallySection({ result }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <th>{t("videoAnalysis.tally.notes")}</th>
@@ -164,8 +159,7 @@ export default function TallySection({ result }: Props) {
                       key={k}
                       borderB
                       borderColor="bpim-border"
-                      px={2}
-                      py={1.5}
+                      pad="sm"
                       textAlign="right"
                     >
                       <th>{label}</th>
@@ -175,8 +169,7 @@ export default function TallySection({ result }: Props) {
                     asChild
                     borderB
                     borderColor="bpim-border"
-                    px={2}
-                    py={1.5}
+                    pad="sm"
                     textAlign="right"
                   >
                     <th>{t("videoAnalysis.tally.loss")}</th>

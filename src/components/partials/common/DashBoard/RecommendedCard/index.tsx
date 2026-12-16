@@ -246,35 +246,29 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             )}
 
             <Box flex={1} overflowY="auto" h={112.5}>
-              <Box asChild m={0}>
-                <TabsContent value="weapons">
-                  <NeighborInfiniteList
-                    userId={userId}
-                    type="weapons"
-                    n={neighborN}
-                    onSelect={handleSongSelect}
-                  />
-                </TabsContent>
-              </Box>
-              <Box asChild m={0}>
-                <TabsContent value="potential">
-                  <NeighborInfiniteList
-                    userId={userId}
-                    type="potential"
-                    n={neighborN}
-                    onSelect={handleSongSelect}
-                  />
-                </TabsContent>
-              </Box>
-              <Box asChild m={0}>
-                <TabsContent value="nearLose">
-                  <NearLoseList userId={userId} onSelect={handleSongSelect} />
-                </TabsContent>
-              </Box>
+              <TabsContent value="weapons">
+                <NeighborInfiniteList
+                  userId={userId}
+                  type="weapons"
+                  n={neighborN}
+                  onSelect={handleSongSelect}
+                />
+              </TabsContent>
+              <TabsContent value="potential">
+                <NeighborInfiniteList
+                  userId={userId}
+                  type="potential"
+                  n={neighborN}
+                  onSelect={handleSongSelect}
+                />
+              </TabsContent>
+              <TabsContent value="nearLose">
+                <NearLoseList userId={userId} onSelect={handleSongSelect} />
+              </TabsContent>
               {visibleTabs
                 .filter((e) => isSavedTabKey(e.key))
                 .map((e) => (
-                  <Box asChild key={e.key} m={0}>
+                  <Box asChild key={e.key}>
                     <TabsContent value={e.key}>
                       <SavedComparisonPanel
                         target={e.comparison?.targets[e.targetIndex]}

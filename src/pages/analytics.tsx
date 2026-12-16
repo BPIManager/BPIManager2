@@ -35,8 +35,8 @@ const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
       align="center"
       justify="center"
       gap={6}
-      py={24}
-      px={6}
+      padX="xl"
+      padY="4xl"
       textAlign="center"
     >
       <Flex direction="col" gap={2}>
@@ -82,9 +82,9 @@ const TargetBadge = ({
         onClick={onClick}
         align="center"
         gap={2}
-        py={1.5}
-        pl={4}
-        pr={onRemove ? 2 : 4}
+        padY="sm"
+        padL="lg"
+        padR={onRemove ? "sm" : "lg"}
       >
         {indexLabel && (
           <Text textStyle="label" tone="warning">
@@ -104,7 +104,6 @@ const TargetBadge = ({
           as="button"
           onClick={onRemove}
           aria-label={t("page.analytics.removeTarget")}
-          mr={2}
           h={5}
           w={5}
           align="center"

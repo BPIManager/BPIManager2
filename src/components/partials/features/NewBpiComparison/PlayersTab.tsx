@@ -126,7 +126,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
       </Box>
 
       <DashCard padding="none">
-        <Flex wrap="wrap" align="center" gap={2} p={3}>
+        <Flex wrap="wrap" align="center" gap={2} pad="md">
           <Text as="p" textStyle="body" tone="muted">
             {t("newBpi.players.desc")}
           </Text>
@@ -158,7 +158,7 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
             <SectionLoader />
           </Box>
         ) : players.length === 0 ? (
-          <Box p={6} textAlign="center" textStyle="lead" tone="muted">
+          <Box pad="xl" textAlign="center" textStyle="lead" tone="muted">
             {t("newBpi.empty")}
           </Box>
         ) : (

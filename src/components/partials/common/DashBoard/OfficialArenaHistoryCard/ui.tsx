@@ -42,7 +42,7 @@ const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
     },
   ];
   return (
-    <Grid mb={4} cols={3} gap={2}>
+    <Grid cols={3} gap={2}>
       {items.map(({ label, value }) => (
         <Surface
           display="flex"
@@ -160,8 +160,8 @@ const OfficialArenaHistoryCardUI = ({
             border
             borderColor="bpim-border"
             bg="bpim-surface-2"
-            px={2}
-            py={1}
+            padX="sm"
+            padY="xs"
             textStyle="bodyStrong"
             tone="default"
             _focus={{ outline: "none" }}

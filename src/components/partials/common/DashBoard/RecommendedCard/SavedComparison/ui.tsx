@@ -24,7 +24,7 @@ export const PanelMessage = ({
     align="center"
     justify="center"
     gap={2}
-    p={6}
+    pad="xl"
     textStyle="lead"
     tone="muted"
   >
@@ -54,8 +54,8 @@ const SavedComparisonRow = ({
       gap={3}
       borderB
       borderColor="bpim-border"
-      p={3}
-      pl={4}
+      pad="md"
+      padL="lg"
       transition="colors"
       duration={200}
       _hover={{ bg: "bpim-overlay/50" }}
@@ -79,7 +79,7 @@ const SavedComparisonRow = ({
             align="center"
             rounded="sm"
             borderStyle="none"
-            px={1}
+            padX="xs"
             textStyle="caption"
             tone="onAccent"
             bg={!diffColors[row.difficulty] ? "bpim-surface-2" : undefined}
@@ -141,8 +141,8 @@ export const SavedComparisonList = ({
         borderB
         borderColor="bpim-border"
         backdropBlur="sm"
-        px={3}
-        py={1.5}
+        padX="md"
+        padY="sm"
         textStyle="label"
         tone="subtle"
         align="center"
@@ -163,7 +163,7 @@ export const SavedComparisonList = ({
         </TextLink>
       </Flex>
       {isLoading ? (
-        <Flex direction="col" gap={2} p={3}>
+        <Flex direction="col" gap={2} pad="md">
           {[...Array(5)].map((_, i) => (
             <Box asChild key={i} h={10} w="full">
               <Skeleton />

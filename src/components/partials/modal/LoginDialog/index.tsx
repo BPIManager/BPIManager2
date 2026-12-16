@@ -16,7 +16,7 @@ function LoginDialog({ isOpen, onClose, variant }: LoginDialogProps) {
         maxW="md"
         borderStyle="none"
         bg="transparent"
-        p={0}
+        pad="none"
         shadow="none"
         outline="none"
       >

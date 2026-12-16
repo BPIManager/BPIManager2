@@ -33,7 +33,7 @@ const OptimizerGuide = () => {
           borderColor="bpim-border"
           bg="bpim-surface/50"
           rounded="xl"
-          px={4}
+          padX="lg"
           overflow="hidden"
         >
           <AccordionItem value="guide">
@@ -41,7 +41,7 @@ const OptimizerGuide = () => {
               asChild
               textStyle="heading"
               tone="muted"
-              py={4}
+              padY="lg"
               _hover={{ color: "bpim-text" }}
             >
               <AccordionTrigger>
@@ -51,7 +51,7 @@ const OptimizerGuide = () => {
                 </Flex>
               </AccordionTrigger>
             </Box>
-            <Flex asChild pb={6} tone="default" direction="col" gap={6}>
+            <Flex asChild padB="xl" tone="default" direction="col" gap={6}>
               <AccordionContent>
                 <Flex as="section" direction="col" gap={2}>
                   <Flex

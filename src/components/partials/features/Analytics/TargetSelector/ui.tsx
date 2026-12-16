@@ -133,7 +133,7 @@ export const RivalPickList = ({
         label={t("analytics.searchRivals")}
       />
 
-      <Flex maxH={72} direction="col" gap={2} overflowY="auto" pr={1}>
+      <Flex maxH={72} direction="col" gap={2} overflowY="auto" padR="xs">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
             <Box asChild key={i} h={16} w="full" bg="bpim-surface">
@@ -252,7 +252,7 @@ export const SelfVersionPickStep = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex maxH={80} direction="col" gap={2} overflowY="auto" pr={1}>
+    <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
       {PAST_VERSIONS.length === 0 ? (
         <Flex
           h={24}
@@ -317,8 +317,8 @@ const OptionButton = ({
     justify="between"
     rounded="xl"
     border={2}
-    px={4}
-    py={3}
+    padX="lg"
+    padY="md"
     textAlign="left"
     transition="all"
     pointerEvents={disabled ? "none" : undefined}
@@ -333,16 +333,16 @@ const OptionButton = ({
       borderColor: selected ? undefined : "bpim-primary/50",
     }}
   >
-    <div>
+    <Flex align="baseline" gap={2}>
       <Text textStyle="heading" tone="default">
         {label}
       </Text>
       {sub && (
-        <Text ml={2} textStyle="caption" numeric tone="muted">
+        <Text textStyle="caption" numeric tone="muted">
           {sub}
         </Text>
       )}
-    </div>
+    </Flex>
     {hasNext ? (
       <Box as={ChevronRight} h={4} w={4} tone="muted" shrink={0} />
     ) : (
@@ -358,7 +358,7 @@ export const TopRankerAreaStep = ({
   selected: number | null;
   onSelect: (areaId: number) => void;
 }) => (
-  <Flex maxH={80} direction="col" gap={2} overflowY="auto" pr={1}>
+  <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
     {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
       <OptionButton
         key={areaId}
@@ -384,7 +384,7 @@ export const VersionPickStep = ({
   onSelect: (version: string) => void;
 }) => {
   return (
-    <Flex maxH={80} direction="col" gap={2} overflowY="auto" pr={1}>
+    <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
       {versions.map((v) => (
         <OptionButton
           key={v.num}

@@ -89,7 +89,7 @@ function ElementRow({
         asChild
         fx="element-preview-host"
         gapY={1}
-        py={3}
+        padY="md"
         transition="colors"
         _hover={{ bg: "bpim-overlay/60" }}
         _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}

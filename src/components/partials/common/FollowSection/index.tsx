@@ -61,13 +61,11 @@ const FollowSection = ({
   const renderButtonContent = () => (
     <>
       {isUpdating ? (
-        <Box asChild mr={2}>
-          <LoadingSpinner size="sm" />
-        </Box>
+        <LoadingSpinner size="sm" />
       ) : relationship.isFollowing ? (
-        <Box as={Check} mr={2} h={4} w={4} />
+        <Box as={Check} h={4} w={4} />
       ) : (
-        <Box as={Plus} mr={2} h={4} w={4} />
+        <Box as={Plus} h={4} w={4} />
       )}
       {relationship.isFollowing
         ? t("followSection.following")
@@ -122,8 +120,8 @@ const FollowSection = ({
               textStyle="caption"
               tone="primary"
               borderColor="bpim-border"
-              px={2}
-              py={0}
+              padX="sm"
+              padY="none"
             >
               <Badge variant="secondary">{t("followSection.mutual")}</Badge>
             </Box>
@@ -134,8 +132,8 @@ const FollowSection = ({
               textStyle="caption"
               tone="primary"
               borderColor="bpim-border"
-              px={2}
-              py={0}
+              padX="sm"
+              padY="none"
             >
               <Badge variant="secondary">{t("followSection.followedBy")}</Badge>
             </Box>

@@ -114,7 +114,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       }
     >
       {result.newTotalBpi !== undefined && (
-        <Flex w="full" direction="col" gap={4} py={2}>
+        <Flex w="full" direction="col" gap={4} padY="sm">
           <Text textStyle="label" tone="muted">
             {t("import.success.bpiChange")}
           </Text>
@@ -141,8 +141,8 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
               align="center"
               gap={1.5}
               rounded="full"
-              px={4}
-              py={1}
+              padX="lg"
+              padY="xs"
               borderStyle="none"
               textStyle="bodyStrong"
               tone={

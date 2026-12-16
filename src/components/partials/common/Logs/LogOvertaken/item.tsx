@@ -30,7 +30,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
     <Flex
       {...clickableProps(onClick)}
       w="full"
-      p={4}
+      pad="lg"
       cursor="pointer"
       transition="colors"
       direction="col"
@@ -58,7 +58,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
             </Text>
             {isNew && (
               <Text
-                px={1}
+                padX="xs"
                 textStyle="label"
                 tone="onAccent"
                 bg="purple-600"
@@ -91,7 +91,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
             justify="center"
             rounded="sm"
             bg="bpim-primary"
-            px={2}
+            padX="sm"
             textStyle="bodyStrong"
             tone="default"
           >
@@ -136,8 +136,8 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
         <Flex
           direction="col"
           gap={2}
-          pl={3}
-          py={2}
+          padL="md"
+          padY="sm"
           borderL={2}
           borderColor="yellow-600/50"
           bg="yellow-950/10"
@@ -154,7 +154,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                   key={rival.rivalUserId}
                   align="center"
                   justify="between"
-                  pr={2}
+                  padR="sm"
                 >
                   <Flex align="center" gap={2}>
                     <Box asChild h={5} w={5}>

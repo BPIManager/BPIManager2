@@ -130,7 +130,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
   if (!data || data.compareVersion === null) {
     return (
-      <Flex direction="col" align="center" gap={4} py={12}>
+      <Flex direction="col" align="center" gap={4} padY="3xl">
         <NoDataAlert />
         <Text as="p" textStyle="lead" tone="muted" textAlign="center">
           比較可能な前作データが見つかりませんでした
@@ -176,7 +176,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
             </AppTabsList>
           </Box>
 
-          <Box asChild py={6}>
+          <Box asChild padY="xl">
             <TabsContent value="summary">
               <Flex direction="col" gap={4}>
                 <BatchTotalBpiCard pagination={fakePagination} />
@@ -207,11 +207,9 @@ const VersionCompareContent = ({ userId, version }: Props) => {
             </TabsContent>
           </Box>
 
-          <Box asChild mt={4}>
-            <TabsContent value="songs">
-              <BatchSongsTable songs={songsWithCurrent} />
-            </TabsContent>
-          </Box>
+          <TabsContent value="songs">
+            <BatchSongsTable songs={songsWithCurrent} />
+          </TabsContent>
         </Tabs>
       </Box>
     </Flex>

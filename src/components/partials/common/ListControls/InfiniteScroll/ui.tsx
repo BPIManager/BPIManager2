@@ -74,7 +74,7 @@ function InfiniteScrollContainer<T>({
         minH={10}
         align="center"
         justify="center"
-        py={4}
+        padY="lg"
       >
         {isLoadingMore && (
           <Box asChild tone="default">
@@ -93,7 +93,7 @@ function InfiniteScrollContainer<T>({
           direction="col"
           align="center"
           justify="center"
-          py={10}
+          padY="2xl"
           textAlign="center"
         >
           <Text as="p" textStyle="lead" tone="muted">

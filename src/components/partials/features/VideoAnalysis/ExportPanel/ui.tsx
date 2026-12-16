@@ -98,7 +98,7 @@ export default function ExportPanelView({
 
       <Grid gap={4} cols={{ md: 3 }}>
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} textStyle="body" tone="muted">
+          <Text as="legend" padB="sm" textStyle="body" tone="muted">
             {t("videoAnalysis.export.marks")}
           </Text>
           {MARKS.map((k) => (
@@ -115,7 +115,7 @@ export default function ExportPanelView({
         </Flex>
 
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} textStyle="body" tone="muted">
+          <Text as="legend" padB="sm" textStyle="body" tone="muted">
             {t("videoAnalysis.export.layers")}
           </Text>
           {LAYERS.map((k) => (
@@ -134,7 +134,7 @@ export default function ExportPanelView({
         </Flex>
 
         <Flex as="fieldset" direction="col" gap={2} disabled={running}>
-          <Text as="legend" pb={2} textStyle="body" tone="muted">
+          <Text as="legend" padB="sm" textStyle="body" tone="muted">
             {t("videoAnalysis.export.claps")}
           </Text>
           <Toggle
@@ -176,7 +176,7 @@ export default function ExportPanelView({
               border
               borderColor="bpim-border"
               bg="bpim-bg"
-              px={2}
+              padX="sm"
               textStyle="body"
               numeric
             >
@@ -229,7 +229,7 @@ export default function ExportPanelView({
               border
               borderColor="bpim-border"
               bg="bpim-bg"
-              px={2}
+              padX="sm"
               textStyle="body"
             >
               <select
@@ -257,7 +257,7 @@ export default function ExportPanelView({
               border
               borderColor="bpim-border"
               bg="bpim-bg"
-              px={2}
+              padX="sm"
               textStyle="body"
             >
               <select

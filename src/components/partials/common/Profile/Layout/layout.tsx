@@ -54,7 +54,7 @@ const UserProfileLayout = ({
       {() => (
         <Box asChild w="full">
           <Tabs value={currentTab}>
-            <Box asChild mb={4} mx="auto">
+            <Box asChild mx="auto">
               <AppTabsList visual="card" cols={6}>
                 {[
                   {

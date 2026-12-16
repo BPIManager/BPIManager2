@@ -5,7 +5,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 const WinLossHistoryChartSkeleton = () => (
-  <Flex mt={3} direction="col" gap={2}>
+  <Flex direction="col" gap={2}>
     <Flex align="center" gap={3}>
       <Box asChild h={2} w={2}>
         <Skeleton />

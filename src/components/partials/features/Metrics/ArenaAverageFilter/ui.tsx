@@ -93,7 +93,7 @@ const ArenaAverageFilter = ({
       <Flex direction="col" gap={4}>
         <Grid cols={{ base: 1, md: 4 }} gap={4}>
           <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
+            <Text textStyle="label" tone="muted" padX="xs">
               Version
             </Text>
             <Select value={version} onValueChange={onVersionChange}>
@@ -113,7 +113,7 @@ const ArenaAverageFilter = ({
           </Flex>
 
           <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
+            <Text textStyle="label" tone="muted" padX="xs">
               Level
             </Text>
             <Flex asChild h={9} align="center" gap={8}>
@@ -138,7 +138,7 @@ const ArenaAverageFilter = ({
           </Flex>
 
           <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
+            <Text textStyle="label" tone="muted" padX="xs">
               Difficulty
             </Text>
             <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
@@ -160,7 +160,7 @@ const ArenaAverageFilter = ({
           </Flex>
 
           <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
+            <Text textStyle="label" tone="muted" padX="xs">
               {t("arenaAvg.filter.songName")}
             </Text>
             <Box asChild h={9} textStyle="body" tone="default">
@@ -223,7 +223,7 @@ const DetailFilterSection = ({
 
   return (
     <Flex direction="col" gap={2}>
-      <Flex align="center" gap={3} px={1}>
+      <Flex align="center" gap={3} padX="xs">
         <Text textStyle="label" tone="muted">
           {t("arenaAvg.filter.label")}
         </Text>
@@ -272,9 +272,9 @@ const DisplayMetricToggle = ({
   ] as const;
 
   return (
-    <Box borderT borderColor="bpim-border" pt={3}>
+    <Box borderT borderColor="bpim-border" padT="md">
       <Flex wrap="wrap" align="center" gapX={6} gapY={2}>
-        <Text textStyle="label" tone="muted" px={1} shrink={0}>
+        <Text textStyle="label" tone="muted" padX="xs" shrink={0}>
           {t("arenaAvg.filter.display")}
         </Text>
         <Flex asChild wrap="nowrap" align="center" gap={6}>

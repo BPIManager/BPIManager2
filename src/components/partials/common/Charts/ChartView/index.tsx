@@ -402,7 +402,7 @@ function ChartView({
                     gap={0.5}
                     rounded="md"
                     bg="bpim-info/20"
-                    px={1}
+                    padX="xs"
                     tone="info"
                     transition="colors"
                     _hover={{ bg: "bpim-info/40" }}

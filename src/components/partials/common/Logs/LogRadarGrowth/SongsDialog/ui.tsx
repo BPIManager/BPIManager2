@@ -63,7 +63,7 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
         align="center"
         rounded="sm"
         borderStyle="none"
-        px={1}
+        padX="xs"
         textStyle="caption"
         tone="onAccent"
         bg={
@@ -132,8 +132,8 @@ export const SongsTable = ({
         borderB
         borderColor="bpim-border"
         bg="bpim-surface-2"
-        px={3}
-        py={2}
+        padX="md"
+        padY="sm"
         textStyle="label"
         tone="muted"
       >
@@ -148,7 +148,7 @@ export const SongsTable = ({
         </Flex>
       </Grid>
       {isLoading ? (
-        <Flex direction="col" gap={2} p={3}>
+        <Flex direction="col" gap={2} pad="md">
           {[...Array(5)].map((_, i) => (
             <Box asChild key={i} h={10} w="full">
               <Skeleton />

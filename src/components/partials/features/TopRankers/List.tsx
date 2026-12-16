@@ -61,7 +61,7 @@ const TopRankersList = ({
   }
 
   return (
-    <Flex w="full" direction="col" p={0}>
+    <Flex w="full" direction="col" pad="none">
       <SongFilterBar
         params={params}
         onParamsChange={updateParams}

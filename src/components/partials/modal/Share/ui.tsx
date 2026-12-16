@@ -90,18 +90,14 @@ const ShareResultModal = ({
           </Box>
           <Box asChild flex={1} textStyle="strong">
             <Button disabled={isSharing} onClick={handleExecute}>
-              {isSharing ? (
-                <Box asChild>
-                  <LoadingSpinner size="sm" />
-                </Box>
-              ) : null}
+              {isSharing ? <LoadingSpinner size="sm" /> : null}
               {isSharing ? t("share.processing") : t("share.share")}
             </Button>
           </Box>
         </>
       }
     >
-      <Flex py={4} direction="col" gap={4}>
+      <Flex padY="lg" direction="col" gap={4}>
         <Text as="p" textStyle="body" prose tone="muted">
           {t("share.description")}
         </Text>

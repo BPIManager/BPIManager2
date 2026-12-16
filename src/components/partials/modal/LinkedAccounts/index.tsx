@@ -91,7 +91,7 @@ export default function LinkedAccountsModal({ open, onOpenChange }: Props) {
       title={t("settings.linked.title")}
       description={t("settings.linked.desc")}
     >
-      <Box flex={1} overflowY="auto" p={6}>
+      <Box flex={1} overflowY="auto" pad="xl">
         <LinkedAccountsList />
       </Box>
     </ResponsiveSheet>

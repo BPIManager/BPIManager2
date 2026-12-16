@@ -69,7 +69,7 @@ const TargetSelectorModal = ({
       height="tall"
       padded={false}
     >
-      <Flex gap={2} minH={0} direction="col" overflowY="auto" p={2}>
+      <Flex gap={2} minH={0} direction="col" overflowY="auto" pad="sm">
         <Flex direction="col" gap={3}>
           {step === "kind" && (
             <KindStep

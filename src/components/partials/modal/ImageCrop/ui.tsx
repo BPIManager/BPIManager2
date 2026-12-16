@@ -148,7 +148,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
         </>
       }
     >
-      <Flex direction="col" align="center" justify="center" gap={4} py={4}>
+      <Flex direction="col" align="center" justify="center" gap={4} padY="lg">
         {!imgSrc ? (
           <>
             <Flex
@@ -166,7 +166,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
               borderStyle="dashed"
               borderColor="bpim-border"
               bg="bpim-surface-2/60"
-              p={12}
+              pad="3xl"
               transition="colors"
               _hover={{ bg: "bpim-overlay" }}
             >

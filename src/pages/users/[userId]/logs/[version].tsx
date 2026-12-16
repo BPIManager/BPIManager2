@@ -15,7 +15,6 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import LogFilterSection from "@/components/partials/common/Logs/VersionSelector/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 export default function LogsPage() {
@@ -37,9 +36,7 @@ export default function LogsPage() {
       <PublicLogsCard isOwnProfile={isOwnedByMe}>
         <LogFilterSection version={v} groupedBy={g} granularity={gr} />
 
-        <Box mt={6}>
-          <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
-        </Box>
+        <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
       </PublicLogsCard>
     </Flex>
   );

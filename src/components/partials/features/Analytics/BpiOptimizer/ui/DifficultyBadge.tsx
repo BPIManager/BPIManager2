@@ -16,8 +16,8 @@ const DifficultyBadge = ({
     rounded
     textStyle={size === "xs" ? "label" : "bodyStrong"}
     tone="onAccent"
-    px={size === "xs" ? 1 : 1.5}
-    py={0.5}
+    padX={size === "xs" ? "xs" : "sm"}
+    padY="xs"
     className={cn(DIFF_COLORS[difficulty], className)}
   >
     {difficulty.charAt(0)}

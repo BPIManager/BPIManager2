@@ -79,7 +79,7 @@ const HistoricalComparison = ({
       : null;
 
   return (
-    <Box mt={5} minH={10.5}>
+    <Box minH={10.5}>
       {effectiveDate ? (
         <Surface
           display="flex"
@@ -151,7 +151,7 @@ const HistoricalComparison = ({
           border
           borderStyle="dashed"
           borderColor="bpim-border/50"
-          py={2.5}
+          padY="sm"
         >
           <Text textStyle="label" tone="subtle">
             {t("dashboard.currentBpi.setDateHint")}
@@ -239,10 +239,10 @@ const CurrentBpiCard = ({
                   </Button>
                 </Box>
               </PopoverTrigger>
-              <Box asChild w="auto" p={1} shadow="xl">
+              <Box asChild w="auto" pad="xs" shadow="xl">
                 <PopoverContent align="end">
                   {isActiveDatesLoading ? (
-                    <Flex h={40} align="center" justify="center" px={8}>
+                    <Flex h={40} align="center" justify="center" padX="2xl">
                       <Box asChild h={3} w={24}>
                         <Skeleton />
                       </Box>
@@ -254,8 +254,8 @@ const CurrentBpiCard = ({
                         gap={1.5}
                         borderB
                         borderColor="bpim-border"
-                        px={1}
-                        pb={2}
+                        padX="xs"
+                        padB="sm"
                       >
                         <Box as={HistoryIcon} size={3} tone="primary" />
                         <Text textStyle="bodyStrong" tone="default">

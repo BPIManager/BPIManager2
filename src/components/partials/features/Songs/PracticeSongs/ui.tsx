@@ -36,8 +36,8 @@ export function PracticeFilter({
               onClick={() => onElement(e)}
               rounded="full"
               border
-              px={3}
-              py={1.5}
+              padX="md"
+              padY="sm"
               textStyle="bodyStrong"
               tone={e === element ? "primary" : "muted"}
               transition="colors"

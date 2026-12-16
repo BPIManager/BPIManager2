@@ -238,7 +238,7 @@ export default function JudgeTimeline({
         <Flex
           direction="col"
           justify="between"
-          py={1}
+          padY="xs"
           textAlign="right"
           textStyle="body"
           tone="muted"
@@ -364,7 +364,7 @@ export default function JudgeTimeline({
         <Flex
           direction="col"
           justify="end"
-          pb={0.5}
+          padB="xs"
           textAlign="right"
           textStyle="body"
           tone="muted"

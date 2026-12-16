@@ -16,9 +16,7 @@ export const MockBpmBars = () => {
   return (
     <DashCard gap={4}>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <Box asChild>
-        <CardHeader title={t("login.showcase.weakness.bpmTitle")} />
-      </Box>
+      <CardHeader title={t("login.showcase.weakness.bpmTitle")} />
       <Flex direction="col" gap={2}>
         {BPM_MOCK_DATA.map((row, i) => {
           const myColor = getBpiColorStyle(row.myBpi).bg;

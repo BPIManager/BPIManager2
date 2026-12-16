@@ -92,7 +92,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
   const label = rivalName ?? t("rivals.analysis.rival");
 
   return (
-    <Flex direction="col" gap={6} p={4}>
+    <Flex direction="col" gap={6} pad="lg">
       <SongFilter
         selectedLevels={selectedLevels}
         selectedDifficulties={selectedDifficulties}

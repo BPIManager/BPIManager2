@@ -89,7 +89,7 @@ export const LoginButtons = ({
 
   return (
     <Box mx="auto" w="full" maxW="2xl" overflow="hidden" rounded="2xl">
-      <Flex direction="col" align="center" gap={6} p={4}>
+      <Flex direction="col" align="center" gap={6} pad="lg">
         <Flex w="full" direction="col" shadow="sm">
           {LOGIN_PROVIDERS.map((provider, index) => {
             const Icon = provider.icon;
@@ -190,7 +190,7 @@ export const LoginButtons = ({
 
         <Text
           as="p"
-          px={4}
+          padX="lg"
           textAlign="center"
           textStyle="body"
           prose

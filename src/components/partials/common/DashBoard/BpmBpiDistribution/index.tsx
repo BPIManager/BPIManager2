@@ -14,7 +14,6 @@ import {
   scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
-import Box from "@/components/ui/complex/layout/box/box";
 
 interface BpmBpiDistributionSectionProps {
   myUserId?: string;
@@ -75,19 +74,17 @@ const BpmBpiDistributionSection = ({
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader
-          title={t("dashboard.bpmBpi.title")}
-          actions={
-            effectiveRivalUserId && (
-              <RivalLegend
-                myName={effectiveMyName}
-                rivalName={effectiveRivalName}
-              />
-            )
-          }
-        />
-      </Box>
+      <CardHeader
+        title={t("dashboard.bpmBpi.title")}
+        actions={
+          effectiveRivalUserId && (
+            <RivalLegend
+              myName={effectiveMyName}
+              rivalName={effectiveRivalName}
+            />
+          )
+        }
+      />
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

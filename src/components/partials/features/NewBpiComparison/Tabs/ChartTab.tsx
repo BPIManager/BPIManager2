@@ -72,13 +72,13 @@ const ChartTab = ({
               if (!open) setSongSearch("");
             }}
           >
-            <Box asChild mt={2} w={{ base: "full", sm: 80 }}>
+            <Box asChild w={{ base: "full", sm: 80 }}>
               <SelectTrigger size="sm">
                 <SelectValue />
               </SelectTrigger>
             </Box>
             <SelectContent>
-              <Box p={1}>
+              <Box pad="xs">
                 <Box asChild h={8}>
                   <Input
                     value={songSearch}
@@ -91,8 +91,8 @@ const ChartTab = ({
               </Box>
               {filteredSongOptions.length === 0 ? (
                 <Box
-                  px={2}
-                  py={4}
+                  padX="sm"
+                  padY="lg"
                   textAlign="center"
                   textStyle="body"
                   tone="muted"

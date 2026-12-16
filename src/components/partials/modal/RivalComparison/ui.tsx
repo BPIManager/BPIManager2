@@ -69,8 +69,8 @@ export const RivalHeader = ({
                 textStyle="caption"
                 tone="primary"
                 borderColor="bpim-border"
-                px={2}
-                py={0}
+                padX="sm"
+                padY="none"
               >
                 <Badge variant="secondary">{t("rivals.mutual")}</Badge>
               </Box>
@@ -89,7 +89,7 @@ export const RivalHeader = ({
               tone="primary"
               borderColor="bpim-border"
               rounded="sm"
-              px={2}
+              padX="sm"
             >
               <Badge variant="secondary">
                 ☆12 BPI: {profile?.stats[0]?.totalBpi?.toFixed(2) || "N/A"}

@@ -31,7 +31,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
   const { t } = useTranslation();
 
   return (
-    <Flex direction="col" gap={1.5} mt={3}>
+    <Flex direction="col" gap={1.5}>
       <Flex align="center" justify="between">
         <Flex align="center" gap={2}>
           <Text textStyle="label" tone="muted">

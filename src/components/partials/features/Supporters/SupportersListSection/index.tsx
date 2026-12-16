@@ -24,7 +24,7 @@ const SupportersListSection = ({
       <Flex
         borderL={4}
         borderColor="bpim-primary"
-        pl={4}
+        padL="lg"
         direction="col"
         gap={1}
       >
@@ -50,7 +50,7 @@ const SupportersListSection = ({
         </p>
       </Surface>
 
-      <Box py={1}>
+      <Box padY="xs">
         {isLoading ? (
           <Grid cols={{ base: 1, sm: 2 }} gap={4}>
             {Array.from({ length: 6 }).map((_, i) => (

@@ -9,7 +9,8 @@
 画面側では `className` に文字列のクラスを書かない（lint の `bpim/no-classname-style`）。`ui/complex/layout/box/` の `Box`・`Flex`・`Grid`・`Text` には並べ方と文字の役割だけを渡し、面・余白・状態の見た目は部品に持たせる（決定記録 0018、lint の `bpim/no-box-visual-props`）。
 
 - 並べ方: `direction`・`align`・`justify`・`wrap`・`gap`・`cols`・`colSpan`・`w`・`h`・`minW`・`maxW`・`position`・`inset`・`z`・`overflow`・`truncate`・`lineClamp`・`whitespace`・`textAlign` 等。`<Flex direction="col" gap={4}>` → `flex flex-col gap-4`
-- `gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` と、アイコンと文字の高さを揃える小さなずらし（`px`・`0.5`・`1`）だけ（兄弟との間隔は親の `gap`）
+- `gap` は段（0.5/1/1.5/2/3/4/6/8）の値だけ。margin は `auto` と、アイコンと文字の高さを揃える小さなずらし（`px`・`0.5`・`1` とその負の値）だけ（兄弟との間隔は親の `gap`）
+- 内側の余白: 枠を持たない入れ物は `pad`・`padX`・`padY`・`padT`・`padB`・`padL`・`padR` に段の名前で渡す（`none` 0・`xs` 1・`sm` 2・`md` 3・`lg` 4・`xl` 6・`2xl` 8・`3xl` 12・`4xl` 16。画面幅ごとは `{ base, md, lg }`）。中身は `layout/box/pad.ts` で決まる。枠や背景を持つ面は `Surface`・`DashCard` の `padding` を使う
 - 文字: `textStyle`（`caption`・`label`・`body`・`bodyStrong`・`lead`・`heading`・`title`・`display`・`hero`・`strong`）、`tone`（`default`・`muted`・`subtle`・`primary`・`success`・`warning`・`danger`・`info`・`inverse`・`onAccent`）、`numeric`（数値の書体）、`prose`（複数行の行間）。中身は `layout/box/typography.ts` で決まる
 - 画面では使わない: `p*`・`bg`・`border*`・`rounded*`・`shadow`・`opacity`・`transition`・`_hover` 等の状態・`fontSize`・`fontWeight`・`color`。必要なら部品を作るか、既存の部品に variant を足す
 - 画面幅ごとは `gap={{ base: 3, md: 4 }}`。要素は `as="section"`・`as={Icon}`、部品には `asChild` でクラスを渡す
@@ -24,28 +25,28 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 
 ## 部品
 
-| 部品 | フォルダ（`ui/complex/`） | 使う場面 |
-| --- | --- | --- |
-| `DashCard` | `layout/dash-card/` | ページ直下の最上位カード。`rounded-* border bg-bpim-surface` を手書きしない。余白は `p-*` で上書き |
-| `CardHeader` | `layout/card-header/` | カードの見出し行（見出し・？・右側の操作・補足） |
-| `SettingRow` | `form/setting-row/` | 設定画面の 1 項目（アイコン・見出し・説明と、右側の操作） |
-| `StatTile` | `data/stat-tile/` | カード内のラベル＋大きい数値 |
-| `SegmentedControl` | `navigation/segmented-control/` | 画面内の表示を切り替える択一ボタン群（日/週/月、棒/円、近傍数）。値は文字列・数値。ページ遷移を伴うなら `AppTabs` |
-| `AppTabs`（`AppTabsGroup` 等） | `navigation/tabs/` | ページ・パネルの切り替えタブ |
-| `SearchField` | `form/search-field/` | 虫眼鏡・消去ボタン付きの検索欄 |
-| `Notice` | `feedback/notice/` | 画面内の注意・情報の枠（tone: info / primary / success / warning / danger） |
-| `EmptyState` | `feedback/empty-state/` | 表示するデータが無いとき（カード内の一覧は `size="compact"`） |
-| `FetchErrorState` | `feedback/fetch-error-state/` | データ取得の失敗（403/404/その他） |
-| `RivalLegend` | `user/rival-legend/` | 自分とライバルを重ねたグラフの凡例（点 / 線） |
-| `AppShell` / `AppHeader` / `PageLoading` | `layout/app-shell/` | アプリ全体の枠（サイドバー・ヘッダー）とページ全体の読み込み中。状態は `partials/shell/DashboardLayout` が持つ |
-| `ResponsiveSheet` | `overlay/responsive-sheet/` | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる |
-| `HelpTooltip` / `HelpSection` | `feedback/help-tooltip/` | 文章だけの説明を ？ アイコンから開く |
-| `ActionConfirmDialog` | `overlay/action-confirm-dialog/` | はい/いいえの確認 |
-| `PageHeader` / `PageContainer` | `layout/page-header/` | ページ見出し |
-| `Pagination` | `navigation/pagination/` | 件数の分からない一覧のページ送り |
-| `DifficultyBadge` | `iidx/difficulty-badge/` | ☆レベルと難易度 |
-| `ArenaClassBadge` | `iidx/arena-class-badge/` | ARENA クラス |
-| `PrivateAccountBadge` | `user/private-account-badge/` | 非公開アカウントの鍵 |
+| 部品                                     | フォルダ（`ui/complex/`）        | 使う場面                                                                                                          |
+| ---------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `DashCard`                               | `layout/dash-card/`              | ページ直下の最上位カード。`rounded-* border bg-bpim-surface` を手書きしない。余白は `p-*` で上書き                |
+| `CardHeader`                             | `layout/card-header/`            | カードの見出し行（見出し・？・右側の操作・補足）                                                                  |
+| `SettingRow`                             | `form/setting-row/`              | 設定画面の 1 項目（アイコン・見出し・説明と、右側の操作）                                                         |
+| `StatTile`                               | `data/stat-tile/`                | カード内のラベル＋大きい数値                                                                                      |
+| `SegmentedControl`                       | `navigation/segmented-control/`  | 画面内の表示を切り替える択一ボタン群（日/週/月、棒/円、近傍数）。値は文字列・数値。ページ遷移を伴うなら `AppTabs` |
+| `AppTabs`（`AppTabsGroup` 等）           | `navigation/tabs/`               | ページ・パネルの切り替えタブ                                                                                      |
+| `SearchField`                            | `form/search-field/`             | 虫眼鏡・消去ボタン付きの検索欄                                                                                    |
+| `Notice`                                 | `feedback/notice/`               | 画面内の注意・情報の枠（tone: info / primary / success / warning / danger）                                       |
+| `EmptyState`                             | `feedback/empty-state/`          | 表示するデータが無いとき（カード内の一覧は `size="compact"`）                                                     |
+| `FetchErrorState`                        | `feedback/fetch-error-state/`    | データ取得の失敗（403/404/その他）                                                                                |
+| `RivalLegend`                            | `user/rival-legend/`             | 自分とライバルを重ねたグラフの凡例（点 / 線）                                                                     |
+| `AppShell` / `AppHeader` / `PageLoading` | `layout/app-shell/`              | アプリ全体の枠（サイドバー・ヘッダー）とページ全体の読み込み中。状態は `partials/shell/DashboardLayout` が持つ    |
+| `ResponsiveSheet`                        | `overlay/responsive-sheet/`      | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる                                          |
+| `HelpTooltip` / `HelpSection`            | `feedback/help-tooltip/`         | 文章だけの説明を ？ アイコンから開く                                                                              |
+| `ActionConfirmDialog`                    | `overlay/action-confirm-dialog/` | はい/いいえの確認                                                                                                 |
+| `PageHeader` / `PageContainer`           | `layout/page-header/`            | ページ見出し                                                                                                      |
+| `Pagination`                             | `navigation/pagination/`         | 件数の分からない一覧のページ送り                                                                                  |
+| `DifficultyBadge`                        | `iidx/difficulty-badge/`         | ☆レベルと難易度                                                                                                   |
+| `ArenaClassBadge`                        | `iidx/arena-class-badge/`        | ARENA クラス                                                                                                      |
+| `PrivateAccountBadge`                    | `user/private-account-badge/`    | 非公開アカウントの鍵                                                                                              |
 
 規格（文字サイズ・角丸・面の階層）は `foundations/tokens/tokens.stories.tsx`（Foundations/Tokens）で一覧できる。置き換え前の手書き UI と部品の見た目の違いは `foundations/before-after/before-after.stories.tsx`（Migration/BeforeAfter）で並べて見られる。
 

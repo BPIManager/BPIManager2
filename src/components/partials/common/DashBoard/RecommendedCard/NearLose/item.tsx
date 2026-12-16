@@ -31,8 +31,8 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
       gap={3}
       borderB
       borderColor="bpim-border"
-      p={3}
-      pl={4}
+      pad="md"
+      padL="lg"
       transition="colors"
       cursor="pointer"
       _hover={{ bg: "bpim-overlay/50" }}
@@ -71,7 +71,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
               h={3.5}
               align="center"
               rounded="sm"
-              px={2}
+              padX="sm"
               textStyle="label"
               tone="default"
               bg={

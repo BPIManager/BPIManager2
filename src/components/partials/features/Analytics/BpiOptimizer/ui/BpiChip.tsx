@@ -12,8 +12,8 @@ const BpiChip = ({ bpi, size = "sm" }: { bpi: number; size?: "xs" | "sm" }) => {
       rounded
       textStyle="bodyStrong"
       numeric
-      px={size === "xs" ? 1 : 1.5}
-      py={size === "xs" ? 0 : 0.5}
+      padX={size === "xs" ? "xs" : "sm"}
+      padY={size === "xs" ? "none" : "xs"}
       style={{ backgroundColor: bg, color }}
     >
       {bpi <= -15 ? "未" : bpi.toFixed(1)}

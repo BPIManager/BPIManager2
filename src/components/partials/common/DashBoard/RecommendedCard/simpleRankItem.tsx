@@ -28,8 +28,8 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
       align="center"
       justify="between"
       gap={3}
-      p={3}
-      pl={4}
+      pad="md"
+      padL="lg"
       transition="colors"
       duration={200}
       borderB
@@ -67,7 +67,7 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
             <Flex
               asChild
               h={3.5}
-              px={1}
+              padX="xs"
               textStyle="caption"
               tone="onAccent"
               borderStyle="none"

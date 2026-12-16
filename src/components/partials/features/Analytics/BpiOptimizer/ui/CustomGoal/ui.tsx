@@ -140,7 +140,7 @@ const CustomGoalCreatorUi = ({
             border
             borderStyle="dashed"
             borderColor="bpim-border"
-            py={8}
+            padY="2xl"
             textAlign="center"
             textStyle="body"
             tone="subtle"

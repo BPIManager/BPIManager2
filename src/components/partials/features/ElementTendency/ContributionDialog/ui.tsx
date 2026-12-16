@@ -34,7 +34,7 @@ function ContributionRow({ song }: { song: TendencySong }) {
     <li>
       <Box
         asChild
-        py={2.5}
+        padY="sm"
         transition="colors"
         _hover={{ bg: "bpim-overlay/60" }}
         _focusVisible={{
@@ -169,7 +169,7 @@ function ContributionDialogView({
       gap={0}
       padded={false}
       headerExtra={
-        <Flex align="end" justify="between" gap={2} pt={2}>
+        <Flex align="end" justify="between" gap={2} padT="sm">
           <Part label="eBPI" value={totalBpi} />
           <Text tone="muted">=</Text>
           <Part label="基準" value={BPI_FLOOR} />

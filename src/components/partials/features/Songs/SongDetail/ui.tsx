@@ -66,8 +66,8 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
                     href={textage1pUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    px={2}
-                    py={0.5}
+                    padX="sm"
+                    padY="xs"
                     textStyle="label"
                     tone="muted"
                     bg="bpim-overlay/40"

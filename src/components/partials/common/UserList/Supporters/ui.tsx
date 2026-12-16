@@ -76,8 +76,8 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
     align="center"
     gap={3}
     rounded="xl"
-    px={3}
-    py={2.5}
+    padX="md"
+    padY="sm"
     textAlign="left"
     transition="colors"
     _hover={{ bg: "bpim-surface-2/60" }}
@@ -127,7 +127,14 @@ const RoleGroup = ({
         z={-10}
         className={tint}
       />
-      <Flex align="center" gap={2} borderB px={4} py={2.5} className={divider}>
+      <Flex
+        align="center"
+        gap={2}
+        borderB
+        padX="lg"
+        padY="sm"
+        className={divider}
+      >
         <Box asChild h={4} w={4}>
           <Icon className={color} />
         </Box>
@@ -138,7 +145,7 @@ const RoleGroup = ({
           {users.length}名
         </Text>
       </Flex>
-      <Flex direction="col" divideY divideColor="bpim-border/30" px={1} py={1}>
+      <Flex direction="col" divideY divideColor="bpim-border/30" pad="xs">
         {users.map((user) => (
           <SupporterRow key={user.userId} user={user} />
         ))}

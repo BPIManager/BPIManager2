@@ -79,7 +79,7 @@ const TargetInputSection = ({
         <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.targetBpiLabel")}</Label>
         </Box>
-        <Box asChild h={12} textStyle="title" numeric pl={4}>
+        <Box asChild h={12} textStyle="title" numeric padL="lg">
           <Input
             aria-invalid={inputError}
             type="number"
@@ -200,8 +200,8 @@ const AlgorithmSection = ({
               onSearchModeChange(mode.id as "fastest" | "flexible")
             }
             flex={1}
-            py={2}
-            px={3}
+            padX="md"
+            padY="sm"
             rounded="lg"
             textStyle="bodyStrong"
             tone={searchMode === mode.id ? "primary" : "subtle"}
@@ -376,7 +376,7 @@ const RadarFilterSection = ({
                   textStyle="bodyStrong"
                   tone="warning"
                   h={4}
-                  px={1.5}
+                  padX="sm"
                   ml="auto"
                   bg="bpim-warning/15"
                   border
@@ -391,7 +391,7 @@ const RadarFilterSection = ({
                   textStyle="bodyStrong"
                   tone="info"
                   h={4}
-                  px={1.5}
+                  padX="sm"
                   ml="auto"
                   bg="bpim-info/15"
                   border
@@ -438,7 +438,7 @@ const OptimizerForm = ({
           justify="between"
           borderB
           borderColor="bpim-border"
-          pb={2}
+          padB="sm"
         >
           <Flex as="h2" textStyle="heading" align="center" gap={2}>
             {t("optimizer.form.settings")}

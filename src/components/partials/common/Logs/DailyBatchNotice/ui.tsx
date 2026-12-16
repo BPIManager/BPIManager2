@@ -33,13 +33,12 @@ const DailyBatchNotice = ({
   return (
     <Box
       position="relative"
-      mb={6}
       overflow="hidden"
       rounded="2xl"
       border
       borderColor="blue-800/50"
       bg="bpim-primary-dim/30"
-      p={{ base: 4, md: 5 }}
+      pad={{ base: "lg", md: "lg" }}
     >
       <Box
         pointerEvents="none"
@@ -84,8 +83,8 @@ const DailyBatchNotice = ({
                 asChild
                 rounded="full"
                 bg="bpim-primary-dim"
-                px={3}
-                py={0.5}
+                padX="md"
+                padY="xs"
                 textStyle="bodyStrong"
                 tone="primary"
                 _hover={{ bg: "bpim-primary-dim" }}
@@ -118,7 +117,7 @@ const DailyBatchNotice = ({
             <Link
               href={`/users/${userId as string}/logs/${version}/summary/${dateStr}`}
             >
-              <Box as={LayoutGrid} mr={2} h={4} w={4} />
+              <Box as={LayoutGrid} h={4} w={4} />
               一日のまとめを見る
             </Link>
           </Button>

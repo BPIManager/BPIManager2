@@ -7,7 +7,7 @@ import Text from "@/components/ui/complex/layout/box/text";
 
 const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
   <Flex direction="col" gap={1} w="full">
-    <Grid cols="[1fr_2fr_2fr]" gap={3} px={4} py={1}>
+    <Grid cols="[1fr_2fr_2fr]" gap={3} padX="lg" padY="xs">
       <Text textStyle="label" tone="muted">
         Ver
       </Text>

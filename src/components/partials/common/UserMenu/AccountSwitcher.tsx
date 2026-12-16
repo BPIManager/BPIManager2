@@ -64,7 +64,7 @@ const AccountSwitcher = ({
   };
 
   return (
-    <Flex direction="col" p={1}>
+    <Flex direction="col" pad="xs">
       <Surface
         display="flex"
         variant="ghost"
@@ -81,9 +81,9 @@ const AccountSwitcher = ({
         {t("common.back")}
       </Surface>
 
-      <Flex maxH={60} direction="col" gap={0.5} overflowY="auto" py={1}>
+      <Flex maxH={60} direction="col" gap={0.5} overflowY="auto" padY="xs">
         {accounts.length === 0 && (
-          <Text as="p" px={3} py={2} textStyle="body" tone="muted">
+          <Text as="p" padX="md" padY="sm" textStyle="body" tone="muted">
             {t("nav.noRememberedAccounts")}
           </Text>
         )}
@@ -146,7 +146,7 @@ const AccountSwitcher = ({
                 aria-label={t("common.delete")}
                 shrink={0}
                 rounded
-                p={0.5}
+                pad="xs"
                 tone="muted"
                 opacity={0}
                 transition="opacity"

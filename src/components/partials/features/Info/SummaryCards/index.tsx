@@ -44,7 +44,7 @@ export function SkeletonCard({ className = "" }: { className?: string }) {
       border
       borderColor="bpim-border"
       bg="bpim-surface"
-      p={5}
+      pad="lg"
       animate="pulse"
       className={className}
     >

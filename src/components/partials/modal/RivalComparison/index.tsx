@@ -162,7 +162,7 @@ const RivalComparisonModal = ({
         )
       }
     >
-      <Box p={6} pt={0}>
+      <Box pad="xl" padT="none">
         {isLoading ? (
           <RivalBodySkeleton />
         ) : compare ? (

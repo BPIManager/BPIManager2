@@ -21,7 +21,7 @@ function Limits() {
   const { t } = useTranslation();
   return (
     <>
-      <Box as="ul" listStyle="disc" pl={4}>
+      <Box as="ul" listStyle="disc" padL="lg">
         {ALPHA_LIMITS.map((key) => (
           <li key={key}>{t(key)}</li>
         ))}
@@ -39,7 +39,7 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
   const { t } = useTranslation();
   if (folded)
     return (
-      <Box asChild rounded="xl" border borderColor="bpim-border" px={4}>
+      <Box asChild rounded="xl" border borderColor="bpim-border" padX="lg">
         <Accordion type="single" collapsible>
           <Box asChild borderB={0}>
             <AccordionItem value="alpha">

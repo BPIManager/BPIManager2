@@ -60,7 +60,7 @@ export default function JudgeSummary({ analysis }: Props) {
               gap={1}
               borderL
               borderColor="bpim-border"
-              pl={3}
+              padL="md"
             >
               <Text as="dt" truncate textStyle="body" tone="muted">
                 {it.label}

@@ -28,7 +28,6 @@ const DeleteGuideAccordion = () => {
   return (
     <Box
       asChild
-      mt={4}
       overflow="hidden"
       rounded="xl"
       border
@@ -40,8 +39,8 @@ const DeleteGuideAccordion = () => {
           <AccordionItem value="delete-guide">
             <Box
               asChild
-              px={5}
-              py={2}
+              padX="lg"
+              padY="sm"
               textStyle="heading"
               tone="default"
               _hover={{ bg: "bpim-danger/10", noUnderline: true }}
@@ -56,7 +55,7 @@ const DeleteGuideAccordion = () => {
                 </Flex>
               </AccordionTrigger>
             </Box>
-            <Box asChild px={5} pb={5}>
+            <Box asChild padX="lg" padB="lg">
               <AccordionContent>
                 <Flex direction="col" gap={4}>
                   <Text as="p" textStyle="lead" prose tone="muted">
@@ -90,7 +89,7 @@ const DeleteGuideAccordion = () => {
                         >
                           {i + 1}
                         </Flex>
-                        <Box pt={0.5}>{text}</Box>
+                        <Box padT="xs">{text}</Box>
                       </Flex>
                     ))}
                   </Flex>

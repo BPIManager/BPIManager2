@@ -19,20 +19,18 @@ function SongPopulationTable({
 
   return (
     <DashCard gap={3}>
-      <Box asChild>
-        <CardHeader
-          title={title}
-          actions={
-            <>
-              <Text textStyle="caption" tone="muted">
-                {tFormat("siteInfo.songPop.total", {
-                  total: total.toLocaleString(),
-                })}
-              </Text>
-            </>
-          }
-        />
-      </Box>
+      <CardHeader
+        title={title}
+        actions={
+          <>
+            <Text textStyle="caption" tone="muted">
+              {tFormat("siteInfo.songPop.total", {
+                total: total.toLocaleString(),
+              })}
+            </Text>
+          </>
+        }
+      />
       <Box overflowX="auto">
         <Box asChild w="full" textStyle="body">
           <table>
@@ -41,7 +39,7 @@ function SongPopulationTable({
                 <tr>
                   <Box
                     asChild
-                    pb={2}
+                    padB="sm"
                     textAlign="left"
                     textStyle="strong"
                     tone="muted"
@@ -50,7 +48,7 @@ function SongPopulationTable({
                   </Box>
                   <Box
                     asChild
-                    pb={2}
+                    padB="sm"
                     textAlign="left"
                     textStyle="strong"
                     tone="muted"
@@ -59,7 +57,7 @@ function SongPopulationTable({
                   </Box>
                   <Box
                     asChild
-                    pb={2}
+                    padB="sm"
                     textAlign="left"
                     textStyle="strong"
                     tone="muted"
@@ -68,7 +66,7 @@ function SongPopulationTable({
                   </Box>
                   <Box
                     asChild
-                    pb={2}
+                    padB="sm"
                     textAlign="right"
                     textStyle="strong"
                     tone="muted"
@@ -87,12 +85,12 @@ function SongPopulationTable({
                   borderColor="bpim-border/40"
                 >
                   <tr>
-                    <Box asChild py={1.5} tone="muted">
+                    <Box asChild padY="sm" tone="muted">
                       <td>{i + 1}</td>
                     </Box>
                     <Box
                       asChild
-                      py={1.5}
+                      padY="sm"
                       textStyle="strong"
                       tone="default"
                       maxW={40}
@@ -100,12 +98,12 @@ function SongPopulationTable({
                     >
                       <td>{s.title}</td>
                     </Box>
-                    <Box asChild py={1.5} tone="muted">
+                    <Box asChild padY="sm" tone="muted">
                       <td>{s.difficulty}</td>
                     </Box>
                     <Box
                       asChild
-                      py={1.5}
+                      padY="sm"
                       textAlign="right"
                       textStyle="strong"
                       numeric

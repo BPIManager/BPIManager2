@@ -197,7 +197,7 @@ const TimelineContainer = () => {
 };
 
 const FilterHeader = ({ label }: { label: string }) => (
-  <Text mb={1} px={1} textStyle="label" tone="muted">
+  <Text mb={1} padX="xs" textStyle="label" tone="muted">
     {label}
   </Text>
 );

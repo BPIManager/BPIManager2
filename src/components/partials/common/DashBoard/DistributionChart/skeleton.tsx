@@ -28,7 +28,7 @@ const DistributionChartSkeleton = ({
         )}
       </Flex>
 
-      <Flex align="end" justify="between" gap={1} px={1}>
+      <Flex align="end" justify="between" gap={1} padX="xs">
         {[...Array(count)].map((_, i) => (
           <Flex
             key={i}
@@ -48,8 +48,8 @@ const DistributionChartSkeleton = ({
               direction="col"
               align="center"
               justify="end"
-              px={1}
-              pb={6.25}
+              padX="xs"
+              padB="2xl"
             >
               <Box asChild h={2.5} w="[80%]">
                 <Skeleton />

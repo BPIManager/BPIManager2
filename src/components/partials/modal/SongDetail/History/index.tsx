@@ -5,7 +5,6 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SongHistoryTab from "./SongHistoryTab";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface SongHistoryPanelProps {
@@ -42,21 +41,17 @@ const SongHistoryPanel = ({
             { value: "me", label: t("common.you") },
           ]}
         />
-        <Box asChild>
-          <TabsContent value="subject">
-            <SongHistoryTab
-              songId={songId}
-              notes={notes}
-              maxScore={maxScore}
-              userId={subjectUser.userId}
-            />
-          </TabsContent>
-        </Box>
-        <Box asChild>
-          <TabsContent value="me">
-            <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />
-          </TabsContent>
-        </Box>
+        <TabsContent value="subject">
+          <SongHistoryTab
+            songId={songId}
+            notes={notes}
+            maxScore={maxScore}
+            userId={subjectUser.userId}
+          />
+        </TabsContent>
+        <TabsContent value="me">
+          <SongHistoryTab songId={songId} notes={notes} maxScore={maxScore} />
+        </TabsContent>
       </Flex>
     </Tabs>
   );

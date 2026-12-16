@@ -145,7 +145,7 @@ const OptimizationStepCard = ({
         <Flex
           align="center"
           justify="between"
-          pt={2}
+          padT="sm"
           borderT
           borderColor="bpim-border/50"
         >

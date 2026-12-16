@@ -84,7 +84,7 @@ const NotificationBell = () => {
                   justify="center"
                   rounded="full"
                   bg="bpim-danger"
-                  px={1}
+                  padX="xs"
                   textStyle="label"
                   numeric
                   tone="default"
@@ -103,7 +103,7 @@ const NotificationBell = () => {
           overflow="hidden"
           borderColor="bpim-border"
           bg="bpim-surface-2"
-          p={0}
+          pad="none"
           shadow="2xl"
         >
           <PopoverContent align="end">
@@ -133,14 +133,14 @@ const NotificationBell = () => {
                 />
                 <Box
                   maxH={100}
-                  p={2}
+                  pad="sm"
                   overflowY={activeTab === "requests" ? "auto" : undefined}
                   overscroll={activeTab === "requests" ? "contain" : undefined}
                 >
                   {activeTab === "requests" ? (
                     <>
                       {requests.length === 0 ? (
-                        <Flex direction="col" align="center" gap={3} p={6}>
+                        <Flex direction="col" align="center" gap={3} pad="xl">
                           <Text
                             as="p"
                             textAlign="center"
@@ -195,7 +195,7 @@ const NotificationBell = () => {
                       borderT
                       borderColor="bpim-border"
                       bg="bpim-bg/50"
-                      p={1}
+                      pad="xs"
                     >
                       <Box
                         asChild

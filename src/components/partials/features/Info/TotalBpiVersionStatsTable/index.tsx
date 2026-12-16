@@ -23,39 +23,24 @@ function TotalBpiVersionStatsTable({
 
   return (
     <DashCard gap={3}>
-      <Box asChild>
-        <CardHeader title={t("siteInfo.versionStats.title")} />
-      </Box>
+      <CardHeader title={t("siteInfo.versionStats.title")} />
       <Box overflowX="auto">
         <Box asChild w="full" minW="xl" textStyle="body">
           <table>
             <thead>
               <Box asChild borderB borderColor="bpim-border" tone="muted">
                 <tr>
-                  <Box
-                    asChild
-                    px={2}
-                    py={1.5}
-                    textAlign="left"
-                    textStyle="strong"
-                  >
+                  <Box asChild pad="sm" textAlign="left" textStyle="strong">
                     <th>{t("siteInfo.versionStats.version")}</th>
                   </Box>
-                  <Box
-                    asChild
-                    px={2}
-                    py={1.5}
-                    textAlign="right"
-                    textStyle="strong"
-                  >
+                  <Box asChild pad="sm" textAlign="right" textStyle="strong">
                     <th>{t("siteInfo.versionStats.users")}</th>
                   </Box>
                   {COLUMNS.map((c) => (
                     <Box
                       asChild
                       key={c}
-                      px={2}
-                      py={1.5}
+                      pad="sm"
                       textAlign="right"
                       textStyle="strong"
                     >
@@ -75,19 +60,12 @@ function TotalBpiVersionStatsTable({
                   _last={{ borderB: 0 }}
                 >
                   <tr>
-                    <Box
-                      asChild
-                      px={2}
-                      py={1.5}
-                      textAlign="left"
-                      tone="default"
-                    >
+                    <Box asChild pad="sm" textAlign="left" tone="default">
                       <td>{VERSION_LABELS.get(r.version) ?? r.version}</td>
                     </Box>
                     <Box
                       asChild
-                      px={2}
-                      py={1.5}
+                      pad="sm"
                       textAlign="right"
                       numeric
                       tone="default"
@@ -98,8 +76,7 @@ function TotalBpiVersionStatsTable({
                       <Box
                         asChild
                         key={c}
-                        px={2}
-                        py={1.5}
+                        pad="sm"
                         textAlign="right"
                         numeric
                         textStyle={

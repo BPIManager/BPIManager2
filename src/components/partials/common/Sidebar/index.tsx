@@ -38,7 +38,9 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
   expanded ? (
-    <Swatch paint="rule" shape="square" mx={3} my={0.5} h="px" />
+    <Box padX="md">
+      <Swatch paint="rule" shape="square" my={0.5} h="px" />
+    </Box>
   ) : null;
 
 const SidebarContent = ({
@@ -71,7 +73,7 @@ const SidebarContent = ({
   const infoMenuItems = getInfoMenuItems(t);
 
   return (
-    <Flex h="full" direction="col" gap={1} overflowY="auto" py={2} px={2}>
+    <Flex h="full" direction="col" gap={1} overflowY="auto" pad="sm">
       {/* Support */}
       <Box
         asChild
@@ -201,8 +203,8 @@ const SidebarContent = ({
               asChild
               textStyle="label"
               tone="info"
-              px={1.5}
-              py={0}
+              padX="sm"
+              padY="none"
               bg="blue-500/10"
               borderColor="blue-500/20"
             >
@@ -260,7 +262,7 @@ const SidebarContent = ({
 
       {/* Pin/unpin toggle — desktop only (only rendered when onTogglePin is provided) */}
       {onTogglePin && (
-        <Box mt="auto" borderT borderColor="bpim-border" pt={1}>
+        <Box mt="auto" borderT borderColor="bpim-border" padT="xs">
           <Box asChild w="full" justify="start" tone="muted">
             <Button variant="ghost" size="sm" onClick={onTogglePin}>
               <Flex w="full" align="center" gap={3}>

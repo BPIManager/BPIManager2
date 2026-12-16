@@ -46,7 +46,7 @@ const RankingFilters = ({
 
   return (
     <>
-      <Flex gap={3} mb={4}>
+      <Flex gap={3}>
         <Flex direction="col" gap={1} flex={1}>
           <Text as="label" textStyle="label" tone="muted">
             Version
@@ -101,7 +101,7 @@ const RankingFilters = ({
       </Flex>
 
       {areaArenaFilter && (
-        <Flex gap={3} mb={4}>
+        <Flex gap={3}>
           <Flex direction="col" gap={1} flex={1}>
             <Text as="label" textStyle="label" tone="muted">
               {t("ranking.filter.area")}

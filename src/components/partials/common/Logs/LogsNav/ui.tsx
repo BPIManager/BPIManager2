@@ -111,7 +111,6 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
       variant="sunken"
       padding="md"
       as="nav"
-      mb={4}
       w="full"
       align="center"
       justify="between"
@@ -152,7 +151,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
         direction="col"
         align="center"
         gap={0}
-        px={4}
+        padX="lg"
         textAlign="center"
         shrink={0}
       >

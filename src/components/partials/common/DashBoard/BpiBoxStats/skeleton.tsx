@@ -32,7 +32,7 @@ const BpiBoxStatsSkeleton = () => {
           w="full"
           align="end"
           justify="between"
-          px={2}
+          padX="sm"
         >
           {bars.map((bar, i) => (
             <Flex
@@ -56,7 +56,7 @@ const BpiBoxStatsSkeleton = () => {
           ))}
         </Flex>
 
-        <Flex justify="between" px={10}>
+        <Flex justify="between" padX="2xl">
           <Box asChild h={2.5} w={10}>
             <Skeleton />
           </Box>
@@ -68,7 +68,7 @@ const BpiBoxStatsSkeleton = () => {
           </Box>
         </Flex>
 
-        <Box px={2}>
+        <Box padX="sm">
           <Box asChild h={7.5} w="full">
             <Skeleton />
           </Box>

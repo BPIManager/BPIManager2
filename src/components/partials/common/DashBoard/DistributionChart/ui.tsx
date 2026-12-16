@@ -14,7 +14,6 @@ import type { RankDisplayMode } from "@/types/ui/distribution";
 import ChartBarUnit from "./ChartBarUnit";
 import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const animationStyles = `
@@ -117,62 +116,60 @@ const DistributionChart = ({
     <DashCard gap={6}>
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
-      <Box asChild>
-        <CardHeader
-          title={title}
-          actions={
-            <>
-              {rivalData && chartType === "bar" && (
-                <RivalLegend
-                  myName={effectiveMyName}
-                  rivalName={effectiveRivalName}
-                />
-              )}
-              {displayMode && (
-                <SegmentedControl
-                  size="sm"
-                  iconOnly
-                  label={title}
-                  value={displayMode.mode}
-                  onChange={displayMode.onModeChange}
-                  options={[
-                    {
-                      value: "rank",
-                      label: t("dashboard.distribution.modeRank"),
-                      icon: Medal,
-                    },
-                    {
-                      value: "scoreRate",
-                      label: t("dashboard.distribution.modeScoreRate"),
-                      icon: Percent,
-                    },
-                  ]}
-                />
-              )}
-              {stepControl && <HistogramStepControl {...stepControl} />}
+      <CardHeader
+        title={title}
+        actions={
+          <>
+            {rivalData && chartType === "bar" && (
+              <RivalLegend
+                myName={effectiveMyName}
+                rivalName={effectiveRivalName}
+              />
+            )}
+            {displayMode && (
               <SegmentedControl
                 size="sm"
                 iconOnly
                 label={title}
-                value={chartType}
-                onChange={setChartType}
+                value={displayMode.mode}
+                onChange={displayMode.onModeChange}
                 options={[
                   {
-                    value: "bar",
-                    label: t("dashboard.distribution.chartBar"),
-                    icon: BarChart2,
+                    value: "rank",
+                    label: t("dashboard.distribution.modeRank"),
+                    icon: Medal,
                   },
                   {
-                    value: "pie",
-                    label: t("dashboard.distribution.chartPie"),
-                    icon: PieChartIcon,
+                    value: "scoreRate",
+                    label: t("dashboard.distribution.modeScoreRate"),
+                    icon: Percent,
                   },
                 ]}
               />
-            </>
-          }
-        />
-      </Box>
+            )}
+            {stepControl && <HistogramStepControl {...stepControl} />}
+            <SegmentedControl
+              size="sm"
+              iconOnly
+              label={title}
+              value={chartType}
+              onChange={setChartType}
+              options={[
+                {
+                  value: "bar",
+                  label: t("dashboard.distribution.chartBar"),
+                  icon: BarChart2,
+                },
+                {
+                  value: "pie",
+                  label: t("dashboard.distribution.chartPie"),
+                  icon: PieChartIcon,
+                },
+              ]}
+            />
+          </>
+        }
+      />
 
       {chartType === "bar" ? (
         <TooltipProvider>
@@ -180,7 +177,7 @@ const DistributionChart = ({
             ref={containerRef}
             onMouseLeave={closeBars}
             overflowX="auto"
-            px={1}
+            padX="xs"
             align="start"
             gap={myData.length > 30 ? 0 : 1}
             justify={myData.length > 30 ? undefined : "between"}

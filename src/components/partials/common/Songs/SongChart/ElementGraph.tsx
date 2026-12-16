@@ -86,7 +86,7 @@ function ElementGraph({
           align="center"
           gap={1.5}
           rounded="md"
-          px={1}
+          padX="xs"
           textStyle="bodyStrong"
           tone="muted"
           transition="colors"
@@ -158,7 +158,7 @@ const Row = memo(function Row({
         align="center"
         gap={2}
         rounded="md"
-        px={1}
+        padX="xs"
         textAlign="left"
         textStyle={slot >= 0 ? "bodyStrong" : "body"}
         tone="default"

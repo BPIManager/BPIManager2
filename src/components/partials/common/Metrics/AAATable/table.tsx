@@ -65,7 +65,7 @@ const AAAGridItem = ({
             direction="col"
             gap={2}
             rounded="md"
-            p={3}
+            pad="md"
             transition="all"
             duration={150}
             ease="out"
@@ -122,7 +122,7 @@ const AAAGridItem = ({
           asChild
           borderColor="bpim-border"
           bg="bpim-bg/95"
-          p={3}
+          pad="md"
           shadow="2xl"
           backdropBlur="md"
         >

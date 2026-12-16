@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
 
 const PADDING = {
@@ -30,6 +30,7 @@ const GAP = {
 
 export interface DashCardProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
+  ref?: Ref<HTMLElement>;
   /** 見出しを持つまとまりは section にする */
   as?: "div" | "section";
   /** 内側の余白。既定は p-5、lg・xl は画面幅で広がる */
@@ -57,10 +58,13 @@ export default function DashCard({
   selected,
   pulse,
   className,
+  ref,
   ...rest
 }: DashCardProps) {
   return (
     <Tag
+      // div と section のどちらでも同じ ref を受ける
+      ref={ref as Ref<HTMLDivElement>}
       className={cn(
         "w-full rounded-xl",
         VARIANT[variant],

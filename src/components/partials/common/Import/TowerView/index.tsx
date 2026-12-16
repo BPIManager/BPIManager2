@@ -79,7 +79,7 @@ const TowerImportView = ({
           <br />
           {t("import.csv.clipboardHint")}
         </Text>
-        <Box asChild maxH={12.5} p={4} textStyle="lead" numeric>
+        <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
           <Textarea
             id="tower-csv"
             placeholder={

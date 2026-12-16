@@ -61,45 +61,43 @@ const LogRadarGrowthCard = ({
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader
-          title={t("logs.detail.radarGrowth")}
-          help={t("logs.detail.radarGrowth.mode.help")}
-          actions={
-            <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-              <Flex as="label" cursor="pointer" align="center" gap={2}>
-                <Text
-                  whitespace="nowrap"
-                  textStyle="bodyStrong"
-                  tone={!isRelative ? "default" : "subtle"}
-                >
-                  {t("logs.detail.radarGrowth.mode.absolute")}
-                </Text>
-                <Switch checked={isRelative} onCheckedChange={setIsRelative} />
-                <Text
-                  whitespace="nowrap"
-                  textStyle="bodyStrong"
-                  tone={isRelative ? "default" : "subtle"}
-                >
-                  {t("logs.detail.radarGrowth.mode.relative")}
-                </Text>
-              </Flex>
-              <Flex align="center" gap={1.5}>
-                <Swatch paint="warning" h={2.5} w={2.5} />
-                <Text textStyle="bodyStrong" tone="warning">
-                  {t("logs.detail.radarGrowth.before")}
-                </Text>
-              </Flex>
-              <Flex align="center" gap={1.5}>
-                <Swatch paint="primary" h={2.5} w={2.5} />
-                <Text textStyle="bodyStrong" tone="primary">
-                  {t("logs.detail.radarGrowth.after")}
-                </Text>
-              </Flex>
+      <CardHeader
+        title={t("logs.detail.radarGrowth")}
+        help={t("logs.detail.radarGrowth.mode.help")}
+        actions={
+          <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+            <Flex as="label" cursor="pointer" align="center" gap={2}>
+              <Text
+                whitespace="nowrap"
+                textStyle="bodyStrong"
+                tone={!isRelative ? "default" : "subtle"}
+              >
+                {t("logs.detail.radarGrowth.mode.absolute")}
+              </Text>
+              <Switch checked={isRelative} onCheckedChange={setIsRelative} />
+              <Text
+                whitespace="nowrap"
+                textStyle="bodyStrong"
+                tone={isRelative ? "default" : "subtle"}
+              >
+                {t("logs.detail.radarGrowth.mode.relative")}
+              </Text>
             </Flex>
-          }
-        />
-      </Box>
+            <Flex align="center" gap={1.5}>
+              <Swatch paint="warning" h={2.5} w={2.5} />
+              <Text textStyle="bodyStrong" tone="warning">
+                {t("logs.detail.radarGrowth.before")}
+              </Text>
+            </Flex>
+            <Flex align="center" gap={1.5}>
+              <Swatch paint="primary" h={2.5} w={2.5} />
+              <Text textStyle="bodyStrong" tone="primary">
+                {t("logs.detail.radarGrowth.after")}
+              </Text>
+            </Flex>
+          </Flex>
+        }
+      />
 
       <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
         <RadarSectionChart
@@ -132,7 +130,7 @@ const LogRadarGrowthCard = ({
                 border
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                p={2.5}
+                pad="sm"
                 transition="all"
                 duration={200}
                 _hover={{ translateX: 1, bg: "bpim-overlay" }}

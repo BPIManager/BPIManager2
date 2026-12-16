@@ -107,7 +107,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
         title={t("viewPermissions.title")}
         description={t("viewPermissions.desc")}
       >
-        <Flex asChild minH={0} flex={1} direction="col" gap={3} p={4}>
+        <Flex asChild minH={0} flex={1} direction="col" gap={3} pad="lg">
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
             <AppTabsGroup
               visual="flat"
@@ -135,7 +135,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 pending.length === 0 ? (
                   search.trim() === "" ? (
                     // 承認待ちが無いときは、リクエストの受け口である招待URLをその場で確認・発行できるようにする
-                    <Flex direction="col" gap={3} p={4}>
+                    <Flex direction="col" gap={3} pad="lg">
                       <Text as="p" textStyle="lead" tone="muted">
                         {t("viewPermissions.empty.pendingInvite")}
                       </Text>

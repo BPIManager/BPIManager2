@@ -23,7 +23,7 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
 
   return (
     <>
-      <Flex mt={8} justify="end" borderT borderColor="bpim-border" pt={6}>
+      <Flex justify="end" borderT borderColor="bpim-border" padT="xl">
         <Button
           shape="pill"
           variant="destructive"

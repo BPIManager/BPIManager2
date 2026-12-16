@@ -4,7 +4,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 export const PracticeEmpty = ({ children }: { children: ReactNode }) => (
-  <Box as="li" py={12} textAlign="center" textStyle="lead" tone="muted">
+  <Box as="li" padY="3xl" textAlign="center" textStyle="lead" tone="muted">
     {children}
   </Box>
 );
@@ -33,7 +33,7 @@ function PracticeDialogView({
       height="tall"
       padded={false}
     >
-      <Flex as="ul" direction="col" gap={2} p={4}>
+      <Flex as="ul" direction="col" gap={2} pad="lg">
         {children}
       </Flex>
     </ResponsiveSheet>

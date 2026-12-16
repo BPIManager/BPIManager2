@@ -21,7 +21,7 @@ const VersionSection = ({ versions, onChange }: Props) => {
   return (
     <Flex as="section" direction="col" gap={3}>
       <SectionTitle>{t("filter.songVersion")}</SectionTitle>
-      <Box asChild h={50} w="full" pr={4}>
+      <Box asChild h={50} w="full" padR="lg">
         <ScrollArea>
           <Grid cols={2} gap={2}>
             {verNameArr.map((name, index) => {

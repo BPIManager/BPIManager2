@@ -81,7 +81,7 @@ const ArenaRow = memo(function ArenaRow({
           minW={50}
           maxW={62.5}
           bg="bpim-bg"
-          p={3}
+          pad="md"
           shadow="[2px_0_5px_rgba(0,0,0,0.3)]"
           transition="colors"
           _groupHover={{ bg: "bpim-bg" }}
@@ -123,8 +123,8 @@ const ArenaRow = memo(function ArenaRow({
                 asChild
                 key={rankName}
                 textAlign="center"
-                py={2}
-                px={1}
+                padX="xs"
+                padY="sm"
                 transition="opacity"
                 _hover={{ opacity: 80 }}
               >
@@ -143,8 +143,8 @@ const ArenaRow = memo(function ArenaRow({
               asChild
               key={rankName}
               textAlign="center"
-              py={2}
-              px={1}
+              padX="xs"
+              padY="sm"
               transition="opacity"
               _hover={{ opacity: 80 }}
             >
@@ -267,7 +267,7 @@ const ArenaAverageTable = ({
                         z={30}
                         cursor="pointer"
                         bg="bpim-bg"
-                        px={3}
+                        padX="md"
                         textStyle="label"
                         tone="muted"
                         _hover={{ color: "bpim-text" }}
@@ -291,8 +291,8 @@ const ArenaAverageTable = ({
                           minW={21.25}
                           cursor="pointer"
                           textAlign="center"
-                          px={2}
-                          py={3}
+                          padX="sm"
+                          padY="md"
                           textStyle="label"
                           tone="muted"
                           transition="colors"
@@ -333,7 +333,7 @@ const ArenaAverageTable = ({
         </Box>
       </Surface>
 
-      <Flex justify="center" py={4}>
+      <Flex justify="center" padY="lg">
         <CustomPagination
           count={sortedData.length}
           pageSize={PAGE_SIZE}

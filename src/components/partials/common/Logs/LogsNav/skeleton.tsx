@@ -8,7 +8,6 @@ const LogNavigatorSkeleton = () => (
     display="flex"
     variant="sunken"
     padding="md"
-    mb={6}
     w="full"
     align="center"
     justify="between"
@@ -19,7 +18,7 @@ const LogNavigatorSkeleton = () => (
       </Box>
     </Box>
 
-    <Flex direction="col" align="center" gap={1} px={2}>
+    <Flex direction="col" align="center" gap={1} padX="sm">
       <Box asChild h={2.5} w={10}>
         <Skeleton />
       </Box>

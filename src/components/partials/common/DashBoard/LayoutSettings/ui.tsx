@@ -66,8 +66,8 @@ export function WidgetRow({
       border
       borderColor="bpim-border"
       bg="bpim-surface"
-      px={3}
-      py={2}
+      padX="md"
+      padY="sm"
       transition="shadow"
       select="none"
       opacity={
@@ -108,8 +108,8 @@ export function WidgetRow({
           align="center"
           gap={1}
           rounded
-          px={2}
-          py={1}
+          padX="sm"
+          padY="xs"
           textStyle="body"
           tone={widget.width === "half" ? "primary" : "muted"}
           transition="colors"
@@ -175,19 +175,21 @@ export function DropZone({
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={2}>
-      <Text
+      <Flex
         as="h3"
+        align="baseline"
+        gap={2}
         textStyle="heading"
         tone={isDragTarget ? "primary" : "default"}
         transition="colors"
       >
         {label}
         {sectionId === "main" && (
-          <Text ml={2} textStyle="body" tone="muted">
+          <Text textStyle="body" tone="muted">
             {t("dashboard.layoutSettings.reorder")}
           </Text>
         )}
-      </Text>
+      </Flex>
       <SortableContext
         items={widgets.map((w) => w.id)}
         strategy={verticalListSortingStrategy}
@@ -199,7 +201,7 @@ export function DropZone({
           rounded="lg"
           border={2}
           borderStyle="dashed"
-          p={2}
+          pad="sm"
           transition="colors"
           borderColor={isDragTarget ? "bpim-primary/60" : "bpim-border/40"}
           bg={isDragTarget ? "bpim-primary/5" : "transparent"}
@@ -208,7 +210,7 @@ export function DropZone({
             <Flex
               align="center"
               justify="center"
-              py={3}
+              padY="md"
               textStyle="body"
               tone="muted"
             >

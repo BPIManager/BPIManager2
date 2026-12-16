@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -24,9 +23,7 @@ export const MockAaaTable = () => {
 
   return (
     <DashCard gap={4}>
-      <Box asChild>
-        <CardHeader title={t("login.showcase.aaa.chartTitle")} />
-      </Box>
+      <CardHeader title={t("login.showcase.aaa.chartTitle")} />
       <Grid cols={{ base: 2, sm: 3 }} gap={2}>
         {AAA_TABLE_MOCK.map((item) => {
           const { bg, text } = getGapColor(item.my, item.target, item.maxScore);

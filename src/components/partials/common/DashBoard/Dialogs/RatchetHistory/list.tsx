@@ -57,7 +57,7 @@ export const ContributionList = ({
   tFormat,
 }: ContributionListProps) => {
   return (
-    <Flex direction="col" gap={2} px={4} pb={4} pt={1}>
+    <Flex direction="col" gap={2} padX="lg" padB="lg" padT="xs">
       <Flex
         wrap="wrap"
         align="center"
@@ -65,7 +65,7 @@ export const ContributionList = ({
         gap={2}
         borderT
         borderColor="bpim-border"
-        pt={3}
+        padT="md"
       >
         <Text as="h4" textStyle="bodyStrong" tone="default">
           {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
@@ -245,7 +245,7 @@ export const ContributionList = ({
           {historyStepsTruncated && (
             <Text
               as="p"
-              pt={1}
+              padT="xs"
               textAlign="center"
               textStyle="caption"
               tone="muted"

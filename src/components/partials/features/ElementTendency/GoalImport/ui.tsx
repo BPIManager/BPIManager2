@@ -153,7 +153,7 @@ function GoalImportView({
       gap={0}
       padded={false}
       headerExtra={
-        <Flex wrap="wrap" gap={1.5} pt={2}>
+        <Flex wrap="wrap" gap={1.5} padT="sm">
           {quickPicks.map(({ name, songs }) => (
             <Box asChild key={name} textStyle="body">
               <Button

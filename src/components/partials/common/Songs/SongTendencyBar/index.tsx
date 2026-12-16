@@ -19,10 +19,10 @@ function SongTendencyBar({
       direction={{ base: "col", "@lg": "row" }}
       gapX={6}
       gapY={2}
-      pt={1}
-      pr={{ base: 2, lg: 4 }}
-      pb={2.5}
-      pl={4}
+      padT="xs"
+      padR={{ base: "sm", lg: "lg" }}
+      padB="sm"
+      padL="lg"
       textStyle="body"
       align={{ "@lg": "center" }}
     >

@@ -21,9 +21,7 @@ export const MockBpiHistoryChart = () => {
   return (
     <Box asChild h={65}>
       <DashCard gap={3}>
-        <Box asChild>
-          <CardHeader title={t("login.showcase.growth.chartTitle")} />
-        </Box>
+        <CardHeader title={t("login.showcase.growth.chartTitle")} />
         <Box h={48.75}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart

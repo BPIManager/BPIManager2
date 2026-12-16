@@ -81,7 +81,7 @@ export default function ThemeSettingsUi() {
             {currentTheme && (
               <Flex
                 as="span"
-                pt={1}
+                padT="xs"
                 align="center"
                 gap={2}
                 textStyle="body"
@@ -124,7 +124,7 @@ export default function ThemeSettingsUi() {
         title={t("settings.theme.title")}
         description={t("settings.theme.savedInBrowser")}
       >
-        <Flex overflowY="auto" maxH="[65vh]" p={6} direction="col" gap={6}>
+        <Flex overflowY="auto" maxH="[65vh]" pad="xl" direction="col" gap={6}>
           <ThemeGroup
             label={t("settings.theme.dark")}
             themes={darkStandard}
@@ -166,7 +166,7 @@ export default function ThemeSettingsUi() {
           <Flex
             borderT
             borderColor="bpim-border"
-            pt={6}
+            padT="xl"
             direction="col"
             gap={4}
           >
@@ -216,7 +216,7 @@ function ThemeGroup({
         display={{ base: "flex", sm: "grid" }}
         gap={2}
         overflowX="auto"
-        pb={{ base: 1, sm: 0 }}
+        padB={{ base: "xs", md: "none" }}
         cols={{ sm: 4, md: 6, lg: 8 }}
         overflow={{ sm: "visible" }}
       >
@@ -269,7 +269,7 @@ function ThemeCard({
         gap={1}
         overflow="hidden"
         rounded="lg"
-        p={1.5}
+        pad="sm"
         style={{ background: preview.surface }}
       >
         <Flex align="center" gap={1}>

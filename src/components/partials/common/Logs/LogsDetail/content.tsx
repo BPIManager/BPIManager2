@@ -251,12 +251,12 @@ const LogsDetailContent = ({
                   gridTemplateColumns: `repeat(${showPerformanceTab ? 3 : 2}, max-content)`,
                 }}
               >
-                <Box asChild whitespace="nowrap" px={3}>
+                <Box asChild whitespace="nowrap" padX="md">
                   <AppTabsTrigger visual="minimal" value="summary">
                     {t("logs.detail.tab.summary")}
                   </AppTabsTrigger>
                 </Box>
-                <Box asChild whitespace="nowrap" px={3}>
+                <Box asChild whitespace="nowrap" padX="md">
                   <AppTabsTrigger visual="minimal" value="songs">
                     {tFormat("logs.detail.tab.songs", {
                       count: details.songs.length,
@@ -264,7 +264,7 @@ const LogsDetailContent = ({
                   </AppTabsTrigger>
                 </Box>
                 {showPerformanceTab && (
-                  <Box asChild whitespace="nowrap" px={3}>
+                  <Box asChild whitespace="nowrap" padX="md">
                     <AppTabsTrigger visual="minimal" value="performance">
                       {t("logs.detail.tab.performance")}
                     </AppTabsTrigger>
@@ -290,14 +290,14 @@ const LogsDetailContent = ({
             )}
           </Flex>
 
-          <Box asChild py={6}>
+          <Box asChild padY="xl">
             <TabsContent value="summary">
               <Flex direction="col" gap={4}>
                 <Flex
                   ref={summaryRef}
                   direction="col"
                   gap={4}
-                  p={isModalOpen ? 4 : 0}
+                  pad={isModalOpen ? "lg" : "none"}
                 >
                   <BatchTotalBpiCard pagination={details.pagination} />
                   {summary && (
@@ -343,7 +343,7 @@ const LogsDetailContent = ({
                   ref={rankRef}
                   direction="col"
                   gap={4}
-                  p={isModalOpen ? 4 : 0}
+                  pad={isModalOpen ? "lg" : "none"}
                 >
                   <LogRank
                     details={details.songs}
@@ -362,7 +362,7 @@ const LogsDetailContent = ({
                   />
                 </Flex>
                 {overtakenSongs && overtakenSongs.length > 0 && (
-                  <Box p={isModalOpen ? 4 : 0}>
+                  <Box pad={isModalOpen ? "lg" : "none"}>
                     <LogRank
                       isSharing={isModalOpen}
                       details={details.songs}
@@ -374,7 +374,7 @@ const LogsDetailContent = ({
                   </Box>
                 )}
                 {versionOvertakenSongs && versionOvertakenSongs.length > 0 && (
-                  <Box p={isModalOpen ? 4 : 0}>
+                  <Box pad={isModalOpen ? "lg" : "none"}>
                     <LogRank
                       isSharing={isModalOpen}
                       details={details.songs}
@@ -389,20 +389,18 @@ const LogsDetailContent = ({
             </TabsContent>
           </Box>
 
-          <Box asChild mt={4}>
-            <TabsContent value="songs">
-              <BatchSongsTable
-                songs={details.songs}
-                userId={userId}
-                version={version}
-                listRef={listRef}
-                onScoreSaved={() => mutate()}
-              />
-            </TabsContent>
-          </Box>
+          <TabsContent value="songs">
+            <BatchSongsTable
+              songs={details.songs}
+              userId={userId}
+              version={version}
+              listRef={listRef}
+              onScoreSaved={() => mutate()}
+            />
+          </TabsContent>
 
           {showPerformanceTab && (
-            <Box asChild py={6}>
+            <Box asChild padY="xl">
               <TabsContent value="performance">
                 <PerformanceTab
                   userId={userId}

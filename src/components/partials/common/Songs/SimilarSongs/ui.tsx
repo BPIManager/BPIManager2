@@ -38,7 +38,7 @@ function SimilarSongsView({
       {confident.length > 0 && list(confident)}
       {possible.length > 0 && (
         <>
-          <Flex align="center" gap={3} py={2}>
+          <Flex align="center" gap={3} padY="sm">
             <Swatch
               as="span"
               paint="track"

@@ -40,8 +40,8 @@ function Axis({
           gap={1}
           rounded="full"
           border
-          px={2.5}
-          py={1}
+          padX="sm"
+          padY="xs"
           textStyle="body"
           numeric
           tone={!value[c.key] ? "muted" : undefined}

@@ -112,7 +112,7 @@ export default function DataExportUi() {
           </>
         }
       >
-        <Flex overflowY="auto" maxH="[65vh]" p={6} direction="col" gap={6}>
+        <Flex overflowY="auto" maxH="[65vh]" pad="xl" direction="col" gap={6}>
           <Flex as="section" direction="col" gap={3}>
             <Flex align="center" justify="between">
               <Text textStyle="heading" tone="default">
@@ -241,7 +241,7 @@ export default function DataExportUi() {
                     key={f}
                     textStyle="caption"
                     numeric
-                    py={0}
+                    padY="none"
                     bg="bpim-overlay"
                   >
                     <Badge variant="secondary">{f}</Badge>

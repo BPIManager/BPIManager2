@@ -40,7 +40,6 @@ const CameraAppAccordion = () => {
   return (
     <Box
       asChild
-      mt={4}
       overflow="hidden"
       rounded="xl"
       border
@@ -53,8 +52,8 @@ const CameraAppAccordion = () => {
           <AccordionItem value="camera-app">
             <Box
               asChild
-              px={5}
-              py={2}
+              padX="lg"
+              padY="sm"
               textStyle="heading"
               tone="default"
               _hover={{ bg: "bpim-primary/5", noUnderline: true }}
@@ -69,7 +68,7 @@ const CameraAppAccordion = () => {
                 </Flex>
               </AccordionTrigger>
             </Box>
-            <Box asChild px={5} pb={5}>
+            <Box asChild padX="lg" padB="lg">
               <AccordionContent>
                 <Flex direction="col" gap={4}>
                   <Text as="p" textStyle="lead" prose tone="muted">
@@ -103,7 +102,7 @@ const CameraAppAccordion = () => {
                         >
                           {i + 1}
                         </Flex>
-                        <Box pt={0.5}>{text}</Box>
+                        <Box padT="xs">{text}</Box>
                       </Flex>
                     ))}
                   </Flex>
@@ -141,7 +140,7 @@ const CameraAppAccordion = () => {
                     </Flex>
                   </Surface>
 
-                  <Box pt={2}>
+                  <Box padT="sm">
                     <Flex
                       as="a"
                       inline
@@ -154,8 +153,8 @@ const CameraAppAccordion = () => {
                       border
                       borderColor="bpim-primary"
                       bg="bpim-primary/10"
-                      px={5}
-                      py={2.5}
+                      padX="lg"
+                      padY="sm"
                       textStyle="heading"
                       tone="primary"
                       transition="all"

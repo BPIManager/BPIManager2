@@ -81,7 +81,7 @@ export default function RivalRankingBody({
 
   if (isLoading) {
     return (
-      <Box asChild py={8}>
+      <Box asChild padY="2xl">
         <SectionLoader color="text-bpim-info" />
       </Box>
     );

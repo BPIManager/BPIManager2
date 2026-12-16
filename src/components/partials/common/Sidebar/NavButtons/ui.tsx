@@ -67,8 +67,8 @@ export const MenuItemButton = ({
           asChild
           textStyle="label"
           tone="info"
-          px={1.5}
-          py={0}
+          padX="sm"
+          padY="none"
           bg="blue-500/10"
           borderColor="blue-500/20"
         >
@@ -82,7 +82,7 @@ export const MenuItemButton = ({
           asChild
           textStyle="caption"
           tone="muted"
-          py={0}
+          padY="none"
           borderColor="bpim-border"
         >
           <Badge variant="outline" className={showFlex}>
@@ -108,7 +108,7 @@ export const MenuItemButton = ({
       asChild
       w="full"
       justify="start"
-      pl={isNested ? (expanded ? 9 : 3) : 3}
+      padL={isNested ? (expanded ? "2xl" : "md") : "md"}
       bg={isActive ? "bpim-overlay/60" : undefined}
       textStyle="strong"
       tone={isActive ? undefined : "default"}

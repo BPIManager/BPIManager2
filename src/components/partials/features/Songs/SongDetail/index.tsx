@@ -116,7 +116,7 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
                   <FetchErrorState error={elementsError} />
                 </Box>
               ) : isElementsLoading ? (
-                <Box asChild py={8}>
+                <Box asChild padY="2xl">
                   <SectionLoader />
                 </Box>
               ) : (
@@ -133,7 +133,7 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
           </Tabs>
         </>
       ) : (
-        <Flex direction="col" align="center" gap={3} py={16} tone="muted">
+        <Flex direction="col" align="center" gap={3} padY="4xl" tone="muted">
           <Box as={Music} h={10} w={10} opacity={30} />
           <Text as="p" textStyle="lead">
             楽曲が見つかりませんでした

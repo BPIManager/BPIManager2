@@ -71,7 +71,7 @@ const CustomPagination = ({
       borderColor={isSticky ? "bpim-border" : undefined}
       bg={isSticky ? "bpim-bg/80" : undefined}
       backdropBlur={isSticky ? "xl" : undefined}
-      py={isSticky ? undefined : 4}
+      padY={isSticky ? undefined : "lg"}
     >
       <Flex align="center" gap={2}>
         {onPageSizeChange && (
@@ -82,7 +82,7 @@ const CustomPagination = ({
             border
             borderColor="bpim-border"
             bg="bpim-bg"
-            px={2}
+            padX="sm"
             textStyle="body"
             numeric
             tone="default"

@@ -104,13 +104,13 @@ export default function FollowPage({
                       <Text textStyle="heading" tone="default">
                         {t("viewPermissions.title")}
                       </Text>
-                      <Box asChild px={1.5} textStyle="label">
+                      <Box asChild padX="sm" textStyle="label">
                         <Badge variant="secondary">
                           {t("viewPermissions.badge.approved")}{" "}
                           {approved.length}
                         </Badge>
                       </Box>
-                      <Box asChild px={1.5} textStyle="label">
+                      <Box asChild padX="sm" textStyle="label">
                         <Badge variant="outline">
                           {t("viewPermissions.badge.pending")} {requests.length}
                         </Badge>
@@ -133,7 +133,7 @@ export default function FollowPage({
                     direction="col"
                     align="center"
                     justify="center"
-                    py={16}
+                    padY="4xl"
                     gap={2}
                   >
                     <Text as="p" textStyle="heading" tone="muted">
@@ -153,7 +153,7 @@ export default function FollowPage({
                     </Grid>
 
                     {!isReachingEnd && (
-                      <Flex justify="center" pt={4}>
+                      <Flex justify="center" padT="lg">
                         <Box asChild tone="muted">
                           <Button
                             variant="ghost"
@@ -161,11 +161,7 @@ export default function FollowPage({
                             onClick={loadMore}
                             disabled={isLoading}
                           >
-                            {isLoading ? (
-                              <Box asChild>
-                                <LoadingSpinner size="sm" />
-                              </Box>
-                            ) : null}
+                            {isLoading ? <LoadingSpinner size="sm" /> : null}
                             {t("profile.follow.loadMore")}
                           </Button>
                         </Box>
@@ -173,7 +169,7 @@ export default function FollowPage({
                     )}
 
                     {isLoading && users.length === 0 && (
-                      <Box asChild py={10}>
+                      <Box asChild padY="2xl">
                         <SectionLoader />
                       </Box>
                     )}

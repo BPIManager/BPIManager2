@@ -139,10 +139,11 @@ const ProfileSideBar = ({
       <Flex
         position="relative"
         z={10}
+        // eslint-disable-next-line bpim/no-box-visual-props -- アバターをバナーの下端に重ねる
         mt={-10}
         align="end"
         justify="between"
-        px={4}
+        padX="lg"
       >
         <Box asChild h={20} w={20} shrink={0}>
           <Avatar frame="raised">
@@ -152,8 +153,8 @@ const ProfileSideBar = ({
             </Box>
           </Avatar>
         </Box>
-        <Flex align="center" gap={2} pb={1}>
-          <Box asChild h={8} w="auto" minW={25} px={4} textStyle="heading">
+        <Flex align="center" gap={2} padB="xs">
+          <Box asChild h={8} w="auto" minW={25} padX="lg" textStyle="heading">
             <FollowSection
               userId={profile.userId}
               isUpdating={isUpdating}
@@ -169,7 +170,7 @@ const ProfileSideBar = ({
         </Flex>
       </Flex>
 
-      <Flex direction="col" gap={3} px={4} pb={5} pt={3}>
+      <Flex direction="col" gap={3} padX="lg" padB="lg" padT="md">
         <Flex direction="col" gap={0.5}>
           <Flex align="center" gap={2}>
             <Text as="h2" textStyle="display" tone="default">
@@ -239,7 +240,7 @@ const ProfileSideBar = ({
         <Separator />
 
         <Surface display="flex" direction="col" gap={0} overflow="hidden">
-          <Flex align="center" justify="between" px={4} py={3}>
+          <Flex align="center" justify="between" padX="lg" padY="md">
             <Flex direction="col" gap={1.5}>
               <Text textStyle="label" tone="muted">
                 {t("profile.sidebar.currentArenaClass")}
@@ -275,8 +276,7 @@ const ProfileSideBar = ({
                         align="center"
                         justify="center"
                         gap={1}
-                        px={2}
-                        py={2.5}
+                        pad="sm"
                         cursor="default"
                       >
                         <Text textStyle="label" tone="muted">
@@ -309,8 +309,7 @@ const ProfileSideBar = ({
                 align="center"
                 justify="center"
                 gap={1}
-                px={2}
-                py={2.5}
+                pad="sm"
               >
                 <Text textStyle="label" tone="muted">
                   {t("profile.sidebar.area")}
@@ -332,8 +331,7 @@ const ProfileSideBar = ({
                 align="center"
                 justify="center"
                 gap={1}
-                px={2}
-                py={2.5}
+                pad="sm"
               >
                 <Text textStyle="label" tone="muted">
                   {t("profile.sidebar.grade")}
@@ -357,8 +355,8 @@ const ProfileSideBar = ({
             align="center"
             justify="between"
             rounded="lg"
-            px={3}
-            py={2}
+            padX="md"
+            padY="sm"
             textStyle="bodyStrong"
             tone="muted"
             transition="colors"
@@ -376,7 +374,7 @@ const ProfileSideBar = ({
               />
             </CollapsibleTrigger>
           </Flex>
-          <Box asChild pt={2}>
+          <Box asChild padT="sm">
             <CollapsibleContent>
               <BpiHistoryTable stats={profile.stats} />
             </CollapsibleContent>

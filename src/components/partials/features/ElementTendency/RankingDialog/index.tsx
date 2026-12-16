@@ -43,7 +43,7 @@ function RankingDialog({
             <FetchErrorState error={isError} />
           </Box>
         ) : isLoading || !data ? (
-          <Box asChild py={8}>
+          <Box asChild padY="2xl">
             <SectionLoader color="text-bpim-info" />
           </Box>
         ) : (

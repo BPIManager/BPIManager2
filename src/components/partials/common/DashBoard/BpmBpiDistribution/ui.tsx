@@ -96,8 +96,7 @@ const BpmBpiChart = ({
               align="center"
               gap={2}
               rounded="md"
-              px={1}
-              py={0.5}
+              pad="xs"
               transition="colors"
               duration={150}
               cursor={onShowList ? "pointer" : undefined}
@@ -153,7 +152,7 @@ const BpmBpiChart = ({
           );
         })}
 
-        <Flex justify="between" px={17}>
+        <Flex justify="between" padX="4xl">
           <Text textStyle="caption" tone="muted">
             {BPI_MIN}
           </Text>

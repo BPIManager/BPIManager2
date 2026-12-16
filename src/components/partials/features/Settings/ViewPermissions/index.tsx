@@ -18,7 +18,7 @@ export default function ViewPermissionsSettingsUi() {
       border
       borderColor="bpim-border"
       bg="bpim-bg"
-      p={6}
+      pad="xl"
     >
       <ViewPermissionsSection />
     </Box>

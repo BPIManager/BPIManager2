@@ -28,7 +28,13 @@ function PracticeSongs() {
       ) : isLoading ? (
         <PracticeSongsSkeleton />
       ) : songs.length === 0 ? (
-        <Text as="p" py={12} textAlign="center" textStyle="lead" tone="muted">
+        <Text
+          as="p"
+          padY="3xl"
+          textAlign="center"
+          textStyle="lead"
+          tone="muted"
+        >
           {levels.length === 0
             ? "レベルを選んでください"
             : "条件に一致する練習曲が見つかりませんでした"}

@@ -57,7 +57,7 @@ const RivalSummaryCard = ({
       overflow="hidden"
       rounded="2xl"
       border
-      p={{ base: 3, md: 5 }}
+      pad={{ base: "md", md: "lg" }}
       textAlign="left"
       transition="all"
       duration={300}

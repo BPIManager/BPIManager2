@@ -57,7 +57,7 @@ export default function VideoAnalysisStatsUi() {
           listStyle="disc"
           direction="col"
           gap={1}
-          pl={5}
+          padL="lg"
           textStyle="body"
           tone="muted"
         >

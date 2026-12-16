@@ -99,8 +99,8 @@ const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
       rounded="md"
       numeric
       textStyle={size === "lg" ? "title" : "bodyStrong"}
-      px={size === "lg" ? 2.5 : 1.5}
-      py={size === "lg" ? 1 : 0.5}
+      padX={size === "lg" ? "sm" : "sm"}
+      padY={size === "lg" ? "xs" : "xs"}
       style={{ backgroundColor: bg, color }}
     >
       <Text textStyle={size === "lg" ? "bodyStrong" : "label"} opacity={80}>
@@ -129,7 +129,7 @@ const JourneyColumn = ({
     align="center"
     gap={1}
     rounded="lg"
-    p={2}
+    pad="sm"
     textAlign="center"
     border={emphasize ? 2 : true}
     bg={emphasize ? "bpim-bg" : "bpim-bg/60"}

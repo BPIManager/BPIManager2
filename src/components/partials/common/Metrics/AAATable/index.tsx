@@ -117,17 +117,25 @@ const AAATableContent = ({
     <Flex w="full" direction="col" gap={8}>
       {!userId && (
         <>
-          <Surface variant="floating" padding="xl" as="section" mb={8}>
-            <Text as="h2" mb={4} textStyle="display" tone="default">
+          <Surface
+            display="flex"
+            direction="col"
+            align="start"
+            gap={2}
+            variant="floating"
+            padding="xl"
+            as="section"
+          >
+            <Text as="h2" textStyle="display" tone="default">
               {t("aaaTable.whatIsThis")}
             </Text>
             <Text as="p" textStyle="lead" prose tone="muted">
               {t("aaaTable.whatDesc1")}
             </Text>
-            <Text as="p" mt={2} textStyle="lead" tone="default">
+            <Text as="p" textStyle="lead" tone="default">
               {t("aaaTable.whatDesc2")}
             </Text>
-            <Box asChild mt={4} textStyle="strong" tone="inverse" h={9}>
+            <Box asChild textStyle="strong" tone="inverse" h={9}>
               <Button shape="pill" onClick={() => setIsLoginOpen(true)}>
                 {t("aaaTable.loginBtn")}
               </Button>
@@ -173,7 +181,7 @@ const AAATableContent = ({
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
               <Flex as="section" key={bpiKey} direction="col" gap={4}>
-                <Box borderB borderColor="bpim-border" pb={1}>
+                <Box borderB borderColor="bpim-border" padB="xs">
                   <Text as="h3" textStyle="bodyStrong" tone="muted">
                     BPI {bpiKey} ~ {Number(bpiKey) + 10}
                   </Text>

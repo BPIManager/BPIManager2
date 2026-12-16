@@ -79,7 +79,7 @@ function TicketFeatureDescription() {
 
   return (
     <Surface display="flex" padding="xl" direction="col" gap={4}>
-      <Flex align="center" gap={3} borderB borderColor="bpim-border" pb={4}>
+      <Flex align="center" gap={3} borderB borderColor="bpim-border" padB="lg">
         <Box as={HelpCircle} h={5} w={5} tone="primary" />
         <Text as="h3" textStyle="title" tone="default">
           {t("tickets.feature.title")}
@@ -159,7 +159,7 @@ function TicketFeatureDescription() {
         as="p"
         borderT
         borderColor="bpim-border"
-        pt={4}
+        padT="lg"
         textStyle="body"
         tone="muted"
       >

@@ -85,7 +85,7 @@ export default function OAuthAuthorizePage() {
         align="center"
         justify="center"
         gap={2}
-        p={6}
+        pad="xl"
         textAlign="center"
       >
         <Meta noIndex title="接続の許可" />
@@ -107,7 +107,7 @@ export default function OAuthAuthorizePage() {
         align="center"
         justify="center"
         gap={2}
-        p={6}
+        pad="xl"
         textAlign="center"
       >
         <Meta noIndex title="接続の許可" />
@@ -192,7 +192,7 @@ export default function OAuthAuthorizePage() {
       align="center"
       justify="center"
       gap={6}
-      p={6}
+      pad="xl"
     >
       <Meta noIndex title="接続の許可" />
 
@@ -224,7 +224,7 @@ export default function OAuthAuthorizePage() {
           <LoginButtons />
         ) : (
           <Flex direction="col" gap={3}>
-            <Flex align="center" gap={3} rounded="lg" p={3} textAlign="left">
+            <Flex align="center" gap={3} rounded="lg" pad="md" textAlign="left">
               <Box asChild h={10} w={10}>
                 <Avatar frame="thick">
                   <AvatarImage src={user?.profileImage ?? ""} />

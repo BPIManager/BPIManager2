@@ -113,7 +113,7 @@ function AverageBar({
             minW={0}
             direction="col"
             align="center"
-            py={1.5}
+            padY="sm"
             textStyle="body"
             tone="default"
             className={c.className}

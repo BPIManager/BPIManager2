@@ -131,7 +131,7 @@ const ListTab = ({
       <RadarComparisonCard radarCurrent={radarCurrent} radarNew={radarNew} />
 
       <DashCard padding="none">
-        <Flex wrap="wrap" align="center" justify="between" gap={2} p={3}>
+        <Flex wrap="wrap" align="center" justify="between" gap={2} pad="md">
           <Flex wrap="wrap" gap={2}>
             <Select
               value={String(levelFilter)}
@@ -208,7 +208,7 @@ const ListTab = ({
           gap={4}
           borderT
           borderColor="bpim-border/60"
-          p={3}
+          pad="md"
           cols={{ sm: 2 }}
         >
           <RadarSection
@@ -231,7 +231,7 @@ const ListTab = ({
         </Grid>
 
         {sorted.length === 0 ? (
-          <Box p={6} textAlign="center" textStyle="lead" tone="muted">
+          <Box pad="xl" textAlign="center" textStyle="lead" tone="muted">
             {t("newBpi.empty")}
           </Box>
         ) : (
@@ -369,7 +369,7 @@ const ListTab = ({
                     {isExpanded && (
                       <Box asChild _hover={{ bg: "transparent" }}>
                         <TableRow>
-                          <Box asChild bg="bpim-bg/40" p={3}>
+                          <Box asChild bg="bpim-bg/40" pad="md">
                             <TableCell colSpan={9}>
                               <Flex direction="col" gap={4}>
                                 {selectedSongParams && (

@@ -81,10 +81,10 @@ const ListMultiSelect = ({
           </Button>
         </Box>
       </PopoverTrigger>
-      <Box asChild w={48} borderColor="bpim-border" bg="bpim-bg" p={1}>
+      <Box asChild w={48} borderColor="bpim-border" bg="bpim-bg" pad="xs">
         <PopoverContent align="end">
           {lists.length === 0 ? (
-            <Box px={2} py={1.5} textStyle="body" tone="muted">
+            <Box pad="sm" textStyle="body" tone="muted">
               {t("rivals.list.empty")}
             </Box>
           ) : (
@@ -124,7 +124,7 @@ const ListMultiSelect = ({
             </Box>
           )}
 
-          <Flex align="center" gap={1.5} p={1}>
+          <Flex align="center" gap={1.5} pad="xs">
             <Box asChild h={7} textStyle="body">
               <Input
                 value={newName}

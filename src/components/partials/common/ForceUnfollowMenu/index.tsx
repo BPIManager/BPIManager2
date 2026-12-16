@@ -74,7 +74,7 @@ const ForceUnfollowMenu = ({
           w="auto"
           borderColor="bpim-border"
           bg="bpim-surface-2"
-          p={1}
+          pad="xs"
         >
           <PopoverContent align="end">
             <Surface

@@ -141,8 +141,7 @@ const RadarCustomTooltip = ({
               <Text
                 rounded
                 bg="bpim-primary"
-                px={1}
-                py={0.5}
+                pad="xs"
                 textStyle="label"
                 tone="inverse"
               >
@@ -184,7 +183,7 @@ const RadarCustomTooltip = ({
               w="full"
               justify="center"
               rounded="sm"
-              py={0.5}
+              padY="xs"
               bg={meVal >= rivalVal ? "bpim-success/20" : "bpim-danger/20"}
             >
               <Text

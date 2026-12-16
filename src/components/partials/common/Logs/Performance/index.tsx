@@ -36,7 +36,7 @@ const PerformanceTab = ({
 
   if (isLoading || (!data && !isError)) {
     return (
-      <Flex justify="center" py={12}>
+      <Flex justify="center" padY="3xl">
         <LoadingSpinner />
       </Flex>
     );

@@ -77,7 +77,7 @@ const CalendarPicker = ({
   }, [view]);
 
   return (
-    <Flex direction="col" gap={3} select="none" p={2}>
+    <Flex direction="col" gap={3} select="none" pad="sm">
       <Flex align="center" justify="between" gap={2}>
         <Button
           variant="ghost"

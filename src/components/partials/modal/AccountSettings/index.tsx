@@ -85,9 +85,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               >
                 {isSubmitting ? (
                   <>
-                    <Box asChild>
-                      <LoadingSpinner size="sm" />
-                    </Box>
+                    <LoadingSpinner size="sm" />
                     {t("common.saving")}
                   </>
                 ) : (
@@ -99,7 +97,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         }
       >
         <Box flex={1} overflowY="auto">
-          <Flex direction="col" gap={6} p={6}>
+          <Flex direction="col" gap={6} pad="xl">
             {isAutoPrompt && (
               <Surface
                 display="flex"
@@ -165,7 +163,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   </Label>
                 </Box>
                 <Box position="relative">
-                  <Box asChild h={10} pr={9}>
+                  <Box asChild h={10} padR="2xl">
                     <Input
                       aria-invalid={!!nameStatus.error}
                       value={formData.userName}
@@ -250,7 +248,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   align="center"
                   borderR
                   borderColor="bpim-border"
-                  px={3}
+                  padX="md"
                   textStyle="lead"
                   tone="muted"
                 >
@@ -260,8 +258,8 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   asChild
                   flex={1}
                   bg="transparent"
-                  px={3}
-                  py={2}
+                  padX="md"
+                  padY="sm"
                   textStyle="lead"
                   tone="default"
                   outline="none"
@@ -409,7 +407,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 border
                 borderColor="bpim-border"
                 bg="bpim-surface-2/60"
-                p={4}
+                pad="lg"
               >
                 <ViewPermissionsSection />
               </Box>

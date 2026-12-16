@@ -20,6 +20,8 @@ tester.run("no-box-visual-props", rule, {
     FLEX + '<Flex direction="col" gap={4} w="full" />',
     FLEX + "<Flex gap={{ base: 2, md: 4 }} disabled onClick={f} />",
     FLEX + '<Flex ml="auto" />',
+    FLEX + '<Flex mt={cond ? undefined : "-px"} mb={-0.5} />',
+    FLEX + '<Flex pad="lg" padX={{ base: "sm", md: "lg" }} />',
     TEXT + '<Text textStyle="label" tone="muted" numeric truncate />',
     // Box 系以外は対象外
     '<Card p={4} bg="bpim-surface" />',

@@ -66,8 +66,8 @@ const SubTabBar = ({
             align="center"
             gap={1.5}
             rounded="lg"
-            px={3}
-            py={1.5}
+            padX="md"
+            padY="sm"
             textStyle="bodyStrong"
             tone={subTab === tab ? "primary" : "muted"}
             transition="colors"
@@ -280,7 +280,7 @@ const AnalyticsComparisonTable = ({
       )}
 
       {!isLoading && songs && songs.length === 0 && (
-        <Box p={4}>
+        <Box pad="lg">
           <NoDataAlert />
         </Box>
       )}
@@ -292,7 +292,7 @@ const AnalyticsComparisonTable = ({
           <Box overflowX={isMulti ? "auto" : undefined}>
             <Flex
               w="full"
-              p={2}
+              pad="sm"
               direction="col"
               minW={{
                 base: isMulti ? "(--rival-min-sm)" : undefined,

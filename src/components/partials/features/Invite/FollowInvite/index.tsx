@@ -108,7 +108,7 @@ const FollowInviteContent = ({
       align="center"
       justify="center"
       gap={6}
-      p={6}
+      pad="xl"
     >
       <Surface
         display="flex"

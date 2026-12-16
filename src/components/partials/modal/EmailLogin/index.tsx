@@ -129,8 +129,8 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           direction="col"
           align="center"
           gap={3}
-          px={6}
-          py={8}
+          padX="xl"
+          padY="2xl"
           textAlign="center"
         >
           <Box as={Check} h={8} w={8} tone="success" />
@@ -152,8 +152,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           onSubmit={handleSubmit}
           direction="col"
           gap={4}
-          px={6}
-          py={6}
+          pad="xl"
         >
           <Text as="p" textStyle="body" prose tone="muted">
             {t(DESC_KEYS[mode])}

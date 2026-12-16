@@ -83,8 +83,8 @@ function TicketCard({
                 asChild
                 textStyle="caption"
                 tone={daysLeft <= 7 ? "danger" : "muted"}
-                px={1.5}
-                py={0}
+                padX="sm"
+                padY="none"
                 borderColor={daysLeft <= 7 ? "red-500/50" : "bpim-border"}
               >
                 <Badge variant="outline">
@@ -127,7 +127,13 @@ function TicketCard({
         </Flex>
 
         {sorted.length === 0 ? (
-          <Text as="p" textStyle="lead" tone="muted" textAlign="center" py={6}>
+          <Text
+            as="p"
+            textStyle="lead"
+            tone="muted"
+            textAlign="center"
+            padY="xl"
+          >
             {t("tickets.noSongData")}
           </Text>
         ) : (

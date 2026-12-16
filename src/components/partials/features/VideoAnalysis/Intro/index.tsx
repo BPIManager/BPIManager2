@@ -63,7 +63,7 @@ function Section({
       gap={{ base: 6, lg: 8 }}
       borderT
       borderColor="bpim-border"
-      pt={10}
+      padT="2xl"
       cols={{ lg: "[minmax(0,4fr)_minmax(0,8fr)]" }}
     >
       <Flex minW={0} direction="col" gap={3}>
@@ -95,7 +95,7 @@ type Props = { onFile: (file: File) => void };
 export default function Intro({ onFile }: Props) {
   const { t } = useTranslation();
   return (
-    <Flex direction="col" gap={8} pb={8}>
+    <Flex direction="col" gap={8} padB="2xl">
       <Grid
         as="section"
         aria-labelledby="va-intro-head"

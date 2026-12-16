@@ -18,7 +18,7 @@ const SupportersPage = () => {
   const { t } = useTranslation();
 
   return (
-    <Box pb={20}>
+    <Box padB="4xl">
       <PageHeader
         title={t("page.support.title")}
         description={t("page.support.desc")}

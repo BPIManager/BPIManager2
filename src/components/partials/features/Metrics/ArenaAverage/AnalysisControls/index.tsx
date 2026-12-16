@@ -36,7 +36,7 @@ const AnalysisControls = ({
     <DashCard padding="md">
       <Grid cols={{ base: 1, sm: 3 }} gap={4}>
         <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" px={1}>
+          <Text textStyle="label" tone="muted" padX="xs">
             Version
           </Text>
           <Select value={version} onValueChange={onVersionChange}>
@@ -56,7 +56,7 @@ const AnalysisControls = ({
         </Flex>
 
         <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" px={1}>
+          <Text textStyle="label" tone="muted" padX="xs">
             {t("page.arenaAverage.rank")}
           </Text>
           <Select value={rank} onValueChange={onRankChange}>
@@ -76,7 +76,7 @@ const AnalysisControls = ({
         </Flex>
 
         <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" px={1}>
+          <Text textStyle="label" tone="muted" padX="xs">
             Level
           </Text>
           <Flex asChild h={9} align="center" gap={8}>
