@@ -37,7 +37,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Card: Story = {};
-export const Pill: Story = { args: { visual: "pill" } };
 export const Flat: Story = { args: { visual: "flat" } };
 export const Minimal: Story = { args: { visual: "minimal" } };
+export const Underline: Story = { args: { visual: "underline" } };
 export const IconOnlyOnMobile: Story = { args: { iconOnly: true } };

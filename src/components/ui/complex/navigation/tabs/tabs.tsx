@@ -21,13 +21,13 @@ export const appTabsListVariants = cva(
           "bg-bpim-card/50 shadow-inner",
           "p-1 h-12",
         ],
-        pill: [
-          "rounded-full border border-bpim-border",
-          "bg-bpim-card/50",
-          "p-1.5 h-11",
-        ],
         flat: ["rounded-md border border-bpim-border", "bg-bpim-bg", "p-1 h-9"],
         minimal: ["rounded-md", "bg-bpim-surface-2/60", "p-1 h-9"],
+        /** ページの区切りに使う下線のタブ。項目は中身の幅で左に寄せる */
+        underline: [
+          "flex justify-start gap-1 overflow-x-auto",
+          "rounded-none border-b border-bpim-border bg-transparent p-0 h-10",
+        ],
       },
     },
     defaultVariants: { visual: "card" },
@@ -64,15 +64,17 @@ export const appTabsTriggerVariants = cva(
           "rounded-lg",
           "data-[state=active]:bg-bpim-primary data-[state=active]:text-bpim-text",
         ],
-        pill: [
-          "rounded-full",
-          "data-[state=active]:bg-bpim-primary data-[state=active]:text-bpim-text",
-        ],
         flat: [
           "rounded-sm",
           "data-[state=active]:bg-bpim-primary data-[state=active]:text-bpim-text",
         ],
         minimal: ["rounded-md", "data-[state=active]:bg-bpim-primary"],
+        underline: [
+          "flex-1 sm:flex-none -mb-px rounded-none border-b-2 border-transparent px-3",
+          "text-bpim-muted hover:text-bpim-text",
+          "data-[state=active]:border-bpim-primary data-[state=active]:bg-transparent data-[state=active]:text-bpim-text data-[state=active]:shadow-none",
+          "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+        ],
       },
       /** Radix の Tabs を使わず role="radio" の button で並べるとき。選んでいない項目を控えめにする */
       radio: {
