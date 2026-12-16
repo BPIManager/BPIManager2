@@ -31,7 +31,7 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 | `ArenaClassBadge` | `arena-class-badge.tsx` | ARENA クラス |
 | `PrivateAccountBadge` | `private-account-badge.tsx` | 非公開アカウントの鍵 |
 
-規格（文字サイズ・角丸・面の階層）は `tokens.stories.tsx`（Foundations/Tokens）で一覧できる。
+規格（文字サイズ・角丸・面の階層）は `tokens.stories.tsx`（Foundations/Tokens）で一覧できる。置き換え前の手書き UI と部品の見た目の違いは `before-after.stories.tsx`（Migration/BeforeAfter）で並べて見られる。
 
 ## 置き換え済み（2026-12-16）
 
