@@ -2,10 +2,8 @@ import type { ReactNode } from "react";
 import Link, { type LinkProps } from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
-import { getLampClass } from "@/components/partials/common/Table/ui";
+import CompactSongRow from "@/components/ui/complex/iidx/compact-song-row/compact-song-row";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { clickableProps } from "@/utils/common/clickableProps";
 import type { SongWithScore } from "@/types/songs/score";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -44,61 +42,21 @@ const SavedComparisonRow = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Surface
-      {...clickableProps(onClick)}
-      group
-      position="relative"
-      cursor="pointer"
-      align="center"
-      justify="between"
-      gap={3}
-      pad="md"
-      padL="lg"
-      variant="divided"
-      interactive
-      display="flex"
-    >
-      <Box
-        position="absolute"
-        insetY={0}
-        left={0}
-        z={10}
-        w={1}
-        className={getLampClass(row.clearState)}
-      />
-      <Flex minW={0} direction="col" gap={0.5}>
-        <Text truncate textStyle="heading" tone="default">
-          {row.title}
-        </Text>
-        <Flex align="center" gap={1.5}>
-          <DifficultyChip difficulty={row.difficulty} shape="tag">
-            {String(row.difficulty).charAt(0).toUpperCase()}
-          </DifficultyChip>
-          <Text textStyle="label" tone="muted">
-            ☆{row.difficultyLevel}
-          </Text>
-        </Flex>
-      </Flex>
-      <Flex shrink={0} align="center" gap={4} numeric>
-        <Flex direction="col" align="end">
-          <Text textStyle="label" tone="subtle">
-            EX
-          </Text>
-          <Text textStyle="heading" tone="default">
-            {row.exScore}
-          </Text>
-        </Flex>
-        <Flex direction="col" align="end">
-          <Text textStyle="label" tone="warning">
-            {t("dashboard.ranking.toBeat")}
-          </Text>
-          <Text textStyle="heading" tone="warning">
-            {row.remaining}
-            {t("dashboard.ranking.scoreUnit")}
-          </Text>
-        </Flex>
-      </Flex>
-    </Surface>
+    <CompactSongRow
+      title={row.title}
+      difficulty={String(row.difficulty)}
+      difficultyLevel={row.difficultyLevel}
+      clearState={row.clearState}
+      onClick={onClick}
+      values={[
+        { label: "EX", value: row.exScore },
+        {
+          label: t("dashboard.ranking.toBeat"),
+          value: `${row.remaining}${t("dashboard.ranking.scoreUnit")}`,
+          tone: "warning",
+        },
+      ]}
+    />
   );
 };
 

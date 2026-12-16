@@ -1,13 +1,9 @@
 "use client";
 
-import { getLampClass } from "@/components/partials/common/Table/ui";
-import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
+import CompactSongRow from "@/components/ui/complex/iidx/compact-song-row/compact-song-row";
 import { RecommendedItem } from "@/types/stats/recommended";
-import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface SimpleRankItemProps {
   item: RecommendedItem;
@@ -15,82 +11,35 @@ interface SimpleRankItemProps {
   onClick: () => void;
 }
 
-const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
-  const lampClass = getLampClass(item.clearState);
-
-  return (
-    <Surface
-      {...clickableProps(onClick)}
-      variant="divided"
-      interactive
-      display="flex"
-      group
-      position="relative"
-      align="center"
-      justify="between"
-      gap={3}
-      pad="md"
-      padL="lg"
-    >
-      <Box
-        position="absolute"
-        insetY={0}
-        left={0}
-        w={1}
-        z={10}
-        className={lampClass}
-      />
-
-      <Flex flex={1} align="center" gap={3} minW={0}>
-        <Box w={4} shrink={0}>
-          <Text
-            textStyle="label"
-            numeric
-            tone="subtle"
-            display="block"
-            textAlign="center"
-          >
-            {rank}
-          </Text>
-        </Box>
-
-        <Flex direction="col" gap={0.5} minW={0}>
-          <Text truncate textStyle="heading" tone="default">
-            {item.title}
-          </Text>
-          <Flex align="center" gap={1.5}>
-            <DifficultyChip difficulty={item.difficulty} shape="tag">
-              {String(item.difficulty || "")
-                .charAt(0)
-                .toUpperCase()}
-            </DifficultyChip>
-            <Text textStyle="label" tone="muted">
-              ☆{item.difficultyLevel}
-            </Text>
-          </Flex>
-        </Flex>
-      </Flex>
-
-      <Flex shrink={0} align="center" gap={4} numeric>
-        <Flex direction="col" align="end" gap={0}>
-          <Text textStyle="label" tone="subtle">
-            EX
-          </Text>
-          <Text textStyle="heading" tone="default">
-            {item.current.exScore}
-          </Text>
-        </Flex>
-        <Flex direction="col" align="end" gap={0}>
-          <Text textStyle="label" tone="subtle">
-            BPI
-          </Text>
-          <Text textStyle="heading" tone="primary">
-            {(item.current.bpi ?? -15).toFixed(2)}
-          </Text>
-        </Flex>
-      </Flex>
-    </Surface>
-  );
-};
+const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => (
+  <CompactSongRow
+    title={item.title}
+    difficulty={String(item.difficulty || "")}
+    difficultyLevel={item.difficultyLevel}
+    clearState={item.clearState}
+    onClick={onClick}
+    leading={
+      <Box w={4} shrink={0}>
+        <Text
+          textStyle="label"
+          numeric
+          tone="subtle"
+          display="block"
+          textAlign="center"
+        >
+          {rank}
+        </Text>
+      </Box>
+    }
+    values={[
+      { label: "EX", value: item.current.exScore },
+      {
+        label: "BPI",
+        value: (item.current.bpi ?? -15).toFixed(2),
+        tone: "primary",
+      },
+    ]}
+  />
+);
 
 export default SimpleRankItem;
