@@ -58,3 +58,17 @@ export const IconOnly: Story = {
 export const IconWithLabel: Story = {
   args: { options: CHART_TYPES, label: "グラフの種類" },
 };
+export const WithDescription: Story = {
+  args: {
+    fullWidth: true,
+    label: "探索の方法",
+    options: [
+      {
+        value: "fastest",
+        label: "最短",
+        description: "少ない曲で届く組み合わせ",
+      },
+      { value: "flexible", label: "柔軟", description: "得意な曲を優先する" },
+    ],
+  },
+};

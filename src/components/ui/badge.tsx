@@ -30,18 +30,26 @@ const badgeVariants = cva(
         danger: "bg-bpim-danger/10 text-bpim-danger",
         /** 注意 */
         warning: "bg-bpim-warning/15 text-bpim-warning",
+        /** 得意・情報 */
+        info: "bg-bpim-info/15 text-bpim-info",
         /** 変化なし・補足 */
         muted: "bg-bpim-overlay text-bpim-muted",
         link: "text-primary underline-offset-4 hover:underline",
       },
+      size: {
+        default: "",
+        /** 曲名の横等に添える小さな札（NEW・差分） */
+        sm: "h-4 rounded-sm px-1 text-2xs font-bold",
+      },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", size: "default" },
   },
 );
 
 function Badge({
   className,
   variant = "default",
+  size = "default",
   asChild = false,
   ...props
 }: React.ComponentProps<"span"> &
@@ -51,7 +59,7 @@ function Badge({
     <Comp
       data-slot="badge"
       data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      className={cn(badgeVariants({ variant, size }), className)}
       {...props}
     />
   );

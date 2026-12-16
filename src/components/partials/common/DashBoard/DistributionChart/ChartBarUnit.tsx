@@ -3,6 +3,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import GrowBar from "@/components/ui/complex/data/grow-bar/grow-bar";
+import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -147,19 +149,11 @@ const ChartBarUnit = ({
                     {myCount}
                   </Text>
                 )}
-                <Box
-                  data-capture-no-anim=""
-                  w="full"
-                  origin="bottom"
-                  roundedT="xs"
-                  opacity={90}
-                  animate="[bounceGrow_0.6s_ease-out_both]"
-                  style={{
-                    height: myHeight,
-                    backgroundColor: color,
-                    borderTop: `2px solid ${primaryColor}`,
-                    animationDelay: animDelay,
-                  }}
+                <GrowBar
+                  height={myHeight}
+                  color={color}
+                  edgeColor={primaryColor}
+                  delay={animDelay}
                 />
               </Flex>
 
@@ -172,19 +166,12 @@ const ChartBarUnit = ({
                   direction="col"
                   justify="end"
                 >
-                  <Box
-                    data-capture-no-anim=""
-                    w="full"
-                    origin="bottom"
-                    roundedT="xs"
-                    opacity={45}
-                    animate="[bounceGrow_0.6s_ease-out_both]"
-                    style={{
-                      height: rivalHeight,
-                      backgroundColor: color,
-                      borderTop: `2px solid ${warningColor}`,
-                      animationDelay: animDelay,
-                    }}
+                  <GrowBar
+                    height={rivalHeight}
+                    color={color}
+                    edgeColor={warningColor}
+                    faint
+                    delay={animDelay}
                   />
                 </Flex>
               )}
@@ -231,21 +218,10 @@ const ChartBarUnit = ({
             </span>
           )}
           {action && (
-            <Box
-              as="button"
-              type="button"
-              onClick={action.onClick}
-              mt={1}
-              rounded="md"
-              bg="bpim-primary"
-              padX="sm"
-              padY="xs"
-              textStyle="bodyStrong"
-              tone="onAccent"
-              transition="colors"
-              _hover={{ bg: "bpim-primary/80" }}
-            >
-              {action.label}
+            <Box asChild mt={1}>
+              <Button type="button" size="xs" onClick={action.onClick}>
+                {action.label}
+              </Button>
             </Box>
           )}
         </TooltipContent>

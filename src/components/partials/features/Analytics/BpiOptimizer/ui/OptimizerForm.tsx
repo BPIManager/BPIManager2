@@ -15,6 +15,8 @@ import DatasetPickerDrawer from "./DatasetPickerDrawer";
 import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -180,47 +182,24 @@ const AlgorithmSection = ({
       <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.algorithmLabel")}</Label>
       </Box>
-      <Surface display="flex" variant="sunken" padding="xs">
-        {[
+      <SegmentedControl
+        fullWidth
+        label={t("optimizer.algorithmLabel")}
+        value={searchMode}
+        onChange={onSearchModeChange}
+        options={[
           {
-            id: "fastest",
+            value: "fastest",
             label: t("optimizer.mode.fastest.label"),
-            desc: t("optimizer.mode.fastest.desc"),
+            description: t("optimizer.mode.fastest.desc"),
           },
           {
-            id: "flexible",
+            value: "flexible",
             label: t("optimizer.mode.flexible.label"),
-            desc: t("optimizer.mode.flexible.desc"),
+            description: t("optimizer.mode.flexible.desc"),
           },
-        ].map((mode) => (
-          <Flex
-            as="button"
-            key={mode.id}
-            onClick={() =>
-              onSearchModeChange(mode.id as "fastest" | "flexible")
-            }
-            flex={1}
-            padX="md"
-            padY="sm"
-            rounded="lg"
-            textStyle="bodyStrong"
-            tone={searchMode === mode.id ? "primary" : "subtle"}
-            transition="all"
-            direction="col"
-            align="center"
-            bg={searchMode === mode.id ? "bpim-surface" : undefined}
-            shadow={searchMode === mode.id ? "sm" : undefined}
-            ring={searchMode === mode.id ? 1 : undefined}
-            ringColor={searchMode === mode.id ? "bpim-border" : undefined}
-            _hover={{ color: searchMode === mode.id ? undefined : "bpim-text" }}
-          >
-            <span>{mode.label}</span>
-            <Text textStyle="body" dim="medium">
-              {mode.desc}
-            </Text>
-          </Flex>
-        ))}
-      </Surface>
+        ]}
+      />
       <Surface
         display="flex"
         variant="sunken"
@@ -371,33 +350,17 @@ const RadarFilterSection = ({
                 {RADAR_LABELS[cat]}
               </Text>
               {isStrong && (
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="warning"
-                  h={4}
-                  padX="sm"
-                  ml="auto"
-                  bg="bpim-warning/15"
-                  border
-                  borderColor="bpim-warning/30"
-                >
-                  <Badge>{t("optimizer.strong")}</Badge>
+                <Box asChild ml="auto">
+                  <Badge variant="warning" size="sm">
+                    {t("optimizer.strong")}
+                  </Badge>
                 </Box>
               )}
               {isWeak && !isStrong && (
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="info"
-                  h={4}
-                  padX="sm"
-                  ml="auto"
-                  bg="bpim-info/15"
-                  border
-                  borderColor="bpim-info/30"
-                >
-                  <Badge>{t("optimizer.weak")}</Badge>
+                <Box asChild ml="auto">
+                  <Badge variant="info" size="sm">
+                    {t("optimizer.weak")}
+                  </Badge>
                 </Box>
               )}
             </Surface>
@@ -493,11 +456,7 @@ const OptimizerForm = ({
               isLoading || inputError || !targetBpiInput || !maxStepsInput
             }
           >
-            {isLoading ? (
-              <Box as={CircleDashed} animate="spin" />
-            ) : (
-              t("optimizer.submit")
-            )}
+            {isLoading ? <InlineSpinner /> : t("optimizer.submit")}
           </Button>
         </Box>
       </DashCard>

@@ -11,6 +11,7 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { Button } from "@/components/ui/button";
 
 const percent = (rate: number) => Math.round(rate * 100);
 
@@ -41,7 +42,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
             gap={2}
             textStyle="body"
           >
-            <Grid
+            <Surface
               as="button"
               type="button"
               disabled={!onSelect}
@@ -49,13 +50,11 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               cols="[4.5rem_1fr_5.5rem]"
               align="center"
               gap={2}
-              rounded="md"
               padY="xs"
               textAlign="left"
-              transition="colors"
-              _enabledHover={{ bg: "bpim-surface-2" }}
-              _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-              _disabled={{ cursor: "default" }}
+              variant="ghost"
+              interactive={!!onSelect}
+              display="grid"
             >
               <Text
                 textStyle={isBest ? "strong" : undefined}
@@ -70,13 +69,14 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                 h={2}
                 overflow="hidden"
               >
-                <Text
+                <Swatch
                   position="absolute"
                   insetY={0}
                   left={0}
-                  rounded="full"
-                  bg={isBest ? "bpim-primary" : "bpim-primary/40"}
                   style={{ width: `${hit}%` }}
+                  paint="primary"
+                  shape="round"
+                  dim={isBest ? undefined : "strong"}
                 />
                 <Surface
                   as="span"
@@ -91,27 +91,21 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               <Text textAlign="right" numeric tone="default">
                 当たり {hit}%
               </Text>
-            </Grid>
-            <Flex
-              as="button"
-              type="button"
-              disabled={!onVote}
-              onClick={() => onVote?.(side, r.option, !r.myVote)}
-              aria-pressed={r.myVote ?? false}
-              aria-label={`${r.option}を高評価`}
-              align="center"
-              justify="end"
-              gap={0.5}
-              rounded
-              pad="xs"
-              transition="colors"
-              tone={r.myVote ? "success" : "muted"}
-              _disabled={{ cursor: "not-allowed", opacity: 40 }}
-              _hover={{ color: r.myVote ? undefined : "bpim-text" }}
-            >
-              <Box as={ThumbsUp} h={3} w={3} />
-              <Text numeric>{r.upvotes ?? 0}</Text>
-            </Flex>
+            </Surface>
+            <Box asChild tone={r.myVote ? "success" : "muted"}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                disabled={!onVote}
+                onClick={() => onVote?.(side, r.option, !r.myVote)}
+                aria-pressed={r.myVote ?? false}
+                aria-label={`${r.option}を高評価`}
+              >
+                <ThumbsUp aria-hidden />
+                <Text numeric>{r.upvotes ?? 0}</Text>
+              </Button>
+            </Box>
           </Grid>
         );
       })}

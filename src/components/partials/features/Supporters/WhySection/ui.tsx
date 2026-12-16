@@ -1,12 +1,7 @@
-import {
-  Heart,
-  Sparkles,
-  ShieldCheck,
-  GitPullRequest,
-  HandHeart,
-} from "lucide-react";
+import { Heart, ShieldCheck, GitPullRequest, HandHeart } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -38,70 +33,37 @@ const WhySection = () => {
 
       <Box asChild position="relative" overflow="hidden">
         <DashCard padding="xl">
-          <Box
-            as={Sparkles}
-            position="absolute"
-            right={-4}
-            top={-4}
-            h={24}
-            w={24}
-            opacity="[0.03]"
-            tone="primary"
-          />
-
           <Grid gap={8} cols={{ lg: 2 }}>
             <Flex textStyle="lead" prose tone="muted" direction="col" gap={4}>
               <p>{t("support.whyDesc1")}</p>
               <p>{t("support.whyDesc2")}</p>
               <Flex wrap="wrap" gap={3} padT="sm">
-                <Flex
-                  as="button"
+                <Button
                   type="button"
+                  variant="soft"
+                  size="lg"
                   onClick={() =>
                     document
                       .getElementById("section-donation")
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
-                  align="center"
-                  gap={2}
-                  rounded="xl"
-                  border
-                  borderColor="bpim-primary/30"
-                  bg="bpim-primary/5"
-                  padX="lg"
-                  padY="sm"
-                  textStyle="heading"
-                  tone="primary"
-                  transition="colors"
-                  _hover={{ bg: "bpim-primary/10" }}
                 >
-                  <Box as={Heart} h={3.5} w={3.5} />
+                  <Heart aria-hidden />
                   {t("support.btnDonate")}
-                </Flex>
-                <Flex
-                  as="button"
+                </Button>
+                <Button
                   type="button"
+                  variant="outline"
+                  size="lg"
                   onClick={() =>
                     document
                       .getElementById("section-oss")
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
-                  align="center"
-                  gap={2}
-                  rounded="xl"
-                  border
-                  borderColor="emerald-400/30"
-                  bg="emerald-400/5"
-                  padX="lg"
-                  padY="sm"
-                  textStyle="heading"
-                  tone="success"
-                  transition="colors"
-                  _hover={{ bg: "emerald-400/10" }}
                 >
-                  <Box as={GitPullRequest} h={3.5} w={3.5} />
+                  <GitPullRequest aria-hidden />
                   {t("support.btnOss")}
-                </Flex>
+                </Button>
               </Flex>
             </Flex>
 

@@ -14,6 +14,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const MODE_CARDS: {
   key: "auto" | "custom" | "selfBestSet" | "import" | "singleBpiTarget";
@@ -73,7 +74,7 @@ const CreationModeSelect = ({
       {MODE_CARDS.map((card) => {
         const isLoading = card.key === "selfBestSet" && isSelfBestSetLoading;
         return (
-          <Flex
+          <Surface
             as="button"
             key={card.key}
             disabled={isLoading}
@@ -84,36 +85,26 @@ const CreationModeSelect = ({
                 return onSingleBpiTargetClick();
               return onSelect(card.key);
             }}
-            group
             direction="col"
             align="start"
             gap={2}
-            rounded="xl"
-            border
-            borderColor="bpim-border"
-            bg="bpim-surface"
-            pad="lg"
             textAlign="left"
-            transition="all"
-            _hover={{
-              borderColor: "bpim-primary/50",
-              ring: 2,
-              ringColor: "bpim-primary/20",
-            }}
-            _disabled={{ opacity: 50 }}
+            variant="raised"
+            padding="lg"
+            interactive
+            display="flex"
           >
             <Flex align="center" gap={2}>
-              <Flex
+              <Surface
                 h={8}
                 w={8}
                 shrink={0}
                 align="center"
                 justify="center"
-                rounded="full"
-                bg="bpim-primary/10"
                 tone="primary"
-                transition="transform"
-                _groupHover={{ scale: 110 }}
+                variant="accent"
+                shape="circle"
+                display="flex"
               >
                 {isLoading ? (
                   <InlineSpinner icon={CircleDashed} />
@@ -122,7 +113,7 @@ const CreationModeSelect = ({
                     <card.icon />
                   </Box>
                 )}
-              </Flex>
+              </Surface>
               <Text textStyle="heading" tone="default">
                 {t(card.titleKey)}
               </Text>
@@ -130,7 +121,7 @@ const CreationModeSelect = ({
             <Text textStyle="body" prose tone="muted">
               {t(card.descKey)}
             </Text>
-          </Flex>
+          </Surface>
         );
       })}
     </Grid>

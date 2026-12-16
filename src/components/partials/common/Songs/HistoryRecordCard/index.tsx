@@ -14,6 +14,7 @@ import { USE_OPTION_CHOICES } from "@/schemas/scores/useOption";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 使用オプションが未設定のときの、選択肢の値 */
 const UNSET = "unset";
@@ -89,19 +90,13 @@ const HistoryRecordCard = ({
   const scoreColor = isGlobalBest ? "text-bpim-warning" : "text-bpim-text";
 
   return (
-    <Flex
-      group
+    <Surface
       position="relative"
       direction="col"
       gap={2}
-      rounded="lg"
-      borderL={3}
-      bg="bpim-surface-2/60"
-      pad="md"
-      transition="colors"
-      borderColor={isGlobalBest ? "yellow-500" : "bpim-border"}
-      shadow={isGlobalBest ? "[0_0_15px_rgba(234,179,8,0.1)]" : undefined}
-      _hover={{ bg: "bpim-overlay" }}
+      variant={isGlobalBest ? "warning" : "inset"}
+      padding="md"
+      display="flex"
     >
       <Flex align="center" justify="between">
         <Flex align="center" gap={1.5} tone="muted">
@@ -116,34 +111,15 @@ const HistoryRecordCard = ({
         </Flex>
         <Flex align="center" gap={2}>
           {scoreDiff !== null && scoreDiff > 0 && (
-            <Box
-              asChild
-              h={4}
-              bg="green-500/10"
-              textStyle="label"
-              tone="success"
-              borderColor="green-500/20"
-              padX="sm"
-            >
-              <Badge variant="secondary">
-                <Box as={TrendingUp} h={2.5} w={2.5} />+{scoreDiff}
-              </Badge>
-            </Box>
+            <Badge variant="success" size="sm">
+              <TrendingUp aria-hidden />+{scoreDiff}
+            </Badge>
           )}
           {isGlobalBest && (
-            <Box
-              asChild
-              h={4}
-              bg="bpim-warning"
-              padX="sm"
-              textStyle="label"
-              borderStyle="none"
-            >
-              <Badge>
-                <Box as={Crown} h={2.5} w={2.5} />
-                BEST
-              </Badge>
-            </Box>
+            <Badge variant="warning" size="sm">
+              <Crown aria-hidden />
+              BEST
+            </Badge>
           )}
         </Flex>
       </Flex>
@@ -199,7 +175,7 @@ const HistoryRecordCard = ({
           )}
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

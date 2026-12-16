@@ -19,9 +19,14 @@ const VARIANTS: SurfaceVariant[] = [
   "outline",
   "tint",
   "sunken",
+  "raised",
+  "dashed",
   "floating",
   "ghost",
+  "listHeader",
   "divided",
+  "callout",
+  "media",
   "accent",
   "success",
   "warning",
@@ -64,6 +69,19 @@ export const PaddingAndShape: Story = {
       <Surface padding="xl" interactive>
         <Text textStyle="body">xl interactive</Text>
       </Surface>
+    </Flex>
+  ),
+};
+
+/** 一覧の行に状態の塗りを重ねる */
+export const Tints: Story = {
+  render: () => (
+    <Flex direction="col">
+      {(["none", "success", "danger", "alert"] as const).map((tint) => (
+        <Surface key={tint} variant="divided" padding="md" tint={tint}>
+          <Text textStyle="body">{tint}</Text>
+        </Surface>
+      ))}
     </Flex>
   ),
 };

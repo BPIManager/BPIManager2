@@ -1,9 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
@@ -25,10 +25,6 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
   const { t } = useTranslation();
   const { userName, profileImage, userId } = rival;
   const { win, lose, draw, totalCount } = rival.stats;
-
-  const winRate = totalCount > 0 ? (win / totalCount) * 100 : 0;
-  const drawRate = totalCount > 0 ? (draw / totalCount) * 100 : 0;
-  const loseRate = totalCount > 0 ? (lose / totalCount) * 100 : 0;
 
   return (
     <Flex direction="col" gap={1}>
@@ -58,97 +54,13 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
         </Text>
       </Flex>
 
-      <Swatch
-        paint="track"
-        shape="bar"
-        position="relative"
-        h={5}
-        w="full"
-        overflow="hidden"
-      >
-        <Flex h="full" w="full" align="center" gap={0}>
-          <Box
-            position="relative"
-            h="full"
-            bg="bpim-primary"
-            transition="all"
-            duration={1000}
-            ease="out"
-            style={{ width: `${winRate}%` }}
-          >
-            {winRate > 10 && (
-              <Flex h="full" align="center" justify="center">
-                <Text textStyle="label" tone="onAccent">
-                  {win}
-                </Text>
-              </Flex>
-            )}
-          </Box>
-
-          <Box
-            position="relative"
-            h="full"
-            bg="bpim-overlay"
-            transition="all"
-            duration={1000}
-            ease="out"
-            style={{ width: `${drawRate}%` }}
-          >
-            {drawRate > 15 && (
-              <Flex h="full" align="center" justify="center">
-                <Text textStyle="label" tone="onAccent">
-                  {draw}
-                </Text>
-              </Flex>
-            )}
-          </Box>
-
-          <Box
-            position="relative"
-            h="full"
-            bg="bpim-danger"
-            transition="all"
-            duration={1000}
-            ease="out"
-            style={{ width: `${loseRate}%` }}
-          >
-            {loseRate > 10 && (
-              <Flex h="full" align="center" justify="center">
-                <Text textStyle="label" tone="onAccent">
-                  {lose}
-                </Text>
-              </Flex>
-            )}
-          </Box>
-        </Flex>
-
-        {winRate <= 10 && win > 0 && (
-          <Text
-            pointerEvents="none"
-            position="absolute"
-            left={0.5}
-            top="1/2"
-            translateY="-1/2"
-            textStyle="label"
-            tone="warning"
-          >
-            {win}
-          </Text>
-        )}
-        {loseRate <= 10 && lose > 0 && (
-          <Text
-            pointerEvents="none"
-            position="absolute"
-            right={0.5}
-            top="1/2"
-            translateY="-1/2"
-            textStyle="label"
-            tone="primary"
-          >
-            {lose}
-          </Text>
-        )}
-      </Swatch>
+      <StackedBar
+        segments={[
+          { count: win, tone: "primary" },
+          { count: draw, tone: "neutral" },
+          { count: lose, tone: "danger" },
+        ]}
+      />
     </Flex>
   );
 };

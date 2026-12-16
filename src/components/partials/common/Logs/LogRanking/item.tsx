@@ -2,6 +2,8 @@ import { ChevronRight } from "lucide-react";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Badge } from "@/components/ui/badge";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -152,7 +154,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
     const fullDiff = String(item.difficulty || "").toUpperCase();
 
     return (
-      <Box w="full" borderB borderColor="bpim-border" bg="bpim-bg" pad="lg">
+      <Surface variant="divided" w="full" pad="lg">
         <Flex direction="col" gap={2}>
           <Flex align="baseline" gap={3}>
             <Text textStyle="display" numeric className={rankColor}>
@@ -167,34 +169,10 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             <Text textStyle="bodyStrong" tone="muted">
               ☆{item.level}
             </Text>
-            <Text
-              rounded="sm"
-              padX="sm"
-              padY="xs"
-              textStyle="label"
-              tone="default"
-              bg={
-                fullDiff === "LEGGENDARIA"
-                  ? "bpim-danger"
-                  : fullDiff === "ANOTHER"
-                    ? "purple-600"
-                    : "bpim-primary"
-              }
-            >
+            <DifficultyChip difficulty={fullDiff} shape="label">
               {fullDiff}
-            </Text>
-            {isNew && (
-              <Text
-                rounded="sm"
-                bg="purple-600"
-                padX="sm"
-                padY="xs"
-                textStyle="label"
-                tone="default"
-              >
-                {t("logs.rank.newBadge")}
-              </Text>
-            )}
+            </DifficultyChip>
+            {isNew && <Badge size="sm">{t("logs.rank.newBadge")}</Badge>}
           </Flex>
 
           <Flex w="full" direction="col" gap={1.5}>
@@ -215,12 +193,15 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
             />
           </Flex>
         </Flex>
-      </Box>
+      </Surface>
     );
   }
 
   return (
-    <Flex
+    <Surface
+      variant="divided"
+      interactive
+      display="flex"
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -233,13 +214,8 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
       align="center"
       justify="between"
       gap={2}
-      borderB
-      borderColor="bpim-border"
       pad={{ base: "md", md: "lg" }}
-      transition="colors"
       cursor="pointer"
-      bg={rank <= 3 ? undefined : "transparent"}
-      _hover={{ bg: "bpim-overlay" }}
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
         <Box w={5} shrink={0} textAlign="center">
@@ -271,17 +247,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
                   : `${rankDetail.label} + ${rankDetail.surplus}`}
               </Text>
             )}
-            {isNew && (
-              <Text
-                rounded="sm"
-                bg="purple-600"
-                pad="xs"
-                textStyle="label"
-                tone="onAccent"
-              >
-                NEW
-              </Text>
-            )}
+            {isNew && <Badge size="sm">NEW</Badge>}
           </Flex>
         </Flex>
       </Flex>
@@ -305,7 +271,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
           isGrowth={isGrowth}
         />
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

@@ -25,6 +25,8 @@ const VARIANT = {
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
   divided: "border-b border-bpim-border last:border-b-0",
+  /** 左に線を引いた補足の欄（抜かれた相手の一覧等） */
+  callout: "border-l-2 border-bpim-warning/50 bg-bpim-warning/5",
   /** 動画・キャンバスを載せる黒い面 */
   media: "overflow-hidden bg-black",
   success: "border border-bpim-success/30 bg-bpim-success/10",
@@ -97,12 +99,15 @@ export default function Surface<T extends ElementType = "div">({
         VARIANT[variant],
         PADDING[padding],
         TINT[tint],
-        (variant === "divided" || variant === "listHeader") &&
-          shape === "default"
-          ? "rounded-none"
-          : SHAPE[shape],
+        shape !== "default"
+          ? SHAPE[shape]
+          : variant === "divided" || variant === "listHeader"
+            ? "rounded-none"
+            : variant === "callout"
+              ? "rounded-r-sm"
+              : SHAPE.default,
         interactive &&
-          "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+          "focus-visible:outline-2 focus-visible:outline-bpim-primary disabled:pointer-events-none disabled:opacity-50",
         interactive &&
           (variant === "ghost" || variant === "divided"
             ? "transition-colors hover:bg-bpim-overlay/50"

@@ -1,6 +1,7 @@
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { ChevronRight } from "lucide-react";
 import { clickableProps } from "@/utils/common/clickableProps";
+import { Badge } from "@/components/ui/badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -34,16 +35,18 @@ const VersionOvertakeRankItem = ({
     .sort((a, b) => Number(a.targetVersion) - Number(b.targetVersion));
 
   return (
-    <Flex
+    <Surface
       {...clickableProps(onClick)}
+      variant="ghost"
+      interactive
+      shape="square"
+      display="flex"
       w="full"
       pad="lg"
       cursor="pointer"
-      transition="colors"
       direction="col"
       gap={3}
       group
-      _hover={{ bg: "bpim-overlay/50" }}
     >
       <Flex align="center" justify="between" w="full">
         <Flex direction="col" align="start" gap={1} flex={1} minW={0}>
@@ -63,17 +66,7 @@ const VersionOvertakeRankItem = ({
             <Text textStyle="label" numeric tone="subtle">
               ☆{item.level}
             </Text>
-            {isNew && (
-              <Text
-                padX="xs"
-                textStyle="label"
-                tone="onAccent"
-                bg="purple-600"
-                rounded="sm"
-              >
-                NEW
-              </Text>
-            )}
+            {isNew && <Badge size="sm">NEW</Badge>}
           </Flex>
         </Flex>
 
@@ -92,30 +85,19 @@ const VersionOvertakeRankItem = ({
               {current.exScore}
             </Text>
           </Flex>
-          <Flex
-            minW={12.5}
-            align="center"
-            justify="center"
-            rounded="sm"
-            bg="bpim-primary"
-            padX="sm"
-            textStyle="bodyStrong"
-            tone="default"
-          >
-            +{scoreDiff}
-          </Flex>
+          <Box asChild minW={12.5}>
+            <Badge>+{scoreDiff}</Badge>
+          </Box>
         </Grid>
       </Flex>
 
-      <Flex
+      <Surface
+        variant="callout"
+        display="flex"
         direction="col"
         gap={1}
         padL="md"
         padY="sm"
-        borderL={2}
-        borderColor="yellow-600/50"
-        bg="yellow-950/10"
-        roundedR="sm"
       >
         {sortedRows.map((v) => (
           <Flex
@@ -147,8 +129,8 @@ const VersionOvertakeRankItem = ({
             </Flex>
           </Flex>
         ))}
-      </Flex>
-    </Flex>
+      </Surface>
+    </Surface>
   );
 };
 

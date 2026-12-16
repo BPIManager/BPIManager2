@@ -10,9 +10,10 @@ import {
 } from "@/components/ui/tooltip";
 import AAATableTooltip from "./tooltip";
 import { clickableProps } from "@/utils/common/clickableProps";
+import AaaTile, {
+  type AaaTileStep,
+} from "@/components/ui/complex/iidx/aaa-tile/aaa-tile";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const AAAGridItem = ({
   item,
@@ -34,98 +35,49 @@ const AAAGridItem = ({
   const bpiGap = userBpi - targetBpi;
   const isHighBpi = userBpi >= 100;
 
-  const getBgColor = (gap: number, high: boolean) => {
-    if (high) return "bg-[#003567]";
-    if (gap < -10) return "bg-[#FF3131]";
-    if (gap < -5) return "bg-[#FF8C8C]";
-    if (gap < -0.001) return "bg-[#FFE999]";
-    if (gap <= 5) return "bg-[#EAEFF9]";
-    if (gap <= 10) return "bg-[#6C9BD2]";
-    return "bg-[#187FC4]";
-  };
-
-  const bgColorClass =
-    item.user.exScore > 0 ? getBgColor(bpiGap, isHighBpi) : "bg-bpim-surface-2";
-
-  const useWhiteText = isHighBpi || bpiGap > 5 || item.user.exScore === 0;
+  const step = ((): AaaTileStep => {
+    if (item.user.exScore <= 0) return "none";
+    if (isHighBpi) return "top";
+    if (bpiGap < -10) return "far";
+    if (bpiGap < -5) return "behind";
+    if (bpiGap < -0.001) return "near";
+    if (bpiGap <= 5) return "even";
+    if (bpiGap <= 10) return "ahead";
+    return "wellAhead";
+  })();
   const diffChar = item.difficulty.slice(0, 1).toUpperCase();
 
   return (
     <TooltipProvider>
       <Tooltip open={open} onOpenChange={setOpen} delayDuration={0}>
         <TooltipTrigger asChild>
-          <Flex
+          <AaaTile
             {...clickableProps((e) => {
               e.stopPropagation();
               setOpen(!open);
             })}
-            group
-            position="relative"
-            cursor="help"
-            direction="col"
-            gap={2}
-            rounded="md"
-            pad="md"
-            transition="all"
-            duration={150}
-            ease="out"
-            border
-            select="none"
-            tone={useWhiteText ? "default" : "muted"}
-            borderColor={open ? "white" : "bpim-border"}
-            scale={open ? 105 : undefined}
-            z={open ? 10 : undefined}
-            shadow={open ? "2xl" : undefined}
-            _hover={{
-              scale: open ? undefined : "[1.04]",
-              shadow: open ? undefined : "xl",
+            step={step}
+            active={open}
+            title={item.title}
+            difficulty={diffChar}
+            target={{
+              label: "Target",
+              value:
+                cardDisplay === "bpi" ? targetBpi.toFixed(2) : target.exScore,
             }}
-            className={bgColorClass}
-            style={{ touchAction: "manipulation" }}
-          >
-            <Text as="h5" truncate textStyle="bodyStrong">
-              {item.title}{" "}
-              <Text dim="medium" numeric>
-                [{diffChar}]
-              </Text>
-            </Text>
-
-            <Flex align="end" justify="between">
-              <Flex direction="col" gap={0}>
-                <Text textStyle="label" dim="medium">
-                  Target
-                </Text>
-                <Text textStyle="heading" numeric>
-                  {cardDisplay === "bpi"
-                    ? targetBpi.toFixed(2)
-                    : target.exScore}
-                </Text>
-              </Flex>
-
-              <Flex direction="col" align="end" gap={0}>
-                <Text textStyle="label" dim="medium">
-                  {cardDisplay === "bpi" ? "My BPI" : "My EX"}
-                </Text>
-                <Text textStyle="heading" numeric>
-                  {item.user.exScore > 0
-                    ? cardDisplay === "bpi"
-                      ? userBpi.toFixed(2)
-                      : item.user.exScore
-                    : "-"}
-                </Text>
-              </Flex>
-            </Flex>
-          </Flex>
+            mine={{
+              label: cardDisplay === "bpi" ? "My BPI" : "My EX",
+              value:
+                item.user.exScore > 0
+                  ? cardDisplay === "bpi"
+                    ? userBpi.toFixed(2)
+                    : item.user.exScore
+                  : "-",
+            }}
+          />
         </TooltipTrigger>
 
-        <Box
-          asChild
-          borderColor="bpim-border"
-          bg="bpim-bg/95"
-          pad="md"
-          shadow="2xl"
-          backdropBlur="md"
-        >
+        <Box asChild pad="md">
           <TooltipContent side="top">
             <AAATableTooltip item={item} />
           </TooltipContent>

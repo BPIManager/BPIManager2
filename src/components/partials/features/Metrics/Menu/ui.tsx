@@ -6,6 +6,7 @@ import { ChevronRight, type LucideIcon } from "lucide-react";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface MenuItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   icon: LucideIcon;
@@ -29,23 +30,13 @@ const ReusableMenuItem = ({
   const Container = href ? (isExternal ? "a" : NextLink) : "button";
 
   return (
-    <Box
+    <Surface
       asChild
-      group
       display="block"
       w="full"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-bg/40"
-      pad="lg"
-      transition="all"
-      duration={200}
-      _hover={{
-        borderColor: "bpim-border",
-        bg: "bpim-surface-2/60",
-        noUnderline: true,
-      }}
+      variant="raised"
+      padding="lg"
+      interactive
     >
       {/* @ts-expect-error Containerは"a" | typeof NextLink | "button"の合成型のためpropsの型検査が緩くなる */}
       <Container
@@ -71,18 +62,12 @@ const ReusableMenuItem = ({
             )}
           </Flex>
 
-          <Box
-            tone="subtle"
-            transition="transform"
-            duration={300}
-            ease="out"
-            _groupHover={{ translateX: 1, color: "bpim-text" }}
-          >
+          <Box tone="subtle">
             <ChevronRight size={20} />
           </Box>
         </Flex>
       </Container>
-    </Box>
+    </Surface>
   );
 };
 

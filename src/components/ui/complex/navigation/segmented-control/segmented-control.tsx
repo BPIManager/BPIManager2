@@ -5,6 +5,8 @@ export interface SegmentedOption<T extends string | number> {
   value: T;
   label: string;
   icon?: ComponentType<{ className?: string }>;
+  /** ラベルの下に添える一行の説明。どれかに付けると全体が 2 行の高さになる */
+  description?: string;
 }
 
 export interface SegmentedControlProps<T extends string | number> {
@@ -36,6 +38,7 @@ export default function SegmentedControl<T extends string | number>({
   className,
 }: SegmentedControlProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const described = options.some((o) => o.description);
 
   const move = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
@@ -82,7 +85,11 @@ export default function SegmentedControl<T extends string | number>({
             onKeyDown={(e) => move(e, index)}
             className={cn(
               "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-xs",
+              described
+                ? "flex-col gap-0.5 px-3 py-2 text-xs"
+                : size === "sm"
+                  ? "h-7 px-2.5 text-xs"
+                  : "h-8 px-3 text-xs",
               iconOnly && (size === "sm" ? "w-7 px-0" : "w-8 px-0"),
               selected
                 ? "bg-bpim-primary text-white shadow-sm"
@@ -91,6 +98,11 @@ export default function SegmentedControl<T extends string | number>({
           >
             {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />}
             {!iconOnly && <span className="truncate">{option.label}</span>}
+            {described && (
+              <span className="text-xs font-normal opacity-80">
+                {option.description}
+              </span>
+            )}
           </button>
         );
       })}
