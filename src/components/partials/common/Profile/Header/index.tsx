@@ -158,7 +158,7 @@ const ProfileHeaderSection = ({
         follows={<FollowStats follows={profile.follows} onOpen={openList} />}
         actions={
           <>
-            <Box asChild h={8} w="auto" minW={25} padX="lg" textStyle="heading">
+            <Box asChild minW={25} padX="lg" textStyle="heading">
               <FollowSection
                 userId={profile.userId}
                 isUpdating={isUpdating}
