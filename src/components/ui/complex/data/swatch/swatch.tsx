@@ -27,6 +27,8 @@ const SHAPE = {
   /** グラフの棒 */
   bar: "rounded-sm",
   square: "rounded-none",
+  /** 棒の上の現在地の印（縁取り付きの丸） */
+  marker: "rounded-full border-2 border-bpim-bg shadow-sm",
 } as const;
 
 export type SwatchTone = keyof typeof TONE;

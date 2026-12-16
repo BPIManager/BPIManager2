@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 
 /** ロールごとの枠と塗り。ロールの色はバッジと揃えた固定色 */
 const ROLE_STYLE: Record<string, string> = {
@@ -30,7 +31,6 @@ export default function UserCardFrame({
   roleIcon,
   children,
 }: UserCardFrameProps) {
-  const Icon = roleIcon?.icon;
   return (
     <button
       type="button"
@@ -45,13 +45,8 @@ export default function UserCardFrame({
         className="absolute inset-y-0 left-0 w-1 opacity-80"
         style={{ backgroundColor: stripeColor }}
       />
-      {Icon && (
-        <Icon
-          className={cn(
-            "pointer-events-none absolute right-2 bottom-2 h-16 w-16 opacity-[0.07]",
-            roleIcon.color,
-          )}
-        />
+      {roleIcon && (
+        <RoleWatermark icon={roleIcon.icon} color={roleIcon.color} />
       )}
       {children}
     </button>

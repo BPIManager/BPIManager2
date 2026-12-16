@@ -15,6 +15,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const BUILTIN_LABELS: Record<string, TranslationKey> = {
   weapons: "dashboard.ranking.weapons",
@@ -52,27 +53,25 @@ export const TabSettingRow = ({
   const targets = entry.comparison?.targets ?? [];
 
   return (
-    <Flex
+    <Surface
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
       select="none"
       direction="col"
       gap={2}
-      rounded="lg"
-      border
-      borderColor="bpim-border"
-      bg={isOverlay ? "bpim-surface" : "bpim-surface-2/60"}
-      pad="md"
-      opacity={
-        !entry.visible && !isOverlay
-          ? 50
-          : isDragging && !isOverlay
-            ? 40
-            : undefined
+      variant={isOverlay ? "floating" : "inset"}
+      padding="md"
+      selected={isOverlay}
+      display="flex"
+      dim={
+        isOverlay
+          ? undefined
+          : isDragging
+            ? "strong"
+            : !entry.visible
+              ? "medium"
+              : undefined
       }
-      shadow={isOverlay ? "xl" : undefined}
-      ring={isOverlay ? 1 : undefined}
-      ringColor={isOverlay ? "bpim-primary/40" : undefined}
     >
       <Flex align="center" gap={2}>
         <Box
@@ -81,7 +80,6 @@ export const TabSettingRow = ({
           cursor="grab"
           touch="none"
           tone="muted"
-          _active={{ cursor: "grabbing" }}
           aria-label={t("dashboard.layoutSettings.reorderAria")}
           tabIndex={-1}
         >
@@ -126,6 +124,6 @@ export const TabSettingRow = ({
           </Select>
         </Flex>
       )}
-    </Flex>
+    </Surface>
   );
 };

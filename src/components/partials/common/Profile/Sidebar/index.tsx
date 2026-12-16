@@ -38,6 +38,7 @@ import dayjs from "@/lib/dayjs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -121,20 +122,7 @@ const ProfileSideBar = ({
         {!roleHeader && (
           <Surface variant="accent" position="absolute" inset={0} />
         )}
-        {RoleIcon && (
-          <Box
-            asChild
-            position="absolute"
-            right={-4}
-            bottom={-4}
-            h={28}
-            w={28}
-            rotate="[-15deg]"
-            opacity="[0.08]"
-          >
-            <RoleIcon />
-          </Box>
-        )}
+        {RoleIcon && <RoleWatermark icon={RoleIcon} size="lg" />}
       </Box>
       <Flex
         position="relative"
@@ -258,115 +246,110 @@ const ProfileSideBar = ({
           </Flex>
 
           {hasDetails && (
-            <Grid
-              cols={3}
-              align="stretch"
-              divideX
-              divideColor="bpim-border"
-              borderT
-              borderColor="bpim-border"
-            >
-              {allTimeBest ? (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Flex
-                        h="full"
-                        direction="col"
-                        align="center"
-                        justify="center"
-                        gap={1}
-                        pad="sm"
-                        cursor="default"
-                      >
-                        <Text textStyle="label" tone="muted">
-                          {t("profile.sidebar.allTimeBest")}
+            <Box rule="top">
+              <Grid cols={3} align="stretch" rule="betweenX">
+                {allTimeBest ? (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Flex
+                          h="full"
+                          direction="col"
+                          align="center"
+                          justify="center"
+                          gap={1}
+                          pad="sm"
+                          cursor="default"
+                        >
+                          <Text textStyle="label" tone="muted">
+                            {t("profile.sidebar.allTimeBest")}
+                          </Text>
+                          <ArenaClassBadge
+                            arenaClass={allTimeBest.arenaClass}
+                            size="sm"
+                          />
+                        </Flex>
+                      </TooltipTrigger>
+                      <TooltipContent side="bottom">
+                        <Text numeric textAlign="center">
+                          IIDX {allTimeBest.version}
+                          {allTimeBest.at
+                            ? ` · ${dayjs(allTimeBest.at).format("YYYY-MM-DD")}`
+                            : ""}
+                          <br />
+                          <small>{t("profile.sidebar.bestClassNote")}</small>
                         </Text>
-                        <ArenaClassBadge
-                          arenaClass={allTimeBest.arenaClass}
-                          size="sm"
-                        />
-                      </Flex>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                      <Text numeric textAlign="center">
-                        IIDX {allTimeBest.version}
-                        {allTimeBest.at
-                          ? ` · ${dayjs(allTimeBest.at).format("YYYY-MM-DD")}`
-                          : ""}
-                        <br />
-                        <small>{t("profile.sidebar.bestClassNote")}</small>
-                      </Text>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              ) : (
-                <div />
-              )}
-              <Flex
-                h="full"
-                direction="col"
-                align="center"
-                justify="center"
-                gap={1}
-                pad="sm"
-              >
-                <Text textStyle="label" tone="muted">
-                  {t("profile.sidebar.area")}
-                </Text>
-                <Text textStyle="body" tone="default">
-                  {current?.area ?? "-"}
-                </Text>
-                {profile.areaRank && (
-                  <AreaRankBadge
-                    area={profile.areaRank.area}
-                    areaRank={profile.areaRank.areaRank}
-                    totalInArea={profile.areaRank.totalInArea}
-                  />
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                ) : (
+                  <div />
                 )}
-              </Flex>
-              <Flex
-                h="full"
-                direction="col"
-                align="center"
-                justify="center"
-                gap={1}
-                pad="sm"
-              >
-                <Text textStyle="label" tone="muted">
-                  {t("profile.sidebar.grade")}
-                </Text>
-                <Text textStyle="body" tone="default">
-                  {current?.gradeSp ? `${current.gradeSp}` : "-"}
-                  &nbsp;/&nbsp;
-                  {current?.gradeDp && current.gradeDp !== "---"
-                    ? `${current.gradeDp}`
-                    : "-"}
-                </Text>
-              </Flex>
-            </Grid>
+                <Flex
+                  h="full"
+                  direction="col"
+                  align="center"
+                  justify="center"
+                  gap={1}
+                  pad="sm"
+                >
+                  <Text textStyle="label" tone="muted">
+                    {t("profile.sidebar.area")}
+                  </Text>
+                  <Text textStyle="body" tone="default">
+                    {current?.area ?? "-"}
+                  </Text>
+                  {profile.areaRank && (
+                    <AreaRankBadge
+                      area={profile.areaRank.area}
+                      areaRank={profile.areaRank.areaRank}
+                      totalInArea={profile.areaRank.totalInArea}
+                    />
+                  )}
+                </Flex>
+                <Flex
+                  h="full"
+                  direction="col"
+                  align="center"
+                  justify="center"
+                  gap={1}
+                  pad="sm"
+                >
+                  <Text textStyle="label" tone="muted">
+                    {t("profile.sidebar.grade")}
+                  </Text>
+                  <Text textStyle="body" tone="default">
+                    {current?.gradeSp ? `${current.gradeSp}` : "-"}
+                    &nbsp;/&nbsp;
+                    {current?.gradeDp && current.gradeDp !== "---"
+                      ? `${current.gradeDp}`
+                      : "-"}
+                  </Text>
+                </Flex>
+              </Grid>
+            </Box>
           )}
         </Surface>
 
         <Collapsible open={historyOpen} onOpenChange={setHistoryOpen}>
-          <Flex
+          <Surface
             asChild
             w="full"
             align="center"
             justify="between"
-            rounded="lg"
             padX="md"
             padY="sm"
             textStyle="bodyStrong"
             tone="muted"
-            transition="colors"
-            _hover={{ bg: "bpim-overlay" }}
+            variant="ghost"
+            interactive
+            display="flex"
           >
             <CollapsibleTrigger>
               <span>{t("profile.sidebar.versionHistory")}</span>
               <DisclosureChevron open={historyOpen} />
             </CollapsibleTrigger>
-          </Flex>
+          </Surface>
           <Box asChild padT="sm">
             <CollapsibleContent>
               <BpiHistoryTable stats={profile.stats} />

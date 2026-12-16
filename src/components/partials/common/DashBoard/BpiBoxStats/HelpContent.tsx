@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { HelpSection } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -12,16 +13,7 @@ const BpiBoxHelpContent = () => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <Flex as="section" direction="col" gap={1}>
-        <Text
-          as="p"
-          textStyle="strong"
-          tone="primary"
-          borderB
-          borderColor="bpim-primary/30"
-        >
-          {t("dashboard.bpiBoxStats.help.scopeTitle")}
-        </Text>
+      <HelpSection title={t("dashboard.bpiBoxStats.help.scopeTitle")}>
         <p>
           {t("dashboard.bpiBoxStats.help.scopeBefore")}
           <Text tone="warning">
@@ -29,18 +21,9 @@ const BpiBoxHelpContent = () => {
           </Text>
           {t("dashboard.bpiBoxStats.help.scopeAfter")}
         </p>
-      </Flex>
+      </HelpSection>
 
-      <Flex as="section" direction="col" gap={1}>
-        <Text
-          as="p"
-          textStyle="strong"
-          tone="primary"
-          borderB
-          borderColor="bpim-primary/30"
-        >
-          {t("dashboard.bpiBoxStats.help.itemsTitle")}
-        </Text>
+      <HelpSection title={t("dashboard.bpiBoxStats.help.itemsTitle")}>
         <Flex as="ul" listStyle="inside" direction="col" gap={1.5}>
           <li>
             <Text textStyle="strong">
@@ -98,7 +81,7 @@ const BpiBoxHelpContent = () => {
             : {t("dashboard.bpiBoxStats.help.minMaxDesc")}
           </li>
         </Flex>
-      </Flex>
+      </HelpSection>
 
       <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.bpiBoxStats.help.note1")}</p>

@@ -15,7 +15,6 @@ import {
   DropdownMenuContent,
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
-import { DIFF_COLORS } from "@/constants/theme/difficultyColors";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
@@ -35,6 +34,8 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 
 interface OptimizerProgressCardProps {
   isLoading: boolean;
@@ -61,29 +62,22 @@ const StepProgressRow = ({
   const remaining = remainingScoreToGoal(step);
 
   return (
-    <Flex
+    <Surface
       asChild
       cursor="pointer"
       direction="col"
       gap={1}
-      rounded="lg"
       textAlign="left"
-      transition="opacity"
-      _hover={{ opacity: 80 }}
+      variant="ghost"
+      interactive
+      display="flex"
     >
       <NextLink href={href}>
         <Flex align="center" justify="between" gap={2}>
           <Flex minW={0} align="center" gap={1.5}>
-            <Text
-              shrink={0}
-              rounded
-              pad="xs"
-              textStyle="label"
-              tone="onAccent"
-              className={DIFF_COLORS[step.difficulty]}
-            >
+            <DifficultyChip difficulty={step.difficulty}>
               {step.difficulty.charAt(0)}
-            </Text>
+            </DifficultyChip>
             <Text
               minW={0}
               flex={1}
@@ -112,17 +106,15 @@ const StepProgressRow = ({
           </Text>
         </Flex>
         <Swatch paint="track" h={1.5} w="full" overflow="hidden">
-          <Box
+          <Swatch
             h="full"
-            rounded="full"
-            transition="all"
-            duration={500}
-            bg={isAchieved ? "bpim-success" : "bpim-primary"}
             style={{ width: `${Math.max(pct, 3)}%` }}
+            paint={isAchieved ? "success" : "primary"}
+            shape="round"
           />
         </Swatch>
       </NextLink>
-    </Flex>
+    </Surface>
   );
 };
 

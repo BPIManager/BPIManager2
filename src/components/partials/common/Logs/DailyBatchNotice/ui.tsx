@@ -31,14 +31,11 @@ const DailyBatchNotice = ({
   const currentIndex = dailyBatchIds.indexOf(currentBatchId) + 1;
 
   return (
-    <Box
+    <Surface
       position="relative"
       overflow="hidden"
-      rounded="2xl"
-      border
-      borderColor="blue-800/50"
-      bg="bpim-primary-dim/30"
-      pad={{ base: "lg", md: "lg" }}
+      variant="accent"
+      padding="lg"
     >
       <Box
         pointerEvents="none"
@@ -79,16 +76,7 @@ const DailyBatchNotice = ({
               <Text textStyle="title" tone="default">
                 {dateStr}
               </Text>
-              <Box
-                asChild
-                rounded="full"
-                bg="bpim-primary-dim"
-                padX="md"
-                padY="xs"
-                textStyle="bodyStrong"
-                tone="primary"
-                _hover={{ bg: "bpim-primary-dim" }}
-              >
+              <Box asChild>
                 <Badge>
                   {currentIndex} / {dailyBatchIds.length} 回目の更新
                 </Badge>
@@ -111,7 +99,6 @@ const DailyBatchNotice = ({
           w={{ base: "full", md: "auto" }}
           textStyle="strong"
           tone="default"
-          shadow="md"
         >
           <Button asChild size="lg">
             <Link
@@ -123,7 +110,7 @@ const DailyBatchNotice = ({
           </Button>
         </Box>
       </Flex>
-    </Box>
+    </Surface>
   );
 };
 

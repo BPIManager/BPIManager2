@@ -5,6 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CalendarDay from "@/components/ui/complex/navigation/calendar-day/calendar-day";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -129,54 +130,14 @@ const CalendarPicker = ({
           const isSelected = dateStr === selectedDate;
 
           return (
-            <Flex
-              as="button"
+            <CalendarDay
               key={dateStr}
-              disabled={!isActive}
+              day={cellDate.date()}
+              active={isActive}
+              selected={isSelected}
+              today={isToday}
               onClick={() => onSelect(dateStr)}
-              position="relative"
-              h={7}
-              w="full"
-              align="center"
-              justify="center"
-              rounded
-              textStyle={isToday ? "bodyStrong" : "body"}
-              tone={
-                isSelected
-                  ? "onAccent"
-                  : isToday
-                    ? "primary"
-                    : isActive
-                      ? "default"
-                      : "subtle"
-              }
-              transition="colors"
-              cursor={isActive ? "pointer" : "default"}
-              bg={isSelected ? "bpim-primary" : undefined}
-              ring={isToday ? 1 : undefined}
-              ringColor={isToday ? "bpim-primary/50" : undefined}
-              _hover={{
-                bg: isSelected
-                  ? "bpim-primary/90"
-                  : isActive
-                    ? "bpim-overlay"
-                    : undefined,
-              }}
-            >
-              {cellDate.date()}
-              {isToday && (
-                <Text
-                  position="absolute"
-                  bottom={0.5}
-                  left="1/2"
-                  h={0.5}
-                  w={0.5}
-                  translateX="-1/2"
-                  rounded="full"
-                  bg="bpim-primary"
-                />
-              )}
-            </Flex>
+            />
           );
         })}
       </Grid>

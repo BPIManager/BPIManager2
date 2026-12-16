@@ -21,6 +21,7 @@ import SavedComparisonPanel from "./SavedComparison";
 import TabSettingsDialog from "./TabSettings";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import { HelpSection } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -30,16 +31,7 @@ const RankingCardHelpContent = () => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
-      <Flex as="section" direction="col" gap={1}>
-        <Text
-          as="p"
-          textStyle="strong"
-          tone="primary"
-          borderB
-          borderColor="bpim-primary/30"
-        >
-          {t("dashboard.ranking.help.mechanismTitle")}
-        </Text>
+      <HelpSection title={t("dashboard.ranking.help.mechanismTitle")}>
         <p>
           {t("dashboard.ranking.help.mechanismBefore")}
           <Text textStyle="strong" tone="primary">
@@ -51,18 +43,9 @@ const RankingCardHelpContent = () => {
           </Text>
           {t("dashboard.ranking.help.mechanismAfter")}
         </p>
-      </Flex>
+      </HelpSection>
 
-      <Flex as="section" direction="col" gap={1}>
-        <Text
-          as="p"
-          textStyle="strong"
-          tone="primary"
-          borderB
-          borderColor="bpim-primary/30"
-        >
-          {t("dashboard.ranking.help.tabsTitle")}
-        </Text>
+      <HelpSection title={t("dashboard.ranking.help.tabsTitle")}>
         <Flex as="ul" direction="col" gap={2}>
           <li>
             <Text textStyle="strong">
@@ -77,18 +60,9 @@ const RankingCardHelpContent = () => {
             ：{t("dashboard.ranking.help.potentialDesc")}
           </li>
         </Flex>
-      </Flex>
+      </HelpSection>
 
-      <Flex as="section" direction="col" gap={1}>
-        <Text
-          as="p"
-          textStyle="strong"
-          tone="primary"
-          borderB
-          borderColor="bpim-primary/30"
-        >
-          {t("dashboard.ranking.help.nTitle")}
-        </Text>
+      <HelpSection title={t("dashboard.ranking.help.nTitle")}>
         <p>
           {t("dashboard.ranking.help.nBefore")}
           <Text textStyle="strong">
@@ -96,7 +70,7 @@ const RankingCardHelpContent = () => {
           </Text>
           {t("dashboard.ranking.help.nAfter")}
         </p>
-      </Flex>
+      </HelpSection>
 
       <Surface variant="tint" padding="md" as="section" textStyle="caption">
         <p>{t("dashboard.ranking.help.note")}</p>
@@ -179,13 +153,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
   };
 
   return (
-    <Flex
-      asChild
-      direction="col"
-      overflow="hidden"
-      border
-      borderColor="bpim-border"
-    >
+    <Flex asChild direction="col" overflow="hidden">
       <DashCard padding="none">
         <Flex asChild direction="col" w="full">
           <Tabs value={activeTab} onValueChange={setTab}>

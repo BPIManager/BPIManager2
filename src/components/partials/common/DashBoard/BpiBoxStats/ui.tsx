@@ -18,6 +18,7 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -220,14 +221,7 @@ const BpiBoxStatsChart = ({
                     gap={1}
                     dim={efficiencyVisible ? undefined : "strong"}
                   >
-                    <Text
-                      display="inline-block"
-                      h="px"
-                      w={3}
-                      borderT
-                      borderStyle="dashed"
-                      borderColor="bpim-warning"
-                    />{" "}
+                    <LegendMark kind="dash" tone="warning" />{" "}
                     {t("dashboard.bpiBoxStats.efficiencyPct")}
                   </Flex>
                   <Flex
@@ -239,13 +233,7 @@ const BpiBoxStatsChart = ({
                     gap={1}
                     dim={visible.median ? undefined : "strong"}
                   >
-                    <Swatch
-                      as="span"
-                      paint="primary"
-                      display="inline-block"
-                      h={2}
-                      w={2}
-                    />{" "}
+                    <LegendMark kind="dot" />{" "}
                     {t("dashboard.bpiBoxStats.periodBpi")}
                   </Flex>
                   <Flex
@@ -255,14 +243,7 @@ const BpiBoxStatsChart = ({
                     gap={1}
                     dim={visible.band ? undefined : "strong"}
                   >
-                    <Text
-                      display="inline-block"
-                      h={2}
-                      w={3}
-                      rounded="sm"
-                      bg="bpim-primary"
-                      opacity={20}
-                    />{" "}
+                    <LegendMark kind="band" />{" "}
                     {t("dashboard.bpiBoxStats.band2575")}
                   </Flex>
                   <Flex
@@ -274,14 +255,7 @@ const BpiBoxStatsChart = ({
                     gap={1}
                     dim={visible.minMax ? undefined : "strong"}
                   >
-                    <Text
-                      display="inline-block"
-                      h="px"
-                      w={3}
-                      borderT
-                      borderStyle="dashed"
-                      borderColor="bpim-muted"
-                    />{" "}
+                    <LegendMark kind="dash" tone="muted" />{" "}
                     {t("dashboard.bpiBoxStats.minMax")}
                   </Flex>
                 </Flex>

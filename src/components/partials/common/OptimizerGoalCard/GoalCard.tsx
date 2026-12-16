@@ -8,7 +8,6 @@ import {
   isAllGoalsAchieved,
   journeyPct,
 } from "@/utils/goals/progress";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -56,19 +55,17 @@ export const JourneyTrack = ({
           className={color}
           style={{ width: position }}
         />
-        <Box
+        <Swatch
           position="absolute"
           top="1/2"
           h={4}
           w={4}
           translateX="-1/2"
           translateY="-1/2"
-          rounded="full"
-          border={2}
-          borderColor="bpim-bg"
-          shadow="sm"
           className={color}
           style={{ left: position }}
+          paint="data"
+          shape="marker"
         />
       </Swatch>
       {(auxLeft || auxRight) && (
@@ -93,23 +90,23 @@ export const JourneyTrack = ({
 const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
-    <Flex
-      as="span"
-      inline
+    <Swatch
+      display="inline-flex"
       align="center"
       gap={1}
-      rounded="md"
       numeric
       textStyle={size === "lg" ? "title" : "bodyStrong"}
-      padX={size === "lg" ? "sm" : "sm"}
-      padY={size === "lg" ? "xs" : "xs"}
       style={{ backgroundColor: bg, color }}
+      paint="data"
+      shape="bar"
+      padX="sm"
+      padY="xs"
     >
       <Text textStyle={size === "lg" ? "bodyStrong" : "label"} dim="light">
         BPI
       </Text>
       {bpi.toFixed(2)}
-    </Flex>
+    </Swatch>
   );
 };
 
@@ -125,23 +122,21 @@ const JourneyColumn = ({
   emphasize?: boolean;
   achieved?: boolean;
 }) => (
-  <Flex
+  <Surface
     flex={1}
     direction="col"
     align="center"
     gap={1}
-    rounded="lg"
-    pad="sm"
     textAlign="center"
-    border={emphasize ? 2 : true}
-    bg={emphasize ? "bpim-bg" : "bpim-bg/60"}
-    borderColor={emphasize && achieved ? "bpim-success" : "bpim-primary/60"}
+    variant={emphasize ? (achieved ? "success" : "accent") : "sunken"}
+    padding="sm"
+    display="flex"
   >
     <Text textStyle="bodyStrong" tone={emphasize ? "default" : "muted"}>
       {label}
     </Text>
     {children}
-  </Flex>
+  </Surface>
 );
 
 /**

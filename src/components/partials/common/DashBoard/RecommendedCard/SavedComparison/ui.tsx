@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const PanelMessage = ({
   icon,
@@ -43,7 +44,7 @@ const SavedComparisonRow = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
       {...clickableProps(onClick)}
       group
       position="relative"
@@ -51,13 +52,11 @@ const SavedComparisonRow = ({
       align="center"
       justify="between"
       gap={3}
-      borderB
-      borderColor="bpim-border"
       pad="md"
       padL="lg"
-      transition="colors"
-      duration={200}
-      _hover={{ bg: "bpim-overlay/50" }}
+      variant="divided"
+      interactive
+      display="flex"
     >
       <Box
         position="absolute"
@@ -99,7 +98,7 @@ const SavedComparisonRow = ({
           </Text>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 
@@ -121,13 +120,10 @@ export const SavedComparisonList = ({
   const { t } = useTranslation();
   return (
     <Flex maxH={125} direction="col" overflowY="auto">
-      <Flex
+      <Surface
         position="sticky"
         top={0}
         z={20}
-        borderB
-        borderColor="bpim-border"
-        backdropBlur="sm"
         padX="md"
         padY="sm"
         textStyle="label"
@@ -135,6 +131,7 @@ export const SavedComparisonList = ({
         align="center"
         justify="between"
         gap={2}
+        variant="listHeader"
       >
         <Text minW={0} truncate>
           {t("dashboard.ranking.savedTarget")}
@@ -148,7 +145,7 @@ export const SavedComparisonList = ({
             <Box as={ChevronRight} h={3.5} w={3.5} />
           </Link>
         </TextLink>
-      </Flex>
+      </Surface>
       {isLoading ? (
         <Flex direction="col" gap={2} pad="md">
           {[...Array(5)].map((_, i) => (
