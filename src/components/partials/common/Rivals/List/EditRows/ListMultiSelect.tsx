@@ -16,6 +16,7 @@ import type { FollowListSummary } from "@/types/users/followList";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface Props {
   lists: FollowListSummary[];
@@ -91,7 +92,11 @@ const ListMultiSelect = ({
               {lists.map((list) => {
                 const checked = selectedListIds.includes(list.id);
                 return (
-                  <Flex
+                  <Surface
+                    display="flex"
+                    variant="ghost"
+                    padding="sm"
+                    interactive
                     as="button"
                     key={list.id}
                     type="button"
@@ -99,19 +104,15 @@ const ListMultiSelect = ({
                     w="full"
                     align="center"
                     gap={2}
-                    rounded="md"
-                    px={2}
-                    py={1.5}
                     textAlign="left"
                     textStyle="body"
                     tone="default"
-                    _hover={{ bg: "bpim-overlay" }}
                   >
                     <Box asChild pointerEvents="none">
                       <Checkbox checked={checked} />
                     </Box>
                     <Text truncate>{list.name}</Text>
-                  </Flex>
+                  </Surface>
                 );
               })}
             </Flex>

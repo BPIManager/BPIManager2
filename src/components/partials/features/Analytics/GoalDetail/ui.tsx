@@ -10,6 +10,7 @@ import type { GoalSongStep } from "@/types/songs/goal";
 import { ShareGoalModal } from "./ShareGoalModal";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const GoalSummary = ({
   memo,
@@ -24,13 +25,13 @@ const GoalSummary = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="lg"
       as="section"
       direction="col"
       gap={4}
-      borderB
-      borderColor="bpim-border"
-      p={4}
     >
       <Flex wrap="wrap" align="center" justify="between" gap={2}>
         <Box asChild gap={1}>
@@ -68,7 +69,7 @@ const GoalSummary = ({
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
       />
-    </Flex>
+    </Surface>
   );
 };
 

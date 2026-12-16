@@ -21,8 +21,8 @@ export function PracticeFilter({
   onToggleLevel,
 }: PracticeFilterProps) {
   return (
-    <Flex asChild direction="col" gap={3} p={4}>
-      <DashCard>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md">
         <Text as="p" textStyle="body" tone="muted">
           選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています
         </Text>

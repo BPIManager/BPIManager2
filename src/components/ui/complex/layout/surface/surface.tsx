@@ -15,6 +15,10 @@ const VARIANT = {
   floating: "border border-bpim-border bg-bpim-surface shadow-lg",
   /** 主色で目立たせる面 */
   accent: "border border-bpim-primary/30 bg-bpim-primary/10",
+  /** 塗りも枠もない、押せる行（メニュー・一覧の項目）。interactive と使う */
+  ghost: "",
+  /** 一覧の行。下に区切り線を引く */
+  divided: "border-b border-bpim-border last:border-b-0",
   success: "border border-bpim-success/30 bg-bpim-success/10",
   warning: "border border-bpim-warning/30 bg-bpim-warning/10",
   danger: "border border-bpim-danger/30 bg-bpim-danger/10",
@@ -71,9 +75,13 @@ export default function Surface<T extends ElementType = "div">({
       className={cn(
         VARIANT[variant],
         PADDING[padding],
-        SHAPE[shape],
+        variant === "divided" && shape === "default"
+          ? "rounded-none"
+          : SHAPE[shape],
         interactive &&
-          "transition-colors hover:border-bpim-primary/50 hover:bg-bpim-overlay/60",
+          (variant === "ghost" || variant === "divided"
+            ? "transition-colors hover:bg-bpim-overlay/50"
+            : "transition-colors hover:border-bpim-primary/50 hover:bg-bpim-overlay/60"),
         selected &&
           "border-bpim-primary bg-bpim-primary/10 shadow-sm shadow-bpim-primary/20 hover:border-bpim-primary hover:bg-bpim-primary/10",
         className,

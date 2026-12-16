@@ -15,6 +15,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const BOOKMARKLET_CODE = `javascript:(function(){var s=document.createElement('script');s.src='${SITE_URL}/bookmarklet.js?t='+Date.now();document.body.appendChild(s);})();`;
 
@@ -33,21 +34,16 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
   }, []);
 
   const iidxLink = (
-    <Box
-      as="a"
+    <TextLink
+      variant="inline"
       href={iidxUrl}
       target="_blank"
       rel="noopener noreferrer"
       textStyle="strong"
       tone="primary"
-      underline
-      decorationColor="bpim-primary/30"
-      underlineOffset={4}
-      transition="colors"
-      _hover={{ decorationColor: "bpim-primary" }}
     >
       {t("import.instruction.iidxSiteLink")}
-    </Box>
+    </TextLink>
   );
 
   const defaultLastStep = <>{t("import.bookmarklet.lastStep")}</>;
@@ -117,24 +113,17 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                       <p>{t("import.bookmarklet.warning.main")}</p>
                       <Text as="p" textStyle="body" tone="muted">
                         {t("import.bookmarklet.warning.detailPrefix")}{" "}
-                        <Flex
-                          as="a"
-                          inline
+                        <TextLink
+                          variant="inline"
                           href="https://github.com/BPIManager/IIDX-Scraping-Bookmarklet"
                           target="_blank"
                           rel="noopener noreferrer"
                           align="center"
                           gap={0.5}
                           tone="default"
-                          underline
-                          decorationColor="bpim-text/30"
-                          _hover={{
-                            color: "bpim-primary",
-                            decorationColor: "bpim-primary",
-                          }}
                         >
                           GitHub <Box as={ExternalLink} h={3} w={3} />
-                        </Flex>{" "}
+                        </TextLink>{" "}
                         {t("import.bookmarklet.warning.detailSuffix")}
                         <br />
                         {t("import.bookmarklet.warning.proxyNote")}

@@ -14,6 +14,8 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface CustomGoalCreatorUiProps {
   targets: CustomGoalTargetInput[];
@@ -49,8 +51,8 @@ const TargetRow = ({
   const { t } = useTranslation();
   if (!step) {
     return (
-      <Flex asChild align="center" justify="between" gap={2} p={4}>
-        <DashCard>
+      <Flex asChild align="center" justify="between" gap={2}>
+        <DashCard padding="md">
           <Flex minW={0} align="center" gap={2}>
             <DifficultyBadge difficulty={target.difficulty} />
             <Text truncate textStyle="heading" tone="default">
@@ -115,7 +117,8 @@ const CustomGoalCreatorUi = ({
   return (
     <Flex direction="col" gap={4}>
       {!isEditing && (
-        <Flex
+        <TextLink
+          variant="quiet"
           as="button"
           onClick={onBack}
           align="center"
@@ -123,11 +126,10 @@ const CustomGoalCreatorUi = ({
           self="start"
           textStyle="body"
           tone="muted"
-          _hover={{ color: "bpim-text" }}
         >
           <Box as={ArrowLeft} h={3.5} w={3.5} />
           {t("optimizer.customGoal.backToSelect")}
-        </Flex>
+        </TextLink>
       )}
 
       <Flex direction="col" gap={2}>
@@ -166,8 +168,8 @@ const CustomGoalCreatorUi = ({
       </Box>
 
       {targets.length > 0 && (
-        <Flex asChild p={4} direction="col" gap={3}>
-          <DashCard>
+        <Flex asChild direction="col" gap={3}>
+          <DashCard padding="md">
             <Text as="p" textStyle="bodyStrong" tone="muted">
               {t("optimizer.customGoal.bpiImpact")}
             </Text>
@@ -177,7 +179,7 @@ const CustomGoalCreatorUi = ({
               </Text>
             ) : isPreviewLoading || !preview ? (
               <Flex align="center" gap={2} tone="muted">
-                <Box as={CircleDashed} h={4} w={4} animate="spin" />
+                <InlineSpinner icon={CircleDashed} />
                 <Text textStyle="body">
                   {t("optimizer.customGoal.calculating")}
                 </Text>

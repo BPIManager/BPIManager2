@@ -123,7 +123,7 @@ const ShareResultModal = ({
                 align="start"
                 gap={4}
               >
-                <Box asChild mt={1} borderColor="bpim-primary" tone="default">
+                <Box asChild mt={1} tone="default">
                   <RadioGroupItem value={opt.id} id={opt.id} />
                 </Box>
                 <Flex

@@ -21,6 +21,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export default function DataExportUi() {
   const [isOpen, setIsOpen] = useState(false);
@@ -118,27 +119,25 @@ export default function DataExportUi() {
                 {t("settings.export.version")}
               </Text>
               <Flex gap={2}>
-                <Box
+                <TextLink
                   as="button"
                   textStyle="body"
                   tone="primary"
-                  _hover={{ underline: true }}
                   onClick={selectAll}
                 >
                   {t("common.selectAll")}
-                </Box>
+                </TextLink>
                 <Text textStyle="body" tone="muted">
                   /
                 </Text>
-                <Box
+                <TextLink
                   as="button"
                   textStyle="body"
                   tone="muted"
-                  _hover={{ underline: true }}
                   onClick={clearAll}
                 >
                   {t("common.deselectAll")}
-                </Box>
+                </TextLink>
               </Flex>
             </Flex>
             <Flex wrap="wrap" gap={2}>
@@ -178,27 +177,25 @@ export default function DataExportUi() {
                 {t("settings.export.fields")}
               </Text>
               <Flex gap={2}>
-                <Box
+                <TextLink
                   as="button"
                   textStyle="body"
                   tone="primary"
-                  _hover={{ underline: true }}
                   onClick={selectAllFields}
                 >
                   {t("common.selectAll")}
-                </Box>
+                </TextLink>
                 <Text textStyle="body" tone="muted">
                   /
                 </Text>
-                <Box
+                <TextLink
                   as="button"
                   textStyle="body"
                   tone="muted"
-                  _hover={{ underline: true }}
                   onClick={clearAllFields}
                 >
                   {t("common.deselectAll")}
-                </Box>
+                </TextLink>
               </Flex>
             </Flex>
             <Flex wrap="wrap" gap={2}>

@@ -25,6 +25,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const AllSongsTable = ({
   userId,
@@ -131,34 +132,34 @@ const AllSongsTable = ({
       )}
 
       {showCompareLoading && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
           align="center"
           justify="center"
           gap={2}
-          py={2}
           textStyle="body"
           tone="muted"
-          borderB
-          borderColor="bpim-border"
         >
           <LoadingSpinner size="xs" />
           {t("table.loadingPrevVersion")}
-        </Flex>
+        </Surface>
       )}
 
       {showCompareError && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
           align="center"
           justify="center"
           gap={2}
-          py={2}
           textStyle="bodyStrong"
           tone="danger"
-          borderB
-          borderColor="bpim-border"
         >
           {t("common.error.fetchFailed")}
-        </Flex>
+        </Surface>
       )}
 
       <Box as="main" flex={1}>

@@ -29,8 +29,8 @@ const OptimizationStepCard = ({
   const impactWidth = Math.min(100, (step.bpiGain / maxGain) * 100);
 
   return (
-    <Flex asChild group direction="col" gap={3} p={4} transition="all">
-      <DashCard>
+    <Flex asChild group direction="col" gap={3}>
+      <DashCard padding="md">
         <Flex align="start" justify="between" gap={4}>
           <Flex gap={3} minW={0}>
             {onEdit || onRemove ? (

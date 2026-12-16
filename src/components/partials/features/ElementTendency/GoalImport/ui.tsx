@@ -17,6 +17,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 追加先の選択肢で「新しい目標」を表す値 */
 export const NEW_GOAL = "new";
@@ -37,15 +38,15 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
   const { title, difficulty, exScore, toExScore, gain } = song;
   return (
     <li>
-      <Flex
+      <Surface
+        display="flex"
+        variant="ghost"
+        padding="sm"
+        interactive
         as="label"
         cursor="pointer"
         align="center"
         gap={3}
-        px={4}
-        py={2.5}
-        transition="colors"
-        _hover={{ bg: "bpim-overlay/60" }}
       >
         <Box asChild shrink={0}>
           <Checkbox checked={isSelected} onCheckedChange={onToggle} />
@@ -92,7 +93,7 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
             </Text>
           )}
         </Flex>
-      </Flex>
+      </Surface>
     </li>
   );
 }

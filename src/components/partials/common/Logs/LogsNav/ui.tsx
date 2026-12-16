@@ -123,10 +123,8 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           group
           h="auto"
           align="center"
-          px={2}
           tone="muted"
           opacity={!hasPrev ? 30 : undefined}
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
         >
           <Button
             variant="ghost"
@@ -172,10 +170,8 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           group
           h="auto"
           align="center"
-          px={2}
           tone="muted"
           opacity={!hasNext ? 30 : undefined}
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
         >
           <Button
             variant="ghost"

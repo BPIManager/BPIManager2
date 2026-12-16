@@ -182,12 +182,11 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
     <Flex
       asChild
       direction="col"
-      p={0}
       overflow="hidden"
       border
       borderColor="bpim-border"
     >
-      <DashCard>
+      <DashCard padding="none">
         <Flex asChild direction="col" w="full">
           <Tabs value={activeTab} onValueChange={setTab}>
             <Flex align="stretch">
@@ -218,13 +217,12 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             </Flex>
 
             {(activeTab === "weapons" || activeTab === "potential") && (
-              <Flex
+              <Surface
+                display="flex"
+                variant="divided"
+                padding="sm"
                 align="center"
                 gap={1.5}
-                px={3}
-                py={1.5}
-                borderB
-                borderColor="bpim-border"
               >
                 <Text textStyle="label" tone="subtle">
                   {t("dashboard.ranking.neighbor")}
@@ -244,11 +242,11 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                     <RankingCardHelpContent />
                   </HelpTooltip>
                 </Box>
-              </Flex>
+              </Surface>
             )}
 
             <Box flex={1} overflowY="auto" h={112.5}>
-              <Box asChild m={0} p={0} _focusVisible={{ outline: "none" }}>
+              <Box asChild m={0}>
                 <TabsContent value="weapons">
                   <NeighborInfiniteList
                     userId={userId}
@@ -258,7 +256,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                   />
                 </TabsContent>
               </Box>
-              <Box asChild m={0} p={0} _focusVisible={{ outline: "none" }}>
+              <Box asChild m={0}>
                 <TabsContent value="potential">
                   <NeighborInfiniteList
                     userId={userId}
@@ -268,7 +266,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                   />
                 </TabsContent>
               </Box>
-              <Box asChild m={0} p={0} _focusVisible={{ outline: "none" }}>
+              <Box asChild m={0}>
                 <TabsContent value="nearLose">
                   <NearLoseList userId={userId} onSelect={handleSongSelect} />
                 </TabsContent>
@@ -276,13 +274,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
               {visibleTabs
                 .filter((e) => isSavedTabKey(e.key))
                 .map((e) => (
-                  <Box
-                    asChild
-                    key={e.key}
-                    m={0}
-                    p={0}
-                    _focusVisible={{ outline: "none" }}
-                  >
+                  <Box asChild key={e.key} m={0}>
                     <TabsContent value={e.key}>
                       <SavedComparisonPanel
                         target={e.comparison?.targets[e.targetIndex]}

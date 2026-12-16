@@ -8,6 +8,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -182,19 +183,14 @@ const LoginSection = () => {
 
       <Text as="p" textAlign="center" textStyle="body" prose tone="muted">
         {t("login.policyNote").split(t("login.policyLinkText"))[0]}
-        <Box
-          asChild
-          underline
-          underlineOffset={2}
-          _hover={{ color: "bpim-muted" }}
-        >
+        <TextLink variant="inline" asChild>
           <Link
             target="_blank"
             href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
           >
             {t("login.policyLinkText")}
           </Link>
-        </Box>
+        </TextLink>
         {t("login.policyNote").split(t("login.policyLinkText"))[1]}
       </Text>
     </Flex>

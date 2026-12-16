@@ -8,6 +8,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type Props = { onFile: (file: File) => void };
 
@@ -30,11 +31,11 @@ function LoginPanel() {
   const { isOpen, open, close } = useLoginDialog();
   return (
     <>
-      <Box
+      <TextLink
+        variant="quiet"
         as="button"
         type="button"
         onClick={open}
-        _focusVisible={{ ring: 2, ringColor: "bpim-primary", outline: "none" }}
         className={PANEL_CN}
       >
         <Swatch
@@ -59,7 +60,7 @@ function LoginPanel() {
         <Text textStyle="body" tone="muted">
           {t("videoAnalysis.import.desc")}
         </Text>
-      </Box>
+      </TextLink>
       <LoginDialog isOpen={isOpen} onClose={close} />
     </>
   );

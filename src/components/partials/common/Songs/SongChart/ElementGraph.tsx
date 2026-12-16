@@ -10,8 +10,8 @@ import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
 import type { ChartElements } from "@/services/swr/songs/chart";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface ElementGraphProps {
   elements: ChartElements;
@@ -142,12 +142,12 @@ const Row = memo(function Row({
     );
   };
   return (
-    <Grid
+    <Surface
+      display="grid"
+      variant="divided"
       cols="[6.5rem_minmax(0,1fr)_3.5rem]"
       align="center"
       gap={2}
-      borderB
-      borderColor="bpim-border"
     >
       <Flex
         as="button"
@@ -223,7 +223,7 @@ const Row = memo(function Row({
       <Text textAlign="right" textStyle="body" tone="muted">
         {strong > 0 ? `${strong}小節` : ""}
       </Text>
-    </Grid>
+    </Surface>
   );
 });
 

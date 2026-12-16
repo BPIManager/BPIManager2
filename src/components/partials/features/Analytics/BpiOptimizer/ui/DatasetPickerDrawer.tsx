@@ -7,6 +7,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export type DatasetSource = IIDXVersion | "self-best";
 
@@ -40,23 +41,17 @@ const DatasetPickerDrawer = ({
       title={t("optimizer.datasetLabel")}
     >
       <Flex direction="col" gap={1}>
-        <Flex
+        <Surface
+          display="flex"
+          padding="sm"
+          selected={value === "self-best"}
+          interactive
           as="button"
           type="button"
           onClick={() => handlePick("self-best")}
           align="center"
           gap={2}
-          rounded="lg"
-          border
-          px={3}
-          py={2.5}
           textAlign="left"
-          transition="colors"
-          borderColor={
-            value === "self-best" ? "bpim-primary/40" : "bpim-border"
-          }
-          bg={value === "self-best" ? "bpim-primary/5" : "bpim-bg"}
-          _hover={{ bg: value === "self-best" ? undefined : "bpim-overlay" }}
         >
           <Box
             as={History}
@@ -71,27 +66,24 @@ const DatasetPickerDrawer = ({
           {value === "self-best" && (
             <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
           )}
-        </Flex>
+        </Surface>
 
         <Swatch paint="rule" shape="square" h="px" />
 
         {REVERSED_VERSIONS.map((v) => (
-          <Flex
+          <Surface
+            display="flex"
+            variant="sunken"
+            padding="sm"
+            selected={value === v.num}
+            interactive
             as="button"
             key={v.num}
             type="button"
             onClick={() => handlePick(v.num)}
             align="center"
             gap={2}
-            rounded="lg"
-            border
-            px={3}
-            py={2.5}
             textAlign="left"
-            transition="colors"
-            borderColor={value === v.num ? "bpim-primary/40" : "bpim-border"}
-            bg={value === v.num ? "bpim-primary/5" : "bpim-bg"}
-            _hover={{ bg: value === v.num ? undefined : "bpim-overlay" }}
           >
             <Text flex={1} textStyle="heading" tone="default">
               {v.title}
@@ -99,7 +91,7 @@ const DatasetPickerDrawer = ({
             {value === v.num && (
               <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
             )}
-          </Flex>
+          </Surface>
         ))}
       </Flex>
     </ResponsiveSheet>

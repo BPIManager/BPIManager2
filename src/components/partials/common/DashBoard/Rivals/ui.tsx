@@ -5,6 +5,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface RivalComparisonRowProps {
   rival: {
@@ -41,16 +42,15 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
               </Box>
             </Avatar>
           </Box>
-          <Box
+          <TextLink
+            variant="quiet"
             asChild
             truncate
             textStyle="bodyStrong"
             tone="default"
-            transition="colors"
-            _hover={{ color: "bpim-primary" }}
           >
             <Link href={`/rivals/${userId}`}>{userName}</Link>
-          </Box>
+          </TextLink>
         </Flex>
         <Text textStyle="label" tone="muted" whitespace="nowrap">
           {totalCount}

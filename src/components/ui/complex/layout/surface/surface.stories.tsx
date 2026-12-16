@@ -20,6 +20,8 @@ const VARIANTS: SurfaceVariant[] = [
   "tint",
   "sunken",
   "floating",
+  "ghost",
+  "divided",
   "accent",
   "success",
   "warning",

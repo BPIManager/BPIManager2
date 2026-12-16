@@ -28,6 +28,7 @@ import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface SongDetailContentProps {
   songId: number;
@@ -53,20 +54,19 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
   return (
     <Flex direction="col" gap={4}>
       <Flex align="center">
-        <Flex
+        <TextLink
+          variant="quiet"
           asChild
           align="center"
           gap={1}
           textStyle="body"
           tone="muted"
-          transition="colors"
-          _hover={{ color: "bpim-text" }}
         >
           <Link href="/songs">
             <Box as={ChevronLeft} h={3} w={3} />
             楽曲一覧
           </Link>
-        </Flex>
+        </TextLink>
       </Flex>
 
       {isLoading ? (

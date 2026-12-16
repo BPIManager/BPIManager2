@@ -11,6 +11,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface Props {
   isOpen: boolean;
@@ -73,7 +74,11 @@ function DashboardLayoutSettingsModal({
         </Text>
         <Flex gap={2}>
           {([1, 2] as const).map((cols) => (
-            <Flex
+            <Surface
+              display="flex"
+              padding="md"
+              selected={draft.mainCols === cols}
+              interactive
               as="button"
               key={cols}
               onClick={() => setMainCols(cols)}
@@ -81,27 +86,15 @@ function DashboardLayoutSettingsModal({
               direction="col"
               align="center"
               gap={1.5}
-              rounded="lg"
-              border
-              p={3}
               textStyle={draft.mainCols === cols ? "heading" : "lead"}
               tone={draft.mainCols === cols ? "primary" : "muted"}
-              transition="colors"
-              borderColor={
-                draft.mainCols === cols ? "bpim-primary" : "bpim-border"
-              }
-              bg={draft.mainCols === cols ? "bpim-primary/10" : "bpim-surface"}
-              _hover={{
-                borderColor:
-                  draft.mainCols === cols ? undefined : "bpim-primary/50",
-              }}
             >
               <ColsPreview cols={cols} />
               <span>
                 {cols}
                 {t("dashLayout.colUnit")}
               </span>
-            </Flex>
+            </Surface>
           ))}
         </Flex>
       </Flex>

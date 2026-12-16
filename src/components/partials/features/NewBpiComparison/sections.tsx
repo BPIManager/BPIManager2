@@ -7,6 +7,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
 const THEORY_URL =
@@ -27,34 +28,28 @@ export const NoticeCard = () => {
       <DashCard gap={2}>
         <p>{t("newBpi.notice")}</p>
         <Flex wrap="wrap" gapX={4} gapY={1}>
-          <Flex
-            as="a"
-            inline
+          <TextLink
             href={THEORY_URL}
             target="_blank"
             rel="noopener noreferrer"
             align="center"
             gap={1}
             tone="primary"
-            _hover={{ underline: true }}
           >
             {t("newBpi.notice.theoryLink")}
             <Box as={ExternalLink} h={3} w={3} />
-          </Flex>
-          <Flex
-            as="a"
-            inline
+          </TextLink>
+          <TextLink
             href={DESIGN_ISSUE_URL}
             target="_blank"
             rel="noopener noreferrer"
             align="center"
             gap={1}
             tone="primary"
-            _hover={{ underline: true }}
           >
             {t("newBpi.notice.issueLink")}
             <Box as={ExternalLink} h={3} w={3} />
-          </Flex>
+          </TextLink>
         </Flex>
       </DashCard>
     </Box>

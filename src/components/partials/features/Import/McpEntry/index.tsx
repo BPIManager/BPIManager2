@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const MCP_INFO_URL = `${SITE_URL}/api/mcp`;
 const MCP_SETTINGS_URL = "/settings";
@@ -96,9 +97,8 @@ const McpEntryAccordion = () => {
                   </Flex>
 
                   <Flex wrap="wrap" gapX={4} gapY={2}>
-                    <Flex
-                      as="a"
-                      inline
+                    <TextLink
+                      variant="inline"
                       href={MCP_INFO_URL}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -107,32 +107,21 @@ const McpEntryAccordion = () => {
                       gap={1}
                       textStyle="lead"
                       tone="primary"
-                      underline
-                      decorationColor="bpim-primary/30"
-                      underlineOffset={4}
-                      transition="colors"
-                      _hover={{ decorationColor: "bpim-primary" }}
                     >
                       {t("import.mcp.infoLinkText")}
                       <Box as={ExternalLink} h={3.5} w={3.5} />
-                    </Flex>
-                    <Flex
-                      as="a"
-                      inline
+                    </TextLink>
+                    <TextLink
+                      variant="inline"
                       href={MCP_SETTINGS_URL}
                       w="fit"
                       align="center"
                       gap={1}
                       textStyle="lead"
                       tone="primary"
-                      underline
-                      decorationColor="bpim-primary/30"
-                      underlineOffset={4}
-                      transition="colors"
-                      _hover={{ decorationColor: "bpim-primary" }}
                     >
                       {t("import.mcp.settingsLinkText")}
-                    </Flex>
+                    </TextLink>
                   </Flex>
                 </Flex>
               </AccordionContent>

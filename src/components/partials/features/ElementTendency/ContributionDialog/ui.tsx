@@ -11,6 +11,7 @@ import type {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const COLUMNS: { key: ContributionSortKey; label: string }[] = [
   { key: "title", label: "曲" },
@@ -95,7 +96,12 @@ function SortHeader({
       {COLUMNS.map(({ key, label }) => {
         const isActive = sort.key === key;
         return (
-          <Flex
+          <Surface
+            display="flex"
+            variant="ghost"
+            padding="md"
+            interactive
+            hoverTone="default"
             as="button"
             key={key}
             type="button"
@@ -103,17 +109,9 @@ function SortHeader({
             aria-label={`${label}で並べ替え${isActive ? `（${sort.isDesc ? "降順" : "昇順"}）` : ""}`}
             align="center"
             gap={0.5}
-            py={3}
-            transition="colors"
             justify={key !== "title" ? "end" : undefined}
             textStyle={isActive ? "strong" : undefined}
             tone={isActive ? "default" : "muted"}
-            _hover={{ color: "bpim-text" }}
-            _focusVisible={{
-              outline: 2,
-              outlineOffset: -2,
-              outlineColor: "bpim-primary",
-            }}
           >
             {label}
             {isActive && (
@@ -121,7 +119,7 @@ function SortHeader({
                 <Arrow aria-hidden="true" />
               </Box>
             )}
-          </Flex>
+          </Surface>
         );
       })}
     </Box>

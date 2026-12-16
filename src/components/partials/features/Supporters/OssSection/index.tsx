@@ -20,6 +20,7 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type UseSupportersResult = ReturnType<typeof useSupporters>;
 
@@ -81,8 +82,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
               <p>{t("support.ossDesc1")}</p>
               <p>{t("support.ossDesc2")}</p>
               <Flex wrap="wrap" gap={4}>
-                <Flex
-                  as="a"
+                <TextLink
                   href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -90,12 +90,10 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   gap={1.5}
                   textStyle="bodyStrong"
                   tone="success"
-                  _hover={{ underline: true }}
                 >
                   <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
-                </Flex>
-                <Flex
-                  as="a"
+                </TextLink>
+                <TextLink
                   href="https://twitter.com/BPIManager"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -103,28 +101,23 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   gap={1.5}
                   textStyle="bodyStrong"
                   tone="success"
-                  _hover={{ underline: true }}
                 >
                   <Box asChild h={3} w={3}>
                     <XIcon />
                   </Box>{" "}
                   @BPIManager
-                </Flex>
-                <Flex
-                  as="a"
+                </TextLink>
+                <TextLink
                   href="mailto:msqkn310+bpim@gmail.com"
                   align="center"
                   gap={1.5}
                   textStyle="bodyStrong"
                   tone="success"
-                  _hover={{ underline: true }}
                 >
                   <Box as={Mail} h={3} w={3} /> Email
-                </Flex>
+                </TextLink>
               </Flex>
-              <Flex
-                as="a"
-                inline
+              <TextLink
                 href="https://github.com/BPIManager/BPIManager2"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -132,11 +125,10 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                 gap={1.5}
                 textStyle="strong"
                 tone="success"
-                _hover={{ underline: true }}
               >
                 github.com/BPIManager/BPIManager2
                 <Box as={ExternalLink} h={3} w={3} />
-              </Flex>
+              </TextLink>
             </Flex>
 
             <Surface

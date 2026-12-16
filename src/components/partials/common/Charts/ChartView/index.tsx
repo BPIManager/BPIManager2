@@ -431,25 +431,24 @@ function ChartView({
           })}
         </Flex>
       </Surface>
-      <Flex
+      <Surface
+        display="inline-flex"
+        variant="ghost"
+        interactive
+        hoverTone="default"
         as="a"
-        inline
         href="https://textage.cc/"
         target="_blank"
         rel="noopener noreferrer"
         align="center"
         gap={1}
         self="end"
-        rounded="sm"
         textStyle="body"
         tone="muted"
-        transition="colors"
-        _hover={{ color: "bpim-text" }}
-        _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
       >
         Powered by Textage
         <Box as={ExternalLink} h={3.5} w={3.5} aria-hidden="true" />
-      </Flex>
+      </Surface>
     </Flex>
   );
 }

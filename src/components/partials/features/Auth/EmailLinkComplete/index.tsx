@@ -203,10 +203,9 @@ export default function EmailLinkComplete() {
         direction="col"
         align="center"
         gap={4}
-        p={6}
         textAlign="center"
       >
-        <DashCard>
+        <DashCard padding="lg">
           {phase === "processing" && (
             <Flex direction="col" align="center" gap={3}>
               <Box asChild tone="default">

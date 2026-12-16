@@ -25,6 +25,7 @@ import {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const PAGE_SIZE = 20;
 
@@ -184,16 +185,15 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                 <TableRow key={p.userId}>
                   <Box asChild maxW={40} truncate>
                     <TableCell>
-                      <Box
+                      <TextLink
                         as="button"
                         type="button"
                         onClick={() => onSelectUser(p.userId)}
                         truncate
                         textAlign="left"
-                        _hover={{ underline: true }}
                       >
                         {p.userName}
-                      </Box>
+                      </TextLink>
                     </TableCell>
                   </Box>
                   <Box asChild textAlign="right" numeric>

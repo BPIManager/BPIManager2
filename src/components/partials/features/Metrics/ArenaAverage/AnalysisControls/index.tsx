@@ -83,9 +83,7 @@ const AnalysisControls = ({
             <RadioGroup value={level} onValueChange={onLevelChange}>
               {["11", "12"].map((lv) => (
                 <Flex key={lv} align="center" gap={2}>
-                  <Box asChild borderColor="bpim-primary">
-                    <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
-                  </Box>
+                  <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
                   <Box
                     asChild
                     cursor="pointer"

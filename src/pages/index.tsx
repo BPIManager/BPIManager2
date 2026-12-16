@@ -134,13 +134,7 @@ export default function DashboardPage() {
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
           rightElement={
-            <Flex
-              asChild
-              align="center"
-              gap={1.5}
-              tone="muted"
-              _hover={{ color: "bpim-text" }}
-            >
+            <Flex asChild align="center" gap={1.5} tone="muted">
               <Button
                 variant="ghost"
                 size="sm"

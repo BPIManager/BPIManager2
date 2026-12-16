@@ -29,6 +29,7 @@ import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface HistoricalComparisonData {
   stats?: TotalBpiStats;
@@ -80,16 +81,12 @@ const HistoricalComparison = ({
   return (
     <Box mt={5} minH={10.5}>
       {effectiveDate ? (
-        <Flex
+        <Surface
+          display="flex"
+          padding="sm"
+          selected={!!selectedDate}
           align="center"
           gap={3}
-          rounded="lg"
-          border
-          px={3}
-          py={2}
-          transition="all"
-          borderColor={selectedDate ? "bpim-primary/30" : "bpim-border"}
-          bg={selectedDate ? "bpim-primary/5" : "bpim-surface-2/60"}
         >
           <Flex align="center" gap={2} shrink={0}>
             <Box as={HistoryIcon} size={3} tone="muted" />
@@ -131,18 +128,20 @@ const HistoricalComparison = ({
             )}
           </Flex>
           {selectedDate && (
-            <Box
+            <Surface
+              variant="ghost"
+              padding="xs"
+              interactive
+              hoverTone="danger"
               as="button"
               onClick={() => onDateSelect(null)}
               ml="auto"
-              p={1}
               tone="muted"
-              _hover={{ color: "bpim-danger" }}
             >
               <Box as={XIcon} size={3.5} />
-            </Box>
+            </Surface>
           )}
-        </Flex>
+        </Surface>
       ) : (
         <Flex
           h="full"

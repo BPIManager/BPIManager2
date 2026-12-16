@@ -22,6 +22,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type SubTab = "list" | "analysis";
 
@@ -34,13 +35,12 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
       align="center"
       gap={1}
-      borderB
-      borderColor="bpim-border"
-      px={3}
-      py={2}
     >
       {(["list", "analysis"] as SubTab[]).map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
@@ -74,7 +74,7 @@ const SubTabBar = ({
           </Flex>
         );
       })}
-    </Flex>
+    </Surface>
   );
 };
 

@@ -65,7 +65,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         }
       />
 
-      <Box asChild mt={0} borderStyle="none" p={0} outline="none">
+      <Box asChild borderStyle="none">
         <TabsContent value="overview">
           {defaultView === "overview" && (
             <Flex direction="col" gap={6}>
@@ -112,7 +112,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         </TabsContent>
       </Box>
 
-      <Box asChild mt={0} borderStyle="none" p={0} outline="none">
+      <Box asChild borderStyle="none">
         <TabsContent value="songs">
           {defaultView === "songs" && (
             <Box asChild overflow="hidden">
@@ -124,7 +124,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         </TabsContent>
       </Box>
 
-      <Box asChild mt={0} borderStyle="none" p={0} outline="none">
+      <Box asChild borderStyle="none">
         <TabsContent value="logs">
           {defaultView === "logs" && (
             <DashCard gap={6} padding="lg">

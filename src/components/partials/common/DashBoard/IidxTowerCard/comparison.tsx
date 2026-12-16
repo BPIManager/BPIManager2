@@ -152,27 +152,18 @@ function IidxTowerComparisonCard({
 
       <Flex gap={2}>
         {GRANULARITIES.map((g) => (
-          <Box
+          <Surface
+            padding="sm"
+            selected={granularity === g.value}
+            interactive
             as="button"
             key={g.value}
             onClick={() => setGranularity(g.value)}
-            rounded="md"
-            border
-            px={2}
-            py={0.5}
             textStyle="label"
             tone={granularity === g.value ? "primary" : "subtle"}
-            transition="all"
-            borderColor={
-              granularity === g.value ? "bpim-primary/50" : "transparent"
-            }
-            bg={granularity === g.value ? "bpim-primary/10" : undefined}
-            _hover={{
-              color: granularity === g.value ? undefined : "bpim-text",
-            }}
           >
             {g.label}
-          </Box>
+          </Surface>
         ))}
       </Flex>
 

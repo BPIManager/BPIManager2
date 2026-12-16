@@ -10,6 +10,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const MANUAL_ENTRY_GUIDE_URL =
   "https://x.com/BPIManager/status/2100364210698133606";
@@ -94,9 +95,8 @@ const ManualEntryAccordion = () => {
                     ))}
                   </Flex>
 
-                  <Flex
-                    as="a"
-                    inline
+                  <TextLink
+                    variant="inline"
                     href={MANUAL_ENTRY_GUIDE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -105,15 +105,10 @@ const ManualEntryAccordion = () => {
                     gap={1}
                     textStyle="lead"
                     tone="primary"
-                    underline
-                    decorationColor="bpim-primary/30"
-                    underlineOffset={4}
-                    transition="colors"
-                    _hover={{ decorationColor: "bpim-primary" }}
                   >
                     {t("import.manualEntry.guideLinkText")}
                     <Box as={ExternalLink} h={3.5} w={3.5} />
-                  </Flex>
+                  </TextLink>
                 </Flex>
               </AccordionContent>
             </Box>

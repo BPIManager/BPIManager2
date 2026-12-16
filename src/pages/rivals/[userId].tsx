@@ -142,16 +142,12 @@ export default function RivalsUserPage({
   if (!user) {
     return (
       <RivalProfileLayout rivalUserId={rivalUserId} currentTab={defaultView}>
-        <Box asChild mt={0} outline="none">
-          <TabsContent value="overview">
-            <LoginRequiredCard />
-          </TabsContent>
-        </Box>
-        <Box asChild mt={0} outline="none">
-          <TabsContent value="scores">
-            <LoginRequiredCard />
-          </TabsContent>
-        </Box>
+        <TabsContent value="overview">
+          <LoginRequiredCard />
+        </TabsContent>
+        <TabsContent value="scores">
+          <LoginRequiredCard />
+        </TabsContent>
       </RivalProfileLayout>
     );
   }
@@ -170,31 +166,27 @@ export default function RivalsUserPage({
         noIndex
       />
 
-      <Box asChild mt={0} outline="none">
-        <TabsContent value="overview">
-          <RivalOverviewTab
-            myUserId={myUserId}
-            myName={myName}
-            rivalUserId={rivalUserId}
-            rivalName={rivalName}
-          />
-        </TabsContent>
-      </Box>
+      <TabsContent value="overview">
+        <RivalOverviewTab
+          myUserId={myUserId}
+          myName={myName}
+          rivalUserId={rivalUserId}
+          rivalName={rivalName}
+        />
+      </TabsContent>
 
-      <Box asChild mt={0} outline="none">
-        <TabsContent value="scores">
-          <Box asChild overflow="hidden">
-            <DashCard padding="sm">
-              <RivalSongsTable
-                myUserId={myUserId}
-                rivalUserId={rivalUserId}
-                version={version}
-                rivalName={rivalName}
-              />
-            </DashCard>
-          </Box>
-        </TabsContent>
-      </Box>
+      <TabsContent value="scores">
+        <Box asChild overflow="hidden">
+          <DashCard padding="sm">
+            <RivalSongsTable
+              myUserId={myUserId}
+              rivalUserId={rivalUserId}
+              version={version}
+              rivalName={rivalName}
+            />
+          </DashCard>
+        </Box>
+      </TabsContent>
     </RivalProfileLayout>
   );
 }

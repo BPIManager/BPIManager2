@@ -55,8 +55,8 @@ function SongNoteCard({
       : "BPI ---";
 
   return (
-    <Flex asChild p={3} direction="col" gap={2}>
-      <DashCard>
+    <Flex asChild direction="col" gap={2}>
+      <DashCard padding="sm">
         {spot && onSpot && (
           <Box
             as="button"
@@ -173,28 +173,28 @@ function SongNoteCard({
 
             {edit && note.editable && !isEditing && (
               <>
-                <Box
+                <Surface
+                  variant="ghost"
+                  padding="xs"
+                  interactive
+                  hoverTone="default"
                   as="button"
                   onClick={startEdit}
-                  rounded
-                  p={1}
                   tone="muted"
-                  transition="colors"
-                  _hover={{ color: "bpim-text" }}
                 >
                   <Box as={Pencil} h={3} w={3} />
-                </Box>
-                <Box
+                </Surface>
+                <Surface
+                  variant="ghost"
+                  padding="xs"
+                  interactive
+                  hoverTone="danger"
                   as="button"
                   onClick={edit.onDelete}
-                  rounded
-                  p={1}
                   tone="muted"
-                  transition="colors"
-                  _hover={{ color: "red-400" }}
                 >
                   <Box as={Trash2} h={3} w={3} />
-                </Box>
+                </Surface>
               </>
             )}
           </Flex>

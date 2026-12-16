@@ -168,9 +168,8 @@ const PerformanceView = ({
               align="start"
               justify="center"
               gap={1}
-              p={{ base: 3, md: 4 }}
             >
-              <DashCard>
+              <DashCard padding="sm">
                 <Text textStyle="heading" tone="default">
                   {t(m.labelKey)}
                 </Text>
@@ -229,9 +228,8 @@ const PerformanceView = ({
           align={{ base: "start", sm: "center" }}
           justify="between"
           gap={3}
-          p={4}
         >
-          <DashCard>
+          <DashCard padding="md">
             <Text as="p" textStyle="body" tone="muted">
               {t("logs.perf.tower.missing")}
             </Text>
@@ -250,8 +248,8 @@ const PerformanceView = ({
         </Flex>
       )}
 
-      <Flex asChild direction="col" gap={3} p={4}>
-        <DashCard>
+      <Flex asChild direction="col" gap={3}>
+        <DashCard padding="md">
           <Text textStyle="heading" tone="default">
             {t("logs.perf.chart.title")}
           </Text>
@@ -312,8 +310,8 @@ const PerformanceView = ({
         </DashCard>
       </Flex>
 
-      <Flex asChild align="center" p={4}>
-        <DashCard>
+      <Flex asChild align="center">
+        <DashCard padding="md">
           <Box asChild textStyle="bodyStrong">
             <Button
               shape="pill"

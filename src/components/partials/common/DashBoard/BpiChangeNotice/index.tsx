@@ -7,6 +7,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 一度閉じたら再表示しないためのキー。文言を刷新して再告知したくなったら接尾辞を上げる。 */
 const DISMISSED_KEY = "bpim2-bpi-change-notice-dismissed-v2";
@@ -58,50 +60,41 @@ function BpiChangeNotice() {
         <AlertDescription>
           <p>{t("dashboard.bpiChangeNotice.desc")}</p>
           <Flex mt={1} wrap="wrap" gapX={4} gapY={1}>
-            <Flex
-              asChild
-              inline
-              align="center"
-              gap={1}
-              tone="primary"
-              _hover={{ underline: true }}
-            >
+            <TextLink asChild align="center" gap={1} tone="primary">
               <Link href="/new-bpi">
                 {t("dashboard.bpiChangeNotice.previewLink")}
                 <Box as={ArrowRight} h={3} w={3} />
               </Link>
-            </Flex>
-            <Flex
-              as="a"
-              inline
+            </TextLink>
+            <TextLink
               href={THEORY_URL}
               target="_blank"
               rel="noopener noreferrer"
               align="center"
               gap={1}
               tone="primary"
-              _hover={{ underline: true }}
             >
               {t("dashboard.bpiChangeNotice.theoryLink")}
               <Box as={ExternalLink} h={3} w={3} />
-            </Flex>
-            <Flex
-              as="a"
-              inline
+            </TextLink>
+            <TextLink
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               align="center"
               gap={1}
               tone="primary"
-              _hover={{ underline: true }}
             >
               {t("dashboard.bpiChangeNotice.feedbackLink")}
               <Box as={ExternalLink} h={3} w={3} />
-            </Flex>
+            </TextLink>
           </Flex>
         </AlertDescription>
-        <Box
+        <Surface
+          variant="ghost"
+          padding="xs"
+          interactive
+          hoverTone="default"
           as="button"
           type="button"
           onClick={dismiss}
@@ -109,14 +102,10 @@ function BpiChangeNotice() {
           position="absolute"
           right={2}
           top={2}
-          rounded="md"
-          p={1}
           tone="muted"
-          transition="colors"
-          _hover={{ bg: "bpim-bg/60", color: "bpim-text" }}
         >
           <Box as={X} h={4} w={4} />
-        </Box>
+        </Surface>
       </Alert>
     </Box>
   );

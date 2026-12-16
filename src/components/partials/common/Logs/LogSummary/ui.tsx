@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
 
@@ -72,9 +73,7 @@ export const BatchSummaryCards = ({
       tooltip: (
         <>
           <p>{t("logs.summary.batchBpi.tooltip")}</p>
-          <Flex
-            as="a"
-            inline
+          <TextLink
             href={BPICALC_NPM_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -82,11 +81,10 @@ export const BatchSummaryCards = ({
             align="center"
             gap={1}
             tone="primary"
-            _hover={{ underline: true }}
           >
             {t("common.bpicalcLink")}
             <Box as={ExternalLink} h={3} w={3} />
-          </Flex>
+          </TextLink>
         </>
       ),
     },
@@ -129,13 +127,12 @@ export const BatchSummaryCards = ({
       <Flex
         asChild
         key={i}
-        p={{ base: 3, md: 5 }}
         direction="col"
         align="start"
         justify="center"
         gap={1}
       >
-        <DashCard>
+        <DashCard padding="sm">
           <LabelWithTooltip
             isSharing={isSharing}
             label={stat.label}

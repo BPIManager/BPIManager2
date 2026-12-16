@@ -146,8 +146,8 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
   return (
     <Flex direction="col" gap={6} w="full">
-      <Flex asChild align="center" gap={3} p={4}>
-        <DashCard>
+      <Flex asChild align="center" gap={3}>
+        <DashCard padding="md">
           <Box as={ArrowRightLeft} h={5} w={5} tone="primary" shrink={0} />
           <div>
             <Text as="p" textStyle="bodyStrong" tone="muted">
@@ -176,7 +176,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
             </AppTabsList>
           </Box>
 
-          <Box asChild mt={0} py={6} _focusVisible={{ outline: "none" }}>
+          <Box asChild py={6}>
             <TabsContent value="summary">
               <Flex direction="col" gap={4}>
                 <BatchTotalBpiCard pagination={fakePagination} />
@@ -207,7 +207,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
             </TabsContent>
           </Box>
 
-          <Box asChild mt={4} p={0} _focusVisible={{ outline: "none" }}>
+          <Box asChild mt={4}>
             <TabsContent value="songs">
               <BatchSongsTable songs={songsWithCurrent} />
             </TabsContent>

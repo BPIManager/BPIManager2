@@ -118,22 +118,17 @@ function RankingRow({
     );
   }
   return (
-    <Box
+    <Surface
+      variant="ghost"
+      interactive
       as="button"
       type="button"
       style={style}
-      transition="colors"
-      _hover={{ bg: "bpim-overlay/50" }}
-      _focusVisible={{
-        outline: 2,
-        outlineOffset: -2,
-        outlineColor: "bpim-primary",
-      }}
       className={className}
       onClick={() => onOpen(userId)}
     >
       {inner}
-    </Box>
+    </Surface>
   );
 }
 

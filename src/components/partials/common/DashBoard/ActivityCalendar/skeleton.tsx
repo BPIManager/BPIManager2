@@ -33,7 +33,7 @@ const ActivityCalendarSkeleton = () => {
           </Box>
           <Box h={2.75} />
         </Grid>
-        <Box asChild h={23.75} flex={1} rounded="sm">
+        <Box asChild h={23.75} flex={1}>
           <Skeleton />
         </Box>
       </Flex>

@@ -21,6 +21,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type Props = {
   open: boolean;
@@ -91,17 +92,14 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
       title={t("feedback.title")}
       description={
         <>
-          <Box
-            as="a"
+          <TextLink
+            variant="inline"
             href={FEEDBACK_FAQ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            underline
-            underlineOffset={4}
-            _hover={{ color: "bpim-text" }}
           >
             {t("feedback.desc")}
-          </Box>
+          </TextLink>
         </>
       }
       footer={

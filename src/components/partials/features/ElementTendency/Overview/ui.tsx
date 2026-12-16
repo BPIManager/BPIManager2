@@ -23,6 +23,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export function VersionSelect({
   version,
@@ -131,10 +132,9 @@ function ElementRow({
 
 function ListHeader({ className }: { className?: string }) {
   return (
-    <Box
-      borderB
-      borderColor="bpim-border"
-      py={2}
+    <Surface
+      variant="divided"
+      padding="sm"
       textStyle="body"
       tone="muted"
       className={cn(ROW_GRID, className)}
@@ -145,7 +145,7 @@ function ListHeader({ className }: { className?: string }) {
       </Text>
       <Text textAlign="right">eBPI</Text>
       <span />
-    </Box>
+    </Surface>
   );
 }
 
@@ -167,12 +167,11 @@ function TendencyOverviewView({
     <Grid
       asChild
       overflow="hidden"
-      p={0}
       cols={{ "@3xl/tendency": 2 }}
       divideX={{ "@3xl/tendency": true }}
       divideColor={{ "@3xl/tendency": "bpim-border" }}
     >
-      <DashCard>
+      <DashCard padding="none">
         {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
           <Box key={i} container minW={0}>
             <Box

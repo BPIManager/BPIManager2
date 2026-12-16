@@ -12,6 +12,7 @@ import SearchField from "@/components/ui/complex/form/search-field/search-field"
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type Props = {
   query: string;
@@ -45,8 +46,8 @@ export default function ChartPickerView({
 }: Props) {
   const { t, tFormat } = useTranslation();
   return (
-    <Flex asChild direction="col" gap={3} p={4}>
-      <DashCard as="section">
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md" as="section">
         <Flex direction="col" gap={1}>
           <Text as="h2" textStyle="heading">
             {t("videoAnalysis.picker.title")}
@@ -148,7 +149,11 @@ export default function ChartPickerView({
             <Flex as="ul" maxH={72} direction="col" overflowY="auto">
               {songs.map((s) => (
                 <li key={s.tag}>
-                  <Flex
+                  <Surface
+                    display="flex"
+                    variant="ghost"
+                    padding="sm"
+                    interactive
                     as="button"
                     type="button"
                     onClick={() => onSong(s)}
@@ -156,11 +161,7 @@ export default function ChartPickerView({
                     minW={0}
                     direction="col"
                     align="start"
-                    rounded="lg"
-                    px={2}
-                    py={1.5}
                     textAlign="left"
-                    _hover={{ bg: "bpim-overlay/50" }}
                   >
                     <Text w="full" truncate textStyle="lead">
                       {s.title}
@@ -173,7 +174,7 @@ export default function ChartPickerView({
                     <Text w="full" truncate textStyle="body" tone="muted">
                       {s.artist}
                     </Text>
-                  </Flex>
+                  </Surface>
                 </li>
               ))}
             </Flex>

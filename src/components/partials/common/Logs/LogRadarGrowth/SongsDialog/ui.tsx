@@ -44,14 +44,13 @@ const ScoreCell = ({
 };
 
 const SongRow = ({ song }: { song: RadarGrowthSong }) => (
-  <Grid
+  <Surface
+    display="grid"
+    variant="divided"
+    padding="sm"
     cols="[minmax(0,1fr)_4.5rem_4.5rem_4.5rem]"
     align="center"
     gap={3}
-    borderB
-    borderColor="bpim-border"
-    px={3}
-    py={2}
   >
     <Flex minW={0} direction="col" gap={0.5}>
       <Text truncate textStyle="heading" tone="default">
@@ -104,7 +103,7 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
     >
       {formatImpact(song.impact)}
     </Text>
-  </Grid>
+  </Surface>
 );
 
 export const SongsTable = ({

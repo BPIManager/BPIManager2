@@ -43,6 +43,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 
@@ -195,37 +196,34 @@ const ProfileSideBar = ({
                   value={profile.iidxId.replace(/\D/g, "")}
                 />
                 <input type="hidden" name="mode" value="1" />
-                <Flex
+                <TextLink
                   as="button"
                   type="submit"
                   align="center"
                   gap={1}
                   cursor="pointer"
                   tone="primary"
-                  _hover={{ underline: true }}
                 >
                   IIDX: {formatIIDXId(profile.iidxId)}
                   <Box as={ExternalLink} h={3} w={3} />
-                </Flex>
+                </TextLink>
               </Box>
             )}
             {profile.xId && (
-              <Flex
-                as="a"
+              <TextLink
                 href={`https://x.com/${profile.xId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 align="center"
                 gap={1}
                 tone="primary"
-                _hover={{ underline: true }}
               >
                 <Box asChild h={3} w={3} fill="current">
                   <XIcon />
                 </Box>
                 <span>@{profile.xId}</span>
                 <Box as={ExternalLink} h={3} w={3} />
-              </Flex>
+              </TextLink>
             )}
           </Flex>
         </Flex>

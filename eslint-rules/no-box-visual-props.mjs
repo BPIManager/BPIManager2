@@ -1,8 +1,9 @@
 /**
  * partials・pages で Box・Flex・Grid・Text に見た目の props を渡したら警告する（決定記録 0018）。
  * 画面側は並べ方と、文字の textStyle・tone・numeric・prose だけを選ぶ。面・余白・状態は部品に持たせる。
+ * svg の fill・stroke（グラフの系列色）と、位置合わせの translate は並べ方として許す。
  */
-const BOX_MODULE = /\/ui\/complex\/(layout\/box\/(box|flex|grid|text)|layout\/surface\/surface|data\/swatch\/swatch)$/;
+const BOX_MODULE = /\/ui\/complex\/(layout\/box\/(box|flex|grid|text)|layout\/surface\/surface|data\/swatch\/swatch|navigation\/text-link\/text-link)$/;
 
 const VISUAL = new Set(
   `p px py pt pr pb pl divideX divideY divideColor fontSize fontWeight fontFamily color leading italic
@@ -10,8 +11,8 @@ const VISUAL = new Set(
   borderB borderL borderX borderY borderColor borderTColor borderRColor borderBColor borderLColor
   borderStyle borderCollapse rounded roundedT roundedR roundedB roundedL roundedTL roundedTR roundedBL
   roundedBR shadow shadowColor ring ringColor ringOffset ringOffsetColor outline outlineColor
-  outlineOffset fill stroke opacity backdropBlur transition duration ease animate scale rotate
-  translateX translateY origin brightness fx scaleX scaleY bgClip accent scheme animateIn fadeIn`.split(/\s+/),
+  outlineOffset opacity backdropBlur transition duration ease animate scale rotate
+  origin brightness fx scaleX scaleY bgClip accent scheme animateIn fadeIn`.split(/\s+/),
 );
 const MARGIN = new Set(["m", "mx", "my", "mt", "mr", "mb", "ml"]);
 const GAP = new Set(["gap", "gapX", "gapY"]);

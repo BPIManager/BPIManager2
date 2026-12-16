@@ -13,6 +13,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const DeleteGuideAccordion = () => {
   const { t } = useTranslation();
@@ -95,19 +96,14 @@ const DeleteGuideAccordion = () => {
                   </Flex>
 
                   {user?.userId && (
-                    <Flex
+                    <TextLink
+                      variant="inline"
                       asChild
-                      inline
                       w="fit"
                       align="center"
                       gap={1}
                       textStyle="lead"
                       tone="primary"
-                      underline
-                      decorationColor="bpim-primary/30"
-                      underlineOffset={4}
-                      transition="colors"
-                      _hover={{ decorationColor: "bpim-primary" }}
                     >
                       <Link
                         href={{
@@ -117,7 +113,7 @@ const DeleteGuideAccordion = () => {
                       >
                         {t("import.deleteGuide.linkText")}
                       </Link>
-                    </Flex>
+                    </TextLink>
                   )}
                 </Flex>
               </AccordionContent>

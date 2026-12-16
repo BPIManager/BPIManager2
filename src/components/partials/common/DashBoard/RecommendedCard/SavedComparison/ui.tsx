@@ -11,6 +11,7 @@ import type { SongWithScore } from "@/types/songs/score";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export const PanelMessage = ({
   icon,
@@ -154,19 +155,12 @@ export const SavedComparisonList = ({
             {label}
           </Text>
         </Text>
-        <Flex
-          asChild
-          shrink={0}
-          align="center"
-          gap={0.5}
-          tone="primary"
-          _hover={{ underline: true }}
-        >
+        <TextLink asChild shrink={0} align="center" gap={0.5} tone="primary">
           <Link href={href}>
             {t("dashboard.ranking.openCompare")}
             <Box as={ChevronRight} h={3.5} w={3.5} />
           </Link>
-        </Flex>
+        </TextLink>
       </Flex>
       {isLoading ? (
         <Flex direction="col" gap={2} p={3}>

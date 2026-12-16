@@ -165,7 +165,11 @@ const LogRadarGrowthCard = ({
                     {c.after.toFixed(2)}
                   </Surface>
                   {onOpenList && (
-                    <Box
+                    <Surface
+                      variant="ghost"
+                      padding="xs"
+                      interactive
+                      hoverTone="default"
                       as="button"
                       type="button"
                       onClick={(e) => {
@@ -176,14 +180,10 @@ const LogRadarGrowthCard = ({
                       aria-label={t("logs.detail.radarGrowth.openSongs")}
                       title={t("logs.detail.radarGrowth.openSongs")}
                       order="last"
-                      rounded="md"
-                      p={1}
                       tone="muted"
-                      transition="colors"
-                      _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
                     >
                       <Box as={TrendingUp} h={3.5} w={3.5} />
-                    </Box>
+                    </Surface>
                   )}
                   <Text
                     minW={14}

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 const SingleBpiTargetDrawer = ({
   open,
@@ -46,7 +47,7 @@ const SingleBpiTargetDrawer = ({
       title={t("optimizer.singleBpiTarget.drawerTitle")}
       footer={
         <Button onClick={handleSubmit} disabled={!isValid || isLoading}>
-          {isLoading && <Box as={CircleDashed} h={4} w={4} animate="spin" />}
+          {isLoading && <InlineSpinner icon={CircleDashed} />}
           {t("optimizer.singleBpiTarget.submit")}
         </Button>
       }

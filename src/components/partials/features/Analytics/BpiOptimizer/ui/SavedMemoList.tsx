@@ -30,6 +30,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -139,7 +140,7 @@ const SavedMemoList = ({
                     disabled={isEditLoadingId === memo.reportId}
                   >
                     {isEditLoadingId === memo.reportId ? (
-                      <Box as={CircleDashed} h={3.5} w={3.5} animate="spin" />
+                      <InlineSpinner icon={CircleDashed} size="sm" />
                     ) : (
                       <Box as={Pencil} h={3.5} w={3.5} />
                     )}
@@ -157,7 +158,7 @@ const SavedMemoList = ({
                     disabled={isDeletingId === memo.reportId}
                   >
                     {isDeletingId === memo.reportId ? (
-                      <Box as={CircleDashed} h={3.5} w={3.5} animate="spin" />
+                      <InlineSpinner icon={CircleDashed} size="sm" />
                     ) : (
                       <Box as={Trash2} h={3.5} w={3.5} />
                     )}

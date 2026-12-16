@@ -23,9 +23,10 @@ import {
 } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import SearchField from "@/components/ui/complex/form/search-field/search-field";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export interface SongSearchStepProps {
   query: string;
@@ -161,7 +162,7 @@ export const SongSearchStep = ({
       >
         {isLoading && (
           <Flex align="center" justify="center" py={8}>
-            <Box as={CircleDashed} h={4} w={4} animate="spin" tone="muted" />
+            <InlineSpinner icon={CircleDashed} tone="muted" />
           </Flex>
         )}
         {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (
@@ -170,7 +171,11 @@ export const SongSearchStep = ({
           </Text>
         )}
         {displaySongRows.map(({ song, currentEx, currentBpi }) => (
-          <Flex
+          <Surface
+            display="flex"
+            variant="ghost"
+            padding="md"
+            interactive
             as="button"
             key={`${song.songId}`}
             onClick={() => setSelectedSong(song)}
@@ -178,12 +183,7 @@ export const SongSearchStep = ({
             minW={0}
             align="center"
             gap={2}
-            rounded="lg"
-            px={2}
-            py={2}
             textAlign="left"
-            transition="colors"
-            _hover={{ bg: "bpim-overlay/50" }}
           >
             <DifficultyBadge difficulty={song.difficulty} size="xs" />
             <Text minW={0} flex={1} truncate textStyle="lead" tone="default">
@@ -197,7 +197,7 @@ export const SongSearchStep = ({
                 {currentBpi != null ? `BPI ${currentBpi.toFixed(2)}` : "-"}
               </Text>
             </Flex>
-          </Flex>
+          </Surface>
         ))}
       </Flex>
     </Flex>

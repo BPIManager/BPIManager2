@@ -221,20 +221,16 @@ const AlgorithmSection = ({
           </Flex>
         ))}
       </Surface>
-      <Flex
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="md"
+        selected={considerCurrentTotalBpi}
+        interactive
         as="label"
         align="center"
         gap={3}
-        p={2}
-        rounded="lg"
-        border
         cursor="pointer"
-        transition="colors"
-        borderColor={
-          considerCurrentTotalBpi ? "bpim-primary/40" : "bpim-border"
-        }
-        bg={considerCurrentTotalBpi ? "bpim-primary/5" : "bpim-bg"}
-        _hover={{ bg: considerCurrentTotalBpi ? undefined : "bpim-overlay" }}
       >
         <Box asChild srOnly>
           <Checkbox
@@ -253,7 +249,7 @@ const AlgorithmSection = ({
         <Text textStyle="bodyStrong">
           {t("optimizer.considerCurrentBpiLabel")}
         </Text>
-      </Flex>
+      </Surface>
     </Flex>
   );
 };
@@ -282,31 +278,17 @@ const PlayStyleSection = ({
             icon: TrendingUp,
           },
         ].map((item) => (
-          <Flex
+          <Surface
+            display="flex"
+            variant="sunken"
+            padding="md"
+            selected={strategies.value.includes(item.key as OptimizerStrategy)}
+            interactive
             as="label"
             key={item.key}
             align="center"
             gap={3}
-            p={2}
-            rounded="lg"
-            border
             cursor="pointer"
-            transition="colors"
-            borderColor={
-              strategies.value.includes(item.key as OptimizerStrategy)
-                ? "bpim-primary/40"
-                : "bpim-border"
-            }
-            bg={
-              strategies.value.includes(item.key as OptimizerStrategy)
-                ? "bpim-primary/5"
-                : "bpim-bg"
-            }
-            _hover={{
-              bg: strategies.value.includes(item.key as OptimizerStrategy)
-                ? undefined
-                : "bpim-overlay",
-            }}
           >
             <Box asChild srOnly>
               <Checkbox
@@ -331,7 +313,7 @@ const PlayStyleSection = ({
               <item.icon />
             </Box>
             <Text textStyle="bodyStrong">{item.label}</Text>
-          </Flex>
+          </Surface>
         ))}
       </Grid>
     </Flex>
@@ -364,19 +346,17 @@ const RadarFilterSection = ({
           const isStrong = strongRadarCategories.includes(cat);
           const isWeak = weakRadarCategories.includes(cat);
           return (
-            <Flex
+            <Surface
+              display="flex"
+              variant="sunken"
+              padding="md"
+              selected={isChecked}
+              interactive
               as="label"
               key={cat}
               align="center"
               gap={2}
-              p={2}
-              rounded="lg"
-              border
               cursor="pointer"
-              transition="colors"
-              borderColor={isChecked ? "bpim-primary/40" : "bpim-border"}
-              bg={isChecked ? "bpim-primary/5" : "bpim-bg"}
-              _hover={{ bg: isChecked ? undefined : "bpim-overlay" }}
             >
               <Box asChild srOnly>
                 <Checkbox
@@ -420,7 +400,7 @@ const RadarFilterSection = ({
                   <Badge>{t("optimizer.weak")}</Badge>
                 </Box>
               )}
-            </Flex>
+            </Surface>
           );
         })}
       </Grid>

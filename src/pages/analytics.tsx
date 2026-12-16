@@ -95,7 +95,12 @@ const TargetBadge = ({
         <Box as={ChevronDown} h={3.5} w={3.5} tone="muted" />
       </Flex>
       {onRemove && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="ghost"
+          interactive
+          shape="pill"
+          hoverTone="default"
           as="button"
           onClick={onRemove}
           aria-label={t("page.analytics.removeTarget")}
@@ -104,14 +109,10 @@ const TargetBadge = ({
           w={5}
           align="center"
           justify="center"
-          rounded="full"
           tone="muted"
-          transition="colors"
-          duration={200}
-          _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
         >
           <Box as={X} h={3} w={3} />
-        </Flex>
+        </Surface>
       )}
     </Surface>
   );

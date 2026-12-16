@@ -245,28 +245,21 @@ function ThemeCard({
   const { preview } = theme;
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="outline"
+      padding="md"
+      selected={selected}
+      interactive
       as="button"
       onClick={() => onSelect(theme.id)}
       group
       position="relative"
       direction="col"
       gap={1.5}
-      rounded="xl"
-      border={2}
-      p={2}
       textAlign="left"
       w={{ base: 18, sm: "auto" }}
       shrink={{ base: 0, sm: true }}
-      transition="all"
-      duration={200}
-      borderColor={selected ? "bpim-primary" : "bpim-border"}
-      shadow={selected ? "[0_0_0_3px]" : undefined}
-      shadowColor={selected ? "bpim-primary/20" : undefined}
-      _hover={{
-        scale: "[1.03]",
-        borderColor: selected ? undefined : "bpim-primary/50",
-      }}
       style={{ background: preview.bg }}
     >
       <Flex
@@ -330,7 +323,7 @@ function ThemeCard({
           </Flex>
         )}
       </Flex>
-    </Flex>
+    </Surface>
   );
 }
 
@@ -344,26 +337,16 @@ function FontCard({
   onSelect: (id: FontId) => void;
 }) {
   return (
-    <Flex
+    <Surface
+      display="flex"
+      padding="lg"
+      selected={selected}
+      interactive
       as="button"
       onClick={() => onSelect(font.id)}
       align="center"
       justify="between"
-      rounded="xl"
-      border={2}
-      px={4}
-      py={3}
       textAlign="left"
-      transition="all"
-      duration={200}
-      borderColor={selected ? "bpim-primary" : "bpim-border"}
-      bg="bpim-surface"
-      shadow={selected ? "[0_0_0_3px]" : undefined}
-      shadowColor={selected ? "bpim-primary/20" : undefined}
-      _hover={{
-        scale: "[1.01]",
-        borderColor: selected ? undefined : "bpim-primary/50",
-      }}
     >
       <Flex direction="col" gap={0.5}>
         <Text
@@ -399,6 +382,6 @@ function FontCard({
           <Box as={Check} h={3} w={3} tone="onAccent" />
         </Swatch>
       )}
-    </Flex>
+    </Surface>
   );
 }

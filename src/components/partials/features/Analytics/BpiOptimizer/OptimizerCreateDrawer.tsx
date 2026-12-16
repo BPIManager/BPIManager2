@@ -17,6 +17,8 @@ import type { BpiOptimizerSectionVM } from "./useBpiOptimizerSection";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface OptimizerCreateDrawerProps {
   state: Pick<
@@ -150,7 +152,7 @@ export const OptimizerCreateDrawer = ({
                 }
               >
                 {isSaving ? (
-                  <Box as={CircleDashed} h={4} w={4} animate="spin" />
+                  <InlineSpinner icon={CircleDashed} />
                 ) : (
                   <Box as={Save} h={4} w={4} />
                 )}
@@ -171,7 +173,7 @@ export const OptimizerCreateDrawer = ({
                 }
               >
                 {customFooterState.isSaving && (
-                  <Box as={CircleDashed} h={4} w={4} animate="spin" />
+                  <InlineSpinner icon={CircleDashed} />
                 )}
                 {editingMemo
                   ? t("optimizer.customGoal.updateAndClose")
@@ -202,7 +204,8 @@ export const OptimizerCreateDrawer = ({
 
       {creationMode === "auto" && (
         <Flex direction="col" gap={4}>
-          <Flex
+          <TextLink
+            variant="quiet"
             as="button"
             onClick={() => guardNavigation(() => setCreationMode("select"))}
             align="center"
@@ -210,11 +213,10 @@ export const OptimizerCreateDrawer = ({
             self="start"
             textStyle="body"
             tone="muted"
-            _hover={{ color: "bpim-text" }}
           >
             <Box as={ArrowLeft} h={3.5} w={3.5} />
             {t("optimizer.customGoal.backToSelect")}
-          </Flex>
+          </TextLink>
 
           <OptimizerForm
             targetBpiInput={targetBpiInput}

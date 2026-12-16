@@ -17,6 +17,7 @@ import { CustomGoalConfig } from "@/types/metrics/aaa";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },
@@ -99,22 +100,16 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
         {MODAL_RANKS.map((rank) => {
           const isSelected = selection === rank.label;
           return (
-            <Flex
+            <Surface
+              display="flex"
+              padding="sm"
+              selected={isSelected}
+              interactive
               as="label"
               key={rank.label}
               cursor="pointer"
               align="center"
               gap={3}
-              rounded="lg"
-              border
-              px={3}
-              py={2.5}
-              transition="colors"
-              borderColor={isSelected ? "bpim-primary" : "bpim-border"}
-              bg={isSelected ? "bpim-primary/10" : "bpim-surface"}
-              _hover={{
-                borderColor: isSelected ? undefined : "bpim-primary/40",
-              }}
             >
               <Box asChild accent="bpim-primary">
                 <input
@@ -175,28 +170,19 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   pt
                 </Text>
               </Flex>
-            </Flex>
+            </Surface>
           );
         })}
 
-        <Flex
+        <Surface
+          display="flex"
+          padding="sm"
+          selected={selection === "percentage"}
+          interactive
           as="label"
           cursor="pointer"
           align="center"
           gap={3}
-          rounded="lg"
-          border
-          px={3}
-          py={2.5}
-          transition="colors"
-          borderColor={
-            selection === "percentage" ? "bpim-primary" : "bpim-border"
-          }
-          bg={selection === "percentage" ? "bpim-primary/10" : "bpim-surface"}
-          _hover={{
-            borderColor:
-              selection === "percentage" ? undefined : "bpim-primary/40",
-          }}
         >
           <Box asChild accent="bpim-primary">
             <input
@@ -241,7 +227,7 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
               <Label>%</Label>
             </Box>
           </Flex>
-        </Flex>
+        </Surface>
       </Flex>
     </ResponsiveSheet>
   );

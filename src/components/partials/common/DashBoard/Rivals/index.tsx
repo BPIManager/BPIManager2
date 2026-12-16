@@ -54,8 +54,6 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
           gap={2}
           textStyle="body"
           tone="muted"
-          transition="colors"
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
           <Button variant="ghost" onClick={() => setShowAll(!showAll)}>
             {showAll ? (

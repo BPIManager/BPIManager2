@@ -45,13 +45,12 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
       align="center"
       gap={1}
-      borderB
-      borderColor="bpim-border"
-      px={3}
-      py={2}
     >
       {tabs.map((tab) => {
         const Icon = tab === "list" ? List : BarChart2;
@@ -86,25 +85,25 @@ const SubTabBar = ({
         );
       })}
       {onDownloadCsv && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="ghost"
+          padding="sm"
+          interactive
+          hoverTone="default"
           as="button"
           onClick={onDownloadCsv}
           ml="auto"
           align="center"
           gap={1.5}
-          rounded="lg"
-          px={3}
-          py={1.5}
           textStyle="bodyStrong"
           tone="muted"
-          transition="colors"
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
         >
           <Box as={Download} h={3.5} w={3.5} />
           {t("analyticsTable.downloadCsv")}
-        </Flex>
+        </Surface>
       )}
-    </Flex>
+    </Surface>
   );
 };
 
@@ -240,13 +239,12 @@ const AnalyticsComparisonTable = ({
       />
 
       {withBestVersionFilter && params.bestVersion && (
-        <Flex
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="sm"
           align="center"
           gap={2}
-          borderB
-          borderColor="bpim-border"
-          px={3}
-          py={2}
         >
           <Surface
             as="span"
@@ -260,7 +258,12 @@ const AnalyticsComparisonTable = ({
               version: getVersionNameFromNumber(params.bestVersion),
             })}
           </Surface>
-          <Flex
+          <Surface
+            display="flex"
+            variant="ghost"
+            interactive
+            shape="pill"
+            hoverTone="default"
             as="button"
             type="button"
             onClick={() => updateParams({ bestVersion: undefined })}
@@ -269,14 +272,11 @@ const AnalyticsComparisonTable = ({
             w={5}
             align="center"
             justify="center"
-            rounded="full"
             tone="muted"
-            transition="colors"
-            _hover={{ bg: "bpim-overlay", color: "bpim-text" }}
           >
             <Box as={X} h={3} w={3} />
-          </Flex>
-        </Flex>
+          </Surface>
+        </Surface>
       )}
 
       {!isLoading && songs && songs.length === 0 && (

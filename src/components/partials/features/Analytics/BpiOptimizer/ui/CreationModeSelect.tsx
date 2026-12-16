@@ -13,6 +13,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 const MODE_CARDS: {
   key: "auto" | "custom" | "selfBestSet" | "import" | "singleBpiTarget";
@@ -115,7 +116,7 @@ const CreationModeSelect = ({
                 _groupHover={{ scale: 110 }}
               >
                 {isLoading ? (
-                  <Box as={CircleDashed} h={4} w={4} animate="spin" />
+                  <InlineSpinner icon={CircleDashed} />
                 ) : (
                   <Box asChild h={4} w={4}>
                     <card.icon />

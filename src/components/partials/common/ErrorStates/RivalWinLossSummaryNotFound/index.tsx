@@ -10,8 +10,8 @@ import Text from "@/components/ui/complex/layout/box/text";
 const RivalWinLossSummaryNotFound = () => {
   const { t } = useTranslation();
   return (
-    <Flex asChild direction="col" align="center" justify="center" gap={4} p={8}>
-      <DashCard gap={2}>
+    <Flex asChild direction="col" align="center" justify="center" gap={4}>
+      <DashCard padding="xl" gap={2}>
         <Box as={UserPlus} h={10} w={10} tone="muted" />
         <Flex direction="col" align="center" gap={1} textAlign="center">
           <Text as="p" textStyle="strong" tone="default">

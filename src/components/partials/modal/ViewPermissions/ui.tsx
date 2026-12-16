@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** 閲覧権限の管理モーダルの1行（アバター・名前・補足の日時・操作ボタン） */
 export const PermissionRow = ({
@@ -20,14 +21,7 @@ export const PermissionRow = ({
   date: string;
   actions: ReactNode;
 }) => (
-  <Flex
-    align="center"
-    gap={3}
-    borderB
-    borderColor="bpim-border"
-    p={3}
-    _last={{ borderB: 0 }}
-  >
+  <Surface display="flex" variant="divided" padding="md" align="center" gap={3}>
     <Box asChild h={9} w={9} shrink={0}>
       <Avatar frame="bordered">
         <AvatarImage src={image ?? ""} alt={name} />
@@ -45,5 +39,5 @@ export const PermissionRow = ({
     <Flex shrink={0} gap={2}>
       {actions}
     </Flex>
-  </Flex>
+  </Surface>
 );

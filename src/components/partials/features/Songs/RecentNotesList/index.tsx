@@ -25,8 +25,8 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
       : "BPI ---";
 
   return (
-    <Flex asChild mb={2} p={3} direction="col" gap={2}>
-      <DashCard>
+    <Flex asChild mb={2} direction="col" gap={2}>
+      <DashCard padding="sm">
         <Flex
           asChild
           align="center"
@@ -138,7 +138,13 @@ function RecentNotesList() {
   } = useRecentNotes();
 
   const header = (
-    <Flex p={3} direction="col" gap={2} borderB borderColor="bpim-border">
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="md"
+      direction="col"
+      gap={2}
+    >
       <Text as="h2" textStyle="heading" tone="default">
         最新の攻略メモ
       </Text>
@@ -159,7 +165,7 @@ function RecentNotesList() {
           onClick={() => setSort("upvotes")}
         />
       </Flex>
-    </Flex>
+    </Surface>
   );
 
   return (
@@ -167,17 +173,17 @@ function RecentNotesList() {
       <DashCard padding="none">
         {isLoading ? (
           <>
-            <Flex
-              p={3}
+            <Surface
+              display="flex"
+              variant="divided"
+              padding="md"
               direction="col"
               gap={2}
-              borderB
-              borderColor="bpim-border"
             >
               <Text as="h2" textStyle="heading" tone="default">
                 最新の攻略メモ
               </Text>
-            </Flex>
+            </Surface>
             <LoadingSkeleton />
           </>
         ) : (

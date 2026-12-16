@@ -11,6 +11,7 @@ import Link from "next/link";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -153,13 +154,6 @@ export const LoginButtons = ({
             gap={4}
             roundedB="xl"
             roundedT="none"
-            px={6}
-            borderColor="bpim-border"
-            bg="transparent"
-            transition="all"
-            duration={200}
-            _hover={{ z: 10, bg: "bpim-overlay/40" }}
-            _active={{ scale: "[0.98]" }}
           >
             <Button variant="outline" onClick={() => setIsEmailModalOpen(true)}>
               <Box
@@ -203,14 +197,14 @@ export const LoginButtons = ({
           tone="muted"
         >
           {t("loginTerms.prefix")}
-          <Box asChild underline>
+          <TextLink variant="inline" asChild>
             <Link
               target="_blank"
               href="https://www.notion.so/BPIM2-3239989ca87a809f8058dc9736f0e197"
             >
               {t("loginTerms.link")}
             </Link>
-          </Box>
+          </TextLink>
           {t("loginTerms.suffix")}
         </Text>
       </Flex>

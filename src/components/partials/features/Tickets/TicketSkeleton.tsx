@@ -4,8 +4,8 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Grid from "@/components/ui/complex/layout/box/grid";
 export function SongCardSkeleton() {
   return (
-    <Flex asChild p={4} direction="col" gap={3} animate="pulse">
-      <DashCard>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md" pulse>
         <Flex align="start" justify="between" gap={2}>
           <Flex direction="col" gap={1.5} flex={1} minW={0}>
             <Swatch paint="track" shape="bar" h={3} w={20} />
@@ -32,8 +32,8 @@ export function SongCardSkeleton() {
 
 export function TicketCardSkeleton() {
   return (
-    <Flex asChild direction="col" gap={4} animate="pulse">
-      <DashCard>
+    <Flex asChild direction="col" gap={4}>
+      <DashCard pulse>
         <Flex align="center" justify="between" wrap="wrap" gap={3}>
           <Flex direction="col" gap={2}>
             <Flex align="center" gap={2}>

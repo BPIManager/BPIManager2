@@ -29,6 +29,7 @@ import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface ScoreImportProps {
   csvData: string;
@@ -57,20 +58,15 @@ const ScoreImportView = (props: ScoreImportProps) => {
           <Box asChild textStyle="heading" tone="default">
             <Label htmlFor="csv-data">
               {t("import.csv.label")}(
-              <Box
-                as="a"
+              <TextLink
+                variant="inline"
                 href={iidxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 tone="primary"
-                underline
-                decorationColor="bpim-primary/30"
-                underlineOffset={4}
-                transition="colors"
-                _hover={{ decorationColor: "bpim-primary" }}
               >
                 {t("import.csv.officialDownload")}
-              </Box>
+              </TextLink>
               )
             </Label>
           </Box>

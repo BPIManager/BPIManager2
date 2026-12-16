@@ -9,6 +9,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const NotificationItem = ({ n }: { n: NotificationItemType }) => {
   const { t } = useTranslation();
@@ -19,15 +20,13 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
   return (
     <Box asChild display="block">
       <Link href={`/users/${n.senderId}`}>
-        <Flex
+        <Surface
+          display="flex"
+          variant="divided"
+          padding="md"
+          interactive
           align="center"
           gap={3}
-          p={3}
-          transition="colors"
-          borderB
-          borderColor="bpim-border"
-          _hover={{ bg: "bpim-overlay/50" }}
-          _last={{ borderB: 0 }}
         >
           <Box asChild h={9} w={9}>
             <Avatar frame="bordered">
@@ -80,7 +79,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
               )}
             </Box>
           </Flex>
-        </Flex>
+        </Surface>
       </Link>
     </Box>
   );

@@ -51,10 +51,9 @@ const RivalFilter = ({
       asChild
       direction={{ base: "col", lg: "row" }}
       gap={{ base: 6, lg: 8 }}
-      p={4}
       align={{ lg: "start" }}
     >
-      <DashCard>
+      <DashCard padding="md">
         {lists && lists.length > 0 && onChangeListId && (
           <Flex direction="col" gap={2}>
             <Text textStyle="label" tone="muted">

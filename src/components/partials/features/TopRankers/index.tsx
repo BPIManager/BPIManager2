@@ -33,6 +33,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const sectionClass =
   "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
@@ -114,17 +115,15 @@ const TopRankersContent = ({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Box
+                <TextLink
+                  variant="quiet"
                   as="button"
                   type="button"
                   aria-label={t("topRankers.help.source")}
                   tone="muted"
-                  transition="colors"
-                  duration={200}
-                  _hover={{ color: "bpim-text" }}
                 >
                   <Box as={HelpCircle} h={4} w={4} />
-                </Box>
+                </TextLink>
               </TooltipTrigger>
               <Box
                 asChild

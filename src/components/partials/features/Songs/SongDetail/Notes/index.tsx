@@ -83,8 +83,8 @@ function Notes({ songId, onSpot }: NotesProps) {
       </Flex>
 
       {isLoggedIn ? (
-        <Flex asChild p={3} direction="col" gap={2}>
-          <DashCard>
+        <Flex asChild direction="col" gap={2}>
+          <DashCard padding="sm">
             <Box asChild resize="none" textStyle="lead" tone="default">
               <Textarea
                 value={composeBody}

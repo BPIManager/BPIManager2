@@ -87,25 +87,24 @@ export default function SongHeader({
           </Flex>
         </Flex>
         <Flex wrap="wrap" align="center" gap={2}>
-          <Flex
+          <Surface
+            display="inline-flex"
+            variant="ghost"
+            padding="sm"
+            interactive
             as="a"
-            inline
             href={chartUrl(ref, mapping.noteLanes ? null : mapping.perm)}
             target="_blank"
             rel="noopener noreferrer"
             h={8}
             align="center"
             gap={1.5}
-            rounded="lg"
-            px={3}
             textStyle="body"
             tone="primary"
-            _hover={{ bg: "bpim-overlay" }}
-            _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
           >
             <Box as={ExternalLink} h={3.5} w={3.5} aria-hidden />
             {t("videoAnalysis.song.openTextage")}
-          </Flex>
+          </Surface>
           <Button
             variant="outline"
             size="sm"

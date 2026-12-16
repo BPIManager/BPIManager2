@@ -33,7 +33,11 @@ type MenuItemProps = {
 };
 
 const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
-  <Flex
+  <Surface
+    display="flex"
+    variant="ghost"
+    padding="sm"
+    interactive
     as="button"
     onClick={onClick}
     group
@@ -41,14 +45,8 @@ const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
     cursor="pointer"
     align="center"
     justify="between"
-    rounded="md"
-    px={3}
-    py={1.5}
     textStyle={danger ? "bodyStrong" : "body"}
     tone={danger ? "danger" : "default"}
-    transition="all"
-    duration={150}
-    _hover={{ bg: danger ? "bpim-danger/10" : "bpim-overlay" }}
   >
     <span>{label}</span>
     <Box
@@ -60,7 +58,7 @@ const MenuItem = ({ label, onClick, danger = false }: MenuItemProps) => (
       duration={150}
       _groupHover={{ translateX: 0.5, opacity: 80 }}
     />
-  </Flex>
+  </Surface>
 );
 
 const UserMenu = () => {
@@ -148,13 +146,12 @@ const UserMenu = () => {
             </Surface>
 
             {user?.userId && (
-              <Flex
+              <Surface
+                display="flex"
+                variant="divided"
+                padding="sm"
                 align="center"
                 gap={2}
-                px={4}
-                py={2}
-                borderB
-                borderColor="bpim-border"
               >
                 <Flex asChild group align="baseline" gap={1} cursor="pointer">
                   <Link
@@ -162,18 +159,13 @@ const UserMenu = () => {
                     onClick={close}
                   >
                     <Text
+                      hoverTone="primary"
                       textStyle="bodyStrong"
                       tone="default"
-                      transition="colors"
-                      _groupHover={{ color: "bpim-primary" }}
                     >
                       {user.followingCount ?? 0}
                     </Text>
-                    <Text
-                      textStyle="caption"
-                      transition="colors"
-                      _groupHover={{ color: "bpim-text" }}
-                    >
+                    <Text hoverTone="default" textStyle="caption">
                       {t("nav.user.following")}
                     </Text>
                   </Link>
@@ -187,23 +179,18 @@ const UserMenu = () => {
                     onClick={close}
                   >
                     <Text
+                      hoverTone="primary"
                       textStyle="bodyStrong"
                       tone="default"
-                      transition="colors"
-                      _groupHover={{ color: "bpim-primary" }}
                     >
                       {user.followerCount ?? 0}
                     </Text>
-                    <Text
-                      textStyle="caption"
-                      transition="colors"
-                      _groupHover={{ color: "bpim-text" }}
-                    >
+                    <Text hoverTone="default" textStyle="caption">
                       {t("nav.user.followers")}
                     </Text>
                   </Link>
                 </Flex>
-              </Flex>
+              </Surface>
             )}
 
             {view === "accounts" ? (

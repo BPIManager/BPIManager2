@@ -29,6 +29,7 @@ import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
   normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
@@ -128,13 +129,13 @@ export function PatternListRow({
   }
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="sm"
       style={style}
       align="center"
       gap={2}
-      px={3}
-      borderB
-      borderColor="bpim-border"
       textStyle="body"
     >
       <Text w={7} shrink={0} textAlign="right" numeric tone="muted">
@@ -197,7 +198,7 @@ export function PatternListRow({
           <ChartButton onClick={() => onOpenChart(item.pattern)} />
         )}
       </Flex>
-    </Flex>
+    </Surface>
   );
 }
 

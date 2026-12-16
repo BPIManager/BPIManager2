@@ -11,6 +11,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const { t } = useTranslation();
@@ -65,16 +66,15 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
           <Flex direction="col" gap={1.5}>
             <Flex align="center" justify="between">
               <Flex align="center" gap={2} textStyle="body">
-                <Box
+                <TextLink
                   asChild
                   textStyle="strong"
                   tone="default"
                   truncate
                   maxW={30}
-                  _hover={{ underline: true }}
                 >
                   <Link href={`/rivals/${entry.userId}`}>{entry.userName}</Link>
-                </Box>
+                </TextLink>
 
                 {isCurrentlyLosing && (
                   <Box

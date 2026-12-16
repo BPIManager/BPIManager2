@@ -17,6 +17,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const ITEM_CLASS =
   "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
@@ -115,14 +116,14 @@ export default function AnnouncementBell() {
             ) : (
               items.map((a) =>
                 a.linkUrl ? (
-                  <Box
+                  <Surface
+                    variant="ghost"
+                    interactive
                     as="a"
                     key={a.id}
                     href={a.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    transition="colors"
-                    _hover={{ bg: "bpim-overlay/40" }}
                     className={ITEM_CLASS}
                   >
                     <AnnouncementBody
@@ -130,7 +131,7 @@ export default function AnnouncementBell() {
                       locale={locale}
                       showExternalIcon
                     />
-                  </Box>
+                  </Surface>
                 ) : (
                   <div key={a.id} className={ITEM_CLASS}>
                     <AnnouncementBody announcement={a} locale={locale} />

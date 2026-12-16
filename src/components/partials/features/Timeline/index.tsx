@@ -87,8 +87,8 @@ const TimelineContainer = () => {
       <PageContainer>
         <Grid cols={{ base: 1, lg: "[260px_1fr]" }} gap={8} align="start">
           <Box as="aside" position={{ lg: "sticky" }} top={{ lg: 20 }} z={10}>
-            <Flex asChild direction="col" gap={6} p={4}>
-              <DashCard>
+            <Flex asChild direction="col" gap={6}>
+              <DashCard padding="md">
                 <Flex direction="col" gap={1}>
                   <FilterHeader label={t("timeline.version.label")} />
                   <Select value={version} onValueChange={setVersion}>

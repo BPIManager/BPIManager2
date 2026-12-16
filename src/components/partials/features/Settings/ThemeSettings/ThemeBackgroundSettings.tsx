@@ -9,6 +9,7 @@ import {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface Props {
   store: BgSettingsStore;
@@ -57,30 +58,20 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
         </Text>
         <Flex gap={2}>
           {BG_SPEEDS.map((s) => (
-            <Box
+            <Surface
+              padding="sm"
+              selected={speed === s}
+              interactive
               as="button"
               key={s}
               type="button"
               disabled={!enabled}
               onClick={() => store.setSettings({ speed: s })}
-              rounded="lg"
-              border={2}
-              px={3}
-              py={1.5}
               textStyle="bodyStrong"
               tone={speed === s ? "default" : "muted"}
-              transition="colors"
-              duration={200}
-              borderColor={speed === s ? "bpim-primary" : "bpim-border"}
-              bg="bpim-surface"
-              shadow={speed === s ? "[0_0_0_3px]" : undefined}
-              shadowColor={speed === s ? "bpim-primary/20" : undefined}
-              _hover={{
-                borderColor: speed === s ? undefined : "bpim-primary/50",
-              }}
             >
               {t(`settings.theme.bgAnim.speed.${s}`)}
-            </Box>
+            </Surface>
           ))}
         </Flex>
       </Flex>

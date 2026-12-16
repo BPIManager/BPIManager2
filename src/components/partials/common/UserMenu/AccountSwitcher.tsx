@@ -12,6 +12,7 @@ import { RememberedAccount } from "@/types/auth/rememberedAccount";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const PROVIDER_REAUTH: Record<
   RememberedAccount["provider"],
@@ -64,21 +65,21 @@ const AccountSwitcher = ({
 
   return (
     <Flex direction="col" p={1}>
-      <Flex
+      <Surface
+        display="flex"
+        variant="ghost"
+        padding="sm"
+        interactive
         as="button"
         onClick={onBack}
         align="center"
         gap={1}
-        rounded="md"
-        px={3}
-        py={1.5}
         textStyle="bodyStrong"
         tone="muted"
-        _hover={{ bg: "bpim-overlay" }}
       >
         <Box as={ChevronLeft} h={3} w={3} />
         {t("common.back")}
-      </Flex>
+      </Surface>
 
       <Flex maxH={60} direction="col" gap={0.5} overflowY="auto" py={1}>
         {accounts.length === 0 && (
@@ -89,15 +90,15 @@ const AccountSwitcher = ({
         {accounts.map((account) => {
           const isCurrent = account.uid === currentUid;
           return (
-            <Flex
+            <Surface
+              display="flex"
+              variant="ghost"
+              padding="sm"
+              interactive
               key={account.uid}
               group
               align="center"
               gap={1}
-              rounded="md"
-              px={2}
-              py={1.5}
-              _hover={{ bg: "bpim-overlay" }}
             >
               <Flex
                 as="button"
@@ -154,26 +155,26 @@ const AccountSwitcher = ({
               >
                 <Box as={X} h={3} w={3} />
               </Box>
-            </Flex>
+            </Surface>
           );
         })}
       </Flex>
 
-      <Flex
+      <Surface
+        display="flex"
+        variant="ghost"
+        padding="sm"
+        interactive
         as="button"
         onClick={onRequestAddAccount}
         align="center"
         gap={1.5}
-        rounded="md"
-        px={3}
-        py={1.5}
         textStyle="bodyStrong"
         tone="primary"
-        _hover={{ bg: "bpim-primary/10" }}
       >
         <Box as={Plus} h={3} w={3} />
         {t("nav.addAccount")}
-      </Flex>
+      </Surface>
     </Flex>
   );
 };

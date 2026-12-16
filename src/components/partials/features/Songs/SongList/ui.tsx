@@ -60,8 +60,8 @@ export function SongFilterControls({
   onSortClick,
 }: SongFilterControlsProps) {
   return (
-    <Flex asChild direction="col" gap={3} p={4}>
-      <DashCard>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md">
         <Box asChild h={8} textStyle="body" tone="default">
           <Input
             placeholder="楽曲名で検索..."
@@ -101,27 +101,18 @@ export function SongFilterControls({
           </Text>
           <Flex wrap="wrap" gap={1}>
             {SORT_OPTIONS.map((opt) => (
-              <Flex
+              <Surface
+                display="flex"
+                padding="sm"
+                selected={sortKey === opt.value}
+                interactive
                 as="button"
                 key={opt.value}
                 onClick={() => onSortClick(opt.value)}
                 align="center"
                 gap={0.5}
-                rounded
-                px={2}
-                py={0.5}
                 textStyle="label"
                 tone={sortKey === opt.value ? "primary" : "muted"}
-                border
-                transition="colors"
-                bg={sortKey === opt.value ? "bpim-primary/20" : "bpim-overlay"}
-                borderColor={
-                  sortKey === opt.value ? "bpim-primary/40" : "bpim-border"
-                }
-                _hover={{
-                  borderColor:
-                    sortKey === opt.value ? undefined : "bpim-primary/30",
-                }}
               >
                 {opt.label}
                 <SortIcon
@@ -129,7 +120,7 @@ export function SongFilterControls({
                   currentKey={sortKey}
                   dir={sortDir}
                 />
-              </Flex>
+              </Surface>
             ))}
           </Flex>
         </Flex>

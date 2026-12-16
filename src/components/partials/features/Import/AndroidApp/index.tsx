@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
 
@@ -19,20 +20,15 @@ const AndroidAppAccordion = () => {
 
   const steps = [
     <>
-      <Box
-        as="a"
+      <TextLink
+        variant="inline"
         href={ANDROID_APP_URL}
         target="_blank"
         rel="noopener noreferrer"
         tone="primary"
-        underline
-        decorationColor="bpim-primary/30"
-        underlineOffset={4}
-        transition="colors"
-        _hover={{ decorationColor: "bpim-primary" }}
       >
         {t("import.android.step1.linkText")}
-      </Box>
+      </TextLink>
       {t("import.android.step1.suffix")}
     </>,
     <>{t("import.android.step2")}</>,
@@ -79,24 +75,17 @@ const AndroidAppAccordion = () => {
                       <p>{t("import.android.warning.main")}</p>
                       <Text as="p" textStyle="body" tone="muted">
                         {t("import.android.warning.sourcePrefix")}{" "}
-                        <Flex
-                          as="a"
-                          inline
+                        <TextLink
+                          variant="inline"
                           href="https://github.com/BPIManager/BPIM2-Flutter"
                           target="_blank"
                           rel="noopener noreferrer"
                           align="center"
                           gap={0.5}
                           tone="default"
-                          underline
-                          decorationColor="bpim-text/30"
-                          _hover={{
-                            color: "bpim-primary",
-                            decorationColor: "bpim-primary",
-                          }}
                         >
                           GitHub <Box as={ExternalLink} h={3} w={3} />
-                        </Flex>{" "}
+                        </TextLink>{" "}
                         {t("import.android.warning.sourceSuffix")}
                       </Text>
                     </Flex>

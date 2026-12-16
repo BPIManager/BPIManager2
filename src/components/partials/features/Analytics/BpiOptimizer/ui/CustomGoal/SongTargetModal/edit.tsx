@@ -19,6 +19,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface SongEditStepProps {
   selectedSong: SongSearchResult;
@@ -52,7 +53,8 @@ export const SongEditStep = ({
 }: SongEditStepProps) => {
   return (
     <Flex minW={0} direction="col" gap={4}>
-      <Flex
+      <TextLink
+        variant="quiet"
         as="button"
         onClick={() => setSelectedSong(null)}
         align="center"
@@ -60,11 +62,10 @@ export const SongEditStep = ({
         self="start"
         textStyle="body"
         tone="muted"
-        _hover={{ color: "bpim-text" }}
       >
         <Box as={ArrowLeft} h={3.5} w={3.5} />
         {t("optimizer.customGoal.changeSong")}
-      </Flex>
+      </TextLink>
 
       <Surface display="flex" padding="md" minW={0} direction="col" gap={1}>
         <Flex minW={0} align="center" gap={2}>

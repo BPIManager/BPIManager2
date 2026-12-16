@@ -64,8 +64,8 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
           </Text>
         </Notice>
         {steps.length > 0 && (
-          <Flex asChild p={4} direction="col" gap={3}>
-            <DashCard>
+          <Flex asChild direction="col" gap={3}>
+            <DashCard padding="md">
               <Text as="p" textStyle="bodyStrong" tone="muted">
                 {t("optimizer.summary.partialRoute")}
               </Text>
@@ -119,8 +119,8 @@ const OptimizationSummary = ({ result }: OptimizationSummaryProps) => {
           </Notice>
         </Box>
       )}
-      <Flex asChild p={4} direction="col" gap={4}>
-        <DashCard>
+      <Flex asChild direction="col" gap={4}>
+        <DashCard padding="md">
           <Flex align="center" gap={2} wrap="wrap">
             <BpiChip bpi={currentTotalBpi} />
             <Box as={ArrowRight} h={4} w={4} tone="muted" shrink={0} />

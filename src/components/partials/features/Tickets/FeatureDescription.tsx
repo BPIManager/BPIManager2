@@ -12,6 +12,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const METHOD_URL = {
   ja: "https://github.com/BPIManager/BPIM-lane-ticket/blob/master/README-ja.md",
@@ -111,9 +112,7 @@ function TicketFeatureDescription() {
             </Text>
           </Flex>
           <LabeledList items={readingItems} />
-          <Flex
-            as="a"
-            inline
+          <TextLink
             href={locale === "ja" ? METHOD_URL.ja : METHOD_URL.other}
             target="_blank"
             rel="noopener noreferrer"
@@ -122,11 +121,10 @@ function TicketFeatureDescription() {
             self="start"
             textStyle="body"
             tone="primary"
-            _hover={{ underline: true }}
           >
             {t("tickets.feature.methodLink")}
             <Box as={ExternalLink} h={3} w={3} aria-hidden />
-          </Flex>
+          </TextLink>
         </Flex>
 
         <Flex direction="col" gap={3}>

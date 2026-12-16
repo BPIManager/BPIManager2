@@ -16,7 +16,7 @@ import { useForceUnfollow } from "@/hooks/users/useForceUnfollow";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { UserRelationship } from "@/types/users/profile";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /**
  * 「強制フォロー解除」の三点メニュー。相手が自分をフォローしている場合のみ表示する（解除対象の follows が無ければ出さない）。
@@ -77,18 +77,18 @@ const ForceUnfollowMenu = ({
           p={1}
         >
           <PopoverContent align="end">
-            <Flex
+            <Surface
+              display="flex"
+              variant="ghost"
+              padding="sm"
+              interactive
               as="button"
               w="full"
               align="center"
               gap={2}
-              rounded="md"
-              px={3}
-              py={2}
               textAlign="left"
               textStyle="lead"
               tone="danger"
-              _hover={{ bg: "bpim-overlay" }}
               onClick={() => {
                 setIsPopoverOpen(false);
                 setIsConfirmOpen(true);
@@ -96,7 +96,7 @@ const ForceUnfollowMenu = ({
             >
               <Box as={UserX} h={4} w={4} />
               {t("follow.forceUnfollow.action")}
-            </Flex>
+            </Surface>
           </PopoverContent>
         </Box>
       </Popover>

@@ -20,8 +20,8 @@ export default function VideoAnalysisStatsUi() {
   const consent = useStatsConsent();
   // id は、動画分析の画面の「設定で変更」から、この欄へ飛ぶのに使う
   return (
-    <Flex asChild scrollMt={20} direction="col" gap={4} p={6}>
-      <DashCard as="section" id="video-analysis-stats">
+    <Flex asChild scrollMt={20} direction="col" gap={4}>
+      <DashCard padding="lg" as="section" id="video-analysis-stats">
         <Flex
           direction={{ base: "col", md: "row" }}
           gap={4}

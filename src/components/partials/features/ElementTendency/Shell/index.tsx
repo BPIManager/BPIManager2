@@ -41,8 +41,8 @@ function TendencyShell({
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <Flex asChild direction="col" gap={4} p={{ base: 4, md: 6 }}>
-        <DashCard as="section">
+      <Flex asChild direction="col" gap={4}>
+        <DashCard padding="lg" as="section">
           <Text as="h1" textStyle="heading" tone="default">
             {title}
           </Text>

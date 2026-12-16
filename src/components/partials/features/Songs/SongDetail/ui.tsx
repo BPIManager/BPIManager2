@@ -39,12 +39,11 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
   return (
     <Flex
       asChild
-      p={4}
       direction={{ base: "col", sm: "row" }}
       gap={4}
       align={{ sm: "start" }}
     >
-      <DashCard>
+      <DashCard padding="md">
         <Flex flex={1} direction="col" gap={3}>
           <Flex direction="col" gap={1.5}>
             <Text as="p" textStyle="title" tone="default">

@@ -21,6 +21,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -229,12 +230,11 @@ const DonationSection = () => {
                         {label}
                       </Text>
                       <Box
+                        hoverTone="primary"
                         as={Copy}
                         h={3}
                         w={3}
                         tone="muted"
-                        transition="colors"
-                        _groupHover={{ color: "bpim-primary" }}
                       />
                     </Flex>
                     <Text as="p" wordBreak="all" tone="default">
@@ -249,18 +249,17 @@ const DonationSection = () => {
               <Flex direction="col" gap={4}>
                 <Flex align="center" gap={2} textStyle="heading" tone="default">
                   <Box as={Gift} h={4} w={4} tone="primary" />
-                  <Flex
-                    as="a"
+                  <TextLink
+                    variant="inline"
                     href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
                     target="_blank"
                     rel="noopener noreferrer"
                     align="center"
                     gap={1}
-                    underline
                   >
                     {t("support.amazonGift")}
                     <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
-                  </Flex>
+                  </TextLink>
                 </Flex>
                 <Surface
                   variant="sunken"
@@ -282,12 +281,11 @@ const DonationSection = () => {
                       {t("support.toAddress")}
                     </Text>
                     <Box
+                      hoverTone="primary"
                       as={Copy}
                       h={3}
                       w={3}
                       tone="muted"
-                      transition="colors"
-                      _groupHover={{ color: "bpim-primary" }}
                     />
                   </Flex>
                   <Text as="p" textStyle="heading" tone="default">
@@ -305,8 +303,7 @@ const DonationSection = () => {
                   {t("support.roleDesc")}
                 </Text>
                 <Flex wrap="wrap" gap={4}>
-                  <Flex
-                    as="a"
+                  <TextLink
                     href="https://forms.gle/VfMJpFrKfSJqRYLA8"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -314,36 +311,31 @@ const DonationSection = () => {
                     gap={1.5}
                     textStyle="bodyStrong"
                     tone="primary"
-                    _hover={{ underline: true }}
                   >
                     <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
-                  </Flex>
-                  <Flex
-                    as="a"
+                  </TextLink>
+                  <TextLink
                     href="https://twitter.com/BPIManager"
                     target="_blank"
                     align="center"
                     gap={1.5}
                     textStyle="bodyStrong"
                     tone="primary"
-                    _hover={{ underline: true }}
                   >
                     <Box asChild h={3} w={3}>
                       <XIcon />
                     </Box>{" "}
                     @BPIManager
-                  </Flex>
-                  <Flex
-                    as="a"
+                  </TextLink>
+                  <TextLink
                     href="mailto:msqkn310+bpim@gmail.com"
                     align="center"
                     gap={1.5}
                     textStyle="bodyStrong"
                     tone="primary"
-                    _hover={{ underline: true }}
                   >
                     <Box as={Mail} h={3} w={3} /> Email
-                  </Flex>
+                  </TextLink>
                 </Flex>
               </Notice>
             </Flex>

@@ -290,7 +290,7 @@ const LogsDetailContent = ({
             )}
           </Flex>
 
-          <Box asChild mt={0} py={6} _focusVisible={{ outline: "none" }}>
+          <Box asChild py={6}>
             <TabsContent value="summary">
               <Flex direction="col" gap={4}>
                 <Flex
@@ -389,7 +389,7 @@ const LogsDetailContent = ({
             </TabsContent>
           </Box>
 
-          <Box asChild mt={4} p={0} _focusVisible={{ outline: "none" }}>
+          <Box asChild mt={4}>
             <TabsContent value="songs">
               <BatchSongsTable
                 songs={details.songs}
@@ -402,7 +402,7 @@ const LogsDetailContent = ({
           </Box>
 
           {showPerformanceTab && (
-            <Box asChild mt={0} py={6} _focusVisible={{ outline: "none" }}>
+            <Box asChild py={6}>
               <TabsContent value="performance">
                 <PerformanceTab
                   userId={userId}

@@ -23,6 +23,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface RankInfo {
   label: string;
@@ -150,16 +151,16 @@ const SongDetailModalView = ({
             >
               EX Score
               {edit.canEdit && !edit.isEditing && (
-                <Box
+                <TextLink
+                  variant="quiet"
                   as="button"
                   type="button"
                   onClick={edit.onStartEditing}
                   tone="muted"
-                  _hover={{ color: "bpim-primary" }}
                   aria-label={t("songDetail.editExScore")}
                 >
                   <Box as={PencilIcon} h={3} w={3} />
-                </Box>
+                </TextLink>
               )}
             </Flex>
             {edit.isEditing ? (
@@ -184,11 +185,11 @@ const SongDetailModalView = ({
               </Box>
             ) : (
               <Text
+                hoverTone={edit.canEdit ? "primary" : undefined}
                 textStyle="title"
                 numeric
                 tone="default"
                 cursor={edit.canEdit ? "pointer" : undefined}
-                _hover={{ color: edit.canEdit ? "bpim-primary" : undefined }}
                 onClick={edit.onStartEditing}
               >
                 {displayEx}
@@ -276,56 +277,48 @@ const SongDetailModalView = ({
             </AppTabsList>
 
             {displaySong && (
-              <Box asChild mt={0} outline="none">
-                <TabsContent value="stats">
-                  <StatsTab
-                    song={displaySong}
-                    compare={
-                      compareTargets.length > 0
-                        ? {
-                            myEx: compare ? compare.myEx : song.exScore,
-                            targets: compareTargets,
-                          }
-                        : undefined
-                    }
-                  />
-                </TabsContent>
-              </Box>
+              <TabsContent value="stats">
+                <StatsTab
+                  song={displaySong}
+                  compare={
+                    compareTargets.length > 0
+                      ? {
+                          myEx: compare ? compare.myEx : song.exScore,
+                          targets: compareTargets,
+                        }
+                      : undefined
+                  }
+                />
+              </TabsContent>
             )}
 
-            <Box asChild mt={0} outline="none">
-              <TabsContent value="history">
-                <SongHistoryPanel
-                  songId={song.songId}
-                  maxScore={song.notes * 2}
-                  notes={fullSong ? undefined : song.notes}
-                  subjectUser={subjectUser}
-                />
-              </TabsContent>
-            </Box>
+            <TabsContent value="history">
+              <SongHistoryPanel
+                songId={song.songId}
+                maxScore={song.notes * 2}
+                notes={fullSong ? undefined : song.notes}
+                subjectUser={subjectUser}
+              />
+            </TabsContent>
 
-            <Box asChild mt={0} outline="none">
-              <TabsContent value="rivals">
-                <RivalsRanking
-                  song={song}
-                  highlightUserId={subjectUser?.userId}
-                  scoreOwnerId={scoreOwnerId}
-                  compareTargets={rankingTargets}
-                />
-              </TabsContent>
-            </Box>
+            <TabsContent value="rivals">
+              <RivalsRanking
+                song={song}
+                highlightUserId={subjectUser?.userId}
+                scoreOwnerId={scoreOwnerId}
+                compareTargets={rankingTargets}
+              />
+            </TabsContent>
 
             {tabs.some((t) => t.value === "song") && (
-              <Box asChild mt={0} outline="none">
-                <TabsContent value="song">
-                  <SongTab
-                    song={song}
-                    version={version}
-                    owner={predictionOwner}
-                    exScore={displayEx || null}
-                  />
-                </TabsContent>
-              </Box>
+              <TabsContent value="song">
+                <SongTab
+                  song={song}
+                  version={version}
+                  owner={predictionOwner}
+                  exScore={displayEx || null}
+                />
+              </TabsContent>
             )}
           </Tabs>
         </Box>

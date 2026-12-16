@@ -13,6 +13,7 @@ import { WIDGET_PREVIEWS } from "./widgetPreviews";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export function ColsPreview({ cols }: { cols: 1 | 2 }) {
   return (
@@ -133,12 +134,11 @@ export function WidgetRow({
         </Flex>
       )}
 
-      <Box
+      <TextLink
+        variant="quiet"
         as="button"
         onClick={onToggleVisible}
         tone="muted"
-        transition="colors"
-        _hover={{ color: "bpim-text" }}
         aria-label={
           widget.visible
             ? t("dashboard.layoutSettings.hideAria")
@@ -150,7 +150,7 @@ export function WidgetRow({
         ) : (
           <Box as={EyeOff} h={4} w={4} />
         )}
-      </Box>
+      </TextLink>
     </Flex>
   );
 }

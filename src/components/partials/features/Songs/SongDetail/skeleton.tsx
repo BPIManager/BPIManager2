@@ -10,12 +10,11 @@ function SongDetailSkeleton() {
     <Flex direction="col" gap={4}>
       <Flex
         asChild
-        p={4}
         direction={{ base: "col", sm: "row" }}
         gap={4}
         align={{ sm: "start" }}
       >
-        <DashCard>
+        <DashCard padding="md">
           <Flex flex={1} direction="col" gap={3}>
             <Flex direction="col" gap={2}>
               <Box asChild h={6} w={56}>

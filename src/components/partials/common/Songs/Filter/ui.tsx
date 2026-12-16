@@ -368,12 +368,7 @@ const SongFilterBar = ({
                     })
                   }
                 />
-                <Text
-                  textStyle="bodyStrong"
-                  tone="default"
-                  transition="colors"
-                  _groupHover={{ color: "bpim-text" }}
-                >
+                <Text hoverTone="default" textStyle="bodyStrong" tone="default">
                   {t("filter.myPlayed")}
                 </Text>
               </Flex>
@@ -386,12 +381,7 @@ const SongFilterBar = ({
                     })
                   }
                 />
-                <Text
-                  textStyle="bodyStrong"
-                  tone="default"
-                  transition="colors"
-                  _groupHover={{ color: "bpim-text" }}
-                >
+                <Text hoverTone="default" textStyle="bodyStrong" tone="default">
                   {t("filter.rivalPlayed")}
                 </Text>
               </Flex>

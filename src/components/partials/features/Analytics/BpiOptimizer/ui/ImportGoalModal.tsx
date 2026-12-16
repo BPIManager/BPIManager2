@@ -11,6 +11,7 @@ import {
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({
@@ -77,7 +78,7 @@ const ImportGoalModal = ({
             onClick={handleImport}
             disabled={!reportId.trim() || isLoading}
           >
-            {isLoading && <Box as={CircleDashed} h={4} w={4} animate="spin" />}
+            {isLoading && <InlineSpinner icon={CircleDashed} />}
             {t("optimizer.import.submit")}
           </Button>
         </>

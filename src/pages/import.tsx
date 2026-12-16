@@ -16,9 +16,9 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import { detectCsvType, type CsvType } from "@/utils/csv/detect";
 import TowerImportSuccessModal from "@/components/partials/features/Import/TowerSuccessModal/ui";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 /** 誤って旧バージョンCSVを取り込んでしまった場合の削除方法を案内するツイート */
 const LEGACY_IMPORT_DELETE_GUIDE_URL =
@@ -136,16 +136,14 @@ export default function ImportPage() {
             </p>
             <Text as="p" tone="muted">
               {t("import.legacyConfirm.deleteHintPrefix")}
-              <Box
-                as="a"
+              <TextLink
                 href={LEGACY_IMPORT_DELETE_GUIDE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 tone="primary"
-                _hover={{ underline: true }}
               >
                 {t("import.legacyConfirm.deleteHintLinkText")}
-              </Box>
+              </TextLink>
               {t("import.legacyConfirm.deleteHintSuffix")}
             </Text>
           </Flex>

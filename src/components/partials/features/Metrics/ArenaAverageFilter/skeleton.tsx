@@ -14,7 +14,7 @@ const ArenaAverageFilterSkeleton = () => (
         <Box asChild h={3} w={16}>
           <Skeleton />
         </Box>
-        <Box asChild h={9} w="full" rounded="md">
+        <Box asChild h={9} w="full">
           <Skeleton />
         </Box>
       </Flex>
@@ -24,16 +24,16 @@ const ArenaAverageFilterSkeleton = () => (
         </Box>
         <Flex h={9} align="center" gap={8}>
           <Flex align="center" gap={2}>
-            <Box asChild h={4} w={4} rounded="full">
-              <Skeleton />
+            <Box asChild h={4} w={4}>
+              <Skeleton shape="circle" />
             </Box>
             <Box asChild h={4} w={8}>
               <Skeleton />
             </Box>
           </Flex>
           <Flex align="center" gap={2}>
-            <Box asChild h={4} w={4} rounded="full">
-              <Skeleton />
+            <Box asChild h={4} w={4}>
+              <Skeleton shape="circle" />
             </Box>
             <Box asChild h={4} w={8}>
               <Skeleton />

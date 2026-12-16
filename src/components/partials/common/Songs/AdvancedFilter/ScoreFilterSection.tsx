@@ -18,6 +18,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -70,19 +71,18 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
     <Flex as="section" direction="col" gap={3}>
       <Flex align="center" gap={3}>
         <SectionTitle>{t("filter.scoreCondition")}</SectionTitle>
-        <Flex
+        <TextLink
+          variant="quiet"
           as="button"
           onClick={add}
           align="center"
           gap={1}
           textStyle="label"
           tone="primary"
-          transition="colors"
-          _hover={{ color: "bpim-primary/70" }}
         >
           <Box as={Plus} h={3} w={3} />
           {t("filter.scoreConditionAdd")}
-        </Flex>
+        </TextLink>
       </Flex>
 
       {filters.length > 0 && (
@@ -180,15 +180,14 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                 </SelectContent>
               </Select>
 
-              <Box
+              <TextLink
+                variant="quiet"
                 as="button"
                 onClick={() => remove(f.id)}
                 tone="muted"
-                transition="colors"
-                _hover={{ color: "red-400" }}
               >
                 <Box as={X} h={4} w={4} />
-              </Box>
+              </TextLink>
             </Flex>
           ))}
         </Flex>

@@ -11,6 +11,7 @@ import type { PendingFollowRequest } from "@/hooks/users/useFollowRequests";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const NotificationRequestItem = ({
   request,
@@ -39,13 +40,12 @@ const NotificationRequestItem = ({
   };
 
   return (
-    <Flex
+    <Surface
+      display="flex"
+      variant="divided"
+      padding="md"
       align="center"
       gap={3}
-      borderB
-      borderColor="bpim-border"
-      p={3}
-      _last={{ borderB: 0 }}
     >
       <Box asChild h={9} w={9}>
         <Avatar frame="bordered">
@@ -98,7 +98,7 @@ const NotificationRequestItem = ({
           </Box>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

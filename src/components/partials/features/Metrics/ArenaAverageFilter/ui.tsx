@@ -22,6 +22,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -119,7 +120,7 @@ const ArenaAverageFilter = ({
               <RadioGroup value={level} onValueChange={onLevelChange}>
                 {["11", "12"].map((lv) => (
                   <Flex key={lv} align="center" gap={2}>
-                    <Box asChild borderColor="bpim-primary" tone="default">
+                    <Box asChild tone="default">
                       <RadioGroupItem value={lv} id={`lv-${lv}`} />
                     </Box>
                     <Box
@@ -226,19 +227,18 @@ const DetailFilterSection = ({
         <Text textStyle="label" tone="muted">
           {t("arenaAvg.filter.label")}
         </Text>
-        <Flex
+        <TextLink
+          variant="quiet"
           as="button"
           onClick={addFilter}
           align="center"
           gap={1}
           textStyle="label"
           tone="primary"
-          transition="colors"
-          _hover={{ color: "bpim-primary/70" }}
         >
           <Box as={Plus} h={3} w={3} />
           {t("filter.scoreConditionAdd")}
-        </Flex>
+        </TextLink>
       </Flex>
 
       {detailFilters.length > 0 && (
@@ -284,12 +284,7 @@ const DisplayMetricToggle = ({
           >
             {DISPLAY_METRICS.map((opt) => (
               <Flex key={opt.value} align="center" gap={1.5} shrink={0}>
-                <Box asChild borderColor="bpim-primary">
-                  <RadioGroupItem
-                    value={opt.value}
-                    id={`metric-${opt.value}`}
-                  />
-                </Box>
+                <RadioGroupItem value={opt.value} id={`metric-${opt.value}`} />
                 <Box
                   asChild
                   cursor="pointer"
@@ -421,15 +416,9 @@ const DetailFilterRow = ({
         </SelectContent>
       </Select>
 
-      <Box
-        as="button"
-        onClick={onRemove}
-        tone="muted"
-        transition="colors"
-        _hover={{ color: "red-400" }}
-      >
+      <TextLink variant="quiet" as="button" onClick={onRemove} tone="muted">
         <Box as={X} h={4} w={4} />
-      </Box>
+      </TextLink>
     </Flex>
   );
 };

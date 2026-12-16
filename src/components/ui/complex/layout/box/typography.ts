@@ -39,6 +39,13 @@ export const TONES = {
   onAccent: "text-white",
 } as const;
 
+/** 触れたとき（自分か、group の親に触れたとき）の文字色 */
+export const HOVER_TONES = {
+  default: "hover:text-bpim-text group-hover:text-bpim-text",
+  primary: "hover:text-bpim-primary group-hover:text-bpim-primary",
+  danger: "hover:text-bpim-danger group-hover:text-bpim-danger",
+} as const;
+
 export type TextStyle = keyof typeof TEXT_STYLES;
 export type Tone = keyof typeof TONES;
 
@@ -51,6 +58,8 @@ export interface TypographyProps {
   numeric?: boolean;
   /** 複数行の文の行間 */
   prose?: boolean;
+  /** 触れたときの文字色（押せる行・カードの中の文字） */
+  hoverTone?: keyof typeof HOVER_TONES;
 }
 
 /**
@@ -60,12 +69,13 @@ export interface TypographyProps {
 export function resolveTypography<P extends TypographyProps>(
   props: P,
 ): { className: string; rest: Omit<P, keyof TypographyProps> } {
-  const { textStyle, tone, numeric, prose, ...rest } = props;
+  const { textStyle, tone, numeric, prose, hoverTone, ...rest } = props;
   const classes = [
     textStyle && TEXT_STYLES[textStyle],
     tone && TONES[tone],
     numeric && "font-mono tabular-nums",
     prose && "leading-relaxed",
+    hoverTone && `transition-colors ${HOVER_TONES[hoverTone]}`,
   ].filter(Boolean);
   return { className: classes.join(" "), rest };
 }

@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
-import { Loader2 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Progress, Stage } from "@/types/videoAnalysis/playback";
 import ProgressView from "../ProgressView";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 const STEPS = [
   "layout",
@@ -37,8 +36,8 @@ export default function StageProgress({
   const { t } = useTranslation();
   const current = STEPS.findIndex((s) => s === stage);
   return (
-    <Flex asChild direction="col" gap={6} p={{ base: 4, sm: 6 }}>
-      <DashCard as="section" aria-live="polite">
+    <Flex asChild direction="col" gap={6}>
+      <DashCard padding="lg" as="section" aria-live="polite">
         <Flex minW={0} align="baseline" justify="between" gap={4}>
           <Text as="h2" minW={0} truncate textStyle="title">
             {fileName}
@@ -85,11 +84,7 @@ export default function StageProgress({
         {children ?? (
           <Flex direction="col" gap={4}>
             <Flex as="p" align="center" gap={2} textStyle="heading">
-              <Box
-                as={Loader2}
-                h={4}
-                w={4}
-                animate="spin"
+              <InlineSpinner
                 tone="primary"
                 _motionReduce={{ animate: "none" }}
                 aria-hidden

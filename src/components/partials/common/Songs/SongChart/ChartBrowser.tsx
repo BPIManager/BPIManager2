@@ -159,8 +159,8 @@ function ChartBrowser({
   return (
     <Flex direction="col" gap={4}>
       {elements ? (
-        <Flex asChild direction="col" gap={3} p={4}>
-          <DashCard as="section">
+        <Flex asChild direction="col" gap={3}>
+          <DashCard padding="md" as="section">
             <MainElements summary={elements.summary} />
             <ElementGraph
               elements={elements}

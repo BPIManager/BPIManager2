@@ -87,7 +87,7 @@ export default function FollowPage({
               ]}
             />
 
-            <Flex asChild mt={0} direction="col" gap={4} outline="none">
+            <Flex asChild direction="col" gap={4}>
               <TabsContent value={type}>
                 {isOwnPrivateFollowers && (
                   // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す

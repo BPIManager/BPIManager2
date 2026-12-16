@@ -35,6 +35,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 interface SocialProvider {
   providerId: string;
@@ -298,34 +299,22 @@ function LinkedAccountsList() {
             {t("settings.linked.security.body")}
           </Text>
           <Flex wrap="wrap" gapX={4} gapY={1} textStyle="body">
-            <Box
-              asChild
-              underline
-              underlineOffset={2}
-              tone="muted"
-              _hover={{ color: "bpim-text" }}
-            >
+            <TextLink variant="inline" asChild tone="muted">
               <Link
                 href="https://app.notion.com/p/3289989ca87a80dd9a57de3c63c71e50"
                 target="_blank"
               >
                 {t("settings.linked.security.terms")}
               </Link>
-            </Box>
-            <Box
-              asChild
-              underline
-              underlineOffset={2}
-              tone="muted"
-              _hover={{ color: "bpim-text" }}
-            >
+            </TextLink>
+            <TextLink variant="inline" asChild tone="muted">
               <Link
                 href="https://app.notion.com/p/3289989ca87a80b9b020edb6cb664261"
                 target="_blank"
               >
                 {t("settings.linked.security.privacy")}
               </Link>
-            </Box>
+            </TextLink>
           </Flex>
         </Surface>
       </Flex>

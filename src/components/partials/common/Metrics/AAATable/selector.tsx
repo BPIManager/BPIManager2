@@ -24,6 +24,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 function useDistToGoalDraft(
   maxDiffFilter: number | undefined,
@@ -137,7 +138,7 @@ const AAATableFilter = ({
           >
             {[11, 12].map((lv) => (
               <Flex key={lv} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" tone="default">
+                <Box asChild tone="default">
                   <RadioGroupItem value={lv.toString()} id={`level-${lv}`} />
                 </Box>
                 <Box
@@ -187,7 +188,7 @@ const AAATableFilter = ({
                   { id: "custom", label: t("aaa.filter.goal.custom") },
                 ].map((g) => (
                   <Flex key={g.id} align="center" gap={1.5}>
-                    <Box asChild borderColor="bpim-primary" tone="default">
+                    <Box asChild tone="default">
                       <RadioGroupItem value={g.id} id={`goal-${g.id}`} />
                     </Box>
                     <Box
@@ -254,7 +255,7 @@ const AAATableFilter = ({
               { id: "self", label: t("aaa.filter.grouping.myScore") },
             ].map((m) => (
               <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" tone="default">
+                <Box asChild tone="default">
                   <RadioGroupItem value={m.id} id={`mode-${m.id}`} />
                 </Box>
                 <Box
@@ -326,15 +327,13 @@ const AAATableFilter = ({
               />
             </Box>
             {isPending && (
-              <Box
-                as={Loader}
+              <InlineSpinner
+                icon={Loader}
+                size="xs"
                 position="absolute"
                 right={1.5}
                 top="1/2"
-                h={3}
-                w={3}
                 translateY="-1/2"
-                animate="spin"
                 tone="muted"
               />
             )}
@@ -359,7 +358,7 @@ const AAATableFilter = ({
               { id: "exScore", label: t("sort.exScore") },
             ].map((m) => (
               <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild borderColor="bpim-primary" tone="default">
+                <Box asChild tone="default">
                   <RadioGroupItem value={m.id} id={`card-${m.id}`} />
                 </Box>
                 <Box

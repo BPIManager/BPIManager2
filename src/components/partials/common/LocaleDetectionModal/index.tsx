@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const DISMISSED_KEY = "bpim2-locale-modal-dismissed";
 
@@ -87,17 +88,16 @@ function LocaleDetectionModal() {
         ))}
       </Flex>
 
-      <Box
+      <TextLink
+        variant="quiet"
         as="button"
         onClick={handleDismiss}
         textAlign="center"
         textStyle="body"
         tone="muted"
-        transition="colors"
-        _hover={{ color: "bpim-text" }}
       >
         {t("common.close")} / {t("settings.language.desc")}
-      </Box>
+      </TextLink>
     </ResponsiveSheet>
   );
 }

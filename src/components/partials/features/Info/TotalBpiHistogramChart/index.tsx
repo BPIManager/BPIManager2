@@ -67,13 +67,7 @@ function TotalBpiHistogramChart({
                     })}
                   </Text>
                   <Select value={version} onValueChange={setVersion}>
-                    <Box
-                      asChild
-                      h={7}
-                      w={28}
-                      textStyle="body"
-                      _hover={{ bg: "bpim-overlay" }}
-                    >
+                    <Box asChild h={7} w={28} textStyle="body">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>

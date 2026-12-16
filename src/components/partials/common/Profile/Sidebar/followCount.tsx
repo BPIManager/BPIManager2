@@ -33,12 +33,7 @@ const FollowStats = ({
           <Text textStyle="title" numeric tone="default">
             {follows.following}
           </Text>
-          <Text
-            textStyle="bodyStrong"
-            tone="muted"
-            transition="colors"
-            _groupHover={{ color: "bpim-text" }}
-          >
+          <Text hoverTone="default" textStyle="bodyStrong" tone="muted">
             {t("profile.follow.following")}
           </Text>
         </Link>
@@ -56,12 +51,7 @@ const FollowStats = ({
           <Text textStyle="title" numeric tone="default">
             {follows.followers}
           </Text>
-          <Text
-            textStyle="bodyStrong"
-            tone="muted"
-            transition="colors"
-            _groupHover={{ color: "bpim-text" }}
-          >
+          <Text hoverTone="default" textStyle="bodyStrong" tone="muted">
             {t("profile.follow.followers")}
           </Text>
         </Link>

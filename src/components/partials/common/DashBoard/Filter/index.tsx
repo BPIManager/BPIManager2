@@ -49,13 +49,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
             VERSION
           </Text>
           <Select value={version} onValueChange={(val) => setVersion(val)}>
-            <Box
-              asChild
-              h={8}
-              w="full"
-              textStyle="body"
-              _hover={{ bg: "bpim-overlay" }}
-            >
+            <Box asChild h={8} w="full" textStyle="body">
               <SelectTrigger>
                 <SelectValue placeholder="Select version" />
               </SelectTrigger>
@@ -86,13 +80,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
                 setCompareVersion(val === "_none" ? "" : val)
               }
             >
-              <Box
-                asChild
-                h={8}
-                w="full"
-                textStyle="body"
-                _hover={{ bg: "bpim-overlay" }}
-              >
+              <Box asChild h={8} w="full" textStyle="body">
                 <SelectTrigger>
                   <SelectValue placeholder={t("dashboard.filter.noCompare")} />
                 </SelectTrigger>

@@ -40,39 +40,32 @@ export const KindCard = ({
   hasNext,
   onClick,
 }: KindCardProps) => (
-  <Flex
+  <Surface
+    display="flex"
+    padding="lg"
+    selected={selected}
+    interactive
     as="button"
     onClick={onClick}
     w="full"
     align="center"
     gap={4}
-    rounded="xl"
-    border={2}
-    p={4}
     textAlign="left"
-    transition="all"
-    duration={200}
-    borderColor={selected ? "bpim-primary" : "bpim-border"}
-    bg="bpim-surface"
-    shadow={selected ? "[0_0_0_3px]" : undefined}
-    shadowColor={selected ? "bpim-primary/20" : undefined}
-    _hover={{ borderColor: selected ? undefined : "bpim-primary/50" }}
   >
-    <Flex
+    <Surface
+      display="flex"
+      variant="sunken"
+      selected={selected}
       h={10}
       w={10}
       shrink={0}
       align="center"
       justify="center"
-      rounded="lg"
-      border
-      borderColor={selected ? "bpim-primary" : "bpim-border"}
-      bg={selected ? "bpim-primary/10" : "bpim-bg"}
     >
       <Box asChild h={5} w={5} tone={selected ? "primary" : "muted"}>
         <Icon />
       </Box>
-    </Flex>
+    </Surface>
     <Flex direction="col" gap={0.5} flex={1} minW={0}>
       <Text as="p" textStyle="heading" tone="default">
         {label}
@@ -86,7 +79,7 @@ export const KindCard = ({
     ) : (
       selected && <Box as={Check} h={4} w={4} shrink={0} tone="primary" />
     )}
-  </Flex>
+  </Surface>
 );
 
 // KindStep: 目標種別カードの一覧
@@ -227,32 +220,23 @@ export const ArenaRankStep = ({
 }) => (
   <Flex direction="col" gap={2}>
     {ARENA_RANKS.map((r) => (
-      <Flex
+      <Surface
+        display="flex"
+        padding="lg"
+        selected={selected === r.id}
+        interactive
         as="button"
         key={r.id}
         onClick={() => onSelect(r.id)}
         align="center"
         justify="between"
-        rounded="xl"
-        border={2}
-        px={4}
-        py={3}
         textAlign="left"
-        transition="all"
-        borderColor={selected === r.id ? "bpim-primary" : "bpim-border"}
-        bg="bpim-surface"
-        shadow={selected === r.id ? "[0_0_0_3px]" : undefined}
-        shadowColor={selected === r.id ? "bpim-primary/20" : undefined}
-        _hover={{
-          scale: "[1.01]",
-          borderColor: selected === r.id ? undefined : "bpim-primary/50",
-        }}
       >
         <Text textStyle="heading" tone="default">
           {r.label}
         </Text>
         <Box as={ChevronRight} h={4} w={4} tone="muted" />
-      </Flex>
+      </Surface>
     ))}
   </Flex>
 );
@@ -281,26 +265,17 @@ export const SelfVersionPickStep = ({
         </Flex>
       ) : (
         PAST_VERSIONS.map((v) => (
-          <Flex
+          <Surface
+            display="flex"
+            padding="lg"
+            selected={selected === v.num}
+            interactive
             as="button"
             key={v.num}
             onClick={() => onSelect(v.num, v.title)}
             align="center"
             justify="between"
-            rounded="xl"
-            border={2}
-            px={4}
-            py={3}
             textAlign="left"
-            transition="all"
-            borderColor={selected === v.num ? "bpim-primary" : "bpim-border"}
-            bg="bpim-surface"
-            shadow={selected === v.num ? "[0_0_0_3px]" : undefined}
-            shadowColor={selected === v.num ? "bpim-primary/20" : undefined}
-            _hover={{
-              scale: "[1.01]",
-              borderColor: selected === v.num ? undefined : "bpim-primary/50",
-            }}
           >
             <div>
               <Text textStyle="heading" tone="default">
@@ -310,7 +285,7 @@ export const SelfVersionPickStep = ({
             {selected === v.num && (
               <Box as={Check} h={4} w={4} tone="primary" shrink={0} />
             )}
-          </Flex>
+          </Surface>
         ))
       )}
     </Flex>

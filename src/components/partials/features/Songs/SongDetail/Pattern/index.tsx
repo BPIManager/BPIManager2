@@ -190,8 +190,8 @@ function PatternTab({
         </Notice>
       </Box>
 
-      <Flex asChild direction="col" gap={3} p={4}>
-        <DashCard as="section">
+      <Flex asChild direction="col" gap={3}>
+        <DashCard padding="md" as="section">
           <Flex direction="col" gap={2}>
             <Text as="h3" textStyle="heading" tone="default">
               オプション

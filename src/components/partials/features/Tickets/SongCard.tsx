@@ -76,8 +76,8 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
   );
 
   return (
-    <Flex asChild p={4} direction="col" gap={3}>
-      <DashCard>
+    <Flex asChild direction="col" gap={3}>
+      <DashCard padding="md">
         <Flex align="start" justify="between" gap={2}>
           <Flex direction="col" gap={1} minW={0}>
             <Flex align="center" gap={2} wrap="wrap">

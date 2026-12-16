@@ -13,8 +13,8 @@ interface StepCardProps {
 
 /** インポート画面の入力・設定・実行を手順ごとの不透明カードにまとめる殻 */
 const StepCard = ({ step, title, children }: StepCardProps) => (
-  <Flex asChild direction="col" gap={4} p={{ base: 4, md: 6 }}>
-    <DashCard as="section">
+  <Flex asChild direction="col" gap={4}>
+    <DashCard padding="lg" as="section">
       <Flex align="center" gap={3}>
         {step !== undefined && (
           <Swatch
