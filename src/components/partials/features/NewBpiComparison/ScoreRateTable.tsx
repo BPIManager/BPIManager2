@@ -54,85 +54,83 @@ export default function ScoreRateTable({
 }) {
   const { t } = useTranslation();
   return (
-    <Box asChild p={0}>
-      <DashCard>
-        <Text as="h3" p={3} textStyle="heading" tone="default">
-          {t("newBpi.chart.tableTitle")}
-        </Text>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("newBpi.chart.table.scoreRate")}</TableHead>
-              <Box asChild textAlign="right">
-                <TableHead>{t("newBpi.table.exScore")}</TableHead>
+    <DashCard padding="none">
+      <Text as="h3" p={3} textStyle="heading" tone="default">
+        {t("newBpi.chart.tableTitle")}
+      </Text>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t("newBpi.chart.table.scoreRate")}</TableHead>
+            <Box asChild textAlign="right">
+              <TableHead>{t("newBpi.table.exScore")}</TableHead>
+            </Box>
+            <Box asChild textAlign="right">
+              <TableHead>{t("newBpi.chart.table.djRank")}</TableHead>
+            </Box>
+            <Box asChild textAlign="right">
+              <TableHead>{t("newBpi.table.currentBpi")}</TableHead>
+            </Box>
+            <Box asChild textAlign="right">
+              <TableHead>{t("newBpi.table.newBpi")}</TableHead>
+            </Box>
+            <Box asChild textAlign="right">
+              <TableHead>{t("newBpi.table.delta")}</TableHead>
+            </Box>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.rate}>
+              <Box asChild>
+                <TableCell>
+                  {formatRate(row.rate)}%
+                  {row.isBpi0Anchor && (
+                    <Text ml={1} textStyle="caption" tone="muted">
+                      ({t("newBpi.chart.table.bpi0Anchor")})
+                    </Text>
+                  )}
+                </TableCell>
               </Box>
-              <Box asChild textAlign="right">
-                <TableHead>{t("newBpi.chart.table.djRank")}</TableHead>
+              <Box asChild textAlign="right" numeric>
+                <TableCell>{row.exScore}</TableCell>
               </Box>
-              <Box asChild textAlign="right">
-                <TableHead>{t("newBpi.table.currentBpi")}</TableHead>
+              <Box
+                asChild
+                textAlign="right"
+                textStyle="body"
+                numeric
+                tone="muted"
+              >
+                <TableCell>{getBestDJRank(row.exScore, maxScore)}</TableCell>
               </Box>
-              <Box asChild textAlign="right">
-                <TableHead>{t("newBpi.table.newBpi")}</TableHead>
+              <Box asChild textAlign="right" numeric>
+                <TableCell>
+                  {row.current !== null ? row.current.toFixed(2) : "—"}
+                </TableCell>
               </Box>
-              <Box asChild textAlign="right">
-                <TableHead>{t("newBpi.table.delta")}</TableHead>
+              <Box asChild textAlign="right" numeric>
+                <TableCell>
+                  {row.new !== null
+                    ? row.new.toFixed(2)
+                    : t("newBpi.table.noParam")}
+                </TableCell>
+              </Box>
+              <Box asChild textAlign="right" numeric>
+                <TableCell>
+                  <DeltaCell
+                    delta={
+                      row.current !== null && row.new !== null
+                        ? row.new - row.current
+                        : null
+                    }
+                  />
+                </TableCell>
               </Box>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.rate}>
-                <Box asChild>
-                  <TableCell>
-                    {formatRate(row.rate)}%
-                    {row.isBpi0Anchor && (
-                      <Text ml={1} textStyle="caption" tone="muted">
-                        ({t("newBpi.chart.table.bpi0Anchor")})
-                      </Text>
-                    )}
-                  </TableCell>
-                </Box>
-                <Box asChild textAlign="right" numeric>
-                  <TableCell>{row.exScore}</TableCell>
-                </Box>
-                <Box
-                  asChild
-                  textAlign="right"
-                  textStyle="body"
-                  numeric
-                  tone="muted"
-                >
-                  <TableCell>{getBestDJRank(row.exScore, maxScore)}</TableCell>
-                </Box>
-                <Box asChild textAlign="right" numeric>
-                  <TableCell>
-                    {row.current !== null ? row.current.toFixed(2) : "—"}
-                  </TableCell>
-                </Box>
-                <Box asChild textAlign="right" numeric>
-                  <TableCell>
-                    {row.new !== null
-                      ? row.new.toFixed(2)
-                      : t("newBpi.table.noParam")}
-                  </TableCell>
-                </Box>
-                <Box asChild textAlign="right" numeric>
-                  <TableCell>
-                    <DeltaCell
-                      delta={
-                        row.current !== null && row.new !== null
-                          ? row.new - row.current
-                          : null
-                      }
-                    />
-                  </TableCell>
-                </Box>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </DashCard>
-    </Box>
+          ))}
+        </TableBody>
+      </Table>
+    </DashCard>
   );
 }

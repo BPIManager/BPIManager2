@@ -210,9 +210,7 @@ const ChartTooltip = ({
               ? `${data.name ?? data.label} BPI: ${data.bpi.toFixed(2)}`
               : `TARGET BPI: ${data.label}`}
         </Text>
-        <Box asChild bg="bpim-overlay/60">
-          <Separator />
-        </Box>
+        <Separator />
         <Flex direction="col" gap={0.5}>
           <Text as="p" textStyle="heading" tone="default">
             Score: {score}

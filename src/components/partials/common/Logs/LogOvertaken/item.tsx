@@ -156,8 +156,8 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                   pr={2}
                 >
                   <Flex align="center" gap={2}>
-                    <Box asChild h={5} w={5} border borderColor="bpim-border">
-                      <Avatar>
+                    <Box asChild h={5} w={5}>
+                      <Avatar frame="bordered">
                         <AvatarImage
                           src={rival.rivalProfileImage ?? undefined}
                         />

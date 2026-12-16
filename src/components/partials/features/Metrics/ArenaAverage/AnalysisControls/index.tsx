@@ -33,95 +33,74 @@ const AnalysisControls = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Box asChild p={4}>
-      <DashCard>
-        <Grid cols={{ base: 1, sm: 3 }} gap={4}>
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
-              Version
-            </Text>
-            <Select value={version} onValueChange={onVersionChange}>
-              <Box
-                asChild
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                textStyle="body"
-                tone="default"
-                _focus={{ ringColor: "blue-500" }}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                <SelectContent>
-                  {versionsNonDisabledCollection.map((v) => (
-                    <Box asChild key={v.value} textStyle="body">
-                      <SelectItem value={v.value}>{v.label}</SelectItem>
-                    </Box>
-                  ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </Flex>
+    <DashCard padding="md">
+      <Grid cols={{ base: 1, sm: 3 }} gap={4}>
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted" px={1}>
+            Version
+          </Text>
+          <Select value={version} onValueChange={onVersionChange}>
+            <Box asChild h={9} textStyle="body" tone="default">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
+              {versionsNonDisabledCollection.map((v) => (
+                <Box asChild key={v.value} textStyle="body">
+                  <SelectItem value={v.value}>{v.label}</SelectItem>
+                </Box>
+              ))}
+            </SelectContent>
+          </Select>
+        </Flex>
 
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
-              {t("page.arenaAverage.rank")}
-            </Text>
-            <Select value={rank} onValueChange={onRankChange}>
-              <Box
-                asChild
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                textStyle="heading"
-                tone="default"
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                <SelectContent>
-                  {A_RANKS.map((r) => (
-                    <Box asChild key={r} textStyle="heading">
-                      <SelectItem value={r}>{r}</SelectItem>
-                    </Box>
-                  ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </Flex>
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted" px={1}>
+            {t("page.arenaAverage.rank")}
+          </Text>
+          <Select value={rank} onValueChange={onRankChange}>
+            <Box asChild h={9} textStyle="heading" tone="default">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
+              {A_RANKS.map((r) => (
+                <Box asChild key={r} textStyle="heading">
+                  <SelectItem value={r}>{r}</SelectItem>
+                </Box>
+              ))}
+            </SelectContent>
+          </Select>
+        </Flex>
 
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" px={1}>
-              Level
-            </Text>
-            <Flex asChild h={9} align="center" gap={8}>
-              <RadioGroup value={level} onValueChange={onLevelChange}>
-                {["11", "12"].map((lv) => (
-                  <Flex key={lv} align="center" gap={2}>
-                    <Box asChild borderColor="bpim-primary">
-                      <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
-                    </Box>
-                    <Box
-                      asChild
-                      cursor="pointer"
-                      textStyle="heading"
-                      tone="default"
-                    >
-                      <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
-                    </Box>
-                  </Flex>
-                ))}
-              </RadioGroup>
-            </Flex>
+        <Flex direction="col" gap={2}>
+          <Text textStyle="label" tone="muted" px={1}>
+            Level
+          </Text>
+          <Flex asChild h={9} align="center" gap={8}>
+            <RadioGroup value={level} onValueChange={onLevelChange}>
+              {["11", "12"].map((lv) => (
+                <Flex key={lv} align="center" gap={2}>
+                  <Box asChild borderColor="bpim-primary">
+                    <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
+                  </Box>
+                  <Box
+                    asChild
+                    cursor="pointer"
+                    textStyle="heading"
+                    tone="default"
+                  >
+                    <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
+                  </Box>
+                </Flex>
+              ))}
+            </RadioGroup>
           </Flex>
-        </Grid>
-      </DashCard>
-    </Box>
+        </Flex>
+      </Grid>
+    </DashCard>
   );
 };
 

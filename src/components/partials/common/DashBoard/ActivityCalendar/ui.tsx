@@ -162,7 +162,7 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
         <Text as="p" textStyle="heading" tone="muted">
           {t("dashboard.activity.title")}
         </Text>
-        <Box asChild bg="bpim-bg" h={6} textStyle="caption" px={2}>
+        <Box asChild h={6} textStyle="caption">
           <Button asChild size="sm" variant="outline">
             <NextLink
               href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}

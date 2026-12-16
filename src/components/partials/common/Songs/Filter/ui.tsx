@@ -284,15 +284,7 @@ const SongFilterBar = ({
             </Box>
           </Box>
         )}
-        <Box
-          asChild
-          position="relative"
-          h={9}
-          w={9}
-          shrink={0}
-          borderColor="bpim-border"
-          _hover={{ bg: "bpim-overlay" }}
-        >
+        <Box asChild position="relative" h={9} w={9} shrink={0}>
           <Button
             variant="outline"
             size="icon"

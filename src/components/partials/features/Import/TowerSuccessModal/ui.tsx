@@ -35,22 +35,13 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
       subtitle={`${result.upsertedCount} ${t("import.towerSuccess.updated")}`}
       actions={
         <>
-          <Box
-            asChild
-            w="full"
-            bg="bpim-primary"
-            textStyle="strong"
-            tone="default"
-            transition="all"
-            _hover={{ bg: "bpim-primary" }}
-            _active={{ scale: 95 }}
-          >
+          <Box asChild w="full" textStyle="strong" tone="default">
             <Button size="lg" onClick={() => router.push("/")}>
               {t("import.towerSuccess.backToDashboard")}
             </Button>
           </Box>
 
-          <Box asChild tone="muted" _hover={{ color: "bpim-text" }}>
+          <Box asChild tone="muted">
             <Button variant="ghost" onClick={onClose}>
               {t("common.close")}
             </Button>

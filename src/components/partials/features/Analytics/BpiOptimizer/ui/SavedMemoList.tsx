@@ -127,13 +127,7 @@ const SavedMemoList = ({
               <GoalMeta memo={memo} />
               <Flex ml="auto" shrink={0} align="center" gap={1}>
                 {isAchieved && <AchievedBadge />}
-                <Box
-                  asChild
-                  h={7}
-                  w={7}
-                  tone="muted"
-                  _hover={{ color: "bpim-primary", bg: "bpim-primary/10" }}
-                >
+                <Box asChild h={7} w={7} tone="muted">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -151,15 +145,9 @@ const SavedMemoList = ({
                     )}
                   </Button>
                 </Box>
-                <Box
-                  asChild
-                  h={7}
-                  w={7}
-                  tone="muted"
-                  _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
-                >
+                <Box asChild h={7} w={7}>
                   <Button
-                    variant="ghost"
+                    variant="ghostDanger"
                     size="icon"
                     onClick={(e) => {
                       e.stopPropagation();

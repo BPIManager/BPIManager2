@@ -327,16 +327,14 @@ const TotalBpiHistoryChart = ({
             title={TITLE_MAP[groupBy]}
             actions={
               <>
-                <Box asChild transition="transform" _active={{ scale: 90 }}>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-                    onClick={() => ratchetHistory.onOpenChange(true)}
-                  >
-                    <Box as={ChartSplineIcon} size={4} />
-                  </Button>
-                </Box>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+                  onClick={() => ratchetHistory.onOpenChange(true)}
+                >
+                  <Box as={ChartSplineIcon} size={4} />
+                </Button>
                 <SegmentedControl
                   size="sm"
                   label={TITLE_MAP[groupBy]}

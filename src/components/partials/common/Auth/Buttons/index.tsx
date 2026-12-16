@@ -104,19 +104,12 @@ export const LoginButtons = ({
                 align="center"
                 justify="start"
                 gap={4}
-                px={6}
                 mt={index === 0 ? undefined : "-px"}
-                borderColor="bpim-border"
-                bg="transparent"
-                transition="all"
-                duration={200}
-                rounded={index === 0 ? undefined : "none"}
                 roundedT={index === 0 ? "xl" : undefined}
                 roundedB={index === 0 ? "none" : undefined}
-                _hover={{ z: 10, bg: "bpim-overlay/40" }}
-                _active={{ scale: "[0.98]" }}
               >
                 <Button
+                  shape="square"
                   variant="outline"
                   onClick={() => handleClick(provider.onClick)}
                 >

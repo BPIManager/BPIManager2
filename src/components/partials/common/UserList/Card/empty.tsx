@@ -35,11 +35,7 @@ const UserRecommendationEmpty = ({ onReset }: Props) => {
           {t("rivals.search.empty.hint")}
         </Text>
       </Flex>
-      <Box
-        asChild
-        tone="primary"
-        _hover={{ bg: "bpim-primary/10", color: "bpim-primary" }}
-      >
+      <Box asChild tone="primary">
         <Button variant="ghost" size="sm" onClick={onReset}>
           <Box as={RefreshCcw} mr={2} h={4} w={4} />
           {t("rivals.search.empty.reset")}

@@ -49,23 +49,19 @@ function RivalOverviewTab({
       <DashBoardFilter />
 
       {isLoading ? (
-        <Box asChild p={4}>
-          <DashCard>
-            <WinLossStatsSkeleton />
-          </DashCard>
-        </Box>
+        <DashCard padding="md">
+          <WinLossStatsSkeleton />
+        </DashCard>
       ) : winLoss && winLoss.length > 0 ? (
-        <Box asChild p={4}>
-          <DashCard>
-            <WinLossStats
-              winLossData={winLoss}
-              viewerId={myUserId}
-              rivalId={rivalUserId}
-              myName={myName}
-              rivalName={rivalName}
-            />
-          </DashCard>
-        </Box>
+        <DashCard padding="md">
+          <WinLossStats
+            winLossData={winLoss}
+            viewerId={myUserId}
+            rivalId={rivalUserId}
+            myName={myName}
+            rivalName={rivalName}
+          />
+        </DashCard>
       ) : null}
 
       <Grid cols={{ base: 1, md: 2 }} gap={4}>
@@ -187,8 +183,8 @@ export default function RivalsUserPage({
 
       <Box asChild mt={0} outline="none">
         <TabsContent value="scores">
-          <Box asChild p={1} overflow="hidden">
-            <DashCard>
+          <Box asChild overflow="hidden">
+            <DashCard padding="sm">
               <RivalSongsTable
                 myUserId={myUserId}
                 rivalUserId={rivalUserId}

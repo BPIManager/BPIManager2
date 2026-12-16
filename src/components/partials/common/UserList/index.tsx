@@ -68,95 +68,85 @@ const UserRecommendationList = () => {
       />
       <PageContainer>
         <Flex w="full" direction="col" gap={6}>
-          <Box asChild p={4}>
-            <DashCard>
-              <Box mb={3}>
-                <VersionSelect
-                  version={v}
-                  onChange={(value) =>
-                    updateParams({ v: value, p: 1, seed: null })
-                  }
+          <DashCard padding="md">
+            <Box mb={3}>
+              <VersionSelect
+                version={v}
+                onChange={(value) =>
+                  updateParams({ v: value, p: 1, seed: null })
+                }
+              />
+            </Box>
+            <Flex mb={3} align="center" gap={2}>
+              <Box flex={1} minW={0}>
+                <SortSelector
+                  sort={s}
+                  order={o}
+                  onChange={(val) => {
+                    const [sort, order] = val.split("_");
+                    updateParams({ s: sort, o: order, p: 1, seed: null });
+                  }}
                 />
               </Box>
-              <Flex mb={3} align="center" gap={2}>
-                <Box flex={1} minW={0}>
-                  <SortSelector
-                    sort={s}
-                    order={o}
-                    onChange={(val) => {
-                      const [sort, order] = val.split("_");
-                      updateParams({ s: sort, o: order, p: 1, seed: null });
-                    }}
-                  />
-                </Box>
-                {o === "distance" && (
-                  <Flex
-                    as="button"
-                    onClick={handleShuffle}
-                    shrink={0}
-                    align="center"
-                    gap={1.5}
-                    rounded="lg"
-                    border
-                    borderColor="bpim-border"
-                    bg="bpim-bg"
-                    px={3}
-                    py={1.5}
-                    textStyle="heading"
-                    transition="colors"
-                    _hover={{ bg: "bpim-border" }}
-                    title={t("rivals.search.shuffleTitle")}
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="16 3 21 3 21 8" />
-                      <line x1="4" y1="20" x2="21" y2="3" />
-                      <polyline points="21 16 21 21 16 21" />
-                      <line x1="15" y1="15" x2="21" y2="21" />
-                    </svg>
-                    {t("rivals.search.shuffle")}
-                  </Flex>
-                )}
-                <Box
-                  asChild
-                  h={9}
+              {o === "distance" && (
+                <Flex
+                  as="button"
+                  onClick={handleShuffle}
                   shrink={0}
+                  align="center"
+                  gap={1.5}
+                  rounded="lg"
+                  border
                   borderColor="bpim-border"
-                  bg="bpim-bg/50"
-                  tone="default"
+                  bg="bpim-bg"
+                  px={3}
+                  py={1.5}
+                  textStyle="heading"
+                  transition="colors"
                   _hover={{ bg: "bpim-border" }}
+                  title={t("rivals.search.shuffleTitle")}
                 >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsFilterModalOpen(true)}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
-                    <Box as={SlidersHorizontal} mr={1.5} h={3.5} w={3.5} />
-                    {activeFilterCount > 0
-                      ? tFormat("rivals.rangeFilter.buttonActive", {
-                          count: activeFilterCount,
-                        })
-                      : t("rivals.rangeFilter.button")}
-                  </Button>
-                </Box>
-              </Flex>
-              <Flex gap={4}>
-                <SearchInput
-                  initialValue={q}
-                  onSearch={(val) => updateParams({ q: val, p: 1 })}
-                />
-              </Flex>
-            </DashCard>
-          </Box>
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                  </svg>
+                  {t("rivals.search.shuffle")}
+                </Flex>
+              )}
+              <Box asChild h={9} shrink={0} tone="default">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsFilterModalOpen(true)}
+                >
+                  <Box as={SlidersHorizontal} mr={1.5} h={3.5} w={3.5} />
+                  {activeFilterCount > 0
+                    ? tFormat("rivals.rangeFilter.buttonActive", {
+                        count: activeFilterCount,
+                      })
+                    : t("rivals.rangeFilter.button")}
+                </Button>
+              </Box>
+            </Flex>
+            <Flex gap={4}>
+              <SearchInput
+                initialValue={q}
+                onSearch={(val) => updateParams({ q: val, p: 1 })}
+              />
+            </Flex>
+          </DashCard>
 
           <RangeFilterModal
             isOpen={isFilterModalOpen}

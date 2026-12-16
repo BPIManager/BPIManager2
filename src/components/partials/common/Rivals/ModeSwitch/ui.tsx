@@ -51,12 +51,9 @@ const ModeSwitchBanner = ({
       <Box
         asChild
         h={7}
-        px={2}
         textStyle="strong"
         tone={isRivalMode ? "warning" : "primary"}
-        transition="all"
         borderColor={isRivalMode ? "orange-500/50" : "blue-500/50"}
-        _hover={{ bg: isRivalMode ? "orange-500/20" : "bpim-primary/20" }}
       >
         <Button asChild variant="outline" size="xs">
           <Link

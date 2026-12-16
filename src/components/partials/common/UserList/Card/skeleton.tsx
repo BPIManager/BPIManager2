@@ -24,13 +24,8 @@ const UserRecommendationCardSkeleton = () => {
         py={1}
       >
         <Flex w="full" align="center" gap={3}>
-          <Box
-            asChild
-            h={{ base: 10, md: 12 }}
-            w={{ base: 10, md: 12 }}
-            rounded="full"
-          >
-            <Skeleton />
+          <Box asChild h={{ base: 10, md: 12 }} w={{ base: 10, md: 12 }}>
+            <Skeleton shape="circle" />
           </Box>
           <Flex flex={1} direction="col" gap={2}>
             <Box asChild h={3.5} w="[60%]">
@@ -68,9 +63,8 @@ const UserRecommendationCardSkeleton = () => {
         h={{ base: 25, sm: 30, md: 35 }}
         w={{ base: 25, sm: 30, md: 35 }}
         self="center"
-        rounded="xl"
       >
-        <Skeleton />
+        <Skeleton shape="card" />
       </Box>
     </Flex>
   );

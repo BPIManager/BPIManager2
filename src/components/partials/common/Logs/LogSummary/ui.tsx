@@ -146,17 +146,9 @@ export const BatchSummaryCards = ({
               {stat.value}
             </Box>
             {"compareTarget" in stat && onOpenList && !isSharing && (
-              <Box
-                asChild
-                h={7}
-                shrink={0}
-                rounded="full"
-                borderColor="bpim-border"
-                bg="transparent"
-                px={3}
-                textStyle="bodyStrong"
-              >
+              <Box asChild h={7} shrink={0} textStyle="bodyStrong">
                 <Button
+                  shape="pill"
                   variant="outline"
                   size="sm"
                   disabled={!stat.compareTarget || stat.value === "-"}

@@ -103,7 +103,7 @@ const LogsCard = ({ log }: { log: UpdateLog }) => {
             </Flex>
           </Flex>
 
-          <Box asChild bg="bpim-surface-2/60" mb={3}>
+          <Box asChild mb={3}>
             <Separator />
           </Box>
 

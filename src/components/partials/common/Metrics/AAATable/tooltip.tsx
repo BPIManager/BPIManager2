@@ -90,9 +90,7 @@ const AAATableTooltip = ({ item }: Props) => {
         </Text>
       </div>
 
-      <Box asChild bg="bpim-overlay/60">
-        <Separator />
-      </Box>
+      <Separator />
 
       <Flex direction="col" gap={3}>
         {item.targets.custom && (
@@ -149,9 +147,7 @@ const AAATableTooltip = ({ item }: Props) => {
           </Grid>
         </Flex>
 
-        <Box asChild bg="bpim-overlay/60">
-          <Separator />
-        </Box>
+        <Separator />
       </Flex>
     </Flex>
   );

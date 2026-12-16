@@ -98,9 +98,7 @@ const AdvancedFilterModalBody = ({
             isMyPlayed={localParams.isMyPlayed}
             onChange={updateLocal}
           />
-          <Box asChild bg="bpim-surface-2/60">
-            <Separator />
-          </Box>
+          <Separator />
         </>
       )}
       <BpmSection
@@ -111,42 +109,30 @@ const AdvancedFilterModalBody = ({
         withExcludeSofran
         onChange={updateLocal}
       />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <ClearStateSection
         clearStates={localParams.clearStates}
         onChange={updateLocal}
       />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <DateSection
         since={localParams.since}
         until={localParams.until}
         onChange={updateLocal}
       />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <VersionSection versions={localParams.versions} onChange={updateLocal} />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <RadarSection
         radarCategories={localParams.radarCategories}
         onChange={updateLocal}
       />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <ScoreFilterSection
         scoreFilters={localParams.scoreFilters}
         onChange={updateLocal}
       />
-      <Box asChild bg="bpim-surface-2/60">
-        <Separator />
-      </Box>
+      <Separator />
       <MissCountSection
         missCountMin={localParams.missCountMin}
         missCountMax={localParams.missCountMax}

@@ -115,8 +115,8 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
       <Box asChild mt={0} borderStyle="none" p={0} outline="none">
         <TabsContent value="songs">
           {defaultView === "songs" && (
-            <Box asChild p={1} overflow="hidden">
-              <DashCard>
+            <Box asChild overflow="hidden">
+              <DashCard padding="sm">
                 <SongsTable userId={userId} version={version} />
               </DashCard>
             </Box>
@@ -127,23 +127,21 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
       <Box asChild mt={0} borderStyle="none" p={0} outline="none">
         <TabsContent value="logs">
           {defaultView === "logs" && (
-            <Box asChild p={{ base: 4, md: 6 }}>
-              <DashCard>
-                <LogFilterSection
+            <DashCard padding="lg">
+              <LogFilterSection
+                version={version}
+                groupedBy={groupedBy}
+                granularity={granularity}
+              />
+              <Box mt={6}>
+                <LogsList
+                  userId={userId}
                   version={version}
                   groupedBy={groupedBy}
                   granularity={granularity}
                 />
-                <Box mt={6}>
-                  <LogsList
-                    userId={userId}
-                    version={version}
-                    groupedBy={groupedBy}
-                    granularity={granularity}
-                  />
-                </Box>
-              </DashCard>
-            </Box>
+              </Box>
+            </DashCard>
           )}
         </TabsContent>
       </Box>

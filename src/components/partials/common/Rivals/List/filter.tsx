@@ -66,35 +66,23 @@ const RivalFilter = ({
                 onChangeListId(v === "all" ? null : Number(v))
               }
             >
-              <Box
-                asChild
-                h={8}
-                minW={32}
-                borderColor="bpim-border"
-                bg="bpim-bg/20"
-                textStyle="body"
-                tone="default"
-              >
+              <Box asChild h={8} minW={32} textStyle="body" tone="default">
                 <SelectTrigger size="sm">
                   <SelectValue />
                 </SelectTrigger>
               </Box>
-              <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                <SelectContent>
-                  <Box asChild textStyle="body">
-                    <SelectItem value="all">
-                      {t("rivals.list.filterAll")}
-                    </SelectItem>
+              <SelectContent>
+                <Box asChild textStyle="body">
+                  <SelectItem value="all">
+                    {t("rivals.list.filterAll")}
+                  </SelectItem>
+                </Box>
+                {lists.map((list) => (
+                  <Box asChild key={list.id} textStyle="body">
+                    <SelectItem value={String(list.id)}>{list.name}</SelectItem>
                   </Box>
-                  {lists.map((list) => (
-                    <Box asChild key={list.id} textStyle="body">
-                      <SelectItem value={String(list.id)}>
-                        {list.name}
-                      </SelectItem>
-                    </Box>
-                  ))}
-                </SelectContent>
-              </Box>
+                ))}
+              </SelectContent>
             </Select>
           </Flex>
         )}
@@ -105,13 +93,7 @@ const RivalFilter = ({
           <Flex wrap="wrap" gap={4}>
             {IIDX_LEVELS.map((l) => (
               <Flex key={l} align="center" gap={2}>
-                <Box
-                  asChild
-                  h={4}
-                  w={4}
-                  borderColor="bpim-border"
-                  _checked={{ bg: "bpim-primary" }}
-                >
+                <Box asChild h={4} w={4}>
                   <Checkbox
                     id={`lv-${l}`}
                     checked={levels.includes(l)}
@@ -138,13 +120,7 @@ const RivalFilter = ({
           <Flex wrap="wrap" gap={4}>
             {IIDX_DIFFICULTIES.map((d) => (
               <Flex key={d} align="center" gap={2}>
-                <Box
-                  asChild
-                  h={4}
-                  w={4}
-                  borderColor="bpim-border"
-                  _checked={{ bg: "bpim-primary" }}
-                >
+                <Box asChild h={4} w={4}>
                   <Checkbox
                     id={`diff-${d}`}
                     checked={difficulties.includes(d)}

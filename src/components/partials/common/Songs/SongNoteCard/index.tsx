@@ -77,15 +77,7 @@ function SongNoteCard({
         )}
         {isEditing ? (
           <>
-            <Box
-              asChild
-              resize="none"
-              bg="bpim-bg"
-              borderColor="bpim-border"
-              textStyle="lead"
-              tone="default"
-              _focusVisible={{ ringColor: "bpim-primary" }}
-            >
+            <Box asChild resize="none" textStyle="lead" tone="default">
               <Textarea
                 value={editBody}
                 onChange={(e) => setEditBody(e.target.value)}
@@ -107,16 +99,9 @@ function SongNoteCard({
                     キャンセル
                   </Button>
                 </Box>
-                <Box
-                  asChild
-                  h={6}
-                  rounded="full"
-                  bg="bpim-primary"
-                  textStyle="bodyStrong"
-                  tone="inverse"
-                  _hover={{ bg: "bpim-primary/80" }}
-                >
+                <Box asChild h={6} textStyle="bodyStrong" tone="inverse">
                   <Button
+                    shape="pill"
                     size="sm"
                     disabled={!editBody.trim()}
                     onClick={handleSave}

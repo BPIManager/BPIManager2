@@ -40,7 +40,7 @@ export default function ViewPermissionsSection({
           {t("viewPermissions.section.desc")}
         </Text>
       </Flex>
-      <Box asChild h={9} shrink={0} rounded="lg" px={6} textStyle="strong">
+      <Box asChild h={9} shrink={0} textStyle="strong">
         <Button type="button" onClick={() => setIsOpen(true)}>
           {t("common.manage")}
         </Button>

@@ -44,20 +44,14 @@ const OptimizationStepCard = ({
                   </Button>
                 )}
                 {onRemove && (
-                  <Box
-                    asChild
-                    tone="muted"
-                    _hover={{ color: "bpim-danger", bg: "bpim-danger/10" }}
+                  <Button
+                    variant="ghostDanger"
+                    size="icon-sm"
+                    onClick={onRemove}
+                    aria-label={t("common.delete")}
                   >
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={onRemove}
-                      aria-label={t("common.delete")}
-                    >
-                      <Box as={Trash2} h={3.5} w={3.5} />
-                    </Button>
-                  </Box>
+                    <Box as={Trash2} h={3.5} w={3.5} />
+                  </Button>
                 )}
               </Flex>
             ) : (

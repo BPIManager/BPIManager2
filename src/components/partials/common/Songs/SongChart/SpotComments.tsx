@@ -106,14 +106,7 @@ function SpotBody({
       )}
       {isLoggedIn ? (
         <Flex direction="col" gap={2}>
-          <Box
-            asChild
-            resize="none"
-            borderColor="bpim-border"
-            bg="bpim-bg"
-            textStyle="lead"
-            tone="default"
-          >
+          <Box asChild resize="none" textStyle="lead" tone="default">
             <Textarea
               value={body}
               onChange={(ev) => setBody(ev.target.value)}

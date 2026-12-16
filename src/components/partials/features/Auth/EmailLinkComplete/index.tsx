@@ -228,12 +228,7 @@ export default function EmailLinkComplete() {
               <Text as="p" textStyle="body" prose tone="muted">
                 {t("email.complete.needEmail")}
               </Text>
-              <Box
-                asChild
-                h={10}
-                bg="bpim-surface-2/60"
-                borderColor="bpim-border"
-              >
+              <Box asChild h={10}>
                 <Input
                   type="email"
                   autoComplete="email"
@@ -242,7 +237,7 @@ export default function EmailLinkComplete() {
                   onChange={(e) => setEmailInput(e.target.value)}
                 />
               </Box>
-              <Box asChild h={11} rounded="xl" textStyle="strong">
+              <Box asChild h={11} textStyle="strong">
                 <Button type="submit">{t("email.modal.submit")}</Button>
               </Box>
             </Flex>
@@ -263,7 +258,7 @@ export default function EmailLinkComplete() {
               <Text as="p" textStyle="heading" tone="danger">
                 {t(errorKey)}
               </Text>
-              <Box asChild h={10} rounded="xl">
+              <Box asChild h={10}>
                 <Button variant="outline" onClick={() => router.replace("/")}>
                   {t("common.error.backHome")}
                 </Button>

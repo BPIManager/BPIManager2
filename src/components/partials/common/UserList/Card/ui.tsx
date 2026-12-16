@@ -106,14 +106,8 @@ const UserRecommendationCard = ({
 
       <Flex flex={1} direction="col" gap={{ base: 2, md: 4 }} py={1} minW={0}>
         <Flex w="full" align="center" gap={{ base: 2, md: 3 }}>
-          <Box
-            asChild
-            h={{ base: 8, md: 12 }}
-            w={{ base: 8, md: 12 }}
-            border={2}
-            borderColor="bpim-border"
-          >
-            <Avatar>
+          <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
+            <Avatar frame="thick">
               <AvatarImage src={user.profileImage ?? ""} />
               <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
             </Avatar>

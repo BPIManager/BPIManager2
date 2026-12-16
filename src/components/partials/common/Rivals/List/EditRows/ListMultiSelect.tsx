@@ -71,8 +71,6 @@ const ListMultiSelect = ({
           h={8}
           w={40}
           justify="between"
-          borderColor="bpim-border"
-          bg="bpim-bg/20"
           textStyle="body"
           tone="default"
         >

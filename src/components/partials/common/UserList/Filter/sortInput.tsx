@@ -87,20 +87,12 @@ const SortSelector = ({
 
   return (
     <Select value={`${sort}_${order}`} onValueChange={onChange}>
-      <Box
-        asChild
-        h={9}
-        w="full"
-        borderStyle="none"
-        bg="bpim-bg/50"
-        tone="default"
-        _focus={{ ringColor: "blue-500" }}
-      >
+      <Box asChild h={9} w="full" borderStyle="none" tone="default">
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.sort.placeholder")} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+      <Box asChild tone="default">
         <SelectContent>
           {GROUPS.map((group, index) => {
             const items = SORT_ITEMS.filter((i) => i.group === group.id);

@@ -145,7 +145,6 @@ const CustomPagination = ({
                   textStyle={p === page ? "bodyStrong" : "body"}
                   tone={p === page ? "primary" : "muted"}
                   bg={p === page ? "bpim-primary/20" : undefined}
-                  _hover={{ color: p === page ? undefined : "bpim-text" }}
                 >
                   <Button
                     variant={p === page ? "secondary" : "ghost"}

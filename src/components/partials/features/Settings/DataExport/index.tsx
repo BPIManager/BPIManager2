@@ -78,13 +78,7 @@ export default function DataExportUi() {
               </Text>
             )}
             <Flex gap={2} ml={{ sm: "auto" }}>
-              <Box
-                asChild
-                h={9}
-                px={4}
-                tone="muted"
-                _hover={{ color: "bpim-text", bg: "bpim-overlay/50" }}
-              >
+              <Box asChild h={9} tone="muted">
                 <Button
                   variant="ghost"
                   onClick={() => setIsOpen(false)}
@@ -93,7 +87,7 @@ export default function DataExportUi() {
                   {t("common.cancel")}
                 </Button>
               </Box>
-              <Box asChild h={9} px={6} textStyle="strong" gap={2}>
+              <Box asChild h={9} textStyle="strong" gap={2}>
                 <Button
                   onClick={onExport}
                   disabled={
@@ -166,13 +160,7 @@ export default function DataExportUi() {
                     transition="colors"
                     _hover={{ bg: "bpim-overlay" }}
                   >
-                    <Box
-                      asChild
-                      h={4}
-                      w={4}
-                      borderColor="bpim-border"
-                      _checked={{ bg: "bpim-primary" }}
-                    >
+                    <Box asChild h={4} w={4}>
                       <Checkbox
                         checked={checked}
                         onCheckedChange={() => toggleVersion(v)}
@@ -236,13 +224,7 @@ export default function DataExportUi() {
                     transition="colors"
                     _hover={{ bg: "bpim-overlay" }}
                   >
-                    <Box
-                      asChild
-                      h={4}
-                      w={4}
-                      borderColor="bpim-border"
-                      _checked={{ bg: "bpim-primary" }}
-                    >
+                    <Box asChild h={4} w={4}>
                       <Checkbox
                         checked={checked}
                         onCheckedChange={() => toggleField(f as ExportField)}

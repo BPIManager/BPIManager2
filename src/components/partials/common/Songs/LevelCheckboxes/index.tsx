@@ -29,13 +29,7 @@ function LevelCheckboxes({ levels, selected, onToggle }: LevelCheckboxesProps) {
     >
       {levels.map((l) => (
         <Flex key={l} align="center" gap={2}>
-          <Box
-            asChild
-            h={4}
-            w={4}
-            borderColor="bpim-border"
-            _checked={{ bg: "bpim-primary" }}
-          >
+          <Box asChild h={4} w={4}>
             <Checkbox
               id={`${id}-${l}`}
               checked={selected.includes(l)}

@@ -61,7 +61,7 @@ export const StatsTabView = ({
           比較
         </Text>
         <Select value={selectedRef} onValueChange={onSelectedRefChange}>
-          <Box asChild h={6} w={30} textStyle="caption" px={2} py={0}>
+          <Box asChild h={6} w={30} textStyle="caption" px={2}>
             <SelectTrigger>
               <SelectValue placeholder="-" />
             </SelectTrigger>
@@ -192,7 +192,7 @@ export const StatsTabView = ({
                 : "—"}
             </Text>
           </Flex>
-          <Box asChild my={1} bg="bpim-border">
+          <Box asChild my={1}>
             <Separator />
           </Box>
           <Flex align="center" justify="between">

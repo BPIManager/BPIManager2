@@ -88,134 +88,103 @@ const ArenaAverageFilter = ({
   };
 
   return (
-    <Box asChild p={4}>
-      <DashCard>
-        <Flex direction="col" gap={4}>
-          <Grid cols={{ base: 1, md: 4 }} gap={4}>
-            <Flex direction="col" gap={2}>
-              <Text textStyle="label" tone="muted" px={1}>
-                Version
-              </Text>
-              <Select value={version} onValueChange={onVersionChange}>
-                <Box
-                  asChild
-                  h={9}
-                  borderColor="bpim-border"
-                  bg="bpim-surface-2/60"
-                  textStyle="body"
-                  tone="default"
-                  _focus={{ ringColor: "blue-500" }}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder={t("logs.versionPlaceholder")} />
-                  </SelectTrigger>
-                </Box>
-                <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                  <SelectContent>
-                    {versionsNonDisabledCollection.map((v) => (
-                      <Box asChild key={v.value} textStyle="body">
-                        <SelectItem value={v.value}>{v.label}</SelectItem>
-                      </Box>
-                    ))}
-                  </SelectContent>
-                </Box>
-              </Select>
-            </Flex>
+    <DashCard padding="md">
+      <Flex direction="col" gap={4}>
+        <Grid cols={{ base: 1, md: 4 }} gap={4}>
+          <Flex direction="col" gap={2}>
+            <Text textStyle="label" tone="muted" px={1}>
+              Version
+            </Text>
+            <Select value={version} onValueChange={onVersionChange}>
+              <Box asChild h={9} textStyle="body" tone="default">
+                <SelectTrigger>
+                  <SelectValue placeholder={t("logs.versionPlaceholder")} />
+                </SelectTrigger>
+              </Box>
+              <SelectContent>
+                {versionsNonDisabledCollection.map((v) => (
+                  <Box asChild key={v.value} textStyle="body">
+                    <SelectItem value={v.value}>{v.label}</SelectItem>
+                  </Box>
+                ))}
+              </SelectContent>
+            </Select>
+          </Flex>
 
-            <Flex direction="col" gap={2}>
-              <Text textStyle="label" tone="muted" px={1}>
-                Level
-              </Text>
-              <Flex asChild h={9} align="center" gap={8}>
-                <RadioGroup value={level} onValueChange={onLevelChange}>
-                  {["11", "12"].map((lv) => (
-                    <Flex key={lv} align="center" gap={2}>
-                      <Box asChild borderColor="bpim-primary" tone="default">
-                        <RadioGroupItem value={lv} id={`lv-${lv}`} />
-                      </Box>
-                      <Box
-                        asChild
-                        textStyle="heading"
-                        tone="default"
-                        cursor="pointer"
-                      >
-                        <Label htmlFor={`lv-${lv}`}>☆{lv}</Label>
-                      </Box>
-                    </Flex>
-                  ))}
-                </RadioGroup>
-              </Flex>
-            </Flex>
-
-            <Flex direction="col" gap={2}>
-              <Text textStyle="label" tone="muted" px={1}>
-                Difficulty
-              </Text>
-              <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
-                {IIDX_DIFFICULTIES.map((str) => (
-                  <Flex key={str} align="center" gap={2}>
-                    <Box
-                      asChild
-                      h={4}
-                      w={4}
-                      borderColor="bpim-border"
-                      _checked={{ bg: "bpim-primary" }}
-                    >
-                      <Checkbox
-                        id={`diff-${str}`}
-                        checked={selectedDifficulties.has(str)}
-                        onCheckedChange={() => toggleDifficulty(str)}
-                      />
+          <Flex direction="col" gap={2}>
+            <Text textStyle="label" tone="muted" px={1}>
+              Level
+            </Text>
+            <Flex asChild h={9} align="center" gap={8}>
+              <RadioGroup value={level} onValueChange={onLevelChange}>
+                {["11", "12"].map((lv) => (
+                  <Flex key={lv} align="center" gap={2}>
+                    <Box asChild borderColor="bpim-primary" tone="default">
+                      <RadioGroupItem value={lv} id={`lv-${lv}`} />
                     </Box>
                     <Box
                       asChild
-                      cursor="pointer"
-                      textStyle="body"
+                      textStyle="heading"
                       tone="default"
+                      cursor="pointer"
                     >
-                      <Label htmlFor={`diff-${str}`}>{str[0]}</Label>
+                      <Label htmlFor={`lv-${lv}`}>☆{lv}</Label>
                     </Box>
                   </Flex>
                 ))}
-              </Flex>
+              </RadioGroup>
             </Flex>
+          </Flex>
 
-            <Flex direction="col" gap={2}>
-              <Text textStyle="label" tone="muted" px={1}>
-                {t("arenaAvg.filter.songName")}
-              </Text>
-              <Box
-                asChild
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-surface-2/60"
-                textStyle="body"
-                tone="default"
-                _placeholder={{ color: "bpim-muted" }}
-              >
-                <Input
-                  value={nameSearch}
-                  onChange={(e) => onNameSearchChange(e.target.value)}
-                  placeholder={t("arenaAvg.filter.search")}
-                />
-              </Box>
+          <Flex direction="col" gap={2}>
+            <Text textStyle="label" tone="muted" px={1}>
+              Difficulty
+            </Text>
+            <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
+              {IIDX_DIFFICULTIES.map((str) => (
+                <Flex key={str} align="center" gap={2}>
+                  <Box asChild h={4} w={4}>
+                    <Checkbox
+                      id={`diff-${str}`}
+                      checked={selectedDifficulties.has(str)}
+                      onCheckedChange={() => toggleDifficulty(str)}
+                    />
+                  </Box>
+                  <Box asChild cursor="pointer" textStyle="body" tone="default">
+                    <Label htmlFor={`diff-${str}`}>{str[0]}</Label>
+                  </Box>
+                </Flex>
+              ))}
             </Flex>
-          </Grid>
+          </Flex>
 
-          <DetailFilterSection
-            detailFilters={detailFilters}
-            onDetailFiltersChange={onDetailFiltersChange}
+          <Flex direction="col" gap={2}>
+            <Text textStyle="label" tone="muted" px={1}>
+              {t("arenaAvg.filter.songName")}
+            </Text>
+            <Box asChild h={9} textStyle="body" tone="default">
+              <Input
+                value={nameSearch}
+                onChange={(e) => onNameSearchChange(e.target.value)}
+                placeholder={t("arenaAvg.filter.search")}
+              />
+            </Box>
+          </Flex>
+        </Grid>
+
+        <DetailFilterSection
+          detailFilters={detailFilters}
+          onDetailFiltersChange={onDetailFiltersChange}
+        />
+
+        {onDisplayMetricChange && displayMetric && (
+          <DisplayMetricToggle
+            displayMetric={displayMetric}
+            onDisplayMetricChange={onDisplayMetricChange}
           />
-
-          {onDisplayMetricChange && displayMetric && (
-            <DisplayMetricToggle
-              displayMetric={displayMetric}
-              onDisplayMetricChange={onDisplayMetricChange}
-            />
-          )}
-        </Flex>
-      </DashCard>
-    </Box>
+        )}
+      </Flex>
+    </DashCard>
   );
 };
 
@@ -357,28 +326,18 @@ const DetailFilterRow = ({
   return (
     <Flex wrap="wrap" align="center" gap={2}>
       <Select value={filter.rank} onValueChange={(v) => onChange({ rank: v })}>
-        <Box
-          asChild
-          h={8}
-          w={18}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
-          textStyle="body"
-          tone="default"
-        >
+        <Box asChild h={8} w={18} textStyle="body" tone="default">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg">
-          <SelectContent>
-            {A_RANKS.map((r) => (
-              <Box asChild key={r} textStyle="body">
-                <SelectItem value={r}>{r}</SelectItem>
-              </Box>
-            ))}
-          </SelectContent>
-        </Box>
+        <SelectContent>
+          {A_RANKS.map((r) => (
+            <Box asChild key={r} textStyle="body">
+              <SelectItem value={r}>{r}</SelectItem>
+            </Box>
+          ))}
+        </SelectContent>
       </Select>
 
       <Text textStyle="body" tone="muted">
@@ -391,28 +350,18 @@ const DetailFilterRow = ({
           onChange({ metric: v as DetailFilterMetric, value: "" })
         }
       >
-        <Box
-          asChild
-          h={8}
-          w={28}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
-          textStyle="body"
-          tone="default"
-        >
+        <Box asChild h={8} w={28} textStyle="body" tone="default">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg">
-          <SelectContent>
-            {METRICS.map((m) => (
-              <Box asChild key={m.value} textStyle="body">
-                <SelectItem value={m.value}>{m.label}</SelectItem>
-              </Box>
-            ))}
-          </SelectContent>
-        </Box>
+        <SelectContent>
+          {METRICS.map((m) => (
+            <Box asChild key={m.value} textStyle="body">
+              <SelectItem value={m.value}>{m.label}</SelectItem>
+            </Box>
+          ))}
+        </SelectContent>
       </Select>
 
       <Text textStyle="body" tone="muted">
@@ -424,40 +373,21 @@ const DetailFilterRow = ({
           value={filter.value}
           onValueChange={(v) => onChange({ value: v })}
         >
-          <Box
-            asChild
-            h={8}
-            w={20}
-            borderColor="bpim-border"
-            bg="bpim-surface-2/60"
-            textStyle="body"
-            tone="default"
-          >
+          <Box asChild h={8} w={20} textStyle="body" tone="default">
             <SelectTrigger>
               <SelectValue placeholder={t("arenaAvg.filter.rankPlaceholder")} />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg">
-            <SelectContent>
-              {DJRANK_OPTIONS.map((r) => (
-                <Box asChild key={r} textStyle="body">
-                  <SelectItem value={r}>{r}</SelectItem>
-                </Box>
-              ))}
-            </SelectContent>
-          </Box>
+          <SelectContent>
+            {DJRANK_OPTIONS.map((r) => (
+              <Box asChild key={r} textStyle="body">
+                <SelectItem value={r}>{r}</SelectItem>
+              </Box>
+            ))}
+          </SelectContent>
         </Select>
       ) : (
-        <Box
-          asChild
-          h={8}
-          w={24}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
-          textStyle="body"
-          tone="default"
-          _placeholder={{ color: "bpim-muted" }}
-        >
+        <Box asChild h={8} w={24} textStyle="body" tone="default">
           <Input
             value={filter.value}
             onChange={(e) => onChange({ value: e.target.value })}
@@ -476,29 +406,19 @@ const DetailFilterRow = ({
         value={filter.operator}
         onValueChange={(v) => onChange({ operator: v as DetailFilterOperator })}
       >
-        <Box
-          asChild
-          h={8}
-          w={16}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/60"
-          textStyle="body"
-          tone="default"
-        >
+        <Box asChild h={8} w={16} textStyle="body" tone="default">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg">
-          <SelectContent>
-            <Box asChild textStyle="body">
-              <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
-            </Box>
-            <Box asChild textStyle="body">
-              <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
-            </Box>
-          </SelectContent>
-        </Box>
+        <SelectContent>
+          <Box asChild textStyle="body">
+            <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
+          </Box>
+          <Box asChild textStyle="body">
+            <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
+          </Box>
+        </SelectContent>
       </Select>
 
       <Box

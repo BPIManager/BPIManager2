@@ -275,16 +275,9 @@ const LogsDetailContent = ({
 
             {!isPublicPage && (
               <Box shrink={0} self={{ base: "end", sm: "auto" }}>
-                <Box
-                  asChild
-                  rounded="full"
-                  borderColor="bpim-border"
-                  bg="transparent"
-                  px={4}
-                  textStyle="bodyStrong"
-                  _hover={{ bg: "bpim-overlay/50" }}
-                >
+                <Box asChild textStyle="bodyStrong">
                   <Button
+                    shape="pill"
                     variant="outline"
                     size="sm"
                     onClick={() => setIsModalOpen(true)}

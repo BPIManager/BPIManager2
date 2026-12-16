@@ -75,13 +75,11 @@ const SidebarContent = ({
         mb={1}
         w="full"
         justify="start"
-        px={3}
         textStyle="strong"
         tone="danger"
         border
         borderColor="pink-400/20"
         bg="pink-600/10"
-        _hover={{ bg: "pink-400/10", color: "pink-300" }}
       >
         <Button asChild variant="ghost" size="sm" onClick={onClose}>
           <Link href="/support">
@@ -260,14 +258,7 @@ const SidebarContent = ({
       {/* Pin/unpin toggle — desktop only (only rendered when onTogglePin is provided) */}
       {onTogglePin && (
         <Box mt="auto" borderT borderColor="bpim-border" pt={1}>
-          <Box
-            asChild
-            w="full"
-            justify="start"
-            px={3}
-            tone="muted"
-            _hover={{ color: "bpim-text" }}
-          >
+          <Box asChild w="full" justify="start" tone="muted">
             <Button variant="ghost" size="sm" onClick={onTogglePin}>
               <Flex w="full" align="center" gap={3}>
                 {pinned ? (

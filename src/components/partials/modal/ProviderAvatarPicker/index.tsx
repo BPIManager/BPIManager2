@@ -149,16 +149,8 @@ function PickerBody({
       }
     >
       <Flex direction="col" align="center" gap={2}>
-        <Box
-          asChild
-          h={24}
-          w={24}
-          border={2}
-          borderColor="bpim-primary"
-          shadow="lg"
-          shadowColor="bpim-primary/20"
-        >
-          <Avatar>
+        <Box asChild h={24} w={24}>
+          <Avatar frame="highlight">
             <Box asChild objectFit="cover">
               <AvatarImage src={active?.url} alt="" />
             </Box>

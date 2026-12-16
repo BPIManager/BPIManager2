@@ -26,10 +26,7 @@ const RivalWinLossSummaryNotFound = () => {
           mt={2}
           borderColor="yellow-500/50"
           bg="yellow-500/10"
-          px={4}
           tone="warning"
-          transition="colors"
-          _hover={{ bg: "yellow-500/20", color: "yellow-400" }}
         >
           <Button asChild variant="outline" size="sm">
             <Link href="/rivals/search">

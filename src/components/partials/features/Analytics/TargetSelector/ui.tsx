@@ -142,8 +142,8 @@ export const RivalPickList = ({
       <Flex maxH={72} direction="col" gap={2} overflowY="auto" pr={1}>
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <Box asChild key={i} h={16} w="full" rounded="xl" bg="bpim-surface">
-              <Skeleton />
+            <Box asChild key={i} h={16} w="full" bg="bpim-surface">
+              <Skeleton shape="card" />
             </Box>
           ))
         ) : rivals.length === 0 ? (
@@ -185,15 +185,8 @@ export const RivalPickList = ({
                   shrink={0}
                   style={{ backgroundColor: bpiStyle.bg }}
                 />
-                <Box
-                  asChild
-                  h={8}
-                  w={8}
-                  border
-                  borderColor="bpim-border"
-                  shrink={0}
-                >
-                  <Avatar>
+                <Box asChild h={8} w={8} shrink={0}>
+                  <Avatar frame="bordered">
                     <AvatarImage src={rival.profileImage ?? ""} />
                     <AvatarFallback>
                       {rival.userName.slice(0, 2)}

@@ -203,7 +203,6 @@ const CurrentBpiCard = ({
   return (
     <Box
       asChild
-      transition="all"
       duration={300}
       ring={selectedDate ? 1 : undefined}
       ringColor={selectedDate ? "bpim-primary/30" : undefined}
@@ -216,25 +215,21 @@ const CurrentBpiCard = ({
           </Text>
 
           <Flex align="center" gap={1}>
-            <Box asChild transition="transform" _active={{ scale: 90 }}>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-                onClick={() => ratchetHistory.onOpenChange(true)}
-              >
-                <Box as={ChartSplineIcon} size={4} />
-              </Button>
-            </Box>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+              onClick={() => ratchetHistory.onOpenChange(true)}
+            >
+              <Box as={ChartSplineIcon} size={4} />
+            </Button>
 
             <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
               <PopoverTrigger asChild>
                 <Box
                   asChild
-                  transition="transform"
                   shadow={selectedDate ? "sm" : undefined}
                   shadowColor={selectedDate ? "bpim-primary/20" : undefined}
-                  _active={{ scale: 90 }}
                 >
                   <Button
                     variant={selectedDate ? "default" : "ghost"}

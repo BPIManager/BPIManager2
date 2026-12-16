@@ -72,8 +72,8 @@ function RankingRow({
             <Box as={Lock} h={3} w={3} tone="muted" aria-hidden />
           </Flex>
         ) : (
-          <Box asChild h={6} w={6} shrink={0} border borderColor="bpim-border">
-            <Avatar>
+          <Box asChild h={6} w={6} shrink={0}>
+            <Avatar frame="bordered">
               <AvatarImage src={profileImage ?? ""} />
               <Box asChild textStyle="caption">
                 <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>

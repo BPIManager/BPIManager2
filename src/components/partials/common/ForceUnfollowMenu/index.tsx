@@ -58,8 +58,9 @@ const ForceUnfollowMenu = ({
     <>
       <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
-          <Box asChild h={8} w={8} shrink={0} rounded="full">
+          <Box asChild h={8} w={8} shrink={0}>
             <Button
+              shape="pill"
               variant="outline"
               size="icon"
               aria-label={t("common.moreActions")}

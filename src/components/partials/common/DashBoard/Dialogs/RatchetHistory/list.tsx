@@ -71,62 +71,57 @@ export const ContributionList = ({
         </Text>
         <Flex align="center" gap={2}>
           <Flex overflow="hidden" rounded border borderColor="bpim-border">
-            <Box asChild rounded="none">
-              <Button
-                variant={sortOrder === "date" ? "default" : "ghost"}
-                size="icon-sm"
-                title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
-                onClick={() => setSortOrder("date")}
-              >
-                <Box as={ArrowDownWideNarrowIcon} size={3.5} />
-              </Button>
-            </Box>
-            <Box asChild rounded="none">
-              <Button
-                variant={sortOrder === "impactDesc" ? "default" : "ghost"}
-                size="icon-sm"
-                title={t(
-                  "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
-                )}
-                onClick={() => setSortOrder("impactDesc")}
-              >
-                <Box as={TrendingUpIcon} size={3.5} />
-              </Button>
-            </Box>
-            <Box asChild rounded="none">
-              <Button
-                variant={sortOrder === "impactAsc" ? "default" : "ghost"}
-                size="icon-sm"
-                title={t(
-                  "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
-                )}
-                onClick={() => setSortOrder("impactAsc")}
-              >
-                <Box as={TrendingDownIcon} size={3.5} />
-              </Button>
-            </Box>
+            <Button
+              shape="square"
+              variant={sortOrder === "date" ? "default" : "ghost"}
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
+              onClick={() => setSortOrder("date")}
+            >
+              <Box as={ArrowDownWideNarrowIcon} size={3.5} />
+            </Button>
+            <Button
+              shape="square"
+              variant={sortOrder === "impactDesc" ? "default" : "ghost"}
+              size="icon-sm"
+              title={t(
+                "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
+              )}
+              onClick={() => setSortOrder("impactDesc")}
+            >
+              <Box as={TrendingUpIcon} size={3.5} />
+            </Button>
+            <Button
+              shape="square"
+              variant={sortOrder === "impactAsc" ? "default" : "ghost"}
+              size="icon-sm"
+              title={t(
+                "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
+              )}
+              onClick={() => setSortOrder("impactAsc")}
+            >
+              <Box as={TrendingDownIcon} size={3.5} />
+            </Button>
           </Flex>
           <Flex overflow="hidden" rounded border borderColor="bpim-border">
-            <Box asChild rounded="none">
-              <Button
-                variant={granularity === "song" ? "default" : "ghost"}
-                size="icon-sm"
-                title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
-                onClick={() => setGranularity("song")}
-              >
-                <Box as={ListMusicIcon} size={3.5} />
-              </Button>
-            </Box>
-            <Box asChild rounded="none">
-              <Button
-                variant={granularity === "date" ? "default" : "ghost"}
-                size="icon-sm"
-                title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
-                onClick={() => setGranularity("date")}
-              >
-                <Box as={CalendarDaysIcon} size={3.5} />
-              </Button>
-            </Box>
+            <Button
+              shape="square"
+              variant={granularity === "song" ? "default" : "ghost"}
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
+              onClick={() => setGranularity("song")}
+            >
+              <Box as={ListMusicIcon} size={3.5} />
+            </Button>
+            <Button
+              shape="square"
+              variant={granularity === "date" ? "default" : "ghost"}
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
+              onClick={() => setGranularity("date")}
+            >
+              <Box as={CalendarDaysIcon} size={3.5} />
+            </Button>
           </Flex>
         </Flex>
       </Flex>

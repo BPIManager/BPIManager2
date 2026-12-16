@@ -62,8 +62,8 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
         </Text>
       </Flex>
 
-      <Box asChild position="relative" overflow="hidden" p={{ base: 6, md: 8 }}>
-        <DashCard>
+      <Box asChild position="relative" overflow="hidden">
+        <DashCard padding="xl">
           <Box
             as={Sparkles}
             position="absolute"

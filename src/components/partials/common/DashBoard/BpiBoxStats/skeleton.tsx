@@ -44,14 +44,14 @@ const BpiBoxStatsSkeleton = () => {
               justify="end"
               gap={0.5}
             >
-              <Box asChild w={2} rounded="sm" opacity={20}>
-                <Skeleton style={{ height: `${bar.h1}%` }} />
+              <Box asChild w={2}>
+                <Skeleton shape="bar" style={{ height: `${bar.h1}%` }} />
               </Box>
-              <Box asChild w={2} rounded="sm" opacity={40}>
-                <Skeleton style={{ height: `${bar.h2}%` }} />
+              <Box asChild w={2}>
+                <Skeleton shape="bar" style={{ height: `${bar.h2}%` }} />
               </Box>
-              <Box asChild w={2} rounded="sm" opacity={20}>
-                <Skeleton style={{ height: `${bar.h3}%` }} />
+              <Box asChild w={2}>
+                <Skeleton shape="bar" style={{ height: `${bar.h3}%` }} />
               </Box>
             </Flex>
           ))}
@@ -70,7 +70,7 @@ const BpiBoxStatsSkeleton = () => {
         </Flex>
 
         <Box px={2}>
-          <Box asChild h={7.5} w="full" rounded="md">
+          <Box asChild h={7.5} w="full">
             <Skeleton />
           </Box>
         </Box>

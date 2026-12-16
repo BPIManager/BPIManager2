@@ -56,7 +56,7 @@ const TotalBpiHistorySkeleton = () => {
         </Flex>
 
         <Box px={2}>
-          <Box asChild h={7.5} w="full" rounded="md">
+          <Box asChild h={7.5} w="full">
             <Skeleton />
           </Box>
         </Box>

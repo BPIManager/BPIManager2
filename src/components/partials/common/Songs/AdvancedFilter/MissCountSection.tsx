@@ -20,7 +20,7 @@ const MissCountSection = ({ missCountMin, missCountMax, onChange }: Props) => {
     <Flex as="section" direction="col" gap={3}>
       <SectionTitle>{t("filter.missCount")}</SectionTitle>
       <Flex align="center" gap={3}>
-        <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+        <Box asChild h={9}>
           <Input
             placeholder={t("filter.missMin")}
             type="number"
@@ -36,7 +36,7 @@ const MissCountSection = ({ missCountMin, missCountMax, onChange }: Props) => {
           />
         </Box>
         <Text tone="subtle">~</Text>
-        <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+        <Box asChild h={9}>
           <Input
             placeholder={t("filter.missMax")}
             type="number"

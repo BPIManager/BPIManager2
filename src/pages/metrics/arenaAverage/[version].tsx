@@ -156,11 +156,11 @@ export const ArenaMetricsView = ({
 
                 {showLoading ? (
                   <Flex direction="col" gap={4}>
-                    <Box asChild h={10} w="full" rounded="md">
+                    <Box asChild h={10} w="full">
                       <Skeleton />
                     </Box>
-                    <Box asChild h={100} w="full" rounded="xl">
-                      <Skeleton />
+                    <Box asChild h={100} w="full">
+                      <Skeleton shape="card" />
                     </Box>
                   </Flex>
                 ) : (
@@ -186,11 +186,11 @@ export const ArenaMetricsView = ({
                 />
                 {showLoading ? (
                   <Flex direction="col" gap={4}>
-                    <Box asChild h={32} w="full" rounded="xl">
-                      <Skeleton />
+                    <Box asChild h={32} w="full">
+                      <Skeleton shape="card" />
                     </Box>
-                    <Box asChild h={80} w="full" rounded="xl">
-                      <Skeleton />
+                    <Box asChild h={80} w="full">
+                      <Skeleton shape="card" />
                     </Box>
                   </Flex>
                 ) : (

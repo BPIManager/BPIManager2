@@ -22,7 +22,7 @@ export const LogsCardSkeleton = () => {
             <Skeleton />
           </Box>
         </Flex>
-        <Box asChild h={8} w={24} rounded="md">
+        <Box asChild h={8} w={24}>
           <Skeleton />
         </Box>
       </Flex>
@@ -32,10 +32,10 @@ export const LogsCardSkeleton = () => {
           <Skeleton />
         </Box>
         <Grid cols={{ base: 1, md: 2 }} gap={2}>
-          <Box asChild h={10} w="full" rounded="sm">
+          <Box asChild h={10} w="full">
             <Skeleton />
           </Box>
-          <Box asChild h={10} w="full" rounded="sm">
+          <Box asChild h={10} w="full">
             <Skeleton />
           </Box>
         </Grid>
@@ -53,16 +53,15 @@ export const LogsGroupSkeleton = () => {
           display={{ base: "hidden", md: "block" }}
           h={3}
           w={3}
-          rounded="full"
           shrink={0}
         >
-          <Skeleton />
+          <Skeleton shape="circle" />
         </Box>
         <Box asChild h={7} w={48}>
           <Skeleton />
         </Box>
-        <Box asChild h={5} w={16} rounded="full">
-          <Skeleton />
+        <Box asChild h={5} w={16}>
+          <Skeleton shape="circle" />
         </Box>
       </Flex>
 
@@ -99,13 +98,7 @@ export const LogsGroupSkeleton = () => {
               </Box>
             </Flex>
           </Flex>
-          <Box
-            asChild
-            display={{ base: "hidden", sm: "block" }}
-            h={9}
-            w={32}
-            rounded="md"
-          >
+          <Box asChild display={{ base: "hidden", sm: "block" }} h={9} w={32}>
             <Skeleton />
           </Box>
         </Flex>

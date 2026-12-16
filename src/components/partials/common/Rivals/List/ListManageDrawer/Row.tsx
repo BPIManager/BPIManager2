@@ -107,16 +107,14 @@ const ListManageDrawerRow = ({ list, onRename, onDelete }: Props) => {
       </Flex>
 
       <Flex shrink={0} align="center" gap={3}>
-        <Box asChild tone="danger" _hover={{ bg: "bpim-danger/10" }}>
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            onClick={onDelete}
-            aria-label={t("rivals.list.delete")}
-          >
-            <Box as={Trash2} h={3.5} w={3.5} />
-          </Button>
-        </Box>
+        <Button
+          size="icon-xs"
+          variant="ghostDanger"
+          onClick={onDelete}
+          aria-label={t("rivals.list.delete")}
+        >
+          <Box as={Trash2} h={3.5} w={3.5} />
+        </Button>
       </Flex>
     </Flex>
   );

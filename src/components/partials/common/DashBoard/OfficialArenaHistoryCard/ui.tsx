@@ -151,7 +151,7 @@ const OfficialArenaHistoryCardUI = ({
           </HelpTooltip>
         </Flex>
         {metaLoading ? (
-          <Box asChild h={7} w={40} rounded="md">
+          <Box asChild h={7} w={40}>
             <Skeleton />
           </Box>
         ) : events.length > 0 ? (
@@ -265,8 +265,8 @@ const OfficialArenaHistoryCardUI = ({
       )}
 
       {dataLoading && (
-        <Box asChild h={56} w="full" rounded="lg">
-          <Skeleton />
+        <Box asChild h={56} w="full">
+          <Skeleton shape="control" />
         </Box>
       )}
 

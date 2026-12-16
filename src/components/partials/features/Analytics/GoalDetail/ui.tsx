@@ -33,7 +33,7 @@ const GoalSummary = ({
       p={4}
     >
       <Flex wrap="wrap" align="center" justify="between" gap={2}>
-        <Box asChild gap={1} px={2}>
+        <Box asChild gap={1}>
           <Button asChild variant="ghost" size="sm">
             <NextLink href="/optimizer">
               <Box as={ChevronLeft} h={4} w={4} aria-hidden />

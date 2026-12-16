@@ -174,12 +174,10 @@ const IidxTowerCard = ({
         borderStyle="dashed"
         borderColor="bpim-primary/30"
         bg="bpim-primary/5"
-        p={6}
         textAlign="center"
-        transition="all"
         _hover={{ borderColor: "bpim-primary/50" }}
       >
-        <DashCard>
+        <DashCard padding="lg">
           <Flex direction="col" align="center">
             <Flex
               position="relative"

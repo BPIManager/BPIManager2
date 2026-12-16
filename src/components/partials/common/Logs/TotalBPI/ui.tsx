@@ -46,92 +46,90 @@ const BatchTotalBpiCard = ({
   const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
-    <Box asChild p={{ base: 4, md: 6 }}>
-      <DashCard>
-        <Flex
-          direction={{ base: "col", md: "row" }}
-          gap={{ base: 4, md: 8 }}
-          align={{ md: "center" }}
-        >
-          <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
-            <Box
-              rounded="xl"
-              p={3}
-              shrink={0}
+    <DashCard padding="lg">
+      <Flex
+        direction={{ base: "col", md: "row" }}
+        gap={{ base: 4, md: 8 }}
+        align={{ md: "center" }}
+      >
+        <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
+          <Box
+            rounded="xl"
+            p={3}
+            shrink={0}
+            className={cn(bpiBgClass, bpiColorClass)}
+          >
+            <LordiconAnimation
+              src="/lottie/trending-up.json"
+              trigger="once"
+              colorToken={bpiIconToken}
+            />
+          </Box>
+        </Flex>
+
+        <Flex flex={1} direction="col" align="start" gap={1} w="full">
+          <Text textStyle="label" tone="muted">
+            {t("logs.totalBpi.cardLabel")}
+          </Text>
+          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+            <Text textStyle="title" numeric tone="muted">
+              {prevBpi.toFixed(2)}
+            </Text>
+            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+            <Text textStyle="hero" numeric tone="default">
+              {currentBpi.toFixed(2)}
+            </Text>
+            <Flex
+              align="center"
+              gap={1}
+              rounded="full"
+              px={2}
+              py={0.5}
               className={cn(bpiBgClass, bpiColorClass)}
             >
-              <LordiconAnimation
-                src="/lottie/trending-up.json"
-                trigger="once"
-                colorToken={bpiIconToken}
-              />
-            </Box>
-          </Flex>
-
-          <Flex flex={1} direction="col" align="start" gap={1} w="full">
-            <Text textStyle="label" tone="muted">
-              {t("logs.totalBpi.cardLabel")}
-            </Text>
-            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-              <Text textStyle="title" numeric tone="muted">
-                {prevBpi.toFixed(2)}
-              </Text>
-              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
-              <Text textStyle="hero" numeric tone="default">
-                {currentBpi.toFixed(2)}
-              </Text>
-              <Flex
-                align="center"
-                gap={1}
-                rounded="full"
-                px={2}
-                py={0.5}
-                className={cn(bpiBgClass, bpiColorClass)}
-              >
-                <Box asChild h={3} w={3}>
-                  <BpiIcon />
-                </Box>
-                <Text textStyle="bodyStrong" numeric>
-                  {bpiDiff >= 0 ? "+" : ""}
-                  {bpiDiff.toFixed(2)}
-                </Text>
-              </Flex>
-            </Flex>
-          </Flex>
-
-          <Flex flex={1} direction="col" align="start" gap={1} w="full">
-            <Text textStyle="label" tone="muted">
-              {t("logs.estimatedRank.label")}
-            </Text>
-            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-              <Box textStyle="display" numeric tone="muted">
-                {prevRank.toLocaleString()}
-                <Text ml={0.5} textStyle="caption">
-                  {t("logs.rank.rankUnit")}
-                </Text>
+              <Box asChild h={3} w={3}>
+                <BpiIcon />
               </Box>
-              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
-              <Box textStyle="display" numeric tone="warning">
-                {currentRank.toLocaleString()}
-                <Text ml={0.5} textStyle="body">
-                  {t("logs.rank.rankUnit")}
-                </Text>
-              </Box>
-              {rankDiff !== 0 && (
-                <Flex align="center" gap={1} className={rankColorClass}>
-                  <Box asChild h={3} w={3}>
-                    <RankIcon />
-                  </Box>
-                  <Text textStyle="bodyStrong" numeric>
-                    {Math.abs(rankDiff)}
-                  </Text>
-                </Flex>
-              )}
+              <Text textStyle="bodyStrong" numeric>
+                {bpiDiff >= 0 ? "+" : ""}
+                {bpiDiff.toFixed(2)}
+              </Text>
             </Flex>
           </Flex>
         </Flex>
-      </DashCard>
-    </Box>
+
+        <Flex flex={1} direction="col" align="start" gap={1} w="full">
+          <Text textStyle="label" tone="muted">
+            {t("logs.estimatedRank.label")}
+          </Text>
+          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+            <Box textStyle="display" numeric tone="muted">
+              {prevRank.toLocaleString()}
+              <Text ml={0.5} textStyle="caption">
+                {t("logs.rank.rankUnit")}
+              </Text>
+            </Box>
+            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+            <Box textStyle="display" numeric tone="warning">
+              {currentRank.toLocaleString()}
+              <Text ml={0.5} textStyle="body">
+                {t("logs.rank.rankUnit")}
+              </Text>
+            </Box>
+            {rankDiff !== 0 && (
+              <Flex align="center" gap={1} className={rankColorClass}>
+                <Box asChild h={3} w={3}>
+                  <RankIcon />
+                </Box>
+                <Text textStyle="bodyStrong" numeric>
+                  {Math.abs(rankDiff)}
+                </Text>
+              </Flex>
+            )}
+          </Flex>
+        </Flex>
+      </Flex>
+    </DashCard>
   );
 };
 

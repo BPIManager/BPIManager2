@@ -117,8 +117,8 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
   if (granularity === "version") {
     return (
       <Flex direction="col" align="center" justify="center" gap={4} py={12}>
-        <Box asChild p={6} textAlign="center" maxW="md">
-          <DashCard>
+        <Box asChild textAlign="center" maxW="md">
+          <DashCard padding="lg">
             <Box
               as={ArrowRightLeft}
               mx="auto"
@@ -283,23 +283,21 @@ const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
                             </Text>
                           </Flex>
                         </Flex>
-                        <Box
+                        <Button
+                          shape="pill"
                           asChild
-                          rounded="full"
-                          borderColor="bpim-border"
-                          _hover={{ bg: "bpim-overlay/50" }}
+                          variant="outline"
+                          size="sm"
                         >
-                          <Button asChild variant="outline" size="sm">
-                            <Link
-                              href={{
-                                pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
-                                query: { groupedBy },
-                              }}
-                            >
-                              {t("logs.viewDetail")}
-                            </Link>
-                          </Button>
-                        </Box>
+                          <Link
+                            href={{
+                              pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
+                              query: { groupedBy },
+                            }}
+                          >
+                            {t("logs.viewDetail")}
+                          </Link>
+                        </Button>
                       </Flex>
                     </Box>
                     <Flex direction="col" gap={3} ml={{ md: 12 }}>

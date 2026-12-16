@@ -9,7 +9,7 @@ const OfficialArenaHistoryCardSkeleton = () => (
       <Box asChild h={4} w={32}>
         <Skeleton />
       </Box>
-      <Box asChild h={7} w={40} rounded="md">
+      <Box asChild h={7} w={40}>
         <Skeleton />
       </Box>
     </Flex>
@@ -21,8 +21,8 @@ const OfficialArenaHistoryCardSkeleton = () => (
         <Box asChild mb={2} h={3} w={20}>
           <Skeleton />
         </Box>
-        <Box asChild h={36} w="full" rounded="lg">
-          <Skeleton />
+        <Box asChild h={36} w="full">
+          <Skeleton shape="control" />
         </Box>
       </Box>
     ))}

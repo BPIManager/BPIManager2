@@ -30,16 +30,8 @@ const AvatarSection = ({
   return (
     <>
       <Flex align="center" gap={6} py={2}>
-        <Box
-          asChild
-          h={18}
-          w={18}
-          border={2}
-          borderColor="bpim-primary"
-          shadow="lg"
-          shadowColor="bpim-primary/20"
-        >
-          <Avatar>
+        <Box asChild h={18} w={18}>
+          <Avatar frame="highlight">
             <Box asChild objectFit="cover">
               <AvatarImage src={image} alt="Avatar Preview" />
             </Box>
@@ -50,14 +42,7 @@ const AvatarSection = ({
         </Box>
 
         <Flex direction="col" gap={1.5}>
-          <Box
-            asChild
-            h={7}
-            borderColor="bpim-border"
-            px={3}
-            textStyle="label"
-            _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
-          >
+          <Box asChild h={7} textStyle="label">
             <Button
               variant="outline"
               size="xs"
@@ -66,27 +51,12 @@ const AvatarSection = ({
               {t("settings.profile.avatar.useService")}
             </Button>
           </Box>
-          <Box
-            asChild
-            h={7}
-            borderColor="bpim-border"
-            px={3}
-            textStyle="label"
-            _hover={{ bg: "bpim-overlay/50", color: "bpim-primary" }}
-          >
+          <Box asChild h={7} textStyle="label">
             <Button variant="outline" size="xs" onClick={useDiceBearIcon}>
               {t("settings.profile.avatar.random")}
             </Button>
           </Box>
-          <Box
-            asChild
-            ml="auto"
-            h={7}
-            shrink={0}
-            borderColor="bpim-border"
-            textStyle="label"
-            _hover={{ bg: "bpim-overlay/50" }}
-          >
+          <Box asChild ml="auto" h={7} shrink={0} textStyle="label">
             <Button
               variant="outline"
               size="sm"

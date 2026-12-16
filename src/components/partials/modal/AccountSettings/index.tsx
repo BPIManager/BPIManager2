@@ -75,11 +75,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               asChild
               h={10}
               w="full"
-              rounded="xl"
-              bg="bpim-primary"
               textStyle="heading"
-              _hover={{ bg: "bpim-primary/90" }}
-              _active={{ scale: "[0.98]" }}
               _disabled={{ opacity: 50 }}
             >
               <Button
@@ -179,19 +175,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                   </Label>
                 </Box>
                 <Box position="relative">
-                  <Box
-                    asChild
-                    h={10}
-                    bg="bpim-surface-2/60"
-                    borderColor={
-                      nameStatus.error ? "bpim-danger" : "bpim-border"
-                    }
-                    pr={9}
-                    _focusVisible={{
-                      ringColor: nameStatus.error ? "bpim-danger" : "blue-500",
-                    }}
-                  >
+                  <Box asChild h={10} pr={9}>
                     <Input
+                      aria-invalid={!!nameStatus.error}
                       value={formData.userName}
                       onChange={(e) =>
                         setFormData({ ...formData, userName: e.target.value })
@@ -235,23 +221,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                     IIDX ID <Text tone="danger">*</Text>
                   </Label>
                 </Box>
-                <Box
-                  asChild
-                  h={10}
-                  bg="bpim-surface-2/60"
-                  borderColor={
-                    !validateIidxId(formData.iidxId)
-                      ? "bpim-danger"
-                      : "bpim-border"
-                  }
-                  numeric
-                  _focusVisible={{
-                    ringColor: !validateIidxId(formData.iidxId)
-                      ? "bpim-danger"
-                      : "blue-500",
-                  }}
-                >
+                <Box asChild h={10} numeric>
                   <Input
+                    aria-invalid={!validateIidxId(formData.iidxId)}
                     value={formData.iidxId}
                     onChange={(e) =>
                       setFormData({ ...formData, iidxId: e.target.value })
@@ -321,16 +293,9 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               <Box asChild textStyle="bodyStrong" tone="muted">
                 <Label>{t("settings.profile.bio.label")}</Label>
               </Box>
-              <Box
-                asChild
-                minH={22}
-                bg="bpim-surface-2/60"
-                borderColor={
-                  formData.bio.length > 1000 ? "bpim-danger" : "bpim-border"
-                }
-                _focusVisible={{ ringColor: "blue-500" }}
-              >
+              <Box asChild minH={22}>
                 <Textarea
+                  aria-invalid={formData.bio.length > 1000}
                   value={formData.bio}
                   onChange={(e) =>
                     setFormData({ ...formData, bio: e.target.value })

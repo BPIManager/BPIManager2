@@ -96,14 +96,8 @@ const RivalSummaryCard = ({
 
       <Flex flex={1} direction="col" gap={3} minW={0}>
         <Flex w="full" align="center" gap={3}>
-          <Box
-            asChild
-            h={{ base: 8, md: 12 }}
-            w={{ base: 8, md: 12 }}
-            border
-            borderColor="bpim-border"
-          >
-            <Avatar>
+          <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
+            <Avatar frame="bordered">
               <AvatarImage src={profileImage ?? ""} />
               <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
             </Avatar>

@@ -143,42 +143,21 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                   value={offsetDir}
                   onValueChange={(v) => setOffsetDir(v as "+" | "-")}
                 >
-                  <Box
-                    asChild
-                    h={7}
-                    w={14}
-                    borderColor="bpim-border"
-                    bg="bpim-bg/30"
-                    textStyle="body"
-                    tone="default"
-                    _focus={{ ringColor: "blue-500" }}
-                  >
+                  <Box asChild h={7} w={14} textStyle="body" tone="default">
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                   </Box>
-                  <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                    <SelectContent>
-                      <Box asChild textStyle="body" numeric>
-                        <SelectItem value="+">+</SelectItem>
-                      </Box>
-                      <Box asChild textStyle="body" numeric>
-                        <SelectItem value="-">-</SelectItem>
-                      </Box>
-                    </SelectContent>
-                  </Box>
+                  <SelectContent>
+                    <Box asChild textStyle="body" numeric>
+                      <SelectItem value="+">+</SelectItem>
+                    </Box>
+                    <Box asChild textStyle="body" numeric>
+                      <SelectItem value="-">-</SelectItem>
+                    </Box>
+                  </SelectContent>
                 </Select>
-                <Box
-                  asChild
-                  h={7}
-                  w={20}
-                  borderColor="bpim-border"
-                  bg="bpim-bg/20"
-                  textStyle="body"
-                  tone="default"
-                  _placeholder={{ color: "bpim-muted" }}
-                  _focusVisible={{ ringColor: "blue-500" }}
-                >
+                <Box asChild h={7} w={20} textStyle="body" tone="default">
                   <Input
                     type="number"
                     min={0}
@@ -238,24 +217,13 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
             pointerEvents={selection !== "percentage" ? "none" : undefined}
             opacity={selection !== "percentage" ? 30 : undefined}
           >
-            <Box
-              asChild
-              h={7}
-              w={20}
-              borderColor={
-                selection === "percentage" &&
-                !percentageValid &&
-                percentageInput !== ""
-                  ? "bpim-danger"
-                  : "bpim-border"
-              }
-              bg="bpim-bg/20"
-              textStyle="body"
-              tone="default"
-              _placeholder={{ color: "bpim-muted" }}
-              _focusVisible={{ ringColor: "blue-500" }}
-            >
+            <Box asChild h={7} w={20} textStyle="body" tone="default">
               <Input
+                aria-invalid={
+                  selection === "percentage" &&
+                  !percentageValid &&
+                  percentageInput !== ""
+                }
                 type="number"
                 min={0.1}
                 max={100}

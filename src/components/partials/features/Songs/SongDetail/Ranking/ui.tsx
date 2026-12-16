@@ -25,20 +25,12 @@ export function RankingVersionSelector({
         Version
       </Text>
       <Select value={version} onValueChange={onChange}>
-        <Box
-          asChild
-          h={7}
-          w={36}
-          borderColor="bpim-border"
-          bg="bpim-bg"
-          textStyle="body"
-          tone="default"
-        >
+        <Box asChild h={7} w={36} textStyle="body" tone="default">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+        <Box asChild tone="default">
           <SelectContent>
             {versionsNonDisabledCollection.map((v) => (
               <SelectItem key={v.value} value={v.value}>

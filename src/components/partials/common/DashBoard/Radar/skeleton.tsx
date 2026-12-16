@@ -1,4 +1,4 @@
-﻿import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -49,7 +49,7 @@ const RadarSkeleton = () => {
 
         <Flex direction="col" gap={2}>
           {[...Array(6)].map((_, i) => (
-            <Box asChild key={i} h={9} w="full" rounded="md">
+            <Box asChild key={i} h={9} w="full">
               <Skeleton />
             </Box>
           ))}

@@ -139,7 +139,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
           <Text as="p" textStyle="body" prose tone="muted">
             {t("email.modal.sentBody")}
           </Text>
-          <Box asChild mt={2} h={10} rounded="xl">
+          <Box asChild mt={2} h={10}>
             <Button variant="outline" onClick={() => handleOpenChange(false)}>
               OK
             </Button>
@@ -167,13 +167,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
             >
               {t("email.modal.label")}
             </Text>
-            <Box
-              asChild
-              h={10}
-              bg="bpim-surface-2/60"
-              borderColor="bpim-border"
-              _focusVisible={{ ringColor: "blue-500" }}
-            >
+            <Box asChild h={10}>
               <Input
                 id="email-login-input"
                 type="email"
@@ -203,7 +197,7 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
             </Box>
           )}
 
-          <Box asChild h={11} rounded="xl" textStyle="strong">
+          <Box asChild h={11} textStyle="strong">
             <Button type="submit" disabled={status === "sending"}>
               {status === "sending"
                 ? t("email.modal.sending")

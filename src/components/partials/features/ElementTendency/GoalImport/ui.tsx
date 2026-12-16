@@ -46,12 +46,7 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
         transition="colors"
         _hover={{ bg: "bpim-overlay/60" }}
       >
-        <Box
-          asChild
-          shrink={0}
-          borderColor="bpim-border"
-          _checked={{ bg: "bpim-primary" }}
-        >
+        <Box asChild shrink={0}>
           <Checkbox checked={isSelected} onCheckedChange={onToggle} />
         </Box>
         <Flex as="span" minW={0} flex={1} direction="col" gap={1.5}>
@@ -164,7 +159,7 @@ function GoalImportView({
       headerExtra={
         <Flex wrap="wrap" gap={1.5} pt={2}>
           {quickPicks.map(({ name, songs }) => (
-            <Box asChild key={name} borderColor="bpim-border" textStyle="body">
+            <Box asChild key={name} textStyle="body">
               <Button
                 type="button"
                 variant="outline"
@@ -180,25 +175,12 @@ function GoalImportView({
       footer={
         <Flex w="full" direction="col" gap={3}>
           <Select value={goalId} onValueChange={onGoalChange}>
-            <Box
-              asChild
-              h={9}
-              w="full"
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-            >
+            <Box asChild h={9} w="full" tone="default">
               <SelectTrigger aria-label="追加先">
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box
-              asChild
-              z={1010}
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-            >
+            <Box asChild z={1010} tone="default">
               <SelectContent>
                 <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
                 {memos.map((m) => (

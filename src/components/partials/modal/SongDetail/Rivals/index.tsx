@@ -62,29 +62,18 @@ export default function RivalsRanking({
             Version
           </Text>
           <Select value={version} onValueChange={setVersion}>
-            <Box
-              asChild
-              w="full"
-              h={8}
-              borderColor="bpim-border"
-              bg="bpim-bg/20"
-              textStyle="body"
-              tone="default"
-              _focus={{ ringColor: "blue-500" }}
-            >
+            <Box asChild w="full" h={8} textStyle="body" tone="default">
               <SelectTrigger>
                 <SelectValue placeholder="Select version" />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" bg="bpim-bg">
-              <SelectContent>
-                {versionsNonDisabledCollection.map((v) => (
-                  <Box asChild key={v.value} textStyle="body">
-                    <SelectItem value={v.value}>{v.label}</SelectItem>
-                  </Box>
-                ))}
-              </SelectContent>
-            </Box>
+            <SelectContent>
+              {versionsNonDisabledCollection.map((v) => (
+                <Box asChild key={v.value} textStyle="body">
+                  <SelectItem value={v.value}>{v.label}</SelectItem>
+                </Box>
+              ))}
+            </SelectContent>
           </Select>
         </Flex>
       </Box>

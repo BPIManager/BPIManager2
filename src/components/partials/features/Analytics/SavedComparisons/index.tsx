@@ -74,15 +74,9 @@ const SavedComparisonsActions = ({
 
   return (
     <>
-      <Box
-        asChild
-        rounded="full"
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        tone="default"
-        _hover={{ bg: "bpim-overlay" }}
-      >
+      <Box asChild tone="default">
         <Button
+          shape="pill"
           variant="outline"
           size="sm"
           disabled={targets.length === 0}
@@ -92,15 +86,13 @@ const SavedComparisonsActions = ({
           {t("analytics.saved.save")}
         </Button>
       </Box>
-      <Box
-        asChild
-        rounded="full"
-        borderColor="bpim-border"
-        bg="bpim-surface"
-        tone="default"
-        _hover={{ bg: "bpim-overlay" }}
-      >
-        <Button variant="outline" size="sm" onClick={() => setListOpen(true)}>
+      <Box asChild tone="default">
+        <Button
+          shape="pill"
+          variant="outline"
+          size="sm"
+          onClick={() => setListOpen(true)}
+        >
           <Box as={FolderOpen} mr={1} h={4} w={4} />
           {t("analytics.saved.open")}
         </Button>

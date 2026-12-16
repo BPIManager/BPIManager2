@@ -39,8 +39,9 @@ const FollowSection = ({
   if (isMe) {
     return (
       <>
-        <Box asChild w="full" rounded="full" textStyle="strong" h={9}>
+        <Box asChild w="full" textStyle="strong" h={9}>
           <Button
+            shape="pill"
             onClick={() => setIsSettingsOpen(true)}
             variant="outline"
             className={className}
@@ -80,19 +81,13 @@ const FollowSection = ({
         <Box
           asChild
           w="full"
-          rounded="full"
           textStyle="strong"
           tone="inverse"
           h={9}
-          transition="all"
           bg={relationship.isFollowing ? "bpim-success" : "bpim-primary"}
-          _hover={{
-            bg: relationship.isFollowing
-              ? "bpim-success/80"
-              : "bpim-primary/80",
-          }}
         >
           <Button
+            shape="pill"
             onClick={onToggle}
             disabled={isUpdating}
             className={className}
@@ -102,17 +97,12 @@ const FollowSection = ({
         </Box>
       ) : (
         <>
-          <Box
-            asChild
-            w="full"
-            rounded="full"
-            textStyle="strong"
-            tone="inverse"
-            h={9}
-            bg="bpim-primary"
-            _hover={{ bg: "bpim-primary/80" }}
-          >
-            <Button onClick={() => setIsLoginOpen(true)} className={className}>
+          <Box asChild w="full" textStyle="strong" tone="inverse" h={9}>
+            <Button
+              shape="pill"
+              onClick={() => setIsLoginOpen(true)}
+              className={className}
+            >
               {renderButtonContent()}
             </Button>
           </Box>

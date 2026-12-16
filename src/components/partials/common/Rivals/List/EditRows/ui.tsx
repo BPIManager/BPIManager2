@@ -39,8 +39,8 @@ const RivalListEditRow = ({
       py={2}
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
-        <Box asChild h={8} w={8} border borderColor="bpim-border">
-          <Avatar>
+        <Box asChild h={8} w={8}>
+          <Avatar frame="bordered">
             <AvatarImage src={user.profileImage ?? ""} />
             <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
           </Avatar>

@@ -83,17 +83,7 @@ const TowerImportView = ({
           <br />
           {t("import.csv.clipboardHint")}
         </Text>
-        <Box
-          asChild
-          maxH={12.5}
-          borderColor="bpim-border"
-          bg="bpim-surface-2"
-          p={4}
-          textStyle="lead"
-          numeric
-          transition="colors"
-          _focus={{ borderColor: "bpim-primary", ring: 0 }}
-        >
+        <Box asChild maxH={12.5} p={4} textStyle="lead" numeric>
           <Textarea
             id="tower-csv"
             placeholder={
@@ -134,18 +124,12 @@ const TowerImportView = ({
           value={selectedVersion[0]}
           onValueChange={(value) => setSelectedVersion([value])}
         >
-          <Box
-            asChild
-            w={{ base: "full", md: 75 }}
-            borderColor="bpim-border"
-            bg="bpim-surface-2"
-            textStyle="lead"
-          >
+          <Box asChild w={{ base: "full", md: 75 }} textStyle="lead">
             <SelectTrigger>
               <SelectValue placeholder={t("import.version.placeholder")} />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+          <Box asChild tone="default">
             <SelectContent>
               {versionsOptions.map((v) => (
                 <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
@@ -164,14 +148,9 @@ const TowerImportView = ({
           justify="between"
           gap={4}
         >
-          <Box
-            asChild
-            w={{ base: "full", sm: "auto" }}
-            tone="danger"
-            _hover={{ bg: "bpim-danger/10", color: "bpim-danger" }}
-          >
+          <Box asChild w={{ base: "full", sm: "auto" }}>
             <Button
-              variant="ghost"
+              variant="ghostDanger"
               onClick={() => setCsvData("")}
               disabled={!csvData || isProcessing}
             >
@@ -181,11 +160,8 @@ const TowerImportView = ({
           <Box
             asChild
             w={{ base: "full", sm: "auto" }}
-            bg="bpim-primary"
-            px={8}
             textStyle="strong"
             tone="onAccent"
-            _hover={{ bg: "bpim-primary" }}
           >
             <Button
               size="lg"

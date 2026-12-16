@@ -108,8 +108,6 @@ export const MenuItemButton = ({
       asChild
       w="full"
       justify="start"
-      px={3}
-      transition="all"
       pl={isNested ? (expanded ? 9 : 3) : 3}
       bg={isActive ? "bpim-overlay/60" : undefined}
       textStyle="strong"

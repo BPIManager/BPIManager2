@@ -46,13 +46,10 @@ const DateSection = ({ since, until, onChange }: Props) => {
             asChild
             key={opt.value}
             h={7}
-            px={2}
-            rounded="full"
-            borderColor="bpim-border"
-            bg={since === opt.value ? "bpim-primary" : "transparent"}
             tone={since === opt.value ? undefined : "muted"}
           >
             <Button
+              shape="pill"
               size="xs"
               variant={since === opt.value ? "default" : "outline"}
               onClick={() =>
@@ -69,16 +66,9 @@ const DateSection = ({ since, until, onChange }: Props) => {
             </Button>
           </Box>
         ))}
-        <Box
-          asChild
-          h={7}
-          px={2}
-          rounded="full"
-          borderColor="bpim-border"
-          bg={isCustomActive ? "bpim-primary" : "transparent"}
-          tone={isCustomActive ? undefined : "muted"}
-        >
+        <Box asChild h={7} tone={isCustomActive ? undefined : "muted"}>
           <Button
+            shape="pill"
             size="xs"
             variant={isCustomActive ? "default" : "outline"}
             onClick={() => {
@@ -102,14 +92,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
               <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.startDate")}</Label>
               </Box>
-              <Box
-                asChild
-                h={8}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                textStyle="body"
-                scheme="dark"
-              >
+              <Box asChild h={8} textStyle="body" scheme="dark">
                 <Input
                   type="date"
                   value={since || ""}
@@ -124,14 +107,7 @@ const DateSection = ({ since, until, onChange }: Props) => {
               <Box asChild textStyle="caption" tone="muted">
                 <Label>{t("filter.endDate")}</Label>
               </Box>
-              <Box
-                asChild
-                h={8}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                textStyle="body"
-                scheme="dark"
-              >
+              <Box asChild h={8} textStyle="body" scheme="dark">
                 <Input
                   type="date"
                   value={until || ""}

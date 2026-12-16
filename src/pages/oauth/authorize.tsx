@@ -223,8 +223,8 @@ export default function OAuthAuthorizePage() {
         ) : (
           <Flex direction="col" gap={3}>
             <Flex align="center" gap={3} rounded="lg" p={3} textAlign="left">
-              <Box asChild h={10} w={10} border={2} borderColor="bpim-border">
-                <Avatar>
+              <Box asChild h={10} w={10}>
+                <Avatar frame="thick">
                   <AvatarImage src={user?.profileImage ?? ""} />
                   <AvatarFallback>
                     {(user?.userName ?? fbUser.uid).slice(0, 2)}

@@ -120,8 +120,8 @@ const PerformanceView = ({
 
   if (data.plays.length === 0) {
     return (
-      <Box asChild p={6} textAlign="center" textStyle="lead" tone="muted">
-        <DashCard>{t("logs.perf.empty")}</DashCard>
+      <Box asChild textAlign="center" textStyle="lead" tone="muted">
+        <DashCard padding="lg">{t("logs.perf.empty")}</DashCard>
       </Box>
     );
   }
@@ -140,15 +140,9 @@ const PerformanceView = ({
         </Text>
         <Flex align="center" gap={1}>
           {PAST_DAYS_OPTIONS.map((n) => (
-            <Box
-              asChild
-              key={n}
-              h={7}
-              rounded="full"
-              px={3}
-              textStyle="bodyStrong"
-            >
+            <Box asChild key={n} h={7} textStyle="bodyStrong">
               <Button
+                shape="pill"
                 size="sm"
                 variant={pastDays === n ? "default" : "outline"}
                 onClick={() => setPastDays(n)}
@@ -241,14 +235,13 @@ const PerformanceView = ({
             <Text as="p" textStyle="body" tone="muted">
               {t("logs.perf.tower.missing")}
             </Text>
-            <Box
-              asChild
-              shrink={0}
-              rounded="full"
-              borderColor="bpim-border"
-              textStyle="bodyStrong"
-            >
-              <Button size="sm" variant="outline" onClick={onOpenTowerImport}>
+            <Box asChild shrink={0} textStyle="bodyStrong">
+              <Button
+                shape="pill"
+                size="sm"
+                variant="outline"
+                onClick={onOpenTowerImport}
+              >
                 <Box as={Upload} mr={2} h={3.5} w={3.5} />
                 {t("logs.perf.tower.import")}
               </Button>
@@ -321,13 +314,13 @@ const PerformanceView = ({
 
       <Flex asChild align="center" p={4}>
         <DashCard>
-          <Box
-            asChild
-            rounded="full"
-            borderColor="bpim-border"
-            textStyle="bodyStrong"
-          >
-            <Button size="sm" variant="outline" onClick={onOpenSongs}>
+          <Box asChild textStyle="bodyStrong">
+            <Button
+              shape="pill"
+              size="sm"
+              variant="outline"
+              onClick={onOpenSongs}
+            >
               <Box as={ListMusic} mr={2} h={3.5} w={3.5} />
               {t("logs.perf.openSongs")}
             </Button>

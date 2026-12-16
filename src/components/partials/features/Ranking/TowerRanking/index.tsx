@@ -268,14 +268,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       </Flex>
 
       <Flex align="center" gap={2}>
-        <Box
-          asChild
-          h={8}
-          w={8}
-          shrink={0}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/40"
-        >
+        <Box asChild h={8} w={8} shrink={0}>
           <Button
             variant="outline"
             size="icon"
@@ -316,14 +309,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           )}
         </Flex>
 
-        <Box
-          asChild
-          h={8}
-          w={8}
-          shrink={0}
-          borderColor="bpim-border"
-          bg="bpim-surface-2/40"
-        >
+        <Box asChild h={8} w={8} shrink={0}>
           <Button
             variant="outline"
             size="icon"
@@ -369,8 +355,8 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       {isLoading ? (
         <Flex direction="col" gap={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Box asChild key={i} h={13} w="full" rounded="lg">
-              <Skeleton />
+            <Box asChild key={i} h={13} w="full">
+              <Skeleton shape="control" />
             </Box>
           ))}
         </Flex>

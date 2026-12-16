@@ -87,13 +87,7 @@ const ShareResultModal = ({
               {t("common.cancel")}
             </Button>
           </Box>
-          <Box
-            asChild
-            flex={1}
-            bg="bpim-primary"
-            textStyle="strong"
-            _hover={{ bg: "bpim-primary" }}
-          >
+          <Box asChild flex={1} textStyle="strong">
             <Button disabled={isSharing} onClick={handleExecute}>
               {isSharing ? (
                 <Box asChild mr={2}>

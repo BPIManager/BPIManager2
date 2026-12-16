@@ -147,16 +147,8 @@ const ProfileSideBar = ({
         justify="between"
         px={4}
       >
-        <Box
-          asChild
-          h={20}
-          w={20}
-          shrink={0}
-          border={4}
-          borderColor="bpim-bg"
-          shadow="lg"
-        >
-          <Avatar>
+        <Box asChild h={20} w={20} shrink={0}>
+          <Avatar frame="raised">
             <AvatarImage src={profile.profileImage ?? undefined} />
             <Box asChild textStyle="display">
               <AvatarFallback>{profile.userName?.slice(0, 2)}</AvatarFallback>
@@ -250,9 +242,7 @@ const ProfileSideBar = ({
 
         <FollowStats userId={profile.userId} follows={profile.follows} />
 
-        <Box asChild bg="bpim-surface-2/60">
-          <Separator />
-        </Box>
+        <Separator />
 
         <Flex
           direction="col"

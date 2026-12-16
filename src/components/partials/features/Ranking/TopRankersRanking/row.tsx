@@ -72,8 +72,8 @@ const TopRankersRankingRowComponent = ({
           <Box as={Lock} h={3} w={3} tone="muted" />
         </Flex>
       ) : (
-        <Box asChild h={7} w={7} shrink={0} border borderColor="bpim-border">
-          <Avatar>
+        <Box asChild h={7} w={7} shrink={0}>
+          <Avatar frame="bordered">
             <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
             <Box asChild textStyle="caption">
               <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>

@@ -34,13 +34,7 @@ function EbpiGuide() {
       description="皿・階段・トリルなど、譜面の要素（element）ごとの実力を表すBPIです。総合BPIはどの曲も同じ重みで数えますが、eBPIは、その要素が譜面に占める割合に応じて曲の重みを変えます。"
       gap={6}
       trigger={
-        <Box
-          asChild
-          h={9}
-          shrink={0}
-          borderColor="bpim-border"
-          textStyle="strong"
-        >
+        <Box asChild h={9} shrink={0} textStyle="strong">
           <Button variant="outline">
             <Box as={CircleHelp} h={4} w={4} aria-hidden="true" />
             eBPIとは？

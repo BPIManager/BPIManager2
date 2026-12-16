@@ -42,7 +42,7 @@ const UseOptionField = ({
       value={value ?? UNSET}
       onValueChange={(v) => onChange(v === UNSET ? null : v)}
     >
-      <Box asChild h={5} w={24} px={1.5} py={0} textStyle="label">
+      <Box asChild h={5} w={24} px={1.5} textStyle="label">
         <SelectTrigger aria-label="使用オプション">
           <SelectValue />
         </SelectTrigger>

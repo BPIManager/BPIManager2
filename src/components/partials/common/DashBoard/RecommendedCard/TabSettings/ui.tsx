@@ -110,7 +110,7 @@ export const TabSettingRow = ({
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" tone="default">
+            <Box asChild tone="default">
               <SelectContent>
                 {targets.map((target, i) => (
                   <Box asChild key={i} textStyle="body">

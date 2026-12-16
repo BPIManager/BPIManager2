@@ -40,13 +40,7 @@ export const SaveComparisonDialog = ({
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Box
-            asChild
-            bg="bpim-primary"
-            textStyle="strong"
-            tone="onAccent"
-            _hover={{ bg: "bpim-primary/80" }}
-          >
+          <Box asChild textStyle="strong" tone="onAccent">
             <Button
               disabled={!trimmed || isSaving}
               onClick={() => onSave(trimmed)}
@@ -177,13 +171,7 @@ const SavedRow = ({
         ))}
       </Flex>
       <Flex justify="end">
-        <Box
-          asChild
-          bg="bpim-primary"
-          textStyle="strong"
-          tone="onAccent"
-          _hover={{ bg: "bpim-primary/80" }}
-        >
+        <Box asChild textStyle="strong" tone="onAccent">
           <Button size="sm" disabled={accessibleCount === 0} onClick={onLoad}>
             {t("analytics.saved.load")}
           </Button>

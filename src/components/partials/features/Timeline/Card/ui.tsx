@@ -51,8 +51,8 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
       <Grid cols="[auto_1fr]" gap={3}>
         <div>
           <Link href={`/rivals/${entry.userId}`}>
-            <Box asChild h={8} w={8} border borderColor="bpim-border">
-              <Avatar>
+            <Box asChild h={8} w={8}>
+              <Avatar frame="bordered">
                 <AvatarImage src={entry.profileImage ?? ""} />
                 <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
               </Avatar>

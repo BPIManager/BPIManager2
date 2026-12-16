@@ -225,15 +225,9 @@ const MenuButton = ({
     w="full"
     justify="start"
     gap={3}
-    px={3}
-    transition="all"
     textStyle="strong"
     tone={isActive ? undefined : "muted"}
     shadow={isActive ? "sm" : undefined}
-    _hover={{
-      bg: isActive ? undefined : "bpim-overlay/50",
-      color: isActive ? undefined : "bpim-text",
-    }}
   >
     <Button
       variant={isActive ? activeVariant : "ghost"}

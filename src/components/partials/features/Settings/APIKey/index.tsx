@@ -55,17 +55,7 @@ export default function ApiKeyUi() {
     >
       <Flex w={{ base: "full", md: "auto" }} direction="col" gap={2}>
         <Flex w={{ base: "full", md: 112.5 }} align="center">
-          <Box
-            asChild
-            h={9}
-            flex={1}
-            roundedR="none"
-            borderColor="bpim-border"
-            bg="bpim-bg/40"
-            textStyle="body"
-            numeric
-            _focusVisible={{ ring: 0 }}
-          >
+          <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
             <Input
               value={rawKey || keyInfo?.key || ""}
               placeholder={
@@ -75,21 +65,17 @@ export default function ApiKeyUi() {
             />
           </Box>
           {(rawKey || keyInfo?.exists) && (
-            <Box
-              asChild
-              h={9}
-              rounded="none"
-              borderY
-              borderColor="bpim-border"
-              px={3}
-              _hover={{ bg: "bpim-overlay" }}
-            >
-              <Button variant="secondary" onClick={copyToClipboard}>
+            <Box asChild h={9} borderY>
+              <Button
+                shape="square"
+                variant="secondary"
+                onClick={copyToClipboard}
+              >
                 <Box as={Copy} h={4} w={4} />
               </Button>
             </Box>
           )}
-          <Box asChild h={9} roundedL="none" px={6} textStyle="strong">
+          <Box asChild h={9} roundedL="none" textStyle="strong">
             <Button disabled={isLoading} onClick={handleGenerateClick}>
               {isLoading ? (
                 <LoadingSpinner size="sm" />

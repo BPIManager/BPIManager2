@@ -117,8 +117,8 @@ function LoadingSkeleton() {
   return (
     <Flex direction="col" gap={2} p={1}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Box asChild key={i} h={27.5} w="full" rounded="xl">
-          <Skeleton />
+        <Box asChild key={i} h={27.5} w="full">
+          <Skeleton shape="card" />
         </Box>
       ))}
     </Flex>
@@ -163,8 +163,8 @@ function RecentNotesList() {
   );
 
   return (
-    <Box asChild overflow="hidden" p={0}>
-      <DashCard>
+    <Box asChild overflow="hidden">
+      <DashCard padding="none">
         {isLoading ? (
           <>
             <Flex

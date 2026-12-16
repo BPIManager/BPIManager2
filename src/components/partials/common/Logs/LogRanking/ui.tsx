@@ -68,20 +68,12 @@ const FilterSelectField = ({ filter }: { filter: FilterSelect }) => {
       value={filter.value}
       onValueChange={(v) => filter.onChange(v === "all" ? "" : v)}
     >
-      <Box
-        asChild
-        h={8}
-        w="full"
-        textStyle="body"
-        tone="default"
-        bg="bpim-surface-2"
-        borderColor="bpim-border"
-      >
+      <Box asChild h={8} w="full" textStyle="body" tone="default">
         <SelectTrigger>
           <SelectValue placeholder={t("logs.rank.all")} />
         </SelectTrigger>
       </Box>
-      <Box asChild bg="bpim-surface-2" borderColor="bpim-border" tone="default">
+      <Box asChild tone="default">
         <SelectContent>
           <Box asChild textStyle="body">
             <SelectItem value="all">
@@ -201,22 +193,14 @@ const LogRankView = ({
                   onClick={() => onItemClick(item)}
                 />
               )}
-              {index !== visibleSongs.length - 1 && (
-                <Box asChild bg="bpim-bg">
-                  <Separator />
-                </Box>
-              )}
+              {index !== visibleSongs.length - 1 && <Separator />}
             </div>
           ))
         )}
       </Flex>
 
       {pagination.hasMore && (
-        <Box
-          asChild
-          tone="muted"
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
-        >
+        <Box asChild tone="muted">
           <Button variant="ghost" size="sm" onClick={pagination.onLoadMore}>
             {tFormat("logs.rank.loadMore", {
               count: pagination.remainingCount,

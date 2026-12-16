@@ -22,20 +22,12 @@ const VersionSelect = ({
 
   return (
     <Select value={version} onValueChange={onChange}>
-      <Box
-        asChild
-        h={9}
-        w="full"
-        borderStyle="none"
-        bg="bpim-bg/50"
-        tone="default"
-        _focus={{ ringColor: "blue-500" }}
-      >
+      <Box asChild h={9} w="full" borderStyle="none" tone="default">
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.version.label")} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+      <Box asChild tone="default">
         <SelectContent>
           {versionsNonDisabledCollection.map((v) => (
             <Box asChild key={v.value} textStyle="body">

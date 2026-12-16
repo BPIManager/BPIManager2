@@ -47,8 +47,8 @@ const NotificationRequestItem = ({
       p={3}
       _last={{ borderB: 0 }}
     >
-      <Box asChild h={9} w={9} border borderColor="bpim-border">
-        <Avatar>
+      <Box asChild h={9} w={9}>
+        <Avatar frame="bordered">
           <AvatarImage
             src={request.requesterImage ?? ""}
             alt={request.requesterName}
@@ -77,7 +77,7 @@ const NotificationRequestItem = ({
           )}
         </Box>
         <Flex mt={1} gap={2}>
-          <Box asChild h={7} px={3} textStyle="body">
+          <Box asChild h={7} textStyle="body">
             <Button
               size="sm"
               disabled={isUpdating}
@@ -86,7 +86,7 @@ const NotificationRequestItem = ({
               {t("notifications.requests.approve")}
             </Button>
           </Box>
-          <Box asChild h={7} px={3} textStyle="body">
+          <Box asChild h={7} textStyle="body">
             <Button
               size="sm"
               variant="outline"

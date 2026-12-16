@@ -17,21 +17,16 @@ const RivalSummarySkeleton = () => (
   >
     <Flex flex={1} direction="col" gap={4} py={1}>
       <Flex w="full" align="center" gap={3}>
-        <Box
-          asChild
-          h={{ base: 10, md: 12 }}
-          w={{ base: 10, md: 12 }}
-          rounded="full"
-        >
-          <Skeleton />
+        <Box asChild h={{ base: 10, md: 12 }} w={{ base: 10, md: 12 }}>
+          <Skeleton shape="circle" />
         </Box>
         <Flex flex={1} direction="col" gap={2}>
           <Box asChild h={4} w={25}>
             <Skeleton />
           </Box>
           <Flex gap={2}>
-            <Box asChild h={4} w={10} rounded="full">
-              <Skeleton />
+            <Box asChild h={4} w={10}>
+              <Skeleton shape="circle" />
             </Box>
             <Box asChild h={3} w={16}>
               <Skeleton />
@@ -57,8 +52,8 @@ const RivalSummarySkeleton = () => (
             <Skeleton />
           </Box>
         </Flex>
-        <Box asChild h={1.5} w="full" rounded="full">
-          <Skeleton />
+        <Box asChild h={1.5} w="full">
+          <Skeleton shape="circle" />
         </Box>
         <Flex justify="between">
           <Box asChild h={2.5} w={10}>
@@ -75,9 +70,8 @@ const RivalSummarySkeleton = () => (
       h={{ base: 22.5, sm: 27.5, md: 32.5 }}
       w={{ base: 22.5, sm: 27.5, md: 32.5 }}
       self="center"
-      rounded="xl"
     >
-      <Skeleton />
+      <Skeleton shape="card" />
     </Box>
   </Flex>
 );

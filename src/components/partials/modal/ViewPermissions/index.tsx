@@ -121,13 +121,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                 },
               ]}
             />
-            <Box
-              asChild
-              h={9}
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-            >
+            <Box asChild h={9} tone="default">
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -168,12 +162,12 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       date={r.createdAt}
                       actions={
                         <>
-                          <Box asChild h={7} px={3} textStyle="body">
+                          <Box asChild h={7} textStyle="body">
                             <Button size="sm" onClick={() => handleApprove(r)}>
                               {t("notifications.requests.approve")}
                             </Button>
                           </Box>
-                          <Box asChild h={7} px={3} textStyle="body">
+                          <Box asChild h={7} textStyle="body">
                             <Button
                               size="sm"
                               variant="outline"
@@ -200,7 +194,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                     image={f.followerImage}
                     date={f.approvedAt}
                     actions={
-                      <Box asChild h={7} px={3} textStyle="body">
+                      <Box asChild h={7} textStyle="body">
                         <Button
                           size="sm"
                           variant="outline"

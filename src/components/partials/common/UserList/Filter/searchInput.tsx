@@ -48,15 +48,7 @@ const SearchInput = ({
       >
         <Box as={Search} h={4} w={4} />
       </Flex>
-      <Box
-        asChild
-        h={10}
-        pl={10}
-        borderStyle="none"
-        bg="bpim-bg/40"
-        tone="default"
-        _focusVisible={{ ringColor: "blue-500" }}
-      >
+      <Box asChild h={10} pl={10} borderStyle="none" tone="default">
         <Input
           ref={inputRef}
           placeholder={t("rivals.search.placeholder")}

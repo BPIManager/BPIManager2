@@ -205,13 +205,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
                   />
                 )}
               </Box>
-              <Box
-                asChild
-                m={1}
-                shrink={0}
-                tone="muted"
-                _hover={{ color: "bpim-text" }}
-              >
+              <Box asChild m={1} shrink={0} tone="muted">
                 <Button
                   variant="ghost"
                   size="icon-sm"

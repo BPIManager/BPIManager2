@@ -110,14 +110,9 @@ const DailyBatchNotice = ({
           asChild
           group
           w={{ base: "full", md: "auto" }}
-          bg="bpim-primary"
           textStyle="strong"
           tone="default"
           shadow="md"
-          transition="all"
-          duration={200}
-          px={{ md: 6 }}
-          _hover={{ translateY: -0.5, bg: "bpim-primary", shadow: "lg" }}
         >
           <Button asChild size="lg">
             <Link

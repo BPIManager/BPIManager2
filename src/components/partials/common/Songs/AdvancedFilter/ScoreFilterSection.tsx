@@ -98,34 +98,24 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                   })
                 }
               >
-                <Box
-                  asChild
-                  h={8}
-                  w={28}
-                  borderColor="bpim-border"
-                  bg="bpim-surface-2/60"
-                  textStyle="body"
-                  tone="default"
-                >
+                <Box asChild h={8} w={28} textStyle="body" tone="default">
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                 </Box>
-                <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                  <SelectContent>
-                    <Box asChild textStyle="body">
-                      <SelectItem value="scoreRate">
-                        {t("filter.scoreRate")}
-                      </SelectItem>
-                    </Box>
-                    <Box asChild textStyle="body">
-                      <SelectItem value="djrank">DJRANK</SelectItem>
-                    </Box>
-                    <Box asChild textStyle="body">
-                      <SelectItem value="bpi">BPI</SelectItem>
-                    </Box>
-                  </SelectContent>
-                </Box>
+                <SelectContent>
+                  <Box asChild textStyle="body">
+                    <SelectItem value="scoreRate">
+                      {t("filter.scoreRate")}
+                    </SelectItem>
+                  </Box>
+                  <Box asChild textStyle="body">
+                    <SelectItem value="djrank">DJRANK</SelectItem>
+                  </Box>
+                  <Box asChild textStyle="body">
+                    <SelectItem value="bpi">BPI</SelectItem>
+                  </Box>
+                </SelectContent>
               </Select>
 
               <Text textStyle="body" tone="muted">
@@ -137,40 +127,21 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                   value={f.value}
                   onValueChange={(v) => update(f.id, { value: v })}
                 >
-                  <Box
-                    asChild
-                    h={8}
-                    w={20}
-                    borderColor="bpim-border"
-                    bg="bpim-surface-2/60"
-                    textStyle="body"
-                    tone="default"
-                  >
+                  <Box asChild h={8} w={20} textStyle="body" tone="default">
                     <SelectTrigger>
                       <SelectValue placeholder={t("filter.rank")} />
                     </SelectTrigger>
                   </Box>
-                  <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                    <SelectContent>
-                      {DJRANK_OPTIONS.map((r) => (
-                        <Box asChild key={r} textStyle="body">
-                          <SelectItem value={r}>{r}</SelectItem>
-                        </Box>
-                      ))}
-                    </SelectContent>
-                  </Box>
+                  <SelectContent>
+                    {DJRANK_OPTIONS.map((r) => (
+                      <Box asChild key={r} textStyle="body">
+                        <SelectItem value={r}>{r}</SelectItem>
+                      </Box>
+                    ))}
+                  </SelectContent>
                 </Select>
               ) : (
-                <Box
-                  asChild
-                  h={8}
-                  w={24}
-                  borderColor="bpim-border"
-                  bg="bpim-surface-2/60"
-                  textStyle="body"
-                  tone="default"
-                  _placeholder={{ color: "bpim-muted" }}
-                >
+                <Box asChild h={8} w={24} textStyle="body" tone="default">
                   <Input
                     value={f.value}
                     onChange={(e) => update(f.id, { value: e.target.value })}
@@ -191,32 +162,22 @@ const ScoreFilterSection = ({ scoreFilters, onChange }: Props) => {
                   })
                 }
               >
-                <Box
-                  asChild
-                  h={8}
-                  w={24}
-                  borderColor="bpim-border"
-                  bg="bpim-surface-2/60"
-                  textStyle="body"
-                  tone="default"
-                >
+                <Box asChild h={8} w={24} textStyle="body" tone="default">
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                 </Box>
-                <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                  <SelectContent>
-                    <Box asChild textStyle="body">
-                      <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
-                    </Box>
-                    <Box asChild textStyle="body">
-                      <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
-                    </Box>
-                    <Box asChild textStyle="body">
-                      <SelectItem value="=">{t("filter.equal")}</SelectItem>
-                    </Box>
-                  </SelectContent>
-                </Box>
+                <SelectContent>
+                  <Box asChild textStyle="body">
+                    <SelectItem value=">=">{t("filter.orMore")}</SelectItem>
+                  </Box>
+                  <Box asChild textStyle="body">
+                    <SelectItem value="<=">{t("filter.orLess")}</SelectItem>
+                  </Box>
+                  <Box asChild textStyle="body">
+                    <SelectItem value="=">{t("filter.equal")}</SelectItem>
+                  </Box>
+                </SelectContent>
               </Select>
 
               <Box

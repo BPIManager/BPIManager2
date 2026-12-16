@@ -29,8 +29,8 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
           _hover={{ bg: "bpim-overlay/50" }}
           _last={{ borderB: 0 }}
         >
-          <Box asChild h={9} w={9} border borderColor="bpim-border">
-            <Avatar>
+          <Box asChild h={9} w={9}>
+            <Avatar frame="bordered">
               <AvatarImage src={n.senderImage ?? ""} alt={n.senderName} />
               <AvatarFallback>{n.senderName.slice(0, 2)}</AvatarFallback>
             </Avatar>

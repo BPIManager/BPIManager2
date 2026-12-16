@@ -74,19 +74,12 @@ const LogFilterSection = ({ version, groupedBy, granularity }: Props) => {
             Version
           </Text>
           <Select value={version} onValueChange={handleVersionChange}>
-            <Box
-              asChild
-              h={9}
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-              _focus={{ ringColor: "blue-500" }}
-            >
+            <Box asChild h={9} tone="default">
               <SelectTrigger>
                 <SelectValue placeholder={t("logs.versionPlaceholder")} />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+            <Box asChild tone="default">
               <SelectContent>
                 {versionsNonDisabledCollection.map((v) => (
                   <SelectItem key={v.value} value={v.value}>

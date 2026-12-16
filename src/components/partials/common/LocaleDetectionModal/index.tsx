@@ -74,14 +74,11 @@ function LocaleDetectionModal() {
             asChild
             key={opt.value}
             w="full"
-            rounded="lg"
             border
             textStyle="strong"
             tone="primary"
-            transition="colors"
             borderColor="bpim-primary"
             bg="bpim-primary/10"
-            _hover={{ bg: "bpim-primary/20" }}
           >
             <Button onClick={() => handleSelect(opt.value)} variant="ghost">
               {opt.label}

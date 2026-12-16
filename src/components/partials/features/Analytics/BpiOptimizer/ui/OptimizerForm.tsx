@@ -78,19 +78,9 @@ const TargetInputSection = ({
         <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.targetBpiLabel")}</Label>
         </Box>
-        <Box
-          asChild
-          h={12}
-          textStyle="title"
-          numeric
-          pl={4}
-          bg="bpim-bg"
-          border={2}
-          transition="all"
-          borderColor={inputError ? "bpim-danger" : "bpim-border"}
-          _focus={{ borderColor: inputError ? undefined : "bpim-primary" }}
-        >
+        <Box asChild h={12} textStyle="title" numeric pl={4}>
           <Input
+            aria-invalid={inputError}
             type="number"
             value={targetBpiInput}
             onChange={(e) => onTargetBpiChange(e.target.value)}
@@ -103,16 +93,7 @@ const TargetInputSection = ({
         <Box asChild textStyle="bodyStrong" tone="muted">
           <Label>{t("optimizer.maxStepsLabel")}</Label>
         </Box>
-        <Box
-          asChild
-          h={12}
-          textStyle="title"
-          numeric
-          bg="bpim-bg"
-          border={2}
-          borderColor="bpim-border"
-          _focus={{ borderColor: "bpim-primary" }}
-        >
+        <Box asChild h={12} textStyle="title" numeric>
           <Input
             type="number"
             value={maxStepsInput}
@@ -534,15 +515,7 @@ const OptimizerForm = ({
 
         <OptimizerGuide />
 
-        <Box
-          asChild
-          w="full"
-          h={12}
-          bg="bpim-primary"
-          textStyle="heading"
-          tone="onAccent"
-          _hover={{ bg: "bpim-primary/90" }}
-        >
+        <Box asChild w="full" h={12} textStyle="heading" tone="onAccent">
           <Button
             onClick={onSubmit}
             disabled={

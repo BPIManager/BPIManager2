@@ -37,8 +37,8 @@ export const RivalHeader = ({
         gap={{ base: 4, md: 6 }}
         textAlign={{ base: "center", md: "left" }}
       >
-        <Box asChild h={24} w={24} border={2} borderColor="bpim-border">
-          <Avatar>
+        <Box asChild h={24} w={24}>
+          <Avatar frame="thick">
             <AvatarImage src={profile?.profileImage ?? undefined} />
             <AvatarFallback>{profile?.userName?.slice(0, 2)}</AvatarFallback>
           </Avatar>

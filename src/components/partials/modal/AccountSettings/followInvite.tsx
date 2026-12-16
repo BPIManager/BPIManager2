@@ -73,17 +73,7 @@ export default function FollowInviteSection() {
       </Flex>
 
       <Flex align="center">
-        <Box
-          asChild
-          h={9}
-          flex={1}
-          roundedR="none"
-          borderColor="bpim-border"
-          bg="bpim-bg/40"
-          textStyle="body"
-          numeric
-          _focusVisible={{ ring: 0 }}
-        >
+        <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
           <Input
             value={inviteUrl}
             placeholder={
@@ -93,16 +83,9 @@ export default function FollowInviteSection() {
           />
         </Box>
         {token && (
-          <Box
-            asChild
-            h={9}
-            rounded="none"
-            borderY
-            borderColor="bpim-border"
-            px={3}
-            _hover={{ bg: "bpim-overlay" }}
-          >
+          <Box asChild h={9} borderY>
             <Button
+              shape="square"
               type="button"
               variant="secondary"
               aria-label={t("settings.followInvite.copy")}
@@ -112,14 +95,7 @@ export default function FollowInviteSection() {
             </Button>
           </Box>
         )}
-        <Box
-          asChild
-          h={9}
-          shrink={0}
-          roundedL="none"
-          px={4}
-          textStyle="bodyStrong"
-        >
+        <Box asChild h={9} shrink={0} roundedL="none" textStyle="bodyStrong">
           <Button
             type="button"
             disabled={isLoading}

@@ -60,8 +60,8 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
           <Box as={Lock} h={3.5} w={3.5} tone="muted" />
         </Flex>
       ) : (
-        <Box asChild h={8} w={8} shrink={0} border borderColor="bpim-border">
-          <Avatar>
+        <Box asChild h={8} w={8} shrink={0}>
+          <Avatar frame="bordered">
             <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
             <Box asChild textStyle="caption">
               <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>

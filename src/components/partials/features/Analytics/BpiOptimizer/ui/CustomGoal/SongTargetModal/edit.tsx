@@ -185,15 +185,7 @@ export const SongEditStep = ({
 
         <Flex wrap="wrap" gap={1.5}>
           {quickScoreOptions(selectedSong).map((opt) => (
-            <Box
-              asChild
-              key={opt.label}
-              h="auto"
-              direction="col"
-              gap={0}
-              px={2}
-              py={1}
-            >
+            <Box asChild key={opt.label} h="auto" direction="col" gap={0}>
               <Button
                 type="button"
                 variant="outline"
@@ -216,15 +208,7 @@ export const SongEditStep = ({
 
         <Flex wrap="wrap" gap={1.5}>
           {bpiQuickOptions(selectedSong).map((opt) => (
-            <Box
-              asChild
-              key={opt.bpi}
-              h="auto"
-              direction="col"
-              gap={0}
-              px={2}
-              py={1}
-            >
+            <Box asChild key={opt.bpi} h="auto" direction="col" gap={0}>
               <Button
                 type="button"
                 variant="outline"

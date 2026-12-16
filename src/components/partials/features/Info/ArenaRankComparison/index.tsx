@@ -60,25 +60,20 @@ function ArenaRankComparison({
                   asChild
                   h={7}
                   w={28}
-                  borderColor="bpim-border"
-                  bg="bpim-surface-2/60"
                   textStyle="body"
                   _hover={{ bg: "bpim-overlay" }}
-                  _focus={{ ring: 0 }}
                 >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                 </Box>
-                <Box asChild borderColor="bpim-border" bg="bpim-bg">
-                  <SelectContent>
-                    {versionsNonDisabledCollection.map((v) => (
-                      <Box asChild key={v.value} textStyle="body">
-                        <SelectItem value={v.value}>{v.label}</SelectItem>
-                      </Box>
-                    ))}
-                  </SelectContent>
-                </Box>
+                <SelectContent>
+                  {versionsNonDisabledCollection.map((v) => (
+                    <Box asChild key={v.value} textStyle="body">
+                      <SelectItem value={v.value}>{v.label}</SelectItem>
+                    </Box>
+                  ))}
+                </SelectContent>
               </Select>
             </>
           }

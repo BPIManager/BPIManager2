@@ -28,7 +28,7 @@ export function SongListActions({
           ☆12のスコアが20曲以上になると、予想スコアが出ます
         </Text>
       )}
-      <Box asChild borderColor="bpim-border" textStyle="strong">
+      <Box asChild textStyle="strong">
         <Button size="sm" variant="outline" onClick={onPractice}>
           <Box as={Dumbbell} h={4} w={4} aria-hidden="true" />
           練習曲一覧
@@ -117,8 +117,8 @@ function TendencyDetailView({
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
   return (
-    <Box asChild container p={0}>
-      <DashCard as="section">
+    <Box asChild container>
+      <DashCard padding="none" as="section">
         <Flex
           direction={{ base: "col", "@3xl": "row" }}
           align={{ "@3xl": "stretch" }}

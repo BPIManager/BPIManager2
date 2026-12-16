@@ -64,13 +64,13 @@ const LoginPageBody = ({
           <LoginSection />
         </Box>
 
-        <Box asChild mb={20} bg="bpim-overlay/60">
+        <Box asChild mb={20}>
           <Separator />
         </Box>
 
         <BpiExplainSection />
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -92,7 +92,7 @@ const LoginPageBody = ({
           <p>{t("login.showcase.growth.desc2")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -117,7 +117,7 @@ const LoginPageBody = ({
           <p>{t("login.showcase.weakness.desc3")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -140,7 +140,7 @@ const LoginPageBody = ({
           <p>{t("login.showcase.dist.desc2")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -154,7 +154,7 @@ const LoginPageBody = ({
           <p>{t("login.showcase.rivals.desc2")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -167,7 +167,7 @@ const LoginPageBody = ({
           <p>{t("login.showcase.arena.desc2")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
@@ -181,13 +181,13 @@ const LoginPageBody = ({
           <p>{t("login.showcase.aaa.desc2")}</p>
         </ShowcaseSection>
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 
         <AccessibleSection />
 
-        <Box asChild my={20} bg="bpim-overlay/30">
+        <Box asChild my={20}>
           <Separator />
         </Box>
 

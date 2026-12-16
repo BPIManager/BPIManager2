@@ -6,8 +6,8 @@ function TendencyOverviewSkeleton() {
   return (
     <Grid gap={2} cols={{ "@3xl/tendency": 2 }}>
       {Array.from({ length: 10 }).map((_, i) => (
-        <Box asChild key={i} h={22} w="full" rounded="lg">
-          <Skeleton />
+        <Box asChild key={i} h={22} w="full">
+          <Skeleton shape="control" />
         </Box>
       ))}
     </Grid>

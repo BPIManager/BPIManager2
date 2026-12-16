@@ -110,28 +110,18 @@ const AAATableFilter = ({
       className: "min-w-40",
       render: () => (
         <Select value={version} onValueChange={onVersionChange}>
-          <Box
-            asChild
-            h={8}
-            borderColor="bpim-border"
-            bg="bpim-bg/20"
-            textStyle="body"
-            tone="default"
-            _focus={{ ringColor: "blue-500" }}
-          >
+          <Box asChild h={8} textStyle="body" tone="default">
             <SelectTrigger>
               <SelectValue placeholder="Version" />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg">
-            <SelectContent>
-              {versionsNonDisabledCollection.map((v) => (
-                <Box asChild key={v.value} textStyle="body">
-                  <SelectItem value={v.value}>{v.label}</SelectItem>
-                </Box>
-              ))}
-            </SelectContent>
-          </Box>
+          <SelectContent>
+            {versionsNonDisabledCollection.map((v) => (
+              <Box asChild key={v.value} textStyle="body">
+                <SelectItem value={v.value}>{v.label}</SelectItem>
+              </Box>
+            ))}
+          </SelectContent>
         </Select>
       ),
     },
@@ -303,17 +293,11 @@ const AAATableFilter = ({
             },
           ].map((item) => (
             <Flex key={item.id} align="center" gap={1.5}>
-              <Box
-                asChild
-                borderColor="bpim-primary"
-                _checked={{ bg: "bpim-primary", borderColor: "bpim-primary" }}
-              >
-                <Checkbox
-                  id={`filter-${item.id}`}
-                  checked={item.checked}
-                  onCheckedChange={(v) => item.onChange(v === true)}
-                />
-              </Box>
+              <Checkbox
+                id={`filter-${item.id}`}
+                checked={item.checked}
+                onCheckedChange={(v) => item.onChange(v === true)}
+              />
               <Box
                 asChild
                 textStyle="bodyStrong"
@@ -334,18 +318,7 @@ const AAATableFilter = ({
       render: () => (
         <Flex h={8} align="center" gap={1.5}>
           <Box position="relative">
-            <Box
-              asChild
-              h={8}
-              w={24}
-              borderColor="bpim-border"
-              bg="bpim-bg/20"
-              pr={6}
-              textStyle="body"
-              tone="default"
-              _placeholder={{ color: "bpim-muted" }}
-              _focusVisible={{ ringColor: "blue-500" }}
-            >
+            <Box asChild h={8} w={24} pr={6} textStyle="body" tone="default">
               <Input
                 type="number"
                 min={0}
@@ -419,17 +392,11 @@ const AAATableFilter = ({
             };
             return (
               <Flex key={cat} align="center" gap={1.5}>
-                <Box
-                  asChild
-                  borderColor="bpim-primary"
-                  _checked={{ bg: "bpim-primary", borderColor: "bpim-primary" }}
-                >
-                  <Checkbox
-                    id={`aaa-radar-${cat}`}
-                    checked={radarCategories.includes(cat)}
-                    onCheckedChange={toggle}
-                  />
-                </Box>
+                <Checkbox
+                  id={`aaa-radar-${cat}`}
+                  checked={radarCategories.includes(cat)}
+                  onCheckedChange={toggle}
+                />
                 <Box asChild textStyle="bodyStrong" cursor="pointer">
                   <Label
                     htmlFor={`aaa-radar-${cat}`}
@@ -461,47 +428,45 @@ const AAATableFilter = ({
   const row = "flex flex-wrap items-start gap-x-8 gap-y-3";
 
   return (
-    <Box asChild p={4}>
-      <DashCard>
-        <Box display={{ base: "flex", md: "hidden" }} direction="col" gap={4}>
-          <div className={row}>
-            {renderSection("version")}
-            {renderSection("level")}
-          </div>
-          <div>{renderSection("goal")}</div>
-          <div className={row}>
-            {renderSection("grouping")}
-            {renderSection("achievement")}
-          </div>
-          <div className={row}>
-            {renderSection("distToGoal")}
-            {renderSection("cardDisplay")}
-          </div>
-          <div>{renderSection("radar")}</div>
-        </Box>
-        <Box
-          display={{ base: "hidden", md: "flex" }}
-          wrap={{ md: "wrap" }}
-          align={{ md: "start" }}
-          gapX={{ md: 8 }}
-          gapY={{ md: 6 }}
-        >
-          {sections.map((section) => (
-            <Flex
-              key={section.label}
-              direction="col"
-              gap={2}
-              className={section.className}
-            >
-              <Text px={1} textStyle="label" tone="muted">
-                {section.label}
-              </Text>
-              <Flex align="center">{section.render()}</Flex>
-            </Flex>
-          ))}
-        </Box>
-      </DashCard>
-    </Box>
+    <DashCard padding="md">
+      <Box display={{ base: "flex", md: "hidden" }} direction="col" gap={4}>
+        <div className={row}>
+          {renderSection("version")}
+          {renderSection("level")}
+        </div>
+        <div>{renderSection("goal")}</div>
+        <div className={row}>
+          {renderSection("grouping")}
+          {renderSection("achievement")}
+        </div>
+        <div className={row}>
+          {renderSection("distToGoal")}
+          {renderSection("cardDisplay")}
+        </div>
+        <div>{renderSection("radar")}</div>
+      </Box>
+      <Box
+        display={{ base: "hidden", md: "flex" }}
+        wrap={{ md: "wrap" }}
+        align={{ md: "start" }}
+        gapX={{ md: 8 }}
+        gapY={{ md: 6 }}
+      >
+        {sections.map((section) => (
+          <Flex
+            key={section.label}
+            direction="col"
+            gap={2}
+            className={section.className}
+          >
+            <Text px={1} textStyle="label" tone="muted">
+              {section.label}
+            </Text>
+            <Flex align="center">{section.render()}</Flex>
+          </Flex>
+        ))}
+      </Box>
+    </DashCard>
   );
 };
 

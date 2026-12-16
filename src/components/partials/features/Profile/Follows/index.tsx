@@ -65,143 +65,127 @@ export default function FollowPage({
 
   return (
     <UserProfileLayout userId={userId} currentTab="">
-      <Box asChild p={{ base: 4, md: 6 }}>
-        <DashCard>
-          <Box asChild w="full">
-            <Tabs value={type} onValueChange={handleTabChange}>
-              <AppTabsGroup
-                visual="pill"
-                iconOnly
-                listClassName="mb-6"
-                tabs={[
-                  {
-                    value: "following",
-                    label: t("profile.follow.following"),
-                    icon: UserCheck,
-                  },
-                  {
-                    value: "followers",
-                    label: t("profile.follow.followers"),
-                    icon: Users,
-                  },
-                ]}
-              />
+      <DashCard padding="lg">
+        <Box asChild w="full">
+          <Tabs value={type} onValueChange={handleTabChange}>
+            <AppTabsGroup
+              visual="pill"
+              iconOnly
+              listClassName="mb-6"
+              tabs={[
+                {
+                  value: "following",
+                  label: t("profile.follow.following"),
+                  icon: UserCheck,
+                },
+                {
+                  value: "followers",
+                  label: t("profile.follow.followers"),
+                  icon: Users,
+                },
+              ]}
+            />
 
-              <Flex asChild mt={0} direction="col" gap={4} outline="none">
-                <TabsContent value={type}>
-                  {isOwnPrivateFollowers && (
-                    // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す
-                    <Flex
-                      wrap="wrap"
-                      align="center"
-                      justify="between"
-                      gap={3}
-                      rounded="xl"
-                      border
-                      borderColor="bpim-border"
-                      bg="bpim-surface-2/60"
-                      p={3}
-                    >
-                      <Flex wrap="wrap" align="center" gap={2}>
-                        <Box as={ShieldCheck} h={4} w={4} tone="primary" />
-                        <Text textStyle="heading" tone="default">
-                          {t("viewPermissions.title")}
-                        </Text>
-                        <Box asChild px={1.5} textStyle="label">
-                          <Badge variant="secondary">
-                            {t("viewPermissions.badge.approved")}{" "}
-                            {approved.length}
-                          </Badge>
-                        </Box>
-                        <Box asChild px={1.5} textStyle="label">
-                          <Badge variant="outline">
-                            {t("viewPermissions.badge.pending")}{" "}
-                            {requests.length}
-                          </Badge>
-                        </Box>
-                      </Flex>
-                      <Box
-                        asChild
-                        h={8}
-                        shrink={0}
-                        px={4}
-                        textStyle="bodyStrong"
-                      >
-                        <Button
-                          size="sm"
-                          onClick={() => setIsPermissionsOpen(true)}
-                        >
-                          {t("common.manage")}
-                        </Button>
+            <Flex asChild mt={0} direction="col" gap={4} outline="none">
+              <TabsContent value={type}>
+                {isOwnPrivateFollowers && (
+                  // 閲覧権限の状況（承認済み/承認待ちの件数）と管理への入口。フォロワー一覧が空でも出す
+                  <Flex
+                    wrap="wrap"
+                    align="center"
+                    justify="between"
+                    gap={3}
+                    rounded="xl"
+                    border
+                    borderColor="bpim-border"
+                    bg="bpim-surface-2/60"
+                    p={3}
+                  >
+                    <Flex wrap="wrap" align="center" gap={2}>
+                      <Box as={ShieldCheck} h={4} w={4} tone="primary" />
+                      <Text textStyle="heading" tone="default">
+                        {t("viewPermissions.title")}
+                      </Text>
+                      <Box asChild px={1.5} textStyle="label">
+                        <Badge variant="secondary">
+                          {t("viewPermissions.badge.approved")}{" "}
+                          {approved.length}
+                        </Badge>
+                      </Box>
+                      <Box asChild px={1.5} textStyle="label">
+                        <Badge variant="outline">
+                          {t("viewPermissions.badge.pending")} {requests.length}
+                        </Badge>
                       </Box>
                     </Flex>
-                  )}
-                  {isError ? (
-                    <FetchErrorState error={isError} />
-                  ) : users.length === 0 && !isLoading ? (
-                    <Flex
-                      direction="col"
-                      align="center"
-                      justify="center"
-                      py={16}
-                      gap={2}
-                    >
-                      <Text as="p" textStyle="heading" tone="muted">
-                        {t("profile.follow.noUsers")}
-                      </Text>
-                    </Flex>
-                  ) : (
-                    <Flex direction="col" gap={6}>
-                      <Grid cols={{ base: 1, md: 2 }} gap={4}>
-                        {users.map((followUser) => (
-                          <UserFollowCard
-                            key={followUser.userId}
-                            user={followUser}
-                            permission={permissionOf(followUser.userId)}
-                          />
-                        ))}
-                      </Grid>
+                    <Box asChild h={8} shrink={0} textStyle="bodyStrong">
+                      <Button
+                        size="sm"
+                        onClick={() => setIsPermissionsOpen(true)}
+                      >
+                        {t("common.manage")}
+                      </Button>
+                    </Box>
+                  </Flex>
+                )}
+                {isError ? (
+                  <FetchErrorState error={isError} />
+                ) : users.length === 0 && !isLoading ? (
+                  <Flex
+                    direction="col"
+                    align="center"
+                    justify="center"
+                    py={16}
+                    gap={2}
+                  >
+                    <Text as="p" textStyle="heading" tone="muted">
+                      {t("profile.follow.noUsers")}
+                    </Text>
+                  </Flex>
+                ) : (
+                  <Flex direction="col" gap={6}>
+                    <Grid cols={{ base: 1, md: 2 }} gap={4}>
+                      {users.map((followUser) => (
+                        <UserFollowCard
+                          key={followUser.userId}
+                          user={followUser}
+                          permission={permissionOf(followUser.userId)}
+                        />
+                      ))}
+                    </Grid>
 
-                      {!isReachingEnd && (
-                        <Flex justify="center" pt={4}>
-                          <Box
-                            asChild
-                            tone="muted"
-                            _hover={{
-                              bg: "bpim-overlay/50",
-                              color: "bpim-text",
-                            }}
+                    {!isReachingEnd && (
+                      <Flex justify="center" pt={4}>
+                        <Box asChild tone="muted">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={loadMore}
+                            disabled={isLoading}
                           >
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={loadMore}
-                              disabled={isLoading}
-                            >
-                              {isLoading ? (
-                                <Box asChild mr={2}>
-                                  <LoadingSpinner size="sm" />
-                                </Box>
-                              ) : null}
-                              {t("profile.follow.loadMore")}
-                            </Button>
-                          </Box>
-                        </Flex>
-                      )}
-
-                      {isLoading && users.length === 0 && (
-                        <Box asChild py={10}>
-                          <SectionLoader />
+                            {isLoading ? (
+                              <Box asChild mr={2}>
+                                <LoadingSpinner size="sm" />
+                              </Box>
+                            ) : null}
+                            {t("profile.follow.loadMore")}
+                          </Button>
                         </Box>
-                      )}
-                    </Flex>
-                  )}
-                </TabsContent>
-              </Flex>
-            </Tabs>
-          </Box>
-        </DashCard>
-      </Box>
+                      </Flex>
+                    )}
+
+                    {isLoading && users.length === 0 && (
+                      <Box asChild py={10}>
+                        <SectionLoader />
+                      </Box>
+                    )}
+                  </Flex>
+                )}
+              </TabsContent>
+            </Flex>
+          </Tabs>
+        </Box>
+      </DashCard>
       <ViewPermissionsModal
         isOpen={isPermissionsOpen}
         onClose={() => setIsPermissionsOpen(false)}

@@ -85,16 +85,7 @@ function Notes({ songId, onSpot }: NotesProps) {
       {isLoggedIn ? (
         <Flex asChild p={3} direction="col" gap={2}>
           <DashCard>
-            <Box
-              asChild
-              resize="none"
-              bg="bpim-bg"
-              borderColor="bpim-border"
-              textStyle="lead"
-              tone="default"
-              _placeholder={{ color: "bpim-muted/50" }}
-              _focusVisible={{ ringColor: "bpim-primary" }}
-            >
+            <Box asChild resize="none" textStyle="lead" tone="default">
               <Textarea
                 value={composeBody}
                 onChange={(e) => setComposeBody(e.target.value)}
@@ -110,14 +101,12 @@ function Notes({ songId, onSpot }: NotesProps) {
               <Box
                 asChild
                 h={7}
-                rounded="full"
-                bg="bpim-primary"
                 textStyle="bodyStrong"
                 tone="inverse"
-                _hover={{ bg: "bpim-primary/80" }}
                 _disabled={{ opacity: 40 }}
               >
                 <Button
+                  shape="pill"
                   size="sm"
                   disabled={!composeBody.trim() || submitting}
                   onClick={handleSubmit}

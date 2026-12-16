@@ -31,8 +31,8 @@ const UserFollowCard = ({
 
   const UserInfo = (
     <Flex flex={1} align="center" gap={4}>
-      <Box asChild h={12} w={12} border borderColor="bpim-border">
-        <Avatar>
+      <Box asChild h={12} w={12}>
+        <Avatar frame="bordered">
           <AvatarImage src={user.profileImage ?? ""} />
           <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
         </Avatar>

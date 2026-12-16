@@ -40,10 +40,8 @@ const SidebarSection = ({
           w="full"
           justify="start"
           gap={3}
-          px={3}
           tone="muted"
           display={!expanded ? "hidden" : undefined}
-          _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
           _open={{ bg: "transparent" }}
           _sidebarHover={{ display: !expanded ? "flex" : undefined }}
         >

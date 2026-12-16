@@ -105,20 +105,12 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           {t("ranking.filter.area")}
         </Text>
         <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-          <Box
-            asChild
-            h={9}
-            w="full"
-            borderColor="bpim-border"
-            bg="bpim-bg"
-            tone="default"
-            _focus={{ ringColor: "blue-500" }}
-          >
+          <Box asChild h={9} w="full" tone="default">
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
           </Box>
-          <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+          <Box asChild tone="default">
             <SelectContent>
               {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
                 <SelectItem key={areaId} value={String(areaId)}>
@@ -189,8 +181,8 @@ const TopRankersRanking = ({ version }: { version: string }) => {
       {isLoading ? (
         <Flex direction="col" gap={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Box asChild key={i} h={13} w="full" rounded="lg">
-              <Skeleton />
+            <Box asChild key={i} h={13} w="full">
+              <Skeleton shape="control" />
             </Box>
           ))}
         </Flex>

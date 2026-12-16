@@ -82,16 +82,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       subtitle={`${result.updatedCount} ${t("import.success.updatedCount")}`}
       actions={
         <>
-          <Box
-            asChild
-            w="full"
-            bg="bpim-primary"
-            textStyle="strong"
-            tone="default"
-            transition="all"
-            _hover={{ bg: "bpim-primary" }}
-            _active={{ scale: 95 }}
-          >
+          <Box asChild w="full" textStyle="strong" tone="default">
             <Button
               size="lg"
               onClick={() =>
@@ -104,14 +95,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             </Button>
           </Box>
 
-          <Box
-            asChild
-            w="full"
-            borderColor="bpim-border"
-            textStyle="strong"
-            tone="muted"
-            _hover={{ bg: "bpim-overlay/50", color: "bpim-text" }}
-          >
+          <Box asChild w="full" textStyle="strong" tone="muted">
             <Button
               variant="outline"
               size="lg"
@@ -121,7 +105,7 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
             </Button>
           </Box>
 
-          <Box asChild tone="muted" _hover={{ color: "bpim-text" }}>
+          <Box asChild tone="muted">
             <Button variant="ghost" onClick={onClose}>
               {t("common.close")}
             </Button>

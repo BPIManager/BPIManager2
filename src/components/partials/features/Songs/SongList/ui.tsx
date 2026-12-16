@@ -61,15 +61,7 @@ export function SongFilterControls({
   return (
     <Flex asChild direction="col" gap={3} p={4}>
       <DashCard>
-        <Box
-          asChild
-          h={8}
-          borderColor="bpim-border"
-          bg="bpim-bg"
-          textStyle="body"
-          tone="default"
-          _placeholder={{ color: "bpim-muted" }}
-        >
+        <Box asChild h={8} textStyle="body" tone="default">
           <Input
             placeholder="楽曲名で検索..."
             value={localSearch}
@@ -83,13 +75,7 @@ export function SongFilterControls({
           <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
             {IIDX_DIFFICULTIES.map((diff) => (
               <Flex key={diff} align="center" gap={2}>
-                <Box
-                  asChild
-                  h={4}
-                  w={4}
-                  borderColor="bpim-border"
-                  _checked={{ bg: "bpim-primary" }}
-                >
+                <Box asChild h={4} w={4}>
                   <Checkbox
                     id={`diff-${diff}`}
                     checked={difficulties.has(diff)}

@@ -1,4 +1,4 @@
-﻿import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -21,7 +21,7 @@ const DistributionChartSkeleton = ({
           <Skeleton />
         </Box>
         {hasButton && (
-          <Box asChild h={7} w={25} rounded="md">
+          <Box asChild h={7} w={25}>
             <Skeleton />
           </Box>
         )}

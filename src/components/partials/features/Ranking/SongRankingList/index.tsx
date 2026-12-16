@@ -258,8 +258,8 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
     return (
       <Flex mt={2} direction="col" gap={1.5}>
         {Array.from({ length: 10 }).map((_, i) => (
-          <Box asChild key={i} h={12} w="full" rounded="lg">
-            <Skeleton />
+          <Box asChild key={i} h={12} w="full">
+            <Skeleton shape="control" />
           </Box>
         ))}
       </Flex>
@@ -279,24 +279,12 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               Level
             </Text>
             <Select value={levelFilter} onValueChange={setLevelFilter}>
-              <Box
-                asChild
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-                _focus={{ ringColor: "blue-500" }}
-              >
+              <Box asChild h={9} tone="default">
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
               </Box>
-              <Box
-                asChild
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-              >
+              <Box asChild tone="default">
                 <SelectContent>
                   <SelectItem value="all">{t("common.all")}</SelectItem>
                   {ALL_LEVELS.map((lv) => (
@@ -314,25 +302,12 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               Sort
             </Text>
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <Box
-                asChild
-                w="full"
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-                _focus={{ ringColor: "blue-500" }}
-              >
+              <Box asChild w="full" h={9} tone="default">
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
               </Box>
-              <Box
-                asChild
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-              >
+              <Box asChild tone="default">
                 <SelectContent>
                   {SORT_OPTIONS.map((o) => (
                     <SelectItem key={o.value} value={o.value}>

@@ -38,7 +38,7 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
     <Box asChild w={20} shrink={0} textStyle="bodyStrong">
       <Label style={color ? { color } : undefined}>{label}</Label>
     </Box>
-    <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+    <Box asChild h={9}>
       <Input
         placeholder="Min"
         type="number"
@@ -52,7 +52,7 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
       />
     </Box>
     <Text tone="subtle">~</Text>
-    <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+    <Box asChild h={9}>
       <Input
         placeholder="Max"
         type="number"
@@ -113,9 +113,7 @@ const RangeFilterModalBody = ({
           range={local.totalBpi}
           onChange={(range) => setRange("totalBpi", range)}
         />
-        <Box asChild bg="bpim-surface-2/60">
-          <Separator />
-        </Box>
+        <Separator />
         {ALL_RADAR_CATEGORIES.map((cat) => {
           const key = RADAR_KEY_BY_CATEGORY[cat];
           return (

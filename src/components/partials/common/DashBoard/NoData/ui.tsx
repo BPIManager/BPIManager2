@@ -21,12 +21,10 @@ const NoDataAlert = () => {
       borderStyle="dashed"
       borderColor="bpim-primary/30"
       bg="bpim-primary/5"
-      p={8}
       textAlign="center"
-      transition="all"
       _hover={{ borderColor: "bpim-primary/50" }}
     >
-      <DashCard>
+      <DashCard padding="xl">
         <Flex direction="col" align="center">
           <Flex
             position="relative"

@@ -47,17 +47,7 @@ export const FilterSearchInput = ({
       >
         <Search size={16} />
       </Box>
-      <Box
-        asChild
-        h={9}
-        pl={10}
-        pr={10}
-        borderColor="bpim-border"
-        bg="bpim-surface-2/60"
-        textStyle="lead"
-        _placeholder={{ fontSize: "xs" }}
-        _focusVisible={{ ringColor: "gray-500" }}
-      >
+      <Box asChild h={9} pl={10} pr={10} textStyle="lead">
         <Input
           placeholder={placeholder ?? t("filter.searchPlaceholder")}
           value={localSearch}
@@ -99,13 +89,7 @@ export const FilterCheckboxGroup = <T extends string | number>({
         const id = `filter-${label}-${item}`;
         return (
           <Flex key={String(item)} align="center" gap={2}>
-            <Box
-              asChild
-              h={4}
-              w={4}
-              borderColor="bpim-border"
-              _checked={{ bg: "bpim-primary" }}
-            >
+            <Box asChild h={4} w={4}>
               <Checkbox
                 id={id}
                 checked={selected?.includes(item)}
@@ -141,14 +125,8 @@ export const FilterStickyToggle = ({
       asChild
       h={8}
       w={8}
-      rounded="md"
-      transition="colors"
       tone={isSticky ? "primary" : "muted"}
       bg={isSticky ? "bpim-primary/10" : undefined}
-      _hover={{
-        color: isSticky ? undefined : "bpim-text",
-        bg: isSticky ? undefined : "bpim-overlay/50",
-      }}
     >
       <Button
         variant="ghost"
@@ -218,19 +196,12 @@ export const FilterSelect = ({
 }: FilterSelectProps) => {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <Box
-        asChild
-        textStyle="body"
-        w="full"
-        borderColor="bpim-border"
-        bg="bpim-surface-2/60"
-        py={0}
-      >
+      <Box asChild textStyle="body" w="full">
         <SelectTrigger size="lg" className={className}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
       </Box>
-      <Box asChild borderColor="bpim-border" tone="default">
+      <Box asChild tone="default">
         <SelectContent>
           {options.map((opt) => (
             <Box asChild key={opt.value} textStyle="body" p={2}>

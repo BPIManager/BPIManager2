@@ -105,10 +105,9 @@ function IidxTowerComparisonCard({
         borderStyle="dashed"
         borderColor="bpim-primary/30"
         bg="bpim-primary/5"
-        p={6}
         textAlign="center"
       >
-        <DashCard>
+        <DashCard padding="lg">
           <Flex direction="col" align="center">
             <Flex
               mb={3}

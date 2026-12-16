@@ -69,13 +69,13 @@ function SongDetailSkeleton() {
           p={1}
         >
           {[...Array(4)].map((_, i) => (
-            <Box asChild key={i} flex={1} h={8} rounded="md">
+            <Box asChild key={i} flex={1} h={8}>
               <Skeleton />
             </Box>
           ))}
         </Flex>
-        <Box asChild h={48} w="full" rounded="xl">
-          <Skeleton />
+        <Box asChild h={48} w="full">
+          <Skeleton shape="card" />
         </Box>
       </Flex>
     </Flex>

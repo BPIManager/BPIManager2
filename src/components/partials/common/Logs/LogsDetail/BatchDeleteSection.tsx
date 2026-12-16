@@ -24,21 +24,15 @@ const BatchDeleteSection = ({ userId, batchId, version, isLatest }: Props) => {
   return (
     <>
       <Flex mt={8} justify="end" borderT borderColor="bpim-border" pt={6}>
-        <Box
-          asChild
-          rounded="full"
-          borderColor="bpim-danger/50"
-          bg="transparent"
-          px={4}
-          textStyle="bodyStrong"
-          tone="danger"
-          _hover={{ bg: "bpim-danger/10" }}
+        <Button
+          shape="pill"
+          variant="destructive"
+          size="sm"
+          onClick={() => setIsOpen(true)}
         >
-          <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
-            <Box as={Trash2Icon} mr={2} h={4} w={4} />
-            {t("logs.detail.delete.button")}
-          </Button>
-        </Box>
+          <Box as={Trash2Icon} mr={2} h={4} w={4} />
+          {t("logs.detail.delete.button")}
+        </Button>
       </Flex>
 
       <ActionConfirmDialog

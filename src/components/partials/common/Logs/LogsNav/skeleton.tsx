@@ -15,7 +15,7 @@ const LogNavigatorSkeleton = () => (
     p={2}
   >
     <Box flex={1}>
-      <Box asChild h={10} w={{ base: 15, md: 30 }} rounded="md">
+      <Box asChild h={10} w={{ base: 15, md: 30 }}>
         <Skeleton />
       </Box>
     </Box>
@@ -30,7 +30,7 @@ const LogNavigatorSkeleton = () => (
     </Flex>
 
     <Flex flex={1} justify="end">
-      <Box asChild h={10} w={{ base: 15, md: 30 }} rounded="md">
+      <Box asChild h={10} w={{ base: 15, md: 30 }}>
         <Skeleton />
       </Box>
     </Flex>

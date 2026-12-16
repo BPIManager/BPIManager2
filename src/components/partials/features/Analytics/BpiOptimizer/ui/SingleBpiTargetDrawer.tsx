@@ -54,24 +54,9 @@ const SingleBpiTargetDrawer = ({
       <Box asChild textStyle="bodyStrong" tone="muted">
         <Label>{t("optimizer.singleBpiTarget.inputLabel")}</Label>
       </Box>
-      <Box
-        asChild
-        h={12}
-        textStyle="title"
-        numeric
-        pl={4}
-        bg="bpim-bg"
-        border={2}
-        transition="all"
-        borderColor={
-          value.trim() !== "" && !isValid ? "bpim-danger" : "bpim-border"
-        }
-        _focus={{
-          borderColor:
-            value.trim() !== "" && !isValid ? undefined : "bpim-primary",
-        }}
-      >
+      <Box asChild h={12} textStyle="title" numeric pl={4}>
         <Input
+          aria-invalid={value.trim() !== "" && !isValid}
           type="number"
           autoFocus
           value={value}

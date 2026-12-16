@@ -239,7 +239,7 @@ const UserMenu = () => {
                   onClick={() => setView("accounts")}
                 />
 
-                <Box asChild bg="bpim-border" my={1}>
+                <Box asChild my={1}>
                   <Separator />
                 </Box>
 

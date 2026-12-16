@@ -38,19 +38,12 @@ export function VersionSelect({
         Version
       </Text>
       <Select value={version} onValueChange={onChange}>
-        <Box
-          asChild
-          h={9}
-          w="full"
-          borderColor="bpim-border"
-          bg="bpim-bg"
-          tone="default"
-        >
+        <Box asChild h={9} w="full" tone="default">
           <SelectTrigger id={id}>
             <SelectValue />
           </SelectTrigger>
         </Box>
-        <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+        <Box asChild tone="default">
           <SelectContent>
             {versionsNonDisabledCollection.map((v) => (
               <SelectItem key={v.value} value={v.value}>

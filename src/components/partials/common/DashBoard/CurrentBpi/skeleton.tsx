@@ -9,8 +9,8 @@ const CurrentBpiSkeleton = () => (
       <Box asChild h={3} w={20}>
         <Skeleton />
       </Box>
-      <Box asChild size={7} rounded="lg">
-        <Skeleton />
+      <Box asChild size={7}>
+        <Skeleton shape="control" />
       </Box>
     </Flex>
 
@@ -29,8 +29,8 @@ const CurrentBpiSkeleton = () => (
     </Flex>
 
     <Box mt={5}>
-      <Box asChild h={10.5} w="full" rounded="lg">
-        <Skeleton />
+      <Box asChild h={10.5} w="full">
+        <Skeleton shape="control" />
       </Box>
     </Box>
   </DashCard>

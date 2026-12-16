@@ -6,20 +6,20 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 const WinLossHistoryChartSkeleton = () => (
   <Flex mt={3} direction="col" gap={2}>
     <Flex align="center" gap={3}>
-      <Box asChild h={2} w={2} rounded="sm">
+      <Box asChild h={2} w={2}>
         <Skeleton />
       </Box>
       <Box asChild h={2} w={12}>
         <Skeleton />
       </Box>
-      <Box asChild h={2} w={2} rounded="sm">
+      <Box asChild h={2} w={2}>
         <Skeleton />
       </Box>
       <Box asChild h={2} w={12}>
         <Skeleton />
       </Box>
     </Flex>
-    <Box asChild h={36} w="full" rounded="md">
+    <Box asChild h={36} w="full">
       <Skeleton />
     </Box>
   </Flex>
@@ -29,7 +29,7 @@ const WinLossHistoryChartSkeleton = () => (
 export const WinLossStatsSkeleton = () => (
   <Flex direction="col" gap={3}>
     <Flex align="center" gap={2}>
-      <Box asChild h={3} w={3} rounded="sm">
+      <Box asChild h={3} w={3}>
         <Skeleton />
       </Box>
       <Box asChild h={2.5} w={28}>
@@ -66,8 +66,8 @@ export const WinLossStatsSkeleton = () => (
               </Flex>
             ))}
           </Flex>
-          <Box asChild mt={3} h={0.5} w="full" rounded="full">
-            <Skeleton />
+          <Box asChild mt={3} h={0.5} w="full">
+            <Skeleton shape="circle" />
           </Box>
           <WinLossHistoryChartSkeleton />
         </Box>

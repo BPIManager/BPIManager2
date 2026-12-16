@@ -51,7 +51,6 @@ export default function AnnouncementBell() {
           w={9}
           cursor="pointer"
           tone="muted"
-          _hover={{ color: "bpim-text" }}
         >
           <Button
             variant="ghost"

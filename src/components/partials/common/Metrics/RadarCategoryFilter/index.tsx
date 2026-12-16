@@ -22,51 +22,49 @@ const RadarCategoryFilter = ({
 }: RadarCategoryFilterProps) => {
   const { t } = useTranslation();
   return (
-    <Box asChild p={4}>
-      <DashCard>
-        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-          <Text shrink={0} textStyle="label" tone="muted">
-            {t("arenaAnalysis.radarCategory")}
-          </Text>
-          {ALL_RADAR_CATEGORIES.map((cat) => {
-            const active = selectedCategories.has(cat);
-            return (
-              <Flex key={cat} align="center" gap={1.5}>
-                <Box asChild h={4} w={4} borderColor="bpim-border">
-                  <Checkbox
-                    id={`${idPrefix}-${cat}`}
-                    checked={active}
-                    onCheckedChange={() => onToggle(cat)}
-                    style={
-                      active
-                        ? {
-                            backgroundColor: RADAR_COLORS[cat],
-                            borderColor: RADAR_COLORS[cat],
-                          }
-                        : {}
-                    }
-                  />
-                </Box>
-                <Box
-                  asChild
-                  cursor="pointer"
-                  whitespace="nowrap"
-                  textStyle="bodyStrong"
-                  tone="default"
+    <DashCard padding="md">
+      <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+        <Text shrink={0} textStyle="label" tone="muted">
+          {t("arenaAnalysis.radarCategory")}
+        </Text>
+        {ALL_RADAR_CATEGORIES.map((cat) => {
+          const active = selectedCategories.has(cat);
+          return (
+            <Flex key={cat} align="center" gap={1.5}>
+              <Box asChild h={4} w={4}>
+                <Checkbox
+                  id={`${idPrefix}-${cat}`}
+                  checked={active}
+                  onCheckedChange={() => onToggle(cat)}
+                  style={
+                    active
+                      ? {
+                          backgroundColor: RADAR_COLORS[cat],
+                          borderColor: RADAR_COLORS[cat],
+                        }
+                      : {}
+                  }
+                />
+              </Box>
+              <Box
+                asChild
+                cursor="pointer"
+                whitespace="nowrap"
+                textStyle="bodyStrong"
+                tone="default"
+              >
+                <Label
+                  htmlFor={`${idPrefix}-${cat}`}
+                  style={{ color: active ? RADAR_COLORS[cat] : undefined }}
                 >
-                  <Label
-                    htmlFor={`${idPrefix}-${cat}`}
-                    style={{ color: active ? RADAR_COLORS[cat] : undefined }}
-                  >
-                    {cat}
-                  </Label>
-                </Box>
-              </Flex>
-            );
-          })}
-        </Flex>
-      </DashCard>
-    </Box>
+                  {cat}
+                </Label>
+              </Box>
+            </Flex>
+          );
+        })}
+      </Flex>
+    </DashCard>
   );
 };
 

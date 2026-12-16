@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -21,7 +21,7 @@ const SongItemSkeleton = () => {
           </Box>
 
           <Flex mt={1} align="center" gap={3}>
-            <Box asChild h={4.5} w={6} rounded="sm">
+            <Box asChild h={4.5} w={6}>
               <Skeleton />
             </Box>
             <Box asChild h={3} w={25}>

@@ -35,15 +35,8 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
           {feature}を利用するにはBPIMアカウントへのログインが必要です
         </Text>
       </Flex>
-      <Box
-        asChild
-        rounded="full"
-        bg="bpim-primary"
-        textStyle="strong"
-        tone="inverse"
-        _hover={{ bg: "bpim-primary/80" }}
-      >
-        <Button onClick={open} size="sm">
+      <Box asChild textStyle="strong" tone="inverse">
+        <Button shape="pill" onClick={open} size="sm">
           ログインする
         </Button>
       </Box>

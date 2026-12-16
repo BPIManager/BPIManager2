@@ -157,15 +157,7 @@ function LinkedAccountsList() {
   };
 
   const removeButton = (providerId: string) => (
-    <Box
-      asChild
-      h={8}
-      rounded="lg"
-      borderColor="bpim-danger"
-      px={3}
-      textStyle="body"
-      tone="danger"
-    >
+    <Box asChild h={8} borderColor="bpim-danger" textStyle="body" tone="danger">
       <Button
         variant="outline"
         size="sm"
@@ -227,14 +219,7 @@ function LinkedAccountsList() {
           <Flex shrink={0} align="center" gap={2}>
             {emailAccount ? (
               <>
-                <Box
-                  asChild
-                  h={8}
-                  rounded="lg"
-                  borderColor="bpim-primary"
-                  px={3}
-                  textStyle="body"
-                >
+                <Box asChild h={8} borderColor="bpim-primary" textStyle="body">
                   <Button
                     variant="outline"
                     size="sm"
@@ -247,14 +232,7 @@ function LinkedAccountsList() {
                 {removeButton(EMAIL_PROVIDER_ID)}
               </>
             ) : (
-              <Box
-                asChild
-                h={8}
-                rounded="lg"
-                borderColor="bpim-primary"
-                px={3}
-                textStyle="body"
-              >
+              <Box asChild h={8} borderColor="bpim-primary" textStyle="body">
                 <Button
                   variant="outline"
                   size="sm"
@@ -302,9 +280,7 @@ function LinkedAccountsList() {
                   <Box
                     asChild
                     h={8}
-                    rounded="lg"
                     borderColor="bpim-primary"
-                    px={3}
                     textStyle="body"
                   >
                     <Button

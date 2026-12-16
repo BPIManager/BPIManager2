@@ -46,14 +46,7 @@ const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
           {t("page.analytics.targetDesc")}
         </Text>
       </Flex>
-      <Box
-        asChild
-        bg="bpim-primary"
-        textStyle="strong"
-        tone="onAccent"
-        px={8}
-        _hover={{ bg: "bpim-primary/80" }}
-      >
+      <Box asChild textStyle="strong" tone="onAccent">
         <Button onClick={onOpen}>{t("page.analytics.selectTarget")}</Button>
       </Box>
     </Flex>
@@ -200,13 +193,7 @@ export default function AnalyticsPage() {
                   targets={targets}
                   onLoad={pushTargets}
                 />
-                <Box
-                  asChild
-                  borderColor="bpim-border"
-                  bg="bpim-surface"
-                  tone="default"
-                  _hover={{ bg: "bpim-overlay" }}
-                >
+                <Box asChild tone="default">
                   <Button onClick={() => setEditing("new")} variant="outline">
                     <Box as={Settings2} mr={2} h={4} w={4} />
                     {t("page.analytics.setTarget")}
@@ -238,15 +225,9 @@ export default function AnalyticsPage() {
                     }
                   />
                 ))}
-                <Box
-                  asChild
-                  rounded="full"
-                  borderColor="bpim-border"
-                  bg="bpim-surface"
-                  tone="default"
-                  _hover={{ bg: "bpim-overlay" }}
-                >
+                <Box asChild tone="default">
                   <Button
+                    shape="pill"
                     onClick={() => setEditing("new")}
                     disabled={!canAdd}
                     title={
@@ -265,8 +246,8 @@ export default function AnalyticsPage() {
                 />
               </Flex>
 
-              <Box asChild p={1} overflow="hidden">
-                <DashCard>
+              <Box asChild overflow="hidden">
+                <DashCard padding="sm">
                   <AnalyticsComparisonTable
                     songs={songs}
                     isLoading={isLoading}

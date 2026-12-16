@@ -117,16 +117,8 @@ const FollowInviteContent = ({
         p={6}
         textAlign="center"
       >
-        <Box
-          asChild
-          mx="auto"
-          mb={3}
-          h={16}
-          w={16}
-          border={2}
-          borderColor="bpim-border"
-        >
-          <Avatar>
+        <Box asChild mx="auto" mb={3} h={16} w={16}>
+          <Avatar frame="thick">
             <AvatarImage
               src={preview.profileImage ?? ""}
               alt={preview.userName}

@@ -19,8 +19,8 @@ const OptimizerProgressSkeleton = () => (
           <Box asChild h={3} w={40}>
             <Skeleton />
           </Box>
-          <Box asChild h={2} w="full" rounded="full">
-            <Skeleton />
+          <Box asChild h={2} w="full">
+            <Skeleton shape="circle" />
           </Box>
         </Flex>
       ))}

@@ -138,13 +138,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
             </Button>
           </Box>
           {imgSrc && (
-            <Box
-              asChild
-              h={9}
-              minW={20}
-              bg="bpim-primary"
-              _hover={{ bg: "bpim-primary" }}
-            >
+            <Box asChild h={9} minW={20}>
               <Button onClick={handleUpload} disabled={isUploading}>
                 {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
               </Button>

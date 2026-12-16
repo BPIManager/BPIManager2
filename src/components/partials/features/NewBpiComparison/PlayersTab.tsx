@@ -124,121 +124,117 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
         <DashCard>{t("newBpi.players.privacyNotice")}</DashCard>
       </Box>
 
-      <Box asChild p={0}>
-        <DashCard>
-          <Flex wrap="wrap" align="center" gap={2} p={3}>
-            <Text as="p" textStyle="body" tone="muted">
-              {t("newBpi.players.desc")}
-            </Text>
-            <Select
-              value={bucketKey}
-              onValueChange={(v) => {
-                setBucketKey(v);
-                setPage(1);
-              }}
-            >
-              <Box asChild w={40}>
-                <SelectTrigger size="sm">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t("newBpi.players.allBpi")}
+      <DashCard padding="none">
+        <Flex wrap="wrap" align="center" gap={2} p={3}>
+          <Text as="p" textStyle="body" tone="muted">
+            {t("newBpi.players.desc")}
+          </Text>
+          <Select
+            value={bucketKey}
+            onValueChange={(v) => {
+              setBucketKey(v);
+              setPage(1);
+            }}
+          >
+            <Box asChild w={40}>
+              <SelectTrigger size="sm">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
+              <SelectItem value="all">{t("newBpi.players.allBpi")}</SelectItem>
+              {BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => (
+                <SelectItem key={b.key} value={b.key}>
+                  {b.key}
                 </SelectItem>
-                {BPI_BUCKETS.filter((b) => b.key !== "all").map((b) => (
-                  <SelectItem key={b.key} value={b.key}>
-                    {b.key}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Flex>
+              ))}
+            </SelectContent>
+          </Select>
+        </Flex>
 
-          {isLoading ? (
-            <Box asChild h={64} w="full">
-              <SectionLoader />
-            </Box>
-          ) : players.length === 0 ? (
-            <Box p={6} textAlign="center" textStyle="lead" tone="muted">
-              {t("newBpi.empty")}
-            </Box>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("newBpi.players.user")}</TableHead>
-                  <Box asChild textAlign="right">
-                    <TableHead>{t("newBpi.summary.currentTotal")}</TableHead>
+        {isLoading ? (
+          <Box asChild h={64} w="full">
+            <SectionLoader />
+          </Box>
+        ) : players.length === 0 ? (
+          <Box p={6} textAlign="center" textStyle="lead" tone="muted">
+            {t("newBpi.empty")}
+          </Box>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("newBpi.players.user")}</TableHead>
+                <Box asChild textAlign="right">
+                  <TableHead>{t("newBpi.summary.currentTotal")}</TableHead>
+                </Box>
+                <Box asChild textAlign="right">
+                  <TableHead>{t("newBpi.summary.newTotal")}</TableHead>
+                </Box>
+                <Box asChild textAlign="right">
+                  <TableHead>{t("newBpi.players.increaseCount")}</TableHead>
+                </Box>
+                <Box asChild textAlign="right">
+                  <TableHead>{t("newBpi.players.decreaseCount")}</TableHead>
+                </Box>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {players.map((p) => (
+                <TableRow key={p.userId}>
+                  <Box asChild maxW={40} truncate>
+                    <TableCell>
+                      <Box
+                        as="button"
+                        type="button"
+                        onClick={() => onSelectUser(p.userId)}
+                        truncate
+                        textAlign="left"
+                        _hover={{ underline: true }}
+                      >
+                        {p.userName}
+                      </Box>
+                    </TableCell>
                   </Box>
-                  <Box asChild textAlign="right">
-                    <TableHead>{t("newBpi.summary.newTotal")}</TableHead>
+                  <Box asChild textAlign="right" numeric>
+                    <TableCell>{p.currentTotal.toFixed(2)}</TableCell>
                   </Box>
-                  <Box asChild textAlign="right">
-                    <TableHead>{t("newBpi.players.increaseCount")}</TableHead>
+                  <Box asChild textAlign="right" numeric>
+                    <TableCell>
+                      <ValueWithDeltaCell
+                        value={p.fullNewTotal}
+                        delta={
+                          p.fullNewTotal !== null
+                            ? p.fullNewTotal - p.currentTotal
+                            : null
+                        }
+                      />
+                    </TableCell>
                   </Box>
-                  <Box asChild textAlign="right">
-                    <TableHead>{t("newBpi.players.decreaseCount")}</TableHead>
+                  <Box
+                    asChild
+                    textAlign="right"
+                    numeric
+                    tone="success"
+                    _dark={{ color: "emerald-400" }}
+                  >
+                    <TableCell>{p.increaseCount}</TableCell>
+                  </Box>
+                  <Box
+                    asChild
+                    textAlign="right"
+                    numeric
+                    tone="danger"
+                    _dark={{ color: "rose-400" }}
+                  >
+                    <TableCell>{p.decreaseCount}</TableCell>
                   </Box>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {players.map((p) => (
-                  <TableRow key={p.userId}>
-                    <Box asChild maxW={40} truncate>
-                      <TableCell>
-                        <Box
-                          as="button"
-                          type="button"
-                          onClick={() => onSelectUser(p.userId)}
-                          truncate
-                          textAlign="left"
-                          _hover={{ underline: true }}
-                        >
-                          {p.userName}
-                        </Box>
-                      </TableCell>
-                    </Box>
-                    <Box asChild textAlign="right" numeric>
-                      <TableCell>{p.currentTotal.toFixed(2)}</TableCell>
-                    </Box>
-                    <Box asChild textAlign="right" numeric>
-                      <TableCell>
-                        <ValueWithDeltaCell
-                          value={p.fullNewTotal}
-                          delta={
-                            p.fullNewTotal !== null
-                              ? p.fullNewTotal - p.currentTotal
-                              : null
-                          }
-                        />
-                      </TableCell>
-                    </Box>
-                    <Box
-                      asChild
-                      textAlign="right"
-                      numeric
-                      tone="success"
-                      _dark={{ color: "emerald-400" }}
-                    >
-                      <TableCell>{p.increaseCount}</TableCell>
-                    </Box>
-                    <Box
-                      asChild
-                      textAlign="right"
-                      numeric
-                      tone="danger"
-                      _dark={{ color: "rose-400" }}
-                    >
-                      <TableCell>{p.decreaseCount}</TableCell>
-                    </Box>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </DashCard>
-      </Box>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </DashCard>
 
       <Flex align="center" justify="center" gap={3}>
         <Button

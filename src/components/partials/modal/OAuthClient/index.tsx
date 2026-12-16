@@ -109,29 +109,10 @@ function OAuthClientContent() {
           {t("settings.oauthClient.mcpEndpointLabel")}
         </Text>
         <Flex w={{ base: "full", md: 112.5 }} align="center">
-          <Box
-            asChild
-            h={9}
-            flex={1}
-            roundedR="none"
-            borderColor="bpim-border"
-            bg="bpim-bg/40"
-            textStyle="body"
-            numeric
-            _focusVisible={{ ring: 0 }}
-          >
+          <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
             <Input value={MCP_ENDPOINT_URL} readOnly />
           </Box>
-          <Box
-            asChild
-            h={9}
-            roundedL="none"
-            borderY
-            borderR
-            borderColor="bpim-border"
-            px={3}
-            _hover={{ bg: "bpim-overlay" }}
-          >
+          <Box asChild h={9} roundedL="none" borderY borderR>
             <Button
               variant="secondary"
               onClick={() =>
@@ -155,8 +136,6 @@ function OAuthClientContent() {
           asChild
           minH={16}
           w={{ base: "full", md: 112.5 }}
-          borderColor="bpim-border"
-          bg="bpim-bg/40"
           textStyle="body"
           numeric
         >
@@ -187,24 +166,12 @@ function OAuthClientContent() {
                 h={9}
                 flex={1}
                 roundedR="none"
-                borderColor="bpim-border"
-                bg="bpim-bg/40"
                 textStyle="body"
                 numeric
-                _focusVisible={{ ring: 0 }}
               >
                 <Input value={clientInfo?.clientId ?? ""} readOnly />
               </Box>
-              <Box
-                asChild
-                h={9}
-                roundedL="none"
-                borderY
-                borderR
-                borderColor="bpim-border"
-                px={3}
-                _hover={{ bg: "bpim-overlay" }}
-              >
+              <Box asChild h={9} roundedL="none" borderY borderR>
                 <Button
                   variant="secondary"
                   onClick={() =>
@@ -231,11 +198,8 @@ function OAuthClientContent() {
                 h={9}
                 flex={1}
                 roundedR="none"
-                borderColor="bpim-border"
-                bg="bpim-bg/40"
                 textStyle="body"
                 numeric
-                _focusVisible={{ ring: 0 }}
               >
                 <Input
                   value={issuedSecret || clientInfo?.maskedSecret || ""}
@@ -243,16 +207,7 @@ function OAuthClientContent() {
                 />
               </Box>
               {issuedSecret && (
-                <Box
-                  asChild
-                  h={9}
-                  roundedL="none"
-                  borderY
-                  borderR
-                  borderColor="bpim-border"
-                  px={3}
-                  _hover={{ bg: "bpim-overlay" }}
-                >
+                <Box asChild h={9} roundedL="none" borderY borderR>
                   <Button
                     variant="secondary"
                     onClick={() =>
@@ -277,7 +232,7 @@ function OAuthClientContent() {
       )}
 
       <Flex wrap="wrap" gap={2}>
-        <Box asChild h={9} px={6} textStyle="strong">
+        <Box asChild h={9} textStyle="strong">
           <Button disabled={isLoading} onClick={handleIssueClick}>
             {isLoading ? (
               <LoadingSpinner size="sm" />
@@ -291,7 +246,7 @@ function OAuthClientContent() {
         </Box>
 
         {clientInfo?.exists && (
-          <Box asChild h={9} px={6} textStyle="strong" tone="danger">
+          <Box asChild h={9} textStyle="strong" tone="danger">
             <Button
               variant="outline"
               disabled={isLoading}

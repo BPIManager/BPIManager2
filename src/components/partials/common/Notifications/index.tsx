@@ -61,7 +61,6 @@ const NotificationBell = () => {
             w={9}
             cursor="pointer"
             tone="muted"
-            _hover={{ color: "bpim-text" }}
           >
             <Button
               variant="ghost"
@@ -153,7 +152,7 @@ const NotificationBell = () => {
                               : t("notifications.requests.empty")}
                           </Text>
                           {canManagePermissions && !isLoadingRequests && (
-                            <Box asChild h={8} px={3} textStyle="body">
+                            <Box asChild h={8} textStyle="body">
                               <Button
                                 variant="outline"
                                 size="sm"
@@ -204,10 +203,8 @@ const NotificationBell = () => {
                         w="full"
                         justify="start"
                         gap={1.5}
-                        px={3}
                         textStyle="body"
                         tone="muted"
-                        _hover={{ color: "bpim-text" }}
                       >
                         <Button
                           variant="ghost"

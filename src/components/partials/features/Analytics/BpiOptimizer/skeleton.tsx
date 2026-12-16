@@ -15,8 +15,8 @@ const BpiOptimizerSkeleton = () => (
         bg="bpim-surface"
         p={3}
       >
-        <Box asChild h={7} w={7} rounded="full" shrink={0}>
-          <Skeleton />
+        <Box asChild h={7} w={7} shrink={0}>
+          <Skeleton shape="circle" />
         </Box>
         <Flex direction="col" gap={1.5} flex={1} minW={0}>
           <Box asChild h={4} w="3/5">

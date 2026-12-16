@@ -187,121 +187,49 @@ const DonationSection = () => {
           </Flex>
         </Flex>
 
-        <Box asChild p={{ base: 6, md: 8 }}>
-          <DashCard>
-            <Text
-              as="p"
-              mb={6}
-              textStyle="body"
-              tone="muted"
-              textAlign="center"
-            >
-              {t("support.otherMethods")}
-            </Text>
-            <Grid gap={8} cols={{ lg: 2 }}>
-              <Flex direction="col" gap={4}>
-                <Flex align="center" gap={2} textStyle="heading" tone="default">
-                  <Box as={Bitcoin} h={4} w={4} tone="primary" />
-                  {t("support.crypto")}
-                </Flex>
-                <Flex textStyle="body" numeric direction="col" gap={3}>
-                  {(
-                    [
-                      {
-                        label: "BTC",
-                        address: "bc1qddhvp6qpgkgftsprtysfte73nkvjehpe6gvkx0",
-                      },
-                      {
-                        label: "ERC20",
-                        address: "0x392Cdf04119E320bdCEb3744a354D6CfcCBa7151",
-                      },
-                      {
-                        label: "TRC20",
-                        address: "TNs1aWTK9QaYJV11K1pEYxMCH5eGjV8WDk",
-                      },
-                    ] as const
-                  ).map(({ label, address }) => (
-                    <Box
-                      as="button"
-                      key={label}
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(address);
-                        toast.success(
-                          t("support.copyAddress").replace("$label$", label),
-                        );
-                      }}
-                      cursor="pointer"
-                      w="full"
-                      textAlign="left"
-                      rounded="lg"
-                      bg="bpim-bg/50"
-                      p={3}
-                      border
-                      borderColor="bpim-border"
-                      transition="colors"
-                      group
-                      _hover={{
-                        borderColor: "bpim-primary/50",
-                        bg: "bpim-primary/5",
-                      }}
-                    >
-                      <Flex align="center" justify="between" mb={1}>
-                        <Text as="p" textStyle="heading" tone="muted">
-                          {label}
-                        </Text>
-                        <Box
-                          as={Copy}
-                          h={3}
-                          w={3}
-                          tone="muted"
-                          transition="colors"
-                          _groupHover={{ color: "bpim-primary" }}
-                        />
-                      </Flex>
-                      <Text as="p" wordBreak="all" tone="default">
-                        {address}
-                      </Text>
-                    </Box>
-                  ))}
-                </Flex>
+        <DashCard padding="xl">
+          <Text as="p" mb={6} textStyle="body" tone="muted" textAlign="center">
+            {t("support.otherMethods")}
+          </Text>
+          <Grid gap={8} cols={{ lg: 2 }}>
+            <Flex direction="col" gap={4}>
+              <Flex align="center" gap={2} textStyle="heading" tone="default">
+                <Box as={Bitcoin} h={4} w={4} tone="primary" />
+                {t("support.crypto")}
               </Flex>
-
-              <Flex direction="col" gap={6}>
-                <Flex direction="col" gap={4}>
-                  <Flex
-                    align="center"
-                    gap={2}
-                    textStyle="heading"
-                    tone="default"
-                  >
-                    <Box as={Gift} h={4} w={4} tone="primary" />
-                    <Flex
-                      as="a"
-                      href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      align="center"
-                      gap={1}
-                      underline
-                    >
-                      {t("support.amazonGift")}
-                      <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
-                    </Flex>
-                  </Flex>
+              <Flex textStyle="body" numeric direction="col" gap={3}>
+                {(
+                  [
+                    {
+                      label: "BTC",
+                      address: "bc1qddhvp6qpgkgftsprtysfte73nkvjehpe6gvkx0",
+                    },
+                    {
+                      label: "ERC20",
+                      address: "0x392Cdf04119E320bdCEb3744a354D6CfcCBa7151",
+                    },
+                    {
+                      label: "TRC20",
+                      address: "TNs1aWTK9QaYJV11K1pEYxMCH5eGjV8WDk",
+                    },
+                  ] as const
+                ).map(({ label, address }) => (
                   <Box
                     as="button"
+                    key={label}
                     type="button"
                     onClick={() => {
-                      navigator.clipboard.writeText("msqkn310+bpim@gmail.com");
-                      toast.success(t("support.copyEmail"));
+                      navigator.clipboard.writeText(address);
+                      toast.success(
+                        t("support.copyAddress").replace("$label$", label),
+                      );
                     }}
                     cursor="pointer"
                     w="full"
                     textAlign="left"
                     rounded="lg"
                     bg="bpim-bg/50"
-                    p={4}
+                    p={3}
                     border
                     borderColor="bpim-border"
                     transition="colors"
@@ -312,8 +240,8 @@ const DonationSection = () => {
                     }}
                   >
                     <Flex align="center" justify="between" mb={1}>
-                      <Text as="p" textStyle="bodyStrong" tone="muted">
-                        {t("support.toAddress")}
+                      <Text as="p" textStyle="heading" tone="muted">
+                        {label}
                       </Text>
                       <Box
                         as={Copy}
@@ -324,66 +252,125 @@ const DonationSection = () => {
                         _groupHover={{ color: "bpim-primary" }}
                       />
                     </Flex>
-                    <Text as="p" textStyle="heading" tone="default">
-                      msqkn310+bpim@gmail.com
+                    <Text as="p" wordBreak="all" tone="default">
+                      {address}
                     </Text>
                   </Box>
-                </Flex>
-
-                <Notice
-                  tone="warning"
-                  icon={AlertCircle}
-                  title={t("support.roleTitle")}
-                >
-                  <Text as="p" textStyle="body" prose tone="default">
-                    {t("support.roleDesc")}
-                  </Text>
-                  <Flex wrap="wrap" gap={4}>
-                    <Flex
-                      as="a"
-                      href="https://forms.gle/VfMJpFrKfSJqRYLA8"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      align="center"
-                      gap={1.5}
-                      textStyle="bodyStrong"
-                      tone="primary"
-                      _hover={{ underline: true }}
-                    >
-                      <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
-                    </Flex>
-                    <Flex
-                      as="a"
-                      href="https://twitter.com/BPIManager"
-                      target="_blank"
-                      align="center"
-                      gap={1.5}
-                      textStyle="bodyStrong"
-                      tone="primary"
-                      _hover={{ underline: true }}
-                    >
-                      <Box asChild h={3} w={3}>
-                        <XIcon />
-                      </Box>{" "}
-                      @BPIManager
-                    </Flex>
-                    <Flex
-                      as="a"
-                      href="mailto:msqkn310+bpim@gmail.com"
-                      align="center"
-                      gap={1.5}
-                      textStyle="bodyStrong"
-                      tone="primary"
-                      _hover={{ underline: true }}
-                    >
-                      <Box as={Mail} h={3} w={3} /> Email
-                    </Flex>
-                  </Flex>
-                </Notice>
+                ))}
               </Flex>
-            </Grid>
-          </DashCard>
-        </Box>
+            </Flex>
+
+            <Flex direction="col" gap={6}>
+              <Flex direction="col" gap={4}>
+                <Flex align="center" gap={2} textStyle="heading" tone="default">
+                  <Box as={Gift} h={4} w={4} tone="primary" />
+                  <Flex
+                    as="a"
+                    href="https://www.amazon.co.jp/b/?ie=UTF8&node=3131877051&ref_=sv_gc_2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    align="center"
+                    gap={1}
+                    underline
+                  >
+                    {t("support.amazonGift")}
+                    <Box as={ExternalLink} h={3.5} w={3.5} tone="muted" />
+                  </Flex>
+                </Flex>
+                <Box
+                  as="button"
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText("msqkn310+bpim@gmail.com");
+                    toast.success(t("support.copyEmail"));
+                  }}
+                  cursor="pointer"
+                  w="full"
+                  textAlign="left"
+                  rounded="lg"
+                  bg="bpim-bg/50"
+                  p={4}
+                  border
+                  borderColor="bpim-border"
+                  transition="colors"
+                  group
+                  _hover={{
+                    borderColor: "bpim-primary/50",
+                    bg: "bpim-primary/5",
+                  }}
+                >
+                  <Flex align="center" justify="between" mb={1}>
+                    <Text as="p" textStyle="bodyStrong" tone="muted">
+                      {t("support.toAddress")}
+                    </Text>
+                    <Box
+                      as={Copy}
+                      h={3}
+                      w={3}
+                      tone="muted"
+                      transition="colors"
+                      _groupHover={{ color: "bpim-primary" }}
+                    />
+                  </Flex>
+                  <Text as="p" textStyle="heading" tone="default">
+                    msqkn310+bpim@gmail.com
+                  </Text>
+                </Box>
+              </Flex>
+
+              <Notice
+                tone="warning"
+                icon={AlertCircle}
+                title={t("support.roleTitle")}
+              >
+                <Text as="p" textStyle="body" prose tone="default">
+                  {t("support.roleDesc")}
+                </Text>
+                <Flex wrap="wrap" gap={4}>
+                  <Flex
+                    as="a"
+                    href="https://forms.gle/VfMJpFrKfSJqRYLA8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
+                    _hover={{ underline: true }}
+                  >
+                    <Box as={ExternalLink} h={3} w={3} /> {t("support.form")}
+                  </Flex>
+                  <Flex
+                    as="a"
+                    href="https://twitter.com/BPIManager"
+                    target="_blank"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
+                    _hover={{ underline: true }}
+                  >
+                    <Box asChild h={3} w={3}>
+                      <XIcon />
+                    </Box>{" "}
+                    @BPIManager
+                  </Flex>
+                  <Flex
+                    as="a"
+                    href="mailto:msqkn310+bpim@gmail.com"
+                    align="center"
+                    gap={1.5}
+                    textStyle="bodyStrong"
+                    tone="primary"
+                    _hover={{ underline: true }}
+                  >
+                    <Box as={Mail} h={3} w={3} /> Email
+                  </Flex>
+                </Flex>
+              </Notice>
+            </Flex>
+          </Grid>
+        </DashCard>
       </Flex>
     </Flex>
   );

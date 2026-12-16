@@ -54,7 +54,7 @@ const SongHistoryView = ({
               <Text textStyle="label" tone="muted">
                 {displayTitle}
               </Text>
-              <Box asChild flex={1} bg="bpim-overlay/60">
+              <Box asChild flex={1}>
                 <Separator />
               </Box>
             </Flex>

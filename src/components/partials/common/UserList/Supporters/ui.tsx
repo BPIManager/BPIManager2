@@ -82,8 +82,8 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
     _hover={{ bg: "bpim-surface-2/60" }}
   >
     <Link href={`/users/${user.userId}`}>
-      <Box asChild h={8} w={8} shrink={0} border borderColor="bpim-border">
-        <Avatar>
+      <Box asChild h={8} w={8} shrink={0}>
+        <Avatar frame="bordered">
           <AvatarImage src={user.profileImage ?? ""} />
           <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
         </Avatar>

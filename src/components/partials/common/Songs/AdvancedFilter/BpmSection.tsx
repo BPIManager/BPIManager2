@@ -33,7 +33,7 @@ const BpmSection = ({
     <Flex as="section" direction="col" gap={3}>
       <SectionTitle>{t("filter.bpmRange")}</SectionTitle>
       <Flex align="center" gap={3}>
-        <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+        <Box asChild h={9}>
           <Input
             placeholder="Min"
             type="number"
@@ -46,7 +46,7 @@ const BpmSection = ({
           />
         </Box>
         <Text tone="subtle">~</Text>
-        <Box asChild h={9} borderColor="bpim-border" bg="bpim-surface-2/60">
+        <Box asChild h={9}>
           <Input
             placeholder="Max"
             type="number"

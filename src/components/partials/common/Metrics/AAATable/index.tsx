@@ -135,17 +135,8 @@ const AAATableContent = ({
             <Text as="p" mt={2} textStyle="lead" tone="default">
               {t("aaaTable.whatDesc2")}
             </Text>
-            <Box
-              asChild
-              mt={4}
-              rounded="full"
-              textStyle="strong"
-              tone="inverse"
-              h={9}
-              bg="bpim-primary"
-              _hover={{ bg: "bpim-primary/80" }}
-            >
-              <Button onClick={() => setIsLoginOpen(true)}>
+            <Box asChild mt={4} textStyle="strong" tone="inverse" h={9}>
+              <Button shape="pill" onClick={() => setIsLoginOpen(true)}>
                 {t("aaaTable.loginBtn")}
               </Button>
             </Box>

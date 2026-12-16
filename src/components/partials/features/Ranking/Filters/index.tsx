@@ -52,20 +52,12 @@ const RankingFilters = ({
             Version
           </Text>
           <Select value={version.value} onValueChange={version.onChange}>
-            <Box
-              asChild
-              w="full"
-              h={9}
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-              _focus={{ ringColor: "blue-500" }}
-            >
+            <Box asChild w="full" h={9} tone="default">
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+            <Box asChild tone="default">
               <SelectContent>
                 {versionsNonDisabledCollection.map((v) => (
                   <SelectItem key={v.value} value={v.value}>
@@ -82,20 +74,12 @@ const RankingFilters = ({
             Category
           </Text>
           <Select value={category.value} onValueChange={category.onChange}>
-            <Box
-              asChild
-              w="full"
-              h={9}
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              tone="default"
-              _focus={{ ringColor: "blue-500" }}
-            >
+            <Box asChild w="full" h={9} tone="default">
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
             </Box>
-            <Box asChild borderColor="bpim-border" bg="bpim-bg" tone="default">
+            <Box asChild tone="default">
               <SelectContent>
                 {category.options
                   .filter((c) =>
@@ -126,25 +110,12 @@ const RankingFilters = ({
               value={areaArenaFilter.area || "all"}
               onValueChange={areaArenaFilter.onAreaChange}
             >
-              <Box
-                asChild
-                w="full"
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-                _focus={{ ringColor: "blue-500" }}
-              >
+              <Box asChild w="full" h={9} tone="default">
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
               </Box>
-              <Box
-                asChild
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-              >
+              <Box asChild tone="default">
                 <SelectContent>
                   <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
                   {JAPAN_PREFECTURES.map((pref) => (
@@ -165,25 +136,12 @@ const RankingFilters = ({
               value={areaArenaFilter.arenaClass || "all"}
               onValueChange={areaArenaFilter.onArenaClassChange}
             >
-              <Box
-                asChild
-                w="full"
-                h={9}
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-                _focus={{ ringColor: "blue-500" }}
-              >
+              <Box asChild w="full" h={9} tone="default">
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
               </Box>
-              <Box
-                asChild
-                borderColor="bpim-border"
-                bg="bpim-bg"
-                tone="default"
-              >
+              <Box asChild tone="default">
                 <SelectContent>
                   <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
                   {ARENA_RANK_ORDER.map((cls) => (

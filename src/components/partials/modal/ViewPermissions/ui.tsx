@@ -28,8 +28,8 @@ export const PermissionRow = ({
     p={3}
     _last={{ borderB: 0 }}
   >
-    <Box asChild h={9} w={9} shrink={0} border borderColor="bpim-border">
-      <Avatar>
+    <Box asChild h={9} w={9} shrink={0}>
+      <Avatar frame="bordered">
         <AvatarImage src={image ?? ""} alt={name} />
         <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>
       </Avatar>

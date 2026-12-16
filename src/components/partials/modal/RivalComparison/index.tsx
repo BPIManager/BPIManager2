@@ -197,14 +197,7 @@ const RivalComparisonModal = ({
               </Flex>
             </Flex>
 
-            <Box
-              asChild
-              h={12.5}
-              w="full"
-              rounded="xl"
-              textStyle="strong"
-              _active={{ scale: 95 }}
-            >
+            <Box asChild h={12.5} w="full" textStyle="strong">
               <Button asChild>
                 <Link href={`/users/${rivalId}`}>
                   <Flex align="center" justify="center" gap={2}>
@@ -243,14 +236,7 @@ const RivalComparisonModal = ({
               </Flex>
             </Flex>
 
-            <Box
-              asChild
-              h={12.5}
-              w="full"
-              rounded="xl"
-              textStyle="strong"
-              _active={{ scale: 95 }}
-            >
+            <Box asChild h={12.5} w="full" textStyle="strong">
               <Button asChild>
                 <Link href={`/users/${rivalId}`}>
                   <Flex align="center" justify="center" gap={2}>

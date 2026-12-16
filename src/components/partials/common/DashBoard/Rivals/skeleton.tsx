@@ -9,8 +9,8 @@ const RivalWinLossSummarySkeleton = () => {
         <Flex key={i} direction="col" gap={1}>
           <Flex align="center" justify="between">
             <Flex align="center" gap={2}>
-              <Box asChild h={5} w={5} rounded="full">
-                <Skeleton />
+              <Box asChild h={5} w={5}>
+                <Skeleton shape="circle" />
               </Box>
               <Box asChild h={3} w={25}>
                 <Skeleton />
@@ -20,7 +20,7 @@ const RivalWinLossSummarySkeleton = () => {
               <Skeleton />
             </Box>
           </Flex>
-          <Box asChild h={5} w="full" rounded="sm">
+          <Box asChild h={5} w="full">
             <Skeleton />
           </Box>
         </Flex>
