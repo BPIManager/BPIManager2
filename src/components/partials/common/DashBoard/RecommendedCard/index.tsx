@@ -20,6 +20,7 @@ import { isSavedTabKey } from "@/lib/dashboard/rankingTabs";
 import SavedComparisonPanel from "./SavedComparison";
 import TabSettingsDialog from "./TabSettings";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const RankingCardHelpContent = () => {
   const { t } = useTranslation();
@@ -237,9 +238,7 @@ const RankingTabsCard = ({ userId }: { userId: string }) => {
             </TabsContent>
           ))}
           {visibleTabs.length === 0 && (
-            <p className="p-6 text-center text-sm text-bpim-muted">
-              {t("dashboard.ranking.noTabs")}
-            </p>
+            <EmptyState size="compact" title={t("dashboard.ranking.noTabs")} />
           )}
         </div>
       </Tabs>

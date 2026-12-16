@@ -26,6 +26,7 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteSection from "@/components/partials/modal/AccountSettings/followInvite";
 import { PermissionRow } from "./ui";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 type Tab = "pending" | "approved";
 
@@ -149,9 +150,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                       <FollowInviteSection />
                     </div>
                   ) : (
-                    <p className="p-6 text-center text-sm text-bpim-muted">
-                      {t("viewPermissions.empty.pending")}
-                    </p>
+                    <EmptyState size="compact" title={t("viewPermissions.empty.pending")} />
                   )
                 ) : (
                   pending.map((r) => (
@@ -183,9 +182,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
                   ))
                 )
               ) : approvedList.length === 0 ? (
-                <p className="p-6 text-center text-sm text-bpim-muted">
-                  {t("viewPermissions.empty.approved")}
-                </p>
+                <EmptyState size="compact" title={t("viewPermissions.empty.approved")} />
               ) : (
                 approvedList.map((f) => (
                   <PermissionRow

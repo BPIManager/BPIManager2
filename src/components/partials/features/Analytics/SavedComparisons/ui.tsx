@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SavedComparison } from "@/types/analytics/saved";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const NAME_MAX_LENGTH = 50;
 
@@ -175,9 +176,7 @@ export const SavedComparisonsDialog = ({
         </DialogHeader>
         <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
           {isLoading ? null : comparisons.length === 0 ? (
-            <p className="py-6 text-center text-sm text-bpim-muted">
-              {t("analytics.saved.empty")}
-            </p>
+            <EmptyState size="compact" title={t("analytics.saved.empty")} />
           ) : (
             comparisons.map((item) => (
               <SavedRow

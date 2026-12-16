@@ -8,6 +8,7 @@ import type {
   RadarGrowthSong,
   RadarGrowthSongScore,
 } from "@/types/logs/radarGrowth";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const formatImpact = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
 
@@ -98,9 +99,7 @@ export const SongsTable = ({
           ))}
         </div>
       ) : songs.length === 0 ? (
-        <p className="p-6 text-center text-sm text-bpim-muted">
-          {t("logs.detail.radarGrowth.songs.empty")}
-        </p>
+        <EmptyState size="compact" title={t("logs.detail.radarGrowth.songs.empty")} />
       ) : (
         songs.map((song) => <SongRow key={`${song.songId}-${song.difficulty}`} song={song} />)
       )}

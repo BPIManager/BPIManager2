@@ -28,6 +28,7 @@ import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
 import { areasInVersion, summarizeByArea } from "./summary";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const sectionClass =
   "rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md";
@@ -178,9 +179,7 @@ const TopRankersContent = ({
           </div>
         </div>
         {areaId === null ? (
-          <p className="py-6 text-center text-sm text-bpim-muted">
-            {t("topRankers.list.empty")}
-          </p>
+          <EmptyState size="compact" title={t("topRankers.list.empty")} />
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}

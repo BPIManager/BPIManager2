@@ -6,6 +6,7 @@ import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow"
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import type { PracticeSong } from "@/types/songs/practice";
 import type { SongPracticeGroup } from "@/types/songs/songElements";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface SongPracticeProps {
   practice: SongPracticeGroup[];
@@ -26,7 +27,7 @@ function SongPractice({ practice, level, onOpen }: SongPracticeProps) {
       <p className="text-xs text-bpim-muted">この曲の主な要素ごとに、その要素が中心の曲を選び、練習に向いている順に並べています。☆{level}からは、この曲より簡単な曲だけを選びます。</p>
       <LevelCheckboxes levels={choices} selected={levels} onToggle={toggle} />
       {groups.length === 0 ? (
-        <p className="py-8 text-center text-sm text-bpim-muted">{levels.length === 0 ? "レベルを選んでください" : "練習曲が見つかりませんでした"}</p>
+        <EmptyState size="compact" title={levels.length === 0 ? "レベルを選んでください" : "練習曲が見つかりませんでした"} />
       ) : (
         <ElementAccordion
           items={groups.map(({ element, songs }) => ({

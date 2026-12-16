@@ -16,6 +16,7 @@ import type {
   ArenaVersionMetadata,
 } from "@/lib/cron/arena/types";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -216,9 +217,7 @@ const OfficialArenaHistoryCardUI = ({
       )}
 
       {!isUpcoming && hasNoData && !dataLoading && (
-        <p className="py-8 text-center text-xs text-bpim-muted">
-          {t("dashboard.arenaHistory.noData")}
-        </p>
+        <EmptyState size="compact" title={t("dashboard.arenaHistory.noData")} />
       )}
 
       {dataLoading && <Skeleton className="h-56 w-full rounded-lg" />}

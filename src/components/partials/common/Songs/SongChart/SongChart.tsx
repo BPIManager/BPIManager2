@@ -6,6 +6,7 @@ import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface SongChartProps {
   /** songs の songId。楽曲ページのない譜面（☆10 など）は null で、コメントは出さない */
@@ -29,7 +30,7 @@ function SongChart({ songId, textage, difficulty, element, measure, jump, patter
   const { data, isLoading, isError, noPage } = useSongChart(textage, difficulty);
   const { notes, createNote, toggleUpvote } = useSongNotes(songId, fbUser ?? null);
 
-  if (noPage) return <p className="py-8 text-center text-sm text-bpim-muted">この曲の譜面は、まだ textage にありません</p>;
+  if (noPage) return <EmptyState size="compact" title="この曲の譜面は、まだ textage にありません" />;
   if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
   if (isLoading || !data) return <SongChartSkeleton />;
 

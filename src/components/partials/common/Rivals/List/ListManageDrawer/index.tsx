@@ -16,6 +16,7 @@ import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import ListManageDrawerRow from "./Row";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface Props {
   userId: string;
@@ -96,9 +97,7 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
             </div>
 
             {lists.length === 0 ? (
-              <p className="py-6 text-center text-sm text-bpim-muted">
-                {t("rivals.list.empty")}
-              </p>
+              <EmptyState size="compact" title={t("rivals.list.empty")} />
             ) : (
               <div className="flex flex-col gap-2">
                 {lists.map((list) => (

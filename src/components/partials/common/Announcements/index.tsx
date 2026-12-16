@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useAnnouncements } from "@/hooks/announcements/useAnnouncements";
 import { markAnnouncementsRead } from "@/services/swr/announcements/markRead";
 import type { Announcement } from "@/types/announcements";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const ITEM_CLASS = "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
 
@@ -66,7 +67,7 @@ export default function AnnouncementBell() {
         </div>
         <div className="flex max-h-100 flex-col overflow-y-auto">
           {items.length === 0 ? (
-            <p className="p-6 text-center text-sm text-bpim-muted">{t("announcements.empty")}</p>
+            <EmptyState size="compact" title={t("announcements.empty")} />
           ) : (
             items.map((a) =>
               a.linkUrl ? (

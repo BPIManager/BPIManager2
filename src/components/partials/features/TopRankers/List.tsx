@@ -13,6 +13,7 @@ import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { SongWithScore } from "@/types/songs/score";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 const TopRankersList = ({
   userId,
@@ -71,9 +72,7 @@ const TopRankersList = ({
       />
 
       {!isLoading && songs && songs.length === 0 && (
-        <p className="p-6 text-center text-sm text-bpim-muted">
-          {t("topRankers.list.empty")}
-        </p>
+        <EmptyState size="compact" title={t("topRankers.list.empty")} />
       )}
 
       <main className="flex-1">

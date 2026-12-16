@@ -11,6 +11,7 @@ import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import NotesSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface NotesProps {
   songId: number;
@@ -97,9 +98,14 @@ function Notes({ songId, onSpot }: NotesProps) {
       {isLoading ? (
         <NotesSkeleton />
       ) : notes.length === 0 ? (
-        <p className="py-8 text-center text-sm text-bpim-muted">
-          まだ攻略メモがありません
-        </p>
+        <EmptyState
+          size="compact"
+          title={
+            <>
+              まだ攻略メモがありません
+            </>
+          }
+        />
       ) : (
         <div className="flex flex-col gap-2">
           {notes.map((note) => (

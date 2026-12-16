@@ -4,6 +4,7 @@ import { useSimilarGroups } from "@/hooks/songs/useSimilarSongs";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import SimilarSongsSkeleton from "./skeleton";
 import SimilarSongList from "./SimilarSongList";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface SimilarSongsProps {
   songId: number;
@@ -19,7 +20,7 @@ function SimilarSongs({ songId, version, onOpen }: SimilarSongsProps) {
 
   if (isError) return <FetchErrorState error={isError} className="min-h-64" />;
   if (isLoading) return <SimilarSongsSkeleton />;
-  if (groups.length === 0) return <p className="py-8 text-center text-sm text-bpim-muted">似ている曲が見つかりませんでした</p>;
+  if (groups.length === 0) return <EmptyState size="compact" title="似ている曲が見つかりませんでした" />;
   // 元の曲に主な要素がなければ、分けようがないのでそのまま並べる
   const split = groups.some((g) => g.group !== "other");
   return (

@@ -19,6 +19,7 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { toSegments, type BreakdownMode } from "./breakdown";
 import type { AreaSummaryRow, CountBreakdown } from "./summary";
+import EmptyState from "@/components/ui/complex/empty-state";
 
 interface SummaryTableProps {
   rows: AreaSummaryRow[];
@@ -136,9 +137,7 @@ const SummaryTable = ({
 
   if (rows.length === 0) {
     return (
-      <p className="py-6 text-center text-sm text-bpim-muted">
-        {t("topRankers.summary.empty")}
-      </p>
+      <EmptyState size="compact" title={t("topRankers.summary.empty")} />
     );
   }
 
