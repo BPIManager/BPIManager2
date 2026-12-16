@@ -125,7 +125,7 @@ const LogRankView = ({
   const Icon = config.icon;
 
   return (
-    <Flex w="full" direction="col" gap={4} mt={4}>
+    <Flex w="full" direction="col" gap={4}>
       <Flex align="center" justify="between">
         <Flex align="center" gap={2}>
           <Box asChild h={4} w={4}>

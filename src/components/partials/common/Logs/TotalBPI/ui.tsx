@@ -46,7 +46,7 @@ const BatchTotalBpiCard = ({
   const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
-    <Box asChild mb={4} p={{ base: 4, md: 6 }}>
+    <Box asChild p={{ base: 4, md: 6 }}>
       <DashCard>
         <Flex
           direction={{ base: "col", md: "row" }}

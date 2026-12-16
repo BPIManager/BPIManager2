@@ -191,11 +191,11 @@ export const BatchSummaryCards = ({
     ));
 
   return (
-    <Flex direction="col" gap={2}>
-      <Grid cols={3} gap={2}>
+    <Flex direction="col" gap={4}>
+      <Grid cols={3} gap={4}>
         {renderCards(stats)}
       </Grid>
-      <Grid cols={2} gap={2}>
+      <Grid cols={2} gap={4}>
         {renderCards(recordStats)}
       </Grid>
     </Flex>

@@ -183,30 +183,32 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
           <Box asChild mt={0} py={6} _focusVisible={{ outline: "none" }}>
             <TabsContent value="summary">
-              <BatchTotalBpiCard pagination={fakePagination} />
-              <Grid mt={4} cols={{ base: 1, lg: 2 }} gap={4}>
-                <DistributionChart
-                  title="BPI分布（現バージョン）"
-                  myData={bpiData}
-                  isLoading={false}
-                  getColor={getBpiColor}
-                  stepControl={{
-                    step: bpiStep,
-                    onStepFiner: handleStepFiner,
-                    onStepCoarser: handleStepCoarser,
-                    canStepFiner: true,
-                    canStepCoarser: true,
-                  }}
-                />
-                <DistributionChart
-                  title="ランク分布（現バージョン）"
-                  myData={rankData}
-                  isLoading={false}
-                  getColor={(l) => RANK_COLORS[l]}
-                />
-              </Grid>
-              <LogRank details={songsWithCurrent} type="top" />
-              <LogRank details={songsWithCurrent} type="growth" />
+              <Flex direction="col" gap={4}>
+                <BatchTotalBpiCard pagination={fakePagination} />
+                <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+                  <DistributionChart
+                    title="BPI分布（現バージョン）"
+                    myData={bpiData}
+                    isLoading={false}
+                    getColor={getBpiColor}
+                    stepControl={{
+                      step: bpiStep,
+                      onStepFiner: handleStepFiner,
+                      onStepCoarser: handleStepCoarser,
+                      canStepFiner: true,
+                      canStepCoarser: true,
+                    }}
+                  />
+                  <DistributionChart
+                    title="ランク分布（現バージョン）"
+                    myData={rankData}
+                    isLoading={false}
+                    getColor={(l) => RANK_COLORS[l]}
+                  />
+                </Grid>
+                <LogRank details={songsWithCurrent} type="top" />
+                <LogRank details={songsWithCurrent} type="growth" />
+              </Flex>
             </TabsContent>
           </Box>
 

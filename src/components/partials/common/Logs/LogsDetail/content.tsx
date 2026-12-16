@@ -297,39 +297,44 @@ const LogsDetailContent = ({
 
           <Box asChild mt={0} py={6} _focusVisible={{ outline: "none" }}>
             <TabsContent value="summary">
-              <Box ref={summaryRef} p={isModalOpen ? 4 : 0}>
-                <BatchTotalBpiCard pagination={details.pagination} />
-                {summary && (
-                  <BatchSummaryCards
-                    isSharing={isModalOpen}
-                    summary={summary}
-                    recordCounts={details.recordCounts}
-                    version={version}
-                    onOpenList={handleOpenList}
-                  />
-                )}
-                <Grid mt={4} cols={{ base: 1, lg: 2 }} gap={4}>
-                  <DistributionChart
-                    title={t("logs.detail.bpiDist")}
-                    myData={bpiData}
-                    isLoading={isLoading}
-                    getColor={getBpiColor}
-                    stepControl={{
-                      step: bpiStep,
-                      onStepFiner: handleStepFiner,
-                      onStepCoarser: handleStepCoarser,
-                      canStepFiner: true,
-                      canStepCoarser: true,
-                    }}
-                  />
-                  <DistributionChart
-                    title={t("logs.detail.rankDist")}
-                    myData={rankData}
-                    isLoading={isLoading}
-                    getColor={(l) => RANK_COLORS[l]}
-                  />
-                </Grid>
-                <Box mt={4}>
+              <Flex direction="col" gap={4}>
+                <Flex
+                  ref={summaryRef}
+                  direction="col"
+                  gap={4}
+                  p={isModalOpen ? 4 : 0}
+                >
+                  <BatchTotalBpiCard pagination={details.pagination} />
+                  {summary && (
+                    <BatchSummaryCards
+                      isSharing={isModalOpen}
+                      summary={summary}
+                      recordCounts={details.recordCounts}
+                      version={version}
+                      onOpenList={handleOpenList}
+                    />
+                  )}
+                  <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+                    <DistributionChart
+                      title={t("logs.detail.bpiDist")}
+                      myData={bpiData}
+                      isLoading={isLoading}
+                      getColor={getBpiColor}
+                      stepControl={{
+                        step: bpiStep,
+                        onStepFiner: handleStepFiner,
+                        onStepCoarser: handleStepCoarser,
+                        canStepFiner: true,
+                        canStepCoarser: true,
+                      }}
+                    />
+                    <DistributionChart
+                      title={t("logs.detail.rankDist")}
+                      myData={rankData}
+                      isLoading={isLoading}
+                      getColor={(l) => RANK_COLORS[l]}
+                    />
+                  </Grid>
                   <LogRadarGrowth
                     userId={userId}
                     version={version}
@@ -338,55 +343,54 @@ const LogsDetailContent = ({
                     groupedBy={groupedBy}
                     onOpenCategoryList={handleOpenRadarCategory}
                   />
-                </Box>
-              </Box>
-              <Flex
-                ref={rankRef}
-                mt={4}
-                direction="col"
-                gap={4}
-                p={isModalOpen ? 4 : 0}
-              >
-                <LogRank
-                  details={details.songs}
-                  type="top"
-                  userId={userId}
-                  version={version}
-                  onScoreSaved={() => mutate()}
-                />
-                <LogRank
-                  isSharing={isModalOpen}
-                  details={details.songs}
-                  type="growth"
-                  userId={userId}
-                  version={version}
-                  onScoreSaved={() => mutate()}
-                />
+                </Flex>
+                <Flex
+                  ref={rankRef}
+                  direction="col"
+                  gap={4}
+                  p={isModalOpen ? 4 : 0}
+                >
+                  <LogRank
+                    details={details.songs}
+                    type="top"
+                    userId={userId}
+                    version={version}
+                    onScoreSaved={() => mutate()}
+                  />
+                  <LogRank
+                    isSharing={isModalOpen}
+                    details={details.songs}
+                    type="growth"
+                    userId={userId}
+                    version={version}
+                    onScoreSaved={() => mutate()}
+                  />
+                </Flex>
+                {overtakenSongs && overtakenSongs.length > 0 && (
+                  <Box p={isModalOpen ? 4 : 0}>
+                    <LogRank
+                      isSharing={isModalOpen}
+                      details={details.songs}
+                      type="overtake"
+                      userId={userId}
+                      version={version}
+                      onScoreSaved={() => mutate()}
+                    />
+                  </Box>
+                )}
+                {versionOvertakenSongs && versionOvertakenSongs.length > 0 && (
+                  <Box p={isModalOpen ? 4 : 0}>
+                    <LogRank
+                      isSharing={isModalOpen}
+                      details={details.songs}
+                      type="versionOvertake"
+                      userId={userId}
+                      version={version}
+                      onScoreSaved={() => mutate()}
+                    />
+                  </Box>
+                )}
               </Flex>
-              {overtakenSongs && overtakenSongs.length > 0 && (
-                <Box mt={4} p={isModalOpen ? 4 : 0}>
-                  <LogRank
-                    isSharing={isModalOpen}
-                    details={details.songs}
-                    type="overtake"
-                    userId={userId}
-                    version={version}
-                    onScoreSaved={() => mutate()}
-                  />
-                </Box>
-              )}
-              {versionOvertakenSongs && versionOvertakenSongs.length > 0 && (
-                <Box mt={4} p={isModalOpen ? 4 : 0}>
-                  <LogRank
-                    isSharing={isModalOpen}
-                    details={details.songs}
-                    type="versionOvertake"
-                    userId={userId}
-                    version={version}
-                    onScoreSaved={() => mutate()}
-                  />
-                </Box>
-              )}
             </TabsContent>
           </Box>
 
