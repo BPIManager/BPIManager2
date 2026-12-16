@@ -17,6 +17,8 @@ import {
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
+import CardHeader from "@/components/ui/complex/card-header";
+import RivalLegend from "@/components/ui/complex/rival-legend";
 
 interface RadarSectionProps {
   userId?: string;
@@ -91,27 +93,15 @@ const RadarSection = ({
 
   return (
     <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-bpim-muted uppercase">
-          {t("dashboard.radar.title")}
-        </h3>
-        {isRivalMode && (
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary font-bold">
-                {t("dashboard.radar.me")}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-              <span className="text-xs text-bpim-warning font-bold">
-                {effectiveRivalName}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+      <CardHeader
+        className="mb-4"
+        title={t("dashboard.radar.title")}
+        actions={
+          isRivalMode && (
+            <RivalLegend myName={t("dashboard.radar.me")} rivalName={effectiveRivalName} />
+          )
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />

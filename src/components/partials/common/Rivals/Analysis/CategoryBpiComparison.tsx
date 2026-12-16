@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalCategoryStat } from "@/hooks/social/useRivalAnalysis";
+import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const CategoryBpiComparison = ({
   stats,
@@ -21,13 +23,15 @@ const CategoryBpiComparison = ({
   );
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-1 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-        {t("arenaAnalysis.categoryComparison")}
-      </h3>
-      <p className="mb-4 text-2xs text-bpim-muted">
-        {t("arenaAnalysis.categoryDesc")}
-      </p>
+    <DashCard className="flex flex-col gap-4">
+      <CardHeader
+        title={t("arenaAnalysis.categoryComparison")}
+        description={
+          <>
+            {t("arenaAnalysis.categoryDesc")}
+          </>
+        }
+      />
       <div className="flex flex-col gap-3">
         {stats.map(({ cat, myTotal, rivalTotal, songCount }) => {
           const color = RADAR_COLORS[cat];
@@ -117,7 +121,7 @@ const CategoryBpiComparison = ({
           {rivalName ?? t("rivals.analysis.rival")}
         </span>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

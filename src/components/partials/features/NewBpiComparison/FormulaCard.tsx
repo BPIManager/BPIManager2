@@ -1,5 +1,6 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export interface FormulaSongInfo {
   m: number;
@@ -25,9 +26,7 @@ export default function FormulaCard({ m, kaidenAvg, wrScore, coef, mu, sigma, z0
 
   return (
     <DashCard>
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        {t("newBpi.formula.title")}
-      </h3>
+      <CardHeader className="mb-3" title={t("newBpi.formula.title")} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <p className="mb-1 text-xs font-bold text-bpim-primary">

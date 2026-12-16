@@ -1,30 +1,34 @@
 import DashCard from "@/components/ui/complex/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { RIVAL_ROWS } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export const MockRivalBars = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
-          {t("login.showcase.rivals.chartTitle")}
-        </h3>
-        <div className="flex items-center gap-3 text-2xs">
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
-            <span className="text-bpim-primary">WIN</span>
+      <CardHeader
+        className="mb-4"
+        title={t("login.showcase.rivals.chartTitle")}
+        actions={
+          <>
+          <div className="flex items-center gap-3 text-2xs">
+            <div className="flex items-center gap-1">
+              <div className="h-2 w-2 rounded-sm bg-bpim-primary" />
+              <span className="text-bpim-primary">WIN</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="h-2 w-2 rounded-sm bg-bpim-overlay" />
+              <span className="text-bpim-muted">DRAW</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="h-2 w-2 rounded-sm bg-bpim-danger" />
+              <span className="text-bpim-danger">LOSE</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-overlay" />
-            <span className="text-bpim-muted">DRAW</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-sm bg-bpim-danger" />
-            <span className="text-bpim-danger">LOSE</span>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
       <div className="flex flex-col gap-4">
         {RIVAL_ROWS.map((r, idx) => {
           const winRate = (r.win / r.total) * 100;

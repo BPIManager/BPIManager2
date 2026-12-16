@@ -51,7 +51,7 @@ export default function ScoreRateTable({
   const { t } = useTranslation();
   return (
     <DashCard className="p-0">
-      <h3 className="p-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+      <h3 className="p-3 text-sm font-bold text-bpim-text">
         {t("newBpi.chart.tableTitle")}
       </h3>
       <Table>

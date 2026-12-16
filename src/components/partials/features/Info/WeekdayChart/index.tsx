@@ -14,6 +14,7 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import PeriodTabs from "../PeriodTabs";
 import type { SiteStatsPeriod, WeekdayEntry } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 /** weekday は 1=日曜 〜 7=土曜。2024-01-07 は日曜日 */
 const weekdayLabel = (locale: string, weekday: number) =>
@@ -37,12 +38,15 @@ function WeekdayChart({
 
   return (
     <DashCard className="h-80 flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.weekday.title")}
-        </h3>
-        <PeriodTabs value={period} onChange={setPeriod} />
-      </div>
+      <CardHeader
+        className="mb-3 shrink-0"
+        title={t("siteInfo.weekday.title")}
+        actions={
+          <>
+          <PeriodTabs value={period} onChange={setPeriod} />
+          </>
+        }
+      />
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart

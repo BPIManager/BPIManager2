@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const VERSION_LABELS = new Map<string, string>(
   versionsNonDisabledCollection.map((v) => [v.value, v.label]),
@@ -17,9 +18,7 @@ function TotalBpiVersionStatsTable({ data }: { data: TotalBpiVersionStats[] | un
 
   return (
     <DashCard>
-      <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted">
-        {t("siteInfo.versionStats.title")}
-      </h3>
+      <CardHeader className="mb-3" title={t("siteInfo.versionStats.title")} />
       <div className="overflow-x-auto">
         <table className="w-full min-w-xl text-xs">
           <thead>

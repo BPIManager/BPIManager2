@@ -16,6 +16,7 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import type { NewBpiRow } from "./ui";
+import CardHeader from "@/components/ui/complex/card-header";
 
 /** BPI帯の分布集計に使うバケット幅。既存のBPI分布グラフ(step=10)に合わせる。 */
 const BPI_BUCKET_STEP = 10;
@@ -153,9 +154,7 @@ export default function ListSummary({ rows }: Props) {
       </div>
 
       <DashCard>
-        <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
-          {t("newBpi.listSummary.deltaHistogram")}
-        </h3>
+        <CardHeader className="mb-4" title={t("newBpi.listSummary.deltaHistogram")} />
         {deltaBuckets.length > 0 ? (
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={deltaBuckets} margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>

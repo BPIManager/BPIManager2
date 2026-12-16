@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
-import { Button } from "@/components/ui/button";
+import CardHeader from "@/components/ui/complex/card-header";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
+import RivalLegend from "@/components/ui/complex/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
@@ -112,84 +114,42 @@ const DistributionChart = ({
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
 
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
-        <div className="flex items-center gap-3">
-          {rivalData && chartType === "bar" && (
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1">
-                <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-                <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-                <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
-              </div>
-            </div>
-          )}
-          {displayMode && (
-            <div className="flex items-center rounded-md border border-bpim-border">
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => displayMode.onModeChange("rank")}
-                className={cn(
-                  "rounded-r-none border-r border-bpim-border",
-                  displayMode.mode === "rank" && "bg-bpim-overlay",
-                )}
-                aria-pressed={displayMode.mode === "rank"}
-                aria-label={t("dashboard.distribution.modeRank")}
-                title={t("dashboard.distribution.modeRank")}
-              >
-                <Medal />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => displayMode.onModeChange("scoreRate")}
-                className={cn(
-                  "rounded-l-none",
-                  displayMode.mode === "scoreRate" && "bg-bpim-overlay",
-                )}
-                aria-pressed={displayMode.mode === "scoreRate"}
-                aria-label={t("dashboard.distribution.modeScoreRate")}
-                title={t("dashboard.distribution.modeScoreRate")}
-              >
-                <Percent />
-              </Button>
-            </div>
-          )}
-          {stepControl && <HistogramStepControl {...stepControl} />}
-          <div className="flex items-center rounded-md border border-bpim-border">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setChartType("bar")}
-              className={cn(
-                "rounded-r-none border-r border-bpim-border",
-                chartType === "bar" && "bg-bpim-overlay",
-              )}
-              aria-pressed={chartType === "bar"}
-              aria-label={t("dashboard.distribution.chartBar")}
-            >
-              <BarChart2 />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setChartType("pie")}
-              className={cn(
-                "rounded-l-none",
-                chartType === "pie" && "bg-bpim-overlay",
-              )}
-              aria-pressed={chartType === "pie"}
-              aria-label={t("dashboard.distribution.chartPie")}
-            >
-              <PieChartIcon />
-            </Button>
-          </div>
-        </div>
-      </div>
+      <CardHeader
+        className="mb-6"
+        title={title}
+        actions={
+          <>
+            {rivalData && chartType === "bar" && (
+              <RivalLegend myName={effectiveMyName} rivalName={effectiveRivalName} />
+            )}
+            {displayMode && (
+              <SegmentedControl
+                size="sm"
+                iconOnly
+                label={title}
+                value={displayMode.mode}
+                onChange={displayMode.onModeChange}
+                options={[
+                  { value: "rank", label: t("dashboard.distribution.modeRank"), icon: Medal },
+                  { value: "scoreRate", label: t("dashboard.distribution.modeScoreRate"), icon: Percent },
+                ]}
+              />
+            )}
+            {stepControl && <HistogramStepControl {...stepControl} />}
+            <SegmentedControl
+              size="sm"
+              iconOnly
+              label={title}
+              value={chartType}
+              onChange={setChartType}
+              options={[
+                { value: "bar", label: t("dashboard.distribution.chartBar"), icon: BarChart2 },
+                { value: "pie", label: t("dashboard.distribution.chartPie"), icon: PieChartIcon },
+              ]}
+            />
+          </>
+        }
+      />
 
       {chartType === "bar" ? (
         <TooltipProvider>

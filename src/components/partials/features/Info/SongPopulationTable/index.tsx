@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { Button } from "@/components/ui/button";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function SongPopulationTable({
   order,
@@ -15,12 +16,17 @@ function SongPopulationTable({
 
   return (
     <DashCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{title}</h3>
-        <span className="text-2xs text-bpim-muted">
-          {tFormat("siteInfo.songPop.total", { total: total.toLocaleString() })}
-        </span>
-      </div>
+      <CardHeader
+        className="mb-3"
+        title={title}
+        actions={
+          <>
+          <span className="text-2xs text-bpim-muted">
+            {tFormat("siteInfo.songPop.total", { total: total.toLocaleString() })}
+          </span>
+          </>
+        }
+      />
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>

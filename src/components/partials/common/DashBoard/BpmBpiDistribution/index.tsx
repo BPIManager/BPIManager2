@@ -1,4 +1,6 @@
 import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
+import RivalLegend from "@/components/ui/complex/rival-legend";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
@@ -66,21 +68,15 @@ const BpmBpiDistributionSection = ({
 
   return (
     <DashCard>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">{t("dashboard.bpmBpi.title")}</h3>
-        {effectiveRivalUserId && (
-          <div className="flex items-center gap-3 mb-1">
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-full bg-bpim-primary" />
-              <span className="text-xs text-bpim-primary">{effectiveMyName}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-full bg-bpim-warning opacity-60" />
-              <span className="text-xs text-bpim-warning">{effectiveRivalName}</span>
-            </div>
-          </div>
-        )}
-      </div>
+      <CardHeader
+        className="mb-4"
+        title={t("dashboard.bpmBpi.title")}
+        actions={
+          effectiveRivalUserId && (
+            <RivalLegend myName={effectiveMyName} rivalName={effectiveRivalName} />
+          )
+        }
+      />
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

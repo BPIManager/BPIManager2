@@ -21,6 +21,9 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { cn } from "@/lib/utils";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
+import RivalLegend from "@/components/ui/complex/rival-legend";
 
 interface UpdateBarProps {
   payload?: { rivalBpi?: number; updateCount: number };
@@ -284,53 +287,33 @@ const TotalBpiHistoryChart = ({
 
   return (
     <DashCard className="h-105 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {TITLE_MAP[groupBy]}
-        </h3>
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="transition-transform active:scale-90"
-            title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-            onClick={() => ratchetHistory.onOpenChange(true)}
-          >
-            <ChartSplineIcon className="size-4" />
-          </Button>
-          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
-            {GROUP_BY_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                onClick={() => onGroupByChange(value)}
-                className={`px-2 py-0.5 transition-colors ${
-                  groupBy === value
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {rivalData && (
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <div className="h-0.5 w-3 bg-bpim-primary" />
-                <span className="text-xs font-bold text-bpim-primary">
-                  {effectiveMyName}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="h-0.5 w-3 border-t-2 border-dashed border-bpim-warning bg-transparent" />
-                <span className="text-xs font-bold text-bpim-warning">
-                  {effectiveRivalName}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      <CardHeader
+        className="mb-4 shrink-0 items-start"
+        title={TITLE_MAP[groupBy]}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="transition-transform active:scale-90"
+              title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+              onClick={() => ratchetHistory.onOpenChange(true)}
+            >
+              <ChartSplineIcon className="size-4" />
+            </Button>
+            <SegmentedControl
+              size="sm"
+              label={TITLE_MAP[groupBy]}
+              value={groupBy}
+              onChange={onGroupByChange}
+              options={GROUP_BY_OPTIONS}
+            />
+            {rivalData && (
+              <RivalLegend marker="line" myName={effectiveMyName} rivalName={effectiveRivalName} />
+            )}
+          </>
+        }
+      />
       <div className="flex-1 w-full min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart

@@ -10,15 +10,14 @@ import {
 import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
   const c = useChartColors();
   const { t } = useTranslation();
   return (
     <DashCard className="h-80 flex flex-col">
-      <h3 className="mb-3 text-sm font-bold uppercase text-bpim-muted shrink-0">
-        {t("siteInfo.arenaRank.title")}
-      </h3>
+      <CardHeader className="mb-3 shrink-0" title={t("siteInfo.arenaRank.title")} />
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart

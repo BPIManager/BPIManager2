@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_DIST_MOCK, BPI_DIST_COUNTS, CHART_ANIMS } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export const MockBpiDistribution = () => {
   const { t } = useTranslation();
@@ -10,9 +11,7 @@ export const MockBpiDistribution = () => {
   return (
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
-        {t("login.showcase.dist.chartTitle")}
-      </h3>
+      <CardHeader className="mb-4" title={t("login.showcase.dist.chartTitle")} />
       <div className="flex h-35 items-end justify-between gap-0.75 px-1">
         {BPI_DIST_MOCK.map((item, i) => {
           const color = getBpiColorStyle(item.bpi).bg;

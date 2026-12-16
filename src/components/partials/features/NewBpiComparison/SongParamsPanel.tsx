@@ -3,6 +3,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import HelpTooltip from "@/components/ui/complex/help-tooltip";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export interface SongParamsInfo {
   /** 現行方式の譜面係数。未設定曲は本番実装のデフォルト値。 */
@@ -90,9 +91,7 @@ export default function SongParamsPanel({
 
   return (
     <DashCard>
-      <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        {t("newBpi.params.title")}
-      </h3>
+      <CardHeader className="mb-2" title={t("newBpi.params.title")} />
 
       <Group title={t("newBpi.params.group.current")} titleClass="text-bpim-primary">
         <ParamItem

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { getRankInfo } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ARENA_MOCK_DATA } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const RANK_COLUMNS = ["A1", "A3", "A5"] as const;
 
@@ -19,9 +20,7 @@ export const MockArenaAverage = () => {
 
   return (
     <DashCard>
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
-        {t("login.showcase.arena.chartTitle")}
-      </h3>
+      <CardHeader className="mb-4" title={t("login.showcase.arena.chartTitle")} />
       <div className="overflow-hidden rounded-lg border border-bpim-border">
         <Table className="border-collapse">
           <TableHeader>

@@ -32,7 +32,7 @@ const OptimizerGuide = () => {
       </AccordionTrigger>
       <AccordionContent className="pb-6 space-y-6 text-bpim-text">
         <section className="space-y-2">
-          <h4 className="text-xs font-black uppercase tracking-widest text-bpim-primary flex items-center gap-2">
+          <h4 className="text-xs font-bold text-bpim-primary flex items-center gap-2">
             <Target className="h-3.5 w-3.5" /> {t("optimizer.guide.conceptTitle")}
           </h4>
           <p className="text-xs leading-relaxed text-bpim-muted">
@@ -42,7 +42,7 @@ const OptimizerGuide = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <section className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-widest text-bpim-subtle">
+            <h4 className="text-xs font-bold text-bpim-subtle">
               {t("optimizer.guide.settingsTitle")}
             </h4>
             <ul className="space-y-3">
@@ -84,7 +84,7 @@ const OptimizerGuide = () => {
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-widest text-bpim-subtle">
+            <h4 className="text-xs font-bold text-bpim-subtle">
               {t("optimizer.guide.resultsTitle")}
             </h4>
             <div className="bg-bpim-bg p-3 rounded-lg border border-bpim-border space-y-2">
@@ -102,7 +102,7 @@ const OptimizerGuide = () => {
         </div>
 
         <section className="space-y-2">
-          <h4 className="text-xs font-black uppercase tracking-widest text-bpim-primary flex items-center gap-2">
+          <h4 className="text-xs font-bold text-bpim-primary flex items-center gap-2">
             <Save className="h-3.5 w-3.5" /> {t("optimizer.guide.saveTitle")}
           </h4>
           <p className="text-xs leading-relaxed text-bpim-muted">

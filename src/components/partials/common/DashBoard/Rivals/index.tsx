@@ -8,6 +8,7 @@ import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorState
 import DashCard from "@/components/ui/complex/dash-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const RivalWinLossSummary = ({
   userId,
@@ -30,9 +31,7 @@ const RivalWinLossSummary = ({
 
   return (
     <DashCard>
-      <h3 className="mb-4 text-sm font-bold uppercase text-bpim-muted">
-        {t("dashboard.rivals.title")}
-      </h3>
+      <CardHeader className="mb-4" title={t("dashboard.rivals.title")} />
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />

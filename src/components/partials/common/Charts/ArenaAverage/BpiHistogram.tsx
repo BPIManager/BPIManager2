@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const BpiHistogram = ({
   songs,
@@ -31,10 +33,10 @@ const BpiHistogram = ({
   const maxCount = Math.max(...buckets.map((b) => b.count), 1);
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-        {t("arenaAnalysis.bpiDistribution")}
-      </h3>
+    <DashCard className="flex flex-col gap-4">
+      <CardHeader
+        title={t("arenaAnalysis.bpiDistribution")}
+      />
       <div className="flex h-32 items-end gap-1">
         {buckets.map((b) => (
           <div
@@ -64,7 +66,7 @@ const BpiHistogram = ({
           </div>
         ))}
       </div>
-    </div>
+    </DashCard>
   );
 };
 

@@ -4,6 +4,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { Input } from "@/components/ui/input";
 import { BpiCalculator } from "@/lib/bpi";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export interface ScoreSimulatorSongInfo {
   notes: number;
@@ -55,9 +56,7 @@ export default function ScoreSimulatorCard({
 
   return (
     <DashCard>
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        {t("newBpi.simulator.title")}
-      </h3>
+      <CardHeader className="mb-3" title={t("newBpi.simulator.title")} />
       <label className="mb-1 block text-xs text-muted-foreground">
         {t("newBpi.simulator.inputLabel")}
       </label>

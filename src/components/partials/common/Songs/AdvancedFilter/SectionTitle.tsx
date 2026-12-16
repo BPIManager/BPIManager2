@@ -1,7 +1,7 @@
 "use client";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-2xs font-bold tracking-widest text-bpim-text uppercase">
+  <h3 className="text-xs font-bold text-bpim-text">
     {children}
   </h3>
 );

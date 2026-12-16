@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 /** 実際のAAATableカード(src/components/partials/common/Metrics/AAATable/table.tsx)の色分けを踏襲 */
 const getGapColor = (my: number, target: number, maxScore: number) => {
@@ -18,9 +19,7 @@ export const MockAaaTable = () => {
 
   return (
     <DashCard>
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
-        {t("login.showcase.aaa.chartTitle")}
-      </h3>
+      <CardHeader className="mb-4" title={t("login.showcase.aaa.chartTitle")} />
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {AAA_TABLE_MOCK.map((item) => {
           const { bg, text } = getGapColor(item.my, item.target, item.maxScore);

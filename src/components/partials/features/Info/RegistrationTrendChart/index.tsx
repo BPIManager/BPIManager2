@@ -12,6 +12,7 @@ import {
 import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 type TrendEntry = {
   date: string;
@@ -51,32 +52,35 @@ function RegistrationTrendChart({ data }: { data: TrendEntry[] }) {
 
   return (
     <DashCard className="h-80 flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.registration.title")}
-        </h3>
-        <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
-          {(["day", "week", "month"] as const).map((g) => (
-            <button
-              key={g}
-              onClick={() => setGroupBy(g)}
-              className={`px-2 py-0.5 transition-colors ${
-                groupBy === g
-                  ? "bg-bpim-primary text-bpim-surface"
-                  : "text-bpim-muted hover:bg-bpim-overlay"
-              }`}
-            >
-              {t(
-                g === "day"
-                  ? "siteInfo.registration.day"
-                  : g === "week"
-                    ? "siteInfo.registration.week"
-                    : "siteInfo.registration.month",
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
+      <CardHeader
+        className="mb-3 shrink-0"
+        title={t("siteInfo.registration.title")}
+        actions={
+          <>
+          <div className="flex overflow-hidden rounded border border-bpim-border text-2xs">
+            {(["day", "week", "month"] as const).map((g) => (
+              <button
+                key={g}
+                onClick={() => setGroupBy(g)}
+                className={`px-2 py-0.5 transition-colors ${
+                  groupBy === g
+                    ? "bg-bpim-primary text-bpim-surface"
+                    : "text-bpim-muted hover:bg-bpim-overlay"
+                }`}
+              >
+                {t(
+                  g === "day"
+                    ? "siteInfo.registration.day"
+                    : g === "week"
+                      ? "siteInfo.registration.week"
+                      : "siteInfo.registration.month",
+                )}
+              </button>
+            ))}
+          </div>
+          </>
+        }
+      />
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart

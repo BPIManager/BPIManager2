@@ -11,6 +11,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import type { VersionScoreDistribution } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
   const { t, tFormat } = useTranslation();
@@ -18,16 +19,19 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
 
   return (
     <DashCard className="flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.versionScore.title")}
-        </h3>
-        <span className="text-2xs text-bpim-muted">
-          {tFormat("siteInfo.versionScore.total", {
-            total: data.total.toLocaleString(),
-          })}
-        </span>
-      </div>
+      <CardHeader
+        className="mb-3 shrink-0"
+        title={t("siteInfo.versionScore.title")}
+        actions={
+          <>
+          <span className="text-2xs text-bpim-muted">
+            {tFormat("siteInfo.versionScore.total", {
+              total: data.total.toLocaleString(),
+            })}
+          </span>
+          </>
+        }
+      />
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart

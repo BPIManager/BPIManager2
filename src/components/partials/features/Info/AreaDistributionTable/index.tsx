@@ -12,6 +12,7 @@ import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { AreaEntry } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const PAGE_SIZE = 10;
 
@@ -39,29 +40,32 @@ function AreaDistributionTable({
 
   return (
     <DashCard>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.areaDist.title")}
-        </h3>
-        <Select
-          value={version}
-          onValueChange={(v) => {
-            setVersion(v);
-            setVisibleCount(PAGE_SIZE);
-          }}
-        >
-          <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {availableVersions.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <CardHeader
+        className="mb-3"
+        title={t("siteInfo.areaDist.title")}
+        actions={
+          <>
+          <Select
+            value={version}
+            onValueChange={(v) => {
+              setVersion(v);
+              setVisibleCount(PAGE_SIZE);
+            }}
+          >
+            <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="border-bpim-border bg-bpim-bg">
+              {availableVersions.map((v) => (
+                <SelectItem key={v.value} value={v.value} className="text-xs">
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          </>
+        }
+      />
 
       <div className="flex flex-col gap-1.5">
         {visible.map((entry, i) => (

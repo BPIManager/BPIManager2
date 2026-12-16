@@ -14,6 +14,7 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { ArenaRankEntry } from "@/types/siteStats";
 import { AlertCircleIcon } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function ArenaRankComparison({
   selfReported,
@@ -45,23 +46,26 @@ function ArenaRankComparison({
 
   return (
     <DashCard>
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.arenaRank.title")}
-        </h3>
-        <Select value={version} onValueChange={setVersion}>
-          <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="border-bpim-border bg-bpim-bg">
-            {versionsNonDisabledCollection.map((v) => (
-              <SelectItem key={v.value} value={v.value} className="text-xs">
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <CardHeader
+        className="mb-3"
+        title={t("siteInfo.arenaRank.title")}
+        actions={
+          <>
+          <Select value={version} onValueChange={setVersion}>
+            <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="border-bpim-border bg-bpim-bg">
+              {versionsNonDisabledCollection.map((v) => (
+                <SelectItem key={v.value} value={v.value} className="text-xs">
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          </>
+        }
+      />
 
       {isError ? (
         <p className="text-xs text-bpim-muted">

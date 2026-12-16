@@ -14,6 +14,7 @@ import { useChartColors } from "@/hooks/common/useChartColors";
 import PeriodTabs from "../PeriodTabs";
 import type { SiteStatsPeriod, HourlyEntry } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function HourlyChart({
   data,
@@ -26,12 +27,15 @@ function HourlyChart({
 
   return (
     <DashCard className="h-80 flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.hourly.title")}
-        </h3>
-        <PeriodTabs value={period} onChange={setPeriod} />
-      </div>
+      <CardHeader
+        className="mb-3 shrink-0"
+        title={t("siteInfo.hourly.title")}
+        actions={
+          <>
+          <PeriodTabs value={period} onChange={setPeriod} />
+          </>
+        }
+      />
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart

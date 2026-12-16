@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_HISTORY_MOCK } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export const MockBpiHistoryChart = () => {
   const c = useChartColors();
@@ -18,11 +19,10 @@ export const MockBpiHistoryChart = () => {
 
   return (
     <DashCard className="h-65">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase text-bpim-muted">
-          {t("login.showcase.growth.chartTitle")}
-        </h3>
-      </div>
+      <CardHeader
+        className="mb-3"
+        title={t("login.showcase.growth.chartTitle")}
+      />
       <div className="h-48.75">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart

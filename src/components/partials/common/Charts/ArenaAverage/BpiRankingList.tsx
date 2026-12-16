@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import { getBpiBarColor, type ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
+import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const BpiRankingList = ({
   title,
@@ -12,10 +14,10 @@ const BpiRankingList = ({
   maxAbsBpi: number;
   reverse?: boolean;
 }) => (
-  <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-      {title}
-    </h3>
+  <DashCard className="flex flex-col gap-4">
+    <CardHeader
+      title={title}
+    />
     <div className="flex flex-col gap-1.5">
       {songs.map((song, i) => {
         const pct = Math.min(100, (Math.abs(song.bpi) / maxAbsBpi) * 100);
@@ -59,7 +61,7 @@ const BpiRankingList = ({
         );
       })}
     </div>
-  </div>
+  </DashCard>
 );
 
 export default BpiRankingList;

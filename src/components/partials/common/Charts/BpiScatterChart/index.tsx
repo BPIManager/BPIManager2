@@ -15,6 +15,8 @@ import type { RadarCategory } from "@/types/stats/radar";
 import type { ScatterPoint } from "@/hooks/metrics/useArenaAnalysis";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const ScatterTooltip = ({
   active,
@@ -84,16 +86,18 @@ const BpiScatterChart = ({
   const resolvedTitle = title ?? `${rank} 平均BPI vs ${t("scatter.myBpi")}`;
   const myBpiLabel = t("scatter.myBpi");
   return (
-  <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-    <h3 className="mb-1 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-      {resolvedTitle}
-    </h3>
-    <p className="mb-4 text-2xs text-bpim-muted">
-      {t("scatter.diagonalDescPre")}{resolvedXLabel}{t("scatter.diagonalDescMid")}
-      {!user && t("scatter.loginToCompare")}
-      {user && userLoading && t("arenaAnalysis.loading")}
-      {user && !userLoading && scatterPoints.length === 0 && t("scatter.noVersionData")}
-    </p>
+  <DashCard className="flex flex-col gap-4">
+    <CardHeader
+      title={resolvedTitle}
+      description={
+        <>
+          {t("scatter.diagonalDescPre")}{resolvedXLabel}{t("scatter.diagonalDescMid")}
+          {!user && t("scatter.loginToCompare")}
+          {user && userLoading && t("arenaAnalysis.loading")}
+          {user && !userLoading && scatterPoints.length === 0 && t("scatter.noVersionData")}
+        </>
+      }
+    />
 
     {scatterPoints.length > 0 ? (
       <>
@@ -204,7 +208,7 @@ const BpiScatterChart = ({
         {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
       </div>
     )}
-  </div>
+  </DashCard>
   );
 };
 

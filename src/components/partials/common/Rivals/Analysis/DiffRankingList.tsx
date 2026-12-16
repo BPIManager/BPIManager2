@@ -1,6 +1,8 @@
 import { RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RivalDiffPoint } from "@/hooks/social/useRivalAnalysis";
+import DashCard from "@/components/ui/complex/dash-card";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const DiffRankingList = ({
   title,
@@ -14,10 +16,10 @@ const DiffRankingList = ({
   const { t } = useTranslation();
   const maxDiff = Math.max(...items.map((i) => i.diff), 1);
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 shadow-sm">
-      <h3 className="mb-4 text-2xs font-black uppercase tracking-widest text-bpim-muted">
-        {title}
-      </h3>
+    <DashCard className="flex flex-col gap-4">
+      <CardHeader
+        title={title}
+      />
       {items.length === 0 ? (
         <p className="text-center text-xs text-bpim-muted">
           {t("rivals.analysis.noSongs")}
@@ -76,7 +78,7 @@ const DiffRankingList = ({
           })}
         </div>
       )}
-    </div>
+    </DashCard>
   );
 };
 

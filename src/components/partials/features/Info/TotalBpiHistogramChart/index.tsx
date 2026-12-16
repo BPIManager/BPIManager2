@@ -21,6 +21,7 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { TotalBpiHistogramBucket } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import CardHeader from "@/components/ui/complex/card-header";
 
 function TotalBpiHistogramChart({
   data,
@@ -50,28 +51,31 @@ function TotalBpiHistogramChart({
 
   return (
     <DashCard className="flex flex-col">
-      <div className="mb-3 flex items-center justify-between shrink-0 gap-2">
-        <h3 className="text-sm font-bold uppercase text-bpim-muted">
-          {t("siteInfo.histogram.title")}
-        </h3>
-        <div className="flex items-center gap-2">
-          <span className="text-2xs text-bpim-muted">
-            {tFormat("siteInfo.histogram.total", { total: total.toLocaleString() })}
-          </span>
-          <Select value={version} onValueChange={setVersion}>
-            <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="border-bpim-border bg-bpim-bg">
-              {versionsNonDisabledCollection.map((v) => (
-                <SelectItem key={v.value} value={v.value} className="text-xs">
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+      <CardHeader
+        className="mb-3 shrink-0"
+        title={t("siteInfo.histogram.title")}
+        actions={
+          <>
+          <div className="flex items-center gap-2">
+            <span className="text-2xs text-bpim-muted">
+              {tFormat("siteInfo.histogram.total", { total: total.toLocaleString() })}
+            </span>
+            <Select value={version} onValueChange={setVersion}>
+              <SelectTrigger className="h-7 w-28 border-bpim-border bg-bpim-surface-2/60 text-xs hover:bg-bpim-overlay focus:ring-0">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="border-bpim-border bg-bpim-bg">
+                {versionsNonDisabledCollection.map((v) => (
+                  <SelectItem key={v.value} value={v.value} className="text-xs">
+                    {v.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          </>
+        }
+      />
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>

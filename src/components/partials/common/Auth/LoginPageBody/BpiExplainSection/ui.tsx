@@ -103,7 +103,7 @@ const BpiCurveChart = () => {
     <DashCard>
       <div className="mb-3 flex items-start justify-between">
         <div>
-          <h4 className="text-xs font-bold uppercase text-bpim-muted">
+          <h4 className="text-xs font-bold text-bpim-muted">
             {t("login.bpi.desc.title")}
           </h4>
           <p className="mt-0.5 text-2xs text-bpim-muted/60">

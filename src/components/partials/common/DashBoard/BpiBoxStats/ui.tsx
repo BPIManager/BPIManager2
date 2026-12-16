@@ -14,7 +14,8 @@ import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import HelpTooltip from "@/components/ui/complex/help-tooltip";
+import CardHeader from "@/components/ui/complex/card-header";
+import SegmentedControl from "@/components/ui/complex/segmented-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
 
@@ -168,36 +169,23 @@ const BpiBoxStatsChart = ({
 
   return (
     <DashCard className="h-105 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="flex items-center gap-2 shrink-0">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
-            {TITLE_MAP[groupBy]}
-          </h3>
-          <HelpTooltip>
-            <BpiBoxHelpContent />
-          </HelpTooltip>
-        </div>
-
-        <div className="ml-auto flex flex-col items-end gap-2">
-          <div className="flex overflow-hidden rounded border border-bpim-border bg-bpim-surface">
-            {(["day", "week", "month"] as const).map((v) => (
-              <button
-                key={v}
-                onClick={() => onGroupByChange(v)}
-                className={`px-2 py-0.5 text-2xs transition-colors ${
-                  groupBy === v
-                    ? "bg-bpim-primary text-bpim-surface"
-                    : "text-bpim-muted hover:bg-bpim-overlay"
-                }`}
-              >
-                {v === "day"
-                  ? t("dashboard.bpiHistory.day")
-                  : v === "week"
-                    ? t("dashboard.bpiHistory.week")
-                    : t("dashboard.bpiHistory.month")}
-              </button>
-            ))}
-          </div>
+      <CardHeader
+        className="mb-4 items-start"
+        title={TITLE_MAP[groupBy]}
+        help={<BpiBoxHelpContent />}
+        actions={
+        <div className="flex flex-col items-end gap-2">
+          <SegmentedControl
+            size="sm"
+            label={TITLE_MAP[groupBy]}
+            value={groupBy}
+            onChange={onGroupByChange}
+            options={[
+              { value: "day", label: t("dashboard.bpiHistory.day") },
+              { value: "week", label: t("dashboard.bpiHistory.week") },
+              { value: "month", label: t("dashboard.bpiHistory.month") },
+            ]}
+          />
 
           <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-2xs text-bpim-muted">
             <button
@@ -230,7 +218,8 @@ const BpiBoxStatsChart = ({
             </button>
           </div>
         </div>
-      </div>
+        }
+      />
 
       <div className="flex-1 w-full min-h-0">
         <ResponsiveContainer width="100%" height="100%">

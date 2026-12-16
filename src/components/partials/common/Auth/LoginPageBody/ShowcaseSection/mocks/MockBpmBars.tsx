@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPM_MOCK_DATA, CHART_ANIMS } from "../mocks";
+import CardHeader from "@/components/ui/complex/card-header";
 
 export const MockBpmBars = () => {
   const { t } = useTranslation();
@@ -12,9 +13,7 @@ export const MockBpmBars = () => {
   return (
     <DashCard>
       <style dangerouslySetInnerHTML={{ __html: CHART_ANIMS }} />
-      <h3 className="mb-4 text-xs font-bold uppercase text-bpim-muted">
-        {t("login.showcase.weakness.bpmTitle")}
-      </h3>
+      <CardHeader className="mb-4" title={t("login.showcase.weakness.bpmTitle")} />
       <div className="flex flex-col gap-2.5">
         {BPM_MOCK_DATA.map((row, i) => {
           const myColor = getBpiColorStyle(row.myBpi).bg;

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import DashCard from "@/components/ui/complex/dash-card";
 import { Switch } from "@/components/ui/switch";
-import HelpTooltip from "@/components/ui/complex/help-tooltip";
 import { cn } from "@/lib/utils";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
@@ -11,6 +10,7 @@ import { clickableProps } from "@/utils/common/clickableProps";
 import { relativeRadarDomain, toRelativeBpi } from "@/lib/radar/relative";
 import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
+import CardHeader from "@/components/ui/complex/card-header";
 
 const formatDiff = (diff: number, digits: number) =>
   `${diff > 0 ? "+" : ""}${diff.toFixed(digits)}`;
@@ -54,13 +54,11 @@ const LogRadarGrowthCard = ({
 
   return (
     <DashCard>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <h3 className="text-sm font-bold uppercase text-bpim-muted">
-            {t("logs.detail.radarGrowth")}
-          </h3>
-          <HelpTooltip>{t("logs.detail.radarGrowth.mode.help")}</HelpTooltip>
-        </div>
+      <CardHeader
+        className="mb-4"
+        title={t("logs.detail.radarGrowth")}
+        help={t("logs.detail.radarGrowth.mode.help")}
+        actions={
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <label className="flex cursor-pointer items-center gap-2">
             <span
@@ -94,7 +92,8 @@ const LogRadarGrowthCard = ({
             </span>
           </div>
         </div>
-      </div>
+        }
+      />
 
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
         <RadarSectionChart
