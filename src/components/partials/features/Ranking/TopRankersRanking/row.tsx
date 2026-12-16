@@ -1,13 +1,10 @@
 import { memo } from "react";
-import { Lock } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
-import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
+import UserRankRow, {
+  RankValue,
+} from "@/components/ui/complex/user/user-rank-row/user-rank-row";
 
 interface TopRankersRankingRowProps {
   entry: TopRankersRankingEntry;
@@ -19,97 +16,25 @@ const TopRankersRankingRowComponent = ({
   onClick,
 }: TopRankersRankingRowProps) => {
   const { t } = useTranslation();
-  const isPrivate = entry.isPublic === 0 && !entry.isSelf;
-  const isClickable = !isPrivate && !!onClick;
-
   return (
-    <Surface
-      role={isClickable ? "button" : undefined}
-      tabIndex={isClickable ? 0 : undefined}
-      onClick={isClickable ? () => onClick(entry.userId) : undefined}
-      onKeyDown={
-        isClickable
-          ? (e) => {
-              if (e.key === "Enter" || e.key === " ") onClick(entry.userId);
-            }
-          : undefined
-      }
-      align="center"
-      gap={2}
-      padX="md"
-      padY="sm"
-      cursor={isClickable ? "pointer" : undefined}
-      variant={entry.isSelf ? "accent" : "inset"}
-      interactive={isClickable}
-      display="flex"
-      dim={isPrivate ? "medium" : undefined}
-    >
-      <Text
-        w={7}
-        shrink={0}
-        textAlign="right"
-        textStyle="bodyStrong"
-        numeric
-        tone="muted"
-      >
-        #{entry.rank}
-      </Text>
-
-      {isPrivate ? (
-        <Surface
-          display="flex"
-          shape="pill"
-          h={7}
-          w={7}
-          shrink={0}
-          align="center"
-          justify="center"
-        >
-          <Box as={Lock} h={3} w={3} tone="muted" />
-        </Surface>
-      ) : (
-        <Box asChild h={7} w={7} shrink={0}>
-          <Avatar frame="bordered">
-            <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-            <Box asChild textStyle="caption">
-              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-            </Box>
-          </Avatar>
-        </Box>
-      )}
-
-      <Box minW={0} flex={1}>
-        <Text
-          display="block"
-          truncate
-          textStyle="bodyStrong"
-          tone={entry.isSelf ? "primary" : "default"}
-        >
-          {isPrivate ? "非公開ユーザー" : entry.userName}
-        </Text>
-        {!isPrivate && entry.arenaClass && (
+    <UserRankRow
+      rank={entry.rank}
+      name={entry.userName}
+      src={entry.profileImage}
+      locked={entry.isPublic === 0 && !entry.isSelf}
+      self={entry.isSelf}
+      density="compact"
+      sub={
+        entry.arenaClass && (
           <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
-        )}
-      </Box>
-
-      <Flex gap={0.5} shrink={0} direction="col" align="center">
-        <Text textStyle="caption" tone="muted">
-          {t("ranking.topRankers.holdCount")}
-        </Text>
-        <Surface
-          display="inline-flex"
-          padding="xs"
-          minW={11}
-          align="center"
-          justify="center"
-          textStyle="bodyStrong"
-          numeric
-          tone="default"
-        >
-          {entry.holdCount.toLocaleString()}
-        </Surface>
-      </Flex>
-    </Surface>
+        )
+      }
+      onClick={onClick ? () => onClick(entry.userId) : undefined}
+    >
+      <RankValue label={t("ranking.topRankers.holdCount")}>
+        {entry.holdCount.toLocaleString()}
+      </RankValue>
+    </UserRankRow>
   );
 };
 

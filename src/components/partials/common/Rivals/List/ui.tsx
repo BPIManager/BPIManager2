@@ -4,7 +4,7 @@ import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import dayjs from "@/lib/dayjs";
@@ -51,12 +51,11 @@ const RivalSummaryCard = ({
     >
       <Flex flex={1} direction="col" gap={3} minW={0}>
         <Flex w="full" align="center" gap={3}>
-          <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
-            <Avatar frame="bordered">
-              <AvatarImage src={profileImage ?? ""} />
-              <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
-          </Box>
+          <UserAvatar
+            name={userName}
+            src={profileImage}
+            size="fluid"
+          />
           <Flex flex={1} direction="col" minW={0}>
             <Flex align="center" gap={1.5} minW={0}>
               <Text truncate textStyle="heading" tone="default">

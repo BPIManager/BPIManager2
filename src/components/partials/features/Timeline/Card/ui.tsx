@@ -2,7 +2,7 @@ import { Swords, Crown } from "lucide-react";
 import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -42,12 +42,11 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
       <Grid cols="[auto_1fr]" gap={3}>
         <div>
           <Link href={`/rivals/${entry.userId}`}>
-            <Box asChild h={8} w={8}>
-              <Avatar frame="bordered">
-                <AvatarImage src={entry.profileImage ?? ""} />
-                <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-              </Avatar>
-            </Box>
+            <UserAvatar
+              name={entry.userName}
+              src={entry.profileImage}
+              size={8}
+            />
           </Link>
         </div>
 

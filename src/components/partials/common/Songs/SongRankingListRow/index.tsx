@@ -1,6 +1,6 @@
 import { Lock } from "lucide-react";
 import type { RowComponentProps } from "react-window";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { formatRankingRate } from "@/utils/songs/rankingRate";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -135,14 +135,7 @@ export function SongRankingListRow({
             <Box as={Lock} h={3} w={3} tone="muted" />
           </Surface>
         ) : (
-          <Box asChild h={6} w={6} shrink={0}>
-            <Avatar frame="bordered">
-              <AvatarImage src={row.profileImage ?? ""} />
-              <Box asChild textStyle="caption">
-                <AvatarFallback>{row.userName?.slice(0, 2)}</AvatarFallback>
-              </Box>
-            </Avatar>
-          </Box>
+          <UserAvatar name={row.userName} src={row.profileImage} size={6} />
         )}
         <Box minW={0}>
           <Text as="p" truncate textStyle="bodyStrong" tone="default">

@@ -1,12 +1,8 @@
 import { memo } from "react";
-import { Lock } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import type { RankingEntry } from "@/types/users/ranking";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
-import Box from "@/components/ui/complex/layout/box/box";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
+import BpiChip from "@/components/ui/complex/iidx/bpi-chip/bpi-chip";
+import UserRankRow from "@/components/ui/complex/user/user-rank-row/user-rank-row";
 
 interface RankingRowProps {
   entry: RankingEntry;
@@ -14,109 +10,24 @@ interface RankingRowProps {
   style?: React.CSSProperties;
 }
 
-const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => {
-  const isPrivate = entry.isPublic === 0 && !entry.isSelf;
-  const bpiStyle = getBpiColorStyle(entry.totalBpi);
-
-  const inner = (
-    <Surface
-      align="center"
-      gap={3}
-      padX="md"
-      padY="sm"
-      variant={entry.isSelf ? "accent" : "inset"}
-      interactive={!isPrivate && !entry.isSelf}
-      display="flex"
-      dim={isPrivate ? "medium" : undefined}
-    >
-      <Text
-        w={8}
-        shrink={0}
-        textAlign="right"
-        textStyle="bodyStrong"
-        numeric
-        tone="muted"
-      >
-        #{entry.rank}
-      </Text>
-
-      {isPrivate ? (
-        <Surface
-          display="flex"
-          shape="pill"
-          h={8}
-          w={8}
-          shrink={0}
-          align="center"
-          justify="center"
-        >
-          <Box as={Lock} h={3.5} w={3.5} tone="muted" />
-        </Surface>
-      ) : (
-        <Box asChild h={8} w={8} shrink={0}>
-          <Avatar frame="bordered">
-            <AvatarImage src={entry.profileImage ?? ""} loading="lazy" />
-            <Box asChild textStyle="caption">
-              <AvatarFallback>{entry.userName.slice(0, 2)}</AvatarFallback>
-            </Box>
-          </Avatar>
-        </Box>
-      )}
-
-      <Box minW={0} flex={1}>
-        <Text
-          display="block"
-          truncate
-          textStyle="bodyStrong"
-          tone={entry.isSelf ? "primary" : "default"}
-        >
-          {isPrivate ? "非公開ユーザー" : entry.userName}
-        </Text>
-        {!isPrivate && entry.arenaClass && (
-          <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
-        )}
-      </Box>
-
-      <Surface
-        display="inline-flex"
-        variant="outline"
-        padding="sm"
-        minW={18}
-        align="center"
-        justify="center"
-        textStyle="bodyStrong"
-        numeric
-        style={{
-          borderColor: bpiStyle.bg,
-          backgroundColor: `${bpiStyle.bg}22`,
-        }}
-      >
-        {entry.totalBpi.toFixed(2)}
-      </Surface>
-    </Surface>
-  );
-
-  if (isPrivate) {
-    return (
-      <Box style={style} w="full">
-        {inner}
-      </Box>
-    );
-  }
-
-  return (
-    <Box
-      as="button"
-      type="button"
-      w="full"
-      textAlign="left"
-      style={style}
-      onClick={onClick ? () => onClick(entry.userId) : undefined}
-    >
-      {inner}
-    </Box>
-  );
-};
+const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => (
+  <UserRankRow
+    rank={entry.rank}
+    name={entry.userName}
+    src={entry.profileImage}
+    locked={entry.isPublic === 0 && !entry.isSelf}
+    self={entry.isSelf}
+    sub={
+      entry.arenaClass && (
+        <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
+      )
+    }
+    onClick={onClick ? () => onClick(entry.userId) : undefined}
+    style={style}
+  >
+    <BpiChip bpi={entry.totalBpi} variant="outline" />
+  </UserRankRow>
+);
 
 const RankingRow = memo(RankingRowComponent);
 

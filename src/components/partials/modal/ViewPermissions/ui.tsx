@@ -2,8 +2,7 @@
 
 import type { ReactNode } from "react";
 import dayjs from "@/lib/dayjs";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Box from "@/components/ui/complex/layout/box/box";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -22,12 +21,7 @@ export const PermissionRow = ({
   actions: ReactNode;
 }) => (
   <Surface display="flex" variant="divided" padding="md" align="center" gap={3}>
-    <Box asChild h={9} w={9} shrink={0}>
-      <Avatar frame="bordered">
-        <AvatarImage src={image ?? ""} alt={name} />
-        <AvatarFallback>{name.slice(0, 2)}</AvatarFallback>
-      </Avatar>
-    </Box>
+    <UserAvatar name={name} src={image} size={9} />
     <Flex minW={0} flex={1} direction="col" gap={0.5}>
       <Text truncate textStyle="heading" tone="default">
         {name}

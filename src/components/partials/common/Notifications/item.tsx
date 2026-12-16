@@ -3,7 +3,7 @@
 import Link from "next/link";
 import dayjs from "@/lib/dayjs";
 import { NotificationItem as NotificationItemType } from "@/types/users/notifications";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -28,12 +28,7 @@ const NotificationItem = ({ n }: { n: NotificationItemType }) => {
           align="center"
           gap={3}
         >
-          <Box asChild h={9} w={9}>
-            <Avatar frame="bordered">
-              <AvatarImage src={n.senderImage ?? ""} alt={n.senderName} />
-              <AvatarFallback>{n.senderName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
-          </Box>
+          <UserAvatar name={n.senderName} src={n.senderImage} size={9} />
 
           <Flex flex={1} direction="col" gap={0.5} minW={0}>
             <Text textStyle="caption" tone="muted">

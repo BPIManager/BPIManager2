@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-import { MiniBpiChip } from "@/components/partials/common/OptimizerGoalCard";
+import BpiChip from "@/components/ui/complex/iidx/bpi-chip/bpi-chip";
 
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { type SongSearchResult } from "@/hooks/songs/useSongSearch";
@@ -106,7 +106,7 @@ export const SongEditStep = ({
                 tone="subtle"
               >
                 BPI
-                <MiniBpiChip bpi={enteredBpi} />
+                <BpiChip bpi={enteredBpi} />
               </Flex>
             )}
           </Flex>

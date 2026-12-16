@@ -3,7 +3,7 @@
 import { Coffee, Fish, Sparkle, Code2, Trophy } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -83,12 +83,7 @@ const SupporterRow = ({ user }: { user: SupporterUser }) => (
     textAlign="left"
   >
     <Link href={`/users/${user.userId}`}>
-      <Box asChild h={8} w={8} shrink={0}>
-        <Avatar frame="bordered">
-          <AvatarImage src={user.profileImage ?? ""} />
-          <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-      </Box>
+      <UserAvatar name={user.userName} src={user.profileImage} size={8} />
       <Flex minW={0} flex={1} direction="col">
         <Flex align="center" gap={1.5}>
           <Text truncate textStyle="heading" tone="default">

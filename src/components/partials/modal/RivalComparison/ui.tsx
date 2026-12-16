@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import FollowSection from "@/components/partials/common/FollowSection";
@@ -38,12 +38,12 @@ export const RivalHeader = ({
         gap={{ base: 4, md: 6 }}
         textAlign={{ base: "center", md: "left" }}
       >
-        <Box asChild h={24} w={24}>
-          <Avatar frame="thick">
-            <AvatarImage src={profile?.profileImage ?? undefined} />
-            <AvatarFallback>{profile?.userName?.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-        </Box>
+        <UserAvatar
+          name={profile?.userName}
+          src={profile?.profileImage ?? undefined}
+          size={24}
+          frame="thick"
+        />
 
         <Flex
           minW={0}

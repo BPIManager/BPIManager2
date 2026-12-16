@@ -1,8 +1,7 @@
 import CompactSongRow from "@/components/ui/complex/iidx/compact-song-row/compact-song-row";
 import { NearLoseSongItem } from "@/types/stats/nearLose";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
 
 interface NearLoseRankItemProps {
   item: NearLoseSongItem;
@@ -19,19 +18,12 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
       accent="warning"
       onClick={onClick}
       leading={
-        <Box asChild h={8} w={8} shrink={0}>
-          <Avatar>
-            <AvatarImage
-              src={String(item.rival.profileImage || "")}
-              alt={item.rival.userName}
-            />
-            <Box asChild textStyle="caption">
-              <AvatarFallback>
-                {item.rival.userName.slice(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Box>
-          </Avatar>
-        </Box>
+        <UserAvatar
+          name={item.rival.userName}
+          src={item.rival.profileImage ? String(item.rival.profileImage) : null}
+          size={8}
+          frame="default"
+        />
       }
       values={[
         { label: "My EX", value: item.exScore },

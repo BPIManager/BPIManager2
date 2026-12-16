@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dayjs from "@/lib/dayjs";
 import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -47,15 +47,11 @@ const NotificationRequestItem = ({
       align="center"
       gap={3}
     >
-      <Box asChild h={9} w={9}>
-        <Avatar frame="bordered">
-          <AvatarImage
-            src={request.requesterImage ?? ""}
-            alt={request.requesterName}
-          />
-          <AvatarFallback>{request.requesterName.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-      </Box>
+      <UserAvatar
+        name={request.requesterName}
+        src={request.requesterImage}
+        size={9}
+      />
 
       <Flex minW={0} flex={1} direction="col" gap={1}>
         <Text textStyle="caption" tone="muted">

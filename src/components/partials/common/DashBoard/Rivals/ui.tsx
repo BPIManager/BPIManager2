@@ -1,8 +1,7 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
@@ -30,14 +29,12 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
     <Flex direction="col" gap={1}>
       <Flex align="center" justify="between">
         <Flex align="center" gap={2} minW={0}>
-          <Box asChild h={5} w={5}>
-            <Avatar>
-              <AvatarImage src={profileImage || ""} alt={userName} />
-              <Box asChild textStyle="caption">
-                <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
-              </Box>
-            </Avatar>
-          </Box>
+          <UserAvatar
+            name={userName}
+            src={profileImage}
+            size={5}
+            frame="default"
+          />
           <TextLink
             variant="quiet"
             asChild

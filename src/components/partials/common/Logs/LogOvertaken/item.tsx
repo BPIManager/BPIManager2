@@ -1,6 +1,6 @@
 import { OvertakenRivalInfo } from "@/types/logs/overtaken";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { clickableProps } from "@/utils/common/clickableProps";
@@ -139,18 +139,11 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                   padR="sm"
                 >
                   <Flex align="center" gap={2}>
-                    <Box asChild h={5} w={5}>
-                      <Avatar frame="bordered">
-                        <AvatarImage
-                          src={rival.rivalProfileImage ?? undefined}
-                        />
-                        <Box asChild textStyle="caption">
-                          <AvatarFallback>
-                            {rival.rivalName.slice(0, 2)}
-                          </AvatarFallback>
-                        </Box>
-                      </Avatar>
-                    </Box>
+                    <UserAvatar
+                      name={rival.rivalName}
+                      src={rival.rivalProfileImage ?? undefined}
+                      size={5}
+                    />
                     <Text textStyle="bodyStrong" tone="default">
                       {rival.rivalName}
                     </Text>

@@ -1,16 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import { Lock } from "lucide-react";
 import {
   List,
   type ListImperativeAPI,
   type RowComponentProps,
 } from "react-window";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
 import type { ElementRankingEntry } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -19,8 +17,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 const ROW_HEIGHT = 48;
-const ROW_GRID =
-  "grid grid-cols-[2.5rem_minmax(0,1fr)_4rem_4rem] items-center gap-2 px-3";
+const ROW_TEMPLATE = "2.5rem minmax(0,1fr) 4rem 4rem";
 
 const TABS = [
   { value: "rivals", label: "ライバル" },
@@ -57,29 +54,12 @@ function RankingRow({
         #{rank}
       </Text>
       <Flex as="span" minW={0} align="center" gap={2}>
-        {isPrivate ? (
-          <Surface
-            display="flex"
-            shape="pill"
-            as="span"
-            h={6}
-            w={6}
-            shrink={0}
-            align="center"
-            justify="center"
-          >
-            <Box as={Lock} h={3} w={3} tone="muted" aria-hidden />
-          </Surface>
-        ) : (
-          <Box asChild h={6} w={6} shrink={0}>
-            <Avatar frame="bordered">
-              <AvatarImage src={profileImage ?? ""} />
-              <Box asChild textStyle="caption">
-                <AvatarFallback>{userName.slice(0, 2)}</AvatarFallback>
-              </Box>
-            </Avatar>
-          </Box>
-        )}
+        <UserAvatar
+          name={userName}
+          src={profileImage}
+          size={6}
+          locked={isPrivate}
+        />
         <Flex as="span" minW={0} direction="col">
           <Text truncate textStyle="bodyStrong" tone="default">
             {isPrivate ? "非公開ユーザー" : userName}
@@ -104,27 +84,27 @@ function RankingRow({
       </Text>
     </>
   );
-  const className = cn(
-    ROW_GRID,
-    "w-full border-b border-bpim-border text-left",
-    isTarget && "bg-bpim-primary-dim/30",
-    isPrivate && "opacity-50",
-  );
-  if (isPrivate || isSelf) {
-    return (
-      <div style={style} className={className}>
-        {inner}
-      </div>
-    );
-  }
+  const row = {
+    variant: "divided",
+    shape: "square",
+    display: "grid",
+    template: ROW_TEMPLATE,
+    align: "center",
+    gap: 2,
+    padX: "md",
+    w: "full",
+    textAlign: "left",
+    tint: isTarget ? "self" : undefined,
+    dim: isPrivate ? "medium" : undefined,
+    style,
+  } as const;
+  if (isPrivate || isSelf) return <Surface {...row}>{inner}</Surface>;
   return (
     <Surface
-      variant="ghost"
+      {...row}
       interactive
       as="button"
       type="button"
-      style={style}
-      className={className}
       onClick={() => onOpen(userId)}
     >
       {inner}
@@ -183,7 +163,11 @@ export function RankingPanel({
           padY="sm"
           textStyle="bodyStrong"
           tone="muted"
-          className={ROW_GRID}
+          display="grid"
+          template={ROW_TEMPLATE}
+          align="center"
+          gap={2}
+          padX="md"
         >
           <span>#</span>
           <span>プレイヤー</span>

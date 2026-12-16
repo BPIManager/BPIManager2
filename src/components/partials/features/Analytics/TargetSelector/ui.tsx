@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronRight, Check } from "lucide-react";
@@ -134,7 +134,14 @@ export const RivalPickList = ({
         label={t("analytics.searchRivals")}
       />
 
-      <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
+      <Flex
+        flex={1}
+        minH={0}
+        direction="col"
+        gap={2}
+        overflowY="auto"
+        padR="xs"
+      >
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
             <Box asChild key={i} h={16} w="full">
@@ -175,14 +182,11 @@ export const RivalPickList = ({
                   shrink={0}
                   style={{ backgroundColor: bpiStyle.bg }}
                 />
-                <Box asChild h={8} w={8} shrink={0}>
-                  <Avatar frame="bordered">
-                    <AvatarImage src={rival.profileImage ?? ""} />
-                    <AvatarFallback>
-                      {rival.userName.slice(0, 2)}
-                    </AvatarFallback>
-                  </Avatar>
-                </Box>
+                <UserAvatar
+                  name={rival.userName}
+                  src={rival.profileImage}
+                  size={8}
+                />
                 <Flex direction="col" gap={0.5} flex={1} minW={0}>
                   <Text as="p" textStyle="heading" tone="default" truncate>
                     {rival.userName}

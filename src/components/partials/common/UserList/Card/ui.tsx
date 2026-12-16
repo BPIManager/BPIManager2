@@ -5,7 +5,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import type { RecommendedUser } from "@/types/users/list";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { ROLE_ICON } from "@/constants/theme/roleIcon";
@@ -68,12 +68,12 @@ const UserRecommendationCard = ({
         minW={0}
       >
         <Flex w="full" align="center" gap={{ base: 2, md: 3 }}>
-          <Box asChild h={{ base: 8, md: 12 }} w={{ base: 8, md: 12 }}>
-            <Avatar frame="thick">
-              <AvatarImage src={user.profileImage ?? ""} />
-              <AvatarFallback>{user.userName.slice(0, 2)}</AvatarFallback>
-            </Avatar>
-          </Box>
+          <UserAvatar
+            name={user.userName}
+            src={user.profileImage}
+            size="fluid"
+            frame="thick"
+          />
 
           <Flex flex={1} direction="col" gap={0} minW={0}>
             <Flex align="center" gap={1.5} minW={0}>

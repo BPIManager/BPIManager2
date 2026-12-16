@@ -1,11 +1,10 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import ListMultiSelect from "./ListMultiSelect";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type {
   FollowListSummary,
   FollowingWithLists,
 } from "@/types/users/followList";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -36,12 +35,7 @@ const RivalListEditRow = ({
       gap={4}
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
-        <Box asChild h={8} w={8}>
-          <Avatar frame="bordered">
-            <AvatarImage src={user.profileImage ?? ""} />
-            <AvatarFallback>{user.userName?.slice(0, 2)}</AvatarFallback>
-          </Avatar>
-        </Box>
+        <UserAvatar name={user.userName} src={user.profileImage} size={8} />
         <Text truncate textStyle="heading" tone="default">
           {user.userName ?? t("rivals.list.unclassified")}
         </Text>
