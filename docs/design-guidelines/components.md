@@ -15,15 +15,15 @@
 | `SearchField` | `ui/complex/search-field.tsx` | 虫眼鏡・消去ボタン付きの検索欄 |
 | `HelpTooltip` / `HelpSection` | `ui/help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
 | `AppTabs` | `ui/complex/tabs.tsx` | ページ・パネルの切り替えタブ |
-| `ActionConfirmDialog` | `partials/modal/Confirmation/` | はい/いいえの確認 |
-| `FetchErrorState` | `partials/common/ErrorStates/FetchErrorState/` | データ取得の失敗（403/404/その他） |
-| `PageHeader` | `partials/common/PageChrome/Header/` | ページ見出し |
-| `Pagination` | `partials/common/UserList/pagination.tsx` | 件数の分からない一覧のページ送り |
-| `DifficultyBadge` | `partials/common/Songs/DifficultyBadge/` | ☆レベルと難易度 |
-| `ArenaClassBadge` | `partials/common/Badge/ArenaClassBadge/` | ARENA クラス |
-| `PrivateAccountBadge` | `partials/common/Badge/PrivateAccountBadge/` | 非公開アカウントの鍵 |
+| `ActionConfirmDialog` | `ui/complex/action-confirm-dialog.tsx` | はい/いいえの確認 |
+| `FetchErrorState` | `ui/complex/fetch-error-state.tsx` | データ取得の失敗（403/404/その他） |
+| `PageHeader` | `ui/complex/page-header.tsx` | ページ見出し |
+| `Pagination` | `ui/complex/pagination.tsx` | 件数の分からない一覧のページ送り |
+| `DifficultyBadge` | `ui/complex/difficulty-badge.tsx` | ☆レベルと難易度 |
+| `ArenaClassBadge` | `ui/complex/arena-class-badge.tsx` | ARENA クラス |
+| `PrivateAccountBadge` | `ui/complex/private-account-badge.tsx` | 非公開アカウントの鍵 |
 
-`ui/complex/` は特定のドメインを持たない汎用の部品、`partials/common/` は IIDX のドメインを持つ部品や既存の共有部品。
+story を持つ部品はすべて `ui/complex/` に置き、story も部品の隣に置く（`partials/` には story を置かない）。IIDX のドメインを持つ表示部品（バッジ等）も、props だけで描けるものは `ui/complex/` に置く。
 
 ## 置き換え対象（3. 画面への反映で消し込む）
 

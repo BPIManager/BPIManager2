@@ -12,7 +12,7 @@ import ListManageDrawer from "./ListManageDrawer";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useRivalListFilter } from "@/hooks/social/useRivalListFilter";
 import { useRouter } from "next/router";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Button } from "@/components/ui/button";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";

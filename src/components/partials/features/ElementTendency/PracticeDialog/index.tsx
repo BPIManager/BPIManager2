@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";

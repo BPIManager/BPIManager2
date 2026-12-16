@@ -7,7 +7,7 @@ import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
 import dayjs from "@/lib/dayjs";
 
 const RivalSummaryCard = ({

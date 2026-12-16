@@ -11,7 +11,7 @@ import { ShieldCheck, UserCheck, Users } from "lucide-react";
 import { LoadingSpinner, SectionLoader } from "@/components/ui/loading-spinner";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import ViewPermissionsModal from "@/components/partials/modal/ViewPermissions";
 import { useUser } from "@/contexts/users/UserContext";
 import { useFollowRequests } from "@/hooks/users/useFollowRequests";

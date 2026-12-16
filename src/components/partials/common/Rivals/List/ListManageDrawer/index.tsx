@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import ListManageDrawerRow from "./Row";
 
 interface Props {

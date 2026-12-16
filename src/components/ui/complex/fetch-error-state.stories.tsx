@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import FetchErrorState from ".";
+import FetchErrorState from "./fetch-error-state";
 
 const meta = {
   title: "Status/FetchErrorState",

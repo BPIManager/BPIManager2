@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from "next";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/ui/complex/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongDetailContent from "@/components/partials/features/Songs/SongDetail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";

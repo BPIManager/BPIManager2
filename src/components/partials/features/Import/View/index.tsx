@@ -1,4 +1,4 @@
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";

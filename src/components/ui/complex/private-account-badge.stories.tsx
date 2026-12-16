@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import PrivateAccountBadge from ".";
+import PrivateAccountBadge from "./private-account-badge";
 
 const meta = {
   title: "Value/PrivateAccountBadge",

@@ -1,5 +1,5 @@
 import ElementAccordion from "@/components/partials/common/Songs/ElementAccordion";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useSimilarGroups } from "@/hooks/songs/useSimilarSongs";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 import SimilarSongsSkeleton from "./skeleton";

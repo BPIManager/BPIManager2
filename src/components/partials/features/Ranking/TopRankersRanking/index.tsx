@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
 import {

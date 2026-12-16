@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useBatchRadarGrowth } from "@/hooks/batches/useBatchRadarGrowth";
 import RadarSkeleton from "@/components/partials/common/DashBoard/Radar/skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { DashCard } from "@/components/ui/dashcard";
 import type { RadarCategory } from "@/types/stats/radar";
 import LogRadarGrowthCard from "./ui";

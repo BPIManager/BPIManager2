@@ -1,6 +1,6 @@
 import { usePracticeFilter } from "@/hooks/songs/usePracticeFilter";
 import { usePracticeSongs } from "@/hooks/songs/usePracticeSongs";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import PracticeSongsSkeleton from "./skeleton";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import { PracticeFilter } from "./ui";

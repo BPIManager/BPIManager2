@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import {
   useFollowRequests,
   type PendingFollowRequest,

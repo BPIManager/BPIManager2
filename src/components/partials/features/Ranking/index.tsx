@@ -18,9 +18,9 @@ import TopRankersRanking from "./TopRankersRanking";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
 import { useUser } from "@/contexts/users/UserContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import GlobalRankingContainerSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 const ITEM_SIZE = 58;

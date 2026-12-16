@@ -1,7 +1,7 @@
 import { Clock, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import { formatDate } from "@/utils/common/formatDate";
 import { formatSpot } from "@/utils/songs/chartElements";

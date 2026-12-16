@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
 import { useSimilarSongs } from "@/hooks/songs/useSimilarSongs";
 import type { SimilarGroupKey, SimilarSongItem } from "@/types/songs/songInfo";

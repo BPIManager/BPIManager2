@@ -1,5 +1,5 @@
 import { LockIcon } from "lucide-react";
-import { PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer } from "@/components/ui/complex/page-header";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import LoginSection from "./LoginSection/ui";

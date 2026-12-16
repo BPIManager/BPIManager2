@@ -12,7 +12,7 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import RivalSongItem, {
   rivalRowMinWidth,
 } from "@/components/partials/common/Rivals/Table/ui";

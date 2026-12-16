@@ -3,7 +3,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import LogsList from "@/components/partials/common/Logs/LogsList";
 import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageHeader, PageContainer } from "@/components/partials/common/PageChrome/Header";
+import { PageHeader, PageContainer } from "@/components/ui/complex/page-header";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";

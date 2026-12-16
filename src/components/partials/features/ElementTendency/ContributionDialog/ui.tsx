@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import type { TendencySong } from "@/types/stats/elementTendency";

@@ -3,7 +3,7 @@ import { Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequiredTabContent";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";

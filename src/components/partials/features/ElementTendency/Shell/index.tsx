@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";

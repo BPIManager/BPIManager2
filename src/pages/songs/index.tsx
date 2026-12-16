@@ -1,5 +1,5 @@
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Meta, JsonLd } from "@/components/partials/common/PageChrome/Head";
 import SongListContent from "@/components/partials/features/Songs/SongList";
 import PracticeSongs from "@/components/partials/features/Songs/PracticeSongs";

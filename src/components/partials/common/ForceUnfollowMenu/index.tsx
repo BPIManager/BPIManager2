@@ -9,7 +9,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { useForceUnfollow } from "@/hooks/users/useForceUnfollow";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "@/components/ui/button";
-import ActionConfirmDialog from ".";
+import ActionConfirmDialog from "./action-confirm-dialog";
 
 type Args = Omit<React.ComponentProps<typeof ActionConfirmDialog>, "isOpen" | "onClose" | "onConfirm">;
 

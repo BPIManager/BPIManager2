@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import SongsTable from "@/components/partials/common/Table";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";

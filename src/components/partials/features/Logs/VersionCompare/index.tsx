@@ -4,7 +4,7 @@ import { useVersionSummary } from "@/hooks/batches/useVersionSummary";
 import BatchSongsTable from "@/components/partials/common/Logs/LogTable";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import LogsDetailContentSkeleton from "@/components/partials/common/Logs/LogsDetail/skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import {
   getBpiDistribution,
   getRankDistribution,

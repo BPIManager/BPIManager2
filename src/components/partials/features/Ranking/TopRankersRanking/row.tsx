@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Lock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ArenaClassBadge from "@/components/partials/common/Badge/ArenaClassBadge";
+import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";

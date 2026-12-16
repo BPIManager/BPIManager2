@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import { useArenaAverages } from "@/hooks/metrics/useArenaAverage";
 import ArenaAverageTable, { type DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import ArenaAnalysis from "@/components/partials/common/Charts/ArenaAverage/analysis";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import ArenaAverageFilter, { type DetailFilter } from "@/components/partials/features/Metrics/ArenaAverageFilter/ui";

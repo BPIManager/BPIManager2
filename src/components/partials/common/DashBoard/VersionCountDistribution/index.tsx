@@ -4,7 +4,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useVersionCountDistribution } from "@/hooks/stats/useVersionCountDistribution";
 import DistributionChart from "../DistributionChart/ui";
 import { DashCard } from "@/components/ui/dashcard";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import {
   getVersionNameFromNumber,
   verNameArr,

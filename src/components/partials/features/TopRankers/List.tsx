@@ -7,7 +7,7 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTopRankers } from "@/hooks/topRankers/useTopRankers";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";

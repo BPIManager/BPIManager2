@@ -13,7 +13,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import WinLossHistoryChartSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface WinLossEntry {

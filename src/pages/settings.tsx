@@ -1,7 +1,7 @@
 ﻿import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import TransferUi from "@/components/partials/features/Settings/Transfer";
 import AccountSettingsUi from "@/components/partials/features/Settings/AccountSettings/ui";
 import LinkedAccountsUi from "@/components/partials/features/Settings/LinkedAccounts";

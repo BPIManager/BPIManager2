@@ -13,7 +13,7 @@ import {
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
 import RankingTabSkeleton from "./skeleton";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 
 interface RankingTabProps {
   songId: number;

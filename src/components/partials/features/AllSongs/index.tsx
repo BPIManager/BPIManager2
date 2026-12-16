@@ -10,7 +10,7 @@ import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilt
 import { AllSongList } from "./Table";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useAllScores } from "@/hooks/allScores/useAllScores";
 import { useAllUnplayedScores } from "@/hooks/allScores/useAllUnplayedScores";
 import {

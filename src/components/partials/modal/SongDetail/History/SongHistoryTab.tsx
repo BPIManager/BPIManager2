@@ -8,7 +8,7 @@ import type { SongHistoryResponse } from "@/types/songs/score";
 import { useScoreHistory } from "@/hooks/scores/useScoreLogs";
 import { useAllScoreHistory } from "@/hooks/allScores/useAllScoresHistory";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import SongHistoryView from "./ui";
 
 interface SongHistoryTabProps {

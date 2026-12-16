@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ElementId } from "@bpim/chart-detect";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import { useUser } from "@/contexts/users/UserContext";

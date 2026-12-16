@@ -7,7 +7,7 @@ import SortSelector from "./Filter/sortInput";
 import SearchInput from "./Filter/searchInput";
 import VersionSelect from "./Filter/versionSelect";
 import RangeFilterModal from "./Filter/RangeFilterModal/ui";
-import Pagination from "./pagination";
+import Pagination from "@/components/ui/complex/pagination";
 import UserRecommendationCardSkeleton from "./Card/skeleton";
 import UserRecommendationEmpty from "./Card/empty";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
@@ -16,8 +16,8 @@ import { Button } from "@/components/ui/button";
 import { useUser } from "@/contexts/users/UserContext";
 import { useUserList } from "@/hooks/users/useUserList";
 import { useUserListParams } from "@/hooks/users/useUserListParams";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 const UserRecommendationList = () => {

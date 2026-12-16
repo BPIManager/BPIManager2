@@ -10,7 +10,7 @@ import { BpiDistributionSection } from "@/components/partials/common/DashBoard/B
 import VersionCountDistributionSection from "@/components/partials/common/DashBoard/VersionCountDistribution";
 import BpmBpiDistributionSection from "@/components/partials/common/DashBoard/BpmBpiDistribution";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import RankingTabsCard from "@/components/partials/common/DashBoard/RecommendedCard";
 import RadarSection from "@/components/partials/common/DashBoard/Radar/RadarSection";
 import RivalWinLossSummary from "@/components/partials/common/DashBoard/Rivals";

@@ -3,7 +3,7 @@ import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import PatternTab from "@/components/partials/features/Songs/SongDetail/Pattern";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { latestVersion } from "@/constants/iidx/iidxVersions";

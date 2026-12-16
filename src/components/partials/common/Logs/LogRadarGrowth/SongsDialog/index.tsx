@@ -4,7 +4,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useBatchRadarGrowthSongs } from "@/hooks/batches/useBatchRadarGrowthSongs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RadarCategory } from "@/types/stats/radar";

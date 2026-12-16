@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ChartLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from ".";
+import { PageHeader } from "./page-header";
 
 const meta = {
   title: "Page/PageHeader",

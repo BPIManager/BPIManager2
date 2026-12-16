@@ -1,6 +1,6 @@
 import type { ElementId } from "@bpim/chart-detect";
 import type { ChartFocus } from "@/components/partials/common/Charts/ChartView";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";

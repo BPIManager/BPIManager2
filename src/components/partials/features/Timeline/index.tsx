@@ -18,7 +18,7 @@ import { IidxDifficulty } from "@/types/iidx/difficulty";
 import {
   PageContainer,
   PageHeader,
-} from "@/components/partials/common/PageChrome/Header";
+} from "@/components/ui/complex/page-header";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { versionTitles } from "@/constants/iidx/versionTitles";

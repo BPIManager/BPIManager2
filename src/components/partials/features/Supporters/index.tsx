@@ -2,7 +2,7 @@
 
 import { useSupporters } from "@/hooks/users/useSupporters";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import WhySection from "./WhySection/ui";
 import DonationSection from "./DonationSection/ui";
 import SupportersListSection from "./SupportersListSection";

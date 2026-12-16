@@ -3,7 +3,7 @@ import type { ListImperativeAPI } from "react-window";
 import { useSongRanking } from "@/hooks/stats/useSongRanking";
 import { useAllSongRanking } from "@/hooks/allScores/useAllSongRanking";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { withCompareTargets } from "@/utils/songs/rankingRows";
 import { GlobalRankingView } from "./ui";
 import type { RankingBodyProps } from "./types";

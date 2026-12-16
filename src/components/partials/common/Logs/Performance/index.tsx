@@ -1,5 +1,5 @@
 import { useState } from "react";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import TowerImportModal from "@/components/partials/modal/TowerImport";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { usePerformance } from "@/hooks/batches/usePerformance";

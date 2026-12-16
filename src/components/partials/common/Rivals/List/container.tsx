@@ -1,7 +1,7 @@
 ﻿import RivalSummaryCard from "./ui";
 import RivalSummarySkeleton from "./skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
-import FetchErrorState, { type FetchError } from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState, { type FetchError } from "@/components/ui/complex/fetch-error-state";
 import { RivalSummaryResult } from "@/types/social/rival";
 
 interface RivalListProps {

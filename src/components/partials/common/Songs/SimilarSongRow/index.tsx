@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
-import DifficultyBadge from "@/components/partials/common/Songs/DifficultyBadge";
+import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
 
 /** 類似楽曲の 1 行 */

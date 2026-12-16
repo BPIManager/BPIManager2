@@ -13,7 +13,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import TowerRankingRow from "./row";
 import { Skeleton } from "@/components/ui/skeleton";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import type {
   TowerPeriod,
   TowerType,

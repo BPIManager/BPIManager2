@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import ArenaClassBadge from ".";
+import ArenaClassBadge from "./arena-class-badge";
 
 const CLASSES = ["A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5"];
 

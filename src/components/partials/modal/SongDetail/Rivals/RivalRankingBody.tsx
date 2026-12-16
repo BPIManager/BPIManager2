@@ -4,7 +4,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useRivalScores } from "@/hooks/social/useRivalScores";
 import { useAllSongRivalScores } from "@/hooks/allScores/useAllSongRivalScores";
 import { SectionLoader } from "@/components/ui/loading-spinner";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { buildRivalRankings } from "@/utils/songs/rankingRows";
 import { RankingList } from "./ui";
 import type { RankingBodyProps } from "./types";

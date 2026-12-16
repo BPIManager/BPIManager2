@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
 import TendencyShell from "@/components/partials/features/ElementTendency/Shell";
 import { isSongElement } from "@/constants/iidx/songElements";

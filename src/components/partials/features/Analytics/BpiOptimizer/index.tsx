@@ -6,7 +6,7 @@ import ImportGoalModal from "./ui/ImportGoalModal";
 import DatasetPickerDrawer from "./ui/DatasetPickerDrawer";
 import SingleBpiTargetDrawer from "./ui/SingleBpiTargetDrawer";
 
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
 
 import { Plus } from "lucide-react";

@@ -26,3 +26,5 @@
 - 汎用の部品は `src/components/ui/complex/`、IIDX のドメインを持つ部品は `src/components/partials/common/` に置き、story は部品の隣に置く
 - 既にある部品（`ActionConfirmDialog`、`FetchErrorState`、各種バッジ等）は作り直さず story を足す。見た目の調整は 2. で行う
 - 部品の一覧と置き換え対象は `docs/design-guidelines/components.md` で管理し、3. で消し込む
+
+> 部品の置き場所は [0016](0016-storybook-components-in-ui-complex.md) により上書き。

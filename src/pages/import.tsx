@@ -15,7 +15,7 @@ import { useRouter } from "next/router";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { detectCsvType, type CsvType } from "@/utils/csv/detect";
 import TowerImportSuccessModal from "@/components/partials/features/Import/TowerSuccessModal/ui";
-import ActionConfirmDialog from "@/components/partials/modal/Confirmation";
+import ActionConfirmDialog from "@/components/ui/complex/action-confirm-dialog";
 
 /** 誤って旧バージョンCSVを取り込んでしまった場合の削除方法を案内するツイート */
 const LEGACY_IMPORT_DELETE_GUIDE_URL =

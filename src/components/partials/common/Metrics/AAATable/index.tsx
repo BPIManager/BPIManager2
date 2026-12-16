@@ -7,12 +7,12 @@ import { GroupingMode, GoalType, AAATableItem, CustomGoalConfig, CardDisplay } f
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import AAATableFilter from "@/components/partials/common/Metrics/AAATable/selector";
 import AAAGridItem from "@/components/partials/common/Metrics/AAATable/table";
-import { PageContainer, PageHeader } from "@/components/partials/common/PageChrome/Header";
+import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import FetchErrorState from "@/components/partials/common/ErrorStates/FetchErrorState";
+import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface AAATableContentProps {
