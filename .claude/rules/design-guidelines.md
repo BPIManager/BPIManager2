@@ -19,3 +19,4 @@ paths:
 | [motion.md](../../docs/design-guidelines/motion.md) | トランジション・アニメーション | `transition-all` 禁止（プロパティを名指し）、寸法はアニメーションさせない、既定 `duration-200`、動きには `motion-reduce:`/`motion-safe:` |
 | [help-and-overlays.md](../../docs/design-guidelines/help-and-overlays.md) | 説明文・ポップオーバー・ダイアログ・ドロワー・z-index | 機能の説明は地の文に書かず ？アイコンから開く（文章は `HelpTooltip`、図表はモーダル）。中身を見せる面はスマホ Vaul / PC Dialog、はい/いいえの確認は Dialog。重なり順は既定の z スケール（ポップオーバー類 `z-1010`） |
 | [hallmark.md](../../docs/design-guidelines/hallmark.md) | 規約の出どころを確かめる・機械チェックする | Hallmark Floor のうちアプリに合うものを取り込んでいる。架空の実績・ユーザーの声を載せない |
+| [components.md](../../docs/design-guidelines/components.md) | 画面を作る・手書きの UI を書く前 | 共通部品（`SegmentedControl`・`CardHeader`・`StatTile`・`EmptyState`・`SearchField` 等）の一覧と置き場所、手書き箇所の置き換え対象。部品は Tailwind の className で書き、レイアウト用の独自 props 部品は作らない |
