@@ -195,7 +195,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           {t("ranking.topRankers.noData")}
         </Surface>
       ) : (
-        <Box asChild rounded="xl" border borderColor="bpim-border">
+        <Surface asChild variant="outline" shape="card">
           <List
             rowComponent={VirtualRow}
             rowCount={rankings.length}
@@ -205,7 +205,7 @@ const TopRankersRanking = ({ version }: { version: string }) => {
             overscanCount={5}
             style={{ height: "calc(100svh - 520px)", minHeight: "300px" }}
           />
-        </Box>
+        </Surface>
       )}
 
       {selectedUserId && (

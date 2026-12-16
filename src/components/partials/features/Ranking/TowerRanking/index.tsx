@@ -357,7 +357,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           {translate("towerRanking.noData")}
         </Surface>
       ) : (
-        <Box asChild rounded="xl" border borderColor="bpim-border">
+        <Surface asChild variant="outline" shape="card">
           <List
             listRef={listRef}
             rowComponent={VirtualRow}
@@ -368,7 +368,7 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
             overscanCount={5}
             style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
           />
-        </Box>
+        </Surface>
       )}
 
       {selectedUserId && (

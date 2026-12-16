@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { Check, Pencil, Trash2, X } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -147,20 +148,14 @@ const SavedRow = ({
       </Flex>
       <Flex wrap="wrap" align="center" gap={1.5}>
         {item.targets.map((target, i) => (
-          <Text
+          <Badge
             key={`${target.kind}-${target.param ?? ""}-${i}`}
-            rounded="full"
-            border
-            borderColor={target.accessible ? "bpim-border" : "bpim-danger/40"}
-            padX="sm"
-            padY="xs"
-            textStyle="body"
-            tone={target.accessible ? "default" : "danger"}
+            variant={target.accessible ? "outline" : "danger"}
           >
             {target.accessible
               ? target.label
               : t("analytics.saved.inaccessible")}
-          </Text>
+          </Badge>
         ))}
       </Flex>
       <Flex justify="end">

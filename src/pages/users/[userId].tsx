@@ -65,86 +65,80 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
         }
       />
 
-      <Box asChild borderStyle="none">
-        <TabsContent value="overview">
-          {defaultView === "overview" && (
-            <Flex direction="col" gap={6}>
-              <DashBoardFilter />
+      <TabsContent value="overview">
+        {defaultView === "overview" && (
+          <Flex direction="col" gap={6}>
+            <DashBoardFilter />
 
-              <ActivitySection setNodata={setNodata} userId={userId} />
+            <ActivitySection setNodata={setNodata} userId={userId} />
 
-              <Grid cols={{ base: 1, md: 2 }} gap={4}>
-                <RankDistributionSection
-                  myUserId={userId}
-                  showListAction
-                  listLink={userScoreListLink}
-                />
-                <BpiDistributionSection
-                  myUserId={userId}
-                  showListAction
-                  listLink={userScoreListLink}
-                />
-              </Grid>
-              <Grid cols={{ base: 1, md: 2 }} gap={4}>
-                <VersionCountDistributionSection myUserId={userId} />
-                <BpmBpiDistributionSection
-                  myUserId={userId}
-                  showListAction
-                  listLink={userScoreListLink}
-                />
-              </Grid>
-
-              <BpiHistorySection myUserId={userId} />
-              <BpiBoxStatsSection userId={userId} />
-              <IidxTowerSection
-                userId={userId}
-                showImportAlert={false}
-                defaultPeriod={0}
-              />
-              <RadarSection
-                userId={userId}
+            <Grid cols={{ base: 1, md: 2 }} gap={4}>
+              <RankDistributionSection
+                myUserId={userId}
                 showListAction
                 listLink={userScoreListLink}
               />
-              <OfficialArenaHistorySection userId={userId} />
-            </Flex>
-          )}
-        </TabsContent>
-      </Box>
+              <BpiDistributionSection
+                myUserId={userId}
+                showListAction
+                listLink={userScoreListLink}
+              />
+            </Grid>
+            <Grid cols={{ base: 1, md: 2 }} gap={4}>
+              <VersionCountDistributionSection myUserId={userId} />
+              <BpmBpiDistributionSection
+                myUserId={userId}
+                showListAction
+                listLink={userScoreListLink}
+              />
+            </Grid>
 
-      <Box asChild borderStyle="none">
-        <TabsContent value="songs">
-          {defaultView === "songs" && (
-            <Box asChild overflow="hidden">
-              <DashCard padding="sm">
-                <SongsTable userId={userId} version={version} />
-              </DashCard>
-            </Box>
-          )}
-        </TabsContent>
-      </Box>
+            <BpiHistorySection myUserId={userId} />
+            <BpiBoxStatsSection userId={userId} />
+            <IidxTowerSection
+              userId={userId}
+              showImportAlert={false}
+              defaultPeriod={0}
+            />
+            <RadarSection
+              userId={userId}
+              showListAction
+              listLink={userScoreListLink}
+            />
+            <OfficialArenaHistorySection userId={userId} />
+          </Flex>
+        )}
+      </TabsContent>
 
-      <Box asChild borderStyle="none">
-        <TabsContent value="logs">
-          {defaultView === "logs" && (
-            <DashCard gap={6} padding="lg">
-              <LogFilterSection
+      <TabsContent value="songs">
+        {defaultView === "songs" && (
+          <Box asChild overflow="hidden">
+            <DashCard padding="sm">
+              <SongsTable userId={userId} version={version} />
+            </DashCard>
+          </Box>
+        )}
+      </TabsContent>
+
+      <TabsContent value="logs">
+        {defaultView === "logs" && (
+          <DashCard gap={6} padding="lg">
+            <LogFilterSection
+              version={version}
+              groupedBy={groupedBy}
+              granularity={granularity}
+            />
+            <Box>
+              <LogsList
+                userId={userId}
                 version={version}
                 groupedBy={groupedBy}
                 granularity={granularity}
               />
-              <Box>
-                <LogsList
-                  userId={userId}
-                  version={version}
-                  groupedBy={groupedBy}
-                  granularity={granularity}
-                />
-              </Box>
-            </DashCard>
-          )}
-        </TabsContent>
-      </Box>
+            </Box>
+          </DashCard>
+        )}
+      </TabsContent>
     </UserProfileLayout>
   );
 }

@@ -61,12 +61,25 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+const ROW_KIND = {
+  default: "",
+  /** 押して開ける行（開いているときは aria-expanded で沈める） */
+  expandable: "cursor-pointer aria-expanded:bg-bpim-bg/40",
+  /** 開いた行の下に出す詳しい中身の行。触れても色を変えない */
+  detail: "bg-bpim-bg/40 hover:bg-bpim-bg/40",
+} as const;
+
+function TableRow({
+  className,
+  kind = "default",
+  ...props
+}: React.ComponentProps<"tr"> & { kind?: keyof typeof ROW_KIND }) {
   return (
     <tr
       data-slot="table-row"
       className={cn(
         "border-b border-bpim-border transition-colors outline-none hover:bg-bpim-overlay/50 focus-visible:bg-bpim-overlay data-[state=selected]:bg-bpim-overlay",
+        ROW_KIND[kind],
         className,
       )}
       {...props}

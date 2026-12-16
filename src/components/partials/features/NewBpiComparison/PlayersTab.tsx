@@ -66,14 +66,6 @@ const ValueWithDeltaCell = ({
                   ? "success"
                   : undefined
           }
-          _dark={{
-            color:
-              delta < -0.005
-                ? "rose-400"
-                : delta > 0.005
-                  ? "emerald-400"
-                  : undefined,
-          }}
         >
           ({delta > 0 ? "+" : ""}
           {delta.toFixed(2)})
@@ -211,22 +203,10 @@ export default function PlayersTab({ onSelectUser }: PlayersTabProps) {
                       />
                     </TableCell>
                   </Box>
-                  <Box
-                    asChild
-                    textAlign="right"
-                    numeric
-                    tone="success"
-                    _dark={{ color: "emerald-400" }}
-                  >
+                  <Box asChild textAlign="right" numeric tone="success">
                     <TableCell>{p.increaseCount}</TableCell>
                   </Box>
-                  <Box
-                    asChild
-                    textAlign="right"
-                    numeric
-                    tone="danger"
-                    _dark={{ color: "rose-400" }}
-                  >
+                  <Box asChild textAlign="right" numeric tone="danger">
                     <TableCell>{p.decreaseCount}</TableCell>
                   </Box>
                 </TableRow>

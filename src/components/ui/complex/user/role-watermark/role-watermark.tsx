@@ -6,6 +6,8 @@ const SIZE = {
   md: "right-2 bottom-2 h-16 w-16 opacity-[0.07]",
   /** プロフィールの右下に、はみ出させて傾けて置く */
   lg: "-right-4 -bottom-4 h-28 w-28 -rotate-15 opacity-[0.08]",
+  /** カードの右上に、はみ出させてごく薄く置く */
+  corner: "-top-4 -right-4 h-24 w-24 opacity-[0.03]",
 } as const;
 
 export interface RoleWatermarkProps {

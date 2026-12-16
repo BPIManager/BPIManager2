@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import type { ElementTendency } from "@/types/stats/elementTendency";
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";

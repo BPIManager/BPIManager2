@@ -260,138 +260,130 @@ const ListTab = ({
                 const isExpanded = listExpandedSongId === row.songId;
                 return (
                   <Fragment key={row.songId}>
-                    <Box
-                      asChild
-                      cursor="pointer"
-                      bg={isExpanded ? "bpim-bg/40" : undefined}
+                    <TableRow
+                      kind="expandable"
+                      aria-expanded={isExpanded}
+                      tabIndex={0}
+                      onClick={() => onToggleListSong(row.songId)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onToggleListSong(row.songId);
+                        }
+                      }}
                     >
-                      <TableRow
-                        aria-expanded={isExpanded}
-                        tabIndex={0}
-                        onClick={() => onToggleListSong(row.songId)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            onToggleListSong(row.songId);
-                          }
-                        }}
-                      >
-                        <Box asChild maxW={60} truncate>
-                          <TableCell>
-                            <Flex
-                              as="span"
-                              inline
-                              mr={1}
-                              verticalAlign="middle"
-                              tone="muted"
-                            >
-                              {isExpanded ? (
-                                <Box as={ChevronDown} h={3.5} w={3.5} />
-                              ) : (
-                                <Box as={ChevronRight} h={3.5} w={3.5} />
+                      <Box asChild maxW={60} truncate>
+                        <TableCell>
+                          <Flex
+                            as="span"
+                            inline
+                            mr={1}
+                            verticalAlign="middle"
+                            tone="muted"
+                          >
+                            {isExpanded ? (
+                              <Box as={ChevronDown} h={3.5} w={3.5} />
+                            ) : (
+                              <Box as={ChevronRight} h={3.5} w={3.5} />
+                            )}
+                          </Flex>
+                          {row.title}
+                        </TableCell>
+                      </Box>
+                      <TableCell>
+                        {row.radarTop ? (
+                          <Text
+                            textStyle="bodyStrong"
+                            style={{
+                              color:
+                                RADAR_COLORS[
+                                  row.radarTop as keyof typeof RADAR_COLORS
+                                ],
+                            }}
+                          >
+                            {row.radarTop}
+                          </Text>
+                        ) : (
+                          <Text textStyle="body" tone="muted">
+                            —
+                          </Text>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline">
+                          {row.difficultyLevel} {row.difficulty}
+                        </Badge>
+                      </TableCell>
+                      <Box asChild textAlign="right" numeric>
+                        <TableCell>{row.exScore}</TableCell>
+                      </Box>
+                      <Box asChild textAlign="right" numeric>
+                        <TableCell>
+                          {row.currentBpi !== null
+                            ? row.currentBpi.toFixed(2)
+                            : "—"}
+                        </TableCell>
+                      </Box>
+                      <Box asChild textAlign="right" numeric>
+                        <TableCell>
+                          {row.newBpi !== null
+                            ? row.newBpi.toFixed(2)
+                            : t("newBpi.table.noParam")}
+                        </TableCell>
+                      </Box>
+                      <Box asChild textAlign="right" numeric>
+                        <TableCell>
+                          <DeltaCell delta={row.delta} />
+                        </TableCell>
+                      </Box>
+                      <Box asChild textAlign="right" numeric tone="muted">
+                        <TableCell>
+                          {row.estimatedRank !== null
+                            ? `#${row.estimatedRank.toLocaleString()}`
+                            : "—"}
+                        </TableCell>
+                      </Box>
+                      <Box asChild textAlign="right" numeric tone="muted">
+                        <TableCell>
+                          {row.actualRank !== null
+                            ? `#${row.actualRank.toLocaleString()}${
+                                row.actualTotalPlayers !== null
+                                  ? ` / ${row.actualTotalPlayers.toLocaleString()}`
+                                  : ""
+                              }`
+                            : "—"}
+                        </TableCell>
+                      </Box>
+                    </TableRow>
+                    {isExpanded && (
+                      <TableRow kind="detail">
+                        <Box asChild pad="md">
+                          <TableCell colSpan={9}>
+                            <Flex direction="col" gap={4}>
+                              {selectedSongParams && (
+                                <SongParamsPanel {...selectedSongParams} />
+                              )}
+                              {curveData && (
+                                <DashCard gap={2}>
+                                  <Text as="p" textStyle="body" tone="muted">
+                                    {t("newBpi.chart.desc")}
+                                  </Text>
+                                  <CurveChart
+                                    data={curveData}
+                                    userPoint={selectedSongUserPoint}
+                                  />
+                                </DashCard>
+                              )}
+                              {scoreRateRows && scoreRateMaxScore !== null && (
+                                <ScoreRateTable
+                                  rows={scoreRateRows}
+                                  maxScore={scoreRateMaxScore}
+                                />
                               )}
                             </Flex>
-                            {row.title}
-                          </TableCell>
-                        </Box>
-                        <TableCell>
-                          {row.radarTop ? (
-                            <Text
-                              textStyle="bodyStrong"
-                              style={{
-                                color:
-                                  RADAR_COLORS[
-                                    row.radarTop as keyof typeof RADAR_COLORS
-                                  ],
-                              }}
-                            >
-                              {row.radarTop}
-                            </Text>
-                          ) : (
-                            <Text textStyle="body" tone="muted">
-                              —
-                            </Text>
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline">
-                            {row.difficultyLevel} {row.difficulty}
-                          </Badge>
-                        </TableCell>
-                        <Box asChild textAlign="right" numeric>
-                          <TableCell>{row.exScore}</TableCell>
-                        </Box>
-                        <Box asChild textAlign="right" numeric>
-                          <TableCell>
-                            {row.currentBpi !== null
-                              ? row.currentBpi.toFixed(2)
-                              : "—"}
-                          </TableCell>
-                        </Box>
-                        <Box asChild textAlign="right" numeric>
-                          <TableCell>
-                            {row.newBpi !== null
-                              ? row.newBpi.toFixed(2)
-                              : t("newBpi.table.noParam")}
-                          </TableCell>
-                        </Box>
-                        <Box asChild textAlign="right" numeric>
-                          <TableCell>
-                            <DeltaCell delta={row.delta} />
-                          </TableCell>
-                        </Box>
-                        <Box asChild textAlign="right" numeric tone="muted">
-                          <TableCell>
-                            {row.estimatedRank !== null
-                              ? `#${row.estimatedRank.toLocaleString()}`
-                              : "—"}
-                          </TableCell>
-                        </Box>
-                        <Box asChild textAlign="right" numeric tone="muted">
-                          <TableCell>
-                            {row.actualRank !== null
-                              ? `#${row.actualRank.toLocaleString()}${
-                                  row.actualTotalPlayers !== null
-                                    ? ` / ${row.actualTotalPlayers.toLocaleString()}`
-                                    : ""
-                                }`
-                              : "—"}
                           </TableCell>
                         </Box>
                       </TableRow>
-                    </Box>
-                    {isExpanded && (
-                      <Box asChild _hover={{ bg: "transparent" }}>
-                        <TableRow>
-                          <Box asChild bg="bpim-bg/40" pad="md">
-                            <TableCell colSpan={9}>
-                              <Flex direction="col" gap={4}>
-                                {selectedSongParams && (
-                                  <SongParamsPanel {...selectedSongParams} />
-                                )}
-                                {curveData && (
-                                  <DashCard gap={2}>
-                                    <Text as="p" textStyle="body" tone="muted">
-                                      {t("newBpi.chart.desc")}
-                                    </Text>
-                                    <CurveChart
-                                      data={curveData}
-                                      userPoint={selectedSongUserPoint}
-                                    />
-                                  </DashCard>
-                                )}
-                                {scoreRateRows &&
-                                  scoreRateMaxScore !== null && (
-                                    <ScoreRateTable
-                                      rows={scoreRateRows}
-                                      maxScore={scoreRateMaxScore}
-                                    />
-                                  )}
-                              </Flex>
-                            </TableCell>
-                          </Box>
-                        </TableRow>
-                      </Box>
                     )}
                   </Fragment>
                 );

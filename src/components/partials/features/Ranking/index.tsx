@@ -311,7 +311,7 @@ const GlobalRankingContainer = () => {
                 </Surface>
               )}
 
-              <Box asChild rounded="xl" border borderColor="bpim-border">
+              <Surface asChild variant="outline" shape="card">
                 <List
                   listRef={listRef}
                   rowComponent={VirtualRow}
@@ -325,7 +325,7 @@ const GlobalRankingContainer = () => {
                     minHeight: "350px",
                   }}
                 />
-              </Box>
+              </Surface>
 
               {selectedUserId && (
                 <RivalComparisonModal

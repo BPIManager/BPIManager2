@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ChevronDown, ChevronRight, Dumbbell, Target } from "lucide-react";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import { Button } from "@/components/ui/button";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
 import { RankText, VerdictBadge } from "../parts";

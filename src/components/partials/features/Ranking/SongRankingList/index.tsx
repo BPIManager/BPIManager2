@@ -356,7 +356,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               : t("songRankingList.noData")}
           </Flex>
         ) : (
-          <Box asChild rounded="xl" border borderColor="bpim-border">
+          <Surface asChild variant="outline" shape="card">
             <List
               rowComponent={VirtualRow}
               rowCount={filtered.length}
@@ -366,7 +366,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               overscanCount={5}
               style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
             />
-          </Box>
+          </Surface>
         )}
       </Flex>
 

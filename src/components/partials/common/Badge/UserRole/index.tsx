@@ -17,6 +17,7 @@ import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type RoleKey = "coffee" | "saba" | "iidx" | "developer" | "pro";
 
@@ -112,28 +113,27 @@ const RoleBadge = ({
         }}
       >
         <TooltipTrigger asChild>
-          <Flex
+          <Surface
             as="button"
-            inline
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setOpen((v) => !v);
             }}
-            cursor="pointer"
+            variant="outline"
+            shape="pill"
+            interactive
+            display="inline-flex"
             align="center"
             gap={1.5}
-            rounded="full"
-            border
             textStyle={size === "small" ? "label" : "heading"}
-            transition="colors"
             padX={isFull ? "md" : "sm"}
             padY={isFull ? "xs" : "xs"}
             className={cn(bg, color)}
           >
             <Icon className={isFull ? fullIconSize : compactIconSize} />
             {isFull && <span>{label}</span>}
-          </Flex>
+          </Surface>
         </TooltipTrigger>
         <Flex
           asChild

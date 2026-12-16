@@ -53,6 +53,8 @@ const PADDING = {
 
 const SHAPE = {
   default: "rounded-lg",
+  /** カードと同じ角丸（一覧全体を囲む枠等） */
+  card: "rounded-xl",
   pill: "rounded-full",
   circle: "rounded-full",
   square: "rounded-none",

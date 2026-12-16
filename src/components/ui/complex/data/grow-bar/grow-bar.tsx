@@ -6,8 +6,8 @@ export interface GrowBarProps {
   height: CSSProperties["height"];
   /** 塗りの色（チャートの系列色） */
   color: string;
-  /** 上端の線の色。自分とライバルを見分ける */
-  edgeColor: string;
+  /** 上端の線の色。自分とライバルを見分ける（省くと線なし） */
+  edgeColor?: string;
   /** ライバル等の比べる側を薄く描く */
   faint?: boolean;
   /** 伸びはじめを遅らせる（左から順に伸ばす） */
@@ -32,7 +32,7 @@ export default function GrowBar({
       style={{
         height,
         backgroundColor: color,
-        borderTop: `2px solid ${edgeColor}`,
+        borderTop: edgeColor ? `2px solid ${edgeColor}` : undefined,
         animationDelay: delay,
       }}
     />

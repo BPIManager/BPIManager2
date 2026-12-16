@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import {
   Accordion,
   AccordionContent,

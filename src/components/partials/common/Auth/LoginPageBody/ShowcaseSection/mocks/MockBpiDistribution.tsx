@@ -1,9 +1,9 @@
+import GrowBar from "@/components/ui/complex/data/grow-bar/grow-bar";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BPI_DIST_MOCK, BPI_DIST_COUNTS, CHART_ANIMS } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -28,16 +28,10 @@ export const MockBpiDistribution = () => {
                 direction="col"
                 justify="end"
               >
-                <Box
-                  w="full"
-                  origin="bottom"
-                  roundedT="xs"
-                  style={{
-                    height: `${heightPct}%`,
-                    backgroundColor: color,
-                    opacity: 0.85,
-                    animation: `bounceGrow 0.6s ease-out ${i * 0.04}s both`,
-                  }}
+                <GrowBar
+                  height={`${heightPct}%`}
+                  color={color}
+                  delay={`${i * 0.04}s`}
                 />
               </Flex>
               <Text

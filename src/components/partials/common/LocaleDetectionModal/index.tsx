@@ -71,17 +71,8 @@ function LocaleDetectionModal() {
 
       <Flex direction="col" gap={2}>
         {options.map((opt) => (
-          <Box
-            asChild
-            key={opt.value}
-            w="full"
-            border
-            textStyle="strong"
-            tone="primary"
-            borderColor="bpim-primary"
-            bg="bpim-primary/10"
-          >
-            <Button onClick={() => handleSelect(opt.value)} variant="ghost">
+          <Box asChild key={opt.value} w="full">
+            <Button onClick={() => handleSelect(opt.value)} variant="soft">
               {opt.label}
             </Button>
           </Box>

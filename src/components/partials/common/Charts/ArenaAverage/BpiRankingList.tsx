@@ -4,7 +4,6 @@ import {
 } from "@/hooks/metrics/useArenaAnalysis";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -62,12 +61,12 @@ const BpiRankingList = ({
                   w="full"
                   overflow="hidden"
                 >
-                  <Box
+                  <Swatch
+                    as="div"
+                    paint={reverse ? "muted" : "data"}
+                    display="block"
                     h="full"
-                    rounded="full"
-                    transition="all"
                     ml={reverse ? "auto" : undefined}
-                    bg={reverse ? "slate-500" : undefined}
                     style={{
                       width: `${pct}%`,
                       ...(reverse

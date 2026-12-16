@@ -1,3 +1,4 @@
+import DropZone from "@/components/ui/complex/form/drop-zone/drop-zone";
 import { useState } from "react";
 import { LogIn, Upload } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -8,7 +9,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 type Props = { onFile: (file: File) => void };
 
@@ -22,22 +22,13 @@ export default function ImportPanel({ onFile }: Props) {
   return <FilePanel onFile={onFile} />;
 }
 
-const PANEL_CN =
-  "flex w-full cursor-pointer flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-bpim-primary/40 bg-bpim-primary/5 px-6 py-10 text-center transition-colors hover:border-bpim-primary/70 hover:bg-bpim-primary/10";
-
 /** ログインしていなければ、選ぶ欄の代わりにログインのモーダルを開くボタンを出す */
 function LoginPanel() {
   const { t } = useTranslation();
   const { isOpen, open, close } = useLoginDialog();
   return (
     <>
-      <TextLink
-        variant="quiet"
-        as="button"
-        type="button"
-        onClick={open}
-        className={PANEL_CN}
-      >
+      <DropZone as="button" type="button" onClick={open}>
         <Swatch
           display="grid"
           paint="primarySoft"
@@ -60,7 +51,7 @@ function LoginPanel() {
         <Text textStyle="body" tone="muted">
           {t("videoAnalysis.import.desc")}
         </Text>
-      </TextLink>
+      </DropZone>
       <LoginDialog isOpen={isOpen} onClose={close} />
     </>
   );
@@ -70,8 +61,7 @@ function FilePanel({ onFile }: Props) {
   const { t } = useTranslation();
   const [over, setOver] = useState(false);
   return (
-    <Text
-      as="label"
+    <DropZone
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -83,10 +73,7 @@ function FilePanel({ onFile }: Props) {
         const f = e.dataTransfer.files[0];
         if (f) onFile(f);
       }}
-      borderColor={over ? "bpim-primary" : undefined}
-      bg={over ? "bpim-primary/15" : undefined}
-      _focusWithin={{ ring: 2, ringColor: "bpim-primary" }}
-      className={PANEL_CN}
+      active={over}
     >
       <Swatch
         display="grid"
@@ -117,6 +104,6 @@ function FilePanel({ onFile }: Props) {
           onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
         />
       </Box>
-    </Text>
+    </DropZone>
   );
 }

@@ -2,7 +2,7 @@ import { useId } from "react";
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { ChevronRight } from "lucide-react";
-import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
+import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import {
   Select,
   SelectContent,

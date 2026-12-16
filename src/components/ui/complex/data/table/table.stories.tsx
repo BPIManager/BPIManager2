@@ -45,3 +45,24 @@ export const Default: Story = {
     </Table>
   ),
 };
+export const Expandable: Story = {
+  render: () => (
+    <Table>
+      <TableBody>
+        <TableRow kind="expandable" aria-expanded>
+          <TableCell>冥</TableCell>
+          <TableCell className="font-mono">3712</TableCell>
+        </TableRow>
+        <TableRow kind="detail">
+          <TableCell colSpan={2} className="p-3">
+            開いた行の詳しい中身
+          </TableCell>
+        </TableRow>
+        <TableRow kind="expandable">
+          <TableCell>卑弥呼</TableCell>
+          <TableCell className="font-mono">3601</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  ),
+};

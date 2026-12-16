@@ -3,9 +3,9 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ArenaSongPoint } from "@/hooks/metrics/useArenaAnalysis";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const BpiHistogram = ({
   songs,
@@ -51,10 +51,11 @@ const BpiHistogram = ({
                 justify="end"
                 style={{ height: "80px" }}
               >
-                <Box
+                <Swatch
+                  as="div"
+                  paint="data"
+                  shape="bar"
                   w="full"
-                  roundedT="sm"
-                  transition="all"
                   style={{
                     height: `${(b.count / maxCount) * 100}%`,
                     backgroundColor: rankColor,

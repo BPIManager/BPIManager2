@@ -1,3 +1,4 @@
+import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 import {
   ExternalLink,
   Sparkles,
@@ -66,15 +67,10 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
 
       <Box asChild position="relative" overflow="hidden">
         <DashCard padding="xl">
-          <Box
-            as={Sparkles}
-            position="absolute"
-            right={-4}
-            top={-4}
-            h={24}
-            w={24}
-            opacity="[0.03]"
-            tone="success"
+          <RoleWatermark
+            icon={Sparkles}
+            color="text-bpim-success"
+            size="corner"
           />
 
           <Grid gap={8} cols={{ lg: 2 }}>
@@ -144,8 +140,7 @@ const OssSection = ({ data, isLoading, isError }: UseSupportersResult) => {
                   key={titleKey}
                   align="start"
                   gap={3}
-                  borderT={i > 0 ? true : undefined}
-                  borderColor={i > 0 ? "bpim-border" : undefined}
+                  rule={i > 0 ? "top" : undefined}
                   padT={i > 0 ? "lg" : undefined}
                 >
                   <Swatch

@@ -32,17 +32,7 @@ function ContributionRow({ song }: { song: TendencySong }) {
   const isPlayed = contribution.value !== null;
   return (
     <li>
-      <Box
-        asChild
-        padY="sm"
-        transition="colors"
-        _hover={{ bg: "bpim-overlay/60" }}
-        _focusVisible={{
-          outline: 2,
-          outlineOffset: -2,
-          outlineColor: "bpim-primary",
-        }}
-      >
+      <Surface asChild variant="ghost" shape="square" interactive padY="sm">
         <Link href={`/songs/${songId}`} className={ROW_GRID}>
           <Flex as="span" minW={0} direction="col" align="start" gap={1}>
             <Text
@@ -70,7 +60,7 @@ function ContributionRow({ song }: { song: TendencySong }) {
             {(contribution.ratio * 100).toFixed(1)}%
           </Text>
         </Link>
-      </Box>
+      </Surface>
     </li>
   );
 }

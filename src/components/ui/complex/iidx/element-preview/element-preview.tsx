@@ -6,7 +6,7 @@ import {
   type PatternNote,
 } from "@/constants/iidx/elementPatterns";
 import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
-import Box from "@/components/ui/complex/layout/box/box";
+import { cn } from "@/lib/utils";
 
 /** レーンの幅（皿と 7 鍵）。譜面の表示と同じ比 */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -58,35 +58,40 @@ function ElementPreview({
   const notes = ELEMENT_PATTERNS[element];
   if (!notes) return null;
   return (
-    <Box
-      asChild
-      fx="element-preview"
-      display="block"
-      h={16}
-      shrink={0}
-      rounded="md"
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      className={cn(
+        "element-preview block h-16 shrink-0 rounded-md",
+        className,
+      )}
+      aria-hidden
     >
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={className} aria-hidden>
-        <rect width={WIDTH} height={HEIGHT} className={NOTE_FILL.lane} />
-        {LX.slice(1).map((x) => (
-          <Box asChild key={x} stroke="slate-800">
-            <line x1={x} x2={x} y1={0} y2={HEIGHT} />
-          </Box>
-        ))}
-        <Box
-          asChild
-          fx={element === "soflan" ? "element-flow-soflan" : "element-flow"}
-        >
-          <g>
-            <PatternNotes notes={notes} offset={0} />
-            <PatternNotes notes={notes} offset={PATTERN_LENGTH} />
-          </g>
-        </Box>
-        <Box asChild fill="red-600">
-          <rect y={HEIGHT - LINE_H} width={WIDTH} height={LINE_H} />
-        </Box>
-      </svg>
-    </Box>
+      <rect width={WIDTH} height={HEIGHT} className={NOTE_FILL.lane} />
+      {LX.slice(1).map((x) => (
+        <line
+          key={x}
+          className="stroke-slate-800"
+          x1={x}
+          x2={x}
+          y1={0}
+          y2={HEIGHT}
+        />
+      ))}
+      <g
+        className={
+          element === "soflan" ? "element-flow-soflan" : "element-flow"
+        }
+      >
+        <PatternNotes notes={notes} offset={0} />
+        <PatternNotes notes={notes} offset={PATTERN_LENGTH} />
+      </g>
+      <rect
+        className="fill-red-600"
+        y={HEIGHT - LINE_H}
+        width={WIDTH}
+        height={LINE_H}
+      />
+    </svg>
   );
 }
 
