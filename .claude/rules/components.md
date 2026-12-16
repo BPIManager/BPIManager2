@@ -5,6 +5,13 @@ paths:
 
 # コンポーネント（`src/components/`）の規約
 
+## 見た目を書く場所
+
+- 見た目（色・余白・角丸・文字サイズ・影）は `src/components/ui/` の部品に書く。汎用の部品と、props だけで描けるドメインの表示部品は `ui/complex/` に置き、story を隣に置く（story は `ui/complex/` にだけ置く）
+- `partials/`・`pages/` は部品を組み合わせて画面を作る場所。`className` に見た目のクラスを直書きしない。並べ方（`flex`・`grid`・`gap-*`）の指定はよい
+- 足りない見た目は画面側で手書きせず、`ui/complex/` に部品を作るか既存の部品を直す。部品の一覧は `docs/design-guidelines/components.md`
+- lint の `bpim/no-classname-style`（warn）が `partials/`・`pages/` の直書きを指摘する。既存の警告は触るついでに減らす。月間レビューは例外
+
 ## `components/partials/` ディレクトリ構成
 
 `partials/` 直下は役割ごとに4つのカテゴリに分かれている。新しいコンポーネントを追加するときは、まずどのカテゴリに属するかを判断してから配置する。

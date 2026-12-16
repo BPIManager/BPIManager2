@@ -23,6 +23,7 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 | `EmptyState` | `empty-state.tsx` | 表示するデータが無いとき（カード内の一覧は `size="compact"`） |
 | `FetchErrorState` | `fetch-error-state.tsx` | データ取得の失敗（403/404/その他） |
 | `RivalLegend` | `rival-legend.tsx` | 自分とライバルを重ねたグラフの凡例（点 / 線） |
+| `ResponsiveSheet` | `responsive-sheet.tsx` | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる |
 | `HelpTooltip` / `HelpSection` | `help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
 | `ActionConfirmDialog` | `action-confirm-dialog.tsx` | はい/いいえの確認 |
 | `PageHeader` / `PageContainer` | `page-header.tsx` | ページ見出し |
@@ -44,6 +45,7 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 - `Notice`: 注意・情報の枠 9 箇所
 - `EmptyState`: 一覧が空のときの段落 16 箇所
 - `SettingRow`: 設定項目 9 箇所
+- `ResponsiveSheet`: eBPI の説明、練習曲、レーダーの伸びた曲、動画分析の凡例 2 つ・ずれの説明・失敗の通知（7 箇所）
 
 ## まだ手書きのもの（次に部品化・置き換えするもの）
 
@@ -53,9 +55,17 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 
 `rounded-* px-1.5〜2 py-0.5 text-2xs font-bold` の手書き。`DashBoard/IidxTowerCard/comparison.tsx`、`Logs/LogRanking/item.tsx`、`Metrics/AAATable/selector.tsx`、`features/MonthlyReview/ActivitySection/ui.tsx`、`features/MonthlyReview/RivalsSection/RivalCard.tsx`、`features/Songs/SongDetail/ui.tsx`、`features/Songs/SongList/ui.tsx`、`features/Tickets/SongCard.tsx`。shadcn の `Badge` との整理を含む
 
-### スマホ Drawer / PC Dialog の外枠（部品化候補: `ResponsiveSheet`）
+### ResponsiveSheet へまだ置き換えていないダイアログ・ドロワー
 
-`DialogContent` 41 ファイル、`DrawerContent` 6 ファイル（`Rivals/List/ListManageDrawer`、`Songs/SongChartDrawer`、`features/Analytics/BpiOptimizer/{OptimizerCreateDrawer,ui/DatasetPickerDrawer,ui/SingleBpiTargetDrawer}`、`features/MonthlyReview/ShareFab`）。`help-and-overlays.md` の使い分けを 1 部品にまとめる
+`DialogContent`・`DrawerContent` を画面側で直接組んでいる約 40 ファイル。一覧は次のコマンドで出る。
+
+```
+git grep -lE '<(DialogContent|DrawerContent)\b' -- 'src/components/partials/*.tsx'
+```
+
+- はい/いいえの確認は `ActionConfirmDialog` へ寄せる（`ResponsiveSheet` にはしない）
+- `modal/LoginDialog` は枠を透明にしてカードだけを出しているので対象外
+- `common/Songs/SongChartDrawer` は `handleOnly` を使い、z-1006 / z-1007 に重ねる入れ子の Drawer なので、そのままは移せない
 
 ### グラフの外枠（部品化候補: `ChartFrame`）
 
