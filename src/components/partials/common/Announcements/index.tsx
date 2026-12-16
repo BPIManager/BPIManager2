@@ -20,9 +20,6 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
-const ITEM_CLASS =
-  "flex flex-col gap-1.5 border-b border-bpim-border px-4 py-3 last:border-b-0";
-
 /**
  * お知らせのアイコン。未読件数をバッジで表示し、開いたときに一覧のお知らせを既読にする。
  * リンク先があるお知らせは項目全体がリンクになる。
@@ -87,14 +84,18 @@ export default function AnnouncementBell() {
               items.map((a) =>
                 a.linkUrl ? (
                   <Surface
-                    variant="ghost"
+                    variant="divided"
                     interactive
+                    display="flex"
+                    direction="col"
+                    gap={1.5}
+                    padX="lg"
+                    padY="md"
                     as="a"
                     key={a.id}
                     href={a.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={ITEM_CLASS}
                   >
                     <AnnouncementBody
                       announcement={a}
@@ -103,9 +104,17 @@ export default function AnnouncementBell() {
                     />
                   </Surface>
                 ) : (
-                  <div key={a.id} className={ITEM_CLASS}>
+                  <Surface
+                    key={a.id}
+                    variant="divided"
+                    display="flex"
+                    direction="col"
+                    gap={1.5}
+                    padX="lg"
+                    padY="md"
+                  >
                     <AnnouncementBody announcement={a} locale={locale} />
-                  </div>
+                  </Surface>
                 ),
               )
             )}

@@ -43,16 +43,15 @@ export const JourneyTrack = ({
   auxRight?: ReactNode;
 }) => {
   const position = `${Math.max(pct, 4)}%`;
-  const color = achieved ? "bg-bpim-success" : "bg-bpim-primary";
+  const paint = achieved ? "success" : "primary";
   return (
     <Flex direction="col" gap={1}>
       <Swatch paint="track" position="relative" h={2.5} w="full">
         <Swatch
-          paint="data"
+          paint={paint}
           as="div"
           display="block"
           h="full"
-          className={color}
           style={{ width: position }}
         />
         <Swatch
@@ -62,9 +61,8 @@ export const JourneyTrack = ({
           w={4}
           translateX="-1/2"
           translateY="-1/2"
-          className={color}
           style={{ left: position }}
-          paint="data"
+          paint={paint}
           shape="marker"
         />
       </Swatch>

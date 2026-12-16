@@ -13,7 +13,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 import type { RowComponentProps } from "react-window";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -33,11 +32,11 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
-const BADGE_CLASS: Record<NonNullable<PatternBadge>, string> = {
-  normal: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  mirror: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-  "r-ran": "bg-orange-500/20 text-orange-400 border-orange-500/30",
-};
+const BADGE_VARIANT = {
+  normal: "success",
+  mirror: "info",
+  "r-ran": "warning",
+} as const satisfies Record<NonNullable<PatternBadge>, string>;
 const BADGE_LABEL_KEY: Record<
   NonNullable<PatternBadge>,
   TranslationKey | null
@@ -53,7 +52,7 @@ export function PatternBadgeLabel({ badge }: { badge: PatternBadge }) {
   const labelKey = BADGE_LABEL_KEY[badge];
   return (
     <Box asChild textStyle="caption" padX="sm" padY="none">
-      <Badge variant="outline" className={BADGE_CLASS[badge]}>
+      <Badge variant={BADGE_VARIANT[badge]}>
         {labelKey ? t(labelKey) : "R-RAN"}
       </Badge>
     </Box>
@@ -190,12 +189,6 @@ export function FocusTabs({
   onChange,
 }: FocusTabsProps) {
   const otherPicked = others.find((e) => e === value);
-  const trigger = (active: boolean) =>
-    cn(
-      appTabsTriggerVariants({ visual: "flat" }),
-      "focus-visible:outline-2 focus-visible:outline-bpim-primary",
-      !active && "text-bpim-muted hover:text-bpim-text",
-    );
   return (
     <div
       role="radiogroup"
@@ -213,7 +206,7 @@ export function FocusTabs({
           aria-checked={value === c.value}
           data-state={value === c.value ? "active" : "inactive"}
           onClick={() => onChange(c.value)}
-          className={trigger(value === c.value)}
+          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
         >
           <Text minW={0} truncate>
             {c.label}
@@ -230,7 +223,10 @@ export function FocusTabs({
               aria-checked={!!otherPicked}
               data-state={otherPicked ? "active" : "inactive"}
               gap={1}
-              className={trigger(!!otherPicked)}
+              className={appTabsTriggerVariants({
+                visual: "flat",
+                radio: true,
+              })}
             >
               <Text minW={0} truncate>
                 {otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}
@@ -267,12 +263,6 @@ export function OptionFilterTabs({
   value: PatternFilter;
   onChange: (v: PatternFilter) => void;
 }) {
-  const trigger = (active: boolean) =>
-    cn(
-      appTabsTriggerVariants({ visual: "flat" }),
-      "focus-visible:outline-2 focus-visible:outline-bpim-primary",
-      !active && "text-bpim-muted hover:text-bpim-text",
-    );
   return (
     <div
       role="radiogroup"
@@ -290,7 +280,7 @@ export function OptionFilterTabs({
           aria-checked={value === f}
           data-state={value === f ? "active" : "inactive"}
           onClick={() => onChange(f)}
-          className={trigger(value === f)}
+          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
         >
           <Text minW={0} truncate>
             {FILTER_LABELS[f]}

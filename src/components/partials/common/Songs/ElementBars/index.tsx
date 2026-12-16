@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import type { SongElement } from "@/types/songs/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import ShareBarRow from "@/components/ui/complex/data/share-bar-row/share-bar-row";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface ElementBarsProps {
@@ -14,9 +13,6 @@ interface ElementBarsProps {
   /** 要素を押したとき。渡さなければ楽曲ページの譜面タブへ移る */
   onOpen?: (element: SongElement) => void;
 }
-
-const ROW =
-  "grid w-full grid-cols-[4.5rem_1fr_2.5rem] items-center gap-2 rounded-md py-1 text-left text-xs transition-colors hover:bg-bpim-overlay/60 focus-visible:outline-2 focus-visible:outline-bpim-primary";
 
 /** 要素ごとの、強い小節の割合。大きい順 */
 function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
@@ -28,53 +24,33 @@ function ElementBars({ elements, songId, onOpen }: ElementBarsProps) {
       </Text>
     );
 
-  const wrap = (e: SongElement, children: ReactNode) =>
-    onOpen ? (
-      <button type="button" onClick={() => onOpen(e)} className={ROW}>
-        {children}
-      </button>
-    ) : (
-      <Link
-        href={{
-          pathname: `/songs/${songId}/chart`,
-          query: {
-            element: e.element,
-            ...(e.sections[0] && { measure: e.sections[0].from }),
-          },
-        }}
-        scroll={false}
-        className={ROW}
-      >
-        {children}
-      </Link>
-    );
-
   return (
     <Flex as="ul" direction="col">
       {present.map((e) => (
         <li key={e.element}>
-          {wrap(
-            e,
-            <>
-              <Text
-                textStyle={e.isMain ? "strong" : undefined}
-                tone={e.isMain ? "default" : "muted"}
-              >
-                {ELEMENT_LABELS[e.element]}
-              </Text>
-              <Swatch as="span" paint="track" h={2} overflow="hidden">
-                <Swatch
-                  as="span"
-                  paint={e.isMain ? "primary" : "primarySoft"}
-                  display="block"
-                  h="full"
-                  style={{ width: `${sharePercent(e.share)}%` }}
-                />
-              </Swatch>
-              <Text textAlign="right" numeric tone="default">
-                {sharePercent(e.share)}%
-              </Text>
-            </>,
+          {onOpen ? (
+            <ShareBarRow
+              type="button"
+              onClick={() => onOpen(e)}
+              label={ELEMENT_LABELS[e.element]}
+              percent={sharePercent(e.share)}
+              emphasis={e.isMain}
+            />
+          ) : (
+            <ShareBarRow
+              as={Link}
+              href={{
+                pathname: `/songs/${songId}/chart`,
+                query: {
+                  element: e.element,
+                  ...(e.sections[0] && { measure: e.sections[0].from }),
+                },
+              }}
+              scroll={false}
+              label={ELEMENT_LABELS[e.element]}
+              percent={sharePercent(e.share)}
+              emphasis={e.isMain}
+            />
           )}
         </li>
       ))}

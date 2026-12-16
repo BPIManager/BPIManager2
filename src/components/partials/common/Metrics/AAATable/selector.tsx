@@ -413,11 +413,7 @@ const AAATableFilter = ({
   const renderSection = (id: string) => {
     const section = sections.find((s) => s.id === id)!;
     return (
-      <Box
-        asChild
-        key={id}
-        minW={"minW" in section ? section.minW : undefined}
-      >
+      <Box asChild key={id} minW={"minW" in section ? section.minW : undefined}>
         <FilterField label={section.label}>
           <Flex align="center">{section.render()}</Flex>
         </FilterField>
@@ -425,24 +421,22 @@ const AAATableFilter = ({
     );
   };
 
-  const row = "flex flex-wrap items-start gap-x-8 gap-y-3";
-
   return (
     <DashCard padding="md">
       <Box display={{ base: "flex", md: "hidden" }} direction="col" gap={4}>
-        <div className={row}>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("version")}
           {renderSection("level")}
-        </div>
+        </Flex>
         <div>{renderSection("goal")}</div>
-        <div className={row}>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("grouping")}
           {renderSection("achievement")}
-        </div>
-        <div className={row}>
+        </Flex>
+        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
           {renderSection("distToGoal")}
           {renderSection("cardDisplay")}
-        </div>
+        </Flex>
         <div>{renderSection("radar")}</div>
       </Box>
       <Box

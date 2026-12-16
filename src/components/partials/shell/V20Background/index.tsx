@@ -3,7 +3,7 @@ import { useCurrentThemeId } from "@/hooks/common/useTheme";
 import { BG_SPEED_FACTOR } from "@/hooks/themeBackground/createBgSettingsStore";
 import { useV20BgSettings } from "@/hooks/v20/useV20Background";
 import { createRings, drawRings, type Ring } from "@/lib/v20/rings";
-import Box from "@/components/ui/complex/layout/box/box";
+import BackdropCanvas from "@/components/ui/complex/media/backdrop-canvas/backdrop-canvas";
 
 const SMALL_SCREEN_PX = 640;
 const MAX_DPR = 2;
@@ -76,17 +76,9 @@ function V20Canvas() {
   }, [enabled]);
 
   return (
-    <Box
-      asChild
-      pointerEvents="none"
-      position="fixed"
-      inset={0}
-      z={-1}
-      h="full"
-      w="full"
-    >
-      <canvas ref={canvasRef} aria-hidden="true" />
-    </Box>
+    <BackdropCanvas>
+      <canvas ref={canvasRef} />
+    </BackdropCanvas>
   );
 }
 

@@ -74,6 +74,13 @@ export const appTabsTriggerVariants = cva(
         ],
         minimal: ["rounded-md", "data-[state=active]:bg-bpim-primary"],
       },
+      /** Radix の Tabs を使わず role="radio" の button で並べるとき。選んでいない項目を控えめにする */
+      radio: {
+        true: [
+          "focus-visible:outline-2 focus-visible:outline-bpim-primary",
+          "data-[state=inactive]:text-bpim-muted data-[state=inactive]:hover:text-bpim-text",
+        ],
+      },
     },
     defaultVariants: { visual: "card" },
   },

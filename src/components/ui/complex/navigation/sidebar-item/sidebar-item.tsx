@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -54,5 +54,45 @@ export default function SidebarItem({
         className,
       )}
     />
+  );
+}
+
+/** 項目の文字。畳んだサイドバーでは透明にし、触れて開いたときと展開中だけ見せる */
+export function SidebarLabel({
+  expanded,
+  children,
+}: {
+  expanded: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={cn(
+        "flex-1 overflow-hidden text-left whitespace-nowrap transition-opacity duration-150",
+        expanded ? "opacity-100" : "opacity-0 group-hover/sidebar:opacity-100",
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** 文字の後ろに付ける札・アイコン。畳んだサイドバーでは隠し、触れて開いたときだけ出す */
+export function SidebarReveal({
+  expanded,
+  children,
+}: {
+  expanded: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={cn(
+        "shrink-0 items-center",
+        expanded ? "flex" : "hidden group-hover/sidebar:flex",
+      )}
+    >
+      {children}
+    </span>
   );
 }

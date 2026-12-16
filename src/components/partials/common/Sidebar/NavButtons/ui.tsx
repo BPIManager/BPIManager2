@@ -2,7 +2,10 @@ import { JSX } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { ExternalLink, type LucideIcon } from "lucide-react";
-import SidebarItem from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
+import SidebarItem, {
+  SidebarLabel,
+  SidebarReveal,
+} from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -19,9 +22,6 @@ export interface SidebarMenuItem {
   /** ページを移らずに実行する操作（指定すると href へはリンクしない） */
   onSelect?: () => void;
 }
-
-const labelCn =
-  "flex-1 text-left whitespace-nowrap overflow-hidden opacity-0 transition-opacity duration-150 group-hover/sidebar:opacity-100";
 
 interface MenuItemButtonProps {
   item: SidebarMenuItem;
@@ -41,10 +41,6 @@ export const MenuItemButton = ({
   const router = useRouter();
   const { t } = useTranslation();
 
-  const labelStyle = expanded ? { opacity: 1 } : undefined;
-  const showFlex = !expanded ? "hidden group-hover/sidebar:flex" : "";
-  const showBlock = !expanded ? "hidden group-hover/sidebar:block" : "";
-
   const isActive =
     !item.isExternal &&
     !item.onSelect &&
@@ -59,30 +55,27 @@ export const MenuItemButton = ({
       <Box asChild h={5} w={5} shrink={0}>
         <item.icon />
       </Box>
-      <span className={labelCn} style={labelStyle}>
-        {item.label}
-      </span>
+      <SidebarLabel expanded={expanded}>{item.label}</SidebarLabel>
       {item.isBeta && (
-        <Badge variant="info" size="sm" className={showFlex}>
-          BETA
-        </Badge>
+        <SidebarReveal expanded={expanded}>
+          <Badge variant="info" size="sm">
+            BETA
+          </Badge>
+        </SidebarReveal>
       )}
       {item.isComingSoon && (
-        <Box asChild tone="muted">
-          <Badge variant="outline" size="sm" className={showFlex}>
-            {t("common.comingSoon")}
-          </Badge>
-        </Box>
+        <SidebarReveal expanded={expanded}>
+          <Box asChild tone="muted">
+            <Badge variant="outline" size="sm">
+              {t("common.comingSoon")}
+            </Badge>
+          </Box>
+        </SidebarReveal>
       )}
       {item.isExternal && (
-        <Box
-          as={ExternalLink}
-          h={3}
-          w={3}
-          shrink={0}
-          dim="strong"
-          className={showBlock}
-        />
+        <SidebarReveal expanded={expanded}>
+          <Box as={ExternalLink} h={3} w={3} dim="strong" />
+        </SidebarReveal>
       )}
     </Flex>
   );

@@ -11,6 +11,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import HoverColor from "@/components/ui/complex/media/hover-color/hover-color";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -31,9 +32,6 @@ const FEATURES = [
 ] as const;
 
 /** 実際の画面は白黒で小さく置き、指を載せたときだけ元の色に戻す */
-const GRAY =
-  "grayscale opacity-80 transition-[filter,opacity] duration-200 group-hover:grayscale-0 group-hover:opacity-100 motion-reduce:transition-none";
-
 const STEPS = ["choose", "side", "export"] as const;
 
 /** 使える動画の条件 */
@@ -135,35 +133,37 @@ export default function Intro({ onFile }: Props) {
               <Flex as="li" key={f.key} group minW={0} align="center" gap={4}>
                 {"video" in f ? (
                   <Box asChild w={{ base: 40, sm: 48 }} shrink={0}>
-                    <LoopVideo
-                      {...f.video}
-                      label={title}
-                      width={4}
-                      height={3}
-                      className={GRAY}
-                    />
+                    <HoverColor>
+                      <LoopVideo
+                        {...f.video}
+                        label={title}
+                        width={4}
+                        height={3}
+                      />
+                    </HoverColor>
                   </Box>
                 ) : (
-                  <Surface
-                    variant="sunken"
-                    aspect="4/3"
-                    w={{ base: 40, sm: 48 }}
-                    shrink={0}
-                    overflow="hidden"
-                    className={GRAY}
-                  >
-                    {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
-                    <Box asChild h="full" w="full" objectFit="cover">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={f.image}
-                        width={560}
-                        height={420}
-                        alt={title}
-                        loading="lazy"
-                      />
-                    </Box>
-                  </Surface>
+                  <HoverColor>
+                    <Surface
+                      variant="sunken"
+                      aspect="4/3"
+                      w={{ base: 40, sm: 48 }}
+                      shrink={0}
+                      overflow="hidden"
+                    >
+                      {/* 実際の結果画面（判定の推移・譜面の上に判定を示す部分）のスクリーンショット */}
+                      <Box asChild h="full" w="full" objectFit="cover">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={f.image}
+                          width={560}
+                          height={420}
+                          alt={title}
+                          loading="lazy"
+                        />
+                      </Box>
+                    </Surface>
+                  </HoverColor>
                 )}
                 <Flex minW={0} direction="col" gap={1.5}>
                   <Text textStyle="title">{title}</Text>
@@ -214,15 +214,16 @@ export default function Intro({ onFile }: Props) {
           <Flex as="figure" group minW={0} direction="col" gap={3}>
             <Surface variant="sunken" padding="xl" overflow="hidden">
               <Box asChild mx="auto" h="auto" w="full" maxW={72}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`${MEDIA}/judge-panel.webp`}
-                  width={300}
-                  height={140}
-                  alt={t("videoAnalysis.intro.judgeAlt")}
-                  loading="lazy"
-                  className={GRAY}
-                />
+                <HoverColor>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${MEDIA}/judge-panel.webp`}
+                    width={300}
+                    height={140}
+                    alt={t("videoAnalysis.intro.judgeAlt")}
+                    loading="lazy"
+                  />
+                </HoverColor>
               </Box>
             </Surface>
             <Text as="figcaption" textStyle="body" tone="muted">

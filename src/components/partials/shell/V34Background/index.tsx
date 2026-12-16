@@ -14,9 +14,8 @@ import {
   type Petal,
 } from "@/lib/v34/sakura";
 import Box from "@/components/ui/complex/layout/box/box";
+import BackdropCanvas from "@/components/ui/complex/media/backdrop-canvas/backdrop-canvas";
 
-const CANVAS_CLASS =
-  "pointer-events-none fixed inset-0 -z-1 h-full w-full [image-rendering:pixelated]";
 const GLITCH_MIN_MS = 4000;
 const GLITCH_MAX_MS = 9000;
 const SMALL_SCREEN_PX = 640;
@@ -101,10 +100,14 @@ function V34Canvas() {
 
   return (
     <>
-      <Box asChild dim="medium">
-        <canvas ref={stillRef} className={CANVAS_CLASS} aria-hidden="true" />
-      </Box>
-      <canvas ref={rainRef} className={CANVAS_CLASS} aria-hidden="true" />
+      <BackdropCanvas pixelated>
+        <Box asChild dim="medium">
+          <canvas ref={stillRef} />
+        </Box>
+      </BackdropCanvas>
+      <BackdropCanvas pixelated>
+        <canvas ref={rainRef} />
+      </BackdropCanvas>
     </>
   );
 }

@@ -34,6 +34,7 @@ import {
 import Box from "@/components/ui/complex/layout/box/box";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import { SidebarLabel } from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 
 // Separator — only shown in expanded mode
 const Sep = ({ expanded }: { expanded: boolean }) =>
@@ -61,11 +62,6 @@ const SidebarContent = ({
   const [isBetaOpen, setIsBetaOpen] = useState<boolean>(true);
   const [isAnalyticsOpen, setIsAnalyticsOpen] = useState<boolean>(true);
 
-  // Text labels: opacity-0 by default, opacity-1 on hover; when expanded force-show via inline style
-  const labelStyle = expanded ? { opacity: 1 } : undefined;
-  const labelCn =
-    "flex-1 text-left whitespace-nowrap overflow-hidden opacity-0 transition-opacity duration-150 group-hover/sidebar:opacity-100";
-
   const rivalMenuItems = getRivalMenuItems(t);
   const analyticsMenuItems = getAnalyticsMenuItems(t, user?.userId);
   const betaMenuItems = getBetaMenuItems(t);
@@ -80,9 +76,9 @@ const SidebarContent = ({
           <Link href="/support">
             <Flex w="full" align="center" gap={3}>
               <Box as={HeartHandshake} h={5} w={5} shrink={0} />
-              <span className={labelCn} style={labelStyle}>
+              <SidebarLabel expanded={expanded}>
                 {t("nav.support")}
-              </span>
+              </SidebarLabel>
             </Flex>
           </Link>
         </Button>
@@ -253,9 +249,9 @@ const SidebarContent = ({
                 ) : (
                   <Box as={PanelLeftOpen} h={5} w={5} shrink={0} />
                 )}
-                <span className={labelCn} style={labelStyle}>
+                <SidebarLabel expanded={expanded}>
                   {pinned ? t("nav.sidebar.unpin") : t("nav.sidebar.pin")}
-                </span>
+                </SidebarLabel>
               </Flex>
             </Button>
           </Box>
