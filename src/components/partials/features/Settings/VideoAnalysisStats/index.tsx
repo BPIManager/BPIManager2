@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
+import DashCard from "@/components/ui/complex/dash-card";
 
 /** 何を送り、何を送らないか */
 const POINTS = ["what", "why", "not", "where"] as const;
@@ -16,7 +17,7 @@ export default function VideoAnalysisStatsUi() {
   const consent = useStatsConsent();
   // id は、動画分析の画面の「設定で変更」から、この欄へ飛ぶのに使う
   return (
-    <section id="video-analysis-stats" className="mt-4 flex scroll-mt-20 flex-col gap-4 rounded-xl border border-bpim-border bg-bpim-bg p-6">
+    <DashCard as="section" id="video-analysis-stats" className="flex scroll-mt-20 flex-col gap-4 p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2 text-bpim-primary">
@@ -37,6 +38,6 @@ export default function VideoAnalysisStatsUi() {
           <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
         ))}
       </ul>
-    </section>
+    </DashCard>
   );
 }

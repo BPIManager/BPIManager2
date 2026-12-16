@@ -19,6 +19,7 @@ import SavedComparisonsActions from "@/components/partials/features/Analytics/Sa
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const EmptyState = ({ onOpen }: { onOpen: () => void }) => {
   const { t } = useTranslation();
@@ -208,7 +209,7 @@ export default function AnalyticsPage() {
                 <SavedComparisonsActions targets={targets} onLoad={pushTargets} />
               </div>
 
-              <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-1 shadow-xl backdrop-blur-md overflow-hidden">
+              <DashCard className="p-1 overflow-hidden">
                 <AnalyticsComparisonTable
                   songs={songs}
                   isLoading={isLoading}
@@ -222,7 +223,7 @@ export default function AnalyticsPage() {
                     targets[0]?.kind === "self-best-excl"
                   }
                 />
-              </div>
+              </DashCard>
             </div>
           )}
         </PageContainer>

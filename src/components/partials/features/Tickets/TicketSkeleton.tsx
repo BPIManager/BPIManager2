@@ -27,7 +27,7 @@ export function SongCardSkeleton() {
 
 export function TicketCardSkeleton() {
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 flex flex-col gap-4 animate-pulse">
+    <DashCard className="flex flex-col gap-4 animate-pulse">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
@@ -43,6 +43,6 @@ export function TicketCardSkeleton() {
           <SongCardSkeleton key={i} />
         ))}
       </div>
-    </div>
+    </DashCard>
   );
 }

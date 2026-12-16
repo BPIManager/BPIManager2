@@ -10,6 +10,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const AnalysisControls = ({
   version,
@@ -28,7 +29,7 @@ const AnalysisControls = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
+    <DashCard className="p-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-2">
           <span className="text-2xs font-black tracking-widest text-bpim-muted uppercase px-1">
@@ -93,7 +94,7 @@ const AnalysisControls = ({
           </RadioGroup>
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

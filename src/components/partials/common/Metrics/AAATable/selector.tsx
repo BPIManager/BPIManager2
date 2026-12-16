@@ -20,6 +20,7 @@ import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function useDistToGoalDraft(
   maxDiffFilter: number | undefined,
@@ -391,7 +392,7 @@ const AAATableFilter = ({
   const row = "flex flex-wrap items-start gap-x-8 gap-y-3";
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-sm backdrop-blur-md">
+    <DashCard className="p-4">
       <div className="flex flex-col gap-4 md:hidden">
         <div className={row}>
           {renderSection("version")}
@@ -421,7 +422,7 @@ const AAATableFilter = ({
           </div>
         ))}
       </div>
-    </div>
+    </DashCard>
   );
 };
 

@@ -14,6 +14,7 @@ import {
 } from "@/hooks/social/useRivalListFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface RivalFilterProps {
   levels: string[];
@@ -40,7 +41,7 @@ const RivalFilter = ({
 }: RivalFilterProps) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 lg:flex-row lg:items-start lg:gap-10">
+    <DashCard className="flex flex-col gap-6 p-4 lg:flex-row lg:items-start lg:gap-10">
       {lists && lists.length > 0 && onChangeListId && (
         <div className="flex flex-col gap-2.5">
           <span className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
@@ -142,7 +143,7 @@ const RivalFilter = ({
           ))}
         </div>
       </div>
-    </div>
+    </DashCard>
   );
 };
 

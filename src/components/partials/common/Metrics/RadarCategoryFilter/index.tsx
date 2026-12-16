@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import type { RadarCategory } from "@/types/stats/radar";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface RadarCategoryFilterProps {
   selectedCategories: Set<RadarCategory>;
@@ -18,7 +19,7 @@ const RadarCategoryFilter = ({
 }: RadarCategoryFilterProps) => {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4">
+    <DashCard className="p-4">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <span className="shrink-0 text-2xs font-black uppercase tracking-widest text-bpim-muted">
           {t("arenaAnalysis.radarCategory")}
@@ -52,7 +53,7 @@ const RadarCategoryFilter = ({
           );
         })}
       </div>
-    </div>
+    </DashCard>
   );
 };
 

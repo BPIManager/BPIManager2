@@ -17,6 +17,7 @@ import type { DisplayMetric } from "@/components/partials/common/Charts/ArenaAve
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -83,7 +84,7 @@ const ArenaAverageFilter = ({
   };
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg/80 p-4 shadow-sm backdrop-blur-md">
+    <DashCard className="p-4">
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div className="flex flex-col gap-2">
@@ -180,7 +181,7 @@ const ArenaAverageFilter = ({
           />
         )}
       </div>
-    </div>
+    </DashCard>
   );
 };
 

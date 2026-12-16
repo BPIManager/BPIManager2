@@ -5,6 +5,7 @@ import UserProfileLayout from "@/components/partials/common/Profile/Layout/layou
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface TendencyShellProps {
   userId: string;
@@ -30,10 +31,10 @@ function TendencyShell({ userId, title, description, children }: TendencyShellPr
   return (
     <UserProfileLayout userId={userId} currentTab="tendency">
       <ProfileMeta title={title} noIndex />
-      <section className="flex flex-col gap-4 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6">
+      <DashCard as="section" className="flex flex-col gap-4 p-4 md:p-6">
         <h1 className="text-sm font-bold text-bpim-text">{title}</h1>
         {children}
-      </section>
+      </DashCard>
     </UserProfileLayout>
   );
 }

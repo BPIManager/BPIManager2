@@ -21,6 +21,7 @@ import BatchTotalBpiCard from "@/components/partials/common/Logs/TotalBPI/ui";
 import LogRank from "@/components/partials/common/Logs/LogRanking";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppTabsList, AppTabsTrigger } from "@/components/ui/complex/tabs";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface Props {
   userId: string | undefined;
@@ -132,7 +133,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      <div className="flex items-center gap-3 rounded-xl border border-bpim-border bg-bpim-bg/60 p-4">
+      <DashCard className="flex items-center gap-3 p-4">
         <ArrowRightLeft className="h-5 w-5 text-bpim-primary shrink-0" />
         <div>
           <p className="text-xs text-bpim-muted font-bold uppercase tracking-wider">
@@ -145,7 +146,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
               getVersionNameFromNumber(data.compareVersion)}
           </p>
         </div>
-      </div>
+      </DashCard>
 
       <Tabs
         value={activeTab}

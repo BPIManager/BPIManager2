@@ -20,6 +20,7 @@ import { WinLossStats } from "@/components/partials/common/WinLossStats";
 import { WinLossStatsSkeleton } from "@/components/partials/common/WinLossStats/skeleton";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function RivalOverviewTab({
   myUserId,
@@ -45,11 +46,11 @@ function RivalOverviewTab({
       <DashBoardFilter />
 
       {isLoading ? (
-        <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-xl backdrop-blur-md">
+        <DashCard className="p-4">
           <WinLossStatsSkeleton />
-        </div>
+        </DashCard>
       ) : winLoss && winLoss.length > 0 ? (
-        <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-xl backdrop-blur-md">
+        <DashCard className="p-4">
           <WinLossStats
             winLossData={winLoss}
             viewerId={myUserId}
@@ -57,7 +58,7 @@ function RivalOverviewTab({
             myName={myName}
             rivalName={rivalName}
           />
-        </div>
+        </DashCard>
       ) : null}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -171,14 +172,14 @@ export default function RivalsUserPage({
       </TabsContent>
 
       <TabsContent value="scores" className="mt-0 outline-none">
-        <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-1 shadow-xl backdrop-blur-md overflow-hidden">
+        <DashCard className="p-1 overflow-hidden">
           <RivalSongsTable
             myUserId={myUserId}
             rivalUserId={rivalUserId}
             version={version}
             rivalName={rivalName}
           />
-        </div>
+        </DashCard>
       </TabsContent>
     </RivalProfileLayout>
   );

@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TicketCardState } from "@/hooks/tickets/useTicketSearch";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { TicketSongResult, TicketSortKey } from "@/types/tickets";
+import DashCard from "@/components/ui/complex/dash-card";
 
 function sortItems(
   items: TicketSongResult[],
@@ -56,7 +57,7 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
   const daysLeft = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 
   return (
-    <div className="rounded-xl border border-bpim-border bg-bpim-bg p-5 flex flex-col gap-4">
+    <DashCard className="flex flex-col gap-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2 flex-wrap">
@@ -132,7 +133,7 @@ function TicketCard({ state, onLoadMore, onSortChange, onOpenChart }: TicketCard
           {isLoadingMore ? t("tickets.loadingMore") : t("tickets.loadMore")}
         </Button>
       )}
-    </div>
+    </DashCard>
   );
 }
 

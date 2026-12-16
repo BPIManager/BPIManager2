@@ -19,6 +19,7 @@ import { useUserListParams } from "@/hooks/users/useUserListParams";
 import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const UserRecommendationList = () => {
   const { t, tFormat } = useTranslation();
@@ -52,7 +53,7 @@ const UserRecommendationList = () => {
       />
       <PageContainer>
         <div className="flex w-full flex-col gap-6">
-          <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 shadow-sm">
+          <DashCard className="p-4">
             <div className="mb-3">
               <VersionSelect
                 version={v}
@@ -113,7 +114,7 @@ const UserRecommendationList = () => {
                 onSearch={(val) => updateParams({ q: val, p: 1 })}
               />
             </div>
-          </div>
+          </DashCard>
 
           <RangeFilterModal
             isOpen={isFilterModalOpen}

@@ -17,6 +17,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useFollowRequests } from "@/hooks/users/useFollowRequests";
 import { useViewPermissions } from "@/hooks/users/useViewPermissions";
 import { useState } from "react";
+import DashCard from "@/components/ui/complex/dash-card";
 
 export default function FollowPage({
   type,
@@ -60,7 +61,7 @@ export default function FollowPage({
 
   return (
     <UserProfileLayout userId={userId} currentTab="">
-      <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md">
+      <DashCard className="p-4 md:p-6">
         <Tabs value={type} onValueChange={handleTabChange} className="w-full">
           <AppTabsGroup
             visual="pill"
@@ -158,7 +159,7 @@ export default function FollowPage({
             )}
           </TabsContent>
         </Tabs>
-      </div>
+      </DashCard>
       <ViewPermissionsModal
         isOpen={isPermissionsOpen}
         onClose={() => setIsPermissionsOpen(false)}

@@ -22,6 +22,7 @@ import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/dash-card";
 
 export const getServerSideProps: GetServerSideProps = async () => {
   return { props: {} };
@@ -111,15 +112,15 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
 
       <TabsContent value="songs" className="mt-0 border-none p-0 outline-none">
         {defaultView === "songs" && (
-          <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-1 shadow-xl backdrop-blur-md overflow-hidden">
+          <DashCard className="p-1 overflow-hidden">
             <SongsTable userId={userId} version={version} />
-          </div>
+          </DashCard>
         )}
       </TabsContent>
 
       <TabsContent value="logs" className="mt-0 border-none p-0 outline-none">
         {defaultView === "logs" && (
-          <div className="rounded-2xl border border-bpim-border bg-bpim-bg/40 p-4 md:p-6 shadow-xl backdrop-blur-md">
+          <DashCard className="p-4 md:p-6">
             <LogFilterSection
               version={version}
               groupedBy={groupedBy}
@@ -133,7 +134,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
                 granularity={granularity}
               />
             </div>
-          </div>
+          </DashCard>
         )}
       </TabsContent>
     </UserProfileLayout>

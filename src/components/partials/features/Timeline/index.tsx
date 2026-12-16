@@ -29,6 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import DashCard from "@/components/ui/complex/dash-card";
 
 const TimelineContainer = () => {
   const { t } = useTranslation();
@@ -71,7 +72,7 @@ const TimelineContainer = () => {
       <PageContainer>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr] items-start">
           <aside className="lg:sticky lg:top-20 z-10">
-            <div className="flex flex-col gap-6 rounded-xl border border-bpim-border bg-bpim-bg/40 p-4 backdrop-blur-sm">
+            <DashCard className="flex flex-col gap-6 p-4">
               <div className="flex flex-col gap-1">
                 <FilterHeader label={t("timeline.version.label")} />
                 <Select value={version} onValueChange={setVersion}>
@@ -155,7 +156,7 @@ const TimelineContainer = () => {
                 }
                 getLabel={(diff: string) => diff[0]}
               />
-            </div>
+            </DashCard>
           </aside>
 
           <div className="flex flex-col gap-4 min-w-0">

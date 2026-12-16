@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { ArrowRightLeft } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import DashCard from "@/components/ui/complex/dash-card";
 
 interface Props {
   userId: string | undefined;
@@ -119,7 +120,7 @@ const LogsList = ({
   if (granularity === "version") {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-12">
-        <div className="rounded-xl border border-bpim-border bg-bpim-bg/40 p-6 text-center max-w-md w-full">
+        <DashCard className="p-6 text-center max-w-md">
           <ArrowRightLeft className="mx-auto mb-3 h-8 w-8 text-bpim-primary" />
           <p className="text-sm text-bpim-muted mb-4">
             {t("logs.versionCompareDesc")}
@@ -129,7 +130,7 @@ const LogsList = ({
               {t("logs.versionCompareBtn")}
             </Link>
           </Button>
-        </div>
+        </DashCard>
       </div>
     );
   }
