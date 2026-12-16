@@ -127,14 +127,14 @@ export const RivalPickList = ({
   const { t } = useTranslation();
 
   return (
-    <Flex direction="col" gap={3}>
+    <Flex flex={1} minH={0} direction="col" gap={3}>
       <SearchField
         value={search}
         onChange={onSearchChange}
         label={t("analytics.searchRivals")}
       />
 
-      <Flex maxH={72} direction="col" gap={2} overflowY="auto" padR="xs">
+      <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
             <Box asChild key={i} h={16} w="full">
@@ -255,7 +255,7 @@ export const SelfVersionPickStep = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
+    <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
       {PAST_VERSIONS.length === 0 ? (
         <Flex
           h={24}
@@ -351,7 +351,7 @@ export const TopRankerAreaStep = ({
   selected: number | null;
   onSelect: (areaId: number) => void;
 }) => (
-  <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
+  <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
     {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
       <OptionButton
         key={areaId}
@@ -377,7 +377,7 @@ export const VersionPickStep = ({
   onSelect: (version: string) => void;
 }) => {
   return (
-    <Flex maxH={80} direction="col" gap={2} overflowY="auto" padR="xs">
+    <Flex flex={1} minH={0} direction="col" gap={2} overflowY="auto" padR="xs">
       {versions.map((v) => (
         <OptionButton
           key={v.num}
