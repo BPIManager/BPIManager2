@@ -144,7 +144,7 @@ const UserMenu = () => {
               >
                 <Flex asChild group align="baseline" gap={1} cursor="pointer">
                   <Link
-                    href={`/users/${user.userId}/following`}
+                    href={`/users/${user.userId}?follows=following`}
                     onClick={close}
                   >
                     <Text
@@ -164,7 +164,7 @@ const UserMenu = () => {
                 </Text>
                 <Flex asChild group align="baseline" gap={1} cursor="pointer">
                   <Link
-                    href={`/users/${user.userId}/followers`}
+                    href={`/users/${user.userId}?follows=followers`}
                     onClick={close}
                   >
                     <Text

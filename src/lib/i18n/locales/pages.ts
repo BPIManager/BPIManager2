@@ -988,24 +988,18 @@ export const pagesTranslations = {
     ko: "이 버전에는 1위 기록이 없습니다",
   },
 
-  // ProfileSideBar
-  "profile.sidebar.currentArenaClass": {
-    ja: "現在のアリーナクラス",
-    en: "Current Arena Class",
-    "zh-TW": "目前競技場等級",
-    ko: "현재 아레나 클래스",
+  // ProfileHeader
+  "profile.sidebar.arenaClass": {
+    ja: "アリーナクラス 現在 / 最高",
+    en: "Arena Class Current / Best",
+    "zh-TW": "競技場等級 目前 / 最高",
+    ko: "아레나 클래스 현재 / 최고",
   },
   "profile.sidebar.totalBpi": {
     ja: "総合BPI",
     en: "Total BPI",
     "zh-TW": "總合 BPI",
     ko: "종합 BPI",
-  },
-  "profile.sidebar.allTimeBest": {
-    ja: "最高クラス",
-    en: "All-Time Best",
-    "zh-TW": "歷史最高等級",
-    ko: "역대 최고 클래스",
   },
   "profile.sidebar.area": {
     ja: "エリア",

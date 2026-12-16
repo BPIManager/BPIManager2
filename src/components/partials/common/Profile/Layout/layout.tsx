@@ -25,13 +25,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 interface UserProfileLayoutProps {
   userId: string;
   currentTab:
-    | "overview"
-    | "songs"
-    | "logs"
-    | "aaaTable"
-    | "topRankers"
-    | "tendency"
-    | "";
+    "overview" | "songs" | "logs" | "aaaTable" | "topRankers" | "tendency" | "";
   children: ReactNode;
 }
 
@@ -55,7 +49,7 @@ const UserProfileLayout = ({
         <Box asChild w="full">
           <Tabs value={currentTab}>
             <Box asChild mx="auto">
-              <AppTabsList visual="card" cols={6}>
+              <AppTabsList visual="underline" cols={6}>
                 {[
                   {
                     value: "overview",
@@ -97,7 +91,7 @@ const UserProfileLayout = ({
                   <AppTabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    visual="card"
+                    visual="underline"
                     icon={tab.icon}
                     href={tab.href}
                     iconOnly

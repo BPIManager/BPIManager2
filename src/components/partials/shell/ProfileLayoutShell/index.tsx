@@ -6,25 +6,24 @@ import { PageContainer } from "@/components/ui/complex/layout/page-header/page-h
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { Lock, UserMinus } from "lucide-react";
 import ModeSwitchBanner from "@/components/partials/common/Rivals/ModeSwitch/ui";
-import ProfileSideBar from "@/components/partials/common/Profile/Sidebar";
+import ProfileHeaderSection from "@/components/partials/common/Profile/Header";
+import ProfileStatsSection from "@/components/partials/common/Profile/Stats";
 import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 
 interface ProfileLayoutShellProps {
   userId: string;
   bannerType: "user" | "rival";
-  /** サイドバーの隣(lg:col-span-3)に描画するタブ本体。profileは`useStaticProfile()`で取得する */
+  /** 見出しの下に描画するタブ本体。profileは`useStaticProfile()`で取得する */
   children: () => ReactNode;
 }
 
 /**
- * 本人・ライバルのプロフィールで共通の「ローディング → 非公開/未発見/エラー → サイドバー＋タブのグリッド」シェル。
- * サイドバー隣のタブ本体のみ children（render prop）で渡す。
+ * 本人・ライバルのプロフィールで共通の「ローディング → 非公開/未発見/エラー → 見出し＋タブ」シェル。
+ * 見出し下のタブ本体のみ children（render prop）で渡す。
  */
 const ProfileLayoutShell = ({
   userId,
@@ -90,6 +89,11 @@ const ProfileLayoutShell = ({
     <FilterProvider>
       <ProfileProvider profile={profile}>
         <DashboardLayout>
+          <ProfileHeaderSection
+            onFollowToggle={toggleFollow}
+            isUpdating={isUpdating}
+            onRelationshipChange={() => mutate()}
+          />
           <PageContainer>
             <Flex direction="col" gap={4}>
               {user && (
@@ -100,17 +104,9 @@ const ProfileLayoutShell = ({
                 />
               )}
 
-              <Grid cols={{ base: 1, lg: 4 }} gap={8}>
-                <Box as="aside" colSpan={{ lg: 1 }}>
-                  <ProfileSideBar
-                    onFollowToggle={toggleFollow}
-                    isUpdating={isUpdating}
-                    onRelationshipChange={() => mutate()}
-                  />
-                </Box>
+              <ProfileStatsSection />
 
-                <Box colSpan={{ lg: 3 }}>{children()}</Box>
-              </Grid>
+              {children()}
             </Flex>
           </PageContainer>
         </DashboardLayout>

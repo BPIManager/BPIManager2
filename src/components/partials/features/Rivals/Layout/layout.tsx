@@ -40,10 +40,10 @@ const RivalProfileLayout = ({
       {() => (
         <Box asChild w="full">
           <Tabs value={currentTab}>
-            <AppTabsList visual="card" cols={3}>
+            <AppTabsList visual="underline" cols={3}>
               <AppTabsTrigger
                 value="overview"
-                visual="card"
+                visual="underline"
                 icon={LayoutDashboard}
                 href={`/rivals/${rivalUserId}`}
                 iconOnly
@@ -52,7 +52,7 @@ const RivalProfileLayout = ({
               </AppTabsTrigger>
               <AppTabsTrigger
                 value="scores"
-                visual="card"
+                visual="underline"
                 icon={Music}
                 href={`/rivals/${rivalUserId}/scores/${version}?${scoreParams}`}
                 iconOnly
@@ -61,7 +61,7 @@ const RivalProfileLayout = ({
               </AppTabsTrigger>
               <AppTabsTrigger
                 value="tendency"
-                visual="card"
+                visual="underline"
                 icon={Target}
                 href={`/rivals/${rivalUserId}/tendency/${version}`}
                 iconOnly

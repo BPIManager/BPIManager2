@@ -50,6 +50,12 @@ const nextConfig: NextConfig = {
         destination: "/users/:userId",
         permanent: true,
       },
+      // フォロー・フォロワー一覧はプロフィール上の面で開く
+      {
+        source: "/users/:userId/:list(following|followers)",
+        destination: "/users/:userId?follows=:list",
+        permanent: true,
+      },
       {
         source: "/user/:userId/:path*",
         destination: "/users/:userId/:path*",
