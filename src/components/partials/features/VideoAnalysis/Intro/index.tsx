@@ -5,7 +5,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import AlphaNotice from "../AlphaNotice";
 import ImportPanel from "../ImportPanel";
 import PrivacyNote from "../StatsConsent";
-import HeroAnimation from "./HeroAnimation";
+import HeroAnimation from "@/components/ui/complex/media/hero-animation/hero-animation";
 import LoopVideo from "./LoopVideo";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";

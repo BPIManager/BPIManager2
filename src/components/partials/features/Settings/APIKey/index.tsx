@@ -3,16 +3,14 @@
 import { useState } from "react";
 import { useApiKey } from "@/hooks/users/useAPIKey";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { Key, Copy, RefreshCw } from "lucide-react";
+import { Key, RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import CopyField from "@/components/ui/complex/form/copy-field/copy-field";
 
 export default function ApiKeyUi() {
   const { keyInfo, generate, isLoading } = useApiKey();
@@ -55,38 +53,27 @@ export default function ApiKeyUi() {
     >
       <Flex w={{ base: "full", md: "auto" }} direction="col" gap={2}>
         <Flex w={{ base: "full", md: 112.5 }} align="center">
-          <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
-            <Input
-              value={rawKey || keyInfo?.key || ""}
-              placeholder={
-                isLoading ? "Loading..." : t("settings.apiKey.notIssued")
-              }
-              readOnly
-            />
-          </Box>
-          {(rawKey || keyInfo?.exists) && (
-            <Box asChild h={9} borderY>
-              <Button
-                shape="square"
-                variant="secondary"
-                onClick={copyToClipboard}
-              >
-                <Box as={Copy} h={4} w={4} />
-              </Button>
-            </Box>
-          )}
-          <Box asChild h={9} roundedL="none" textStyle="strong">
-            <Button disabled={isLoading} onClick={handleGenerateClick}>
-              {isLoading ? (
+          <CopyField
+            value={rawKey || keyInfo?.key || ""}
+            placeholder={
+              isLoading ? "Loading..." : t("settings.apiKey.notIssued")
+            }
+            onCopy={rawKey || keyInfo?.exists ? copyToClipboard : undefined}
+            actionDisabled={isLoading}
+            onAction={handleGenerateClick}
+            action={
+              isLoading ? (
                 <LoadingSpinner size="sm" />
               ) : keyInfo?.exists ? (
-                <Box as={RefreshCw} h={3} w={3} />
+                <>
+                  <RefreshCw aria-hidden />
+                  {t("settings.apiKey.reissue")}
+                </>
               ) : (
                 t("settings.apiKey.issue")
-              )}
-              {keyInfo?.exists && t("settings.apiKey.reissue")}
-            </Button>
-          </Box>
+              )
+            }
+          />
         </Flex>
         {rawKey && (
           <Text as="p" textStyle="label" tone="warning">

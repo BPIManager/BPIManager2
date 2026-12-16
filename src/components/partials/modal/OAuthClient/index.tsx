@@ -4,10 +4,9 @@ import { useState } from "react";
 import { useOAuthClient } from "@/hooks/users/useOAuthClient";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { KeyRound, Copy, RefreshCw, Trash2 } from "lucide-react";
+import { KeyRound, RefreshCw, Trash2 } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -16,6 +15,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import CopyField from "@/components/ui/complex/form/copy-field/copy-field";
 
 const MCP_ENDPOINT_URL = `${SITE_URL}/api/mcp`;
 
@@ -109,23 +109,16 @@ function OAuthClientContent() {
         <Text textStyle="bodyStrong" tone="muted">
           {t("settings.oauthClient.mcpEndpointLabel")}
         </Text>
-        <Flex w={{ base: "full", md: 112.5 }} align="center">
-          <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
-            <Input value={MCP_ENDPOINT_URL} readOnly />
-          </Box>
-          <Box asChild h={9} roundedL="none" borderY borderR>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                copyToClipboard(
-                  MCP_ENDPOINT_URL,
-                  t("settings.oauthClient.copied"),
-                )
-              }
-            >
-              <Box as={Copy} h={4} w={4} />
-            </Button>
-          </Box>
+        <Flex w={{ base: "full", md: 112.5 }}>
+          <CopyField
+            value={MCP_ENDPOINT_URL}
+            onCopy={() =>
+              copyToClipboard(
+                MCP_ENDPOINT_URL,
+                t("settings.oauthClient.copied"),
+              )
+            }
+          />
         </Flex>
       </Flex>
 
@@ -160,31 +153,17 @@ function OAuthClientContent() {
             <Text textStyle="bodyStrong" tone="muted">
               {t("settings.oauthClient.clientIdLabel")}
             </Text>
-            <Flex w={{ base: "full", md: 112.5 }} align="center">
-              <Box
-                asChild
-                h={9}
-                flex={1}
-                roundedR="none"
-                textStyle="body"
-                numeric
-              >
-                <Input value={clientInfo?.clientId ?? ""} readOnly />
-              </Box>
-              <Box asChild h={9} roundedL="none" borderY borderR>
-                <Button
-                  variant="secondary"
-                  onClick={() =>
-                    clientInfo?.clientId &&
-                    copyToClipboard(
-                      clientInfo.clientId,
-                      t("settings.oauthClient.copied"),
-                    )
-                  }
-                >
-                  <Box as={Copy} h={4} w={4} />
-                </Button>
-              </Box>
+            <Flex w={{ base: "full", md: 112.5 }}>
+              <CopyField
+                value={clientInfo?.clientId ?? ""}
+                onCopy={() =>
+                  clientInfo?.clientId &&
+                  copyToClipboard(
+                    clientInfo.clientId,
+                    t("settings.oauthClient.copied"),
+                  )
+                }
+              />
             </Flex>
           </Flex>
 
@@ -192,35 +171,19 @@ function OAuthClientContent() {
             <Text textStyle="bodyStrong" tone="muted">
               {t("settings.oauthClient.clientSecretLabel")}
             </Text>
-            <Flex w={{ base: "full", md: 112.5 }} align="center">
-              <Box
-                asChild
-                h={9}
-                flex={1}
-                roundedR="none"
-                textStyle="body"
-                numeric
-              >
-                <Input
-                  value={issuedSecret || clientInfo?.maskedSecret || ""}
-                  readOnly
-                />
-              </Box>
-              {issuedSecret && (
-                <Box asChild h={9} roundedL="none" borderY borderR>
-                  <Button
-                    variant="secondary"
-                    onClick={() =>
-                      copyToClipboard(
-                        issuedSecret,
-                        t("settings.oauthClient.copied"),
-                      )
-                    }
-                  >
-                    <Box as={Copy} h={4} w={4} />
-                  </Button>
-                </Box>
-              )}
+            <Flex w={{ base: "full", md: 112.5 }}>
+              <CopyField
+                value={issuedSecret || clientInfo?.maskedSecret || ""}
+                onCopy={
+                  issuedSecret
+                    ? () =>
+                        copyToClipboard(
+                          issuedSecret,
+                          t("settings.oauthClient.copied"),
+                        )
+                    : undefined
+                }
+              />
             </Flex>
             {issuedSecret && (
               <Text as="p" textStyle="label" tone="warning">

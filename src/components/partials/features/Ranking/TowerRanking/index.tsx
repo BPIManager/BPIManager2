@@ -24,6 +24,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 const ITEM_SIZE = 58;
 
@@ -282,21 +283,8 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
 
         <Flex flex={1} align="center" justify="center">
           {period === "day" ? (
-            <Box
-              asChild
-              w="full"
-              rounded="md"
-              border
-              borderColor="bpim-border"
-              bg="bpim-surface-2/40"
-              padX="sm"
-              padY="xs"
-              textAlign="center"
-              textStyle="bodyStrong"
-              tone="default"
-              _focus={{ outline: "none", ring: 1, ringColor: "bpim-primary" }}
-            >
-              <input
+            <Box asChild w="full">
+              <NativeInput
                 type="date"
                 value={selectedDate}
                 max={today}

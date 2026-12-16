@@ -21,6 +21,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 interface RivalFilterProps {
   levels: string[];
@@ -146,15 +147,13 @@ const RivalFilter = ({
           <Flex wrap="wrap" gap={4}>
             {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
               <Flex key={key} align="center" gap={2}>
-                <Box asChild accent="bpim-primary">
-                  <input
-                    type="radio"
-                    id={`sort-${key}`}
-                    name="rivalSort"
-                    checked={sortOrder === key}
-                    onChange={() => onChangeSortOrder(key)}
-                  />
-                </Box>
+                <NativeInput
+                  type="radio"
+                  id={`sort-${key}`}
+                  name="rivalSort"
+                  checked={sortOrder === key}
+                  onChange={() => onChangeSortOrder(key)}
+                />
                 <Box
                   asChild
                   textStyle="bodyStrong"

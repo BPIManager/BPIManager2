@@ -28,6 +28,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 type Props = {
   file: File;
@@ -274,16 +275,14 @@ export default function FrameTuner({
               >
                 <ChevronLeft aria-hidden />
               </Button>
-              <Box asChild w="full" accent="bpim-primary">
-                <input
-                  type="range"
-                  min={range.from}
-                  max={range.to}
-                  step={50}
-                  value={time}
-                  onChange={(e) => setTime(Number(e.target.value))}
-                />
-              </Box>
+              <NativeInput
+                type="range"
+                min={range.from}
+                max={range.to}
+                step={50}
+                value={time}
+                onChange={(e) => setTime(Number(e.target.value))}
+              />
               <Button
                 variant="ghost"
                 size="icon-sm"

@@ -17,6 +17,8 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
+import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
 
 const MARKS: (keyof MarkFilter)[] = ["miss", "good", "great", "timing"];
 const LAYERS: (keyof Layers)[] = [
@@ -66,7 +68,7 @@ function Toggle({
         disabled={disabled}
         onCheckedChange={onChange}
       />
-      <Box asChild textStyle="body" _ariaDisabled={{ opacity: 50 }}>
+      <Box asChild textStyle="body">
         <Label htmlFor={id} aria-disabled={disabled}>
           {label}
         </Label>
@@ -147,19 +149,17 @@ export default function ExportPanelView({
             <Text w={16} shrink={0} tone="muted">
               {t("videoAnalysis.export.claps.volume")}
             </Text>
-            <Box asChild w="full" accent="bpim-primary">
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={options.clapVolume}
-                disabled={!options.claps}
-                onChange={(e) =>
-                  onOptions({ ...options, clapVolume: Number(e.target.value) })
-                }
-              />
-            </Box>
+            <NativeInput
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={options.clapVolume}
+              disabled={!options.claps}
+              onChange={(e) =>
+                onOptions({ ...options, clapVolume: Number(e.target.value) })
+              }
+            />
             <Text w={10} textAlign="right" numeric>
               {Math.round(options.clapVolume * 100)}
             </Text>
@@ -168,19 +168,8 @@ export default function ExportPanelView({
             <Text w={16} shrink={0} tone="muted">
               {t("videoAnalysis.export.claps.offset")}
             </Text>
-            <Box
-              asChild
-              h={8}
-              w={24}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              padX="sm"
-              textStyle="body"
-              numeric
-            >
-              <input
+            <Box asChild w={24}>
+              <NativeInput
                 type="number"
                 step={5}
                 value={options.clapOffsetMs}
@@ -222,57 +211,35 @@ export default function ExportPanelView({
           />
           <Flex as="label" align="center" gap={2} textStyle="body">
             <Text tone="muted">{t("videoAnalysis.export.clips.pad")}</Text>
-            <Box
-              asChild
-              h={8}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              padX="sm"
-              textStyle="body"
+            <NativeSelect
+              value={clip.padMs}
+              onChange={(e) =>
+                onClip({ ...clip, padMs: Number(e.target.value) })
+              }
             >
-              <select
-                value={clip.padMs}
-                onChange={(e) =>
-                  onClip({ ...clip, padMs: Number(e.target.value) })
-                }
-              >
-                {[1000, 1500, 2000].map((v) => (
-                  <option key={v} value={v}>
-                    {tFormat("videoAnalysis.export.clips.padValue", {
-                      n: v / 1000,
-                    })}
-                  </option>
-                ))}
-              </select>
-            </Box>
+              {[1000, 1500, 2000].map((v) => (
+                <option key={v} value={v}>
+                  {tFormat("videoAnalysis.export.clips.padValue", {
+                    n: v / 1000,
+                  })}
+                </option>
+              ))}
+            </NativeSelect>
           </Flex>
           <Flex as="label" align="center" gap={2} textStyle="body">
             <Text tone="muted">{t("videoAnalysis.export.clips.rate")}</Text>
-            <Box
-              asChild
-              h={8}
-              rounded="lg"
-              border
-              borderColor="bpim-border"
-              bg="bpim-bg"
-              padX="sm"
-              textStyle="body"
+            <NativeSelect
+              value={clip.rate}
+              onChange={(e) =>
+                onClip({ ...clip, rate: Number(e.target.value) })
+              }
             >
-              <select
-                value={clip.rate}
-                onChange={(e) =>
-                  onClip({ ...clip, rate: Number(e.target.value) })
-                }
-              >
-                {[0.5, 0.75, 1].map((v) => (
-                  <option key={v} value={v}>
-                    {tFormat("videoAnalysis.export.clips.rateValue", { n: v })}
-                  </option>
-                ))}
-              </select>
-            </Box>
+              {[0.5, 0.75, 1].map((v) => (
+                <option key={v} value={v}>
+                  {tFormat("videoAnalysis.export.clips.rateValue", { n: v })}
+                </option>
+              ))}
+            </NativeSelect>
           </Flex>
         </Flex>
       </Surface>
@@ -308,9 +275,9 @@ export default function ExportPanelView({
 
       {state.status === "done" && (
         <Flex direction="col" gap={3}>
-          <Box asChild w="full" rounded="lg" bg="black">
+          <Surface asChild variant="media" w="full">
             <video src={state.url} controls />
-          </Box>
+          </Surface>
           <Box asChild self="start">
             <Button asChild variant="secondary">
               <a href={state.url} download={state.name}>

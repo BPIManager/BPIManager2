@@ -25,6 +25,8 @@ const VARIANT = {
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
   divided: "border-b border-bpim-border last:border-b-0",
+  /** 動画・キャンバスを載せる黒い面 */
+  media: "overflow-hidden bg-black",
   success: "border border-bpim-success/30 bg-bpim-success/10",
   warning: "border border-bpim-warning/30 bg-bpim-warning/10",
   danger: "border border-bpim-danger/30 bg-bpim-danger/10",

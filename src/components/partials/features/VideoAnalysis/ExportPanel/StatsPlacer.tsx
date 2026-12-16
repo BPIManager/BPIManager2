@@ -19,6 +19,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 type Props = {
   file: File;
@@ -238,17 +239,15 @@ export default function StatsPlacer({
                 {tFormat("videoAnalysis.export.place.percent", { n: percent })}
               </Text>
             </Flex>
-            <Box asChild w="full" accent="bpim-primary">
-              <input
-                type="range"
-                min={SIZES.min}
-                max={SIZES.max}
-                step={SIZES.step}
-                value={percent}
-                disabled={disabled}
-                onChange={(e) => resize(Number(e.target.value))}
-              />
-            </Box>
+            <NativeInput
+              type="range"
+              min={SIZES.min}
+              max={SIZES.max}
+              step={SIZES.step}
+              value={percent}
+              disabled={disabled}
+              onChange={(e) => resize(Number(e.target.value))}
+            />
           </Flex>
           <Box asChild self="start">
             <Button

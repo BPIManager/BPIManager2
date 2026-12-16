@@ -24,6 +24,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
 
 const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
   const { t } = useTranslation();
@@ -154,32 +155,19 @@ const OfficialArenaHistoryCardUI = ({
             <Skeleton />
           </Box>
         ) : events.length > 0 ? (
-          <Box
-            asChild
-            rounded="md"
-            border
-            borderColor="bpim-border"
-            bg="bpim-surface-2"
-            padX="sm"
-            padY="xs"
-            textStyle="bodyStrong"
-            tone="default"
-            _focus={{ outline: "none" }}
+          <NativeSelect
+            value={selectedIndex}
+            onChange={(e) => onSelectIndex(Number(e.target.value))}
           >
-            <select
-              value={selectedIndex}
-              onChange={(e) => onSelectIndex(Number(e.target.value))}
-            >
-              {events.map((ev, i) => (
-                <option key={ev.round} value={i}>
-                  {t("dashboard.arenaHistory.round").replace(
-                    "{n}",
-                    String(ev.round),
-                  )}
-                </option>
-              ))}
-            </select>
-          </Box>
+            {events.map((ev, i) => (
+              <option key={ev.round} value={i}>
+                {t("dashboard.arenaHistory.round").replace(
+                  "{n}",
+                  String(ev.round),
+                )}
+              </option>
+            ))}
+          </NativeSelect>
         ) : null}
       </Flex>
 

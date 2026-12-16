@@ -16,16 +16,8 @@ const NoDataAlert = () => {
     "https://www.notion.so/BPIM2-32a9989ca87a80829561f4b9618f1d6f";
 
   return (
-    <Box
-      asChild
-      border={2}
-      borderStyle="dashed"
-      borderColor="bpim-primary/30"
-      bg="bpim-primary/5"
-      textAlign="center"
-      _hover={{ borderColor: "bpim-primary/50" }}
-    >
-      <DashCard padding="xl">
+    <Box asChild textAlign="center">
+      <DashCard variant="dashed" padding="xl">
         <Flex gap={3} direction="col" align="center">
           <Swatch
             display="flex"
@@ -82,13 +74,7 @@ const NoDataAlert = () => {
               align="center"
               gap={2}
             >
-              <Box
-                tone="info"
-                transition="transform"
-                _groupHover={{ scale: 110 }}
-              >
-                <Box as={BookOpenText} h={5} w={5} />
-              </Box>
+              <Box as={BookOpenText} h={5} w={5} tone="info" aria-hidden />
               <Text textStyle="heading" tone="default">
                 {t("dashboard.noData.docs")}
               </Text>
@@ -114,24 +100,18 @@ const ActionLink = ({
   title: string;
   description: string;
 }) => (
-  <Flex
+  <Surface
     asChild
-    group
+    variant="inset"
+    padding="lg"
+    interactive
+    display="flex"
     direction="col"
     align="center"
     gap={2}
-    rounded="xl"
-    border
-    borderColor="bpim-border"
-    bg="bpim-surface-2/40"
-    pad="lg"
-    transition="all"
-    _hover={{ bg: "bpim-surface-2", ring: 2, ringColor: "bpim-primary/50" }}
   >
     <NextLink href={href}>
-      <Box tone="primary" transition="transform" _groupHover={{ scale: 110 }}>
-        {icon}
-      </Box>
+      <Box tone="primary">{icon}</Box>
       <Text textStyle="heading" tone="default">
         {title}
       </Text>
@@ -139,7 +119,7 @@ const ActionLink = ({
         {description}
       </Text>
     </NextLink>
-  </Flex>
+  </Surface>
 );
 
 export default NoDataAlert;

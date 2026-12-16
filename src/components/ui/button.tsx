@@ -22,6 +22,9 @@ const buttonVariants = cva(
         success: "bg-bpim-success text-bpim-bg hover:bg-bpim-success/80",
         /** 主色の枠と薄い塗り。触れると塗りつぶす（取り込み手順の中の操作等） */
         soft: "border-bpim-primary bg-bpim-primary/10 font-bold text-bpim-primary hover:bg-bpim-primary hover:text-bpim-bg",
+        /** 動画・画像の上に重ねて置くボタン */
+        overlay:
+          "border-bpim-border bg-bpim-overlay/80 text-bpim-text backdrop-blur-md hover:bg-bpim-overlay active:bg-bpim-surface-2",
         /** 削除・解除のアイコンボタン。触れたときだけ危険色になる */
         ghostDanger:
           "text-bpim-muted hover:bg-bpim-danger/10 hover:text-bpim-danger",

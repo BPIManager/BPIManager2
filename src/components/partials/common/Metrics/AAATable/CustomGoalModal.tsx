@@ -18,6 +18,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 const MODAL_RANKS = [
   { label: "MAX", ratio: 1 },
@@ -111,15 +112,13 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
               align="center"
               gap={3}
             >
-              <Box asChild accent="bpim-primary">
-                <input
-                  type="radio"
-                  name="custom-goal"
-                  value={rank.label}
-                  checked={isSelected}
-                  onChange={() => setSelection(rank.label as Selection)}
-                />
-              </Box>
+              <NativeInput
+                type="radio"
+                name="custom-goal"
+                value={rank.label}
+                checked={isSelected}
+                onChange={() => setSelection(rank.label as Selection)}
+              />
               <Text w={12} textStyle="heading" tone="default">
                 {rank.label}
               </Text>
@@ -183,15 +182,13 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
           align="center"
           gap={3}
         >
-          <Box asChild accent="bpim-primary">
-            <input
-              type="radio"
-              name="custom-goal"
-              value="percentage"
-              checked={selection === "percentage"}
-              onChange={() => setSelection("percentage")}
-            />
-          </Box>
+          <NativeInput
+            type="radio"
+            name="custom-goal"
+            value="percentage"
+            checked={selection === "percentage"}
+            onChange={() => setSelection("percentage")}
+          />
           <Text flex={1} textStyle="heading" tone="default">
             スコアレート
           </Text>

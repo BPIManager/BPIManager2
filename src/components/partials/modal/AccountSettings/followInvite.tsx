@@ -3,16 +3,14 @@
 import { useState } from "react";
 import { useFollowInvite } from "@/hooks/users/useFollowInvite";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { Copy, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import CopyField from "@/components/ui/complex/form/copy-field/copy-field";
 
 /**
  * 非公開設定中のみ表示する、フォロー招待URLの発行・再発行セクション。プロフィール公開トグルの直下に置き、表示可否は呼び出し元が判断する。
@@ -65,46 +63,28 @@ export default function FollowInviteSection() {
         </Text>
       </Flex>
 
-      <Flex align="center">
-        <Box asChild h={9} flex={1} roundedR="none" textStyle="body" numeric>
-          <Input
-            value={inviteUrl}
-            placeholder={
-              isLoading ? "Loading..." : t("settings.followInvite.notIssued")
-            }
-            readOnly
-          />
-        </Box>
-        {token && (
-          <Box asChild h={9} borderY>
-            <Button
-              shape="square"
-              type="button"
-              variant="secondary"
-              aria-label={t("settings.followInvite.copy")}
-              onClick={copyToClipboard}
-            >
-              <Box as={Copy} h={4} w={4} />
-            </Button>
-          </Box>
-        )}
-        <Box asChild h={9} shrink={0} roundedL="none" textStyle="bodyStrong">
-          <Button
-            type="button"
-            disabled={isLoading}
-            onClick={handleGenerateClick}
-          >
-            {isLoading ? (
-              <LoadingSpinner size="sm" />
-            ) : token ? (
-              <Box as={RefreshCw} h={3} w={3} />
-            ) : (
-              t("settings.followInvite.issue")
-            )}
-            {token && t("settings.followInvite.reissue")}
-          </Button>
-        </Box>
-      </Flex>
+      <CopyField
+        value={inviteUrl}
+        placeholder={
+          isLoading ? "Loading..." : t("settings.followInvite.notIssued")
+        }
+        onCopy={token ? copyToClipboard : undefined}
+        copyLabel={t("settings.followInvite.copy")}
+        actionDisabled={isLoading}
+        onAction={handleGenerateClick}
+        action={
+          isLoading ? (
+            <LoadingSpinner size="sm" />
+          ) : token ? (
+            <>
+              <RefreshCw aria-hidden />
+              {t("settings.followInvite.reissue")}
+            </>
+          ) : (
+            t("settings.followInvite.issue")
+          )
+        }
+      />
 
       <ActionConfirmDialog
         isOpen={isConfirmOpen}

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Grid from "@/components/ui/complex/layout/box/grid";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {
@@ -83,42 +83,26 @@ export default function LoopVideo({
           aria-label={label}
         />
       </Box>
-      <Grid
-        as="button"
-        type="button"
-        onClick={() => setChoice(wantPlay ? "pause" : "play")}
-        aria-label={
-          wantPlay
-            ? t("videoAnalysis.intro.pause")
-            : t("videoAnalysis.intro.play")
-        }
-        position="absolute"
-        right={2}
-        bottom={2}
-        h={8}
-        w={8}
-        placeItems="center"
-        rounded="full"
-        border
-        borderColor="bpim-border"
-        bg="bpim-overlay/80"
-        tone="default"
-        backdropBlur="md"
-        transition="colors"
-        _hover={{ bg: "bpim-overlay" }}
-        _active={{ bg: "bpim-surface-2" }}
-        _focusVisible={{
-          outline: 2,
-          outlineOffset: 2,
-          outlineColor: "bpim-primary",
-        }}
-      >
-        {wantPlay ? (
-          <Box as={Pause} h={3.5} w={3.5} aria-hidden />
-        ) : (
-          <Box as={Play} h={3.5} w={3.5} aria-hidden />
-        )}
-      </Grid>
+      <Box asChild position="absolute" right={2} bottom={2}>
+        <Button
+          type="button"
+          variant="overlay"
+          size="icon"
+          shape="pill"
+          onClick={() => setChoice(wantPlay ? "pause" : "play")}
+          aria-label={
+            wantPlay
+              ? t("videoAnalysis.intro.pause")
+              : t("videoAnalysis.intro.play")
+          }
+        >
+          {wantPlay ? (
+            <Box as={Pause} h={3.5} w={3.5} aria-hidden />
+          ) : (
+            <Box as={Play} h={3.5} w={3.5} aria-hidden />
+          )}
+        </Button>
+      </Box>
     </Surface>
   );
 }
