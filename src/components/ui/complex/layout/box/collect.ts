@@ -39,9 +39,17 @@ export function collectBoxClasses(root: string): CollectResult {
   const checker = program.getTypeChecker();
   const classes = new Set<string>();
   const errors: string[] = [];
-  const boxFiles = ["box.tsx", "flex.tsx", "grid.tsx", "text.tsx"].map((f) =>
-    path.join(root, "src/components/ui/complex/layout/box", f),
-  );
+  // Box の props をそのまま Box へ渡す部品も、同じように集める
+  const boxFiles = [
+    ...["box.tsx", "flex.tsx", "grid.tsx", "text.tsx"].map(
+      (f) => `layout/box/${f}`,
+    ),
+    "data/swatch/swatch.tsx",
+    "layout/surface/surface.tsx",
+    "feedback/inline-spinner/inline-spinner.tsx",
+    "form/drop-zone/drop-zone.tsx",
+    "navigation/text-link/text-link.tsx",
+  ].map((f) => path.join(root, "src/components/ui/complex", f));
 
   const where = (node: ts.Node) => {
     const sf = node.getSourceFile();
