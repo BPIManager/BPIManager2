@@ -1,4 +1,4 @@
-﻿import { LucideIcon } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -15,40 +15,30 @@ export const PageHeader = ({
   icon: Icon,
   rightElement,
 }: PageHeaderProps) => (
-  <header className="relative mb-6 overflow-hidden border-b border-bpim-border bg-bpim-bg px-4 pt-8 pb-6 md:pt-12 md:pb-8">
-    <div
-      className="pointer-events-none absolute -top-[20%] -left-[10%] h-[150%] w-[40%] bg-bpim-primary-dim/15 blur-[120px]"
-      aria-hidden="true"
-    />
-
-    <div className="mx-auto max-w-7xl">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="flex flex-1 flex-col gap-2">
-          <div className="flex items-center gap-3">
-            {Icon && (
-              <div className="flex items-center justify-center rounded-lg border border-bpim-border bg-bpim-primary-dim p-2">
-                <Icon className="h-6 w-6 text-bpim-primary" />
-              </div>
-            )}
-            <h1 className="text-3xl font-bold tracking-tight text-bpim-text leading-[1.1] md:text-4xl">
-              {title}
-            </h1>
-          </div>
-
-          {description && (
-            <p
-              className={cn(
-                "hidden text-base font-bold text-bpim-text/60 sm:block max-w-2xl",
-                Icon ? "sm:pl-13" : "pl-0",
-              )}
-            >
-              {description}
-            </p>
+  <header className="mb-2 border-b border-bpim-border bg-bpim-bg">
+    <div className="mx-auto flex w-full max-w-480 flex-col items-start justify-between gap-3 px-3 pt-6 pb-4 sm:flex-row sm:items-end md:px-8 md:pt-8 md:pb-5 lg:px-16">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex items-center gap-2">
+          {Icon && (
+            <Icon className="h-5 w-5 shrink-0 text-bpim-primary" aria-hidden />
           )}
+          <h1 className="text-xl font-black text-bpim-text md:text-2xl">
+            {title}
+          </h1>
         </div>
-
-        {rightElement && <div className="pb-1">{rightElement}</div>}
+        {description && (
+          <p
+            className={cn(
+              "hidden max-w-2xl text-xs text-bpim-muted sm:block",
+              Icon && "pl-7",
+            )}
+          >
+            {description}
+          </p>
+        )}
       </div>
+
+      {rightElement && <div className="shrink-0">{rightElement}</div>}
     </div>
   </header>
 );
