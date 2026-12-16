@@ -1,7 +1,16 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Surface from "@/components/ui/complex/layout/surface/surface";
+import DisclosureChevron from "@/components/ui/complex/navigation/disclosure-chevron/disclosure-chevron";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import {
   TOP_RANKER_VERSIONS,
   getTopRankerAreaName,
@@ -179,212 +188,141 @@ const SummaryTable = ({
 
         <Box overflowX="clip">
           <Box asChild w="full" textStyle="lead">
-            <table>
-              <thead>
-                <Box asChild rule="bottom" textStyle="body" tone="muted">
-                  <tr>
-                    <Box
-                      asChild
-                      padY="sm"
-                      padR="md"
-                      textAlign="left"
-                      textStyle="strong"
-                    >
-                      <th>{t("topRankers.summary.area")}</th>
+            <Table>
+              <TableHeader>
+                <Box asChild textStyle="body" tone="muted">
+                  <TableRow>
+                    <Box asChild textAlign="left" textStyle="strong">
+                      <TableHead>{t("topRankers.summary.area")}</TableHead>
                     </Box>
-                    <Box
-                      asChild
-                      padY="sm"
-                      padR="md"
-                      textAlign="right"
-                      textStyle="strong"
-                    >
-                      <th>{t("topRankers.summary.total")}</th>
+                    <Box asChild textAlign="right" textStyle="strong">
+                      <TableHead>{t("topRankers.summary.total")}</TableHead>
                     </Box>
-                    <Box asChild padY="sm" textAlign="right" textStyle="strong">
-                      <th>{t("topRankers.summary.bestVersion")}</th>
+                    <Box asChild textAlign="right" textStyle="strong">
+                      <TableHead>
+                        {t("topRankers.summary.bestVersion")}
+                      </TableHead>
                     </Box>
                     <Box asChild w={6}>
-                      <th />
+                      <TableHead />
                     </Box>
-                  </tr>
+                  </TableRow>
                 </Box>
-              </thead>
-              <tbody>
+              </TableHeader>
+              <TableBody>
                 {rows.map((row) => {
                   const isOpen = openAreaId === row.areaId;
                   return (
                     <Fragment key={row.areaId}>
-                      <Box
-                        asChild
-                        cursor="pointer"
-                        borderB
-                        borderColor="bpim-border/50"
-                        transition="colors"
-                        duration={200}
-                        _hover={{ bg: "bpim-overlay" }}
-                      >
-                        <tr
+                      <Box asChild cursor="pointer">
+                        <TableRow
                           {...clickableProps(() =>
                             setOpenAreaId(isOpen ? null : row.areaId),
                           )}
                           aria-expanded={isOpen}
                         >
-                          <Box
-                            asChild
-                            padY="sm"
-                            padR="md"
-                            textStyle="strong"
-                            tone="default"
-                          >
-                            <td>{getTopRankerAreaName(row.areaId)}</td>
+                          <Box asChild textStyle="strong" tone="default">
+                            <TableCell>
+                              {getTopRankerAreaName(row.areaId)}
+                            </TableCell>
                           </Box>
-                          <Box asChild padY="sm" padR="md">
-                            <td>
-                              <Flex
-                                align="center"
-                                justify="end"
-                                gap={2}
-                                numeric
+                          <TableCell>
+                            <Flex align="center" justify="end" gap={2} numeric>
+                              <Box
+                                asChild
+                                display={{ base: "hidden", sm: "block" }}
+                                w={24}
                               >
-                                <Box
-                                  asChild
-                                  display={{ base: "hidden", sm: "block" }}
-                                  w={24}
-                                >
-                                  <BreakdownBar
-                                    breakdown={row.breakdown}
-                                    mode={mode}
-                                    ratio={row.total / max}
-                                    unit={unit}
-                                  />
-                                </Box>
-                                <Text
-                                  minW={12}
-                                  textAlign="right"
-                                  tone="default"
-                                >
-                                  {row.total}
-                                  {unit}
-                                </Text>
-                              </Flex>
-                            </td>
-                          </Box>
-                          <Box
-                            asChild
-                            padY="sm"
-                            textAlign="right"
-                            numeric
-                            tone="default"
-                          >
-                            <td>
+                                <BreakdownBar
+                                  breakdown={row.breakdown}
+                                  mode={mode}
+                                  ratio={row.total / max}
+                                  unit={unit}
+                                />
+                              </Box>
+                              <Text minW={12} textAlign="right" tone="default">
+                                {row.total}
+                                {unit}
+                              </Text>
+                            </Flex>
+                          </TableCell>
+                          <Box asChild textAlign="right" numeric tone="default">
+                            <TableCell>
                               IIDX{row.bestVersion}
                               <Text ml={1} tone="muted">
                                 ({row.bestCount}
                                 {unit})
                               </Text>
-                            </td>
+                            </TableCell>
                           </Box>
-                          <Box asChild padY="sm" padL="sm">
-                            <td>
-                              <Box
-                                as={ChevronDown}
-                                h={4}
-                                w={4}
-                                tone="muted"
-                                transition="transform"
-                                duration={200}
-                                rotate={isOpen ? 180 : undefined}
-                              />
-                            </td>
-                          </Box>
-                        </tr>
+                          <TableCell>
+                            <DisclosureChevron open={isOpen} />
+                          </TableCell>
+                        </TableRow>
                       </Box>
                       {isOpen && (
-                        <Box
-                          asChild
-                          borderB
-                          borderColor="bpim-border/50"
-                          bg="bpim-surface"
-                        >
-                          <tr>
-                            <Box asChild pad="md">
-                              <td colSpan={4}>
-                                <Flex direction="col" gap={2}>
-                                  {TOP_RANKER_VERSIONS.map((v) => {
-                                    const count = row.byVersion[v] ?? 0;
-                                    const isCurrent =
-                                      v === currentVersion &&
-                                      row.areaId === currentAreaId;
-                                    return (
-                                      <Flex
-                                        key={v}
-                                        {...clickableProps(() =>
-                                          onSelectVersion(v, row.areaId),
-                                        )}
-                                        aria-current={isCurrent}
-                                        cursor="pointer"
-                                        align="center"
-                                        gap={3}
-                                        rounded="lg"
-                                        border
-                                        borderColor={
-                                          isCurrent
-                                            ? "bpim-primary"
-                                            : "transparent"
+                        <TableRow>
+                          <TableCell colSpan={4}>
+                            <Flex direction="col" gap={2}>
+                              {TOP_RANKER_VERSIONS.map((v) => {
+                                const count = row.byVersion[v] ?? 0;
+                                const isCurrent =
+                                  v === currentVersion &&
+                                  row.areaId === currentAreaId;
+                                return (
+                                  <Surface
+                                    key={v}
+                                    {...clickableProps(() =>
+                                      onSelectVersion(v, row.areaId),
+                                    )}
+                                    aria-current={isCurrent}
+                                    variant="ghost"
+                                    interactive
+                                    selected={isCurrent}
+                                    padding="sm"
+                                    display="flex"
+                                    cursor="pointer"
+                                    align="center"
+                                    gap={3}
+                                    numeric
+                                  >
+                                    <Text w={8} textStyle="body" tone="muted">
+                                      v{v}
+                                    </Text>
+                                    <Box asChild flex={1}>
+                                      <BreakdownBar
+                                        breakdown={
+                                          row.breakdownByVersion[v] ?? {
+                                            byLevel: {},
+                                            byDifficulty: {},
+                                          }
                                         }
-                                        pad="sm"
-                                        numeric
-                                        transition="colors"
-                                        duration={200}
-                                        bg={
-                                          isCurrent ? "bpim-bg/40" : undefined
-                                        }
-                                        _hover={{ bg: "bpim-overlay" }}
-                                      >
-                                        <Text
-                                          w={8}
-                                          textStyle="body"
-                                          tone="muted"
-                                        >
-                                          v{v}
-                                        </Text>
-                                        <Box asChild flex={1}>
-                                          <BreakdownBar
-                                            breakdown={
-                                              row.breakdownByVersion[v] ?? {
-                                                byLevel: {},
-                                                byDifficulty: {},
-                                              }
-                                            }
-                                            mode={mode}
-                                            ratio={count / row.bestCount}
-                                            unit={unit}
-                                          />
-                                        </Box>
-                                        <Text
-                                          minW={12}
-                                          textAlign="right"
-                                          textStyle="heading"
-                                          tone="default"
-                                        >
-                                          {count}
-                                          {unit}
-                                        </Text>
-                                      </Flex>
-                                    );
-                                  })}
-                                </Flex>
-                              </td>
-                            </Box>
-                          </tr>
-                        </Box>
+                                        mode={mode}
+                                        ratio={count / row.bestCount}
+                                        unit={unit}
+                                      />
+                                    </Box>
+                                    <Text
+                                      minW={12}
+                                      textAlign="right"
+                                      textStyle="heading"
+                                      tone="default"
+                                    >
+                                      {count}
+                                      {unit}
+                                    </Text>
+                                  </Surface>
+                                );
+                              })}
+                            </Flex>
+                          </TableCell>
+                        </TableRow>
                       )}
                     </Fragment>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </Box>
         </Box>
       </Flex>

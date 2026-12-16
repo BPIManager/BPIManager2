@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import DisclosureChevron from "@/components/ui/complex/navigation/disclosure-chevron/disclosure-chevron";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -26,7 +27,6 @@ import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import RoleBadge from "@/components/partials/common/Badge/UserRole";
 import { useStaticProfile } from "@/contexts/profile/ProfileContext";
 import {
-  ChevronDown,
   ExternalLink,
   Coffee,
   Fish,
@@ -364,14 +364,7 @@ const ProfileSideBar = ({
           >
             <CollapsibleTrigger>
               <span>{t("profile.sidebar.versionHistory")}</span>
-              <Box
-                as={ChevronDown}
-                h={4}
-                w={4}
-                transition="transform"
-                duration={200}
-                rotate={historyOpen ? 180 : undefined}
-              />
+              <DisclosureChevron open={historyOpen} />
             </CollapsibleTrigger>
           </Flex>
           <Box asChild padT="sm">

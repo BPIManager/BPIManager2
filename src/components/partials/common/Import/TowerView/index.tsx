@@ -1,5 +1,6 @@
 import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -170,15 +171,7 @@ const TowerImportView = ({
             >
               {isProcessing ? (
                 <>
-                  <Text
-                    h={4}
-                    w={4}
-                    animate="spin"
-                    rounded="full"
-                    border={2}
-                    borderColor="bpim-border"
-                    borderTColor="white"
-                  />
+                  <InlineSpinner />
                   {processStatus}
                 </>
               ) : (

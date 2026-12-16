@@ -1,5 +1,6 @@
 import { HelpCircle } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import StepList from "@/components/ui/complex/data/step-list/step-list";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -65,11 +66,7 @@ const InstructionSection = () => {
         </Flex>
 
         <Flex direction="col" gap={4}>
-          <Flex as="ul" direction="col" gap={3}>
-            {infinitasSteps.map((item) => (
-              <StepItem key={item.step} step={item.step} text={item.text} />
-            ))}
-          </Flex>
+          <StepList steps={infinitasSteps.map((item) => item.text)} />
 
           <Notice tone="warning">
             <Text as="p" tone="muted">
@@ -81,27 +78,5 @@ const InstructionSection = () => {
     </Flex>
   );
 };
-
-const StepItem = ({ step, text }: { step: number; text: React.ReactNode }) => (
-  <Flex as="li" align="start" gap={3} textStyle="lead" prose tone="default">
-    <Flex
-      as="span"
-      h={5}
-      w={5}
-      shrink={0}
-      align="center"
-      justify="center"
-      rounded="full"
-      bg="bpim-primary"
-      textStyle="label"
-      tone="inverse"
-      shadow="sm"
-      shadowColor="bpim-primary/20"
-    >
-      {step}
-    </Flex>
-    <Box padT="xs">{text}</Box>
-  </Flex>
-);
 
 export default InstructionSection;

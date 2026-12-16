@@ -1,5 +1,13 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import type { TotalBpiVersionStats } from "@/types/siteStats";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
@@ -26,74 +34,55 @@ function TotalBpiVersionStatsTable({
       <CardHeader title={t("siteInfo.versionStats.title")} />
       <Box overflowX="auto">
         <Box asChild w="full" minW="xl" textStyle="body">
-          <table>
-            <thead>
-              <Box asChild rule="bottom" tone="muted">
-                <tr>
-                  <Box asChild pad="sm" textAlign="left" textStyle="strong">
-                    <th>{t("siteInfo.versionStats.version")}</th>
+          <Table>
+            <TableHeader>
+              <Box asChild tone="muted">
+                <TableRow>
+                  <Box asChild textAlign="left" textStyle="strong">
+                    <TableHead>{t("siteInfo.versionStats.version")}</TableHead>
                   </Box>
-                  <Box asChild pad="sm" textAlign="right" textStyle="strong">
-                    <th>{t("siteInfo.versionStats.users")}</th>
+                  <Box asChild textAlign="right" textStyle="strong">
+                    <TableHead>{t("siteInfo.versionStats.users")}</TableHead>
+                  </Box>
+                  {COLUMNS.map((c) => (
+                    <Box asChild key={c} textAlign="right" textStyle="strong">
+                      <TableHead>{t(`siteInfo.versionStats.${c}`)}</TableHead>
+                    </Box>
+                  ))}
+                </TableRow>
+              </Box>
+            </TableHeader>
+            <TableBody>
+              {rows.map((r) => (
+                <TableRow key={r.version}>
+                  <Box asChild textAlign="left" tone="default">
+                    <TableCell>
+                      {VERSION_LABELS.get(r.version) ?? r.version}
+                    </TableCell>
+                  </Box>
+                  <Box asChild textAlign="right" numeric tone="default">
+                    <TableCell>{r.userCount.toLocaleString()}</TableCell>
                   </Box>
                   {COLUMNS.map((c) => (
                     <Box
                       asChild
                       key={c}
-                      pad="sm"
-                      textAlign="right"
-                      textStyle="strong"
-                    >
-                      <th>{t(`siteInfo.versionStats.${c}`)}</th>
-                    </Box>
-                  ))}
-                </tr>
-              </Box>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <Box
-                  asChild
-                  key={r.version}
-                  borderB
-                  borderColor="bpim-border-dim"
-                  _last={{ borderB: 0 }}
-                >
-                  <tr>
-                    <Box asChild pad="sm" textAlign="left" tone="default">
-                      <td>{VERSION_LABELS.get(r.version) ?? r.version}</td>
-                    </Box>
-                    <Box
-                      asChild
-                      pad="sm"
                       textAlign="right"
                       numeric
-                      tone="default"
+                      textStyle={
+                        c === "mean" || c === "median" ? "strong" : undefined
+                      }
+                      tone={
+                        c === "mean" || c === "median" ? "default" : "muted"
+                      }
                     >
-                      <td>{r.userCount.toLocaleString()}</td>
+                      <TableCell>{r[c].toFixed(2)}</TableCell>
                     </Box>
-                    {COLUMNS.map((c) => (
-                      <Box
-                        asChild
-                        key={c}
-                        pad="sm"
-                        textAlign="right"
-                        numeric
-                        textStyle={
-                          c === "mean" || c === "median" ? "strong" : undefined
-                        }
-                        tone={
-                          c === "mean" || c === "median" ? "default" : "muted"
-                        }
-                      >
-                        <td>{r[c].toFixed(2)}</td>
-                      </Box>
-                    ))}
-                  </tr>
-                </Box>
+                  ))}
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Box>
       </Box>
     </DashCard>

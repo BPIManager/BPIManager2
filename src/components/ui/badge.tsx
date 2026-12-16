@@ -24,6 +24,12 @@ const badgeVariants = cva(
         outline:
           "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost: "hover:bg-bpim-overlay hover:text-bpim-text",
+        /** 伸びた・達成した */
+        success: "bg-bpim-success/10 text-bpim-success",
+        /** 下がった・失敗 */
+        danger: "bg-bpim-danger/10 text-bpim-danger",
+        /** 変化なし・補足 */
+        muted: "bg-bpim-overlay text-bpim-muted",
         link: "text-primary underline-offset-4 hover:underline",
       },
     },

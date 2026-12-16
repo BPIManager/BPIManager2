@@ -140,31 +140,15 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
               asChild
               align="center"
               gap={1.5}
-              rounded="full"
               padX="lg"
               padY="xs"
-              borderStyle="none"
               textStyle="bodyStrong"
-              tone={
-                !isImproved && !isUnchanged
-                  ? "danger"
-                  : isUnchanged
-                    ? "muted"
-                    : isImproved
-                      ? "success"
-                      : undefined
-              }
-              bg={
-                !isImproved && !isUnchanged
-                  ? "bpim-danger/10"
-                  : isUnchanged
-                    ? "slate-500/10"
-                    : isImproved
-                      ? "green-500/10"
-                      : undefined
-              }
             >
-              <Badge variant="outline">
+              <Badge
+                variant={
+                  isImproved ? "success" : isUnchanged ? "muted" : "danger"
+                }
+              >
                 {isImproved ? (
                   <TrendingUp size={14} />
                 ) : isUnchanged ? (

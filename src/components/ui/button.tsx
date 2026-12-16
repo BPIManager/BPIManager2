@@ -20,6 +20,8 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         success: "bg-bpim-success text-bpim-bg hover:bg-bpim-success/80",
+        /** 主色の枠と薄い塗り。触れると塗りつぶす（取り込み手順の中の操作等） */
+        soft: "border-bpim-primary bg-bpim-primary/10 font-bold text-bpim-primary hover:bg-bpim-primary hover:text-bpim-bg",
         /** 削除・解除のアイコンボタン。触れたときだけ危険色になる */
         ghostDanger:
           "text-bpim-muted hover:bg-bpim-danger/10 hover:text-bpim-danger",

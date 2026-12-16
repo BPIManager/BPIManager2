@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
@@ -8,6 +8,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import ProviderButton from "@/components/ui/complex/user/provider-button/provider-button";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
@@ -54,41 +55,14 @@ const LoginSection = () => {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   return (
     <Flex direction="col" gap={4} mx="auto" w="full" maxW="sm">
-      <Flex
-        as="button"
+      <ProviderButton
+        brand="google"
+        size="lg"
+        layout="row"
+        icon={<GoogleIcon />}
+        label={t("login.btnGoogle")}
         onClick={() => authActions.signInWithGoogle()}
-        group
-        position="relative"
-        h={14}
-        w="full"
-        align="center"
-        gap={4}
-        overflow="hidden"
-        rounded="xl"
-        bg="white"
-        padX="xl"
-        shadow="lg"
-        transition="all"
-        duration={200}
-        _hover={{ brightness: 95 }}
-        _active={{ scale: "[0.98]" }}
-      >
-        <Box asChild h={5} w={5} shrink={0} tone="muted">
-          <GoogleIcon />
-        </Box>
-        <Text flex={1} textAlign="left" textStyle="heading" tone="muted">
-          {t("login.btnGoogle")}
-        </Text>
-        <Box
-          as={ChevronRight}
-          h={4}
-          w={4}
-          tone="muted"
-          opacity={0}
-          transition="opacity"
-          _groupHover={{ opacity: 100 }}
-        />
-      </Flex>
+      />
 
       <Flex align="center" gap={3}>
         <Box flex={1} rule="top" />
@@ -99,80 +73,24 @@ const LoginSection = () => {
       </Flex>
 
       <Grid cols={2} gap={3}>
-        <Flex
-          as="button"
+        <ProviderButton
+          icon={<XProviderIcon />}
+          label="X"
           onClick={() => authActions.signInWithTwitter()}
-          group
-          h={12}
-          align="center"
-          justify="center"
-          gap={2}
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface"
-          padX="lg"
-          transition="all"
-          duration={200}
-          _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
-          _active={{ scale: "[0.98]" }}
-        >
-          <Box asChild h={4} w={4} tone="default">
-            <XProviderIcon />
-          </Box>
-          <Text textStyle="heading" tone="default">
-            X
-          </Text>
-        </Flex>
-        <Flex
-          as="button"
+        />
+        <ProviderButton
+          brand="line"
+          icon={<LineProviderIcon />}
+          label="LINE"
           onClick={() => authActions.signInWithLINE()}
-          group
-          h={12}
-          align="center"
-          justify="center"
-          gap={2}
-          rounded="xl"
-          border
-          borderColor="[#00B900]/30"
-          bg="[#00B900]/5"
-          padX="lg"
-          transition="all"
-          duration={200}
-          _hover={{ borderColor: "[#00B900]/50", bg: "[#00B900]/10" }}
-          _active={{ scale: "[0.98]" }}
-        >
-          <Box asChild h={4} w={4} tone="success">
-            <LineProviderIcon />
-          </Box>
-          <Text textStyle="strong" tone="success">
-            LINE
-          </Text>
-        </Flex>
-        <Flex
-          as="button"
-          onClick={() => setIsEmailModalOpen(true)}
-          group
-          colSpan={2}
-          h={12}
-          align="center"
-          justify="center"
-          gap={2}
-          rounded="xl"
-          border
-          borderColor="bpim-border"
-          bg="bpim-surface"
-          padX="lg"
-          transition="all"
-          duration={200}
-          _hover={{ borderColor: "white/30", bg: "bpim-overlay" }}
-          _active={{ scale: "[0.98]" }}
-        >
-          <Box as={Mail} h={4} w={4} tone="default" />
-          <Text textStyle="heading" tone="default">
-            {t("login.btnEmail")}
-          </Text>
-        </Flex>
+        />
+        <Box colSpan={2}>
+          <ProviderButton
+            icon={<Mail />}
+            label={t("login.btnEmail")}
+            onClick={() => setIsEmailModalOpen(true)}
+          />
+        </Box>
       </Grid>
 
       <EmailLoginModal

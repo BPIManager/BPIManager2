@@ -1,5 +1,13 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import dayjs from "@/lib/dayjs";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import type { IidxTowerEntry } from "@/hooks/iidxTower/useIidxTower";
@@ -24,6 +32,7 @@ import {
 import type { Formatter } from "recharts/types/component/DefaultTooltipContent";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -170,61 +179,40 @@ const IidxTowerCard = ({
 
   if (!processedData) {
     return (
-      <Box
-        asChild
-        border={2}
-        borderStyle="dashed"
-        borderColor="bpim-primary/30"
-        bg="bpim-primary/5"
-        textAlign="center"
-        _hover={{ borderColor: "bpim-primary/50" }}
-      >
-        <DashCard padding="lg">
-          <Flex gap={4} direction="col" align="center">
-            <Swatch
-              display="flex"
-              paint="primarySoft"
-              position="relative"
-              h={14}
-              w={14}
-              align="center"
-              justify="center"
-              overflow="hidden"
-            >
-              <LordiconAnimation
-                src="/lottie/ghost.json"
-                trigger="loop"
-                size={36}
-              />
-            </Swatch>
-            <Text as="h3" textStyle="title" tone="default">
-              {t("dashboard.iidxTower.noData")}
-            </Text>
-            <Text as="p" maxW="full" textStyle="body" prose tone="muted">
-              {t("dashboard.iidxTower.noDataDesc")}
-            </Text>
-            {showImportAlert && (
-              <Flex
-                asChild
-                align="center"
-                gap={2}
-                rounded="lg"
-                bg="bpim-primary/10"
-                pad="sm"
-                textStyle="bodyStrong"
-                tone="primary"
-                transition="all"
-                _hover={{ bg: "bpim-primary/20" }}
-              >
-                <Link href="/import?tab=tower">
-                  <Box as={Import} h={4} w={4} />
-                  {t("dashboard.iidxTower.import")}
-                </Link>
-              </Flex>
-            )}
-          </Flex>
-        </DashCard>
-      </Box>
+      <DashCard padding="lg" variant="dashed">
+        <Flex gap={4} direction="col" align="center">
+          <Swatch
+            display="flex"
+            paint="primarySoft"
+            position="relative"
+            h={14}
+            w={14}
+            align="center"
+            justify="center"
+            overflow="hidden"
+          >
+            <LordiconAnimation
+              src="/lottie/ghost.json"
+              trigger="loop"
+              size={36}
+            />
+          </Swatch>
+          <Text as="h3" textStyle="title" tone="default">
+            {t("dashboard.iidxTower.noData")}
+          </Text>
+          <Text as="p" maxW="full" textStyle="body" prose tone="muted">
+            {t("dashboard.iidxTower.noDataDesc")}
+          </Text>
+          {showImportAlert && (
+            <Button variant="soft" asChild>
+              <Link href="/import?tab=tower">
+                <Box as={Import} h={4} w={4} />
+                {t("dashboard.iidxTower.import")}
+              </Link>
+            </Button>
+          )}
+        </Flex>
+      </DashCard>
     );
   }
 
@@ -379,162 +367,126 @@ const IidxTowerCard = ({
       )}
 
       <Flex align="center" justify="end">
-        <Flex
-          as="button"
+        <Button
+          variant="ghost"
+          size="xs"
+          shape="pill"
           onClick={() => setIsExpanded(!isExpanded)}
-          align="center"
-          gap={1}
-          rounded="full"
-          padX="md"
-          padY="xs"
-          textStyle="caption"
-          tone="default"
-          transition="all"
-          _hover={{ brightness: 110 }}
         >
           {isExpanded
             ? t("dashboard.iidxTower.hideDetail")
             : t("dashboard.iidxTower.showRanking")}
           {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-        </Flex>
+        </Button>
       </Flex>
 
       {isExpanded && (
         <Surface variant="outline" overflow="hidden">
           <Box asChild w="full" textAlign="left" textStyle="body">
-            <table>
+            <Table>
               <Box asChild textStyle="caption" tone="subtle">
-                <thead>
-                  <tr>
-                    <Box asChild padX="md" padY="sm">
-                      <th>{t("dashboard.iidxTower.date")}</th>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("dashboard.iidxTower.date")}</TableHead>
+                    <Box asChild textAlign="right">
+                      <TableHead>{t("dashboard.iidxTower.keyRank")}</TableHead>
                     </Box>
-                    <Box asChild padX="md" padY="sm" textAlign="right">
-                      <th>{t("dashboard.iidxTower.keyRank")}</th>
+                    <Box asChild textAlign="right">
+                      <TableHead>
+                        {t("dashboard.iidxTower.scratchRank")}
+                      </TableHead>
                     </Box>
-                    <Box asChild padX="md" padY="sm" textAlign="right">
-                      <th>{t("dashboard.iidxTower.scratchRank")}</th>
-                    </Box>
-                  </tr>
-                </thead>
+                  </TableRow>
+                </TableHeader>
               </Box>
-              <Box asChild rule="betweenY">
-                <tbody>
-                  {[...filtered].reverse().map((day) => (
-                    <Box
-                      asChild
-                      key={day.playDate}
-                      transition="colors"
-                      _hover={{ bg: "white/5" }}
-                    >
-                      <tr>
-                        <Box asChild padX="md" padY="sm" numeric tone="muted">
-                          <td>{dayjs(day.playDate).format("MM/DD")}</td>
-                        </Box>
+              <TableBody>
+                {[...filtered].reverse().map((day) => (
+                  <Box asChild key={day.playDate}>
+                    <TableRow>
+                      <Box asChild numeric tone="muted">
+                        <TableCell>
+                          {dayjs(day.playDate).format("MM/DD")}
+                        </TableCell>
+                      </Box>
 
-                        <Box asChild padX="md" padY="sm" textAlign="right">
-                          <td
-                            style={getIntensityStyle(
-                              day.keyCount,
-                              max.key,
-                              "key",
-                            )}
-                          >
-                            <Flex inline align="baseline" gap={1}>
-                              <Text textStyle="strong" numeric>
-                                {fmt(day.keyCount)}
-                              </Text>
-                              <Text
-                                w={7}
-                                textAlign="left"
-                                textStyle="caption"
-                                dim="medium"
-                              >
-                                #{keyRanks.get(day.playDate)}
-                              </Text>
-                            </Flex>
-                          </td>
-                        </Box>
+                      <Box asChild textAlign="right">
+                        <TableCell
+                          style={getIntensityStyle(
+                            day.keyCount,
+                            max.key,
+                            "key",
+                          )}
+                        >
+                          <Flex inline align="baseline" gap={1}>
+                            <Text textStyle="strong" numeric>
+                              {fmt(day.keyCount)}
+                            </Text>
+                            <Text
+                              w={7}
+                              textAlign="left"
+                              textStyle="caption"
+                              dim="medium"
+                            >
+                              #{keyRanks.get(day.playDate)}
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
 
-                        <Box asChild padX="md" padY="sm" textAlign="right">
-                          <td
-                            style={getIntensityStyle(
-                              day.scratchCount,
-                              max.scr,
-                              "scr",
-                            )}
-                          >
-                            <Flex inline align="baseline" gap={1}>
-                              <Text textStyle="strong" numeric>
-                                {fmt(day.scratchCount)}
-                              </Text>
-                              <Text
-                                w={7}
-                                textAlign="left"
-                                textStyle="caption"
-                                dim="medium"
-                              >
-                                #{scrRanks.get(day.playDate)}
-                              </Text>
-                            </Flex>
-                          </td>
-                        </Box>
-                      </tr>
-                    </Box>
-                  ))}
-                </tbody>
-              </Box>
-            </table>
+                      <Box asChild textAlign="right">
+                        <TableCell
+                          style={getIntensityStyle(
+                            day.scratchCount,
+                            max.scr,
+                            "scr",
+                          )}
+                        >
+                          <Flex inline align="baseline" gap={1}>
+                            <Text textStyle="strong" numeric>
+                              {fmt(day.scratchCount)}
+                            </Text>
+                            <Text
+                              w={7}
+                              textAlign="left"
+                              textStyle="caption"
+                              dim="medium"
+                            >
+                              #{scrRanks.get(day.playDate)}
+                            </Text>
+                          </Flex>
+                        </TableCell>
+                      </Box>
+                    </TableRow>
+                  </Box>
+                ))}
+              </TableBody>
+            </Table>
           </Box>
         </Surface>
       )}
 
       {showImportAlert && (
         <Flex gap={2}>
-          <Flex
-            asChild
-            flex={1}
-            align="center"
-            justify="center"
-            gap={1.5}
-            rounded="lg"
-            bg="bpim-surface-2"
-            padX="md"
-            padY="sm"
-            textStyle="bodyStrong"
-            tone="default"
-            transition="all"
-            _hover={{ brightness: 110 }}
-          >
-            <Link
-              href={`/ranking/global?category=iidxTower&towerPeriod=month&towerDate=${dayjs().format(
-                "YYYY-MM-DD",
-              )}`}
-            >
-              <BarChart2 size={13} />
-              {t("dashboard.iidxTower.viewRanking")}
-            </Link>
-          </Flex>
-          <Flex
-            asChild
-            flex={1}
-            align="center"
-            justify="center"
-            gap={1.5}
-            rounded="lg"
-            bg="bpim-surface-2"
-            padX="md"
-            padY="sm"
-            textStyle="bodyStrong"
-            tone="default"
-            transition="all"
-            _hover={{ brightness: 110 }}
-          >
-            <Link href="/import?tab=tower">
-              <Download size={13} />
-              {t("dashboard.iidxTower.importData")}
-            </Link>
-          </Flex>
+          <Box asChild flex={1}>
+            <Button variant="secondary" asChild>
+              <Link
+                href={`/ranking/global?category=iidxTower&towerPeriod=month&towerDate=${dayjs().format(
+                  "YYYY-MM-DD",
+                )}`}
+              >
+                <BarChart2 size={13} />
+                {t("dashboard.iidxTower.viewRanking")}
+              </Link>
+            </Button>
+          </Box>
+          <Box asChild flex={1}>
+            <Button variant="secondary" asChild>
+              <Link href="/import?tab=tower">
+                <Download size={13} />
+                {t("dashboard.iidxTower.importData")}
+              </Link>
+            </Button>
+          </Box>
         </Flex>
       )}
     </DashCard>

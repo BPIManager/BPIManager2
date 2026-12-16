@@ -5,12 +5,11 @@ import { Mail } from "lucide-react";
 import { authActions } from "@/lib/firebase/auth";
 import EmailLoginModal from "@/components/partials/modal/EmailLogin";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Button } from "@/components/ui/button";
-import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import ProviderButton from "@/components/ui/complex/user/provider-button/provider-button";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
@@ -88,99 +87,29 @@ export const LoginButtons = ({
   };
 
   return (
-    <Box mx="auto" w="full" maxW="2xl" overflow="hidden" rounded="2xl">
+    <Box mx="auto" w="full" maxW="2xl">
       <Flex direction="col" align="center" gap={6} pad="lg">
-        <Flex w="full" direction="col" shadow="sm">
+        <Flex w="full" direction="col" gap={2}>
           {LOGIN_PROVIDERS.map((provider, index) => {
             const Icon = provider.icon;
             return (
-              <Box
-                asChild
+              <ProviderButton
                 key={index}
-                group
-                position="relative"
-                display="flex"
-                h={13}
-                w="full"
-                align="center"
-                justify="start"
-                gap={4}
-                mt={index === 0 ? undefined : "-px"}
-                roundedT={index === 0 ? "xl" : undefined}
-                roundedB={index === 0 ? "none" : undefined}
-              >
-                <Button
-                  shape="square"
-                  variant="outline"
-                  onClick={() => handleClick(provider.onClick)}
-                >
-                  <Box
-                    asChild
-                    h={5}
-                    w={5}
-                    shrink={0}
-                    transition="transform"
-                    _groupHover={{ scale: 110 }}
-                  >
-                    <Icon />
-                  </Box>
-                  <Text
-                    flex={1}
-                    textAlign="left"
-                    textStyle="heading"
-                    tone="default"
-                  >
-                    {t(provider.labelKey)}
-                  </Text>
-                  <Box
-                    opacity={0}
-                    transition="opacity"
-                    _groupHover={{ opacity: 100 }}
-                  >
-                    <Box as={ChevronRightIcon} h={4} w={4} tone="muted" />
-                  </Box>
-                </Button>
-              </Box>
+                layout="row"
+                size="lg"
+                icon={<Icon />}
+                label={t(provider.labelKey)}
+                onClick={() => handleClick(provider.onClick)}
+              />
             );
           })}
-          <Flex
-            asChild
-            group
-            position="relative"
-            h={13}
-            w="full"
-            align="center"
-            justify="start"
-            gap={4}
-            roundedB="xl"
-            roundedT="none"
-          >
-            <Button variant="outline" onClick={() => setIsEmailModalOpen(true)}>
-              <Box
-                as={Mail}
-                h={5}
-                w={5}
-                shrink={0}
-                transition="transform"
-                _groupHover={{ scale: 110 }}
-              />
-              <Text
-                flex={1}
-                textAlign="left"
-                textStyle="heading"
-                tone="default"
-              >
-                {t("login.btnEmail")}
-              </Text>
-              <Box
-                opacity={0}
-                transition="opacity"
-                _groupHover={{ opacity: 100 }}
-              >
-                <Box as={ChevronRightIcon} h={4} w={4} tone="muted" />
-              </Box>
-            </Button>
-          </Flex>
+          <ProviderButton
+            layout="row"
+            size="lg"
+            icon={<Mail />}
+            label={t("login.btnEmail")}
+            onClick={() => setIsEmailModalOpen(true)}
+          />
         </Flex>
         <EmailLoginModal
           open={isEmailModalOpen}

@@ -17,7 +17,12 @@ type Props = {
 };
 
 /** textage の全曲から、曲名・アーティストで探して、曲と難易度を選ぶ */
-export default function ChartPicker({ candidates, current, judged, onChoose }: Props) {
+export default function ChartPicker({
+  candidates,
+  current,
+  judged,
+  onChoose,
+}: Props) {
   const { catalog, error, isLoading } = useSongCatalog();
   const [query, setQuery] = useState("");
   const [song, setSong] = useState<TextageSong | null>(null);
@@ -30,7 +35,13 @@ export default function ChartPicker({ candidates, current, judged, onChoose }: P
   // 選んだ曲にある難易度と、そのレベル（レベル表に無い曲・取得に失敗したときは全難易度を出す）。
   // 取得中は、曲に無い難易度を選べてしまうので出さない
   const levels = song ? catalog?.levels.get(song.tag) : undefined;
-  const charts = song && (catalog || error) ? DIFFICULTIES.filter((d) => !levels || levels[d]).map((d) => ({ difficulty: d, level: levels?.[d] ?? 0 })) : [];
+  const charts =
+    song && (catalog || error)
+      ? DIFFICULTIES.filter((d) => !levels || levels[d]).map((d) => ({
+          difficulty: d,
+          level: levels?.[d] ?? 0,
+        }))
+      : [];
 
   return (
     <ChartPickerView
@@ -48,7 +59,9 @@ export default function ChartPicker({ candidates, current, judged, onChoose }: P
       charts={charts}
       current={current}
       judged={judged}
-      onChart={(difficulty, level) => song && onChoose({ song, difficulty, level })}
+      onChart={(difficulty, level) =>
+        song && onChoose({ song, difficulty, level })
+      }
     />
   );
 }

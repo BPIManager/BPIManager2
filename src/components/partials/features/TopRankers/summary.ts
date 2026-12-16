@@ -30,7 +30,9 @@ const addTo = (b: CountBreakdown, c: TopRankerAreaCount) => {
 };
 
 /** バージョン×エリア×難易度×レベルの件数を、エリアごとの累計・最多バージョン・内訳に畳む（累計の多い順） */
-export function summarizeByArea(counts: TopRankerAreaCount[]): AreaSummaryRow[] {
+export function summarizeByArea(
+  counts: TopRankerAreaCount[],
+): AreaSummaryRow[] {
   const byArea = new Map<number, AreaSummaryRow>();
   for (const c of counts) {
     const row = byArea.get(c.areaId) ?? {

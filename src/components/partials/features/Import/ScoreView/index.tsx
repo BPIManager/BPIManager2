@@ -1,5 +1,6 @@
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -165,15 +166,7 @@ const ScoreImportView = (props: ScoreImportProps) => {
             >
               {props.isProcessing ? (
                 <>
-                  <Text
-                    h={4}
-                    w={4}
-                    animate="spin"
-                    rounded="full"
-                    border={2}
-                    borderColor="bpim-border"
-                    borderTColor="white"
-                  />
+                  <InlineSpinner />
                   {props.processStatus}
                 </>
               ) : (

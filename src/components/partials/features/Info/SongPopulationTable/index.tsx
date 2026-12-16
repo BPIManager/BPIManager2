@@ -1,5 +1,13 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
@@ -33,84 +41,56 @@ function SongPopulationTable({
       />
       <Box overflowX="auto">
         <Box asChild w="full" textStyle="body">
-          <table>
-            <thead>
-              <Box asChild rule="bottom">
-                <tr>
-                  <Box
-                    asChild
-                    padB="sm"
-                    textAlign="left"
-                    textStyle="strong"
-                    tone="muted"
-                  >
-                    <th>#</th>
-                  </Box>
-                  <Box
-                    asChild
-                    padB="sm"
-                    textAlign="left"
-                    textStyle="strong"
-                    tone="muted"
-                  >
-                    <th>{t("siteInfo.songPop.song")}</th>
-                  </Box>
-                  <Box
-                    asChild
-                    padB="sm"
-                    textAlign="left"
-                    textStyle="strong"
-                    tone="muted"
-                  >
-                    <th>{t("siteInfo.songPop.difficulty")}</th>
-                  </Box>
-                  <Box
-                    asChild
-                    padB="sm"
-                    textAlign="right"
-                    textStyle="strong"
-                    tone="muted"
-                  >
-                    <th>{t("siteInfo.songPop.players")}</th>
-                  </Box>
-                </tr>
-              </Box>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>#</TableHead>
+                </Box>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.song")}</TableHead>
+                </Box>
+                <Box asChild textAlign="left" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.difficulty")}</TableHead>
+                </Box>
+                <Box asChild textAlign="right" textStyle="strong" tone="muted">
+                  <TableHead>{t("siteInfo.songPop.players")}</TableHead>
+                </Box>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {songs.map((s, i) => (
-                <Box asChild key={s.songId} rule="bottom">
-                  <tr>
-                    <Box asChild padY="sm" tone="muted">
-                      <td>{i + 1}</td>
+                <Box asChild key={s.songId}>
+                  <TableRow>
+                    <Box asChild tone="muted">
+                      <TableCell>{i + 1}</TableCell>
                     </Box>
                     <Box
                       asChild
-                      padY="sm"
                       textStyle="strong"
                       tone="default"
                       maxW={40}
                       truncate
                     >
-                      <td>{s.title}</td>
+                      <TableCell>{s.title}</TableCell>
                     </Box>
-                    <Box asChild padY="sm" tone="muted">
-                      <td>{s.difficulty}</td>
+                    <Box asChild tone="muted">
+                      <TableCell>{s.difficulty}</TableCell>
                     </Box>
                     <Box
                       asChild
-                      padY="sm"
                       textAlign="right"
                       textStyle="strong"
                       numeric
                       tone="primary"
                     >
-                      <td>{s.playerCount.toLocaleString()}</td>
+                      <TableCell>{s.playerCount.toLocaleString()}</TableCell>
                     </Box>
-                  </tr>
+                  </TableRow>
                 </Box>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Box>
       </Box>
       {hasMore && (

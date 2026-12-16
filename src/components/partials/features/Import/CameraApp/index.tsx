@@ -1,10 +1,7 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Camera, ExternalLink, Info } from "lucide-react";
+import GuideAccordion from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
+import { Button } from "@/components/ui/button";
+import StepList from "@/components/ui/complex/data/step-list/step-list";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
   BPIM2_CAMERA_SOURCE_URL,
@@ -38,140 +35,52 @@ const CameraAppAccordion = () => {
   ];
 
   return (
-    <Box
-      asChild
-      overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/40"
-      backdropBlur="sm"
+    <GuideAccordion
+      value="camera-app"
+      icon={Camera}
+      title={t("import.camera.accordionTitle")}
     >
-      <Accordion type="single" collapsible>
-        <Box asChild borderStyle="none">
-          <AccordionItem value="camera-app">
-            <Box
-              asChild
-              padX="lg"
-              padY="sm"
-              textStyle="heading"
-              tone="default"
-              _hover={{ bg: "bpim-primary/5", noUnderline: true }}
-              _svgChild={{ color: "bpim-muted" }}
-            >
-              <AccordionTrigger>
-                <Flex align="center" gap={3}>
-                  <Surface variant="accent" padding="xs" shape="pill">
-                    <Box as={Camera} h={4} w={4} tone="primary" />
-                  </Surface>
-                  <span>{t("import.camera.accordionTitle")}</span>
-                </Flex>
-              </AccordionTrigger>
-            </Box>
-            <Box asChild padX="lg" padB="lg">
-              <AccordionContent>
-                <Flex direction="col" gap={4}>
-                  <Text as="p" textStyle="lead" prose tone="muted">
-                    {t("import.camera.desc")}
-                  </Text>
+      <Text as="p" textStyle="lead" prose tone="muted">
+        {t("import.camera.desc")}
+      </Text>
 
-                  <Flex as="ol" direction="col" gap={3}>
-                    {steps.map((text, i) => (
-                      <Flex
-                        as="li"
-                        key={i}
-                        align="start"
-                        gap={3}
-                        textStyle="lead"
-                        prose
-                        tone="default"
-                      >
-                        <Flex
-                          as="span"
-                          h={5}
-                          w={5}
-                          shrink={0}
-                          align="center"
-                          justify="center"
-                          rounded="full"
-                          bg="bpim-primary"
-                          textStyle="label"
-                          tone="inverse"
-                          shadow="sm"
-                          shadowColor="bpim-primary/20"
-                        >
-                          {i + 1}
-                        </Flex>
-                        <Box padT="xs">{text}</Box>
-                      </Flex>
-                    ))}
-                  </Flex>
+      <StepList steps={steps} />
 
-                  <Surface
-                    display="flex"
-                    variant="sunken"
-                    padding="lg"
-                    gap={3}
-                    textStyle="body"
-                    prose
-                    tone="muted"
-                  >
-                    <Box
-                      as={Info}
-                      mt={0.5}
-                      h={4}
-                      w={4}
-                      shrink={0}
-                      tone="primary"
-                    />
-                    <Flex direction="col" gap={1}>
-                      <p>{t("import.camera.note")}</p>
-                      <TextLink
-                        variant="inline"
-                        href={BPIM2_CAMERA_SOURCE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        align="center"
-                        gap={0.5}
-                        tone="default"
-                      >
-                        GitHub <Box as={ExternalLink} h={3} w={3} />
-                      </TextLink>
-                    </Flex>
-                  </Surface>
+      <Surface
+        display="flex"
+        variant="sunken"
+        padding="lg"
+        gap={3}
+        textStyle="body"
+        prose
+        tone="muted"
+      >
+        <Box as={Info} mt={0.5} h={4} w={4} shrink={0} tone="primary" />
+        <Flex direction="col" gap={1}>
+          <p>{t("import.camera.note")}</p>
+          <TextLink
+            variant="inline"
+            href={BPIM2_CAMERA_SOURCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            align="center"
+            gap={0.5}
+            tone="default"
+          >
+            GitHub <Box as={ExternalLink} h={3} w={3} />
+          </TextLink>
+        </Flex>
+      </Surface>
 
-                  <Box padT="sm">
-                    <Flex
-                      as="a"
-                      inline
-                      href={BPIM2_CAMERA_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      align="center"
-                      gap={2}
-                      rounded="lg"
-                      border
-                      borderColor="bpim-primary"
-                      bg="bpim-primary/10"
-                      padX="lg"
-                      padY="sm"
-                      textStyle="heading"
-                      tone="primary"
-                      transition="all"
-                      _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
-                      _active={{ scale: 95 }}
-                    >
-                      <Box as={Camera} h={4} w={4} />
-                      {t("import.camera.openButton")}
-                    </Flex>
-                  </Box>
-                </Flex>
-              </AccordionContent>
-            </Box>
-          </AccordionItem>
-        </Box>
-      </Accordion>
-    </Box>
+      <Box padT="sm">
+        <Button variant="soft" size="lg" asChild>
+          <a href={BPIM2_CAMERA_URL} target="_blank" rel="noopener noreferrer">
+            <Box as={Camera} h={4} w={4} />
+            {t("import.camera.openButton")}
+          </a>
+        </Button>
+      </Box>
+    </GuideAccordion>
   );
 };
 

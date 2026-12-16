@@ -49,15 +49,7 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
         </>
       }
     >
-      <Flex
-        w="full"
-        direction="col"
-        gap={4}
-        padY="sm"
-        borderT
-        borderB
-        borderColor="bpim-border/50"
-      >
+      <Flex w="full" direction="col" gap={4} padY="sm" rule="y">
         <Text textStyle="label" tone="muted">
           {t("import.towerSuccess.notesImported")}
         </Text>

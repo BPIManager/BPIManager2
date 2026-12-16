@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import GuideAccordion from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import StepList from "@/components/ui/complex/data/step-list/step-list";
 import { Bookmark, Copy, ExternalLink, MousePointer2 } from "lucide-react";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import { toast } from "sonner";
@@ -74,167 +72,85 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
   const steps = isMobile ? mobileSteps : desktopSteps;
 
   return (
-    <Box
-      asChild
-      overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-      bg="bpim-surface-2/40"
-      backdropBlur="sm"
+    <GuideAccordion
+      value="bookmarklet"
+      icon={Bookmark}
+      title={t("import.bookmarklet.accordionTitle")}
     >
-      <Accordion type="single" collapsible>
-        <Box asChild borderStyle="none">
-          <AccordionItem value="bookmarklet">
+      <Notice tone="warning">
+        <Flex direction="col" gap={2}>
+          <p>{t("import.bookmarklet.warning.main")}</p>
+          <Text as="p" textStyle="body" tone="muted">
+            {t("import.bookmarklet.warning.detailPrefix")}{" "}
+            <TextLink
+              variant="inline"
+              href="https://github.com/BPIManager/IIDX-Scraping-Bookmarklet"
+              target="_blank"
+              rel="noopener noreferrer"
+              align="center"
+              gap={0.5}
+              tone="default"
+            >
+              GitHub <Box as={ExternalLink} h={3} w={3} />
+            </TextLink>{" "}
+            {t("import.bookmarklet.warning.detailSuffix")}
+            <br />
+            {t("import.bookmarklet.warning.proxyNote")}
+          </Text>
+        </Flex>
+      </Notice>
+
+      <Text as="p" textStyle="lead" prose tone="muted">
+        {t("import.bookmarklet.desc")}
+      </Text>
+
+      <StepList steps={steps} />
+
+      <Flex direction="col" gap={4} rule="top" padT="lg">
+        <Flex direction="col" gap={2}>
+          <Text as="label" textStyle="label" tone="muted">
+            {t("import.bookmarklet.codeLabel")}
+          </Text>
+          <Flex align="center" gap={2}>
             <Box
               asChild
-              padX="lg"
-              padY="sm"
-              textStyle="heading"
-              tone="default"
-              _hover={{ bg: "bpim-primary/5", noUnderline: true }}
-              _svgChild={{ color: "bpim-muted" }}
+              minW={0}
+              flex={1}
+              textStyle="body"
+              numeric
+              tone="muted"
             >
-              <AccordionTrigger>
-                <Flex align="center" gap={3}>
-                  <Surface variant="accent" padding="xs" shape="pill">
-                    <Box as={Bookmark} h={4} w={4} tone="primary" />
-                  </Surface>
-                  <span>{t("import.bookmarklet.accordionTitle")}</span>
-                </Flex>
-              </AccordionTrigger>
+              <Input
+                readOnly
+                value={BOOKMARKLET_CODE}
+                onFocus={(e) => e.target.select()}
+              />
             </Box>
-            <Box asChild padX="lg" padB="lg">
-              <AccordionContent>
-                <Flex direction="col" gap={4}>
-                  <Notice tone="warning">
-                    <Flex direction="col" gap={2}>
-                      <p>{t("import.bookmarklet.warning.main")}</p>
-                      <Text as="p" textStyle="body" tone="muted">
-                        {t("import.bookmarklet.warning.detailPrefix")}{" "}
-                        <TextLink
-                          variant="inline"
-                          href="https://github.com/BPIManager/IIDX-Scraping-Bookmarklet"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          align="center"
-                          gap={0.5}
-                          tone="default"
-                        >
-                          GitHub <Box as={ExternalLink} h={3} w={3} />
-                        </TextLink>{" "}
-                        {t("import.bookmarklet.warning.detailSuffix")}
-                        <br />
-                        {t("import.bookmarklet.warning.proxyNote")}
-                      </Text>
-                    </Flex>
-                  </Notice>
+            <CopyCodeButton />
+          </Flex>
+        </Flex>
 
-                  <Text as="p" textStyle="lead" prose tone="muted">
-                    {t("import.bookmarklet.desc")}
-                  </Text>
-
-                  <Flex as="ol" direction="col" gap={3}>
-                    {steps.map((text, i) => (
-                      <Flex
-                        as="li"
-                        key={i}
-                        align="start"
-                        gap={3}
-                        textStyle="lead"
-                        prose
-                        tone="default"
-                      >
-                        <Flex
-                          as="span"
-                          h={5}
-                          w={5}
-                          shrink={0}
-                          align="center"
-                          justify="center"
-                          rounded="full"
-                          bg="bpim-primary"
-                          textStyle="label"
-                          tone="inverse"
-                          shadow="sm"
-                          shadowColor="bpim-primary/20"
-                        >
-                          {i + 1}
-                        </Flex>
-                        <Box padT="xs">{text}</Box>
-                      </Flex>
-                    ))}
-                  </Flex>
-
-                  <Flex direction="col" gap={4} rule="top" padT="lg">
-                    <Flex direction="col" gap={2}>
-                      <Text as="label" textStyle="label" tone="muted">
-                        {t("import.bookmarklet.codeLabel")}
-                      </Text>
-                      <Flex align="center" gap={2}>
-                        <Box
-                          asChild
-                          minW={0}
-                          flex={1}
-                          rounded="md"
-                          border
-                          borderColor="bpim-border"
-                          bg="bpim-surface"
-                          padX="md"
-                          padY="sm"
-                          textStyle="body"
-                          numeric
-                          tone="muted"
-                          outline="none"
-                          _focus={{ borderColor: "bpim-primary/50" }}
-                        >
-                          <input
-                            readOnly
-                            value={BOOKMARKLET_CODE}
-                            onFocus={(e) => e.target.select()}
-                          />
-                        </Box>
-                        <CopyCodeButton />
-                      </Flex>
-                    </Flex>
-
-                    {!isMobile && (
-                      <Surface
-                        display="flex"
-                        padding="md"
-                        align="center"
-                        gap={4}
-                      >
-                        <BookmarkletButton />
-                        <Flex direction="col" gap={0.5}>
-                          <Flex
-                            align="center"
-                            gap={1.5}
-                            textStyle="bodyStrong"
-                            tone="default"
-                          >
-                            <Box
-                              as={MousePointer2}
-                              h={3.5}
-                              w={3.5}
-                              tone="primary"
-                            />
-                            {t("import.bookmarklet.dragLabel")}
-                          </Flex>
-                          <Text as="p" textStyle="body" tone="muted">
-                            {t("import.bookmarklet.dragHint")}
-                          </Text>
-                        </Flex>
-                      </Surface>
-                    )}
-                  </Flex>
-                </Flex>
-              </AccordionContent>
-            </Box>
-          </AccordionItem>
-        </Box>
-      </Accordion>
-    </Box>
+        {!isMobile && (
+          <Surface display="flex" padding="md" align="center" gap={4}>
+            <BookmarkletButton />
+            <Flex direction="col" gap={0.5}>
+              <Flex
+                align="center"
+                gap={1.5}
+                textStyle="bodyStrong"
+                tone="default"
+              >
+                <Box as={MousePointer2} h={3.5} w={3.5} tone="primary" />
+                {t("import.bookmarklet.dragLabel")}
+              </Flex>
+              <Text as="p" textStyle="body" tone="muted">
+                {t("import.bookmarklet.dragHint")}
+              </Text>
+            </Flex>
+          </Surface>
+        )}
+      </Flex>
+    </GuideAccordion>
   );
 };
 
@@ -247,29 +163,10 @@ const CopyCodeButton = () => {
   };
 
   return (
-    <Flex
-      as="button"
-      inline
-      onClick={handleCopy}
-      shrink={0}
-      align="center"
-      gap={2}
-      rounded="lg"
-      border
-      borderColor="bpim-primary"
-      bg="bpim-primary/10"
-      padX="lg"
-      padY="sm"
-      textStyle="heading"
-      tone="primary"
-      transition="all"
-      select="none"
-      _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
-      _active={{ scale: 95 }}
-    >
+    <Button variant="soft" size="lg" onClick={handleCopy}>
       <Box as={Copy} h={4} w={4} />
       {t("import.bookmarklet.copyButton")}
-    </Flex>
+    </Button>
   );
 };
 
@@ -282,32 +179,14 @@ const BookmarkletButton = () => {
   }, []);
 
   return (
-    <Flex
-      as="a"
-      inline
-      ref={ref}
-      href="#"
-      align="center"
-      gap={2}
-      rounded="lg"
-      border
-      borderColor="bpim-primary"
-      bg="bpim-primary/10"
-      padX="xl"
-      padY="md"
-      textStyle="heading"
-      tone="primary"
-      transition="all"
-      cursor="grab"
-      select="none"
-      _hover={{ bg: "bpim-primary", color: "bpim-bg" }}
-      _active={{ cursor: "grabbing" }}
-      draggable
-      onClick={(e) => e.preventDefault()}
-    >
-      <Box as={Bookmark} h={4} w={4} />
-      {t("import.bookmarklet.button")}
-    </Flex>
+    <Box asChild cursor="grab">
+      <Button variant="soft" size="lg" asChild>
+        <a ref={ref} href="#" draggable onClick={(e) => e.preventDefault()}>
+          <Box as={Bookmark} h={4} w={4} />
+          {t("import.bookmarklet.button")}
+        </a>
+      </Button>
+    </Box>
   );
 };
 

@@ -1,5 +1,13 @@
 import { useMemo, useState } from "react";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useHighlightText } from "@/hooks/videoAnalysis/useHighlightText";
@@ -38,22 +46,20 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
   return (
     <>
       {rows.map(([label, t]) => (
-        <tr key={label}>
-          <Box asChild rule="bottom" pad="sm">
-            <td>{label}</td>
-          </Box>
-          <Box asChild rule="bottom" pad="sm" textAlign="right">
-            <td>{t.notes}</td>
+        <TableRow key={label}>
+          <TableCell>{label}</TableCell>
+          <Box asChild textAlign="right">
+            <TableCell>{t.notes}</TableCell>
           </Box>
           {COLS.map(([k, , tone]) => (
-            <Box asChild key={k} rule="bottom" pad="sm" textAlign="right">
-              <td className={tone}>{t[k]}</td>
+            <Box asChild key={k} textAlign="right">
+              <TableCell className={tone}>{t[k]}</TableCell>
             </Box>
           ))}
-          <Box asChild rule="bottom" pad="sm" textAlign="right">
-            <td>{(lossRate(t) * 100).toFixed(1)}%</td>
+          <Box asChild textAlign="right">
+            <TableCell>{(lossRate(t) * 100).toFixed(1)}%</TableCell>
           </Box>
-        </tr>
+        </TableRow>
       ))}
     </>
   );
@@ -101,45 +107,31 @@ export default function TallySection({ result }: Props) {
         </Flex>
       )}
       <Surface variant="outline" overflowX="auto">
-        <Box
-          asChild
-          w="full"
-          borderCollapse="collapse"
-          textStyle="body"
-          numeric
-        >
-          <table>
-            <Box asChild bg="bpim-surface" tone="muted">
-              <thead>
-                <tr>
-                  <Box asChild rule="bottom" pad="sm" textAlign="left">
-                    <th>
-                      {played
-                        ? t("videoAnalysis.tally.lanePlayed")
-                        : t("videoAnalysis.tally.laneOriginal")}
-                    </th>
+        <Box asChild w="full" textStyle="body" numeric>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <Box asChild textAlign="left">
+                  <TableHead>
+                    {played
+                      ? t("videoAnalysis.tally.lanePlayed")
+                      : t("videoAnalysis.tally.laneOriginal")}
+                  </TableHead>
+                </Box>
+                <Box asChild textAlign="right">
+                  <TableHead>{t("videoAnalysis.tally.notes")}</TableHead>
+                </Box>
+                {COLS.map(([k, label]) => (
+                  <Box asChild key={k} textAlign="right">
+                    <TableHead>{label}</TableHead>
                   </Box>
-                  <Box asChild rule="bottom" pad="sm" textAlign="right">
-                    <th>{t("videoAnalysis.tally.notes")}</th>
-                  </Box>
-                  {COLS.map(([k, label]) => (
-                    <Box
-                      asChild
-                      key={k}
-                      rule="bottom"
-                      pad="sm"
-                      textAlign="right"
-                    >
-                      <th>{label}</th>
-                    </Box>
-                  ))}
-                  <Box asChild rule="bottom" pad="sm" textAlign="right">
-                    <th>{t("videoAnalysis.tally.loss")}</th>
-                  </Box>
-                </tr>
-              </thead>
-            </Box>
-            <tbody>
+                ))}
+                <Box asChild textAlign="right">
+                  <TableHead>{t("videoAnalysis.tally.loss")}</TableHead>
+                </Box>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               <Rows
                 rows={lanes.map(
                   (tally, l) => [laneName(l), tally] as [string, Tally],
@@ -154,8 +146,8 @@ export default function TallySection({ result }: Props) {
                     ],
                 )}
               />
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Box>
       </Surface>
     </Flex>
