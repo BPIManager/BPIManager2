@@ -7,7 +7,7 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import { SongWithScore } from "@/types/songs/score";
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
-import { AllSongList } from "./Table";
+import SongList from "@/components/partials/common/Table/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
@@ -166,9 +166,10 @@ const AllSongsTable = ({
         {isLoading ? (
           <SongListSkeleton />
         ) : (
-          <AllSongList
+          <SongList
             songs={mergedVisible}
             compareVersion={params.compareVersion}
+            metric="rate"
             onSongSelect={(s) => {
               setSelected(s);
               setIsDetailOpen(true);

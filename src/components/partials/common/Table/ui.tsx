@@ -114,13 +114,31 @@ export const DjRankLabels = ({
   </>
 );
 
+/** 右の列に出す値。BPI の無い☆10以下を含む一覧では rate（理論値に対する EX の割合）を出す */
+export type SongListMetric = "bpi" | "rate";
+
+const RateColumn = ({ song }: { song: SongWithScore }) => (
+  <Flex gap={0.5} direction="col" align="end" minW={13}>
+    <Text textStyle="caption" tone="muted">
+      Rate
+    </Text>
+    <Text textStyle="heading" tone="default">
+      {song.exScore !== null && song.notes > 0
+        ? `${((song.exScore / (song.notes * 2)) * 100).toFixed(1)}%`
+        : "---"}
+    </Text>
+  </Flex>
+);
+
 const SongItem = ({
   song,
   compareVersion,
+  metric,
   onClick,
 }: {
   song: SongWithScore;
   compareVersion?: string;
+  metric: SongListMetric;
   onClick: () => void;
 }) => {
   const { t } = useTranslation();
@@ -181,7 +199,7 @@ const SongItem = ({
                 {song.difficulty.charAt(0)}
               </Text>
 
-              {song.exScore !== null && (
+              {song.exScore !== null && song.notes > 0 && (
                 <DjRankLabels
                   exScore={Number(song.exScore)}
                   maxScore={song.notes * 2}
@@ -225,39 +243,43 @@ const SongItem = ({
               )}
             </Flex>
 
-            <Flex gap={0.5} direction="col" align="end" minW={13}>
-              <Text textStyle="caption" tone="muted">
-                BPI
-              </Text>
-              <Text textStyle="heading" tone="default">
-                {song.bpi != null ? song.bpi.toFixed(2) : "---"}
-              </Text>
-              {showCompare && (
-                <Flex direction="col" align="end">
-                  {prevBpi !== null && prevBpi !== undefined ? (
-                    <>
+            {metric === "rate" ? (
+              <RateColumn song={song} />
+            ) : (
+              <Flex gap={0.5} direction="col" align="end" minW={13}>
+                <Text textStyle="caption" tone="muted">
+                  BPI
+                </Text>
+                <Text textStyle="heading" tone="default">
+                  {song.bpi != null ? song.bpi.toFixed(2) : "---"}
+                </Text>
+                {showCompare && (
+                  <Flex direction="col" align="end">
+                    {prevBpi !== null && prevBpi !== undefined ? (
+                      <>
+                        <Text textStyle="caption" tone="muted">
+                          {t("table.prevLabel")}
+                          {prevBpi.toFixed(2)}
+                        </Text>
+                        <DiffBadge diff={song.bpiDiff} unit="bpi" />
+                      </>
+                    ) : (
                       <Text textStyle="caption" tone="muted">
                         {t("table.prevLabel")}
-                        {prevBpi.toFixed(2)}
+                        {t("table.noData")}
                       </Text>
-                      <DiffBadge diff={song.bpiDiff} unit="bpi" />
-                    </>
-                  ) : (
-                    <Text textStyle="caption" tone="muted">
-                      {t("table.prevLabel")}
-                      {t("table.noData")}
+                    )}
+                  </Flex>
+                )}
+                {!showCompare &&
+                  song.bpiDiff !== undefined &&
+                  song.bpiDiff > 0 && (
+                    <Text textStyle="label" tone="success">
+                      +{song.bpiDiff.toFixed(2)}
                     </Text>
                   )}
-                </Flex>
-              )}
-              {!showCompare &&
-                song.bpiDiff !== undefined &&
-                song.bpiDiff > 0 && (
-                  <Text textStyle="label" tone="success">
-                    +{song.bpiDiff.toFixed(2)}
-                  </Text>
-                )}
-            </Flex>
+              </Flex>
+            )}
           </Flex>
         </Flex>
       </Grid>
@@ -273,11 +295,13 @@ const SongItem = ({
 const SongList = ({
   songs,
   compareVersion,
+  metric = "bpi",
   onSongSelect,
   listRef,
 }: {
   songs: SongWithScore[];
   compareVersion?: string;
+  metric?: SongListMetric;
   onSongSelect: (s: SongWithScore) => void;
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
@@ -288,6 +312,7 @@ const SongList = ({
           key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}
           song={song}
           compareVersion={compareVersion}
+          metric={metric}
           onClick={() => onSongSelect(song)}
         />
       ))}
