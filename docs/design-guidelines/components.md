@@ -23,6 +23,7 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 | `EmptyState` | `empty-state.tsx` | 表示するデータが無いとき（カード内の一覧は `size="compact"`） |
 | `FetchErrorState` | `fetch-error-state.tsx` | データ取得の失敗（403/404/その他） |
 | `RivalLegend` | `rival-legend.tsx` | 自分とライバルを重ねたグラフの凡例（点 / 線） |
+| `AppShell` / `AppHeader` / `PageLoading` | `app-shell.tsx` | アプリ全体の枠（サイドバー・ヘッダー）とページ全体の読み込み中。状態は `partials/shell/DashboardLayout` が持つ |
 | `ResponsiveSheet` | `responsive-sheet.tsx` | 中身を見せる・操作する別の面。スマホは Drawer、PC は Dialog に切り替わる |
 | `HelpTooltip` / `HelpSection` | `help-tooltip.tsx` | 文章だけの説明を ？ アイコンから開く |
 | `ActionConfirmDialog` | `action-confirm-dialog.tsx` | はい/いいえの確認 |
