@@ -1,4 +1,5 @@
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 const fmt = (n: number) => n.toLocaleString("ja-JP");
@@ -40,18 +41,10 @@ function CompareBar({
         >
           {fmt(myValue)}
         </Text>
-        <Flex h={2} flex={1} overflow="hidden" rounded="full">
-          <Box
-            transition="all"
-            duration={500}
-            style={{ width: `${myPct}%`, backgroundColor: myColor }}
-          />
-          <Box
-            transition="all"
-            duration={500}
-            style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }}
-          />
-        </Flex>
+        <Swatch paint="data" display="flex" h={2} flex={1} overflow="hidden">
+          <Box style={{ width: `${myPct}%`, backgroundColor: myColor }} />
+          <Box style={{ width: `${rivalPct}%`, backgroundColor: rivalColor }} />
+        </Swatch>
         <Text textStyle="strong" numeric tone="default" w={16} truncate>
           {fmt(rivalValue)}
         </Text>

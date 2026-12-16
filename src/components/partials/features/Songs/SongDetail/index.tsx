@@ -134,7 +134,7 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
         </>
       ) : (
         <Flex direction="col" align="center" gap={3} padY="4xl" tone="muted">
-          <Box as={Music} h={10} w={10} opacity={30} />
+          <Box as={Music} h={10} w={10} dim="strong" />
           <Text as="p" textStyle="lead">
             楽曲が見つかりませんでした
           </Text>

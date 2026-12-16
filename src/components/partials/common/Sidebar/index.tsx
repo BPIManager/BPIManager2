@@ -262,7 +262,7 @@ const SidebarContent = ({
 
       {/* Pin/unpin toggle — desktop only (only rendered when onTogglePin is provided) */}
       {onTogglePin && (
-        <Box mt="auto" borderT borderColor="bpim-border" padT="xs">
+        <Box mt="auto" rule="top" padT="xs">
           <Box asChild w="full" justify="start" tone="muted">
             <Button variant="ghost" size="sm" onClick={onTogglePin}>
               <Flex w="full" align="center" gap={3}>

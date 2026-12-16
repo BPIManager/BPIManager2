@@ -79,7 +79,7 @@ function TicketFeatureDescription() {
 
   return (
     <Surface display="flex" padding="xl" direction="col" gap={4}>
-      <Flex align="center" gap={3} borderB borderColor="bpim-border" padB="lg">
+      <Flex align="center" gap={3} rule="bottom" padB="lg">
         <Box as={HelpCircle} h={5} w={5} tone="primary" />
         <Text as="h3" textStyle="title" tone="default">
           {t("tickets.feature.title")}
@@ -155,14 +155,7 @@ function TicketFeatureDescription() {
         </Flex>
       </Grid>
 
-      <Text
-        as="p"
-        borderT
-        borderColor="bpim-border"
-        padT="lg"
-        textStyle="body"
-        tone="muted"
-      >
+      <Text as="p" rule="top" padT="lg" textStyle="body" tone="muted">
         {t("tickets.feature.disclaimer")}
       </Text>
     </Surface>

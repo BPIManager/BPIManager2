@@ -52,7 +52,7 @@ const TargetSection = ({
             {data.targetBpi.toFixed(2)}
           </Text>
         </Flex>
-        <Flex direction="col" borderX borderColor="bpim-border">
+        <Flex direction="col" rule="x">
           <Text textStyle="label" tone="muted">
             %
           </Text>
@@ -128,7 +128,7 @@ const AAATableTooltip = ({ item }: Props) => {
                 {item.user.bpi.toFixed(2)}
               </Text>
             </Flex>
-            <Flex direction="col" borderX borderColor="bpim-border">
+            <Flex direction="col" rule="x">
               <Text textStyle="label" tone="muted">
                 %
               </Text>

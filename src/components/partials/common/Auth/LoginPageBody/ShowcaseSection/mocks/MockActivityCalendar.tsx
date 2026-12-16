@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ACTIVITY_MOCK, ACTIVITY_COLORS } from "../mocks";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -23,9 +24,12 @@ export const MockActivityCalendar = () => {
           }}
         >
           {ACTIVITY_MOCK.map((level, i) => (
-            <Box
+            <Swatch
+              paint="data"
+              shape="bar"
+              as="div"
+              display="block"
               key={i}
-              rounded="xs"
               style={{
                 width: 11,
                 height: 11,
@@ -44,11 +48,14 @@ export const MockActivityCalendar = () => {
       >
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((v) => (
-          <Box
+          <Swatch
+            paint="data"
+            shape="bar"
+            as="div"
+            display="block"
             key={v}
             h={2.5}
             w={2.5}
-            rounded="xs"
             style={{ backgroundColor: ACTIVITY_COLORS[v] }}
           />
         ))}

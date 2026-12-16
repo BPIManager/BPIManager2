@@ -30,7 +30,7 @@ interface SortIconProps {
 
 export function SortIcon({ sortKey, currentKey, dir }: SortIconProps) {
   if (sortKey !== currentKey)
-    return <Box as={ChevronsUpDown} h={3} w={3} opacity={30} />;
+    return <Box as={ChevronsUpDown} h={3} w={3} dim="strong" />;
   return dir === "asc" ? (
     <Box as={ChevronUp} h={3} w={3} tone="primary" />
   ) : (

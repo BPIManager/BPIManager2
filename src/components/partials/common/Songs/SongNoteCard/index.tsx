@@ -125,14 +125,7 @@ function SongNoteCard({
           </Text>
         )}
 
-        <Flex
-          align="center"
-          justify="between"
-          gap={2}
-          padT="xs"
-          borderT
-          borderColor="bpim-border/50"
-        >
+        <Flex align="center" justify="between" gap={2} padT="xs" rule="top">
           <Flex align="center" gap={2}>
             <Surface
               as="span"

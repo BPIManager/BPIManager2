@@ -45,7 +45,7 @@ function ActivePlayers({ data, isLoading }: ActivePlayersProps) {
           </HelpTooltip>
         </Flex>
         {data?.prevFetchedAt && (
-          <Text textStyle="caption" tone="muted" opacity={60}>
+          <Text textStyle="caption" tone="muted" dim="medium">
             {t("dashboard.arenaHistory.active.interval")}
           </Text>
         )}

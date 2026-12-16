@@ -278,7 +278,7 @@ function Measures() {
         let y = base;
         return (
           <g key={i}>
-            <Box asChild fill="bpim-subtle" opacity={30}>
+            <Box asChild fill="bpim-subtle" dim="strong">
               <rect
                 x={x}
                 y={base - m.notes * unit}

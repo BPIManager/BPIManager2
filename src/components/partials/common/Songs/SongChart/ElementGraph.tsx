@@ -75,9 +75,7 @@ function ElementGraph({
           : "要素名を押すと譜面に枠が出ます（3つまで）。グラフを押すとその小節へ移ります。点線より上が強い小節です。"}
       </Text>
       <Collapsible>
-        <Box borderT borderColor="bpim-border">
-          {order.filter(isTop).map(row)}
-        </Box>
+        <Box rule="top">{order.filter(isTop).map(row)}</Box>
         <Flex
           asChild
           group
@@ -105,7 +103,7 @@ function ElementGraph({
             />
           </CollapsibleTrigger>
         </Flex>
-        <Box asChild borderT borderColor="bpim-border">
+        <Box asChild rule="top">
           <CollapsibleContent>{rest.map(row)}</CollapsibleContent>
         </Box>
       </Collapsible>

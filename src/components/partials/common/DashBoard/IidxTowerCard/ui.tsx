@@ -67,7 +67,7 @@ const StatHeader = ({
             <Text
               as="p"
               textStyle="caption"
-              opacity={70}
+              dim="medium"
               className={textColorClass}
             >
               #{rank}
@@ -258,7 +258,7 @@ const IidxTowerCard = ({
         />
       </Flex>
 
-      <Grid cols={2} gap={4} divideX divideColor="bpim-border">
+      <Grid cols={2} gap={4} rule="betweenX">
         <Box padR="sm">
           <StatHeader
             title={keyLabel}
@@ -418,7 +418,7 @@ const IidxTowerCard = ({
                   </tr>
                 </thead>
               </Box>
-              <Box asChild divideY divideColor="bpim-border">
+              <Box asChild rule="betweenY">
                 <tbody>
                   {[...filtered].reverse().map((day) => (
                     <Box
@@ -448,7 +448,7 @@ const IidxTowerCard = ({
                                 w={7}
                                 textAlign="left"
                                 textStyle="caption"
-                                opacity={60}
+                                dim="medium"
                               >
                                 #{keyRanks.get(day.playDate)}
                               </Text>
@@ -472,7 +472,7 @@ const IidxTowerCard = ({
                                 w={7}
                                 textAlign="left"
                                 textStyle="caption"
-                                opacity={60}
+                                dim="medium"
                               >
                                 #{scrRanks.get(day.playDate)}
                               </Text>

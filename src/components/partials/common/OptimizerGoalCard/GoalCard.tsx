@@ -48,9 +48,11 @@ export const JourneyTrack = ({
   return (
     <Flex direction="col" gap={1}>
       <Swatch paint="track" position="relative" h={2.5} w="full">
-        <Box
+        <Swatch
+          paint="data"
+          as="div"
+          display="block"
           h="full"
-          rounded="full"
           className={color}
           style={{ width: position }}
         />
@@ -103,7 +105,7 @@ const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
       padY={size === "lg" ? "xs" : "xs"}
       style={{ backgroundColor: bg, color }}
     >
-      <Text textStyle={size === "lg" ? "bodyStrong" : "label"} opacity={80}>
+      <Text textStyle={size === "lg" ? "bodyStrong" : "label"} dim="light">
         BPI
       </Text>
       {bpi.toFixed(2)}

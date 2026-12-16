@@ -141,7 +141,7 @@ const BpmBpiChart = ({
                 {rivalMap && row.rivalBpi !== null && (
                   <Text
                     textStyle="bodyStrong"
-                    opacity={70}
+                    dim="medium"
                     style={{ color: rivalColor }}
                   >
                     {row.rivalBpi.toFixed(1)}

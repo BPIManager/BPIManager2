@@ -218,8 +218,7 @@ const BpiBoxStatsChart = ({
                     onClick={() => setEfficiencyOverride(!efficiencyVisible)}
                     align="center"
                     gap={1}
-                    transition="opacity"
-                    opacity={efficiencyVisible ? 100 : 40}
+                    dim={efficiencyVisible ? undefined : "strong"}
                   >
                     <Text
                       display="inline-block"
@@ -238,8 +237,7 @@ const BpiBoxStatsChart = ({
                     }
                     align="center"
                     gap={1}
-                    transition="opacity"
-                    opacity={visible.median ? 100 : 40}
+                    dim={visible.median ? undefined : "strong"}
                   >
                     <Swatch
                       as="span"
@@ -255,8 +253,7 @@ const BpiBoxStatsChart = ({
                     onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
                     align="center"
                     gap={1}
-                    transition="opacity"
-                    opacity={visible.band ? 100 : 40}
+                    dim={visible.band ? undefined : "strong"}
                   >
                     <Text
                       display="inline-block"
@@ -275,8 +272,7 @@ const BpiBoxStatsChart = ({
                     }
                     align="center"
                     gap={1}
-                    transition="opacity"
-                    opacity={visible.minMax ? 100 : 40}
+                    dim={visible.minMax ? undefined : "strong"}
                   >
                     <Text
                       display="inline-block"

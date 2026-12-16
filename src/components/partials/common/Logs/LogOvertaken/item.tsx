@@ -184,7 +184,7 @@ const OvertakeRankItem = ({ item, onClick }: RankItemProps) => {
                       minW={10}
                       textAlign="right"
                     >
-                      <Text textStyle="caption" mr={0.5} opacity={80}>
+                      <Text textStyle="caption" mr={0.5} dim="light">
                         +
                       </Text>
                       {current.exScore - rival.rivalScore}

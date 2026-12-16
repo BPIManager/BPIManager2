@@ -138,7 +138,7 @@ const VersionOvertakeRankItem = ({
                 textAlign="right"
               >
                 {v.diff > 0 && (
-                  <Text textStyle="caption" mr={0.5} opacity={80}>
+                  <Text textStyle="caption" mr={0.5} dim="light">
                     +
                   </Text>
                 )}

@@ -21,7 +21,7 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
   const { enabled, speed } = store.useSettings();
 
   return (
-    <Flex direction="col" gap={4} borderT borderColor="bpim-border" padT="xl">
+    <Flex direction="col" gap={4} rule="top" padT="xl">
       <Flex direction="col" gap={1}>
         <Flex align="center" gap={2} tone="primary">
           <Box as={Sparkles} h={4} w={4} />
@@ -51,7 +51,7 @@ export default function ThemeBackgroundSettings({ store, descKey }: Props) {
         align="center"
         justify="between"
         gap={4}
-        opacity={!enabled ? 50 : undefined}
+        dim={!enabled ? "medium" : undefined}
       >
         <Text textStyle="lead" tone="default">
           {t("settings.theme.bgAnim.speed")}

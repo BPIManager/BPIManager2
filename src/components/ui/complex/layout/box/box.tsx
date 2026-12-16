@@ -21,10 +21,15 @@ import {
   resolvePad,
   type PadProps,
 } from "@/components/ui/complex/layout/box/pad";
+import {
+  resolveRule,
+  type RuleProps,
+} from "@/components/ui/complex/layout/box/rule";
 
 export type OwnProps<T extends ElementType> = StyleProps &
   TypographyProps &
-  PadProps & {
+  PadProps &
+  RuleProps & {
     /** 描く要素（"section"・"button" や lucide のアイコン等）。既定は div */
     as?: T;
     /** 子の要素 1 つにクラスを渡す（Button・Link 等、props 名がぶつかる部品に使う） */
@@ -48,9 +53,10 @@ export default function Box<T extends ElementType = "div">({
 }: BoxProps<T>) {
   const typo = resolveTypography(props as TypographyProps);
   const pad = resolvePad(typo.rest as PadProps);
-  const styled = resolveStyleProps(pad.rest as Record<string, unknown>);
+  const rule = resolveRule(pad.rest as RuleProps);
+  const styled = resolveStyleProps(rule.rest as Record<string, unknown>);
   const resolved = {
-    className: [typo.className, pad.className, styled.className]
+    className: [typo.className, pad.className, rule.className, styled.className]
       .filter(Boolean)
       .join(" "),
     rest: styled.rest,

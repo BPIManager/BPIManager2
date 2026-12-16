@@ -7,6 +7,7 @@ import { getLampClass } from "@/components/partials/common/Table/ui";
 import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -55,8 +56,7 @@ const DiffBox = ({ exDiff, bpiDiff }: DiffBoxProps) => {
       align="center"
       justify="center"
       gap={0}
-      transition="opacity"
-      opacity={!hasDiff ? 10 : undefined}
+      dim={!hasDiff ? "max" : undefined}
     >
       <Text textStyle="label" tone="subtle">
         DIFF
@@ -175,7 +175,14 @@ const MobileScoreView = ({
       align={align === "end" ? "end" : "start"}
     >
       <Flex align="center" gap={2}>
-        <Box w={0.75} h={2.5} rounded="full" className={lampClass} />
+        <Swatch
+          paint="data"
+          as="div"
+          display="block"
+          w={0.75}
+          h={2.5}
+          className={lampClass}
+        />
         <Text textStyle="label" tone={label === "YOU" ? "primary" : "warning"}>
           {label}
         </Text>

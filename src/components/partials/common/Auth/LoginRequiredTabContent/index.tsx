@@ -23,7 +23,7 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
       gap={4}
       textAlign="center"
     >
-      <Box as={Lock} h={8} w={8} tone="muted" opacity={40} />
+      <Box as={Lock} h={8} w={8} tone="muted" dim="strong" />
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="heading" tone="default">
           ログインして全機能を使おう

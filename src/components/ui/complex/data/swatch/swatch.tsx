@@ -15,6 +15,8 @@ const TONE = {
   track: "bg-bpim-overlay",
   /** 区切りの線 */
   rule: "bg-bpim-border",
+  /** 色をデータから style・className で渡す（形だけを決める） */
+  data: "",
 } as const;
 
 const SHAPE = {

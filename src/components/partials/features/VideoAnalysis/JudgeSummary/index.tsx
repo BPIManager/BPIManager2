@@ -58,8 +58,7 @@ export default function JudgeSummary({ analysis }: Props) {
               minW={0}
               direction="col"
               gap={1}
-              borderL
-              borderColor="bpim-border"
+              rule="left"
               padL="md"
             >
               <Text as="dt" truncate textStyle="body" tone="muted">

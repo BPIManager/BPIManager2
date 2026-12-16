@@ -50,7 +50,7 @@ const SortIcon = ({
   sortOrder: SortOrder;
 }) => {
   if (sortKey !== k)
-    return <Box as={ArrowUpDown} ml={1} h={3} w={3} opacity={30} />;
+    return <Box as={ArrowUpDown} ml={1} h={3} w={3} dim="strong" />;
   return sortOrder === "asc" ? (
     <Box as={ChevronUp} ml={1} h={3} w={3} tone="primary" />
   ) : (
@@ -155,7 +155,7 @@ const ArenaRow = memo(function ArenaRow({
                       <Text textStyle="bodyStrong" numeric>
                         {Math.round(stats.avgExScore)}
                       </Text>
-                      <Text textStyle="label" numeric opacity={70}>
+                      <Text textStyle="label" numeric dim="medium">
                         {stats.rate.toFixed(1)}%
                       </Text>
                     </>
@@ -164,7 +164,7 @@ const ArenaRow = memo(function ArenaRow({
                       <Text textStyle="bodyStrong" numeric>
                         {stats.rate.toFixed(1)}%
                       </Text>
-                      <Text textStyle="label" numeric opacity={70}>
+                      <Text textStyle="label" numeric dim="medium">
                         {Math.round(stats.avgExScore)}
                       </Text>
                     </>

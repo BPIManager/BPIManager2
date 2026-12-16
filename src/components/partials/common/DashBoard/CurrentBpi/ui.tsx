@@ -252,8 +252,7 @@ const CurrentBpiCard = ({
                       <Flex
                         align="center"
                         gap={1.5}
-                        borderB
-                        borderColor="bpim-border"
+                        rule="bottom"
                         padX="xs"
                         padB="sm"
                       >

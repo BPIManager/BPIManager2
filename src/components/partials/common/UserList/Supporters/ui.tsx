@@ -145,7 +145,7 @@ const RoleGroup = ({
           {users.length}名
         </Text>
       </Flex>
-      <Flex direction="col" divideY divideColor="bpim-border/30" pad="xs">
+      <Flex direction="col" rule="betweenY" pad="xs">
         {users.map((user) => (
           <SupporterRow key={user.userId} user={user} />
         ))}

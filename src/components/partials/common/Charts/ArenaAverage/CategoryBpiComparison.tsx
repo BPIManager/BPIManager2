@@ -69,12 +69,12 @@ const CategoryBpiComparison = ({
               <Flex key={cat} direction="col" gap={1}>
                 <Flex align="center" justify="between" gap={2}>
                   <Flex align="center" gap={2}>
-                    <Text
+                    <Swatch
+                      paint="data"
                       display="inline-block"
                       h={2}
                       w={2}
                       shrink={0}
-                      rounded="full"
                       style={{ backgroundColor: color }}
                     />
                     <Text textStyle="bodyStrong" style={{ color }}>

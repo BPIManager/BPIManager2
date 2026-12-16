@@ -123,7 +123,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           h="auto"
           align="center"
           tone="muted"
-          opacity={!hasPrev ? 30 : undefined}
+          dim={!hasPrev ? "strong" : undefined}
         >
           <Button
             variant="ghost"
@@ -170,7 +170,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           h="auto"
           align="center"
           tone="muted"
-          opacity={!hasNext ? 30 : undefined}
+          dim={!hasNext ? "strong" : undefined}
         >
           <Button
             variant="ghost"

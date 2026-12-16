@@ -101,7 +101,7 @@ function V34Canvas() {
 
   return (
     <>
-      <Box asChild opacity={60}>
+      <Box asChild dim="medium">
         <canvas ref={stillRef} className={CANVAS_CLASS} aria-hidden="true" />
       </Box>
       <canvas ref={rainRef} className={CANVAS_CLASS} aria-hidden="true" />

@@ -35,7 +35,7 @@ function SongPopulationTable({
         <Box asChild w="full" textStyle="body">
           <table>
             <thead>
-              <Box asChild borderB borderColor="bpim-border">
+              <Box asChild rule="bottom">
                 <tr>
                   <Box
                     asChild
@@ -78,12 +78,7 @@ function SongPopulationTable({
             </thead>
             <tbody>
               {songs.map((s, i) => (
-                <Box
-                  asChild
-                  key={s.songId}
-                  borderB
-                  borderColor="bpim-border/40"
-                >
+                <Box asChild key={s.songId} rule="bottom">
                   <tr>
                     <Box asChild padY="sm" tone="muted">
                       <td>{i + 1}</td>

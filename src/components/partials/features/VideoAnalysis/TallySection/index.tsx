@@ -39,37 +39,18 @@ function Rows({ rows }: { rows: [string, Tally][] }) {
     <>
       {rows.map(([label, t]) => (
         <tr key={label}>
-          <Box asChild borderB borderColor="bpim-border" pad="sm">
+          <Box asChild rule="bottom" pad="sm">
             <td>{label}</td>
           </Box>
-          <Box
-            asChild
-            borderB
-            borderColor="bpim-border"
-            pad="sm"
-            textAlign="right"
-          >
+          <Box asChild rule="bottom" pad="sm" textAlign="right">
             <td>{t.notes}</td>
           </Box>
           {COLS.map(([k, , tone]) => (
-            <Box
-              asChild
-              key={k}
-              borderB
-              borderColor="bpim-border"
-              pad="sm"
-              textAlign="right"
-            >
+            <Box asChild key={k} rule="bottom" pad="sm" textAlign="right">
               <td className={tone}>{t[k]}</td>
             </Box>
           ))}
-          <Box
-            asChild
-            borderB
-            borderColor="bpim-border"
-            pad="sm"
-            textAlign="right"
-          >
+          <Box asChild rule="bottom" pad="sm" textAlign="right">
             <td>{(lossRate(t) * 100).toFixed(1)}%</td>
           </Box>
         </tr>
@@ -131,47 +112,28 @@ export default function TallySection({ result }: Props) {
             <Box asChild bg="bpim-surface" tone="muted">
               <thead>
                 <tr>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="left"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="left">
                     <th>
                       {played
                         ? t("videoAnalysis.tally.lanePlayed")
                         : t("videoAnalysis.tally.laneOriginal")}
                     </th>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <th>{t("videoAnalysis.tally.notes")}</th>
                   </Box>
                   {COLS.map(([k, label]) => (
                     <Box
                       asChild
                       key={k}
-                      borderB
-                      borderColor="bpim-border"
+                      rule="bottom"
                       pad="sm"
                       textAlign="right"
                     >
                       <th>{label}</th>
                     </Box>
                   ))}
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <th>{t("videoAnalysis.tally.loss")}</th>
                   </Box>
                 </tr>

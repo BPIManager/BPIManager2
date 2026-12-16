@@ -16,6 +16,7 @@ import {
 import { TOP_RANKER_AREA_NAMES } from "@/constants/iidx/topRankerAreas";
 import SearchField from "@/components/ui/complex/form/search-field/search-field";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -165,10 +166,12 @@ export const RivalPickList = ({
                 gap={3}
                 textAlign="left"
               >
-                <Box
+                <Swatch
+                  paint="data"
+                  as="div"
+                  display="block"
                   h={10}
                   w={1}
-                  rounded="full"
                   shrink={0}
                   style={{ backgroundColor: bpiStyle.bg }}
                 />

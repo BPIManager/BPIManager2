@@ -91,11 +91,11 @@ const LoginSection = () => {
       </Flex>
 
       <Flex align="center" gap={3}>
-        <Box flex={1} borderT borderColor="bpim-border" />
+        <Box flex={1} rule="top" />
         <Text textStyle="bodyStrong" tone="subtle">
           {t("login.or")}
         </Text>
-        <Box flex={1} borderT borderColor="bpim-border" />
+        <Box flex={1} rule="top" />
       </Flex>
 
       <Grid cols={2} gap={3}>

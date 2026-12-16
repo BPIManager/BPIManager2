@@ -17,6 +17,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -243,11 +244,11 @@ const BpiScatterChart = ({
                 selectedCategories.has(c),
               ).map((c) => (
                 <Flex as="span" key={c} align="center" gap={1}>
-                  <Text
+                  <Swatch
+                    paint="data"
                     display="inline-block"
                     h={2}
                     w={2}
-                    rounded="full"
                     style={{ backgroundColor: RADAR_COLORS[c] }}
                   />
                   {c}

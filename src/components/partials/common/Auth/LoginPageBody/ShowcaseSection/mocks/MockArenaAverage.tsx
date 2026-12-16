@@ -119,7 +119,7 @@ export const MockArenaAverage = () => {
                                 <Text textStyle="bodyStrong" numeric>
                                   {avgScore}
                                 </Text>
-                                <Text textStyle="label" numeric opacity={70}>
+                                <Text textStyle="label" numeric dim="medium">
                                   {rate.toFixed(1)}%
                                 </Text>
                               </Flex>
@@ -142,7 +142,7 @@ export const MockArenaAverage = () => {
                             <Text textStyle="bodyStrong" numeric>
                               {row.you}
                             </Text>
-                            <Text textStyle="label" numeric opacity={70}>
+                            <Text textStyle="label" numeric dim="medium">
                               {myRate.toFixed(1)}%
                             </Text>
                           </Flex>

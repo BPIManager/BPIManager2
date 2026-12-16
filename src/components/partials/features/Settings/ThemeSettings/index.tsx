@@ -163,13 +163,7 @@ export default function ThemeSettingsUi() {
             />
           )}
 
-          <Flex
-            borderT
-            borderColor="bpim-border"
-            padT="xl"
-            direction="col"
-            gap={4}
-          >
+          <Flex rule="top" padT="xl" direction="col" gap={4}>
             <Flex direction="col" gap={1}>
               <Flex align="center" gap={2} tone="primary">
                 <Box as={Type} h={4} w={4} />
@@ -273,11 +267,13 @@ function ThemeCard({
         style={{ background: preview.surface }}
       >
         <Flex align="center" gap={1}>
-          <Box
+          <Swatch
+            paint="data"
+            as="div"
+            display="block"
             h={1.5}
             w={1.5}
             shrink={0}
-            rounded="full"
             style={{ background: preview.primary }}
           />
           <Box
@@ -295,11 +291,14 @@ function ThemeCard({
           opacity={15}
           style={{ background: preview.text }}
         />
-        <Box
+        <Swatch
+          paint="data"
+          shape="bar"
+          as="div"
+          display="block"
           mt="auto"
           h={2.5}
           w={8}
-          rounded
           style={{ background: preview.primary, opacity: 0.85 }}
         />
       </Flex>
@@ -309,18 +308,19 @@ function ThemeCard({
           {theme.label}
         </Text>
         {selected && (
-          <Flex
+          <Swatch
+            paint="data"
+            display="flex"
             as="span"
             h={3.5}
             w={3.5}
             shrink={0}
             align="center"
             justify="center"
-            rounded="full"
             style={{ background: preview.primary }}
           >
             <Box as={Check} h={2} w={2} tone="onAccent" />
-          </Flex>
+          </Swatch>
         )}
       </Flex>
     </Surface>

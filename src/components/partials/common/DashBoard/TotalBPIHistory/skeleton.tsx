@@ -36,7 +36,7 @@ const TotalBpiHistorySkeleton = () => {
           ))}
 
           <Box position="absolute" left={10} right={10} top={30}>
-            <Box asChild h={0.5} w="full" opacity={20}>
+            <Box asChild h={0.5} w="full" dim="max">
               <Skeleton />
             </Box>
           </Box>

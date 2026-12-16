@@ -201,7 +201,7 @@ const SongDetailModalView = ({
           </Flex>
 
           {fullSong ? (
-            <Flex direction="col" gap={1} borderX borderColor="bpim-border">
+            <Flex direction="col" gap={1} rule="x">
               <Text textStyle="label" tone="muted">
                 BPI
               </Text>
@@ -222,7 +222,7 @@ const SongDetailModalView = ({
               </Text>
             </Flex>
           ) : (
-            <Flex direction="col" gap={1} borderX borderColor="bpim-border">
+            <Flex direction="col" gap={1} rule="x">
               <Text textStyle="label" tone="muted">
                 Miss Count
               </Text>

@@ -120,7 +120,7 @@ const ApiSection = () => {
         >
           <Box as={BookOpen} h={4} w={4} />
           {t("login.api.btn")}
-          <Box as={ExternalLink} ml={1} h={3.5} w={3.5} opacity={60} />
+          <Box as={ExternalLink} ml={1} h={3.5} w={3.5} dim="medium" />
         </Flex>
       </Box>
     </Surface>

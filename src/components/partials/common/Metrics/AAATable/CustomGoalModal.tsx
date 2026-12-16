@@ -130,9 +130,8 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
                 ml="auto"
                 align="center"
                 gap={1.5}
-                transition="opacity"
+                dim={!isSelected ? "strong" : undefined}
                 pointerEvents={!isSelected ? "none" : undefined}
-                opacity={!isSelected ? 30 : undefined}
               >
                 <Select
                   value={offsetDir}
@@ -199,9 +198,8 @@ const CustomGoalModal = ({ open, onOpenChange, initial, onSave }: Props) => {
           <Flex
             align="center"
             gap={1.5}
-            transition="opacity"
+            dim={selection !== "percentage" ? "strong" : undefined}
             pointerEvents={selection !== "percentage" ? "none" : undefined}
-            opacity={selection !== "percentage" ? 30 : undefined}
           >
             <Box asChild h={7} w={20} textStyle="body" tone="default">
               <Input

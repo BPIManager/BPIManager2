@@ -141,13 +141,7 @@ const WhySection = () => {
                 </Flex>
               </Flex>
 
-              <Flex
-                align="start"
-                gap={3}
-                borderT
-                borderColor="bpim-border"
-                padT="lg"
-              >
+              <Flex align="start" gap={3} rule="top" padT="lg">
                 <Swatch
                   display="flex"
                   paint="primary"

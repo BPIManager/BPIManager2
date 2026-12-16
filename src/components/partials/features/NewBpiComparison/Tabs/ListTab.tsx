@@ -204,13 +204,7 @@ const ListTab = ({
           </Select>
         </Flex>
 
-        <Grid
-          gap={4}
-          borderT
-          borderColor="bpim-border/60"
-          pad="md"
-          cols={{ sm: 2 }}
-        >
+        <Grid gap={4} rule="top" pad="md" cols={{ sm: 2 }}>
           <RadarSection
             radarCategories={radarCats}
             onChange={(v) => {

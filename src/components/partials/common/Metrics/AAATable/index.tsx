@@ -181,7 +181,7 @@ const AAATableContent = ({
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
               <Flex as="section" key={bpiKey} direction="col" gap={4}>
-                <Box borderB borderColor="bpim-border" padB="xs">
+                <Box rule="bottom" padB="xs">
                   <Text as="h3" textStyle="bodyStrong" tone="muted">
                     BPI {bpiKey} ~ {Number(bpiKey) + 10}
                   </Text>

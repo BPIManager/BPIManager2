@@ -215,7 +215,7 @@ const AlgorithmSection = ({
             _hover={{ color: searchMode === mode.id ? undefined : "bpim-text" }}
           >
             <span>{mode.label}</span>
-            <Text textStyle="body" opacity={60}>
+            <Text textStyle="body" dim="medium">
               {mode.desc}
             </Text>
           </Flex>
@@ -433,13 +433,7 @@ const OptimizerForm = ({
   return (
     <Flex asChild direction="col" gap={6}>
       <DashCard>
-        <Flex
-          align="center"
-          justify="between"
-          borderB
-          borderColor="bpim-border"
-          padB="sm"
-        >
+        <Flex align="center" justify="between" rule="bottom" padB="sm">
           <Flex as="h2" textStyle="heading" align="center" gap={2}>
             {t("optimizer.form.settings")}
           </Flex>

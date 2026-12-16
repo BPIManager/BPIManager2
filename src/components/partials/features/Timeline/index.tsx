@@ -229,7 +229,7 @@ const MenuButton = ({
       size="sm"
       onClick={onClick}
     >
-      <Box asChild h={4} w={4} opacity={isActive ? undefined : 70}>
+      <Box asChild h={4} w={4} dim={isActive ? undefined : "medium"}>
         <Icon />
       </Box>
       <Text textStyle="body">{label}</Text>

@@ -199,7 +199,7 @@ function GoalImportView({
         </Flex>
       }
     >
-      <Flex as="ul" direction="col" divideY divideColor="bpim-border">
+      <Flex as="ul" direction="col" rule="betweenY">
         {candidates.map((song) => (
           <SongRow
             key={song.songId}

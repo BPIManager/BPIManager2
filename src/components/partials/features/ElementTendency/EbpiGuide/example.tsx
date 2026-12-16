@@ -105,7 +105,13 @@ function AverageBar({
           {average.toFixed(0)}
         </Text>
       </Flex>
-      <Flex gap={0.5} overflow="hidden" rounded="md">
+      <Swatch
+        paint="data"
+        shape="bar"
+        display="flex"
+        gap={0.5}
+        overflow="hidden"
+      >
         {used.map((c) => (
           <Flex
             as="span"
@@ -123,7 +129,7 @@ function AverageBar({
             <Text numeric>{Math.round((weightOf(c) / sum) * 100)}%</Text>
           </Flex>
         ))}
-      </Flex>
+      </Swatch>
     </Flex>
   );
 }

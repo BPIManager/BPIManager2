@@ -57,13 +57,7 @@ const InstructionSection = () => {
   return (
     <Flex asChild direction="col" gap={6}>
       <DashCard padding="lg">
-        <Flex
-          align="center"
-          gap={3}
-          borderB
-          borderColor="bpim-border"
-          padB="lg"
-        >
+        <Flex align="center" gap={3} rule="bottom" padB="lg">
           <Box as={HelpCircle} h={6} w={6} tone="primary" />
           <Text as="h3" textStyle="display" tone="default">
             {t("import.instruction.title")}

@@ -246,8 +246,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               >
                 <Flex
                   align="center"
-                  borderR
-                  borderColor="bpim-border"
+                  rule="right"
                   padX="md"
                   textStyle="lead"
                   tone="muted"

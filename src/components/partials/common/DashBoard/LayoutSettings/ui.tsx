@@ -181,7 +181,6 @@ export function DropZone({
         gap={2}
         textStyle="heading"
         tone={isDragTarget ? "primary" : "default"}
-        transition="colors"
       >
         {label}
         {sectionId === "main" && (

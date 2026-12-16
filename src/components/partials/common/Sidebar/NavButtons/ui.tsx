@@ -96,7 +96,7 @@ export const MenuItemButton = ({
           h={3}
           w={3}
           shrink={0}
-          opacity={40}
+          dim="strong"
           className={showBlock}
         />
       )}

@@ -205,7 +205,7 @@ const ComparisonRow = ({
         {oppGrowth && oppGrowth > 0 ? (
           <Text textStyle="label">+{format(oppGrowth)}</Text>
         ) : (
-          <Text textStyle="caption" opacity={20}>
+          <Text textStyle="caption" dim="max">
             -
           </Text>
         )}

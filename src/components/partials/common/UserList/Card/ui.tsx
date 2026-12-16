@@ -87,7 +87,7 @@ const UserRecommendationCard = ({
         top={0}
         bottom={0}
         w={1}
-        opacity={80}
+        dim="light"
         style={{ backgroundColor: getBpiColorStyle(user.totalBpi).bg }}
       />
       {RoleIcon && (

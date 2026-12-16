@@ -166,13 +166,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
                     ))}
                   </Flex>
 
-                  <Flex
-                    direction="col"
-                    gap={4}
-                    borderT
-                    borderColor="bpim-border"
-                    padT="lg"
-                  >
+                  <Flex direction="col" gap={4} rule="top" padT="lg">
                     <Flex direction="col" gap={2}>
                       <Text as="label" textStyle="label" tone="muted">
                         {t("import.bookmarklet.codeLabel")}

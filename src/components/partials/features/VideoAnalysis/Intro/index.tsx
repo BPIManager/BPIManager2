@@ -61,8 +61,7 @@ function Section({
       as="section"
       aria-labelledby={id}
       gap={{ base: 6, lg: 8 }}
-      borderT
-      borderColor="bpim-border"
+      rule="top"
       padT="2xl"
       cols={{ lg: "[minmax(0,4fr)_minmax(0,8fr)]" }}
     >

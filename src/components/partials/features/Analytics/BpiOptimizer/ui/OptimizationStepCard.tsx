@@ -142,13 +142,7 @@ const OptimizationStepCard = ({
             />
           </Surface>
         </Flex>
-        <Flex
-          align="center"
-          justify="between"
-          padT="sm"
-          borderT
-          borderColor="bpim-border/50"
-        >
+        <Flex align="center" justify="between" padT="sm" rule="top">
           <Flex direction="col" gap={1}>
             <Text textStyle="bodyStrong" tone="subtle">
               {t("optimizer.step.bpiChange")}

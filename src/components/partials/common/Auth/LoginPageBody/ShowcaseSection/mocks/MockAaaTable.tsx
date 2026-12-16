@@ -39,13 +39,13 @@ export const MockAaaTable = () => {
             >
               <Text as="h5" truncate textStyle="label">
                 {item.title}{" "}
-                <Text numeric opacity={60}>
+                <Text numeric dim="medium">
                   [{item.difficulty}]
                 </Text>
               </Text>
               <Flex align="end" justify="between">
                 <Flex direction="col" gap={0}>
-                  <Text textStyle="label" opacity={60}>
+                  <Text textStyle="label" dim="medium">
                     Target
                   </Text>
                   <Text textStyle="bodyStrong" numeric>
@@ -53,7 +53,7 @@ export const MockAaaTable = () => {
                   </Text>
                 </Flex>
                 <Flex direction="col" align="end" gap={0}>
-                  <Text textStyle="label" opacity={60}>
+                  <Text textStyle="label" dim="medium">
                     My EX
                   </Text>
                   <Text textStyle="bodyStrong" numeric>

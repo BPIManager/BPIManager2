@@ -72,13 +72,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                   onClick={() => onFocus(note.index)}
                   onKeyDown={(e) => e.key === "Enter" && onFocus(note.index)}
                 >
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textStyle="strong"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textStyle="strong">
                     <td className={JUDGE_TEXT[judged.judge]}>
                       {JUDGE_NAME[judged.judge]}
                       {judged.group.length > 0 && (
@@ -92,13 +86,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                       )}
                     </td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td
                       className={
                         judged.timing ? TIMING_TEXT[judged.timing] : undefined
@@ -107,40 +95,16 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                       {judged.timing ? TIMING_NAME[judged.timing] : ""}
                     </td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td>{note.index}</td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td>{note.measure}</td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td>{+(1 + note.pos / 32).toFixed(2)}</td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td>
                       {played && screenLane === null
                         ? "?"
@@ -150,13 +114,7 @@ export default function JudgeTable({ rows, played, onFocus }: Props) {
                       )}
                     </td>
                   </Box>
-                  <Box
-                    asChild
-                    borderB
-                    borderColor="bpim-border"
-                    pad="sm"
-                    textAlign="right"
-                  >
+                  <Box asChild rule="bottom" pad="sm" textAlign="right">
                     <td>{delta(judged.judge, judged.deltaMs)}</td>
                   </Box>
                 </tr>

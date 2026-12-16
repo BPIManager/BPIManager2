@@ -63,8 +63,7 @@ export const ContributionList = ({
         align="center"
         justify="between"
         gap={2}
-        borderT
-        borderColor="bpim-border"
+        rule="top"
         padT="md"
       >
         <Text as="h4" textStyle="bodyStrong" tone="default">

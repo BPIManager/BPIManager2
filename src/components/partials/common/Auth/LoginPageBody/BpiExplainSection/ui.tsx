@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -51,7 +52,7 @@ const BpiScaleBar = () => {
 
   return (
     <Flex direction="col" gap={2} w="full">
-      <Flex h={5} w="full" overflow="hidden" rounded="full">
+      <Swatch paint="data" display="flex" h={5} w="full" overflow="hidden">
         {BPI_SEGMENTS.map(({ from, to }, i) => {
           const width = ((to - from) / BPI_SCALE_RANGE) * 100;
           const midBpi = (from + to) / 2;
@@ -63,7 +64,7 @@ const BpiScaleBar = () => {
             />
           );
         })}
-      </Flex>
+      </Swatch>
 
       <Box position="relative" h={9}>
         {BPI_MILESTONES.map(({ bpi, label, color }) => {

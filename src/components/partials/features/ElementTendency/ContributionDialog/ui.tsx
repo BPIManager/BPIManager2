@@ -188,7 +188,7 @@ function ContributionDialogView({
       }
     >
       <SortHeader sort={sort} onSort={onSort} />
-      <Flex as="ul" direction="col" divideY divideColor="bpim-border">
+      <Flex as="ul" direction="col" rule="betweenY">
         {songs.map((song) => (
           <ContributionRow key={song.songId} song={song} />
         ))}

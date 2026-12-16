@@ -28,7 +28,7 @@ function TotalBpiVersionStatsTable({
         <Box asChild w="full" minW="xl" textStyle="body">
           <table>
             <thead>
-              <Box asChild borderB borderColor="bpim-border" tone="muted">
+              <Box asChild rule="bottom" tone="muted">
                 <tr>
                   <Box asChild pad="sm" textAlign="left" textStyle="strong">
                     <th>{t("siteInfo.versionStats.version")}</th>

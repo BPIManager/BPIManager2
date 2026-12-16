@@ -346,7 +346,7 @@ const SongFilterBar = ({
       </Flex>
 
       {withRivals === "full" && (
-        <Flex gap={6} wrap="wrap" padT="md" borderT borderColor="bpim-border">
+        <Flex gap={6} wrap="wrap" padT="md" rule="top">
           <Flex direction="col" gap={1.5}>
             <Text textStyle="label" tone="muted">
               {t("filter.playState")}

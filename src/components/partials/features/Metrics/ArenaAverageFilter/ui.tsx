@@ -272,7 +272,7 @@ const DisplayMetricToggle = ({
   ] as const;
 
   return (
-    <Box borderT borderColor="bpim-border" padT="md">
+    <Box rule="top" padT="md">
       <Flex wrap="wrap" align="center" gapX={6} gapY={2}>
         <Text textStyle="label" tone="muted" padX="xs" shrink={0}>
           {t("arenaAvg.filter.display")}

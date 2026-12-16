@@ -51,10 +51,11 @@ const BreakdownBar = ({
     <Tooltip>
       <TooltipTrigger asChild>
         <Swatch paint="track" h={2} overflow="hidden" className={className}>
-          <Flex
+          <Swatch
+            paint="data"
+            display="flex"
             h="full"
             overflow="hidden"
-            rounded="full"
             style={{ width: `${ratio * 100}%` }}
           >
             {segments.map((seg) => (
@@ -68,7 +69,7 @@ const BreakdownBar = ({
                 }}
               />
             ))}
-          </Flex>
+          </Swatch>
         </Swatch>
       </TooltipTrigger>
       {segments.length > 0 && (
@@ -76,11 +77,11 @@ const BreakdownBar = ({
           <TooltipContent side="top">
             {segments.map((seg) => (
               <Flex as="span" key={seg.key} align="center" gap={2} numeric>
-                <Text
+                <Swatch
+                  paint="data"
                   h={2}
                   w={2}
                   shrink={0}
-                  rounded="full"
                   style={{ backgroundColor: seg.color }}
                 />
                 <Text flex={1} tone="muted">
@@ -123,10 +124,10 @@ const Legend = ({
           textStyle="label"
           tone="muted"
         >
-          <Text
+          <Swatch
+            paint="data"
             h={2}
             w={2}
-            rounded="full"
             style={{ backgroundColor: seg.color }}
           />
           {seg.label}
@@ -180,13 +181,7 @@ const SummaryTable = ({
           <Box asChild w="full" textStyle="lead">
             <table>
               <thead>
-                <Box
-                  asChild
-                  borderB
-                  borderColor="bpim-border"
-                  textStyle="body"
-                  tone="muted"
-                >
+                <Box asChild rule="bottom" textStyle="body" tone="muted">
                   <tr>
                     <Box
                       asChild

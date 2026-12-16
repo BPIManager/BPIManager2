@@ -14,6 +14,7 @@ import { useSingleOpen } from "@/hooks/common/useSingleOpen";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -234,11 +235,14 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
       >
         <span>Less</span>
         {[0, 5, 15, 30, 50].map((v) => (
-          <Box
+          <Swatch
+            paint="data"
+            shape="bar"
+            as="div"
+            display="block"
             key={v}
             h={2.5}
             w={2.5}
-            rounded="xs"
             style={{ backgroundColor: getActivityColor(v, false) }}
           />
         ))}

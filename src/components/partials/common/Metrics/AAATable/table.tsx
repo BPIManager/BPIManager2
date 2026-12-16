@@ -85,14 +85,14 @@ const AAAGridItem = ({
           >
             <Text as="h5" truncate textStyle="bodyStrong">
               {item.title}{" "}
-              <Text opacity={60} numeric>
+              <Text dim="medium" numeric>
                 [{diffChar}]
               </Text>
             </Text>
 
             <Flex align="end" justify="between">
               <Flex direction="col" gap={0}>
-                <Text textStyle="label" opacity={60}>
+                <Text textStyle="label" dim="medium">
                   Target
                 </Text>
                 <Text textStyle="heading" numeric>
@@ -103,7 +103,7 @@ const AAAGridItem = ({
               </Flex>
 
               <Flex direction="col" align="end" gap={0}>
-                <Text textStyle="label" opacity={60}>
+                <Text textStyle="label" dim="medium">
                   {cardDisplay === "bpi" ? "My BPI" : "My EX"}
                 </Text>
                 <Text textStyle="heading" numeric>
