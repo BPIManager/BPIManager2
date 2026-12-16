@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { safeGetItem, safeSetItem } from "@/utils/common/safeStorage";
+import { useState } from "react";
+import {
+  useSidebarHovered,
+  useSidebarPinned,
+} from "@/hooks/common/useSidebarState";
 import { Menu } from "lucide-react";
 import SidebarContent from "@/components/partials/common/Sidebar";
 import NotificationBell from "@/components/partials/common/Notifications";
@@ -16,20 +19,10 @@ import Box from "@/components/ui/complex/layout/box/box";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
-  const [sidebarHovered, setSidebarHovered] = useState(false);
-  const [sidebarPinned, setSidebarPinned] = useState(false);
+  const [sidebarHovered, setSidebarHovered] = useSidebarHovered();
+  const [sidebarPinned, setSidebarPinned] = useSidebarPinned();
 
-  useEffect(() => {
-    // localStorage は SSR で無いため、hydration 後にのみ読み込んでハイドレーションミスマッチを避ける。
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSidebarPinned(safeGetItem("sidebar-pinned") === "true");
-  }, []);
-
-  const togglePin = () => {
-    const next = !sidebarPinned;
-    setSidebarPinned(next);
-    safeSetItem("sidebar-pinned", String(next));
-  };
+  const togglePin = () => setSidebarPinned(!sidebarPinned);
 
   return (
     <AppShell
