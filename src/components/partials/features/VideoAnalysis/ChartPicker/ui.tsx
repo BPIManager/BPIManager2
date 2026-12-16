@@ -1,12 +1,12 @@
-import { ChevronLeft, Search } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartRef, TextageSong } from "@/types/videoAnalysis/chart";
 import type { Difficulty } from "@/types/videoAnalysis/domain";
 import { DIFFICULTY_INITIAL, DIFFICULTY_TONE } from "@/constants/videoAnalysis/difficulty";
 import { cn } from "@/lib/utils";
 import DashCard from "@/components/ui/complex/dash-card";
+import SearchField from "@/components/ui/complex/search-field";
 
 type Props = {
   query: string;
@@ -33,10 +33,11 @@ export default function ChartPickerView({ query, onQuery, searching, loading, er
         {judged !== null && <p className="text-xs text-bpim-muted">{tFormat("videoAnalysis.picker.judged", { n: judged })}</p>}
       </div>
 
-      <label className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-bpim-muted" aria-hidden />
-        <Input value={query} onChange={(e) => onQuery(e.target.value)} placeholder={t("videoAnalysis.picker.search")} aria-label={t("videoAnalysis.picker.search")} className="pl-8" />
-      </label>
+      <SearchField
+        value={query}
+        onChange={onQuery}
+        label={t("videoAnalysis.picker.search")}
+      />
 
       {song ? (
         <div className="flex flex-col gap-2">

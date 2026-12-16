@@ -6,7 +6,6 @@ import type { RowComponentProps } from "react-window";
 import { useUserSongRankings } from "@/hooks/stats/useUserSongRankings";
 import { useUser } from "@/contexts/users/UserContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -20,9 +19,9 @@ import type { SongWithScore } from "@/types/songs/score";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { ALL_LEVELS } from "@/constants/iidx/songLevels";
-import { Search } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import SearchField from "@/components/ui/complex/search-field";
 
 type SortKey =
   | "pct_asc"
@@ -198,8 +197,7 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
+    (value: string) => {
       setSearchQuery(value);
       if (debounceTimer.current) clearTimeout(debounceTimer.current);
       debounceTimer.current = setTimeout(() => {
@@ -295,15 +293,11 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
             <label className="text-2xs font-bold tracking-widest text-bpim-muted uppercase">
               Search
             </label>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bpim-muted pointer-events-none" />
-              <Input
-                value={searchQuery}
-                onChange={handleSearchChange}
-                placeholder={t("songRankingList.searchPlaceholder")}
-                className="h-9 pl-8 border-bpim-border bg-bpim-bg text-bpim-text placeholder:text-bpim-muted focus-visible:ring-blue-500"
-              />
-            </div>
+            <SearchField
+              value={searchQuery}
+              onChange={handleSearchChange}
+              label={t("songRankingList.searchPlaceholder")}
+            />
           </div>
         </div>
 

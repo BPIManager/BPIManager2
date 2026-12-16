@@ -1,8 +1,7 @@
 
-import { Search, CircleDashed } from "lucide-react";
+import { CircleDashed } from "lucide-react";
 import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
@@ -15,6 +14,7 @@ import { type SongSearchResult, type BpmBand } from "@/hooks/songs/useSongSearch
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SearchMode, SEARCH_MODES, BPM_BANDS, SongSortOrder, SONG_SORT_ORDERS } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 import SegmentedControl from "@/components/ui/complex/segmented-control";
+import SearchField from "@/components/ui/complex/search-field";
 
 export interface SongSearchStepProps {
   query: string;
@@ -66,16 +66,12 @@ export const SongSearchStep = ({
       />
 
       {searchMode === "title" && (
-        <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-          <Input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("optimizer.customGoal.searchPlaceholder")}
-            className="pl-8 h-9"
-          />
-        </div>
+        <SearchField
+          autoFocus
+          value={query}
+          onChange={setQuery}
+          label={t("optimizer.customGoal.searchPlaceholder")}
+        />
       )}
 
       {searchMode === "radar" && (
@@ -94,15 +90,11 @@ export const SongSearchStep = ({
             ))}
           </div>
           {radarCategory != null && (
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("optimizer.customGoal.filterByTitle")}
-                className="pl-8 h-9"
-              />
-            </div>
+            <SearchField
+              value={query}
+              onChange={setQuery}
+              label={t("optimizer.customGoal.filterByTitle")}
+            />
           )}
         </div>
       )}
@@ -123,15 +115,11 @@ export const SongSearchStep = ({
             ))}
           </div>
           {bpmBand != null && (
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("optimizer.customGoal.filterByTitle")}
-                className="pl-8 h-9"
-              />
-            </div>
+            <SearchField
+              value={query}
+              onChange={setQuery}
+              label={t("optimizer.customGoal.filterByTitle")}
+            />
           )}
         </div>
       )}

@@ -1,11 +1,10 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ArenaClassBadge from "@/components/ui/complex/arena-class-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { Search, ChevronRight, Check } from "lucide-react";
+import { ChevronRight, Check } from "lucide-react";
 import type { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
@@ -16,6 +15,7 @@ import {
   type KindOption,
 } from "@/hooks/analytics/useTargetSelector";
 import { TOP_RANKER_AREA_NAMES } from "@/constants/iidx/topRankerAreas";
+import SearchField from "@/components/ui/complex/search-field";
 
 // KindCard: 目標種別を選ぶボタン
 
@@ -118,15 +118,11 @@ export const RivalPickList = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bpim-muted" />
-        <Input
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder={t("analytics.searchRivals")}
-          className="pl-9 bg-bpim-bg border-bpim-border text-bpim-text placeholder:text-bpim-muted focus-visible:ring-bpim-primary"
-        />
-      </div>
+      <SearchField
+        value={search}
+        onChange={onSearchChange}
+        label={t("analytics.searchRivals")}
+      />
 
       <div className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">
         {isLoading ? (
