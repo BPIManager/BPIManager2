@@ -587,6 +587,8 @@ CREATE TABLE IF NOT EXISTS `users` (
   `userName` varchar(50) NOT NULL,
   `profileText` text DEFAULT NULL,
   `profileImage` varchar(2048) DEFAULT NULL,
+  `headerBgType` varchar(16) DEFAULT NULL COMMENT 'ユーザーページ上部の背景の種類（color / gradient / image）',
+  `headerBgValue` varchar(2048) DEFAULT NULL COMMENT '色（#rrggbb）・グラデーションのプリセットのキー・画像の URL',
   `iidxId` varchar(12) DEFAULT NULL,
   `xId` varchar(20) DEFAULT NULL,
   `isPublic` int(11) NOT NULL,

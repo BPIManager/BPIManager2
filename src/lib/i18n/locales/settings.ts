@@ -176,6 +176,42 @@ export const settingsTranslations = {
     "zh-TW": "上傳圖片",
     ko: "이미지 업로드",
   },
+  "settings.profile.headerBg.label": {
+    ja: "プロフィールの背景",
+    en: "Profile background",
+    "zh-TW": "個人頁面背景",
+    ko: "프로필 배경",
+  },
+  "settings.profile.headerBg.none": {
+    ja: "なし",
+    en: "None",
+    "zh-TW": "無",
+    ko: "없음",
+  },
+  "settings.profile.headerBg.color": {
+    ja: "単色",
+    en: "Color",
+    "zh-TW": "單色",
+    ko: "단색",
+  },
+  "settings.profile.headerBg.gradient": {
+    ja: "グラデーション",
+    en: "Gradient",
+    "zh-TW": "漸層",
+    ko: "그라데이션",
+  },
+  "settings.profile.headerBg.image": {
+    ja: "画像",
+    en: "Image",
+    "zh-TW": "圖片",
+    ko: "이미지",
+  },
+  "settings.profile.headerBg.change": {
+    ja: "画像を変更",
+    en: "Change image",
+    "zh-TW": "更換圖片",
+    ko: "이미지 변경",
+  },
 
   "settings.transfer.title": {
     ja: "データ移行",

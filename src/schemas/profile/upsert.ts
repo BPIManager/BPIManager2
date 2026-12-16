@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  HEADER_GRADIENT_KEYS,
+  HEADER_IMAGE_URL_PREFIX,
+} from "@/constants/profile/headerGradients";
 
 export const userNameSchema = z
   .string()
@@ -20,6 +24,29 @@ export const arenaPrivacySchema = z.object({
   showGrade: z.boolean().default(false),
 });
 
+export const headerBackgroundSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("color"),
+    value: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/, "色は #rrggbb で指定してください"),
+  }),
+  z.object({
+    type: z.literal("gradient"),
+    value: z.enum(HEADER_GRADIENT_KEYS),
+  }),
+  z.object({
+    type: z.literal("image"),
+    value: z
+      .string()
+      .max(2048)
+      .refine(
+        (v) => v.startsWith(HEADER_IMAGE_URL_PREFIX),
+        "アップロードした画像のみ指定できます",
+      ),
+  }),
+]);
+
 export const profileUpsertSchema = z.object({
   userName: userNameSchema,
   // 8桁（ハイフン有無どちらも可。DBは varchar(12)）。未設定は空文字またはnull
@@ -32,7 +59,10 @@ export const profileUpsertSchema = z.object({
   profileImage: z
     .string()
     .max(2048)
-    .refine((v) => v === "" || /^https:\/\//.test(v), "https のURLのみ指定できます")
+    .refine(
+      (v) => v === "" || /^https:\/\//.test(v),
+      "https のURLのみ指定できます",
+    )
     .nullable()
     .default(null),
   isPublic: z.number().int().min(0).max(1),
@@ -40,6 +70,8 @@ export const profileUpsertSchema = z.object({
   optionStats: z.number().int().min(0).max(1).optional(),
   xId: z.string().max(20).nullable().default(null),
   arenaPrivacy: arenaPrivacySchema.optional(),
+  // ユーザーページ上部の背景。null で消す、省略時は今の値を変えない
+  headerBackground: headerBackgroundSchema.nullable().optional(),
 });
 
 export type ProfileUpsertInput = z.infer<typeof profileUpsertSchema>;

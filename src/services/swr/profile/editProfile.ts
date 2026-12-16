@@ -1,4 +1,5 @@
 import { User as FirebaseUser } from "firebase/auth";
+import type { HeaderBackground } from "@/types/users/headerBackground";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
 import { fetcherV2, unwrapApiResponse } from "@/services/swr/fetchV2";
@@ -42,6 +43,7 @@ export interface EditProfileFormData {
   optionStats: boolean;
   xId: string;
   profileImage: string;
+  headerBackground: HeaderBackground | null;
 }
 
 export async function saveProfile(

@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import type { HeaderBackground } from "@/types/users/headerBackground";
 import { usersRepo } from "@/lib/db/domains/users";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { userStatusLogsWriteRepo } from "@/lib/db/domains/userStatusLogs/write";
@@ -27,6 +28,8 @@ export async function upsertUserProfile(params: {
   xId: string | null;
   /** オプション統計への参加（1: 提供する、0: 提供しない）。省略時は今の値を残す */
   optionStats?: number;
+  /** ユーザーページ上部の背景。null で消し、省略時は今の値を残す */
+  headerBackground?: HeaderBackground | null;
   version: string;
   batchId: string;
 }) {

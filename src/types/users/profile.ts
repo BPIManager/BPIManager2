@@ -1,3 +1,4 @@
+import type { HeaderBackground } from "./headerBackground";
 export interface UserRoleInfo {
   role: string;
   description: string;
@@ -43,6 +44,7 @@ export interface UserProfileData {
   userName: string;
   profileText: string | null;
   profileImage: string | null;
+  headerBackground: HeaderBackground | null;
   iidxId: string | null;
   xId: string | null;
   isPublic: number;

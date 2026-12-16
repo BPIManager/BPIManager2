@@ -26,9 +26,23 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: (url: string) => void;
+  /** 切り抜く形。既定はアイコン（正方形・円で表示） */
+  kind?: "avatar" | "header";
 }
 
-const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
+const CROP_KIND = {
+  avatar: { aspect: 1, width: 256, height: 256, file: "profile.jpg" },
+  header: { aspect: 4, width: 1600, height: 400, file: "header.jpg" },
+} as const;
+
+const ImageUploadModal = ({
+  uid,
+  isOpen,
+  onClose,
+  onSuccess,
+  kind = "avatar",
+}: Props) => {
+  const spec = CROP_KIND[kind];
   const { t } = useTranslation();
   const [imgSrc, setImgSrc] = useState("");
   const [crop, setCrop] = useState<Crop>();
@@ -60,7 +74,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
   const onImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const { width, height } = e.currentTarget;
     const initialCrop = centerCrop(
-      makeAspectCrop({ unit: "%", width: 90 }, 1, width, height),
+      makeAspectCrop({ unit: "%", width: 90 }, spec.aspect, width, height),
       width,
       height,
     );
@@ -76,8 +90,8 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
       const scaleX = imgRef.current.naturalWidth / imgRef.current.width;
       const scaleY = imgRef.current.naturalHeight / imgRef.current.height;
 
-      canvas.width = 256;
-      canvas.height = 256;
+      canvas.width = spec.width;
+      canvas.height = spec.height;
       const ctx = canvas.getContext("2d");
 
       if (ctx) {
@@ -90,8 +104,8 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
           crop.height * scaleY,
           0,
           0,
-          256,
-          256,
+          spec.width,
+          spec.height,
         );
       }
 
@@ -100,7 +114,7 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
       );
       if (!blob) throw new Error("Canvas error");
 
-      const storageRef = ref(storage, `users/${uid}/profile.jpg`);
+      const storageRef = ref(storage, `users/${uid}/${spec.file}`);
       await uploadBytes(storageRef, blob);
       const downloadURL = await getDownloadURL(storageRef);
 
@@ -193,8 +207,8 @@ const ImageUploadModal = ({ uid, isOpen, onClose, onSuccess }: Props) => {
                 data-vaul-no-drag
                 crop={crop}
                 onChange={(c) => setCrop(c)}
-                aspect={1}
-                circularCrop
+                aspect={spec.aspect}
+                circularCrop={kind === "avatar"}
               >
                 <Box asChild maxH={100} objectFit="contain">
                   {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}

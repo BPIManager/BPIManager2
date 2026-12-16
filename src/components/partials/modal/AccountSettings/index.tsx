@@ -22,6 +22,8 @@ import { authActions } from "@/lib/firebase/auth";
 import ImageUploadModal from "../ImageCrop/ui";
 import { useEditProfile } from "@/hooks/users/useEditProfile";
 import AvatarSection from "./avatar";
+import HeaderBackgroundPicker from "@/components/ui/complex/user/header-background-picker/header-background-picker";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import FollowInviteSection from "./followInvite";
 import ViewPermissionsSection from "@/components/partials/common/ViewPermissionsSection";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -53,6 +55,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
   } = useEditProfile(onClose);
 
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [isHeaderImageOpen, setIsHeaderImageOpen] = useState(false);
 
   const validateIidxId = (id: string) => {
     if (!id) return false;
@@ -154,6 +157,37 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               <Text as="p" textStyle="body" tone="muted">
                 {t("settings.profile.icon.hint")}
               </Text>
+            </Surface>
+
+            <Surface display="flex" padding="lg" direction="col" gap={3}>
+              <Text as="p" textStyle="bodyStrong" tone="muted">
+                {t("settings.profile.headerBg.label")}
+              </Text>
+              <HeaderBackgroundPicker
+                value={formData.headerBackground}
+                onChange={(headerBackground) =>
+                  setFormData({ ...formData, headerBackground })
+                }
+                onPickImage={() => setIsHeaderImageOpen(true)}
+                name={formData.userName || "Player Name"}
+                avatar={
+                  <Box asChild h="full" w="full">
+                    <Avatar frame="raised">
+                      <AvatarImage src={formData.profileImage || undefined} />
+                      <AvatarFallback>
+                        {formData.userName.slice(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Box>
+                }
+                labels={{
+                  none: t("settings.profile.headerBg.none"),
+                  color: t("settings.profile.headerBg.color"),
+                  gradient: t("settings.profile.headerBg.gradient"),
+                  image: t("settings.profile.headerBg.image"),
+                  change: t("settings.profile.headerBg.change"),
+                }}
+              />
             </Surface>
 
             <Grid cols={{ base: 1, sm: 2 }} gap={4}>
@@ -392,6 +426,24 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
           isOpen={isImageModalOpen}
           onClose={() => setIsImageModalOpen(false)}
           onSuccess={(url) => setFormData({ ...formData, profileImage: url })}
+        />
+      )}
+      {fbUid && (
+        <ImageUploadModal
+          uid={fbUid}
+          kind="header"
+          isOpen={isHeaderImageOpen}
+          onClose={() => setIsHeaderImageOpen(false)}
+          // 同じ保存先に上書きするため、URL を変えて古い画像のキャッシュを避ける
+          onSuccess={(url) =>
+            setFormData({
+              ...formData,
+              headerBackground: {
+                type: "image",
+                value: `${url}&v=${Date.now()}`,
+              },
+            })
+          }
         />
       )}
     </>

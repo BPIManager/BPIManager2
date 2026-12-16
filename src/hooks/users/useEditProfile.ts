@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect, useMemo, useRef } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { toast } from "sonner";
+import type { HeaderBackground } from "@/types/users/headerBackground";
 import {
   fetchStatsPrivacy,
   checkUserNameAvailability,
@@ -28,6 +29,7 @@ export const useEditProfile = (onClose?: () => void) => {
     optionStats: true,
     xId: "",
     profileImage: "",
+    headerBackground: null as HeaderBackground | null,
   });
 
   const [arenaPrivacy, setArenaPrivacy] = useState({
@@ -59,6 +61,8 @@ export const useEditProfile = (onClose?: () => void) => {
       optionStats: user.optionStats !== 0,
       xId: user.xId || "",
       profileImage: user.profileImage || "",
+      // 列を足す前の応答（値がない）では背景なし
+      headerBackground: user.headerBackground ?? null,
     });
   }, [user]);
 

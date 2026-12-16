@@ -48,3 +48,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const WithoutBio: Story = { args: { bio: undefined } };
+
+// 明るい色が混ざった写真の代わり。暗くする幕の効き具合を見る
+const BUSY_IMAGE = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400"><rect width="1600" height="400" fill="#fef9c3"/><circle cx="200" cy="200" r="180" fill="#fde047"/><circle cx="700" cy="120" r="140" fill="#ffffff"/><circle cx="1200" cy="260" r="200" fill="#67e8f9"/></svg>',
+)}`;
+
+export const LightColor: Story = {
+  args: { background: { type: "color", value: "#fde047" } },
+};
+export const DarkColor: Story = {
+  args: { background: { type: "color", value: "#1e3a8a" } },
+};
+export const Gradient: Story = {
+  args: { background: { type: "gradient", value: "sunset" } },
+};
+export const LightGradient: Story = {
+  args: { background: { type: "gradient", value: "peach" } },
+};
+export const Image: Story = {
+  args: { background: { type: "image", value: BUSY_IMAGE } },
+};

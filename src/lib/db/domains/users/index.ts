@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { sql, Expression, Transaction } from "kysely";
 import { Database } from "@/types/db";
+import type { HeaderBackground } from "@/types/users/headerBackground";
 
 /**
  * users テーブルの参照・作成・更新。他ドメインを横断する複合ビュー（おすすめ・検索・ランキング等）は aggregates/userProfiles に置く。
@@ -32,6 +33,7 @@ class UsersRepository {
    * @param params.profileImage - プロフィール画像 URL
    * @param params.isPublic - 公開設定（1: 公開、0: 非公開）
    * @param params.optionStats - オプション統計への参加（1: 提供する、0: 提供しない）。省略時は、更新なら今の値を残し、新規なら 1
+   * @param params.headerBackground - ユーザーページ上部の背景。null で消し、省略時は今の値を残す
    * @throws ユーザー名が重複する場合は status: 409 を持つエラー
    */
   async upsertUserProfile(
@@ -45,11 +47,28 @@ class UsersRepository {
       isPublic: number;
       xId: string | null;
       optionStats?: number;
+      headerBackground?: HeaderBackground | null;
     },
   ) {
-    const { userId, userName, iidxId, profileText, profileImage, isPublic, xId, optionStats } =
-      params;
+    const {
+      userId,
+      userName,
+      iidxId,
+      profileText,
+      profileImage,
+      isPublic,
+      xId,
+      optionStats,
+      headerBackground,
+    } = params;
     const optionStatsField = optionStats !== undefined ? { optionStats } : {};
+    const headerBgFields =
+      headerBackground !== undefined
+        ? {
+            headerBgType: headerBackground?.type ?? null,
+            headerBgValue: headerBackground?.value ?? null,
+          }
+        : {};
 
     const existingUser = await trx
       .selectFrom("users")
@@ -75,6 +94,7 @@ class UsersRepository {
         isPublic,
         xId,
         ...optionStatsField,
+        ...headerBgFields,
         updatedAt: new Date(),
       })
       .onDuplicateKeyUpdate({
@@ -85,6 +105,7 @@ class UsersRepository {
         isPublic,
         xId,
         ...optionStatsField,
+        ...headerBgFields,
         updatedAt: new Date(),
       })
       .execute();

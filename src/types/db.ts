@@ -339,6 +339,8 @@ export interface UserRoles {
 
 export interface Users {
   createdAt: Generated<Date | null>;
+  headerBgType: Generated<string | null>;
+  headerBgValue: Generated<string | null>;
   iidxId: Generated<string | null>;
   isPublic: number;
   /** オプション統計への参加（1: 提供する、0: 提供しない）。既定は 1 */

@@ -1,10 +1,12 @@
 import { UserRoleInfo } from "./users/profile";
+import type { HeaderBackground } from "./users/headerBackground";
 
 export interface Session {
   userId: string;
   userName: string;
   profileText: string | null;
   profileImage: string | null;
+  headerBackground: HeaderBackground | null;
   arenaRank: string | null;
   totalBpi: number | null;
   iidxId: string | null;

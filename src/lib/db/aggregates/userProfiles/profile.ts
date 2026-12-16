@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { toHeaderBackground } from "@/utils/profile/headerBackground";
 import {
   getLatestArenaStatsPerVersion,
   getBestArenaClassPerVersion,
@@ -29,6 +30,8 @@ class UserProfileRepository {
         "u.userName",
         "u.profileText",
         "u.profileImage",
+        "u.headerBgType",
+        "u.headerBgValue",
         "u.iidxId",
         "u.xId",
         "u.isPublic",
@@ -95,6 +98,10 @@ class UserProfileRepository {
       userName: userBase.userName,
       profileText: userBase.profileText,
       profileImage: userBase.profileImage,
+      headerBackground: toHeaderBackground(
+        userBase.headerBgType,
+        userBase.headerBgValue,
+      ),
       iidxId: userBase.iidxId,
       xId: userBase.xId,
       isPublic: userBase.isPublic,
@@ -140,6 +147,8 @@ class UserProfileRepository {
         "u.userName",
         "u.profileText",
         "u.profileImage",
+        "u.headerBgType",
+        "u.headerBgValue",
         "u.iidxId",
         "u.xId",
         "u.isPublic",
@@ -159,8 +168,10 @@ class UserProfileRepository {
 
     if (!user) return null;
 
+    const { headerBgType, headerBgValue, ...rest } = user;
     return {
-      ...user,
+      ...rest,
+      headerBackground: toHeaderBackground(headerBgType, headerBgValue),
       followingCount: Number(user.followingCount || 0),
       followerCount: Number(user.followerCount || 0),
       role: user.role

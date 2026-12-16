@@ -72,6 +72,7 @@ const ProfileHeaderSection = ({
           </Box>
         }
         name={profile.userName}
+        background={profile.headerBackground}
         badges={
           <>
             {!profile.isPublic && <PrivateAccountBadge />}
