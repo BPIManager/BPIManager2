@@ -3,11 +3,10 @@
 import { Fragment } from "react";
 
 import { SongWithRival, TargetComparison } from "@/types/songs/score";
-import { getLampClass } from "@/components/partials/common/Table/ui";
+import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -96,7 +95,6 @@ const ScoreBox = ({
   colorClass,
   isRival,
 }: ScoreBoxProps) => {
-  const lampClass = getLampClass(clearState);
   return (
     <Surface
       variant="ghost"
@@ -109,14 +107,9 @@ const ScoreBox = ({
       padX="lg"
       align={isRival ? "start" : "end"}
     >
-      <Box
-        position="absolute"
-        top={0}
-        bottom={0}
-        w={0.75}
-        left={isRival ? 0 : undefined}
-        right={isRival ? undefined : 0}
-        className={lampClass}
+      <LampBar
+        clearState={clearState}
+        placement={isRival ? "edgeLeft" : "edgeRight"}
       />
 
       <Text textStyle="label" className={colorClass}>
@@ -159,7 +152,6 @@ const MobileScoreView = ({
   clearState,
   align,
 }: MobileScoreViewProps) => {
-  const lampClass = getLampClass(clearState);
   return (
     <Flex
       direction="col"
@@ -169,14 +161,7 @@ const MobileScoreView = ({
       align={align === "end" ? "end" : "start"}
     >
       <Flex align="center" gap={2}>
-        <Swatch
-          paint="data"
-          as="div"
-          display="block"
-          w={0.75}
-          h={2.5}
-          className={lampClass}
-        />
+        <LampBar clearState={clearState} placement="inline" />
         <Text textStyle="label" tone={label === "YOU" ? "primary" : "warning"}>
           {label}
         </Text>
