@@ -11,6 +11,8 @@ const RULES = {
   y: "border-y border-bpim-border",
   betweenY: "divide-y divide-bpim-border",
   betweenX: "divide-x divide-bpim-border",
+  /** 縦に積むと横線、コンテナ幅 @3xl で横に並ぶと縦線 */
+  betweenFlip: "divide-y divide-bpim-border @3xl:divide-x @3xl:divide-y-0",
 } as const;
 
 /** 薄くする段。hidden は group の hover 等で出すときの初期状態 */

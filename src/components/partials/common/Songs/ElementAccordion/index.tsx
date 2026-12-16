@@ -21,50 +21,28 @@ export interface ElementAccordionItem {
 /** 曲の一覧を要素ごとにたたんで並べる。はじめはすべて閉じておく */
 function ElementAccordion({ items }: { items: ElementAccordionItem[] }) {
   return (
-    <Box
-      asChild
-      overflow="hidden"
-      rounded="xl"
-      border
-      borderColor="bpim-border"
-    >
-      <Accordion type="multiple">
-        {items.map(({ key, count, content }) => (
-          <Box asChild key={key} borderColor="bpim-border">
-            <AccordionItem value={key}>
-              <Box
-                asChild
-                fx="element-preview-host"
-                align="center"
-                gap={3}
-                rounded="none"
-                padX="lg"
-                padY="md"
-                transition="colors"
-                _hover={{ bg: "bpim-overlay/60", noUnderline: true }}
-              >
-                <AccordionTrigger>
-                  {key !== "other" && (
-                    <Box asChild h={12}>
-                      <ElementPreview element={key} />
-                    </Box>
-                  )}
-                  <Text textStyle="heading" tone="default">
-                    {key === "other" ? "そのほか" : ELEMENT_LABELS[key]}
-                  </Text>
-                  <Text textStyle="body" tone="muted">
-                    {count}曲
-                  </Text>
-                </AccordionTrigger>
+    <Accordion type="multiple" framed>
+      {items.map(({ key, count, content }) => (
+        <AccordionItem key={key} value={key}>
+          <AccordionTrigger padded>
+            {key !== "other" && (
+              <Box asChild h={12}>
+                <ElementPreview element={key} />
               </Box>
-              <Box asChild padX="lg" padT="xs" padB="lg">
-                <AccordionContent plain>{content}</AccordionContent>
-              </Box>
-            </AccordionItem>
-          </Box>
-        ))}
-      </Accordion>
-    </Box>
+            )}
+            <Text textStyle="heading" tone="default">
+              {key === "other" ? "そのほか" : ELEMENT_LABELS[key]}
+            </Text>
+            <Text textStyle="body" tone="muted">
+              {count}曲
+            </Text>
+          </AccordionTrigger>
+          <AccordionContent plain padded>
+            {content}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }
 

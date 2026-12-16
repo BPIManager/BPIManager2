@@ -6,6 +6,7 @@ import type { ElementTendency } from "@/types/stats/elementTendency";
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
 import { VerdictBadge } from "../parts";
 import Box from "@/components/ui/complex/layout/box/box";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -37,25 +38,15 @@ function ElementPicker({
       <Grid as="ul" cols={{ base: 2, sm: 3 }} gap={2}>
         {sortTendencies(elements).map((e) => (
           <li key={e.element}>
-            <Flex
+            <Surface
               asChild
-              fx="element-preview-host"
+              variant="raised"
+              padding="sm"
+              interactive
+              selected={e.element === element}
+              display="flex"
               align="center"
               gap={3}
-              rounded="lg"
-              border
-              borderColor={
-                e.element === element ? "bpim-primary" : "bpim-border"
-              }
-              bg="bpim-surface"
-              pad="sm"
-              transition="colors"
-              shadow={e.element === element ? "[0_0_0_3px]" : undefined}
-              shadowColor={
-                e.element === element ? "bpim-primary/20" : undefined
-              }
-              _hover={{ bg: "bpim-overlay" }}
-              _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
             >
               <Link
                 href={tendencyHref(userId, version, e.element)}
@@ -79,7 +70,7 @@ function ElementPicker({
                   <VerdictBadge verdict={e.verdict} />
                 </Flex>
               </Link>
-            </Flex>
+            </Surface>
           </li>
         ))}
       </Grid>

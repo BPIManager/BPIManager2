@@ -5,7 +5,7 @@ import {
   DjRankLabels,
   getLampClass,
 } from "@/components/partials/common/Table/ui";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { SongWithScore } from "@/types/songs/score";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -19,11 +19,6 @@ const diffShort: Record<string, string> = {
   HYPER: "H",
   ANOTHER: "A",
   LEGGENDARIA: "L",
-};
-const diffColorAll: Record<string, string> = {
-  ...diffColors,
-  BEGINNER: "bg-green-800",
-  NORMAL: "bg-blue-800",
 };
 
 export const AllSongItem = ({
@@ -82,22 +77,9 @@ export const AllSongItem = ({
               gap={{ base: 1.5, sm: 2 }}
               cols={{ sm: "[32px_12px_70px_70px]" }}
             >
-              <Flex
-                w={8}
-                h={4.5}
-                shrink={0}
-                align="center"
-                justify="center"
-                rounded="sm"
-                bg={
-                  !diffColorAll[song.difficulty] ? "bpim-surface-2" : undefined
-                }
-                className={diffColorAll[song.difficulty]}
-              >
-                <Text textStyle="bodyStrong" tone="onAccent">
-                  {song.difficultyLevel}
-                </Text>
-              </Flex>
+              <DifficultyChip difficulty={song.difficulty} shape="level">
+                {song.difficultyLevel}
+              </DifficultyChip>
               <Text
                 shrink={0}
                 textStyle="bodyStrong"

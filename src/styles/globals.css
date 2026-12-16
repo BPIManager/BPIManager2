@@ -1052,8 +1052,9 @@ body {
   animation-duration: 2.4s;
 }
 
+/* 押せる要素の中に置いた譜面は、その要素に乗せたときにも流れる */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.element-preview, .element-preview-host):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
+  :is(.element-preview, a, button):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
     animation-play-state: running;
   }
 }

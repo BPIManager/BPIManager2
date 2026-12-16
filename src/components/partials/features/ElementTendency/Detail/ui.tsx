@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { ElementTendencyResponse } from "@/types/stats/elementTendency";
 import { RankText, VerdictBadge } from "../parts";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -69,21 +70,18 @@ function StatButton({
   onClick: () => void;
 }) {
   return (
-    <Flex
+    <Surface
       as="button"
       type="button"
       onClick={onClick}
+      variant="tint"
+      padding="sm"
+      interactive
+      display="flex"
       align="center"
       justify="between"
       gap={2}
-      rounded="lg"
-      bg="bpim-surface-2"
-      padX="md"
-      padY="sm"
       textAlign="left"
-      transition="colors"
-      _hover={{ bg: "bpim-overlay" }}
-      _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
     >
       <Stat {...stat} />
       <Box
@@ -94,7 +92,7 @@ function StatButton({
         tone="muted"
         aria-hidden="true"
       />
-    </Flex>
+    </Surface>
   );
 }
 
@@ -122,23 +120,20 @@ function TendencyDetailView({
         <Flex
           direction={{ base: "col", "@3xl": "row" }}
           align={{ "@3xl": "stretch" }}
+          rule="betweenFlip"
         >
-          <Flex
+          <Surface
             as="button"
             type="button"
             onClick={onPick}
             aria-haspopup="dialog"
-            fx="element-preview-host"
+            variant="ghost"
+            padding="lg"
+            interactive
+            display="flex"
             align="center"
             gap={4}
-            roundedT="2xl"
-            pad="lg"
             textAlign="left"
-            transition="colors"
-            roundedL={{ "@3xl": "2xl" }}
-            roundedTR={{ "@3xl": "none" }}
-            _hover={{ bg: "bpim-overlay/60" }}
-            _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
           >
             <Box asChild h={20}>
               <ElementPreview element={element} />
@@ -162,17 +157,13 @@ function TendencyDetailView({
               </Flex>
               <VerdictBadge verdict={verdict} />
             </Flex>
-          </Flex>
+          </Surface>
           <Grid
             flex={1}
             cols={{ base: 2, "@3xl": 3 }}
             align="center"
             gap={4}
-            borderT={{ base: true, "@3xl": 0 }}
-            borderColor="bpim-border"
             pad="lg"
-            borderL={{ "@3xl": true }}
-            px={{ "@3xl": 6 }}
           >
             {playedCount === 0 ? (
               <Stat label="eBPI">-</Stat>

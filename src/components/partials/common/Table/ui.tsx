@@ -3,7 +3,7 @@ import { getDJRank } from "@/utils/songs/djRank";
 import { RefObject } from "react";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { clickableProps } from "@/utils/common/clickableProps";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
@@ -170,20 +170,9 @@ const SongItem = ({
               gap={{ base: 1.5, sm: 2 }}
               cols={{ sm: "[32px_12px_70px_70px]" }}
             >
-              <Flex
-                w={8}
-                h={4.5}
-                shrink={0}
-                align="center"
-                justify="center"
-                rounded="sm"
-                bg={!diffColors[song.difficulty] ? "bpim-surface-2" : undefined}
-                className={diffColors[song.difficulty]}
-              >
-                <Text textStyle="bodyStrong" tone="onAccent">
-                  {song.difficultyLevel}
-                </Text>
-              </Flex>
+              <DifficultyChip difficulty={song.difficulty} shape="level">
+                {song.difficultyLevel}
+              </DifficultyChip>
 
               <Text
                 shrink={0}

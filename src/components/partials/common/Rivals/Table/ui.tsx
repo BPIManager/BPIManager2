@@ -4,7 +4,7 @@ import { Fragment } from "react";
 
 import { SongWithRival, TargetComparison } from "@/types/songs/score";
 import { getLampClass } from "@/components/partials/common/Table/ui";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -23,19 +23,9 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
       {song.title}
     </Text>
     <Flex align="center" gap={2}>
-      <Flex
-        w={8}
-        h={4.5}
-        align="center"
-        justify="center"
-        rounded="sm"
-        bg={!diffColors[song.difficulty] ? "bpim-surface-2" : undefined}
-        className={diffColors[song.difficulty]}
-      >
-        <Text textStyle="bodyStrong" tone="onAccent">
-          {song.difficultyLevel}
-        </Text>
-      </Flex>
+      <DifficultyChip difficulty={song.difficulty} shape="level">
+        {song.difficultyLevel}
+      </DifficultyChip>
       <Text textStyle="bodyStrong" tone="muted">
         {song.difficulty.charAt(0)}
       </Text>

@@ -1,7 +1,6 @@
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type {
   RadarGrowthSong,
@@ -10,7 +9,6 @@ import type {
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -56,30 +54,11 @@ const SongRow = ({ song }: { song: RadarGrowthSong }) => (
       <Text truncate textStyle="heading" tone="default">
         {song.title}
       </Text>
-      <Flex
-        asChild
-        h={3.5}
-        w="fit"
-        align="center"
-        rounded="sm"
-        borderStyle="none"
-        padX="xs"
-        textStyle="caption"
-        tone="onAccent"
-        bg={
-          !diffColors[song.difficulty as keyof typeof diffColors]
-            ? "bpim-surface-2"
-            : undefined
-        }
-      >
-        <Badge
-          className={diffColors[song.difficulty as keyof typeof diffColors]}
-        >
-          {String(song.difficulty ?? "")
-            .charAt(0)
-            .toUpperCase()}
-        </Badge>
-      </Flex>
+      <DifficultyChip difficulty={String(song.difficulty ?? "")} shape="tag">
+        {String(song.difficulty ?? "")
+          .charAt(0)
+          .toUpperCase()}
+      </DifficultyChip>
     </Flex>
     <Flex justify="end">
       <ScoreCell score={song.before} isNew />

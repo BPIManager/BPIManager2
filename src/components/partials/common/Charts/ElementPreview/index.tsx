@@ -47,7 +47,7 @@ function PatternNotes({
   );
 }
 
-/** 要素を代表する短い譜面。マウスを乗せると流れる（`element-preview-host` の中に置けば、その全体に乗せたときに流れる） */
+/** 要素を代表する短い譜面。マウスを乗せると流れる（リンク・ボタンの中に置けば、その全体に乗せたときに流れる） */
 function ElementPreview({
   element,
   className,

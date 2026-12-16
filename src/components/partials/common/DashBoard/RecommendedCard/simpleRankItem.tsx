@@ -1,8 +1,7 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { getLampClass } from "@/components/partials/common/Table/ui";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { RecommendedItem } from "@/types/stats/recommended";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -17,8 +16,6 @@ interface SimpleRankItemProps {
 
 const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
   const lampClass = getLampClass(item.clearState);
-
-  const difficultyBg = diffColors[item.difficulty] || "bg-bpim-surface-2";
 
   return (
     <Flex
@@ -64,22 +61,11 @@ const SimpleRankItem = ({ item, rank, onClick }: SimpleRankItemProps) => {
             {item.title}
           </Text>
           <Flex align="center" gap={1.5}>
-            <Flex
-              asChild
-              h={3.5}
-              padX="xs"
-              textStyle="caption"
-              tone="onAccent"
-              borderStyle="none"
-              rounded="sm"
-              align="center"
-            >
-              <Badge className={difficultyBg}>
-                {String(item.difficulty || "")
-                  .charAt(0)
-                  .toUpperCase()}
-              </Badge>
-            </Flex>
+            <DifficultyChip difficulty={item.difficulty} shape="tag">
+              {String(item.difficulty || "")
+                .charAt(0)
+                .toUpperCase()}
+            </DifficultyChip>
             <Text textStyle="label" tone="muted">
               ☆{item.difficultyLevel}
             </Text>

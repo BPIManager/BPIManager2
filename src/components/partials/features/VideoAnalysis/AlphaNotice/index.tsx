@@ -39,39 +39,21 @@ export default function AlphaNotice({ folded = false }: { folded?: boolean }) {
   const { t } = useTranslation();
   if (folded)
     return (
-      <Box asChild rounded="xl" border borderColor="bpim-border" padX="lg">
-        <Accordion type="single" collapsible>
-          <Box asChild borderB={0}>
-            <AccordionItem value="alpha">
-              <Box asChild gap={2} textStyle="lead">
-                <AccordionTrigger>
-                  <Flex as="span" align="center" gap={2}>
-                    <Box
-                      as={FlaskConical}
-                      h={4}
-                      w={4}
-                      tone="info"
-                      aria-hidden
-                    />
-                    {t("videoAnalysis.alpha.title")}
-                  </Flex>
-                </AccordionTrigger>
-              </Box>
-              <Flex
-                asChild
-                direction="col"
-                gap={2}
-                textStyle="lead"
-                tone="muted"
-              >
-                <AccordionContent>
-                  <Limits />
-                </AccordionContent>
-              </Flex>
-            </AccordionItem>
-          </Box>
-        </Accordion>
-      </Box>
+      <Accordion type="single" collapsible framed>
+        <AccordionItem value="alpha">
+          <AccordionTrigger padded>
+            <Flex as="span" align="center" gap={2}>
+              <Box as={FlaskConical} h={4} w={4} tone="info" aria-hidden />
+              {t("videoAnalysis.alpha.title")}
+            </Flex>
+          </AccordionTrigger>
+          <Flex asChild direction="col" gap={2} textStyle="body" tone="muted">
+            <AccordionContent padded>
+              <Limits />
+            </AccordionContent>
+          </Flex>
+        </AccordionItem>
+      </Accordion>
     );
   return (
     <Alert variant="info">

@@ -574,7 +574,6 @@ export const PROPS = {
     "va-hero-note",
     "va-hero-pop",
     "element-preview",
-    "element-preview-host",
     "element-flow",
     "element-flow-soflan",
     "scrollbar-slim",

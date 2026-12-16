@@ -4,7 +4,7 @@ import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -26,28 +26,17 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
   const isCurrentlyLosing = hasViewerScore && vsEx < 0;
 
   return (
-    <Box
-      pad="md"
-      borderB
-      transition="all"
-      duration={200}
-      bg={
+    <Surface
+      variant="divided"
+      padding="md"
+      tint={
         isOvertaken
-          ? "bpim-danger/10"
+          ? "alert"
           : isCurrentlyLosing
-            ? "bpim-danger/5"
+            ? "danger"
             : isCurrentlyWinning
-              ? "green-500/5"
-              : "bpim-bg/60"
-      }
-      borderColor={
-        isOvertaken
-          ? "red-900/50"
-          : isCurrentlyLosing
-            ? "red-900/30"
-            : isCurrentlyWinning
-              ? "green-900/30"
-              : "bpim-border"
+              ? "success"
+              : "none"
       }
     >
       <Grid cols="[auto_1fr]" gap={3}>
@@ -77,37 +66,14 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 </TextLink>
 
                 {isCurrentlyLosing && (
-                  <Box
-                    asChild
-                    h={4}
-                    padX="sm"
-                    textStyle="caption"
-                    rounded="full"
-                    gap={1}
-                  >
-                    <Badge variant="destructive">
-                      <Box as={Swords} h={2.5} w={2.5} />{" "}
-                      {t("rivals.card.lose")}
-                    </Badge>
-                  </Box>
+                  <Badge variant="danger">
+                    <Swords aria-hidden /> {t("rivals.card.lose")}
+                  </Badge>
                 )}
                 {isCurrentlyWinning && (
-                  <Box
-                    asChild
-                    h={4}
-                    padX="sm"
-                    textStyle="caption"
-                    tone="default"
-                    rounded="full"
-                    gap={1}
-                    bg="green-600"
-                    borderStyle="none"
-                    _hover={{ bg: "green-600" }}
-                  >
-                    <Badge>
-                      <Box as={Crown} h={2.5} w={2.5} /> {t("rivals.card.win")}
-                    </Badge>
-                  </Box>
+                  <Badge variant="success">
+                    <Crown aria-hidden /> {t("rivals.card.win")}
+                  </Badge>
                 )}
               </Flex>
               <Text textStyle="caption" tone="muted">
@@ -126,17 +92,9 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
                 <Text truncate textStyle="bodyStrong" tone="default">
                   {entry.title}
                 </Text>
-                <Text
-                  padX="sm"
-                  padY="xs"
-                  rounded="sm"
-                  textStyle="label"
-                  tone="default"
-                  bg={!diffColors[entry.difficulty] ? "slate-700" : undefined}
-                  className={diffColors[entry.difficulty]}
-                >
+                <DifficultyChip difficulty={entry.difficulty} shape="label">
                   {entry.difficulty}
-                </Text>
+                </DifficultyChip>
               </Flex>
 
               <ComparisonRow
@@ -161,7 +119,7 @@ const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
           </Flex>
         </Box>
       </Grid>
-    </Box>
+    </Surface>
   );
 };
 
@@ -221,24 +179,10 @@ const ComparisonRow = ({
 
       <Flex justify="end">
         {hasViewer ? (
-          <Flex
-            as="span"
-            inline
-            align="center"
-            justify="center"
-            h={3.5}
-            minW={9.5}
-            padX="xs"
-            rounded="sm"
-            textStyle="label"
-            tone={(diff ?? 0) >= 0 ? "success" : "danger"}
-            border
-            borderColor={(diff ?? 0) >= 0 ? "green-900" : "red-900"}
-            bg={(diff ?? 0) >= 0 ? "green-500/5" : "bpim-danger/5"}
-          >
+          <Badge variant={(diff ?? 0) >= 0 ? "success" : "danger"}>
             {(diff ?? 0) >= 0 ? "+" : ""}
             {format(diff ?? 0)}
-          </Flex>
+          </Badge>
         ) : (
           <Box w={9.5} />
         )}

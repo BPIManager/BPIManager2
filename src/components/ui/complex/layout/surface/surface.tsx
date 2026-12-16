@@ -48,6 +48,16 @@ const SHAPE = {
   square: "rounded-none",
 } as const;
 
+const TINT = {
+  none: "",
+  /** 勝っている・伸びた行 */
+  success: "bg-bpim-success/5",
+  /** 負けている行 */
+  danger: "bg-bpim-danger/5",
+  /** 抜かれた等、目を引きたい行 */
+  alert: "bg-bpim-danger/10",
+} as const;
+
 export type SurfaceVariant = keyof typeof VARIANT;
 export type SurfacePadding = keyof typeof PADDING;
 export type SurfaceProps<T extends ElementType = "div"> = BoxProps<T> & {
@@ -60,6 +70,8 @@ export type SurfaceProps<T extends ElementType = "div"> = BoxProps<T> & {
   interactive?: boolean;
   /** 選んでいる状態（標準の選択中の枠） */
   selected?: boolean;
+  /** 行の状態を表す薄い塗り。divided・ghost の行に重ねる */
+  tint?: keyof typeof TINT;
 };
 
 /**
@@ -72,6 +84,7 @@ export default function Surface<T extends ElementType = "div">({
   shape = "default",
   interactive,
   selected,
+  tint = "none",
   className,
   ...props
 }: SurfaceProps<T>) {
@@ -81,10 +94,13 @@ export default function Surface<T extends ElementType = "div">({
       className={cn(
         VARIANT[variant],
         PADDING[padding],
+        TINT[tint],
         (variant === "divided" || variant === "listHeader") &&
           shape === "default"
           ? "rounded-none"
           : SHAPE[shape],
+        interactive &&
+          "focus-visible:outline-2 focus-visible:outline-bpim-primary",
         interactive &&
           (variant === "ghost" || variant === "divided"
             ? "transition-colors hover:bg-bpim-overlay/50"

@@ -85,15 +85,7 @@ function ElementRow({
   } = tendency;
   return (
     <li>
-      <Box
-        asChild
-        fx="element-preview-host"
-        gapY={1}
-        padY="md"
-        transition="colors"
-        _hover={{ bg: "bpim-overlay/60" }}
-        _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-      >
+      <Surface asChild variant="ghost" interactive gapY={1} padY="md">
         <Link href={href} className={ROW_GRID}>
           <Box asChild rowSpan={{ base: 2, "@2xl": 1 }}>
             <ElementPreview element={element} />
@@ -125,7 +117,7 @@ function ElementRow({
           </Flex>
           <Box as={ChevronRight} h={4} w={4} tone="muted" aria-hidden="true" />
         </Link>
-      </Box>
+      </Surface>
     </li>
   );
 }
@@ -168,8 +160,7 @@ function TendencyOverviewView({
       asChild
       overflow="hidden"
       cols={{ "@3xl/tendency": 2 }}
-      divideX={{ "@3xl/tendency": true }}
-      divideColor={{ "@3xl/tendency": "bpim-border" }}
+      rule="betweenFlip"
     >
       <DashCard padding="none">
         {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
@@ -183,17 +174,7 @@ function TendencyOverviewView({
             >
               <ListHeader />
             </Box>
-            <Flex
-              as="ul"
-              direction="col"
-              divideY
-              divideColor="bpim-border"
-              borderT={{
-                base: i === 1 ? true : undefined,
-                "@3xl/tendency": i === 1 ? 0 : undefined,
-              }}
-              borderColor={i === 1 ? "bpim-border" : undefined}
-            >
+            <Flex as="ul" direction="col" rule="betweenY">
               {column.map((e) => (
                 <ElementRow
                   key={e.element}

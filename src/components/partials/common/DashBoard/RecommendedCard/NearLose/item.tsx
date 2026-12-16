@@ -1,4 +1,4 @@
-import { DIFF_COLORS as diffColors } from "@/constants/theme/difficultyColors";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { NearLoseSongItem } from "@/types/stats/nearLose";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -66,21 +66,9 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
             {item.title}
           </Text>
           <Flex align="center" gap={1}>
-            <Flex
-              as="span"
-              h={3.5}
-              align="center"
-              rounded="sm"
-              padX="sm"
-              textStyle="label"
-              tone="default"
-              bg={
-                diffColors[item.difficulty] == null ? "bpim-overlay" : undefined
-              }
-              className={diffColors[item.difficulty]}
-            >
+            <DifficultyChip difficulty={item.difficulty} shape="tag">
               {String(item.difficulty).charAt(0)}
-            </Flex>
+            </DifficultyChip>
             <Text textStyle="body" tone="muted">
               {item.rival.userName}
             </Text>

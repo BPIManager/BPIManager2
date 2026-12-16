@@ -21,7 +21,6 @@ import JudgeSummary from "../JudgeSummary";
 import ResultBrowser from "../ResultBrowser";
 import SongHeader from "../SongHeader";
 import TallySection from "../TallySection";
-import Box from "@/components/ui/complex/layout/box/box";
 import StickyActionBar from "@/components/ui/complex/layout/sticky-action-bar/sticky-action-bar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -85,22 +84,16 @@ export default function ResultView({
         />
         <JudgeSummary analysis={result.analysis} />
         <ResultBrowser result={result} />
-        <Box asChild rounded="xl" border borderColor="bpim-border" padX="lg">
-          <Accordion type="single" collapsible>
-            <AccordionItem value="tally">
-              <Box asChild textStyle="heading">
-                <AccordionTrigger>
-                  {t("videoAnalysis.tally.title")}
-                </AccordionTrigger>
-              </Box>
-              <AccordionContent>
-                <Box padB="lg">
-                  <TallySection result={result} />
-                </Box>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </Box>
+        <Accordion type="single" collapsible framed>
+          <AccordionItem value="tally">
+            <AccordionTrigger padded>
+              {t("videoAnalysis.tally.title")}
+            </AccordionTrigger>
+            <AccordionContent padded>
+              <TallySection result={result} />
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
         {notes}
       </Flex>
       <StickyActionBar>
