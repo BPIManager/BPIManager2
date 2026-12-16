@@ -122,21 +122,21 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
 
       <TabsContent value="logs">
         {defaultView === "logs" && (
-          <DashCard gap={6} padding="lg">
+          <Flex direction="col" gap={4}>
             <LogFilterSection
               version={version}
               groupedBy={groupedBy}
               granularity={granularity}
             />
-            <Box>
+            <DashCard padding="lg">
               <LogsList
                 userId={userId}
                 version={version}
                 groupedBy={groupedBy}
                 granularity={granularity}
               />
-            </Box>
-          </DashCard>
+            </DashCard>
+          </Flex>
         )}
       </TabsContent>
     </UserProfileLayout>

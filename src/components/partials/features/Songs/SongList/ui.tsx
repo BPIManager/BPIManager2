@@ -19,6 +19,8 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 // ---- SortIcon ---------------------------------------------------------------
 
@@ -59,21 +61,20 @@ export function SongFilterControls({
   sortDir,
   onSortClick,
 }: SongFilterControlsProps) {
+  const { t } = useTranslation();
   return (
     <Flex asChild direction="col" gap={3}>
       <DashCard padding="md">
-        <Box asChild h={8} textStyle="body" tone="default">
+        <Box asChild h={9} textStyle="body" tone="default">
           <Input
-            placeholder="楽曲名で検索..."
+            aria-label={t("filter.label.search")}
+            placeholder={t("filter.searchPlaceholder")}
             value={localSearch}
             onChange={(e) => onSearchChange(e.target.value)}
           />
         </Box>
-        <Flex align="center" gap={2} wrap="wrap">
-          <Text textStyle="label" tone="muted" w={20} shrink={0}>
-            Difficulty
-          </Text>
-          <Flex h={8} align="center" wrap="wrap" gapX={4} gapY={2}>
+        <FilterField label={t("filter.label.difficulty")}>
+          <Flex h={9} align="center" wrap="wrap" gapX={4} gapY={2}>
             {IIDX_DIFFICULTIES.map((diff) => (
               <Flex key={diff} align="center" gap={2}>
                 <Box asChild h={4} w={4}>
@@ -94,11 +95,8 @@ export function SongFilterControls({
               </Flex>
             ))}
           </Flex>
-        </Flex>
-        <Flex align="center" gap={2} wrap="wrap">
-          <Text textStyle="label" tone="muted" w={20} shrink={0}>
-            Sort
-          </Text>
+        </FilterField>
+        <FilterField label={t("filter.label.sort")}>
           <Flex wrap="wrap" gap={1}>
             {SORT_OPTIONS.map((opt) => (
               <Surface
@@ -123,7 +121,7 @@ export function SongFilterControls({
               </Surface>
             ))}
           </Flex>
-        </Flex>
+        </FilterField>
       </DashCard>
     </Flex>
   );

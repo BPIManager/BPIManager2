@@ -154,7 +154,7 @@ const TimelineContainer = () => {
                 </Flex>
 
                 <FilterCheckboxGroup
-                  label="LEVEL"
+                  label={t("filter.label.level")}
                   items={[11, 12]}
                   selected={filterParams.levels || []}
                   onToggle={(lv: number) => toggleLevel(lv)}
@@ -162,7 +162,7 @@ const TimelineContainer = () => {
                 />
 
                 <FilterCheckboxGroup
-                  label="DIFFICULTY"
+                  label={t("filter.label.difficulty")}
                   items={IIDX_DIFFICULTIES}
                   selected={filterParams.difficulties || []}
                   onToggle={(diff: string) =>

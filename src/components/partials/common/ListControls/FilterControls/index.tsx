@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, ReactNode } from "react";
+import { useId, useState, ReactNode } from "react";
 import { Search, Pin, PinOff } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const FilterSearchInput = ({
@@ -80,14 +81,13 @@ export const FilterCheckboxGroup = <T extends string | number>({
   selected,
   onToggle,
   getLabel,
-}: FilterCheckboxGroupProps<T>) => (
-  <Flex direction="col" gap={1.5}>
-    <Text textStyle="label" tone="muted">
-      {label}
-    </Text>
+}: FilterCheckboxGroupProps<T>) => {
+  const groupId = useId();
+  return (
+  <FilterField label={label}>
     <Flex direction="row" wrap="wrap" align="center" gap={4}>
       {items.map((item) => {
-        const id = `filter-${label}-${item}`;
+        const id = `${groupId}-${item}`;
         return (
           <Flex key={String(item)} align="center" gap={2}>
             <Box asChild h={4} w={4}>
@@ -110,8 +110,9 @@ export const FilterCheckboxGroup = <T extends string | number>({
         );
       })}
     </Flex>
-  </Flex>
-);
+  </FilterField>
+  );
+};
 
 export const FilterStickyToggle = ({
   isSticky,

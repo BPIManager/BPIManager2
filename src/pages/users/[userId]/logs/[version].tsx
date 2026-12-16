@@ -33,9 +33,8 @@ export default function LogsPage() {
 
   const logsContent = (
     <Flex direction="col" gap={4}>
+      <LogFilterSection version={v} groupedBy={g} granularity={gr} />
       <PublicLogsCard isOwnProfile={isOwnedByMe}>
-        <LogFilterSection version={v} groupedBy={g} granularity={gr} />
-
         <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
       </PublicLogsCard>
     </Flex>

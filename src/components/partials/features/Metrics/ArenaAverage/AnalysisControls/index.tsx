@@ -11,10 +11,10 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const AnalysisControls = ({
   version,
@@ -35,13 +35,13 @@ const AnalysisControls = ({
   return (
     <DashCard padding="md">
       <Grid cols={{ base: 1, sm: 3 }} gap={4}>
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" padX="xs">
-            Version
-          </Text>
+        <FilterField
+          label={t("filter.label.version")}
+          htmlFor="arena-analysis-version"
+        >
           <Select value={version} onValueChange={onVersionChange}>
             <Box asChild h={9} textStyle="body" tone="default">
-              <SelectTrigger>
+              <SelectTrigger id="arena-analysis-version">
                 <SelectValue />
               </SelectTrigger>
             </Box>
@@ -53,15 +53,15 @@ const AnalysisControls = ({
               ))}
             </SelectContent>
           </Select>
-        </Flex>
+        </FilterField>
 
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" padX="xs">
-            {t("page.arenaAverage.rank")}
-          </Text>
+        <FilterField
+          label={t("page.arenaAverage.rank")}
+          htmlFor="arena-analysis-rank"
+        >
           <Select value={rank} onValueChange={onRankChange}>
             <Box asChild h={9} textStyle="heading" tone="default">
-              <SelectTrigger>
+              <SelectTrigger id="arena-analysis-rank">
                 <SelectValue />
               </SelectTrigger>
             </Box>
@@ -73,12 +73,9 @@ const AnalysisControls = ({
               ))}
             </SelectContent>
           </Select>
-        </Flex>
+        </FilterField>
 
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted" padX="xs">
-            Level
-          </Text>
+        <FilterField label={t("filter.label.level")}>
           <Flex asChild h={9} align="center" gap={8}>
             <RadioGroup value={level} onValueChange={onLevelChange}>
               {["11", "12"].map((lv) => (
@@ -96,7 +93,7 @@ const AnalysisControls = ({
               ))}
             </RadioGroup>
           </Flex>
-        </Flex>
+        </FilterField>
       </Grid>
     </DashCard>
   );

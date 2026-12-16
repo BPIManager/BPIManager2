@@ -26,6 +26,8 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 type SortKey =
   | "pct_asc"
@@ -261,63 +263,68 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   return (
     <>
       <Flex direction="col" gap={3}>
-        <Flex gap={2}>
-          <Flex direction="col" gap={1} style={{ minWidth: 90 }}>
-            <Text as="label" textStyle="label" tone="muted">
-              Level
-            </Text>
-            <Select value={levelFilter} onValueChange={setLevelFilter}>
-              <Box asChild h={9} tone="default">
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild tone="default">
-                <SelectContent>
-                  <SelectItem value="all">{t("common.all")}</SelectItem>
-                  {ALL_LEVELS.map((lv) => (
-                    <SelectItem key={lv} value={String(lv)}>
-                      ☆{lv}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </Flex>
+        <DashCard padding="md">
+          <Flex gap={2}>
+            <Box asChild minW={22.5}>
+              <FilterField
+                label={t("filter.label.level")}
+                htmlFor="song-ranking-level"
+              >
+                <Select value={levelFilter} onValueChange={setLevelFilter}>
+                  <Box asChild h={9} tone="default">
+                    <SelectTrigger id="song-ranking-level">
+                      <SelectValue />
+                    </SelectTrigger>
+                  </Box>
+                  <Box asChild tone="default">
+                    <SelectContent>
+                      <SelectItem value="all">{t("common.all")}</SelectItem>
+                      {ALL_LEVELS.map((lv) => (
+                        <SelectItem key={lv} value={String(lv)}>
+                          ☆{lv}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Box>
+                </Select>
+              </FilterField>
+            </Box>
 
-          <Flex direction="col" gap={1} flex={1}>
-            <Text as="label" textStyle="label" tone="muted">
-              Sort
-            </Text>
-            <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <Box asChild w="full" h={9} tone="default">
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild tone="default">
-                <SelectContent>
-                  {SORT_OPTIONS.map((o) => (
-                    <SelectItem key={o.value} value={o.value}>
-                      {t(o.labelKey)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </Flex>
+            <Box asChild flex={1}>
+              <FilterField
+                label={t("filter.label.sort")}
+                htmlFor="song-ranking-sort"
+              >
+                <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+                  <Box asChild w="full" h={9} tone="default">
+                    <SelectTrigger id="song-ranking-sort">
+                      <SelectValue />
+                    </SelectTrigger>
+                  </Box>
+                  <Box asChild tone="default">
+                    <SelectContent>
+                      {SORT_OPTIONS.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {t(o.labelKey)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Box>
+                </Select>
+              </FilterField>
+            </Box>
 
-          <Flex direction="col" gap={1} flex={1}>
-            <Text as="label" textStyle="label" tone="muted">
-              Search
-            </Text>
-            <SearchField
-              value={searchQuery}
-              onChange={handleSearchChange}
-              label={t("songRankingList.searchPlaceholder")}
-            />
+            <Box asChild flex={1}>
+              <FilterField label={t("filter.label.search")}>
+                <SearchField
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  label={t("songRankingList.searchPlaceholder")}
+                />
+              </FilterField>
+            </Box>
           </Flex>
-        </Flex>
+        </DashCard>
 
         <Flex align="center" gap={3} padX="md" padY="xs">
           <Box minW={0} flex={1}>

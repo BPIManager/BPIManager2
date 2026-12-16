@@ -24,7 +24,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 export default function RivalsRanking({
   song,
@@ -58,14 +58,14 @@ export default function RivalsRanking({
   return (
     <Flex direction="col" gap={4}>
       <Surface variant="sunken" padding="lg">
-        <Flex direction="col" gap={2}>
-          <Text as="label" textStyle="label" tone="muted">
-            Version
-          </Text>
+        <FilterField
+          label={t("filter.label.version")}
+          htmlFor="song-rivals-version"
+        >
           <Select value={version} onValueChange={setVersion}>
-            <Box asChild w="full" h={8} textStyle="body" tone="default">
-              <SelectTrigger>
-                <SelectValue placeholder="Select version" />
+            <Box asChild w="full" h={9} textStyle="body" tone="default">
+              <SelectTrigger id="song-rivals-version">
+                <SelectValue placeholder={t("logs.versionPlaceholder")} />
               </SelectTrigger>
             </Box>
             <SelectContent>
@@ -76,7 +76,7 @@ export default function RivalsRanking({
               ))}
             </SelectContent>
           </Select>
-        </Flex>
+        </FilterField>
       </Surface>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as "rivals" | "global")}>

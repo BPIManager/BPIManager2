@@ -18,6 +18,8 @@ import type {
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
 import { cn } from "@/lib/utils";
 import { GapBar, RankText, VerdictBadge } from "../parts";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -33,28 +35,28 @@ export function VersionSelect({
   onChange: (v: string) => void;
 }) {
   const id = useId();
+  const { t } = useTranslation();
   return (
-    <Flex w={{ base: "full", sm: 60 }} minW={0} direction="col" gap={1.5}>
-      <Text as="label" htmlFor={id} textStyle="label" tone="muted">
-        Version
-      </Text>
-      <Select value={version} onValueChange={onChange}>
-        <Box asChild h={9} w="full" tone="default">
-          <SelectTrigger id={id}>
-            <SelectValue />
-          </SelectTrigger>
-        </Box>
-        <Box asChild tone="default">
-          <SelectContent>
-            {versionsNonDisabledCollection.map((v) => (
-              <SelectItem key={v.value} value={v.value}>
-                {v.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Box>
-      </Select>
-    </Flex>
+    <Box asChild w={{ base: "full", sm: 60 }}>
+      <FilterField label={t("filter.label.version")} htmlFor={id}>
+        <Select value={version} onValueChange={onChange}>
+          <Box asChild h={9} w="full" tone="default">
+            <SelectTrigger id={id}>
+              <SelectValue />
+            </SelectTrigger>
+          </Box>
+          <Box asChild tone="default">
+            <SelectContent>
+              {versionsNonDisabledCollection.map((v) => (
+                <SelectItem key={v.value} value={v.value}>
+                  {v.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Box>
+        </Select>
+      </FilterField>
+    </Box>
   );
 }
 

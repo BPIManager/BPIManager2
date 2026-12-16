@@ -18,6 +18,7 @@ import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -92,13 +93,13 @@ const ArenaAverageFilter = ({
     <DashCard padding="md">
       <Flex direction="col" gap={4}>
         <Grid cols={{ base: 1, md: 4 }} gap={4}>
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" padX="xs">
-              Version
-            </Text>
+          <FilterField
+            label={t("filter.label.version")}
+            htmlFor="arena-avg-version"
+          >
             <Select value={version} onValueChange={onVersionChange}>
               <Box asChild h={9} textStyle="body" tone="default">
-                <SelectTrigger>
+                <SelectTrigger id="arena-avg-version">
                   <SelectValue placeholder={t("logs.versionPlaceholder")} />
                 </SelectTrigger>
               </Box>
@@ -110,12 +111,9 @@ const ArenaAverageFilter = ({
                 ))}
               </SelectContent>
             </Select>
-          </Flex>
+          </FilterField>
 
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" padX="xs">
-              Level
-            </Text>
+          <FilterField label={t("filter.label.level")}>
             <Flex asChild h={9} align="center" gap={8}>
               <RadioGroup value={level} onValueChange={onLevelChange}>
                 {["11", "12"].map((lv) => (
@@ -135,12 +133,9 @@ const ArenaAverageFilter = ({
                 ))}
               </RadioGroup>
             </Flex>
-          </Flex>
+          </FilterField>
 
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" padX="xs">
-              Difficulty
-            </Text>
+          <FilterField label={t("filter.label.difficulty")}>
             <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
               {IIDX_DIFFICULTIES.map((str) => (
                 <Flex key={str} align="center" gap={2}>
@@ -157,20 +152,21 @@ const ArenaAverageFilter = ({
                 </Flex>
               ))}
             </Flex>
-          </Flex>
+          </FilterField>
 
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted" padX="xs">
-              {t("arenaAvg.filter.songName")}
-            </Text>
+          <FilterField
+            label={t("arenaAvg.filter.songName")}
+            htmlFor="arena-avg-song"
+          >
             <Box asChild h={9} textStyle="body" tone="default">
               <Input
+                id="arena-avg-song"
                 value={nameSearch}
                 onChange={(e) => onNameSearchChange(e.target.value)}
                 placeholder={t("arenaAvg.filter.search")}
               />
             </Box>
-          </Flex>
+          </FilterField>
         </Grid>
 
         <DetailFilterSection

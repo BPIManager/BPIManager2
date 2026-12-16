@@ -34,6 +34,7 @@ import { countAdvancedFilters } from "@/utils/songs/advancedFilterCount";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 /** プレイ状態: プレイ済のみ(true) → 未プレイのみ(false) → 両方(null、[-]表示) の順に切り替える */
 const nextPlayState = (v: boolean | null | undefined): boolean | null =>
@@ -192,7 +193,7 @@ const SongFilterBar = ({
                 });
               }}
               options={versionsNonDisabledCollection}
-              placeholder="Version"
+              placeholder={t("filter.label.version")}
             />
           </Box>
         )}
@@ -205,7 +206,7 @@ const SongFilterBar = ({
               })
             }
             options={combinedSortOptions}
-            placeholder={t("filter.sort")}
+            placeholder={t("filter.label.sort")}
           />
         </Box>
         <Box asChild w={22.5} shrink={0}>
@@ -218,7 +219,7 @@ const SongFilterBar = ({
               ...o,
               label: t(`sort.${o.value}` as TranslationKey),
             }))}
-            placeholder={t("filter.order")}
+            placeholder={t("filter.label.order")}
           />
         </Box>
       </Flex>
@@ -305,7 +306,7 @@ const SongFilterBar = ({
       <Flex gap={6} wrap="wrap" align="center">
         {levelItems.length > 1 && (
           <FilterCheckboxGroup
-            label="LEVEL"
+            label={t("filter.label.level")}
             items={levelItems}
             selected={params.levels}
             onToggle={(v) =>
@@ -315,7 +316,7 @@ const SongFilterBar = ({
           />
         )}
         <FilterCheckboxGroup
-          label="DIFFICULTY"
+          label={t("filter.label.difficulty")}
           items={difficultyItems}
           selected={params.difficulties}
           onToggle={(v) =>
@@ -329,10 +330,7 @@ const SongFilterBar = ({
 
       {withRivals === "full" && (
         <Flex gap={6} wrap="wrap" padT="md" rule="top">
-          <Flex direction="col" gap={1.5}>
-            <Text textStyle="label" tone="muted">
-              {t("filter.playState")}
-            </Text>
+          <FilterField label={t("filter.playState")}>
             <Flex align="center" gap={4}>
               <Flex as="label" align="center" gap={2} cursor="pointer" group>
                 <Checkbox
@@ -361,7 +359,7 @@ const SongFilterBar = ({
                 </Text>
               </Flex>
             </Flex>
-          </Flex>
+          </FilterField>
         </Flex>
       )}
     </FilterBarContainer>

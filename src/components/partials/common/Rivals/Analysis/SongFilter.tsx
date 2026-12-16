@@ -29,7 +29,7 @@ const SongFilter = ({
       <Flex wrap="wrap" align="center" gapX={6} gapY={3}>
         <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
           <Text shrink={0} textStyle="label" tone="muted">
-            {t("rivals.analysis.level")}
+            {t("filter.label.level")}
           </Text>
           {LEVELS.map((level) => {
             const active = selectedLevels.has(level);
@@ -57,7 +57,7 @@ const SongFilter = ({
         <Swatch paint="rule" shape="square" h={4} w="px" />
         <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
           <Text shrink={0} textStyle="label" tone="muted">
-            {t("rivals.analysis.difficulty")}
+            {t("filter.label.difficulty")}
           </Text>
           {DIFFICULTIES.map((diff) => {
             const active = selectedDifficulties.has(diff);

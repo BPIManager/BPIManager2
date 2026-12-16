@@ -9,6 +9,7 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingVersionSelectorProps {
@@ -20,10 +21,11 @@ export function RankingVersionSelector({
   version,
   onChange,
 }: RankingVersionSelectorProps) {
+  const { t } = useTranslation();
   return (
     <Flex align="center" justify="end" gap={2}>
       <Text textStyle="label" tone="muted">
-        Version
+        {t("filter.label.version")}
       </Text>
       <Select value={version} onValueChange={onChange}>
         <Box asChild h={7} w={36} textStyle="body" tone="default">

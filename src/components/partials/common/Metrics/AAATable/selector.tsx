@@ -24,6 +24,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 
 function useDistToGoalDraft(
@@ -108,11 +109,11 @@ const AAATableFilter = ({
   const sections = [
     {
       id: "version",
-      label: t("aaa.filter.version"),
-      className: "min-w-40",
+      label: t("filter.label.version"),
+      minW: 40 as const,
       render: () => (
         <Select value={version} onValueChange={onVersionChange}>
-          <Box asChild h={8} textStyle="body" tone="default">
+          <Box asChild h={9} textStyle="body" tone="default">
             <SelectTrigger>
               <SelectValue placeholder="Version" />
             </SelectTrigger>
@@ -129,9 +130,9 @@ const AAATableFilter = ({
     },
     {
       id: "level",
-      label: t("aaa.filter.level"),
+      label: t("filter.label.level"),
       render: () => (
-        <Flex asChild h={8} align="center" gap={4}>
+        <Flex asChild h={9} align="center" gap={4}>
           <RadioGroup
             value={level.toString()}
             onValueChange={(v) => onLevelChange(Number(v))}
@@ -172,7 +173,7 @@ const AAATableFilter = ({
 
         return (
           <>
-            <Flex asChild h={8} align="center" gap={4}>
+            <Flex asChild h={9} align="center" gap={4}>
               <RadioGroup
                 value={goal}
                 onValueChange={(v) => {
@@ -244,7 +245,7 @@ const AAATableFilter = ({
       id: "grouping",
       label: t("aaa.filter.grouping"),
       render: () => (
-        <Flex asChild h={8} align="center" gap={4}>
+        <Flex asChild h={9} align="center" gap={4}>
           <RadioGroup
             value={groupingMode}
             onValueChange={(v) => onGroupingModeChange(v as GroupingMode)}
@@ -275,7 +276,7 @@ const AAATableFilter = ({
       id: "achievement",
       label: t("aaa.filter.achievement"),
       render: () => (
-        <Flex h={8} align="center" gap={4}>
+        <Flex h={9} align="center" gap={4}>
           {[
             {
               id: "above",
@@ -314,9 +315,9 @@ const AAATableFilter = ({
       id: "distToGoal",
       label: t("aaa.filter.distToGoal"),
       render: () => (
-        <Flex h={8} align="center" gap={1.5}>
+        <Flex h={9} align="center" gap={1.5}>
           <Box position="relative">
-            <Box asChild h={8} w={24} padR="xl" textStyle="body" tone="default">
+            <Box asChild h={9} w={24} padR="xl" textStyle="body" tone="default">
               <Input
                 type="number"
                 min={0}
@@ -347,7 +348,7 @@ const AAATableFilter = ({
       id: "cardDisplay",
       label: t("aaa.filter.cardDisplay"),
       render: () => (
-        <Flex asChild h={8} align="center" gap={4}>
+        <Flex asChild h={9} align="center" gap={4}>
           <RadioGroup
             value={cardDisplay}
             onValueChange={(v) => onCardDisplayChange(v as CardDisplay)}
@@ -412,12 +413,15 @@ const AAATableFilter = ({
   const renderSection = (id: string) => {
     const section = sections.find((s) => s.id === id)!;
     return (
-      <Flex key={id} direction="col" gap={2} className={section.className}>
-        <Text padX="xs" textStyle="label" tone="muted">
-          {section.label}
-        </Text>
-        <Flex align="center">{section.render()}</Flex>
-      </Flex>
+      <Box
+        asChild
+        key={id}
+        minW={"minW" in section ? section.minW : undefined}
+      >
+        <FilterField label={section.label}>
+          <Flex align="center">{section.render()}</Flex>
+        </FilterField>
+      </Box>
     );
   };
 
@@ -448,19 +452,7 @@ const AAATableFilter = ({
         gapX={{ md: 8 }}
         gapY={{ md: 6 }}
       >
-        {sections.map((section) => (
-          <Flex
-            key={section.label}
-            direction="col"
-            gap={2}
-            className={section.className}
-          >
-            <Text padX="xs" textStyle="label" tone="muted">
-              {section.label}
-            </Text>
-            <Flex align="center">{section.render()}</Flex>
-          </Flex>
-        ))}
+        {sections.map((section) => renderSection(section.id))}
       </Box>
     </DashCard>
   );

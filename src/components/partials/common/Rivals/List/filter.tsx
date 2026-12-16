@@ -20,7 +20,7 @@ import type { FollowListSummary } from "@/types/users/followList";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 interface RivalFilterProps {
@@ -56,10 +56,7 @@ const RivalFilter = ({
     >
       <DashCard padding="md">
         {lists && lists.length > 0 && onChangeListId && (
-          <Flex direction="col" gap={2}>
-            <Text textStyle="label" tone="muted">
-              List
-            </Text>
+          <FilterField label={t("filter.label.list")} htmlFor="rival-list">
             <Select
               value={listId != null ? String(listId) : "all"}
               onValueChange={(v) =>
@@ -67,7 +64,7 @@ const RivalFilter = ({
               }
             >
               <Box asChild h={8} minW={32} textStyle="body" tone="default">
-                <SelectTrigger size="sm">
+                <SelectTrigger size="sm" id="rival-list">
                   <SelectValue />
                 </SelectTrigger>
               </Box>
@@ -84,12 +81,9 @@ const RivalFilter = ({
                 ))}
               </SelectContent>
             </Select>
-          </Flex>
+          </FilterField>
         )}
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted">
-            Level
-          </Text>
+        <FilterField label={t("filter.label.level")}>
           <Flex wrap="wrap" gap={4}>
             {IIDX_LEVELS.map((l) => (
               <Flex key={l} align="center" gap={2}>
@@ -111,12 +105,9 @@ const RivalFilter = ({
               </Flex>
             ))}
           </Flex>
-        </Flex>
+        </FilterField>
 
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted">
-            Difficulty
-          </Text>
+        <FilterField label={t("filter.label.difficulty")}>
           <Flex wrap="wrap" gap={4}>
             {IIDX_DIFFICULTIES.map((d) => (
               <Flex key={d} align="center" gap={2}>
@@ -138,12 +129,9 @@ const RivalFilter = ({
               </Flex>
             ))}
           </Flex>
-        </Flex>
+        </FilterField>
 
-        <Flex direction="col" gap={2}>
-          <Text textStyle="label" tone="muted">
-            Sort
-          </Text>
+        <FilterField label={t("filter.label.sort")}>
           <Flex wrap="wrap" gap={4}>
             {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
               <Flex key={key} align="center" gap={2}>
@@ -167,7 +155,7 @@ const RivalFilter = ({
               </Flex>
             ))}
           </Flex>
-        </Flex>
+        </FilterField>
       </DashCard>
     </Flex>
   );

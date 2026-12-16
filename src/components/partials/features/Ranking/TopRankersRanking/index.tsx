@@ -23,6 +23,8 @@ import {
 import { toggleArrayItem } from "@/hooks/common/useToggleArray";
 import { useTopRankersRanking } from "@/hooks/stats/useTopRankersRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -101,53 +103,55 @@ const TopRankersRanking = ({ version }: { version: string }) => {
 
   return (
     <Flex direction="col" gap={4}>
-      <Flex direction="col" gap={1}>
-        <Text as="label" textStyle="label" tone="muted">
-          {t("ranking.filter.area")}
-        </Text>
-        <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-          <Box asChild h={9} w="full" tone="default">
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-          </Box>
-          <Box asChild tone="default">
-            <SelectContent>
-              {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
-                <SelectItem key={areaId} value={String(areaId)}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Box>
-        </Select>
-      </Flex>
+      <DashCard padding="md" gap={3}>
+        <FilterField
+          label={t("ranking.filter.area")}
+          htmlFor="top-rankers-area"
+        >
+          <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
+            <Box asChild h={9} w="full" tone="default">
+              <SelectTrigger id="top-rankers-area">
+                <SelectValue />
+              </SelectTrigger>
+            </Box>
+            <Box asChild tone="default">
+              <SelectContent>
+                {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
+                  <SelectItem key={areaId} value={String(areaId)}>
+                    {name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Box>
+          </Select>
+        </FilterField>
 
-      <Flex wrap="wrap" align="center" gap={6}>
-        <FilterCheckboxGroup
-          label="LEVEL"
-          items={ALL_LEVELS}
-          selected={levels}
-          onToggle={(lv) =>
-            pushQuery({
-              levels: toggleArrayItem(levels, lv).join(",") || undefined,
-            })
-          }
-          getLabel={(lv) => `☆${lv}`}
-        />
-        <FilterCheckboxGroup
-          label="DIFFICULTY"
-          items={ALL_DIFFICULTIES}
-          selected={difficulties}
-          onToggle={(d) =>
-            pushQuery({
-              difficulties:
-                toggleArrayItem(difficulties, d).join(",") || undefined,
-            })
-          }
-          getLabel={(d) => d[0]}
-        />
-      </Flex>
+        <Flex wrap="wrap" align="center" gap={6}>
+          <FilterCheckboxGroup
+            label={t("filter.label.level")}
+            items={ALL_LEVELS}
+            selected={levels}
+            onToggle={(lv) =>
+              pushQuery({
+                levels: toggleArrayItem(levels, lv).join(",") || undefined,
+              })
+            }
+            getLabel={(lv) => `☆${lv}`}
+          />
+          <FilterCheckboxGroup
+            label={t("filter.label.difficulty")}
+            items={ALL_DIFFICULTIES}
+            selected={difficulties}
+            onToggle={(d) =>
+              pushQuery({
+                difficulties:
+                  toggleArrayItem(difficulties, d).join(",") || undefined,
+              })
+            }
+            getLabel={(d) => d[0]}
+          />
+        </Flex>
+      </DashCard>
 
       {selfRank > 0 && (
         <Surface padding="lg">

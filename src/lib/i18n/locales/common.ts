@@ -192,8 +192,36 @@ export const commonTranslations = {
   "format.weekRangeSep": { ja: "〜", en: " – ", "zh-TW": "～", ko: "～" },
 
   // Filter UI (shared across pages)
-  "filter.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
-  "filter.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
+  // 絞り込みの項目見出し（FilterField）。同じ項目はどの画面でもこの表記にする
+  "filter.label.version": {
+    ja: "バージョン",
+    en: "Version",
+    "zh-TW": "版本",
+    ko: "버전",
+  },
+  "filter.label.level": { ja: "レベル", en: "Level", "zh-TW": "等級", ko: "레벨" },
+  "filter.label.difficulty": {
+    ja: "難易度",
+    en: "Difficulty",
+    "zh-TW": "難度",
+    ko: "난이도",
+  },
+  "filter.label.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
+  "filter.label.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
+  "filter.label.compare": {
+    ja: "比較",
+    en: "Compare",
+    "zh-TW": "比較",
+    ko: "비교",
+  },
+  "filter.label.category": {
+    ja: "カテゴリ",
+    en: "Category",
+    "zh-TW": "類別",
+    ko: "카테고리",
+  },
+  "filter.label.list": { ja: "リスト", en: "List", "zh-TW": "清單", ko: "리스트" },
+  "filter.label.search": { ja: "検索", en: "Search", "zh-TW": "搜尋", ko: "검색" },
   "filter.searchPlaceholder": {
     ja: "曲名で検索...",
     en: "Search songs…",

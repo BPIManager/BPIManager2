@@ -6,6 +6,7 @@ import { tendencyHref } from "@/utils/stats/elementTendency";
 import EbpiGuide from "../EbpiGuide";
 import TendencyOverviewSkeleton from "./skeleton";
 import TendencyOverviewView, { VersionSelect } from "./ui";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
@@ -22,13 +23,15 @@ function TendencyOverview({
 
   return (
     <Flex container="tendency" direction="col" gap={4}>
-      <Flex align="end" gap={2}>
-        <VersionSelect
-          version={version}
-          onChange={(v) => router.push(tendencyHref(userId, v))}
-        />
-        <EbpiGuide />
-      </Flex>
+      <DashCard padding="md">
+        <Flex align="end" gap={2}>
+          <VersionSelect
+            version={version}
+            onChange={(v) => router.push(tendencyHref(userId, v))}
+          />
+          <EbpiGuide />
+        </Flex>
+      </DashCard>
       {isError ? (
         <Box asChild minH={64}>
           <FetchErrorState error={isError} />
