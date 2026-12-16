@@ -19,6 +19,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export const FilterSearchInput = ({
   value,
@@ -121,13 +122,7 @@ export const FilterStickyToggle = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Box
-      asChild
-      h={8}
-      w={8}
-      tone={isSticky ? "primary" : "muted"}
-      bg={isSticky ? "bpim-primary/10" : undefined}
-    >
+    <Box asChild tone="muted">
       <Button
         variant="ghost"
         size="icon"
@@ -153,21 +148,18 @@ export const FilterBarContainer = ({
   const { t } = useTranslation();
   const [isSticky, setIsSticky] = useState(true);
   return (
-    <Flex
+    <Surface
+      variant="toolbar"
+      display="flex"
       direction="col"
       gap={3}
       padX="lg"
       padT="lg"
       padB="sm"
-      borderB
-      borderColor="bpim-border"
-      transition="all"
-      duration={200}
       w="full"
       position={isSticky ? "sticky" : "relative"}
       top={isSticky ? 0 : undefined}
       z={isSticky ? 50 : undefined}
-      bg="bpim-bg"
     >
       {children}
       <Flex align="center" justify="between" h={6}>
@@ -177,7 +169,7 @@ export const FilterBarContainer = ({
         </Text>
         <FilterStickyToggle isSticky={isSticky} onToggle={setIsSticky} />
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 

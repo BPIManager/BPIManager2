@@ -1,11 +1,10 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { DownloadProgress } from "@/types/videoAnalysis/playback";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 type Props = {
@@ -60,26 +59,11 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
     >
       {downloading && (
         <Flex direction="col" gap={2} role="status" aria-live="polite">
-          <Swatch
-            paint="track"
-            h={2}
-            overflow="hidden"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={ratio !== null ? Math.round(ratio * 100) : undefined}
+          <ProgressBar
+            ratio={ratio}
+            size="md"
             aria-label={t("videoAnalysis.model.downloading")}
-          >
-            <Box
-              h="full"
-              origin="left"
-              bg="bpim-primary"
-              transition="transform"
-              duration={200}
-              _motionReduce={{ transition: "none" }}
-              style={{ transform: `scaleX(${ratio ?? 0})` }}
-            />
-          </Swatch>
+          />
           <Text as="p" textStyle="body" numeric tone="muted">
             {progress.total
               ? tFormat("videoAnalysis.model.progress", {

@@ -1,0 +1,50 @@
+import type { ButtonHTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
+
+const APPEARANCE = {
+  /** 絞り込みの入り・切り。切りは破線、入りは color の色で枠と文字を塗る */
+  filter: {
+    base: "gap-1 px-2 py-0.5 text-xs tabular-nums",
+    on: "border-current bg-bpim-overlay",
+    off: "border-dashed border-bpim-border text-bpim-muted",
+  },
+  /** 一つを選ぶ選択肢 */
+  choice: {
+    base: "px-3 py-2 text-xs font-bold",
+    on: "border-bpim-primary/40 bg-bpim-primary/20 text-bpim-primary",
+    off: "border-bpim-border bg-bpim-overlay text-bpim-muted hover:border-bpim-primary/30",
+  },
+} as const;
+
+export interface ToggleChipProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
+  pressed: boolean;
+  appearance?: keyof typeof APPEARANCE;
+  /** 入りのときの文字色のクラス（判定色等） */
+  color?: string;
+}
+
+/** 押すと入り・切りが変わる丸いチップ。aria-pressed で状態を伝える */
+export default function ToggleChip({
+  pressed,
+  appearance = "filter",
+  color,
+  className,
+  ...props
+}: ToggleChipProps) {
+  const a = APPEARANCE[appearance];
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      {...props}
+      className={cn(
+        "inline-flex cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary",
+        a.base,
+        pressed ? a.on : a.off,
+        pressed && color,
+        className,
+      )}
+    />
+  );
+}

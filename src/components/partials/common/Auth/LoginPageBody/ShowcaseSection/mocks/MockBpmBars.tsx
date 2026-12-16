@@ -1,3 +1,4 @@
+import ReachBar from "@/components/ui/complex/data/reach-bar/reach-bar";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -35,24 +36,12 @@ export const MockBpmBars = () => {
                 {row.label}
               </Text>
               <Flex flex={1} direction="col" gap={0.5}>
-                <Box
-                  h={2.25}
-                  roundedR="sm"
-                  style={{
-                    width: `${myWidth}%`,
-                    backgroundColor: myColor,
-                    animation: `growWidth 0.5s ease-out ${i * 0.07}s both`,
-                  }}
-                />
-                <Box
-                  h={2.25}
-                  roundedR="sm"
-                  opacity={45}
-                  style={{
-                    width: `${rivalWidth}%`,
-                    backgroundColor: rivalColor,
-                    animation: `growWidth 0.5s ease-out ${i * 0.07 + 0.03}s both`,
-                  }}
+                <ReachBar percent={myWidth} color={myColor} delay={i * 0.07} />
+                <ReachBar
+                  percent={rivalWidth}
+                  color={rivalColor}
+                  faint
+                  delay={i * 0.07 + 0.03}
                 />
               </Flex>
               <Box w={10} shrink={0}>

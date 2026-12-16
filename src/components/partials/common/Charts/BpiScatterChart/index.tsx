@@ -1,5 +1,6 @@
 "use client";
 
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import {
   ScatterChart,
   Scatter,
@@ -219,25 +220,11 @@ const BpiScatterChart = ({
               tone="muted"
             >
               <Flex as="span" align="center" gap={1}>
-                <Text
-                  display="inline-block"
-                  h={2}
-                  w={2}
-                  rounded="full"
-                  bg="green-400"
-                  opacity={80}
-                />
+                <LegendMark kind="dot" tone="success" />
                 {t("scatter.aboveAvg")}
               </Flex>
               <Flex as="span" align="center" gap={1}>
-                <Text
-                  display="inline-block"
-                  h={2}
-                  w={2}
-                  rounded="full"
-                  bg="red-500"
-                  opacity={60}
-                />
+                <LegendMark kind="dot" tone="danger" />
                 {t("scatter.belowAvg")}
               </Flex>
               {ALL_RADAR_CATEGORIES.filter((c) =>

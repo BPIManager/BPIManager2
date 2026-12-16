@@ -2,7 +2,7 @@ import { JSX } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { ExternalLink, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import SidebarItem from "@/components/ui/complex/navigation/sidebar-item/sidebar-item";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -63,29 +63,13 @@ export const MenuItemButton = ({
         {item.label}
       </span>
       {item.isBeta && (
-        <Box
-          asChild
-          textStyle="label"
-          tone="info"
-          padX="sm"
-          padY="none"
-          bg="blue-500/10"
-          borderColor="blue-500/20"
-        >
-          <Badge variant="secondary" className={showFlex}>
-            BETA
-          </Badge>
-        </Box>
+        <Badge variant="info" size="sm" className={showFlex}>
+          BETA
+        </Badge>
       )}
       {item.isComingSoon && (
-        <Box
-          asChild
-          textStyle="caption"
-          tone="muted"
-          padY="none"
-          borderColor="bpim-border"
-        >
-          <Badge variant="outline" className={showFlex}>
+        <Box asChild tone="muted">
+          <Badge variant="outline" size="sm" className={showFlex}>
             {t("common.comingSoon")}
           </Badge>
         </Box>
@@ -104,38 +88,26 @@ export const MenuItemButton = ({
   );
 
   return (
-    <Box
+    <SidebarItem
       asChild
-      w="full"
-      justify="start"
-      padL={isNested ? (expanded ? "2xl" : "md") : "md"}
-      bg={isActive ? "bpim-overlay/60" : undefined}
-      textStyle="strong"
-      tone={isActive ? undefined : "default"}
-      opacity={item.isComingSoon ? 50 : undefined}
-      cursor={item.isComingSoon ? "not-allowed" : undefined}
-      _sidebarHover={{ pl: isNested ? (expanded ? undefined : 9) : undefined }}
+      active={isActive}
+      unavailable={item.isComingSoon}
+      indent={isNested ? (expanded ? "nested" : "nestedCollapsed") : "none"}
+      onClick={item.isComingSoon ? undefined : onClose}
     >
-      <Button
-        asChild
-        variant={isActive ? "secondary" : "ghost"}
-        size="sm"
-        onClick={item.isComingSoon ? undefined : onClose}
-      >
-        {item.isComingSoon ? (
-          content
-        ) : item.onSelect ? (
-          <button type="button" onClick={item.onSelect}>
-            {content}
-          </button>
-        ) : item.isExternal ? (
-          <a href={item.href} target="_blank" rel="noopener noreferrer">
-            {content}
-          </a>
-        ) : (
-          <Link href={item.href}>{content}</Link>
-        )}
-      </Button>
-    </Box>
+      {item.isComingSoon ? (
+        content
+      ) : item.onSelect ? (
+        <button type="button" onClick={item.onSelect}>
+          {content}
+        </button>
+      ) : item.isExternal ? (
+        <a href={item.href} target="_blank" rel="noopener noreferrer">
+          {content}
+        </a>
+      ) : (
+        <Link href={item.href}>{content}</Link>
+      )}
+    </SidebarItem>
   );
 };

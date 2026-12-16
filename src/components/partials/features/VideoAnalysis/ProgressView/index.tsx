@@ -1,12 +1,12 @@
+import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Progress } from "@/types/videoAnalysis/playback";
 import { useRate } from "./useRate";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 type Props = { progress: Progress | null; label: string };
 
@@ -39,14 +39,13 @@ export default function ProgressView({ progress, label }: Props) {
       gap={3}
       align={{ sm: "center" }}
     >
-      <Box
+      <Surface
         asChild
+        variant="media"
         aspect="video"
         w="full"
         maxW={80}
         shrink={0}
-        rounded="lg"
-        bg="black"
       >
         <canvas
           ref={canvas}
@@ -54,22 +53,12 @@ export default function ProgressView({ progress, label }: Props) {
           height={180}
           aria-label={t("videoAnalysis.progress.thumbnail")}
         />
-      </Box>
+      </Surface>
       <Flex minW={0} flex={1} direction="col" gap={2}>
         <Text as="p" textStyle="body" tone="muted">
           {label}
         </Text>
-        <Swatch paint="track" h={1.5} overflow="hidden">
-          <Box
-            h="full"
-            origin="left"
-            bg="bpim-primary"
-            transition="transform"
-            duration={200}
-            _motionReduce={{ transition: "none" }}
-            style={{ transform: `scaleX(${ratio})` }}
-          />
-        </Swatch>
+        <ProgressBar ratio={ratio} />
         <Grid as="dl" cols={3} gap={2}>
           <Flex direction="col" gap={0.5}>
             <Text as="dt" textStyle="body" tone="muted">

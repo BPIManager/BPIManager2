@@ -22,6 +22,7 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import { Button } from "@/components/ui/button";
 
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
@@ -155,29 +156,12 @@ const DonationSection = () => {
           <Text as="p" textStyle="bodyStrong" tone="muted">
             {t("support.ciEnPayment")}
           </Text>
-          <Flex
-            as="a"
-            href={CI_EN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            w="full"
-            align="center"
-            justify="center"
-            gap={2}
-            rounded="xl"
-            padY="lg"
-            textStyle="heading"
-            tone="onAccent"
-            transition="all"
-            bg="bpim-primary"
-            shadow="lg"
-            shadowColor="bpim-primary/20"
-            _active={{ scale: 95 }}
-            _hover={{ brightness: 110 }}
-          >
-            {t("support.ciEnBtn")}
-            <Box as={ExternalLink} h={4} w={4} />
-          </Flex>
+          <Button asChild size="cta">
+            <a href={CI_EN_URL} target="_blank" rel="noopener noreferrer">
+              {t("support.ciEnBtn")}
+              <Box as={ExternalLink} h={4} w={4} />
+            </a>
+          </Button>
         </Flex>
 
         <DashCard gap={6} padding="xl">

@@ -23,6 +23,8 @@ const VARIANT = {
   accent: "border border-bpim-primary/30 bg-bpim-primary/10",
   /** 塗りも枠もない、押せる行（メニュー・一覧の項目）。interactive と使う */
   ghost: "",
+  /** ページの背景色で塗った帯。上に貼り付く絞り込みの欄等 */
+  toolbar: "border-b border-bpim-border bg-bpim-bg",
   /** 一覧・表の見出しの行 */
   listHeader: "border-b border-bpim-border bg-bpim-surface-2",
   /** 一覧の行。下に区切り線を引く */
@@ -109,7 +111,9 @@ export default function Surface<T extends ElementType = "div">({
         TINT[tint],
         shape !== "default"
           ? SHAPE[shape]
-          : variant === "divided" || variant === "listHeader"
+          : variant === "divided" ||
+              variant === "listHeader" ||
+              variant === "toolbar"
             ? "rounded-none"
             : variant === "callout"
               ? "rounded-r-sm"

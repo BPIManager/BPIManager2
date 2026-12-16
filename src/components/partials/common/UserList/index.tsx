@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal, Shuffle } from "lucide-react";
 import UserRecommendationCard from "./Card/ui";
 import SortSelector from "./Filter/sortInput";
 import SearchInput from "./Filter/searchInput";
@@ -89,41 +89,17 @@ const UserRecommendationList = () => {
                 />
               </Box>
               {o === "distance" && (
-                <Flex
-                  as="button"
-                  onClick={handleShuffle}
-                  shrink={0}
-                  align="center"
-                  gap={1.5}
-                  rounded="lg"
-                  border
-                  borderColor="bpim-border"
-                  bg="bpim-bg"
-                  padX="md"
-                  padY="sm"
-                  textStyle="heading"
-                  transition="colors"
-                  _hover={{ bg: "bpim-border" }}
-                  title={t("rivals.search.shuffleTitle")}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                <Box asChild shrink={0} tone="default">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={handleShuffle}
+                    title={t("rivals.search.shuffleTitle")}
                   >
-                    <polyline points="16 3 21 3 21 8" />
-                    <line x1="4" y1="20" x2="21" y2="3" />
-                    <polyline points="21 16 21 21 16 21" />
-                    <line x1="15" y1="15" x2="21" y2="21" />
-                  </svg>
-                  {t("rivals.search.shuffle")}
-                </Flex>
+                    <Shuffle aria-hidden />
+                    {t("rivals.search.shuffle")}
+                  </Button>
+                </Box>
               )}
               <Box asChild h={9} shrink={0} tone="default">
                 <Button

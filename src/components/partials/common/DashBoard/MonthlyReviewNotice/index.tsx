@@ -9,6 +9,8 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import { Button } from "@/components/ui/button";
 
 /** 一度閉じたら対象月の間は再表示しないためのキープレフィックス。月ごとに対象期間が変わるため末尾に対象月を付与する。 */
 const DISMISSED_KEY_PREFIX = "bpim2-monthly-review-notice-dismissed-v1";
@@ -52,7 +54,7 @@ function MonthlyReviewNotice() {
   };
 
   return (
-    <Box asChild pr={10}>
+    <Box asChild padR="2xl">
       <Alert variant="info">
         <Sparkles />
         <AlertTitle>
@@ -62,35 +64,22 @@ function MonthlyReviewNotice() {
           })}
         </AlertTitle>
         <AlertDescription>
-          <Flex
-            asChild
-            inline
-            align="center"
-            gap={1}
-            tone="primary"
-            _hover={{ underline: true }}
-          >
+          <TextLink asChild>
             <Link href={reviewUrl}>
               {t("dashboard.monthlyReviewNotice.linkText")}
               <Box as={ArrowRight} h={3} w={3} />
             </Link>
-          </Flex>
+          </TextLink>
         </AlertDescription>
-        <Box
-          as="button"
-          type="button"
-          onClick={dismiss}
-          aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
-          position="absolute"
-          right={2}
-          top={2}
-          rounded="md"
-          p={1}
-          tone="muted"
-          transition="colors"
-          _hover={{ bg: "bpim-bg/60", color: "bpim-text" }}
-        >
-          <Box as={X} h={4} w={4} />
+        <Box asChild position="absolute" right={2} top={2}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={dismiss}
+            aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
+          >
+            <X aria-hidden />
+          </Button>
         </Box>
       </Alert>
     </Box>

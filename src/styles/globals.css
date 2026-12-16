@@ -766,6 +766,12 @@ body {
   }
 }
 
+@keyframes bpimBarInX {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* 動画分析の読み込む前の画面のイメージ（VideoAnalysis/Intro/HeroAnimation）。4 枚 × 4 秒を 1 周として順に出す */
 @keyframes vaHeroSlide {
   0% {

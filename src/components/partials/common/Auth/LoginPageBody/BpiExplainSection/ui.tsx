@@ -1,3 +1,4 @@
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import { BarChart3 } from "lucide-react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
@@ -194,23 +195,11 @@ const BpiCurveChart = () => {
 
       <Flex align="center" gap={4} textStyle="caption">
         <Flex align="center" gap={1.5}>
-          <Box
-            h="px"
-            w={4}
-            borderT={2}
-            borderStyle="dashed"
-            borderColor="bpim-muted/60"
-          />
+          <LegendMark kind="dash" tone="muted" />
           <Text tone="muted">{t("login.bpi.chart.kaiden")}</Text>
         </Flex>
         <Flex align="center" gap={1.5}>
-          <Box
-            h="px"
-            w={4}
-            borderT={2}
-            borderStyle="dashed"
-            borderColor="bpim-warning/70"
-          />
+          <LegendMark kind="dash" tone="warning" />
           <Text tone="warning">{t("login.bpi.chart.wr")}</Text>
         </Flex>
       </Flex>

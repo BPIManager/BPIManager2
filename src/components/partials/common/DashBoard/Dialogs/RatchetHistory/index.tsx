@@ -1,3 +1,4 @@
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import { useMemo, useState } from "react";
 import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
@@ -131,14 +132,7 @@ export const RatchetHistoryDialog = ({
 
         <Flex align="center" gap={4}>
           <Flex align="center" gap={1.5}>
-            <Box
-              h={0.5}
-              w={3}
-              borderT={2}
-              borderStyle="dashed"
-              borderColor="bpim-warning"
-              bg="transparent"
-            />
+            <LegendMark kind="dash" tone="warning" />
             <Text textStyle="bodyStrong" tone="warning">
               {rawLabel}
             </Text>
@@ -159,13 +153,7 @@ export const RatchetHistoryDialog = ({
             </Text>
           </Flex>
           <Flex align="center" gap={1.5}>
-            <Box
-              h={0.5}
-              w={3}
-              borderT={2}
-              borderStyle="dotted"
-              style={{ borderColor: SKILL_COLOR }}
-            />
+            <LegendMark kind="dotted" color={SKILL_COLOR} />
             <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
               {skillLabel}
             </Text>

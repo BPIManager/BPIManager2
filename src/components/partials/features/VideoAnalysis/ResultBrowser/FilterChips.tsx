@@ -2,6 +2,7 @@ import { Check, ListFilter } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { JUDGE_TEXT, TIMING_TEXT } from "@/constants/theme/judgeColors";
 import type { ViewFilter } from "./filters";
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -29,32 +30,15 @@ function Axis({
         {label}
       </Text>
       {chips.map((c) => (
-        <Flex
-          as="button"
-          inline
+        <ToggleChip
           key={c.key}
-          type="button"
-          aria-pressed={value[c.key]}
+          pressed={value[c.key]}
+          color={c.tone}
           onClick={() => onChange({ ...value, [c.key]: !value[c.key] })}
-          align="center"
-          gap={1}
-          rounded="full"
-          border
-          padX="sm"
-          padY="xs"
-          textStyle="body"
-          numeric
-          tone={!value[c.key] ? "muted" : undefined}
-          transition="colors"
-          borderColor={!value[c.key] ? "bpim-border" : "current"}
-          bg={value[c.key] ? "bpim-overlay" : undefined}
-          borderStyle={!value[c.key] ? "dashed" : undefined}
-          _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-          className={value[c.key] ? c.tone : undefined}
         >
           {value[c.key] && <Box as={Check} h={3} w={3} aria-hidden />}
           {c.label}
-        </Flex>
+        </ToggleChip>
       ))}
     </Flex>
   );

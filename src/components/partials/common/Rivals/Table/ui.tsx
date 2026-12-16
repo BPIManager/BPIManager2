@@ -11,6 +11,7 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const f = (val: number | null | undefined, p?: number) => {
   if (val === null || val === undefined || !Number.isFinite(val)) return "---";
@@ -96,13 +97,15 @@ const ScoreBox = ({
 }: ScoreBoxProps) => {
   const lampClass = getLampClass(clearState);
   return (
-    <Flex
+    <Surface
+      variant={isRival ? "tint" : "ghost"}
+      shape="square"
+      display="flex"
       gap={1}
       position="relative"
       direction="col"
       justify="center"
       padX="lg"
-      bg={isRival ? "bpim-bg/40" : undefined}
       align={isRival ? "start" : "end"}
     >
       <Box
@@ -136,7 +139,7 @@ const ScoreBox = ({
           </Text>
         </Flex>
       </Flex>
-    </Flex>
+    </Surface>
   );
 };
 
@@ -218,17 +221,13 @@ const RivalSongItem = ({
   const mobileCols = `minmax(0,1fr)${comparisons.map(() => ` ${MOBILE_TARGET_COLS}`).join("")}`;
 
   return (
-    <Box
+    <Surface
       {...clickableProps(onClick)}
+      variant="divided"
+      interactive
       group
       position="relative"
       w="full"
-      cursor="pointer"
-      borderB
-      borderColor="bpim-border"
-      bg="bpim-surface"
-      transition="colors"
-      _hover={{ bg: "bpim-overlay/50" }}
     >
       <Box
         display={{ base: "hidden", lg: "grid" }}
@@ -297,7 +296,7 @@ const RivalSongItem = ({
           ))}
         </Grid>
       </Box>
-    </Box>
+    </Surface>
   );
 };
 

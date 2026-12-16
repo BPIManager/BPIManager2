@@ -1,12 +1,13 @@
 "use client";
 
+import ReachBar from "@/components/ui/complex/data/reach-bar/reach-bar";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { BPM_CONST } from "@/constants/iidx/bpmBands";
 import type { BpmBandBpiItem } from "@/types/stats/distribution";
 import { clickableProps } from "@/utils/common/clickableProps";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 
 interface BpmBpiChartProps {
   myData: BpmBandBpiItem[];
@@ -20,13 +21,13 @@ interface BpmBpiChartProps {
 const HorizontalBar = ({
   bpi,
   color,
-  opacity = 1,
+  faint = false,
   animDelay = 0,
   scaleMax,
 }: {
   bpi: number;
   color: string;
-  opacity?: number;
+  faint?: boolean;
   animDelay?: number;
   scaleMax: number;
 }) => {
@@ -36,16 +37,11 @@ const HorizontalBar = ({
   const widthPct = ((clampedBpi - BPI_MIN) / range) * 100;
 
   return (
-    <Box
-      h={2.5}
-      roundedR="sm"
-      origin="left"
-      style={{
-        width: `${widthPct}%`,
-        backgroundColor: color,
-        opacity,
-        animation: `growWidth 0.5s ease-out ${animDelay}s both`,
-      }}
+    <ReachBar
+      percent={widthPct}
+      color={color}
+      faint={faint}
+      delay={animDelay}
     />
   );
 };
@@ -75,96 +71,89 @@ const BpmBpiChart = ({
   })).filter((row) => row.myBpi !== null || row.rivalBpi !== null);
 
   return (
-    <>
-      <style>{`@keyframes growWidth { from { width: 0 } }`}</style>
-      <Flex direction="col" gap={2}>
-        {ordered.map((row, i) => {
-          const myColor =
-            row.myBpi !== null ? getBpiColorStyle(row.myBpi).bg : "transparent";
-          const rivalColor =
-            row.rivalBpi !== null
-              ? getBpiColorStyle(row.rivalBpi).bg
-              : "transparent";
+    <Flex direction="col" gap={2}>
+      {ordered.map((row, i) => {
+        const myColor =
+          row.myBpi !== null ? getBpiColorStyle(row.myBpi).bg : "transparent";
+        const rivalColor =
+          row.rivalBpi !== null
+            ? getBpiColorStyle(row.rivalBpi).bg
+            : "transparent";
 
-          return (
-            <Flex
-              key={row.label}
-              {...(onShowList
-                ? clickableProps(() => onShowList(row.label))
-                : {})}
-              title={onShowList ? showListLabel : undefined}
-              align="center"
-              gap={2}
-              rounded="md"
-              pad="xs"
-              transition="colors"
-              duration={150}
-              cursor={onShowList ? "pointer" : undefined}
-              _hover={{ bg: onShowList ? "bpim-overlay" : undefined }}
+        return (
+          <Surface
+            display="flex"
+            key={row.label}
+            {...(onShowList ? clickableProps(() => onShowList(row.label)) : {})}
+            title={onShowList ? showListLabel : undefined}
+            align="center"
+            gap={2}
+            variant="ghost"
+            interactive={!!onShowList}
+            pad="xs"
+          >
+            <Text
+              w={16}
+              shrink={0}
+              textAlign="right"
+              textStyle="bodyStrong"
+              tone="muted"
             >
-              <Text
-                w={16}
-                shrink={0}
-                textAlign="right"
-                textStyle="bodyStrong"
-                tone="muted"
-              >
-                {row.label}
-              </Text>
+              {row.label}
+            </Text>
 
-              <Flex flex={1} direction="col" gap={0.5}>
-                {row.myBpi !== null && (
-                  <HorizontalBar
-                    bpi={row.myBpi}
-                    color={myColor}
-                    animDelay={i * 0.05}
-                    scaleMax={scaleMax}
-                  />
-                )}
-                {rivalMap && row.rivalBpi !== null && (
-                  <HorizontalBar
-                    bpi={row.rivalBpi}
-                    color={rivalColor}
-                    opacity={0.45}
-                    animDelay={i * 0.05 + 0.02}
-                    scaleMax={scaleMax}
-                  />
-                )}
-              </Flex>
-
-              <Flex w={13} shrink={0} direction="col" gap={0.5}>
-                {row.myBpi !== null && (
-                  <Text textStyle="bodyStrong" style={{ color: myColor }}>
-                    {row.myBpi.toFixed(1)}
-                  </Text>
-                )}
-                {rivalMap && row.rivalBpi !== null && (
-                  <Text
-                    textStyle="bodyStrong"
-                    dim="medium"
-                    style={{ color: rivalColor }}
-                  >
-                    {row.rivalBpi.toFixed(1)}
-                  </Text>
-                )}
-              </Flex>
+            <Flex flex={1} direction="col" gap={0.5}>
+              {row.myBpi !== null && (
+                <HorizontalBar
+                  bpi={row.myBpi}
+                  color={myColor}
+                  animDelay={i * 0.05}
+                  scaleMax={scaleMax}
+                />
+              )}
+              {rivalMap && row.rivalBpi !== null && (
+                <HorizontalBar
+                  bpi={row.rivalBpi}
+                  color={rivalColor}
+                  faint
+                  animDelay={i * 0.05 + 0.02}
+                  scaleMax={scaleMax}
+                />
+              )}
             </Flex>
-          );
-        })}
 
-        <Flex justify="between" padX="4xl">
-          <Text textStyle="caption" tone="muted">
-            {BPI_MIN}
-          </Text>
-          <Text textStyle="caption" tone="muted">
-            0
-          </Text>
-          <Text textStyle="caption" tone="muted">
-            {scaleMax}
-          </Text>
-        </Flex>
+            <Flex w={13} shrink={0} direction="col" gap={0.5}>
+              {row.myBpi !== null && (
+                <Text textStyle="bodyStrong" style={{ color: myColor }}>
+                  {row.myBpi.toFixed(1)}
+                </Text>
+              )}
+              {rivalMap && row.rivalBpi !== null && (
+                <Text
+                  textStyle="bodyStrong"
+                  dim="medium"
+                  style={{ color: rivalColor }}
+                >
+                  {row.rivalBpi.toFixed(1)}
+                </Text>
+              )}
+            </Flex>
+          </Surface>
+        );
+      })}
+
+      <Flex justify="between" padX="4xl">
+        <Text textStyle="caption" tone="muted">
+          {BPI_MIN}
+        </Text>
+        <Text textStyle="caption" tone="muted">
+          0
+        </Text>
+        <Text textStyle="caption" tone="muted">
+          {scaleMax}
+        </Text>
       </Flex>
-    </>
+    </Flex>
   );
 };
 

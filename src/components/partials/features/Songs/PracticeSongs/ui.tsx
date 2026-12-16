@@ -1,9 +1,9 @@
+import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -28,28 +28,14 @@ export function PracticeFilter({
         </Text>
         <Flex wrap="wrap" gap={1.5} role="group" aria-label="要素">
           {SONG_ELEMENTS.map((e) => (
-            <Box
-              as="button"
+            <ToggleChip
               key={e}
-              type="button"
-              aria-pressed={e === element}
+              appearance="choice"
+              pressed={e === element}
               onClick={() => onElement(e)}
-              rounded="full"
-              border
-              padX="md"
-              padY="sm"
-              textStyle="bodyStrong"
-              tone={e === element ? "primary" : "muted"}
-              transition="colors"
-              borderColor={e === element ? "bpim-primary/40" : "bpim-border"}
-              bg={e === element ? "bpim-primary/20" : "bpim-overlay"}
-              _focusVisible={{ outline: 2, outlineColor: "bpim-primary" }}
-              _hover={{
-                borderColor: e === element ? undefined : "bpim-primary/30",
-              }}
             >
               {ELEMENT_LABELS[e]}
-            </Box>
+            </ToggleChip>
           ))}
         </Flex>
         <LevelCheckboxes

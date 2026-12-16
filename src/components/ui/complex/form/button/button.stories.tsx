@@ -48,3 +48,6 @@ export const Icons: Story = {
     </div>
   ),
 };
+export const CallToAction: Story = {
+  args: { size: "cta", children: "Ci-en で支援する" },
+};
