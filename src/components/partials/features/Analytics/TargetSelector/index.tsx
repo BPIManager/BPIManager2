@@ -1,13 +1,7 @@
 "use client";
 
-import { AlertCircle, ChevronLeft } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { AlertCircle } from "lucide-react";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { AnalyticsTarget } from "@/types/analytics";
 import { useTargetSelector } from "@/hooks/analytics/useTargetSelector";
@@ -62,30 +56,15 @@ const TargetSelectorModal = ({
   );
 
   return (
-    <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden"
-      >
-        <DialogHeader className="border-b p-4 flex flex-row items-center justify-between space-y-0">
-          <div className="flex min-w-0 items-center gap-2">
-            {backStep[step] && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0 text-bpim-muted hover:text-bpim-text"
-                aria-label={t("common.back")}
-                onClick={() => setStep(backStep[step]!)}
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-            )}
-            <DialogTitle className="flex items-center gap-2 text-bpim-text">
-              {stepTitle[step]}
-            </DialogTitle>
-          </div>
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(o) => !o && onClose()}
+      title={stepTitle[step]}
+      onBack={backStep[step] ? () => setStep(backStep[step]!) : undefined}
+      size="lg"
+      height="tall"
+      padded={false}
+    >
 
         <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
           <div className="mt-2 flex flex-col gap-3">
@@ -162,8 +141,7 @@ const TargetSelectorModal = ({
             )}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

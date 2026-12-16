@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import ElementPreview from "@/components/partials/common/Charts/ElementPreview";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { cn } from "@/lib/utils";
 import type { ElementTendency } from "@/types/stats/elementTendency";
 import { sortTendencies, tendencyHref } from "@/utils/stats/elementTendency";
@@ -18,13 +18,8 @@ interface ElementPickerProps {
 /** ほかの傾向へ移る。並びは一覧と同じ、得意な順 */
 function ElementPicker({ userId, version, element, elements, onClose }: ElementPickerProps) {
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[85vh] flex-col gap-4 border-bpim-border bg-bpim-bg sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">傾向を選ぶ</DialogTitle>
-          <DialogDescription className="sr-only">表示する譜面の傾向を選びます</DialogDescription>
-        </DialogHeader>
-        <ul className="grid grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
+    <ResponsiveSheet open onOpenChange={(open) => !open && onClose()} title="傾向を選ぶ" description="表示する譜面の傾向を選びます" size="xl">
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {sortTendencies(elements).map((e) => (
             <li key={e.element}>
               <Link
@@ -45,8 +40,7 @@ function ElementPicker({ userId, version, element, elements, onClose }: ElementP
             </li>
           ))}
         </ul>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

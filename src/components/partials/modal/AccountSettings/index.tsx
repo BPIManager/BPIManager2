@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { User2, Check, X, LogOut } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -64,21 +58,33 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
 
   return (
     <>
-      <Dialog
+      <ResponsiveSheet
+        size="xl"
         open={finalOpen}
         onOpenChange={(open) => {
           if (!open && user && onClose) onClose();
         }}
+        icon={<User2 className="h-5 w-5 text-bpim-muted" />}
+        title={t("settings.profile.title")}
+        footer={
+          <>
+            <Button
+              className="h-10 w-full rounded-xl bg-bpim-primary text-sm font-black hover:bg-bpim-primary/90 active:scale-[0.98] disabled:opacity-50"
+              disabled={!isValid || isSubmitting}
+              onClick={handleSubmit}
+            >
+              {isSubmitting ? (
+                <>
+                  <LoadingSpinner size="sm" className="mr-2" />
+                  {t("common.saving")}
+                </>
+              ) : (
+                t("common.save")
+              )}
+            </Button>
+          </>
+        }
       >
-        <DialogContent className="flex max-h-[90vh] sm:max-w-2xl flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-          <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-            <div className="flex items-center gap-3">
-              <User2 className="h-5 w-5 text-bpim-muted" />
-              <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-                {t("settings.profile.title")}
-              </DialogTitle>
-            </div>
-          </DialogHeader>
 
           <div className="flex-1 overflow-y-auto custom-scrollbar">
             <div className="flex flex-col gap-6 p-6">
@@ -309,25 +315,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               )}
             </div>
           </div>
-
-          <DialogFooter className="shrink-0 border-t border-bpim-border px-6 py-4">
-            <Button
-              className="h-10 w-full rounded-xl bg-bpim-primary text-sm font-black hover:bg-bpim-primary/90 active:scale-[0.98] disabled:opacity-50"
-              disabled={!isValid || isSubmitting}
-              onClick={handleSubmit}
-            >
-              {isSubmitting ? (
-                <>
-                  <LoadingSpinner size="sm" className="mr-2" />
-                  {t("common.saving")}
-                </>
-              ) : (
-                t("common.save")
-              )}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      </ResponsiveSheet>
 
       {fbUid && (
         <ImageUploadModal

@@ -1,10 +1,4 @@
-﻿import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+﻿import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useState, type RefObject } from "react";
@@ -78,11 +72,34 @@ const ShareResultModal = ({
   ];
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-sm border-bpim-border bg-bpim-bg text-bpim-text shadow-2xl rounded-2xl">
-        <DialogHeader className="border-b border-bpim-border pb-4">
-          <DialogTitle className="text-lg font-bold">{t("share.title")}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveSheet
+      size="sm"
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("share.title")}
+      footer={
+        <>
+          <Button
+            variant="ghost"
+            onClick={onClose}
+            disabled={isSharing}
+            className="flex-1 text-bpim-muted"
+          >
+            {t("common.cancel")}
+          </Button>
+          <Button
+            disabled={isSharing}
+            onClick={handleExecute}
+            className="flex-1 bg-bpim-primary font-bold hover:bg-bpim-primary"
+          >
+            {isSharing ? (
+              <LoadingSpinner size="sm" className="mr-2" />
+            ) : null}
+            {isSharing ? t("share.processing") : t("share.share")}
+          </Button>
+        </>
+      }
+    >
 
         <div className="py-4 flex flex-col gap-4">
           <p className="text-xs leading-relaxed text-bpim-muted">
@@ -122,29 +139,7 @@ const ShareResultModal = ({
             ))}
           </RadioGroup>
         </div>
-
-        <DialogFooter className="flex gap-2">
-          <Button
-            variant="ghost"
-            onClick={onClose}
-            disabled={isSharing}
-            className="flex-1 text-bpim-muted"
-          >
-            {t("common.cancel")}
-          </Button>
-          <Button
-            disabled={isSharing}
-            onClick={handleExecute}
-            className="flex-1 bg-bpim-primary font-bold hover:bg-bpim-primary"
-          >
-            {isSharing ? (
-              <LoadingSpinner size="sm" className="mr-2" />
-            ) : null}
-            {isSharing ? t("share.processing") : t("share.share")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

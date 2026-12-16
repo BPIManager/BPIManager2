@@ -6,13 +6,7 @@ import {
   DragOverlay,
 } from "@dnd-kit/core";
 import { RotateCcw } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -55,18 +49,28 @@ function DashboardLayoutSettingsModal({
   const { t } = useTranslation();
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex flex-col w-[92vw] max-w-lg max-h-[90dvh] border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
-        <DialogHeader className="shrink-0 p-5 pb-4 border-b border-bpim-border">
-          <DialogTitle className="text-lg font-bold text-bpim-text">
-            {t("dashLayout.title")}
-          </DialogTitle>
-          <p className="text-xs text-bpim-muted mt-1">
-            {t("dashLayout.savedOnDevice")}
-          </p>
-        </DialogHeader>
-
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-6 min-h-0">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={handleOpenChange}
+      title={t("dashLayout.title")}
+      description={t("dashLayout.savedOnDevice")}
+      size="lg"
+      gap={6}
+      footer={
+        <div className="flex w-full items-center justify-between gap-2">
+          <Button variant="ghost" onClick={handleReset}>
+            <RotateCcw className="h-3.5 w-3.5" />
+            {t("dashLayout.resetDefault")}
+          </Button>
+          <div className="flex gap-2">
+            <Button variant="ghost" onClick={onClose}>
+              {t("common.cancel")}
+            </Button>
+            <Button onClick={handleSave}>{t("common.save")}</Button>
+          </div>
+        </div>
+      }
+    >
           <section className="flex flex-col gap-3">
             <h3 className="text-sm font-bold text-bpim-text">
               {t("dashLayout.columns")}
@@ -97,7 +101,8 @@ function DashboardLayoutSettingsModal({
             onDragOver={handleDragOver}
             onDragEnd={handleDragEnd}
           >
-            <div className="flex flex-col gap-6">
+            {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
+            <div data-vaul-no-drag className="flex flex-col gap-6">
               <DropZone
                 sectionId="main"
                 label={t("dashLayout.main")}
@@ -130,35 +135,7 @@ function DashboardLayoutSettingsModal({
               )}
             </DragOverlay>
           </DndContext>
-        </div>
-
-        <DialogFooter className="shrink-0 flex flex-row items-center justify-between gap-2 px-5 py-4 border-t border-bpim-border">
-          <Button
-            variant="ghost"
-            onClick={handleReset}
-            className="flex items-center gap-1.5 text-bpim-muted hover:text-bpim-text px-2"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {t("dashLayout.resetDefault")}
-          </Button>
-          <div className="flex gap-2">
-            <Button
-              variant="ghost"
-              onClick={onClose}
-              className="h-9 px-3 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
-            >
-              {t("common.cancel")}
-            </Button>
-            <Button
-              onClick={handleSave}
-              className="h-9 px-5 font-bold bg-bpim-primary hover:bg-bpim-primary text-bpim-text"
-            >
-              {t("common.save")}
-            </Button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

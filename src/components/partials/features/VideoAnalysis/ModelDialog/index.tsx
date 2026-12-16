@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { DownloadProgress } from "@/types/videoAnalysis/playback";
 
@@ -26,16 +26,27 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
   // 全体が分からなければ、おおよその大きさで進める（終わる前に満ちないよう、少し手前で止める）
   const ratio = !progress ? null : progress.total ? Math.min(1, progress.done / progress.total) : Math.min(0.95, progress.done / APPROX_BYTES);
   return (
-    <Dialog open={open} onOpenChange={(v) => !v && !downloading && onAnswer(null)}>
-      <DialogContent
-        className="sm:max-w-md"
-        showCloseButton={!downloading}
-        onInteractOutside={(e) => downloading && e.preventDefault()}
-        onEscapeKeyDown={(e) => downloading && e.preventDefault()}
-      >
-        <DialogTitle>{t(downloading ? "videoAnalysis.model.downloading" : "videoAnalysis.model.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.model.desc")}</DialogDescription>
-        {downloading ? (
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={(v) => !v && !downloading && onAnswer(null)}
+      dismissible={!downloading}
+      title={t(downloading ? "videoAnalysis.model.downloading" : "videoAnalysis.model.title")}
+      description={t("videoAnalysis.model.desc")}
+      footer={
+        !downloading && (
+          <>
+            <Button variant="outline" onClick={() => onAnswer(false)}>
+              {t("videoAnalysis.model.cancel")}
+            </Button>
+            <Button onClick={() => onAnswer(true)}>
+              <Download aria-hidden />
+              {t("videoAnalysis.model.ok")}
+            </Button>
+          </>
+        )
+      }
+    >
+        {downloading && (
           <div className="flex flex-col gap-2" role="status" aria-live="polite">
             <div
               className="h-2 overflow-hidden rounded-full bg-bpim-surface-2"
@@ -51,18 +62,7 @@ export default function ModelDialog({ open, progress, onAnswer }: Props) {
               {progress.total ? tFormat("videoAnalysis.model.progress", { done: mb(progress.done), total: mb(progress.total) }) : tFormat("videoAnalysis.model.progressUnknown", { done: mb(progress.done) })}
             </p>
           </div>
-        ) : (
-          <DialogFooter>
-            <Button variant="outline" onClick={() => onAnswer(false)}>
-              {t("videoAnalysis.model.cancel")}
-            </Button>
-            <Button onClick={() => onAnswer(true)}>
-              <Download aria-hidden />
-              {t("videoAnalysis.model.ok")}
-            </Button>
-          </DialogFooter>
         )}
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }

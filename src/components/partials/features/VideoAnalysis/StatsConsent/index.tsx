@@ -1,13 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useStatsConsent } from "@/hooks/videoAnalysis/useStatsConsent";
 import { setStatsConsent } from "@/lib/videoAnalysis/share/consent";
@@ -24,25 +18,27 @@ type DialogProps = { open: boolean; onAnswer: (agree: boolean | null) => void };
 export function StatsConsentDialog({ open, onAnswer }: DialogProps) {
   const { t } = useTranslation();
   return (
-    <Dialog open={open} onOpenChange={(v) => !v && onAnswer(null)}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogTitle>{t("videoAnalysis.stats.title")}</DialogTitle>
-        <DialogDescription>{t("videoAnalysis.stats.desc")}</DialogDescription>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={(v) => !v && onAnswer(null)}
+      title={t("videoAnalysis.stats.title")}
+      description={t("videoAnalysis.stats.desc")}
+      size="lg"
+      footer={
+        <>
+          <Button variant="outline" onClick={() => onAnswer(false)}>
+            {t("videoAnalysis.stats.decline")}
+          </Button>
+          <Button onClick={() => onAnswer(true)}>{t("videoAnalysis.stats.agree")}</Button>
+        </>
+      }
+    >
         <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
           {POINTS.map((p) => (
             <li key={p}>{t(`videoAnalysis.stats.${p}`)}</li>
           ))}
         </ul>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onAnswer(false)}>
-            {t("videoAnalysis.stats.decline")}
-          </Button>
-          <Button onClick={() => onAnswer(true)}>
-            {t("videoAnalysis.stats.agree")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

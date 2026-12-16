@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
@@ -56,20 +51,13 @@ function LocaleDetectionModal() {
   ];
 
   return (
-    <Dialog
+    <ResponsiveSheet
       open={open}
       onOpenChange={(v) => {
         if (!v) handleDismiss();
       }}
+      title="Language"
     >
-      <DialogContent className="max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle className="text-base font-bold text-bpim-text">
-            Language
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             {MULTILANG_DESC.map(({ lang, text }) => (
               <p key={lang} className="text-sm text-bpim-text">
@@ -100,9 +88,7 @@ function LocaleDetectionModal() {
           >
             {t("common.close")} / {t("settings.language.desc")}
           </button>
-        </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

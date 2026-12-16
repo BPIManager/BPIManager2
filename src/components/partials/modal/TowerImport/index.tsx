@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import TowerImportView from "@/components/partials/common/Import/TowerView";
 import { useUser } from "@/contexts/users/UserContext";
 import { useIidxTowerImport } from "@/hooks/import/useIidxTowerImport";
@@ -36,17 +30,13 @@ const TowerImportModal = ({ isOpen, onClose, version, onImported }: Props) => {
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-x-hidden overflow-y-auto rounded-2xl border-bpim-border bg-bpim-bg text-bpim-text shadow-2xl sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="text-lg font-bold">
-            {t("import.tab.tower")}
-          </DialogTitle>
-          <DialogDescription className="text-xs text-bpim-muted">
-            {t("logs.perf.tower.modalDesc")}
-          </DialogDescription>
-        </DialogHeader>
-        <div className="min-w-0">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("import.tab.tower")}
+      description={t("logs.perf.tower.modalDesc")}
+      size="xl"
+    >
           <TowerImportView
             csvData={csvData}
             setCsvData={setCsvData}
@@ -56,9 +46,7 @@ const TowerImportModal = ({ isOpen, onClose, version, onImported }: Props) => {
             processStatus={processStatus}
             onStartImport={onStartImport}
           />
-        </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

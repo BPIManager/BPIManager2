@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
@@ -73,28 +73,27 @@ function GoalImportView({ label, candidates, tendencies, selected, onToggle, onS
     { name: "なし", songs: [] },
   ];
   return (
-    <Dialog open onOpenChange={(open) => !open && !isSaving && onClose()}>
-      <DialogContent placement="bottom-sheet" disableScrollWrapper className="flex flex-col gap-0 overflow-hidden p-0">
-        <DialogHeader className="border-b border-bpim-border p-4 pr-12">
-          <DialogTitle className="font-bold">{label}の曲を目標に追加</DialogTitle>
-          <DialogDescription className="text-xs leading-relaxed">予想スコアを目標にします。まだ予想に届いていない曲を出しています</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-wrap gap-1.5 px-4 pt-3 pb-3">
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && !isSaving && onClose()}
+      dismissible={!isSaving}
+      title={`${label}の曲を目標に追加`}
+      description="予想スコアを目標にします。まだ予想に届いていない曲を出しています"
+      size="lg"
+      height="tall"
+      gap={0}
+      padded={false}
+      headerExtra={
+        <div className="flex flex-wrap gap-1.5 pt-2">
           {quickPicks.map(({ name, songs }) => (
             <Button key={name} type="button" variant="outline" size="sm" className="border-bpim-border text-xs" onClick={() => onSelect(songs)}>
               {name}
             </Button>
           ))}
         </div>
-
-        <ul className="flex min-h-0 flex-1 flex-col divide-y divide-bpim-border overflow-y-auto border-y border-bpim-border">
-          {candidates.map((song) => (
-            <SongRow key={song.songId} song={song} tendency={tendencies.get(song.songId)} isSelected={selected.has(song.songId)} onToggle={() => onToggle(song.songId)} />
-          ))}
-        </ul>
-
-        <div className="flex flex-col gap-3 p-4">
+      }
+      footer={
+        <div className="flex w-full flex-col gap-3">
           <Select value={goalId} onValueChange={onGoalChange}>
             <SelectTrigger className="h-9 w-full border-bpim-border bg-bpim-bg text-bpim-text" aria-label="追加先">
               <SelectValue />
@@ -112,8 +111,14 @@ function GoalImportView({ label, candidates, tendencies, selected, onToggle, onS
             {isSaving ? <LoadingSpinner size="sm" /> : `${selected.size}曲を追加`}
           </Button>
         </div>
-      </DialogContent>
-    </Dialog>
+      }
+    >
+        <ul className="flex flex-col divide-y divide-bpim-border">
+          {candidates.map((song) => (
+            <SongRow key={song.songId} song={song} tendency={tendencies.get(song.songId)} isSelected={selected.has(song.songId)} onToggle={() => onToggle(song.songId)} />
+          ))}
+        </ul>
+    </ResponsiveSheet>
   );
 }
 

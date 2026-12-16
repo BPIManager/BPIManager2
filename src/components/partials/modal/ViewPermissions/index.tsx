@@ -3,13 +3,7 @@
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
@@ -101,17 +95,14 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
 
   return (
     <>
-      <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="flex max-h-[85vh] flex-col gap-0 overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 sm:max-w-lg">
-          <DialogHeader className="shrink-0 gap-1 border-b border-bpim-border px-6 py-4">
-            <DialogTitle className="flex items-center gap-2 text-lg font-bold text-bpim-text">
-              <ShieldCheck className="h-5 w-5 text-bpim-muted" />
-              {t("viewPermissions.title")}
-            </DialogTitle>
-            <DialogDescription className="text-xs text-bpim-muted">
-              {t("viewPermissions.desc")}
-            </DialogDescription>
-          </DialogHeader>
+      <ResponsiveSheet
+        size="lg"
+        open={isOpen}
+        onOpenChange={(open) => !open && onClose()}
+        icon={<ShieldCheck className="h-5 w-5 text-bpim-muted" />}
+        title={t("viewPermissions.title")}
+        description={t("viewPermissions.desc")}
+      >
 
           <Tabs
             value={tab}
@@ -205,8 +196,7 @@ export default function ViewPermissionsModal({ isOpen, onClose }: Props) {
               )}
             </div>
           </Tabs>
-        </DialogContent>
-      </Dialog>
+      </ResponsiveSheet>
 
       <ActionConfirmDialog
         isOpen={revokeTarget !== null}

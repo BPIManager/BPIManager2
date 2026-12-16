@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -72,9 +66,10 @@ const RangeRow = ({ label, color, range, onChange }: RangeRowProps) => (
 interface RangeFilterModalBodyProps {
   initialFilters: RangeFilters;
   onApply: (filters: RangeFilters) => void;
+  onClose: () => void;
 }
 
-const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyProps) => {
+const RangeFilterModalBody = ({ initialFilters, onApply, onClose }: RangeFilterModalBodyProps) => {
   const { t } = useTranslation();
   const [local, setLocal] = useState<RangeFilters>(initialFilters);
 
@@ -83,16 +78,23 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
   };
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle className="text-base font-bold">
-          {t("rivals.rangeFilter.title")}
-        </DialogTitle>
-      </DialogHeader>
-
-      <p className="text-xs text-bpim-muted">{t("rivals.rangeFilter.desc")}</p>
-
-      <div className="flex flex-col gap-3 py-2">
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("rivals.rangeFilter.title")}
+      description={t("rivals.rangeFilter.desc")}
+      footer={
+        <>
+          <Button variant="ghost" size="sm" onClick={() => setLocal(EMPTY_FILTERS)}>
+            {t("filter.reset")}
+          </Button>
+          <Button size="sm" onClick={() => onApply(local)}>
+            {t("filter.apply")}
+          </Button>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-3">
         <RangeRow
           label={t("rivals.rangeFilter.totalBpi")}
           range={local.totalBpi}
@@ -112,25 +114,7 @@ const RangeFilterModalBody = ({ initialFilters, onApply }: RangeFilterModalBodyP
           );
         })}
       </div>
-
-      <DialogFooter className="gap-2 sm:gap-0">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocal(EMPTY_FILTERS)}
-          className="text-bpim-muted"
-        >
-          {t("filter.reset")}
-        </Button>
-        <Button
-          className="bg-bpim-primary font-bold hover:bg-bpim-primary"
-          size="sm"
-          onClick={() => onApply(local)}
-        >
-          {t("filter.apply")}
-        </Button>
-      </DialogFooter>
-    </>
+    </ResponsiveSheet>
   );
 };
 
@@ -147,19 +131,17 @@ const RangeFilterModal = ({
   filters,
   onFiltersChange,
 }: RangeFilterModalProps) => {
+  if (!isOpen) return null;
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md border-bpim-border p-6 text-bpim-text">
-        <RangeFilterModalBody
-          key={isOpen ? JSON.stringify(filters) : "closed"}
-          initialFilters={filters}
-          onApply={(next) => {
-            onFiltersChange(next);
-            onClose();
-          }}
-        />
-      </DialogContent>
-    </Dialog>
+    <RangeFilterModalBody
+      key={JSON.stringify(filters)}
+      initialFilters={filters}
+      onClose={onClose}
+      onApply={(next) => {
+        onFiltersChange(next);
+        onClose();
+      }}
+    />
   );
 };
 

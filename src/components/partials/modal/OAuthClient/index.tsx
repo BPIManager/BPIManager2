@@ -8,13 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { KeyRound, Copy, RefreshCw, Trash2 } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
@@ -40,24 +34,18 @@ export default function OAuthClientModal({ open, onOpenChange }: Props) {
   const { t } = useTranslation();
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90vh] sm:max-w-2xl flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-        <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
-            <KeyRound className="h-5 w-5 text-bpim-muted" />
-            <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-              {t("settings.oauthClient.title")}
-            </DialogTitle>
-          </div>
-          <DialogDescription className="text-sm text-bpim-muted">
-            {t("settings.oauthClient.desc")}
-          </DialogDescription>
-        </DialogHeader>
+    <ResponsiveSheet
+      size="xl"
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={<KeyRound className="h-5 w-5 text-bpim-muted" />}
+      title={t("settings.oauthClient.title")}
+      description={t("settings.oauthClient.desc")}
+    >
         <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
           <OAuthClientContent />
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

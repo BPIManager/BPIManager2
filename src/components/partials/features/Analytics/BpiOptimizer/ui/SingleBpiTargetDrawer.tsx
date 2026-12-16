@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
 import { CircleDashed } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerFooter,
-} from "@/components/ui/drawer";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,13 +37,19 @@ const SingleBpiTargetDrawer = ({
   };
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="z-1012" overlayClassName="z-1010">
-        <DrawerHeader>
-          <DrawerTitle>{t("optimizer.singleBpiTarget.drawerTitle")}</DrawerTitle>
-        </DrawerHeader>
-
-        <div className="flex min-h-0 flex-col gap-2 px-4 pb-8">
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      stacked
+      gap={2}
+      title={t("optimizer.singleBpiTarget.drawerTitle")}
+      footer={
+        <Button onClick={handleSubmit} disabled={!isValid || isLoading}>
+          {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
+          {t("optimizer.singleBpiTarget.submit")}
+        </Button>
+      }
+    >
           <Label className="text-xs font-black text-bpim-muted uppercase tracking-tighter">
             {t("optimizer.singleBpiTarget.inputLabel")}
           </Label>
@@ -72,20 +72,7 @@ const SingleBpiTargetDrawer = ({
               {t("optimizer.singleBpiTarget.invalidInput")}
             </p>
           )}
-        </div>
-
-        <DrawerFooter className="border-t border-bpim-border pt-4">
-          <Button
-            onClick={handleSubmit}
-            disabled={!isValid || isLoading}
-            className="w-full gap-2"
-          >
-            {isLoading && <CircleDashed className="h-4 w-4 animate-spin" />}
-            {t("optimizer.singleBpiTarget.submit")}
-          </Button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+    </ResponsiveSheet>
   );
 };
 

@@ -9,9 +9,8 @@ import AAATableFilter from "@/components/partials/common/Metrics/AAATable/select
 import AAAGridItem from "@/components/partials/common/Metrics/AAATable/table";
 import { PageContainer, PageHeader } from "@/components/ui/complex/page-header";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
+import LoginDialog from "@/components/partials/modal/LoginDialog";
 import FetchErrorState from "@/components/ui/complex/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -29,6 +28,7 @@ const AAATableContent = ({
   const { t } = useTranslation();
   const [version, setVersion] = useState(defaultVersion);
   const [level, setLevel] = useState(12);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [goal, setGoal] = useState<GoalType>("aaa");
   const [groupingMode, setGroupingMode] = useState<GroupingMode>("target");
   const [showAbove, setShowAbove] = useState(true);
@@ -114,21 +114,16 @@ const AAATableContent = ({
             <p className="mt-2 text-sm text-bpim-text">
               {t("aaaTable.whatDesc2")}
             </p>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button
-                  className={cn(
-                    "mt-4 rounded-full font-bold h-9",
-                    "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-                  )}
-                >
-                  {t("aaaTable.loginBtn")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-md border-none bg-transparent p-0 shadow-none outline-none">
-                <LoginRequiredCard isModal />
-              </DialogContent>
-            </Dialog>
+            <Button
+              onClick={() => setIsLoginOpen(true)}
+              className={cn(
+                "mt-4 rounded-full font-bold h-9",
+                "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
+              )}
+            >
+              {t("aaaTable.loginBtn")}
+            </Button>
+            <LoginDialog isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
           </section>
         </>
       )}

@@ -4,7 +4,7 @@ import { Lock } from "lucide-react";
 import { List, type ListImperativeAPI, type RowComponentProps } from "react-window";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AppTabsGroup } from "@/components/ui/complex/tabs";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import type { ElementRankingEntry } from "@/types/stats/elementTendency";
@@ -119,13 +119,7 @@ interface RankingDialogViewProps {
 
 function RankingDialogView({ element, hasRivals, onClose, render, children }: RankingDialogViewProps) {
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent placement="bottom-sheet" className="md:max-w-lg">
-        <div className="flex flex-col gap-4 p-4">
-          <DialogHeader className="pr-8">
-            <DialogTitle className="font-bold">{ELEMENT_LABELS[element]}のランキング</DialogTitle>
-            <DialogDescription className="sr-only">eBPIの順位</DialogDescription>
-          </DialogHeader>
+    <ResponsiveSheet open onOpenChange={(open) => !open && onClose()} title={`${ELEMENT_LABELS[element]}のランキング`} description="eBPIの順位" size="lg">
           {hasRivals ? (
             <Tabs defaultValue="rivals" className="flex flex-col gap-4">
               <AppTabsGroup visual="flat" tabs={[...TABS]} />
@@ -138,10 +132,8 @@ function RankingDialogView({ element, hasRivals, onClose, render, children }: Ra
           ) : (
             render("global")
           )}
-        </div>
         {children}
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

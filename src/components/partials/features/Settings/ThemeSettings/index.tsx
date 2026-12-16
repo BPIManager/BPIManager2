@@ -8,12 +8,7 @@ import { Check, Palette, Type } from "lucide-react";
 import { ThemeId } from "@/types/ui/theme";
 import { FontId } from "@/types/ui/font";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import ThemeBackgroundSettings from "./ThemeBackgroundSettings";
 import { v34BgStore } from "@/hooks/v34/useV34Background";
@@ -108,16 +103,13 @@ export default function ThemeSettingsUi() {
         </Button>
       </SettingRow>
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-[90vw] sm:max-w-2xl border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
-          <DialogHeader className="p-6 pb-4 border-b border-bpim-border">
-            <DialogTitle className="text-lg font-bold text-bpim-text">
-              {t("settings.theme.title")}
-            </DialogTitle>
-            <p className="text-xs text-bpim-muted mt-1">
-              {t("settings.theme.savedInBrowser")}
-            </p>
-          </DialogHeader>
+      <ResponsiveSheet
+        size="xl"
+        open={isOpen}
+        onOpenChange={setIsOpen}
+        title={t("settings.theme.title")}
+        description={t("settings.theme.savedInBrowser")}
+      >
 
           <div className="overflow-y-auto max-h-[65vh] p-6 flex flex-col gap-6">
             <ThemeGroup label={t("settings.theme.dark")} themes={darkStandard} current={current} onSelect={handleSelect} />
@@ -160,8 +152,7 @@ export default function ThemeSettingsUi() {
               </div>
             </div>
           </div>
-        </DialogContent>
-      </Dialog>
+      </ResponsiveSheet>
     </>
   );
 }

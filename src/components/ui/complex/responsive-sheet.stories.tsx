@@ -45,3 +45,17 @@ export const Mobile: Story = {
   args: { children: rows.slice(0, 8) },
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };
+/** 手順を進む面。戻るボタンと、見出しの右の操作 */
+export const StepWithActions: Story = {
+  args: {
+    title: "譜面を選ぶ",
+    description: undefined,
+    onBack: () => {},
+    actions: <Button size="sm">保存</Button>,
+    children: rows.slice(0, 5),
+  },
+};
+/** 処理中は閉じられない */
+export const NotDismissible: Story = {
+  args: { title: "取得しています", dismissible: false, children: rows.slice(0, 2) },
+};

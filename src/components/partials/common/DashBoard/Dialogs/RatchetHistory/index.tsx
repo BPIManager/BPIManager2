@@ -3,7 +3,7 @@ import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
 import { RatchetChart } from "./chart";
 import { ContributionList } from "./list";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -94,19 +94,16 @@ export const RatchetHistoryDialog = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden md:max-w-2xl md:max-h-[85svh]"
-      >
-        <DialogHeader className="shrink-0 border-b border-bpim-border px-4 pt-4 pb-3">
-          <DialogTitle>
-            {t("dashboard.currentBpi.ratchetHistory.title")}
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="shrink-0 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      title={t("dashboard.currentBpi.ratchetHistory.title")}
+      size="xl"
+      height="tall"
+      gap={0}
+      padded={false}
+    >
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
           <SegmentedControl
             size="sm"
             label={t("dashboard.bpiHistory.day")}
@@ -152,7 +149,7 @@ export const RatchetHistoryDialog = ({
           </div>
         </div>
 
-        <div className="shrink-0 px-4 pt-3">
+        <div className="px-4 pt-3">
           {latestGap != null && latestGap < 0 ? (
             <div className="flex items-center justify-between rounded-lg border border-bpim-danger/30 bg-bpim-danger/5 px-3 py-2">
               <span className="text-2xs font-bold text-bpim-muted">
@@ -173,7 +170,7 @@ export const RatchetHistoryDialog = ({
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain">
+        <div>
           <RatchetChart
             isLoading={isLoading}
             chartData={chartData}
@@ -203,8 +200,7 @@ export const RatchetHistoryDialog = ({
             tFormat={tFormat}
           />
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

@@ -4,13 +4,8 @@ import { useState } from "react";
 import { auth } from "@/lib/firebase";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
+import EmptyState from "@/components/ui/complex/empty-state";
 import {
   GoogleIcon,
   LineIcon,
@@ -61,25 +56,15 @@ interface Props {
  * 連携先アカウントの画像から、プロフィール画像を選ぶモーダル。選択中の画像をプレビューしてから決定する。
  */
 export default function ProviderAvatarPicker({ open, onOpenChange, onSelect }: Props) {
-  const { t } = useTranslation();
-
+  if (!open) return null;
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-        <DialogHeader className="border-b border-bpim-border px-6 py-4">
-          <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-            {t("settings.profile.avatar.picker.title")}
-          </DialogTitle>
-        </DialogHeader>
-        <PickerBody
-          onSelect={(url) => {
-            onSelect(url);
-            onOpenChange(false);
-          }}
-          onCancel={() => onOpenChange(false)}
-        />
-      </DialogContent>
-    </Dialog>
+    <PickerBody
+      onSelect={(url) => {
+        onSelect(url);
+        onOpenChange(false);
+      }}
+      onCancel={() => onOpenChange(false)}
+    />
   );
 }
 
@@ -99,24 +84,35 @@ function PickerBody({
   const activeId = selectedId ?? defaultId;
   const active = candidates.find((c) => c.providerId === activeId);
 
+  const title = t("settings.profile.avatar.picker.title");
+  const cancel = (
+    <Button variant="outline" onClick={onCancel}>
+      {t("settings.profile.avatar.picker.cancel")}
+    </Button>
+  );
   if (candidates.length === 0) {
     return (
-      <>
-        <div className="px-6 py-8 text-center text-sm text-bpim-muted">
-          {t("settings.profile.avatar.picker.empty")}
-        </div>
-        <DialogFooter className="border-t border-bpim-border px-6 py-4">
-          <Button variant="outline" className="h-9 rounded-lg" onClick={onCancel}>
-            {t("settings.profile.avatar.picker.cancel")}
-          </Button>
-        </DialogFooter>
-      </>
+      <ResponsiveSheet open onOpenChange={(o) => !o && onCancel()} title={title} footer={cancel}>
+        <EmptyState size="compact" title={t("settings.profile.avatar.picker.empty")} />
+      </ResponsiveSheet>
     );
   }
 
   return (
-    <>
-      <div className="flex flex-col items-center gap-2 px-6 pt-6">
+    <ResponsiveSheet
+      open
+      onOpenChange={(o) => !o && onCancel()}
+      title={title}
+      footer={
+        <>
+          {cancel}
+          <Button disabled={!active} onClick={() => active && onSelect(active.url)}>
+            {t("settings.profile.avatar.picker.apply")}
+          </Button>
+        </>
+      }
+    >
+      <div className="flex flex-col items-center gap-2">
         <Avatar className="h-24 w-24 border-2 border-bpim-primary shadow-lg shadow-bpim-primary/20">
           <AvatarImage src={active?.url} alt="" className="object-cover" />
           <AvatarFallback className="bg-bpim-surface-2 text-bpim-muted text-xs">
@@ -125,7 +121,7 @@ function PickerBody({
         </Avatar>
       </div>
 
-      <div className="flex flex-col gap-3 p-6">
+      <div className="flex flex-col gap-3">
         {candidates.map((c) => {
           const isActive = c.providerId === activeId;
           return (
@@ -154,19 +150,6 @@ function PickerBody({
           );
         })}
       </div>
-
-      <DialogFooter className="border-t border-bpim-border px-6 py-4">
-        <Button variant="outline" className="h-9 rounded-lg" onClick={onCancel}>
-          {t("settings.profile.avatar.picker.cancel")}
-        </Button>
-        <Button
-          className="h-9 rounded-lg font-bold"
-          disabled={!active}
-          onClick={() => active && onSelect(active.url)}
-        >
-          {t("settings.profile.avatar.picker.apply")}
-        </Button>
-      </DialogFooter>
-    </>
+    </ResponsiveSheet>
   );
 }

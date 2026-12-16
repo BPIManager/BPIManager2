@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Film } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useErrorText } from "@/hooks/videoAnalysis/useErrorText";
 import { useExportVideo } from "@/hooks/videoAnalysis/useExportVideo";
@@ -44,15 +44,19 @@ export default function ExportPanel({ file, scan, result }: Props) {
   const errorText = useErrorText();
   const progress = state.status === "running" && state.progress ? Math.round((state.progress.done / Math.max(1, state.progress.total)) * 100) : null;
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={setOpen}
+      title={t("videoAnalysis.export.title")}
+      size="2xl"
+      height="tall"
+      trigger={
         <Button>
           <Film aria-hidden />
           {state.status === "running" ? `${t("videoAnalysis.export.running")}${progress !== null ? ` ${progress}%` : ""}` : state.status === "done" ? t("videoAnalysis.export.ready") : t("videoAnalysis.export.open")}
         </Button>
-      </DialogTrigger>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-4xl">
-        <DialogTitle>{t("videoAnalysis.export.title")}</DialogTitle>
+      }
+    >
         <ExportPanelView
           tuner={<FrameTuner file={file} scan={scan} result={tunedResult} auto={auto} tune={tune} onTune={(value) => setTuned({ base: auto, value })} disabled={state.status === "running"} />}
           placer={
@@ -75,7 +79,6 @@ export default function ExportPanel({ file, scan, result }: Props) {
           onClips={() => void start(options, clip)}
           onCancel={cancel}
         />
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }

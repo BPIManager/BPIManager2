@@ -1,13 +1,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** reportIdをコピーして他ユーザーに共有するためのモーダル（曲目のインポートに使う）。 */
@@ -37,7 +31,7 @@ export const ShareGoalModal = ({
   };
 
   return (
-    <Dialog
+    <ResponsiveSheet
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -45,14 +39,14 @@ export const ShareGoalModal = ({
           onClose();
         }
       }}
+      title={t("optimizer.memo.shareTitle")}
+      description={t("optimizer.memo.shareDesc")}
+      footer={
+        <Button variant="ghost" onClick={onClose}>
+          {t("optimizer.customGoal.cancel")}
+        </Button>
+      }
     >
-      <DialogContent className="max-w-[90vw] sm:max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle>{t("optimizer.memo.shareTitle")}</DialogTitle>
-        </DialogHeader>
-        <p className="text-xs leading-relaxed text-bpim-muted">
-          {t("optimizer.memo.shareDesc")}
-        </p>
         <div className="flex min-w-0 items-center gap-2 rounded-lg border border-bpim-border bg-bpim-surface p-2">
           <code className="min-w-0 flex-1 truncate font-mono text-xs text-bpim-text">
             {reportId}
@@ -89,12 +83,6 @@ export const ShareGoalModal = ({
             ? t("optimizer.memo.copied")
             : t("optimizer.memo.copyLink")}
         </Button>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {t("optimizer.customGoal.cancel")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };

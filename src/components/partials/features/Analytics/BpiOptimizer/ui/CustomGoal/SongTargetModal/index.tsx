@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SongSearchStep } from "./search";
 import { SongEditStep } from "./edit";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 
 import { Button } from "@/components/ui/button";
 
@@ -178,15 +178,28 @@ export const SongTargetModal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-[90vw] sm:max-w-md border-bpim-border bg-bpim-bg">
-        <DialogHeader>
-          <DialogTitle>
-            {selectedSong
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={selectedSong
               ? t("optimizer.customGoal.scoreStepTitle")
               : t("optimizer.customGoal.searchStepTitle")}
-          </DialogTitle>
-        </DialogHeader>
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            {t("optimizer.customGoal.cancel")}
+          </Button>
+          <Button
+            onClick={handleConfirm}
+            disabled={!selectedSong || !isExScoreValid}
+          >
+            {initialTarget
+              ? t("optimizer.customGoal.updateTarget")
+              : t("optimizer.customGoal.addTarget")}
+          </Button>
+        </>
+      }
+    >
 
         {!selectedSong ? (
           <SongSearchStep
@@ -222,22 +235,7 @@ export const SongTargetModal = ({
             tFormat={tFormat}
           />
         )}
-
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {t("optimizer.customGoal.cancel")}
-          </Button>
-          <Button
-            onClick={handleConfirm}
-            disabled={!selectedSong || !isExScoreValid}
-          >
-            {initialTarget
-              ? t("optimizer.customGoal.updateTarget")
-              : t("optimizer.customGoal.addTarget")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

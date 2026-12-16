@@ -5,13 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Download, FileArchive } from "lucide-react";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
@@ -63,19 +57,50 @@ export default function DataExportUi() {
         </Button>
       </SettingRow>
 
-      <Dialog
+      <ResponsiveSheet
+        size="lg"
         open={isOpen}
         onOpenChange={(open) => !isExporting && setIsOpen(open)}
+        title={t("settings.export.title")}
+        description={t("settings.export.zipNote")}
+        footer={
+          <>
+            {isExporting && progress && (
+              <p className="text-xs text-bpim-muted animate-pulse sm:flex-1">
+                {progress}
+              </p>
+            )}
+            <div className="flex gap-2 sm:ml-auto">
+              <Button
+                variant="ghost"
+                onClick={() => setIsOpen(false)}
+                disabled={isExporting}
+                className="h-9 px-4 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
+              >
+                {t("common.cancel")}
+              </Button>
+              <Button
+                onClick={onExport}
+                disabled={
+                  isExporting ||
+                  selectedVersions.size === 0 ||
+                  selectedFields.size === 0
+                }
+                className="h-9 px-6 font-bold gap-2"
+              >
+                {isExporting ? (
+                  <LoadingSpinner size="sm" />
+                ) : (
+                  <Download className="h-4 w-4" />
+                )}
+                {isExporting
+                  ? t("settings.export.exporting")
+                  : t("common.download")}
+              </Button>
+            </div>
+          </>
+        }
       >
-        <DialogContent className="max-w-[90vw] sm:max-w-xl border-bpim-border bg-bpim-bg p-0 overflow-hidden shadow-2xl rounded-2xl">
-          <DialogHeader className="p-6 pb-4 border-b border-bpim-border">
-            <DialogTitle className="text-lg font-bold text-bpim-text">
-              {t("settings.export.title")}
-            </DialogTitle>
-            <p className="text-xs text-bpim-muted mt-1">
-              {t("settings.export.zipNote")}
-            </p>
-          </DialogHeader>
 
           <div className="overflow-y-auto max-h-[65vh] p-6 flex flex-col gap-6">
             <section className="flex flex-col gap-3">
@@ -188,44 +213,7 @@ export default function DataExportUi() {
               )}
             </section>
           </div>
-
-          <DialogFooter className="flex flex-col items-stretch gap-2 p-6 border-t border-bpim-border sm:flex-row sm:items-center sm:justify-between">
-            {isExporting && progress && (
-              <p className="text-xs text-bpim-muted animate-pulse sm:flex-1">
-                {progress}
-              </p>
-            )}
-            <div className="flex gap-2 sm:ml-auto">
-              <Button
-                variant="ghost"
-                onClick={() => setIsOpen(false)}
-                disabled={isExporting}
-                className="h-9 px-4 text-bpim-muted hover:text-bpim-text hover:bg-bpim-overlay/50"
-              >
-                {t("common.cancel")}
-              </Button>
-              <Button
-                onClick={onExport}
-                disabled={
-                  isExporting ||
-                  selectedVersions.size === 0 ||
-                  selectedFields.size === 0
-                }
-                className="h-9 px-6 font-bold gap-2"
-              >
-                {isExporting ? (
-                  <LoadingSpinner size="sm" />
-                ) : (
-                  <Download className="h-4 w-4" />
-                )}
-                {isExporting
-                  ? t("settings.export.exporting")
-                  : t("common.download")}
-              </Button>
-            </div>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      </ResponsiveSheet>
     </>
   );
 }

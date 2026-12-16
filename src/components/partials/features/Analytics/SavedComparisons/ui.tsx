@@ -1,12 +1,6 @@
 import { useState } from "react";
 import { Check, Pencil, Trash2, X } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -33,11 +27,26 @@ export const SaveComparisonDialog = ({
   const trimmed = name.trim();
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle>{t("analytics.saved.saveTitle")}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveSheet
+      size="sm"
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("analytics.saved.saveTitle")}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            {t("common.cancel")}
+          </Button>
+          <Button
+            disabled={!trimmed || isSaving}
+            onClick={() => onSave(trimmed)}
+            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
+          >
+            {t("analytics.saved.save")}
+          </Button>
+        </>
+      }
+    >
         <div className="flex flex-col gap-2">
           <Input
             value={name}
@@ -51,20 +60,7 @@ export const SaveComparisonDialog = ({
           />
           <p className="text-xs text-bpim-muted">{t("analytics.saved.conditionOnly")}</p>
         </div>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            disabled={!trimmed || isSaving}
-            onClick={() => onSave(trimmed)}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
-          >
-            {t("analytics.saved.save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 
@@ -169,11 +165,11 @@ export const SavedComparisonsDialog = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("analytics.saved.listTitle")}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("analytics.saved.listTitle")}
+    >
         <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
           {isLoading ? null : comparisons.length === 0 ? (
             <EmptyState size="compact" title={t("analytics.saved.empty")} />
@@ -189,7 +185,6 @@ export const SavedComparisonsDialog = ({
             ))
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };

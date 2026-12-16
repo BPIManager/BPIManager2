@@ -3,14 +3,7 @@ import { Link2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -87,12 +80,14 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90svh] flex-col sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>{t("feedback.title")}</DialogTitle>
-          <DialogDescription>
-            <a
+    <ResponsiveSheet
+      size="lg"
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("feedback.title")}
+      description={
+        <>
+          <a
               href={FEEDBACK_FAQ_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,8 +95,20 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             >
               {t("feedback.desc")}
             </a>
-          </DialogDescription>
-        </DialogHeader>
+        </>
+      }
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            {t("feedback.cancel")}
+          </Button>
+          <Button type="submit" form="feedback-form" disabled={!canSend}>
+            <Send aria-hidden />
+            {t(sending ? "feedback.sending" : "feedback.send")}
+          </Button>
+        </>
+      }
+    >
         <form
           id="feedback-form"
           className="-mx-1 flex min-h-0 flex-col gap-4 overflow-y-auto px-1"
@@ -210,16 +217,6 @@ export default function FeedbackDialog({ open, onOpenChange, options }: Props) {
             </p>
           )}
         </form>
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            {t("feedback.cancel")}
-          </Button>
-          <Button type="submit" form="feedback-form" disabled={!canSend}>
-            <Send aria-hidden />
-            {t(sending ? "feedback.sending" : "feedback.send")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }

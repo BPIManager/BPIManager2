@@ -16,13 +16,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { RankingTabEntry } from "@/lib/dashboard/rankingTabs";
@@ -81,11 +75,21 @@ const TabSettingsDialog = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("dashboard.ranking.settings.title")}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={t("dashboard.ranking.settings.title")}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            {t("common.cancel")}
+          </Button>
+          <Button disabled={isSaving} onClick={handleSave}>
+            {t("common.save")}
+          </Button>
+        </>
+      }
+    >
         <DndContext
           sensors={sensors}
           collisionDetection={closestCenter}
@@ -97,7 +101,8 @@ const TabSettingsDialog = ({
             items={draft.map((e) => e.key)}
             strategy={verticalListSortingStrategy}
           >
-            <div className="flex max-h-96 flex-col gap-2 overflow-y-auto">
+            {/* 並べ替えのドラッグでドロワーが閉じないよう、Vaul のスワイプを止める */}
+            <div data-vaul-no-drag className="flex flex-col gap-2">
               {draft.map((entry, i) => (
                 <TabSettingRow
                   key={entry.key}
@@ -108,7 +113,7 @@ const TabSettingsDialog = ({
               ))}
             </div>
           </SortableContext>
-          {/* Dialog は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
+          {/* 面は translate で中央寄せされており、fixed の基準がずれるため body へポータルする */}
           {createPortal(
             <DragOverlay zIndex={1010}>
               {activeEntry && (
@@ -123,20 +128,7 @@ const TabSettingsDialog = ({
             document.body,
           )}
         </DndContext>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            disabled={isSaving}
-            onClick={handleSave}
-            className="bg-bpim-primary font-bold text-white hover:bg-bpim-primary/80"
-          >
-            {t("common.save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

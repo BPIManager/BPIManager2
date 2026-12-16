@@ -1,12 +1,7 @@
 "use client";
 
 import { LineChart, PencilIcon, XIcon } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -99,41 +94,31 @@ const SongDetailModalView = ({
   const { maxScore, displayEx, rankInfo, draftBpi, bpiInfo } = display;
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent
-        placement="bottom-sheet"
-        disableScrollWrapper
-        className="flex flex-col p-0 overflow-hidden"
-      >
-        <DialogHeader className="border-b p-4 flex flex-row items-center justify-between space-y-0">
-          <DialogTitle className="text-lg font-black tracking-tight">
-            {song.title}
-            <span className="ml-2 font-mono text-bpim-muted">
-              [{song.difficulty.charAt(0)}]
-            </span>
-          </DialogTitle>
-          {edit.isEditing && (
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 px-2 text-bpim-muted hover:text-bpim-text"
-                onClick={edit.onCancelEditing}
-                disabled={edit.isSaving}
-              >
-                <XIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                size="sm"
-                className="h-8 bg-bpim-primary px-4 font-bold hover:bg-bpim-primary"
-                onClick={edit.onSave}
-                disabled={!edit.canSave || edit.isSaving}
-              >
-                {edit.isSaving ? <LoadingSpinner size="sm" /> : t("common.save")}
-              </Button>
-            </div>
-          )}
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      title={
+        <>
+          {song.title}
+          <span className="font-mono text-bpim-muted">[{song.difficulty.charAt(0)}]</span>
+        </>
+      }
+      size="xl"
+      height="tall"
+      padded={false}
+      actions={
+        edit.isEditing && (
+          <>
+            <Button variant="ghost" size="sm" onClick={edit.onCancelEditing} disabled={edit.isSaving} aria-label={t("common.cancel")}>
+              <XIcon className="h-4 w-4" />
+            </Button>
+            <Button size="sm" onClick={edit.onSave} disabled={!edit.canSave || edit.isSaving}>
+              {edit.isSaving ? <LoadingSpinner size="sm" /> : t("common.save")}
+            </Button>
+          </>
+        )
+      }
+    >
 
         <div className="flex min-h-0 flex-col overflow-y-auto p-2 custom-scrollbar">
           <div className="mb-4 grid grid-cols-3 gap-4 text-center">
@@ -299,8 +284,7 @@ const SongDetailModalView = ({
             )}
           </Tabs>
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

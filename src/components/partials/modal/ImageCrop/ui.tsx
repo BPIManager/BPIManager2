@@ -1,13 +1,7 @@
 ﻿"use client";
 
 import React, { useState, useRef } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import {
   ReactCrop,
@@ -123,58 +117,12 @@ const ImageUploadModal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="sm:max-w-md border-bpim-border bg-bpim-bg p-4">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">
-            {t("imageCrop.title")}
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="flex flex-col items-center justify-center gap-4 py-4">
-          {!imgSrc ? (
-            <>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-bpim-border bg-bpim-surface-2/60 p-12 transition-colors hover:bg-bpim-overlay"
-              >
-                <Upload className="h-8 w-8 text-bpim-muted" />
-                <span className="text-sm text-bpim-muted font-bold">
-                  {t("imageCrop.clickToSelect")}
-                </span>
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={onSelectFile}
-                className="hidden"
-              />
-            </>
-          ) : (
-            <div className="relative max-h-100 w-full overflow-hidden rounded-lg bg-bpim-bg/50 border border-bpim-border">
-              <ReactCrop
-                crop={crop}
-                onChange={(c) => setCrop(c)}
-                aspect={1}
-                circularCrop
-                className="mx-auto"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
-                <img
-                  ref={imgRef}
-                  alt="Crop preview"
-                  src={imgSrc}
-                  onLoad={onImageLoad}
-                  className="max-h-100 object-contain"
-                />
-              </ReactCrop>
-            </div>
-          )}
-        </div>
-
-        <DialogFooter className="flex flex-row justify-end gap-2 sm:gap-2">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && handleClose()}
+      title={t("imageCrop.title")}
+      footer={
+        <>
           {imgSrc && !isUploading && (
             <Button
               variant="secondary"
@@ -201,9 +149,54 @@ const ImageUploadModal = ({
               {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
             </Button>
           )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+
+        <div className="flex flex-col items-center justify-center gap-4 py-4">
+          {!imgSrc ? (
+            <>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-bpim-border bg-bpim-surface-2/60 p-12 transition-colors hover:bg-bpim-overlay"
+              >
+                <Upload className="h-8 w-8 text-bpim-muted" />
+                <span className="text-sm text-bpim-muted font-bold">
+                  {t("imageCrop.clickToSelect")}
+                </span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={onSelectFile}
+                className="hidden"
+              />
+            </>
+          ) : (
+            <div className="relative max-h-100 w-full overflow-hidden rounded-lg bg-bpim-bg/50 border border-bpim-border">
+              <ReactCrop
+                data-vaul-no-drag
+                crop={crop}
+                onChange={(c) => setCrop(c)}
+                aspect={1}
+                circularCrop
+                className="mx-auto"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- react-image-cropがネイティブimg要素へのrefとnaturalWidth/Heightを直接必要とするためnext/imageは使えない */}
+                <img
+                  ref={imgRef}
+                  alt="Crop preview"
+                  src={imgSrc}
+                  onLoad={onImageLoad}
+                  className="max-h-100 object-contain"
+                />
+              </ReactCrop>
+            </div>
+          )}
+        </div>
+    </ResponsiveSheet>
   );
 };
 

@@ -56,17 +56,14 @@ story を持つ部品はすべて `src/components/ui/complex/` に置き、story
 
 `rounded-* px-1.5〜2 py-0.5 text-2xs font-bold` の手書き。`DashBoard/IidxTowerCard/comparison.tsx`、`Logs/LogRanking/item.tsx`、`Metrics/AAATable/selector.tsx`、`features/MonthlyReview/ActivitySection/ui.tsx`、`features/MonthlyReview/RivalsSection/RivalCard.tsx`、`features/Songs/SongDetail/ui.tsx`、`features/Songs/SongList/ui.tsx`、`features/Tickets/SongCard.tsx`。shadcn の `Badge` との整理を含む
 
-### ResponsiveSheet へまだ置き換えていないダイアログ・ドロワー
+### ResponsiveSheet にしていないダイアログ・ドロワー
 
-`DialogContent`・`DrawerContent` を画面側で直接組んでいる約 40 ファイル。一覧は次のコマンドで出る。
+画面側で `DialogContent`・`DrawerContent` を直接組んでいるのは次だけ。新しく作るときは `ResponsiveSheet`（はい/いいえは `ActionConfirmDialog`）を使う。
 
-```
-git grep -lE '<(DialogContent|DrawerContent)\b' -- 'src/components/partials/*.tsx'
-```
-
-- はい/いいえの確認は `ActionConfirmDialog` へ寄せる（`ResponsiveSheet` にはしない）
-- `modal/LoginDialog` は枠を透明にしてカードだけを出しているので対象外
-- `common/Songs/SongChartDrawer` は `handleOnly` を使い、z-1006 / z-1007 に重ねる入れ子の Drawer なので、そのままは移せない
+- `modal/LoginDialog`: 枠を透明にしてログインカードだけを出す
+- `common/Songs/SongChartDrawer`: `handleOnly` で、譜面の上に重ねる高さ 92svh のドロワー
+- `features/MonthlyReview/ShareFab`: 月間レビュー独自の配色（色の例外）
+- `shell/DashboardLayout` のスマホ用メニュー（横から出る `Sheet`）
 
 ### グラフの外枠（部品化候補: `ChartFrame`）
 

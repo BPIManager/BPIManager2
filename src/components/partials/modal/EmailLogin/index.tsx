@@ -2,13 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, Mail } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Turnstile from "@/components/partials/common/Turnstile";
@@ -116,17 +110,13 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-        <DialogHeader className="border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-bpim-muted" />
-            <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-              {t(TITLE_KEYS[mode])}
-            </DialogTitle>
-          </div>
-          <DialogDescription className="sr-only">{t(DESC_KEYS[mode])}</DialogDescription>
-        </DialogHeader>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={handleOpenChange}
+      icon={<Mail className="h-5 w-5 text-bpim-muted" />}
+      title={t(TITLE_KEYS[mode])}
+      description={t(DESC_KEYS[mode])}
+    >
 
         {status === "sent" ? (
           <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
@@ -178,7 +168,6 @@ export default function EmailLoginModal({ open, onOpenChange, mode }: Props) {
             </Button>
           </form>
         )}
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }

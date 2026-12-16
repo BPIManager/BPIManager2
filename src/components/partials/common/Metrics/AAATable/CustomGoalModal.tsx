@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import {
   Select,
   SelectContent,
@@ -92,18 +86,19 @@ const CustomGoalModal = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm border-bpim-border bg-bpim-bg text-bpim-text">
-        <DialogHeader>
-          <DialogTitle className="text-bpim-text">
-            カスタム目標を設定
-          </DialogTitle>
-          <DialogDescription className="text-xs text-bpim-muted">
-            設定はこの端末にのみ保存されます
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-1.5 pt-1">
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title="カスタム目標を設定"
+      description="設定はこの端末にのみ保存されます"
+      size="sm"
+      footer={
+        <Button onClick={handleSave} disabled={!canSave}>
+          保存
+        </Button>
+      }
+    >
+        <div className="flex flex-col gap-1.5">
           {MODAL_RANKS.map((rank) => {
             const isSelected = selection === rank.label;
             return (
@@ -220,16 +215,7 @@ const CustomGoalModal = ({
             </div>
           </label>
         </div>
-
-        <Button
-          onClick={handleSave}
-          disabled={!canSave}
-          className="mt-1 w-full bg-bpim-primary font-bold text-bpim-bg hover:bg-bpim-primary/80 disabled:opacity-40"
-        >
-          保存
-        </Button>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

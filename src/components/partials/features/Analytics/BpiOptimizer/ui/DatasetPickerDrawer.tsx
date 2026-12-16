@@ -1,10 +1,5 @@
 import { Check, History } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-} from "@/components/ui/drawer";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { cn } from "@/lib/utils";
 import { versionTitles } from "@/constants/iidx/versionTitles";
 import type { IIDXVersion } from "@/types/iidx/version";
@@ -34,13 +29,14 @@ const DatasetPickerDrawer = ({
   };
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="z-1012" overlayClassName="z-1010">
-        <DrawerHeader>
-          <DrawerTitle>{t("optimizer.datasetLabel")}</DrawerTitle>
-        </DrawerHeader>
-
-        <div className="flex min-h-0 flex-col gap-1 overflow-y-auto px-4 pb-8">
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      stacked
+      height="tall"
+      title={t("optimizer.datasetLabel")}
+    >
+        <div className="flex flex-col gap-1">
           <button
             type="button"
             onClick={() => handlePick("self-best")}
@@ -90,8 +86,7 @@ const DatasetPickerDrawer = ({
             </button>
           ))}
         </div>
-      </DrawerContent>
-    </Drawer>
+    </ResponsiveSheet>
   );
 };
 

@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerDescription,
-} from "@/components/ui/drawer";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
@@ -25,7 +19,7 @@ interface Props {
 }
 
 /**
- * フォローリストの作成・改名・削除を行う Vaul ドロワー。操作は常に本人のリストのみが対象。
+ * フォローリストの作成・改名・削除を行う面。操作は常に本人のリストのみが対象。
  * isPublic は第三者への公開経路が無いためUIには出さない（DB・APIには温存済み）。
  */
 const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
@@ -67,14 +61,12 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
 
   return (
     <>
-      <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>{t("rivals.list.manageTitle")}</DrawerTitle>
-            <DrawerDescription>{t("rivals.list.manageDesc")}</DrawerDescription>
-          </DrawerHeader>
-
-          <div className="flex flex-col gap-4 overflow-y-auto p-4 pt-0">
+      <ResponsiveSheet
+        open={open}
+        onOpenChange={onOpenChange}
+        title={t("rivals.list.manageTitle")}
+        description={t("rivals.list.manageDesc")}
+      >
             <div className="flex items-center gap-2">
               <Input
                 value={newName}
@@ -110,9 +102,7 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
                 ))}
               </div>
             )}
-          </div>
-        </DrawerContent>
-      </Drawer>
+      </ResponsiveSheet>
 
       <ActionConfirmDialog
         isOpen={deleteTargetId !== null}

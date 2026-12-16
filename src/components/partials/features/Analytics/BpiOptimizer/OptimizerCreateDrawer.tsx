@@ -10,9 +10,9 @@ import CustomGoalCreator from "./ui/CustomGoal";
 import BpiOptimizerSkeleton from "./skeleton";
 import { Button } from "@/components/ui/button";
 
-import { ArrowLeft, CircleDashed, Save, X } from "lucide-react";
+import { ArrowLeft, CircleDashed, Save } from "lucide-react";
 
-import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 
 import type { BpiOptimizerSectionVM } from "./useBpiOptimizerSection";
 
@@ -26,35 +26,62 @@ export const OptimizerCreateDrawer = ({ state, actions }: OptimizerCreateDrawerP
   const { considerCurrentTotalBpi, creationMode, currentScores, currentTotalBpi, customFooterState, datasetVersion, editingMemo, importedTargets, inputError, isDatasetApplying, isDrawerOpen, isLoading, isSaving, maxStepsInput, radarElements, result, resultRef, savedResult, searchMode, strategies, strongRadarCategories, t, targetBpiInput, weakRadarCategories } = state;
   const { closeDrawer, guardNavigation, handleKeyDown, handleSave, handleSubmit, resetCustomCreationState, setConsiderCurrentTotalBpi, setCreationMode, setCustomFooterState, setDatasetVersion, setIsCustomDirty, setIsDatasetPickerOpen, setIsDrawerOpen, setIsImportModalOpen, setIsSingleBpiTargetOpen, setMaxStepsInput, setSearchMode, setTargetBpiInput, toggleRadarElement, toggleStrategy } = actions;
   return (
-  <Drawer
-    open={isDrawerOpen}
-    onOpenChange={(open) => {
-      if (open) {
-        setIsDrawerOpen(true);
-        return;
+    <ResponsiveSheet
+      open={isDrawerOpen}
+      onOpenChange={setIsDrawerOpen}
+      onRequestClose={() => guardNavigation(closeDrawer)}
+      title={editingMemo ? t("optimizer.customGoal.editTitle") : t("optimizer.tabs.create")}
+      size="xl"
+      height="tall"
+      footer={
+        creationMode === "auto" && result ? (
+          <div className="flex w-full flex-col gap-2">
+          <Button
+            onClick={handleSave}
+            disabled={
+              !result.achievable ||
+              result.alreadyAchieved ||
+              isSaving ||
+              savedResult === result
+            }
+            className="w-full gap-2"
+          >
+            {isSaving ? (
+              <CircleDashed className="h-4 w-4 animate-spin" />
+            ) : (
+              <Save className="h-4 w-4" />
+            )}
+            {t("optimizer.customGoal.save")}
+          </Button>
+          <p className="text-center text-xs text-bpim-subtle">
+            {t("optimizer.customGoal.saveHint")}
+          </p>
+          </div>
+        ) : creationMode === "custom" && customFooterState ? (
+          <div className="flex w-full flex-col gap-2">
+          <Button
+            onClick={customFooterState.onSave}
+            disabled={
+              !customFooterState.canSave || customFooterState.isSaving
+            }
+            className="w-full gap-2"
+          >
+            {customFooterState.isSaving && (
+              <CircleDashed className="h-4 w-4 animate-spin" />
+            )}
+            {editingMemo
+              ? t("optimizer.customGoal.updateAndClose")
+              : t("optimizer.customGoal.save")}
+          </Button>
+          {!editingMemo && (
+            <p className="text-center text-xs text-bpim-subtle">
+              {t("optimizer.customGoal.saveHint")}
+            </p>
+          )}
+          </div>
+        ) : undefined
       }
-      guardNavigation(closeDrawer);
-    }}
-    dismissible={false}
-  >
-    <DrawerContent>
-      <DrawerHeader className="flex-row items-center justify-between">
-        <DrawerTitle>
-          {editingMemo
-            ? t("optimizer.customGoal.editTitle")
-            : t("optimizer.tabs.create")}
-        </DrawerTitle>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          onClick={() => guardNavigation(closeDrawer)}
-          aria-label={t("optimizer.customGoal.cancel")}
-        >
-          <X className="h-4 w-4" />
-        </Button>
-      </DrawerHeader>
-
-      <div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-4 pb-8">
+    >
         {creationMode === "select" && (
           <>
             <CreationModeSelect
@@ -129,58 +156,6 @@ export const OptimizerCreateDrawer = ({ state, actions }: OptimizerCreateDrawerP
             onFooterStateChange={setCustomFooterState}
           />
         )}
-      </div>
-
-      {creationMode === "auto" && result && (
-        <DrawerFooter className="border-t border-bpim-border pt-4">
-          <Button
-            onClick={handleSave}
-            disabled={
-              !result.achievable ||
-              result.alreadyAchieved ||
-              isSaving ||
-              savedResult === result
-            }
-            className="w-full gap-2"
-          >
-            {isSaving ? (
-              <CircleDashed className="h-4 w-4 animate-spin" />
-            ) : (
-              <Save className="h-4 w-4" />
-            )}
-            {t("optimizer.customGoal.save")}
-          </Button>
-          <p className="text-center text-xs text-bpim-subtle">
-            {t("optimizer.customGoal.saveHint")}
-          </p>
-        </DrawerFooter>
-      )}
-
-      {creationMode === "custom" && customFooterState && (
-        <DrawerFooter className="border-t border-bpim-border pt-4">
-          <Button
-            onClick={customFooterState.onSave}
-            disabled={
-              !customFooterState.canSave || customFooterState.isSaving
-            }
-            className="w-full gap-2"
-          >
-            {customFooterState.isSaving && (
-              <CircleDashed className="h-4 w-4 animate-spin" />
-            )}
-            {editingMemo
-              ? t("optimizer.customGoal.updateAndClose")
-              : t("optimizer.customGoal.save")}
-          </Button>
-          {!editingMemo && (
-            <p className="text-center text-xs text-bpim-subtle">
-              {t("optimizer.customGoal.saveHint")}
-            </p>
-          )}
-        </DrawerFooter>
-      )}
-    </DrawerContent>
-  </Drawer>
-
+    </ResponsiveSheet>
   );
 };

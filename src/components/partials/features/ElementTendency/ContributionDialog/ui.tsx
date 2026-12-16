@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import DifficultyBadge from "@/components/ui/complex/difficulty-badge";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { cn } from "@/lib/utils";
 import type { TendencySong } from "@/types/stats/elementTendency";
 import type { ContributionSort, ContributionSortKey } from "@/utils/stats/elementTendency";
@@ -40,7 +40,7 @@ function ContributionRow({ song }: { song: TendencySong }) {
 function SortHeader({ sort, onSort }: { sort: ContributionSort; onSort: (key: ContributionSortKey) => void }) {
   const Arrow = sort.isDesc ? ArrowDown : ArrowUp;
   return (
-    <div className={cn(ROW_GRID, "border-y border-bpim-border bg-bpim-surface-2 text-xs")}>
+    <div className={cn(ROW_GRID, "sticky top-0 border-b border-bpim-border bg-bpim-surface-2 text-xs")}>
       {COLUMNS.map(({ key, label }) => {
         const isActive = sort.key === key;
         return (
@@ -86,13 +86,17 @@ function ContributionDialogView({ element, songs, totalBpi, sort, onSort, onClos
   const played = songs.reduce((sum, s) => sum + (s.contribution.value ?? 0), 0);
   const hasUnplayed = songs.some((s) => s.contribution.value === null);
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent placement="bottom-sheet" disableScrollWrapper className="flex flex-col gap-0 overflow-hidden p-0 md:max-w-lg">
-        <DialogHeader className="p-4 pr-12">
-          <DialogTitle className="font-bold">{ELEMENT_LABELS[element]}のeBPI</DialogTitle>
-          <DialogDescription className="sr-only">各曲がeBPIに貢献した点数</DialogDescription>
-        </DialogHeader>
-        <div className="flex items-end justify-between gap-2 px-4 pb-4">
+    <ResponsiveSheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={`${ELEMENT_LABELS[element]}のeBPI`}
+      description="各曲がeBPIに貢献した点数"
+      size="lg"
+      height="tall"
+      gap={0}
+      padded={false}
+      headerExtra={
+        <div className="flex items-end justify-between gap-2 pt-2">
           <Part label="eBPI" value={totalBpi} />
           <span className="text-bpim-muted">=</span>
           <Part label="基準" value={BPI_FLOOR} />
@@ -105,14 +109,15 @@ function ContributionDialogView({ element, songs, totalBpi, sort, onSort, onClos
             </>
           )}
         </div>
+      }
+    >
         <SortHeader sort={sort} onSort={onSort} />
-        <ul className="custom-scrollbar flex min-h-0 flex-1 flex-col divide-y divide-bpim-border overflow-y-auto overscroll-contain">
+        <ul className="flex flex-col divide-y divide-bpim-border">
           {songs.map((song) => (
             <ContributionRow key={song.songId} song={song} />
           ))}
         </ul>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 

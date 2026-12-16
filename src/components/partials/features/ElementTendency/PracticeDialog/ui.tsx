@@ -13,7 +13,7 @@ function PracticeDialogView({ title, description, filter, onClose, children }: {
       headerExtra={filter}
       size="xl"
       height="tall"
-      bodyClassName="p-0"
+      padded={false}
     >
       <ul className="flex flex-col gap-2 p-4">{children}</ul>
     </ResponsiveSheet>

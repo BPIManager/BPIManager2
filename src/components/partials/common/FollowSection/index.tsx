@@ -7,8 +7,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
+import LoginDialog from "@/components/partials/modal/LoginDialog";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
 import { cn } from "@/lib/utils";
 import { UserRelationship } from "@/types/users/profile";
@@ -32,6 +31,7 @@ const FollowSection = ({
   const { fbUser } = useUser();
   const { t } = useTranslation();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const isLoggedIn = !!fbUser?.uid;
   const isMe = useIsOwnProfile(userId);
 
@@ -86,22 +86,19 @@ const FollowSection = ({
           {renderButtonContent()}
         </Button>
       ) : (
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button
-              className={cn(
-                "w-full rounded-full font-bold h-9",
-                "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
-                className,
-              )}
-            >
-              {renderButtonContent()}
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-md border-none bg-transparent p-0 shadow-none outline-none">
-            <LoginRequiredCard isModal />
-          </DialogContent>
-        </Dialog>
+        <>
+          <Button
+            onClick={() => setIsLoginOpen(true)}
+            className={cn(
+              "w-full rounded-full font-bold h-9",
+              "bg-bpim-primary text-bpim-bg hover:bg-bpim-primary/80",
+              className,
+            )}
+          >
+            {renderButtonContent()}
+          </Button>
+          <LoginDialog isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+        </>
       )}
 
       {!onModal && (

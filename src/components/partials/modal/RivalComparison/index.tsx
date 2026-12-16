@@ -12,7 +12,7 @@ import { RivalBodySkeleton, RivalHeaderSkeleton } from "./skeleton";
 import { RivalHeader, SectionTitle } from "./ui";
 import { WinLossStats } from "@/components/partials/common/WinLossStats";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
-import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { fetcher } from "@/utils/common/fetch";
@@ -113,22 +113,26 @@ const RivalComparisonModal = ({
   const isLoading = fbUser ? isRivalLoading : isGuestProfileLoading;
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        placement="bottom-sheet"
-        className="gap-0 p-0 shadow-2xl overflow-hidden"
-      >
-        <DialogHeader className="p-6 pb-2">
-          {isLoading ? (
-            <RivalHeaderSkeleton />
-          ) : (
-            <RivalHeader
-              profile={profile}
-              isUpdating={isUpdating || isValidating}
-              onToggleFollow={toggleFollow}
-            />
-          )}
-        </DialogHeader>
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      title={profile?.userName ?? ""}
+      hideTitle
+      size="xl"
+      height="tall"
+      padded={false}
+      headerExtra={
+        isLoading ? (
+          <RivalHeaderSkeleton />
+        ) : (
+          <RivalHeader
+            profile={profile}
+            isUpdating={isUpdating || isValidating}
+            onToggleFollow={toggleFollow}
+          />
+        )
+      }
+    >
 
         <div className="p-6 pt-0">
           {isLoading ? (
@@ -207,8 +211,7 @@ const RivalComparisonModal = ({
             <RivalBodySkeleton />
           ) : null}
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 };
 

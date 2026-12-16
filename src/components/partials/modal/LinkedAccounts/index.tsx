@@ -18,13 +18,7 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ResponsiveSheet from "@/components/ui/complex/responsive-sheet";
 import EmailLoginModal, {
   type EmailModalMode,
 } from "@/components/partials/modal/EmailLogin";
@@ -81,24 +75,18 @@ export default function LinkedAccountsModal({ open, onOpenChange }: Props) {
   const { t } = useTranslation();
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90vh] sm:max-w-lg flex-col overflow-hidden rounded-2xl border-bpim-border bg-bpim-bg p-0 shadow-2xl">
-        <DialogHeader className="shrink-0 border-b border-bpim-border px-6 py-4">
-          <div className="flex items-center gap-3">
-            <Link2 className="h-5 w-5 text-bpim-muted" />
-            <DialogTitle className="text-lg font-bold tracking-tight text-bpim-text">
-              {t("settings.linked.title")}
-            </DialogTitle>
-          </div>
-          <DialogDescription className="text-sm text-bpim-muted">
-            {t("settings.linked.desc")}
-          </DialogDescription>
-        </DialogHeader>
+    <ResponsiveSheet
+      size="lg"
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={<Link2 className="h-5 w-5 text-bpim-muted" />}
+      title={t("settings.linked.title")}
+      description={t("settings.linked.desc")}
+    >
         <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
           <LinkedAccountsList />
         </div>
-      </DialogContent>
-    </Dialog>
+    </ResponsiveSheet>
   );
 }
 
