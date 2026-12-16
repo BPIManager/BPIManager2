@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { getDJRank } from "@/utils/songs/djRank";
 import { clickableProps } from "@/utils/common/clickableProps";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
@@ -10,26 +9,6 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import type { Dim } from "@/components/ui/complex/layout/box/rule";
-
-/** 前との差。増えたら緑の上向き、減ったら赤の下向き、同じなら 0 */
-export const DiffBadge = ({
-  diff,
-  unit = "",
-}: {
-  diff: number | undefined | null;
-  unit?: "" | "bpi";
-}) => {
-  if (diff === undefined || diff === null) return null;
-  const Icon = diff > 0 ? TrendingUp : diff < 0 ? TrendingDown : Minus;
-  const tone = diff > 0 ? "success" : diff < 0 ? "danger" : "muted";
-  const value = unit === "bpi" ? diff.toFixed(2) : diff;
-  return (
-    <Flex as="span" align="center" gap={0.5} textStyle="label" tone={tone}>
-      <Box as={Icon} h={2.5} w={2.5} />
-      {diff > 0 ? `+${value}` : value}
-    </Flex>
-  );
-};
 
 /** 現在ランクからの超過分（例: AAA+12）と次ランクまでの不足分（例: MAX-34）を並べる */
 const DjRankLabels = ({

@@ -87,8 +87,6 @@ const HistoryRecordCard = ({
   /** 全難易度スコア(BPI未計算)の場合に渡す。渡された場合はBPIの代わりにnotes基準の%を表示する */
   notes?: number;
 }) => {
-  const scoreColor = isGlobalBest ? "text-bpim-warning" : "text-bpim-text";
-
   return (
     <Surface
       position="relative"
@@ -126,7 +124,11 @@ const HistoryRecordCard = ({
 
       <Flex align="end" justify="between">
         <Flex direction="col" gap={0}>
-          <Text textStyle="title" numeric className={scoreColor}>
+          <Text
+            textStyle="title"
+            numeric
+            tone={isGlobalBest ? "warning" : "default"}
+          >
             {record.exScore}
           </Text>
           {notes != null ? (

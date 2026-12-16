@@ -19,8 +19,8 @@ import {
   sortTendencies,
   type TendencyHrefOf,
 } from "@/utils/stats/elementTendency";
-import { cn } from "@/lib/utils";
-import { GapBar, RankText, VerdictBadge } from "../parts";
+import { GapBar, RankText } from "../parts";
+import VerdictBadge from "@/components/ui/complex/iidx/verdict-badge/verdict-badge";
 import { CompareHeader, CompareRow } from "./compare";
 import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -67,8 +67,10 @@ export function VersionSelect({
 /** 棒の端にあたる BPI の差の下限。差が小さい人の棒が大げさに伸びないようにする */
 const MIN_GAP_SCALE = 5;
 
-const ROW_GRID =
-  "grid grid-cols-[auto_minmax(0,1fr)_auto_1rem] items-center gap-x-4 px-4 @2xl:grid-cols-[auto_minmax(0,1fr)_minmax(10rem,18rem)_9rem_1rem]";
+const ROW_TEMPLATE = {
+  base: "auto minmax(0,1fr) auto 1rem",
+  "@2xl": "auto minmax(0,1fr) minmax(10rem,18rem) 9rem 1rem",
+};
 
 function ElementRow({
   tendency,
@@ -91,8 +93,19 @@ function ElementRow({
   } = tendency;
   return (
     <li>
-      <Surface asChild variant="ghost" interactive gapY={1} padY="md">
-        <Link href={href} className={ROW_GRID}>
+      <Surface
+        asChild
+        variant="ghost"
+        interactive
+        display="grid"
+        template={ROW_TEMPLATE}
+        align="center"
+        gapX={4}
+        gapY={1}
+        padX="lg"
+        padY="md"
+      >
+        <Link href={href}>
           <Box asChild rowSpan={{ base: 2, "@2xl": 1 }}>
             <ElementPreview element={element} />
           </Box>
@@ -132,10 +145,15 @@ function ListHeader({ className }: { className?: string }) {
   return (
     <Surface
       variant="divided"
-      padding="sm"
       textStyle="body"
       tone="muted"
-      className={cn(ROW_GRID, className)}
+      display="grid"
+      template={ROW_TEMPLATE}
+      align="center"
+      gapX={4}
+      padX="lg"
+      padY="sm"
+      className={className}
     >
       <Text colSpan={2}>傾向</Text>
       <Text display={{ base: "hidden", "@2xl": "block" }}>

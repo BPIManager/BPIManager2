@@ -23,8 +23,7 @@ const COLUMNS: { key: ContributionSortKey; label: string }[] = [
 /** eBPI の下限。貢献の合計は、ここからの点数になる */
 const BPI_FLOOR = -15;
 
-const ROW_GRID =
-  "grid grid-cols-[minmax(0,1fr)_3.5rem_3.5rem_3.5rem] items-center gap-2 px-4";
+const ROW_TEMPLATE = "minmax(0,1fr) 3.5rem 3.5rem 3.5rem";
 
 function ContributionRow({ song }: { song: TendencySong }) {
   const { songId, title, difficulty, difficultyLevel, bpi, contribution } =
@@ -32,8 +31,19 @@ function ContributionRow({ song }: { song: TendencySong }) {
   const isPlayed = contribution.value !== null;
   return (
     <li>
-      <Surface asChild variant="ghost" shape="square" interactive padY="sm">
-        <Link href={`/songs/${songId}`} className={ROW_GRID}>
+      <Surface
+        asChild
+        variant="ghost"
+        shape="square"
+        interactive
+        display="grid"
+        template={ROW_TEMPLATE}
+        align="center"
+        gap={2}
+        padX="lg"
+        padY="sm"
+      >
+        <Link href={`/songs/${songId}`}>
           <Flex as="span" minW={0} direction="col" align="start" gap={1}>
             <Text
               w="full"
@@ -79,7 +89,11 @@ function SortHeader({
       position="sticky"
       top={0}
       textStyle="body"
-      className={ROW_GRID}
+      display="grid"
+      template={ROW_TEMPLATE}
+      align="center"
+      gap={2}
+      padX="lg"
     >
       {COLUMNS.map(({ key, label }) => {
         const isActive = sort.key === key;

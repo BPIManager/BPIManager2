@@ -5,7 +5,6 @@ import { ChevronRight } from "lucide-react";
 import ElementPreview from "@/components/ui/complex/iidx/element-preview/element-preview";
 import type { ElementTendency } from "@/types/stats/elementTendency";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
-import { cn } from "@/lib/utils";
 import { GapBar, SERIES, VerdictBadges, type Series } from "../parts";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -13,8 +12,10 @@ import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
 /** eBPI と差の列は幅を決めておき、行をまたいで数値の桁をそろえる */
-const COMPARE_ROW_GRID =
-  "grid grid-cols-[auto_minmax(0,1fr)_4rem_4rem_1rem] items-center gap-x-4 px-4 @2xl:grid-cols-[auto_minmax(0,1fr)_minmax(10rem,18rem)_4rem_4rem_1rem]";
+const ROW_TEMPLATE = {
+  base: "auto minmax(0,1fr) 4rem 4rem 1rem",
+  "@2xl": "auto minmax(0,1fr) minmax(10rem,18rem) 4rem 4rem 1rem",
+};
 
 /** 比較のときの、色・アイコンと人の対応 */
 export function CompareLegend({
@@ -81,8 +82,19 @@ export function CompareRow({
       : null;
   return (
     <li>
-      <Surface asChild variant="ghost" interactive gapY={1} padY="md">
-        <Link href={href} className={COMPARE_ROW_GRID}>
+      <Surface
+        asChild
+        variant="ghost"
+        interactive
+        display="grid"
+        template={ROW_TEMPLATE}
+        align="center"
+        gapX={4}
+        gapY={1}
+        padX="lg"
+        padY="md"
+      >
+        <Link href={href}>
           <Box asChild rowSpan={{ base: 2, "@2xl": 1 }}>
             <ElementPreview element={element} />
           </Box>
@@ -141,10 +153,15 @@ export function CompareHeader({ className }: { className?: string }) {
   return (
     <Surface
       variant="divided"
-      padding="sm"
       textStyle="body"
       tone="muted"
-      className={cn(COMPARE_ROW_GRID, className)}
+      display="grid"
+      template={ROW_TEMPLATE}
+      align="center"
+      gapX={4}
+      padX="lg"
+      padY="sm"
+      className={className}
     >
       <Text colSpan={2}>傾向</Text>
       <Text display={{ base: "hidden", "@2xl": "block" }}>

@@ -6,9 +6,9 @@ import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar"
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import ScoreRow, {
-  DiffBadge,
   type ScoreRowColumn,
 } from "@/components/ui/complex/iidx/score-row/score-row";
+import Delta from "@/components/ui/complex/data/delta/delta";
 
 /** 右の列に出す値。BPI の無い☆10以下を含む一覧では rate（理論値に対する EX の割合）を出す */
 export type SongListMetric = "bpi" | "rate";
@@ -30,7 +30,9 @@ const PrevValue = ({
         {t("table.prevLabel")}
         {prev ?? t("table.noData")}
       </Text>
-      {prev != null && <DiffBadge diff={diff} unit={unit} />}
+      {prev != null && diff != null && (
+        <Delta value={diff} digits={unit === "bpi" ? 2 : 0} />
+      )}
     </Flex>
   );
 };

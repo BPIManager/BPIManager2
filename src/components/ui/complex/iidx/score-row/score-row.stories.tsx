@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import ScoreRow, {
-  DiffBadge,
-} from "@/components/ui/complex/iidx/score-row/score-row";
+import ScoreRow from "@/components/ui/complex/iidx/score-row/score-row";
+import Delta from "@/components/ui/complex/data/delta/delta";
 
 const meta = {
   title: "Value/ScoreRow",
@@ -60,7 +59,7 @@ export const Compare: Story = {
         extra: (
           <>
             <span className="text-2xs text-bpim-muted">前: 4180</span>
-            <DiffBadge diff={40} />
+            <Delta value={40} />
           </>
         ),
       },
@@ -70,7 +69,7 @@ export const Compare: Story = {
         extra: (
           <>
             <span className="text-2xs text-bpim-muted">前: 30.41</span>
-            <DiffBadge diff={-0.42} unit="bpi" />
+            <Delta value={-0.42} digits={2} />
           </>
         ),
       },

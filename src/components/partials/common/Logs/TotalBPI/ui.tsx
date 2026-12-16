@@ -1,13 +1,12 @@
 import { BpiCalculator } from "@/lib/bpi";
-import { TrendingUp, TrendingDown, ChevronRight, Minus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
+import Delta, { DeltaFill } from "@/components/ui/complex/data/delta/delta";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const BatchTotalBpiCard = ({
   pagination,
@@ -26,25 +25,8 @@ const BatchTotalBpiCard = ({
   const currentRank = BpiCalculator.estimateRank(currentBpi);
   const rankDiff = prevRank - currentRank;
 
-  const BpiIcon = bpiDiff > 0 ? TrendingUp : bpiDiff < 0 ? TrendingDown : Minus;
-  const bpiColorClass =
-    bpiDiff > 0
-      ? "text-bpim-primary"
-      : bpiDiff < 0
-        ? "text-bpim-danger"
-        : "text-bpim-muted";
   const bpiIconToken =
     bpiDiff > 0 ? "primary" : bpiDiff < 0 ? "danger" : "text-muted";
-  const bpiBgClass =
-    bpiDiff > 0
-      ? "bg-bpim-primary/10"
-      : bpiDiff < 0
-        ? "bg-bpim-danger/10"
-        : "bg-slate-500/10";
-
-  const RankIcon =
-    rankDiff > 0 ? TrendingUp : rankDiff < 0 ? TrendingDown : Minus;
-  const rankColorClass = rankDiff > 0 ? "text-bpim-warning" : "text-bpim-muted";
 
   return (
     <DashCard padding="lg">
@@ -54,19 +36,13 @@ const BatchTotalBpiCard = ({
         align={{ md: "center" }}
       >
         <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
-          <Surface
-            variant="ghost"
-            shape="card"
-            padding="md"
-            shrink={0}
-            className={cn(bpiBgClass, bpiColorClass)}
-          >
+          <DeltaFill value={bpiDiff} up="primary">
             <LordiconAnimation
               src="/lottie/trending-up.json"
               trigger="once"
               colorToken={bpiIconToken}
             />
-          </Surface>
+          </DeltaFill>
         </Flex>
 
         <Flex flex={1} direction="col" align="start" gap={1} w="full">
@@ -81,23 +57,13 @@ const BatchTotalBpiCard = ({
             <Text textStyle="hero" numeric tone="default">
               {currentBpi.toFixed(2)}
             </Text>
-            <Surface
-              variant="ghost"
-              shape="pill"
-              padding="xs"
-              display="flex"
-              align="center"
-              gap={1}
-              className={cn(bpiBgClass, bpiColorClass)}
-            >
-              <Box asChild h={3} w={3}>
-                <BpiIcon />
-              </Box>
-              <Text textStyle="bodyStrong" numeric>
-                {bpiDiff >= 0 ? "+" : ""}
-                {bpiDiff.toFixed(2)}
-              </Text>
-            </Surface>
+            <Delta
+              value={bpiDiff}
+              digits={2}
+              up="primary"
+              variant="pill"
+              size="md"
+            />
           </Flex>
         </Flex>
 
@@ -120,14 +86,13 @@ const BatchTotalBpiCard = ({
               </Text>
             </Box>
             {rankDiff !== 0 && (
-              <Flex align="center" gap={1} className={rankColorClass}>
-                <Box asChild h={3} w={3}>
-                  <RankIcon />
-                </Box>
-                <Text textStyle="bodyStrong" numeric>
-                  {Math.abs(rankDiff)}
-                </Text>
-              </Flex>
+              <Delta
+                value={rankDiff}
+                abs
+                up="warning"
+                downTone={false}
+                size="md"
+              />
             )}
           </Flex>
         </Flex>

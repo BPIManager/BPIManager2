@@ -8,20 +8,26 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TierText, {
+  bpiGrowthTier,
+  bpiTier,
+  podiumTier,
+  type Tier,
+} from "@/components/ui/complex/iidx/tier-text/tier-text";
 
 const ShareDataRow = ({
   label,
   prev,
   current,
   diff,
-  diffColor,
+  diffTier,
   isBpi = false,
 }: {
   label: string;
   prev: number;
   current: number;
   diff: number;
-  diffColor: string;
+  diffTier: Tier;
   isBpi?: boolean;
 }) => (
   <Flex w="full" align="center" justify="between" textStyle="lead" numeric>
@@ -35,9 +41,9 @@ const ShareDataRow = ({
     <Text w={13.75} textAlign="right" textStyle="strong" tone="default">
       {isBpi ? current.toFixed(2) : current}
     </Text>
-    <Text w={15} textAlign="right" textStyle="strong" className={diffColor}>
+    <TierText w={15} textAlign="right" textStyle="strong" tier={diffTier}>
       +{isBpi ? diff.toFixed(2) : diff}
-    </Text>
+    </TierText>
   </Flex>
 );
 
@@ -46,7 +52,7 @@ const ScoreRow = ({
   prev,
   current,
   diff,
-  diffColor,
+  diffTier,
   isBpi = false,
   isGrowth,
 }: {
@@ -54,7 +60,7 @@ const ScoreRow = ({
   prev: number;
   current: number;
   diff: number;
-  diffColor: string;
+  diffTier: Tier;
   isBpi?: boolean;
   isGrowth: boolean;
 }) => {
@@ -79,26 +85,36 @@ const ScoreRow = ({
           <Text w={11.25} textAlign="right" textStyle="bodyStrong" tone="muted">
             {isBpi ? current.toFixed(2) : current}
           </Text>
-          <Text
+          <TierText
             w={15}
             textAlign="right"
             textStyle={isBpi ? "title" : "heading"}
-            className={diffColor}
+            tier={diffTier}
           >
             +{isBpi ? diff.toFixed(2) : diff}
-          </Text>
+          </TierText>
         </>
       ) : (
         <Flex w={15} justify="end" align="baseline">
-          <Text
-            textAlign="right"
-            numeric
-            textStyle={isTopBpi ? "title" : "bodyStrong"}
-            tone={!isTopBpi ? "default" : undefined}
-            className={isTopBpi ? diffColor : undefined}
-          >
-            {isBpi ? current.toFixed(2) : current}
-          </Text>
+          {isTopBpi ? (
+            <TierText
+              textAlign="right"
+              numeric
+              textStyle="title"
+              tier={diffTier}
+            >
+              {current.toFixed(2)}
+            </TierText>
+          ) : (
+            <Text
+              textAlign="right"
+              numeric
+              textStyle="bodyStrong"
+              tone="default"
+            >
+              {isBpi ? current.toFixed(2) : current}
+            </Text>
+          )}
         </Flex>
       )}
     </Flex>
@@ -118,31 +134,10 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
   const isGrowth = type === "growth";
   const isNew = !item.previous;
 
-  const getBpiColor = (val: number) => {
-    if (isGrowth) {
-      if (val >= 10) return "text-bpim-danger";
-      if (val >= 5) return "text-bpim-warning";
-      if (val >= 3) return "text-yellow-300";
-      if (val >= 1) return "text-bpim-success";
-      return "text-cyan-400";
-    }
-    if (val >= 100) return "text-pink-400";
-    if (val >= 70) return "text-yellow-300";
-    if (val >= 40) return "text-bpim-success";
-    if (val >= 0) return "text-bpim-primary";
-    return "text-bpim-muted";
-  };
-
-  const rankColor =
-    rank === 1
-      ? "text-yellow-400"
-      : rank === 2
-        ? "text-bpim-muted"
-        : rank === 3
-          ? "text-bpim-warning"
-          : "text-bpim-subtle";
-
-  const diffBpiColor = getBpiColor(isGrowth ? item.diff.bpi : item.current.bpi);
+  const rankTier = podiumTier(rank);
+  const diffBpiTier = isGrowth
+    ? bpiGrowthTier(item.diff.bpi)
+    : bpiTier(item.current.bpi);
   const prevEx = isNew ? 0 : item.current.exScore - item.diff.exScore;
   const prevBpi = isNew ? -15 : item.current.bpi - item.diff.bpi;
 
@@ -157,9 +152,9 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
       <Surface variant="divided" w="full" pad="lg">
         <Flex direction="col" gap={2}>
           <Flex align="baseline" gap={3}>
-            <Text textStyle="display" numeric className={rankColor}>
+            <TierText textStyle="display" numeric tier={rankTier}>
               {rank}
-            </Text>
+            </TierText>
             <Text lineClamp={2} textStyle="strong" tone="default">
               {item.title}
             </Text>
@@ -181,14 +176,14 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
               prev={prevEx}
               current={item.current.exScore}
               diff={item.diff.exScore}
-              diffColor="text-bpim-primary"
+              diffTier="base"
             />
             <ShareDataRow
               label="BPI"
               prev={prevBpi}
               current={item.current.bpi}
               diff={item.diff.bpi}
-              diffColor={diffBpiColor}
+              diffTier={diffBpiTier}
               isBpi
             />
           </Flex>
@@ -219,9 +214,9 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
     >
       <Flex minW={0} flex={1} align="center" gap={3}>
         <Box w={5} shrink={0} textAlign="center">
-          <Text textStyle="title" numeric className={rankColor}>
+          <TierText textStyle="title" numeric tier={rankTier}>
             {rank}
-          </Text>
+          </TierText>
         </Box>
         <Flex gap={0.5} minW={0} direction="col">
           <Text truncate textStyle="heading" tone="default">
@@ -258,7 +253,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
           prev={prevEx}
           current={item.current.exScore}
           diff={item.diff.exScore}
-          diffColor="text-bpim-primary"
+          diffTier="base"
           isGrowth={isGrowth}
         />
         <ScoreRow
@@ -266,7 +261,7 @@ const RankItem = ({ item, rank, type, onClick, isSharing }: RankItemProps) => {
           prev={prevBpi}
           current={item.current.bpi}
           diff={item.diff.bpi}
-          diffColor={diffBpiColor}
+          diffTier={diffBpiTier}
           isBpi
           isGrowth={isGrowth}
         />

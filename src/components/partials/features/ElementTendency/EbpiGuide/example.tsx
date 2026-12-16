@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Box from "@/components/ui/complex/layout/box/box";
+import Grid from "@/components/ui/complex/layout/box/grid";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -14,8 +14,7 @@ const CHARTS = [
 
 type Chart = (typeof CHARTS)[number];
 
-const ROW =
-  "grid grid-cols-[4rem_minmax(0,1fr)_3rem_3.5rem] items-center gap-2";
+const ROW = "4rem minmax(0,1fr) 3rem 3.5rem";
 
 /** 譜面ごとの、皿が占める割合と、それで決まる重み */
 export function ShareChart() {
@@ -28,14 +27,14 @@ export function ShareChart() {
       gap={2}
       textStyle="body"
     >
-      <Box tone="muted" className={ROW}>
+      <Grid template={ROW} align="center" gap={2} tone="muted">
         <span>譜面</span>
         <span>皿の割合</span>
         <Text textAlign="right">BPI</Text>
         <Text textAlign="right">重み</Text>
-      </Box>
+      </Grid>
       {CHARTS.map(({ name, share, bpi, weight }) => (
-        <div key={name} className={ROW}>
+        <Grid key={name} template={ROW} align="center" gap={2}>
           <Text textStyle="strong" tone="default">
             譜面{name}
           </Text>
@@ -72,7 +71,7 @@ export function ShareChart() {
           >
             {weight > 0 ? `×${weight}` : "対象外"}
           </Text>
-        </div>
+        </Grid>
       ))}
     </Surface>
   );
