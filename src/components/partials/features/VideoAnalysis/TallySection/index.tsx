@@ -71,7 +71,13 @@ export default function TallySection({ result }: Props) {
   const highlightText = useHighlightText();
   const { chart, analysis, mapping } = result;
   const table = useMemo(
-    () => summarize(chart, analysis, (n) => knownScreenLane(n, mapping)),
+    () =>
+      summarize(
+        chart,
+        analysis,
+        (n) => knownScreenLane(n, mapping),
+        mapping,
+      ),
     [chart, analysis, mapping],
   );
   const notes = useMemo(() => highlights(table), [table]);
@@ -100,9 +106,7 @@ export default function TallySection({ result }: Props) {
       {notes.length > 0 && (
         <Flex as="ul" direction="col" gap={1} textStyle="body">
           {notes.map((h) => (
-            <li key={`${h.kind}-${"lane" in h ? h.lane : h.pattern}`}>
-              {highlightText(h)}
-            </li>
+            <li key={JSON.stringify(h)}>{highlightText(h)}</li>
           ))}
         </Flex>
       )}

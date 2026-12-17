@@ -83,7 +83,8 @@ export default function ResultBrowser({ result }: Props) {
     <>
       <JudgeTimeline
         chart={chart}
-        judged={analysis.judged}
+        analysis={analysis}
+        mapping={mapping}
         onNote={(i) => focus("note", i)}
         onMeasure={(m) => focus("measure", m)}
       />

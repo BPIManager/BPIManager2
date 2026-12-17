@@ -1,11 +1,12 @@
 import type { Clap, ExportOptions, MarkFilter, OverlayLabels, Scene, SceneMeasure, SceneNote } from "@/types/videoAnalysis/export";
-import type { Highlight } from "@/types/videoAnalysis/summary";
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
-import { highlights, summarize } from "@/lib/videoAnalysis/analysis/summary";
+import { ELEMENT_LABELS } from "@bpim/chart-detect";
+import { mainElements } from "@/lib/videoAnalysis/analysis/elements";
+import { summarize } from "@/lib/videoAnalysis/analysis/summary";
 import { autoStatsRect } from "@/lib/videoAnalysis/export/overlay/stats";
 import { toCountFrames } from "@/lib/videoAnalysis/judge/counts";
-import { judgeLineTime, laneKnown, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
+import { judgeLineTime, laneKnown, knownScreenLane, noteScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import { msToPos, posToMs } from "@bpim/textage";
 import type { Rect } from "@/types/videoAnalysis/video";
 import type { ProfileId } from "@/types/videoAnalysis/layout";
@@ -40,7 +41,7 @@ export function buildScene(
   result: PlaybackResult,
   scan: ScanResult,
   options: ExportOptions,
-  text: { labels: OverlayLabels; highlight: (h: Highlight) => string },
+  labels: OverlayLabels,
 ): Scene {
   const { chart, analysis: a, mapping: m } = result;
   const lane = (n: (typeof chart.notes)[number]) => noteScreenLane(n, m);
@@ -97,8 +98,9 @@ export function buildScene(
     counts: toCountFrames(scan.panels, scan.frameMs).map((f) => ({ ms: f.ms, c: f.counts })),
     emptyPoorMs: a.emptyPoor.map((f) => scan.frameMs[f]!),
     endMs: (last?.hitMs ?? 0) + END_MARGIN_MS,
-    summary: highlights(summarize(chart, a, lane)).map(text.highlight),
-    labels: text.labels,
+    lanes: summarize(chart, a, (n) => knownScreenLane(n, m), m).played,
+    elements: mainElements(chart, m, 5).map((x) => ({ label: ELEMENT_LABELS[x.element], notes: new Set(x.notes.map((n) => n.index)) })),
+    labels,
     layers: options.layers,
     showTiming: options.marks.timing,
     transform: scan.layout.transform,

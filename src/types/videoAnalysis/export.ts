@@ -2,6 +2,7 @@ import type { DeltaWords } from "@/lib/videoAnalysis/analysis/timing";
 import type { Judge, Timing } from "./domain";
 import type { LayoutTransform, ProfileId } from "./layout";
 import type { Tempo } from "./chart";
+import type { Tally } from "./summary";
 import type { JudgeCounts } from "./judge";
 import type { Rect } from "./video";
 import type { SpeedSpan } from "./lanes";
@@ -93,7 +94,10 @@ export type Scene = {
   emptyPoorMs: number[];
   /** 曲が終わった時刻（最後のノーツ + 少し） */
   endMs: number;
-  summary: string[];
+  /** 画面のレーン別の集計（曲の終わりのまとめに出す。0 = 皿） */
+  lanes: Tally[];
+  /** 統計のパネルと曲の終わりのまとめに、全体と並べて出す要素（名前と、その要素のノーツ番号） */
+  elements: { label: string; notes: Set<number> }[];
   labels: OverlayLabels;
   layers: Layers;
   showTiming: boolean;
@@ -120,6 +124,12 @@ export type OverlayLabels = {
   emptyPoorShort: string;
   emptyPoorLong: string;
   summaryTitle: string;
+  summaryLanes: string;
+  /** 二重の円の凡例（外側・内側） */
+  ringRecent: string;
+  ringWhole: string;
+  /** 要素ごとのスコアレートの「全体」 */
+  total: string;
   scratch: string;
   key: string;
   measure: string;

@@ -1,3 +1,10 @@
+---
+paths:
+  - ".github/**"
+  - "docs/proposals/**"
+  - "docs/decisions/**"
+---
+
 # Issue駆動開発の運用ルール
 
 AI（issue-runner等のスキル）がissueを消化していく際の運用ルール。無人実行時の安全性確保や仕様追跡性のために、issue単体の実装規約とは別にここへ集約する（各SKILL.mdからはこのファイルを参照する。ルールの重複記載はしない）。

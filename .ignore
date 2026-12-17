@@ -1,0 +1,4 @@
+# ripgrep（Claude Code の Grep/Glob を含む）の検索対象から外す。巨大な生成物・データでコンテキストを浪費しないため
+public/data/
+storybook-static/
+pnpm-lock.yaml

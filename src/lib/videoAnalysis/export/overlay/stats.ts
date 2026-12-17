@@ -5,16 +5,15 @@ import { EMPTY_POOR_COLOR, JUDGE_COLOR, JUDGE_LABEL, TIMING_COLOR } from "../pal
 import { dot, FAINT, fmt, INK, laneLabel, MUTED, msLabel, num, panel, text } from "./kit";
 import { drawHitErrors, drawLaneHitErrors, LANE_HIT_ERRORS_H } from "./hitErrors";
 import { drawMeasureChart } from "./measureChart";
+import { lost } from "./elementRate";
+import { drawElementRings, ELEMENT_RINGS_H } from "./elementRings";
 
 /** パネルの設計上の幅。実際の BGA の幅に合わせて全体を拡大縮小する */
 export const DESIGN_W = 560;
-const DESIGN_H = 430;
+const DESIGN_H = 556;
 const PAD = 22;
 /** 直近の失点として出す数 */
 const RECENT = 3;
-/** 失点（PGREAT との差）。GREAT は 1 点、GOOD 以下は 2 点 */
-export const lost = (n: SceneNote) => (n.judge === "pg" ? 0 : n.judge === "gr" ? 1 : 2);
-
 /**
  * 自動で置くときの統計のパネルの枠（基準の座標）。曲の動画の左上に、その大きさに合わせて置く。
  * BGA が大きい配置（2P の標準など）では大きくなりすぎないよう、拡大は 1.4 倍まで
@@ -42,7 +41,7 @@ function countsAt(scene: Scene, t: number): JudgeCounts | null {
 
 /**
  * 薄いパネルで「いまの状況」を出す（置く枠は scene.statsRect）。上から
- * EX と判定の数 / FAST・SLOW の割合 / 早い・遅いの履歴 / レーン別の失点と直近の失点 / 小節ごとのノーツ数と失点。
+ * EX と判定の数 / FAST・SLOW の割合 / 全体と主な要素のスコアレート（二重の円） / 早い・遅いの履歴 / レーン別の失点と直近の失点 / 小節ごとのノーツ数と失点。
  * 幅 DESIGN_W で組み、枠の幅に合わせて拡大縮小する
  */
 export function drawStats(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, t: number) {
@@ -99,6 +98,9 @@ export function drawStats(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, 
   text(ctx, `FAST ${c.fast}`, x, y + 26, 16, TIMING_COLOR.fast, 800);
   num(ctx, `SLOW ${c.slow}`, x + w, y + 26, 16, TIMING_COLOR.slow, 800);
   y += 38;
+
+  drawElementRings(ctx, scene, judged, t, x, y, w);
+  y += ELEMENT_RINGS_H + 14;
 
   // 早い・遅いの履歴（osu!mania の判定バーのように、直近のノーツを打点で）。
   // レーン別も出すときは、全レーンの帯の下に、皿と鍵盤 1〜7 の細い帯を 8 段（横軸は同じ）。
