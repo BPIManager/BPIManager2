@@ -1,3 +1,4 @@
+import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { Highlight } from "@/types/videoAnalysis/summary";
 
@@ -8,6 +9,7 @@ export function useHighlightText(): (h: Highlight) => string {
   return (h: Highlight) => {
     if (h.kind === "worstLane") return tFormat("videoAnalysis.highlight.worstLane", { lane: lane(h.lane), lost: h.lost, notes: h.notes });
     if (h.kind === "timingBias") return tFormat("videoAnalysis.highlight.timingBias", { lane: lane(h.lane), side: h.side.toUpperCase(), fast: h.fast, slow: h.slow });
+    if (h.kind === "element") return tFormat("videoAnalysis.highlight.element", { element: ELEMENT_LABELS[h.element], rate: (h.rate * 100).toFixed(1), overall: (h.overall * 100).toFixed(1) });
     return tFormat("videoAnalysis.highlight.pattern", { pattern: t(`videoAnalysis.pattern.${h.pattern}`), rate: (h.rate * 100).toFixed(1) });
   };
 }

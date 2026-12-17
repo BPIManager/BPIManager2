@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
-import type { JudgedNote } from "@/types/videoAnalysis/analysis";
+import type { Analysis, JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Judge } from "@/types/videoAnalysis/domain";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import {
@@ -9,6 +9,8 @@ import {
   JUDGE_TEXT,
   TIMING_TEXT,
 } from "@/constants/theme/judgeColors";
+import ElementBreakdown from "./ElementBreakdown";
+import { LOSS_ORDER } from "./lossOrder";
 import TimelineLegend from "./TimelineLegend";
 import TimingEstimateInfo from "./TimingEstimateInfo";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
@@ -24,8 +26,6 @@ const PG_MS = 1000 / 60;
 const GR_MS = 2000 / 60;
 /** 平均の線を引く幅（書き出す動画の履歴と同じ、直近 50 ノーツ） */
 const WINDOW = 50;
-/** 小節のグラフで下から積む順（失点の大きいものを下に） */
-const LOSS_ORDER: Judge[] = ["poor", "bd", "gd", "gr"];
 const VIEW_W = 1000;
 const TIMING_H = 140;
 const MEASURE_H = 90;
@@ -46,7 +46,9 @@ type Tip =
   | { kind: "measure"; i: number };
 type Props = {
   chart: Chart;
-  judged: Map<number, JudgedNote>;
+  analysis: Analysis;
+  /** 鍵盤の並びが譜面どおりか（`keepsLaneOrder`） */
+  layoutKept: boolean;
   /** 点を押したとき（ノーツ番号） */
   onNote: (index: number) => void;
   /** 棒を押したとき（小節番号） */
@@ -98,11 +100,13 @@ function Tooltip({
  */
 export default function JudgeTimeline({
   chart,
-  judged,
+  analysis,
+  layoutKept,
   onNote,
   onMeasure,
 }: Props) {
   const { t, tFormat } = useTranslation();
+  const { judged } = analysis;
   const [part, setPart] = useState<Part>("all");
   const [tip, setTip] = useState<Tip | null>(null);
 
@@ -490,6 +494,14 @@ export default function JudgeTimeline({
           ))}
         </Box>
       </Grid>
+
+      <ElementBreakdown
+        chart={chart}
+        analysis={analysis}
+        layoutKept={layoutKept}
+        measures={measures}
+        onMeasure={onMeasure}
+      />
     </Flex>
   );
 }
