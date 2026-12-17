@@ -2,7 +2,7 @@ import type { Clap, ExportOptions, MarkFilter, OverlayLabels, Scene, SceneMeasur
 import type { PlaybackResult } from "@/types/videoAnalysis/playback";
 import type { ScanResult } from "@/types/videoAnalysis/video";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
-import { keepsLaneOrder, mainElements } from "@/lib/videoAnalysis/analysis/elements";
+import { mainElements } from "@/lib/videoAnalysis/analysis/elements";
 import { summarize } from "@/lib/videoAnalysis/analysis/summary";
 import { autoStatsRect } from "@/lib/videoAnalysis/export/overlay/stats";
 import { toCountFrames } from "@/lib/videoAnalysis/judge/counts";
@@ -98,8 +98,8 @@ export function buildScene(
     counts: toCountFrames(scan.panels, scan.frameMs).map((f) => ({ ms: f.ms, c: f.counts })),
     emptyPoorMs: a.emptyPoor.map((f) => scan.frameMs[f]!),
     endMs: (last?.hitMs ?? 0) + END_MARGIN_MS,
-    lanes: summarize(chart, a, (n) => knownScreenLane(n, m), keepsLaneOrder(m)).played,
-    elements: mainElements(chart, keepsLaneOrder(m), 5).map((x) => ({ label: ELEMENT_LABELS[x.element], notes: new Set(x.notes.map((n) => n.index)) })),
+    lanes: summarize(chart, a, (n) => knownScreenLane(n, m), m).played,
+    elements: mainElements(chart, m, 5).map((x) => ({ label: ELEMENT_LABELS[x.element], notes: new Set(x.notes.map((n) => n.index)) })),
     labels,
     layers: options.layers,
     showTiming: options.marks.timing,

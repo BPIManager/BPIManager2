@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { JUDGE_FILL } from "@/constants/theme/judgeColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { MIN_ELEMENT_NOTES, tallyElements } from "@/lib/videoAnalysis/analysis/elements";
+import { elementNotes, MIN_ELEMENT_NOTES, playedChart } from "@/lib/videoAnalysis/analysis/elements";
 import { addNote, emptyTally, exRate, poorRate } from "@/lib/videoAnalysis/analysis/tally";
 import type { Analysis } from "@/types/videoAnalysis/analysis";
 import type { Chart } from "@/types/videoAnalysis/chart";
-import type { ElementTally, Tally } from "@/types/videoAnalysis/summary";
+import type { LaneMapping } from "@/types/videoAnalysis/lanes";
+import type { Tally } from "@/types/videoAnalysis/summary";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import RateRing from "@/components/ui/complex/data/rate-ring/rate-ring";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -25,7 +26,7 @@ const ROW_H = 60;
 type Props = {
   chart: Chart;
   analysis: Analysis;
-  layoutKept: boolean;
+  mapping: LaneMapping;
   /** 上のグラフと横軸を揃える小節番号 */
   measures: number[];
   onMeasure: (measure: number) => void;
@@ -52,18 +53,17 @@ export default function ElementBreakdown(props: Props) {
 }
 
 /** 要素ごとの強さの推移（棒の高さ = 強さ、色 = その要素のノーツの判定の割合）と、EX スコア率の円 */
-function Content({ chart, analysis, layoutKept, measures, onMeasure }: Props) {
+function Content({ chart, analysis, mapping, measures, onMeasure }: Props) {
   const { t, tFormat } = useTranslation();
   const rows = useMemo(() => {
-    const detected = analyzeChart(chart);
+    const detected = analyzeChart(playedChart(chart, mapping));
     const ranks = rankMeasures(detected);
-    const byIndex = new Map(chart.notes.map((n) => [n.index, n]));
-    return tallyElements(chart, analysis, layoutKept)
-      .map(({ element, tally }: ElementTally) => {
+    return elementNotes(chart, mapping)
+      .map(({ element, notes }) => {
+        const tally = emptyTally();
         const byMeasure = new Map<number, Tally>();
-        for (const i of detected.notes[element] ?? []) {
-          const note = byIndex.get(i);
-          if (!note) continue;
+        for (const note of notes) {
+          addNote(tally, analysis, note);
           const at = byMeasure.get(note.measure) ?? emptyTally();
           addNote(at, analysis, note);
           byMeasure.set(note.measure, at);
@@ -78,7 +78,7 @@ function Content({ chart, analysis, layoutKept, measures, onMeasure }: Props) {
           b.strong - a.strong ||
           b.tally.notes - a.tally.notes,
       );
-  }, [chart, analysis, layoutKept]);
+  }, [chart, analysis, mapping]);
   const total = useMemo(() => {
     const all = emptyTally();
     for (const n of chart.notes) addNote(all, analysis, n);

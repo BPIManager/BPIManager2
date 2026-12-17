@@ -15,7 +15,6 @@ import {
   laneKnown,
   noteScreenLane,
 } from "@/lib/videoAnalysis/lanes/timeline";
-import { keepsLaneOrder } from "@/lib/videoAnalysis/analysis/elements";
 import ColorLegend from "./ColorLegend";
 import FilterChips from "./FilterChips";
 import JudgeTable from "./JudgeTable";
@@ -85,7 +84,7 @@ export default function ResultBrowser({ result }: Props) {
       <JudgeTimeline
         chart={chart}
         analysis={analysis}
-        layoutKept={keepsLaneOrder(mapping)}
+        mapping={mapping}
         onNote={(i) => focus("note", i)}
         onMeasure={(m) => focus("measure", m)}
       />

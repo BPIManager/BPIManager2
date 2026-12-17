@@ -3,6 +3,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useDeltaFormat } from "@/hooks/videoAnalysis/useDeltaFormat";
 import type { Analysis, JudgedNote } from "@/types/videoAnalysis/analysis";
 import type { Judge } from "@/types/videoAnalysis/domain";
+import type { LaneMapping } from "@/types/videoAnalysis/lanes";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import {
   JUDGE_FILL,
@@ -47,8 +48,7 @@ type Tip =
 type Props = {
   chart: Chart;
   analysis: Analysis;
-  /** 鍵盤の並びが譜面どおりか（`keepsLaneOrder`） */
-  layoutKept: boolean;
+  mapping: LaneMapping;
   /** 点を押したとき（ノーツ番号） */
   onNote: (index: number) => void;
   /** 棒を押したとき（小節番号） */
@@ -101,7 +101,7 @@ function Tooltip({
 export default function JudgeTimeline({
   chart,
   analysis,
-  layoutKept,
+  mapping,
   onNote,
   onMeasure,
 }: Props) {
@@ -498,7 +498,7 @@ export default function JudgeTimeline({
       <ElementBreakdown
         chart={chart}
         analysis={analysis}
-        layoutKept={layoutKept}
+        mapping={mapping}
         measures={measures}
         onMeasure={onMeasure}
       />
