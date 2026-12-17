@@ -1,3 +1,9 @@
+---
+paths:
+  - "docs/proposals/**"
+  - "docs/decisions/**"
+---
+
 # 仕様ドキュメントの運用
 
 - `docs/proposals/` — 複数案を比較検討する仕様提案書を置く。対応issueがあれば冒頭にissue番号を明記する

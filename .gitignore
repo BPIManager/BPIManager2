@@ -53,8 +53,10 @@ next-env.d.ts
 
 certificates
 public/data/
-.claude/settings.json
 .claude/settings.local.json
+# Claude Code の作業メモ・plan mode の計画ファイル（ブランチ単位のローカル作業状態）
+.claude/handoff/
+.claude/plans/
 .claude/scheduled_tasks.lock
 .claude/worktrees/
 examples/
