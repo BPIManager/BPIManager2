@@ -1,17 +1,8 @@
 import type { Analysis } from "@/types/videoAnalysis/analysis";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import type { Highlight, PatternKey, Tally, TallyTable } from "@/types/videoAnalysis/summary";
-
-const empty = (): Tally => ({ notes: 0, gr: 0, gd: 0, bd: 0, poor: 0, fast: 0, slow: 0 });
-
-function add(t: Tally, a: Analysis, note: Note) {
-  const j = a.judged.get(note.index);
-  t.notes++;
-  if (!j) return;
-  if (j.judge !== "pg") t[j.judge]++;
-  if (j.timing === "fast") t.fast++;
-  if (j.timing === "slow") t.slow++;
-}
+import { elementHighlights, tallyElements } from "./elements";
+import { addNote, emptyTally } from "./tally";
 
 /** 同じ位置にあるノーツの組み合わせで分ける: 皿を含む同時押し・鍵盤の同時押し・単発の鍵盤・単発の皿 */
 function patternOf(group: Note[]): PatternKey {
@@ -21,31 +12,39 @@ function patternOf(group: Note[]): PatternKey {
 }
 
 /**
- * レーン別（プレー時の配置・譜面の元の配置）とパターン別の集計
+ * レーン別（プレー時の配置・譜面の元の配置）・パターン別・要素別の集計
  * @param screenLane ノーツ → 画面のレーン
+ * @param layoutKept 鍵盤の並びが譜面どおりか（`keepsLaneOrder`）
  */
-export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number | null): TallyTable {
-  const played = Array.from({ length: 8 }, empty);
-  const original = Array.from({ length: 8 }, empty);
-  const pattern: Record<PatternKey, Tally> = { scratchChord: empty(), keyChord: empty(), keySingle: empty(), scratchSingle: empty() };
+export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number | null, layoutKept: boolean): TallyTable {
+  const played = Array.from({ length: 8 }, emptyTally);
+  const original = Array.from({ length: 8 }, emptyTally);
+  const pattern: Record<PatternKey, Tally> = { scratchChord: emptyTally(), keyChord: emptyTally(), keySingle: emptyTally(), scratchSingle: emptyTally() };
   const byPos = Map.groupBy(chart.notes, (n) => `${n.measure}:${n.pos}`);
   for (const group of byPos.values()) {
     const p = patternOf(group);
     for (const n of group) {
       // 流れてきたレーンが分からないノーツは、プレー時の配置の集計に入れない
       const l = screenLane(n);
-      if (l !== null) add(played[l]!, a, n);
-      add(original[n.lane]!, a, n);
-      add(pattern[p], a, n);
+      if (l !== null) addNote(played[l]!, a, n);
+      addNote(original[n.lane]!, a, n);
+      addNote(pattern[p], a, n);
     }
   }
-  return { played, original, pattern };
+  return { played, original, pattern, elements: tallyElements(chart, a, layoutKept) };
 }
 
 /** 落とした率（GOOD 以下 / ノーツ数） */
 export const lossRate = (t: Tally): number => (t.notes ? (t.gd + t.bd + t.poor) / t.notes : 0);
 
-/** 偏りの目立つもの（ミスの多いレーン・FAST/SLOW の偏り・崩れやすいパターン） */
+/** プレー全体の集計。元の配置のレーン別は全ノーツを含むので、その合計 */
+export function totalTally(table: TallyTable): Tally {
+  const total = emptyTally();
+  for (const t of table.original) for (const k of Object.keys(total) as (keyof Tally)[]) total[k] += t[k];
+  return total;
+}
+
+/** 偏りの目立つもの（ミスの多いレーン・FAST/SLOW の偏り・崩れやすいパターン・落とした要素） */
 export function highlights(table: TallyTable): Highlight[] {
   const out: Highlight[] = [];
   const lanes = table.played.map((t, l) => ({ l, t })).filter((x) => x.t.notes >= 20);
@@ -58,5 +57,6 @@ export function highlights(table: TallyTable): Highlight[] {
   const pats: PatternKey[] = ["scratchChord", "keyChord", "keySingle", "scratchSingle"];
   const ranked = pats.filter((k) => table.pattern[k].notes >= 20).sort((a, b) => lossRate(table.pattern[b]) - lossRate(table.pattern[a]));
   if (ranked.length >= 2) out.push({ kind: "pattern", pattern: ranked[0]!, rate: lossRate(table.pattern[ranked[0]!]) });
+  out.push(...elementHighlights(table.elements, totalTally(table)));
   return out;
 }
