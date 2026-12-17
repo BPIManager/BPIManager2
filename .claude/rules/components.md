@@ -12,23 +12,9 @@ paths:
 - 足りない見た目は画面側で手書きせず、`ui/complex/` に部品を作るか既存の部品を直す。部品の一覧は `docs/design-guidelines/components.md`
 - lint の `bpim/no-classname-style`・`bpim/no-box-visual-props`（warn）が `partials/`・`pages/` の直書きを指摘する。警告は 0 件を保つ。月間レビューは例外
 
-## `components/partials/` ディレクトリ構成
+## 置き場所
 
-`partials/` 直下は役割ごとに4つのカテゴリに分かれている。新しいコンポーネントを追加するときは、まずどのカテゴリに属するかを判断してから配置する。
-
-```
-partials/
-├── features/   # 特定の1ページからしか参照されないページ専用コンポーネント
-├── common/     # 2つ以上のfeatures/ページから再利用される共有コンポーネント
-├── modal/      # ダイアログ・モーダル系コンポーネント
-└── shell/      # ページ全体の殻（認証ガード、レイアウト、プロフィール殻等）
-```
-
-- **features/**: 対応する`src/pages/`配下のページ1つからのみimportされる想定。他のfeatureや`common/`からimportされてはいけない
-- **common/**: 複数のfeatureやshellから再利用されるコンポーネント。単一目的の小さいコンポーネントはそのまま`common/ComponentName/`、関連する複数コンポーネントをまとめる場合は`common/PurposeName/SubComponent/`のように目的名でラップする（例: `common/Auth/`, `common/Charts/`, `common/ListControls/`）
-- **modal/**: `<Dialog>`等を伴うモーダル・ポップアップ系
-- **shell/**: `RequireAuth`, `DashboardLayout`, `ProfileLayoutShell`など、ページの外枠・ゲート処理を担うコンポーネント
-- あるコンポーネントが「features/にいるべきか、common/にいるべきか」迷ったら、実際にimportしている箇所を`grep`で確認し、自分のページ以外から参照されているかどうかで判断する
+`ui/`・`partials/{features,common,modal,shell}` の使い分けと Storybook の置き場所は `src/components/CLAUDE.md` を参照。
 
 ## `components/partials/` ファイル規則
 
