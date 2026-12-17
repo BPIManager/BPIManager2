@@ -22,6 +22,7 @@
     "fetch-arena-ranking": "tsx scripts/topranker/fetchArenaRanking.ts",
     "match-topranker": "tsx scripts/topranker/matchTopRanker.ts",
     "rebuild-song-patterns": "tsx scripts/rebuildSongPatterns.ts",
+    "gen-codemap": "tsx tools/codemap/gen-codemap.ts",
     "gen-box-safelist": "tsx src/components/ui/complex/layout/box/gen-safelist.ts",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o storybook-static"

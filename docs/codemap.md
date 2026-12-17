@@ -1,0 +1,883 @@
+# コードマップ（自動生成）
+
+`pnpm gen-codemap` で再生成する。手で編集しない。呼び出し元の抽出は文字列リテラル・import の静的解析による近似で、動的に組み立てた URL などは漏れる。
+
+## API ルート
+
+形式: `URL` (ルートファイル) → 呼んでいる subhandler / db モジュール{import名} ← 呼び出し元（hooks・services・components 等）
+
+- `/api/health` (pages/api/health.ts) → — ← —
+- `/api/mcp` (pages/api/mcp.ts) → — ← —
+- `/api/oauth/authorization-server-metadata` (pages/api/oauth/authorization-server-metadata.ts) → — ← —
+- `/api/oauth/client` (pages/api/oauth/client.ts) → lib/db/domains/oauth{oauthRepo} ← `pages/oauth/authorize.tsx`
+- `/api/oauth/consent` (pages/api/oauth/consent.ts) → lib/db/domains/oauth{oauthRepo} ← `pages/oauth/authorize.tsx`
+- `/api/oauth/protected-resource-metadata` (pages/api/oauth/protected-resource-metadata.ts) → — ← —
+- `/api/oauth/register` (pages/api/oauth/register.ts) → lib/db/domains/oauth{oauthRepo} ← —
+- `/api/oauth/token` (pages/api/oauth/token.ts) → lib/db/domains/oauth{oauthRepo} ← —
+- `/api/v1/apiKey` (pages/api/v1/apiKey.ts) → lib/subhandlers/auth{handleGetApiKey,handleRegenerateApiKey} ← —
+- `/api/v1/bpi/calc` (pages/api/v1/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
+- `/api/v1/feedback` (pages/api/v1/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← `services/swr/feedback/index.ts`
+- `/api/v1/follow-requests/[targetUserId]` (pages/api/v1/follow-requests/[targetUserId].ts) → lib/subhandlers/auth{handleWithdrawFollowRequest} ← —
+- `/api/v1/follow-requests` (pages/api/v1/follow-requests/index.ts) → lib/subhandlers/auth{handleSubmitFollowRequest} ← —
+- `/api/v1/invite/[token]` (pages/api/v1/invite/[token].ts) → lib/subhandlers/auth{handleResolveInvite} ← —
+- `/api/v1/me` (pages/api/v1/me.ts) → lib/subhandlers/profile{getMe} ← —
+- `/api/v1/new-bpi/players` (pages/api/v1/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← —
+- `/api/v1/oauthClient` (pages/api/v1/oauthClient.ts) → lib/subhandlers/auth{handleGetOauthClient,handleUpsertOauthClient,handleDeleteOauthClient} ← —
+- `/api/v1/public-data/[...path]` (pages/api/v1/public-data/[...path].ts) → lib/subhandlers/publicData{readPublicDataFile} ← —
+- `/api/v1/site/arena/official` (pages/api/v1/site/arena/official.ts) → lib/subhandlers/site{handleOfficialArena} ← —
+- `/api/v1/site/songs/popular` (pages/api/v1/site/songs/popular.ts) → lib/subhandlers/site{handleSongPopulation} ← —
+- `/api/v1/site/stats` (pages/api/v1/site/stats.ts) → lib/subhandlers/site{handleSiteStats} ← —
+- `/api/v1/songs/[songId]/arena-averages` (pages/api/v1/songs/[songId]/arena-averages.ts) → lib/subhandlers/songs{handleSongArenaAverages} ← —
+- `/api/v1/songs/[songId]` (pages/api/v1/songs/[songId]/index.ts) → lib/subhandlers/songs{handleSongById} ← —
+- `/api/v1/songs/[songId]/notes/[noteId]` (pages/api/v1/songs/[songId]/notes/[noteId]/index.ts) → lib/subhandlers/songs{handleUpdateSongNote,handleDeleteSongNote} ← —
+- `/api/v1/songs/[songId]/notes/[noteId]/upvote` (pages/api/v1/songs/[songId]/notes/[noteId]/upvote.ts) → lib/subhandlers/songs{handleSongNoteUpvote} ← —
+- `/api/v1/songs/[songId]/notes` (pages/api/v1/songs/[songId]/notes/index.ts) → lib/subhandlers/songs{handleSongNotesList,handleCreateSongNote} ← —
+- `/api/v1/songs/[songId]/patterns/[pattern]/vote` (pages/api/v1/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← `components/partials/features/Tickets/SongCard.tsx`
+- `/api/v1/songs/[songId]/patterns` (pages/api/v1/songs/[songId]/patterns/index.ts) → lib/subhandlers/songs{handleSongPatternsList} ← —
+- `/api/v1/songs/[songId]/patterns/search` (pages/api/v1/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← `components/partials/features/Songs/SongDetail/Pattern/index.tsx`
+- `/api/v1/songs/[songId]/ranking` (pages/api/v1/songs/[songId]/ranking.ts) → lib/subhandlers/songs{handleSongRanking} ← —
+- `/api/v1/songs/[songId]/similar` (pages/api/v1/songs/[songId]/similar.ts) → lib/subhandlers/songs{handleSongSimilar} ← —
+- `/api/v1/songs` (pages/api/v1/songs/index.ts) → lib/subhandlers/songs{handleSongsList} ← —
+- `/api/v1/songs/notes/recent` (pages/api/v1/songs/notes/recent.ts) → lib/subhandlers/songs{handleRecentSongNotes} ← —
+- `/api/v1/supporters` (pages/api/v1/supporters.ts) → lib/subhandlers/site{handleSupporters} ← —
+- `/api/v1/textage/[...path]` (pages/api/v1/textage/[...path].ts) → lib/subhandlers/textage{fetchTextage} ← —
+- `/api/v1/token` (pages/api/v1/token.ts) → lib/subhandlers/auth{handleTokenExchange} ← —
+- `/api/v1/usernames/[username]/availability` (pages/api/v1/usernames/[username]/availability.ts) → lib/subhandlers/auth{handleUsernameAvailability} ← —
+- `/api/v1/users/[userId]/account` (pages/api/v1/users/[userId]/account.ts) → lib/subhandlers/profile{deleteAccount} ← —
+- `/api/v1/users/[userId]/all-scores/[songId]/history` (pages/api/v1/users/[userId]/all-scores/[songId]/history.ts) → lib/subhandlers/allScores{handleAllScoresHistory} ← —
+- `/api/v1/users/[userId]/all-scores/[songId]/ranking` (pages/api/v1/users/[userId]/all-scores/[songId]/ranking.ts) → lib/subhandlers/allScores{handleAllSongRanking} ← —
+- `/api/v1/users/[userId]/all-scores/[songId]/rivals` (pages/api/v1/users/[userId]/all-scores/[songId]/rivals.ts) → lib/subhandlers/allScores{handleAllSongRivals} ← —
+- `/api/v1/users/[userId]/all-scores/list` (pages/api/v1/users/[userId]/all-scores/list.ts) → lib/subhandlers/allScores{handleAllScoresList} ← —
+- `/api/v1/users/[userId]/all-scores/self-version` (pages/api/v1/users/[userId]/all-scores/self-version.ts) → lib/subhandlers/allScores{handleAllScoresSelfVersion} ← —
+- `/api/v1/users/[userId]/all-scores/unplayed` (pages/api/v1/users/[userId]/all-scores/unplayed.ts) → lib/subhandlers/allScores{handleAllScoresUnplayed} ← —
+- `/api/v1/users/[userId]/analytics/bpi-optimizer` (pages/api/v1/users/[userId]/analytics/bpi-optimizer.ts) → lib/subhandlers/bpiOptimizer{handleBpiOptimizer} ← —
+- `/api/v1/users/[userId]/batches` (pages/api/v1/users/[userId]/batches.ts) → lib/subhandlers/batches{handleBatchesList} ← —
+- `/api/v1/users/[userId]/batches/[batchId]` (pages/api/v1/users/[userId]/batches/[batchId].ts) → lib/subhandlers/batches{handleBatchDetail,handleBatchDelete} ← —
+- `/api/v1/users/[userId]/batches/[batchId]/scores` (pages/api/v1/users/[userId]/batches/[batchId]/scores.ts) → lib/subhandlers/batches{handleBatchScores} ← —
+- `/api/v1/users/[userId]/batches/version-summary` (pages/api/v1/users/[userId]/batches/version-summary.ts) → lib/subhandlers/batches{handleVersionSummary} ← —
+- `/api/v1/users/[userId]/follow-invite` (pages/api/v1/users/[userId]/follow-invite.ts) → lib/subhandlers/follows{handleGetInviteToken,handleRegenerateInvite} ← —
+- `/api/v1/users/[userId]/follow-lists/[listId]` (pages/api/v1/users/[userId]/follow-lists/[listId].ts) → lib/subhandlers/follows{handleUpdateFollowList,handleDeleteFollowList} ← —
+- `/api/v1/users/[userId]/follow-lists/[listId]/members/[followingId]` (pages/api/v1/users/[userId]/follow-lists/[listId]/members/[followingId].ts) → lib/subhandlers/follows{handleAddListMember,handleRemoveListMember} ← —
+- `/api/v1/users/[userId]/follow-lists/following` (pages/api/v1/users/[userId]/follow-lists/following.ts) → lib/subhandlers/follows{handleFollowListsFollowing} ← —
+- `/api/v1/users/[userId]/follow-lists` (pages/api/v1/users/[userId]/follow-lists/index.ts) → lib/subhandlers/follows{handleFollowListsList,handleCreateFollowList} ← —
+- `/api/v1/users/[userId]/follow-requests/[requestId]` (pages/api/v1/users/[userId]/follow-requests/[requestId].ts) → lib/subhandlers/follows{handleApproveFollowRequest,handleRejectFollowRequest} ← —
+- `/api/v1/users/[userId]/follow-requests` (pages/api/v1/users/[userId]/follow-requests/index.ts) → lib/subhandlers/follows{handleFollowRequestsList} ← —
+- `/api/v1/users/[userId]/followers/[followerId]` (pages/api/v1/users/[userId]/followers/[followerId].ts) → lib/subhandlers/follows{handleRemoveFollower,handleApproveLegacyFollower} ← —
+- `/api/v1/users/[userId]/follows` (pages/api/v1/users/[userId]/follows.ts) → lib/subhandlers/follows{handleFollowsList,handleFollow,handleUnfollow} ← —
+- `/api/v1/users/[userId]/iidx-tower` (pages/api/v1/users/[userId]/iidx-tower.ts) → lib/subhandlers/iidxTower{handleIidxTowerGet,handleIidxTowerPost} ← —
+- `/api/v1/users/[userId]/notifications` (pages/api/v1/users/[userId]/notifications.ts) → lib/subhandlers/notifications{getNotifications,markNotificationsRead} ← —
+- `/api/v1/users/[userId]/notifications/count` (pages/api/v1/users/[userId]/notifications/count.ts) → lib/subhandlers/notifications{getUnreadCount} ← —
+- `/api/v1/users/[userId]/optimizeMemo/[memoId]` (pages/api/v1/users/[userId]/optimizeMemo/[memoId].ts) → lib/subhandlers/bpiOptimizer{handleDeleteOptimizeMemo} ← —
+- `/api/v1/users/[userId]/optimizeMemo` (pages/api/v1/users/[userId]/optimizeMemo/index.ts) → lib/subhandlers/bpiOptimizer{handleOptimizeMemoList,handleCreateOptimizeMemo} ← —
+- `/api/v1/users/[userId]/profile` (pages/api/v1/users/[userId]/profile.ts) → lib/subhandlers/profile{createProfile,getProfile,updateProfile} ← —
+- `/api/v1/users/[userId]/ranking/global` (pages/api/v1/users/[userId]/ranking/global.ts) → lib/subhandlers/ranking{handleGlobalRanking} ← —
+- `/api/v1/users/[userId]/ranking/song/[songId]` (pages/api/v1/users/[userId]/ranking/song/[songId].ts) → lib/subhandlers/ranking{handleRankingSongById} ← —
+- `/api/v1/users/[userId]/ranking/songs` (pages/api/v1/users/[userId]/ranking/songs.ts) → lib/subhandlers/ranking{handleUserSongRankings} ← —
+- `/api/v1/users/[userId]/ranking/tower` (pages/api/v1/users/[userId]/ranking/tower.ts) → lib/subhandlers/ranking{handleTowerRanking} ← —
+- `/api/v1/users/[userId]/rivals/[rivalId]/scores` (pages/api/v1/users/[userId]/rivals/[rivalId]/scores.ts) → lib/subhandlers/rivals{handleRivalScores} ← —
+- `/api/v1/users/[userId]/rivals/[rivalId]/scores/[songId]` (pages/api/v1/users/[userId]/rivals/[rivalId]/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalScoreDetail} ← —
+- `/api/v1/users/[userId]/rivals/[rivalId]/win-loss-history` (pages/api/v1/users/[userId]/rivals/[rivalId]/win-loss-history.ts) → lib/subhandlers/rivals{handleRivalWinLossHistory} ← —
+- `/api/v1/users/[userId]/rivals/following/avg-scores` (pages/api/v1/users/[userId]/rivals/following/avg-scores.ts) → lib/subhandlers/rivals{handleRivalFollowingAvgScores} ← —
+- `/api/v1/users/[userId]/rivals/following/list` (pages/api/v1/users/[userId]/rivals/following/list.ts) → lib/subhandlers/rivals{handleRivalFollowingList} ← —
+- `/api/v1/users/[userId]/rivals/following/monthly-review-summary` (pages/api/v1/users/[userId]/rivals/following/monthly-review-summary.ts) → lib/subhandlers/rivals{handleRivalMonthlyReviewSummary} ← —
+- `/api/v1/users/[userId]/rivals/following/scores` (pages/api/v1/users/[userId]/rivals/following/scores.ts) → lib/subhandlers/rivals{handleRivalFollowingScoresList} ← —
+- `/api/v1/users/[userId]/rivals/following/scores/[songId]` (pages/api/v1/users/[userId]/rivals/following/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalFollowingScoresForSong} ← —
+- `/api/v1/users/[userId]/rivals/following/summary` (pages/api/v1/users/[userId]/rivals/following/summary.ts) → lib/subhandlers/rivals{handleRivalFollowingSummary} ← —
+- `/api/v1/users/[userId]/rivals/following/top-scores` (pages/api/v1/users/[userId]/rivals/following/top-scores.ts) → lib/subhandlers/rivals{handleRivalFollowingTopScores} ← —
+- `/api/v1/users/[userId]/rivals/suggestions` (pages/api/v1/users/[userId]/rivals/suggestions.ts) → lib/subhandlers/rivals{handleRivalSuggestions} ← —
+- `/api/v1/users/[userId]/scores` (pages/api/v1/users/[userId]/scores.ts) → lib/subhandlers/scores{handleScoresList} ← —
+- `/api/v1/users/[userId]/scores/[songId]/history` (pages/api/v1/users/[userId]/scores/[songId]/history.ts) → lib/subhandlers/scores{handleScoreHistory} ← —
+- `/api/v1/users/[userId]/scores/best-ever` (pages/api/v1/users/[userId]/scores/best-ever.ts) → lib/subhandlers/scores{handleBestEver} ← —
+- `/api/v1/users/[userId]/scores/bulk` (pages/api/v1/users/[userId]/scores/bulk.ts) → lib/subhandlers/scores{handleScoresBulk} ← —
+- `/api/v1/users/[userId]/scores/manual` (pages/api/v1/users/[userId]/scores/manual.ts) → lib/subhandlers/scores{handleScoreManualUpdate} ← —
+- `/api/v1/users/[userId]/scores/self-version` (pages/api/v1/users/[userId]/scores/self-version.ts) → lib/subhandlers/scores{handleSelfVersion} ← —
+- `/api/v1/users/[userId]/scores/transfer` (pages/api/v1/users/[userId]/scores/transfer.ts) → lib/subhandlers/scores{handleScoresTransfer} ← —
+- `/api/v1/users/[userId]/scores/unplayed` (pages/api/v1/users/[userId]/scores/unplayed.ts) → lib/subhandlers/scores{handleUnplayed} ← —
+- `/api/v1/users/[userId]/songs/[songId]/ranking` (pages/api/v1/users/[userId]/songs/[songId]/ranking.ts) → lib/subhandlers/userSongs{handleUserSongRanking} ← —
+- `/api/v1/users/[userId]/songs/[songId]/similar` (pages/api/v1/users/[userId]/songs/[songId]/similar.ts) → lib/subhandlers/userSongs{handleUserSongSimilar} ← —
+- `/api/v1/users/[userId]/songs` (pages/api/v1/users/[userId]/songs/index.ts) → lib/subhandlers/userSongs{handleSongList} ← —
+- `/api/v1/users/[userId]/stats/aaaDifficulty` (pages/api/v1/users/[userId]/stats/aaaDifficulty.ts) → lib/subhandlers/stats{handleStatsAaaDifficulty} ← —
+- `/api/v1/users/[userId]/stats/activeDates` (pages/api/v1/users/[userId]/stats/activeDates.ts) → lib/subhandlers/stats{handleStatsActiveDates} ← —
+- `/api/v1/users/[userId]/stats/activity` (pages/api/v1/users/[userId]/stats/activity.ts) → lib/subhandlers/stats{handleStatsActivity} ← —
+- `/api/v1/users/[userId]/stats/areaRank` (pages/api/v1/users/[userId]/stats/areaRank.ts) → lib/subhandlers/stats{handleStatsAreaRank} ← —
+- `/api/v1/users/[userId]/stats/arenaHistory` (pages/api/v1/users/[userId]/stats/arenaHistory.ts) → lib/subhandlers/stats{handleStatsArenaHistory} ← —
+- `/api/v1/users/[userId]/stats/available-periods` (pages/api/v1/users/[userId]/stats/available-periods.ts) → lib/subhandlers/stats{handleStatsAvailablePeriods} ← —
+- `/api/v1/users/[userId]/stats/bpiBoxStats` (pages/api/v1/users/[userId]/stats/bpiBoxStats.ts) → lib/subhandlers/stats{handleStatsBpiBoxStats} ← —
+- `/api/v1/users/[userId]/stats/bpmBpiDistribution` (pages/api/v1/users/[userId]/stats/bpmBpiDistribution.ts) → lib/subhandlers/stats{handleStatsBpmBpiDistribution} ← —
+- `/api/v1/users/[userId]/stats/djRankDistribution` (pages/api/v1/users/[userId]/stats/djRankDistribution.ts) → lib/subhandlers/stats{handleStatsDjRankDistribution} ← —
+- `/api/v1/users/[userId]/stats/neighbor-recommended` (pages/api/v1/users/[userId]/stats/neighbor-recommended.ts) → lib/subhandlers/stats{handleStatsNeighborRecommended} ← —
+- `/api/v1/users/[userId]/stats/radar` (pages/api/v1/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← `components/partials/modal/RivalComparison/index.tsx`
+- `/api/v1/users/[userId]/stats/recommended` (pages/api/v1/users/[userId]/stats/recommended.ts) → lib/subhandlers/stats{handleStatsRecommended} ← —
+- `/api/v1/users/[userId]/stats/scoreRateDistribution` (pages/api/v1/users/[userId]/stats/scoreRateDistribution.ts) → lib/subhandlers/stats{handleStatsScoreRateDistribution} ← —
+- `/api/v1/users/[userId]/stats/singleBPIDistribution` (pages/api/v1/users/[userId]/stats/singleBPIDistribution.ts) → lib/subhandlers/stats{handleStatsSingleBpiDistribution} ← —
+- `/api/v1/users/[userId]/stats/totalBPIhistory` (pages/api/v1/users/[userId]/stats/totalBPIhistory.ts) → lib/subhandlers/stats{handleStatsTotalBpiHistory} ← —
+- `/api/v1/users/[userId]/stats/totalBpi` (pages/api/v1/users/[userId]/stats/totalBpi.ts) → lib/subhandlers/stats{handleStatsTotalBpi} ← —
+- `/api/v1/users/[userId]/stats/versionCountDistribution` (pages/api/v1/users/[userId]/stats/versionCountDistribution.ts) → lib/subhandlers/stats{handleStatsVersionCountDistribution} ← —
+- `/api/v1/users/[userId]/tickets/recommend` (pages/api/v1/users/[userId]/tickets/recommend.ts) → lib/subhandlers/tickets{handleTicketRecommendGet,handleTicketRecommendPost} ← —
+- `/api/v1/users/[userId]/timeline` (pages/api/v1/users/[userId]/timeline.ts) → lib/subhandlers/timeline{handleTimeline} ← —
+- `/api/v2/announcements` (pages/api/v2/announcements/index.ts) → lib/subhandlers/announcements{handleListAnnouncements} ← `hooks/announcements/useAnnouncements.ts`
+- `/api/v2/announcements/read` (pages/api/v2/announcements/read.ts) → lib/subhandlers/announcements{handleMarkAnnouncementsRead} ← `services/swr/announcements/markRead.ts`
+- `/api/v2/apiKey` (pages/api/v2/apiKey.ts) → lib/subhandlers/auth{handleGetApiKey,handleRegenerateApiKey} ← `hooks/users/useAPIKey.ts`
+- `/api/v2/auth/linked-accounts/[providerId]` (pages/api/v2/auth/linked-accounts/[providerId].ts) → lib/subhandlers/auth{handleUnlinkProvider} ← —
+- `/api/v2/auth/linked-accounts/email` (pages/api/v2/auth/linked-accounts/email.ts) → lib/subhandlers/auth{handleRequestEmailLink} ← —
+- `/api/v2/auth/linked-accounts` (pages/api/v2/auth/linked-accounts/index.ts) → lib/subhandlers/auth{handleListLinkedAccounts} ← `hooks/auth/useLinkedAccounts.ts`
+- `/api/v2/auth/magic-link` (pages/api/v2/auth/magic-link.ts) → lib/subhandlers/auth{handleSendMagicLink} ← —
+- `/api/v2/bpi/calc` (pages/api/v2/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
+- `/api/v2/follow-requests/[targetUserId]` (pages/api/v2/follow-requests/[targetUserId].ts) → lib/subhandlers/auth{handleWithdrawFollowRequest} ← `components/partials/features/Invite/FollowInvite/index.tsx`
+- `/api/v2/follow-requests` (pages/api/v2/follow-requests/index.ts) → lib/subhandlers/auth{handleSubmitFollowRequest} ← `components/partials/features/Invite/FollowInvite/index.tsx`
+- `/api/v2/invite/[token]` (pages/api/v2/invite/[token].ts) → lib/subhandlers/auth{handleResolveInvite} ← `pages/invite/[token].tsx`
+- `/api/v2/me` (pages/api/v2/me.ts) → lib/subhandlers/profile{getMe} ← `contexts/users/UserContext.tsx`
+- `/api/v2/new-bpi/players` (pages/api/v2/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← `hooks/newBpi/usePlayersList.ts`
+- `/api/v2/oauthClient` (pages/api/v2/oauthClient.ts) → lib/subhandlers/auth{handleGetOauthClient,handleUpsertOauthClient,handleDeleteOauthClient} ← `hooks/users/useOAuthClient.ts`
+- `/api/v2/site/arena/official` (pages/api/v2/site/arena/official.ts) → lib/subhandlers/site{handleOfficialArena} ← `hooks/siteStats/useOfficialArena.ts`
+- `/api/v2/site/ogp-sample` (pages/api/v2/site/ogp-sample.ts) → lib/subhandlers/stats{generateSampleMonthlyReviewOgpImage} ← —
+- `/api/v2/site/songs/popular` (pages/api/v2/site/songs/popular.ts) → lib/subhandlers/site{handleSongPopulation} ← `hooks/siteStats/useSongPopulation.ts`
+- `/api/v2/site/stats` (pages/api/v2/site/stats.ts) → lib/subhandlers/site{handleSiteStats} ← `hooks/siteStats/useSiteStats.ts`
+- `/api/v2/songs/[songId]/arena-averages` (pages/api/v2/songs/[songId]/arena-averages.ts) → lib/subhandlers/songs{handleSongArenaAverages} ← `hooks/metrics/useArenaAveragesForSong.ts`
+- `/api/v2/songs/[songId]/elements` (pages/api/v2/songs/[songId]/elements.ts) → lib/subhandlers/songs{handleSongElements} ← `hooks/songs/useSongElements.ts`
+- `/api/v2/songs/[songId]` (pages/api/v2/songs/[songId]/index.ts) → lib/subhandlers/songs{handleSongById} ← `hooks/songs/useSongDetail.ts`
+- `/api/v2/songs/[songId]/notes/[noteId]` (pages/api/v2/songs/[songId]/notes/[noteId]/index.ts) → lib/subhandlers/songs{handleUpdateSongNote,handleDeleteSongNote} ← —
+- `/api/v2/songs/[songId]/notes/[noteId]/upvote` (pages/api/v2/songs/[songId]/notes/[noteId]/upvote.ts) → lib/subhandlers/songs{handleSongNoteUpvote} ← —
+- `/api/v2/songs/[songId]/notes` (pages/api/v2/songs/[songId]/notes/index.ts) → lib/subhandlers/songs{handleSongNotesList,handleCreateSongNote} ← `hooks/songs/useSongNotes.ts`
+- `/api/v2/songs/[songId]/patterns/[pattern]/vote` (pages/api/v2/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← `hooks/songs/useSongPatterns.ts`
+- `/api/v2/songs/[songId]/patterns` (pages/api/v2/songs/[songId]/patterns/index.ts) → lib/subhandlers/songs{handleSongPatternsList} ← `hooks/songs/useSongPatterns.ts`
+- `/api/v2/songs/[songId]/patterns/options` (pages/api/v2/songs/[songId]/patterns/options/index.ts) → lib/subhandlers/songs{handleSongPlayOptions} ← `hooks/songs/useSongPlayOptions.ts`
+- `/api/v2/songs/[songId]/patterns/options/vote` (pages/api/v2/songs/[songId]/patterns/options/vote.ts) → lib/subhandlers/songs{handleSongPlayOptionVote} ← —
+- `/api/v2/songs/[songId]/patterns/search` (pages/api/v2/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← —
+- `/api/v2/songs/[songId]/ranking` (pages/api/v2/songs/[songId]/ranking.ts) → lib/subhandlers/songs{handleSongRanking} ← `hooks/songs/useSongRanking.ts`
+- `/api/v2/songs/[songId]/similar-groups` (pages/api/v2/songs/[songId]/similar-groups.ts) → lib/subhandlers/songs{handleSongSimilarGroups} ← `hooks/songs/useSimilarSongs.ts`
+- `/api/v2/songs/[songId]/similar` (pages/api/v2/songs/[songId]/similar.ts) → lib/subhandlers/songs{handleSongSimilar} ← `hooks/songs/useSimilarSongs.ts`
+- `/api/v2/songs` (pages/api/v2/songs/index.ts) → lib/subhandlers/songs{handleSongsList} ← `hooks/songs/useSongList.ts`
+- `/api/v2/songs/master` (pages/api/v2/songs/master.ts) → lib/subhandlers/songs{handleAllSongsMaster} ← —
+- `/api/v2/songs/notes/recent` (pages/api/v2/songs/notes/recent.ts) → lib/subhandlers/songs{handleRecentSongNotes} ← `hooks/songs/useRecentNotes.ts`
+- `/api/v2/songs/practice` (pages/api/v2/songs/practice.ts) → lib/subhandlers/songs{handlePracticeSongs} ← `hooks/songs/usePracticeSongs.ts`
+- `/api/v2/songs/search` (pages/api/v2/songs/search.ts) → lib/subhandlers/songs{handleSongSearch} ← `hooks/songs/useSongSearch.ts`
+- `/api/v2/supporters` (pages/api/v2/supporters.ts) → lib/subhandlers/site{handleSupporters} ← `hooks/users/useSupporters.ts`
+- `/api/v2/token` (pages/api/v2/token.ts) → lib/subhandlers/auth{handleTokenExchange} ← —
+- `/api/v2/usernames/[username]/availability` (pages/api/v2/usernames/[username]/availability.ts) → lib/subhandlers/auth{handleUsernameAvailability} ← `services/swr/profile/editProfile.ts`
+- `/api/v2/users/[userId]/account` (pages/api/v2/users/[userId]/account.ts) → lib/subhandlers/profile{deleteAccount} ← `services/swr/profile/accountDeletion.ts`
+- `/api/v2/users/[userId]/all-scores/[songId]/history` (pages/api/v2/users/[userId]/all-scores/[songId]/history.ts) → lib/subhandlers/allScores{handleAllScoresHistory} ← `hooks/allScores/useAllScoresHistory.ts`
+- `/api/v2/users/[userId]/all-scores/[songId]/ranking` (pages/api/v2/users/[userId]/all-scores/[songId]/ranking.ts) → lib/subhandlers/allScores{handleAllSongRanking} ← `hooks/allScores/useAllSongRanking.ts`
+- `/api/v2/users/[userId]/all-scores/[songId]/rivals` (pages/api/v2/users/[userId]/all-scores/[songId]/rivals.ts) → lib/subhandlers/allScores{handleAllSongRivals} ← `hooks/allScores/useAllSongRivalScores.ts`
+- `/api/v2/users/[userId]/all-scores/list` (pages/api/v2/users/[userId]/all-scores/list.ts) → lib/subhandlers/allScores{handleAllScoresList} ← `hooks/allScores/useAllScores.ts`
+- `/api/v2/users/[userId]/all-scores/self-version` (pages/api/v2/users/[userId]/all-scores/self-version.ts) → lib/subhandlers/allScores{handleAllScoresSelfVersion} ← `hooks/allScores/useAllScoresCompare.ts`
+- `/api/v2/users/[userId]/all-scores/unplayed` (pages/api/v2/users/[userId]/all-scores/unplayed.ts) → lib/subhandlers/allScores{handleAllScoresUnplayed} ← `hooks/allScores/useAllUnplayedScores.ts`
+- `/api/v2/users/[userId]/analytics/bpi-optimizer` (pages/api/v2/users/[userId]/analytics/bpi-optimizer.ts) → lib/subhandlers/bpiOptimizer{handleBpiOptimizer} ← `hooks/analytics/useBpiOptimizer.ts`
+- `/api/v2/users/[userId]/analytics/bpi-optimizer/custom-preview` (pages/api/v2/users/[userId]/analytics/bpi-optimizer/custom-preview.ts) → lib/subhandlers/bpiOptimizer{handleCustomGoalPreview} ← `services/swr/analytics/customGoalPreview.ts`
+- `/api/v2/users/[userId]/analytics/bpi-optimizer/dataset` (pages/api/v2/users/[userId]/analytics/bpi-optimizer/dataset.ts) → lib/subhandlers/bpiOptimizer{handleBpiOptimizerDataset} ← `services/swr/analytics/dataset.ts`
+- `/api/v2/users/[userId]/analytics/bpi-optimizer/import/[reportId]` (pages/api/v2/users/[userId]/analytics/bpi-optimizer/import/[reportId].ts) → lib/subhandlers/bpiOptimizer{handleImportOptimizeMemo} ← `services/swr/analytics/importOptimizeMemo.ts`
+- `/api/v2/users/[userId]/analytics/bpi-optimizer/song-contribution` (pages/api/v2/users/[userId]/analytics/bpi-optimizer/song-contribution.ts) → lib/subhandlers/bpiOptimizer{handleSongContribution} ← `services/swr/analytics/songContribution.ts`
+- `/api/v2/users/[userId]/batches` (pages/api/v2/users/[userId]/batches.ts) → lib/subhandlers/batches{handleBatchesList} ← `hooks/batches/useBatchesList.ts`
+- `/api/v2/users/[userId]/batches/[batchId]` (pages/api/v2/users/[userId]/batches/[batchId].ts) → lib/subhandlers/batches{handleBatchDetail,handleBatchDelete} ← `hooks/batches/useBatchDetail.ts`, `services/swr/batches/batchDelete.ts`
+- `/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs` (pages/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs.ts) → lib/subhandlers/batches{handleBatchRadarGrowthSongs} ← `hooks/batches/useBatchRadarGrowthSongs.ts`
+- `/api/v2/users/[userId]/batches/[batchId]/radar-growth` (pages/api/v2/users/[userId]/batches/[batchId]/radar-growth.ts) → lib/subhandlers/batches{handleBatchRadarGrowth} ← `hooks/batches/useBatchRadarGrowth.ts`
+- `/api/v2/users/[userId]/batches/[batchId]/scores` (pages/api/v2/users/[userId]/batches/[batchId]/scores.ts) → lib/subhandlers/batches{handleBatchScores} ← `hooks/batches/useBatchDetail.ts`
+- `/api/v2/users/[userId]/batches/version-summary` (pages/api/v2/users/[userId]/batches/version-summary.ts) → lib/subhandlers/batches{handleVersionSummary} ← `hooks/batches/useVersionSummary.ts`
+- `/api/v2/users/[userId]/dashboard-ranking-tabs` (pages/api/v2/users/[userId]/dashboard-ranking-tabs/index.ts) → lib/subhandlers/savedComparisons{handleRankingTabsGet,handleRankingTabsPut} ← `services/swr/savedComparisons/index.ts`
+- `/api/v2/users/[userId]/follow-invite` (pages/api/v2/users/[userId]/follow-invite.ts) → lib/subhandlers/follows{handleGetInviteToken,handleRegenerateInvite} ← `hooks/users/useFollowInvite.ts`
+- `/api/v2/users/[userId]/follow-lists/[listId]` (pages/api/v2/users/[userId]/follow-lists/[listId].ts) → lib/subhandlers/follows{handleUpdateFollowList,handleDeleteFollowList} ← `hooks/users/useFollowLists.ts`
+- `/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId]` (pages/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId].ts) → lib/subhandlers/follows{handleAddListMember,handleRemoveListMember} ← `hooks/users/useFollowingWithLists.ts`
+- `/api/v2/users/[userId]/follow-lists/following` (pages/api/v2/users/[userId]/follow-lists/following.ts) → lib/subhandlers/follows{handleFollowListsFollowing} ← `hooks/users/useFollowingWithLists.ts`
+- `/api/v2/users/[userId]/follow-lists` (pages/api/v2/users/[userId]/follow-lists/index.ts) → lib/subhandlers/follows{handleFollowListsList,handleCreateFollowList} ← `hooks/users/followListsCache.ts`, `hooks/users/useFollowLists.ts`
+- `/api/v2/users/[userId]/follow-requests/[requestId]` (pages/api/v2/users/[userId]/follow-requests/[requestId].ts) → lib/subhandlers/follows{handleApproveFollowRequest,handleRejectFollowRequest} ← `hooks/users/useFollowRequests.ts`
+- `/api/v2/users/[userId]/follow-requests` (pages/api/v2/users/[userId]/follow-requests/index.ts) → lib/subhandlers/follows{handleFollowRequestsList} ← `hooks/users/useFollowRequests.ts`
+- `/api/v2/users/[userId]/followers/[followerId]` (pages/api/v2/users/[userId]/followers/[followerId].ts) → lib/subhandlers/follows{handleRemoveFollower,handleApproveLegacyFollower} ← `hooks/users/useFollowRequests.ts`, `hooks/users/useForceUnfollow.ts`
+- `/api/v2/users/[userId]/follows` (pages/api/v2/users/[userId]/follows.ts) → lib/subhandlers/follows{handleFollowsList,handleFollow,handleUnfollow} ← `hooks/users/useFollowList.ts`, `services/swr/follows/requestFollowUser.ts`
+- `/api/v2/users/[userId]/gallery/[imageId]` (pages/api/v2/users/[userId]/gallery/[imageId].ts) → lib/subhandlers/gallery{completeGalleryUpload,deleteGalleryImage} ← —
+- `/api/v2/users/[userId]/gallery` (pages/api/v2/users/[userId]/gallery/index.ts) → lib/subhandlers/gallery{createGalleryUpload,listGallery} ← `hooks/users/profileCache.ts`, `services/swr/gallery/index.ts`
+- `/api/v2/users/[userId]/iidx-tower` (pages/api/v2/users/[userId]/iidx-tower.ts) → lib/subhandlers/iidxTower{handleIidxTowerGet,handleIidxTowerPost} ← `hooks/iidxTower/useIidxTower.ts`, `services/swr/iidxTower/submitTowerImport.ts`
+- `/api/v2/users/[userId]/notifications` (pages/api/v2/users/[userId]/notifications.ts) → lib/subhandlers/notifications{getNotifications,markNotificationsRead} ← `hooks/users/useNotifications.ts`, `services/swr/notifications/markNotificationsRead.ts`
+- `/api/v2/users/[userId]/notifications/count` (pages/api/v2/users/[userId]/notifications/count.ts) → lib/subhandlers/notifications{getUnreadCount} ← `hooks/users/useNotifications.ts`
+- `/api/v2/users/[userId]/optimizeMemo/[memoId]` (pages/api/v2/users/[userId]/optimizeMemo/[memoId].ts) → lib/subhandlers/bpiOptimizer{handleDeleteOptimizeMemo,handleUpdateOptimizeMemo} ← —
+- `/api/v2/users/[userId]/optimizeMemo` (pages/api/v2/users/[userId]/optimizeMemo/index.ts) → lib/subhandlers/bpiOptimizer{handleOptimizeMemoList,handleCreateOptimizeMemo} ← `hooks/analytics/useOptimizeMemo.ts`
+- `/api/v2/users/[userId]/profile` (pages/api/v2/users/[userId]/profile.ts) → lib/subhandlers/profile{createProfile,getProfile,updateProfile} ← `components/partials/modal/RivalComparison/index.tsx`, `hooks/social/useRivalComparison.ts`, `hooks/users/profileCache.ts`, `hooks/users/useProfile.ts`, `services/swr/profile/editProfile.ts`
+- `/api/v2/users/[userId]/ranking/global` (pages/api/v2/users/[userId]/ranking/global.ts) → lib/subhandlers/ranking{handleGlobalRanking} ← `hooks/stats/useGlobalRanking.ts`
+- `/api/v2/users/[userId]/ranking/song/[songId]` (pages/api/v2/users/[userId]/ranking/song/[songId].ts) → lib/subhandlers/ranking{handleRankingSongById} ← `hooks/stats/useSongRanking.ts`
+- `/api/v2/users/[userId]/ranking/songs` (pages/api/v2/users/[userId]/ranking/songs.ts) → lib/subhandlers/ranking{handleUserSongRankings} ← `hooks/stats/useUserSongRankings.ts`
+- `/api/v2/users/[userId]/ranking/top-rankers` (pages/api/v2/users/[userId]/ranking/top-rankers.ts) → lib/subhandlers/ranking{handleTopRankersRanking} ← `hooks/stats/useTopRankersRanking.ts`
+- `/api/v2/users/[userId]/ranking/tower` (pages/api/v2/users/[userId]/ranking/tower.ts) → lib/subhandlers/ranking{handleTowerRanking} ← `hooks/stats/useIidxTowerRanking.ts`
+- `/api/v2/users/[userId]/rivals/[rivalId]/scores` (pages/api/v2/users/[userId]/rivals/[rivalId]/scores.ts) → lib/subhandlers/rivals{handleRivalScores} ← `hooks/analytics/useAnalyticsComparison.ts`, `hooks/social/useRivalAllScores.ts`
+- `/api/v2/users/[userId]/rivals/[rivalId]/scores/[songId]` (pages/api/v2/users/[userId]/rivals/[rivalId]/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalScoreDetail} ← —
+- `/api/v2/users/[userId]/rivals/[rivalId]/win-loss-history` (pages/api/v2/users/[userId]/rivals/[rivalId]/win-loss-history.ts) → lib/subhandlers/rivals{handleRivalWinLossHistory} ← `hooks/social/useWinLossHistory.ts`
+- `/api/v2/users/[userId]/rivals/following/avg-scores` (pages/api/v2/users/[userId]/rivals/following/avg-scores.ts) → lib/subhandlers/rivals{handleRivalFollowingAvgScores} ← `hooks/analytics/useComparisonSources.ts`, `hooks/metrics/useRivalScoresForSong.ts`
+- `/api/v2/users/[userId]/rivals/following/list` (pages/api/v2/users/[userId]/rivals/following/list.ts) → lib/subhandlers/rivals{handleRivalFollowingList} ← `hooks/social/useRivalFollowingList.ts`
+- `/api/v2/users/[userId]/rivals/following/monthly-review-summary` (pages/api/v2/users/[userId]/rivals/following/monthly-review-summary.ts) → lib/subhandlers/rivals{handleRivalMonthlyReviewSummary} ← `hooks/social/useRivalMonthlyReviewSummary.ts`
+- `/api/v2/users/[userId]/rivals/following/scores` (pages/api/v2/users/[userId]/rivals/following/scores.ts) → lib/subhandlers/rivals{handleRivalFollowingScoresList} ← `hooks/stats/dashboardRankingCache.ts`, `hooks/stats/useRivalNearLose.ts`
+- `/api/v2/users/[userId]/rivals/following/scores/[songId]` (pages/api/v2/users/[userId]/rivals/following/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalFollowingScoresForSong} ← `hooks/social/useRivalScores.ts`
+- `/api/v2/users/[userId]/rivals/following/summary` (pages/api/v2/users/[userId]/rivals/following/summary.ts) → lib/subhandlers/rivals{handleRivalFollowingSummary} ← `hooks/social/useRivalSummary.ts`
+- `/api/v2/users/[userId]/rivals/following/top-scores` (pages/api/v2/users/[userId]/rivals/following/top-scores.ts) → lib/subhandlers/rivals{handleRivalFollowingTopScores} ← `hooks/analytics/useComparisonSources.ts`, `hooks/metrics/useRivalScoresForSong.ts`
+- `/api/v2/users/[userId]/rivals/suggestions` (pages/api/v2/users/[userId]/rivals/suggestions.ts) → lib/subhandlers/rivals{handleRivalSuggestions} ← `hooks/users/useUserList.ts`
+- `/api/v2/users/[userId]/saved-comparisons/[id]` (pages/api/v2/users/[userId]/saved-comparisons/[id].ts) → lib/subhandlers/savedComparisons{handleUpdateSavedComparison,handleDeleteSavedComparison} ← —
+- `/api/v2/users/[userId]/saved-comparisons` (pages/api/v2/users/[userId]/saved-comparisons/index.ts) → lib/subhandlers/savedComparisons{handleSavedComparisonsList,handleCreateSavedComparison} ← `services/swr/savedComparisons/index.ts`
+- `/api/v2/users/[userId]/scores` (pages/api/v2/users/[userId]/scores.ts) → lib/subhandlers/scores{handleScoresList} ← `hooks/analytics/useAnalyticsComparison.ts`, `hooks/table/useUserScores.ts`, `services/swr/scores/dataExport.ts`
+- `/api/v2/users/[userId]/scores/[songId]/history` (pages/api/v2/users/[userId]/scores/[songId]/history.ts) → lib/subhandlers/scores{handleScoreHistory} ← `hooks/scores/useScoreLogs.ts`
+- `/api/v2/users/[userId]/scores/best-ever` (pages/api/v2/users/[userId]/scores/best-ever.ts) → lib/subhandlers/scores{handleBestEver} ← `hooks/analytics/useAnalyticsComparison.ts`
+- `/api/v2/users/[userId]/scores/bulk` (pages/api/v2/users/[userId]/scores/bulk.ts) → lib/subhandlers/scores{handleScoresBulk} ← `services/swr/batches/batchImport.ts`
+- `/api/v2/users/[userId]/scores/manual` (pages/api/v2/users/[userId]/scores/manual.ts) → lib/subhandlers/scores{handleScoreManualUpdate} ← `services/swr/scores/manualUpdate.ts`
+- `/api/v2/users/[userId]/scores/self-version` (pages/api/v2/users/[userId]/scores/self-version.ts) → lib/subhandlers/scores{handleSelfVersion} ← `hooks/analytics/useAnalyticsComparison.ts`, `hooks/table/useCompareScores.ts`
+- `/api/v2/users/[userId]/scores/transfer` (pages/api/v2/users/[userId]/scores/transfer.ts) → lib/subhandlers/scores{handleScoresTransfer} ← `components/partials/features/Settings/Transfer/index.tsx`
+- `/api/v2/users/[userId]/scores/unplayed` (pages/api/v2/users/[userId]/scores/unplayed.ts) → lib/subhandlers/scores{handleUnplayed} ← `hooks/table/useUnplayedScores.ts`
+- `/api/v2/users/[userId]/scores/use-option` (pages/api/v2/users/[userId]/scores/use-option.ts) → lib/subhandlers/scores{handleScoreUseOption} ← `services/swr/scores/useOption.ts`
+- `/api/v2/users/[userId]/scores/versions` (pages/api/v2/users/[userId]/scores/versions.ts) → lib/subhandlers/scores{handleScoredVersions} ← `hooks/scores/useScoredVersions.ts`
+- `/api/v2/users/[userId]/songs/[songId]/ranking` (pages/api/v2/users/[userId]/songs/[songId]/ranking.ts) → lib/subhandlers/userSongs{handleUserSongRanking} ← —
+- `/api/v2/users/[userId]/songs/[songId]/similar` (pages/api/v2/users/[userId]/songs/[songId]/similar.ts) → lib/subhandlers/userSongs{handleUserSongSimilar} ← —
+- `/api/v2/users/[userId]/songs` (pages/api/v2/users/[userId]/songs/index.ts) → lib/subhandlers/userSongs{handleSongList} ← `hooks/songs/useSongList.ts`
+- `/api/v2/users/[userId]/stats/aaaDifficulty` (pages/api/v2/users/[userId]/stats/aaaDifficulty.ts) → lib/subhandlers/stats{handleStatsAaaDifficulty} ← `hooks/metrics/useAAATable.ts`, `hooks/stats/useStatsData.ts`
+- `/api/v2/users/[userId]/stats/activeDates` (pages/api/v2/users/[userId]/stats/activeDates.ts) → lib/subhandlers/stats{handleStatsActiveDates} ← `hooks/stats/useCurrentTotalBpi.ts`
+- `/api/v2/users/[userId]/stats/activity` (pages/api/v2/users/[userId]/stats/activity.ts) → lib/subhandlers/stats{handleStatsActivity} ← —
+- `/api/v2/users/[userId]/stats/areaRank` (pages/api/v2/users/[userId]/stats/areaRank.ts) → lib/subhandlers/stats{handleStatsAreaRank} ← —
+- `/api/v2/users/[userId]/stats/arenaHistory` (pages/api/v2/users/[userId]/stats/arenaHistory.ts) → lib/subhandlers/stats{handleStatsArenaHistory} ← `hooks/arena/useOfficialArenaHistory.ts`
+- `/api/v2/users/[userId]/stats/available-periods` (pages/api/v2/users/[userId]/stats/available-periods.ts) → lib/subhandlers/stats{handleStatsAvailablePeriods} ← `hooks/stats/useAvailablePeriods.ts`
+- `/api/v2/users/[userId]/stats/bpiBoxStats` (pages/api/v2/users/[userId]/stats/bpiBoxStats.ts) → lib/subhandlers/stats{handleStatsBpiBoxStats} ← —
+- `/api/v2/users/[userId]/stats/bpmBpiDistribution` (pages/api/v2/users/[userId]/stats/bpmBpiDistribution.ts) → lib/subhandlers/stats{handleStatsBpmBpiDistribution} ← —
+- `/api/v2/users/[userId]/stats/djRankDistribution` (pages/api/v2/users/[userId]/stats/djRankDistribution.ts) → lib/subhandlers/stats{handleStatsDjRankDistribution} ← —
+- `/api/v2/users/[userId]/stats/element-ranking` (pages/api/v2/users/[userId]/stats/element-ranking.ts) → lib/subhandlers/stats{handleStatsElementRanking} ← `hooks/stats/useElementRanking.ts`
+- `/api/v2/users/[userId]/stats/elements` (pages/api/v2/users/[userId]/stats/elements.ts) → lib/subhandlers/stats{handleStatsElements} ← `hooks/stats/useElementTendency.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/activity` (pages/api/v2/users/[userId]/stats/monthly-review/activity.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewActivity} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewActivity.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/arena` (pages/api/v2/users/[userId]/stats/monthly-review/arena.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewArena} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewArena.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/bpi` (pages/api/v2/users/[userId]/stats/monthly-review/bpi.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewBpi} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewBpi.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/monthly-summary` (pages/api/v2/users/[userId]/stats/monthly-review/monthly-summary.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewMonthlySummary} ← `hooks/stats/useMonthlyReviewMonthlySummary.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/ogp` (pages/api/v2/users/[userId]/stats/monthly-review/ogp.ts) → lib/subhandlers/stats{generateMonthlyReviewOgpImage} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← —
+- `/api/v2/users/[userId]/stats/monthly-review/radar-growth` (pages/api/v2/users/[userId]/stats/monthly-review/radar-growth.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewRadarGrowth} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewRadarGrowth.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/rivals` (pages/api/v2/users/[userId]/stats/monthly-review/rivals.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewRivals} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewRivals.ts`
+- `/api/v2/users/[userId]/stats/monthly-review/top-songs` (pages/api/v2/users/[userId]/stats/monthly-review/top-songs.ts) → lib/subhandlers/stats{handleStatsMonthlyReviewTopSongs} lib/subhandlers/stats/monthlyReviewV2/routeQuery{parseMonthlyReviewQuery} ← `hooks/stats/useMonthlyReviewTopSongs.ts`
+- `/api/v2/users/[userId]/stats/neighbor-recommended` (pages/api/v2/users/[userId]/stats/neighbor-recommended.ts) → lib/subhandlers/stats{handleStatsNeighborRecommended} ← `hooks/stats/dashboardRankingCache.ts`, `hooks/stats/useNeighborRecommended.ts`
+- `/api/v2/users/[userId]/stats/performance` (pages/api/v2/users/[userId]/stats/performance.ts) → lib/subhandlers/performance{handleStatsPerformance} ← `hooks/batches/usePerformance.ts`
+- `/api/v2/users/[userId]/stats/predicted-score` (pages/api/v2/users/[userId]/stats/predicted-score.ts) → lib/subhandlers/stats{handleStatsPredictedScore} ← `hooks/stats/usePredictedScore.ts`
+- `/api/v2/users/[userId]/stats/radar` (pages/api/v2/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← —
+- `/api/v2/users/[userId]/stats/recommended` (pages/api/v2/users/[userId]/stats/recommended.ts) → lib/subhandlers/stats{handleStatsRecommended} ← —
+- `/api/v2/users/[userId]/stats/scoreRateDistribution` (pages/api/v2/users/[userId]/stats/scoreRateDistribution.ts) → lib/subhandlers/stats{handleStatsScoreRateDistribution} ← —
+- `/api/v2/users/[userId]/stats/singleBPIDistribution` (pages/api/v2/users/[userId]/stats/singleBPIDistribution.ts) → lib/subhandlers/stats{handleStatsSingleBpiDistribution} ← —
+- `/api/v2/users/[userId]/stats/totalBPIhistory` (pages/api/v2/users/[userId]/stats/totalBPIhistory.ts) → lib/subhandlers/stats{handleStatsTotalBpiHistory} ← —
+- `/api/v2/users/[userId]/stats/totalBpi` (pages/api/v2/users/[userId]/stats/totalBpi.ts) → lib/subhandlers/stats{handleStatsTotalBpi} ← `hooks/stats/useCurrentTotalBpi.ts`
+- `/api/v2/users/[userId]/stats/versionCountDistribution` (pages/api/v2/users/[userId]/stats/versionCountDistribution.ts) → lib/subhandlers/stats{handleStatsVersionCountDistribution} ← —
+- `/api/v2/users/[userId]/tickets/recommend` (pages/api/v2/users/[userId]/tickets/recommend.ts) → lib/subhandlers/tickets{handleTicketRecommendGet,handleTicketRecommendPost} ← `hooks/tickets/useTicketSearch.ts`
+- `/api/v2/users/[userId]/timeline` (pages/api/v2/users/[userId]/timeline.ts) → lib/subhandlers/timeline{handleTimeline} ← `hooks/social/useTimeline.ts`
+- `/api/v2/users/[userId]/top-rankers/area-scores` (pages/api/v2/users/[userId]/top-rankers/area-scores.ts) → lib/subhandlers/topRankers{handleTopRankersAreaScores} ← `hooks/analytics/useComparisonSources.ts`
+- `/api/v2/users/[userId]/top-rankers` (pages/api/v2/users/[userId]/top-rankers/index.ts) → lib/subhandlers/topRankers{handleTopRankersList} ← `hooks/topRankers/useTopRankers.ts`
+- `/api/v2/users/[userId]/top-rankers/summary` (pages/api/v2/users/[userId]/top-rankers/summary.ts) → lib/subhandlers/topRankers{handleTopRankersSummary} ← `hooks/topRankers/useTopRankers.ts`
+- `/api/v2/users/[userId]/view-permissions/[followerId]` (pages/api/v2/users/[userId]/view-permissions/[followerId].ts) → lib/subhandlers/follows{handleRevokeViewPermission} ← `hooks/users/useViewPermissions.ts`
+- `/api/v2/users/[userId]/view-permissions` (pages/api/v2/users/[userId]/view-permissions/index.ts) → lib/subhandlers/follows{handleViewPermissionsList} ← `hooks/users/useViewPermissions.ts`
+
+## src/lib/db の公開関数と呼び出し元
+
+リポジトリオブジェクトはメソッド単位（`.method`）で呼び出し元を示す。
+
+### aggregates
+- `lib/db/aggregates/allScores/list.ts`
+  - `allScoresListRepo`
+    - `.getAllScoresList` ← `lib/subhandlers/allScores/list.ts`
+- `lib/db/aggregates/allScores/selfAndRivals.ts`
+  - `allScoresSelfRivalRepo`
+    - `.getAllSongRanking` ← `lib/subhandlers/allScores/ranking.ts`
+    - `.getRivalScoresForAllSong` ← `lib/subhandlers/allScores/rivals.ts`
+    - `.getSelfVersionScores` ← `lib/subhandlers/allScores/selfVersion.ts`
+- `lib/db/aggregates/allScores/unplayed.ts`
+  - `allScoresUnplayedRepo`
+    - `.getUnplayedAllSongs` ← `lib/subhandlers/allScores/unplayed.ts`
+- `lib/db/aggregates/bpiOptimizer/index.ts`
+  - `bpiOptimizerAggregateRepo`
+    - `.getAllSongsWithSelfBestScores` ← `lib/subhandlers/bpiOptimizer/dataset.ts`, `lib/subhandlers/bpiOptimizer/optimizer.ts`
+    - `.getAllSongsWithUserScores` ← `lib/subhandlers/bpiOptimizer/customPreview.ts`, `lib/subhandlers/bpiOptimizer/dataset.ts`, `lib/subhandlers/bpiOptimizer/importMemo.ts`, `lib/subhandlers/bpiOptimizer/optimizer.ts`, `lib/subhandlers/bpiOptimizer/songContribution.ts`
+- `lib/db/aggregates/elementRanking/index.ts`
+  - `elementRankingRepo`
+    - `.getAll` ← `lib/elementTendency/ranking.ts`
+    - `.getViewableRivalIds` ← `lib/elementTendency/ranking.ts`
+- `lib/db/aggregates/followAccess/index.ts`
+  - `followAccessAggregateRepo`
+    - `.countUnapprovedFollowers` ← `lib/db/aggregates/notifications/index.ts`
+    - `.hasApprovedFollowAccess` ← `lib/db/orchestrators/followRequestSubmission.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/auth/invite.ts`, `lib/subhandlers/savedComparisons/_shared.ts`, `middlewares/api/withApi.ts`, `middlewares/api/withApiOnProfile.ts`
+    - `.listApprovedFollowers` ← `lib/subhandlers/follows/viewPermissions.ts`
+    - `.listUnapprovedFollowers` ← `lib/subhandlers/follows/followRequestsList.ts`
+- `lib/db/aggregates/followList/index.ts`
+  - `followListAggregateRepo`
+    - `.getFollowList` ← `lib/mcp/tools/getMyFollows.ts`, `lib/subhandlers/follows/follows.ts`
+    - `.getPublicFollowingUsers` ← `lib/subhandlers/rivals/followingList.ts`, `lib/subhandlers/rivals/monthlyReviewSummary.ts`
+- `lib/db/aggregates/followLists/index.ts`
+  - `followListsAggregateRepo`
+    - `.getFollowingWithListMembership` ← `lib/subhandlers/follows/followListsFollowing.ts`
+    - `.getListsWithMemberCount` ← `lib/subhandlers/follows/followLists.ts`
+- `lib/db/aggregates/followRequests/index.ts`
+  - `followRequestsAggregateRepo`
+    - `.listPendingForTarget` ← `lib/subhandlers/follows/followRequestsList.ts`
+- `lib/db/aggregates/iidxTower/index.ts`
+  - `iidxTowerAggregateRepo`
+    - `.getTowerRanking` ← `lib/subhandlers/ranking/tower.ts`
+- `lib/db/aggregates/metrics/index.ts`
+  - `metricsRepo`
+    - `.getAllSongs` ← `lib/cron/metrics/index.ts`
+    - `.getArenaAverageScores` ← `lib/cron/metrics/index.ts`
+    - `.getArenaAverageScoresFromScores` ← `lib/cron/metrics/index.ts`
+    - `.getSongDefs` ← `lib/cron/metrics/index.ts`
+- `lib/db/aggregates/monthly-review/activity.ts`
+  - `monthlyActivityRepo`
+    - `.getArenaVersionHistory` ← `lib/subhandlers/stats/monthlyReviewV2/arena.ts`, `lib/subhandlers/stats/monthlyReviewV2/ogp.tsx`
+    - `.getAvailableMonths` ← `lib/subhandlers/stats/availablePeriods.ts`, `lib/subhandlers/stats/monthlyReviewV2/monthlySummary.ts`
+    - `.getMonthlyActivityBreakdownByLastPlayed` ← `lib/subhandlers/stats/monthlyReviewV2/activity.ts`
+    - `.getMonthlyArenaStats` ← `lib/subhandlers/stats/monthlyReviewV2/arena.ts`, `lib/subhandlers/stats/monthlyReviewV2/ogp.tsx`
+    - `.getMonthlyDailyTowerData` ← `lib/subhandlers/stats/monthlyReviewV2/activity.ts`
+    - `.getMonthlyScoreBatches` ← `lib/subhandlers/stats/monthlyReviewV2/scores.ts`
+    - `.getMonthlyTowerRanking` ← `lib/subhandlers/stats/monthlyReviewV2/activity.ts`
+    - `.getMonthlyTowerStats` ← `lib/subhandlers/stats/monthlyReviewV2/activity.ts`
+- `lib/db/aggregates/monthly-review/bpiState.ts`
+  - `monthlyBpiStateRepo`
+    - `.getAllL12SongMeta` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+    - `.getComparisonVersionScores` ← `lib/subhandlers/stats/monthlyReviewV2/scores.ts`
+    - `.getInMonthScoreHistoryForUsers` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+    - `.getPreMonthBpiStateForUsers` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+    - `.getPreMonthScoresByLastPlayed` ← `lib/subhandlers/stats/monthlyReviewV2/scores.ts`
+    - `.getScoresForBatches` ← `lib/subhandlers/stats/monthlyReviewV2/scores.ts`
+    - `.getVersionBpiStateForUsers` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+- `lib/db/aggregates/monthly-review/dates.ts`
+  - `jstDayStart` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/db/aggregates/monthly-review/bpiState.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/subhandlers/performance/performance.ts`
+  - `jstDayEnd` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/db/aggregates/monthly-review/bpiState.ts`, `lib/subhandlers/performance/performance.ts`
+- `lib/db/aggregates/monthly-review/l1112.ts`
+  - `monthlyL1112Repo`
+    - `.getRivalsCurrentScoresForSongs` ← `lib/subhandlers/stats/monthlyReviewV2/rivals.ts`
+    - `.getUserCurrentL1112Scores` ← `lib/subhandlers/stats/monthlyReviewV2/rivals.ts`
+    - `.getUserPreMonthL1112Scores` ← `lib/subhandlers/stats/monthlyReviewV2/rivals.ts`
+- `lib/db/aggregates/newBpiPlayers/index.ts`
+  - `newBpiPlayersAggregateRepo`
+    - `.getPage` ← `lib/subhandlers/newBpiPlayers/index.ts`
+- `lib/db/aggregates/notifications/index.ts`
+  - `notificationsAggregateRepo`
+    - `.getNotifications` ← `lib/subhandlers/notifications/notifications.ts`
+    - `.getUnreadCount` ← `lib/subhandlers/notifications/count.ts`
+- `lib/db/aggregates/performance/index.ts`
+  - `performanceRepo`
+    - `.getLevel12BpisInRange` ← `lib/subhandlers/performance/performance.ts`
+    - `.getPlaysInRange` ← `lib/subhandlers/performance/performance.ts`
+- `lib/db/aggregates/rivalScores/aggregate.ts`
+  - `rivalAggregateRepo`
+    - `.getFollowedScoresForSong` ← `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/rivals/followingScoreForSong.ts`
+    - `.getRivalAvgScores` ← `lib/subhandlers/rivals/followingAvgScores.ts`
+    - `.getRivalLatestScoresBySong` ← `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/detail.ts`
+    - `.getRivalTopScores` ← `lib/subhandlers/rivals/followingTopScores.ts`
+- `lib/db/aggregates/rivalScores/feed.ts`
+  - `socialTimelineRepo`
+    - `.getFollowedTimeline` ← `lib/subhandlers/timeline/index.ts`
+    - `.getViewerScoresForSongs` ← `lib/subhandlers/timeline/index.ts`
+- `lib/db/aggregates/rivalScores/followedWinLoss.ts`
+  - `socialFollowedWinLossRepo`
+    - `.getFollowedWinLossSummary` ← `lib/subhandlers/rivals/followingSummary.ts`
+- `lib/db/aggregates/rivalScores/overtaken.ts`
+  - `rivalOvertakenRepo`
+    - `.getOvertakenRivals` ← `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/detail.ts`
+- `lib/db/aggregates/rivalScores/pairwise.ts`
+  - `rivalPairwiseRepo`
+    - `.getRivalComparisonScores` ← `lib/subhandlers/rivals/rivalScoreDetail.ts`, `lib/subhandlers/rivals/rivalScores.ts`
+    - `.getScoreComparisonList` ← `lib/mcp/tools/getMyDashboard.ts`, `lib/subhandlers/rivals/followingScoresList.ts`
+- `lib/db/aggregates/rivalScores/winLoss.ts`
+  - `socialWinLossRepo`
+    - `.getUserRadar` ← `lib/subhandlers/profile/profile.ts`
+    - `.getWinLossHistory` ← `lib/subhandlers/rivals/winLossHistory.ts`
+    - `.getWinLossStats` ← `lib/subhandlers/profile/profile.ts`
+- `lib/db/aggregates/scoreTimeline/index.ts`
+  - `scoreTimelineRepo`
+    - `.getTimelineByBatches` ← `lib/subhandlers/batches/list.ts`
+- `lib/db/aggregates/siteStats/activityDistribution.ts`
+  - `siteStatsActivityDistributionRepo`
+    - `.getHourlyDistribution` ← `lib/cron/metrics/info.ts`
+    - `.getWeekdayDistribution` ← `lib/cron/metrics/info.ts`
+- `lib/db/aggregates/siteStats/distribution.ts`
+  - `siteStatsDistributionRepo`
+    - `.getAreaDistributionByVersion` ← `lib/cron/metrics/info.ts`
+    - `.getArenaRankDistributionByVersion` ← `lib/cron/metrics/info.ts`
+    - `.getTotalBpiHistogramByVersion` ← `lib/cron/metrics/info.ts`
+    - `.getTotalBpiStatsByVersion` ← `lib/cron/metrics/info.ts`
+    - `.getVersionScoreDistribution` ← `lib/cron/metrics/info.ts`
+- `lib/db/aggregates/siteStats/overview.ts`
+  - `siteStatsOverviewRepo`
+    - `.getDailyRegistrations` ← `lib/cron/metrics/info.ts`
+    - `.getSummary` ← `lib/cron/metrics/info.ts`
+- `lib/db/aggregates/siteStats/songPopulation.ts`
+  - `siteStatsSongPopulationRepo`
+    - `.getSongPopulationPage` ← `lib/cron/metrics/info.ts`
+    - `.getSongPopulationTotal` ← `lib/cron/metrics/info.ts`
+- `lib/db/aggregates/songElements/index.ts`
+  - `songElementsRepo`
+    - `.getElements` ← `lib/mcp/tools/analyzeChart.ts`, `lib/subhandlers/songs/_shared.ts`, `lib/subhandlers/songs/elements.ts`
+    - `.getPracticeSongs` ← `lib/songElements/practice.ts`
+- `lib/db/aggregates/songNotes/index.ts`
+  - `songNotesAggregateRepo`
+    - `.getNotes` ← `lib/subhandlers/songs/notes.ts`
+    - `.getRecentNotes` ← `lib/subhandlers/songs/recentNotes.ts`
+- `lib/db/aggregates/songRanking/index.ts`
+  - `getSongRankingFromTable` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/stats/songTables.ts`
+- `lib/db/aggregates/stats/charts.ts`
+  - `statsChartsRepo`
+    - `.getActivityData` ← `lib/subhandlers/stats/activeDates.ts`, `lib/subhandlers/stats/activity.ts`
+    - `.getBpiAndVolumePerDate` ← `lib/subhandlers/stats/bpiBoxStats.ts`
+    - `.getSongsWithUserBpiForBpmDistribution` ← `lib/subhandlers/stats/bpmBpiDistribution.ts`
+- `lib/db/aggregates/stats/latestScores.ts`
+  - `statsLatestScoresRepo`
+    - `.getLatestScoresWithMusicData` ← `lib/elementTendency/index.ts`, `lib/subhandlers/ranking/topRankers.ts`, `lib/subhandlers/ranking/tower.ts`, `lib/subhandlers/rivals/suggestions.ts`, `lib/subhandlers/stats/djRankDistribution.ts`, `lib/subhandlers/stats/radar.ts` 他3件
+    - `.getLatestScoresWithMusicDataForAllUsers` ← `lib/cron/radar/index.ts`
+    - `.getLatestTotalBpi` ← `lib/subhandlers/stats/neighborRecommended.ts`, `lib/subhandlers/stats/recommended.ts`
+- `lib/db/aggregates/stats/social.ts`
+  - `statsSocialRepo`
+    - `.getNeighborIds` ← `lib/subhandlers/stats/neighborRecommended.ts`
+    - `.getNeighborScoreComparison` ← `lib/subhandlers/stats/neighborRecommended.ts`
+- `lib/db/aggregates/stats/songTables.ts`
+  - `statsSongTablesRepo`
+    - `.getAAATableData` ← `lib/subhandlers/stats/aaaDifficulty.ts`
+    - `.getFilteredSongKeys` ← `lib/cron/radar/index.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/ranking/topRankers.ts`, `lib/subhandlers/ranking/tower.ts`, `lib/subhandlers/rivals/suggestions.ts`, `lib/subhandlers/stats/radar.ts`
+    - `.getScoreHistory` ← `lib/mcp/tools/getMyDashboard.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/list.ts`, `lib/subhandlers/stats/totalBPIhistory.ts`
+    - `.getSongRanking` ← `lib/subhandlers/ranking/songById.ts`, `lib/subhandlers/songs/songRanking.ts`, `lib/subhandlers/userSongs/ranking.ts`
+    - `.getUserSongRankings` ← `lib/subhandlers/ranking/userSongRankings.ts`
+- `lib/db/aggregates/tickets/index.ts`
+  - `ticketsRepo`
+    - `.getLatestTotalBpi` ← `lib/subhandlers/tickets/index.ts`
+    - `.getTopSongsForTicket` ← `lib/subhandlers/tickets/index.ts`
+- `lib/db/aggregates/topRankers/areaScores.ts`
+  - `topRankersAreaScoresRepo`
+    - `.getAreaScores` ← `lib/subhandlers/topRankers/areaScores.ts`
+- `lib/db/aggregates/topRankers/list.ts`
+  - `topRankersListRepo`
+    - `.getListByVersion` ← `lib/subhandlers/topRankers/list.ts`
+- `lib/db/aggregates/topRankers/ranking.ts`
+  - `topRankersRankingRepo`
+    - `.getHolderRanking` ← `lib/subhandlers/ranking/topRankers.ts`
+- `lib/db/aggregates/topRankers/summary.ts`
+  - `topRankersSummaryRepo`
+    - `.getAreaCounts` ← `lib/subhandlers/topRankers/summary.ts`
+- `lib/db/aggregates/unplayedSongs/index.ts`
+  - `unplayedSongsAggregateRepo`
+    - `.getUnplayedSongs` ← `lib/subhandlers/scores/unplayed.ts`
+- `lib/db/aggregates/userProfiles/discovery.ts`
+  - `userDiscoveryRepo`
+    - `.getRecommendedUsers` ← `lib/subhandlers/rivals/suggestions.ts`
+    - `.searchUsers` ← `lib/mcp/tools/searchUsers.ts`
+- `lib/db/aggregates/userProfiles/profile.ts`
+  - `userProfileRepo`
+    - `.getMe` ← `lib/subhandlers/profile/me.ts`
+    - `.getUserProfileSummary` ← `lib/subhandlers/profile/profile.ts`
+- `lib/db/aggregates/userProfiles/ranking.ts`
+  - `userRankingRepo`
+    - `.getGlobalRanking` ← `lib/subhandlers/ranking/global.ts`
+- `lib/db/aggregates/userProfiles/supporters.ts`
+  - `supportersRepo`
+    - `.getSupporters` ← `lib/subhandlers/site/supporters.ts`
+
+### domains
+- `lib/db/domains/allScores/index.ts`
+  - `allScoresRepo`
+    - `.deleteByBatch` ← `lib/db/orchestrators/batchDeletion.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getLatestAllScores` ← `lib/mcp/tools/updateMyScore.ts`, `lib/subhandlers/scores/bulk.ts`, `lib/subhandlers/scores/manual.ts`
+    - `.getLatestBatchId` ← `lib/db/orchestrators/manualScoreUpdate.ts`
+    - `.getScoreHistory` ← `lib/subhandlers/allScores/history.ts`
+    - `.insert` ← `lib/db/orchestrators/bpiImport.ts`
+    - `.updateFromSamePlay` ← `lib/db/orchestrators/bpiImport.ts`
+    - `.upsertManual` ← `lib/db/orchestrators/manualScoreUpdate.ts`
+- `lib/db/domains/allSongs/index.ts`
+  - `allSongsRepo`
+    - `.getAllLevelMaster` ← `lib/cron/chartElements/index.ts`, `lib/mcp/tools/updateMyScore.ts`, `lib/songElements/profiles.ts`, `lib/subhandlers/scores/bulk.ts`, `lib/subhandlers/scores/manual.ts`
+    - `.getPublicMaster` ← `lib/subhandlers/songs/allSongsMaster.ts`
+- `lib/db/domains/announcements/index.ts`
+  - `announcementsRepo`
+    - `.listPublished` ← `lib/subhandlers/announcements/list.ts`, `lib/subhandlers/announcements/markRead.ts`
+    - `.listReadIds` ← `lib/subhandlers/announcements/list.ts`
+    - `.markRead` ← `lib/subhandlers/announcements/markRead.ts`
+- `lib/db/domains/apiKeys/index.ts`
+  - `apiKeysRepo`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.findByKey` ← `lib/subhandlers/auth/token.ts`
+    - `.findByUserId` ← `lib/subhandlers/auth/apiKey.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.upsert` ← `lib/subhandlers/auth/apiKey.ts`
+- `lib/db/domains/arenaHistory/index.ts`
+  - `latestPerUserSubquery` ← `lib/db/aggregates/topRankers/ranking.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
+  - `latestPerUserAllVersionsSubquery` ← `lib/db/aggregates/siteStats/distribution.ts`
+  - `getLatestArenaStatsPerVersion` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/db/aggregates/userProfiles/profile.ts`
+  - `getBestArenaClassPerVersion` ← `lib/db/aggregates/userProfiles/profile.ts`
+  - `upsertOfficialArenaStats` ← `lib/cron/arena/distribution.ts`
+  - `getArenaStatsHistory` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/subhandlers/stats/arenaHistory.ts`
+- `lib/db/domains/arenaPrivacy/index.ts`
+  - `getStatsPrivacy` ← `lib/db/aggregates/userProfiles/profile.ts`
+  - `upsertStatsPrivacy` ← `lib/subhandlers/profile/profile.ts`
+- `lib/db/domains/bpiOptimizer/mapping.ts`
+  - `roundBpi` ← —
+  - `GOAL_COLUMNS` ← `lib/db/domains/bpiOptimizer/memos.ts`
+  - `toReportData` ← —
+  - `toStoredGoal` ← `lib/db/domains/bpiOptimizer/memos.ts`
+  - `stepToRow` ← `lib/db/domains/bpiOptimizer/memos.ts`
+  - `rowToStep` ← `lib/db/domains/bpiOptimizer/memos.ts`
+  - `goalValues` ← `lib/db/domains/bpiOptimizer/memos.ts`
+- `lib/db/domains/bpiOptimizer/memos.ts`
+  - `bpiOptimizerRepo`
+    - `.deleteMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
+    - `.getMemoByReportId` ← `lib/subhandlers/bpiOptimizer/importMemo.ts`
+    - `.getMemosByUserId` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
+    - `.saveMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
+    - `.updateMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
+- `lib/db/domains/chartElements/index.ts`
+  - `parseSections` ← `lib/db/aggregates/songElements/index.ts`
+  - `chartElementsRepo`
+    - `.getAllValues` ← `lib/songElements/profiles.ts`
+    - `.getAnalyzedSongIds` ← `lib/cron/chartElements/index.ts`
+    - `.replaceForSong` ← `lib/cron/chartElements/index.ts`
+- `lib/db/domains/dashboardRankingTabs/index.ts`
+  - `dashboardRankingTabsRepo`
+    - `.getAllForUser` ← `lib/subhandlers/savedComparisons/rankingTabs.ts`
+    - `.replaceAll` ← `lib/subhandlers/savedComparisons/rankingTabs.ts`
+- `lib/db/domains/discord/index.ts`
+  - `discordLinksRepo`
+    - `.deleteByDiscordUserId` ← `lib/discord/events/guildMemberRemove.ts`, `lib/discord/events/guildMemberUpdate.ts`
+    - `.deleteDiscordUserRole` ← `lib/discord/events/guildMemberRemove.ts`, `lib/discord/events/guildMemberUpdate.ts`
+    - `.deleteLinkByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.deleteRoleByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.findByDiscordUserId` ← `lib/discord/events/guildMemberAdd.ts`, `lib/discord/events/guildMemberRemove.ts`, `lib/discord/events/guildMemberUpdate.ts`
+    - `.getLinksForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getRolesForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.upsert` ← `lib/discord/events/messageCreate.ts`
+    - `.upsertUserRole` ← `lib/discord/events/guildMemberUpdate.ts`, `lib/discord/events/messageCreate.ts`
+    - `.userExists` ← `lib/discord/events/messageCreate.ts`
+- `lib/db/domains/follow/index.ts`
+  - `followsRepo`
+    - `.create` ← `lib/db/orchestrators/followRequestApproval.ts`, `lib/db/orchestrators/followRequestSubmission.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.followerCountSubquery` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.followingCountSubquery` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.isFollowing` ← `lib/db/aggregates/followAccess/index.ts`, `lib/subhandlers/auth/invite.ts`, `lib/subhandlers/follows/followers.ts`, `lib/subhandlers/follows/follows.ts`, `lib/subhandlers/follows/listMembers.ts`
+    - `.removeInTransaction` ← `lib/db/orchestrators/unfollow.ts`
+    - `.toggleFollow` ← `lib/subhandlers/follows/follows.ts`
+- `lib/db/domains/followApprovalNotifications/index.ts`
+  - `followApprovalNotificationsRepo`
+    - `.countUnreadSince` ← `lib/db/aggregates/notifications/index.ts`
+    - `.create` ← `lib/db/orchestrators/followRequestApproval.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.deleteForPair` ← `lib/db/orchestrators/unfollow.ts`, `lib/db/orchestrators/viewPermissionRevoke.ts`
+    - `.existsForPair` ← `lib/db/aggregates/followAccess/index.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.recordApproval` ← `lib/subhandlers/follows/followers.ts`
+- `lib/db/domains/followInviteLinks/index.ts`
+  - `followInviteLinksRepo`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getByToken` ← `lib/db/orchestrators/followRequestSubmission.ts`, `lib/subhandlers/auth/invite.ts`
+    - `.getByUserId` ← `lib/db/orchestrators/userDeletion.ts`, `lib/subhandlers/follows/invite.ts`
+    - `.regenerate` ← `lib/subhandlers/follows/invite.ts`
+- `lib/db/domains/followListMembers/index.ts`
+  - `followListMembersRepo`
+    - `.addMember` ← `lib/subhandlers/follows/listMembers.ts`
+    - `.deleteByFollowing` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.deleteByFollowingForOwner` ← `lib/db/orchestrators/unfollow.ts`
+    - `.getAllForLists` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.removeMember` ← `lib/subhandlers/follows/listMembers.ts`
+- `lib/db/domains/followLists/index.ts`
+  - `followListsRepo`
+    - `.create` ← `lib/subhandlers/follows/followLists.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getById` ← `lib/subhandlers/follows/listMembers.ts`, `lib/subhandlers/rivals/followingSummary.ts`, `lib/subhandlers/timeline/index.ts`
+    - `.remove` ← `lib/subhandlers/follows/followListDetail.ts`
+    - `.update` ← `lib/subhandlers/follows/followListDetail.ts`
+- `lib/db/domains/followRequests/index.ts`
+  - `followRequestsRepo`
+    - `.countPendingForTarget` ← `lib/db/aggregates/notifications/index.ts`
+    - `.create` ← `lib/db/orchestrators/followRequestSubmission.ts`
+    - `.deleteById` ← `lib/db/orchestrators/followRequestApproval.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.existsPending` ← `lib/subhandlers/auth/invite.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getById` ← `lib/db/orchestrators/followRequestApproval.ts`
+    - `.reject` ← `lib/subhandlers/follows/followRequestAction.ts`
+    - `.withdraw` ← `lib/subhandlers/auth/withdrawFollowRequest.ts`, `lib/subhandlers/follows/followers.ts`
+- `lib/db/domains/iidxTower/index.ts`
+  - `iidxTowerRepo`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getByUser` ← `lib/subhandlers/iidxTower/index.ts`
+    - `.getDailyInRange` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/subhandlers/performance/performance.ts`
+    - `.getRangeRanking` ← `lib/db/aggregates/monthly-review/activity.ts`
+    - `.getRangeSummary` ← `lib/db/aggregates/monthly-review/activity.ts`
+    - `.upsertRows` ← `lib/subhandlers/iidxTower/index.ts`
+- `lib/db/domains/logs/batch.ts`
+  - `logBatchRepo`
+    - `.deleteByBatch` ← `lib/db/orchestrators/batchDeletion.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getLatestBatchId` ← `lib/subhandlers/batches/detail.ts`
+    - `.getLatestBatchIdForUpdate` ← `lib/db/orchestrators/batchDeletion.ts`, `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`
+    - `.insert` ← `lib/db/orchestrators/bpiImport.ts`
+    - `.upsertManualBatch` ← `lib/db/orchestrators/manualScoreUpdate.ts`
+- `lib/db/domains/logs/radar.ts`
+  - `logRadarRepo`
+    - `.findByBatch` ← `lib/subhandlers/batches/radarGrowth.ts`
+    - `.findLatestAsOf` ← `lib/subhandlers/batches/radarGrowth.ts`
+    - `.findLatestBeforeBatch` ← `lib/subhandlers/batches/radarGrowth.ts`
+    - `.getBestByVersion` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.getFirstReachedAt` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.getMax` ← `lib/db/orchestrators/logRadarSnapshot.ts`, `lib/subhandlers/stats/radar.ts`
+    - `.getMaxPlayedBy` ← `lib/subhandlers/batches/radarGrowth.ts`
+    - `.listBatches` ← `lib/cron/radar/backfill.ts`
+    - `.listUserVersionsForBackfill` ← `lib/cron/radar/backfill.ts`
+    - `.setForBatch` ← `lib/cron/radar/backfill.ts`, `lib/db/orchestrators/logRadarSnapshot.ts`
+- `lib/db/domains/logs/range.ts`
+  - `logRangeRepo`
+    - `.findBatchById` ← `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`
+    - `.findBatchByIdAndUser` ← `lib/subhandlers/batches/detail.ts`
+    - `.findBatchesInRange` ← `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`
+    - `.getBatchNavigation` ← `lib/subhandlers/batches/detail.ts`
+    - `.getJstRange` ← `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`, `lib/subhandlers/batches/scores.ts`
+    - `.getRangeNavigation` ← `lib/subhandlers/batches/scores.ts`
+    - `.getUserIdsOrderedByBpiDistance` ← `lib/db/aggregates/stats/social.ts`
+- `lib/db/domains/logs/totalBpi.ts`
+  - `logTotalBpiRepo`
+    - `.getCount` ← `lib/db/aggregates/siteStats/overview.ts`
+    - `.getLatestTotalBpi` ← `lib/db/aggregates/stats/latestScores.ts`, `lib/mcp/tools/updateMyScore.ts`, `lib/subhandlers/rivals/followingSummary.ts`, `lib/subhandlers/rivals/suggestions.ts`, `lib/subhandlers/scores/bulk.ts`
+    - `.getLatestTotalBpiPerUserAllVersions` ← `lib/db/aggregates/siteStats/distribution.ts`
+- `lib/db/domains/notifications/index.ts`
+  - `NotificationsRepository` ← —
+  - `notificationsRepo`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getLastReadAt` ← `lib/db/aggregates/notifications/index.ts`
+    - `.updateLastRead` ← `lib/subhandlers/notifications/notifications.ts`
+- `lib/db/domains/oauth/index.ts`
+  - `oauthRepo`
+    - `.consumeAuthorizationCode` ← `pages/api/oauth/token.ts`
+    - `.createAccessToken` ← `pages/api/oauth/token.ts`
+    - `.createAuthorizationCode` ← `pages/api/oauth/consent.ts`
+    - `.deleteClientByUserId` ← `lib/subhandlers/auth/oauthClient.ts`
+    - `.findAccessToken` ← `lib/mcp/auth.ts`
+    - `.findClientById` ← `pages/api/oauth/client.ts`, `pages/api/oauth/consent.ts`, `pages/api/oauth/token.ts`
+    - `.findClientByUserId` ← `lib/subhandlers/auth/oauthClient.ts`
+    - `.registerClient` ← `pages/api/oauth/register.ts`
+    - `.upsertUserClient` ← `lib/subhandlers/auth/oauthClient.ts`
+- `lib/db/domains/profileSettings/index.ts`
+  - `profileSettingsRepo`
+    - `.get` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.upsert` ← `lib/db/orchestrators/userProfileUpsert.ts`
+- `lib/db/domains/radar/index.ts`
+  - `radarCacheRepo`
+    - `.bulkUpsert` ← `lib/cron/radar/index.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.deleteForUsers` ← `lib/cron/radar/index.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getForUserAndVersion` ← `lib/subhandlers/ranking/global.ts`
+- `lib/db/domains/resultImages/index.ts`
+  - `resultImagesRepo`
+    - `.countByUser` ← `lib/subhandlers/gallery/gallery.ts`
+    - `.create` ← `lib/subhandlers/gallery/gallery.ts`
+    - `.delete` ← `lib/subhandlers/gallery/galleryImage.ts`
+    - `.getById` ← `lib/subhandlers/gallery/galleryImage.ts`
+    - `.getKeysByUser` ← `lib/subhandlers/profile/account.ts`
+    - `.listReady` ← `lib/subhandlers/gallery/gallery.ts`
+    - `.markReady` ← `lib/subhandlers/gallery/galleryImage.ts`
+- `lib/db/domains/savedComparisons/index.ts`
+  - `savedComparisonsRepo`
+    - `.create` ← `lib/subhandlers/savedComparisons/savedComparisons.ts`
+    - `.delete` ← `lib/subhandlers/savedComparisons/savedComparisonDetail.ts`
+    - `.getAllForUser` ← `lib/subhandlers/savedComparisons/savedComparisons.ts`
+    - `.getOwnedIds` ← `lib/subhandlers/savedComparisons/rankingTabs.ts`
+    - `.update` ← `lib/subhandlers/savedComparisons/savedComparisonDetail.ts`
+- `lib/db/domains/scores/activity.ts`
+  - `scoreActivityRepo`
+    - `.getActivityBreakdownByLastPlayed` ← `lib/db/aggregates/monthly-review/activity.ts`
+    - `.getAvailableMonths` ← `lib/db/aggregates/monthly-review/activity.ts`
+    - `.getBatchesWithLastPlayedInRange` ← `lib/db/aggregates/monthly-review/activity.ts`
+    - `.getCountExcludingVersions` ← `lib/db/aggregates/siteStats/overview.ts`
+    - `.getDailyPlaySummaries` ← `lib/subhandlers/performance/performance.ts`
+    - `.getLatestExScoresForSongsBeforeDate` ← `lib/db/aggregates/monthly-review/bpiState.ts`
+    - `.getSongBpimRank` ← `lib/subhandlers/site/bpiCalc.ts`
+- `lib/db/domains/scores/detail.ts`
+  - `pickBestPerSong` ← —
+  - `scoreDetailRepo`
+    - `.getBestScoresAsOfPlayed` ← `lib/subhandlers/batches/_radarGrowth.ts`
+    - `.getScoresByLastPlayedRange` ← `lib/subhandlers/batches/_dailyScores.ts`
+    - `.getScoresWithDetails` ← `lib/mcp/tools/_scoresResponse.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`, `lib/subhandlers/scores/scores.ts`, `lib/subhandlers/stats/totalBpi.ts`
+- `lib/db/domains/scores/history.ts`
+  - `scoreHistoryRepo`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getHistoryForSong` ← `lib/subhandlers/scores/history.ts`
+    - `.getLastPlayedNavigation` ← `lib/db/domains/logs/range.ts`
+- `lib/db/domains/scores/latest.ts`
+  - `latestScoresRepo`
+    - `.getLatestScoreForSong` ← `lib/mcp/tools/getSongRivals.ts`
+    - `.getLatestScores` ← `lib/db/orchestrators/logRadarSnapshot.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`, `lib/mcp/tools/updateMyScore.ts`, `lib/subhandlers/scores/bulk.ts`, `lib/subhandlers/scores/manual.ts`
+    - `.getLatestScoresForUsers` ← `lib/db/aggregates/newBpiPlayers/index.ts`
+    - `.getLatestScoresForVersion` ← `lib/db/aggregates/monthly-review/bpiState.ts`
+    - `.getLatestScoresUntilLogId` ← `lib/cron/radar/backfill.ts`
+    - `.getMaxLogIdByBatch` ← `lib/cron/radar/backfill.ts`
+    - `.getPreviousVersionWithScores` ← `lib/subhandlers/batches/versionSummary.ts`
+    - `.getVersionsWithScores` ← `lib/subhandlers/scores/versions.ts`
+- `lib/db/domains/scores/timeline.ts`
+  - `timelineRepo`
+    - `.getBestEverScores` ← `lib/subhandlers/scores/bestEver.ts`
+    - `.getSelfVersionScores` ← `lib/subhandlers/batches/versionSummary.ts`, `lib/subhandlers/scores/selfVersion.ts`
+    - `.getVersionComparisons` ← `lib/subhandlers/batches/_shared.ts`
+    - `.listScoreLogs` ← `lib/subhandlers/stats/versionCountDistribution.ts`
+- `lib/db/domains/scores/write.ts`
+  - `scoreWriteRepo`
+    - `.deleteByBatch` ← `lib/db/orchestrators/batchDeletion.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/userDeletion.ts`
+    - `.insert` ← `lib/db/orchestrators/bpiImport.ts`
+    - `.updateFromSamePlay` ← `lib/db/orchestrators/bpiImport.ts`
+    - `.upsertManual` ← `lib/db/orchestrators/manualScoreUpdate.ts`
+- `lib/db/domains/songNotes/index.ts`
+  - `songNotesRepo`
+    - `.addUpvote` ← `lib/subhandlers/songs/noteUpvote.ts`
+    - `.createNote` ← `lib/subhandlers/songs/notes.ts`
+    - `.deleteNote` ← `lib/subhandlers/songs/noteDetail.ts`
+    - `.noteExists` ← `lib/subhandlers/songs/noteDetail.ts`, `lib/subhandlers/songs/noteUpvote.ts`
+    - `.removeUpvote` ← `lib/subhandlers/songs/noteUpvote.ts`
+    - `.updateNote` ← `lib/subhandlers/songs/noteDetail.ts`
+- `lib/db/domains/songOptionVotes/index.ts`
+  - `songOptionVotesRepo`
+    - `.deleteVote` ← `lib/subhandlers/songs/patternOptionVote.ts`
+    - `.getCounts` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.vote` ← `lib/subhandlers/songs/patternOptionVote.ts`
+- `lib/db/domains/songPatterns/index.ts`
+  - `songPatternsRepo`
+    - `.deleteVote` ← `lib/subhandlers/songs/patternVote.ts`
+    - `.getFocusOptions` ← `lib/subhandlers/songs/patternSearch.ts`, `lib/subhandlers/songs/patterns.ts`
+    - `.getPatterns` ← `lib/subhandlers/songs/patterns.ts`
+    - `.getPatternsByRanking` ← `lib/subhandlers/songs/patterns.ts`
+    - `.getStandings` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.searchPattern` ← `lib/subhandlers/songs/patternSearch.ts`
+    - `.vote` ← `lib/subhandlers/songs/patternVote.ts`
+- `lib/db/domains/songPatterns/rebuild.ts`
+  - `songPatternsRebuildRepo`
+    - `.countNext` ← `lib/cron/songPatterns/rebuild.ts`
+    - `.createNext` ← `lib/cron/songPatterns/rebuild.ts`
+    - `.insertNext` ← `lib/cron/songPatterns/rebuild.ts`
+    - `.swapNext` ← `lib/cron/songPatterns/rebuild.ts`
+- `lib/db/domains/songRankingCache/index.ts`
+  - `songRankingCacheRepo`
+    - `.calculateForVersion` ← `lib/cron/songRanking/index.ts`
+    - `.replaceForVersion` ← `lib/cron/songRanking/index.ts`
+- `lib/db/domains/songs/master.ts`
+  - `songMasterRepo`
+    - `.getAllSongsWithCurrentDef` ← `lib/cache/songDefs.ts`
+    - `.getAllTitleDifficultyNotes` ← `lib/db/aggregates/metrics/index.ts`
+    - `.getCount` ← `lib/db/aggregates/stats/songTables.ts`
+    - `.getCurrentDefsWithSongInfo` ← `lib/db/aggregates/metrics/index.ts`
+    - `.getFilteredTitleDifficultyPairs` ← `lib/cron/radar/backfill.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/orchestrators/logRadarSnapshot.ts`
+    - `.getSongById` ← `lib/mcp/tools/analyzeChart.ts`, `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/songs/_shared.ts`, `lib/subhandlers/songs/songById.ts`, `pages/songs/[songId]/[tab].tsx`
+    - `.getSongMasterWithDef` ← `lib/cron/radar/backfill.ts`, `lib/cron/radar/index.ts`, `lib/db/aggregates/newBpiPlayers/index.ts`, `lib/db/orchestrators/logRadarSnapshot.ts`, `lib/elementTendency/index.ts`, `lib/mcp/tools/getMyDashboard.ts` 他13件
+    - `.getTitleDifficultyLevel` ← `lib/elementTendency/index.ts`, `lib/subhandlers/songs/arenaAverages.ts`, `lib/subhandlers/songs/elements.ts`
+    - `.listTextageCharts` ← `lib/cron/songPatterns/rebuild.ts`
+- `lib/db/domains/songs/search.ts`
+  - `songSearchRepo`
+    - `.getMetaByLevelAndDifficulties` ← `lib/db/aggregates/monthly-review/bpiState.ts`
+    - `.getSongList` ← `lib/elementTendency/index.ts`, `lib/songElements/similar.ts`, `lib/subhandlers/songs/songsList.ts`, `lib/subhandlers/userSongs/songList.ts`
+    - `.searchSongs` ← `lib/mcp/tools/searchSongs.ts`, `lib/subhandlers/songs/songSearch.ts`
+- `lib/db/domains/unmatchedImportSongs/index.ts`
+  - `unmatchedImportSongsRepo`
+    - `.recordMany` ← `lib/subhandlers/scores/bulk.ts`
+- `lib/db/domains/userElements/index.ts`
+  - `userElementsRepo`
+    - `.bulkUpsert` ← `lib/cron/radar/index.ts`
+    - `.countAbove` ← `lib/elementTendency/index.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.deleteForUsers` ← `lib/cron/radar/index.ts`
+- `lib/db/domains/userEmailHashes/index.ts`
+  - `userEmailHashesRepo`
+    - `.deleteByUserId` ← `lib/db/orchestrators/linkedAccountRemoval.ts`, `lib/subhandlers/auth/linkedAccounts.ts`
+    - `.findUserIdByHash` ← `lib/subhandlers/auth/linkedAccounts.ts`
+    - `.upsert` ← `lib/subhandlers/auth/linkedAccounts.ts`
+- `lib/db/domains/userStatusLogs/read.ts`
+  - `userStatusLogsReadRepo`
+    - `.findMaxTotalBpi` ← `lib/mcp/tools/getMyDashboard.ts`, `lib/subhandlers/bpiOptimizer/customPreview.ts`, `lib/subhandlers/bpiOptimizer/optimizer.ts`, `lib/subhandlers/bpiOptimizer/songContribution.ts`, `lib/subhandlers/scores/manual.ts`
+    - `.findMaxTotalBpiAsOf` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`, `lib/subhandlers/stats/totalBpi.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getBpiHistoryByVersion` ← `lib/db/aggregates/userProfiles/profile.ts`
+    - `.getLatestArenaRank` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`
+    - `.getLatestTotalBpi` ← `lib/db/aggregates/tickets/index.ts`, `lib/db/orchestrators/userProfileUpsert.ts`
+    - `.getMaxTotalBpi` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`
+    - `.getMaxTotalBpiAsOfForUsers` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+    - `.getTotalBpiLogsInRange` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`, `lib/subhandlers/stats/totalBPIhistory.ts`
+    - `.getTotalBpiLogsInRangeForUsers` ← `lib/subhandlers/stats/monthlyReviewV2/timeline.ts`
+    - `.latestPerUserSubquery` ← `lib/db/aggregates/newBpiPlayers/index.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`, `lib/db/aggregates/userProfiles/supporters.ts`
+    - `.latestRowSubquery` ← `lib/db/aggregates/userProfiles/profile.ts`
+- `lib/db/domains/userStatusLogs/write.ts`
+  - `userStatusLogsWriteRepo`
+    - `.deleteByBatch` ← `lib/db/orchestrators/batchDeletion.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/userDeletion.ts`
+    - `.insert` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/userProfileUpsert.ts`
+    - `.upsertManualBatch` ← `lib/db/orchestrators/manualScoreUpdate.ts`
+- `lib/db/domains/users/index.ts`
+  - `usersRepo`
+    - `.checkUserNameAvailability` ← `lib/subhandlers/auth/username.ts`
+    - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAccessInfo` ← `lib/db/orchestrators/followRequestSubmission.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/auth/linkedAccounts.ts`, `lib/subhandlers/savedComparisons/_shared.ts`, `middlewares/api/withApi.ts`, `middlewares/api/withApiOnProfile.ts`
+    - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
+    - `.getAllUserIds` ← `lib/cron/radar/index.ts`, `lib/cron/sitemaps/index.ts`
+    - `.getCount` ← `lib/db/aggregates/siteStats/overview.ts`
+    - `.getDisplayInfo` ← `lib/elementTendency/ranking.ts`, `lib/subhandlers/auth/invite.ts`, `lib/subhandlers/stats/monthlyReviewV2/ogp.tsx`
+    - `.getIidxId` ← `lib/subhandlers/stats/areaRank.ts`, `lib/subhandlers/stats/totalBpi.ts`, `lib/subhandlers/topRankers/list.ts`, `lib/subhandlers/topRankers/summary.ts`
+    - `.getUserName` ← `lib/subhandlers/profile/account.ts`
+    - `.getUsersWithIidxId` ← `lib/cron/arena/distribution.ts`
+    - `.upsertUserProfile` ← `lib/db/orchestrators/userProfileUpsert.ts`
+
+### lib/db
+- `lib/db/index.ts`
+  - `db`
+    - `.insertInto` ← `lib/db/domains/resultImages/index.ts`, `lib/db/domains/songOptionVotes/index.ts`
+    - `.selectFrom` ← `lib/db/domains/chartElements/index.ts`, `lib/db/domains/songPatterns/index.ts`, `lib/db/domains/users/index.ts`, `lib/db/shared/songDef.ts`
+    - `.transaction` ← `lib/db/domains/arenaHistory/index.ts`, `lib/db/domains/bpiOptimizer/memos.ts`, `lib/db/domains/chartElements/index.ts`, `lib/db/domains/dashboardRankingTabs/index.ts`, `lib/db/domains/follow/index.ts`, `lib/db/domains/songRankingCache/index.ts` 他9件
+    - `.updateTable` ← `lib/db/domains/allScores/index.ts`, `lib/db/domains/scores/write.ts`
+
+### orchestrators
+- `lib/db/orchestrators/batchDeletion.ts`
+  - `BatchNotLatestError` ← `lib/subhandlers/batches/detail.ts`
+  - `deleteBatch` ← `lib/subhandlers/batches/detail.ts`
+- `lib/db/orchestrators/bpiImport.ts`
+  - `saveImportResults` ← `lib/mcp/tools/updateMyScore.ts`, `lib/subhandlers/scores/bulk.ts`
+  - `importFromBPIM` ← `lib/transfer/importer.ts`
+- `lib/db/orchestrators/followRequestApproval.ts`
+  - `approveFollowRequest` ← `lib/subhandlers/follows/followRequestAction.ts`
+- `lib/db/orchestrators/followRequestSubmission.ts`
+  - `submitFollowRequest` ← `lib/subhandlers/auth/submitFollowRequest.ts`
+- `lib/db/orchestrators/linkedAccountRemoval.ts`
+  - `removeLinkedProvider` ← `lib/subhandlers/auth/linkedAccounts.ts`
+- `lib/db/orchestrators/logRadarSnapshot.ts`
+  - `saveRadarSnapshot` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`
+- `lib/db/orchestrators/manualScoreUpdate.ts`
+  - `saveManualScoreUpdate` ← `lib/subhandlers/scores/manual.ts`
+- `lib/db/orchestrators/unfollow.ts`
+  - `unfollowAndCleanupLists` ← `lib/subhandlers/follows/followers.ts`, `lib/subhandlers/follows/follows.ts`
+- `lib/db/orchestrators/userDeletion.ts`
+  - `backupAndDeleteUser` ← `lib/subhandlers/profile/account.ts`
+- `lib/db/orchestrators/userProfileUpsert.ts`
+  - `upsertUserProfile` ← `lib/subhandlers/profile/profile.ts`
+- `lib/db/orchestrators/userWriteTransaction.ts`
+  - `withUserWriteLock` ← `lib/mcp/tools/updateMyScore.ts`, `lib/subhandlers/scores/bulk.ts`
+- `lib/db/orchestrators/viewPermissionRevoke.ts`
+  - `revokeViewPermission` ← `lib/subhandlers/follows/viewPermissions.ts`
+
+### shared
+- `lib/db/shared/arenaClassVisibility.ts`
+  - `maskedArenaClass`
+    - `.as` ← `lib/db/aggregates/topRankers/ranking.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
+  - `arenaClassIsPublic` ← `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
+- `lib/db/shared/latestScore/correlated.ts`
+  - `correlatedLatestLogId` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/rivalScores/pairwise.ts`, `lib/db/aggregates/rivalScores/winLoss.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/domains/scores/timeline.ts`
+- `lib/db/shared/latestScore/perSong.ts`
+  - `baseLatestLogIdPerSongQuery` ← —
+  - `latestLogIdPerSongSubquery` ← `lib/db/aggregates/allScores/list.ts`, `lib/db/aggregates/allScores/unplayed.ts`, `lib/db/aggregates/bpiOptimizer/index.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/rivalScores/feed.ts`, `lib/db/aggregates/stats/latestScores.ts` 他5件
+  - `baseLatestLogIdPerSongScalarQuery` ← —
+  - `latestLogIdPerSongScalarSubquery` ← `lib/db/aggregates/rivalScores/followedWinLoss.ts`, `lib/db/domains/scores/detail.ts`
+- `lib/db/shared/latestScore/perUser.ts`
+  - `applyUserIdsOrFollowersFilter` ← —
+  - `baseLatestLogIdPerUserSongQuery` ← —
+  - `latestLogIdPerUserSongSubquery` ← `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`, `lib/db/aggregates/songRanking/index.ts`, `lib/db/aggregates/stats/latestScores.ts`, `lib/db/aggregates/stats/social.ts`, `lib/db/domains/scores/latest.ts`
+  - `baseLatestLogIdPerUserSongScalarQuery` ← —
+  - `latestLogIdPerUserSongScalarSubquery` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`, `lib/db/aggregates/rivalScores/followedWinLoss.ts`
+- `lib/db/shared/privacyMask.ts`
+  - `maskPrivateIdentity` ← `lib/db/aggregates/songRanking/index.ts`, `lib/elementTendency/ranking.ts`, `lib/subhandlers/ranking/topRankers.ts`, `lib/subhandlers/ranking/tower.ts`
+- `lib/db/shared/songDef.ts`
+  - `currentSongDefSubquery` ← `lib/db/aggregates/stats/charts.ts`, `lib/db/domains/songs/master.ts`, `lib/db/domains/songs/search.ts`
+  - `songDefAsSdBySongId` ← `lib/db/aggregates/topRankers/areaScores.ts`, `lib/db/aggregates/topRankers/list.ts`, `lib/db/aggregates/unplayedSongs/index.ts`, `lib/db/domains/scores/detail.ts`, `lib/db/domains/scores/timeline.ts`
+  - `currentSongDefIdOf` ← `lib/db/aggregates/topRankers/areaScores.ts`, `lib/db/aggregates/topRankers/list.ts`, `lib/db/aggregates/unplayedSongs/index.ts`, `lib/db/domains/scores/detail.ts`, `lib/db/domains/scores/timeline.ts`
+- `lib/db/shared/userDisplay.ts`
+  - `userDisplayColumns` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/followList/index.ts`, `lib/db/aggregates/iidxTower/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`, `lib/db/aggregates/topRankers/ranking.ts`
+- `lib/db/shared/userWriteLock.ts`
+  - `lockUserForWrite` ← `lib/db/orchestrators/batchDeletion.ts`, `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/linkedAccountRemoval.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`, `lib/db/orchestrators/userDeletion.ts`, `lib/db/orchestrators/userWriteTransaction.ts`
+- `lib/db/shared/visibility.ts`
+  - `canViewUserData` ← `lib/db/aggregates/followList/index.ts`, `lib/db/shared/privacyMask.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/ranking/global.ts`, `lib/subhandlers/ranking/tower.ts`, `lib/subhandlers/savedComparisons/_shared.ts` 他2件
+  - `wherePublicOnly` ← `lib/db/aggregates/followList/index.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/supporters.ts`
+  - `whereViewableBy` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/elementRanking/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`
