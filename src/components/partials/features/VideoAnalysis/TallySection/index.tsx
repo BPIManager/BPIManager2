@@ -19,7 +19,6 @@ import {
   lossRate,
   summarize,
 } from "@/lib/videoAnalysis/analysis/summary";
-import { keepsLaneOrder } from "@/lib/videoAnalysis/analysis/elements";
 import { knownScreenLane } from "@/lib/videoAnalysis/lanes/timeline";
 import Box from "@/components/ui/complex/layout/box/box";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -77,7 +76,7 @@ export default function TallySection({ result }: Props) {
         chart,
         analysis,
         (n) => knownScreenLane(n, mapping),
-        keepsLaneOrder(mapping),
+        mapping,
       ),
     [chart, analysis, mapping],
   );

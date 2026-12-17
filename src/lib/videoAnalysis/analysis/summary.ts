@@ -1,4 +1,5 @@
 import type { Analysis } from "@/types/videoAnalysis/analysis";
+import type { LaneMapping } from "@/types/videoAnalysis/lanes";
 import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import type { Highlight, PatternKey, Tally, TallyTable } from "@/types/videoAnalysis/summary";
 import { elementHighlights, tallyElements } from "./elements";
@@ -14,9 +15,9 @@ function patternOf(group: Note[]): PatternKey {
 /**
  * レーン別（プレー時の配置・譜面の元の配置）・パターン別・要素別の集計
  * @param screenLane ノーツ → 画面のレーン
- * @param layoutKept 鍵盤の並びが譜面どおりか（`keepsLaneOrder`）
+ * @param mapping レーンの配置（要素別の解析に使う）
  */
-export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number | null, layoutKept: boolean): TallyTable {
+export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) => number | null, mapping: Pick<LaneMapping, "perm" | "noteLanes">): TallyTable {
   const played = Array.from({ length: 8 }, emptyTally);
   const original = Array.from({ length: 8 }, emptyTally);
   const pattern: Record<PatternKey, Tally> = { scratchChord: emptyTally(), keyChord: emptyTally(), keySingle: emptyTally(), scratchSingle: emptyTally() };
@@ -31,7 +32,7 @@ export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) =>
       addNote(pattern[p], a, n);
     }
   }
-  return { played, original, pattern, elements: tallyElements(chart, a, layoutKept) };
+  return { played, original, pattern, elements: tallyElements(chart, a, mapping) };
 }
 
 /** 落とした率（GOOD 以下 / ノーツ数） */

@@ -9,9 +9,8 @@ const LIVE_ELEMENTS = 4;
 const RECENT_COLOR = "#3fd5ff";
 const WHOLE_COLOR = "#ff6b73";
 export const ELEMENT_RINGS_H = 126;
-/** この時間内に、要素のノーツがこの数以上判定されたら、いま流れている要素とみなす */
-const ACTIVE_MS = 1000;
-const ACTIVE_NOTES = 2;
+/** 要素のノーツが判定ラインに届いてから、光らせておく時間。30fps でも数コマ残る長さ */
+const FLASH_MS = 100;
 
 function ring(ctx: OffscreenCanvasRenderingContext2D, cx: number, cy: number, r: number, rate: number | null, color: string) {
   ctx.lineWidth = 6;
@@ -28,17 +27,18 @@ function ring(ctx: OffscreenCanvasRenderingContext2D, cx: number, cy: number, r:
 
 /** 全体と主な要素の EX スコア率を二重の円で出す。外側は直近のノーツ、内側は曲の頭からその時点まで */
 export function drawElementRings(ctx: OffscreenCanvasRenderingContext2D, scene: Scene, judged: SceneNote[], t: number, x: number, y: number, w: number) {
-  const items = [{ label: scene.labels.total, notes: judged }, ...scene.elements.slice(0, LIVE_ELEMENTS).map((e) => ({ label: e.label, notes: judged.filter((n) => e.notes.has(n.index)) }))];
+  const hit = scene.notes.filter((n) => n.hitMs <= t && t - n.hitMs < FLASH_MS);
+  const items = [{ label: scene.labels.total, notes: judged, lit: false }, ...scene.elements.slice(0, LIVE_ELEMENTS).map((e) => ({ label: e.label, notes: judged.filter((n) => e.notes.has(n.index)), lit: hit.some((n) => e.notes.has(n.index)) }))];
   const colW = w / (LIVE_ELEMENTS + 1);
   ctx.save();
   ctx.textAlign = "center";
-  items.forEach(({ label, notes }, i) => {
+  items.forEach(({ label, notes, lit }, i) => {
     const cx = x + i * colW + colW / 2;
     const cy = y + 66;
     const recent = sceneRate(notes.slice(-RECENT_NOTES));
     const whole = sceneRate(notes);
     // 全体は常に流れているので、光らせない
-    if (i > 0 && notes.filter((n) => n.judgedMs > t - ACTIVE_MS).length >= ACTIVE_NOTES) panel(ctx, x + i * colW + 1, y - 3, colW - 2, 117, 8, "rgba(255,214,10,0.16)");
+    if (lit) panel(ctx, x + i * colW + 1, y - 3, colW - 2, 117, 8, "rgba(255,214,10,0.16)");
     ctx.font = font(14, 700);
     ctx.fillStyle = INK;
     ctx.fillText(label, cx, y + 14, colW - 6);
