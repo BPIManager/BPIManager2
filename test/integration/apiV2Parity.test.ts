@@ -37,6 +37,9 @@ const SERVER_UP = await fetch(BASE_URL, { signal: AbortSignal.timeout(2000) })
   .then(() => true)
   .catch(() => false);
 const CAN_RUN = !!API_KEY && !!FIREBASE_API_KEY && SERVER_UP;
+if (!CAN_RUN) {
+  console.warn("[integration] apiV2Parity をスキップします。必要: TEST_API_KEY・FIREBASE_API_KEY と起動中の dev サーバー");
+}
 
 /** マスク等で毎回変わる値を吸収してから比較する */
 function normalize(value: unknown): unknown {

@@ -19,6 +19,9 @@ const SERVER_UP = await fetch(BASE_URL, { signal: AbortSignal.timeout(2000) })
   .then(() => true)
   .catch(() => false);
 const CAN_RUN = !!API_KEY && !!USER_ID && SERVER_UP;
+if (!CAN_RUN) {
+  console.warn("[integration] apiKey をスキップします。必要: TEST_API_KEY・TEST_USER_ID と起動中の dev サーバー");
+}
 
 describe.skipIf(!CAN_RUN)("API Token Exchange Flow", () => {
   let customToken: string;

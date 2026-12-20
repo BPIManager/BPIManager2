@@ -25,6 +25,9 @@ dayjs.extend(utc);
 
 const VIEWER_ID = process.env.TEST_PUBLIC_USER_ID || "";
 const CAN_RUN = !!process.env.DB_HOST && !!VIEWER_ID;
+if (!CAN_RUN) {
+  console.warn("[integration] timelineFeedRefactor をスキップします。必要: DB_HOST と VIEWER_ID");
+}
 
 /** 単一クエリによる参照実装（タイブレークを含む） */
 async function legacyGetFollowedTimeline(params: {
