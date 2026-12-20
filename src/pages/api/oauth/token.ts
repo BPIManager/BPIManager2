@@ -65,7 +65,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     );
 
   try {
-    const authCode = await oauthRepo.consumeAuthorizationCode(code);
+    const authCode = await oauthRepo.findAuthorizationCode(code);
 
     if (
       !authCode ||
@@ -90,6 +90,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       ) {
         return res.status(401).json({ error: "invalid_client" });
       }
+    }
+
+    // 検証がすべて通ってから消費する。誤ったリクエストで正規ユーザーのコードを潰されないため。
+    if (!(await oauthRepo.consumeAuthorizationCode(code))) {
+      return res.status(400).json({ error: "invalid_grant" });
     }
 
     const accessToken = randomBytes(32).toString("hex");
