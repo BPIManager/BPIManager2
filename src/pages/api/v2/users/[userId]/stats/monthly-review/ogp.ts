@@ -1,12 +1,19 @@
+import { withRateLimit } from "@/middlewares/api/withRateLimit";
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { generateMonthlyReviewOgpImage } from "@/lib/subhandlers/stats";
 import { accessError, writeV2Result } from "@/middlewares/api/apiResult";
 import { parseMonthlyReviewQuery } from "@/lib/subhandlers/stats/monthlyReviewV2/routeQuery";
 
-export default withUserApiHandler(
+export default withRateLimit(
+  withUserApiHandler(
   parseMonthlyReviewQuery,
   async (req, res, query) => {
     try {
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        res.setHeader("Allow", ["GET", "HEAD"]);
+        res.status(405).end();
+        return;
+      }
       res.setHeader("Content-Type", "image/png");
       // OGPクローラー・CDNでのキャッシュを許容しつつ、月次データの更新は
       // 反映されるよう短めのs-maxageにする
@@ -35,4 +42,6 @@ export default withUserApiHandler(
   {
     onReject: (res, access) => writeV2Result(res, accessError(access)!),
   },
+),
+  { windowMs: 60_000, max: 20, name: "monthly-review-ogp" },
 );

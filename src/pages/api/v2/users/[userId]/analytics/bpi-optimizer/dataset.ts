@@ -1,3 +1,4 @@
+import { withRateLimit } from "@/middlewares/api/withRateLimit";
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleBpiOptimizerDataset } from "@/lib/subhandlers/bpiOptimizer";
 import {
@@ -7,7 +8,8 @@ import {
   writeV2Result,
 } from "@/middlewares/api/apiResult";
 
-export default withUserApiHandler(
+export default withRateLimit(
+  withUserApiHandler(
   (req, res) => {
     if (req.method !== "GET") {
       res.status(405).end();
@@ -25,4 +27,6 @@ export default withUserApiHandler(
   {
     onReject: (res, access) => writeV2Result(res, accessError(access)!),
   },
+),
+  { windowMs: 60_000, max: 30, name: "bpi-optimizer-dataset" },
 );

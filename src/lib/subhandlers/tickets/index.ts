@@ -8,6 +8,10 @@ import { patternForLookup } from "@/lib/tickets/songPatterns";
 import type { TicketFocus, TicketRecommendResult, TicketSide } from "@/types/tickets";
 import type { HandlerResult } from "@/types/api";
 
+
+/** 1 リクエスト内でチケットごとの集計クエリを並列に走らせる上限 */
+const TICKET_QUERY_CONCURRENCY = 5;
+
 const VERSION = latestVersion;
 
 export interface HandleOutcome<T> {
@@ -111,21 +115,28 @@ export async function handleTicketRecommendPost(
 
   try {
     const totalBpi = await ticketsRepo.getLatestTotalBpi(userId, VERSION);
-    const results = await Promise.all(
-      ticketIds.map(async ({ ticketId, expiresAt }) => {
-        const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(ticketId, side, focus, userId, VERSION, totalBpi, 0);
-        return {
-          ticketId,
-          expiresAt,
-          side,
-          focus,
-          pattern: patternForLookup(ticketId, side),
-          items: await withElements(items),
-          hasMore,
-          totalBpi,
-        } satisfies TicketRecommendResult;
-      }),
-    );
+    const results: TicketRecommendResult[] = [];
+    // 重い JOIN を一度に最大 50 本走らせないよう、同時実行数を絞る
+    for (let i = 0; i < ticketIds.length; i += TICKET_QUERY_CONCURRENCY) {
+      const chunk = ticketIds.slice(i, i + TICKET_QUERY_CONCURRENCY);
+      results.push(
+        ...(await Promise.all(
+          chunk.map(async ({ ticketId, expiresAt }) => {
+            const { items, hasMore } = await ticketsRepo.getTopSongsForTicket(ticketId, side, focus, userId, VERSION, totalBpi, 0);
+            return {
+              ticketId,
+              expiresAt,
+              side,
+              focus,
+              pattern: patternForLookup(ticketId, side),
+              items: await withElements(items),
+              hasMore,
+              totalBpi,
+            } satisfies TicketRecommendResult;
+          }),
+        )),
+      );
+    }
     return { result: ok(results), targetUserId: userId, viewerId };
   } catch (error: unknown) {
     return {

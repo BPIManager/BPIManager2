@@ -1,7 +1,8 @@
+import { withRateLimit } from "@/middlewares/api/withRateLimit";
 import { generateSampleMonthlyReviewOgpImage } from "@/lib/subhandlers/stats";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-export default async function handler(
+async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
@@ -22,3 +23,9 @@ export default async function handler(
     res.status(500).json({ message });
   }
 }
+
+export default withRateLimit(handler, {
+  windowMs: 60_000,
+  max: 20,
+  name: "ogp-sample",
+});
