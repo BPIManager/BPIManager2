@@ -36,7 +36,7 @@ describe("bpiOptimizerAggregateRepo.getAllSongsWithUserScores", () => {
     const whereCalls = callsFor(dbHolder.current.calls, "where");
     expect(whereCalls).toContainEqual({
       method: "where",
-      args: ["m.difficultyLevel", "=", 12],
+      args: ["m.difficultyLevel", "in", [12]],
     });
   });
 });

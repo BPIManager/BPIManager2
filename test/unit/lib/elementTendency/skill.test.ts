@@ -53,5 +53,7 @@ describe("fitSkill / predictScore", () => {
     expect(p.low).toBeLessThan(p.exScore);
     expect(p.high).toBeGreaterThan(p.exScore);
     expect(p.high).toBeLessThanOrEqual(3000);
+    expect(p.top).toBeGreaterThanOrEqual(p.high);
+    expect(p.top).toBeLessThanOrEqual(3000);
   });
 });

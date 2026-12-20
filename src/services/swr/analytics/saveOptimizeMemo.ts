@@ -8,11 +8,13 @@ export async function saveOptimizeMemo(
   targetBpi: number,
   reportData: OptimizationResult,
   kind: "auto" | "custom" = "auto",
+  name?: string,
 ) {
   const res = await authFetch(apiUrl, "POST", fbUser ?? null, {
     targetBpi,
     reportData,
     kind,
+    name,
   });
   if (!res.ok) throw new Error("Failed to save memo");
 }

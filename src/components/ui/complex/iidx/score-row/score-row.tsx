@@ -11,7 +11,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import type { Dim } from "@/components/ui/complex/layout/box/rule";
 
 /** 現在ランクからの超過分（例: AAA+12）と次ランクまでの不足分（例: MAX-34）を並べる */
-const DjRankLabels = ({
+export const DjRankLabels = ({
   exScore,
   maxScore,
 }: {

@@ -4,6 +4,8 @@ export interface PredictedScore {
   /** だいたい 7 割の曲が入る幅 */
   low: number;
   high: number;
+  /** 幅の 2 倍上。得意を伸ばすときの目標 */
+  top: number;
   bpi: number | null;
 }
 

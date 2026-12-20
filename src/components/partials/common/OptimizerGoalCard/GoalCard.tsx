@@ -5,47 +5,78 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
   countAchievedGoals,
-  isAllGoalsAchieved,
   journeyPct,
+  type GoalStage,
 } from "@/utils/goals/progress";
+import { Badge } from "@/components/ui/badge";
+import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import Swatch, {
+  type SwatchTone,
+} from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const AchievedBadge = () => {
   const { t } = useTranslation();
   return (
-    <Surface
-      as="span"
-      variant="success"
-      padding="sm"
-      shape="pill"
-      shrink={0}
-      textStyle="bodyStrong"
-      tone="onAccent"
-    >
+    <Badge variant="success" size="sm">
       {t("dashboard.optimizerProgress.achieved")}
-    </Surface>
+    </Badge>
   );
+};
+
+const STAGE_PAINT: Record<GoalStage, SwatchTone> = {
+  notStarted: "muted",
+  progress: "primary",
+  close: "warning",
+  achieved: "success",
 };
 
 /** 現在地を示すマーカー付きの進捗バー。両端に「伸び幅/残り」を補助表示できる。 */
 export const JourneyTrack = ({
   pct,
-  achieved,
+  stage,
   auxLeft,
   auxRight,
+  bubble,
+  lead,
 }: {
   pct: number;
-  achieved: boolean;
+  stage: GoalStage;
   auxLeft?: ReactNode;
   auxRight?: ReactNode;
+  /** マーカーの上に常時表示する吹き出し（現在値など） */
+  bubble?: ReactNode;
+  /** 吹き出しと同じ行の左端に置く見出し */
+  lead?: ReactNode;
 }) => {
-  const position = `${Math.max(pct, 4)}%`;
-  const paint = achieved ? "success" : "primary";
+  const clamped = Math.max(pct, 4);
+  const position = `${clamped}%`;
+  const paint = STAGE_PAINT[stage];
+  // 端では吹き出しが枠外にはみ出さないよう、寄せ方を切り替える
+  const bubbleShift = clamped > 85 ? "-100%" : "-50%";
   return (
     <Flex direction="col" gap={1}>
+      {bubble && (
+        <Box position="relative" w="full" h={6}>
+          {lead && (
+            <Flex align="center" h="full">
+              {lead}
+            </Flex>
+          )}
+          <Box
+            position="absolute"
+            style={{
+              left: `max(${position}, 9rem)`,
+              bottom: 0,
+              transform: `translateX(${bubbleShift})`,
+            }}
+          >
+            {bubble}
+          </Box>
+        </Box>
+      )}
       <Swatch paint="track" position="relative" h={2.5} w="full">
         <Swatch
           paint={paint}
@@ -84,8 +115,8 @@ export const JourneyTrack = ({
   );
 };
 
-/** BPIの色付きチップ。「BPI」という文字ラベルを必ず併記し、単なる色数字にしない。 */
-const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
+/** 総合BPIの色付きチップ。「作成時」「現在」「目標」のラベルを必ず併記し、単なる色数字にしない。 */
+const BpiTag = ({ label, bpi }: { label: string; bpi: number }) => {
   const { bg, color } = getBpiColorStyle(bpi);
   return (
     <Swatch
@@ -93,49 +124,21 @@ const BpiTag = ({ bpi, size = "sm" }: { bpi: number; size?: "sm" | "lg" }) => {
       align="center"
       gap={1}
       numeric
-      textStyle={size === "lg" ? "title" : "bodyStrong"}
+      whitespace="nowrap"
+      textStyle="bodyStrong"
       style={{ backgroundColor: bg, color }}
       paint="data"
       shape="bar"
       padX="sm"
       padY="xs"
     >
-      <Text textStyle={size === "lg" ? "bodyStrong" : "label"} dim="light">
-        BPI
+      <Text textStyle="label" dim="light">
+        {label}
       </Text>
       {bpi.toFixed(2)}
     </Swatch>
   );
 };
-
-/** 「作成時/現在/目標」いずれかの1カラム。`emphasize`で現在地を目立たせる。 */
-const JourneyColumn = ({
-  label,
-  children,
-  emphasize,
-  achieved,
-}: {
-  label: string;
-  children: ReactNode;
-  emphasize?: boolean;
-  achieved?: boolean;
-}) => (
-  <Surface
-    flex={1}
-    direction="col"
-    align="center"
-    gap={1}
-    textAlign="center"
-    variant={emphasize ? (achieved ? "success" : "accent") : "sunken"}
-    padding="sm"
-    display="flex"
-  >
-    <Text textStyle="bodyStrong" tone={emphasize ? "default" : "muted"}>
-      {label}
-    </Text>
-    {children}
-  </Surface>
-);
 
 /**
  * 曲ごとの達成状況を面積比の積み上げバーで示す。1曲1ドットだと自動生成プラン（最大400曲）で破綻するため、曲数に依らない比率表現にする。
@@ -194,19 +197,19 @@ export const GoalBpiJourney = ({
         gap={2}
       >
         <Text textStyle="bodyStrong" tone="muted">
-          {t("optimizer.bpiJourney.target")}
+          {t("optimizer.bpiJourney.currentTotalBpi")}
         </Text>
-        <BpiTag bpi={targetTotalBpi} size="lg" />
+        <BpiTag label={t("optimizer.bpiJourney.target")} bpi={targetTotalBpi} />
       </Surface>
     );
   }
 
   const start = hasCreated ? createdTotalBpi : currentTotalBpi;
+  const isAchieved = currentTotalBpi >= targetTotalBpi;
   const pct = journeyPct(start, currentTotalBpi, targetTotalBpi);
-  const isAchieved = isAllGoalsAchieved(steps);
 
   return (
-    <Flex direction="col" gap={3}>
+    <Flex direction="col" gap={2}>
       {steps.length > 0 && (
         <Flex direction="col" gap={1.5}>
           <Flex align="center" justify="between" gap={2}>
@@ -216,31 +219,38 @@ export const GoalBpiJourney = ({
                 total: steps.length,
               })}
             </Text>
-            {isAchieved && <AchievedBadge />}
           </Flex>
           <SongStatusBar steps={steps} />
         </Flex>
       )}
 
-      <Flex align="stretch" gap={2}>
+      <JourneyTrack
+        pct={pct}
+        lead={
+          <Flex align="center" gap={2}>
+            <Text textStyle="bodyStrong" tone="muted">
+              {t("optimizer.bpiJourney.currentTotalBpi")}
+            </Text>
+            {isAchieved && <AchievedBadge />}
+          </Flex>
+        }
+        stage={isAchieved ? "achieved" : "progress"}
+        bubble={
+          <BpiTag
+            label={t("optimizer.bpiJourney.current")}
+            bpi={currentTotalBpi}
+          />
+        }
+      />
+      <Flex align="center" justify={hasCreated ? "between" : "end"} gap={2}>
         {hasCreated && (
-          <JourneyColumn label={t("optimizer.bpiJourney.created")}>
-            <BpiTag bpi={createdTotalBpi} />
-          </JourneyColumn>
+          <BpiTag
+            label={t("optimizer.bpiJourney.created")}
+            bpi={createdTotalBpi}
+          />
         )}
-        <JourneyColumn
-          label={t("optimizer.bpiJourney.currentTotalBpi")}
-          emphasize
-          achieved={isAchieved}
-        >
-          <BpiTag bpi={currentTotalBpi} size="lg" />
-        </JourneyColumn>
-        <JourneyColumn label={t("optimizer.bpiJourney.target")}>
-          <BpiTag bpi={targetTotalBpi} />
-        </JourneyColumn>
+        <BpiTag label={t("optimizer.bpiJourney.target")} bpi={targetTotalBpi} />
       </Flex>
-
-      <JourneyTrack pct={pct} achieved={isAchieved} />
     </Flex>
   );
 };

@@ -4,7 +4,7 @@ import type { TendencySong } from "@/types/stats/elementTendency";
 import { sortSongs } from "@/utils/songs/sort";
 import { nextContributionSort, sortContributions, formatGap, gainOf, pickTendencySongs, toSongTendencies } from "@/utils/stats/elementTendency";
 
-const predicted = (exScore: number) => ({ exScore, low: 0, high: 0, bpi: exScore / 100 });
+const predicted = (exScore: number) => ({ exScore, low: 0, high: 0, top: 0, bpi: exScore / 100 });
 const tendencySongs = [
   { songId: 1, weight: 1, predicted: predicted(2000) },
   { songId: 2, weight: 4, predicted: predicted(1100) },

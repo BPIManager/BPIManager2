@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GOAL_NAME_MAX_LENGTH } from "@/utils/goals/name";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import type { RadarCategory } from "@/types/stats/radar";
 
@@ -57,6 +58,12 @@ export const createOptimizeMemoBodySchema = z.object({
   targetBpi: z.number().min(-15).max(100),
   reportData: optimizationResultSchema,
   kind: z.enum(["auto", "custom"]).optional(),
+  /** 省略時は既定の名前が付く */
+  name: z.string().trim().min(1).max(GOAL_NAME_MAX_LENGTH).optional(),
+});
+
+export const renameOptimizeMemoBodySchema = z.object({
+  name: z.string().trim().min(1).max(GOAL_NAME_MAX_LENGTH),
 });
 
 export type CreateOptimizeMemoBodyInput = z.output<

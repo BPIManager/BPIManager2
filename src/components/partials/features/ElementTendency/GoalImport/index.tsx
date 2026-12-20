@@ -17,6 +17,8 @@ const DEFAULT_COUNT = 10;
 
 interface GoalImportProps {
   label: string;
+  /** 新しい目標を作るときの名前 */
+  goalName: string;
   candidates: GoalCandidate[];
   tendencies: Map<number, SongTendency>;
   onClose: () => void;
@@ -25,6 +27,7 @@ interface GoalImportProps {
 /** 傾向の曲を、予想スコアを目標にして「目標」へ追加する */
 function GoalImport({
   label,
+  goalName,
   candidates,
   tendencies,
   onClose,
@@ -68,7 +71,7 @@ function GoalImport({
           keepGoalOrigin(result, memo.reportData),
           memo.kind,
         );
-      else await saveMemo(result.targetTotalBpi, result, "custom");
+      else await saveMemo(result.targetTotalBpi, result, "custom", goalName);
       toast.success("目標に追加しました", {
         action: {
           label: "見る",

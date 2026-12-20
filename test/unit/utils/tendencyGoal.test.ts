@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { OptimizationResult } from "@/types/bpi-optimizer";
 import type { TendencySong } from "@/types/stats/elementTendency";
-import { goalCandidates, keepGoalOrigin, mergeGoalTargets } from "@/utils/goals/tendencyGoal";
+import { goalCandidates, keepGoalOrigin, mergeGoalTargets, mergeTendencySongs, targetOf } from "@/utils/goals/tendencyGoal";
 
-const song = (songId: number, exScore: number | null, to: number | null, weight = 2) => ({ songId, exScore, weight, predicted: to === null ? null : { exScore: to, low: 0, high: 0, bpi: null } }) as TendencySong;
+const song = (songId: number, exScore: number | null, to: number | null, weight = 2) => ({ songId, exScore, weight, predicted: to === null ? null : { exScore: to, low: 0, high: 0, top: 0, bpi: null } }) as TendencySong;
 
 describe("goalCandidates", () => {
   it("予想に届いていない曲を、伸びしろが大きい順に出す。未プレーは最後に要素が強い順", () => {
@@ -14,6 +14,25 @@ describe("goalCandidates", () => {
       [7, null],
       [1, null],
     ]);
+  });
+});
+
+describe("targetOf / 水準別 goalCandidates", () => {
+  const predicted = { exScore: 1000, low: 900, high: 1100, top: 1200, bpi: null };
+  it("水準ごとの値を返す", () => {
+    expect([targetOf(predicted, "average"), targetOf(predicted, "high"), targetOf(predicted, "top")]).toEqual([1000, 1100, 1200]);
+  });
+  it("選んだ水準に届いていない曲だけ出す", () => {
+    const s = { songId: 1, exScore: 1050, weight: 1, predicted } as TendencySong;
+    expect(goalCandidates([s], "average")).toEqual([]);
+    expect(goalCandidates([s], "high").map((c) => [c.toExScore, c.gain])).toEqual([[1100, 50]]);
+  });
+});
+
+describe("mergeTendencySongs", () => {
+  it("同じ曲は重みが大きいほうを残す", () => {
+    const merged = mergeTendencySongs([[song(1, 1, 10, 1), song(2, 1, 10, 1)], [song(1, 1, 10, 3)]]);
+    expect(merged.map((m) => [m.songId, m.weight])).toEqual([[1, 3], [2, 1]]);
   });
 });
 

@@ -4,7 +4,7 @@ import { bpiOptimizerAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { GOAL_SONG_LEVELS, targetOf, type HandleOutcome } from "./_shared";
 
 export interface ImportedGoalTarget {
   songId: number;
@@ -52,6 +52,7 @@ export async function handleImportOptimizeMemo(
     const songRows = await bpiOptimizerAggregateRepo.getAllSongsWithUserScores(
       userId,
       latestVersion,
+      GOAL_SONG_LEVELS,
     );
     const rowBySongId = new Map(songRows.map((r) => [r.songId, r]));
 

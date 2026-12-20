@@ -297,6 +297,7 @@ CREATE TABLE IF NOT EXISTS `optimizeGoals` (
   `userId` varchar(128) NOT NULL,
   `targetBpi` float DEFAULT NULL COMMENT '検索性のための目標BPI（任意）',
   `kind` varchar(10) NOT NULL DEFAULT 'auto' COMMENT '自動生成プラン(auto)かユーザーが曲・目標を選ぶカスタム目標(custom)か',
+  `name` varchar(64) DEFAULT NULL COMMENT '目標の名前。作成時に自動で付け、ユーザーが変更できる。NULLは旧データ（表示側で補う）',
   `currentTotalBpi` float NOT NULL,
   `targetTotalBpi` float NOT NULL,
   `achievable` tinyint(1) NOT NULL,

@@ -4,6 +4,8 @@ import {
   History,
   Download,
   Target,
+  TrendingUp,
+  ShieldCheck,
   CircleDashed,
   type LucideIcon,
 } from "lucide-react";
@@ -11,13 +13,19 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const MODE_CARDS: {
-  key: "auto" | "custom" | "selfBestSet" | "import" | "singleBpiTarget";
+  key:
+    | "auto"
+    | "custom"
+    | "selfBestSet"
+    | "import"
+    | "singleBpiTarget"
+    | "strongGoal"
+    | "weakGoal";
   icon: LucideIcon;
   titleKey: TranslationKey;
   descKey: TranslationKey;
@@ -47,6 +55,18 @@ const MODE_CARDS: {
     descKey: "optimizer.mode.singleBpiTargetCard.desc",
   },
   {
+    key: "strongGoal",
+    icon: TrendingUp,
+    titleKey: "optimizer.mode.strongGoalCard.title",
+    descKey: "optimizer.mode.strongGoalCard.desc",
+  },
+  {
+    key: "weakGoal",
+    icon: ShieldCheck,
+    titleKey: "optimizer.mode.weakGoalCard.title",
+    descKey: "optimizer.mode.weakGoalCard.desc",
+  },
+  {
     key: "import",
     icon: Download,
     titleKey: "optimizer.mode.importCard.title",
@@ -61,7 +81,7 @@ const CreationModeSelect = ({
   isSelfBestSetLoading,
   onSingleBpiTargetClick,
 }: {
-  onSelect: (mode: "auto" | "custom") => void;
+  onSelect: (mode: "auto" | "custom" | "strongGoal" | "weakGoal") => void;
   onImportClick: () => void;
   onSelfBestSetClick: () => void;
   isSelfBestSetLoading?: boolean;
@@ -70,7 +90,7 @@ const CreationModeSelect = ({
   const { t } = useTranslation();
 
   return (
-    <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={4}>
+    <Flex direction="col" gap={4}>
       {MODE_CARDS.map((card) => {
         const isLoading = card.key === "selfBestSet" && isSelfBestSetLoading;
         return (
@@ -124,7 +144,7 @@ const CreationModeSelect = ({
           </Surface>
         );
       })}
-    </Grid>
+    </Flex>
   );
 };
 

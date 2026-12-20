@@ -16,6 +16,7 @@ import type { CustomGoalTargetInput } from "./SongTargetModal/types";
 const CustomGoalCreator = ({
   currentScores,
   initialTargets,
+  initialName,
   editingMemo,
   onBack,
   onSaved,
@@ -25,6 +26,8 @@ const CustomGoalCreator = ({
   currentScores: Map<number, number | null>;
   /** 「曲目をインポート」で他ユーザーの共有reportIdから読み込んだ初期値。 */
   initialTargets?: CustomGoalTargetInput[];
+  /** 傾向から作ったときの目標名。省略時は曲目から自動で付く */
+  initialName?: string;
   /** 指定されている場合は新規保存ではなく、このメモを上書き更新する（編集モード）。 */
   editingMemo?: OptimizeMemoResponse | null;
   onBack: () => void;
@@ -147,7 +150,7 @@ const CustomGoalCreator = ({
       );
       toast.success(t("optimizer.customGoal.updated"));
     } else {
-      await saveMemo(preview.targetTotalBpi, preview, "custom");
+      await saveMemo(preview.targetTotalBpi, preview, "custom", initialName);
       toast.success(t("optimizer.customGoal.saved"));
     }
     onSaved();

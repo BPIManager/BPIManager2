@@ -32,12 +32,13 @@ export function calculateElementBpis(
   observations: IBpiScoreObservation[],
   songs: readonly MasterSong[],
   elementSongs: Map<ElementId, Weighted<MasterSong>[]>,
+  level: number = TENDENCY_LEVEL,
 ): Map<ElementId, number> {
-  return BpiCalculator.calculateGroupTotals(observations, songsOfLevel(songs), elementSongs);
+  return BpiCalculator.calculateGroupTotals(observations, songsOfLevel(songs, level), elementSongs);
 }
 
 /** その要素の曲が、要素ごとの総合 BPI にどれだけ貢献しているか */
-export const calculateElementContributions = (observations: IBpiScoreObservation[], songs: readonly MasterSong[], elementSongs: Weighted<MasterSong>[]) =>
-  BpiCalculator.calculateContributions(observations, songsOfLevel(songs), elementSongs);
+export const calculateElementContributions = (observations: IBpiScoreObservation[], songs: readonly MasterSong[], elementSongs: Weighted<MasterSong>[], level: number = TENDENCY_LEVEL) =>
+  BpiCalculator.calculateContributions(observations, songsOfLevel(songs, level), elementSongs);
 
-const songsOfLevel = (songs: readonly MasterSong[]) => songs.filter((s) => s.difficultyLevel === TENDENCY_LEVEL);
+const songsOfLevel = (songs: readonly MasterSong[], level: number) => songs.filter((s) => s.difficultyLevel === level);

@@ -30,6 +30,19 @@ export const goalProgressPct = (step: GoalDistanceInput) => {
   return journeyPct(step.fromBpi, step.currentBpi, step.toBpi);
 };
 
+/** 曲ごとの目標の進み具合。色分けに使う */
+export type GoalStage = "notStarted" | "progress" | "close" | "achieved";
+
+/** 「あと少し」とみなす進捗率(%) */
+const CLOSE_PCT = 90;
+
+export const goalStage = (step: GoalDistanceInput): GoalStage => {
+  if (isGoalAchieved(step)) return "achieved";
+  const pct = goalProgressPct(step);
+  if (pct >= CLOSE_PCT) return "close";
+  return pct > 0 ? "progress" : "notStarted";
+};
+
 export const remainingScoreToGoal = (step: GoalDistanceInput) =>
   Math.max(0, step.toExScore - (step.currentExScore ?? 0));
 

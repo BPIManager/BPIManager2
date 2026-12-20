@@ -1,9 +1,10 @@
-
-
-
 import { BpiCalculator } from "@/lib/bpi";
 import { BpiOptimizerConstants } from "@/lib/bpi/optimizer/constants";
-import type { ColdCategoryAdvisory, OptimizationResult, OptimizationStep } from "@/types/bpi-optimizer";
+import type {
+  ColdCategoryAdvisory,
+  OptimizationResult,
+  OptimizationStep,
+} from "@/types/bpi-optimizer";
 import type { IBpiBasicSongData } from "@/types/songs/bpi";
 import type { RadarCategory } from "@/types/stats/radar";
 
@@ -17,6 +18,7 @@ export interface StoredOptimizeGoal {
   targetBpi: number | null;
   reportData: OptimizationResult;
   kind: "auto" | "custom";
+  name: string | null;
   createdAt: Date;
 }
 
@@ -24,6 +26,7 @@ export interface GoalRow {
   reportId: string;
   targetBpi: number | null;
   kind: string;
+  name: string | null;
   createdAt: Date;
   currentTotalBpi: number;
   targetTotalBpi: number;
@@ -40,6 +43,7 @@ export const GOAL_COLUMNS = [
   "reportId",
   "targetBpi",
   "kind",
+  "name",
   "createdAt",
   "currentTotalBpi",
   "targetTotalBpi",
@@ -82,6 +86,7 @@ export function toStoredGoal(
     userId,
     targetBpi: goal.targetBpi,
     kind: (goal.kind || "auto") as "auto" | "custom",
+    name: goal.name,
     createdAt: goal.createdAt,
     reportData: toReportData(goal, steps),
   };

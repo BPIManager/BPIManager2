@@ -10,6 +10,8 @@ import { ExternalLink, MessageSquare } from "lucide-react";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import { NOTE_FILL, noteFill } from "@/constants/theme/judgeColors";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
+import { CHART_ZOOM_DEFAULT, useChartZoom } from "@/hooks/songs/useChartZoom";
+import ChartZoomSlider from "@/components/partials/common/Charts/ChartZoomSlider";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import { formatSpot } from "@/utils/songs/chartElements";
 import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
@@ -27,9 +29,9 @@ const LANE_W = LX[7]! + LW[7]!;
 /** 2P は皿を右端に置き、鍵盤を左から詰める */
 const LX_2P = LW.map((_, i) => (i === 0 ? LANE_W - LW[0]! : LX[i]! - LW[0]!));
 const laneXs = (side: PlaySide) => (side === "2P" ? LX_2P : LX);
-const SCALE = 1.4;
 const NOTE_H = 4;
-const PER_COL = 4;
+/** 1 列に入れる長さの上限（px）。4/4 の 4 小節ぶん。textage と同じく、縮尺を変えても列の高さは変えずに入る小節数を変える */
+const COL_PX = 4 * 128 * CHART_ZOOM_DEFAULT;
 const LABEL_W = 24;
 /** コメントの印を置く幅と、印の大きさ（px） */
 const PIN_W = 26;
@@ -125,6 +127,7 @@ function ChartView({
   onSpot,
 }: Props) {
   const [side] = usePlaySide();
+  const [scale] = useChartZoom();
   const lx = laneXs(side);
   const laneOf = useMemo(() => {
     const shown = ticket ?? (pattern && ticketOf(pattern, side));
@@ -137,11 +140,21 @@ function ChartView({
       .map(Number)
       .filter((m) => m >= 1)
       .sort((a, b) => a - b);
+    // 小節の長さの合計が上限を超える手前で次の列へ移す（変拍子でも列の高さがそろう）
+    const max = COL_PX / scale;
     const cols: number[][] = [];
-    for (let i = 0; i < ms.length; i += PER_COL)
-      cols.push(ms.slice(i, i + PER_COL));
+    let used = 0;
+    for (const m of ms) {
+      const len = chart.measureLens[m]!;
+      if (cols.length === 0 || (used > 0 && used + len > max)) {
+        cols.push([]);
+        used = 0;
+      }
+      cols.at(-1)!.push(m);
+      used += len;
+    }
     return cols;
-  }, [chart]);
+  }, [chart, scale]);
   const byMeasure = useMemo(
     () => Map.groupBy(chart.notes, (n) => n.measure),
     [chart],
@@ -171,13 +184,16 @@ function ChartView({
         <Flex minW={0} wrap="wrap" align="center" gap={2}>
           {toolbar}
         </Flex>
-        <PlaySideToggle />
+        <Flex align="center" gap={3}>
+          <ChartZoomSlider />
+          <PlaySideToggle />
+        </Flex>
       </Flex>
       <Surface padding="md" overflowX="auto">
         <Flex w="max" align="end" gap={3}>
           {columns.map((cols) => {
             const h = cols.reduce(
-              (s, m) => s + chart.measureLens[m]! * SCALE,
+              (s, m) => s + chart.measureLens[m]! * scale,
               0,
             );
             let y0 = h + 1;
@@ -185,7 +201,7 @@ function ChartView({
             const spans = new Map<number, Span>();
             const colPins = pins.filter((p) => cols.includes(p.measure));
             const spotY = ({ measure, pos }: SongNoteSpot) =>
-              spans.get(measure)!.bottom - pos * SCALE - NOTE_H / 2;
+              spans.get(measure)!.bottom - pos * scale - NOTE_H / 2;
             const open = (svg: Element, at: SongNoteSpot) => {
               const y = spotY(at);
               onSpot?.(at, {
@@ -205,6 +221,7 @@ function ChartView({
               const at = spotAt(
                 ev.clientY - ev.currentTarget.getBoundingClientRect().top,
                 spans,
+                scale,
               );
               if (at) open(ev.currentTarget, at);
             };
@@ -227,7 +244,7 @@ function ChartView({
                     onClick={onSpot && pick}
                   >
                     {cols.map((m) => {
-                      const mh = chart.measureLens[m]! * SCALE;
+                      const mh = chart.measureLens[m]! * scale;
                       const bottom = y0;
                       const top = bottom - mh;
                       y0 = top;
@@ -243,6 +260,7 @@ function ChartView({
                             lx={lx}
                             top={top}
                             bottom={bottom}
+                            scale={scale}
                           />
                         );
                       return (
@@ -268,8 +286,8 @@ function ChartView({
                                 <line
                                   x1={0}
                                   x2={LANE_W}
-                                  y1={bottom - (b + 1) * 32 * SCALE}
-                                  y2={bottom - (b + 1) * 32 * SCALE}
+                                  y1={bottom - (b + 1) * 32 * scale}
+                                  y2={bottom - (b + 1) * 32 * scale}
                                   strokeDasharray="2 3"
                                   strokeWidth={0.5}
                                 />
@@ -296,9 +314,9 @@ function ChartView({
                                 <rect
                                   key={`c${hold.start.abs}-${hold.lane}`}
                                   x={lx[l]! + HOLD_INSET}
-                                  y={bottom - to * SCALE - NOTE_H}
+                                  y={bottom - to * scale - NOTE_H}
                                   width={LW[l]! - HOLD_INSET * 2}
-                                  height={(to - from) * SCALE + NOTE_H}
+                                  height={(to - from) * scale + NOTE_H}
                                   opacity={HOLD_OPACITY * (k ? 1 : 0.35)}
                                   className={noteFill(l)}
                                 />
@@ -309,7 +327,7 @@ function ChartView({
                             const style = markOf(n);
                             if (!style) return null;
                             const l = laneOf(n);
-                            const y = bottom - n.pos * SCALE - NOTE_H;
+                            const y = bottom - n.pos * scale - NOTE_H;
                             return (
                               <rect
                                 key={`h${n.index}`}
@@ -330,7 +348,7 @@ function ChartView({
                                 key={n.index}
                                 id={`note-${n.index}`}
                                 x={lx[l]! + 1}
-                                y={bottom - n.pos * SCALE - NOTE_H}
+                                y={bottom - n.pos * scale - NOTE_H}
                                 width={LW[l]! - 2}
                                 height={NOTE_H}
                                 opacity={known(n) ? undefined : 0.35}
@@ -353,6 +371,7 @@ function ChartView({
                     <TempoMarks
                       marks={tempos.filter((t) => cols.includes(t.measure))}
                       spans={spans}
+                      scale={scale}
                     />
                     {overlay}
                     {colPins.map((p) => (
@@ -458,12 +477,16 @@ export default memo(ChartView);
 type Span = { top: number; bottom: number };
 
 /** 列の中の高さ y にあたる、小節と小節内の位置 */
-function spotAt(y: number, spans: Map<number, Span>): SongNoteSpot | null {
+function spotAt(
+  y: number,
+  spans: Map<number, Span>,
+  scale: number,
+): SongNoteSpot | null {
   for (const [measure, { top, bottom }] of spans) {
     if (y >= top && y < bottom)
       return {
         measure,
-        pos: Math.floor((bottom - y) / SCALE / SPOT_STEP) * SPOT_STEP,
+        pos: Math.floor((bottom - y) / scale / SPOT_STEP) * SPOT_STEP,
       };
   }
   return null;
@@ -509,19 +532,21 @@ function Frame({ frame, spans }: { frame: MeasureFrame; spans: Span[] }) {
 function TempoMarks({
   marks,
   spans,
+  scale,
 }: {
   marks: TempoMark[];
   spans: Map<number, Span>;
+  scale: number;
 }) {
   // 下から順に、小節番号や前の数字と重ならない高さへ上げる
   let last = Infinity;
   return marks.map(({ measure, pos, bpm }) => {
     const { bottom } = spans.get(measure)!;
-    const y = bottom - pos * SCALE;
+    const y = bottom - pos * scale;
     const label = Math.min(
       y - 3,
       last - TEMPO_H,
-      ...(pos * SCALE < TEMPO_H ? [bottom - 3 - TEMPO_H] : []),
+      ...(pos * scale < TEMPO_H ? [bottom - 3 - TEMPO_H] : []),
     );
     last = label;
     return (
@@ -553,10 +578,11 @@ type MarkProps = {
   lx: number[];
   top: number;
   bottom: number;
+  scale: number;
 };
 
 /** 押した所の印。小節なら小節全体を囲み、ノーツなら横一列の帯と、ノーツを囲む太い枠を重ねる */
-function FocusMark({ note, laneOf, lx, top, bottom }: MarkProps) {
+function FocusMark({ note, laneOf, lx, top, bottom, scale }: MarkProps) {
   if (!note) {
     return (
       <FocusPulse>
@@ -574,7 +600,7 @@ function FocusMark({ note, laneOf, lx, top, bottom }: MarkProps) {
     );
   }
   const l = laneOf(note);
-  const y = bottom - note.pos * SCALE - NOTE_H;
+  const y = bottom - note.pos * scale - NOTE_H;
   return (
     <FocusPulse>
       <Box asChild fill="bpim-primary" stroke="bpim-primary">

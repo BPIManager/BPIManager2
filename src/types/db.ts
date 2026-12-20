@@ -424,6 +424,10 @@ export interface OptimizeGoalsTable {
    * 自動生成プラン(auto)かユーザーが曲・目標を選ぶカスタム目標(custom)か
    */
   kind: Generated<string>;
+  /**
+   * 目標の名前。作成時に自動で付け、ユーザーが変更できる。NULLは旧データ
+   */
+  name: Generated<string | null>;
   currentTotalBpi: number;
   targetTotalBpi: number;
   achievable: number;

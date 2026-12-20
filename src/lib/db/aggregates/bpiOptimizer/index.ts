@@ -15,7 +15,7 @@ class BpiOptimizerAggregateRepository {
    * @param userId - ユーザーID
    * @param version - バージョン番号
    */
-  async getAllSongsWithUserScores(userId: string, version: IIDXVersion) {
+  async getAllSongsWithUserScores(userId: string, version: IIDXVersion, levels: number[] = [12]) {
     const isInf = version === "INF";
     const versionNum = isInf ? null : parseInt(version);
     const latestLogIds = latestLogIdPerSongSubquery({
@@ -49,7 +49,7 @@ class BpiOptimizerAggregateRepository {
         "d.residualVar",
         "userScore.exScore",
       ])
-      .where("m.difficultyLevel", "=", 12)
+      .where("m.difficultyLevel", "in", levels)
       .where("m.difficulty", "in", IIDX_DIFFICULTIES)
       .$if(!isInf, (qb) =>
         qb
