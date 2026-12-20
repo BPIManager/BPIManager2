@@ -4,7 +4,7 @@ import type { SongCandidate } from "@/types/videoAnalysis/title";
 import { fetchChartPage, fetchLevels } from "@/lib/videoAnalysis/chart/fetch";
 import { parseChart } from "@bpim/textage";
 import { analysisError } from "@/lib/videoAnalysis/errors";
-import { MAX_UNJUDGED } from "@/lib/videoAnalysis/analysis/assign";
+import { MAX_UNJUDGED, legacyNoteCount } from "@/lib/videoAnalysis/analysis/assign";
 
 const ORDER: Difficulty[] = ["ANOTHER", "HYPER", "LEGGENDARIA", "NORMAL", "BEGINNER"];
 
@@ -21,6 +21,7 @@ function tryParse(html: string, difficulty: Difficulty): Chart | null {
 /**
  * 候補の曲を上から順に、譜面のノーツ数が判定済みのノーツ数と一致するものを探す。
  * OCR した難易度を先に試し、合わなければほかの難易度も試す（札の読み違いに備える）。
+ * 通常の数え方で一致する譜面が無ければ、レガシーノート（CN の終点を数えない）の数で一致する譜面を採る。
  * 一致する譜面が無ければ、判定が MAX_UNJUDGED 個まで足りない譜面を探す（ゲームが判定を出さないノーツがまれにあるため）
  * @param judged 判定表の最終値から求めた判定済みノーツ数
  */
@@ -40,7 +41,10 @@ export async function resolveChart(candidates: SongCandidate[], judged: number):
       tried.push(found);
     }
   }
-  return tried.find(({ chart }) => chart.notes.length > judged && chart.notes.length - judged <= MAX_UNJUDGED) ?? null;
+  const legacy = tried.find(({ chart }) => legacyNoteCount(chart) === judged);
+  if (legacy) return legacy;
+  const near = (count: number) => count > judged && count - judged <= MAX_UNJUDGED;
+  return tried.find(({ chart }) => near(chart.notes.length) || near(legacyNoteCount(chart))) ?? null;
 }
 
 /** 指定した譜面を読む（候補から手で選び直したとき） */
