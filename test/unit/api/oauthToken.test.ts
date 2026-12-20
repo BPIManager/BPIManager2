@@ -100,4 +100,36 @@ describe("POST /api/oauth/token", () => {
     expect(res.statusCode).toBe(400);
     expect(repo.createAccessToken).not.toHaveBeenCalled();
   });
+
+  describe("client_secret_basic", () => {
+    const basic = (id: string, secret: string) =>
+      `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`;
+
+    beforeEach(() => {
+      repo.findClientById.mockResolvedValue({
+        clientId: "c1",
+        userId: "owner",
+        clientSecret: hashCredential("right"),
+      });
+    });
+
+    it("body に client_id が無くても Basic ヘッダーだけで発行できること", async () => {
+      const res = await call({}, { authorization: basic("c1", "right") });
+      expect(res.statusCode).toBe(200);
+    });
+
+    it("Basic と body の client_id が食い違うときは invalid_client を返すこと", async () => {
+      const res = await call(
+        { client_id: "c2" },
+        { authorization: basic("c1", "right") },
+      );
+      expect(res.statusCode).toBe(401);
+      expect(repo.consumeAuthorizationCode).not.toHaveBeenCalled();
+    });
+
+    it("Basic も body の client_id も無いときは invalid_client を返すこと", async () => {
+      const res = await call({});
+      expect(res.statusCode).toBe(401);
+    });
+  });
 });
