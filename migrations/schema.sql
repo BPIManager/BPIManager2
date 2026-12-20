@@ -516,6 +516,7 @@ CREATE TABLE IF NOT EXISTS `songRankingCache` (
   `totalPlayers` int(11) NOT NULL,
   `updatedAt` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`userId`,`version`,`songId`),
+  KEY `idx_src_version` (`version`),
   CONSTRAINT `fk_src_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
   CONSTRAINT `fk_src_songId` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
