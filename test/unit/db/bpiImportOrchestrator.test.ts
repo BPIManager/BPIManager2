@@ -112,6 +112,19 @@ describe("bpiImportOrchestrator.saveImportResults", () => {
 });
 
 describe("bpiImportOrchestrator.importFromBPIM", () => {
+  it("削除より先にユーザー書き込みロック(users の FOR UPDATE)を取ること", async () => {
+    const spy = createTransactionalDbSpy(undefined);
+    dbHolder.current = spy;
+
+    await importFromBPIM({ userId: "user-1", scoreUpdates: [], statusLogs: [] });
+
+    const firstSelect = spy.calls.findIndex((c) => c.method === "selectFrom");
+    const firstDelete = spy.calls.findIndex((c) => c.method === "deleteFrom");
+    expect(spy.calls[firstSelect].args[0]).toBe("users");
+    expect(firstSelect).toBeLessThan(firstDelete);
+    expect(callsFor(spy.calls, "forUpdate")).toHaveLength(1);
+  });
+
   it("常にscores/logs/userStatusLogsを削除すること", async () => {
     const spy = createTransactionalDbSpy(undefined);
     dbHolder.current = spy;

@@ -65,6 +65,8 @@ export async function importFromBPIM(params: {
   statusLogs: NewTotalBPILog[];
 }) {
   return await db.transaction().execute(async (trx) => {
+    // 全削除→再挿入が他の書き込み経路と交錯しないよう、同一ユーザーの書き込みを直列化する
+    await lockUserForWrite(trx, params.userId);
     await scoreWriteRepo.deleteByUser(trx, params.userId);
     await logBatchRepo.deleteByUser(trx, params.userId);
     await userStatusLogsWriteRepo.deleteByUser(trx, params.userId);
