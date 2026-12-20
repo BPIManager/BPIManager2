@@ -26,4 +26,5 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
 export default withRateLimit(withAuth(handler, { rejectApiKeySession: true }), {
   windowMs: 10 * 60_000,
   max: 10,
+  name: "linked-account-email",
 });

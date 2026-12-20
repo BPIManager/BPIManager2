@@ -33,7 +33,7 @@ describe("withRateLimit", () => {
     const handler = vi.fn(async (_req, res) => {
       res.status(200).json({ ok: true });
     });
-    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 3 });
+    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 3, name: "t1" });
 
     for (let i = 0; i < 3; i++) {
       const { req, res } = createMockReqRes("198.51.100.1");
@@ -47,7 +47,7 @@ describe("withRateLimit", () => {
     const handler = vi.fn(async (_req, res) => {
       res.status(200).json({ ok: true });
     });
-    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 2 });
+    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 2, name: "t2" });
     const ip = "198.51.100.2";
 
     for (let i = 0; i < 2; i++) {
@@ -67,7 +67,7 @@ describe("withRateLimit", () => {
     const handler = vi.fn(async (_req, res) => {
       res.status(200).json({ ok: true });
     });
-    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 1 });
+    const wrapped = withRateLimit(handler, { windowMs: 60_000, max: 1, name: "t3" });
 
     const a = createMockReqRes("198.51.100.10");
     await wrapped(a.req, a.res as never);
@@ -76,5 +76,37 @@ describe("withRateLimit", () => {
     const b = createMockReqRes("198.51.100.11");
     await wrapped(b.req, b.res as never);
     expect(b.res.statusCode).toBe(200);
+  });
+
+  it("name が違うルートはカウンタを共有しないこと", async () => {
+    const h = vi.fn(async (_req, res) => {
+      res.status(200).json({});
+    });
+    const a = withRateLimit(h, { windowMs: 60_000, max: 1, name: "iso-a" });
+    const b = withRateLimit(h, { windowMs: 60_000, max: 1, name: "iso-b" });
+
+    await a(createMockReqRes("198.51.100.20").req, createMockReqRes("x").res as never);
+    const { req, res } = createMockReqRes("198.51.100.20");
+    await b(req, res as never);
+
+    expect(res.statusCode).toBe(200);
+  });
+
+  it("追跡数が上限を超えても、制限中のクライアントの記録を全消去しないこと", async () => {
+    const h = vi.fn(async (_req, res) => {
+      res.status(200).json({});
+    });
+    const wrapped = withRateLimit(h, { windowMs: 60_000, max: 1, name: "evict" });
+
+    await wrapped(createMockReqRes("203.0.113.1").req, createMockReqRes("x").res as never);
+    for (let i = 0; i < 5100; i++) {
+      await wrapped(
+        createMockReqRes(`10.${i >> 8}.${i & 255}.9`).req,
+        createMockReqRes("x").res as never,
+      );
+    }
+    const { req, res } = createMockReqRes("10.19.235.9");
+    await wrapped(req, res as never);
+    expect(res.statusCode).toBe(429);
   });
 });

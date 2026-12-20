@@ -6,8 +6,8 @@ interface RateLimitOptions {
   windowMs: number;
   /** 時間窓内に許可するリクエスト数 */
   max: number;
-  /** 指定するとルート単位の独立したカウンタになる（未指定は共有カウンタ） */
-  name?: string;
+  /** ルート単位の独立したカウンタを作るための識別子。ルートごとに一意にする */
+  name: string;
 }
 
 interface Bucket {
@@ -15,10 +15,21 @@ interface Bucket {
   resetAt: number;
 }
 
-/** メモリ肥大化を防ぐための安全弁。これを超えたら古いエントリごと破棄する。 */
+/** メモリ肥大化を防ぐための安全弁。これを超えたら期限切れ、それでも超えるなら古い順に破棄する。 */
 const MAX_TRACKED_CLIENTS = 5000;
 
 const buckets = new Map<string, Bucket>();
+
+/** 全消去すると制限をリセットできてしまうため、期限切れ→挿入順の古い方から必要な分だけ消す。 */
+function evictBuckets(now: number) {
+  for (const [key, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(key);
+  }
+  for (const key of buckets.keys()) {
+    if (buckets.size <= MAX_TRACKED_CLIENTS) break;
+    buckets.delete(key);
+  }
+}
 
 function getClientIp(req: NextApiRequest): string {
   // CF-Connecting-IP と CF-Ray は両方揃い IP 形式として妥当な場合のみ信頼し、無ければソケットのアドレスを使う。
@@ -44,11 +55,11 @@ export const withRateLimit = (
   options: RateLimitOptions,
 ) => {
   return async (req: NextApiRequest, res: NextApiResponse) => {
-    const ip = `${options.name ?? ""}:${getClientIp(req)}`;
+    const ip = `${options.name}:${getClientIp(req)}`;
     const now = Date.now();
 
     if (buckets.size > MAX_TRACKED_CLIENTS) {
-      buckets.clear();
+      evictBuckets(now);
     }
 
     const bucket = buckets.get(ip);

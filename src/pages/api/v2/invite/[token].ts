@@ -17,4 +17,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }
 
-export default withRateLimit(handler, { windowMs: 60_000, max: 30 });
+export default withRateLimit(handler, { windowMs: 60_000, max: 30, name: "v2-invite" });

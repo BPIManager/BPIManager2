@@ -19,4 +19,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 }
 
 /** IP 単位で 10 分に 10 回まで（確認メールの濫用防止）。Turnstile とは別の多層防御 */
-export default withRateLimit(handler, { windowMs: 10 * 60_000, max: 10 });
+export default withRateLimit(handler, { windowMs: 10 * 60_000, max: 10, name: "magic-link" });

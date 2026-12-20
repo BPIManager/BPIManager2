@@ -13,4 +13,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   writeV2Result(res, result);
 }
 
-export default withRateLimit(handler, { windowMs: 60_000, max: 20 });
+export default withRateLimit(handler, { windowMs: 60_000, max: 20, name: "v2-token" });
