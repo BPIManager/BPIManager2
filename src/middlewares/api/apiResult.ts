@@ -1,4 +1,4 @@
-import type { NextApiResponse } from "next";
+import type { NextApiRequest, NextApiResponse } from "next";
 import type {
   ApiMeta,
   ApiResponse,
@@ -116,4 +116,25 @@ export function writeV2Result<T>(
     body: null,
   };
   res.status(result.status).json(payload);
+}
+
+/** v2 のリクエストか（`/api/v2/` 配下）。ミドルウェアが出力形式を切り替えるために使う */
+export function isV2Request(req: Pick<NextApiRequest, "url">): boolean {
+  return req.url?.startsWith("/api/v2/") ?? false;
+}
+
+/**
+ * ミドルウェア層のエラーを書く。v2 は共通エンベロープ、v1 は従来の `{ message }`。
+ */
+export function writeMiddlewareError(
+  req: Pick<NextApiRequest, "url">,
+  res: NextApiResponse,
+  status: number,
+  message: string,
+): void {
+  if (isV2Request(req)) {
+    writeV2Result(res, err(status, message));
+    return;
+  }
+  res.status(status).json({ message });
 }

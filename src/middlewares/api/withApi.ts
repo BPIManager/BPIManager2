@@ -1,6 +1,7 @@
 import { usersRepo } from "@/lib/db/domains/users";
 import { adminAuth } from "@/lib/firebase/admin";
 import type { NextApiRequest, NextApiResponse } from "next";
+import { writeMiddlewareError } from "./apiResult";
 import { canViewUserData } from "@/lib/db/shared/visibility";
 import { followAccessAggregateRepo } from "@/lib/db/aggregates/followAccess";
 
@@ -89,8 +90,15 @@ export async function checkUserAccess(
   };
 }
 
-export function rejectAccess(res: NextApiResponse, access: AccessResult) {
-  return res
-    .status(access.error!.status)
-    .json({ message: access.error!.message });
+export function rejectAccess(
+  res: NextApiResponse,
+  access: AccessResult,
+  req?: Pick<NextApiRequest, "url">,
+) {
+  return writeMiddlewareError(
+    req ?? {},
+    res,
+    access.error!.status,
+    access.error!.message,
+  );
 }

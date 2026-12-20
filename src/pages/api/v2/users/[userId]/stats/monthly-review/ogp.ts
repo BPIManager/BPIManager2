@@ -1,7 +1,7 @@
 import { withRateLimit } from "@/middlewares/api/withRateLimit";
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { generateMonthlyReviewOgpImage } from "@/lib/subhandlers/stats";
-import { accessError, writeV2Result } from "@/middlewares/api/apiResult";
+import { accessError, writeV2Result, err } from "@/middlewares/api/apiResult";
 import { parseMonthlyReviewQuery } from "@/lib/subhandlers/stats/monthlyReviewV2/routeQuery";
 
 export default withRateLimit(
@@ -11,7 +11,7 @@ export default withRateLimit(
     try {
       if (req.method !== "GET" && req.method !== "HEAD") {
         res.setHeader("Allow", ["GET", "HEAD"]);
-        res.status(405).end();
+        writeV2Result(res, err(405, "Method Not Allowed"));
         return;
       }
       res.setHeader("Content-Type", "image/png");
@@ -35,8 +35,7 @@ export default withRateLimit(
       res.status(200).send(png);
     } catch (error) {
       console.error(error);
-      const message = "Internal Server Error";
-      res.status(500).json({ message });
+      writeV2Result(res, err(500, "Internal Server Error"));
     }
   },
   {

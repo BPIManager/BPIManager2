@@ -195,3 +195,40 @@ describe("writeV2Result", () => {
     });
   });
 });
+
+describe("writeMiddlewareError", () => {
+  const makeRes = () => {
+    const res = {
+      statusCode: 0,
+      body: undefined as unknown,
+      status(c: number) {
+        this.statusCode = c;
+        return this;
+      },
+      json(p: unknown) {
+        this.body = p;
+        return this;
+      },
+    };
+    return res;
+  };
+
+  it("v2 のリクエストは共通エンベロープで返すこと", async () => {
+    const { writeMiddlewareError } = await import("@/middlewares/api/apiResult");
+    const res = makeRes();
+    writeMiddlewareError({ url: "/api/v2/users/u1/scores" }, res as never, 429, "Too Many Requests");
+    expect(res.statusCode).toBe(429);
+    expect(res.body).toEqual({
+      error: true,
+      errorMessage: "Too Many Requests",
+      body: null,
+    });
+  });
+
+  it("v1 のリクエストは従来の { message } で返すこと", async () => {
+    const { writeMiddlewareError } = await import("@/middlewares/api/apiResult");
+    const res = makeRes();
+    writeMiddlewareError({ url: "/api/v1/users/u1/scores" }, res as never, 401, "x");
+    expect(res.body).toEqual({ message: "x" });
+  });
+});

@@ -4,12 +4,7 @@ import {
   handleTicketRecommendGet,
   handleTicketRecommendPost,
 } from "@/lib/subhandlers/tickets";
-import {
-  accessError,
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default withRateLimit(
   withUserApiHandler(
@@ -19,7 +14,7 @@ export default withRateLimit(
     },
     async (req, res, _query, access) => {
       if (req.method !== "GET" && req.method !== "POST") {
-        res.status(405).end();
+        writeV2Result(res, err(405, "Method Not Allowed"));
         return;
       }
       const { result, targetUserId, viewerId } =

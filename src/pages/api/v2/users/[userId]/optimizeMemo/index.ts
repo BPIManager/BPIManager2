@@ -4,11 +4,7 @@ import {
   handleOptimizeMemoList,
   handleCreateOptimizeMemo,
 } from "@/lib/subhandlers/bpiOptimizer";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 const postHandler = withAuth(async (req, res) => {
   const { result, targetUserId, viewerId } =
@@ -31,5 +27,5 @@ export default async function handler(
   if (req.method === "POST") {
     return postHandler(req, res);
   }
-  return res.status(405).end();
+  return writeV2Result(res, err(405, "Method Not Allowed"));
 }

@@ -1,11 +1,6 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleTopRankersSummary } from "@/lib/subhandlers/topRankers";
-import {
-  accessError,
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
   (req, res) => {
@@ -16,7 +11,7 @@ export default withUserApiHandler(
     }
     if (req.method !== "GET") {
       res.setHeader("Allow", ["GET"]);
-      res.status(405).json({ message: `Method ${req.method} Not Allowed` });
+      writeV2Result(res, err(405, `Method ${req.method} Not Allowed`));
       return null;
     }
     return { userId };

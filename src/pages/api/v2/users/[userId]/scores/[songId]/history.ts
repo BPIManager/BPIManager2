@@ -1,16 +1,11 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleScoreHistory } from "@/lib/subhandlers/scores";
-import {
-  accessError,
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
   (req, res) => {
     if (req.method !== "GET") {
-      res.status(405).json({ message: "Method not allowed" });
+      writeV2Result(res, err(405, "Method not allowed"));
       return null;
     }
     const { userId } = req.query;
