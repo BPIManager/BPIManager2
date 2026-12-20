@@ -26,6 +26,16 @@ export function estimateOffset(notes: Note[], frames: CountFrame[]): number {
 /** 譜面のノーツ数より判定が少なくても読む上限。ゲームが判定を出さないノーツがまれにある（TRIUMPH SPA で 1724 ノーツに 1723 判定） */
 export const MAX_UNJUDGED = 2;
 
+/** 終点（離す所）のノーツの index。レガシーノート（CN を始点だけの 1 ノーツにする設定）では判定されない */
+export function holdTails(chart: Chart): Set<number> {
+  return new Set(chart.holds.flatMap((h) => (h.tail === null ? [] : [h.tail])));
+}
+
+/** レガシーノートで遊んだときに判定される数（終点を除いたノーツ数） */
+export function legacyNoteCount(chart: Chart): number {
+  return chart.notes.length - holdTails(chart).size;
+}
+
 /** ノーツが、叩いた判定・見逃し・判定なし のどれに当たるか */
 export type NoteKind = "hit" | "miss" | "none";
 
@@ -87,10 +97,16 @@ export function chooseKinds(notes: Note[], ev: Events, offset: number): NoteKind
 export function analyze(chart: Chart, frames: CountFrame[], frameMs: number): Analysis {
   const roughOffset = estimateOffset(chart.notes, frames);
   const ev = toEvents(frames);
-  const unjudged = chart.notes.length - ev.hits.length - ev.misses.length;
-  if (unjudged < 0 || unjudged > MAX_UNJUDGED)
-    throw analysisError("noteCountMismatch", `${ev.hits.length + ev.misses.length}/${chart.notes.length}`);
-  const kinds = chooseKinds(chart.notes, ev, roughOffset);
+  const total = ev.hits.length + ev.misses.length;
+  const unjudged = chart.notes.length - total;
+  // 通常の数え方で合わなければ、レガシーノート（CN の終点を判定しない）として読む
+  const tails = unjudged > MAX_UNJUDGED ? holdTails(chart) : new Set<number>();
+  const target = chart.notes.filter((n) => !tails.has(n.index));
+  if (unjudged < 0 || target.length - total < 0 || target.length - total > MAX_UNJUDGED)
+    throw analysisError("noteCountMismatch", `${total}/${chart.notes.length}`);
+  const targetKinds = chooseKinds(target, ev, roughOffset);
+  let t = 0;
+  const kinds = chart.notes.map((n): NoteKind => (tails.has(n.index) ? "none" : targetKinds[t++]!));
   // 判定なしのノーツは judged に入れない
   const notes = chart.notes.filter((_, i) => kinds[i] !== "none");
   const judged = new Map<number, JudgedNote>();
