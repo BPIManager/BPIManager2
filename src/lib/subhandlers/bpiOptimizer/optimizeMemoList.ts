@@ -49,6 +49,7 @@ export async function handleCreateOptimizeMemo(
       parsed.data.targetBpi,
       parsed.data.reportData,
       parsed.data.kind ?? "auto",
+      parsed.data.name,
     );
     return { result: ok({ reportId }), targetUserId: uid, viewerId: uid };
   } catch (error: unknown) {

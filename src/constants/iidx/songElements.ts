@@ -13,6 +13,9 @@ export const ELEMENT_SORT_OPTIONS = SONG_ELEMENTS.map((e) => ({ value: `el_${e}`
 /** 譜面傾向別実力分析を出すレベル */
 export const TENDENCY_LEVEL = 12;
 
+/** 要素別の分析を取れるレベル。順位は ☆12 だけ付く */
+export const TENDENCY_API_LEVELS: readonly number[] = [11, 12];
+
 /** 楽曲詳細の Song タブ（予想スコア・傾向・練習曲）を出すレベル */
 export const SONG_TAB_LEVELS: readonly number[] = [11, 12];
 

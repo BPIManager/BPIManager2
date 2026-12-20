@@ -7,6 +7,7 @@ import {
   saveOptimizeMemo,
   deleteOptimizeMemo,
   updateOptimizeMemo,
+  renameOptimizeMemo,
 } from "@/services/swr/analytics";
 
 export interface OptimizeMemoResponse {
@@ -15,6 +16,8 @@ export interface OptimizeMemoResponse {
   targetBpi: number;
   reportData: OptimizationResult;
   kind: "auto" | "custom";
+  /** 旧データはnull（表示側で既定名を補う） */
+  name: string | null;
   createdAt: string;
 }
 
@@ -35,9 +38,8 @@ export const useBpiOptimizerMemos = (
     data: memos,
     isLoading: isMemosLoading,
     error: memosError,
-  } = useSWR<OptimizeMemoResponse[]>(
-    swrKey,
-    () => fetcherV2([apiUrl, fbUser ?? null]),
+  } = useSWR<OptimizeMemoResponse[]>(swrKey, () =>
+    fetcherV2([apiUrl, fbUser ?? null]),
   );
 
   const [isSaving, setIsSaving] = useState(false);
@@ -46,11 +48,19 @@ export const useBpiOptimizerMemos = (
       targetBpi: number,
       reportData: OptimizationResult,
       kind: "auto" | "custom" = "auto",
+      name?: string,
     ) => {
       if (!userId) return;
       setIsSaving(true);
       try {
-        await saveOptimizeMemo(apiUrl, fbUser, targetBpi, reportData, kind);
+        await saveOptimizeMemo(
+          apiUrl,
+          fbUser,
+          targetBpi,
+          reportData,
+          kind,
+          name,
+        );
         await mutate(swrKey);
       } finally {
         setIsSaving(false);
@@ -86,6 +96,15 @@ export const useBpiOptimizerMemos = (
     [userId, apiUrl, fbUser, swrKey, mutate],
   );
 
+  const renameMemo = useCallback(
+    async (reportId: string, name: string) => {
+      if (!userId) return;
+      await renameOptimizeMemo(apiUrl, fbUser, reportId, name);
+      await mutate(swrKey);
+    },
+    [userId, apiUrl, fbUser, swrKey, mutate],
+  );
+
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
   const deleteMemo = useCallback(
     async (reportId: string) => {
@@ -117,5 +136,6 @@ export const useBpiOptimizerMemos = (
     saveMemo,
     deleteMemo,
     updateMemo,
+    renameMemo,
   };
 };

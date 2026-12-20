@@ -60,9 +60,9 @@ function predict(song: Song, { skillSongs, features, model }: Model): PredictedS
   const s = skillSongs.get(song.songId);
   const x = features.get(song.songId);
   if (!s || !x || !model) return null;
-  const { exScore, low, high } = predictScore(model, s, x);
+  const { exScore, low, high, top } = predictScore(model, s, x);
   const rounded = Math.round(exScore);
-  return { exScore: rounded, low: Math.round(low), high: Math.round(high), bpi: BpiCalculator.calc(rounded, song) };
+  return { exScore: rounded, low: Math.round(low), high: Math.round(high), top: Math.round(top), bpi: BpiCalculator.calc(rounded, song) };
 }
 
 const toTendencySong = (song: Song, score: Score | undefined, { strength, share }: ElementValue, predicted: PredictedScore | null): Omit<TendencySong, "contribution" | "weight"> => ({
@@ -114,17 +114,18 @@ export async function getElementBpi(userId: string, version: IIDXVersion, elemen
 }
 
 /**
- * ユーザーの、要素ごとの総合 BPI・順位・得意苦手。☆12 だけを対象にする。
+ * ユーザーの、要素ごとの総合 BPI・順位・得意苦手。順位は ☆12 のときだけ付く。
  * @param element 指定すると、その要素の曲と予想スコアも返す
+ * @param level 対象のレベル（☆11 か ☆12）
  */
-export async function getElementTendency(userId: string, version: IIDXVersion, element?: ElementId): Promise<ElementTendencyResponse> {
-  const [{ songs, profiles, scores, model }, master] = await Promise.all([loadSkillData(userId, version), songMasterRepo.getSongMasterWithDef()]);
+export async function getElementTendency(userId: string, version: IIDXVersion, element?: ElementId, level: number = TENDENCY_LEVEL): Promise<ElementTendencyResponse> {
+  const [{ songs, profiles, scores, model }, master] = await Promise.all([loadSkillData(userId, version, level), songMasterRepo.getSongMasterWithDef()]);
   // 総合 BPI は、順位を付ける相手（毎時の集計）と同じ曲の集まりで計算する
-  const masterSongs = buildElementSongs(master, profiles);
+  const masterSongs = buildElementSongs(master, profiles, level);
   const observations = toObservations(scores);
-  const bpis = calculateElementBpis(observations, master, masterSongs);
-  const ranks = await userElementsRepo.countAbove(version, userId, bpis);
-  const elementSongs = buildElementSongs(songs, profiles);
+  const bpis = calculateElementBpis(observations, master, masterSongs, level);
+  const ranks = level === TENDENCY_LEVEL ? await userElementsRepo.countAbove(version, userId, bpis) : new Map<string, { above: number; others: number }>();
+  const elementSongs = buildElementSongs(songs, profiles, level);
   const scoreById = new Map(scores.map((s) => [s.songId, s]));
   const bpiById = new Map(
     songs.flatMap((s) => {
@@ -155,7 +156,7 @@ export async function getElementTendency(userId: string, version: IIDXVersion, e
     };
   });
 
-  const contributions = element && calculateElementContributions(observations, master, masterSongs.get(element) ?? []);
+  const contributions = element && calculateElementContributions(observations, master, masterSongs.get(element) ?? [], level);
   const toSong = (s: Weighted<Song>, e: ElementId): TendencySong => {
     const { value, ratio } = contributions?.get(s.songId) ?? { value: 0, ratio: 0 };
     return { ...toTendencySong(s, scoreById.get(s.songId), profiles.get(chartKey(s))![e]!, predict(s, model)), weight: s.weight, contribution: { value: scoreById.has(s.songId) ? value : null, ratio } };

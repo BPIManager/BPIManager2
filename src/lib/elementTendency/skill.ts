@@ -111,5 +111,5 @@ export function predictScore(model: SkillModel, song: SkillSong, x: number[]) {
   const sd = model.spread * Math.sqrt(varianceOf(song));
   const t = song.mu + song.sigma * predictZ(model.theta, x);
   const at = (v: number) => Math.min(Math.max(max - Math.exp(-v), 0), max);
-  return { exScore: at(t), low: at(t - sd), high: at(t + sd) };
+  return { exScore: at(t), low: at(t - sd), high: at(t + sd), top: at(t + 2 * sd) };
 }

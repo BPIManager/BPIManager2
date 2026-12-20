@@ -549,6 +549,12 @@ export const analyticsTranslations = {
     "zh-TW": "目標",
     ko: "목표",
   },
+  "optimizer.step.currentLabel": {
+    ja: "現時点",
+    en: "Current",
+    "zh-TW": "目前",
+    ko: "현재",
+  },
   "optimizer.step.impact": {
     ja: "総合BPIへのインパクト",
     en: "Total BPI Impact",
@@ -795,10 +801,10 @@ export const analyticsTranslations = {
     ko: "만든 목표를 저장하고 달성 상황 확인",
   },
   "optimizer.mode.autoCard.title": {
-    ja: "自動的に目標を作成",
-    en: "Create automatically",
-    "zh-TW": "自動建立目標",
-    ko: "자동으로 목표 만들기",
+    ja: "目標総合BPIを指定して自動作成",
+    en: "Create automatically from a target total BPI",
+    "zh-TW": "指定目標總合BPI自動建立",
+    ko: "목표 종합 BPI를 지정해 자동 생성",
   },
   "optimizer.mode.autoCard.desc": {
     ja: "目標BPIを入力すると、そこに届くための曲・スコアの組み合わせをアルゴリズムが提案します。",
@@ -818,6 +824,30 @@ export const analyticsTranslations = {
     "zh-TW":
       "搜尋喜歡的樂曲，自行設定目標EX分數。可將多首曲目整合為一個目標保存。",
     ko: "원하는 곡을 검색해 직접 목표 EX스코어를 설정합니다. 여러 곡을 하나의 목표로 묶어 저장할 수 있습니다.",
+  },
+  "optimizer.mode.strongGoalCard.title": {
+    ja: "得意分野を伸ばす",
+    en: "Build on your strengths",
+    "zh-TW": "擴大擅長領域",
+    ko: "잘하는 분야 더 키우기",
+  },
+  "optimizer.mode.strongGoalCard.desc": {
+    ja: "譜面傾向別実力分析で得意と出た傾向の曲を、今の実力で狙える上のほうのスコアまで伸ばす目標を作ります。",
+    en: "Set goals that push the songs of your strong chart tendencies up to the upper end of what your skill can reach.",
+    "zh-TW": "針對譜面傾向分析中擅長的傾向，建立將曲目提升到目前實力可達上限的目標。",
+    ko: "채보 경향별 실력 분석에서 잘하는 경향의 곡을 현재 실력으로 노릴 수 있는 상위 점수까지 올리는 목표를 만듭니다.",
+  },
+  "optimizer.mode.weakGoalCard.title": {
+    ja: "苦手を克服する",
+    en: "Overcome weaknesses",
+    "zh-TW": "克服不擅長領域",
+    ko: "약점 극복하기",
+  },
+  "optimizer.mode.weakGoalCard.desc": {
+    ja: "譜面傾向別実力分析で苦手と出た傾向の曲を、同じくらいの実力の人の平均スコアまで伸ばす目標を作ります。",
+    en: "Set goals that bring the songs of your weak chart tendencies up to the average score of players at your level.",
+    "zh-TW": "針對譜面傾向分析中不擅長的傾向，建立將曲目提升到相近實力玩家平均分數的目標。",
+    ko: "채보 경향별 실력 분석에서 약한 경향의 곡을 비슷한 실력 플레이어의 평균 점수까지 올리는 목표를 만듭니다.",
   },
   "optimizer.mode.importCard.title": {
     ja: "曲目をインポート",

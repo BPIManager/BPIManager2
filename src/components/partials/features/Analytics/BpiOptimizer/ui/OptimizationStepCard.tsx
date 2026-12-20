@@ -5,6 +5,7 @@ import type { OptimizationStep } from "@/types/bpi-optimizer";
 import BpiChangeChips from "./BpiChangeChips";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { RADAR_LABELS } from "./shared";
+import { DjRankLabels } from "@/components/ui/complex/iidx/score-row/score-row";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -29,7 +30,7 @@ const OptimizationStepCard = ({
   const impactWidth = Math.min(100, (step.bpiGain / maxGain) * 100);
 
   return (
-    <Flex asChild group direction="col" gap={3}>
+    <Flex asChild group direction="col" gap={4}>
       <DashCard padding="md">
         <Flex align="start" justify="between" gap={4}>
           <Flex gap={3} minW={0}>
@@ -86,7 +87,7 @@ const OptimizationStepCard = ({
                     padding="sm"
                     shape="pill"
                     textStyle="bodyStrong"
-                    tone="subtle"
+                    tone="muted"
                   >
                     {RADAR_LABELS[step.radarCategory]}
                   </Surface>
@@ -105,17 +106,23 @@ const OptimizationStepCard = ({
 
           <Box textAlign="right" shrink={0}>
             <Box textStyle="bodyStrong" tone="primary">
-              EX +{step.exScoreGap}
+              {t("optimizer.step.currentLabel")} +{step.exScoreGap}
             </Box>
             <Box textStyle="bodyStrong" tone="muted">
               {t("optimizer.step.targetLabel")}: {step.toExScore}
             </Box>
+            <Flex justify="end" gap={2}>
+              <DjRankLabels
+                exScore={step.toExScore}
+                maxScore={step.notes * 2}
+              />
+            </Flex>
           </Box>
         </Flex>
 
         <Flex direction="col" gap={1.5}>
           <Flex justify="between" align="end">
-            <Text textStyle="bodyStrong" tone="subtle">
+            <Text textStyle="label" tone="muted">
               {t("optimizer.step.impact")}
             </Text>
             <Text textStyle="bodyStrong" numeric tone="primary">
@@ -139,7 +146,7 @@ const OptimizationStepCard = ({
         </Flex>
         <Flex align="center" justify="between" padT="sm" rule="top">
           <Flex direction="col" gap={1}>
-            <Text textStyle="bodyStrong" tone="subtle">
+            <Text textStyle="label" tone="muted">
               {t("optimizer.step.bpiChange")}
             </Text>
             <Flex align="center" gap={2}>
@@ -151,7 +158,7 @@ const OptimizationStepCard = ({
           </Flex>
 
           <Flex gap={1} textAlign="right" direction="col" justify="end">
-            <Text textStyle="bodyStrong" tone="subtle">
+            <Text textStyle="label" tone="muted">
               {t("optimizer.step.totalBpiAfter")}
             </Text>
             <Box textStyle="heading" numeric tone="default">

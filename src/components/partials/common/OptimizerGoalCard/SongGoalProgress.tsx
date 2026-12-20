@@ -2,6 +2,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
   goalProgressPct,
+  goalStage,
   isGoalAchieved,
   remainingScoreToGoal,
 } from "@/utils/goals/progress";
@@ -74,7 +75,7 @@ export const SongGoalProgress = ({ goal }: { goal: GoalSongStep }) => {
       </Flex>
       <JourneyTrack
         pct={goalProgressPct(goal)}
-        achieved={achieved}
+        stage={goalStage(goal)}
         auxLeft={
           gained > 0 && (
             <Flex as="span" wrap="wrap" gapX={2}>

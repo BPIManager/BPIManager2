@@ -145,6 +145,7 @@ const BpiOptimizerSection = () => {
           setIsDatasetPickerOpen,
           setIsDrawerOpen,
           setIsImportModalOpen,
+          setImportedTargets,
           setIsSingleBpiTargetOpen,
           setMaxStepsInput,
           setSearchMode,

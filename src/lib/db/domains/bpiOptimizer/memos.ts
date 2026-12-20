@@ -3,9 +3,20 @@ import type { Transaction } from "kysely";
 import { v4 as uuidv4 } from "uuid";
 import type { Database } from "@/types/db";
 
-import type { OptimizationResult, OptimizationStep } from "@/types/bpi-optimizer";
+import { defaultGoalName, GOAL_NAME_MAX_LENGTH } from "@/utils/goals/name";
+import type {
+  OptimizationResult,
+  OptimizationStep,
+} from "@/types/bpi-optimizer";
 
-import { StoredOptimizeGoal, GOAL_COLUMNS, toStoredGoal, stepToRow, rowToStep, goalValues } from "@/lib/db/domains/bpiOptimizer/mapping";
+import {
+  StoredOptimizeGoal,
+  GOAL_COLUMNS,
+  toStoredGoal,
+  stepToRow,
+  rowToStep,
+  goalValues,
+} from "@/lib/db/domains/bpiOptimizer/mapping";
 
 async function insertSteps(
   trx: Transaction<Database>,
@@ -78,12 +89,24 @@ class BpiOptimizerRepository {
     targetBpi: number,
     reportData: OptimizationResult,
     kind: "auto" | "custom" = "auto",
+    name?: string,
   ): Promise<string> {
     const reportId = uuidv4();
+    const goalName = (
+      name?.trim() ||
+      defaultGoalName(
+        kind,
+        reportData.targetTotalBpi,
+        reportData.steps.map((s) => s.title),
+      )
+    ).slice(0, GOAL_NAME_MAX_LENGTH);
     await db.transaction().execute(async (trx) => {
       await trx
         .insertInto("optimizeGoals")
-        .values(goalValues(reportId, userId, targetBpi, reportData, kind))
+        .values({
+          ...goalValues(reportId, userId, targetBpi, reportData, kind),
+          name: goalName,
+        })
         .execute();
       await insertSteps(trx, reportId, reportData.steps);
     });
@@ -162,6 +185,23 @@ class BpiOptimizerRepository {
       await insertSteps(trx, reportId, reportData.steps);
       return true;
     });
+  }
+
+  /**
+   * 目標の名前だけを変更する。対象がuserIdの所有物でない場合は`false`を返す。
+   */
+  async renameMemo(
+    userId: string,
+    reportId: string,
+    name: string,
+  ): Promise<boolean> {
+    const result = await db
+      .updateTable("optimizeGoals")
+      .set({ name })
+      .where("userId", "=", userId)
+      .where("reportId", "=", reportId)
+      .executeTakeFirst();
+    return Number(result.numUpdatedRows) > 0;
   }
 
   /**

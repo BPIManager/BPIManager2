@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { ChevronLeft, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoalBpiJourney } from "@/components/partials/common/OptimizerGoalCard/GoalCard";
+import { GoalNameEditor } from "@/components/partials/common/OptimizerGoalCard/GoalName";
 import { GoalMeta } from "@/components/partials/common/OptimizerGoalCard/GoalMeta";
 import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -16,10 +17,12 @@ const GoalSummary = ({
   memo,
   steps,
   liveCurrentTotalBpi,
+  onRename,
 }: {
   memo: OptimizeMemoResponse;
   steps: GoalSongStep[];
   liveCurrentTotalBpi: number | null;
+  onRename: (name: string) => Promise<void>;
 }) => {
   const { t } = useTranslation();
   const [isShareOpen, setIsShareOpen] = useState(false);
@@ -57,6 +60,8 @@ const GoalSummary = ({
           </Box>
         </Flex>
       </Flex>
+
+      <GoalNameEditor memo={memo} onRename={onRename} />
 
       <GoalBpiJourney
         memo={memo}

@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import OptimizerForm from "./ui/OptimizerForm";
 import OptimizationStepList from "./ui/OptimizationStepList";
 import CreationModeSelect from "./ui/CreationModeSelect";
 import OptimizerIntro from "./ui/OptimizerIntro";
 import CustomGoalCreator from "./ui/CustomGoal";
+import TendencyGoal from "./TendencyGoal";
 
 import BpiOptimizerSkeleton from "./skeleton";
 import { Button } from "@/components/ui/button";
@@ -64,6 +66,7 @@ export interface OptimizerCreateDrawerProps {
     | "setIsDatasetPickerOpen"
     | "setIsDrawerOpen"
     | "setIsImportModalOpen"
+    | "setImportedTargets"
     | "setIsSingleBpiTargetOpen"
     | "setMaxStepsInput"
     | "setSearchMode"
@@ -78,6 +81,8 @@ export const OptimizerCreateDrawer = ({
   state,
   actions,
 }: OptimizerCreateDrawerProps) => {
+  // 傾向から作った目標の名前。取り込んだ曲目が無くなったら使わない
+  const [importedName, setImportedName] = useState<string>();
   const {
     considerCurrentTotalBpi,
     creationMode,
@@ -119,6 +124,7 @@ export const OptimizerCreateDrawer = ({
     setIsDatasetPickerOpen,
     setIsDrawerOpen,
     setIsImportModalOpen,
+    setImportedTargets,
     setIsSingleBpiTargetOpen,
     setMaxStepsInput,
     setSearchMode,
@@ -251,10 +257,23 @@ export const OptimizerCreateDrawer = ({
         </Flex>
       )}
 
+      {(creationMode === "strongGoal" || creationMode === "weakGoal") && (
+        <TendencyGoal
+          mode={creationMode === "strongGoal" ? "strong" : "weak"}
+          onBack={() => setCreationMode("select")}
+          onApply={(targets, name) => {
+            setImportedTargets(targets);
+            setImportedName(name);
+            setCreationMode("custom");
+          }}
+        />
+      )}
+
       {creationMode === "custom" && (
         <CustomGoalCreator
           currentScores={currentScores}
           initialTargets={importedTargets}
+          initialName={state.importedTargets?.length ? importedName : undefined}
           editingMemo={editingMemo}
           onDirtyChange={setIsCustomDirty}
           onBack={() =>

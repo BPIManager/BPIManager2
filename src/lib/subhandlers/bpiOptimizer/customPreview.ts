@@ -7,7 +7,12 @@ import { BpiCalculator } from "@/lib/bpi";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { customGoalPreviewBodySchema } from "@/schemas/optimizeMemo/customPreview";
-import { targetOf, type HandleOutcome } from "./_shared";
+import {
+  GOAL_SONG_LEVELS,
+  TOTAL_BPI_LEVEL,
+  targetOf,
+  type HandleOutcome,
+} from "./_shared";
 import type {
   IBpiBasicSongData,
   IBpiScoreObservation,
@@ -44,6 +49,7 @@ export async function handleCustomGoalPreview(
       bpiOptimizerAggregateRepo.getAllSongsWithUserScores(
         userId,
         latestVersion,
+        GOAL_SONG_LEVELS,
       ),
       userStatusLogsReadRepo.findMaxTotalBpi(userId, latestVersion),
     ]);
@@ -55,8 +61,10 @@ export async function handleCustomGoalPreview(
       rowBySongId.has(target.songId),
     );
 
-    const allSongs: (IBpiBasicSongData & { songId: number })[] = rawRows.map(
-      (r) => ({
+    // 総合 BPI は ☆12 だけで決まる。☆11 の曲は目標に入れられるが、総合 BPI には効かない
+    const allSongs: (IBpiBasicSongData & { songId: number })[] = rawRows
+      .filter((r) => r.difficultyLevel === TOTAL_BPI_LEVEL)
+      .map((r) => ({
         songId: r.songId,
         notes: r.notes,
         kaidenAvg: r.kaidenAvg != null ? Number(r.kaidenAvg) : null,
@@ -65,11 +73,10 @@ export async function handleCustomGoalPreview(
         mu: r.mu != null ? Number(r.mu) : null,
         sigma: r.sigma != null ? Number(r.sigma) : null,
         residualVar: r.residualVar != null ? Number(r.residualVar) : null,
-      }),
-    );
+      }));
 
     const observationsBefore: IBpiScoreObservation[] = rawRows
-      .filter((r) => r.exScore != null)
+      .filter((r) => r.exScore != null && r.difficultyLevel === TOTAL_BPI_LEVEL)
       .map((r) => ({
         songId: r.songId,
         notes: r.notes,
@@ -104,7 +111,8 @@ export async function handleCustomGoalPreview(
           : -15;
       const toBpi = BpiCalculator.calc(target.toExScore, song) ?? -15;
 
-      workingScores.set(target.songId, target.toExScore);
+      const countsToTotal = row.difficultyLevel === TOTAL_BPI_LEVEL;
+      if (countsToTotal) workingScores.set(target.songId, target.toExScore);
       const observationsSoFar: IBpiScoreObservation[] = allSongs
         .filter((s) => workingScores.has(s.songId))
         .map((s) => ({
@@ -112,10 +120,12 @@ export async function handleCustomGoalPreview(
           notes: s.notes,
           exScore: workingScores.get(s.songId)!,
         }));
-      const newCumulativeBpi = BpiCalculator.ratchetTotalBpi(
-        cumulativeBpi,
-        BpiCalculator.calculateTotalBPI(observationsSoFar, allSongs),
-      );
+      const newCumulativeBpi = countsToTotal
+        ? BpiCalculator.ratchetTotalBpi(
+            cumulativeBpi,
+            BpiCalculator.calculateTotalBPI(observationsSoFar, allSongs),
+          )
+        : cumulativeBpi;
       const bpiGain = newCumulativeBpi - cumulativeBpi;
       cumulativeBpi = newCumulativeBpi;
 

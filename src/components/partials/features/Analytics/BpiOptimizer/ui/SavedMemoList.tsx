@@ -16,6 +16,7 @@ import {
   AchievedBadge,
   SongStatusBar,
 } from "@/components/partials/common/OptimizerGoalCard/GoalCard";
+import { GoalName } from "@/components/partials/common/OptimizerGoalCard/GoalName";
 import { GoalMeta } from "@/components/partials/common/OptimizerGoalCard/GoalMeta";
 import {
   buildStepProgress,
@@ -120,7 +121,7 @@ const SavedMemoList = ({
             display="flex"
           >
             <Flex align="center" gap={2}>
-              <GoalMeta memo={memo} />
+              <GoalName memo={memo} />
               <Flex ml="auto" shrink={0} align="center" gap={1}>
                 {isAchieved && <AchievedBadge />}
                 <Box asChild h={7} w={7} tone="muted">
@@ -162,6 +163,8 @@ const SavedMemoList = ({
                 <Box as={ChevronRight} h={4} w={4} tone="muted" />
               </Flex>
             </Flex>
+
+            <GoalMeta memo={memo} />
 
             {steps.length > 0 && (
               <Flex align="center" gap={2}>

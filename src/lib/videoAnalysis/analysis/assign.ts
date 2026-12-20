@@ -95,7 +95,6 @@ export function chooseKinds(notes: Note[], ev: Events, offset: number): NoteKind
  * @param frameMs 映像の 1 フレームの長さ（判定表が増えたフレームと、その前のフレームの間に押している）
  */
 export function analyze(chart: Chart, frames: CountFrame[], frameMs: number): Analysis {
-  const roughOffset = estimateOffset(chart.notes, frames);
   const ev = toEvents(frames);
   const total = ev.hits.length + ev.misses.length;
   const unjudged = chart.notes.length - total;
@@ -104,6 +103,8 @@ export function analyze(chart: Chart, frames: CountFrame[], frameMs: number): An
   const target = chart.notes.filter((n) => !tails.has(n.index));
   if (unjudged < 0 || target.length - total < 0 || target.length - total > MAX_UNJUDGED)
     throw analysisError("noteCountMismatch", `${total}/${chart.notes.length}`);
+  // N 番目の判定は、終点を除いた N 番目のノーツに対応する（終点を含めると、曲が進むほど時刻がずれる）
+  const roughOffset = estimateOffset(target, frames);
   const targetKinds = chooseKinds(target, ev, roughOffset);
   let t = 0;
   const kinds = chart.notes.map((n): NoteKind => (tails.has(n.index) ? "none" : targetKinds[t++]!));

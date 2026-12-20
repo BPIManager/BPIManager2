@@ -2,7 +2,10 @@ import type { NextApiRequest } from "next";
 import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { createOptimizeMemoBodySchema } from "@/schemas/optimizeMemo/create";
+import {
+  createOptimizeMemoBodySchema,
+  renameOptimizeMemoBodySchema,
+} from "@/schemas/optimizeMemo/create";
 import { authUidOf, type HandleOutcome } from "./_shared";
 
 /** DELETE /users/[userId]/optimizeMemo/[memoId] （withAuth） */
@@ -73,6 +76,46 @@ export async function handleUpdateOptimizeMemo(
       targetUserId: uid,
       viewerId: uid,
     };
+  } catch (error: unknown) {
+    return {
+      result: err(500, toErrorMessage(error)),
+      targetUserId: uid,
+      viewerId: uid,
+    };
+  }
+}
+
+/** PATCH /users/[userId]/optimizeMemo/[memoId] （withAuth）。目標の名前だけを変更する */
+export async function handleRenameOptimizeMemo(
+  req: NextApiRequest,
+): Promise<HandleOutcome<{ updated: true }>> {
+  const uid = authUidOf(req);
+  const rid = String(req.query.memoId);
+  const parsed = renameOptimizeMemoBodySchema.safeParse(req.body);
+  if (!parsed.success) {
+    return {
+      result: err(
+        400,
+        parsed.error.issues[0]?.message ?? "Invalid request body",
+      ),
+      targetUserId: uid,
+      viewerId: uid,
+    };
+  }
+  try {
+    const success = await bpiOptimizerRepo.renameMemo(
+      uid,
+      rid,
+      parsed.data.name,
+    );
+    if (!success) {
+      return {
+        result: err(404, "Memo not found"),
+        targetUserId: uid,
+        viewerId: uid,
+      };
+    }
+    return { result: ok({ updated: true }), targetUserId: uid, viewerId: uid };
   } catch (error: unknown) {
     return {
       result: err(500, toErrorMessage(error)),

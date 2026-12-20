@@ -19,6 +19,7 @@ import GoalImport from "../GoalImport";
 import PracticeDialog from "../PracticeDialog";
 import RankingDialog from "../RankingDialog";
 import TendencyDetailSkeleton from "./skeleton";
+import { tendencyGoalName } from "@/utils/goals/name";
 import TendencyDetailView, { SongListActions } from "./ui";
 import Box from "@/components/ui/complex/layout/box/box";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -63,6 +64,11 @@ function TendencyDetail({
     () => toSongTendencies(songs, label),
     [songs, label],
   );
+  const verdict = data?.elements.find((e) => e.element === element)?.verdict;
+  const goalName =
+    verdict === "strong" || verdict === "weak"
+      ? tendencyGoalName(verdict, [label], [12])
+      : `${label}を目指す`;
   const candidates = useMemo(() => goalCandidates(songs), [songs]);
   // 目標の進捗は最新バージョンのスコアで測るため、ほかのバージョンからは追加させない
   const canImport = isOwn && version === latestVersion && candidates.length > 0;
@@ -114,6 +120,7 @@ function TendencyDetail({
       {dialog === "import" && (
         <GoalImport
           label={label}
+          goalName={goalName}
           candidates={candidates}
           tendencies={tendencies}
           onClose={close}

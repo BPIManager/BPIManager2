@@ -19,7 +19,10 @@ const GoalDetail = ({ reportId }: { reportId: string }) => {
   const { fbUser } = useUser();
   const userId = fbUser?.uid;
 
-  const { memos, memosError } = useBpiOptimizerMemos(userId, fbUser);
+  const { memos, memosError, renameMemo } = useBpiOptimizerMemos(
+    userId,
+    fbUser,
+  );
   const {
     currentScores,
     currentBpis,
@@ -64,6 +67,7 @@ const GoalDetail = ({ reportId }: { reportId: string }) => {
         memo={memo}
         steps={steps}
         liveCurrentTotalBpi={stats?.totalBpi ?? null}
+        onRename={(name) => renameMemo(memo.reportId, name)}
       />
       <SongsTable userId={userId} goalSteps={goalSteps} />
     </>

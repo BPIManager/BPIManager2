@@ -25,7 +25,12 @@ import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 
-type CreationMode = "select" | "auto" | "custom";
+type CreationMode =
+  | "select"
+  | "auto"
+  | "custom"
+  | "strongGoal"
+  | "weakGoal";
 
 export function useBpiOptimizerSection() {
   const { t } = useTranslation();
