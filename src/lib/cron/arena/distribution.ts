@@ -10,6 +10,24 @@ import { GRADE_IDS, getUrls, acquireSessionCookie, fetchGrade, normalizeId } fro
 import { getOutputFile, getMetricsDir, roundTo15Min } from "@/lib/cron/arena/snapshot";
 import { writeActivePlayers } from "@/lib/cron/arena/active";
 
+/** 取得件数が空、または前回の半分未満のときは、メンテ中などの不完全な取得として書き込みを見送る。 */
+export function isIncompleteArenaFetch(
+  fetched: number,
+  previousTotal: number | null,
+): boolean {
+  if (fetched === 0) return true;
+  return previousTotal !== null && previousTotal > 0 && fetched < previousTotal * 0.5;
+}
+
+async function readPreviousTotalPlayers(file: string): Promise<number | null> {
+  try {
+    const parsed = JSON.parse(await fs.readFile(file, "utf-8"));
+    return typeof parsed.totalPlayers === "number" ? parsed.totalPlayers : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchOfficialArenaDistribution(
   version: IIDXVersion = latestVersion,
 ) {
@@ -36,6 +54,14 @@ export async function fetchOfficialArenaDistribution(
     for (const p of list) {
       playerClassMap.set(normalizeId(p.id), p.arena_class.toUpperCase());
     }
+  }
+
+  const previousTotal = await readPreviousTotalPlayers(outputFile);
+  if (isIncompleteArenaFetch(playerClassMap.size, previousTotal)) {
+    console.warn(
+      `[OfficialArena] version=${version} Fetched ${playerClassMap.size} players (previous ${previousTotal ?? "none"}), skipping write.`,
+    );
+    return;
   }
 
   const users = await usersRepo.getUsersWithIidxId();
