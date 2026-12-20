@@ -1,4 +1,5 @@
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
+import type { BpmBand } from "@/types/songs/bpmBand";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import type { RadarCategory } from "@/types/stats/radar";
@@ -19,7 +20,7 @@ export interface SongSearchResult {
   residualVar: number | null;
 }
 
-export type BpmBand = "slow" | "mid" | "fast" | "soflan";
+export type { BpmBand };
 
 /**
  * 楽曲を検索・一覧表示する。query が空文字でも常にフェッチし、difficultyLevel・radarCategory・bpmBand で絞り込める。enabled=false の間はフェッチしない。

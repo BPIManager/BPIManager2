@@ -1,4 +1,5 @@
 import type { NextApiRequest } from "next";
+import type { BpmBand } from "@/types/songs/bpmBand";
 import { songSearchRepo } from "@/lib/db/domains/songs/search";
 import { topElementMap } from "@/constants/iidx/radars/topElements";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
@@ -16,7 +17,6 @@ const SEARCH_LIMIT = 20;
 /** 曲名指定なしで一覧表示する場合(楽曲一覧・レーダー項目/BPM帯)のDB取得上限。全件返す */
 const BROWSE_FETCH_LIMIT = 2000;
 
-export type BpmBand = "slow" | "mid" | "fast" | "soflan";
 const BPM_BANDS: BpmBand[] = ["slow", "mid", "fast", "soflan"];
 
 /**
