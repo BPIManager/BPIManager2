@@ -53,13 +53,13 @@ export const StatsTabView = ({
   onSelectedRefChange,
   arenaAverages,
 }: StatsTabViewProps) => {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
 
   return (
     <>
       <Flex align="center" justify="end" padX="xs" gap={2} padT="sm">
         <Text textStyle="label" tone="muted">
-          比較
+          {t("songDetail.stats.compare")}
         </Text>
         <Select value={selectedRef} onValueChange={onSelectedRefChange}>
           <Box asChild h={6} w={30} textStyle="caption" padX="sm">
@@ -69,23 +69,29 @@ export const StatsTabView = ({
           </Box>
           <SelectContent>
             <Box asChild textStyle="body" tone="muted">
-              <SelectItem value="none">非表示</SelectItem>
+              <SelectItem value="none">{t("songDetail.stats.hide")}</SelectItem>
             </Box>
             {["A1", "A2", "A3", "A4", "A5"].map((rank) => (
               <Box asChild key={rank} textStyle="body">
                 <SelectItem value={rank} disabled={!arenaAverages}>
-                  {rank}平均
+                  {tFormat("songDetail.stats.rankAvg", { rank })}
                 </SelectItem>
               </Box>
             ))}
             <Box asChild textStyle="body">
-              <SelectItem value="rival-avg">ライバル平均</SelectItem>
+              <SelectItem value="rival-avg">
+                {t("songDetail.stats.rivalAvg")}
+              </SelectItem>
             </Box>
             <Box asChild textStyle="body">
-              <SelectItem value="rival-top">ライバルトップ</SelectItem>
+              <SelectItem value="rival-top">
+                {t("songDetail.stats.rivalTop")}
+              </SelectItem>
             </Box>
             <Box asChild textStyle="body">
-              <SelectItem value="personal-best">自己歴代</SelectItem>
+              <SelectItem value="personal-best">
+                {t("songDetail.stats.personalBest")}
+              </SelectItem>
             </Box>
           </SelectContent>
         </Select>
@@ -127,7 +133,7 @@ export const StatsTabView = ({
           </Flex>
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
-              スコア平均
+              {t("songDetail.stats.scoreAvg")}
             </Text>
             <Text textStyle="heading" numeric tone="default">
               {song.kaidenAvg ?? 0}
@@ -142,7 +148,7 @@ export const StatsTabView = ({
           </Flex>
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
-              譜面係数
+              {t("songDetail.stats.coef")}
             </Text>
             <Text textStyle="heading" numeric tone="default">
               {song.coef ?? -1}
@@ -189,7 +195,7 @@ export const StatsTabView = ({
           <Separator />
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
-              使用オプション
+              {t("songDetail.stats.option")}
             </Text>
             <Text textStyle="heading" numeric tone="default">
               {song.useOption ?? "-"}
@@ -197,7 +203,7 @@ export const StatsTabView = ({
           </Flex>
           <Flex align="center" justify="between">
             <Text textStyle="bodyStrong" tone="muted">
-              クリアランプ
+              {t("songDetail.stats.lamp")}
             </Text>
             <Text textStyle="heading" numeric tone="default">
               {song.clearState || "NO PLAY"}
@@ -214,7 +220,7 @@ export const StatsTabView = ({
           {song.scoreAt && (
             <Flex align="center" justify="between">
               <Text textStyle="bodyStrong" tone="muted">
-                最終更新
+                {t("songDetail.stats.updated")}
               </Text>
               <Text textStyle="heading" numeric>
                 {dayjs(song.scoreAt).format("YYYY/MM/DD HH:mm")} (

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ReactNode } from "react";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import ElementBars from "@/components/partials/common/Songs/ElementBars";
@@ -81,12 +82,13 @@ function Prediction({
   predicted: PredictedScore;
   exScore: number | null;
 }) {
+  const { t, tFormat } = useTranslation();
   const gap = exScore === null ? null : predicted.exScore - exScore;
   return (
     <Surface display="flex" padding="lg" direction="col" gap={3}>
       <Grid cols={3} gap={3}>
         <Value
-          label="予想"
+          label={t("songDetail.predict.predicted")}
           sub={
             predicted.bpi === null
               ? undefined
@@ -95,14 +97,18 @@ function Prediction({
         >
           {predicted.exScore}
         </Value>
-        <Value label="現在">{exScore ?? "-"}</Value>
+        <Value label={t("songDetail.predict.current")}>{exScore ?? "-"}</Value>
         <Box asChild tone={gap !== null && gap > 0 ? "primary" : "muted"}>
-          <Value label="伸びしろ">{gap === null ? "-" : formatGap(gap)}</Value>
+          <Value label={t("songDetail.predict.gap")}>
+            {gap === null ? "-" : formatGap(gap)}
+          </Value>
         </Box>
       </Grid>
       <Text as="p" textStyle="body" prose tone="muted">
-        同じ譜面傾向の曲から予測した、到達可能なスコア範囲は{predicted.low}〜
-        {predicted.high}です（確度70%）
+        {tFormat("songDetail.predict.range", {
+          low: predicted.low,
+          high: predicted.high,
+        })}
       </Text>
     </Surface>
   );
@@ -139,22 +145,27 @@ function SongTendencyView({
   onSelectOption,
   onOpen,
 }: SongTendencyViewProps) {
+  const { t, tFormat } = useTranslation();
   return (
     <Flex direction="col" gap={6}>
       {(prediction?.predicted || prediction?.needsMoreScores) && (
         <Section
-          title={ownerName ? `${ownerName}さんの予想スコア` : "予想スコア"}
+          title={
+            ownerName
+              ? tFormat("songDetail.predict.titleOwner", { name: ownerName })
+              : t("songDetail.predict.title")
+          }
         >
           {prediction.predicted ? (
             <Prediction predicted={prediction.predicted} exScore={exScore} />
           ) : (
-            <Note>☆{level}のスコアが20曲以上になると、予想スコアが出ます</Note>
+            <Note>{tFormat("songDetail.predict.needMore", { level })}</Note>
           )}
         </Section>
       )}
       {playOptions && (
         <Section
-          title="推奨オプション（β）"
+          title={t("songDetail.options.title")}
           actions={
             <Box asChild ml="auto">
               <PlaySideToggle />
@@ -168,14 +179,12 @@ function SongTendencyView({
           />
         </Section>
       )}
-      <Section title="譜面の要素">
+      <Section title={t("songDetail.elements.title")}>
         {elements.some((e) => sharePercent(e.share) > 0) && (
-          <Note>
-            各要素をタップすると、その要素が強い譜面の該当箇所を確認できます
-          </Note>
+          <Note>{t("songDetail.elements.hint")}</Note>
         )}
         {elements.length === 0 ? (
-          <Note>この譜面はまだ解析していません</Note>
+          <Note>{t("songDetail.elements.notAnalyzed")}</Note>
         ) : (
           <ElementBars elements={elements} songId={songId} onOpen={onOpen} />
         )}

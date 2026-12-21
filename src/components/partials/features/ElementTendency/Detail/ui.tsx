@@ -27,24 +27,25 @@ export function SongListActions({
   onPractice: () => void;
   onImport?: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Flex wrap="wrap" align="center" justify="end" gap={2}>
       {needsMoreScores && (
         <Text as="p" mr="auto" textStyle="body" tone="muted">
-          ☆12のスコアが20曲以上になると、予想スコアが出ます
+          {t("tendency.detail.needMore")}
         </Text>
       )}
       <Box asChild textStyle="strong">
         <Button size="sm" variant="outline" onClick={onPractice}>
           <Box as={Dumbbell} h={4} w={4} aria-hidden="true" />
-          練習曲一覧
+          {t("tendency.detail.practiceList")}
         </Button>
       </Box>
       {onImport && (
         <Box asChild textStyle="strong">
           <Button size="sm" onClick={onImport}>
             <Box as={Target} h={4} w={4} aria-hidden="true" />
-            目標に追加
+            {t("tendency.detail.addGoal")}
           </Button>
         </Box>
       )}
@@ -81,6 +82,7 @@ function Stat({
 
 /** 比較のときの、誰の値かを示す見出し */
 function SeriesLabel({ series, name }: { series: Series; name: string }) {
+  const { t } = useTranslation();
   return (
     <>
       <Box
@@ -94,7 +96,7 @@ function SeriesLabel({ series, name }: { series: Series; name: string }) {
       <Text truncate tone={SERIES[series].paint}>
         {name}
       </Text>
-      の eBPI
+      {t("tendency.detail.ebpiOf")}
     </>
   );
 }
@@ -154,9 +156,13 @@ function CompareStats({
   onRanking: () => void;
   onContribution: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const r = rival.tendency;
-  const played = (e: ElementTendency) => `${e.playedCount}/${e.songCount}曲`;
+  const played = (e: ElementTendency) =>
+    tFormat("tendency.detail.songsPlayed", {
+      played: e.playedCount,
+      total: e.songCount,
+    });
   const diff =
     tendency.playedCount > 0 && r.playedCount > 0
       ? tendency.totalBpi - r.totalBpi
@@ -192,7 +198,7 @@ function CompareStats({
         </Stat>
       </Box>
       <Box padX="md">
-        <Stat label="差">
+        <Stat label={t("tendency.detail.diff")}>
           <Text
             numeric
             tone={diff === null ? "muted" : diff >= 0 ? "success" : "danger"}
@@ -202,9 +208,9 @@ function CompareStats({
         </Stat>
       </Box>
       {tendency.rank === null ? (
-        <Stat label="順位">-</Stat>
+        <Stat label={t("tendency.detail.rank")}>-</Stat>
       ) : (
-        <StatButton label="順位" onClick={onRanking}>
+        <StatButton label={t("tendency.detail.rank")} onClick={onRanking}>
           <RankText rank={tendency.rank} total={tendency.total} />
         </StatButton>
       )}
@@ -230,6 +236,7 @@ function TendencyDetailView({
   onContribution,
   onPick,
 }: TendencyDetailViewProps) {
+  const { t, tFormat } = useTranslation();
   const tendency = data.elements.find((e) => e.element === element);
   if (!tendency) return null;
   const { totalBpi, rank, total, verdict, playedCount, songCount } = tendency;
@@ -308,15 +315,18 @@ function TendencyDetailView({
                 </StatButton>
               )}
               {rank === null ? (
-                <Stat label="順位">-</Stat>
+                <Stat label={t("tendency.detail.rank")}>-</Stat>
               ) : (
-                <StatButton label="順位" onClick={onRanking}>
+                <StatButton label={t("tendency.detail.rank")} onClick={onRanking}>
                   <RankText rank={rank} total={total} />
                 </StatButton>
               )}
               <Box padX="md">
-                <Stat label="プレー済み">
-                  {playedCount}/{songCount}曲
+                <Stat label={t("tendency.detail.playedLabel")}>
+                  {tFormat("tendency.detail.songsPlayed", {
+                    played: playedCount,
+                    total: songCount,
+                  })}
                 </Stat>
               </Box>
             </Grid>

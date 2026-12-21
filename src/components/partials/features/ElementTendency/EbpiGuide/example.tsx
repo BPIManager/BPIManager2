@@ -4,6 +4,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** 説明用の譜面。share は難しさのうち皿が占める割合、weight は eBPI での重み（0 は対象外） */
 const CHARTS = [
@@ -18,6 +19,7 @@ const ROW = "4rem minmax(0,1fr) 3rem 3.5rem";
 
 /** 譜面ごとの、皿が占める割合と、それで決まる重み */
 export function ShareChart() {
+  const { t, tFormat } = useTranslation();
   return (
     <Surface
       display="flex"
@@ -28,15 +30,15 @@ export function ShareChart() {
       textStyle="body"
     >
       <Grid template={ROW} align="center" gap={2} tone="muted">
-        <span>譜面</span>
-        <span>皿の割合</span>
+        <span>{t("tendency.guide.ex.chart")}</span>
+        <span>{t("tendency.guide.ex.scratchShare")}</span>
         <Text textAlign="right">BPI</Text>
-        <Text textAlign="right">重み</Text>
+        <Text textAlign="right">{t("tendency.guide.ex.weight")}</Text>
       </Grid>
       {CHARTS.map(({ name, share, bpi, weight }) => (
         <Grid key={name} template={ROW} align="center" gap={2}>
           <Text textStyle="strong" tone="default">
-            譜面{name}
+            {tFormat("tendency.guide.ex.chartName", { name })}
           </Text>
           <Flex as="span" align="center" gap={2}>
             <Swatch
@@ -69,7 +71,7 @@ export function ShareChart() {
             textStyle={weight > 0 ? "strong" : undefined}
             tone={weight > 0 ? "primary" : "muted"}
           >
-            {weight > 0 ? `×${weight}` : "対象外"}
+            {weight > 0 ? `×${weight}` : t("tendency.guide.ex.excluded")}
           </Text>
         </Grid>
       ))}
@@ -86,6 +88,7 @@ function AverageBar({
   note: ReactNode;
   weightOf: (chart: Chart) => number;
 }) {
+  const { tFormat } = useTranslation();
   const used = CHARTS.filter((c) => weightOf(c) > 0);
   const sum = used.reduce((acc, c) => acc + weightOf(c), 0);
   const average = used.reduce((acc, c) => acc + weightOf(c) * c.bpi, 0) / sum;
@@ -124,7 +127,9 @@ function AverageBar({
             className={c.className}
             style={{ flexGrow: weightOf(c), flexBasis: 0 }}
           >
-            <Text textStyle="strong">譜面{c.name}</Text>
+            <Text textStyle="strong">
+              {tFormat("tendency.guide.ex.chartName", { name: c.name })}
+            </Text>
             <Text numeric>{Math.round((weightOf(c) / sum) * 100)}%</Text>
           </Flex>
         ))}
@@ -135,16 +140,17 @@ function AverageBar({
 
 /** 同じスコアでも、曲の数え方で総合 BPI と eBPI が変わることを見せる */
 export function AverageComparison() {
+  const { t } = useTranslation();
   return (
     <Surface display="flex" variant="tint" padding="md" direction="col" gap={4}>
       <AverageBar
-        label="総合BPI"
-        note="どの譜面も同じ重み"
+        label={t("tendency.guide.ex.totalBpi")}
+        note={t("tendency.guide.ex.totalNote")}
         weightOf={() => 1}
       />
       <AverageBar
-        label="皿のeBPI"
-        note="皿の割合が大きい譜面ほど重い"
+        label={t("tendency.guide.ex.scratchEbpi")}
+        note={t("tendency.guide.ex.scratchNote")}
         weightOf={(c) => c.weight}
       />
     </Surface>

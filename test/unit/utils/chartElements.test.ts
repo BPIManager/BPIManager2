@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { formatSection, formatSpot, rankElements, topPercent } from "@/utils/songs/chartElements";
+import { formatSection, rankElements, spotParts, topPercent } from "@/utils/songs/chartElements";
 import { textagePagePath } from "@/utils/songs/links";
 import { parseSections } from "@/lib/db/domains/chartElements";
 
@@ -21,10 +21,10 @@ describe("formatSection", () => {
   });
 });
 
-describe("formatSpot", () => {
+describe("spotParts", () => {
   it("小節の中の位置を拍で表す", () => {
-    expect(formatSpot({ measure: 35, pos: 0 })).toBe("35小節1拍目");
-    expect(formatSpot({ measure: 35, pos: 72 })).toBe("35小節3拍目");
+    expect(spotParts({ measure: 35, pos: 0 })).toEqual({ measure: 35, beat: 1 });
+    expect(spotParts({ measure: 35, pos: 72 })).toEqual({ measure: 35, beat: 3 });
   });
 });
 

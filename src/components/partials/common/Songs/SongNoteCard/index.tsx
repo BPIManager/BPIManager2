@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
-import { formatSpot } from "@/utils/songs/chartElements";
+import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
 import { formatDate } from "@/utils/common/formatDate";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -31,6 +31,7 @@ function SongNoteCard({
   onToggleUpvote,
   onSpot,
 }: SongNoteCardProps) {
+  const formatSpot = useFormatSpot();
   const [isEditing, setIsEditing] = useState(false);
   const [editBody, setEditBody] = useState(note.body);
 

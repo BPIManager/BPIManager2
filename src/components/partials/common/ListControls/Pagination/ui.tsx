@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import StickyActionBar from "@/components/ui/complex/layout/sticky-action-bar/sticky-action-bar";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -53,6 +54,7 @@ const CustomPagination = ({
   isSticky = true,
   onPageSizeChange,
 }: CustomPaginationProps) => {
+  const { t } = useTranslation();
   const effectivePageSize = pageSize ?? count;
   if (count <= effectivePageSize && !onPageSizeChange) return null;
 
@@ -97,7 +99,7 @@ const CustomPagination = ({
                 size="icon"
                 disabled={page <= 1}
                 onClick={() => onPageChange(page - 1)}
-                aria-label="前のページ"
+                aria-label={t("pagination.prev")}
               >
                 <Box as={ChevronLeft} h={4} w={4} />
               </Button>
@@ -143,7 +145,7 @@ const CustomPagination = ({
                 size="icon"
                 disabled={page >= totalPages}
                 onClick={() => onPageChange(page + 1)}
-                aria-label="次のページ"
+                aria-label={t("pagination.next")}
               >
                 <Box as={ChevronRight} h={4} w={4} />
               </Button>

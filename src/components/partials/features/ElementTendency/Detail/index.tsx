@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SongsTable from "@/components/partials/common/Table";
@@ -43,6 +44,7 @@ function TendencyDetail({
   rival,
   hrefOf = (v, e) => tendencyHref(userId, v, e),
 }: TendencyDetailProps) {
+  const { tFormat } = useTranslation();
   const isOwn = useIsOwnProfile(userId);
   const { data, isLoading, isError, mutate } = useElementTendency(
     userId,
@@ -68,7 +70,7 @@ function TendencyDetail({
   const goalName =
     verdict === "strong" || verdict === "weak"
       ? tendencyGoalName(verdict, [label], [12])
-      : `${label}を目指す`;
+      : tFormat("tendency.detail.aim", { label });
   const candidates = useMemo(() => goalCandidates(songs), [songs]);
   // 目標の進捗は最新バージョンのスコアで測るため、ほかのバージョンからは追加させない
   const canImport = isOwn && version === latestVersion && candidates.length > 0;

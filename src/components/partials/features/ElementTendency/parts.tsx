@@ -57,6 +57,7 @@ export function GapBar({
   /** 渡すと判定によらずその人の色で塗り、先頭にその人のアイコンを出す（比較用） */
   series?: Series;
 }) {
+  const { t } = useTranslation();
   return (
     <GapBarBase
       gap={gap}
@@ -83,7 +84,7 @@ export function GapBar({
           />
         ) : (
           <Text textStyle="body" tone="muted" display={{ "@2xl": "hidden" }}>
-            BPI差
+            {t("tendency.gapShort")}
           </Text>
         )
       }
@@ -93,14 +94,15 @@ export function GapBar({
 
 /** 全ユーザーの中での順位 */
 export function RankText({ rank, total }: TendencyRank) {
+  const { tFormat } = useTranslation();
   if (rank === null) return <Text tone="muted">-</Text>;
   return (
     <>
       <Text textStyle="strong" tone="default">
-        {rank}位
+        {tFormat("tendency.rankOf", { rank })}
       </Text>{" "}
       <Text textStyle="body" tone="muted">
-        / {total}人
+        {tFormat("tendency.rankTotal", { total })}
       </Text>
     </>
   );

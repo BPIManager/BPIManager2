@@ -81,6 +81,7 @@ function ElementRow({
   max: number;
   href: string;
 }) {
+  const { tFormat } = useTranslation();
   const {
     element,
     bpiGap,
@@ -117,7 +118,10 @@ function ElementRow({
               <VerdictBadge verdict={verdict} />
             </Flex>
             <Text textStyle="body" tone="muted">
-              {playedCount}/{songCount}曲
+              {tFormat("tendency.detail.songsPlayed", {
+                played: playedCount,
+                total: songCount,
+              })}
             </Text>
           </Flex>
           <Box
@@ -142,6 +146,7 @@ function ElementRow({
 }
 
 function ListHeader({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <Surface
       variant="divided"
@@ -155,9 +160,9 @@ function ListHeader({ className }: { className?: string }) {
       padY="sm"
       className={className}
     >
-      <Text colSpan={2}>傾向</Text>
+      <Text colSpan={2}>{t("tendency.goal.col.tendency")}</Text>
       <Text display={{ base: "hidden", "@2xl": "block" }}>
-        ☆12全体の平均BPIとの差
+        {t("tendency.goal.col.gap")}
       </Text>
       <Text textAlign="right">eBPI</Text>
       <span />

@@ -15,16 +15,14 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 const ROW_HEIGHT = 48;
 const ROW_TEMPLATE = "2.5rem minmax(0,1fr) 4rem 4rem";
 
-const TABS = [
-  { value: "rivals", label: "ライバル" },
-  { value: "global", label: "全体" },
-] as const;
+const SCOPES = ["rivals", "global"] as const;
 
-type Scope = (typeof TABS)[number]["value"];
+type Scope = (typeof SCOPES)[number];
 
 interface RowProps {
   rankings: ElementRankingEntry[];
@@ -40,6 +38,7 @@ function RankingRow({
   base,
   onOpen,
 }: RowComponentProps<RowProps>) {
+  const { t } = useTranslation();
   const { rank, userId, userName, profileImage, totalBpi, isSelf, isTarget } =
     rankings[index];
   const isPrivate = userName === "-";
@@ -62,11 +61,11 @@ function RankingRow({
         />
         <Flex as="span" minW={0} direction="col">
           <Text truncate textStyle="bodyStrong" tone="default">
-            {isPrivate ? "非公開ユーザー" : userName}
+            {isPrivate ? t("tendency.ranking.private") : userName}
           </Text>
           {isSelf && (
             <Text textStyle="label" tone="primary">
-              あなた
+              {t("tendency.ranking.you")}
             </Text>
           )}
         </Flex>
@@ -120,6 +119,7 @@ export function RankingPanel({
   rankings: ElementRankingEntry[];
   onOpen: (userId: string) => void;
 }) {
+  const { t, tFormat } = useTranslation();
   const listRef = useRef<ListImperativeAPI>(null);
   const at = rankings.findIndex((r) => r.isTarget);
   const target = at >= 0 ? rankings[at] : null;
@@ -144,15 +144,19 @@ export function RankingPanel({
           justify="between"
         >
           <Text textStyle="lead" tone="muted">
-            {rankings.length}人中
+            {tFormat("tendency.ranking.outOf", { n: rankings.length })}
           </Text>
           <Flex as="span" direction="col" align="end">
             <Text textStyle="body" tone="muted">
-              {target.isSelf ? "あなた" : `${target.userName}さん`}の順位
+              {target.isSelf
+                ? t("tendency.ranking.rankOfSelf")
+                : tFormat("tendency.ranking.rankOfUser", {
+                    name: target.userName,
+                  })}
             </Text>
             <Text textStyle="display" numeric tone="default">
               <Text tone="primary">{target.rank}</Text>
-              <Text textStyle="lead">位</Text>
+              <Text textStyle="lead">{t("tendency.ranking.rankUnit")}</Text>
             </Text>
           </Flex>
         </Surface>
@@ -170,9 +174,9 @@ export function RankingPanel({
           padX="md"
         >
           <span>#</span>
-          <span>プレイヤー</span>
+          <span>{t("tendency.ranking.player")}</span>
           <Text textAlign="right">eBPI</Text>
-          <Text textAlign="right">差</Text>
+          <Text textAlign="right">{t("tendency.detail.diff")}</Text>
         </Surface>
         <Box asChild overscroll="contain">
           <List
@@ -205,19 +209,28 @@ function RankingDialogView({
   render,
   children,
 }: RankingDialogViewProps) {
+  const { t, tFormat } = useTranslation();
   return (
     <ResponsiveSheet
       open
       onOpenChange={(open) => !open && onClose()}
-      title={`${ELEMENT_LABELS[element]}のランキング`}
-      description="eBPIの順位"
+      title={tFormat("tendency.ranking.title", {
+        element: ELEMENT_LABELS[element],
+      })}
+      description={t("tendency.ranking.desc")}
       size="lg"
     >
       {hasRivals ? (
         <Flex asChild direction="col" gap={4}>
           <Tabs defaultValue="rivals">
-            <AppTabsGroup visual="flat" tabs={[...TABS]} />
-            {TABS.map(({ value }) => (
+            <AppTabsGroup
+              visual="flat"
+              tabs={SCOPES.map((value) => ({
+                value,
+                label: t(`tendency.ranking.tab.${value}`),
+              }))}
+            />
+            {SCOPES.map((value) => (
               <TabsContent key={value} value={value}>
                 {render(value)}
               </TabsContent>

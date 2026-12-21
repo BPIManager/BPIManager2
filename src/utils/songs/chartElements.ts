@@ -13,7 +13,10 @@ export const formatSection = ({ from, to }: Pick<Section, "from" | "to">): strin
 const BEAT = 32;
 
 /** 譜面の上の位置 */
-export const formatSpot = ({ measure, pos }: SongNoteSpot): string => `${measure}小節${Math.floor(pos / BEAT) + 1}拍目`;
+export const spotParts = ({ measure, pos }: SongNoteSpot): { measure: number; beat: number } => ({
+  measure,
+  beat: Math.floor(pos / BEAT) + 1,
+});
 
 /** 譜面の要素を強い順に並べる。主な要素を先にする */
 export function rankElements(summary: readonly ElementSummary[]): ElementId[] {

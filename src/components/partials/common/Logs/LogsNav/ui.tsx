@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import dayjs from "@/lib/dayjs";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -25,14 +26,17 @@ interface LogNavigatorProps {
 
 const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
   const router = useRouter();
+  const { t } = useTranslation();
+  const monthDay = t("logs.nav.fmt.monthDay");
+  const yearMonth = t("logs.nav.fmt.yearMonth");
 
   const formatDateLabel = (dateString: string) => {
-    if (type === "daily") return dayjs(dateString).tz().format("M月D日");
+    if (type === "daily") return dayjs(dateString).tz().format(monthDay);
     if (type === "weekly") {
       const d = dayjs(dateString).tz();
       return `${d.startOf("isoWeek").format("M/D")}〜${d.endOf("isoWeek").format("M/D")}`;
     }
-    if (type === "monthly") return dayjs(dateString).tz().format("YYYY年M月");
+    if (type === "monthly") return dayjs(dateString).tz().format(yearMonth);
     return dayjs(dateString).tz().format("M/D HH:mm");
   };
 
@@ -40,11 +44,11 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
     if (!dateString) return "-";
     if (type === "weekly") {
       const d = dayjs(dateString).tz();
-      return `${d.startOf("isoWeek").format("M月D日")}〜${d.endOf("isoWeek").format("M月D日")}`;
+      return `${d.startOf("isoWeek").format(monthDay)}〜${d.endOf("isoWeek").format(monthDay)}`;
     }
-    if (type === "monthly") return dayjs(dateString).tz().format("YYYY年M月");
-    if (type === "daily") return dayjs(dateString).tz().format("M月D日");
-    return dayjs(dateString).tz().format("M月D日 HH:mm");
+    if (type === "monthly") return dayjs(dateString).tz().format(yearMonth);
+    if (type === "daily") return dayjs(dateString).tz().format(monthDay);
+    return dayjs(dateString).tz().format(t("logs.nav.fmt.monthDayTime"));
   };
 
   const navigateTo = (target: string) => {
@@ -98,12 +102,12 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
           : "NEXT DAY";
   const currentUnitLabel =
     type === "batch"
-      ? "更新日時"
+      ? t("logs.nav.unit.batch")
       : type === "weekly"
-        ? "対象週"
+        ? t("logs.nav.unit.weekly")
         : type === "monthly"
-          ? "対象月"
-          : "対象日";
+          ? t("logs.nav.unit.monthly")
+          : t("logs.nav.unit.daily");
 
   return (
     <Surface

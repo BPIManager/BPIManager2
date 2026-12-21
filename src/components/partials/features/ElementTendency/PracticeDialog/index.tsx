@@ -10,6 +10,7 @@ import {
 } from "@/constants/iidx/practice";
 import { usePracticeSongs } from "@/hooks/songs/usePracticeSongs";
 import { toggleArrayItem } from "@/hooks/common/useToggleArray";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import PracticeListSkeleton from "./skeleton";
 import PracticeDialogView, { PracticeEmpty } from "./ui";
@@ -23,6 +24,7 @@ function PracticeDialog({
   element: ElementId;
   onClose: () => void;
 }) {
+  const { t, tFormat } = useTranslation();
   const [levels, setLevels] = useState<number[]>([...PRACTICE_DEFAULT_LEVELS]);
   const { songs, isLoading, isError } = usePracticeSongs(element, levels);
   // 閉じる動きの間も中身を残すため、開いているかは別に持つ
@@ -36,8 +38,12 @@ function PracticeDialog({
 
   return (
     <PracticeDialogView
-      title={`${ELEMENT_LABELS[element]}の練習曲`}
-      description={`${ELEMENT_LABELS[element]}が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています`}
+      title={tFormat("tendency.practice.title", {
+        element: ELEMENT_LABELS[element],
+      })}
+      description={tFormat("tendency.practice.desc", {
+        element: ELEMENT_LABELS[element],
+      })}
       onClose={onClose}
       filter={
         <LevelCheckboxes
@@ -56,8 +62,8 @@ function PracticeDialog({
       ) : songs.length === 0 ? (
         <PracticeEmpty>
           {levels.length === 0
-            ? "レベルを選んでください"
-            : "練習曲が見つかりませんでした"}
+            ? t("tendency.practice.pickLevel")
+            : t("tendency.practice.empty")}
         </PracticeEmpty>
       ) : (
         songs.map((s) => (

@@ -1,6 +1,7 @@
 import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { useCallback, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { List, type ListImperativeAPI } from "react-window";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
@@ -47,8 +48,6 @@ interface PatternSearchResponse {
   total: number;
 }
 
-const WHOLE_CHART = "全体";
-
 /** @param pattern 1P の並び。7 桁でないときは探さない */
 function usePatternSearch(
   songId: number,
@@ -83,6 +82,7 @@ function PatternTab({
   filter: filterProp,
   onFilterChange,
 }: PatternTabProps) {
+  const { t } = useTranslation();
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
   const [side] = usePlaySide();
@@ -121,13 +121,15 @@ function PatternTab({
       value: String(o.slot) as PatternFocus,
       label: ELEMENT_LABELS[o.element],
     })),
-    { value: "0" as const, label: WHOLE_CHART },
+    { value: "0" as const, label: t("songDetail.pattern.whole") },
   ];
   // 譜面を開いたときに枠で囲む要素（全体のときは譜面の主な要素のまま）
   const focusElement: ElementId | undefined =
     focusOptions.find((o) => String(o.slot) === focus)?.element ??
     (focus in ELEMENT_LABELS ? (focus as ElementId) : undefined);
-  const focusLabel = focusElement ? ELEMENT_LABELS[focusElement] : WHOLE_CHART;
+  const focusLabel = focusElement
+    ? ELEMENT_LABELS[focusElement]
+    : t("songDetail.pattern.whole");
 
   const listRef = useRef<ListImperativeAPI>(null);
 
@@ -181,12 +183,8 @@ function PatternTab({
       <Box asChild padX="md" padY="sm">
         <Notice tone="info" icon={null}>
           <p>
-            RANDOM で出うる 5040
-            通りの配置を、押しやすさで順位づけしています。上位 % は、普通の
-            RANDOM でその配置以上を引く確率です。
-            <Text textStyle="strong">
-              本機能はベータ版のため、正確ではない可能性があります。
-            </Text>
+            {t("songDetail.pattern.notice")}
+            <Text textStyle="strong">{t("songDetail.pattern.beta")}</Text>
           </p>
         </Notice>
       </Box>
@@ -195,14 +193,14 @@ function PatternTab({
         <DashCard padding="md" as="section">
           <Flex direction="col" gap={2}>
             <Text as="h3" textStyle="heading" tone="default">
-              オプション
+              {t("songDetail.pattern.option")}
             </Text>
             <OptionFilterTabs value={filter} onChange={setFilter} />
           </Flex>
           {focusOptions.length > 0 && (
             <Flex direction="col" gap={2}>
               <Text as="h3" textStyle="heading" tone="default">
-                重視する要素
+                {t("songDetail.pattern.focus")}
               </Text>
               <FocusTabs
                 value={focus}
@@ -241,7 +239,7 @@ function PatternTab({
             padY="sm"
           >
             <Text textStyle="caption" tone="muted" mr={1}>
-              並び替え:
+              {t("songDetail.pattern.sortLabel")}
             </Text>
             {(["score", "upvote"] as const).map((s) => (
               <ToggleChip
@@ -250,7 +248,9 @@ function PatternTab({
                 pressed={sortBy === s}
                 onClick={() => setSortBy(s)}
               >
-                {s === "score" ? "順位" : "高評価数"}
+                {s === "score"
+                  ? t("songDetail.pattern.sortScore")
+                  : t("songDetail.pattern.sortUpvote")}
               </ToggleChip>
             ))}
           </Surface>
@@ -274,13 +274,13 @@ function PatternTab({
           textStyle="lead"
           tone="muted"
         >
-          データがありません
+          {t("songDetail.pattern.noData")}
         </Text>
       )}
 
       {!isLoggedIn && allItems.length > 0 && (
         <Text as="p" textAlign="center" textStyle="body" tone="muted">
-          投票するにはログインが必要です
+          {t("songDetail.pattern.loginToVote")}
         </Text>
       )}
       <SongChartDrawer

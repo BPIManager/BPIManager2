@@ -18,14 +18,12 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** 追加先の選択肢で「新しい目標」を表す値 */
 export const NEW_GOAL = "new";
 
 const QUICK_COUNT = 10;
-
-const goalLabel = (m: OptimizeMemoResponse) =>
-  `${new Date(m.createdAt).toLocaleDateString()}に作った${m.kind === "custom" ? "カスタム目標" : "自動生成の目標"}（${m.reportData.steps.length}曲）`;
 
 interface SongRowProps {
   song: GoalCandidate;
@@ -36,6 +34,7 @@ interface SongRowProps {
 
 function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
   const { title, difficulty, exScore, toExScore, gain } = song;
+  const { t } = useTranslation();
   return (
     <li>
       <Surface
@@ -82,7 +81,7 @@ function SongRow({ song, tendency, isSelected, onToggle }: SongRowProps) {
           textStyle="body"
         >
           <Text numeric tone="muted">
-            {exScore ?? "未プレー"} →{" "}
+            {exScore ?? t("tendency.import.unplayed")} →{" "}
             <Text textStyle="heading" tone="default">
               {toExScore}
             </Text>
@@ -127,27 +126,41 @@ function GoalImportView({
   onSave,
   onClose,
 }: GoalImportViewProps) {
+  const { t, tFormat } = useTranslation();
+  const goalLabel = (m: OptimizeMemoResponse) =>
+    tFormat(
+      m.kind === "custom"
+        ? "tendency.import.goalLabelCustom"
+        : "tendency.import.goalLabelAuto",
+      {
+        date: new Date(m.createdAt).toLocaleDateString(),
+        n: m.reportData.steps.length,
+      },
+    );
   const quickPicks = [
     {
-      name: `伸びしろ上位${QUICK_COUNT}曲`,
+      name: tFormat("tendency.import.quick.growth", { n: QUICK_COUNT }),
       songs: candidates.slice(0, QUICK_COUNT),
     },
     {
-      name: `${label}が強い${QUICK_COUNT}曲`,
+      name: tFormat("tendency.import.quick.strong", {
+        label,
+        n: QUICK_COUNT,
+      }),
       songs: [...candidates]
         .sort((a, b) => b.weight - a.weight)
         .slice(0, QUICK_COUNT),
     },
-    { name: "すべて", songs: candidates },
-    { name: "なし", songs: [] },
+    { name: t("tendency.import.quick.all"), songs: candidates },
+    { name: t("tendency.import.quick.none"), songs: [] },
   ];
   return (
     <ResponsiveSheet
       open
       onOpenChange={(open) => !open && !isSaving && onClose()}
       dismissible={!isSaving}
-      title={`${label}の曲を目標に追加`}
-      description="予想スコアを目標にします。まだ予想に届いていない曲を出しています"
+      title={tFormat("tendency.import.title", { label })}
+      description={t("tendency.import.desc")}
       size="lg"
       height="tall"
       gap={0}
@@ -172,13 +185,15 @@ function GoalImportView({
         <Flex w="full" direction="col" gap={3}>
           <Select value={goalId} onValueChange={onGoalChange}>
             <Box asChild h={9} w="full" tone="default">
-              <SelectTrigger aria-label="追加先">
+              <SelectTrigger aria-label={t("tendency.import.target")}>
                 <SelectValue />
               </SelectTrigger>
             </Box>
             <Box asChild z={1010} tone="default">
               <SelectContent>
-                <SelectItem value={NEW_GOAL}>新しい目標を作る</SelectItem>
+                <SelectItem value={NEW_GOAL}>
+                  {t("tendency.import.newGoal")}
+                </SelectItem>
                 {memos.map((m) => (
                   <SelectItem key={m.reportId} value={m.reportId}>
                     {goalLabel(m)}
@@ -192,7 +207,7 @@ function GoalImportView({
               {isSaving ? (
                 <LoadingSpinner size="sm" />
               ) : (
-                `${selected.size}曲を追加`
+                tFormat("tendency.import.addN", { n: selected.size })
               )}
             </Button>
           </Box>

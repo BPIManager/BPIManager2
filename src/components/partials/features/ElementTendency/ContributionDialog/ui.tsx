@@ -12,12 +12,14 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import type { TranslationKey } from "@/lib/i18n/translations";
 
-const COLUMNS: { key: ContributionSortKey; label: string }[] = [
-  { key: "title", label: "曲" },
+const COLUMNS: { key: ContributionSortKey; label: TranslationKey | "BPI" }[] = [
+  { key: "title", label: "tendency.contrib.col.title" },
   { key: "bpi", label: "BPI" },
-  { key: "value", label: "貢献" },
-  { key: "ratio", label: "比重" },
+  { key: "value", label: "tendency.contrib.col.value" },
+  { key: "ratio", label: "tendency.contrib.col.ratio" },
 ];
 
 /** eBPI の下限。貢献の合計は、ここからの点数になる */
@@ -82,6 +84,7 @@ function SortHeader({
   sort: ContributionSort;
   onSort: (key: ContributionSortKey) => void;
 }) {
+  const { t, tFormat } = useTranslation();
   const Arrow = sort.isDesc ? ArrowDown : ArrowUp;
   return (
     <Surface
@@ -95,8 +98,9 @@ function SortHeader({
       gap={2}
       padX="lg"
     >
-      {COLUMNS.map(({ key, label }) => {
+      {COLUMNS.map(({ key, label: labelKey }) => {
         const isActive = sort.key === key;
+        const label = labelKey === "BPI" ? labelKey : t(labelKey);
         return (
           <Surface
             display="flex"
@@ -108,7 +112,7 @@ function SortHeader({
             key={key}
             type="button"
             onClick={() => onSort(key)}
-            aria-label={`${label}で並べ替え${isActive ? `（${sort.isDesc ? "降順" : "昇順"}）` : ""}`}
+            aria-label={`${tFormat("tendency.contrib.sortBy", { label })}${isActive ? ` (${t(sort.isDesc ? "tendency.contrib.sortDesc" : "tendency.contrib.sortAsc")})` : ""}`}
             align="center"
             gap={0.5}
             justify={key !== "title" ? "end" : undefined}
@@ -158,14 +162,15 @@ function ContributionDialogView({
   onSort,
   onClose,
 }: ContributionDialogViewProps) {
+  const { t, tFormat } = useTranslation();
   const played = songs.reduce((sum, s) => sum + (s.contribution.value ?? 0), 0);
   const hasUnplayed = songs.some((s) => s.contribution.value === null);
   return (
     <ResponsiveSheet
       open
       onOpenChange={(open) => !open && onClose()}
-      title={`${ELEMENT_LABELS[element]}のeBPI`}
-      description="各曲がeBPIに貢献した点数"
+      title={tFormat("tendency.contrib.title", { element: ELEMENT_LABELS[element] })}
+      description={t("tendency.contrib.desc")}
       size="lg"
       height="tall"
       gap={0}
@@ -174,14 +179,14 @@ function ContributionDialogView({
         <Flex align="end" justify="between" gap={2} padT="sm">
           <Part label="eBPI" value={totalBpi} />
           <Text tone="muted">=</Text>
-          <Part label="基準" value={BPI_FLOOR} />
+          <Part label={t("tendency.contrib.floor")} value={BPI_FLOOR} />
           <Text tone="muted">+</Text>
-          <Part label="プレー済み" value={played} />
+          <Part label={t("tendency.contrib.played")} value={played} />
           {hasUnplayed && (
             <>
               <Text tone="muted">+</Text>
               <Part
-                label="未プレー予測"
+                label={t("tendency.contrib.unplayed")}
                 value={Math.max(totalBpi - BPI_FLOOR - played, 0)}
               />
             </>

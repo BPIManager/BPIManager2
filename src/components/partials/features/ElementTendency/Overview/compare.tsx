@@ -10,6 +10,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** eBPI と差の列は幅を決めておき、行をまたいで数値の桁をそろえる */
 const ROW_TEMPLATE = {
@@ -150,6 +151,7 @@ export function CompareRow({
 }
 
 export function CompareHeader({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <Surface
       variant="divided"
@@ -163,12 +165,12 @@ export function CompareHeader({ className }: { className?: string }) {
       padY="sm"
       className={className}
     >
-      <Text colSpan={2}>傾向</Text>
+      <Text colSpan={2}>{t("tendency.goal.col.tendency")}</Text>
       <Text display={{ base: "hidden", "@2xl": "block" }}>
-        ☆12全体の平均BPIとの差
+        {t("tendency.goal.col.gap")}
       </Text>
       <Text textAlign="right">eBPI</Text>
-      <Text textAlign="right">差</Text>
+      <Text textAlign="right">{t("tendency.detail.diff")}</Text>
       <span />
     </Surface>
   );

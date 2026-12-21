@@ -13,7 +13,8 @@ import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import { CHART_ZOOM_DEFAULT, useChartZoom } from "@/hooks/songs/useChartZoom";
 import ChartZoomSlider from "@/components/partials/common/Charts/ChartZoomSlider";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
-import { formatSpot } from "@/utils/songs/chartElements";
+import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
 import FocusPulse from "@/components/ui/complex/media/focus-pulse/focus-pulse";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -127,6 +128,8 @@ function ChartView({
   spot = null,
   onSpot,
 }: Props) {
+  const formatSpot = useFormatSpot();
+  const { tFormat } = useTranslation();
   const [side] = usePlaySide();
   const [scale] = useChartZoom();
   const lx = laneXs(side);
@@ -419,7 +422,10 @@ function ChartView({
                     <Badge asChild variant="info">
                       <button
                         type="button"
-                        aria-label={`${formatSpot(p)}のコメント${p.count}件`}
+                        aria-label={tFormat("songDetail.spot.commentAria", {
+                          spot: formatSpot(p),
+                          count: p.count,
+                        })}
                         onClick={(ev) =>
                           open(
                             ev.currentTarget.parentElement!.querySelector(

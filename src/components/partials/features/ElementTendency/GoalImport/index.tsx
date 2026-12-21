@@ -11,6 +11,7 @@ import {
   type GoalCandidate,
 } from "@/utils/goals/tendencyGoal";
 import GoalImportView, { NEW_GOAL } from "./ui";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** はじめに選んでおく曲の数 */
 const DEFAULT_COUNT = 10;
@@ -33,6 +34,7 @@ function GoalImport({
   onClose,
 }: GoalImportProps) {
   const router = useRouter();
+  const { t } = useTranslation();
   const { fbUser } = useUser();
   const { memos, saveMemo, updateMemo } = useBpiOptimizerMemos(
     fbUser?.uid,
@@ -72,9 +74,9 @@ function GoalImport({
           memo.kind,
         );
       else await saveMemo(result.targetTotalBpi, result, "custom", goalName);
-      toast.success("目標に追加しました", {
+      toast.success(t("tendency.import.added"), {
         action: {
-          label: "見る",
+          label: t("tendency.import.view"),
           onClick: () =>
             void router.push(
               memo ? `/optimizer/${memo.reportId}` : "/optimizer",
@@ -83,7 +85,7 @@ function GoalImport({
       });
       onClose();
     } catch {
-      toast.error("目標に追加できませんでした");
+      toast.error(t("tendency.import.failed"));
     } finally {
       setIsSaving(false);
     }

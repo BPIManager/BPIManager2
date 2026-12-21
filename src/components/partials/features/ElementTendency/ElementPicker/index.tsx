@@ -13,6 +13,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface ElementPickerProps {
   hrefOf: TendencyHrefOf;
@@ -33,6 +34,7 @@ function ElementPicker({
   rival,
   onClose,
 }: ElementPickerProps) {
+  const { t } = useTranslation();
   const mine = new Map(elements.map((e) => [e.element, e]));
   const rivals = new Map(rival?.elements.map((e) => [e.element, e]));
   const order = sortTendencies(rival?.elements ?? elements);
@@ -40,8 +42,8 @@ function ElementPicker({
     <ResponsiveSheet
       open
       onOpenChange={(open) => !open && onClose()}
-      title="傾向を選ぶ"
-      description="表示する譜面の傾向を選びます"
+      title={t("tendency.picker.title")}
+      description={t("tendency.picker.desc")}
       size="xl"
     >
       <Grid as="ul" cols={{ base: 2, sm: 3 }} gap={2}>
