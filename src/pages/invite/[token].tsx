@@ -45,7 +45,7 @@ export default function InvitePage() {
     // 認証確定後の取り直しで成功したら、前回の失敗表示を消す
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLookupError(null);
-    authFetch(`${API_V2_PREFIX}/invite/${token}`, "GET", fbUser ?? null)
+    authFetch(`${API_V2_PREFIX}/invite/${encodeURIComponent(token)}`, "GET", fbUser ?? null)
       .then((res) => {
         if (!res.ok) {
           throw new Error(res.status >= 500 ? "failed" : "invalid");
