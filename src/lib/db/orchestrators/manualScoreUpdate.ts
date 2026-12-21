@@ -9,6 +9,7 @@ import { userStatusLogsWriteRepo } from "@/lib/db/domains/userStatusLogs/write";
 import { BpiCalculator } from "@/lib/bpi";
 import { saveRadarSnapshot } from "@/lib/db/orchestrators/logRadarSnapshot";
 import { getManualBatchPrefix, mintManualBatchId } from "@/lib/scores/manualBatchId";
+import { mergeBestScore } from "@/lib/scores/evaluateImprovement";
 
 type ScoreRow = Awaited<ReturnType<typeof latestScoresRepo.getLatestScores>>[number];
 
@@ -40,7 +41,8 @@ interface ManualAllScoreInput {
  * @param params.version - バージョン番号
  * @param params.score - 保存する単曲スコア（改善が無ければ渡さない）
  * @param params.allScore - 全難易度履歴側のスコア（改善が無ければ渡さない）
- * @param params.computeTotalBpi - ロック取得後の最新スコアから総合BPIを算出する関数（score がある場合は必須、ラチェット適用前）
+ * @param params.bpiOf - EX から BPI を求める関数。ロック後に保存する EX が変わりうるため、保存時に再計算する
+ * @param params.computeTotalBpi - ロック取得後の最新スコアと保存する EX から総合BPIを算出する関数（score がある場合は必須、ラチェット適用前）
  * @returns 保存した総合BPI（score が無ければ null）と使用した batchId
  */
 export async function saveManualScoreUpdate(params: {
@@ -48,9 +50,10 @@ export async function saveManualScoreUpdate(params: {
   version: string;
   score?: ManualScoreInput;
   allScore?: ManualAllScoreInput;
-  computeTotalBpi?: (currentScores: ScoreRow[]) => number;
+  bpiOf?: (exScore: number) => number | null;
+  computeTotalBpi?: (currentScores: ScoreRow[], savedEx: number) => number;
 }): Promise<{ totalBpi: number | null; batchId: string }> {
-  const { userId, version, score, allScore, computeTotalBpi } = params;
+  const { userId, version, score, allScore, bpiOf, computeTotalBpi } = params;
 
   const prefix = getManualBatchPrefix(userId, version);
   const lastPlayed = new Date();
@@ -68,6 +71,25 @@ export async function saveManualScoreUpdate(params: {
 
     let totalBpi: number | null = null;
 
+    // 現在値の読み取りと保存値の決定は、ロックを取ったこの中で行う。
+    // 事前の読み取り以降に別の書き込み（CSV・MCP）で自己ベストが上がっても、最新行を下げない。
+    const [lockedScores, lockedAllScores] = await Promise.all([
+      score ? latestScoresRepo.getLatestScores(userId, version, trx) : Promise.resolve([]),
+      allScore ? allScoresRepo.getLatestAllScores(userId, version, trx) : Promise.resolve([]),
+    ]);
+    const mergedScore = score
+      ? mergeBestScore(
+          { exScore: score.exScore, clearState: score.clearState ?? "NO PLAY", missCount: score.missCount },
+          lockedScores.find((s) => s.songId === score.songId),
+        )
+      : null;
+    const mergedAll = allScore
+      ? mergeBestScore(
+          { exScore: allScore.exScore, clearState: allScore.clearState ?? "NO PLAY", missCount: allScore.missCount },
+          lockedAllScores.find((s) => s.songId === allScore.songId),
+        )
+      : null;
+
     // scores.batchId は logs.batchId への外部キーのため、logs の行を先に用意してから scores へ書き込む（CSV インポートと同じ順序）。
     if (score) {
       const latestLog = await userStatusLogsReadRepo.getLatestArenaRank(
@@ -82,14 +104,9 @@ export async function saveManualScoreUpdate(params: {
         userId,
         version,
       );
-      const lockedScores = await latestScoresRepo.getLatestScores(
-        userId,
-        version,
-        trx,
-      );
       totalBpi = BpiCalculator.ratchetTotalBpi(
         previousBest,
-        computeTotalBpi?.(lockedScores) ?? previousBest ?? -15,
+        computeTotalBpi?.(lockedScores, mergedScore!.exScore) ?? previousBest ?? -15,
       );
 
       await logBatchRepo.upsertManualBatch(trx, {
@@ -112,10 +129,10 @@ export async function saveManualScoreUpdate(params: {
         definitionId: score.definitionId,
         version,
         batchId,
-        exScore: score.exScore,
-        bpi: score.bpi,
-        clearState: score.clearState,
-        missCount: score.missCount,
+        exScore: mergedScore!.exScore,
+        bpi: bpiOf ? bpiOf(mergedScore!.exScore) : score.bpi,
+        clearState: mergedScore!.clearState,
+        missCount: mergedScore!.missCount,
         lastPlayed,
         useOption: score.useOption,
       });
@@ -128,10 +145,10 @@ export async function saveManualScoreUpdate(params: {
         songId: allScore.songId,
         version,
         batchId,
-        exScore: allScore.exScore,
-        bpi: allScore.bpi,
-        clearState: allScore.clearState,
-        missCount: allScore.missCount,
+        exScore: mergedAll!.exScore,
+        bpi: bpiOf ? bpiOf(mergedAll!.exScore) : allScore.bpi,
+        clearState: mergedAll!.clearState,
+        missCount: mergedAll!.missCount,
         lastPlayed,
         useOption: allScore.useOption,
       });

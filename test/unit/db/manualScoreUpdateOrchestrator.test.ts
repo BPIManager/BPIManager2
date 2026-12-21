@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createTransactionalDbSpy, callsFor } from "../helpers/dbQuerySpy";
 import { getManualBatchPrefix } from "@/lib/scores/manualBatchId";
 
@@ -20,7 +20,16 @@ const { saveManualScoreUpdate } = await import(
   "@/lib/db/orchestrators/manualScoreUpdate"
 );
 
+const { latestScoresRepo } = await import("@/lib/db/domains/scores/latest");
+const { allScoresRepo } = await import("@/lib/db/domains/allScores");
+
 describe("manualScoreUpdateOrchestrator.saveManualScoreUpdate", () => {
+  // ロック内の再読み取りは、DB スパイが行を返す形式と合わないため空の記録を返す
+  beforeEach(() => {
+    vi.spyOn(latestScoresRepo, "getLatestScores").mockResolvedValue([]);
+    vi.spyOn(allScoresRepo, "getLatestAllScores").mockResolvedValue([]);
+  });
+
   it("scores.batchIdはlogs.batchIdへの外部キーのため、logs/userStatusLogsをscoresより先にinsertすること", async () => {
     const spy = createTransactionalDbSpy(undefined);
     dbHolder.current = spy;
@@ -145,5 +154,31 @@ describe("manualScoreUpdateOrchestrator.saveManualScoreUpdate", () => {
     );
     expect(selectFromCalls).toContain("allScores");
     expect(selectFromCalls).not.toContain("logs");
+  });
+});
+
+describe("manualScoreUpdateOrchestrator: ロック内の再判定", () => {
+  it("読み取り後に自己ベストが上がっていても、保存する EX・ランプを下げないこと", async () => {
+    vi.spyOn(latestScoresRepo, "getLatestScores").mockResolvedValue([
+      { songId: 1, exScore: 2000, clearState: "HARD CLEAR", missCount: 30 },
+    ] as never);
+    dbHolder.current = createTransactionalDbSpy(undefined);
+    const upsert = vi.spyOn(
+      (await import("@/lib/db/domains/scores/write")).scoreWriteRepo,
+      "upsertManual",
+    );
+    const bpiOf = vi.fn((ex: number) => ex / 10);
+
+    await saveManualScoreUpdate({
+      userId: "user-1",
+      version: "34",
+      score: { songId: 1, definitionId: 10, exScore: 1900, bpi: 190, clearState: "CLEAR", missCount: 40 },
+      bpiOf,
+      computeTotalBpi: () => 50,
+    });
+
+    const saved = upsert.mock.calls[0][1];
+    expect(saved).toMatchObject({ exScore: 2000, clearState: "HARD CLEAR", missCount: 30, bpi: 200 });
+    expect(bpiOf).toHaveBeenCalledWith(2000);
   });
 });

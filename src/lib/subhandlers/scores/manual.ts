@@ -208,7 +208,7 @@ export async function handleScoreManualUpdate(
     }
 
     /** スコアの一覧から総合BPIを算出する（ラチェット適用前）。withSaved なら、この譜面は保存する EX に置き換える */
-    const totalBpiOf = (scores: typeof currentScores, withSaved: boolean) => {
+    const totalBpiOf = (scores: typeof currentScores, withSaved: boolean, savedExScore = savedEx) => {
       const twelves = bpiSongMaster.filter((s) => s.difficultyLevel === 12);
       const currentExScoreMap = new Map(
         scores.map((s) => [s.songId, s.exScore]),
@@ -217,7 +217,7 @@ export async function handleScoreManualUpdate(
         (s) => {
           const ex =
             withSaved && s.songId === bpiSong!.songId
-              ? savedEx
+              ? savedExScore
               : currentExScoreMap.get(s.songId);
           return ex != null
             ? [{ songId: s.songId, notes: s.notes, exScore: ex }]
@@ -246,14 +246,16 @@ export async function handleScoreManualUpdate(
     }
 
     // 総合BPIはロック取得後の最新スコアから算出する（同時書き込みの更新分を取りこぼさない）
-    const computeTotalBpi = (lockedScores: typeof currentScores) =>
-      totalBpiOf(lockedScores, true);
+    const computeTotalBpi = (lockedScores: typeof currentScores, ex: number) =>
+      totalBpiOf(lockedScores, true, ex);
 
     const { totalBpi, batchId } = await saveManualScoreUpdate({
       userId,
       version,
       score: scoreInput,
       allScore: allScoreInput,
+      // ロック内で保存する EX が変わりうるため、BPI は保存時に求め直す
+      bpiOf: bpiSong ? (ex: number) => BpiCalculator.calc(ex, bpiSong!) : undefined,
       computeTotalBpi: scoreInput ? computeTotalBpi : undefined,
     });
 
