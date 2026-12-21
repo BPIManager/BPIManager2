@@ -138,6 +138,7 @@ describe("bpiImportOrchestrator.importFromBPIM", () => {
     const deleteCalls = callsFor(spy.calls, "deleteFrom");
     expect(deleteCalls.map((c) => c.args[0])).toEqual([
       "scores",
+      "allScores",
       "logs",
       "userStatusLogs",
     ]);

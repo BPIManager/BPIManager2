@@ -2,13 +2,18 @@ import { describe, it, expect, vi } from "vitest";
 import { SongLookup } from "@/lib/transfer/songLookup";
 import type { SongMaster } from "@/types/songs/master";
 
-const { getSongMasterWithDefMock, importFromBPIMMock } = vi.hoisted(() => ({
+const { getSongMasterWithDefMock, getAllLevelMasterMock, importFromBPIMMock } = vi.hoisted(() => ({
   getSongMasterWithDefMock: vi.fn(),
+  getAllLevelMasterMock: vi.fn().mockResolvedValue([]),
   importFromBPIMMock: vi.fn(),
 }));
 
 vi.mock("@/lib/db/orchestrators/bpiImport", () => ({
   importFromBPIM: importFromBPIMMock,
+}));
+
+vi.mock("@/lib/db/domains/allSongs", () => ({
+  allSongsRepo: { getAllLevelMaster: getAllLevelMasterMock },
 }));
 
 vi.mock("@/lib/db/domains/songs/master", () => ({
@@ -165,5 +170,51 @@ describe("BpiImportService.saveMultipleFirestoreData", () => {
     ]);
 
     expect(result).toEqual({ totalProcessed: 0 });
+  });
+});
+
+describe("BpiImportService.saveMultipleFirestoreData: バージョンごとの処理", () => {
+  const history = (exScore: number, updatedAt: string) => ({
+    title: "冥",
+    difficulty: "ANOTHER",
+    exScore,
+    updatedAt,
+  });
+
+  it("バージョンごとにバッチと総合BPIのラチェットを分け、前のバージョンの最高値を持ち越さないこと", async () => {
+    getSongMasterWithDefMock.mockResolvedValue(songMaster);
+    importFromBPIMMock.mockResolvedValue(undefined);
+
+    await new BpiImportService().saveMultipleFirestoreData("user-1", [
+      { version: "33", data: { scoresHistory: [history(1800, "2025-06-01T12:00:00+09:00")], scores: {} } },
+      { version: "34", data: { scoresHistory: [history(900, "2025-06-01T13:00:00+09:00")], scores: {} } },
+    ]);
+
+    const call = importFromBPIMMock.mock.calls.at(-1)![0];
+    // 同じ日でも、バージョンが違えば別のバッチになる
+    expect(call.statusLogs.map((l: { version: string }) => l.version)).toEqual(["33", "34"]);
+    expect(call.statusLogs[0].batchId).not.toBe(call.statusLogs[1].batchId);
+    expect(call.scoreUpdates.map((s: { batchId: string }) => s.batchId)).toEqual(
+      call.statusLogs.map((l: { batchId: string }) => l.batchId),
+    );
+    // 各バージョンの総合BPIは持ち越されず、v34 は v33 より高くならない
+    expect(call.statusLogs[1].totalBpi).toBeLessThanOrEqual(call.statusLogs[0].totalBpi);
+  });
+
+  it("allSongs にある譜面は全難易度履歴にも渡すこと", async () => {
+    getSongMasterWithDefMock.mockResolvedValue(songMaster);
+    getAllLevelMasterMock.mockResolvedValue([
+      { songId: 500, title: "冥", difficulty: "ANOTHER", notes: 1000, difficultyLevel: 12, bpm: "", textage: "" },
+    ]);
+    importFromBPIMMock.mockResolvedValue(undefined);
+
+    await new BpiImportService().saveMultipleFirestoreData("user-1", [
+      { version: "33", data: { scoresHistory: [history(1800, "2025-06-01T12:00:00+09:00")], scores: {} } },
+    ]);
+
+    const call = importFromBPIMMock.mock.calls.at(-1)![0];
+    expect(call.allScoreUpdates).toHaveLength(1);
+    expect(call.allScoreUpdates[0]).toMatchObject({ songId: 500, exScore: 1800, version: "33" });
+    getAllLevelMasterMock.mockResolvedValue([]);
   });
 });

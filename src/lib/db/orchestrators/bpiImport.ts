@@ -62,12 +62,16 @@ export async function saveImportResults(params: {
 export async function importFromBPIM(params: {
   userId: string;
   scoreUpdates: NewScore[];
+  /** 全難易度履歴（allScores）。引き継ぎ前の行は削除し、ここで渡したものに置き換える */
+  allScoreUpdates?: NewAllScores[];
   statusLogs: NewTotalBPILog[];
 }) {
   return await db.transaction().execute(async (trx) => {
     // 全削除→再挿入が他の書き込み経路と交錯しないよう、同一ユーザーの書き込みを直列化する
     await lockUserForWrite(trx, params.userId);
     await scoreWriteRepo.deleteByUser(trx, params.userId);
+    // allScores の行は batchId が logs を指す。logs を消すので、先に消して置き換える
+    await allScoresRepo.deleteByUser(trx, params.userId);
     await logBatchRepo.deleteByUser(trx, params.userId);
     await userStatusLogsWriteRepo.deleteByUser(trx, params.userId);
 
@@ -81,6 +85,7 @@ export async function importFromBPIM(params: {
         await scoreWriteRepo.insert(trx, params.scoreUpdates.slice(i, i + 1000));
       }
     }
+    await allScoresRepo.insert(trx, params.allScoreUpdates ?? []);
   });
 }
 
