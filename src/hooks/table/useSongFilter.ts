@@ -41,7 +41,7 @@ function parseScoreFilters(raw: string | undefined): ScoreFilterCondition[] | un
  */
 export const useSongFilter = (
   data: SongWithScore[] | undefined,
-  defaults?: Pick<
+  defaultsProp?: Pick<
     FilterParamsFrontend,
     | "isMyPlayed"
     | "isRivalPlayed"
@@ -54,6 +54,11 @@ export const useSongFilter = (
 ) => {
   const router = useRouter();
   const { query, isReady } = router;
+
+  // 呼び出し側がインラインのオブジェクトを渡しても、中身が同じなら同一参照にして全曲の再フィルタを避ける
+  const defaultsKey = JSON.stringify(defaultsProp ?? null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const defaults = useMemo(() => defaultsProp, [defaultsKey]);
 
   const params = useMemo((): FilterParamsFrontend => {
     if (!isReady)

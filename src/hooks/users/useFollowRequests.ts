@@ -19,12 +19,12 @@ export type PendingFollowRequest =
  * 自分宛の承認待ち一覧と承認・却下操作を管理する。招待URL経由の request と、承認記録を持たない legacy を統合して扱う。
  * 承認・却下の実行先エンドポイントは kind によって異なる。
  */
-export const useFollowRequests = () => {
+export const useFollowRequests = (enabled = true) => {
   const { fbUser } = useUser();
 
   const { data, mutate, isLoading } = useAuthedSWRV2<{
     requests: PendingFollowRequest[];
-  }>(fbUser ? `${API_V2_PREFIX}/users/${fbUser.uid}/follow-requests` : null);
+  }>(enabled && fbUser ? `${API_V2_PREFIX}/users/${fbUser.uid}/follow-requests` : null);
 
   const approve = async (request: PendingFollowRequest) => {
     if (!fbUser) return;
