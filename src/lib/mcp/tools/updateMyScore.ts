@@ -8,7 +8,7 @@ import { allSongsRepo } from "@/lib/db/domains/allSongs";
 import { saveImportResults } from "@/lib/db/orchestrators/bpiImport";
 import { withUserWriteLock } from "@/lib/db/orchestrators/userWriteTransaction";
 import { BpiCalculator } from "@/lib/bpi";
-import { isScoreImproved } from "@/lib/scores/evaluateImprovement";
+import { isScoreImproved, mergeBestScore } from "@/lib/scores/evaluateImprovement";
 import { NewAllScores, NewScore } from "@/types/db";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
 import { updateMyScoreSchema } from "@/lib/mcp/schemas";
@@ -81,7 +81,9 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
         };
       }
 
-      const bpi = BpiCalculator.calc(exScore, song);
+      // 良くなった項目だけを反映し、そうでない項目（EX・ランプ・ミスカウント）は自己ベストを残す
+      const saved = mergeBestScore({ exScore, clearState, missCount }, current);
+      const bpi = BpiCalculator.calc(saved.exScore, song);
       const batchId = uuidv4();
       const lastPlayed = new Date();
       const scoreUpdates: NewScore[] = [
@@ -89,10 +91,10 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
           userId,
           songId: song.songId,
           definitionId: song.defId,
-          exScore,
+          exScore: saved.exScore,
           bpi,
-          clearState,
-          missCount: missCount ?? null,
+          clearState: saved.clearState,
+          missCount: saved.missCount,
           lastPlayed,
           version,
           batchId,
@@ -114,14 +116,18 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
         );
 
         if (allImproved) {
+          const allSaved = mergeBestScore(
+            { exScore, clearState, missCount },
+            currentAllScore,
+          );
           allScoreUpdates.push({
             userId,
             songId: allSong.songId,
             definitionId: null,
-            exScore,
-            bpi,
-            clearState,
-            missCount: missCount ?? null,
+            exScore: allSaved.exScore,
+            bpi: BpiCalculator.calc(allSaved.exScore, song),
+            clearState: allSaved.clearState,
+            missCount: allSaved.missCount,
             lastPlayed,
             version,
             batchId,
@@ -136,7 +142,7 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
       const observations: IBpiScoreObservation[] = bpiSongMaster.flatMap(
         (s) => {
           const ex =
-            s.songId === song.songId ? exScore : currentExScoreMap.get(s.songId);
+            s.songId === song.songId ? saved.exScore : currentExScoreMap.get(s.songId);
           return ex != null ? [{ songId: s.songId, notes: s.notes, exScore: ex }] : [];
         },
       );
@@ -158,8 +164,8 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
           {
             type: "text",
             text:
-              `更新しました。${song.title} [${song.difficulty}] exScore=${exScore}, ` +
-              `clearState=${clearState}, bpi=${bpi ?? "計算不可"}。` +
+              `更新しました。${song.title} [${song.difficulty}] exScore=${saved.exScore}, ` +
+              `clearState=${saved.clearState}, bpi=${bpi ?? "計算不可"}。` +
               `総合BPI: ${previousTotalBpi} → ${savedTotalBpi}` +
               (allScoreUpdates.length > 0
                 ? "（全難易度履歴も合わせて更新しました）"

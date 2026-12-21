@@ -36,3 +36,22 @@ export function isScoreImproved(
 
   return scoreBetter || lampBetter || missBetter;
 }
+
+/**
+ * 保存する値。EX は大きいほう・クリアランプは良いほう・ミスカウントは少ないほうを、既存の自己ベストと比べて残す。
+ * 改善判定（isScoreImproved）で「どれか」が良ければ通るため、保存時に項目ごとに合成しないと、良くなっていない項目が下がる。
+ */
+export function mergeBestScore(
+  candidate: ScoreImprovementCandidate,
+  current: CurrentScoreForImprovement | undefined,
+): { exScore: number; clearState: string; missCount: number | null } {
+  const cur = current?.clearState ?? null;
+  const clearState = cur !== null && !isImproved(candidate.clearState, cur) ? cur : candidate.clearState;
+  const a = candidate.missCount ?? null;
+  const b = current?.missCount ?? null;
+  return {
+    exScore: Math.max(candidate.exScore, current?.exScore ?? 0),
+    clearState,
+    missCount: a !== null && b !== null ? Math.min(a, b) : (a ?? b),
+  };
+}
