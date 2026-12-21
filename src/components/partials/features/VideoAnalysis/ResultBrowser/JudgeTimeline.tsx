@@ -20,6 +20,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** 縦軸の端（ms）。書き出す動画の履歴と同じく、GOOD の窓より狭くして外は端に寄せる */
 const RANGE_MS = 60;
@@ -159,7 +160,7 @@ export default function JudgeTimeline({
   }, [hits]);
 
   const bars = useMemo(() => {
-    const byMeasure = Map.groupBy(chart.notes, (n) => n.measure);
+    const byMeasure = groupBy(chart.notes, (n) => n.measure);
     return measures.map((m) => {
       const notes = byMeasure.get(m) ?? [];
       const loss = Object.fromEntries(LOSS_ORDER.map((k) => [k, 0])) as Record<

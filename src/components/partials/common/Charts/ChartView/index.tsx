@@ -21,6 +21,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import { Badge } from "@/components/ui/badge";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -156,7 +157,7 @@ function ChartView({
     return cols;
   }, [chart, scale]);
   const byMeasure = useMemo(
-    () => Map.groupBy(chart.notes, (n) => n.measure),
+    () => groupBy(chart.notes, (n) => n.measure),
     [chart],
   );
   const holdsByMeasure = useMemo(() => holdPieces(chart), [chart]);

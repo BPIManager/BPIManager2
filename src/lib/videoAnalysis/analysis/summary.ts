@@ -4,6 +4,7 @@ import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import type { Highlight, PatternKey, Tally, TallyTable } from "@/types/videoAnalysis/summary";
 import { elementHighlights, tallyElements } from "./elements";
 import { addNote, emptyTally } from "./tally";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** 同じ位置にあるノーツの組み合わせで分ける: 皿を含む同時押し・鍵盤の同時押し・単発の鍵盤・単発の皿 */
 function patternOf(group: Note[]): PatternKey {
@@ -21,7 +22,7 @@ export function summarize(chart: Chart, a: Analysis, screenLane: (note: Note) =>
   const played = Array.from({ length: 8 }, emptyTally);
   const original = Array.from({ length: 8 }, emptyTally);
   const pattern: Record<PatternKey, Tally> = { scratchChord: emptyTally(), keyChord: emptyTally(), keySingle: emptyTally(), scratchSingle: emptyTally() };
-  const byPos = Map.groupBy(chart.notes, (n) => `${n.measure}:${n.pos}`);
+  const byPos = groupBy(chart.notes, (n) => `${n.measure}:${n.pos}`);
   for (const group of byPos.values()) {
     const p = patternOf(group);
     for (const n of group) {
