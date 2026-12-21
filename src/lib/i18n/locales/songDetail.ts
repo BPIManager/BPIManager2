@@ -66,4 +66,5 @@ export const songDetailTranslations = {
   "tower.col.scratch": { ja: "スクラッチ", en: "Scratch", "zh-TW": "刷盤", ko: "스크래치" },
   "pagination.prev": { ja: "前のページ", en: "Previous page", "zh-TW": "上一頁", ko: "이전 페이지" },
   "pagination.next": { ja: "次のページ", en: "Next page", "zh-TW": "下一頁", ko: "다음 페이지" },
+  "songDetail.notes.upvoteFailed": { ja: "高評価を反映できませんでした", en: "Could not update the upvote", "zh-TW": "無法更新讚", ko: "추천을 반영하지 못했습니다" },
 } as const;
