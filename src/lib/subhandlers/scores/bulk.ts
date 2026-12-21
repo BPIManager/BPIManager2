@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { v4 as uuidv4 } from "uuid";
 import dayjs from "@/lib/dayjs";
 import { latestScoresRepo } from "@/lib/db/domains/scores/latest";
@@ -50,7 +51,7 @@ export async function handleScoresBulk(
       existingAllScores,
       lastLog,
     ] = await Promise.all([
-      songMasterRepo.getSongMasterWithDef(trx),
+      songMasterRepo.getSongMasterWithDef(trx, version as IIDXVersion),
       allSongsRepo.getAllLevelMaster(trx, version),
       latestScoresRepo.getLatestScores(userId, version, trx),
       allScoresRepo.getLatestAllScores(userId, version, trx),

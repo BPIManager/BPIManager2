@@ -27,7 +27,7 @@ export async function updateAllUserRadarCache() {
   const version = latestVersion;
   const [users, fullMaster, validSongKeys, profiles] = await Promise.all([
     usersRepo.getAllUserIds(),
-    songMasterRepo.getSongMasterWithDef(),
+    songMasterRepo.getSongMasterWithDef(undefined, version),
     statsSongTablesRepo.getFilteredSongKeys(version),
     getElementProfiles(),
   ]);

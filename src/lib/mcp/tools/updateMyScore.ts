@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { v4 as uuidv4 } from "uuid";
 import { latestScoresRepo } from "@/lib/db/domains/scores/latest";
@@ -32,7 +33,7 @@ export function registerUpdateMyScore(server: McpServer, userId: string) {
       return await withUserWriteLock(userId, async (trx) => {
       const [bpiSongMaster, allLevelMaster, currentScores, currentAllScores, lastLog] =
         await Promise.all([
-          songMasterRepo.getSongMasterWithDef(trx),
+          songMasterRepo.getSongMasterWithDef(trx, version as IIDXVersion),
           allSongsRepo.getAllLevelMaster(trx, version),
           latestScoresRepo.getLatestScores(userId, version, trx),
           allScoresRepo.getLatestAllScores(userId, version, trx),

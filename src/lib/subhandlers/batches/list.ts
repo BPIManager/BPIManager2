@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import type { NextApiRequest } from "next";
 import { scoreTimelineRepo } from "@/lib/db/aggregates/scoreTimeline";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
@@ -34,7 +35,7 @@ export async function handleBatchesList(
     if (groupedBy === "lastPlayed") {
       const [history, fullMaster] = await Promise.all([
         statsSongTablesRepo.getScoreHistory(userId, version, [], []),
-        songMasterRepo.getSongMasterWithDef(),
+        songMasterRepo.getSongMasterWithDef(undefined, version as IIDXVersion),
       ]);
       const level12Master = fullMaster.filter((s) => s.difficultyLevel === 12);
       const timeline = calculateTotalBpi(history, level12Master, version, topN);

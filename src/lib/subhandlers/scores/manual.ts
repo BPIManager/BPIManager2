@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { latestScoresRepo } from "@/lib/db/domains/scores/latest";
 import { allScoresRepo } from "@/lib/db/domains/allScores";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
@@ -92,7 +93,7 @@ export async function handleScoreManualUpdate(
   try {
     const [bpiSongMaster, allLevelMaster, currentScores, currentAllScores] =
       await Promise.all([
-        songMasterRepo.getSongMasterWithDef(),
+        songMasterRepo.getSongMasterWithDef(undefined, version as IIDXVersion),
         allSongsRepo.getAllLevelMaster(undefined, version),
         latestScoresRepo.getLatestScores(userId, version),
         allScoresRepo.getLatestAllScores(userId, version),

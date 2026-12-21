@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { BpiCalculator } from "../bpi";
 import dayjs from "../dayjs";
 import { importFromBPIM } from "../db/orchestrators/bpiImport";
@@ -88,7 +89,6 @@ export class BpiImportService {
     const allLevelScoreUpdates: NewAllScores[] = [];
     const allStatusLogs: StatusLog[] = [];
 
-    const level12Master = songMaster.filter((s) => s.difficultyLevel === 12);
     const songById = new Map(songMaster.map((s) => [s.songId, s]));
 
     // スコアはバージョンごとにリセットされるため、バージョンごとに独立して処理する。
@@ -99,6 +99,10 @@ export class BpiImportService {
     }
 
     for (const version of Array.from(payloadsByVersion.keys()).sort()) {
+      // 総合BPIの母数は、そのバージョンで有効だった譜面に限る
+      const level12Master = (
+        await songMasterRepo.getSongMasterWithDef(undefined, version as IIDXVersion)
+      ).filter((s) => s.difficultyLevel === 12);
       const dailyGroups = new Map<
         string,
         Map<string, { item: BpimScoreHistoryItem; meta: BpimScoreMeta | null }>

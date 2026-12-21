@@ -70,7 +70,7 @@ export async function handleLastPlayedBase(
   const [history, fullMaster, dailyScores, overtaken, rivalScores, versionOvertakenMap] =
     await Promise.all([
       statsSongTablesRepo.getScoreHistory(uid, ver, [], []),
-      songMasterRepo.getSongMasterWithDef(),
+      songMasterRepo.getSongMasterWithDef(undefined, ver as IIDXVersion),
       type === "day"
         ? scoreDetailRepo.getScoresByLastPlayedRange(uid, ver, range)
         : scoreDetailRepo.getScoresWithDetails(uid, ver, {
