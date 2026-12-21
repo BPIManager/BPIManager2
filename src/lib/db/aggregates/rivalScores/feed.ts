@@ -135,6 +135,7 @@ class SocialTimelineRepository {
                         .select((peb) => peb.fn.max("prev.exScore").as("m"))
                         .whereRef("prev.userId", "=", "s.userId")
                         .whereRef("prev.songId", "=", "s.songId")
+                        .where("prev.version", "=", version)
                         .whereRef("prev.logId", "<", "s.logId"),
                       heb.lit(-1),
                     ),
@@ -194,6 +195,7 @@ class SocialTimelineRepository {
               .select((s2eb) => s2eb.fn.max("s2.exScore").as("m"))
               .whereRef("s2.userId", "=", "s.userId")
               .whereRef("s2.songId", "=", "s.songId")
+              .where("s2.version", "=", version)
               .whereRef("s2.logId", "<", "s.logId"),
             eb.lit(-1),
           )
@@ -203,6 +205,7 @@ class SocialTimelineRepository {
           .select("s3.bpi")
           .whereRef("s3.userId", "=", "s.userId")
           .whereRef("s3.songId", "=", "s.songId")
+          .where("s3.version", "=", version)
           .whereRef("s3.logId", "<", "s.logId")
           .orderBy("s3.logId", "desc")
           .limit(1)

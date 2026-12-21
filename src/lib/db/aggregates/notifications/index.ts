@@ -37,6 +37,7 @@ function overtakenScoresBaseQuery(params: {
             .select((s) => s.fn.max("logId").as("m"))
             .whereRef("r2.userId", "=", "r.userId")
             .whereRef("r2.songId", "=", "s2.songId")
+            .where("r2.version", "=", latestVersion)
             .whereRef("r2.lastPlayed", "<", "s2.lastPlayed"),
         ),
     )
@@ -51,6 +52,7 @@ function overtakenScoresBaseQuery(params: {
             .select((s) => s.fn.max("logId").as("m"))
             .whereRef("pr2.userId", "=", "s2.userId")
             .whereRef("pr2.songId", "=", "s2.songId")
+            .where("pr2.version", "=", latestVersion)
             .whereRef("pr2.lastPlayed", "<", "s2.lastPlayed"),
         ),
     )
