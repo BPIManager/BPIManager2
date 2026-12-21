@@ -21,6 +21,17 @@ const toFilterKey = (q: ParsedUrlQuery) => {
   return JSON.stringify(rest);
 };
 
+/** 共有 URL が途中で切れていても落ちないよう、読めなければ未指定にする */
+function parseScoreFilters(raw: string | undefined): ScoreFilterCondition[] | undefined {
+  if (!raw) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ScoreFilterCondition[]) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * URL クエリパラメータと連動した楽曲フィルター・ソート・ページングを管理するフック。
  * フィルター条件変更時はページを 1 に自動リセットする。
@@ -52,7 +63,10 @@ export const useSongFilter = (
         sortOrder: defaults?.sortOrder ?? "desc",
       };
 
-    const q = query as Record<string, string | undefined>;
+    // ?levels=11&levels=12 のような配列は先頭だけを使う
+    const q: Record<string, string | undefined> = Object.fromEntries(
+      Object.entries(query).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]),
+    );
     return {
       search: q.search || "",
       sortKey:
@@ -91,9 +105,7 @@ export const useSongFilter = (
         q.isRivalPlayed === undefined
           ? defaults?.isRivalPlayed
           : parsePlayState(q.isRivalPlayed),
-      scoreFilters: q.scoreFilters
-        ? (JSON.parse(q.scoreFilters) as ScoreFilterCondition[])
-        : undefined,
+      scoreFilters: parseScoreFilters(q.scoreFilters),
       scoreFilterScope: q.scoreFilterScope === "either" ? "either" : undefined,
       missCountMin: q.missCountMin ? Number(q.missCountMin) : undefined,
       missCountMax: q.missCountMax ? Number(q.missCountMax) : undefined,
