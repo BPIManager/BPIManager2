@@ -92,6 +92,37 @@ class LogBatchRepository {
       .execute();
   }
 
+  /** ユーザー×バージョンの全バッチと総合BPIを古い順に取得する */
+  async listBatchTotals(userId: string, version: string) {
+    const rows = await db
+      .selectFrom("logs")
+      .select(["batchId", "totalBpi"])
+      .where("userId", "=", userId)
+      .where("version", "=", version)
+      .orderBy("id", "asc")
+      .execute();
+    return rows.map((r) => ({ batchId: r.batchId, totalBpi: Number(r.totalBpi) }));
+  }
+
+  /**
+   * 指定バッチの総合BPIを書き換える（母数の定義変更後の再計算用）。
+   *
+   * @param trx - 呼び出し元が管理するトランザクション
+   */
+  async setTotalBpi(
+    trx: Transaction<Database>,
+    userId: string,
+    batchId: string,
+    totalBpi: number,
+  ) {
+    await trx
+      .updateTable("logs")
+      .set({ totalBpi })
+      .where("userId", "=", userId)
+      .where("batchId", "=", batchId)
+      .execute();
+  }
+
   /**
    * 手動スコア編集用の総合BPIスナップショットを upsert する。最新バッチが同じ batchId なら UPDATE、別なら INSERT にフォールバックする。
    *

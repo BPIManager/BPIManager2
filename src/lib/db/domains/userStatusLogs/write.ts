@@ -84,6 +84,25 @@ class UserStatusLogsWriteRepository {
   }
 
   /**
+   * 指定バッチに紐づくステータスログの総合BPIを書き換える（母数の定義変更後の再計算用）。
+   *
+   * @param trx - 呼び出し元が管理するトランザクション
+   */
+  async setTotalBpiByBatch(
+    trx: Transaction<Database>,
+    userId: string,
+    batchId: string,
+    totalBpi: number,
+  ) {
+    await trx
+      .updateTable("userStatusLogs")
+      .set({ totalBpi: totalBpi.toFixed(2) })
+      .where("userId", "=", userId)
+      .where("batchId", "=", batchId)
+      .execute();
+  }
+
+  /**
    * 指定バッチに紐づくステータスログを削除する。
    *
    * @param trx - 呼び出し元が管理するトランザクション
