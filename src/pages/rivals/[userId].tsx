@@ -6,8 +6,8 @@ import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequir
 import RivalProfileLayout, {
   type RivalTab,
 } from "@/components/partials/features/Rivals/Layout/layout";
-import TendencyOverview from "@/components/partials/features/ElementTendency/Overview";
-import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
+import TendencyOverview from "@/components/partials/common/ElementTendency/Overview";
+import TendencyDetail from "@/components/partials/common/ElementTendency/Detail";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { isSongElement } from "@/constants/iidx/songElements";
 import type { TendencyCompareTarget } from "@/types/stats/elementTendency";

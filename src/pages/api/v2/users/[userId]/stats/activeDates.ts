@@ -1,6 +1,6 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { activeDatesSchema } from "@/schemas/stats/activeDates";
-import { parseQuery } from "@/services/nextRequest/parseBody";
+import { parseQuery } from "@/lib/nextRequest/parseBody";
 import { handleStatsActiveDates } from "@/lib/subhandlers/stats";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 

@@ -5,7 +5,7 @@ import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { scoreDetailRepo } from "@/lib/db/domains/scores/detail";
 import { logRangeRepo } from "@/lib/db/domains/logs/range";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
-import { calculateTotalBpi } from "@/services/logs/calculateTotalBpi";
+import { calculateTotalBpi } from "@/lib/logs/calculateTotalBpi";
 import { mapToLogNested } from "@/utils/logs/getMapNested";
 import {
   createOvertakenMap,

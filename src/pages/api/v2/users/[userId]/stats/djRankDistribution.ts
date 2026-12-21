@@ -1,5 +1,5 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/services/nextRequest/parseStatsQueries";
+import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
 import { handleStatsDjRankDistribution } from "@/lib/subhandlers/stats";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 

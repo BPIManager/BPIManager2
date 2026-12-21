@@ -60,13 +60,7 @@ export interface UserProfileData {
 }
 
 export interface UserProfileCompare {
-  winLoss: {
-    win: number;
-    loss: number;
-    draw: number;
-    total: number;
-    winRate: number;
-  } | null;
+  winLoss: { level: number; win: number; lose: number; draw: number }[] | null;
   radar: {
     NOTES: number;
     CHORD: number;

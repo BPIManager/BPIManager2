@@ -5,7 +5,7 @@ import { detectCsvType, validateCsvTypeForVersion } from "@/utils/csv/detect";
 import type { ParsedCsvRow } from "@/utils/csv/types";
 import { toast } from "sonner";
 import { User as FirebaseUser } from "firebase/auth";
-import { safeClipboardRead, safeClipboardClear } from "@/utils/clipboard";
+import { safeClipboardRead, safeClipboardClear } from "@/utils/common/clipboard";
 import { submitBatchImport } from "@/services/swr/batches/batchImport";
 import dayjs from "@/lib/dayjs";
 import {

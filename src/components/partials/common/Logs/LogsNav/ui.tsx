@@ -133,6 +133,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
             variant="ghost"
             size="sm"
             disabled={!hasPrev}
+            aria-label={`${prevUnitLabel} ${prevLabel}`}
             onClick={() => prevVal && navigateTo(prevVal)}
           >
             <Box as={ChevronLeft} h={5} w={5} shrink={0} />
@@ -180,6 +181,7 @@ const LogNavigator = ({ type, pagination }: LogNavigatorProps) => {
             variant="ghost"
             size="sm"
             disabled={!hasNext}
+            aria-label={`${nextUnitLabel} ${nextLabel}`}
             onClick={() => nextVal && navigateTo(nextVal)}
           >
             <Box

@@ -18,7 +18,7 @@ import { useSongElements } from "@/hooks/songs/useSongElements";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import RankingTab from "./Ranking";
 import ChartTab from "./Chart";
-import PatternTab from "./Pattern";
+import PatternTab from "@/components/partials/common/Songs/Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";

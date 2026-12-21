@@ -2,7 +2,7 @@ import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewa
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsPredictedScore } from "@/lib/subhandlers/stats";
 import { statsPredictedScoreSchema } from "@/schemas/stats/predictedScore";
-import { parseQuery } from "@/services/nextRequest/parseBody";
+import { parseQuery } from "@/lib/nextRequest/parseBody";
 
 /** 1 曲の予想スコア（☆12） */
 export default withUserApiHandler(

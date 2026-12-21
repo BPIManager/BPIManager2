@@ -12,7 +12,7 @@ import { generateApiKey } from "@/services/swr/apiKey";
 export const useApiKey = () => {
   const { fbUser } = useUser();
 
-  const { data, mutate, isLoading } = useAuthedSWRV2(
+  const { data, mutate, isLoading } = useAuthedSWRV2<{ exists: boolean; key: string | null }>(
     fbUser ? `${API_V2_PREFIX}/apiKey` : null,
   );
 

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useOfficialArena } from "@/hooks/siteStats/useOfficialArena";
-import { getArenaClassColor } from "@/utils/arenaClass";
+import { getArenaClassColor } from "@/utils/arena/arenaClass";
 import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import type { ArenaRankEntry } from "@/types/siteStats";

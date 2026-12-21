@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
-import TendencyOverview from "@/components/partials/features/ElementTendency/Overview";
-import TendencyShell from "@/components/partials/features/ElementTendency/Shell";
+import TendencyOverview from "@/components/partials/common/ElementTendency/Overview";
+import TendencyShell from "@/components/partials/common/ElementTendency/Shell";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 

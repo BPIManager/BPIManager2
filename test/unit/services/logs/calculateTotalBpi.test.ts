@@ -10,7 +10,7 @@ vi.mock("@/lib/bpi", () => ({
   },
 }));
 
-import { calculateTotalBpi } from "@/services/logs/calculateTotalBpi";
+import { calculateTotalBpi } from "@/lib/logs/calculateTotalBpi";
 
 describe("calculateTotalBpi", () => {
   beforeEach(() => {

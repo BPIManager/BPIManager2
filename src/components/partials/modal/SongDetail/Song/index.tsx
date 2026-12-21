@@ -2,7 +2,7 @@ import { useState } from "react";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
-import PatternTab from "@/components/partials/features/Songs/SongDetail/Pattern";
+import PatternTab from "@/components/partials/common/Songs/Pattern";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import { Tabs, TabsContent } from "@/components/ui/tabs";

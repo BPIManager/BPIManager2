@@ -2,7 +2,7 @@ import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewa
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsElementRanking } from "@/lib/subhandlers/stats";
 import { statsElementRankingSchema } from "@/schemas/stats/elementRanking";
-import { parseQuery } from "@/services/nextRequest/parseBody";
+import { parseQuery } from "@/lib/nextRequest/parseBody";
 
 /** 要素ごとの総合 BPI のランキング（☆12） */
 export default withUserApiHandler(

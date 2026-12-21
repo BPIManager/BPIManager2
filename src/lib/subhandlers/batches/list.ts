@@ -2,7 +2,7 @@ import type { NextApiRequest } from "next";
 import { scoreTimelineRepo } from "@/lib/db/aggregates/scoreTimeline";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
-import { calculateTotalBpi } from "@/services/logs/calculateTotalBpi";
+import { calculateTotalBpi } from "@/lib/logs/calculateTotalBpi";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { batchesQuerySchema } from "@/schemas/batches/query";

@@ -122,7 +122,7 @@ function Content({ chart, analysis, mapping, measures, onMeasure }: Props) {
             <Text textStyle="body">{ELEMENT_LABELS[element]}</Text>
             <span aria-hidden />
             <Box asChild display="block" h={12} w="full" cursor="pointer">
-              <svg viewBox={`0 0 ${VIEW_W} ${ROW_H}`} preserveAspectRatio="none" role="img" aria-label={ELEMENT_LABELS[element]}>
+              <svg viewBox={`0 0 ${VIEW_W} ${ROW_H}`} preserveAspectRatio="none" role="group" aria-label={ELEMENT_LABELS[element]}>
                 {measures.map((m, i) => {
                   const height = ((rank.get(m) ?? 0) / 100) * ROW_H;
                   if (height <= 0) return null;
@@ -131,7 +131,19 @@ function Content({ chart, analysis, mapping, measures, onMeasure }: Props) {
                   const w = bw * 0.76;
                   let y = ROW_H;
                   return (
-                    <g key={m} onClick={() => onMeasure(m)}>
+                    <g
+                      key={m}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={tFormat("videoAnalysis.timeline.measure", { n: m })}
+                      onClick={() => onMeasure(m)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onMeasure(m);
+                        }
+                      }}
+                    >
                       <title>{tFormat("videoAnalysis.timeline.measure", { n: m })}</title>
                       <rect x={i * bw} y="0" width={bw} height={ROW_H} fill="transparent" />
                       <Box asChild fill="bpim-border">

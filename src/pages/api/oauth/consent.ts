@@ -6,7 +6,7 @@ import {
   withAuth,
 } from "@/middlewares/api/withAuth";
 import { consentSchema } from "@/schemas/oauth";
-import { parseBody } from "@/services/nextRequest/parseBody";
+import { parseBody } from "@/lib/nextRequest/parseBody";
 
 const CODE_TTL_MS = 60_000;
 
