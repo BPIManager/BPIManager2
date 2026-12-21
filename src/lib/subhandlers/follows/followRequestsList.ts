@@ -2,8 +2,7 @@ import type { NextApiRequest } from "next";
 import { followRequestsAggregateRepo } from "@/lib/db/aggregates/followRequests";
 import { followAccessAggregateRepo } from "@/lib/db/aggregates/followAccess";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** GET /users/[userId]/follow-requests */
 export async function handleFollowRequestsList(

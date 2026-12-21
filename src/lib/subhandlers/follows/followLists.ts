@@ -2,9 +2,8 @@ import type { NextApiRequest } from "next";
 import { followListsRepo } from "@/lib/db/domains/followLists";
 import { followListsAggregateRepo } from "@/lib/db/aggregates/followLists";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { createFollowListBodySchema } from "@/schemas/followLists/create";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 /** GET /users/[userId]/follow-lists */
 export async function handleFollowListsList(

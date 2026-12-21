@@ -2,8 +2,7 @@ import type { NextApiRequest } from "next";
 import { followListAggregateRepo } from "@/lib/db/aggregates/followList";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleRivalFollowingList(
   req: NextApiRequest,

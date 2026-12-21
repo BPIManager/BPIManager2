@@ -1,12 +1,11 @@
 import type { NextApiRequest } from "next";
 import { radarTopOf } from "@/constants/iidx/radars/topElements";
 import { allScoresSelfRivalRepo } from "@/lib/db/aggregates/allScores/selfAndRivals";
-import { targetOf } from "@/lib/subhandlers/scores/_shared";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { targetOf } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import { selfVersionComparisonQuerySchema } from "@/schemas/scores/query";
-import type { HandleOutcome } from "./_shared";
 
 /** GET /users/[userId]/all-scores/self-version */
 export async function handleAllScoresSelfVersion(

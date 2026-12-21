@@ -2,8 +2,8 @@ import type { NextApiRequest } from "next";
 import { isSongElement } from "@/constants/iidx/songElements";
 import { findSimilarSongs } from "@/lib/songElements/similar";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { num, resolveVersion, type HandleOutcome } from "./_shared";
+import { toErrorMessage, resolveVersion, type HandleOutcome } from "@/lib/subhandlers/shared";
+import { num } from "./_shared";
 import type { IIDXVersion } from "@/types/iidx/version";
 
 export async function handleSongSimilar(

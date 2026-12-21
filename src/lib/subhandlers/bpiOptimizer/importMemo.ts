@@ -5,8 +5,8 @@ import { bpiOptimizerAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { GOAL_SONG_LEVELS, targetOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
+import { GOAL_SONG_LEVELS } from "./_shared";
 
 
 /**

@@ -3,8 +3,9 @@ import { songNotesRepo } from "@/lib/db/domains/songNotes";
 import { songNotesAggregateRepo } from "@/lib/db/aggregates/songNotes";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { num, type HandleOutcome } from "./_shared";
+import { num } from "./_shared";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 const MAX_MEASURE = 999;
 const MAX_POS = 1000;

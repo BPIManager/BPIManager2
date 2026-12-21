@@ -7,11 +7,10 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { BpiCalculator } from "@/lib/bpi";
 import { isScoreImproved } from "@/lib/scores/evaluateImprovement";
 import { scoresManualBodySchema } from "@/schemas/scores/manual";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
-import { type HandleOutcome } from "./_shared";
 
 interface ImprovementCurrent {
   exScore: number;

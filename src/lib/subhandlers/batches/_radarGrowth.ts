@@ -8,8 +8,8 @@ import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err } from "@/middlewares/api/apiResult";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { buildRadarSongMaster } from "@/lib/radar/calculator";
-import { targetOf, type HandleOutcome } from "./_shared";
 import type { IIDXVersion } from "@/types/iidx/version";
+import { targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 const RADAR_LEVEL = 12;
 

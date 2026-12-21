@@ -1,7 +1,8 @@
 import { err, ok } from "@/middlewares/api/apiResult";
 import { resultImagesRepo } from "@/lib/db/domains/resultImages";
 import { deleteR2Object, headR2Object } from "@/lib/storage/r2";
-import { IMAGE_ID, type HandleOutcome } from "./_shared";
+import { IMAGE_ID } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** PATCH /users/[userId]/gallery/[imageId]: R2 に宣言どおりの大きさで置かれたのを確かめて公開する */
 export async function completeGalleryUpload(

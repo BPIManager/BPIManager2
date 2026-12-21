@@ -2,9 +2,8 @@ import type { NextApiRequest } from "next";
 import { rivalPairwiseRepo } from "@/lib/db/aggregates/rivalScores/pairwise";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rivalScoreDetailQuerySchema } from "@/schemas/rivals/rivalId/scores/query";
-import { targetOf, type HandleOutcome } from "./_shared";
 
 export async function handleRivalScoreDetail(
   req: NextApiRequest,

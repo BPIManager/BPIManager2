@@ -3,8 +3,8 @@ import { socialFollowedWinLossRepo } from "@/lib/db/aggregates/rivalScores/follo
 import { logTotalBpiRepo } from "@/lib/db/domains/logs/totalBpi";
 import { followListsRepo } from "@/lib/db/domains/followLists";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, normalizeArr, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
+import { normalizeArr } from "./_shared";
 
 export async function handleRivalFollowingSummary(
   req: NextApiRequest,

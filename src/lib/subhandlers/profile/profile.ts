@@ -1,5 +1,5 @@
 import type { AccessResult } from "@/middlewares/api/withApi";
-import type { HandleOutcome, ProfileResponse } from "./_shared";
+import type { ProfileResponse } from "./_shared";
 import type { HandlerResult } from "@/types/api";
 import type { NextApiRequest } from "next";
 import { accessError } from "@/middlewares/api/apiResult";
@@ -12,6 +12,7 @@ import { socialWinLossRepo } from "@/lib/db/aggregates/rivalScores/winLoss";
 import { upsertStatsPrivacy } from "@/lib/db/domains/arenaPrivacy";
 import { upsertUserProfile } from "@/lib/db/orchestrators/userProfileUpsert";
 import { userProfileRepo } from "@/lib/db/aggregates/userProfiles/profile";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function getProfile(
   uid: string,

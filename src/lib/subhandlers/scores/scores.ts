@@ -5,9 +5,8 @@ import { mapToFlatSong } from "@/utils/logs/getMapFlatten";
 import { filterSongsServerSide } from "@/utils/songs/filter";
 import { sortSongs } from "@/utils/songs/sort";
 import { scoresQuerySchema } from "@/schemas/scores/query";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { targetOf, type HandleOutcome } from "./_shared";
 import type { AccessResult } from "@/middlewares/api/withApi";
 
 /** GET /users/[userId]/scores */

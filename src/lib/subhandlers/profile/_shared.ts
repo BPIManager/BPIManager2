@@ -1,13 +1,6 @@
 import { socialWinLossRepo } from "@/lib/db/aggregates/rivalScores/winLoss";
 import { userProfileRepo } from "@/lib/db/aggregates/userProfiles/profile";
 import type { AreaRankInfo } from "@/lib/arena/prefectureRankings";
-import type { HandlerResult } from "@/types/api";
-
-export interface HandleOutcome<T> {
-  result: HandlerResult<T>;
-  targetUserId: string;
-  viewerId: string | null;
-}
 
 export type ProfileSummary = NonNullable<
   Awaited<ReturnType<typeof userProfileRepo.getUserProfileSummary>>

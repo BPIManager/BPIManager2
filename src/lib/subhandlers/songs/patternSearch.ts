@@ -1,7 +1,8 @@
 import type { NextApiRequest } from "next";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { focusOf, num, resolveFocus, type HandleOutcome } from "./_shared";
+import { focusOf, num, resolveFocus } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function handleSongPatternSearch(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {

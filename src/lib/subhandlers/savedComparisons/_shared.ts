@@ -1,22 +1,9 @@
-import type { NextApiRequest } from "next";
-import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
-import type { HandlerResult } from "@/types/api";
 import type { AnalyticsTarget } from "@/types/analytics";
 import { usersRepo } from "@/lib/db/domains/users";
 import { followAccessAggregateRepo } from "@/lib/db/aggregates/followAccess";
 import { canViewUserData } from "@/lib/db/shared/visibility";
 
 /** savedComparisons ドメインの subhandler 共通型・ヘルパー。全ルートが withAuth 配下のため認証済みの本人が保証される */
-export interface HandleOutcome<T> {
-  result: HandlerResult<T>;
-  targetUserId: string;
-  viewerId: string | null;
-}
-
-export function authUidOf(req: NextApiRequest): string {
-  return (req as AuthenticatedNextApiRequest).authUid;
-}
-
 export type SavedTargetView = AnalyticsTarget & { accessible: boolean };
 
 /** 他ユーザーのデータを参照する比較ターゲット（現状 `rival` のみ param がユーザーID）か */

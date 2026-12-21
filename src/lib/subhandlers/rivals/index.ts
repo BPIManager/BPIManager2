@@ -2,7 +2,6 @@
  * rivals ドメイン（`users/[userId]/rivals/**`）の subhandler バレル。
  * 実体は API ルート単位のファイルにある。
  */
-export type { HandleOutcome } from "./_shared";
 export * from "./rivalScores";
 export * from "./rivalScoreDetail";
 export * from "./winLossHistory";

@@ -5,11 +5,10 @@ import { BpiCalculator } from "@/lib/bpi";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import { IIDX_LEVELS } from "@/constants/iidx/bpiDifficulties";
 import { radarTopOf } from "@/constants/iidx/radars/topElements";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import type { SongWithScore } from "@/types/songs/score";
-import { targetOf, type HandleOutcome } from "./_shared";
 import { normalizeIidxId } from "./iidxId";
 
 /** GET /users/[userId]/top-rankers?version=33 */

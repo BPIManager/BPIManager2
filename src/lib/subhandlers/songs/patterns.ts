@@ -3,7 +3,8 @@ import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { FILTER_PATTERNS } from "@/lib/tickets/playOptions";
-import { defaultSlot, filterOf, focusOf, num, otherFocusOptions, resolveFocus, type HandleOutcome } from "./_shared";
+import { defaultSlot, filterOf, focusOf, num, otherFocusOptions, resolveFocus } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function handleSongPatternsList(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {

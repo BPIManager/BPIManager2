@@ -2,9 +2,8 @@ import type { NextApiRequest } from "next";
 import crypto from "crypto";
 import { oauthRepo } from "@/lib/db/domains/oauth";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { manageClientSchema } from "@/schemas/oauth";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 export async function handleGetOauthClient(
   req: NextApiRequest,

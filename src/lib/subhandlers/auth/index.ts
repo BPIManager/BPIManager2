@@ -1,7 +1,6 @@
 /**
  * auth 系ドメインの subhandler バレル。実体は責務ごとの分割ファイルにある。
  */
-export type { HandleOutcome } from "./_shared";
 export * from "./apiKey";
 export * from "./oauthClient";
 export * from "./token";

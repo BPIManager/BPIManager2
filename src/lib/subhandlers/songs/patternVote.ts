@@ -2,8 +2,9 @@ import type { NextApiRequest } from "next";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { num, type HandleOutcome } from "./_shared";
+import { num } from "./_shared";
 import type { VoteType } from "@/types/db";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleSongPatternVote(
   req: NextApiRequest,

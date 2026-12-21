@@ -12,13 +12,12 @@ import {
 import { userEmailHashesRepo } from "@/lib/db/domains/userEmailHashes";
 import { removeLinkedProvider } from "@/lib/db/orchestrators/linkedAccountRemoval";
 import { usersRepo } from "@/lib/db/domains/users";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
   EMAIL_PROVIDER_ID,
   LINKABLE_PROVIDER_IDS,
   type LinkedAccount,
 } from "@/types/auth/linkedAccounts";
-import { authUidOf, type HandleOutcome } from "./_shared";
 import { mapIdentityToolkitError } from "./_errors";
 import { emailLinkContinueUrl } from "./emailLogin";
 

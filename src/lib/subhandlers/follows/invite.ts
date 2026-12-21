@@ -1,8 +1,7 @@
 import type { NextApiRequest } from "next";
 import { followInviteLinksRepo } from "@/lib/db/domains/followInviteLinks";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** GET /users/[userId]/follow-invite */
 export async function handleGetInviteToken(

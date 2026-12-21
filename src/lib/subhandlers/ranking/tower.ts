@@ -8,9 +8,9 @@ import { maskPrivateIdentity } from "@/lib/db/shared/privacyMask";
 import { canViewUserData } from "@/lib/db/shared/visibility";
 import { calculateRadar, buildRadarSongMaster } from "@/lib/radar/calculator";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
-import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
+import { resolveVersion, toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { parsePeriodDates, targetOf, type HandleOutcome } from "./_shared";
+import { parsePeriodDates, targetOf } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 
 export async function handleTowerRanking(

@@ -1,8 +1,7 @@
 import type { NextApiRequest } from "next";
 import { followRequestsRepo } from "@/lib/db/domains/followRequests";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleWithdrawFollowRequest(
   req: NextApiRequest,

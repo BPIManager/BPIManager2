@@ -1,8 +1,8 @@
 import { allScoresSelfRivalRepo } from "@/lib/db/aggregates/allScores/selfAndRivals";
-import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
+import { resolveVersion, toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
-import type { HandleOutcome, AllSongRanking } from "./_shared";
+import type { AllSongRanking } from "./_shared";
 
 export async function handleAllSongRanking(
   req: AuthenticatedNextApiRequest,

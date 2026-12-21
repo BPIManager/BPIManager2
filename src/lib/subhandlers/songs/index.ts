@@ -2,7 +2,6 @@
  * songs 全般（`/songs/**`、ユーザースコープ外）の subhandler バレル。
  * 実体は API ルート単位のファイルにある。
  */
-export type { HandleOutcome } from "./_shared";
 export * from "./songsList";
 export * from "./songSearch";
 export * from "./allSongsMaster";

@@ -10,19 +10,12 @@ import { mapToLogNested } from "@/utils/logs/getMapNested";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { authenticateViewer } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
   batchDetailGetQuerySchema,
   batchDetailDeleteQuerySchema,
 } from "@/schemas/batches/query";
-import {
-  createOvertakenMap,
-  computeRivalRankMap,
-  computeRecordCounts,
-  fetchVersionOvertakenMap,
-  targetOf,
-  type HandleOutcome,
-} from "./_shared";
+import { createOvertakenMap, computeRivalRankMap, computeRecordCounts, fetchVersionOvertakenMap } from "./_shared";
 
 export async function handleBatchDetail(
   req: NextApiRequest,

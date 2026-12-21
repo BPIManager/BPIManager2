@@ -6,14 +6,9 @@ import { userRankingRepo } from "@/lib/db/aggregates/userProfiles/ranking";
 import { MemoryCache } from "@/lib/cache/memoryCache";
 import { radarCacheRepo } from "@/lib/db/domains/radar";
 import { canViewUserData } from "@/lib/db/shared/visibility";
-import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
+import { resolveVersion, toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import {
-  RADAR_CATEGORIES,
-  targetOf,
-  type RadarCategory,
-  type HandleOutcome,
-} from "./_shared";
+import { RADAR_CATEGORIES, targetOf, type RadarCategory } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 
 type GlobalRankingRows = Awaited<ReturnType<typeof userRankingRepo.getGlobalRanking>>;

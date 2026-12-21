@@ -5,8 +5,7 @@ import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { socialWinLossRepo } from "@/lib/db/aggregates/rivalScores/winLoss";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 const winLossHistoryQuerySchema = z.object({
   userId: z.string().min(1),

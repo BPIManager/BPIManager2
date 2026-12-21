@@ -5,10 +5,9 @@ import {
   TOP_RANKER_AREA_NAMES,
   TOP_RANKER_VERSIONS,
 } from "@/constants/iidx/topRankerAreas";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
-import { targetOf, type HandleOutcome } from "./_shared";
 
 export interface TopRankerAreaScoreRow {
   songId: number;

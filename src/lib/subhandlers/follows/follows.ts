@@ -6,9 +6,8 @@ import { unfollowAndCleanupLists } from "@/lib/db/orchestrators/unfollow";
 import { authenticateViewer } from "@/middlewares/api/withApi";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { followsQuerySchema } from "@/schemas/follows/query";
-import type { HandleOutcome } from "./_shared";
 
 /** GET /users/[userId]/follows */
 export async function handleFollowsList(
