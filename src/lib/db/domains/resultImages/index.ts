@@ -13,6 +13,9 @@ export interface NewResultImage {
   height: number;
 }
 
+/** この時間を過ぎても ready にならない pending は、上限の枠に数えない */
+const PENDING_SLOT_MS = 60 * 60 * 1000;
+
 /**
  * resultImages（リザルトギャラリーの画像の台帳。本体は R2）の参照・更新
  */
@@ -63,12 +66,16 @@ class ResultImagesRepository {
       .execute();
   }
 
-  /** 上限の判定に使う。途中で止まった pending も枠を使う */
+  /** 上限の判定に使う。ready と、アップロード中とみなせる直近の pending を数える */
   async countByUser(userId: string): Promise<number> {
+    const cutoff = new Date(Date.now() - PENDING_SLOT_MS);
     const row = await db
       .selectFrom("resultImages")
       .select((eb) => eb.fn.countAll().as("count"))
       .where("userId", "=", userId)
+      .where((eb) =>
+        eb.or([eb("status", "=", "ready"), eb("createdAt", ">", cutoff)]),
+      )
       .executeTakeFirst();
     return Number(row?.count ?? 0);
   }
