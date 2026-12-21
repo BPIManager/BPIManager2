@@ -117,7 +117,10 @@ const SavedRow = ({
             <Button
               size="icon-sm"
               variant="ghost"
-              onClick={() => setEditing(false)}
+              onClick={() => {
+                setName(item.name);
+                setEditing(false);
+              }}
               aria-label={t("common.cancel")}
             >
               <X />
@@ -131,7 +134,10 @@ const SavedRow = ({
             <Button
               size="icon-sm"
               variant="ghost"
-              onClick={() => setEditing(true)}
+              onClick={() => {
+                setName(item.name);
+                setEditing(true);
+              }}
               aria-label={t("analytics.saved.rename")}
             >
               <Pencil />
