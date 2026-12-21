@@ -64,23 +64,12 @@ describe("followsRepo.followerCountSubquery / followingCountSubquery / isFollowi
   });
 });
 
-describe("followsRepo.toggleFollow", () => {
-  it("既にフォロー済みなら削除してfalseを返すこと", async () => {
-    const spy = createTransactionalDbSpy({ id: 5 });
+describe("followsRepo.follow", () => {
+  it("冪等にinsertしてtrueを返し、削除しないこと", async () => {
+    const spy = createDbSpy(undefined);
     dbHolder.current = spy;
 
-    const result = await followsRepo.toggleFollow("a", "b");
-
-    expect(result).toBe(false);
-    expect(callsFor(spy.calls, "deleteFrom")[0].args).toEqual(["follows"]);
-    expect(callsFor(spy.calls, "insertInto")).toHaveLength(0);
-  });
-
-  it("未フォローなら追加してtrueを返すこと", async () => {
-    const spy = createTransactionalDbSpy(undefined);
-    dbHolder.current = spy;
-
-    const result = await followsRepo.toggleFollow("a", "b");
+    const result = await followsRepo.follow("a", "b");
 
     expect(result).toBe(true);
     expect(callsFor(spy.calls, "insertInto")[0].args).toEqual(["follows"]);

@@ -1,6 +1,7 @@
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
+import { invalidateFollowRelationCache } from "@/hooks/users/followRelationCache";
 import { authFetch } from "@/utils/common/fetch";
 
 interface PendingFollowRequestBase {
@@ -34,6 +35,7 @@ export const useFollowRequests = () => {
     const res = await authFetch(url, "POST", fbUser);
     if (!res.ok) throw new Error("Failed to approve follow request");
     mutate();
+    invalidateFollowRelationCache(fbUser.uid);
   };
 
   const reject = async (request: PendingFollowRequest) => {
@@ -45,6 +47,7 @@ export const useFollowRequests = () => {
     const res = await authFetch(url, "DELETE", fbUser);
     if (!res.ok) throw new Error("Failed to reject follow request");
     mutate();
+    invalidateFollowRelationCache(fbUser.uid);
   };
 
   return {

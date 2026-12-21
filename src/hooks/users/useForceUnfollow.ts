@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
+import { invalidateFollowRelationCache } from "@/hooks/users/followRelationCache";
 import { authFetch } from "@/utils/common/fetch";
 
 /**
@@ -25,6 +26,7 @@ export const useForceUnfollow = (followerId: string) => {
         throw new Error("Failed to force-unfollow");
       }
       refresh();
+      invalidateFollowRelationCache(fbUser.uid);
     } finally {
       setIsUpdating(false);
     }

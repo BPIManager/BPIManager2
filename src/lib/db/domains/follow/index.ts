@@ -83,39 +83,19 @@ class FollowRepository {
   }
 
   /**
-   * フォロー状態をトグルする。存在すれば削除し、なければ追加する。
+   * フォロー関係を冪等に作成する。同時に複数回呼ばれても解除に反転しない。
    *
    * @param followerId - フォローする側のユーザー ID
    * @param followingId - フォローされる側のユーザー ID
-   * @returns フォローした場合は `true`、解除した場合は `false`
+   * @returns 常に `true`（フォロー中）
    */
-  async toggleFollow(
-    followerId: string,
-    followingId: string,
-  ): Promise<boolean> {
-    return await db.transaction().execute(async (trx) => {
-      const existing = await trx
-        .selectFrom("follows")
-        .select("id")
-        .where("followerId", "=", followerId)
-        .where("followingId", "=", followingId)
-        .forUpdate()
-        .executeTakeFirst();
-
-      if (existing) {
-        await trx.deleteFrom("follows").where("id", "=", existing.id).execute();
-        return false;
-      } else {
-        await trx
-          .insertInto("follows")
-          .values({
-            followerId,
-            followingId,
-          })
-          .execute();
-        return true;
-      }
-    });
+  async follow(followerId: string, followingId: string): Promise<boolean> {
+    await db
+      .insertInto("follows")
+      .values({ followerId, followingId })
+      .onDuplicateKeyUpdate({ followerId })
+      .execute();
+    return true;
   }
 
   /**

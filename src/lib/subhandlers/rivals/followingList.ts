@@ -1,7 +1,7 @@
 import type { NextApiRequest } from "next";
 import { followListAggregateRepo } from "@/lib/db/aggregates/followList";
 import { checkUserAccess } from "@/middlewares/api/withApi";
-import { err, ok } from "@/middlewares/api/apiResult";
+import { accessError, err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { targetOf, type HandleOutcome } from "./_shared";
 
@@ -19,9 +19,8 @@ export async function handleRivalFollowingList(
   try {
     const access = await checkUserAccess(req, targetUserId);
     const viewerId = access.viewerId ?? null;
-    if (!access.user) {
-      return { result: err(401, "Unauthorized"), targetUserId, viewerId };
-    }
+    const denied = accessError(access);
+    if (denied) return { result: denied, targetUserId, viewerId };
     const rivals =
       await followListAggregateRepo.getPublicFollowingUsers(targetUserId);
     return { result: ok({ rivals }), targetUserId, viewerId };
