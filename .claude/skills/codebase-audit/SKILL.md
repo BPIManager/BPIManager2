@@ -1,7 +1,8 @@
 ---
 name: codebase-audit
 description: >
-  コードベース全体を巡回し、バグ・脆弱性・リファクタリング余地・改善ポイントを
+  コードベース全体を巡回し、バグ・脆弱性・リファクタリング余地・改善ポイント・
+  Storybook 準拠を
   洗い出して、適切な粒度でGitHub issueを作成するスキル（実装はしない、
   issue化まで）。「コードベース監査して」「issue化して」「codebase audit」と
   言うか、/codebase-audit で起動。
@@ -33,6 +34,26 @@ description: >
   無駄な再レンダリングを引き起こすReactパターン、エラーハンドリングの
   一貫性欠如（一部だけ握りつぶされたエラー）、アクセシビリティ、
   テストカバレッジの薄い重要ロジック
+- **Storybook 準拠**: 規約は `src/components/CLAUDE.md` の「Storybook」と
+  `docs/design-guidelines/components.md` の「置き場所」（決定記録 0016）。
+  次を確認する
+  - story の欠落: `ui/complex/<ドメイン>/<部品>/<部品>.tsx` の隣に
+    `<部品>.stories.tsx` が無い部品（`foundations/` は規格の story だけなので対象外。
+    部品フォルダ内の private な分割ファイルも対象外）
+  - 状態の網羅漏れ: props で切り替わる状態（空配列・読み込み中・エラー・
+    `variant`・`disabled`・長い文字列 等）のうち、画面で実際に使われているのに
+    story が無いもの。story の `args` が現在の props と食い違っている
+    （削除済みの props を渡している、必須 props が欠けている）もの
+  - story 化できない部品: `ui/complex/` の部品が Context・`useRouter`・
+    localStorage 等の外部状態に依存していて、props だけでは描けないもの
+    （SWR・firebase・`src/services` の import は ESLint が検出するので、
+    それ以外の依存を見る）。データ取得を画面側へ出し props で受ける方針で起票する
+  - 部品化されていない見た目: `partials/` に story を持つべき汎用・ドメイン表示部品が
+    残っている（`ui/complex/` へ移すべきもの）、`docs/design-guidelines/components.md`
+    の部品表と `ui/complex/` の実在部品の食い違い（載っていない部品・消えた部品）
+  - story の置き場所違反は lint の `bpim/stories-location` で検出済みなので、
+    `pnpm lint` の結果に出ていれば拾うだけでよい。`storybook-static/`（ビルド成果物）は
+    読まない
 
 ## 進め方
 
@@ -43,13 +64,17 @@ description: >
    （例: `src/pages/api`, `src/lib/db`, `src/components/partials`,
    `src/hooks`, `src/lib`）で分担させる。各エージェントには
    「上記の調査観点」を具体的に伝え、ファイルパス・行番号付きで所見を
-   返させる
+   返させる。Storybook 準拠は `src/components/ui/complex` と `.storybook/` を
+   担当する専用エージェントを1つ立てる。story の欠落は手で探さず、
+   部品ファイル（`<部品>/<部品>.tsx`）ごとに隣の `.stories.tsx` の有無を
+   `find` で機械的に突き合わせた一覧を先に渡す
 3. **重複排除・粒度調整**: 各エージェントの所見を集約し、issue化する単位を決める。
    粒度基準は `.claude/rules/issue-driven-development.md` の「親子issueの関連付けと
    粒度」を参照（このリポジトリでは過去に9個の粒度に分けてリファクタをissue化した
    実績がある。同程度の粒度感を踏襲する）。加えて、些末な指摘（tailwindのクラス名
    canonical化警告など、動作に影響しないIDE診断レベルのもの）は基本的にissue化
-   しない。ノイズになる
+   しない。ノイズになる。Storybook 準拠の所見は部品ごとに起票せず、
+   `ui/complex/` のドメイン（`data`・`form`・`iidx` 等）単位でまとめる
 4. **重要度でソートして提示**: 起票前に、見つけた問題の一覧（タイトル案・
    重要度・概要）をユーザーに提示し、issue化してよいか確認する。
    明らかに危険な脆弱性は最優先で提示する
