@@ -5,6 +5,7 @@ import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { timelineQuerySchema } from "@/schemas/timeline/query";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
+import { formatFeedCursor } from "@/lib/db/aggregates/rivalScores/feedCursor";
 import type { HandlerResult } from "@/types/api";
 
 export interface HandleOutcome<T> {
@@ -122,7 +123,10 @@ export async function handleTimeline(
         timeline: result,
         nextId:
           timeline.length === limit
-            ? timeline[timeline.length - 1].lastPlayed
+            ? formatFeedCursor(
+                timeline[timeline.length - 1].lastPlayed,
+                timeline[timeline.length - 1].logId,
+              )
             : null,
       }),
       ...base,
