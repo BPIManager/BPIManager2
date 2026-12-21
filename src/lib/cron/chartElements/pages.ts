@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { decodeSjis } from "@bpim/textage";
-import { fetchTextage } from "@/lib/subhandlers/textage/proxy";
+import { fetchTextage } from "@/lib/textage/fetch";
 
 /** 取得したページの置き場所。一度取ったページは取り直さない */
 const CACHE_DIR = process.env.TEXTAGE_CACHE_DIR ?? path.join(process.cwd(), ".cache", "textage");

@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { fetchTextage } from "@/lib/subhandlers/textage";
+import { fetchTextage } from "@/lib/textage/fetch";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
 /**
