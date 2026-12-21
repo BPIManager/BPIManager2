@@ -45,6 +45,8 @@ export const useEditProfile = (onClose?: () => void) => {
   // 称号に選べるトロフィー（プロフィールの応答から取る）
   const [trophies, setTrophies] = useState<Trophy[]>([]);
 
+  // 取得に成功するまで送らない。失敗・遅延のまま保存して、非公開の設定を既定値で上書きしないため
+  const [arenaPrivacyLoaded, setArenaPrivacyLoaded] = useState(false);
   const [arenaPrivacy, setArenaPrivacy] = useState({
     showArenaClass: true,
     showArenaRank: false,
@@ -83,7 +85,10 @@ export const useEditProfile = (onClose?: () => void) => {
     (async () => {
       try {
         const data = await fetchStatsPrivacy(fbUid, fbUser);
-        if (data?.statsPrivacy) setArenaPrivacy(data.statsPrivacy);
+        if (data?.statsPrivacy) {
+          setArenaPrivacy(data.statsPrivacy);
+          setArenaPrivacyLoaded(true);
+        }
         if (data?.profile?.trophies) setTrophies(data.profile.trophies);
       } catch {
         /* ignore */
@@ -167,7 +172,13 @@ export const useEditProfile = (onClose?: () => void) => {
     setIsSubmitting(true);
     try {
       const method = user ? "PATCH" : "POST";
-      await saveProfile(fbUid, fbUser, method, effectiveFormData, arenaPrivacy);
+      await saveProfile(
+        fbUid,
+        fbUser,
+        method,
+        effectiveFormData,
+        arenaPrivacyLoaded ? arenaPrivacy : undefined,
+      );
       await Promise.all([refresh?.(), invalidateProfileCache(fbUid)]);
       toast.success("保存しました");
       onClose?.();

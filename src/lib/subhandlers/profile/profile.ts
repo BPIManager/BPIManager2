@@ -12,7 +12,6 @@ import { socialWinLossRepo } from "@/lib/db/aggregates/rivalScores/winLoss";
 import { upsertStatsPrivacy } from "@/lib/db/domains/arenaPrivacy";
 import { upsertUserProfile } from "@/lib/db/orchestrators/userProfileUpsert";
 import { userProfileRepo } from "@/lib/db/aggregates/userProfiles/profile";
-import { v4 as uuidv4 } from "uuid";
 
 export async function getProfile(
   uid: string,
@@ -84,8 +83,6 @@ async function upsertProfile(
   const result = await upsertUserProfile({
     ...profileData,
     userId: uid,
-    version: latestVersion,
-    batchId: uuidv4(),
   });
 
   if (arenaPrivacy) {

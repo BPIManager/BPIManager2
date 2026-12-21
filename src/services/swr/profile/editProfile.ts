@@ -53,7 +53,8 @@ export async function saveProfile(
   fbUser: FirebaseUser,
   method: "PATCH" | "POST",
   formData: EditProfileFormData,
-  arenaPrivacy: ArenaPrivacySettings,
+  /** 取得できていないときは渡さず、サーバーの設定を変えない */
+  arenaPrivacy?: ArenaPrivacySettings,
 ) {
   const res = await authFetch(
     `${API_V2_PREFIX}/users/${fbUid}/profile`,
