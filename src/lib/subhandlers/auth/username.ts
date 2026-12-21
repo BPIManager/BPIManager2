@@ -33,5 +33,3 @@ export async function handleUsernameAvailability(
     return { result: err(500, toErrorMessage(error)), ...base };
   }
 }
-
-/* -------------------- follow-requests (top-level) -------------------- */

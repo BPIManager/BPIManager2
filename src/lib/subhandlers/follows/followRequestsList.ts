@@ -51,5 +51,3 @@ export async function handleFollowRequestsList(
     };
   }
 }
-
-/* -------------------- follow-requests/[requestId].ts -------------------- */

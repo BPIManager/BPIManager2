@@ -12,8 +12,6 @@ function parseListId(req: NextApiRequest): number | null {
   return id;
 }
 
-/** PATCH /users/[userId]/follow-lists/[listId] */
-
 /** PUT /users/[userId]/follow-lists/[listId]/members/[followingId] */
 export async function handleAddListMember(
   req: NextApiRequest,
@@ -97,5 +95,3 @@ export async function handleRemoveListMember(
     };
   }
 }
-
-/* ---------------------- follow-lists/following.ts ---------------------- */

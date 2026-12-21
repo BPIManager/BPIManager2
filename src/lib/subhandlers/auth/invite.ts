@@ -57,5 +57,3 @@ export async function handleResolveInvite(
     return { result: err(500, toErrorMessage(error)), ...base };
   }
 }
-
-/* ---------------- usernames/[username]/availability.ts ---------------- */

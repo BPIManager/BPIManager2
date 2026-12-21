@@ -4,8 +4,6 @@ import { apiKeysRepo } from "@/lib/db/domains/apiKeys";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
-/* ------------------------------ apiKey.ts ------------------------------ */
-
 /** GET /apiKey */
 export async function handleGetApiKey(
   req: NextApiRequest,
@@ -47,5 +45,3 @@ export async function handleRegenerateApiKey(
     };
   }
 }
-
-/* ---------------------------- oauthClient.ts ---------------------------- */

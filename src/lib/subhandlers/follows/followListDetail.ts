@@ -96,7 +96,3 @@ export async function handleDeleteFollowList(
     };
   }
 }
-
-/* ------------------ follow-lists/[listId]/members/[followingId] ------------------ */
-
-/** GET /users/[userId]/follow-lists/following */

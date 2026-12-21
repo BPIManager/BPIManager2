@@ -11,3 +11,5 @@ export * from "./followRequestsList";
 export * from "./followRequestAction";
 export * from "./followers";
 export * from "./viewPermissions";
+export * from "./submitFollowRequest";
+export * from "./withdrawFollowRequest";

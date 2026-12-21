@@ -3,7 +3,7 @@ import {
   AuthenticatedNextApiRequest,
   withAuth,
 } from "@/middlewares/api/withAuth";
-import { handleWithdrawFollowRequest } from "@/lib/subhandlers/auth";
+import { handleWithdrawFollowRequest } from "@/lib/subhandlers/follows";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
 async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {

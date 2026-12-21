@@ -28,6 +28,4 @@ export async function handleSongSimilar(
   }
 }
 
-/* ------------------------------ notes ------------------------------ */
-
 /** GET /songs/[songId]/notes */

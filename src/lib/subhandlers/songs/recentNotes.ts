@@ -17,6 +17,4 @@ export async function handleRecentSongNotes(
   return { result: ok(notes), targetUserId: "", viewerId: null };
 }
 
-/* ------------------------------ patterns ------------------------------ */
-
 /** GET /songs/[songId]/patterns */

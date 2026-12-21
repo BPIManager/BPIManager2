@@ -5,4 +5,3 @@ export interface TopRankersSummary {
   hasIidxId: boolean;
   counts: TopRankerAreaCount[];
 }
-

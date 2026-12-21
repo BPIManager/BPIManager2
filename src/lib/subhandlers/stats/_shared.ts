@@ -121,7 +121,6 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
   LEGGENDARIA: "[L]",
 };
 
-/* --- ルート別クエリ型（元 index.ts のインライン定義を集約） --- */
 export type StepQuery = StatsQuery & { step: ValidStep };
 export type NeighborQuery = StatsQuery & {
   limit: number;

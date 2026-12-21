@@ -43,5 +43,3 @@ export async function handleSubmitFollowRequest(
     return { ...base, result: err(500, toErrorMessage(error)) };
   }
 }
-
-/** DELETE /follow-requests/[targetUserId] （送信済みリクエストの取り下げ） */

@@ -31,5 +31,3 @@ export async function handleTokenExchange(
     return { result: err(500, toErrorMessage(error)), ...base };
   }
 }
-
-/* --------------------------- invite/[token].ts --------------------------- */
