@@ -45,6 +45,7 @@ const RivalSummaryCard = ({
   return (
     <UserCardFrame
       onClick={onClick}
+      label={userName}
       stripeColor={bpiStyle.bg}
       role={rival.role?.role}
       roleIcon={roleIcon ?? undefined}

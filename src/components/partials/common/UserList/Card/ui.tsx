@@ -56,6 +56,7 @@ const UserRecommendationCard = ({
   return (
     <UserCardFrame
       onClick={onClick}
+      label={user.userName}
       stripeColor={getBpiColorStyle(user.totalBpi).bg}
       role={user.role?.role}
       roleIcon={roleIcon ?? undefined}
