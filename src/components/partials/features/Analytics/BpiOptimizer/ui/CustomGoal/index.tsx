@@ -65,7 +65,11 @@ const CustomGoalCreator = ({
     user?.userId && targets.length > 0
       ? JSON.stringify(targets.map((t) => [t.songId, t.toExScore]))
       : null;
-  const preview = previewKey ? (previewState?.result ?? null) : null;
+  // 入力と一致しない古い結果は表示に使わない
+  const preview =
+    previewKey && previewState?.key === previewKey
+      ? previewState.result
+      : null;
   const previewError =
     previewKey !== null &&
     previewState?.key === previewKey &&

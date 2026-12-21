@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
@@ -69,12 +69,15 @@ export function useBpiOptimizer() {
     return `${API_V2_PREFIX}/users/${userId}/analytics/bpi-optimizer?${params}`;
   })();
 
+  // 初期値は1回だけ入れる。入力を空にしても戻さない
+  const targetBpiInitialized = useRef(false);
   useEffect(() => {
-    if (user?.totalBpi !== undefined && targetBpiInput === "") {
-      const current = Number(user.totalBpi);
-      // ユーザー情報の非同期読み込み完了後、未入力なら現在BPI+1を初期値にする
+    if (targetBpiInitialized.current || user?.totalBpi === undefined) return;
+    targetBpiInitialized.current = true;
+    if (targetBpiInput === "") {
+      // 現在BPI+1を初期値にする
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setTargetBpiInput((current + 1).toFixed(2));
+      setTargetBpiInput((Number(user.totalBpi) + 1).toFixed(2));
     }
   }, [user?.totalBpi, targetBpiInput]);
 
