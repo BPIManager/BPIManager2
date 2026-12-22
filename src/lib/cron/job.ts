@@ -4,6 +4,7 @@ import { generateInfoJson } from "./metrics/info";
 import { fetchOfficialArenaDistribution, getArenaEventPeriod } from "./arena";
 import { updateAllUserRadarCache } from "./radar";
 import { updateAllSongRankingCache } from "./songRanking";
+import { updateSongBpiOffsets } from "./songBpiOffsets";
 import { generateUserSitemap } from "./sitemaps";
 import { updateChartElements } from "./chartElements";
 import { invalidateArenaAveragesCache } from "@/lib/cache/arenaAverages";
@@ -111,6 +112,7 @@ export async function setupArenaService() {
   runCronJob("Initial info JSON", generateInfoJson, "generateInfoJson");
   runCronJob("Initial radar cache", updateAllUserRadarCache, "updateAllUserRadarCache");
   runCronJob("Initial song ranking cache", updateAllSongRankingCache, "updateAllSongRankingCache");
+  runCronJob("Initial song BPI offsets", updateSongBpiOffsets, "updateSongBpiOffsets");
   runCronJob("Initial arena distribution", fetchOfficialArenaDistribution, "fetchOfficialArenaDistribution");
 
   // アリーナステータス表示
@@ -159,6 +161,10 @@ export async function setupArenaService() {
 
   schedule("0 6,18 * * *", () => {
     runCronJob("updateAllSongRankingCache", updateAllSongRankingCache);
+  });
+
+  schedule("30 19 * * *", () => {
+    runCronJob("updateSongBpiOffsets", updateSongBpiOffsets);
   });
 
   schedule("0 18 * * 1", () => {

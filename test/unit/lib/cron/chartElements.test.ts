@@ -3,12 +3,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const getAllLevelMaster = vi.fn();
 const getAnalyzedSongIds = vi.fn();
 const replaceForSong = vi.fn();
+const upsertFeatures = vi.fn();
 const load = vi.fn();
 
 vi.mock("@/lib/db/domains/allSongs", () => ({ allSongsRepo: { getAllLevelMaster: () => getAllLevelMaster() } }));
 vi.mock("@/lib/db/domains/chartElements", () => ({
   chartElementsRepo: { getAnalyzedSongIds: () => getAnalyzedSongIds(), replaceForSong: (...a: unknown[]) => replaceForSong(...a) },
 }));
+vi.mock("@/lib/db/domains/chartFeatures", () => ({ chartFeaturesRepo: { upsert: (...a: unknown[]) => upsertFeatures(...a) } }));
 vi.mock("@/lib/cron/chartElements/pages", () => ({ createPageLoader: () => load }));
 
 const { updateChartElements } = await import("@/lib/cron/chartElements");
@@ -35,6 +37,7 @@ describe("updateChartElements", () => {
     const [songId, summary] = replaceForSong.mock.calls[0]!;
     expect(songId).toBe(1);
     expect(summary.find((s: { element: string }) => s.element === "jack").strength).toBeGreaterThan(0);
+    expect(upsertFeatures).toHaveBeenCalledWith(1, { scratchRun: 0, scratchRunFast: 0, densityTop: expect.any(Number), densityMid: 8 }, expect.any(Number));
   });
 
   it("解析済みの譜面と、☆10〜12 以外は読まない", async () => {

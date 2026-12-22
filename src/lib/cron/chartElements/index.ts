@@ -1,9 +1,9 @@
-import { analyzeChart, DETECT_VERSION, summarizeChart } from "@bpim/chart-detect";
-import { parseChart, type Difficulty } from "@bpim/textage";
+import { DETECT_VERSION } from "@bpim/chart-detect";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { allSongsRepo } from "@/lib/db/domains/allSongs";
 import { chartElementsRepo } from "@/lib/db/domains/chartElements";
-import { textagePagePath } from "@/utils/songs/links";
+import { chartFeaturesRepo } from "@/lib/db/domains/chartFeatures";
+import { analyzeSong } from "./analyze";
 import { createPageLoader, type PageResult } from "./pages";
 
 export interface ChartElementsResult {
@@ -21,7 +21,6 @@ interface Options {
 
 /**
  * まだ解析していない（または古い版で解析した）☆10〜12 の譜面を解析し、要素の強さを保存する。
- * ノーツ数が楽曲マスタと合わない譜面は、別の譜面を読んでいるおそれがあるので保存しない。
  */
 export async function updateChartElements({ fetchLimit = 50, delayMs = 5000 }: Options = {}): Promise<ChartElementsResult> {
   const done = await chartElementsRepo.getAnalyzedSongIds(DETECT_VERSION);
@@ -42,13 +41,10 @@ type Song = Awaited<ReturnType<typeof allSongsRepo.getAllLevelMaster>>[number];
 
 /** 1 譜面を解析して保存する。できなければ理由を返す */
 async function analyzeOne(song: Song, load: (page: string) => Promise<PageResult>): Promise<string | null> {
-  const page = textagePagePath(song.textage);
-  if (!page) return "textage の URL がない";
-  const loaded = await load(page);
-  if ("reason" in loaded) return loaded.reason;
-  const chart = parseChart(loaded.html, song.difficulty as Difficulty);
-  if (chart.notes.length !== song.notes) return `ノーツ数が違う（マスタ ${song.notes}・textage ${chart.notes.length}）`;
-  if (chart.notes.some((n) => !Number.isFinite(n.ms))) return "ノーツの時刻を計算できない";
-  await chartElementsRepo.replaceForSong(song.songId, summarizeChart(analyzeChart(chart)), DETECT_VERSION);
+  const result = await analyzeSong(song, load);
+  if ("reason" in result) return result.reason;
+  // 解析済みかは chartElements の版で見るので、そちらを後に書く
+  await chartFeaturesRepo.upsert(song.songId, result.features, DETECT_VERSION);
+  await chartElementsRepo.replaceForSong(song.songId, result.summary, DETECT_VERSION);
   return null;
 }

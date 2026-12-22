@@ -1,10 +1,13 @@
-import type { PatternFilter, PlayOption, PlayOptionResult, PlayOptionsBySide } from "@/types/songs/playOptions";
+import type { SRandomTier } from "@/constants/iidx/sRandomSongs";
+import type { PatternFilter, PlayOptionResult, PlayOptionsBySide, PlayOptionsSide } from "@/types/songs/playOptions";
 
 /** 5040 通りの上位この割合に入る並びを「当たり」、下位この割合を「ハズレ」とする */
 export const HIT_RATIO = 0.1;
 export const MISS_RATIO = 0.2;
-/** おすすめのオプションとして出すのに要る、ほかのオプションとの差（当たり確率 − ハズレ確率） */
-const RECOMMEND_MARGIN = 0.1;
+/** BPI は最高スコアで決まるので、RANDOM と R-RANDOM は、この回数だけ引いたうちの最良の並びで比べる */
+const DRAWS = 3;
+/** 期待できる位置の差がこれより小さければ、同じくらいのおすすめとみなす */
+const SAME_MARGIN = 0.05;
 
 const NORMAL = "1234567";
 const rotate = (s: string, k: number) => s.slice(k) + s.slice(0, k);
@@ -23,53 +26,45 @@ export const FILTER_PATTERNS: Record<PatternFilter, readonly string[] | null> = 
   rRandom: R_RANDOM_PATTERNS,
 };
 
-/** 1 つの並びの、5040 通りの中での位置 */
-export interface LayoutStanding {
-  /** その並び以上に良い並びの割合（0〜1） */
-  topRatio: number;
-  /** 5040 通りの平均からの離れ方（標準偏差単位） */
-  z: number;
+/** 出る並びの、期待できる位置（5040 通りの上位何割か。小さいほど良い）を付けた評価 */
+interface Rated {
+  result: PlayOptionResult;
+  expected: number;
 }
 
-const resultOf = (option: PlayOption, layouts: readonly LayoutStanding[]): PlayOptionResult => ({
-  option,
-  hitRate: layouts.filter((l) => l.topRatio <= HIT_RATIO).length / layouts.length,
-  missRate: layouts.filter((l) => l.topRatio > 1 - MISS_RATIO).length / layouts.length,
-  meanZ: layouts.reduce((s, l) => s + l.z, 0) / layouts.length,
-});
+/** 並びを draws 回引いたうちの、最良のものの位置の期待値 */
+function expectedBest(ratios: readonly number[], draws: number): number {
+  const n = ratios.length;
+  const sorted = [...ratios].sort((a, b) => a - b);
+  return sorted.reduce((sum, r, i) => sum + r * (((n - i) / n) ** draws - ((n - i - 1) / n) ** draws), 0);
+}
 
-const value = (r: PlayOptionResult) => r.hitRate - r.missRate;
-
-/** おすすめを先に、あとは当たり確率の高い順（同じならハズレ確率の低い順） */
-const ordered = (options: PlayOptionResult[], recommended: readonly PlayOption[]) =>
-  [...options].sort(
-    (a, b) =>
-      Number(recommended.includes(b.option)) - Number(recommended.includes(a.option)) ||
-      b.hitRate - a.hitRate ||
-      a.missRate - b.missRate,
-  );
+const share = (ratios: readonly number[], test: (r: number) => boolean) => ratios.filter(test).length / ratios.length;
 
 /**
- * 正規・MIRROR・R-RANDOM・RANDOM それぞれの当たり・ハズレの確率と、おすすめのオプション。
+ * 正規・MIRROR・R-RANDOM・RANDOM の評価と、おすすめのオプション。向く譜面では S-RANDOM を先頭に加える。
  * 2P は並びを左右逆にして 1P の点で測るので、正規と MIRROR が入れ替わる
- * @param byPattern 1P の並び → その並びの位置。OPTION_PATTERNS がすべてそろっていなければ null を返す
+ * @param topRatios 1P の並び → その並び以上に良い並びの割合。OPTION_PATTERNS がすべてそろっていなければ null を返す
+ * @param sRandomTier S-RANDOM に向く譜面の、S-RANDOM 難易度表の段階。向かない譜面は null
  */
-export function evaluatePlayOptions(byPattern: ReadonlyMap<string, LayoutStanding>): PlayOptionsBySide | null {
-  const at = (p: string) => byPattern.get(p);
-  if (OPTION_PATTERNS.some((p) => !at(p))) return null;
-  const rRandom = resultOf("R-RANDOM", R_RANDOM_PATTERNS.map((p) => at(p)!));
-  const random: PlayOptionResult = { option: "RANDOM", hitRate: HIT_RATIO, missRate: MISS_RATIO, meanZ: 0 };
-  const side = (normal: string, mirror: string) => {
-    const options = [resultOf("正規", [at(normal)!]), resultOf("MIRROR", [at(mirror)!]), rRandom, random];
-    const best = Math.max(...options.map(value));
-    // ほかと十分に差があるときだけ出す。最高とほぼ同じものはすべて出す
-    const top = options.filter((o) => value(o) > best - RECOMMEND_MARGIN);
-    const rest = Math.max(...options.filter((o) => !top.includes(o)).map(value));
-    // RANDOM 以外は、当たりがハズレより出やすいときだけすすめる
-    const worth = best > 0 || (top.length === 1 && top[0] === random);
-    const clear = worth && top.length < options.length && best - rest >= RECOMMEND_MARGIN;
-    const recommended = clear ? top.map((o) => o.option) : [];
-    return { options: ordered(options, recommended), recommended };
+export function evaluatePlayOptions(topRatios: ReadonlyMap<string, number>, sRandomTier: SRandomTier | null = null): PlayOptionsBySide | null {
+  if (OPTION_PATTERNS.some((p) => !topRatios.has(p))) return null;
+  const at = (p: string) => topRatios.get(p)!;
+  const rRandom = R_RANDOM_PATTERNS.map(at);
+  const drawn: Rated[] = [
+    {
+      result: { option: "R-RANDOM", hitRate: share(rRandom, (r) => r <= HIT_RATIO), missRate: share(rRandom, (r) => r > 1 - MISS_RATIO) },
+      expected: expectedBest(rRandom, DRAWS),
+    },
+    { result: { option: "RANDOM", hitRate: HIT_RATIO, missRate: MISS_RATIO }, expected: 1 / (DRAWS + 1) },
+  ];
+  const fixed = (option: "正規" | "MIRROR", pattern: string): Rated => ({ result: { option, topRatio: at(pattern) }, expected: at(pattern) });
+  const side = (normal: string, mirror: string): PlayOptionsSide => {
+    const rated = [fixed("正規", normal), fixed("MIRROR", mirror), ...drawn].sort((a, b) => a.expected - b.expected);
+    const top = rated.filter((r) => r.expected < rated[0]!.expected + SAME_MARGIN);
+    const options = rated.map((r) => r.result);
+    const recommended = top.length < rated.length ? top.map((r) => r.result.option) : [];
+    return sRandomTier ? { options: [{ option: "S-RANDOM", tier: sRandomTier }, ...options], recommended: ["S-RANDOM", ...recommended] } : { options, recommended };
   };
   return { "1P": side(NORMAL, reverse(NORMAL)), "2P": side(reverse(NORMAL), NORMAL) };
 }

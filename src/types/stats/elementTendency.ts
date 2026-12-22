@@ -16,7 +16,7 @@ export interface ElementTendency extends TendencyRank {
   songCount: number;
   playedCount: number;
   totalBpi: number;
-  /** その傾向の曲の単曲 BPI の平均の、☆12 全体の平均との差。比べられる曲がなければ null */
+  /** その傾向の曲の単曲 BPI の平均の、☆12 全体の平均との差。曲ごとの BPI の出やすさ（全プレーヤーの平均）は引いてある。比べられる曲がなければ null */
   bpiGap: number | null;
   /** 差がばらつきより大きいときだけ strong / weak。曲が少なければ null */
   verdict: TendencyVerdict | null;

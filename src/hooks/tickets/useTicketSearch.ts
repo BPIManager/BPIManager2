@@ -39,7 +39,7 @@ export function useTicketSearch() {
   const searchedSide = useRef<TicketSide | null>(null);
   // 検索のたびに進める。古い条件の結果が後から届いても、表示を上書きさせない
   const searchGen = useRef(0);
-  const [focus, setFocus] = useState<TicketFocus>("auto");
+  const [focus, setFocus] = useState<TicketFocus>("all");
   const [cardStates, setCardStates] = useState<Map<string, TicketCardState>>(new Map());
   const [orderedTicketIds, setOrderedTicketIds] = useState<string[]>([]);
   const [lastTickets, setLastTickets] = useState<TicketItem[]>([]);

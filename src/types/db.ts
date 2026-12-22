@@ -17,6 +17,7 @@ export interface Database {
   follows: Follows;
   userRadarCache: UserRadarCache;
   userElementCache: UserElementCache;
+  songBpiOffsets: SongBpiOffsets;
   songRankingCache: SongRankingCache;
   notifications: Notifications;
   userRoles: UserRoles;
@@ -37,6 +38,7 @@ export interface Database {
   songPatterns: SongPatternsTable;
   songPatternFocus: SongPatternFocusTable;
   chartElements: ChartElementsTable;
+  chartFeatures: ChartFeaturesTable;
   songPatternVotes: SongPatternVotesTable;
   songOptionVotes: SongOptionVotesTable;
   iidxTower: IidxTowerTable;
@@ -283,6 +285,13 @@ export interface UserElementCache {
   updatedAt: Generated<Date>;
   userId: string;
   version: string;
+}
+
+export interface SongBpiOffsets {
+  bpiOffset: Decimal;
+  players: number;
+  songId: number;
+  updatedAt: Generated<Date>;
 }
 
 export interface SongRankingCache {
@@ -536,6 +545,17 @@ export interface ChartElementsTable {
   updatedAt: Generated<Date>;
 }
 
+/** スコアの予想に使う、譜面ごとの量（@bpim/chart-detect の chartFeatures） */
+export interface ChartFeaturesTable {
+  songId: number;
+  scratchRun: number;
+  scratchRunFast: number;
+  densityTop: number;
+  densityMid: number;
+  detectVersion: number;
+  updatedAt: Generated<Date>;
+}
+
 /** 譜面ごとの、7 鍵の並び 5040 通りの点（@bpim/lane-ticket、1P 基準） */
 export interface SongPatternsTable {
   songId: number;
@@ -582,7 +602,7 @@ export interface SongPatternVotesTable {
 export interface SongOptionVotesTable {
   songId: number;
   side: "1P" | "2P";
-  option: "正規" | "MIRROR" | "R-RANDOM" | "RANDOM";
+  option: "正規" | "MIRROR" | "R-RANDOM" | "RANDOM" | "S-RANDOM";
   userId: string;
   createdAt: Generated<Date>;
 }

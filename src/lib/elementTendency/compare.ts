@@ -23,9 +23,9 @@ const sumOf = (values: readonly number[]) => values.reduce((sum, v) => sum + v, 
 const weightedAverage = (rows: readonly WeightedBpi[], value: (bpi: number) => number): number => sumOf(rows.map((r) => r.weight * value(r.bpi))) / sumOf(rows.map((r) => r.weight));
 
 /**
- * その傾向の曲の単曲 BPI の平均を、☆12 全体の平均と比べる。単曲 BPI は譜面ごとの mu・sigma からのずれなので、譜面の難しさは除かれている。
- * @param own その傾向の曲の単曲 BPI と、曲の重み
- * @param all ☆12 全体の単曲 BPI
+ * その傾向の曲の単曲 BPI の平均を、☆12 全体の平均と比べる。
+ * @param own その傾向の曲の単曲 BPI（曲ごとの出やすさを引いたもの）と、曲の重み
+ * @param all ☆12 全体の単曲 BPI（同上）
  */
 export function compareBpi(own: readonly WeightedBpi[], all: readonly number[]): { bpiGap: number | null; verdict: TendencyVerdict | null } {
   const mean = average(all);

@@ -10,7 +10,7 @@ vi.mock("@bpim/chart-detect", async (importOriginal) => ({
   rankMeasures,
 }));
 
-import { FOCUS_MARGIN, marginOf, patternFocuses, prefersFocus } from "@/lib/tickets/patternFocus";
+import { marginOf, patternFocuses } from "@/lib/tickets/patternFocus";
 
 const summary = (element: string, strength: number, average: number, share: number, main: boolean) => ({ element, strength, average, share, main, sections: [] });
 
@@ -66,18 +66,5 @@ describe("marginOf", () => {
       summary("trill", 80, 80, 0, false),
     ];
     expect(marginOf(rows[0] as never, rows as never)).toBe(20);
-  });
-});
-
-describe("prefersFocus", () => {
-  it("並びで楽になる要素で、差が FOCUS_MARGIN 以上なら要素を重視すること", () => {
-    expect(prefersFocus({ element: "trill", margin: FOCUS_MARGIN })).toBe(true);
-    expect(prefersFocus({ element: "trill", margin: FOCUS_MARGIN - 0.1 })).toBe(false);
-  });
-
-  it("物量・ソフラン・ズレ・ディレイは、差が大きくても譜面全体で見ること", () => {
-    for (const element of ["density", "soflan", "zure", "delay"] as const) {
-      expect(prefersFocus({ element, margin: 100 })).toBe(false);
-    }
   });
 });

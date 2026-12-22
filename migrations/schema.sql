@@ -429,6 +429,18 @@ CREATE TABLE IF NOT EXISTS `chartElements` (
   CONSTRAINT `fk_chartElements_allSongs` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `chartFeatures` (
+  `songId` int(11) NOT NULL COMMENT 'allSongs.songId',
+  `scratchRun` float NOT NULL COMMENT '全ノーツに対する連皿（間隔250ms未満）の割合',
+  `scratchRunFast` float NOT NULL COMMENT '全ノーツに対する速い連皿（間隔170ms未満）の割合',
+  `densityTop` float NOT NULL COMMENT '1秒ごとの鍵盤の数の、上位5%の値',
+  `densityMid` float NOT NULL COMMENT '1秒ごとの鍵盤の数の、中央値',
+  `detectVersion` int(11) NOT NULL COMMENT '検出の版（@bpim/chart-detect の DETECT_VERSION）',
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`songId`),
+  CONSTRAINT `fk_chartFeatures_allSongs` FOREIGN KEY (`songId`) REFERENCES `allSongs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- 中身は pnpm rebuild-song-patterns で作り直す。src/lib/db/domains/songPatterns/rebuild.ts が同じ定義の表を作って入れ替えるので、
 -- 列を変えるときは両方直す。外部キーの名前は、作り直すたびに fk_songPatterns_songId_a と _b を入れ替える
 CREATE TABLE IF NOT EXISTS `songPatterns` (
@@ -479,7 +491,7 @@ CREATE TABLE IF NOT EXISTS `songPatternVotes` (
 CREATE TABLE IF NOT EXISTS `songOptionVotes` (
   `songId` int(11) NOT NULL,
   `side` enum('1P','2P') NOT NULL COMMENT 'プレーサイド（正規と MIRROR はサイドで当たりが入れ替わる）',
-  `option` enum('正規','MIRROR','R-RANDOM','RANDOM') NOT NULL,
+  `option` enum('正規','MIRROR','R-RANDOM','RANDOM','S-RANDOM') NOT NULL,
   `userId` varchar(128) NOT NULL,
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`songId`,`side`,`option`,`userId`),
@@ -507,6 +519,15 @@ CREATE TABLE IF NOT EXISTS `songs` (
   KEY `idx_lookup_notes` (`title`,`difficulty`,`notes`),
   KEY `idx_level_difficulty` (`difficultyLevel`,`difficulty`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1301 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `songBpiOffsets` (
+  `songId` int(11) NOT NULL,
+  `bpiOffset` decimal(5,2) NOT NULL COMMENT '正なら、だれでも単曲BPIが高く出やすい曲',
+  `players` int(11) NOT NULL COMMENT '集計に使った人数（今作と前作の延べ）',
+  `updatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`songId`),
+  CONSTRAINT `fk_sbo_songId` FOREIGN KEY (`songId`) REFERENCES `songs` (`songId`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `songRankingCache` (
   `userId` varchar(128) NOT NULL,

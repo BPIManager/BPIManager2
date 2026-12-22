@@ -7,6 +7,7 @@
 | テーブル | 内容 | 作る処理 |
 | --- | --- | --- |
 | `chartElements` | 譜面ごと・要素ごとの強さ（`strength`・`average`・`share`・`isMain`・強い区間 `sections`）と、解析した版 `detectVersion` | 週 1 回の cron（`updateChartElements`）。手で動かすときは下の「解析できなかった譜面の一覧」のコマンド |
+| `chartFeatures` | スコアの予想に使う、譜面ごとの量（連皿の割合・打鍵の密度）と `detectVersion`。空なら要素だけで予想する | `chartElements` と同じ |
 | `userElementCache` | ユーザーごと・要素ごとの eBPI（順位に使う） | 毎時 0 分の cron（`updateAllUserRadarCache`） |
 
 - 対象は ☆10〜12 の全譜面（`PRACTICE_LEVELS`、`allSongs`）。songId は `allSongs` のもの
@@ -52,29 +53,21 @@ TEXTAGE_CACHE_DIR=<保存済みのページ> npx tsx -e "import('dotenv/config')
 `@bpim/chart-detect` の `DETECT_VERSION` が上がると、全譜面（約 2,570）が再解析の対象になる。本番の cron は週 50 ページしか取らないので、保存済みのページがなければ終わるまで何か月もかかる。そのため、手元で作ったデータを本番に入れる。
 
 1. 手元で依存を上げる（`pnpm add @bpim/chart-detect@<新しい版>`）
-2. 手元の DB で全譜面を解析し直す。ページは手元に保存済みのもの（`.cache/textage`）を使う
+2. 入れ替え用の SQL を作る。手元の DB は楽曲マスタを読むだけで、書き込まない。譜面は手元に保存済みのページ（`.cache/textage`）を使う
 
    ```sh
-   TEXTAGE_CACHE_DIR=.cache/textage npx tsx -e "import('dotenv/config').then(() => import('@/lib/cron/chartElements')).then((m) => m.updateChartElements({ fetchLimit: 0 })).then(() => process.exit(0))"
+   pnpm export-chart-elements   # .cache/chart-elements-v<版>.sql
    ```
 
-   出力された除外の一覧を確かめる（前の版より増えていないか）
-3. 手元の `chartElements` を書き出す
+   解析できない譜面の一覧が出るので、前の版より増えていないか確かめる
+3. 新しい版をデプロイしてから、本番で流す。手元の DB にも同じファイルを使う
 
    ```sh
-   mysqldump --no-create-info --skip-triggers <DB> chartElements > chartElements.sql
+   mysql --default-character-set=utf8mb4 <DB> < .cache/chart-elements-v<版>.sql
    ```
 
-4. 新しい版をデプロイしてから、本番で入れ替える。先に、手元と本番の `allSongs` で songId と曲名・難易度の組が一致していることを確かめる（一致しない譜面があれば、その行は入れない）
-
-   ```sql
-   START TRANSACTION;
-   DELETE FROM chartElements;
-   SOURCE chartElements.sql;
-   COMMIT;
-   ```
-
-5. 次の毎時 0 分の集計で `userElementCache`（eBPI の順位）が新しい要素で作り直される
+   songId と曲名・難易度が `allSongs` と合わない譜面は入れず、一覧に出す（その譜面は前のデータのまま残り、週 1 回の cron が解析し直す）。最後に出る版ごとの譜面数で、入れ替わったことを確かめる。何度流しても結果は同じ
+4. 次の毎時 0 分の集計で `userElementCache`（eBPI の順位）が新しい要素で作り直される
 
 デプロイから入れ替えまでの間に週 1 回の cron が動くと、新しい版で少しずつ解析を始めるが、入れ替え後は全譜面が新しい版になるので問題ない。
 

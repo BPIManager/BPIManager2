@@ -1,6 +1,7 @@
 import type { ElementId } from "@bpim/chart-detect";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS, isSongElement } from "@/constants/iidx/songElements";
+import { cachedLoad } from "@/lib/cache/cachedLoad";
 import { allSongsRepo } from "@/lib/db/domains/allSongs";
 import { chartElementsRepo } from "@/lib/db/domains/chartElements";
 import type { SongElements } from "@/types/songs/songElements";
@@ -19,27 +20,15 @@ export type ElementValues = Partial<Record<ElementId, ElementValue>>;
 /** 曲名と難易度から、その譜面の要素を引く。songs と allSongs は songId が違うため */
 export type ElementProfiles = Map<string, ElementValues>;
 
-const TTL_MS = 10 * 60 * 1000;
-
-let cache: { data: Promise<ElementProfiles>; at: number } | null = null;
-
 export const chartKey = (s: { title: string; difficulty: string | null }) => `${s.title}___${s.difficulty}`;
 
+const cache = cachedLoad(load, 10 * 60 * 1000);
+
 /** 解析済みの全譜面の要素。行数が多く、変わるのも週に 1 度なのでプロセス内に持つ */
-export function getElementProfiles(): Promise<ElementProfiles> {
-  if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
-  const entry = { data: load(), at: Date.now() };
-  cache = entry;
-  entry.data.catch(() => {
-    if (cache === entry) cache = null;
-  });
-  return entry.data;
-}
+export const getElementProfiles = cache.get;
 
 /** テスト用 */
-export const clearElementProfiles = () => {
-  cache = null;
-};
+export const clearElementProfiles = cache.clear;
 
 async function load(): Promise<ElementProfiles> {
   const [songs, rows] = await Promise.all([allSongsRepo.getAllLevelMaster(), chartElementsRepo.getAllValues()]);

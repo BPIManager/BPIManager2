@@ -91,12 +91,12 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
     expect(patternWhere()).toEqual(["sp.pattern", "=", "3571462"]);
   });
 
-  it("topRatio の小さい順、同じなら z の大きい順に並べること", async () => {
+  it("topRatio の小さい順、同じなら EX スコアの差の見込みが大きい順に並べること", async () => {
     dbHolder.current = createDbSpy([]);
     await ticketsRepo.getTopSongsForTicket("1234567", "1P", "all", "user-1", "33", null);
     expect(callsFor(dbHolder.current.calls, "orderBy").map((c) => c.args)).toEqual([
       ["sp.topRatio", "asc"],
-      ["sp.z", "desc"],
+      ["sp.score", "desc"],
       ["sp.songId", "asc"],
     ]);
   });
@@ -107,15 +107,15 @@ describe("ticketsRepo.getTopSongsForTicket", () => {
     const orders = callsFor(dbHolder.current.calls, "orderBy").map((c) => c.args);
     expect(orders[0]![0]).not.toBe("sp.topRatio");
     expect(orders.slice(1)).toEqual([
-      ["sp.z", "desc"],
+      ["sp.score", "desc"],
       ["sp.songId", "asc"],
     ]);
     expect(result.items[0]!.focusElement).toBe("scratch");
   });
 
-  it("auto では要素を重視したかどうかを譜面ごとに返すこと", async () => {
+  it("main でも、重視する要素がない譜面は null を返すこと", async () => {
     dbHolder.current = createDbSpy([makeRow(1, 50), { ...makeRow(2, 40), usesFocus: 0 }]);
-    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "auto", "user-1", "33", null);
+    const result = await ticketsRepo.getTopSongsForTicket("1234567", "1P", "main", "user-1", "33", null);
     expect(callsFor(dbHolder.current.calls, "orderBy")[0]!.args[0]).not.toBe("sp.topRatio");
     expect(result.items.map((i) => i.focusElement)).toEqual(["scratch", null]);
   });

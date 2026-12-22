@@ -22,8 +22,6 @@ export interface PatternsPage {
 export interface PatternFocusOption {
   slot: number;
   element: ElementId;
-  /** 要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか */
-  margin: number;
 }
 
 /** 0 = 譜面全体、1〜3 = songPatternFocus の slot */
@@ -185,19 +183,19 @@ class SongPatternsRepository {
 
   /** 譜面で重視できる要素（slot の順） */
   async getFocusOptions(songId: number): Promise<PatternFocusOption[]> {
-    const rows = await db.selectFrom("songPatternFocus").select(["slot", "element", "margin"]).where("songId", "=", songId).orderBy("slot").execute();
-    return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId, margin: Number(r.margin) }));
+    const rows = await db.selectFrom("songPatternFocus").select(["slot", "element"]).where("songId", "=", songId).orderBy("slot").execute();
+    return rows.map((r) => ({ slot: Number(r.slot), element: r.element as ElementId }));
   }
 
-  /** 指定した並び（1P）それぞれの、譜面全体で見た topRatio と z */
-  async getStandings(songId: number, patterns: readonly string[]): Promise<Map<string, { topRatio: number; z: number }>> {
+  /** 指定した並び（1P）それぞれの、譜面全体で見た topRatio */
+  async getTopRatios(songId: number, patterns: readonly string[]): Promise<Map<string, number>> {
     const rows = await db
       .selectFrom("songPatterns")
-      .select(["pattern", "topRatio", "z"])
+      .select(["pattern", "topRatio"])
       .where("songId", "=", songId)
       .where("pattern", "in", [...patterns])
       .execute();
-    return new Map(rows.map((r) => [r.pattern, { topRatio: Number(r.topRatio), z: Number(r.z) }]));
+    return new Map(rows.map((r) => [r.pattern, Number(r.topRatio)]));
   }
 
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */

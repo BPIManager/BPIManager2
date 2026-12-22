@@ -5,7 +5,6 @@ import type { TicketFocus, TicketSide, TicketSongResult } from "@/types/tickets"
 import type { VoteType } from "@/types/db";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { patternForLookup } from "@/lib/tickets/songPatterns";
-import { FOCUS_MARGIN, LAYOUT_ELEMENTS } from "@/lib/tickets/patternFocus";
 
 const PAGE_SIZE = 10;
 
@@ -18,8 +17,8 @@ class TicketsRepository {
   // songPatterns・songs・scores・songPatternVotesを横断JOIN
   // した投票付きチケット候補一覧のため、直接クエリを維持する。
   /**
-   * チケットの並びが、普通の RANDOM と比べて珍しく良い譜面の順（topRatio の小さい順、同じなら z の大きい順）。
-   * focus が main なら譜面ごとにいちばん強い要素を重視した順位、auto ならそれが抜けている譜面だけその順位で並べる。
+   * チケットの並びが、普通の RANDOM と比べて珍しく良い譜面の順（topRatio の小さい順、同じなら EX スコアの差の見込みが大きい順）。
+   * focus が main なら、譜面ごとにいちばん強い要素を重視した順位で並べる。
    * 投票は 1P で見た並び（sp.pattern）に数えるので、曲ページの並び一覧の投票と同じものを指す
    */
   async getTopSongsForTicket(
@@ -43,13 +42,7 @@ class TicketsRepository {
       .where("userId", "=", userId)
       .where("version", "=", version);
 
-    // auto は譜面ごとに prefersFocus と同じ条件で、slot 1 の要素を重視するかを決める
-    const usesFocus =
-      focus === "main"
-        ? sql<number>`f.element IS NOT NULL`
-        : focus === "auto"
-          ? sql<number>`(f.element IN (${sql.join([...LAYOUT_ELEMENTS])}) AND f.margin >= ${FOCUS_MARGIN})`
-          : sql<number>`FALSE`;
+    const usesFocus = focus === "main" ? sql<number>`f.element IS NOT NULL` : sql<number>`FALSE`;
     const rank = sql<number>`CASE WHEN ${usesFocus} THEN COALESCE(sp.focusRank1, sp.patternRank) ELSE sp.patternRank END`;
     const ratio = sql<number>`CASE WHEN ${usesFocus} THEN COALESCE(sp.focusTopRatio1, sp.topRatio) ELSE sp.topRatio END`;
 
@@ -85,7 +78,7 @@ class TicketsRepository {
       ])
       .where("sp.pattern", "=", patternForLookup(ticket, side));
     const rows = await (focus === "all" ? query.orderBy("sp.topRatio", "asc") : query.orderBy(ratio, "asc"))
-      .orderBy("sp.z", "desc")
+      .orderBy("sp.score", "desc")
       .orderBy("sp.songId", "asc")
       .limit(PAGE_SIZE + 1)
       .offset(offset)

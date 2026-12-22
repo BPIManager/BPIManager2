@@ -3,7 +3,7 @@ import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { FILTER_PATTERNS } from "@/lib/tickets/playOptions";
-import { defaultSlot, filterOf, focusOf, num, otherFocusOptions, resolveFocus } from "./_shared";
+import { filterOf, focusOf, num, otherFocusOptions, resolveFocus } from "./_shared";
 import { type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function handleSongPatternsList(
   req: NextApiRequest,
@@ -53,7 +53,8 @@ export async function handleSongPatternsList(
       ...page,
       focusOptions: focusOptions.map(({ slot, element }) => ({ slot, element })),
       otherOptions,
-      defaultFocus: String(defaultSlot(focusOptions)),
+      // 公開 API の呼び出し元のために残している値。既定はいつも譜面全体
+      defaultFocus: "0",
     }),
     targetUserId: "",
     viewerId,

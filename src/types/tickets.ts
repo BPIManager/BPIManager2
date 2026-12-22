@@ -10,10 +10,9 @@ export interface TicketItem {
 export type TicketSide = "1P" | "2P";
 
 /**
- * 並びの良し悪しの測り方。main = 譜面ごとにいちばん強い要素を重視する、all = 譜面全体を同じ重さで見る、
- * auto = 譜面ごとに、いちばん強い要素が抜けていれば main、そうでなければ all（patternFocus の prefersFocus）
+ * 並びの良し悪しの測り方。all = 譜面全体を同じ重さで見る（実際の出来にいちばん合う）、main = 譜面ごとにいちばん強い要素を重視する
  */
-export type TicketFocus = "auto" | "main" | "all";
+export type TicketFocus = "main" | "all";
 
 export interface TicketSongResult {
   songId: number;
@@ -23,7 +22,7 @@ export interface TicketSongResult {
   notes: number;
   bpm: string;
   textage: string | null;
-  /** 押しやすさの点。同じ譜面の中で並びを比べる値で、譜面どうしは比べられない */
+  /** 平均的な RANDOM の並びと比べた、EX スコアの差の見込み（譜面全体で見たもの） */
   patternScore: number;
   /** 5040 通り中の順位（1 が最良） */
   patternRank: number;
@@ -31,7 +30,7 @@ export interface TicketSongResult {
   topRatio: number;
   /** 5040 通りの平均から何標準偏差良いか（譜面全体で見たもの） */
   z: number;
-  /** 順位を付けるときに重視した要素。譜面全体で見たとき（auto で全体を選んだときを含む）は null */
+  /** 順位を付けるときに重視した要素。譜面全体で見たときは null */
   focusElement: ElementId | null;
   exScore: number | null;
   bpi: number | null;

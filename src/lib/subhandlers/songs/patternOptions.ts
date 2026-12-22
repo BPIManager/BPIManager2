@@ -1,8 +1,10 @@
 import type { NextApiRequest } from "next";
 import { songOptionVotesRepo } from "@/lib/db/domains/songOptionVotes";
 import { songPatternsRepo } from "@/lib/db/domains/songPatterns";
+import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { evaluatePlayOptions, OPTION_PATTERNS } from "@/lib/tickets/playOptions";
+import { recommendedSRandomTier } from "@/lib/tickets/sRandom";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import type { HandlerResult } from "@/types/api";
@@ -15,8 +17,8 @@ export async function handleSongPlayOptions(req: NextApiRequest): Promise<Handle
   if (songId === null) return err(400, "Invalid songId");
   try {
     const viewerId = (await resolveOptionalUid(req)) ?? null;
-    const [standings, votes] = await Promise.all([songPatternsRepo.getStandings(songId, OPTION_PATTERNS), songOptionVotesRepo.getCounts(songId, viewerId)]);
-    const evaluated = evaluatePlayOptions(standings);
+    const [ratios, song, votes] = await Promise.all([songPatternsRepo.getTopRatios(songId, OPTION_PATTERNS), songMasterRepo.getTitleDifficultyLevel(songId), songOptionVotesRepo.getCounts(songId, viewerId)]);
+    const evaluated = evaluatePlayOptions(ratios, song ? recommendedSRandomTier(song) : null);
     if (!evaluated) return ok(null);
     const withVotes = (side: PlaySideKey) => ({
       ...evaluated[side],

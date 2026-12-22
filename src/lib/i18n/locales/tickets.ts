@@ -35,12 +35,6 @@ export const ticketsTranslations = {
     "zh-TW": "重視：",
     ko: "중시:",
   },
-  "tickets.focusAuto": {
-    ja: "譜面ごとに選ぶ",
-    en: "Per chart",
-    "zh-TW": "依譜面選擇",
-    ko: "채보별로 선택",
-  },
   "tickets.focusMain": {
     ja: "いちばん強い要素",
     en: "Strongest element",
@@ -66,10 +60,10 @@ export const ticketsTranslations = {
     ko: "중시",
   },
   "tickets.feature.focusDesc": {
-    ja: "「いちばん強い要素」では、譜面ごとにいちばん強い要素（皿・トリルなど）の所を、ほかの所の 4 倍の重さで見て順位を付けます。曲名の横に、重視した要素を出します。「譜面全体」では、どの所も同じ重さで見ます。「譜面ごとに選ぶ」では、いちばん強い要素がほかの要素より抜けて強い譜面（AIR RAID のトリルなど）はその要素を重視し、要素がまんべんなく強い譜面は譜面全体で見ます。",
-    en: "\"Strongest element\" ranks layouts by weighting the part of each chart with its strongest element (scratch, trills, etc.) four times as much as the rest; the element is shown next to the rank. \"Whole chart\" weighs every part equally. \"Per chart\" focuses on the strongest element only when it clearly stands out (like the trills of AIR RAID), and uses the whole chart when the chart is strong in many elements.",
-    "zh-TW": "「最強的要素」會把每個譜面中最強要素（皿、交互等）的部分以其他部分 4 倍的比重來排名，並在名次旁顯示該要素。「整個譜面」則以相同比重看待所有部分。「依譜面選擇」只在最強要素明顯突出的譜面（如 AIR RAID 的交互）重視該要素，各要素都強的譜面則看整個譜面。",
-    ko: "'가장 강한 요소'는 채보마다 가장 강한 요소(스크래치・트릴 등) 부분을 다른 부분의 4배 비중으로 보고 순위를 매기며, 순위 옆에 그 요소를 표시합니다. '채보 전체'는 모든 부분을 같은 비중으로 봅니다. '채보별로 선택'은 가장 강한 요소가 두드러지는 채보(AIR RAID의 트릴 등)에서만 그 요소를 중시하고, 여러 요소가 고르게 강한 채보는 채보 전체로 봅니다.",
+    ja: "「譜面全体」では、どの所も同じ重さで見ます。「いちばん強い要素」では、譜面ごとにいちばん強い要素（皿・トリルなど）の所を、ほかの所の 4 倍の重さで見て順位を付け、曲名の横に重視した要素を出します。",
+    en: "\"Whole chart\" weighs every part equally. \"Strongest element\" ranks layouts by weighting the part of each chart with its strongest element (scratch, trills, etc.) four times as much as the rest, and shows the element next to the rank.",
+    "zh-TW": "「整個譜面」以相同比重看待所有部分。「最強的要素」會把每個譜面中最強要素（皿、交互等）的部分以其他部分 4 倍的比重來排名，並在名次旁顯示該要素。",
+    ko: "'채보 전체'는 모든 부분을 같은 비중으로 봅니다. '가장 강한 요소'는 채보마다 가장 강한 요소(스크래치・트릴 등) 부분을 다른 부분의 4배 비중으로 보고 순위를 매기며, 순위 옆에 그 요소를 표시합니다.",
   },
   "tickets.searchBtn": {
     ja: "当たり譜面を探す",
@@ -258,16 +252,16 @@ export const ticketsTranslations = {
     ko: "2P는 턴테이블이 오른쪽에 있어 손의 담당이 1P의 좌우 반전이 됩니다. 따라서 2P에서 쓰는 티켓은 배열을 좌우 반전한 1P 배치로 측정합니다. 플레이 사이드를 선택한 뒤 검색해 주세요.",
   },
   "tickets.feature.pointLabel": {
-    ja: "押しやすさの点",
-    en: "Playability Score",
-    "zh-TW": "易按分數",
-    ko: "누르기 쉬움 점수",
+    ja: "並びの点",
+    en: "Layout Score",
+    "zh-TW": "排列分數",
+    ko: "배열 점수",
   },
   "tickets.feature.pointDesc": {
-    ja: "譜面の押す瞬間ごとに、左右の手の交互や、両手にきれいに割れる同時押しを加点し、同じ手の連続、無理押し、皿の近くで皿の手に来る鍵盤を減点して合計します。点そのものは同じ譜面の中で並びを比べるための値なので、ここでは上位 % と順位で示しています。",
-    en: "For every press in the chart, alternating hands and chords that split evenly across both hands add points, while repeating the same hand, awkward chords, and keys landing on the turntable hand near scratches subtract points. The raw score only compares arrangements within one chart, so this page shows the top % and rank instead.",
-    "zh-TW": "對譜面中的每次按鍵，左右手交替、雙手平均分開的同時押會加分；同一隻手連續、無理押、轉盤附近落在轉盤手的鍵盤會減分，最後加總。分數本身只用於比較同一譜面內的排列，因此此處以前 % 與名次表示。",
-    ko: "채보의 누르는 순간마다 좌우 손의 교대나 양손으로 깔끔하게 나뉘는 동시치기는 가점, 같은 손의 연속, 무리치기, 스크래치 근처에서 스크래치 손에 오는 건반은 감점하여 합산합니다. 점수 자체는 같은 채보 안에서 배열을 비교하기 위한 값이므로, 여기서는 상위 %와 순위로 표시합니다.",
+    ja: "並びによって EX スコアがどれだけ変わるかの見込みです。速い所で同じ手が続くこと、皿・BSS の近くで皿の手に鍵盤が来ること、CN を押さえている手に鍵盤が来ること、6 と 7 の交互を減点し、同時押しが片手にまとまることを加点します。重みは、RANDOM で遊んだプレーの判定から求めています。",
+    en: "An estimate of how much the layout changes your EX score. Points are lost when the same hand keeps going in fast passages, when keys land on the turntable hand near a scratch or BSS, when keys land on a hand holding a CN, and when 6 and 7 alternate; chords that fit in one hand gain points. The weights come from the judgements of actual RANDOM plays.",
+    "zh-TW": "估計排列會讓 EX 分數改變多少。快速段落中同一隻手連續、轉盤或 BSS 附近有鍵盤落在轉盤手、按住 CN 的手又要按其他鍵盤、6 與 7 交互時減分；同時押集中在單手時加分。權重由實際以 RANDOM 遊玩的判定求得。",
+    ko: "배열에 따라 EX 스코어가 얼마나 달라지는지의 예상치입니다. 빠른 구간에서 같은 손이 이어질 때, 스크래치・BSS 근처에서 스크래치 손에 건반이 올 때, CN을 누르고 있는 손에 건반이 올 때, 6과 7이 번갈아 나올 때 감점하고, 동시치기가 한 손에 모이면 가점합니다. 가중치는 실제 RANDOM 플레이의 판정에서 구했습니다.",
   },
   "tickets.feature.methodLink": {
     ja: "計算方法の詳しい説明（GitHub）",

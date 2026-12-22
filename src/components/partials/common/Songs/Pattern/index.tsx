@@ -92,7 +92,7 @@ function PatternTab({
   const filter = filterProp ?? ownFilter;
   const setFilter = onFilterChange ?? setOwnFilter;
   // 選ぶまでは譜面ごとの既定（いちばん強い要素が抜けていればその要素、そうでなければ全体）
-  const [picked, setFocus] = useState<PatternFocus | null>(null);
+  const [focus, setFocus] = useState<PatternFocus>("0");
   // 閉じる動きの間も中身を残すため、開いているかは別に持つ
   const [chart, setChart] = useState<ChartTarget | null>(null);
   const [isChartOpen, setIsChartOpen] = useState(false);
@@ -101,14 +101,12 @@ function PatternTab({
     allItems,
     focusOptions,
     otherOptions,
-    defaultFocus,
     isLoading,
     hasMore,
     loadMore,
     vote,
     deleteVote,
-  } = useSongPatterns(songId, fbUser ?? null, sortBy, picked, filter);
-  const focus: PatternFocus = picked ?? defaultFocus;
+  } = useSongPatterns(songId, fbUser ?? null, sortBy, focus, filter);
 
   const [ticketInput, setTicketInput] = useState("");
   const searchResult = usePatternSearch(
@@ -117,11 +115,11 @@ function PatternTab({
     focus,
   );
   const focusChoices = [
+    { value: "0" as const, label: t("songDetail.pattern.whole") },
     ...focusOptions.map((o) => ({
       value: String(o.slot) as PatternFocus,
       label: ELEMENT_LABELS[o.element],
     })),
-    { value: "0" as const, label: t("songDetail.pattern.whole") },
   ];
   // 譜面を開いたときに枠で囲む要素（全体のときは譜面の主な要素のまま）
   const focusElement: ElementId | undefined =

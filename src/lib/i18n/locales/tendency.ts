@@ -65,7 +65,7 @@ export const tendencyTranslations = {
   "tendency.guide.s3.title": { ja: "未プレーの曲", en: "Unplayed songs", "zh-TW": "未遊玩的樂曲", ko: "미플레이 곡" },
   "tendency.guide.s3.p": { ja: "ほかの☆12の曲のスコアから予測したBPIで補います。", en: "They are filled in with a BPI predicted from your scores on other ☆12 songs.", "zh-TW": "以其他 ☆12 樂曲分數預測的 BPI 補上。", ko: "다른 ☆12 곡의 점수로 예측한 BPI로 보완합니다." },
   "tendency.guide.s4.title": { ja: "得意・苦手との関係", en: "Relation to strong and weak", "zh-TW": "與擅長・不擅長的關係", ko: "자신 있음·약함과의 관계" },
-  "tendency.guide.s4.p": { ja: "得意・苦手は、その要素のプレー済みの曲のBPIをeBPIと同じ重みで平均し、☆12全体の平均と比べて決めます。", en: "Strong and weak are decided by averaging the BPI of your played songs for that element with the same weights as eBPI, then comparing with the ☆12 average.", "zh-TW": "擅長・不擅長是將該要素已遊玩樂曲的 BPI 以與 eBPI 相同的權重平均後，與 ☆12 整體平均比較而得。", ko: "자신 있음·약함은 그 요소의 플레이한 곡의 BPI를 eBPI와 같은 가중치로 평균 내어 ☆12 전체 평균과 비교해 정합니다." },
+  "tendency.guide.s4.p": { ja: "得意・苦手は、プレー済みの曲のBPIからその曲の全プレーヤーの平均を引き、その要素の曲をeBPIと同じ重みで平均して、☆12全体の平均と比べて決めます。", en: "Strong and weak are decided by subtracting each song's average BPI across all players from your BPI on the songs you've played, averaging the songs for that element with the same weights as eBPI, then comparing with the ☆12 average.", "zh-TW": "擅長・不擅長是將已遊玩樂曲的 BPI 減去該曲全體玩家的平均，再以與 eBPI 相同的權重平均該要素的樂曲，與 ☆12 整體平均比較而得。", ko: "자신 있음·약함은 플레이한 곡의 BPI에서 그 곡의 전체 플레이어 평균을 뺀 뒤, 그 요소의 곡을 eBPI와 같은 가중치로 평균 내어 ☆12 전체 평균과 비교해 정합니다." },
   "tendency.picker.title": { ja: "傾向を選ぶ", en: "Choose a tendency", "zh-TW": "選擇傾向", ko: "경향 선택" },
   "tendency.picker.desc": { ja: "表示する譜面の傾向を選びます", en: "Choose which chart tendency to show", "zh-TW": "選擇要顯示的譜面傾向", ko: "표시할 채보 경향을 선택합니다" },
   "tendency.import.added": { ja: "目標に追加しました", en: "Added to goals", "zh-TW": "已加入目標", ko: "목표에 추가했습니다" },

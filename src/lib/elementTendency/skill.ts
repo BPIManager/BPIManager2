@@ -40,16 +40,17 @@ const MIN_SPREAD = 0.4;
 
 const varianceOf = (s: SkillSong) => s.residualVar ?? NEW_BPI_RESIDUAL_RMSE ** 2;
 
-/** 列ごとに、平均 0・標準偏差 1 にそろえる */
-export function standardize(rows: Map<number, number[]>): SkillFeatures {
+/** 列ごとに、平均 0・標準偏差 1 にそろえる。値のない所（null）は平均とみなす */
+export function standardize(rows: Map<number, (number | null)[]>): SkillFeatures {
   const list = [...rows.values()];
   const width = list[0]?.length ?? 0;
   const stats = Array.from({ length: width }, (_, k) => {
-    const mean = list.reduce((sum, r) => sum + r[k], 0) / list.length;
-    const sd = Math.sqrt(list.reduce((sum, r) => sum + (r[k] - mean) ** 2, 0) / list.length);
+    const known = list.flatMap((r) => r[k] ?? []);
+    const mean = known.reduce((sum, v) => sum + v, 0) / known.length;
+    const sd = Math.sqrt(known.reduce((sum, v) => sum + (v - mean) ** 2, 0) / known.length);
     return { mean, sd };
   });
-  return new Map([...rows].map(([id, r]) => [id, r.map((x, k) => (stats[k].sd > 0 ? (x - stats[k].mean) / stats[k].sd : 0))]));
+  return new Map([...rows].map(([id, r]) => [id, r.map((x, k) => (x !== null && stats[k].sd > 0 ? (x - stats[k].mean) / stats[k].sd : 0))]));
 }
 
 /** 対称正定値の連立一次方程式 Ax = b を解く（ガウスの消去法） */
