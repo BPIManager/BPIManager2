@@ -86,7 +86,7 @@ function SongTab({
               <SongTabSkeleton />
             ) : (
               <SongTendencyView
-                songId={songId}
+                song={song}
                 level={level}
                 elements={elements}
                 prediction={prediction}

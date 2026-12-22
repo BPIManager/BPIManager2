@@ -58,6 +58,32 @@ const q = (userId: string) => ({
   difficulties: [],
 });
 
+describe("handleStatsTotalBpiHistory の過去最高", () => {
+  const day = (d: string, exScore: number) => ({ ...log(exScore), logId: exScore, batchId: d, lastPlayed: new Date(`${d}T12:00:00Z`) });
+  const totals = async (userId: string, levels: number[]) => {
+    const res = await handleStatsTotalBpiHistory({ ...q(userId), levels }, req);
+    if (!res.ok) throw new Error("unexpected");
+    return (res.body as { totalBpi: number }[]).map((d) => d.totalBpi);
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getSongMasterWithDefMock.mockResolvedValue(master);
+    getScoreHistoryMock.mockResolvedValue([day("2026-11-01", 1500), day("2026-11-02", 1600)]);
+    getTotalBpiLogsInRangeMock.mockResolvedValue([{ createdAt: new Date("2026-11-02T12:00:00Z"), totalBpi: 40 }]);
+    calculateTotalBPIMock.mockImplementation((obs: { exScore: number }[]) => (obs.some((o) => o.exScore === 1600) ? 20 : 30));
+  });
+
+  it("☆12・全難易度では、計算し直した値も記録した値も下回らない", async () => {
+    expect(await totals("best-12", [12])).toEqual([30, 40]);
+  });
+
+  it("ほかの絞り込みでは、記録（☆12 の値）を使わず、都度計算した値をそのまま出す", async () => {
+    expect(await totals("best-all", [11, 12])).toEqual([30, 20]);
+    expect(getTotalBpiLogsInRangeMock).not.toHaveBeenCalled();
+  });
+});
+
 describe("handleStatsTotalBpiHistory のキャッシュ", () => {
   beforeEach(() => {
     vi.clearAllMocks();

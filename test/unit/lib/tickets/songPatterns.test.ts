@@ -62,6 +62,9 @@ describe("rankChartPatterns", () => {
     expect(result.rows).toHaveLength(5040);
     expect(new Set(result.rows.map((r) => r.pattern)).size).toBe(5040);
     expect(result.rows.every((r) => r.songId === 7)).toBe(true);
+    // 正規・MIRROR・R-RANDOM 12 通りの、点の内訳
+    expect(result.breakdowns).toHaveLength(14);
+    expect(result.breakdowns.every((r) => r.songId === 7)).toBe(true);
 
     // 点は、5040 通りの平均からの差
     expect(result.rows.reduce((sum, r) => sum + r.score, 0) / 5040).toBeCloseTo(0, 9);

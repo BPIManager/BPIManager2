@@ -115,7 +115,7 @@ function Prediction({
 }
 
 interface SongTendencyViewProps {
-  songId: number;
+  song: { songId: number; title: string; difficulty: string };
   level: number;
   elements: SongElement[];
   prediction?: PredictedScoreResponse;
@@ -134,7 +134,7 @@ interface SongTendencyViewProps {
 
 /** 予想スコアと、譜面の要素の傾向 */
 function SongTendencyView({
-  songId,
+  song,
   level,
   elements,
   prediction,
@@ -174,6 +174,7 @@ function SongTendencyView({
         >
           <PlayOptionBars
             options={playOptions}
+            song={song}
             onVote={onVoteOption}
             onSelect={onSelectOption}
           />
@@ -186,7 +187,7 @@ function SongTendencyView({
         {elements.length === 0 ? (
           <Note>{t("songDetail.elements.notAnalyzed")}</Note>
         ) : (
-          <ElementBars elements={elements} songId={songId} onOpen={onOpen} />
+          <ElementBars elements={elements} songId={song.songId} onOpen={onOpen} />
         )}
       </Section>
     </Flex>

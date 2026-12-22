@@ -11,13 +11,22 @@ export interface TotalBpiStats {
   totalInArea: number | null;
 }
 
+/**
+ * 総合BPIを取得する。
+ *
+ * @param asOf - この日までのスコアで計算する（省略時は現在）
+ * @param filter - 母数にするレベル・難易度（省略時は☆12・全難易度）
+ */
 export const useTotalBpiStats = (
   userId: string | undefined,
   version: string,
   asOf?: string,
+  filter?: { levels: string[]; difficulties: string[] },
 ) => {
   const params = new URLSearchParams({ version });
   if (asOf) params.set("asOf", asOf);
+  filter?.levels.forEach((l) => params.append("level", l));
+  filter?.difficulties.forEach((d) => params.append("difficulty", d));
 
   const url =
     userId && version

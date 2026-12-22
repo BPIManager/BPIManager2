@@ -188,6 +188,7 @@ export default function ResponsiveSheet({
             tall && "h-[85svh]",
             stacked && "z-1012",
           )}
+          overlayClassName={stacked ? "z-1010" : undefined}
         >
           {header}
           {body}

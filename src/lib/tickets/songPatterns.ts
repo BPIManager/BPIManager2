@@ -1,6 +1,7 @@
 import { parseChart, type Chart, type Difficulty } from "@bpim/textage";
 import { extractPresses, rankPatterns, type Ranking } from "@bpim/lane-ticket";
 import type { ElementId } from "@bpim/chart-detect";
+import { optionBreakdowns, type OptionBreakdownRow } from "./optionBreakdowns";
 import { FOCUS_SLOTS, patternFocuses } from "./patternFocus";
 
 /** songPatterns の 1 行。1P の並びとしての点・順位（2P は並びを左右逆にした行を引く） */
@@ -31,14 +32,14 @@ export interface SongPatternFocusRow {
 }
 
 export type RankedChart =
-  | { ok: true; rows: SongPatternRow[]; focus: SongPatternFocusRow[] }
+  | { ok: true; rows: SongPatternRow[]; focus: SongPatternFocusRow[]; breakdowns: OptionBreakdownRow[] }
   | { ok: false; reason: string };
 
 const DIFFICULTIES: readonly Difficulty[] = ["BEGINNER", "NORMAL", "HYPER", "ANOTHER", "LEGGENDARIA"];
 
 /**
  * textage の譜面ページから、5040 通りの並びすべての点と順位を作る。譜面全体で見た順位と、
- * 譜面の主な要素（最大 3 つ）それぞれを重視した順位を作る。
+ * 譜面の主な要素（最大 3 つ）それぞれを重視した順位、オプションで決まる並びの点の内訳を作る。
  * ノーツ数が楽曲マスタと合わない譜面（別の譜面を読んでいる恐れがある）は行を作らない
  */
 export function rankChartPatterns(
@@ -70,6 +71,7 @@ export function rankChartPatterns(
       focusTopRatio3: slot(2, p.pattern)?.topRatio ?? null,
     })),
     focus: focuses.slice(0, FOCUS_SLOTS).map((f, i) => ({ songId: song.songId, slot: i + 1, element: f.element, margin: f.margin })),
+    breakdowns: optionBreakdowns(song.songId, presses),
   };
 }
 

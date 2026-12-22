@@ -151,6 +151,7 @@
 - `/api/v2/songs/master` (pages/api/v2/songs/master.ts) → lib/subhandlers/songs{handleAllSongsMaster} ← —
 - `/api/v2/songs/notes/recent` (pages/api/v2/songs/notes/recent.ts) → lib/subhandlers/songs{handleRecentSongNotes} ← `hooks/songs/useRecentNotes.ts`
 - `/api/v2/songs/practice` (pages/api/v2/songs/practice.ts) → lib/subhandlers/songs{handlePracticeSongs} ← `hooks/songs/usePracticeSongs.ts`
+- `/api/v2/songs/recommended-options` (pages/api/v2/songs/recommended-options.ts) → lib/subhandlers/songs{handleRecommendedOptions} ← `hooks/songs/useRecommendedOptions.ts`
 - `/api/v2/songs/search` (pages/api/v2/songs/search.ts) → lib/subhandlers/songs{handleSongSearch} ← `hooks/songs/useSongSearch.ts`
 - `/api/v2/supporters` (pages/api/v2/supporters.ts) → lib/subhandlers/site{handleSupporters} ← `hooks/users/useSupporters.ts`
 - `/api/v2/token` (pages/api/v2/token.ts) → lib/subhandlers/auth{handleTokenExchange} ← —
@@ -725,6 +726,9 @@
     - `.noteExists` ← `lib/subhandlers/songs/noteDetail.ts`, `lib/subhandlers/songs/noteUpvote.ts`
     - `.removeUpvote` ← `lib/subhandlers/songs/noteUpvote.ts`
     - `.updateNote` ← `lib/subhandlers/songs/noteDetail.ts`
+- `lib/db/domains/songOptionBreakdowns/index.ts`
+  - `songOptionBreakdownsRepo`
+    - `.getAll` ← `lib/tickets/recommendedSongs.ts`
 - `lib/db/domains/songOptionVotes/index.ts`
   - `songOptionVotesRepo`
     - `.deleteVote` ← `lib/subhandlers/songs/patternOptionVote.ts`
@@ -736,7 +740,8 @@
     - `.getFocusOptions` ← `lib/subhandlers/songs/patternSearch.ts`, `lib/subhandlers/songs/patterns.ts`
     - `.getPatterns` ← `lib/subhandlers/songs/patterns.ts`
     - `.getPatternsByRanking` ← `lib/subhandlers/songs/patterns.ts`
-    - `.getStandings` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.getRatiosOfAllSongs` ← `lib/tickets/recommendedSongs.ts`
+    - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`
     - `.searchPattern` ← `lib/subhandlers/songs/patternSearch.ts`
     - `.vote` ← `lib/subhandlers/songs/patternVote.ts`
 - `lib/db/domains/songPatterns/rebuild.ts`

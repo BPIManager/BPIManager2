@@ -96,6 +96,12 @@ export const navTranslations = {
     "zh-TW": "隨機軌道票券",
     ko: "랜덤 레인 티켓",
   },
+  "nav.recommendedOptions": {
+    ja: "楽曲別推奨オプション",
+    en: "Recommended Options",
+    "zh-TW": "各曲推薦選項",
+    ko: "곡별 추천 옵션",
+  },
   "nav.apiRef": {
     ja: "APIリファレンス",
     en: "API Reference",

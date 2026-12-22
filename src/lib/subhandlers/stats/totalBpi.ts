@@ -1,7 +1,7 @@
 import type { IIDXVersion } from "@/types/iidx/version";
 import { resolveAsOfTime } from "@/lib/dayjs";
 import { BpiCalculator } from "@/lib/bpi";
-import { computeCanonicalTotalBpi } from "@/lib/bpi/canonicalTotalBpi";
+import { computeTotalBpiOf } from "@/lib/bpi/canonicalTotalBpi";
 import { scoreDetailRepo } from "@/lib/db/domains/scores/detail";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { usersRepo } from "@/lib/db/domains/users";
@@ -10,29 +10,34 @@ import { getUserAreaRank } from "@/lib/arena/prefectureRankings";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { ok } from "@/middlewares/api/apiResult";
 import type { HandlerResult } from "@/types/api";
-import type { TotalBpiQuery } from "./_shared";
+import { inScope, isRecordedScope, type TotalBpiQuery } from "./_shared";
 
 export async function handleStatsTotalBpi(
   q: TotalBpiQuery,
 ): Promise<HandlerResult<unknown>> {
   const targetTime = resolveAsOfTime(q.asOf);
+  const scope =
+    q.level.length === 0 && q.difficulty.length === 0
+      ? { levels: [12], difficulties: [] }
+      : { levels: q.level, difficulties: q.difficulty };
+  const isRecorded = isRecordedScope(scope.levels, scope.difficulties);
 
-  const [scores, songMaster, user] = await Promise.all([
+  const [scores, songMaster, user, previousBest] = await Promise.all([
     scoreDetailRepo.getScoresWithDetails(q.userId, q.version, {
       targetTime,
       onlyLastPlayedInRange: { start: new Date(0), end: targetTime },
     }),
     songMasterRepo.getSongMasterWithDef(undefined, q.version as IIDXVersion),
     usersRepo.getIidxId(q.userId),
+    // 再推定で同じ時点の再計算値が記録より低く出うるため、その時点までの記録済み最高値を下限にする。
+    // 記録は☆12・全難易度の値なので、ほかの絞り込みでは都度計算した値をそのまま返す
+    isRecorded
+      ? userStatusLogsReadRepo.findMaxTotalBpiAsOf(q.userId, q.version, targetTime)
+      : null,
   ]);
 
-  const level12Master = songMaster.filter((s) => s.difficultyLevel === 12);
-  const totalCount = level12Master.length;
-  const level12Scores = scores.filter((s) => Number(s.difficultyLevel) === 12);
-  const freshTotalBpi = computeCanonicalTotalBpi(scores, songMaster);
-  // モデル再推定等で同じ時点の再計算値が過去の記録より低く出うるため、asOf 指定時を含め、その時点までの記録済み最高値を下限にする。
-   // monthly-review の buildBpiTimeline と同じ理由。
-  const previousBest = await userStatusLogsReadRepo.findMaxTotalBpiAsOf(q.userId, q.version, targetTime,);
+  const scopedMaster = songMaster.filter((s) => inScope(s, scope));
+  const freshTotalBpi = computeTotalBpiOf(scores, scopedMaster);
   const totalBpi = BpiCalculator.ratchetTotalBpi(previousBest, freshTotalBpi);
   const estimatedRank = BpiCalculator.estimateRank(totalBpi);
   const areaRank =
@@ -41,8 +46,8 @@ export async function handleStatsTotalBpi(
   return ok({
     totalBpi,
     estimatedRank,
-    playedCount: level12Scores.length,
-    totalCount,
+    playedCount: scores.filter((s) => inScope(s, scope)).length,
+    totalCount: scopedMaster.length,
     area: areaRank?.area ?? null,
     areaRank: areaRank?.areaRank ?? null,
     totalInArea: areaRank?.totalInArea ?? null,

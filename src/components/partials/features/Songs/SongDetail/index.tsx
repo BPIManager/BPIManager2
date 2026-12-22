@@ -128,7 +128,7 @@ function SongDetailContent({ songId, activeTab }: SongDetailContentProps) {
             </TabsContent>
 
             <TabsContent value="pattern">
-              <PatternTab songId={songId} song={song} />
+              <PatternTab songId={songId} song={song} withPlayOptions />
             </TabsContent>
           </Tabs>
         </>

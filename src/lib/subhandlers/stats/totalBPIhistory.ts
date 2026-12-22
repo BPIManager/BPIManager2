@@ -9,7 +9,7 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { ok } from "@/middlewares/api/apiResult";
 import { MemoryCache } from "@/lib/cache/memoryCache";
 import { createEventLoopYielder } from "@/utils/common/eventLoop";
-import { groupByOf, DIFFICULTY_LABELS } from "./_shared";
+import { groupByOf, inScope, isRecordedScope, DIFFICULTY_LABELS } from "./_shared";
 import type { StatsQuery } from "@/types/stats/query";
 import type { HandlerResult } from "@/types/api";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
@@ -64,12 +64,15 @@ export async function handleStatsTotalBpiHistory(
   const [fullLogs, fullMaster, recordedLogs] = await Promise.all([
     statsSongTablesRepo.getScoreHistory(q.userId, q.version, [], []),
     songMasterRepo.getSongMasterWithDef(undefined, q.version as IIDXVersion),
-    userStatusLogsReadRepo.getTotalBpiLogsInRange(
-      q.userId,
-      q.version,
-      new Date(0),
-      new Date(),
-    ),
+    // 記録は☆12・全難易度の値なので、ほかの絞り込みでは使わない
+    isRecordedScope(q.levels, q.difficulties)
+      ? userStatusLogsReadRepo.getTotalBpiLogsInRange(
+          q.userId,
+          q.version,
+          new Date(0),
+          new Date(),
+        )
+      : [],
   ]);
 
   const cacheKey = [q.userId, q.version, [...q.levels].sort().join(","), [...q.difficulties].sort().join(","), groupBy].join("|");
@@ -98,13 +101,11 @@ async function buildTotalBpiHistory(
   recordedLogs: RecordedTotalBpiLogs,
 ) {
   const yieldToOthers = createEventLoopYielder();
-  const scopedMaster = fullMaster.filter(
-    (s) =>
-      (q.levels.length === 0 ||
-        (s.difficultyLevel != null && q.levels.includes(s.difficultyLevel))) &&
-      (q.difficulties.length === 0 ||
-        (s.difficulty != null && q.difficulties.includes(s.difficulty))),
-  );
+  // 過去最高を下回らないようにするのは、総合BPIとして記録している範囲だけ。ほかの絞り込みでは都度計算した値をそのまま出す
+  const isRecorded = isRecordedScope(q.levels, q.difficulties);
+  const advance = (best: number | null, fresh: number) =>
+    BpiCalculator.ratchetTotalBpi(isRecorded ? best : null, fresh);
+  const scopedMaster = fullMaster.filter((s) => inScope(s, q));
   const scopedSongIds = new Set(scopedMaster.map((s) => s.songId));
   const scopedLogs = fullLogs.filter(
     (log) => log.songId != null && scopedSongIds.has(log.songId),
@@ -199,10 +200,7 @@ async function buildTotalBpiHistory(
       }));
       freshTotalBpi = BpiCalculator.calculateTotalBPI(observations, scopedMaster);
       latentSkill = BpiCalculator.estimateLatentSkill(observations, scopedMaster);
-      bestTotalBpiSoFar = BpiCalculator.ratchetTotalBpi(
-        bestTotalBpiSoFar,
-        freshTotalBpi,
-      );
+      bestTotalBpiSoFar = advance(bestTotalBpiSoFar, freshTotalBpi);
       dayTotalBpi.set(subDateStr, bestTotalBpiSoFar);
       dayRawTotalBpi.set(subDateStr, freshTotalBpi);
       dayLatentSkill.set(subDateStr, latentSkill);
@@ -306,10 +304,7 @@ async function buildTotalBpiHistory(
         observations,
         scopedMaster,
       );
-      const newBestTotalBpi = BpiCalculator.ratchetTotalBpi(
-        prevBestTotalBpi,
-        freshTotalBpi,
-      );
+      const newBestTotalBpi = advance(prevBestTotalBpi, freshTotalBpi);
 
       if (log.songId != null && scopedSongIds.has(log.songId)) {
         const noBaseline = windowCoversFullHistory && isFirstScopedRowInWindow;

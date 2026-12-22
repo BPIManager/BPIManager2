@@ -41,7 +41,13 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
 
   const historicalVersion = compareVersion || version;
 
-  const { stats: currentStats, isLoading } = useTotalBpiStats(userId, version);
+  const filter = { levels, difficulties: diffs };
+  const { stats: currentStats, isLoading } = useTotalBpiStats(
+    userId,
+    version,
+    undefined,
+    filter,
+  );
   const { dates: activeDates, isLoading: isActiveDatesLoading } =
     useActiveDates(userId, historicalVersion);
 
@@ -57,6 +63,7 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
       compareDate ? userId : undefined,
       historicalVersion,
       compareDate,
+      filter,
     );
 
   const { history: ratchetHistory, isLoading: isRatchetHistoryLoading } =

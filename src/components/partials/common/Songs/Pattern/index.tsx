@@ -4,6 +4,7 @@ import useSWR from "swr";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { List, type ListImperativeAPI } from "react-window";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
+import PlayOptionsCard from "@/components/partials/common/Songs/PlayOptionsCard";
 import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer";
 import { useUser } from "@/contexts/users/UserContext";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
@@ -39,6 +40,8 @@ interface PatternTabProps {
   /** オプションで出る並びへの絞り込み。渡さなければこのタブの中で持つ */
   filter?: PatternFilter;
   onFilterChange?: (f: PatternFilter) => void;
+  /** 推奨オプションを一番上に出す。同じ画面の別の場所に出しているときは渡さない */
+  withPlayOptions?: boolean;
 }
 
 interface PatternSearchResponse {
@@ -81,6 +84,7 @@ function PatternTab({
   song,
   filter: filterProp,
   onFilterChange,
+  withPlayOptions = false,
 }: PatternTabProps) {
   const { t } = useTranslation();
   const { fbUser } = useUser();
@@ -174,10 +178,20 @@ function PatternTab({
 
   const handleInputChange = useCallback((v: string) => setTicketInput(v), []);
 
-  if (isLoading) return <PatternTabSkeleton />;
+  const optionsCard = withPlayOptions && (
+    <PlayOptionsCard songId={songId} song={song} onSelectFilter={setFilter} />
+  );
+  if (isLoading)
+    return (
+      <Flex direction="col" gap={3}>
+        {optionsCard}
+        <PatternTabSkeleton />
+      </Flex>
+    );
 
   return (
     <Flex direction="col" gap={3}>
+      {optionsCard}
       <Box asChild padX="md" padY="sm">
         <Notice tone="info" icon={null}>
           <p>
@@ -218,9 +232,11 @@ function PatternTab({
                 : undefined
             }
             actions={
-              <Box asChild ml="auto">
-                <PlaySideToggle />
-              </Box>
+              !withPlayOptions && (
+                <Box asChild ml="auto">
+                  <PlaySideToggle />
+                </Box>
+              )
             }
           />
         </DashCard>

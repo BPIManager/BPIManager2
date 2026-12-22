@@ -198,6 +198,11 @@ class SongPatternsRepository {
     return new Map(rows.map((r) => [r.pattern, Number(r.topRatio)]));
   }
 
+  /** 指定した並び（1P）の、全譜面の topRatio と、平均からの離れ方（標準偏差を 1 とする） */
+  async getRatiosOfAllSongs(patterns: readonly string[]) {
+    return await db.selectFrom("songPatterns").select(["songId", "pattern", "topRatio", "z"]).where("pattern", "in", [...patterns]).execute();
+  }
+
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */
   async searchPattern(
     songId: number,

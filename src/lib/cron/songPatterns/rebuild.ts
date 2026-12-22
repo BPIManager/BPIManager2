@@ -39,7 +39,7 @@ export async function rebuildSongPatterns(o: RebuildSongPatternsOptions): Promis
       result = { ok: false, reason: e instanceof Error ? e.message : String(e) };
     }
     if (result.ok) {
-      if (!o.dryRun) await songPatternsRebuildRepo.insertNext(result.rows, result.focus);
+      if (!o.dryRun) await songPatternsRebuildRepo.insertNext(result);
       ranked++;
     } else {
       skipped.push({ songId: s.songId, title: s.title, difficulty: s.difficulty, reason: result.reason });

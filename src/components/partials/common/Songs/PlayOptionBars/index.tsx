@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { ThumbsUp } from "lucide-react";
+import SRandomTable from "@/components/partials/common/Songs/SRandomTable";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import type {
@@ -13,6 +15,7 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import { Button } from "@/components/ui/button";
 import { FILTER_OF_OPTION } from "@/types/songs/playOptions";
 import { formatTopRatio } from "@/utils/songs/patternUtils";
@@ -41,107 +44,124 @@ function barOf(r: PlayOptionResult, tFormat: Format): { good: number; bad: numbe
 
 interface PlayOptionBarsProps {
   options: PlayOptionsBySide;
+  /** 見ている譜面。S-RANDOM 難易度表の中で目立たせる */
+  song?: { title: string; difficulty: string };
   /** 高評価を付ける（on）・取り消す。渡さなければ押せない */
   onVote?: (side: PlaySideKey, option: PlayOption, on: boolean) => void;
-  /** オプションを押したとき。渡さなければ押せない */
+  /** S-RANDOM 以外のオプションを押したとき。渡さなければ押せない */
   onSelect?: (option: PlayOption) => void;
 }
 
-/** オプションごとの、出る並びの良さ（左から）と悪さ（右から）と高評価。S-RANDOM と、それを除いて一番上のオプションを目立たせる */
-function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
-  const { tFormat } = useTranslation();
+/**
+ * オプションごとの、出る並びの良さ（左から）と悪さ（右から）と高評価。
+ * S-RANDOM と、それを除いて一番上のオプションを目立たせる。S-RANDOM を押すと難易度表を開く
+ */
+function PlayOptionBars({ options, song, onVote, onSelect }: PlayOptionBarsProps) {
+  const { t, tFormat } = useTranslation();
+  const [isTableOpen, setIsTableOpen] = useState(false);
   const [side] = usePlaySide();
   const { options: rows } = options[side];
   const best = rows.find((r) => r.option !== "S-RANDOM")?.option;
   return (
-    <Flex as="ul" direction="col">
-      {rows.map((r) => {
-        const isBest = r.option === best || r.option === "S-RANDOM";
-        const isSelectable = !!onSelect && !!FILTER_OF_OPTION[r.option];
-        const { good, bad, label } = barOf(r, tFormat);
-        return (
-          <Grid
-            as="li"
-            key={r.option}
-            cols="[1fr_2.5rem]"
-            align="center"
-            gap={2}
-            textStyle="body"
-          >
-            <Surface
-              as="button"
-              type="button"
-              disabled={!isSelectable}
-              onClick={() => onSelect?.(r.option)}
-              cols="[4.5rem_1fr_5.5rem]"
+    <>
+      <Flex as="ul" direction="col">
+        {rows.map((r) => {
+          const isBest = r.option === best || r.option === "S-RANDOM";
+          const isSRandom = r.option === "S-RANDOM";
+          const isSelectable = isSRandom || (!!onSelect && !!FILTER_OF_OPTION[r.option]);
+          const { good, bad, label } = barOf(r, tFormat);
+          return (
+            <Grid
+              as="li"
+              key={r.option}
+              cols="[1fr_2.5rem]"
               align="center"
               gap={2}
-              padY="xs"
-              textAlign="left"
-              variant="ghost"
-              interactive={isSelectable}
-              display="grid"
+              textStyle="body"
             >
-              <Text
-                textStyle={isBest ? "strong" : undefined}
-                tone={isBest ? "default" : "muted"}
+              <Surface
+                as="button"
+                type="button"
+                disabled={!isSelectable}
+                onClick={() => (isSRandom ? setIsTableOpen(true) : onSelect?.(r.option))}
+                title={isSRandom ? t("sRandomTable.open") : undefined}
+                cols="[4.5rem_1fr_5.5rem]"
+                align="center"
+                gap={2}
+                padY="xs"
+                textAlign="left"
+                variant="ghost"
+                interactive={isSelectable}
+                display="grid"
               >
-                {r.option}
-              </Text>
-              {"tier" in r ? (
-                <Box as="span" />
-              ) : (
-                <Swatch
-                  as="span"
-                  paint="track"
-                  position="relative"
-                  h={2}
-                  overflow="hidden"
+                <Text
+                  textStyle={isBest ? "strong" : undefined}
+                  tone={isBest ? "default" : "muted"}
                 >
+                  {r.option}
+                </Text>
+                {"tier" in r ? (
+                  <Box as="span" />
+                ) : (
                   <Swatch
-                    position="absolute"
-                    insetY={0}
-                    left={0}
-                    style={{ width: `${good}%` }}
-                    paint="primary"
-                    shape="round"
-                    dim={isBest ? undefined : "strong"}
-                  />
-                  {bad > 0 && (
-                    <Surface
-                      as="span"
-                      variant="danger"
-                      shape="pill"
+                    as="span"
+                    paint="track"
+                    position="relative"
+                    h={2}
+                    overflow="hidden"
+                  >
+                    <Swatch
                       position="absolute"
                       insetY={0}
-                      right={0}
-                      style={{ width: `${bad}%` }}
+                      left={0}
+                      style={{ width: `${good}%` }}
+                      paint="primary"
+                      shape="round"
+                      dim={isBest ? undefined : "strong"}
                     />
-                  )}
-                </Swatch>
-              )}
-              <Text textAlign="right" numeric tone="default">
-                {label}
-              </Text>
-            </Surface>
-            <Box asChild tone={r.myVote ? "success" : "muted"}>
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                disabled={!onVote}
-                onClick={() => onVote?.(side, r.option, !r.myVote)}
-                aria-pressed={r.myVote ?? false}
-                aria-label={tFormat("songDetail.playOption.upvote", { option: r.option })}
-              >
-                <ThumbsUp aria-hidden />
-                <Text numeric>{r.upvotes ?? 0}</Text>
-              </Button>
-            </Box>
-          </Grid>
-        );
-      })}
-    </Flex>
+                    {bad > 0 && (
+                      <Surface
+                        as="span"
+                        variant="danger"
+                        shape="pill"
+                        position="absolute"
+                        insetY={0}
+                        right={0}
+                        style={{ width: `${bad}%` }}
+                      />
+                    )}
+                  </Swatch>
+                )}
+                {isSRandom ? (
+                  <TextLink as="span" variant="inline" justify="end">
+                    {label}
+                  </TextLink>
+                ) : (
+                  <Text textAlign="right" numeric tone="default">
+                    {label}
+                  </Text>
+                )}
+              </Surface>
+              <Box asChild tone={r.myVote ? "success" : "muted"}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="xs"
+                  disabled={!onVote}
+                  onClick={() => onVote?.(side, r.option, !r.myVote)}
+                  aria-pressed={r.myVote ?? false}
+                  aria-label={tFormat("songDetail.playOption.upvote", { option: r.option })}
+                >
+                  <ThumbsUp aria-hidden />
+                  <Text numeric>{r.upvotes ?? 0}</Text>
+                </Button>
+              </Box>
+            </Grid>
+          );
+        })}
+      </Flex>
+      <SRandomTable open={isTableOpen} onOpenChange={setIsTableOpen} current={song} />
+    </>
   );
 }
 

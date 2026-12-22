@@ -6,6 +6,26 @@ type MasterSong = IBpiBasicSongData & {
   difficultyLevel: number | null;
 };
 
+type UserScore = { songId: number | null; notes: number | string; exScore: number | string | null };
+
+/**
+ * 渡した楽曲だけを母数にした総合BPI（ラチェット適用前）。潜在スキルもその楽曲のスコアだけから推定する。
+ *
+ * @param scores - ユーザーの最新スコア（master に無い楽曲は無視される）
+ * @param master - 母数にする楽曲
+ */
+export function computeTotalBpiOf(scores: UserScore[], master: MasterSong[]): number {
+  const songIds = new Set(master.map((s) => s.songId));
+  const observations: IBpiScoreObservation[] = scores
+    .filter((s) => s.songId != null && songIds.has(s.songId) && s.exScore != null)
+    .map((s) => ({
+      songId: s.songId as number,
+      notes: Number(s.notes),
+      exScore: Number(s.exScore),
+    }));
+  return BpiCalculator.calculateTotalBPI(observations, master);
+}
+
 /**
  * 総合BPIの標準定義。☆12のスコアから潜在スキルを推定し、☆12全曲を母数に未プレイ曲を予測して集約する（ラチェット適用前）。
  * ☆11は母数のマスタに無く mu/sigma を引けないため、観測に含めても推定には寄与しない。
@@ -14,17 +34,8 @@ type MasterSong = IBpiBasicSongData & {
  * @param songMaster - 楽曲マスタ（レベルを問わず渡してよい。☆12のみを母数にする）
  */
 export function computeCanonicalTotalBpi(
-  scores: { songId: number | null; notes: number | string; exScore: number | string | null }[],
+  scores: UserScore[],
   songMaster: MasterSong[],
 ): number {
-  const level12Master = songMaster.filter((s) => s.difficultyLevel === 12);
-  const level12SongIds = new Set(level12Master.map((s) => s.songId));
-  const observations: IBpiScoreObservation[] = scores
-    .filter((s) => s.songId != null && level12SongIds.has(s.songId) && s.exScore != null)
-    .map((s) => ({
-      songId: s.songId as number,
-      notes: Number(s.notes),
-      exScore: Number(s.exScore),
-    }));
-  return BpiCalculator.calculateTotalBPI(observations, level12Master);
+  return computeTotalBpiOf(scores, songMaster.filter((s) => s.difficultyLevel === 12));
 }

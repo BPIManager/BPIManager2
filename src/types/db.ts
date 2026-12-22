@@ -37,6 +37,7 @@ export interface Database {
   songNoteUpvotes: SongNoteUpvotesTable;
   songPatterns: SongPatternsTable;
   songPatternFocus: SongPatternFocusTable;
+  songOptionBreakdowns: SongOptionBreakdownsTable;
   chartElements: ChartElementsTable;
   chartFeatures: ChartFeaturesTable;
   songPatternVotes: SongPatternVotesTable;
@@ -586,6 +587,19 @@ export interface SongPatternFocusTable {
   element: string;
   /** 要素の強さが、系統の違う要素でいちばん強いものをどれだけ上回るか */
   margin: number;
+}
+
+/** 正規・MIRROR・R-RANDOM の並びの、点の内訳（@bpim/lane-ticket の項目ごとの、RANDOM の平均的な並びとの EX スコアの差） */
+export interface SongOptionBreakdownsTable {
+  songId: number;
+  /** 1P の並び */
+  pattern: string;
+  handStreak: number;
+  sameHandChord: number;
+  scratchHand: number;
+  bssHand: number;
+  chargeHand: number;
+  trill67: number;
 }
 
 export type VoteType = "upvote" | "downvote";

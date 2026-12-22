@@ -16,6 +16,7 @@ import {
   Ticket,
   Clapperboard,
   Plug,
+  Shuffle,
   LucideIcon,
 } from "lucide-react";
 import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
@@ -78,6 +79,11 @@ export const getBetaMenuItems = (t: T) => [
     href: `/my/all/${latestVersion}`,
   },
   { label: t("nav.tickets"), icon: Ticket, href: "/tickets" },
+  {
+    label: t("nav.recommendedOptions"),
+    icon: Shuffle,
+    href: "/recommended-options",
+  },
   {
     label: t("nav.videoAnalysis"),
     icon: Clapperboard,

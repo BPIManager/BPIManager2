@@ -21,3 +21,4 @@ export * from "./patternVote";
 export * from "./patternOptions";
 export * from "./patternOptionVote";
 export * from "./practice";
+export * from "./recommendedOptions";
