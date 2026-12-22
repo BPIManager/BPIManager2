@@ -2,10 +2,7 @@ import type { NextApiRequest } from "next";
 import crypto from "crypto";
 import { apiKeysRepo } from "@/lib/db/domains/apiKeys";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
-
-/* ------------------------------ apiKey.ts ------------------------------ */
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** GET /apiKey */
 export async function handleGetApiKey(
@@ -48,5 +45,3 @@ export async function handleRegenerateApiKey(
     };
   }
 }
-
-/* ---------------------------- oauthClient.ts ---------------------------- */

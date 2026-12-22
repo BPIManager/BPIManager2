@@ -6,8 +6,7 @@ import { followInviteLinksRepo } from "@/lib/db/domains/followInviteLinks";
 import { followAccessAggregateRepo } from "@/lib/db/aggregates/followAccess";
 import { authenticateViewer } from "@/middlewares/api/withApi";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { type HandleOutcome } from "./_shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleResolveInvite(
   req: NextApiRequest,
@@ -58,5 +57,3 @@ export async function handleResolveInvite(
     return { result: err(500, toErrorMessage(error)), ...base };
   }
 }
-
-/* ---------------- usernames/[username]/availability.ts ---------------- */

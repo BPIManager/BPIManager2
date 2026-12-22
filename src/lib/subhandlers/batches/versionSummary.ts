@@ -6,8 +6,7 @@ import { latestScoresRepo } from "@/lib/db/domains/scores/latest";
 import { timelineRepo } from "@/lib/db/domains/scores/timeline";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 const versionSummaryQuerySchema = z.object({
   userId: z.string().min(1),

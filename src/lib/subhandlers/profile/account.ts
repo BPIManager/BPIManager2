@@ -1,4 +1,3 @@
-import type { HandleOutcome } from "./_shared";
 import type { NextApiRequest } from "next";
 import { accountDeletionSchema } from "@/schemas/account/deletion";
 import { adminAuth } from "@/lib/firebase/admin";
@@ -7,6 +6,7 @@ import { err, ok } from "@/middlewares/api/apiResult";
 import { usersRepo } from "@/lib/db/domains/users";
 import { resultImagesRepo } from "@/lib/db/domains/resultImages";
 import { deleteR2Object } from "@/lib/storage/r2";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function deleteAccount(
   req: NextApiRequest,
   uid: string,

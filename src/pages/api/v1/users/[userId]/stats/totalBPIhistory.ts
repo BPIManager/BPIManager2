@@ -1,5 +1,5 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/services/nextRequest/parseStatsQueries";
+import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
 import { handleStatsTotalBpiHistory } from "@/lib/subhandlers/stats";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 

@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { aaaDifficultySchema } from "@/schemas/stats/aaaDifficulty";
-import { parseQuery } from "@/services/nextRequest/parseBody";
+import { parseQuery } from "@/lib/nextRequest/parseBody";
 import { handleStatsAaaDifficulty } from "@/lib/subhandlers/stats";
 import {
   accessError,

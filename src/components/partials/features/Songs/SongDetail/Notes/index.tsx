@@ -6,6 +6,7 @@ import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequ
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 import SortButton from "@/components/partials/common/Songs/SortButton";
@@ -24,6 +25,7 @@ interface NotesProps {
 
 /** 攻略メモ。譜面の上に付けたコメントも並べる */
 function Notes({ songId, onSpot }: NotesProps) {
+  const { t } = useTranslation();
   const { fbUser } = useUser();
   const isLoggedIn = !!fbUser?.uid;
 
@@ -62,22 +64,22 @@ function Notes({ songId, onSpot }: NotesProps) {
   return (
     <Flex as="section" direction="col" gap={4}>
       <Text as="h3" textStyle="heading" tone="default">
-        攻略メモ
+        {t("songDetail.notes.title")}
       </Text>
       <Flex align="center" gap={2}>
         <Text textStyle="bodyStrong" tone="muted">
-          並び替え
+          {t("songDetail.notes.sort")}
         </Text>
         <SortButton
           active={sort === "latest"}
           icon={<Box as={Clock} h={3} w={3} />}
-          label="最新順"
+          label={t("songDetail.notes.sortLatest")}
           onClick={() => setSort("latest")}
         />
         <SortButton
           active={sort === "bpi"}
           icon={<Box as={TrendingUp} h={3} w={3} />}
-          label="投稿者の総合BPIが高い順"
+          label={t("songDetail.notes.sortBpi")}
           onClick={() => setSort("bpi")}
         />
       </Flex>
@@ -89,7 +91,7 @@ function Notes({ songId, onSpot }: NotesProps) {
               <Textarea
                 value={composeBody}
                 onChange={(e) => setComposeBody(e.target.value)}
-                placeholder="楽曲の攻略メモを投稿しましょう。当たり譜面の判別方法、ギアチェンのタイミングなどを自由に残すことができます。(最大2000文字)"
+                placeholder={t("songDetail.notes.placeholder")}
                 maxLength={2000}
                 rows={3}
               />
@@ -105,20 +107,20 @@ function Notes({ songId, onSpot }: NotesProps) {
                   disabled={!composeBody.trim() || submitting}
                   onClick={handleSubmit}
                 >
-                  投稿する
+                  {t("songDetail.notes.post")}
                 </Button>
               </Box>
             </Flex>
           </DashCard>
         </Flex>
       ) : (
-        <LoginRequiredTabContent feature="攻略メモ" />
+        <LoginRequiredTabContent feature={t("songDetail.notes.title")} />
       )}
 
       {isLoading ? (
         <NotesSkeleton />
       ) : notes.length === 0 ? (
-        <EmptyState size="compact" title={<>まだ攻略メモがありません</>} />
+        <EmptyState size="compact" title={t("songDetail.notes.empty")} />
       ) : (
         <Flex direction="col" gap={2}>
           {notes.map((note) => (
@@ -141,9 +143,9 @@ function Notes({ songId, onSpot }: NotesProps) {
         isOpen={deletingId !== null}
         onClose={() => setDeletingId(null)}
         onConfirm={handleDeleteConfirm}
-        title="メモを削除"
-        description="このメモを削除しますか？この操作は取り消せません。"
-        confirmLabel="削除"
+        title={t("songDetail.notes.deleteTitle")}
+        description={t("songDetail.notes.deleteDesc")}
+        confirmLabel={t("songDetail.notes.delete")}
         isDestructive
       />
     </Flex>

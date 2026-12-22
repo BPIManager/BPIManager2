@@ -2,9 +2,8 @@ import type { NextApiRequest } from "next";
 import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { createOptimizeMemoBodySchema } from "@/schemas/optimizeMemo/create";
-import { authUidOf, targetOf, type HandleOutcome } from "./_shared";
 
 export async function handleOptimizeMemoList(
   req: NextApiRequest,

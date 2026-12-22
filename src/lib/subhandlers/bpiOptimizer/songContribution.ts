@@ -4,9 +4,8 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { BpiCalculator } from "@/lib/bpi";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { songContributionBodySchema } from "@/schemas/optimizeMemo/songContribution";
-import { targetOf, type HandleOutcome } from "./_shared";
 import type {
   IBpiBasicSongData,
   IBpiScoreObservation,

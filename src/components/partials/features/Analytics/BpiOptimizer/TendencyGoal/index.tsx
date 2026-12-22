@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { toast } from "sonner";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { useElementTendency } from "@/hooks/stats/useElementTendency";
 import { fetchElementSongs } from "@/services/swr/stats/elementSongs";
@@ -54,6 +55,7 @@ interface TendencyGoalProps {
 
 /** 得意（苦手）な傾向の曲を、選んだ水準の予想スコアを目標にしてカスタム目標へ取り込む */
 function TendencyGoal({ mode, onBack, onApply }: TendencyGoalProps) {
+  const { t } = useTranslation();
   const { user, fbUser } = useUser();
   const userId = user?.userId;
   const { data, isError } = useElementTendency(userId, latestVersion);
@@ -138,7 +140,7 @@ function TendencyGoal({ mode, onBack, onApply }: TendencyGoalProps) {
           ),
         );
     } catch {
-      toast.error("曲を取得できませんでした");
+      toast.error(t("tendency.goal.songsFailed"));
     } finally {
       setIsLoadingSongs(false);
     }

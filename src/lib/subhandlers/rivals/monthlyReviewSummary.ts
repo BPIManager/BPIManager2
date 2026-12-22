@@ -6,8 +6,7 @@ import { previousVersionOf } from "@/lib/subhandlers/stats/monthlyReviewV2/perio
 import { recomputeBpiTimelinesForUsers } from "@/lib/subhandlers/stats/monthlyReviewV2/timeline";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleRivalMonthlyReviewSummary(
   req: NextApiRequest,

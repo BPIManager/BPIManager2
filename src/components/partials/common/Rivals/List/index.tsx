@@ -49,17 +49,18 @@ const RivalListContainer = () => {
     listId,
   });
 
-  const { lists } = useFollowLists(user?.userId || false);
+  const { lists, isLoading: listsLoading } = useFollowLists(user?.userId || false);
 
   const [isEditMode, setIsEditMode] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   // 選択中のリストが削除されたらフィルタを「すべて」に戻す。listId を保持すると存在しないリストへの絞り込みが送られ続けるため。
   useEffect(() => {
+    if (listsLoading) return;
     if (listId != null && !lists.some((l) => l.id === listId)) {
       setListId(null);
     }
-  }, [listId, lists, setListId]);
+  }, [listId, lists, listsLoading, setListId]);
 
   const sortedRivals = useMemo(() => {
     if (!rivals.length) return rivals;

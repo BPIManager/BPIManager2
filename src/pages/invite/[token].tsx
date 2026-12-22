@@ -33,22 +33,33 @@ export default function InvitePage() {
     typeof router.query.token === "string" ? router.query.token : null;
 
   const [preview, setPreview] = useState<InvitePreviewData | null>(null);
-  const [lookupFailed, setLookupFailed] = useState(false);
+  // invalid: 招待が存在しない（404 等）。failed: 通信・サーバーの失敗
+  const [lookupError, setLookupError] = useState<"invalid" | "failed" | null>(
+    null,
+  );
 
   useEffect(() => {
     // fbUser の認証確定後に取得する（認証ヘッダー付きで isFollowing 等を取るため）。未認証で先に取ると承認済みでも「送信」が一瞬出る。
     if (!token || isLoading) return;
     let cancelled = false;
-    authFetch(`${API_V2_PREFIX}/invite/${token}`, "GET", fbUser ?? null)
+    // 認証確定後の取り直しで成功したら、前回の失敗表示を消す
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLookupError(null);
+    authFetch(`${API_V2_PREFIX}/invite/${encodeURIComponent(token)}`, "GET", fbUser ?? null)
       .then((res) => {
-        if (!res.ok) throw new Error("invite lookup failed");
+        if (!res.ok) {
+          throw new Error(res.status >= 500 ? "failed" : "invalid");
+        }
         return unwrapApiResponse<InvitePreviewData>(res);
       })
       .then((data: InvitePreviewData) => {
         if (!cancelled) setPreview(data);
       })
-      .catch(() => {
-        if (!cancelled) setLookupFailed(true);
+      .catch((e: unknown) => {
+        if (!cancelled)
+          setLookupError(
+            e instanceof Error && e.message === "invalid" ? "invalid" : "failed",
+          );
       });
     return () => {
       cancelled = true;
@@ -60,7 +71,7 @@ export default function InvitePage() {
       return <PageLoader size="lg" />;
     }
 
-    if (lookupFailed) {
+    if (lookupError) {
       return (
         <Flex
           mx="auto"
@@ -74,7 +85,11 @@ export default function InvitePage() {
           textAlign="center"
         >
           <Text as="p" textStyle="lead" tone="muted">
-            {t("invite.invalid")}
+            {t(
+              lookupError === "invalid"
+                ? "invite.invalid"
+                : "invite.lookupFailed",
+            )}
           </Text>
         </Flex>
       );

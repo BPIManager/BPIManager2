@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { isSubmitKey } from "@/utils/common/isSubmitKey";
 import { useState } from "react";
 import { Check, Pencil, Trash2, X } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -60,7 +61,7 @@ export const SaveComparisonDialog = ({
           placeholder={t("analytics.saved.namePlaceholder")}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && trimmed && !isSaving) onSave(trimmed);
+            if (isSubmitKey(e) && trimmed && !isSaving) onSave(trimmed);
           }}
           autoFocus
         />
@@ -102,7 +103,7 @@ const SavedRow = ({
               value={name}
               maxLength={NAME_MAX_LENGTH}
               onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && submitRename()}
+              onKeyDown={(e) => isSubmitKey(e) && submitRename()}
               autoFocus
             />
             <Button
@@ -116,7 +117,10 @@ const SavedRow = ({
             <Button
               size="icon-sm"
               variant="ghost"
-              onClick={() => setEditing(false)}
+              onClick={() => {
+                setName(item.name);
+                setEditing(false);
+              }}
               aria-label={t("common.cancel")}
             >
               <X />
@@ -130,7 +134,10 @@ const SavedRow = ({
             <Button
               size="icon-sm"
               variant="ghost"
-              onClick={() => setEditing(true)}
+              onClick={() => {
+                setName(item.name);
+                setEditing(true);
+              }}
               aria-label={t("analytics.saved.rename")}
             >
               <Pencil />

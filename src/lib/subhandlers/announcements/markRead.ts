@@ -2,7 +2,7 @@ import type { NextApiRequest } from "next";
 import { ok } from "@/middlewares/api/apiResult";
 import { announcementsRepo } from "@/lib/db/domains/announcements";
 import { ANNOUNCEMENT_LIST_LIMIT } from "./list";
-import { authUidOf } from "@/lib/subhandlers/auth/_shared";
+import { authUidOf } from "@/lib/subhandlers/shared";
 import type { HandlerResult } from "@/types/api";
 
 /**

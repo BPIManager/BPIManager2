@@ -1,4 +1,5 @@
 ﻿import { useState } from "react";
+import { removeRememberedAccount } from "@/utils/auth/rememberedAccounts";
 import { useUser } from "@/contexts/users/UserContext";
 import { toast } from "sonner";
 import { auth } from "@/lib/firebase";
@@ -34,6 +35,8 @@ export const useAccountDeletion = () => {
       }
 
       toast.success("アカウントを削除しました");
+      // アカウント切り替えメニューに残らないよう、記憶済みアカウントも消す
+      removeRememberedAccount(fbUser.uid);
       // Firebase クライアントからもサインアウト
       await auth.signOut();
       // リロードでトップへ

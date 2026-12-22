@@ -3,8 +3,7 @@ import { apiKeysRepo } from "@/lib/db/domains/apiKeys";
 import { adminAuth } from "@/lib/firebase/admin";
 import { API_KEY_SESSION_CLAIM } from "@/middlewares/api/withAuth";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { type HandleOutcome } from "./_shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** POST /token （X-API-Key → Custom Token。公開・withRateLimit） */
 export async function handleTokenExchange(
@@ -32,5 +31,3 @@ export async function handleTokenExchange(
     return { result: err(500, toErrorMessage(error)), ...base };
   }
 }
-
-/* --------------------------- invite/[token].ts --------------------------- */

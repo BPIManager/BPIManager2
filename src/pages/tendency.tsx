@@ -1,5 +1,5 @@
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import TendencyShare from "@/components/partials/features/ElementTendency/Share";
+import TendencyShare from "@/components/partials/common/ElementTendency/Share";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useTranslation } from "@/hooks/common/useTranslation";
 

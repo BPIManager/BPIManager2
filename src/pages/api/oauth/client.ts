@@ -47,4 +47,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   });
 }
 
-export default withRateLimit(handler, { windowMs: 60_000, max: 60 });
+export default withRateLimit(handler, { windowMs: 60_000, max: 60, name: "oauth-client" });

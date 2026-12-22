@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { createHash } from "node:crypto";
 import type { NextApiRequest } from "next";
 import dayjs from "@/lib/dayjs";
@@ -62,7 +63,7 @@ export async function handleStatsTotalBpiHistory(
   const groupBy = groupByOf(req);
   const [fullLogs, fullMaster, recordedLogs] = await Promise.all([
     statsSongTablesRepo.getScoreHistory(q.userId, q.version, [], []),
-    songMasterRepo.getSongMasterWithDef(),
+    songMasterRepo.getSongMasterWithDef(undefined, q.version as IIDXVersion),
     userStatusLogsReadRepo.getTotalBpiLogsInRange(
       q.userId,
       q.version,

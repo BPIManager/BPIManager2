@@ -1,3 +1,4 @@
+import type { RivalRow } from "@/utils/songs/rankingRows";
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -24,7 +25,7 @@ export const useRivalScores = (
     fbUser && songId
       ? `${API_V2_PREFIX}/users/${fbUser.uid}/rivals/following/scores/${songId}?version=${version || latestVersion}${includeQuery}`
       : null;
-  const { data, error, isLoading, mutate, isValidating } = useAuthedSWRV2(url);
+  const { data, error, isLoading, mutate, isValidating } = useAuthedSWRV2<{ rivals: RivalRow[] }>(url);
 
   return {
     data,

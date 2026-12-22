@@ -108,12 +108,13 @@ export default function DashboardPage() {
 
   if (!fbUser) return <LoginPage />;
 
-  const visibleMainWidgets = config.widgets.filter(
-    (w) => w.section === "main" && w.visible,
-  );
-  const visibleSidebarWidgets = config.widgets.filter(
-    (w) => w.section === "sidebar" && w.visible,
-  );
+  // 保存済みレイアウトを読むまでは何も描画せず、非表示ウィジェットの取得や並び替えのちらつきを避ける
+  const visibleMainWidgets = hydrated
+    ? config.widgets.filter((w) => w.section === "main" && w.visible)
+    : [];
+  const visibleSidebarWidgets = hydrated
+    ? config.widgets.filter((w) => w.section === "sidebar" && w.visible)
+    : [];
   const hasSidebar = visibleSidebarWidgets.length > 0;
 
   return (

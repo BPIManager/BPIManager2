@@ -1,18 +1,11 @@
 import dayjs from "dayjs";
 import { todayJst } from "@/lib/dayjs";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
-import type { HandlerResult } from "@/types/api";
 
 /**
  * ranking ドメイン（`users/[userId]/ranking/**`）の subhandler 共通型・ヘルパー。
  * 全エンドポイント `withAuth`（本人のみ、`viewerId = req.authUid`）。
  */
-export interface HandleOutcome<T> {
-  result: HandlerResult<T>;
-  targetUserId: string;
-  viewerId: string | null;
-}
-
 import type { RadarCategory as CanonicalRadarCategory } from "@/types/stats/radar";
 
 /**

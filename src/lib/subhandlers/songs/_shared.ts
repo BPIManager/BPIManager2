@@ -4,33 +4,18 @@ import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import type { ComputedRanking, PatternFocusOption, PatternFocusSlot } from "@/lib/db/domains/songPatterns";
 import { rankWithElement } from "@/lib/tickets/focusRanking";
 import { focusOrder, prefersFocus } from "@/lib/tickets/patternFocus";
-import { latestVersion, IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { IIDXVersion } from "@/types/iidx/version";
-import type { HandlerResult } from "@/types/api";
 import { PATTERN_FILTERS, type PatternFilter } from "@/types/songs/playOptions";
 
 /**
  * songs 全般（`/songs/**`、ユーザースコープ外）の subhandler 共通型・ヘルパー。
  * 認証は `resolveOptionalUid`（任意）。
  */
-export interface HandleOutcome<T> {
-  result: HandlerResult<T>;
-  targetUserId: string;
-  viewerId: string | null;
-  /** v1 の成功ステータス（201/204 等）を維持するため */
-  successStatus?: number;
-}
-
 export function num(raw: unknown): number | null {
   if (typeof raw !== "string") return null;
   const n = parseInt(raw, 10);
   return isNaN(n) ? null : n;
 }
-export function resolveVersion(raw: unknown): string {
-  const v = String(raw ?? "");
-  return (IIDX_VERSIONS as readonly string[]).includes(v) ? v : latestVersion;
-}
-
 export type { IIDXVersion };
 
 /** 当たり譜面の順位で重視するもの。保存した slot（0 = 譜面全体）か、要素か、譜面ごとの既定（defaultSlot） */

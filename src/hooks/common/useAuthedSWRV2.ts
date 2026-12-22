@@ -11,8 +11,7 @@ import { fetcherV2 } from "@/services/swr/fetchV2";
  * @param url - フェッチ対象URL（フェッチしない場合は null）
  * @param options - SWRの追加オプション
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function useAuthedSWRV2<T = any>(
+export function useAuthedSWRV2<T = unknown>(
   url: string | null,
   options?: SWRConfiguration,
 ): SWRResponse<T> {

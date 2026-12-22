@@ -1,12 +1,11 @@
 import type { NextApiRequest } from "next";
 import { radarTopOf } from "@/constants/iidx/radars/topElements";
 import { allScoresUnplayedRepo } from "@/lib/db/aggregates/allScores/unplayed";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import type { AllDifficulties } from "@/types/songs/allSongs";
 import type { SongWithScore } from "@/types/songs/score";
-import type { HandleOutcome } from "./_shared";
 
 export async function handleAllScoresUnplayed(
   req: NextApiRequest,

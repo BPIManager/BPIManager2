@@ -65,3 +65,27 @@ describe("songMasterRepo.getSongMasterWithDef のキャッシュ", () => {
     expect(second).toHaveLength(1);
   });
 });
+
+describe("songMasterRepo.getSongMasterWithDef のバージョン指定", () => {
+  beforeEach(() => {
+    holder.current = createQueryBuilderSpy([{ songId: 1 }]);
+    songMasterRepo.invalidateSongMasterCache();
+  });
+
+  const whereArgs = () =>
+    callsFor(holder.current!.calls, "where").map((c) => c.args.slice(0, 3));
+
+  it("数値バージョンは releasedVersion で絞り、バージョンごとに別キャッシュにすること", async () => {
+    await songMasterRepo.getSongMasterWithDef(undefined, "33");
+    await songMasterRepo.getSongMasterWithDef(undefined, "33");
+    await songMasterRepo.getSongMasterWithDef(undefined, "34");
+    expect(callsFor(holder.current!.calls, "selectFrom")).toHaveLength(2);
+    expect(whereArgs()).toContainEqual(["s.releasedVersion", "<=", 33]);
+    expect(whereArgs()).toContainEqual(["s.releasedVersion", "<=", 34]);
+  });
+
+  it("INF は releasedVersion で絞らないこと", async () => {
+    await songMasterRepo.getSongMasterWithDef(undefined, "INF");
+    expect(whereArgs().some((a) => a[0] === "s.releasedVersion")).toBe(false);
+  });
+});

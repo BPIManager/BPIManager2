@@ -21,7 +21,8 @@ import {
 
 const checkProfileAccessMock = vi.fn();
 const isFollowingMock = vi.fn();
-const toggleFollowMock = vi.fn();
+const followMock = vi.fn();
+const authenticateViewerMock = vi.fn();
 const unfollowAndCleanupListsMock = vi.fn();
 const getFollowListMock = vi.fn();
 const inviteGetByUserIdMock = vi.fn();
@@ -43,10 +44,13 @@ const withdrawMock = vi.fn();
 vi.mock("@/middlewares/api/withApiOnProfile", () => ({
   checkProfileAccess: (...a: unknown[]) => checkProfileAccessMock(...a),
 }));
+vi.mock("@/middlewares/api/withApi", () => ({
+  authenticateViewer: (...a: unknown[]) => authenticateViewerMock(...a),
+}));
 vi.mock("@/lib/db/domains/follow", () => ({
   followsRepo: {
     isFollowing: (...a: unknown[]) => isFollowingMock(...a),
-    toggleFollow: (...a: unknown[]) => toggleFollowMock(...a),
+    follow: (...a: unknown[]) => followMock(...a),
   },
 }));
 vi.mock("@/lib/db/orchestrators/unfollow", () => ({
@@ -165,10 +169,10 @@ describe("handleFollow", () => {
     expect(result).toMatchObject({ ok: false, status: 400 });
   });
 
-  it("未フォローなら toggleFollow して ok", async () => {
+  it("未フォローなら follow して ok", async () => {
     checkProfileAccessMock.mockResolvedValue({ hasAccess: true, viewerId: "v" });
     isFollowingMock.mockResolvedValue(false);
-    toggleFollowMock.mockResolvedValue(true);
+    followMock.mockResolvedValue(true);
     const { result } = await handleFollow(profileReq({ userId: "u1" }));
     expect(result).toMatchObject({
       ok: true,
@@ -184,13 +188,30 @@ describe("handleFollow", () => {
       ok: true,
       body: { message: "Already followed" },
     });
-    expect(toggleFollowMock).not.toHaveBeenCalled();
+    expect(followMock).not.toHaveBeenCalled();
   });
 });
 
 describe("handleUnfollow", () => {
+  it("認証されていなければ err(401)", async () => {
+    authenticateViewerMock.mockResolvedValue(null);
+    const { result } = await handleUnfollow(profileReq({ userId: "u1" }));
+    expect(result).toMatchObject({ ok: false, status: 401 });
+  });
+
+  it("閲覧権が無い相手でもフォロー中なら解除できる", async () => {
+    authenticateViewerMock.mockResolvedValue("v");
+    checkProfileAccessMock.mockResolvedValue({
+      hasAccess: false,
+      error: { status: 403, message: "private" },
+    });
+    isFollowingMock.mockResolvedValue(true);
+    const { result } = await handleUnfollow(profileReq({ userId: "u1" }));
+    expect(result).toMatchObject({ ok: true, body: { message: "Unfollowed" } });
+  });
+
   it("未フォローなら Already unfollowed を ok", async () => {
-    checkProfileAccessMock.mockResolvedValue({ hasAccess: true, viewerId: "v" });
+    authenticateViewerMock.mockResolvedValue("v");
     isFollowingMock.mockResolvedValue(false);
     const { result } = await handleUnfollow(profileReq({ userId: "u1" }));
     expect(result).toMatchObject({
@@ -201,7 +222,7 @@ describe("handleUnfollow", () => {
   });
 
   it("フォロー中なら unfollowAndCleanupLists して ok", async () => {
-    checkProfileAccessMock.mockResolvedValue({ hasAccess: true, viewerId: "v" });
+    authenticateViewerMock.mockResolvedValue("v");
     isFollowingMock.mockResolvedValue(true);
     const { result } = await handleUnfollow(profileReq({ userId: "u1" }));
     expect(result).toMatchObject({ ok: true, body: { message: "Unfollowed" } });

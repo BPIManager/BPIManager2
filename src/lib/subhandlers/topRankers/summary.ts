@@ -1,10 +1,10 @@
 import type { NextApiRequest } from "next";
 import { topRankersSummaryRepo } from "@/lib/db/aggregates/topRankers/summary";
 import { usersRepo } from "@/lib/db/domains/users";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
-import { targetOf, type HandleOutcome, type TopRankersSummary } from "./_shared";
+import { type TopRankersSummary } from "./_shared";
 import { normalizeIidxId } from "./iidxId";
 
 /** GET /users/[userId]/top-rankers/summary */

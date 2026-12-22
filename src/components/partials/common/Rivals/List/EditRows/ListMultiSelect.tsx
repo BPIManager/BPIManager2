@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isSubmitKey } from "@/utils/common/isSubmitKey";
 import {
   Popover,
   PopoverContent,
@@ -132,7 +133,7 @@ const ListMultiSelect = ({
                 placeholder={t("rivals.list.createPlaceholder")}
                 disabled={isCreating}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") handleCreate();
+                  if (isSubmitKey(e)) handleCreate();
                 }}
               />
             </Box>

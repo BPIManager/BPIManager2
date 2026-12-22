@@ -118,4 +118,5 @@ export const notificationsTranslations = {
     "zh-TW": "操作失敗",
     ko: "작업에 실패했습니다",
   },
+  "notifications.markReadFailed": { ja: "既読にできませんでした", en: "Could not mark as read", "zh-TW": "無法標示為已讀", ko: "읽음으로 표시하지 못했습니다" },
 } as const;

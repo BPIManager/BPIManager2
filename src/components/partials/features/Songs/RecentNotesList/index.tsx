@@ -5,7 +5,7 @@ import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
 import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import SortButton from "@/components/partials/common/Songs/SortButton";
 import { formatDate } from "@/utils/common/formatDate";
-import { formatSpot } from "@/utils/songs/chartElements";
+import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RecentNote } from "@/hooks/songs/useRecentNotes";
@@ -16,6 +16,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
+  const formatSpot = useFormatSpot();
   const spot =
     note.measure !== null && note.pos !== null
       ? { measure: note.measure, pos: note.pos }

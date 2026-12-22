@@ -13,7 +13,8 @@ import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import { CHART_ZOOM_DEFAULT, useChartZoom } from "@/hooks/songs/useChartZoom";
 import ChartZoomSlider from "@/components/partials/common/Charts/ChartZoomSlider";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
-import { formatSpot } from "@/utils/songs/chartElements";
+import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { screenLanes, ticketOf, type PlaySide } from "@/utils/songs/laneLayout";
 import FocusPulse from "@/components/ui/complex/media/focus-pulse/focus-pulse";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -21,6 +22,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import { Badge } from "@/components/ui/badge";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** レーンの幅（皿・白鍵・黒鍵）。textage と同じ並び */
 const LW = [22, 14, 12, 14, 12, 14, 12, 14];
@@ -126,6 +128,8 @@ function ChartView({
   spot = null,
   onSpot,
 }: Props) {
+  const formatSpot = useFormatSpot();
+  const { tFormat } = useTranslation();
   const [side] = usePlaySide();
   const [scale] = useChartZoom();
   const lx = laneXs(side);
@@ -156,7 +160,7 @@ function ChartView({
     return cols;
   }, [chart, scale]);
   const byMeasure = useMemo(
-    () => Map.groupBy(chart.notes, (n) => n.measure),
+    () => groupBy(chart.notes, (n) => n.measure),
     [chart],
   );
   const holdsByMeasure = useMemo(() => holdPieces(chart), [chart]);
@@ -418,7 +422,10 @@ function ChartView({
                     <Badge asChild variant="info">
                       <button
                         type="button"
-                        aria-label={`${formatSpot(p)}のコメント${p.count}件`}
+                        aria-label={tFormat("songDetail.spot.commentAria", {
+                          spot: formatSpot(p),
+                          count: p.count,
+                        })}
                         onClick={(ev) =>
                           open(
                             ev.currentTarget.parentElement!.querySelector(

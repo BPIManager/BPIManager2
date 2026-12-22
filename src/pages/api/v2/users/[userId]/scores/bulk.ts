@@ -4,18 +4,14 @@ import {
   AuthenticatedNextApiRequest,
 } from "@/middlewares/api/withAuth";
 import { handleScoresBulk } from "@/lib/subhandlers/scores";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 const handler = async (
   req: AuthenticatedNextApiRequest,
   res: NextApiResponse,
 ) => {
   if (req.method !== "POST") {
-    res.status(405).end();
+    writeV2Result(res, err(405, "Method Not Allowed"));
     return;
   }
 

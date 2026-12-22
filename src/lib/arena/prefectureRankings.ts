@@ -5,6 +5,7 @@ import {
   readdirSync,
   existsSync,
   rmSync,
+  statSync,
 } from "fs";
 import { join } from "path";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -16,11 +17,13 @@ export interface AreaRankInfo {
   totalInArea: number;
 }
 
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 
 interface CacheFile {
   version: number;
   sourceFile: string;
+  /** 元データの更新時刻。開催中は同じファイル名が上書きされるため、名前だけでは古さを判定できない */
+  sourceMtimeMs: number;
   generatedAt: string;
   rankings: Record<string, AreaRankInfo>;
 }
@@ -55,13 +58,21 @@ const CACHE_FILE = join(CACHE_DIR, "prefecture_rankings.json");
 const memoryCache = new MemoryCache<"singleton", CacheFile>();
 const latestDateJsonCache = new MemoryCache<
   "singleton",
-  { result: { absolutePath: string; sourceFile: string } | null; checkedAt: number }
+  {
+    result: {
+      absolutePath: string;
+      sourceFile: string;
+      mtimeMs: number;
+    } | null;
+    checkedAt: number;
+  }
 >();
 const LATEST_JSON_TTL_MS = 60_000;
 
 function getLatestDateJson(): {
   absolutePath: string;
   sourceFile: string;
+  mtimeMs: number;
 } | null {
   const now = Date.now();
   const cached = latestDateJsonCache.get("singleton");
@@ -85,9 +96,11 @@ function getLatestDateJson(): {
   }
 
   const latest = files[files.length - 1];
+  const absolutePath = join(versionDir, latest);
   const result = {
-    absolutePath: join(versionDir, latest),
+    absolutePath,
     sourceFile: `${latestVersion}/${latest}`,
+    mtimeMs: statSync(absolutePath).mtimeMs,
   };
   latestDateJsonCache.set("singleton", { result, checkedAt: now });
   return result;
@@ -142,6 +155,7 @@ function generateCache(): CacheFile | null {
   const cache: CacheFile = {
     version: CACHE_VERSION,
     sourceFile: latest.sourceFile,
+    sourceMtimeMs: latest.mtimeMs,
     generatedAt: new Date().toISOString(),
     rankings,
   };
@@ -154,8 +168,15 @@ function generateCache(): CacheFile | null {
   return cache;
 }
 
-function isCacheValid(cache: CacheFile, sourceFile: string): boolean {
-  return cache.version === CACHE_VERSION && cache.sourceFile === sourceFile;
+function isCacheValid(
+  cache: CacheFile,
+  source: { sourceFile: string; mtimeMs: number },
+): boolean {
+  return (
+    cache.version === CACHE_VERSION &&
+    cache.sourceFile === source.sourceFile &&
+    cache.sourceMtimeMs === source.mtimeMs
+  );
 }
 
 function loadCache(): CacheFile | null {
@@ -163,7 +184,7 @@ function loadCache(): CacheFile | null {
   if (!latest) return null;
 
   const cachedInMemory = memoryCache.get("singleton");
-  if (cachedInMemory && isCacheValid(cachedInMemory, latest.sourceFile)) {
+  if (cachedInMemory && isCacheValid(cachedInMemory, latest)) {
     return cachedInMemory;
   }
   memoryCache.clear();
@@ -172,7 +193,7 @@ function loadCache(): CacheFile | null {
     try {
       const raw = readFileSync(CACHE_FILE, "utf-8");
       const cache: CacheFile = JSON.parse(raw);
-      if (isCacheValid(cache, latest.sourceFile)) {
+      if (isCacheValid(cache, latest)) {
         memoryCache.set("singleton", cache);
         return cache;
       }

@@ -1,25 +1,13 @@
 import type { NextApiRequest } from "next";
+import type { ImportedGoalTarget } from "@/types/songs/goal";
 import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
 import { bpiOptimizerAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
-import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { GOAL_SONG_LEVELS, targetOf, type HandleOutcome } from "./_shared";
+import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
+import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
+import { GOAL_SONG_LEVELS } from "./_shared";
 
-export interface ImportedGoalTarget {
-  songId: number;
-  title: string;
-  difficulty: string;
-  difficultyLevel: number;
-  notes: number;
-  toExScore: number;
-  wrScore: number | null;
-  kaidenAvg: number | null;
-  coef: number | null;
-  mu: number | null;
-  sigma: number | null;
-  residualVar: number | null;
-}
 
 /**
  * 他ユーザーが共有した reportId の曲目（songId＋目標EXスコア）を、インポート先の視点で最新の曲データから引き直して返す。
@@ -46,6 +34,17 @@ export async function handleImportOptimizeMemo(
         result: err(404, "Memo not found"),
         targetUserId: userId,
         viewerId: null,
+      };
+    }
+
+    // 目標の持ち主の閲覧権が無い（非公開・閲覧権取り消し）閲覧者には曲目を渡さない
+    const ownerAccess = await checkProfileAccess(req, memo.userId);
+    const denied = accessError(ownerAccess);
+    if (denied) {
+      return {
+        result: denied,
+        targetUserId: userId,
+        viewerId: ownerAccess.viewerId ?? null,
       };
     }
 

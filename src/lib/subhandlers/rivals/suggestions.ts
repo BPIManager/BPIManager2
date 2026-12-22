@@ -7,13 +7,12 @@ import { logTotalBpiRepo } from "@/lib/db/domains/logs/totalBpi";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { calculateRadar, buildRadarSongMaster } from "@/lib/radar/calculator";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
+import { resolveVersion, toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
   RADAR_FILTER_KEYS,
   type RadarFilterKey,
   type RadarFilterRange,
 } from "@/types/users/list";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 function parseFilters(
   query: NextApiRequest["query"],

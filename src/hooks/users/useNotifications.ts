@@ -1,4 +1,6 @@
-﻿import { useUser } from "@/contexts/users/UserContext";
+﻿import { toast } from "sonner";
+import { useUser } from "@/contexts/users/UserContext";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { useInfiniteListV2 } from "@/services/swr/useInfinite";
@@ -20,6 +22,7 @@ export const useNotifications = (
   type: "all" | "follow" | "overtaken" | "followApproved" = "all",
 ) => {
   const { fbUser, isLoading: fbLoading } = useUser();
+  const { t } = useTranslation();
 
   const { data: countData, mutate: mutateCount } =
     useAuthedSWRV2<NotificationCountResponse>(
@@ -57,6 +60,7 @@ export const useNotifications = (
       mutateCount();
     } catch (e) {
       console.error(e);
+      toast.error(t("notifications.markReadFailed"));
     }
   };
 

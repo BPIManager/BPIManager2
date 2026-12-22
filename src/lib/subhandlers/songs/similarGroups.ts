@@ -1,10 +1,10 @@
 import type { NextApiRequest } from "next";
 import { countSimilarGroups } from "@/lib/songElements/similar";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, resolveVersion } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { HandlerResult } from "@/types/api";
 import type { SimilarGroupsResponse } from "@/types/songs/songInfo";
-import { num, resolveVersion, type IIDXVersion } from "./_shared";
+import { num, type IIDXVersion } from "./_shared";
 
 /** GET /songs/[songId]/similar-groups */
 export async function handleSongSimilarGroups(req: NextApiRequest): Promise<HandlerResult<SimilarGroupsResponse>> {

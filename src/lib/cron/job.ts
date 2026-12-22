@@ -9,16 +9,30 @@ import { updateChartElements } from "./chartElements";
 import { invalidateArenaAveragesCache } from "@/lib/cache/arenaAverages";
 import dayjs from "../dayjs";
 
+/** 実行中のジョブ。同じ key のジョブが重なったときは後発をスキップする */
+const runningJobs = new Set<string>();
+
 /**
- * cronジョブ共通の実行ラッパー。開始ログを出し、失敗時はエラーをログに
- * 残した上で握りつぶす(cronの次回実行を妨げないため再throwはしない)。
+ * cronジョブ共通の実行ラッパー。開始ログを出し、失敗時はエラーをログに残して握りつぶす(次回実行を妨げないため)。
+ * 同じ key（既定は name）のジョブが実行中なら、スキップしてログを残す。
  */
-async function runCronJob(name: string, task: () => Promise<void>) {
+export async function runCronJob(
+  name: string,
+  task: () => Promise<void>,
+  key: string = name,
+) {
+  if (runningJobs.has(key)) {
+    console.warn(`[Cron] ${name} skipped: previous run still in progress`);
+    return;
+  }
+  runningJobs.add(key);
   console.log(`[Cron] ${name}`);
   try {
     await task();
   } catch (err) {
     console.error(`[Cron] ${name} failed:`, err);
+  } finally {
+    runningJobs.delete(key);
   }
 }
 
@@ -93,11 +107,11 @@ const schedule = (expression: string, task: () => void | Promise<void>) =>
 export async function setupArenaService() {
   // 起動時バックグラウンドタスク
   runCronJob("Daily task", generateUserSitemap);
-  runCronJob("Initial arena JSON", generateArenaJson);
-  runCronJob("Initial info JSON", generateInfoJson);
-  runCronJob("Initial radar cache", updateAllUserRadarCache);
-  runCronJob("Initial song ranking cache", updateAllSongRankingCache);
-  runCronJob("Initial arena distribution", fetchOfficialArenaDistribution);
+  runCronJob("Initial arena JSON", generateArenaJson, "generateArenaJson");
+  runCronJob("Initial info JSON", generateInfoJson, "generateInfoJson");
+  runCronJob("Initial radar cache", updateAllUserRadarCache, "updateAllUserRadarCache");
+  runCronJob("Initial song ranking cache", updateAllSongRankingCache, "updateAllSongRankingCache");
+  runCronJob("Initial arena distribution", fetchOfficialArenaDistribution, "fetchOfficialArenaDistribution");
 
   // アリーナステータス表示
   printArenaStatus().catch(() => {});
@@ -120,7 +134,7 @@ export async function setupArenaService() {
   });
 
   schedule("30 16 * * *", () => {
-    runCronJob("fetchOfficialArenaDistribution (daily)", fetchOfficialArenaDistribution);
+    runCronJob("fetchOfficialArenaDistribution (daily)", fetchOfficialArenaDistribution, "fetchOfficialArenaDistribution");
   });
 
   // アリーナ開催期間中は JST 07:00〜翌00:59（UTC 22:00〜15:59）の間、30 分ごとに取得
@@ -132,6 +146,7 @@ export async function setupArenaService() {
       await runCronJob(
         `fetchOfficialArenaDistribution (arena live Round ${period.round}) / ${dayjs().format("YYYY-MM-DD HH:mm:ss")}`,
         fetchOfficialArenaDistribution,
+        "fetchOfficialArenaDistribution",
       );
     } catch (err) {
       console.error("[Cron] Frequent arena fetch failed:", err);

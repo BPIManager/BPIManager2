@@ -1,7 +1,7 @@
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
-import { resolveVersion, toErrorMessage } from "@/lib/subhandlers/shared";
+import { resolveVersion, toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { targetOf } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 
 export async function handleUserSongRankings(

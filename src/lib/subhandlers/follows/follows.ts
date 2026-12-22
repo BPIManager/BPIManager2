@@ -3,11 +3,11 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { followsRepo } from "@/lib/db/domains/follow";
 import { followListAggregateRepo } from "@/lib/db/aggregates/followList";
 import { unfollowAndCleanupLists } from "@/lib/db/orchestrators/unfollow";
+import { authenticateViewer } from "@/middlewares/api/withApi";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { followsQuerySchema } from "@/schemas/follows/query";
-import type { HandleOutcome } from "./_shared";
 
 /** GET /users/[userId]/follows */
 export async function handleFollowsList(
@@ -108,7 +108,7 @@ export async function handleFollow(
       };
     }
 
-    const isFollowed = await followsRepo.toggleFollow(uid, targetUserId);
+    const isFollowed = await followsRepo.follow(uid, targetUserId);
     return {
       result: ok({
         success: true,
@@ -142,15 +142,12 @@ export async function handleUnfollow(
   }
 
   try {
-    const access = await checkProfileAccess(req, targetUserId);
-    const viewerId = access.viewerId ?? null;
-    const denied = accessError(access);
-    if (denied) return { result: denied, targetUserId, viewerId };
-
-    if (!access.viewerId) {
+    // 閲覧権を失った相手でも自分から解除できるよう、閲覧権チェックは通さず認証だけ行う
+    const viewerId = (await authenticateViewer(req)) ?? null;
+    if (!viewerId) {
       return { result: err(401, "Unauthorized"), targetUserId, viewerId };
     }
-    const uid = access.viewerId;
+    const uid = viewerId;
 
     const isCurrentlyFollowing = await followsRepo.isFollowing(
       uid,

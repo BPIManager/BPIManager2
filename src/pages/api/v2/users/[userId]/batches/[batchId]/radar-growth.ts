@@ -1,10 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { handleBatchRadarGrowth } from "@/lib/subhandlers/batches";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default async function handler(
   req: NextApiRequest,
@@ -12,7 +8,7 @@ export default async function handler(
 ) {
   if (req.method !== "GET") {
     res.setHeader("Allow", ["GET"]);
-    res.status(405).end();
+    writeV2Result(res, err(405, "Method Not Allowed"));
     return;
   }
 

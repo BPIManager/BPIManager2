@@ -2,7 +2,8 @@ import type { NextApiRequest } from "next";
 import { songNotesRepo } from "@/lib/db/domains/songNotes";
 import { resolveOptionalUid } from "@/middlewares/api/resolveOptionalUid";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { num, type HandleOutcome } from "./_shared";
+import { num } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleUpdateSongNote(
   req: NextApiRequest,

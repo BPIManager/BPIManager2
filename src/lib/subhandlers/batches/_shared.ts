@@ -1,8 +1,6 @@
-import type { NextApiRequest } from "next";
 import { rivalOvertakenRepo } from "@/lib/db/aggregates/rivalScores/overtaken";
 import { timelineRepo } from "@/lib/db/domains/scores/timeline";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
-import type { HandlerResult } from "@/types/api";
 import { previousVersionOf } from "@/lib/subhandlers/stats/monthlyReviewV2/period";
 import type { BatchRecordCounts } from "@/types/logs/batchDetail";
 import type {
@@ -14,16 +12,6 @@ import type {
 /**
  * batches ドメインの subhandler 共通型・ヘルパー（追い抜きライバル関連を含む）。
  */
-export interface HandleOutcome<T> {
-  result: HandlerResult<T>;
-  targetUserId: string;
-  viewerId: string | null;
-}
-
-export function targetOf(req: NextApiRequest): string {
-  return typeof req.query.userId === "string" ? req.query.userId : "";
-}
-
 export function computeRivalRankMap(
   overtakenMap: OvertakenMap,
   rivalScores: { songId: number | null; exScore: number | null }[],

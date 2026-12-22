@@ -1,8 +1,7 @@
 import type { NextApiRequest } from "next";
 import { rivalAggregateRepo } from "@/lib/db/aggregates/rivalScores/aggregate";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 export async function handleRivalFollowingAvgScores(
   req: NextApiRequest,

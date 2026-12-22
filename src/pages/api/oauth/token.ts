@@ -10,14 +10,14 @@ import { verifyPkce } from "@/utils/oauth/pkce";
 const ACCESS_TOKEN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 
 /**
- * client_secret_basic(Authorizationヘッダー)またはclient_secret_post(body)の
- * どちらでも受け付ける。Basicヘッダーが有る場合はそちらのclient_idを優先する。
+ * client_secret_basic(Authorizationヘッダー)またはclient_secret_post(body)のどちらでも受け付ける。
+ * Basic と body の client_id が食い違う場合・どちらからも得られない場合は null（invalid_client）。
  */
 function extractClientCredentials(
   req: NextApiRequest,
-  bodyClientId: string,
+  bodyClientId: string | undefined,
   bodyClientSecret: string | undefined,
-): { clientId: string; clientSecret: string | undefined } {
+): { clientId: string; clientSecret: string | undefined } | null {
   const authHeader = req.headers.authorization;
 
   if (authHeader?.startsWith("Basic ")) {
@@ -26,13 +26,18 @@ function extractClientCredentials(
     );
     const separatorIndex = decoded.indexOf(":");
     if (separatorIndex !== -1) {
+      const clientId = decoded.slice(0, separatorIndex);
+      if (!clientId || (bodyClientId && bodyClientId !== clientId)) {
+        return null;
+      }
       return {
-        clientId: decoded.slice(0, separatorIndex),
+        clientId,
         clientSecret: decoded.slice(separatorIndex + 1),
       };
     }
   }
 
+  if (!bodyClientId) return null;
   return { clientId: bodyClientId, clientSecret: bodyClientSecret };
 }
 
@@ -57,15 +62,18 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     return res.status(400).json({ error: "unsupported_grant_type" });
   }
 
-  const { clientId: client_id, clientSecret: client_secret } =
-    extractClientCredentials(
-      req,
-      parsed.data.client_id,
-      parsed.data.client_secret,
-    );
+  const credentials = extractClientCredentials(
+    req,
+    parsed.data.client_id,
+    parsed.data.client_secret,
+  );
+  if (!credentials) {
+    return res.status(401).json({ error: "invalid_client" });
+  }
+  const { clientId: client_id, clientSecret: client_secret } = credentials;
 
   try {
-    const authCode = await oauthRepo.consumeAuthorizationCode(code);
+    const authCode = await oauthRepo.findAuthorizationCode(code);
 
     if (
       !authCode ||
@@ -92,6 +100,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       }
     }
 
+    // 検証がすべて通ってから消費する。誤ったリクエストで正規ユーザーのコードを潰されないため。
+    if (!(await oauthRepo.consumeAuthorizationCode(code))) {
+      return res.status(400).json({ error: "invalid_grant" });
+    }
+
     const accessToken = randomBytes(32).toString("hex");
     const expiresAt = new Date(Date.now() + ACCESS_TOKEN_TTL_MS);
 
@@ -113,4 +126,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   }
 }
 
-export default withRateLimit(handler, { windowMs: 60_000, max: 30 });
+export default withRateLimit(handler, { windowMs: 60_000, max: 30, name: "oauth-token" });

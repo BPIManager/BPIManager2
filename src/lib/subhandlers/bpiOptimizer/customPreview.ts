@@ -5,14 +5,9 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { topElementMap } from "@/constants/iidx/radars/topElements";
 import { BpiCalculator } from "@/lib/bpi";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { customGoalPreviewBodySchema } from "@/schemas/optimizeMemo/customPreview";
-import {
-  GOAL_SONG_LEVELS,
-  TOTAL_BPI_LEVEL,
-  targetOf,
-  type HandleOutcome,
-} from "./_shared";
+import { GOAL_SONG_LEVELS, TOTAL_BPI_LEVEL } from "./_shared";
 import type {
   IBpiBasicSongData,
   IBpiScoreObservation,

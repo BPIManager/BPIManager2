@@ -7,16 +7,12 @@ import {
   handleGetInviteToken,
   handleRegenerateInvite,
 } from "@/lib/subhandlers/follows";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET" && req.method !== "POST") {
     res.setHeader("Allow", ["GET", "POST"]);
-    res.status(405).end();
+    writeV2Result(res, err(405, "Method Not Allowed"));
     return;
   }
 

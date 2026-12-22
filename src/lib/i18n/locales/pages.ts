@@ -1327,4 +1327,5 @@ export const pagesTranslations = {
     "zh-TW": "BPIM2 服務使用統計資訊",
     ko: "BPIM2 서비스 이용 통계 정보",
   },
+  "invite.lookupFailed": { ja: "招待を確認できませんでした。時間をおいてもう一度お試しください", en: "Could not check the invitation. Please try again later.", "zh-TW": "無法確認邀請，請稍後再試", ko: "초대를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요" },
 } as const;

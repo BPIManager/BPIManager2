@@ -4,11 +4,7 @@ import {
   handleIidxTowerGet,
   handleIidxTowerPost,
 } from "@/lib/subhandlers/iidxTower";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 const postHandler = withAuth(async (req, res) => {
   const { result, targetUserId, viewerId } = await handleIidxTowerPost(req);
@@ -30,5 +26,5 @@ export default async function handler(
     return postHandler(req, res);
   }
   res.setHeader("Allow", ["GET", "POST"]);
-  return res.status(405).end();
+  return writeV2Result(res, err(405, "Method Not Allowed"));
 }

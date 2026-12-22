@@ -5,6 +5,7 @@ import type { Chart, Note } from "@/types/videoAnalysis/chart";
 import type { LaneMapping } from "@/types/videoAnalysis/lanes";
 import type { ElementTally, Highlight, Tally } from "@/types/videoAnalysis/summary";
 import { addNote, emptyTally, exRate } from "./tally";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** これより少ないノーツ数の要素は参考値とし、偏りのまとめに出さない */
 export const MIN_ELEMENT_NOTES = 30;
@@ -26,7 +27,7 @@ type LaneArrangement = Pick<LaneMapping, "perm" | "noteLanes">;
 export function playedChart(chart: Chart, { noteLanes }: LaneArrangement): Chart {
   if (!noteLanes) return chart;
   const lanes = new Map<number, number>();
-  for (const group of Map.groupBy(chart.notes, (n) => n.abs).values()) {
+  for (const group of groupBy(chart.notes, (n) => n.abs).values()) {
     const used = new Set(group.map((n) => noteLanes[n.index - 1]));
     for (const n of group) {
       let lane = noteLanes[n.index - 1] ?? null;

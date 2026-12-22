@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import TendencyDetail from "@/components/partials/features/ElementTendency/Detail";
-import TendencyShell from "@/components/partials/features/ElementTendency/Shell";
+import TendencyDetail from "@/components/partials/common/ElementTendency/Detail";
+import TendencyShell from "@/components/partials/common/ElementTendency/Shell";
 import { isSongElement } from "@/constants/iidx/songElements";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";

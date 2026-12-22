@@ -6,7 +6,7 @@ import { z } from "zod";
 export const statsQuerySchema = z.object({
   userId: z.string().default(""),
   version: iidxVersionQuerySchema,
-  level: z.preprocess(parseArray, z.array(z.coerce.number())).default([]),
+  level: z.preprocess(parseArray, z.array(z.coerce.number().int().min(1).max(12))).default([]),
   difficulty: z
     .preprocess(
       parseArray,
@@ -18,7 +18,6 @@ export const statsQuerySchema = z.object({
           ),
       ),
     )
-    .catch([])
     .default([]),
 });
 

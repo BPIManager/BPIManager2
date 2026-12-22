@@ -1,9 +1,8 @@
 import type { NextApiRequest } from "next";
 import { rivalAggregateRepo } from "@/lib/db/aggregates/rivalScores/aggregate";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rivalFollowingScoresQuerySchema } from "@/schemas/rivals/following/scores/query";
-import { targetOf, type HandleOutcome } from "./_shared";
 
 export async function handleRivalFollowingScoresForSong(
   req: NextApiRequest,

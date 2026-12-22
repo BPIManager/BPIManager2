@@ -11,11 +11,11 @@ import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { maskPrivateIdentity } from "@/lib/db/shared/privacyMask";
 import { calculateRadar, buildRadarSongMaster } from "@/lib/radar/calculator";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import type { AllDifficulties } from "@/types/songs/allSongs";
-import { targetOf, type HandleOutcome } from "./_shared";
+import { targetOf } from "./_shared";
 
 const DIFFICULTIES: readonly AllDifficulties[] = [
   "BEGINNER",

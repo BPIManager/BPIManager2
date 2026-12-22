@@ -11,7 +11,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
-import { formatSpot } from "@/utils/songs/chartElements";
+import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -64,6 +65,8 @@ function SpotBody({
   comments: ChartComments;
   onClose: () => void;
 }) {
+  const { t, tFormat } = useTranslation();
+  const formatSpot = useFormatSpot();
   const [body, setBody] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const here = notes.filter(
@@ -76,7 +79,7 @@ function SpotBody({
       await onCreate(body.trim(), spot);
       onClose();
     } catch {
-      toast.error("コメントを投稿できませんでした");
+      toast.error(t("songDetail.spot.postFailed"));
       setSubmitting(false);
     }
   };
@@ -110,8 +113,10 @@ function SpotBody({
             <Textarea
               value={body}
               onChange={(ev) => setBody(ev.target.value)}
-              placeholder="ここにコメントを書く"
-              aria-label={`${formatSpot(spot)}へのコメント`}
+              placeholder={t("songDetail.spot.placeholder")}
+              aria-label={tFormat("songDetail.spot.commentTo", {
+                spot: formatSpot(spot),
+              })}
               maxLength={2000}
               rows={2}
             />
@@ -122,13 +127,13 @@ function SpotBody({
               disabled={!body.trim() || submitting}
               onClick={submit}
             >
-              投稿する
+              {t("songDetail.spot.post")}
             </Button>
           </Box>
         </Flex>
       ) : (
         <Text as="p" textStyle="body" tone="muted">
-          コメントを書くにはログインが必要です
+          {t("songDetail.spot.loginToComment")}
         </Text>
       )}
     </>

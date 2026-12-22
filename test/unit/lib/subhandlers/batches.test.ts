@@ -101,7 +101,7 @@ vi.mock("@/lib/db/orchestrators/batchDeletion", () => ({
   deleteBatch: (...a: unknown[]) => deleteBatchMock(...a),
   BatchNotLatestError: MockBatchNotLatestError,
 }));
-vi.mock("@/services/logs/calculateTotalBpi", () => ({
+vi.mock("@/lib/logs/calculateTotalBpi", () => ({
   calculateTotalBpi: (...a: unknown[]) => calculateTotalBpiMock(...a),
 }));
 vi.mock("@/utils/logs/getMapNested", () => ({

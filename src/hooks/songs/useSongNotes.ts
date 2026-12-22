@@ -1,5 +1,7 @@
 ﻿import useSWR, { useSWRConfig } from "swr";
 import { useState } from "react";
+import { toast } from "sonner";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { User as FirebaseUser } from "firebase/auth";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { authFetch } from "@/utils/common/fetch";
@@ -23,6 +25,7 @@ export interface SongNote {
 export type SongNoteSort = "latest" | "bpi";
 
 export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null) {
+  const { t } = useTranslation();
   const [sort, setSort] = useState<SongNoteSort>("latest");
 
   const base = `${API_V2_PREFIX}/songs/${songId}/notes`;
@@ -76,19 +79,30 @@ export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null)
       method,
       fbUser,
     );
-    if (!res.ok) return;
+    if (!res.ok) {
+      toast.error(t("songDetail.notes.upvoteFailed"));
+      return;
+    }
     const { upvoteCount } = await unwrapApiResponse<{ upvoteCount: number }>(
       res,
     );
-    await mutateOwn(
-      (prev) =>
-        prev?.map((n) =>
-          n.id === noteId
-            ? { ...n, upvoted: !currentlyUpvoted, upvoteCount }
-            : n,
-        ),
-      { revalidate: false },
-    );
+    const apply = (prev: SongNote[] | undefined) =>
+      prev?.map((n) =>
+        n.id === noteId ? { ...n, upvoted: !currentlyUpvoted, upvoteCount } : n,
+      );
+    // 表示中の並び順だけでなく、同じ譜面の別の並び順のキャッシュにも反映する
+    await Promise.all([
+      mutateOwn(apply, { revalidate: false }),
+      mutateAll(
+        (key) =>
+          Array.isArray(key) &&
+          typeof key[0] === "string" &&
+          key[0].startsWith(`${base}?`) &&
+          key[0] !== url,
+        apply,
+        { revalidate: false },
+      ),
+    ]);
   }
 
   return {

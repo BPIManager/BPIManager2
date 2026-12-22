@@ -170,7 +170,7 @@ const RivalComparisonModal = ({
             <Separator />
 
             <WinLossStats
-              winLossData={compare.winLoss}
+              winLossData={compare.winLoss ?? []}
               viewerId={user?.userId}
               rivalId={rivalId ?? undefined}
               myName={user?.userName}
@@ -190,7 +190,7 @@ const RivalComparisonModal = ({
               >
                 <RadarSectionChart
                   data={viewerRadar}
-                  rivalData={compare.radar}
+                  rivalData={compare.radar ?? undefined}
                   isMini={false}
                 />
               </Surface>

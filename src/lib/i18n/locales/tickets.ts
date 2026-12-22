@@ -331,4 +331,5 @@ export const ticketsTranslations = {
     "zh-TW": "※分數為依公開模型（@bpim/lane-ticket）所做的推估，可能與實際遊玩感受不同。本功能為測試版，今後將參考投票結果等持續調整評分方式。",
     ko: "※점수는 공개된 모델（@bpim/lane-ticket）에 의한 추정으로, 실제 플레이 감각과 다를 수 있습니다. 본 기능은 베타 버전으로, 투표 결과 등을 참고하여 앞으로도 채점 방식을 조정합니다.",
   },
+  "tickets.loadMoreFailed": { ja: "続きを取得できませんでした", en: "Could not load more", "zh-TW": "無法取得更多", ko: "더 불러오지 못했습니다" },
 } as const;

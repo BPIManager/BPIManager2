@@ -1,6 +1,7 @@
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLoginDialog } from "@/hooks/common/useLoginDialog";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import LoginDialog from "@/components/partials/modal/LoginDialog";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -13,6 +14,7 @@ interface LoginRequiredTabContentProps {
 
 function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
   const { isOpen, open, close } = useLoginDialog();
+  const { t, tFormat } = useTranslation();
 
   return (
     <Surface
@@ -26,15 +28,15 @@ function LoginRequiredTabContent({ feature }: LoginRequiredTabContentProps) {
       <Box as={Lock} h={8} w={8} tone="muted" dim="strong" />
       <Flex direction="col" gap={1}>
         <Text as="p" textStyle="heading" tone="default">
-          ログインして全機能を使おう
+          {t("songDetail.loginRequired.title")}
         </Text>
         <Text as="p" textStyle="body" tone="muted">
-          {feature}を利用するにはBPIMアカウントへのログインが必要です
+          {tFormat("songDetail.loginRequired.desc", { feature })}
         </Text>
       </Flex>
       <Box asChild textStyle="strong" tone="inverse">
         <Button shape="pill" onClick={open} size="sm">
-          ログインする
+          {t("songDetail.loginRequired.button")}
         </Button>
       </Box>
       <LoginDialog isOpen={isOpen} onClose={close} />

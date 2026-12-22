@@ -1,7 +1,7 @@
-import type { HandleOutcome } from "./_shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { userProfileRepo } from "@/lib/db/aggregates/userProfiles/profile";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function getMe(
   uid: string,
 ): Promise<HandleOutcome<{ exists: boolean; user: unknown }>> {

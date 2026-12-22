@@ -1,9 +1,8 @@
 import type { NextApiRequest } from "next";
 import { savedComparisonsRepo } from "@/lib/db/domains/savedComparisons";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { updateSavedComparisonBodySchema } from "@/schemas/savedComparisons";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 function parseId(req: NextApiRequest): number | null {
   const id = Number(req.query.id);

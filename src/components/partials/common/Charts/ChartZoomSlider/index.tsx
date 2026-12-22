@@ -7,18 +7,20 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Box from "@/components/ui/complex/layout/box/box";
 import { Slider } from "@/components/ui/slider";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** 譜面の縦の縮尺。左へ寄せると譜面が詰まり、右へ寄せると広がる */
 function ChartZoomSlider() {
+  const { t } = useTranslation();
   const [zoom, setZoom] = useChartZoom();
   return (
     <Flex align="center" gap={2}>
       <Text textStyle="body" tone="muted">
-        詰める
+        {t("songDetail.zoom.compact")}
       </Text>
       <Box w={32}>
         <Slider
-          aria-label="譜面の縦の広さ"
+          aria-label={t("songDetail.zoom.aria")}
           min={CHART_ZOOM_MIN}
           max={CHART_ZOOM_MAX}
           step={0.1}
@@ -27,7 +29,7 @@ function ChartZoomSlider() {
         />
       </Box>
       <Text textStyle="body" tone="muted">
-        広げる
+        {t("songDetail.zoom.expand")}
       </Text>
     </Flex>
   );

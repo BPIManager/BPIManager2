@@ -1,10 +1,10 @@
 import { allScoresListRepo } from "@/lib/db/aggregates/allScores/list";
 import { radarTopOf } from "@/constants/iidx/radars/topElements";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import type { NextApiRequest } from "next";
-import type { HandleOutcome, AllScoresList } from "./_shared";
+import type { AllScoresList } from "./_shared";
 
 export async function handleAllScoresList(
   req: NextApiRequest,

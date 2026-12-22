@@ -286,16 +286,11 @@ describe("scoreTimelineRepo.getTimelineByBatches", () => {
     expect(result[0].topScores).toHaveLength(0);
   });
 
-  it("since/untilを指定してもエラーなく実行できること", async () => {
-    // since/untilの条件分岐はdb.selectFrom(qb => ...)のコールバック内にあり、
-    // クエリスパイはコールバック引数を実行しないため分岐自体は検証できない。
-    // ここでは指定時にクラッシュしないことのみ確認する。
+  it("結果が無ければ空配列を返すこと", async () => {
     dbHolder.current = createDbSpy([]);
     const result = await scoreTimelineRepo.getTimelineByBatches({
       userId: "user-1",
       version: "33",
-      since: new Date("2025-06-01"),
-      until: new Date("2025-06-30"),
     });
     expect(result).toEqual([]);
   });

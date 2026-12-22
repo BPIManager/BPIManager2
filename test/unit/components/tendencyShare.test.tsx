@@ -12,7 +12,7 @@ vi.mock("@/components/partials/common/Auth/LoginRequired/ui", () => ({
 }));
 vi.mock("@/components/ui/loading-spinner", () => ({ PageLoader: () => <div>loading</div> }));
 
-import TendencyShare from "@/components/partials/features/ElementTendency/Share";
+import TendencyShare from "@/components/partials/common/ElementTendency/Share";
 
 describe("TendencyShare", () => {
   afterEach(() => {

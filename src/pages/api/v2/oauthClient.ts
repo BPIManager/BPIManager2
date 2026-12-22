@@ -8,16 +8,12 @@ import {
   handleUpsertOauthClient,
   handleDeleteOauthClient,
 } from "@/lib/subhandlers/auth";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET" && req.method !== "PUT" && req.method !== "DELETE") {
     res.setHeader("Allow", ["GET", "PUT", "DELETE"]);
-    res.status(405).end();
+    writeV2Result(res, err(405, "Method Not Allowed"));
     return;
   }
   const { result, targetUserId, viewerId } =
@@ -29,4 +25,4 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   writeV2Result(res, withMeta(result, buildMeta(viewerId, targetUserId)));
 }
 
-export default withAuth(handler);
+export default withAuth(handler, { rejectApiKeySession: true });

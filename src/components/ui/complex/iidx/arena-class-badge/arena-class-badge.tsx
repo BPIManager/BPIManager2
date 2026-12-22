@@ -1,4 +1,4 @@
-import { getArenaClassColor } from "@/utils/arenaClass";
+import { getArenaClassColor } from "@/utils/arena/arenaClass";
 
 const SPARKLE_POSITIONS_FREE = [
   { top: "-4px", left: "20%", delay: "0s" },

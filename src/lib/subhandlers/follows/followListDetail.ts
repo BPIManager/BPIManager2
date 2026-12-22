@@ -1,9 +1,8 @@
 import type { NextApiRequest } from "next";
 import { followListsRepo } from "@/lib/db/domains/followLists";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { updateFollowListBodySchema } from "@/schemas/followLists/update";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 function parseListId(req: NextApiRequest): number | null {
   const { listId } = req.query;
@@ -97,7 +96,3 @@ export async function handleDeleteFollowList(
     };
   }
 }
-
-/* ------------------ follow-lists/[listId]/members/[followingId] ------------------ */
-
-/** GET /users/[userId]/follow-lists/following */

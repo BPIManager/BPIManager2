@@ -117,6 +117,9 @@ const CustomGoalCreatorUi = ({
       ? Math.max(...preview.steps.map((s) => s.bpiGain), 0.01)
       : 0.01;
 
+  // 行とプレビューは songId で突き合わせる（削除済みの曲は steps から除かれ、番号がずれるため）
+  const stepBySongId = new Map(preview?.steps.map((s) => [s.songId, s]));
+
   return (
     <Flex direction="col" gap={4}>
       {!isEditing && (
@@ -152,7 +155,7 @@ const CustomGoalCreatorUi = ({
           <TargetRow
             key={`${target.songId}-${index}`}
             target={target}
-            step={preview?.steps[index]}
+            step={stepBySongId.get(target.songId)}
             maxGain={maxGain}
             onEdit={() => onEditClick(index)}
             onRemove={() => onRemove(index)}

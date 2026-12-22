@@ -1,8 +1,7 @@
 import type { NextApiRequest } from "next";
 import { timelineRepo } from "@/lib/db/domains/scores/timeline";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { targetOf, type HandleOutcome } from "./_shared";
 import type { AccessResult } from "@/middlewares/api/withApi";
 
 /** GET /users/[userId]/scores/best-ever */

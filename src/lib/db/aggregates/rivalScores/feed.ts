@@ -1,9 +1,7 @@
 import { db } from "@/lib/db";
 import { sql } from "kysely";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
 import { latestLogIdPerSongSubquery } from "@/lib/db/shared/latestScore/perSong";
-dayjs.extend(utc);
+import { parseFeedCursor } from "./feedCursor";
 
 /**
  * ソーシャルフィード（フォロー中ユーザーのスコア更新タイムライン）を担当するリポジトリクラス。
@@ -11,12 +9,12 @@ dayjs.extend(utc);
 class SocialTimelineRepository {
   /**
    * フォロー中ユーザーのスコア更新フィード。mode で played（自分もプレイ済み）/ overtaken（自分のベストを超えた）を絞り込む。
-   * カーソルは lastPlayed の ISO 文字列。listId 指定時は所有者確認済みのフォローリスト所属ユーザーに絞る。
+   * カーソルは `<lastPlayed ISO>|<logId>`（feedCursor.ts）。listId 指定時は所有者確認済みのフォローリスト所属ユーザーに絞る。
    *
    * @param params.viewerId - 閲覧者のユーザー ID
    * @param params.version - バージョン番号
    * @param params.limit - 取得件数
-   * @param params.lastId - カーソル（lastPlayed ISO 文字列）
+   * @param params.lastId - カーソル（`<lastPlayed ISO>|<logId>`）
    * @param params.mode - フィルターモード
    * @param params.search - ユーザー名または曲名の部分一致検索
    * @param params.levels - 対象難易度レベルの配列
@@ -45,6 +43,8 @@ class SocialTimelineRepository {
       difficulties,
       listId,
     } = params;
+
+    const cursor = parseFeedCursor(lastId);
 
     // Phase 1 で表示対象の logId を lastPlayed 降順に limit 件確定し、Phase 2 でそれだけ相関サブクエリを評価する。
      // 単一クエリだと JOIN のファンアウト全行に相関サブクエリが走り極端に遅いため分割する。両フェーズとも同値タイブレークを入れる。
@@ -135,6 +135,7 @@ class SocialTimelineRepository {
                         .select((peb) => peb.fn.max("prev.exScore").as("m"))
                         .whereRef("prev.userId", "=", "s.userId")
                         .whereRef("prev.songId", "=", "s.songId")
+                        .where("prev.version", "=", version)
                         .whereRef("prev.logId", "<", "s.logId"),
                       heb.lit(-1),
                     ),
@@ -144,8 +145,17 @@ class SocialTimelineRepository {
           ),
         ),
       )
-      .$if(!!lastId, (qb) =>
-        qb.where("s.lastPlayed", "<", dayjs.utc(lastId).toDate()),
+      .$if(!!cursor, (qb) =>
+        // 並び順 (lastPlayed, logId) のタプルで比較し、同時刻の行がページ境界で抜けないようにする
+        qb.where((eb) =>
+          eb.or([
+            eb("s.lastPlayed", "<", cursor!.lastPlayed),
+            eb.and([
+              eb("s.lastPlayed", "=", cursor!.lastPlayed),
+              eb("s.logId", "<", cursor!.logId),
+            ]),
+          ]),
+        ),
       )
       .orderBy("s.lastPlayed", "desc")
       .orderBy("s.logId", "desc")
@@ -185,6 +195,7 @@ class SocialTimelineRepository {
               .select((s2eb) => s2eb.fn.max("s2.exScore").as("m"))
               .whereRef("s2.userId", "=", "s.userId")
               .whereRef("s2.songId", "=", "s.songId")
+              .where("s2.version", "=", version)
               .whereRef("s2.logId", "<", "s.logId"),
             eb.lit(-1),
           )
@@ -194,6 +205,7 @@ class SocialTimelineRepository {
           .select("s3.bpi")
           .whereRef("s3.userId", "=", "s.userId")
           .whereRef("s3.songId", "=", "s.songId")
+          .where("s3.version", "=", version)
           .whereRef("s3.logId", "<", "s.logId")
           .orderBy("s3.logId", "desc")
           .limit(1)

@@ -7,6 +7,7 @@ import {
   ReactCrop,
   type Crop,
   centerCrop,
+  convertToPixelCrop,
   makeAspectCrop,
 } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
@@ -78,7 +79,8 @@ const ImageUploadModal = ({
       width,
       height,
     );
-    setCrop(initialCrop);
+    // 保存時は px として描画するため、% の初期値は px に換算して持つ
+    setCrop(convertToPixelCrop(initialCrop, width, height));
   };
 
   const handleUpload = async () => {

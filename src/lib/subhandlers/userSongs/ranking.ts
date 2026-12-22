@@ -1,9 +1,8 @@
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
-import { resolveVersion } from "@/lib/subhandlers/shared";
+import { resolveVersion, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import type { NextApiRequest } from "next";
-import { targetOf, type HandleOutcome } from "./_shared";
 
 /** GET /users/[userId]/songs/[songId]/ranking */
 export async function handleUserSongRanking(

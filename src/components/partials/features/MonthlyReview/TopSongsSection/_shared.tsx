@@ -50,7 +50,7 @@ export function ScoreSubline({
         className="font-mono text-xs tabular-nums"
         style={{ color: "rgba(255,255,255,0.5)" }}
       >
-        {song.exScore.toLocaleString()}
+        {song.exScore}
       </span>
       {isAaaOrAbove ? (
         <span

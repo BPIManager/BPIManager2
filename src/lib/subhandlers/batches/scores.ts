@@ -2,10 +2,9 @@ import type { NextApiRequest } from "next";
 import { logRangeRepo } from "@/lib/db/domains/logs/range";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { batchScoresQuerySchema } from "@/schemas/batches/query";
 import { handleLastPlayedBase, handleCreatedAtBase } from "./_dailyScores";
-import { targetOf, type HandleOutcome } from "./_shared";
 
 export async function handleBatchScores(
   req: NextApiRequest,

@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { v4 as uuidv4 } from "uuid";
 import dayjs from "@/lib/dayjs";
 import { latestScoresRepo } from "@/lib/db/domains/scores/latest";
@@ -12,9 +13,8 @@ import { withUserWriteLock } from "@/lib/db/orchestrators/userWriteTransaction";
 import { BpiCalculator } from "@/lib/bpi";
 import { isScoreImproved } from "@/lib/scores/evaluateImprovement";
 import { scoresBulkBodySchema } from "@/schemas/scores/bulk";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { type HandleOutcome } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import type { NewScore, NewAllScores } from "@/types/db";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
@@ -51,7 +51,7 @@ export async function handleScoresBulk(
       existingAllScores,
       lastLog,
     ] = await Promise.all([
-      songMasterRepo.getSongMasterWithDef(trx),
+      songMasterRepo.getSongMasterWithDef(trx, version as IIDXVersion),
       allSongsRepo.getAllLevelMaster(trx, version),
       latestScoresRepo.getLatestScores(userId, version, trx),
       allScoresRepo.getLatestAllScores(userId, version, trx),

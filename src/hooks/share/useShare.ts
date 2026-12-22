@@ -20,7 +20,6 @@ export const useShareResult = () => {
     text: string,
     captureWidth = 640,
   ): Promise<boolean> => {
-    console.log(element);
     if (!element) return false;
     setIsSharing(true);
 
@@ -109,11 +108,20 @@ export const useShareResult = () => {
       if (navigator.canShare && navigator.canShare(shareData)) {
         await navigator.share(shareData);
         return true;
-      } else {
-        throw new Error("Sharing not supported");
       }
+      // Web Share に対応していない環境では画像を保存する
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = file.name;
+      a.click();
+      URL.revokeObjectURL(url);
+      return true;
     } catch (error) {
-      console.log(error);
+      // 共有シートを閉じただけ（キャンセル）は失敗として扱わない
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return false;
+      }
       toast.error("Failed to generate a image");
       return false;
     } finally {

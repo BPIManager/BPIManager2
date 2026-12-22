@@ -1,9 +1,8 @@
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { BpiImportService } from "@/lib/transfer/importer";
 import { adminDb } from "@/lib/firebase/admin";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { type HandleOutcome } from "./_shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import type { BpimScoreData } from "@/types/transfer";
 

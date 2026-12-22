@@ -1,15 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { writeMiddlewareError } from "./apiResult";
 import { checkUserAccess, rejectAccess, type AccessResult } from "./withApi";
 
 type ApiHandler = (
   req: NextApiRequest,
   res: NextApiResponse,
 ) => unknown | Promise<unknown>;
-
-function defaultOnError(error: unknown, res: NextApiResponse) {
-  return res.status(500).json({ message: toErrorMessage(error) });
-}
 
 /**
  * checkUserAccess によるアクセス権チェック・クエリパース・エラーハンドリングをまとめる共通ラッパー。
@@ -28,10 +25,16 @@ export function withUserApiHandler<T extends { userId: string }>(
     onReject?: (res: NextApiResponse, access: AccessResult) => unknown;
   },
 ): ApiHandler {
-  const onError = options?.onError ?? defaultOnError;
-  const onReject = options?.onReject ?? rejectAccess;
-
   return async function (req: NextApiRequest, res: NextApiResponse) {
+    const onError =
+      options?.onError ??
+      ((error: unknown, r: NextApiResponse) =>
+        writeMiddlewareError(req, r, 500, toErrorMessage(error)));
+    const onReject =
+      options?.onReject ??
+      ((r: NextApiResponse, access: AccessResult) =>
+        rejectAccess(r, access, req));
+
     const query = parseQuery(req, res);
     if (!query) return;
 

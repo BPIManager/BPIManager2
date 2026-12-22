@@ -15,24 +15,26 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import type { ElementTendency } from "@/types/stats/elementTendency";
 import { GOAL_LEVELS, type GoalLevel } from "@/utils/goals/tendencyGoal";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import type { TranslationKey } from "@/lib/i18n/translations";
 
 export type TendencyGoalMode = "strong" | "weak";
 
 export const LEVEL_TEXT: Record<
   GoalLevel,
-  { label: string; description: string }
+  { label: TranslationKey; description: TranslationKey }
 > = {
   average: {
-    label: "平均",
-    description: "同じくらいの実力の人の平均",
+    label: "tendency.goal.level.average",
+    description: "tendency.goal.level.average.desc",
   },
   high: {
-    label: "上のほう",
-    description: "今の実力で目指せる上限",
+    label: "tendency.goal.level.high",
+    description: "tendency.goal.level.high.desc",
   },
   top: {
-    label: "さらに上",
-    description: "上振れで目指せそうなスコア",
+    label: "tendency.goal.level.top",
+    description: "tendency.goal.level.top.desc",
   },
 };
 
@@ -46,28 +48,18 @@ export const SONG_LEVELS: Record<SongLevels, number[]> = {
   both: [11, 12],
 };
 
-const SONG_LEVEL_OPTIONS = [
-  { value: "11", label: "☆11" },
-  { value: "12", label: "☆12" },
-  { value: "both", label: "両方" },
-] as const;
-
 export type SongCount = "all" | "10" | "20" | "50";
 
 export const SONG_COUNTS: SongCount[] = ["all", "10", "20", "50"];
 
-const COUNT_LABEL: Record<SongCount, string> = {
-  all: "全曲",
-  "10": "10曲",
-  "20": "20曲",
-  "50": "50曲",
-};
+const VERDICT_TEXT = {
+  strong: "tendency.goal.verdict.strong",
+  weak: "tendency.goal.verdict.weak",
+} as const;
 
-const VERDICT_TEXT = { strong: "得意", weak: "苦手" } as const;
-
-const MODE_TEXT: Record<TendencyGoalMode, string> = {
-  strong: "得意な傾向",
-  weak: "苦手な傾向",
+const MODE_TEXT: Record<TendencyGoalMode, TranslationKey> = {
+  strong: "tendency.goal.mode.strong",
+  weak: "tendency.goal.mode.weak",
 };
 
 interface ElementRowProps {
@@ -78,6 +70,7 @@ interface ElementRowProps {
 
 function ElementRow({ tendency, isSelected, onToggle }: ElementRowProps) {
   const { element, verdict, bpiGap } = tendency;
+  const { t } = useTranslation();
   return (
     <li>
       <Surface
@@ -101,7 +94,7 @@ function ElementRow({ tendency, isSelected, onToggle }: ElementRowProps) {
           textStyle="body"
           tone={verdict === "strong" ? "primary" : "muted"}
         >
-          {verdict && verdict !== "even" ? VERDICT_TEXT[verdict] : ""}
+          {verdict && verdict !== "even" ? t(VERDICT_TEXT[verdict]) : ""}
         </Text>
         <Text numeric textAlign="right" textStyle="body" tone="muted">
           {bpiGap === null ? "" : formatBpiGap(bpiGap)}
@@ -147,6 +140,16 @@ function TendencyGoalSetup({
   onNext,
   onBack,
 }: TendencyGoalSetupProps) {
+  const { t, tFormat } = useTranslation();
+  const songLevelOptions = [
+    { value: "11", label: "☆11" },
+    { value: "12", label: "☆12" },
+    { value: "both", label: t("tendency.goal.songLevel.both") },
+  ] as const;
+  const countLabel = (value: SongCount) =>
+    value === "all"
+      ? t("tendency.goal.count.all")
+      : tFormat("tendency.goal.count.n", { n: value });
   return (
     <Flex direction="col" gap={4}>
       <TextLink
@@ -160,11 +163,11 @@ function TendencyGoalSetup({
         tone="muted"
       >
         <Box as={ArrowLeft} h={3.5} w={3.5} />
-        作成方法の選択に戻る
+        {t("tendency.goal.back")}
       </TextLink>
 
       <Text textStyle="heading" tone="default">
-        {MODE_TEXT[mode]}を選ぶ
+        {tFormat("tendency.goal.pick", { mode: t(MODE_TEXT[mode]) })}
       </Text>
       {error ? (
         <FetchErrorState error={error} />
@@ -182,9 +185,9 @@ function TendencyGoalSetup({
             tone="muted"
           >
             <Box w={4} shrink={0} />
-            <Text flex={1}>傾向</Text>
-            <Text w={8}>判定</Text>
-            <Text textAlign="right">☆12全体の平均BPIとの差</Text>
+            <Text flex={1}>{t("tendency.goal.col.tendency")}</Text>
+            <Text w={8}>{t("tendency.goal.col.verdict")}</Text>
+            <Text textAlign="right">{t("tendency.goal.col.gap")}</Text>
           </Surface>
           <Flex as="ul" direction="col" rule="betweenY">
             {elements.map((tendency) => (
@@ -200,50 +203,50 @@ function TendencyGoalSetup({
       )}
 
       <Text textStyle="heading" tone="default">
-        目標にするスコア
+        {t("tendency.goal.targetScore")}
       </Text>
       <SegmentedControl
-        label="目標にするスコア"
+        label={t("tendency.goal.targetScore")}
         fullWidth
         value={level}
         onChange={onLevelChange}
         options={GOAL_LEVELS.map((value) => ({
           value,
-          label: LEVEL_TEXT[value].label,
-          description: LEVEL_TEXT[value].description,
+          label: t(LEVEL_TEXT[value].label),
+          description: t(LEVEL_TEXT[value].description),
         }))}
       />
 
       <Text textStyle="heading" tone="default">
-        目標に入れる曲のレベル
+        {t("tendency.goal.songLevels")}
       </Text>
       <SegmentedControl
-        label="目標に入れる曲のレベル"
+        label={t("tendency.goal.songLevels")}
         fullWidth
         value={songLevels}
         onChange={onSongLevelsChange}
-        options={SONG_LEVEL_OPTIONS}
+        options={songLevelOptions}
       />
 
       <Text textStyle="heading" tone="default">
-        目標に入れる曲数（伸びしろが大きい順）
+        {t("tendency.goal.songCount")}
       </Text>
       <SegmentedControl
-        label="目標に入れる曲数"
+        label={t("tendency.goal.songCountLabel")}
         fullWidth
         value={count}
         onChange={onCountChange}
         options={SONG_COUNTS.map((value) => ({
           value,
-          label: COUNT_LABEL[value],
+          label: countLabel(value),
         }))}
       />
 
       {hasNoCandidates && (
         <EmptyState
           size="compact"
-          title="目標にできる曲がありません"
-          description="予想スコアを出せるだけのスコアがないか、すべて目標に届いています"
+          title={t("tendency.goal.noCandidates.title")}
+          description={t("tendency.goal.noCandidates.desc")}
         />
       )}
       <Box asChild w="full" textStyle="strong">
@@ -251,7 +254,7 @@ function TendencyGoalSetup({
           disabled={selected.length === 0 || isLoadingSongs}
           onClick={onNext}
         >
-          {isLoadingSongs ? <LoadingSpinner size="sm" /> : "曲を選ぶ"}
+          {isLoadingSongs ? <LoadingSpinner size="sm" /> : t("tendency.goal.chooseSongs")}
         </Button>
       </Box>
     </Flex>

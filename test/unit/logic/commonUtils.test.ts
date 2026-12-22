@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getArenaClassColor } from "@/utils/arenaClass";
+import { getArenaClassColor } from "@/utils/arena/arenaClass";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import { validateUserName } from "@/utils/common/nameValidation";
 import { parseArray } from "@/utils/common/parseArray";

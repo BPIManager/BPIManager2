@@ -1,10 +1,9 @@
 import { scoreWriteRepo } from "@/lib/db/domains/scores/write";
 import { allScoresRepo } from "@/lib/db/domains/allScores";
 import { scoresUseOptionBodySchema } from "@/schemas/scores/useOption";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
-import { type HandleOutcome } from "./_shared";
 
 /**
  * 記録の使用オプションを更新する（曲詳細の履歴タブ、#708）。本人の記録だけを更新でき、他人の記録や存在しない logId は 404

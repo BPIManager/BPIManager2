@@ -1,4 +1,7 @@
+import type { NextApiRequest } from "next";
 import { IIDX_VERSIONS, latestVersion } from "@/constants/iidx/iidxVersions";
+import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
+import type { HandlerResult } from "@/types/api";
 
 /**
  * subhandler 層で共有する小さなヘルパ群。
@@ -17,4 +20,23 @@ export function resolveVersion(raw: unknown): string {
 export function toErrorMessage(error: unknown): string {
   console.error(error);
   return "Internal Server Error";
+}
+
+/** subhandler の戻り値。meta 用に対象ユーザー・閲覧者を結果と一緒に返す */
+export interface HandleOutcome<T> {
+  result: HandlerResult<T>;
+  targetUserId: string;
+  viewerId: string | null;
+  /** v1 の成功ステータス（201/204 等）を維持するため */
+  successStatus?: number;
+}
+
+/** パスの `userId`（無ければ空文字） */
+export function targetOf(req: NextApiRequest): string {
+  return typeof req.query.userId === "string" ? req.query.userId : "";
+}
+
+/** withAuth が検証済みの認証ユーザー ID */
+export function authUidOf(req: NextApiRequest): string {
+  return (req as AuthenticatedNextApiRequest).authUid;
 }

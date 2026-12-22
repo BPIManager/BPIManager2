@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { resolveAsOfTime } from "@/lib/dayjs";
 import { BpiCalculator } from "@/lib/bpi";
 import { computeCanonicalTotalBpi } from "@/lib/bpi/canonicalTotalBpi";
@@ -21,7 +22,7 @@ export async function handleStatsTotalBpi(
       targetTime,
       onlyLastPlayedInRange: { start: new Date(0), end: targetTime },
     }),
-    songMasterRepo.getSongMasterWithDef(),
+    songMasterRepo.getSongMasterWithDef(undefined, q.version as IIDXVersion),
     usersRepo.getIidxId(q.userId),
   ]);
 

@@ -1,5 +1,4 @@
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
-import { todayJst } from "@/lib/dayjs";
 
 export type CachedSongWithDef = {
   songId: number;
@@ -15,13 +14,18 @@ export type CachedSongWithDef = {
   residualVar: number | null;
 };
 
+/** マスタの更新は別プロセス（管理スクリプト・外部の定義計算）から入るため、無効化の呼び出しに頼らず TTL で追随する。 */
+const CACHE_TTL_MS = 60 * 60 * 1000;
+
 type CacheEntry = {
   data: Map<string, CachedSongWithDef>;
-  date: string;
+  loadedAt: number;
 };
 
 let cache: CacheEntry | null = null;
 let loadingPromise: Promise<CacheEntry> | null = null;
+/** 読み込み中に invalidate されたとき、古いデータで cache を戻さないための世代番号 */
+let generation = 0;
 
 async function loadCache(): Promise<Map<string, CachedSongWithDef>> {
   const rows = await songMasterRepo.getAllSongsWithCurrentDef();
@@ -35,20 +39,20 @@ async function loadCache(): Promise<Map<string, CachedSongWithDef>> {
 }
 
 async function getOrLoadCache(): Promise<CacheEntry> {
-  const today = todayJst();
-  if (cache && cache.date === today) return cache;
+  if (cache && Date.now() - cache.loadedAt < CACHE_TTL_MS) return cache;
 
   if (!loadingPromise) {
-    loadingPromise = loadCache()
+    const startedAt = generation;
+    const promise: Promise<CacheEntry> = loadCache()
       .then((data) => {
-        cache = { data, date: today };
-        loadingPromise = null;
-        return cache;
+        const entry = { data, loadedAt: Date.now() };
+        if (generation === startedAt) cache = entry;
+        return entry;
       })
-      .catch((err) => {
-        loadingPromise = null;
-        throw err;
+      .finally(() => {
+        if (loadingPromise === promise) loadingPromise = null;
       });
+    loadingPromise = promise;
   }
 
   return loadingPromise;
@@ -63,5 +67,7 @@ export async function getSongWithDefCached(
 }
 
 export function invalidateSongDefsCache(): void {
+  generation += 1;
   cache = null;
+  loadingPromise = null;
 }

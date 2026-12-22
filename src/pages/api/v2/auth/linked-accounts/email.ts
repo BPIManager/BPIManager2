@@ -4,18 +4,14 @@ import {
   withAuth,
 } from "@/middlewares/api/withAuth";
 import { handleRequestEmailLink } from "@/lib/subhandlers/auth";
-import {
-  buildMeta,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 import { withRateLimit } from "@/middlewares/api/withRateLimit";
 
 /** POST /api/v2/auth/linked-accounts/email（メールアドレスの追加・変更の確認メール送信） */
 async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
-    res.status(405).end();
+    writeV2Result(res, err(405, "Method Not Allowed"));
     return;
   }
   const { result, targetUserId, viewerId } = await handleRequestEmailLink(req);
@@ -26,4 +22,5 @@ async function handler(req: AuthenticatedNextApiRequest, res: NextApiResponse) {
 export default withRateLimit(withAuth(handler, { rejectApiKeySession: true }), {
   windowMs: 10 * 60_000,
   max: 10,
+  name: "linked-account-email",
 });

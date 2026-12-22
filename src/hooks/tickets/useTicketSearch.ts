@@ -1,5 +1,7 @@
 ﻿import { useState, useCallback, useEffect, useRef } from "react";
 import useSWRMutation from "swr/mutation";
+import { toast } from "sonner";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { useUser } from "@/contexts/users/UserContext";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
@@ -31,9 +33,12 @@ function parseTicketCsv(csv: string): TicketItem[] {
 
 export function useTicketSearch() {
   const { user, fbUser } = useUser();
+  const { t } = useTranslation();
   const [csvInput, setCsvInput] = useState("");
   const [side] = usePlaySide();
   const searchedSide = useRef<TicketSide | null>(null);
+  // 検索のたびに進める。古い条件の結果が後から届いても、表示を上書きさせない
+  const searchGen = useRef(0);
   const [focus, setFocus] = useState<TicketFocus>("auto");
   const [cardStates, setCardStates] = useState<Map<string, TicketCardState>>(new Map());
   const [orderedTicketIds, setOrderedTicketIds] = useState<string[]>([]);
@@ -68,6 +73,19 @@ export function useTicketSearch() {
     setOrderedTicketIds(ids);
   }, []);
 
+  const runSearch = useCallback(
+    async (tickets: TicketItem[], s: TicketSide, f: TicketFocus) => {
+      const gen = ++searchGen.current;
+      try {
+        const results = await trigger({ ticketIds: tickets, side: s, focus: f });
+        if (results && gen === searchGen.current) applyResults(results);
+      } catch {
+        // 失敗は swrError で表示する
+      }
+    },
+    [trigger, applyResults],
+  );
+
   const handleSearch = useCallback(async () => {
     const tickets = parseTicketCsv(csvInput);
     if (tickets.length === 0) {
@@ -77,28 +95,24 @@ export function useTicketSearch() {
     setParseError(null);
     setLastTickets(tickets);
     searchedSide.current = side;
-    const results = await trigger({ ticketIds: tickets, side, focus });
-    if (results) applyResults(results);
-  }, [csvInput, side, focus, trigger, applyResults]);
+    await runSearch(tickets, side, focus);
+  }, [csvInput, side, focus, runSearch]);
 
   // サイドは譜面のドロワーからも切り替わるので、探したあとに変わったら同じチケットで探し直す
   useEffect(() => {
     if (searchedSide.current === null || searchedSide.current === side || lastTickets.length === 0) return;
     searchedSide.current = side;
-    void trigger({ ticketIds: lastTickets, side, focus }).then((results) => {
-      if (results) applyResults(results);
-    });
-  }, [side, lastTickets, focus, trigger, applyResults]);
+    void runSearch(lastTickets, side, focus);
+  }, [side, lastTickets, focus, runSearch]);
 
   const handleFocusChange = useCallback(
     async (next: TicketFocus) => {
       setFocus(next);
       if (lastTickets.length > 0) {
-        const results = await trigger({ ticketIds: lastTickets, side, focus: next });
-        if (results) applyResults(results);
+        await runSearch(lastTickets, side, next);
       }
     },
-    [lastTickets, side, trigger, applyResults],
+    [lastTickets, side, runSearch],
   );
 
   const handleLoadMore = useCallback(
@@ -106,6 +120,7 @@ export function useTicketSearch() {
       if (!user || !fbUser) return;
       const state = cardStates.get(ticketId);
       if (!state) return;
+      const gen = searchGen.current;
 
       setCardStates((prev) => {
         const next = new Map(prev);
@@ -126,6 +141,8 @@ export function useTicketSearch() {
           `${API_V2_PREFIX}/users/${user.userId}/tickets/recommend?${params}`,
           fbUser,
         );
+        // 読み込み中に探し直された場合、古い条件の続きは足さない
+        if (gen !== searchGen.current) return;
 
         setCardStates((prev) => {
           const next = new Map(prev);
@@ -141,6 +158,7 @@ export function useTicketSearch() {
           return next;
         });
       } catch {
+        toast.error(t("tickets.loadMoreFailed"));
         setCardStates((prev) => {
           const next = new Map(prev);
           const s = next.get(ticketId);
@@ -149,6 +167,8 @@ export function useTicketSearch() {
         });
       }
     },
+    // t は毎レンダー新しい関数のため依存に含めない
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [user, fbUser, cardStates],
   );
 

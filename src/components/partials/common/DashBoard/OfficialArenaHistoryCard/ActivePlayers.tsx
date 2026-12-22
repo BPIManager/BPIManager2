@@ -1,6 +1,6 @@
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { getArenaClassColor } from "@/utils/arenaClass";
+import { getArenaClassColor } from "@/utils/arena/arenaClass";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import type { ActiveArenaData } from "@/types/arena/activeArena";
 import Flex from "@/components/ui/complex/layout/box/flex";

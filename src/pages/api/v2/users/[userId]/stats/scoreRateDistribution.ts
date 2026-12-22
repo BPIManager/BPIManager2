@@ -1,6 +1,6 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/services/nextRequest/parseStatsQueries";
-import { parseQuery } from "@/services/nextRequest/parseBody";
+import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
+import { parseQuery } from "@/lib/nextRequest/parseBody";
 import { scoreRateDistributionParamsSchema } from "@/schemas/stats/scoreRateDistribution";
 import { handleStatsScoreRateDistribution } from "@/lib/subhandlers/stats";
 import {

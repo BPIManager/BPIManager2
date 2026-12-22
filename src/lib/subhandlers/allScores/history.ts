@@ -1,9 +1,9 @@
 import { allScoresRepo } from "@/lib/db/domains/allScores";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import type { NextApiRequest } from "next";
-import type { HandleOutcome, ScoreHistory } from "./_shared";
+import type { ScoreHistory } from "./_shared";
 
 export async function handleAllScoresHistory(
   req: NextApiRequest,

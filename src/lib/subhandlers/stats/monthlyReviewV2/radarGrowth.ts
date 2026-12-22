@@ -4,6 +4,12 @@ import { buildRadarGrowth } from "@/lib/monthly-review/radar";
 import { resolveMonthlyReviewPeriod, previousVersionOf } from "@/lib/subhandlers/stats/monthlyReviewV2/period";
 import { computeOwnerBpiTimeline } from "@/lib/subhandlers/stats/monthlyReviewV2/timeline";
 import { computeOwnerMonthlyScores, computeOwnerTopSongs } from "@/lib/subhandlers/stats/monthlyReviewV2/scores";
+import { logRadarRepo } from "@/lib/db/domains/logs/radar";
+import { songMasterRepo } from "@/lib/db/domains/songs/master";
+import dayjs from "@/lib/dayjs";
+import { RADAR_LEVEL } from "@/lib/radar/snapshot";
+import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
+import type { IIDXVersion } from "@/types/iidx/version";
 import type { HandlerResult } from "@/types/api";
 
 export async function handleStatsMonthlyReviewRadarGrowth(q: {
@@ -43,6 +49,13 @@ export async function handleStatsMonthlyReviewRadarGrowth(q: {
     // 比較先バージョンにそのユーザーのデータが無い場合、伸び幅の代わりに
     // BPI降順の単純なランキングにフォールバックする
     const usingFallbackComparison = topImprovedSongs.length === 0 && topBpiSongs.length > 0;
+    // 期間の前後までに保存済みのレーダー値を下限にし、ダッシュボードの値と食い違わないようにする
+    const [floorStart, floorEnd, validPairs] = await Promise.all([
+      logRadarRepo.getMaxPlayedBy(q.userId, q.version, dayjs.tz(monthStart).toDate(), false),
+      logRadarRepo.getMaxPlayedBy(q.userId, q.version, dayjs.tz(monthEnd).endOf("day").toDate(), true),
+      songMasterRepo.getFilteredTitleDifficultyPairs(q.version as IIDXVersion, [RADAR_LEVEL], [...IIDX_DIFFICULTIES]),
+    ]);
+    const validSongKeys = new Set(validPairs.map((r) => `${r.title}___${r.difficulty}`));
     const radarGrowth = buildRadarGrowth(
       topImprovedSongs,
       bpiTimeline.allL12SongMeta,
@@ -50,6 +63,7 @@ export async function handleStatsMonthlyReviewRadarGrowth(q: {
       bpiTimeline.finalExScoreMap,
       topBpiSongs,
       bpiTimeline.ownerInMonthHistory,
+      { floorStart, floorEnd, validSongKeys },
     );
     return ok({
       radarGrowth: radarGrowth.length > 0 ? radarGrowth : null,

@@ -32,13 +32,11 @@ describe("userProfileUpsertOrchestrator.upsertUserProfile", () => {
         profileText: null,
         profileImage: null,
         isPublic: 1,
-        version: "33",
-        batchId: "batch-1",
       }),
     ).rejects.toMatchObject({ status: 409 });
   });
 
-  it("重複がない場合、users/userStatusLogsへ書き込み成功を返すこと", async () => {
+  it("重複がない場合、usersへ書き込み、userStatusLogsには書かずに成功を返すこと", async () => {
     const spy = createTransactionalDbSpy(undefined);
     dbHolder.current = spy;
 
@@ -49,14 +47,9 @@ describe("userProfileUpsertOrchestrator.upsertUserProfile", () => {
       profileText: null,
       profileImage: null,
       isPublic: 1,
-      version: "33",
-      batchId: "batch-1",
     });
 
     expect(result).toEqual({ success: true });
-    expect(callsFor(spy.calls, "insertInto").map((c) => c.args[0])).toEqual([
-      "users",
-      "userStatusLogs",
-    ]);
+    expect(callsFor(spy.calls, "insertInto").map((c) => c.args[0])).toEqual(["users"]);
   });
 });

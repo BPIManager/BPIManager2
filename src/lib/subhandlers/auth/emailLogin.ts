@@ -5,7 +5,7 @@ import { verifyTurnstileToken } from "@/lib/turnstile/verify";
 import { clientIp } from "@/lib/turnstile/clientIp";
 import { sendEmailSignInLink } from "@/lib/firebase/identityToolkit";
 import { mapIdentityToolkitError } from "./_errors";
-import type { HandleOutcome } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /**
  * 確認メールのリンク先（BPIM 側の完了ページ）の絶対 URL を組み立てる。

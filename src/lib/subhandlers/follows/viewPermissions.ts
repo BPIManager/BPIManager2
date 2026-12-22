@@ -2,8 +2,7 @@ import type { NextApiRequest } from "next";
 import { followAccessAggregateRepo } from "@/lib/db/aggregates/followAccess";
 import { revokeViewPermission } from "@/lib/db/orchestrators/viewPermissionRevoke";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** GET /users/[userId]/view-permissions （承認済みのフォロワー一覧） */
 export async function handleViewPermissionsList(

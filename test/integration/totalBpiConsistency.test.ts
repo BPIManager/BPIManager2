@@ -18,6 +18,9 @@ const SERVER_UP = await fetch(BASE_URL, { signal: AbortSignal.timeout(2000) })
   .catch(() => false);
 /** 対象ユーザー・DB・devサーバーが揃っていない場合はスイート全体を skip する */
 const CAN_RUN = !!USER_ID && !!process.env.DB_HOST && SERVER_UP;
+if (!CAN_RUN) {
+  console.warn("[integration] totalBpiConsistency をスキップします。必要: TEST_USER_ID・DB_HOST と起動中の dev サーバー");
+}
 
 type DashboardHandler = (
   input: unknown,

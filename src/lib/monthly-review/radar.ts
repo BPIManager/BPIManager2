@@ -8,6 +8,7 @@ import type {
   RadarGrowthEntry,
 } from "@/types/stats/monthlyReview";
 import type { IBpiBasicSongData, IBpiScoreObservation } from "@/types/songs/bpi";
+import type { RadarValues } from "@/lib/radar/snapshot";
 
 type SongMeta = IBpiBasicSongData & {
   songId: number;
@@ -87,6 +88,15 @@ export function buildRadarGrowth(
   fallbackTopSongs?: TopSong[],
   /** フォールバック時の「純粋な成長推移」再計算用（省略時は空扱い） */
   ownerInMonthHistory?: { songId: number; exScore: number | null; lastPlayed: Date | string }[],
+  /**
+   * 保存済みレーダー値の下限（期間開始前・期間末まで）と、未プレイ予測の母数にする有効な譜面キー。
+   * ダッシュボード・バッチのレーダー成長と同じく、値は下限を下回らない（ラチェット）。
+   */
+  options?: {
+    floorStart?: RadarValues | null;
+    floorEnd?: RadarValues | null;
+    validSongKeys?: Set<string>;
+  },
 ): RadarGrowthEntry[] {
   const songById = new Map(allL12SongMeta.map((s) => [s.songId, s]));
   const elementSongsMap = new Map<string, TopSongImproved[]>();
@@ -124,6 +134,7 @@ export function buildRadarGrowth(
   ALL_RADAR_CATEGORIES.forEach((cat) => elementSongsMetaMap.set(cat, []));
   for (const s of allL12SongMeta) {
     const key = `${s.title}___${s.difficulty}`;
+    if (options?.validSongKeys && !options.validSongKeys.has(key)) continue;
     const cat = topElementMap.get(key);
     if (cat) elementSongsMetaMap.get(cat)!.push(s);
   }
@@ -138,14 +149,25 @@ export function buildRadarGrowth(
     const elementSongs = elementSongsMetaMap.get(element) ?? [];
     if (elementSongs.length === 0) continue;
 
-    const elementBpiStart =
+    const rawStart =
       Math.round(
         BpiCalculator.calculateTotalBPI(preMonthObservations, elementSongs) * 100,
       ) / 100;
-    const elementBpiEnd =
+    const rawEnd =
       Math.round(
         BpiCalculator.calculateTotalBPI(finalObservations, elementSongs) * 100,
       ) / 100;
+    const elementBpiStart = BpiCalculator.ratchetTotalBpi(
+      options?.floorStart?.[element] ?? null,
+      rawStart,
+    );
+    const elementBpiEnd = BpiCalculator.ratchetTotalBpi(
+      BpiCalculator.ratchetTotalBpi(
+        options?.floorEnd?.[element] ?? null,
+        elementBpiStart,
+      ),
+      rawEnd,
+    );
     const totalDiff =
       Math.round((elementBpiEnd - elementBpiStart) * 100) / 100;
 

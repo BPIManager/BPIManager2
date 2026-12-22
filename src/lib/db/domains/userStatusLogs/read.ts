@@ -101,15 +101,6 @@ class UserStatusLogsReadRepository {
   }
 
   /**
-   * {@link getMaxTotalBpiAsOf}の複数ユーザー一括版。ライバル戦線等で複数ユーザーの
-   * 総合BPI推移をまとめて再計算する際に使う。
-   *
-   * @param userIds - ユーザーIDの配列
-   * @param version - バージョン番号
-   * @param asOf - この時点（`createdAt`基準）までの記録に限定する
-   * @returns userId→記録された最高値のMap（記録が無いユーザーは含まれない）
-   */
-  /**
    * {@link getMaxTotalBpi} の非トランザクション版。呼び出し元が `db` を import せずに
    * 記録済みの最高値を参照するためのもの。
    */
@@ -128,6 +119,15 @@ class UserStatusLogsReadRepository {
     return this.getMaxTotalBpiAsOf(db, userId, version, asOf);
   }
 
+  /**
+   * {@link getMaxTotalBpiAsOf}の複数ユーザー一括版。ライバル戦線等で複数ユーザーの
+   * 総合BPI推移をまとめて再計算する際に使う。
+   *
+   * @param userIds - ユーザーIDの配列
+   * @param version - バージョン番号
+   * @param asOf - この時点（`createdAt`基準）までの記録に限定する
+   * @returns userId→記録された最高値のMap（記録が無いユーザーは含まれない）
+   */
   async getMaxTotalBpiAsOfForUsers(
     userIds: string[],
     version: string,

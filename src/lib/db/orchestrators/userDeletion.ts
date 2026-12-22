@@ -31,43 +31,34 @@ export async function backupAndDeleteUser(userId: string): Promise<void> {
   // バックアップ読み取り・書き出し・物理削除を、書き込みロックを取った1トランザクションで行う。書き出し失敗時は削除もロールバックされる。
   await db.transaction().execute(async (trx) => {
   await lockUserForWrite(trx, userId);
-  const [
-    user,
-    follows,
-    scores,
-    logs,
-    radarCache,
-    notifications,
-    statusLogs,
-    roles,
-    apiKeys,
-    allScores,
-    discordLinks,
-    followRequests,
-    followInviteLinks,
-    followApprovalNotifications,
-    followLists,
-    iidxTower,
-  ] = await Promise.all([
+  // 読み取りはプール接続で行う（書き込みはロックで直列化済みのため一貫する）。trx を保持したまま接続を使い切らないよう、同時 4 本に絞る。
+  const [user, follows, scores, logs] = await Promise.all([
     usersRepo.getAllForUser(userId),
     followsRepo.getAllForUser(userId),
     scoreHistoryRepo.getAllForUser(userId),
     logBatchRepo.getAllForUser(userId),
+  ]);
+  const [radarCache, notifications, statusLogs, roles] = await Promise.all([
     radarCacheRepo.getAllForUser(userId),
     notificationsRepo.getAllForUser(userId),
     userStatusLogsReadRepo.getAllForUser(userId),
     discordLinksRepo.getRolesForUser(userId),
+  ]);
+  const [apiKeys, allScores, discordLinks, followRequests] = await Promise.all([
     apiKeysRepo.getAllForUser(userId),
     allScoresRepo.getAllForUser(userId),
     discordLinksRepo.getLinksForUser(userId),
     followRequestsRepo.getAllForUser(userId),
-    followInviteLinksRepo.getByUserId(userId),
-    followApprovalNotificationsRepo.getAllForUser(userId),
-    followListsRepo.getAllForUser(userId),
-    iidxTowerRepo.getAllForUser(userId),
   ]);
+  const [followInviteLinks, followApprovalNotifications, followLists, iidxTower] =
+    await Promise.all([
+      followInviteLinksRepo.getByUserId(userId),
+      followApprovalNotificationsRepo.getAllForUser(userId),
+      followListsRepo.getAllForUser(userId),
+      iidxTowerRepo.getAllForUser(userId),
+    ]);
 
-  // followListsの取得結果(id)に依存するため、上のPromise.allとは別に取得する
+  // followListsの取得結果(id)に依存するため、上の読み取りとは別に取得する
   const followListMembers = await followListMembersRepo.getAllForLists(
     followLists.map((l) => l.id),
   );

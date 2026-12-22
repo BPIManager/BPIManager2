@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isSubmitKey } from "@/utils/common/isSubmitKey";
 import { Check, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -88,7 +89,7 @@ export const GoalNameEditor = ({
         maxLength={GOAL_NAME_MAX_LENGTH}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter") void save();
+          if (isSubmitKey(e)) void save();
           if (e.key === "Escape") setDraft(null);
         }}
         aria-label={t("common.edit")}

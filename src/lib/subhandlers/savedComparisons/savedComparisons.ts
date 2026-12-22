@@ -1,15 +1,9 @@
 import type { NextApiRequest } from "next";
 import { savedComparisonsRepo } from "@/lib/db/domains/savedComparisons";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { createSavedComparisonBodySchema } from "@/schemas/savedComparisons";
-import {
-  authUidOf,
-  canViewerSeeUser,
-  maskInaccessibleTargets,
-  parseStoredTargets,
-  type HandleOutcome,
-} from "./_shared";
+import { canViewerSeeUser, maskInaccessibleTargets, parseStoredTargets } from "./_shared";
 
 /** GET /users/[userId]/saved-comparisons */
 export async function handleSavedComparisonsList(

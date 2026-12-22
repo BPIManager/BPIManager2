@@ -1,3 +1,4 @@
+import type { IIDXVersion } from "@/types/iidx/version";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import dayjs from "@/lib/dayjs";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
@@ -120,7 +121,7 @@ export function registerGetMyDashboard(server: McpServer, userId: string) {
         await Promise.all([
           statsSongTablesRepo.getScoreHistory(userId, version, [12], []),
           statsSongTablesRepo.getScoreHistory(userId, version, numericLevels, difficulties),
-          songMasterRepo.getSongMasterWithDef(),
+          songMasterRepo.getSongMasterWithDef(undefined, version as IIDXVersion),
           rivalPairwiseRepo.getScoreComparisonList({
             userId,
             version,

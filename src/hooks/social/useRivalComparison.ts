@@ -1,4 +1,5 @@
-﻿import { useUser } from "@/contexts/users/UserContext";
+﻿import type { UserProfileResponse } from "@/types/users/profile";
+import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 
@@ -11,7 +12,7 @@ import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 export const useRivalComparison = (rivalId: string | null) => {
   const { fbUser } = useUser();
 
-  const { data, error, isLoading, mutate, isValidating } = useAuthedSWRV2(
+  const { data, error, isLoading, mutate, isValidating } = useAuthedSWRV2<UserProfileResponse>(
     fbUser && rivalId
       ? `${API_V2_PREFIX}/users/${rivalId}/profile?compare=true`
       : null,

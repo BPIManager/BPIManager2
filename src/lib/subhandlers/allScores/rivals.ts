@@ -1,9 +1,9 @@
 import { allScoresSelfRivalRepo } from "@/lib/db/aggregates/allScores/selfAndRivals";
-import { resolveVersion } from "@/lib/subhandlers/shared";
+import { resolveVersion, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import type { NextApiRequest } from "next";
-import type { HandleOutcome, AllSongRivalsBody } from "./_shared";
+import type { AllSongRivalsBody } from "./_shared";
 
 export async function handleAllSongRivals(
   req: NextApiRequest,

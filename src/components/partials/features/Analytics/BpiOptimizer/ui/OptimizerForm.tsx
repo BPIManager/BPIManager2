@@ -84,7 +84,8 @@ const TargetInputSection = ({
         <Box asChild h={12} textStyle="title" numeric padL="lg">
           <Input
             aria-invalid={inputError}
-            type="number"
+            type="text"
+            inputMode="decimal"
             value={targetBpiInput}
             onChange={(e) => onTargetBpiChange(e.target.value)}
             onKeyDown={onKeyDown}

@@ -14,6 +14,8 @@ const ROLE_STYLE: Record<string, string> = {
 
 export interface UserCardFrameProps {
   onClick: () => void;
+  /** カード全体のボタンの読み上げ名（ユーザー名等） */
+  label?: string;
   /** 左端の帯の色（総合BPIの段の色） */
   stripeColor: string;
   /** ロールのキー（coffee・iidx 等）。ロールの枠と塗りにする */
@@ -26,20 +28,25 @@ export interface UserCardFrameProps {
 /** ユーザー・ライバル一覧の 1 枚。左に BPI の色の帯、ロール持ちはロールの色で縁取る */
 export default function UserCardFrame({
   onClick,
+  label,
   stripeColor,
   role,
   roleIcon,
   children,
 }: UserCardFrameProps) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <div
       className={cn(
-        "group relative flex w-full items-stretch justify-between gap-3 overflow-hidden rounded-2xl border bg-bpim-bg/80 p-3 text-left transition-[background-color,border-color,translate] duration-300 hover:-translate-y-1 hover:bg-bpim-surface-2/90 focus-visible:outline-2 focus-visible:outline-bpim-primary md:gap-6 md:p-4",
+        "group relative w-full overflow-hidden rounded-2xl border bg-bpim-bg/80 p-3 text-left transition-[background-color,border-color,translate] duration-300 hover:-translate-y-1 hover:bg-bpim-surface-2/90 md:p-4",
         (role && ROLE_STYLE[role]) || "border-bpim-border",
       )}
     >
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        className="absolute inset-0 rounded-2xl focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bpim-primary"
+      />
       <span
         aria-hidden
         className="absolute inset-y-0 left-0 w-1 opacity-80"
@@ -48,8 +55,11 @@ export default function UserCardFrame({
       {roleIcon && (
         <RoleWatermark icon={roleIcon.icon} color={roleIcon.color} />
       )}
-      {children}
-    </button>
+      {/* 背面のボタンがカード全体のクリックを受ける。中身の操作部品（ロールのバッジ等）だけクリックを受ける */}
+      <div className="pointer-events-none relative flex items-stretch justify-between gap-3 md:gap-6 [&_button]:pointer-events-auto">
+        {children}
+      </div>
+    </div>
   );
 }
 

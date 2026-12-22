@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isSubmitKey } from "@/utils/common/isSubmitKey";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -75,7 +76,7 @@ const ListManageDrawer = ({ userId, open, onOpenChange }: Props) => {
               placeholder={t("rivals.list.createPlaceholder")}
               disabled={isCreating}
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleCreate();
+                if (isSubmitKey(e)) handleCreate();
               }}
             />
           </Box>

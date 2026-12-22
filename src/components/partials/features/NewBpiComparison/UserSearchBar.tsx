@@ -1,4 +1,5 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import { isSubmitKey } from "@/utils/common/isSubmitKey";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -40,7 +41,7 @@ export default function UserSearchBar({
             value={searchInput}
             onChange={(e) => onSearchInputChange(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") onSearch();
+              if (isSubmitKey(e)) onSearch();
             }}
             placeholder={t("newBpi.userSearch.placeholder")}
           />

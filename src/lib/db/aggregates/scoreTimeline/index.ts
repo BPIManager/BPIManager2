@@ -23,14 +23,12 @@ class ScoreTimelineAggregateRepository {
     userId: string;
     version: string;
     topN?: number;
-    since?: Date;
-    until?: Date;
   }) {
-    const { userId, version, topN = 5, since, until } = params;
+    const { userId, version, topN = 5 } = params;
 
     const rows = await db
       .selectFrom((qb) => {
-        let base = qb
+        return qb
           .selectFrom("logs")
           .select((eb) => [
             "id as l_id",
@@ -44,12 +42,10 @@ class ScoreTimelineAggregateRepository {
               .as("l_prevTotalBpi"),
           ])
           .where("userId", "=", userId)
-          .where("version", "=", version);
-
-        if (since) base = base.where("createdAt", ">=", since);
-        if (until) base = base.where("createdAt", "<=", until);
-
-        return base.as("l_with_lag");
+          .where("version", "=", version)
+          .orderBy("createdAt", "desc")
+          .limit(MAX_TIMELINE_BATCHES)
+          .as("l_with_lag");
       })
       .leftJoin(
         (qb) =>
@@ -127,5 +123,8 @@ class ScoreTimelineAggregateRepository {
     return Array.from(logsByBatchId.values());
   }
 }
+
+/** 返すバッチ（logs）数の上限。lag による diff は上限適用前の全件で計算される */
+const MAX_TIMELINE_BATCHES = 500;
 
 export const scoreTimelineRepo = new ScoreTimelineAggregateRepository();

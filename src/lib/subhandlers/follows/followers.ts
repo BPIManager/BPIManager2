@@ -4,8 +4,7 @@ import { followRequestsRepo } from "@/lib/db/domains/followRequests";
 import { followApprovalNotificationsRepo } from "@/lib/db/domains/followApprovalNotifications";
 import { unfollowAndCleanupLists } from "@/lib/db/orchestrators/unfollow";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** DELETE /users/[userId]/followers/[followerId] */
 export async function handleRemoveFollower(

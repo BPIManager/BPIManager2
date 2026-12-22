@@ -11,7 +11,7 @@ import { verifyTurnstileToken } from "@/lib/turnstile/verify";
 import { clientIp } from "@/lib/turnstile/clientIp";
 import { GALLERY_MAX_IMAGES } from "@/constants/profile/gallery";
 import type { GalleryResponse } from "@/types/users/gallery";
-import type { HandleOutcome } from "./_shared";
+import { type HandleOutcome } from "@/lib/subhandlers/shared";
 
 /** 置いた画像に期限付きの URL を付ける。R2 が無い環境では空 */
 async function listImages(uid: string) {

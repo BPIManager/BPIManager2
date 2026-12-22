@@ -1,17 +1,11 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleAllSongRivals } from "@/lib/subhandlers/allScores";
-import {
-  accessError,
-  buildMeta,
-  err,
-  withMeta,
-  writeV2Result,
-} from "@/middlewares/api/apiResult";
+import { accessError, buildMeta, err, withMeta, writeV2Result } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
   (req, res) => {
     if (req.method !== "GET") {
-      res.status(405).end();
+      writeV2Result(res, err(405, "Method Not Allowed"));
       return null;
     }
 

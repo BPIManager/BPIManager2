@@ -3,8 +3,7 @@ import { followsRepo } from "@/lib/db/domains/follow";
 import { followListsRepo } from "@/lib/db/domains/followLists";
 import { followListMembersRepo } from "@/lib/db/domains/followListMembers";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { authUidOf, type HandleOutcome } from "./_shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 function parseListId(req: NextApiRequest): number | null {
   const { listId } = req.query;
@@ -12,8 +11,6 @@ function parseListId(req: NextApiRequest): number | null {
   if (!listId || Number.isNaN(id)) return null;
   return id;
 }
-
-/** PATCH /users/[userId]/follow-lists/[listId] */
 
 /** PUT /users/[userId]/follow-lists/[listId]/members/[followingId] */
 export async function handleAddListMember(
@@ -98,5 +95,3 @@ export async function handleRemoveListMember(
     };
   }
 }
-
-/* ---------------------- follow-lists/following.ts ---------------------- */

@@ -50,7 +50,7 @@ const FollowListBody = ({
   // 自分の非公開アカウントのフォロワー一覧でのみ、閲覧権限の状態と管理への入口を出す
   const isOwnPrivateFollowers =
     type === "followers" && user?.userId === userId && user?.isPublic === 0;
-  const { requests } = useFollowRequests();
+  const { requests } = useFollowRequests(isOwnPrivateFollowers);
   const { approved } = useViewPermissions(isOwnPrivateFollowers);
   const pendingIds = new Set(requests.map((r) => r.requesterId));
   const approvedIds = new Set(approved.map((f) => f.followerId));
@@ -181,10 +181,12 @@ export default function FollowListSheet({
           }}
         />
       </ResponsiveSheet>
-      <ViewPermissionsModal
-        isOpen={isPermissionsOpen}
-        onClose={() => setIsPermissionsOpen(false)}
-      />
+      {isPermissionsOpen && (
+        <ViewPermissionsModal
+          isOpen={isPermissionsOpen}
+          onClose={() => setIsPermissionsOpen(false)}
+        />
+      )}
     </>
   );
 }

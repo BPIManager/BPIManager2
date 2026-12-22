@@ -2,9 +2,8 @@ import type { NextApiRequest } from "next";
 import { savedComparisonsRepo } from "@/lib/db/domains/savedComparisons";
 import { dashboardRankingTabsRepo } from "@/lib/db/domains/dashboardRankingTabs";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
+import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rankingTabsBodySchema } from "@/schemas/savedComparisons";
-import { authUidOf, type HandleOutcome } from "./_shared";
 
 const SAVED_PREFIX = "saved:";
 

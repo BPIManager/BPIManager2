@@ -1,4 +1,5 @@
 import type { Note } from "@/types/videoAnalysis/chart";
+import { groupBy } from "@/utils/common/groupBy";
 
 /** 帯に入った時刻の許容差（ms） */
 const TOL = 25;
@@ -15,7 +16,7 @@ type Band = { onsets: number[][]; time: (n: Note) => number };
 export function perNoteLanes(notes: Note[], bands: Band[]): (number | null)[] {
   const used = bands.map((b) => b.onsets.map((l) => new Uint8Array(l.length)));
   const out: (number | null)[] = new Array(notes.length).fill(null);
-  const byTime = Map.groupBy(notes, (n) => n.ms);
+  const byTime = groupBy(notes, (n) => n.ms);
   for (const group of byTime.values()) {
     const keys = group.filter((n) => n.lane !== 0);
     for (const n of group) if (n.lane === 0) out[n.index - 1] = 0;

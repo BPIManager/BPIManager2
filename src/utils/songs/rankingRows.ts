@@ -4,7 +4,7 @@ import { hasBpiData } from "@/utils/songs/songDetailMode";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import type { SongCompareTarget } from "@/types/songs/compareTarget";
 
-type RivalRow = {
+export type RivalRow = {
   userId: string;
   isSelf?: boolean;
   exScore: number | null;

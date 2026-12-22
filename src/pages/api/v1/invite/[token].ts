@@ -13,4 +13,4 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 }
 
 // 認証不要の公開エンドポイントのため、トークン試行によるDB負荷を抑える
-export default withRateLimit(handler, { windowMs: 60_000, max: 30 });
+export default withRateLimit(handler, { windowMs: 60_000, max: 30, name: "v1-invite" });

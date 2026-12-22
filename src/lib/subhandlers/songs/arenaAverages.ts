@@ -4,8 +4,7 @@ import path from "path";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { err, ok } from "@/middlewares/api/apiResult";
-import { toErrorMessage } from "@/lib/subhandlers/shared";
-import { type HandleOutcome } from "./_shared";
+import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 export async function handleSongArenaAverages(
   req: NextApiRequest,
 ): Promise<HandleOutcome<unknown>> {
