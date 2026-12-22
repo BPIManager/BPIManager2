@@ -26,9 +26,10 @@ describe("countAdvancedFilters", () => {
         since: "thisWeek",
         versions: [33, 34],
         radarCategories: ["SCRATCH"],
+        playOptions: ["正規", "RANDOM"],
         missCountMax: 10,
       }),
-    ).toBe(5);
+    ).toBe(6);
   });
 
   it("スコア条件は値が入っているものだけを条件ごとに数える", () => {

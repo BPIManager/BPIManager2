@@ -13,6 +13,7 @@ import ClearStateSection from "./ClearStateSection";
 import DateSection from "./DateSection";
 import VersionSection from "./VersionSection";
 import RadarSection from "./RadarSection";
+import PlayOptionSection from "./PlayOptionSection";
 import ScoreFilterSection from "./ScoreFilterSection";
 import MissCountSection from "./MissCountSection";
 import PlayStateSection from "./PlayStateSection";
@@ -30,6 +31,7 @@ const EMPTY_PARAMS: FilterParamsFrontend = {
   missCountMin: undefined,
   missCountMax: undefined,
   radarCategories: [],
+  playOptions: [],
 };
 
 interface Props {
@@ -124,6 +126,11 @@ const AdvancedFilterModalBody = ({
       <Separator />
       <RadarSection
         radarCategories={localParams.radarCategories}
+        onChange={updateLocal}
+      />
+      <Separator />
+      <PlayOptionSection
+        playOptions={localParams.playOptions}
         onChange={updateLocal}
       />
       <Separator />

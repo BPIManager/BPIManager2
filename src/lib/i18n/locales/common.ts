@@ -363,6 +363,12 @@ export const commonTranslations = {
     "zh-TW": "雷達屬性",
     ko: "레이더 속성",
   },
+  "filter.playOption": {
+    ja: "推奨オプション",
+    en: "Recommended Option",
+    "zh-TW": "推薦選項",
+    ko: "추천 옵션",
+  },
   "filter.equal": {
     ja: "に等しい",
     en: "equals",

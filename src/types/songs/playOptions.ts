@@ -41,6 +41,17 @@ export type PlayOptionsBySide = Record<PlaySideKey, PlayOptionsSide>;
 /** GET /songs/[songId]/patterns/options。当たり譜面を作っていない譜面は null */
 export type PlayOptionsResponse = PlayOptionsBySide | null;
 
+/** 1 譜面の、サイドごとのおすすめのオプション（曲名と難易度で引く。songs と allSongs は songId が違うため） */
+export interface RecommendedPlayOptions extends Record<PlaySideKey, PlayOption[]> {
+  title: string;
+  difficulty: string;
+}
+
+/** GET /songs/play-options。当たり譜面を作っていない譜面は含まない */
+export interface RecommendedPlayOptionsResponse {
+  items: RecommendedPlayOptions[];
+}
+
 /** 当たり譜面の一覧を、オプションで出る並びに絞る。random は絞らない（5040 通りすべて） */
 export const PATTERN_FILTERS = ["random", "regular", "rRandom"] as const;
 export type PatternFilter = (typeof PATTERN_FILTERS)[number];
