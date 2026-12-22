@@ -93,17 +93,12 @@ function TicketsSection() {
                 </Box>
                 <SelectContent>
                   <Box asChild textStyle="body">
-                    <SelectItem value="auto">
-                      {t("tickets.focusAuto")}
-                    </SelectItem>
+                    <SelectItem value="all">{t("tickets.focusAll")}</SelectItem>
                   </Box>
                   <Box asChild textStyle="body">
                     <SelectItem value="main">
                       {t("tickets.focusMain")}
                     </SelectItem>
-                  </Box>
-                  <Box asChild textStyle="body">
-                    <SelectItem value="all">{t("tickets.focusAll")}</SelectItem>
                   </Box>
                 </SelectContent>
               </Select>

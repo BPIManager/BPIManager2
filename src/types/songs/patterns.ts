@@ -3,6 +3,7 @@ import type { VoteType } from "@/types/db";
 
 export interface SongPatternItem {
   pattern: string;
+  /** 平均的な RANDOM の並びと比べた、EX スコアの差の見込み */
   score: number;
   /** 5040 通り中の順位（1 が最良） */
   patternRank: number;
@@ -20,8 +21,6 @@ export interface PatternsPage {
   focusOptions: { slot: number; element: ElementId }[];
   /** そのほかに重視できる要素（選ぶとその場で順位を計算する） */
   otherOptions: ElementId[];
-  /** focus を省略したときに使う順位。いちばん強い要素が抜けている譜面は "1"、そうでなければ "0"（譜面全体） */
-  defaultFocus: "0" | "1";
 }
 
 /** 0 = 譜面全体、1〜3 = 重視する要素の slot */

@@ -19,10 +19,10 @@ function sideOf(v: unknown): TicketSide | null {
   return v === "2P" ? "2P" : null;
 }
 
-/** 省略時は auto（譜面ごとに要素の重視と全体を選ぶ）。それ以外の値は null（400 にする） */
+/** 省略時は all（譜面全体）。公開 API の古い呼び出し元が送る auto も all とみなす。それ以外の値は null（400 にする） */
 function focusOf(v: unknown): TicketFocus | null {
-  if (v === undefined) return "auto";
-  return v === "auto" || v === "main" || v === "all" ? v : null;
+  if (v === undefined || v === "auto") return "all";
+  return v === "main" || v === "all" ? v : null;
 }
 
 /** GET /users/[userId]/tickets/recommend （withUserApiHandler） */
@@ -43,7 +43,7 @@ export async function handleTicketRecommendGet(
     return { result: err(400, "ticketId is required"), targetUserId: userId, viewerId };
   }
   if (!side) return { result: err(400, "side must be 1P or 2P"), targetUserId: userId, viewerId };
-  if (!focus) return { result: err(400, "focus must be auto, main or all"), targetUserId: userId, viewerId };
+  if (!focus) return { result: err(400, "focus must be main or all"), targetUserId: userId, viewerId };
 
   try {
     const totalBpi = await ticketsRepo.getLatestTotalBpi(userId, VERSION);
@@ -100,7 +100,7 @@ export async function handleTicketRecommendPost(
     };
   }
   if (!side) return { result: err(400, "side must be 1P or 2P"), targetUserId: userId, viewerId };
-  if (!focus) return { result: err(400, "focus must be auto, main or all"), targetUserId: userId, viewerId };
+  if (!focus) return { result: err(400, "focus must be main or all"), targetUserId: userId, viewerId };
 
   try {
     const totalBpi = await ticketsRepo.getLatestTotalBpi(userId, VERSION);

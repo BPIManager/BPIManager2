@@ -1,7 +1,9 @@
 import { ThumbsUp } from "lucide-react";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import type {
   PlayOption,
+  PlayOptionResult,
   PlayOptionsBySide,
   PlaySideKey,
 } from "@/types/songs/playOptions";
@@ -12,8 +14,30 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import { Button } from "@/components/ui/button";
+import { FILTER_OF_OPTION } from "@/types/songs/playOptions";
+import { formatTopRatio } from "@/utils/songs/patternUtils";
+import type { TranslationKey } from "@/lib/i18n/translations";
 
 const percent = (rate: number) => Math.round(rate * 100);
+
+type Format = (key: TranslationKey, params: Record<string, string | number>) => string;
+
+/** 左から伸びる棒（良さ）と右から伸びる棒（悪さ）の長さ（%）と、右に出す値 */
+function barOf(r: PlayOptionResult, tFormat: Format): { good: number; bad: number; label: string } {
+  if ("tier" in r) return { good: 0, bad: 0, label: tFormat("songDetail.playOption.tier", { tier: r.tier }) };
+  // 並びが決まるオプションは、5040 通りの真ん中を 0 として、良いほうか悪いほうへ伸ばす
+  if ("topRatio" in r)
+    return {
+      good: percent(Math.max(0, 1 - 2 * r.topRatio)),
+      bad: percent(Math.max(0, 2 * r.topRatio - 1)),
+      label: tFormat("songDetail.playOption.top", { value: formatTopRatio(r.topRatio) }),
+    };
+  return {
+    good: percent(r.hitRate),
+    bad: percent(r.missRate),
+    label: tFormat("songDetail.playOption.hit", { value: percent(r.hitRate) }),
+  };
+}
 
 interface PlayOptionBarsProps {
   options: PlayOptionsBySide;
@@ -23,16 +47,18 @@ interface PlayOptionBarsProps {
   onSelect?: (option: PlayOption) => void;
 }
 
-/** オプションごとの当たり確率（左から）とハズレ確率（右から）と高評価。一番上（いちばん当たりやすい）のオプションを目立たせる */
+/** オプションごとの、出る並びの良さ（左から）と悪さ（右から）と高評価。S-RANDOM と、それを除いて一番上のオプションを目立たせる */
 function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
+  const { tFormat } = useTranslation();
   const [side] = usePlaySide();
   const { options: rows } = options[side];
+  const best = rows.find((r) => r.option !== "S-RANDOM")?.option;
   return (
     <Flex as="ul" direction="col">
-      {rows.map((r, i) => {
-        const isBest = i === 0;
-        const hit = percent(r.hitRate);
-        const miss = percent(r.missRate);
+      {rows.map((r) => {
+        const isBest = r.option === best || r.option === "S-RANDOM";
+        const isSelectable = !!onSelect && !!FILTER_OF_OPTION[r.option];
+        const { good, bad, label } = barOf(r, tFormat);
         return (
           <Grid
             as="li"
@@ -45,7 +71,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
             <Surface
               as="button"
               type="button"
-              disabled={!onSelect}
+              disabled={!isSelectable}
               onClick={() => onSelect?.(r.option)}
               cols="[4.5rem_1fr_5.5rem]"
               align="center"
@@ -53,7 +79,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               padY="xs"
               textAlign="left"
               variant="ghost"
-              interactive={!!onSelect}
+              interactive={isSelectable}
               display="grid"
             >
               <Text
@@ -62,34 +88,40 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
               >
                 {r.option}
               </Text>
-              <Swatch
-                as="span"
-                paint="track"
-                position="relative"
-                h={2}
-                overflow="hidden"
-              >
+              {"tier" in r ? (
+                <Box as="span" />
+              ) : (
                 <Swatch
-                  position="absolute"
-                  insetY={0}
-                  left={0}
-                  style={{ width: `${hit}%` }}
-                  paint="primary"
-                  shape="round"
-                  dim={isBest ? undefined : "strong"}
-                />
-                <Surface
                   as="span"
-                  variant="danger"
-                  shape="pill"
-                  position="absolute"
-                  insetY={0}
-                  right={0}
-                  style={{ width: `${miss}%` }}
-                />
-              </Swatch>
+                  paint="track"
+                  position="relative"
+                  h={2}
+                  overflow="hidden"
+                >
+                  <Swatch
+                    position="absolute"
+                    insetY={0}
+                    left={0}
+                    style={{ width: `${good}%` }}
+                    paint="primary"
+                    shape="round"
+                    dim={isBest ? undefined : "strong"}
+                  />
+                  {bad > 0 && (
+                    <Surface
+                      as="span"
+                      variant="danger"
+                      shape="pill"
+                      position="absolute"
+                      insetY={0}
+                      right={0}
+                      style={{ width: `${bad}%` }}
+                    />
+                  )}
+                </Swatch>
+              )}
               <Text textAlign="right" numeric tone="default">
-                当たり {hit}%
+                {label}
               </Text>
             </Surface>
             <Box asChild tone={r.myVote ? "success" : "muted"}>
@@ -100,7 +132,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                 disabled={!onVote}
                 onClick={() => onVote?.(side, r.option, !r.myVote)}
                 aria-pressed={r.myVote ?? false}
-                aria-label={`${r.option}を高評価`}
+                aria-label={tFormat("songDetail.playOption.upvote", { option: r.option })}
               >
                 <ThumbsUp aria-hidden />
                 <Text numeric>{r.upvotes ?? 0}</Text>

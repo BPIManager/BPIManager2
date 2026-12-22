@@ -23,7 +23,7 @@ function sortItems(
   sortKey: TicketSortKey,
 ): TicketSongResult[] {
   return [...items].sort((a, b) => {
-    if (sortKey === "topRatio") return a.topRatio - b.topRatio || b.z - a.z;
+    if (sortKey === "topRatio") return a.topRatio - b.topRatio || b.patternScore - a.patternScore;
     if (sortKey === "bpiGap") {
       const ag = a.bpiGap ?? -Infinity;
       const bg = b.bpiGap ?? -Infinity;

@@ -34,7 +34,7 @@ export function registerGetMyWeakness(server: McpServer, userId: string) {
       description:
         `自分の☆12のスコアから、要素（物量・高速乱打・中速乱打・同時押し・皿・縦連・軸・トリル・階段・CN・ズレ・ハネ・ソフラン等）ごとの得意・苦手を返す。` +
         `verdictはweak（苦手）/strong（得意）/even（どちらでもない）/null（その要素の曲のスコアが少なく判定できない）。` +
-        `bpiGapはその要素が強い曲の単曲BPIの平均と、☆12全体の平均との差（負なら苦手寄り）。ばらつきより大きいときだけweak/strongになる。` +
+        `bpiGapはその要素が強い曲の単曲BPIの平均と、☆12全体の平均との差（負なら苦手寄り）。曲ごとのBPIの出やすさ（全プレーヤーの平均）を引いてから比べている。ばらつきより大きいときだけweak/strongになる。` +
         `elementTotalBpiはその要素の曲だけで計算した総合BPI（eBPI）、rank/rankTotalは全ユーザーの中でのeBPIの順位（集計がなければnull）。` +
         `並びは苦手→判定なし→得意の順。苦手な要素の練習曲はrecommend_practiceにidを渡して探すこと。`,
       inputSchema: myWeaknessSchema.shape,

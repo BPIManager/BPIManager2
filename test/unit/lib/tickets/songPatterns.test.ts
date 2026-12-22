@@ -63,6 +63,8 @@ describe("rankChartPatterns", () => {
     expect(new Set(result.rows.map((r) => r.pattern)).size).toBe(5040);
     expect(result.rows.every((r) => r.songId === 7)).toBe(true);
 
+    // 点は、5040 通りの平均からの差
+    expect(result.rows.reduce((sum, r) => sum + r.score, 0) / 5040).toBeCloseTo(0, 9);
     const best = result.rows.reduce((a, b) => (b.score > a.score ? b : a));
     expect(best.patternRank).toBe(1);
     for (const r of result.rows) {

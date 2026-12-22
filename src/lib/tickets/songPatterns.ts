@@ -7,6 +7,7 @@ import { FOCUS_SLOTS, patternFocuses } from "./patternFocus";
 export interface SongPatternRow {
   songId: number;
   pattern: string;
+  /** 平均的な RANDOM の並びと比べた、EX スコアの差の見込み */
   score: number;
   patternRank: number;
   topRatio: number;
@@ -57,7 +58,7 @@ export function rankChartPatterns(
     rows: ranking.patterns.map((p) => ({
       songId: song.songId,
       pattern: p.pattern,
-      score: p.score,
+      score: p.score - ranking.mean,
       patternRank: p.rank,
       topRatio: p.topRatio,
       z: p.z,

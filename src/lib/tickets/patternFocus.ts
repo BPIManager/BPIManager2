@@ -22,18 +22,6 @@ export interface PatternFocus {
   margin: number;
 }
 
-/** 鍵盤の並びで押しやすさが変わる要素。物量・ソフラン・ズレ・ディレイは並びを変えても楽にならない */
-export const LAYOUT_ELEMENTS: readonly ElementId[] = ["chord", "gachi", "scratch", "scratchMix", "jack", "trill", "denim", "stairs", "doubleStairs", "charge"];
-
-/**
- * 要素を重視した順位を先に出す、強さの差の下限。☆12 で AIR RAID LEG（約 60）や灼熱 Pt.2（約 39）は上回り、
- * 冥（約 8）や quaver♪（約 5）のように要素がまんべんなく強い譜面は下回る
- */
-export const FOCUS_MARGIN = 15;
-
-/** いちばん強い要素を重視した順位のほうが、譜面全体の順位よりスコアを出しやすいか */
-export const prefersFocus = (f: Pick<PatternFocus, "element" | "margin">) => LAYOUT_ELEMENTS.includes(f.element) && f.margin >= FOCUS_MARGIN;
-
 /** 強さの差を比べるときに同じものとみなす要素（同じ所に重なって出る） */
 const FAMILY: Partial<Record<ElementId, ElementId>> = { scratchMix: "scratch", denim: "trill", doubleStairs: "stairs", gachi: "chord" };
 const family = (e: ElementId) => FAMILY[e] ?? e;

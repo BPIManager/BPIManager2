@@ -12,6 +12,11 @@ describe("standardize", () => {
     expect(r.get(1)).toEqual([-1, 0]);
     expect(r.get(2)).toEqual([1, 0]);
   });
+
+  it("値のない所は平均とみなし、1 つも値のない列は 0 にする", () => {
+    const r = standardize(new Map([[1, [0, null]], [2, [10, null]], [3, [null, null]]]));
+    expect([...r.values()]).toEqual([[-1, 0], [1, 0], [0, 0]]);
+  });
 });
 
 describe("solve", () => {
