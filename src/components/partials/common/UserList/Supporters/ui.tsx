@@ -1,73 +1,17 @@
 "use client";
 
-import { Coffee, Fish, Sparkle, Code2, Trophy } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import RoleBadge from "@/components/partials/common/Badge/UserRole";
+import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
+import { ROLE_THEME, type RoleKey } from "@/constants/theme/roles";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
-type RoleKey = "pro" | "iidx" | "saba" | "developer" | "coffee";
-
 const SUPPORTER_ORDER: RoleKey[] = ["pro", "iidx", "saba", "coffee"];
 const CONTRIBUTOR_ORDER: RoleKey[] = ["developer"];
-
-const ROLE_CONFIG: Record<
-  RoleKey,
-  {
-    label: string;
-    icon: LucideIcon;
-    color: string;
-    tint: string;
-    border: string;
-    divider: string;
-  }
-> = {
-  pro: {
-    label: "Pro",
-    icon: Trophy,
-    color: "text-yellow-400",
-    tint: "bg-yellow-400/10",
-    border: "border-yellow-400/30",
-    divider: "border-yellow-400/20",
-  },
-  iidx: {
-    label: "Sparkle",
-    icon: Sparkle,
-    color: "text-violet-300",
-    tint: "bg-violet-500/10",
-    border: "border-violet-400/40",
-    divider: "border-violet-400/20",
-  },
-  saba: {
-    label: "Saba",
-    icon: Fish,
-    color: "text-cyan-400",
-    tint: "bg-cyan-400/10",
-    border: "border-cyan-400/30",
-    divider: "border-cyan-400/20",
-  },
-  developer: {
-    label: "Developer",
-    icon: Code2,
-    color: "text-emerald-400",
-    tint: "bg-emerald-400/10",
-    border: "border-emerald-400/30",
-    divider: "border-emerald-400/20",
-  },
-  coffee: {
-    label: "Coffee",
-    icon: Coffee,
-    color: "text-amber-400",
-    tint: "bg-amber-400/10",
-    border: "border-amber-400/30",
-    divider: "border-amber-400/20",
-  },
-};
 
 const SupporterRow = ({ user }: { user: SupporterUser }) => (
   <Surface
@@ -104,23 +48,16 @@ const RoleGroup = ({
   users: SupporterUser[];
 }) => {
   if (users.length === 0) return null;
-  const {
-    label,
-    icon: Icon,
-    color,
-    tint,
-    border,
-    divider,
-  } = ROLE_CONFIG[roleKey];
+  const { label, icon: Icon, text, group } = ROLE_THEME[roleKey];
   return (
-    <Surface position="relative" isolate overflow="hidden" className={border}>
+    <Surface position="relative" isolate overflow="hidden" className={group.border}>
       <Box
         aria-hidden="true"
         pointerEvents="none"
         position="absolute"
         inset={0}
         z={-10}
-        className={tint}
+        className={group.tint}
       />
       <Flex
         align="center"
@@ -128,12 +65,12 @@ const RoleGroup = ({
         rule="bottom"
         padX="lg"
         padY="sm"
-        className={divider}
+        className={group.divider}
       >
         <Box asChild h={4} w={4}>
-          <Icon className={color} />
+          <Icon className={text} />
         </Box>
-        <Text textStyle="bodyStrong" className={color}>
+        <Text textStyle="bodyStrong" className={text}>
           {label}
         </Text>
         <Text ml="auto" textStyle="caption" tone="muted">

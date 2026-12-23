@@ -32,6 +32,11 @@ export const Default: Story = {};
 export const Self: Story = { args: { self: true } };
 export const Locked: Story = { args: { locked: true } };
 
+/** 長い名前は省略し、右の値を押し出さない */
+export const LongName: Story = {
+  args: { rank: 1234, name: "とても長いユーザー名を設定しているプレイヤーの表示を確かめる" },
+};
+
 /** IIDX Tower のランキング（値を 3 つ並べる） */
 export const Tower: Story = {
   args: {

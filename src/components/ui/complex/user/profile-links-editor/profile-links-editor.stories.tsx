@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import ProfileLinksEditor from "@/components/ui/complex/user/profile-links-editor/profile-links-editor";
-import type { ProfileLink } from "@/types/users/profileSettings";
 
 const labels = {
   x: "X",
@@ -11,29 +10,30 @@ const labels = {
   remove: "削除",
 };
 
-const Stateful = ({ initial }: { initial: ProfileLink[] }) => {
-  const [links, setLinks] = useState(initial);
-  return (
-    <div className="max-w-md">
-      <ProfileLinksEditor links={links} onChange={setLinks} labels={labels} />
-    </div>
-  );
-};
-
 const meta = {
   title: "User/ProfileLinksEditor",
-  component: Stateful,
+  component: ProfileLinksEditor,
   args: {
-    initial: [
-      { kind: "x", value: "sigeyukiy1998" },
+    links: [
+      { kind: "x", value: "bpimanager" },
       { kind: "youtube", value: "bpim2" },
       { kind: "note", value: "?invalid" },
     ],
+    onChange: () => {},
+    labels,
   },
-} satisfies Meta<typeof Stateful>;
+  render: function Render(args) {
+    const [links, setLinks] = useState(args.links);
+    return (
+      <div className="max-w-md">
+        <ProfileLinksEditor {...args} links={links} onChange={setLinks} />
+      </div>
+    );
+  },
+} satisfies Meta<typeof ProfileLinksEditor>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Empty: Story = { args: { initial: [] } };
+export const Empty: Story = { args: { links: [] } };

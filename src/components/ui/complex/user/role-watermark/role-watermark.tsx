@@ -14,7 +14,7 @@ const SIZE = {
 
 export interface RoleWatermarkProps {
   icon: ComponentType<{ className?: string }>;
-  /** ロールの色（ROLE_ICON の color） */
+  /** ロールの色（ROLE_THEME の text） */
   color?: string;
   size?: keyof typeof SIZE;
 }
