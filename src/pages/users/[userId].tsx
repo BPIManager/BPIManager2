@@ -18,7 +18,6 @@ import IidxTowerSection from "@/components/partials/common/DashBoard/IidxTowerCa
 import OfficialArenaHistorySection from "@/components/partials/common/DashBoard/OfficialArenaHistoryCard";
 import LogFilterSection from "@/components/partials/common/Logs/VersionSelector/ui";
 import { TabsContent } from "@/components/ui/tabs";
-import { useState } from "react";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import ProfileOverviewSections from "@/components/partials/common/Profile/Overview";
@@ -44,7 +43,6 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
   const version = (router.query.version as string) || latestVersion;
   const groupedBy = (router.query.groupedBy as string) || "lastPlayed";
   const granularity = (router.query.granularity as string) || "day";
-  const [_nodata, setNodata] = useState<boolean>(false);
   const { t } = useTranslation();
 
   if (!userId) return null;
@@ -77,9 +75,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
               sections={{
                 trophies: <ProfileTrophiesSection />,
                 gallery: <GallerySummary userId={userId} />,
-                activity: (
-                  <ActivitySection setNodata={setNodata} userId={userId} />
-                ),
+                activity: <ActivitySection userId={userId} />,
                 distribution: (
                   <Grid cols={{ base: 1, md: 2 }} gap={4}>
                     <RankDistributionSection
