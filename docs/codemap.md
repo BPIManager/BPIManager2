@@ -14,8 +14,6 @@
 - `/api/oauth/protected-resource-metadata` (pages/api/oauth/protected-resource-metadata.ts) → — ← —
 - `/api/oauth/register` (pages/api/oauth/register.ts) → lib/subhandlers/oauth{handleOAuthRegister} ← —
 - `/api/oauth/token` (pages/api/oauth/token.ts) → lib/subhandlers/oauth{handleOAuthToken} ← —
-- `/api/public-data/[...path]` (pages/api/public-data/[...path].ts) → lib/subhandlers/publicData{readPublicDataFile} ← —
-- `/api/textage/[...path]` (pages/api/textage/[...path].ts) → — ← —
 - `/api/v1/apiKey` (pages/api/v1/apiKey.ts) → lib/subhandlers/auth{handleGetApiKey,handleRegenerateApiKey} ← —
 - `/api/v1/bpi/calc` (pages/api/v1/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
 - `/api/v1/feedback` (pages/api/v1/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← —
@@ -25,6 +23,7 @@
 - `/api/v1/me` (pages/api/v1/me.ts) → lib/subhandlers/profile{getMe} ← —
 - `/api/v1/new-bpi/players` (pages/api/v1/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← —
 - `/api/v1/oauthClient` (pages/api/v1/oauthClient.ts) → lib/subhandlers/auth{handleGetOauthClient,handleUpsertOauthClient,handleDeleteOauthClient} ← —
+- `/api/v1/public-data/[...path]` (pages/api/v1/public-data/[...path].ts) → lib/subhandlers/publicData{readPublicDataFile} ← —
 - `/api/v1/site/arena/official` (pages/api/v1/site/arena/official.ts) → lib/subhandlers/site{handleOfficialArena} ← —
 - `/api/v1/site/songs/popular` (pages/api/v1/site/songs/popular.ts) → lib/subhandlers/site{handleSongPopulation} ← —
 - `/api/v1/site/stats` (pages/api/v1/site/stats.ts) → lib/subhandlers/site{handleSiteStats} ← —
@@ -41,6 +40,7 @@
 - `/api/v1/songs` (pages/api/v1/songs/index.ts) → lib/subhandlers/songs{handleSongsList} ← —
 - `/api/v1/songs/notes/recent` (pages/api/v1/songs/notes/recent.ts) → lib/subhandlers/songs{handleRecentSongNotes} ← —
 - `/api/v1/supporters` (pages/api/v1/supporters.ts) → lib/subhandlers/site{handleSupporters} ← —
+- `/api/v1/textage/[...path]` (pages/api/v1/textage/[...path].ts) → — ← —
 - `/api/v1/token` (pages/api/v1/token.ts) → lib/subhandlers/auth{handleTokenExchange} ← —
 - `/api/v1/usernames/[username]/availability` (pages/api/v1/usernames/[username]/availability.ts) → lib/subhandlers/auth{handleUsernameAvailability} ← —
 - `/api/v1/users/[userId]/account` (pages/api/v1/users/[userId]/account.ts) → lib/subhandlers/profile{deleteAccount} ← —
