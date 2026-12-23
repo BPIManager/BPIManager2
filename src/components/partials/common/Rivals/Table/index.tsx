@@ -115,8 +115,16 @@ const RivalSongsTable = ({
     [bothSongs, tendencies],
   );
 
-  const { params, updateParams, page, setPage, visibleSongs, totalCount } =
-    useSongFilter(songs, tendencies ? TENDENCY_DEFAULT_FILTERS : undefined);
+  const {
+    params,
+    updateParams,
+    page,
+    setPage,
+    visibleSongs,
+    totalCount,
+    isFilterLoading,
+    filterError,
+  } = useSongFilter(songs, tendencies ? TENDENCY_DEFAULT_FILTERS : undefined);
 
   if (!fbUser) return <LoginRequiredCard />;
 
@@ -170,8 +178,10 @@ const RivalSongsTable = ({
       )}
 
       <Box as="main" flex={1}>
-        {isLoading ? (
+        {isLoading || isFilterLoading ? (
           <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
         ) : (
           <Flex w="full" pad="sm" direction="col">
             {visibleSongs.map((song) => {

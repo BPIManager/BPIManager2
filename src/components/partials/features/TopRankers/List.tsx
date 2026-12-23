@@ -50,6 +50,8 @@ const TopRankersList = ({
     setPageSize,
     totalCount,
     visibleSongs,
+    isFilterLoading,
+    filterError,
   } = useSongFilter(songs, {
     levels: ALL_LEVELS,
     difficulties: ALL_DIFFICULTIES,
@@ -78,8 +80,10 @@ const TopRankersList = ({
       )}
 
       <Box as="main" flex={1}>
-        {isLoading ? (
+        {isLoading || isFilterLoading ? (
           <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
         ) : (
           <SongList songs={visibleSongs} onSongSelect={setSelected} />
         )}

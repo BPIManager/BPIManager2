@@ -12,6 +12,8 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongFilterBar from "@/components/partials/common/Songs/Filter/ui";
 import SongList from "@/components/partials/common/Table/ui";
+import SongListSkeleton from "@/components/partials/common/Table/skeleton";
+import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -78,8 +80,16 @@ const BatchSongsTable = ({
     );
   }, [mergedSongs, compareData, compareResult]);
 
-  const { params, updateParams, page, setPage, visibleSongs, totalCount } =
-    useSongFilter(comparedSongs);
+  const {
+    params,
+    updateParams,
+    page,
+    setPage,
+    visibleSongs,
+    totalCount,
+    isFilterLoading,
+    filterError,
+  } = useSongFilter(comparedSongs);
 
   return (
     <Flex w="full" direction="col" gap={4}>
@@ -96,15 +106,21 @@ const BatchSongsTable = ({
       />
 
       <Box minH={100}>
-        <SongList
-          songs={visibleSongs}
-          compareVersion={params.compareVersion}
-          onSongSelect={(song) => {
-            setSelectedSong(song);
-            setIsDetailOpen(true);
-          }}
-          listRef={listRef}
-        />
+        {isFilterLoading ? (
+          <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
+        ) : (
+          <SongList
+            songs={visibleSongs}
+            compareVersion={params.compareVersion}
+            onSongSelect={(song) => {
+              setSelectedSong(song);
+              setIsDetailOpen(true);
+            }}
+            listRef={listRef}
+          />
+        )}
       </Box>
 
       {isDetailOpen && (

@@ -15,6 +15,7 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import { Button } from "@/components/ui/button";
 import { FILTER_OF_OPTION } from "@/types/songs/playOptions";
+import { highlightedOptions } from "@/utils/songs/playOptions";
 import { formatTopRatio } from "@/utils/songs/patternUtils";
 import type { TranslationKey } from "@/lib/i18n/translations";
 
@@ -52,11 +53,11 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
   const { tFormat } = useTranslation();
   const [side] = usePlaySide();
   const { options: rows } = options[side];
-  const best = rows.find((r) => r.option !== "S-RANDOM")?.option;
+  const highlighted = highlightedOptions(options[side]);
   return (
     <Flex as="ul" direction="col">
       {rows.map((r) => {
-        const isBest = r.option === best || r.option === "S-RANDOM";
+        const isBest = highlighted.includes(r.option);
         const isSelectable = !!onSelect && !!FILTER_OF_OPTION[r.option];
         const { good, bad, label } = barOf(r, tFormat);
         return (

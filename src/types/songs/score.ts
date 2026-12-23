@@ -1,6 +1,7 @@
 import { Score } from "@/types/db";
 import type { IBpiBasicSongData } from "@/types/songs/bpi";
 import type { GoalSongStep } from "@/types/songs/goal";
+import type { PlayOption } from "@/types/songs/playOptions";
 import type { SongTendency } from "@/types/songs/tendency";
 
 export interface RivalScore {
@@ -161,6 +162,8 @@ export interface FilterParamsFrontend {
   missCountMin?: number;
   missCountMax?: number;
   radarCategories?: string[];
+  /** おすすめのオプション。どのサイドで見るかは usePlaySide の値で、URL には入れない */
+  playOptions?: PlayOption[];
 }
 
 export type SongHistoryResponse = {
