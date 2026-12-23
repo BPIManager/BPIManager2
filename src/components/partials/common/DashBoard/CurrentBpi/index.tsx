@@ -8,6 +8,10 @@ import {
 } from "@/hooks/stats/useCurrentTotalBpi";
 import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
+import {
+  resolveTotalBpiScope,
+  totalBpiScopeLabel,
+} from "@/utils/stats/totalBpiScope";
 import CurrentBpiCard from "./ui";
 
 function calcDefaultCompareDate(activeDates: string[]): string | undefined {
@@ -41,7 +45,13 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
 
   const historicalVersion = compareVersion || version;
 
-  const { stats: currentStats, isLoading } = useTotalBpiStats(userId, version);
+  const scope = resolveTotalBpiScope(levels, diffs);
+  const { stats: currentStats, isLoading } = useTotalBpiStats(
+    userId,
+    version,
+    undefined,
+    scope,
+  );
   const { dates: activeDates, isLoading: isActiveDatesLoading } =
     useActiveDates(userId, historicalVersion);
 
@@ -57,19 +67,20 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
       compareDate ? userId : undefined,
       historicalVersion,
       compareDate,
+      scope,
     );
 
   const { history: ratchetHistory, isLoading: isRatchetHistoryLoading } =
     useTotalBpiHistory(
       isRatchetHistoryOpen ? userId : undefined,
-      levels,
-      diffs,
       version,
+      scope,
       ratchetGroupBy,
     );
 
   return (
     <CurrentBpiCard
+      scopeLabel={totalBpiScopeLabel(scope)}
       currentStats={currentStats}
       activeDates={activeDates}
       isActiveDatesLoading={isActiveDatesLoading}

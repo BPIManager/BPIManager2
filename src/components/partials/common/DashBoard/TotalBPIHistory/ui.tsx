@@ -214,6 +214,8 @@ interface RatchetHistoryProps {
 }
 
 interface UnifiedBpiHistoryChartProps {
+  /** 総合BPIの母数にした譜面の範囲（例: "☆11+☆12"） */
+  scopeLabel: string;
   myData?: BpiHistoryItem[];
   rivalData?: BpiHistoryItem[];
   isLoading: boolean;
@@ -225,6 +227,7 @@ interface UnifiedBpiHistoryChartProps {
 }
 
 const TotalBpiHistoryChart = ({
+  scopeLabel,
   myData,
   rivalData,
   isLoading,
@@ -235,7 +238,7 @@ const TotalBpiHistoryChart = ({
   ratchetHistory,
 }: UnifiedBpiHistoryChartProps) => {
   const c = useChartColors();
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
   const effectiveRivalName = rivalName ?? t("dashboard.rival");
   const GROUP_BY_OPTIONS: { value: StatsGroupBy; label: string }[] = [
@@ -244,9 +247,9 @@ const TotalBpiHistoryChart = ({
     { value: "month", label: t("dashboard.bpiHistory.month") },
   ];
   const TITLE_MAP: Record<StatsGroupBy, string> = {
-    day: t("dashboard.bpiHistory.titleDay"),
-    week: t("dashboard.bpiHistory.titleWeek"),
-    month: t("dashboard.bpiHistory.titleMonth"),
+    day: tFormat("dashboard.bpiHistory.titleDay", { scope: scopeLabel }),
+    week: tFormat("dashboard.bpiHistory.titleWeek", { scope: scopeLabel }),
+    month: tFormat("dashboard.bpiHistory.titleMonth", { scope: scopeLabel }),
   };
 
   const { chartData, ticks, startIndex } = useMemo(() => {
@@ -446,6 +449,7 @@ const TotalBpiHistoryChart = ({
         </Box>
 
         <RatchetHistoryDialog
+          scopeLabel={scopeLabel}
           isOpen={ratchetHistory.isOpen}
           onOpenChange={ratchetHistory.onOpenChange}
           data={ratchetHistory.data}

@@ -8,6 +8,23 @@ import type { ValidStep } from "@/schemas/stats/singleBPIDistribution";
 
 export const L12_DIFFICULTIES = IIDX_DIFFICULTIES;
 
+/**
+ * 総合BPI・レーダーを記録している範囲（☆12・全難易度）と同じ絞り込みか。難易度の指定がなければ全難易度とみなす。
+ * 記録済みの最高値（☆12・全難易度の値）を下限にしてよいのは、この範囲のときだけ
+ */
+export const isRecordedScope = (levels: readonly number[], difficulties: readonly string[]): boolean =>
+  levels.length === 1 &&
+  levels[0] === 12 &&
+  (difficulties.length === 0 || IIDX_DIFFICULTIES.every((d) => difficulties.includes(d)));
+
+/** 絞り込みに入る譜面か。指定がない（空の）条件では絞らない */
+export const inScope = (
+  song: { difficultyLevel: number | string | null; difficulty: string | null },
+  { levels, difficulties }: Pick<StatsQuery, "levels" | "difficulties">,
+): boolean =>
+  (levels.length === 0 || levels.includes(Number(song.difficultyLevel))) &&
+  (difficulties.length === 0 || (song.difficulty != null && difficulties.includes(song.difficulty)));
+
 export function groupByOf(req: NextApiRequest): StatsGroupBy {
   return (req.query.groupBy as StatsGroupBy) || "day";
 }
@@ -132,6 +149,9 @@ export type TotalBpiQuery = {
   userId: string;
   version: IIDXVersion;
   asOf?: string;
+  /** 母数にするレベル・難易度。どちらも空なら ☆12・全難易度 */
+  level: number[];
+  difficulty: string[];
 };
 export type AaaQuery = {
   userId: string;

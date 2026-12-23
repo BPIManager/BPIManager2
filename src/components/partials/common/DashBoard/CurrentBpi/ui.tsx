@@ -38,6 +38,8 @@ interface HistoricalComparisonData {
 }
 
 interface CurrentBpiCardProps {
+  /** 総合BPIの母数にした譜面の範囲（例: "☆11+☆12"） */
+  scopeLabel: string;
   currentStats?: TotalBpiStats;
   activeDates: string[];
   isActiveDatesLoading: boolean;
@@ -161,6 +163,7 @@ const HistoricalComparison = ({
 };
 
 const CurrentBpiCard = ({
+  scopeLabel,
   currentStats,
   activeDates,
   isActiveDatesLoading,
@@ -172,7 +175,7 @@ const CurrentBpiCard = ({
   ratchetHistory,
 }: CurrentBpiCardProps) => {
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
 
   const bpi = currentStats?.totalBpi ?? -15;
   const rank = currentStats?.estimatedRank ?? 0;
@@ -201,7 +204,7 @@ const CurrentBpiCard = ({
     <DashCard gap={4} selected={!!selectedDate}>
       <Flex align="start" justify="between">
         <Text textStyle="heading" tone="muted">
-          {t("dashboard.currentBpi.label")}
+          {tFormat("dashboard.currentBpi.label", { scope: scopeLabel })}
         </Text>
 
         <Flex align="center" gap={1}>
@@ -264,35 +267,43 @@ const CurrentBpiCard = ({
         </Flex>
       </Flex>
 
-      <Flex direction="row" align="start" gap={4}>
-        <div>
-          <Text textStyle="hero" numeric tone="default">
-            {bpi.toFixed(2)}
-          </Text>
-        </div>
-        <Flex direction="col" gap={1}>
+      {/* 総合BPIの数字の上端と下端を、右の列の見出しと値にそろえる */}
+      <Flex direction="row" align="center" gap={{ base: 3, md: 4 }}>
+        <Text textStyle="heroLg" numeric tone="default">
+          {bpi.toFixed(2)}
+        </Text>
+        <Flex direction="col">
           <Text textStyle="label" tone="muted">
             {t("dashboard.currentBpi.estimatedRank")}
           </Text>
-          <Text textStyle="display" tone="default">
+          <Flex
+            h={{ base: 5, md: 6 }}
+            align="baseline"
+            gap={1}
+            textStyle="displayTight"
+            whitespace="nowrap"
+            tone="default"
+          >
             ~{rank.toLocaleString()}
-            <Text ml={1} textStyle="lead" tone="muted">
+            <Text textStyle="lead" tone="muted">
               {t("dashboard.currentBpi.rankUnit")}
             </Text>
-          </Text>
+          </Flex>
         </Flex>
         {areaRank?.areaRank != null &&
           areaRank.area != null &&
           areaRank.totalInArea != null && (
-            <Flex direction="col" gap={1}>
+            <Flex direction="col">
               <Text textStyle="label" tone="muted">
                 {areaRank.area}
               </Text>
-              <AreaRankBadge
-                area={areaRank.area}
-                areaRank={areaRank.areaRank}
-                totalInArea={areaRank.totalInArea}
-              />
+              <Flex h={{ base: 5, md: 6 }} align="center" whitespace="nowrap">
+                <AreaRankBadge
+                  area={areaRank.area}
+                  areaRank={areaRank.areaRank}
+                  totalInArea={areaRank.totalInArea}
+                />
+              </Flex>
             </Flex>
           )}
       </Flex>
@@ -305,6 +316,7 @@ const CurrentBpiCard = ({
       />
 
       <RatchetHistoryDialog
+        scopeLabel={scopeLabel}
         isOpen={ratchetHistory.isOpen}
         onOpenChange={ratchetHistory.onOpenChange}
         data={ratchetHistory.data}

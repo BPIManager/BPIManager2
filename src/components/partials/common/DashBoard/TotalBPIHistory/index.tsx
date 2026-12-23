@@ -4,6 +4,10 @@ import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
 import TotalBpiHistoryChart from "./ui";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
+import {
+  resolveTotalBpiScope,
+  totalBpiScopeLabel,
+} from "@/utils/stats/totalBpiScope";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 
@@ -19,6 +23,7 @@ const BpiHistorySection = ({
   rivalName?: string;
 }) => {
   const { levels, diffs, version, compareVersion } = useStatsFilter();
+  const scope = resolveTotalBpiScope(levels, diffs);
   const [groupBy, setGroupBy] = useState<StatsGroupBy>("day");
   const [isRatchetHistoryOpen, setIsRatchetHistoryOpen] = useState(false);
   const [ratchetGroupBy, setRatchetGroupBy] = useState<StatsGroupBy>("day");
@@ -35,21 +40,19 @@ const BpiHistorySection = ({
     history: myHistory,
     isLoading: myLoading,
     isError: myError,
-  } = useTotalBpiHistory(myUserId, levels, diffs, version, groupBy);
+  } = useTotalBpiHistory(myUserId, version, scope, groupBy);
   const { history: rivalHistory, isLoading: rivalLoading } = useTotalBpiHistory(
     effectiveRivalUserId,
-    levels,
-    diffs,
     effectiveRivalVersion,
+    scope,
     groupBy,
   );
 
   const { history: ratchetHistory, isLoading: isRatchetHistoryLoading } =
     useTotalBpiHistory(
       isRatchetHistoryOpen ? myUserId : undefined,
-      levels,
-      diffs,
       version,
+      scope,
       ratchetGroupBy,
     );
 
@@ -63,6 +66,7 @@ const BpiHistorySection = ({
 
   return (
     <TotalBpiHistoryChart
+      scopeLabel={totalBpiScopeLabel(scope)}
       myData={myHistory}
       rivalData={effectiveRivalUserId ? rivalHistory : undefined}
       isLoading={myLoading || (!!effectiveRivalUserId && rivalLoading)}
