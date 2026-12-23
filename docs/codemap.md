@@ -9,21 +9,22 @@
 - `/api/health` (pages/api/health.ts) → — ← —
 - `/api/mcp` (pages/api/mcp.ts) → — ← —
 - `/api/oauth/authorization-server-metadata` (pages/api/oauth/authorization-server-metadata.ts) → — ← —
-- `/api/oauth/client` (pages/api/oauth/client.ts) → lib/subhandlers/oauth{handleOAuthClientInfo} ← `pages/oauth/authorize.tsx`
-- `/api/oauth/consent` (pages/api/oauth/consent.ts) → lib/subhandlers/oauth{handleOAuthConsent} ← `pages/oauth/authorize.tsx`
+- `/api/oauth/client` (pages/api/oauth/client.ts) → lib/subhandlers/oauth{handleOAuthClientInfo} ← `services/swr/oauth/authorize.ts`
+- `/api/oauth/consent` (pages/api/oauth/consent.ts) → lib/subhandlers/oauth{handleOAuthConsent} ← `services/swr/oauth/authorize.ts`
 - `/api/oauth/protected-resource-metadata` (pages/api/oauth/protected-resource-metadata.ts) → — ← —
 - `/api/oauth/register` (pages/api/oauth/register.ts) → lib/subhandlers/oauth{handleOAuthRegister} ← —
 - `/api/oauth/token` (pages/api/oauth/token.ts) → lib/subhandlers/oauth{handleOAuthToken} ← —
+- `/api/public-data/[...path]` (pages/api/public-data/[...path].ts) → lib/subhandlers/publicData{readPublicDataFile} ← —
+- `/api/textage/[...path]` (pages/api/textage/[...path].ts) → — ← —
 - `/api/v1/apiKey` (pages/api/v1/apiKey.ts) → lib/subhandlers/auth{handleGetApiKey,handleRegenerateApiKey} ← —
 - `/api/v1/bpi/calc` (pages/api/v1/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
-- `/api/v1/feedback` (pages/api/v1/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← `services/swr/feedback/index.ts`
+- `/api/v1/feedback` (pages/api/v1/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← —
 - `/api/v1/follow-requests/[targetUserId]` (pages/api/v1/follow-requests/[targetUserId].ts) → lib/subhandlers/follows{handleWithdrawFollowRequest} ← —
 - `/api/v1/follow-requests` (pages/api/v1/follow-requests/index.ts) → lib/subhandlers/follows{handleSubmitFollowRequest} ← —
 - `/api/v1/invite/[token]` (pages/api/v1/invite/[token].ts) → lib/subhandlers/auth{handleResolveInvite} ← —
 - `/api/v1/me` (pages/api/v1/me.ts) → lib/subhandlers/profile{getMe} ← —
 - `/api/v1/new-bpi/players` (pages/api/v1/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← —
 - `/api/v1/oauthClient` (pages/api/v1/oauthClient.ts) → lib/subhandlers/auth{handleGetOauthClient,handleUpsertOauthClient,handleDeleteOauthClient} ← —
-- `/api/v1/public-data/[...path]` (pages/api/v1/public-data/[...path].ts) → lib/subhandlers/publicData{readPublicDataFile} ← —
 - `/api/v1/site/arena/official` (pages/api/v1/site/arena/official.ts) → lib/subhandlers/site{handleOfficialArena} ← —
 - `/api/v1/site/songs/popular` (pages/api/v1/site/songs/popular.ts) → lib/subhandlers/site{handleSongPopulation} ← —
 - `/api/v1/site/stats` (pages/api/v1/site/stats.ts) → lib/subhandlers/site{handleSiteStats} ← —
@@ -32,15 +33,14 @@
 - `/api/v1/songs/[songId]/notes/[noteId]` (pages/api/v1/songs/[songId]/notes/[noteId]/index.ts) → lib/subhandlers/songs{handleUpdateSongNote,handleDeleteSongNote} ← —
 - `/api/v1/songs/[songId]/notes/[noteId]/upvote` (pages/api/v1/songs/[songId]/notes/[noteId]/upvote.ts) → lib/subhandlers/songs{handleSongNoteUpvote} ← —
 - `/api/v1/songs/[songId]/notes` (pages/api/v1/songs/[songId]/notes/index.ts) → lib/subhandlers/songs{handleSongNotesList,handleCreateSongNote} ← —
-- `/api/v1/songs/[songId]/patterns/[pattern]/vote` (pages/api/v1/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← `components/partials/features/Tickets/SongCard.tsx`
+- `/api/v1/songs/[songId]/patterns/[pattern]/vote` (pages/api/v1/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← —
 - `/api/v1/songs/[songId]/patterns` (pages/api/v1/songs/[songId]/patterns/index.ts) → lib/subhandlers/songs{handleSongPatternsList} ← —
-- `/api/v1/songs/[songId]/patterns/search` (pages/api/v1/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← `components/partials/common/Songs/Pattern/index.tsx`
+- `/api/v1/songs/[songId]/patterns/search` (pages/api/v1/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← —
 - `/api/v1/songs/[songId]/ranking` (pages/api/v1/songs/[songId]/ranking.ts) → lib/subhandlers/songs{handleSongRanking} ← —
 - `/api/v1/songs/[songId]/similar` (pages/api/v1/songs/[songId]/similar.ts) → lib/subhandlers/songs{handleSongSimilar} ← —
 - `/api/v1/songs` (pages/api/v1/songs/index.ts) → lib/subhandlers/songs{handleSongsList} ← —
 - `/api/v1/songs/notes/recent` (pages/api/v1/songs/notes/recent.ts) → lib/subhandlers/songs{handleRecentSongNotes} ← —
 - `/api/v1/supporters` (pages/api/v1/supporters.ts) → lib/subhandlers/site{handleSupporters} ← —
-- `/api/v1/textage/[...path]` (pages/api/v1/textage/[...path].ts) → — ← —
 - `/api/v1/token` (pages/api/v1/token.ts) → lib/subhandlers/auth{handleTokenExchange} ← —
 - `/api/v1/usernames/[username]/availability` (pages/api/v1/usernames/[username]/availability.ts) → lib/subhandlers/auth{handleUsernameAvailability} ← —
 - `/api/v1/users/[userId]/account` (pages/api/v1/users/[userId]/account.ts) → lib/subhandlers/profile{deleteAccount} ← —
@@ -106,7 +106,7 @@
 - `/api/v1/users/[userId]/stats/bpmBpiDistribution` (pages/api/v1/users/[userId]/stats/bpmBpiDistribution.ts) → lib/subhandlers/stats{handleStatsBpmBpiDistribution} ← —
 - `/api/v1/users/[userId]/stats/djRankDistribution` (pages/api/v1/users/[userId]/stats/djRankDistribution.ts) → lib/subhandlers/stats{handleStatsDjRankDistribution} ← —
 - `/api/v1/users/[userId]/stats/neighbor-recommended` (pages/api/v1/users/[userId]/stats/neighbor-recommended.ts) → lib/subhandlers/stats{handleStatsNeighborRecommended} ← —
-- `/api/v1/users/[userId]/stats/radar` (pages/api/v1/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← `components/partials/modal/RivalComparison/index.tsx`
+- `/api/v1/users/[userId]/stats/radar` (pages/api/v1/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← —
 - `/api/v1/users/[userId]/stats/recommended` (pages/api/v1/users/[userId]/stats/recommended.ts) → lib/subhandlers/stats{handleStatsRecommended} ← —
 - `/api/v1/users/[userId]/stats/scoreRateDistribution` (pages/api/v1/users/[userId]/stats/scoreRateDistribution.ts) → lib/subhandlers/stats{handleStatsScoreRateDistribution} ← —
 - `/api/v1/users/[userId]/stats/singleBPIDistribution` (pages/api/v1/users/[userId]/stats/singleBPIDistribution.ts) → lib/subhandlers/stats{handleStatsSingleBpiDistribution} ← —
@@ -123,8 +123,9 @@
 - `/api/v2/auth/linked-accounts` (pages/api/v2/auth/linked-accounts/index.ts) → lib/subhandlers/auth{handleListLinkedAccounts} ← `hooks/auth/useLinkedAccounts.ts`
 - `/api/v2/auth/magic-link` (pages/api/v2/auth/magic-link.ts) → lib/subhandlers/auth{handleSendMagicLink} ← —
 - `/api/v2/bpi/calc` (pages/api/v2/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
-- `/api/v2/follow-requests/[targetUserId]` (pages/api/v2/follow-requests/[targetUserId].ts) → lib/subhandlers/follows{handleWithdrawFollowRequest} ← `components/partials/features/Invite/FollowInvite/index.tsx`
-- `/api/v2/follow-requests` (pages/api/v2/follow-requests/index.ts) → lib/subhandlers/follows{handleSubmitFollowRequest} ← `components/partials/features/Invite/FollowInvite/index.tsx`
+- `/api/v2/feedback` (pages/api/v2/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← `services/swr/feedback/index.ts`
+- `/api/v2/follow-requests/[targetUserId]` (pages/api/v2/follow-requests/[targetUserId].ts) → lib/subhandlers/follows{handleWithdrawFollowRequest} ← `services/swr/follows/followRequests.ts`
+- `/api/v2/follow-requests` (pages/api/v2/follow-requests/index.ts) → lib/subhandlers/follows{handleSubmitFollowRequest} ← `services/swr/follows/followRequests.ts`
 - `/api/v2/invite/[token]` (pages/api/v2/invite/[token].ts) → lib/subhandlers/auth{handleResolveInvite} ← `pages/invite/[token].tsx`
 - `/api/v2/me` (pages/api/v2/me.ts) → lib/subhandlers/profile{getMe} ← `contexts/users/UserContext.tsx`
 - `/api/v2/new-bpi/players` (pages/api/v2/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← `hooks/newBpi/usePlayersList.ts`
@@ -139,12 +140,12 @@
 - `/api/v2/songs/[songId]` (pages/api/v2/songs/[songId]/index.ts) → lib/subhandlers/songs{handleSongById} ← `hooks/songs/useSongDetail.ts`
 - `/api/v2/songs/[songId]/notes/[noteId]` (pages/api/v2/songs/[songId]/notes/[noteId]/index.ts) → lib/subhandlers/songs{handleUpdateSongNote,handleDeleteSongNote} ← —
 - `/api/v2/songs/[songId]/notes/[noteId]/upvote` (pages/api/v2/songs/[songId]/notes/[noteId]/upvote.ts) → lib/subhandlers/songs{handleSongNoteUpvote} ← —
-- `/api/v2/songs/[songId]/notes` (pages/api/v2/songs/[songId]/notes/index.ts) → lib/subhandlers/songs{handleSongNotesList,handleCreateSongNote} ← `hooks/songs/useSongNotes.ts`
-- `/api/v2/songs/[songId]/patterns/[pattern]/vote` (pages/api/v2/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← `hooks/songs/useSongPatterns.ts`
+- `/api/v2/songs/[songId]/notes` (pages/api/v2/songs/[songId]/notes/index.ts) → lib/subhandlers/songs{handleSongNotesList,handleCreateSongNote} ← `services/swr/songs/songNotes.ts`
+- `/api/v2/songs/[songId]/patterns/[pattern]/vote` (pages/api/v2/songs/[songId]/patterns/[pattern]/vote.ts) → lib/subhandlers/songs{handleSongPatternVote} ← `services/swr/songs/patternVotes.ts`
 - `/api/v2/songs/[songId]/patterns` (pages/api/v2/songs/[songId]/patterns/index.ts) → lib/subhandlers/songs{handleSongPatternsList} ← `hooks/songs/useSongPatterns.ts`
 - `/api/v2/songs/[songId]/patterns/options` (pages/api/v2/songs/[songId]/patterns/options/index.ts) → lib/subhandlers/songs{handleSongPlayOptions} ← `hooks/songs/useSongPlayOptions.ts`
-- `/api/v2/songs/[songId]/patterns/options/vote` (pages/api/v2/songs/[songId]/patterns/options/vote.ts) → lib/subhandlers/songs{handleSongPlayOptionVote} ← —
-- `/api/v2/songs/[songId]/patterns/search` (pages/api/v2/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← —
+- `/api/v2/songs/[songId]/patterns/options/vote` (pages/api/v2/songs/[songId]/patterns/options/vote.ts) → lib/subhandlers/songs{handleSongPlayOptionVote} ← `services/swr/songs/patternVotes.ts`
+- `/api/v2/songs/[songId]/patterns/search` (pages/api/v2/songs/[songId]/patterns/search.ts) → lib/subhandlers/songs{handleSongPatternSearch} ← `components/partials/common/Songs/Pattern/index.tsx`
 - `/api/v2/songs/[songId]/ranking` (pages/api/v2/songs/[songId]/ranking.ts) → lib/subhandlers/songs{handleSongRanking} ← `hooks/songs/useSongRanking.ts`
 - `/api/v2/songs/[songId]/similar-groups` (pages/api/v2/songs/[songId]/similar-groups.ts) → lib/subhandlers/songs{handleSongSimilarGroups} ← `hooks/songs/useSimilarSongs.ts`
 - `/api/v2/songs/[songId]/similar` (pages/api/v2/songs/[songId]/similar.ts) → lib/subhandlers/songs{handleSongSimilar} ← `hooks/songs/useSimilarSongs.ts`
@@ -177,13 +178,13 @@
 - `/api/v2/users/[userId]/batches/version-summary` (pages/api/v2/users/[userId]/batches/version-summary.ts) → lib/subhandlers/batches{handleVersionSummary} ← `hooks/batches/useVersionSummary.ts`
 - `/api/v2/users/[userId]/dashboard-ranking-tabs` (pages/api/v2/users/[userId]/dashboard-ranking-tabs/index.ts) → lib/subhandlers/savedComparisons{handleRankingTabsGet,handleRankingTabsPut} ← `services/swr/savedComparisons/index.ts`
 - `/api/v2/users/[userId]/follow-invite` (pages/api/v2/users/[userId]/follow-invite.ts) → lib/subhandlers/follows{handleGetInviteToken,handleRegenerateInvite} ← `hooks/users/useFollowInvite.ts`
-- `/api/v2/users/[userId]/follow-lists/[listId]` (pages/api/v2/users/[userId]/follow-lists/[listId].ts) → lib/subhandlers/follows{handleUpdateFollowList,handleDeleteFollowList} ← `hooks/users/useFollowLists.ts`
-- `/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId]` (pages/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId].ts) → lib/subhandlers/follows{handleAddListMember,handleRemoveListMember} ← `hooks/users/useFollowingWithLists.ts`
+- `/api/v2/users/[userId]/follow-lists/[listId]` (pages/api/v2/users/[userId]/follow-lists/[listId].ts) → lib/subhandlers/follows{handleUpdateFollowList,handleDeleteFollowList} ← —
+- `/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId]` (pages/api/v2/users/[userId]/follow-lists/[listId]/members/[followingId].ts) → lib/subhandlers/follows{handleAddListMember,handleRemoveListMember} ← —
 - `/api/v2/users/[userId]/follow-lists/following` (pages/api/v2/users/[userId]/follow-lists/following.ts) → lib/subhandlers/follows{handleFollowListsFollowing} ← `hooks/users/useFollowingWithLists.ts`
-- `/api/v2/users/[userId]/follow-lists` (pages/api/v2/users/[userId]/follow-lists/index.ts) → lib/subhandlers/follows{handleFollowListsList,handleCreateFollowList} ← `hooks/users/followListsCache.ts`, `hooks/users/useFollowLists.ts`
-- `/api/v2/users/[userId]/follow-requests/[requestId]` (pages/api/v2/users/[userId]/follow-requests/[requestId].ts) → lib/subhandlers/follows{handleApproveFollowRequest,handleRejectFollowRequest} ← `hooks/users/useFollowRequests.ts`
+- `/api/v2/users/[userId]/follow-lists` (pages/api/v2/users/[userId]/follow-lists/index.ts) → lib/subhandlers/follows{handleFollowListsList,handleCreateFollowList} ← `hooks/users/followListsCache.ts`, `hooks/users/useFollowLists.ts`, `services/swr/follows/followLists.ts`
+- `/api/v2/users/[userId]/follow-requests/[requestId]` (pages/api/v2/users/[userId]/follow-requests/[requestId].ts) → lib/subhandlers/follows{handleApproveFollowRequest,handleRejectFollowRequest} ← —
 - `/api/v2/users/[userId]/follow-requests` (pages/api/v2/users/[userId]/follow-requests/index.ts) → lib/subhandlers/follows{handleFollowRequestsList} ← `hooks/users/useFollowRequests.ts`
-- `/api/v2/users/[userId]/followers/[followerId]` (pages/api/v2/users/[userId]/followers/[followerId].ts) → lib/subhandlers/follows{handleRemoveFollower,handleApproveLegacyFollower} ← `hooks/users/useFollowRequests.ts`, `hooks/users/useForceUnfollow.ts`
+- `/api/v2/users/[userId]/followers/[followerId]` (pages/api/v2/users/[userId]/followers/[followerId].ts) → lib/subhandlers/follows{handleRemoveFollower,handleApproveLegacyFollower} ← —
 - `/api/v2/users/[userId]/follows` (pages/api/v2/users/[userId]/follows.ts) → lib/subhandlers/follows{handleFollowsList,handleFollow,handleUnfollow} ← `hooks/users/useFollowList.ts`, `services/swr/follows/requestFollowUser.ts`
 - `/api/v2/users/[userId]/gallery/[imageId]` (pages/api/v2/users/[userId]/gallery/[imageId].ts) → lib/subhandlers/gallery{completeGalleryUpload,deleteGalleryImage} ← —
 - `/api/v2/users/[userId]/gallery` (pages/api/v2/users/[userId]/gallery/index.ts) → lib/subhandlers/gallery{createGalleryUpload,listGallery} ← `hooks/users/profileCache.ts`, `services/swr/gallery/index.ts`
@@ -217,7 +218,7 @@
 - `/api/v2/users/[userId]/scores/bulk` (pages/api/v2/users/[userId]/scores/bulk.ts) → lib/subhandlers/scores{handleScoresBulk} ← `services/swr/batches/batchImport.ts`
 - `/api/v2/users/[userId]/scores/manual` (pages/api/v2/users/[userId]/scores/manual.ts) → lib/subhandlers/scores{handleScoreManualUpdate} ← `services/swr/scores/manualUpdate.ts`
 - `/api/v2/users/[userId]/scores/self-version` (pages/api/v2/users/[userId]/scores/self-version.ts) → lib/subhandlers/scores{handleSelfVersion} ← `hooks/analytics/useAnalyticsComparison.ts`, `hooks/table/useCompareScores.ts`
-- `/api/v2/users/[userId]/scores/transfer` (pages/api/v2/users/[userId]/scores/transfer.ts) → lib/subhandlers/scores{handleScoresTransfer} ← `components/partials/features/Settings/Transfer/index.tsx`
+- `/api/v2/users/[userId]/scores/transfer` (pages/api/v2/users/[userId]/scores/transfer.ts) → lib/subhandlers/scores{handleScoresTransfer} ← `services/swr/scores/transfer.ts`
 - `/api/v2/users/[userId]/scores/unplayed` (pages/api/v2/users/[userId]/scores/unplayed.ts) → lib/subhandlers/scores{handleUnplayed} ← `hooks/table/useUnplayedScores.ts`
 - `/api/v2/users/[userId]/scores/use-option` (pages/api/v2/users/[userId]/scores/use-option.ts) → lib/subhandlers/scores{handleScoreUseOption} ← `services/swr/scores/useOption.ts`
 - `/api/v2/users/[userId]/scores/versions` (pages/api/v2/users/[userId]/scores/versions.ts) → lib/subhandlers/scores{handleScoredVersions} ← `hooks/scores/useScoredVersions.ts`
@@ -246,7 +247,7 @@
 - `/api/v2/users/[userId]/stats/neighbor-recommended` (pages/api/v2/users/[userId]/stats/neighbor-recommended.ts) → lib/subhandlers/stats{handleStatsNeighborRecommended} ← `hooks/stats/dashboardRankingCache.ts`, `hooks/stats/useNeighborRecommended.ts`
 - `/api/v2/users/[userId]/stats/performance` (pages/api/v2/users/[userId]/stats/performance.ts) → lib/subhandlers/performance{handleStatsPerformance} ← `hooks/batches/usePerformance.ts`
 - `/api/v2/users/[userId]/stats/predicted-score` (pages/api/v2/users/[userId]/stats/predicted-score.ts) → lib/subhandlers/stats{handleStatsPredictedScore} ← `hooks/stats/usePredictedScore.ts`
-- `/api/v2/users/[userId]/stats/radar` (pages/api/v2/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← —
+- `/api/v2/users/[userId]/stats/radar` (pages/api/v2/users/[userId]/stats/radar.ts) → lib/subhandlers/stats{handleStatsRadar} ← `components/partials/modal/RivalComparison/index.tsx`
 - `/api/v2/users/[userId]/stats/recommended` (pages/api/v2/users/[userId]/stats/recommended.ts) → lib/subhandlers/stats{handleStatsRecommended} ← —
 - `/api/v2/users/[userId]/stats/scoreRateDistribution` (pages/api/v2/users/[userId]/stats/scoreRateDistribution.ts) → lib/subhandlers/stats{handleStatsScoreRateDistribution} ← —
 - `/api/v2/users/[userId]/stats/singleBPIDistribution` (pages/api/v2/users/[userId]/stats/singleBPIDistribution.ts) → lib/subhandlers/stats{handleStatsSingleBpiDistribution} ← —
@@ -258,7 +259,7 @@
 - `/api/v2/users/[userId]/top-rankers/area-scores` (pages/api/v2/users/[userId]/top-rankers/area-scores.ts) → lib/subhandlers/topRankers{handleTopRankersAreaScores} ← `hooks/analytics/useComparisonSources.ts`
 - `/api/v2/users/[userId]/top-rankers` (pages/api/v2/users/[userId]/top-rankers/index.ts) → lib/subhandlers/topRankers{handleTopRankersList} ← `hooks/topRankers/useTopRankers.ts`
 - `/api/v2/users/[userId]/top-rankers/summary` (pages/api/v2/users/[userId]/top-rankers/summary.ts) → lib/subhandlers/topRankers{handleTopRankersSummary} ← `hooks/topRankers/useTopRankers.ts`
-- `/api/v2/users/[userId]/view-permissions/[followerId]` (pages/api/v2/users/[userId]/view-permissions/[followerId].ts) → lib/subhandlers/follows{handleRevokeViewPermission} ← `hooks/users/useViewPermissions.ts`
+- `/api/v2/users/[userId]/view-permissions/[followerId]` (pages/api/v2/users/[userId]/view-permissions/[followerId].ts) → lib/subhandlers/follows{handleRevokeViewPermission} ← —
 - `/api/v2/users/[userId]/view-permissions` (pages/api/v2/users/[userId]/view-permissions/index.ts) → lib/subhandlers/follows{handleViewPermissionsList} ← `hooks/users/useViewPermissions.ts`
 
 ## src/lib/db の公開関数と呼び出し元

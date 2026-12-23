@@ -54,40 +54,56 @@ const ApiSection = () => {
             </Text>
             <Text tone="default">
               curl <Text tone="success">GET</Text>{" "}
-              {`"${SITE_URL}/api/v1/users/abc123uid/scores?version=32"`}
+              {`"${SITE_URL}/api/v2/users/abc123uid/scores?version=32"`}
             </Text>
           </Flex>
 
           <Text as="pre" tone="muted">
-            {`[`}
+            {`{`}
             <br />
-            {`  {`}
+            {`  `}
+            <Text tone="info">{`"error"`}</Text>:{" "}
+            <Text tone="danger">false</Text>,
             <br />
-            {`    `}
+            {`  `}
+            <Text tone="info">{`"errorMessage"`}</Text>:{" "}
+            <Text tone="danger">null</Text>,
+            <br />
+            {`  `}
+            <Text tone="info">{`"body"`}</Text>: {`[`}
+            <br />
+            {`    {`}
+            <br />
+            {`      `}
             <Text tone="info">{`"songId"`}</Text>:{" "}
             <Text tone="danger">1024</Text>,
             <br />
-            {`    `}
+            {`      `}
             <Text tone="info">{`"title"`}</Text>:{" "}
             <Text tone="warning">{`"V"`}</Text>,
             <br />
-            {`    `}
+            {`      `}
             <Text tone="info">{`"difficulty"`}</Text>:{" "}
             <Text tone="warning">{`"ANOTHER"`}</Text>,
             <br />
-            {`    `}
+            {`      `}
             <Text tone="info">{`"exScore"`}</Text>:{" "}
             <Text tone="danger">2805</Text>,
             <br />
-            {`    `}
-            <Text tone="info">{`"bpi"`}</Text>: <Text tone="danger">52.45</Text>
-            ,
+            {`      `}
+            <Text tone="info">{`"bpi"`}</Text>:{" "}
+            <Text tone="danger">52.45</Text>,
             <br />
-            {`    ...`}
+            {`      ...`}
             <br />
-            {`  }, ...`}
+            {`    }, ...`}
             <br />
-            {`]`}
+            {`  ],`}
+            <br />
+            {`  `}
+            <Text tone="info">{`"meta"`}</Text>: {`{ ... }`}
+            <br />
+            {`}`}
           </Text>
         </Flex>
 

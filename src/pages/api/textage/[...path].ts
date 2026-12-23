@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { fetchTextage } from "@/lib/textage/fetch";
-import { writeV1Result } from "@/middlewares/api/apiResult";
+import { writeV2Result } from "@/middlewares/api/apiResult";
 
 /**
  * 動画分析が使う textage の中継（textage は CORS を許可していない）。/textage/ から rewrites で来る。
@@ -12,7 +12,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     return res.status(405).end();
   }
   const result = await fetchTextage(req.query.path);
-  if (!result.ok) return writeV1Result(res, result);
+  if (!result.ok) return writeV2Result(res, result);
   res.setHeader("Content-Type", "application/octet-stream");
   res.setHeader("Cache-Control", "public, max-age=3600");
   res.status(200).send(result.body);

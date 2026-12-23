@@ -8,7 +8,11 @@ import SongChartDrawer from "@/components/partials/common/Songs/SongChartDrawer"
 import { useUser } from "@/contexts/users/UserContext";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
 import { useSongPatterns } from "@/hooks/songs/useSongPatterns";
-import { API_PREFIX } from "@/constants/logic/apiEndpoints";
+import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
+import {
+  fetchPatternSearch,
+  type PatternSearchResponse,
+} from "@/services/swr/songs/songPatterns";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import type { ChartTarget } from "@/types/songs/chartTarget";
 import type { SongListItem } from "@/types/songs/songInfo";
@@ -41,13 +45,6 @@ interface PatternTabProps {
   onFilterChange?: (f: PatternFilter) => void;
 }
 
-interface PatternSearchResponse {
-  score: number;
-  rank: number;
-  topRatio: number;
-  total: number;
-}
-
 /** @param pattern 1P の並び。7 桁でないときは探さない */
 function usePatternSearch(
   songId: number,
@@ -58,14 +55,9 @@ function usePatternSearch(
 
   const { data, isLoading } = useSWR<PatternSearchResponse | null>(
     isValid
-      ? `${API_PREFIX}/songs/${songId}/patterns/search?q=${pattern}&focus=${focus}`
+      ? `${API_V2_PREFIX}/songs/${songId}/patterns/search?q=${pattern}&focus=${focus}`
       : null,
-    async (url: string) => {
-      const res = await fetch(url);
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("Failed to search pattern");
-      return res.json();
-    },
+    fetchPatternSearch,
     { revalidateOnFocus: false },
   );
 

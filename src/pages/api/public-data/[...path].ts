@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { readPublicDataFile } from "@/lib/subhandlers/publicData";
-import { writeV1Result } from "@/middlewares/api/apiResult";
+import { writeV2Result } from "@/middlewares/api/apiResult";
 
 /**
  * /data/ のうち静的配信に無いファイルの受け皿。next.config.ts の fallback rewrite から来る。
@@ -12,7 +12,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     return res.status(405).end();
   }
   const result = await readPublicDataFile(req.query.path);
-  if (!result.ok) return writeV1Result(res, result);
+  if (!result.ok) return writeV2Result(res, result);
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
   res.status(200).send(result.body);

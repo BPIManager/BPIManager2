@@ -80,7 +80,7 @@ const nextConfig: NextConfig = {
         // 動画分析: textage は CORS を許可していないので、同じオリジンの API ルートが中継する（取得するだけで、スクリプトは実行しない）
         {
           source: "/textage/:path*",
-          destination: "/api/v1/textage/:path*",
+          destination: "/api/textage/:path*",
         },
         {
           source: "/.well-known/oauth-authorization-server",
@@ -95,7 +95,7 @@ const nextConfig: NextConfig = {
       fallback: [
         {
           source: "/data/:path*",
-          destination: "/api/v1/public-data/:path*",
+          destination: "/api/public-data/:path*",
         },
       ],
     };
