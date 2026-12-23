@@ -5,6 +5,9 @@ import { PLAY_OPTIONS, type PlayOption } from "@/types/songs/playOptions";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import HelpTooltip, {
+  HelpSection,
+} from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import SectionTitle from "./SectionTitle";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -28,7 +31,16 @@ const PlayOptionSection = ({ playOptions = [], onChange }: Props) => {
   return (
     <Flex as="section" direction="col" gap={3}>
       <Flex align="center" justify="between" gap={2}>
-        <SectionTitle>{t("filter.playOption")}</SectionTitle>
+        <Flex align="center" gap={2}>
+          <SectionTitle>{t("filter.playOption")}</SectionTitle>
+          <HelpTooltip>
+            <p>{t("filter.playOption.help.intro")}</p>
+            <HelpSection title={t("filter.playOption.help.criteria")}>
+              <p>{t("filter.playOption.help.layout")}</p>
+              <p>{t("filter.playOption.help.sRandom")}</p>
+            </HelpSection>
+          </HelpTooltip>
+        </Flex>
         <PlaySideToggle />
       </Flex>
       <Grid cols={3} gap={2}>

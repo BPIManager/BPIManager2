@@ -1,9 +1,15 @@
-import type { PlayOption, PlayOptionsSide, PlaySideKey, RecommendedPlayOptions } from "@/types/songs/playOptions";
+import { HIT_RATIO } from "@/lib/tickets/playOptions";
+import type { PlayOption, PlayOptionResult, PlayOptionsSide, PlaySideKey, RecommendedPlayOptions } from "@/types/songs/playOptions";
 
-/** 曲の詳細で目立たせるオプション。S-RANDOM と、それを除いて一番上のもの。一覧の絞り込みでも同じものを推奨とする */
+/**
+ * 曲の詳細で目立たせるオプション。S-RANDOM と、それを除いて一番上のもの。一覧の絞り込みでも同じものを推奨とする。
+ * 一番上が正規か MIRROR で、もう一方も当たりの並びなら、両方を推奨とする
+ */
 export function highlightedOptions({ options }: Pick<PlayOptionsSide, "options">): PlayOption[] {
-  const best = options.find((r) => r.option !== "S-RANDOM")?.option;
-  return options.map((r) => r.option).filter((o) => o === "S-RANDOM" || o === best);
+  const best = options.find((r) => r.option !== "S-RANDOM");
+  const isHit = (r: PlayOptionResult) => "topRatio" in r && r.topRatio <= HIT_RATIO;
+  const withOther = !!best && isHit(best);
+  return options.filter((r) => r.option === "S-RANDOM" || r === best || (withOther && isHit(r))).map((r) => r.option);
 }
 
 const keyOf = (s: { title: string; difficulty: string }) => `${s.title}___${s.difficulty}`;

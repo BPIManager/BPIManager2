@@ -369,6 +369,30 @@ export const commonTranslations = {
     "zh-TW": "推薦選項",
     ko: "추천 옵션",
   },
+  "filter.playOption.help.intro": {
+    ja: "☆11・☆12 の譜面を AI が分析して導き出した、譜面ごとの推奨オプションです。",
+    en: "The recommended option for each ☆11 and ☆12 chart, worked out by AI from an analysis of the chart.",
+    "zh-TW": "由 AI 分析 ☆11、☆12 譜面後得出的各譜面推薦選項。",
+    ko: "☆11・☆12 채보를 AI가 분석해 도출한 채보별 추천 옵션입니다.",
+  },
+  "filter.playOption.help.criteria": {
+    ja: "判定基準",
+    en: "How it is decided",
+    "zh-TW": "判定標準",
+    ko: "판정 기준",
+  },
+  "filter.playOption.help.layout": {
+    ja: "正規・MIRROR・R-RANDOM・RANDOM：配置の押しやすさ（片方の手への配置の偏り、皿側の鍵盤の忙しさ、ガチ割れ配置の有無など）を比べ、いちばん良い配置を期待できるもの。正規と MIRROR はどちらも当たり配置なら両方、R-RANDOM と RANDOM は当たり配置が出る確率の高いほうです。",
+    en: "正規 (no option), MIRROR, R-RANDOM, RANDOM: the one expected to give the easiest layout, judged by how much falls on one hand, how busy the keys on the turntable side are, how chords split between the hands and so on. Both 正規 and MIRROR if both are good layouts; of R-RANDOM and RANDOM, the one more likely to give a good layout.",
+    "zh-TW": "正規、MIRROR、R-RANDOM、RANDOM：比較配置的好打程度（配置是否偏向單手、轉盤側鍵盤的忙碌程度、同時押是否拆到兩手等），選出最有望得到好配置的選項。正規與 MIRROR 若都是好譜則兩者皆推薦，R-RANDOM 與 RANDOM 則取出現好譜機率較高的一方。",
+    ko: "정규・MIRROR・R-RANDOM・RANDOM: 배치의 치기 쉬운 정도(한쪽 손으로의 쏠림, 스크래치 쪽 건반의 바쁜 정도, 동시치기가 양손으로 갈라지는지 등)를 비교해, 가장 좋은 배치를 기대할 수 있는 것. 정규와 MIRROR는 모두 당첨 배치이면 둘 다, R-RANDOM과 RANDOM은 당첨 배치가 나올 확률이 높은 쪽입니다.",
+  },
+  "filter.playOption.help.sRandom": {
+    ja: "S-RANDOM は、細かいジャリが少なく、BPM145の16分相当を上限として一定のリズムでノーツが降り続ける譜面についてのみ、ほかのオプションと併せて推奨します。",
+    en: "S-RANDOM is recommended alongside another option only for charts with few fine, fast notes, where notes keep falling at a steady rhythm no faster than 16th notes at BPM 145.",
+    "zh-TW": "S-RANDOM 僅針對細碎音符較少、以相當於 BPM145 的 16 分音符為上限並以固定節奏持續落下音符的譜面，與其他選項一併推薦。",
+    ko: "S-RANDOM은 잘게 나뉜 노트가 적고, BPM145의 16비트 상당을 상한으로 일정한 리듬으로 노트가 계속 내려오는 채보에 한해 다른 옵션과 함께 추천합니다.",
+  },
   "filter.equal": {
     ja: "に等しい",
     en: "equals",

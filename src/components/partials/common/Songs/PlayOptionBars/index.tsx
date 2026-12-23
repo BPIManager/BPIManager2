@@ -48,7 +48,7 @@ interface PlayOptionBarsProps {
   onSelect?: (option: PlayOption) => void;
 }
 
-/** オプションごとの、出る並びの良さ（左から）と悪さ（右から）と高評価。S-RANDOM と、それを除いて一番上のオプションを目立たせる */
+/** オプションごとの、出る並びの良さ（左から）と悪さ（右から）と高評価。推奨のオプションを目立たせる */
 function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
   const { tFormat } = useTranslation();
   const [side] = usePlaySide();
