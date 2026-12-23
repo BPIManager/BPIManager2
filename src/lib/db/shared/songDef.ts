@@ -1,10 +1,10 @@
-import { sql } from "kysely";
-import { db } from "@/lib/db";
+import { sql, type QueryCreator } from "kysely";
+import type { Database } from "@/types/db";
 
 /**
  * 現在有効な songDef（isCurrent = 1）に絞り込むサブクエリの基点。呼び出し側で select を続けて as(alias) し、JOIN に渡す。
  */
-export function currentSongDefSubquery() {
+export function currentSongDefSubquery(db: QueryCreator<Database>) {
   return db.selectFrom("songDef").where("isCurrent", "=", 1);
 }
 
@@ -17,9 +17,13 @@ export const songDefAsSdBySongId = sql`${sql.table("songDef")} as ${sql.id("sd")
 /**
  * 曲の現在有効な songDef の defId を返す相関サブクエリ。定義値は過去時点を再現せず常に最新を使う。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param songIdColumn - 外側のクエリの songId 列への参照（例: s.songId）
  */
-export function currentSongDefIdOf(songIdColumn: string) {
+export function currentSongDefIdOf(
+  db: QueryCreator<Database>,
+  songIdColumn: string,
+) {
   return db
     .selectFrom("songDef as sd_cur")
     .select((eb) => eb.fn.max("sd_cur.defId").as("maxDefId"))

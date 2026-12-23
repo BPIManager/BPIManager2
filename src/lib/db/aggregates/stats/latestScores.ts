@@ -77,7 +77,7 @@ class StatsLatestScoresRepository {
         join.onRef("d.songId", "=", "m.songId").on("d.isCurrent", "=", 1),
       )
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,
@@ -137,7 +137,7 @@ class StatsLatestScoresRepository {
         join.onRef("d.songId", "=", "m.songId").on("d.isCurrent", "=", 1),
       )
       .innerJoin(
-        latestLogIdPerUserSongSubquery({
+        latestLogIdPerUserSongSubquery(db, {
           table: "scores",
           version,
           userIds,

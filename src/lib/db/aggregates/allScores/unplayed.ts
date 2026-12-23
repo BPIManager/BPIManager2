@@ -17,7 +17,7 @@ class AllScoresUnplayedRepository {
     return await db
       .selectFrom("allSongs as s")
       .leftJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "allScores",
           userId,
           version,

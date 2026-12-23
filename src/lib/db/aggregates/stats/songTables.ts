@@ -28,8 +28,8 @@ class StatsSongTablesRepository {
           .onRef("s.songId", "=", "m.songId")
           .on("s.userId", "=", userId)
           .on("s.version", "=", version)
-          .on("s.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("s.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "s2",
               songIdRef: "m.songId",

@@ -73,7 +73,7 @@ class LatestScoresRepository {
     return await (trx ?? db)
       .selectFrom("scores")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,
@@ -97,7 +97,7 @@ class LatestScoresRepository {
     return await db
       .selectFrom("scores")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,
@@ -142,7 +142,7 @@ class LatestScoresRepository {
     return await db
       .selectFrom("scores")
       .innerJoin(
-        latestLogIdPerUserSongSubquery({
+        latestLogIdPerUserSongSubquery(db, {
           table: "scores",
           version,
           userIds,
@@ -186,7 +186,7 @@ class LatestScoresRepository {
     return await db
       .selectFrom("scores as s")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,

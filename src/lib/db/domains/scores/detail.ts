@@ -116,7 +116,7 @@ class LogScoreRepository {
         join
           .onRef("sd.songId", "=", "s.songId")
           .on("sd.isCurrent", "=", 1)
-          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
+          .on("sd.defId", "=", currentSongDefIdOf(db, "s.songId")),
       )
       .select([
         "s.songId",
@@ -167,7 +167,7 @@ class LogScoreRepository {
         .where(
           "current.logId",
           "in",
-          latestLogIdPerSongScalarSubquery({
+          latestLogIdPerSongScalarSubquery(db, {
             table: "scores",
             userId,
             version,
@@ -180,7 +180,7 @@ class LogScoreRepository {
     } else if (targetTime || untilLogId !== undefined) {
       query = query
         .innerJoin(
-          latestLogIdPerSongSubquery({
+          latestLogIdPerSongSubquery(db, {
             table: "scores",
             userId,
             version,

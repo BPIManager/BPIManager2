@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
   DummyDriver,
   Kysely,
@@ -7,6 +7,7 @@ import {
   MysqlQueryCompiler,
 } from "kysely";
 import type { Database } from "@/types/db";
+import { currentSongDefIdOf, songDefAsSdBySongId } from "@/lib/db/shared/songDef";
 
 // 接続せずに SQL へコンパイルするだけの Kysely
 const compiler = new Kysely<Database>({
@@ -17,11 +18,6 @@ const compiler = new Kysely<Database>({
     createQueryCompiler: () => new MysqlQueryCompiler(),
   },
 });
-vi.mock("@/lib/db", () => ({ db: compiler }));
-
-const { currentSongDefIdOf, songDefAsSdBySongId } = await import(
-  "@/lib/db/shared/songDef"
-);
 
 describe("songDefAsSdBySongId と currentSongDefIdOf", () => {
   it("songId と isCurrent で絞ったうえで、現在有効な defId の最大値の行だけを結合できること", () => {
@@ -31,7 +27,7 @@ describe("songDefAsSdBySongId と currentSongDefIdOf", () => {
         join
           .onRef("sd.songId", "=", "s.songId")
           .on("sd.isCurrent", "=", 1)
-          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
+          .on("sd.defId", "=", currentSongDefIdOf(compiler, "s.songId")),
       )
       .select(["s.songId", "sd.wrScore"])
       .compile();

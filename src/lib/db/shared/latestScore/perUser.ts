@@ -1,5 +1,7 @@
-import { db } from "@/lib/db";
+import type { QueryCreator } from "kysely";
+import type { Database } from "@/types/db";
 
+import { visibleFollowingIds } from "@/lib/db/shared/latestScore/followings";
 import { LatestScoreTable, LatestScoreQueryBuilder } from "@/lib/db/shared/latestScore/types";
 
 /**
@@ -10,38 +12,20 @@ import { LatestScoreTable, LatestScoreQueryBuilder } from "@/lib/db/shared/lates
 /**
  * フォロー中ユーザー群、または明示的な userId 配列による userId IN (...) 絞り込みを適用する。両サブクエリで共通化した分岐。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param qb - 絞り込みを適用するクエリビルダー（userId 列を持つテーブル）
  * @param params.userIds - 対象ユーザー ID の配列（followersOf と排他）
  * @param params.followersOf - このユーザーがフォローしているユーザー群を対象にする場合の viewerId
  */
 export function applyUserIdsOrFollowersFilter<O>(
+  db: QueryCreator<Database>,
   qb: LatestScoreQueryBuilder<O>,
   params: { userIds?: string[]; followersOf?: string },
 ): LatestScoreQueryBuilder<O> {
   const { userIds, followersOf } = params;
 
   if (followersOf) {
-    // follows行の存在だけでは判定できない(公開時代に成立したfollowsには
-    // 承認記録がないため、対象が非公開の場合は承認記録の有無も要求する)
-    return qb.where("userId", "in", (sub) =>
-      sub
-        .selectFrom("follows as f")
-        .innerJoin("users as u", "u.userId", "f.followingId")
-        .select("f.followingId")
-        .where("f.followerId", "=", followersOf)
-        .where((eb) =>
-          eb.or([
-            eb("u.isPublic", "=", 1),
-            eb.exists(
-              eb
-                .selectFrom("followApprovalNotifications as fan")
-                .select("fan.id")
-                .where("fan.recipientId", "=", followersOf)
-                .whereRef("fan.actorId", "=", "f.followingId"),
-            ),
-          ]),
-        ),
-    );
+    return qb.where("userId", "in", visibleFollowingIds(db, followersOf));
   } else if (userIds && userIds.length > 0) {
     return qb.where("userId", "in", userIds);
   }
@@ -49,6 +33,7 @@ export function applyUserIdsOrFollowersFilter<O>(
 }
 
 export function baseLatestLogIdPerUserSongQuery(
+  db: QueryCreator<Database>,
   table: LatestScoreTable,
   version: string,
 ) {
@@ -62,6 +47,7 @@ export function baseLatestLogIdPerUserSongQuery(
  * 複数ユーザー×バージョンの「ユーザー・曲ごとの最新 logId」を集計するサブクエリ（userId, songId, maxLogId の3列）。
  * songId を1件に固定すると「1曲の全ユーザー最新スコア」（ランキング用途）としても使える。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param params.table - 対象テーブル（scores | allScores）
  * @param params.version - バージョン番号
  * @param params.userIds - 対象ユーザー ID の配列（followersOf と排他、両方省略時は全ユーザー）
@@ -69,7 +55,9 @@ export function baseLatestLogIdPerUserSongQuery(
  * @param params.songIds - 対象楽曲 ID（省略時は全曲）
  * @param params.extra - 追加の絞り込みを差し込むコールバック
  */
-export function latestLogIdPerUserSongSubquery(params: {
+export function latestLogIdPerUserSongSubquery(
+  db: QueryCreator<Database>,
+  params: {
   table: LatestScoreTable;
   version: string;
   userIds?: string[];
@@ -82,7 +70,8 @@ export function latestLogIdPerUserSongSubquery(params: {
   const { table, version, userIds, followersOf, songIds, extra } = params;
 
   let qb = applyUserIdsOrFollowersFilter(
-    baseLatestLogIdPerUserSongQuery(table, version),
+    db,
+    baseLatestLogIdPerUserSongQuery(db, table, version),
     { userIds, followersOf },
   );
 
@@ -97,6 +86,7 @@ export function latestLogIdPerUserSongSubquery(params: {
 }
 
 export function baseLatestLogIdPerUserSongScalarQuery(
+  db: QueryCreator<Database>,
   table: LatestScoreTable,
   version: string,
 ) {
@@ -110,6 +100,7 @@ export function baseLatestLogIdPerUserSongScalarQuery(
  * WHERE logId IN (...) で使う、複数ユーザー×バージョンの「ユーザー・曲ごとの最新 logId」列（1列）のサブクエリ。
  * latestLogIdPerUserSongSubquery の IN 版。songIds を1件に固定すると1曲の全ユーザー最新として使える。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param params.table - 対象テーブル（scores | allScores）
  * @param params.version - バージョン番号
  * @param params.userIds - 対象ユーザー ID の配列（followersOf と排他）
@@ -117,7 +108,9 @@ export function baseLatestLogIdPerUserSongScalarQuery(
  * @param params.songIds - 対象楽曲 ID（省略時は全曲）
  * @param params.extra - 追加の絞り込みを差し込むコールバック
  */
-export function latestLogIdPerUserSongScalarSubquery(params: {
+export function latestLogIdPerUserSongScalarSubquery(
+  db: QueryCreator<Database>,
+  params: {
   table: LatestScoreTable;
   version: string;
   userIds?: string[];
@@ -130,7 +123,8 @@ export function latestLogIdPerUserSongScalarSubquery(params: {
   const { table, version, userIds, followersOf, songIds, extra } = params;
 
   let qb = applyUserIdsOrFollowersFilter(
-    baseLatestLogIdPerUserSongScalarQuery(table, version),
+    db,
+    baseLatestLogIdPerUserSongScalarQuery(db, table, version),
     { userIds, followersOf },
   );
 

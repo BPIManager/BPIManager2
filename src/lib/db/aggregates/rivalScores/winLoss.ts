@@ -25,8 +25,8 @@ class SocialWinLossRepository {
           .onRef("v.songId", "=", "m.songId")
           .on("v.userId", "=", viewerId)
           .on("v.version", "=", version)
-          .on("v.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("v.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "v2",
               songIdRef: "m.songId",
@@ -40,8 +40,8 @@ class SocialWinLossRepository {
           .onRef("r.songId", "=", "m.songId")
           .on("r.userId", "=", rivalId)
           .on("r.version", "=", version)
-          .on("r.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("r.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "r2",
               songIdRef: "m.songId",

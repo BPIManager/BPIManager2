@@ -9,11 +9,11 @@
 - `/api/health` (pages/api/health.ts) → — ← —
 - `/api/mcp` (pages/api/mcp.ts) → — ← —
 - `/api/oauth/authorization-server-metadata` (pages/api/oauth/authorization-server-metadata.ts) → — ← —
-- `/api/oauth/client` (pages/api/oauth/client.ts) → lib/db/domains/oauth{oauthRepo} ← `pages/oauth/authorize.tsx`
-- `/api/oauth/consent` (pages/api/oauth/consent.ts) → lib/db/domains/oauth{oauthRepo} ← `pages/oauth/authorize.tsx`
+- `/api/oauth/client` (pages/api/oauth/client.ts) → lib/subhandlers/oauth{handleOAuthClientInfo} ← `pages/oauth/authorize.tsx`
+- `/api/oauth/consent` (pages/api/oauth/consent.ts) → lib/subhandlers/oauth{handleOAuthConsent} ← `pages/oauth/authorize.tsx`
 - `/api/oauth/protected-resource-metadata` (pages/api/oauth/protected-resource-metadata.ts) → — ← —
-- `/api/oauth/register` (pages/api/oauth/register.ts) → lib/db/domains/oauth{oauthRepo} ← —
-- `/api/oauth/token` (pages/api/oauth/token.ts) → lib/db/domains/oauth{oauthRepo} ← —
+- `/api/oauth/register` (pages/api/oauth/register.ts) → lib/subhandlers/oauth{handleOAuthRegister} ← —
+- `/api/oauth/token` (pages/api/oauth/token.ts) → lib/subhandlers/oauth{handleOAuthToken} ← —
 - `/api/v1/apiKey` (pages/api/v1/apiKey.ts) → lib/subhandlers/auth{handleGetApiKey,handleRegenerateApiKey} ← —
 - `/api/v1/bpi/calc` (pages/api/v1/bpi/calc.ts) → lib/subhandlers/site{handleBpiCalc} ← —
 - `/api/v1/feedback` (pages/api/v1/feedback.ts) → lib/subhandlers/feedback{submitFeedback} ← `services/swr/feedback/index.ts`
@@ -277,6 +277,10 @@
 - `lib/db/aggregates/allScores/unplayed.ts`
   - `allScoresUnplayedRepo`
     - `.getUnplayedAllSongs` ← `lib/subhandlers/allScores/unplayed.ts`
+- `lib/db/aggregates/bpiOptimizer/goals.ts`
+  - `optimizeGoalsAggregateRepo`
+    - `.getByReportId` ← `lib/subhandlers/bpiOptimizer/importMemo.ts`
+    - `.getByUserId` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
 - `lib/db/aggregates/bpiOptimizer/index.ts`
   - `bpiOptimizerAggregateRepo`
     - `.getAllSongsWithSelfBestScores` ← `lib/subhandlers/bpiOptimizer/dataset.ts`, `lib/subhandlers/bpiOptimizer/optimizer.ts`
@@ -502,22 +506,26 @@
 - `lib/db/domains/arenaPrivacy/index.ts`
   - `getStatsPrivacy` ← `lib/arena/visibility.ts`, `lib/db/aggregates/userProfiles/profile.ts`
   - `upsertStatsPrivacy` ← `lib/subhandlers/profile/profile.ts`
+- `lib/db/domains/bpiOptimizer/goalSteps.ts`
+  - `optimizeGoalStepsRepo`
+    - `.deleteByReportId` ← `lib/db/orchestrators/optimizeGoals.ts`
+    - `.insertAll` ← `lib/db/orchestrators/optimizeGoals.ts`
+- `lib/db/domains/bpiOptimizer/goals.ts`
+  - `optimizeGoalsRepo`
+    - `.delete` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
+    - `.findByReportId` ← `lib/db/aggregates/bpiOptimizer/goals.ts`
+    - `.insert` ← `lib/db/orchestrators/optimizeGoals.ts`
+    - `.listByUserId` ← `lib/db/aggregates/bpiOptimizer/goals.ts`
+    - `.rename` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
+    - `.update` ← `lib/db/orchestrators/optimizeGoals.ts`
 - `lib/db/domains/bpiOptimizer/mapping.ts`
   - `roundBpi` ← —
-  - `GOAL_COLUMNS` ← `lib/db/domains/bpiOptimizer/memos.ts`
+  - `GOAL_COLUMNS` ← `lib/db/domains/bpiOptimizer/goals.ts`
   - `toReportData` ← —
-  - `toStoredGoal` ← `lib/db/domains/bpiOptimizer/memos.ts`
-  - `stepToRow` ← `lib/db/domains/bpiOptimizer/memos.ts`
-  - `rowToStep` ← `lib/db/domains/bpiOptimizer/memos.ts`
-  - `goalValues` ← `lib/db/domains/bpiOptimizer/memos.ts`
-- `lib/db/domains/bpiOptimizer/memos.ts`
-  - `bpiOptimizerRepo`
-    - `.deleteMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
-    - `.getMemoByReportId` ← `lib/subhandlers/bpiOptimizer/importMemo.ts`
-    - `.getMemosByUserId` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
-    - `.renameMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
-    - `.saveMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
-    - `.updateMemo` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
+  - `toStoredGoal` ← `lib/db/aggregates/bpiOptimizer/goals.ts`
+  - `stepToRow` ← `lib/db/domains/bpiOptimizer/goalSteps.ts`
+  - `rowToStep` ← `lib/db/aggregates/bpiOptimizer/goals.ts`
+  - `goalValues` ← `lib/db/domains/bpiOptimizer/goals.ts`
 - `lib/db/domains/chartElements/index.ts`
   - `parseSections` ← `lib/db/aggregates/songElements/index.ts`
   - `toChartElementRows` ← —
@@ -651,18 +659,18 @@
     - `.updateLastRead` ← `lib/subhandlers/notifications/notifications.ts`
 - `lib/db/domains/oauth/index.ts`
   - `oauthRepo`
-    - `.consumeAuthorizationCode` ← `pages/api/oauth/token.ts`
-    - `.createAccessToken` ← `pages/api/oauth/token.ts`
-    - `.createAuthorizationCode` ← `pages/api/oauth/consent.ts`
+    - `.consumeAuthorizationCode` ← `lib/subhandlers/oauth/token.ts`
+    - `.createAccessToken` ← `lib/subhandlers/oauth/token.ts`
+    - `.createAuthorizationCode` ← `lib/subhandlers/oauth/consent.ts`
     - `.deleteClientByUserId` ← `lib/db/orchestrators/oauthRevocation.ts`
     - `.deleteGrants` ← `lib/db/orchestrators/oauthRevocation.ts`
     - `.findAccessToken` ← `lib/mcp/auth.ts`
-    - `.findAuthorizationCode` ← `pages/api/oauth/token.ts`
-    - `.findClientById` ← `pages/api/oauth/client.ts`, `pages/api/oauth/consent.ts`, `pages/api/oauth/token.ts`
+    - `.findAuthorizationCode` ← `lib/subhandlers/oauth/token.ts`
+    - `.findClientById` ← `lib/subhandlers/oauth/client.ts`, `lib/subhandlers/oauth/consent.ts`, `lib/subhandlers/oauth/token.ts`
     - `.findClientByUserId` ← `lib/subhandlers/auth/oauthClient.ts`
     - `.listConnections` ← `lib/subhandlers/auth/oauthConnections.ts`
     - `.lockClientIdByUserId` ← `lib/db/orchestrators/oauthRevocation.ts`
-    - `.registerClient` ← `pages/api/oauth/register.ts`
+    - `.registerClient` ← `lib/subhandlers/oauth/register.ts`
     - `.upsertUserClient` ← `lib/db/orchestrators/oauthRevocation.ts`
 - `lib/db/domains/profileSettings/index.ts`
   - `profileSettingsRepo`
@@ -840,8 +848,8 @@
 - `lib/db/index.ts`
   - `db`
     - `.insertInto` ← `lib/db/domains/resultImages/index.ts`, `lib/db/domains/songOptionVotes/index.ts`
-    - `.selectFrom` ← `lib/db/domains/chartElements/index.ts`, `lib/db/domains/chartFeatures/index.ts`, `lib/db/domains/songBpiOffsets/index.ts`, `lib/db/domains/songPatterns/index.ts`, `lib/db/domains/users/index.ts`, `lib/db/shared/songDef.ts`
-    - `.transaction` ← `lib/db/domains/arenaHistory/index.ts`, `lib/db/domains/bpiOptimizer/memos.ts`, `lib/db/domains/chartElements/index.ts`, `lib/db/domains/dashboardRankingTabs/index.ts`, `lib/db/domains/songRankingCache/index.ts`, `lib/db/orchestrators/batchDeletion.ts` 他10件
+    - `.selectFrom` ← `lib/db/domains/chartElements/index.ts`, `lib/db/domains/chartFeatures/index.ts`, `lib/db/domains/songBpiOffsets/index.ts`, `lib/db/domains/songPatterns/index.ts`, `lib/db/domains/users/index.ts`
+    - `.transaction` ← `lib/db/domains/arenaHistory/index.ts`, `lib/db/domains/chartElements/index.ts`, `lib/db/domains/dashboardRankingTabs/index.ts`, `lib/db/domains/songRankingCache/index.ts`, `lib/db/orchestrators/batchDeletion.ts`, `lib/db/orchestrators/bpiImport.ts` 他10件
     - `.updateTable` ← `lib/db/domains/allScores/index.ts`, `lib/db/domains/scores/write.ts`
 
 ### orchestrators
@@ -865,6 +873,9 @@
   - `reissueUserOAuthClient` ← `lib/subhandlers/auth/oauthClient.ts`
   - `deleteUserOAuthClient` ← `lib/subhandlers/auth/oauthClient.ts`
   - `revokeOAuthConnection` ← `lib/subhandlers/auth/oauthConnections.ts`
+- `lib/db/orchestrators/optimizeGoals.ts`
+  - `saveOptimizeGoal` ← `lib/subhandlers/bpiOptimizer/optimizeMemoList.ts`
+  - `updateOptimizeGoal` ← `lib/subhandlers/bpiOptimizer/optimizeMemoDetail.ts`
 - `lib/db/orchestrators/totalBpiSeriesRewrite.ts`
   - `rewriteTotalBpiSeries` ← `lib/cron/totalBpi/backfill.ts`
 - `lib/db/orchestrators/unfollow.ts`
@@ -886,6 +897,8 @@
     - `.as` ← `lib/db/aggregates/followList/index.ts`
 - `lib/db/shared/latestScore/correlated.ts`
   - `correlatedLatestLogId` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/rivalScores/pairwise.ts`, `lib/db/aggregates/rivalScores/winLoss.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/domains/scores/timeline.ts`
+- `lib/db/shared/latestScore/followings.ts`
+  - `visibleFollowingIds` ← `lib/db/shared/latestScore/correlated.ts`, `lib/db/shared/latestScore/perUser.ts`
 - `lib/db/shared/latestScore/perSong.ts`
   - `baseLatestLogIdPerSongQuery` ← —
   - `latestLogIdPerSongSubquery` ← `lib/db/aggregates/allScores/list.ts`, `lib/db/aggregates/allScores/unplayed.ts`, `lib/db/aggregates/bpiOptimizer/index.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/rivalScores/feed.ts`, `lib/db/aggregates/stats/latestScores.ts` 他5件

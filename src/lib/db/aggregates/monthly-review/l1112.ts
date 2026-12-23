@@ -14,7 +14,7 @@ class MonthlyL1112Repository {
       .selectFrom("scores as s")
       .innerJoin("songs as m", "s.songId", "m.songId")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,
@@ -48,7 +48,7 @@ class MonthlyL1112Repository {
       .selectFrom("scores as s")
       .innerJoin("songs as m", "s.songId", "m.songId")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,
@@ -86,7 +86,7 @@ class MonthlyL1112Repository {
       .innerJoin("users as u", "f.followingId", "u.userId")
       .innerJoin("scores as s", "u.userId", "s.userId")
       .innerJoin(
-        latestLogIdPerUserSongSubquery({
+        latestLogIdPerUserSongSubquery(db, {
           table: "scores",
           version,
           followersOf: ownerId,

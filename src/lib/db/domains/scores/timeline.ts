@@ -132,15 +132,15 @@ class ScoreTimelineRepository {
         join
           .onRef("sd.songId", "=", "s.songId")
           .on("sd.isCurrent", "=", 1)
-          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
+          .on("sd.defId", "=", currentSongDefIdOf(db, "s.songId")),
       )
       .leftJoin("scores as cur", (join) =>
         join
           .onRef("cur.songId", "=", "s.songId")
           .on("cur.userId", "=", userId)
           .on("cur.version", "=", currentVersion)
-          .on("cur.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("cur.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "c2",
               songIdRef: "s.songId",
@@ -154,8 +154,8 @@ class ScoreTimelineRepository {
           .onRef("prev.songId", "=", "s.songId")
           .on("prev.userId", "=", userId)
           .on("prev.version", "=", targetVersion)
-          .on("prev.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("prev.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "p2",
               songIdRef: "s.songId",

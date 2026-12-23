@@ -18,11 +18,13 @@ vi.mock("@/lib/db", () => ({
   },
 }));
 
-const { bpiOptimizerRepo } = await import("@/lib/db/domains/bpiOptimizer/memos");
+const { optimizeGoalsRepo } = await import("@/lib/db/domains/bpiOptimizer/goals");
+const { optimizeGoalsAggregateRepo } = await import("@/lib/db/aggregates/bpiOptimizer/goals");
+const { saveOptimizeGoal, updateOptimizeGoal } = await import("@/lib/db/orchestrators/optimizeGoals");
 
 /**
  * `optimizeGoals`/`optimizeGoalSteps`と呼び出しテーブルごとに異なる結果を
- * 返すdbスパイを作る（`getMemosByUserId`等がテーブルをまたいで2回selectFromする
+ * 返すdbスパイを作る（`getByUserId`等がテーブルをまたいで2回selectFromする
  * ため、単純な`createDbSpy`では両呼び出しに同じ結果しか返せない）。
  */
 function createPerTableDbSpy(resultsByTable: Record<string, unknown>) {
@@ -63,12 +65,12 @@ const sampleStep = {
   isRadarStrength: false,
 };
 
-describe("bpiOptimizerRepo.saveMemo", () => {
+describe("saveOptimizeGoal", () => {
   it("optimizeGoals・optimizeGoalStepsへトランザクション内でinsertし、reportIdを返すこと", async () => {
     const { db, trx, calls } = createTransactionalDbSpy(undefined, []);
     dbHolder.current = { db, calls };
 
-    const reportId = await bpiOptimizerRepo.saveMemo("user-1", 30, {
+    const reportId = await saveOptimizeGoal("user-1", 30, {
       steps: [sampleStep],
       currentTotalBpi: 20,
       targetTotalBpi: 30,
@@ -106,7 +108,7 @@ describe("bpiOptimizerRepo.saveMemo", () => {
     const { db, calls } = createTransactionalDbSpy(undefined, []);
     dbHolder.current = { db, calls };
 
-    await bpiOptimizerRepo.saveMemo(
+    await saveOptimizeGoal(
       "user-1",
       30,
       {
@@ -127,10 +129,10 @@ describe("bpiOptimizerRepo.saveMemo", () => {
   });
 });
 
-describe("bpiOptimizerRepo.getMemosByUserId", () => {
+describe("optimizeGoalsAggregateRepo.getByUserId", () => {
   it("目標が0件なら曲別データを取得せず空配列を返すこと", async () => {
     dbHolder.current = createDbSpy([]);
-    const result = await bpiOptimizerRepo.getMemosByUserId("user-1");
+    const result = await optimizeGoalsAggregateRepo.getByUserId("user-1");
     expect(result).toEqual([]);
   });
 
@@ -174,7 +176,7 @@ describe("bpiOptimizerRepo.getMemosByUserId", () => {
     });
     dbHolder.current = { db, calls: [] };
 
-    const result = await bpiOptimizerRepo.getMemosByUserId("user-1");
+    const result = await optimizeGoalsAggregateRepo.getByUserId("user-1");
 
     expect(result).toHaveLength(1);
     expect(result[0].kind).toBe("custom");
@@ -241,7 +243,7 @@ describe("bpiOptimizerRepo.getMemosByUserId", () => {
     });
     dbHolder.current = { db, calls: [] };
 
-    const result = await bpiOptimizerRepo.getMemosByUserId("user-1");
+    const result = await optimizeGoalsAggregateRepo.getByUserId("user-1");
 
     const step = result[0].reportData.steps[0];
     expect(step.title).toBe("(削除済み楽曲)");
@@ -276,14 +278,14 @@ describe("bpiOptimizerRepo.getMemosByUserId", () => {
     });
     dbHolder.current = { db, calls: [] };
 
-    const result = await bpiOptimizerRepo.getMemosByUserId("user-1");
+    const result = await optimizeGoalsAggregateRepo.getByUserId("user-1");
 
     expect(result[0].kind).toBe("auto");
   });
 
   it("作成日時の降順でソートすること", async () => {
     dbHolder.current = createDbSpy([]);
-    await bpiOptimizerRepo.getMemosByUserId("user-1");
+    await optimizeGoalsAggregateRepo.getByUserId("user-1");
     expect(callsFor(dbHolder.current.calls, "orderBy")[0].args).toEqual([
       "createdAt",
       "desc",
@@ -291,21 +293,21 @@ describe("bpiOptimizerRepo.getMemosByUserId", () => {
   });
 });
 
-describe("bpiOptimizerRepo.deleteMemo", () => {
+describe("optimizeGoalsRepo.delete", () => {
   it("削除件数が1件以上ならtrueを返すこと", async () => {
     dbHolder.current = createDbSpy({ numDeletedRows: 1n });
-    const result = await bpiOptimizerRepo.deleteMemo("user-1", "r1");
+    const result = await optimizeGoalsRepo.delete("user-1", "r1");
     expect(result).toBe(true);
   });
 
   it("削除件数が0件ならfalseを返すこと", async () => {
     dbHolder.current = createDbSpy({ numDeletedRows: 0n });
-    const result = await bpiOptimizerRepo.deleteMemo("user-1", "r1");
+    const result = await optimizeGoalsRepo.delete("user-1", "r1");
     expect(result).toBe(false);
   });
 });
 
-describe("bpiOptimizerRepo.updateMemo", () => {
+describe("updateOptimizeGoal", () => {
   it("更新0件ならstepの入れ替えをせずfalseを返すこと", async () => {
     const { db, calls } = createTransactionalDbSpy(
       { numUpdatedRows: 0n },
@@ -313,7 +315,7 @@ describe("bpiOptimizerRepo.updateMemo", () => {
     );
     dbHolder.current = { db, calls };
 
-    const result = await bpiOptimizerRepo.updateMemo(
+    const result = await updateOptimizeGoal(
       "user-1",
       "r1",
       30,
@@ -339,7 +341,7 @@ describe("bpiOptimizerRepo.updateMemo", () => {
     );
     dbHolder.current = { db, calls };
 
-    const result = await bpiOptimizerRepo.updateMemo(
+    const result = await updateOptimizeGoal(
       "user-1",
       "r1",
       30,

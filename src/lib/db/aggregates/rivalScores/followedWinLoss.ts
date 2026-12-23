@@ -42,7 +42,7 @@ class SocialFollowedWinLossRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerSongScalarSubquery({
+        latestLogIdPerSongScalarSubquery(db, {
           table: "scores",
           userId: viewerId,
           version,
@@ -58,7 +58,7 @@ class SocialFollowedWinLossRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerUserSongScalarSubquery({
+        latestLogIdPerUserSongScalarSubquery(db, {
           table: "scores",
           version,
           followersOf: viewerId,

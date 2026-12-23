@@ -22,7 +22,7 @@ class SongSearchRepository {
       .selectFrom("songs as s")
       .leftJoin(
         () =>
-          currentSongDefSubquery()
+          currentSongDefSubquery(db)
             .select(["songId", "wrScore", "kaidenAvg", "coef", "mu", "sigma", "residualVar"])
             .as("def"),
         (join) => join.onRef("def.songId", "=", "s.songId"),
@@ -81,7 +81,7 @@ class SongSearchRepository {
     let query = db
       .selectFrom("songs as s")
       .leftJoin(
-        currentSongDefSubquery()
+        currentSongDefSubquery(db)
           .select(["songId", "wrScore", "kaidenAvg", "coef", "mu", "sigma", "residualVar"])
           .as("d"),
         (join) => join.onRef("d.songId", "=", "s.songId"),
@@ -140,7 +140,7 @@ class SongSearchRepository {
       .selectFrom("songs as m")
       .leftJoin(
         () =>
-          currentSongDefSubquery()
+          currentSongDefSubquery(db)
             .select(["songId", "wrScore", "kaidenAvg", "coef", "mu", "sigma", "residualVar"])
             .as("def"),
         (join) => join.onRef("def.songId", "=", "m.songId"),

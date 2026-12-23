@@ -56,12 +56,12 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // shared は DB 接続を持たない純粋なクエリ部品。既存の違反があるため warn
+  // shared は DB 接続を持たない純粋なクエリ部品
   {
     files: ["src/lib/db/shared/**/*.ts"],
     rules: {
       "no-restricted-imports": [
-        "warn",
+        "error",
         {
           paths: [
             { name: "@/lib/db", message: "shared/ から DB インスタンスを import しない。クエリビルダーを引数で受け取る。" },

@@ -18,7 +18,7 @@ class BpiOptimizerAggregateRepository {
   async getAllSongsWithUserScores(userId: string, version: IIDXVersion, levels: number[] = [12]) {
     const isInf = version === "INF";
     const versionNum = isInf ? null : parseInt(version);
-    const latestLogIds = latestLogIdPerSongSubquery({
+    const latestLogIds = latestLogIdPerSongSubquery(db, {
       table: "scores",
       userId,
       version,
