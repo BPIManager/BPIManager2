@@ -32,7 +32,7 @@ export default withUserApiHandler(
     }
     return { userId, version, startDate, endDate };
   },
-  async (req, res, query) => {
-    writeV1Result(res, await handleStatsArenaHistory(query));
+  async (req, res, query, access) => {
+    writeV1Result(res, await handleStatsArenaHistory({ ...query, viewerId: access.viewerId ?? null }));
   },
 );

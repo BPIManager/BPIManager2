@@ -36,7 +36,7 @@ export default withUserApiHandler(
     writeV2Result(
       res,
       withMeta(
-        await handleStatsArenaHistory(query),
+        await handleStatsArenaHistory({ ...query, viewerId: access.viewerId ?? null }),
         buildMeta(access.viewerId ?? null, query.userId),
       ),
     );

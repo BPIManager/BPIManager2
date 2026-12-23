@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { arenaClassIsPublic } from "@/lib/db/shared/arenaClassVisibility";
 import { userDisplayColumns } from "@/lib/db/shared/userDisplay";
 import { canViewUserData, wherePublicOnly } from "@/lib/db/shared/visibility";
 
@@ -62,10 +63,12 @@ class FollowListAggregateRepository {
     const totalCount = Number(countRes?.total ?? 0);
 
     const users = await query
+      .leftJoin("statsPrivacy as sp", "sp.userId", "u.userId")
       .select([
         ...userDisplayColumns("u"),
         "u.profileText",
         "f.createdAt as followedAt",
+        arenaClassIsPublic.as("isArenaClassPublic"),
       ])
       .select((eb) => [
         eb
@@ -102,7 +105,7 @@ class FollowListAggregateRepository {
       .offset(offset)
       .execute();
     return {
-      users: users.map((u) => {
+      users: users.map(({ isArenaClassPublic, ...u }) => {
         const isSelf = u.userId === viewerId;
         const shouldMask = !canViewUserData({
           viewerId,
@@ -121,7 +124,10 @@ class FollowListAggregateRepository {
           profileImage: shouldMask ? null : u.profileImage,
           profileText: shouldMask ? "" : u.profileText,
           totalBpi: shouldMask ? null : u.totalBpi ? Number(u.totalBpi) : null,
-          arenaClass: shouldMask ? null : u.arenaClass,
+          arenaClass:
+            shouldMask || (!isSelf && !Number(isArenaClassPublic))
+              ? null
+              : u.arenaClass,
 
           isSelf,
           isViewerFollowing: Number(u.isViewerFollowing) > 0,

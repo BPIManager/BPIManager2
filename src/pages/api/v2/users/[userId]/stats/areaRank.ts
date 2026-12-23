@@ -17,7 +17,7 @@ export default withUserApiHandler(
     writeV2Result(
       res,
       withMeta(
-        await handleStatsAreaRank(query),
+        await handleStatsAreaRank({ ...query, viewerId: access.viewerId ?? null }),
         buildMeta(access.viewerId ?? null, query.userId),
       ),
     );

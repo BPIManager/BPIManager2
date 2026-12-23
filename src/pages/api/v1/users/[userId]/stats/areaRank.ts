@@ -8,7 +8,7 @@ export default withUserApiHandler(
   (req, res) => {
     return parseQuery(z.object({ userId: z.string() }), req.query, res);
   },
-  async (req, res, query) => {
-    writeV1Result(res, await handleStatsAreaRank(query));
+  async (req, res, query, access) => {
+    writeV1Result(res, await handleStatsAreaRank({ ...query, viewerId: access.viewerId ?? null }));
   },
 );
