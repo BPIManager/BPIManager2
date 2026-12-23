@@ -26,7 +26,7 @@ const Demo = (args: Args) => {
 };
 
 const meta = {
-  title: "Dialog/ActionConfirmDialog",
+  title: "Overlay/ActionConfirmDialog",
   component: Demo,
   args: {
     title: "この更新ログを削除しますか？",

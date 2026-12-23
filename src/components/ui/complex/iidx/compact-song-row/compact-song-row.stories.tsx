@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import CompactSongRow from "@/components/ui/complex/iidx/compact-song-row/compact-song-row";
 
 const meta = {
-  title: "Value/CompactSongRow",
+  title: "IIDX/CompactSongRow",
   component: CompactSongRow,
   args: {
     title: "CHRONO DIVER -NORNIR-",

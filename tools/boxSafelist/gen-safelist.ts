@@ -7,9 +7,9 @@ import path from "node:path";
 import {
   collectBoxClasses,
   renderSafelist,
-} from "@/components/ui/complex/layout/box/collect";
+} from "./collect";
 
-const root = path.resolve(__dirname, "../../../../../..");
+const root = path.resolve(__dirname, "../..");
 const { classes, errors } = collectBoxClasses(root);
 if (errors.length) {
   console.error(errors.join("\n"));

@@ -5,7 +5,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 
 const meta = {
-  title: "Status/EmptyState",
+  title: "Feedback/EmptyState",
   component: EmptyState,
   args: {
     title: "スコアがまだありません",

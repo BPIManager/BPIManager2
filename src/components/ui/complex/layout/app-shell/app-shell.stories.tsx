@@ -43,7 +43,7 @@ const header = (
 );
 
 const meta = {
-  title: "Shell/AppShell",
+  title: "Layout/AppShell",
   component: AppShell,
   parameters: { layout: "fullscreen" },
   args: {

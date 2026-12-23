@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 
 const meta = {
-  title: "Card/SettingRow",
+  title: "Form/SettingRow",
   component: SettingRow,
   args: {
     title: "ダッシュボードのレイアウト",

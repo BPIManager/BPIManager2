@@ -22,7 +22,7 @@ const Controlled = ({
 };
 
 const meta = {
-  title: "Filter/SearchField",
+  title: "Form/SearchField",
   component: Controlled,
   args: { label: "楽曲名で検索" },
 } satisfies Meta<typeof Controlled>;

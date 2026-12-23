@@ -27,7 +27,7 @@ const Controlled = (
 };
 
 const meta = {
-  title: "Filter/SegmentedControl",
+  title: "Navigation/SegmentedControl",
   component: Controlled,
   args: { options: PERIODS, label: "集計期間" },
 } satisfies Meta<typeof Controlled>;

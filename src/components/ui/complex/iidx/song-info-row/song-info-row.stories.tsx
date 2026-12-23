@@ -6,7 +6,7 @@ import SongInfoRow, {
 } from "@/components/ui/complex/iidx/song-info-row/song-info-row";
 
 const meta = {
-  title: "Value/SongInfoRow",
+  title: "IIDX/SongInfoRow",
   component: SongInfoRow,
   args: {
     title: "Verflucht",

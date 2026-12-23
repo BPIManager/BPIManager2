@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
 
 const meta = {
-  title: "Value/StackedBar",
+  title: "Data/StackedBar",
   component: StackedBar,
   args: {
     segments: [

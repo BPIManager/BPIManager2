@@ -261,6 +261,7 @@ export function applyTheme(id: ThemeId) {
   html.classList.remove("dark", "light");
   html.classList.add(def.mode);
 
+  html.style.colorScheme = def.mode;
   html.setAttribute("data-theme", id);
 
   safeSetItem(STORAGE_KEY, id);

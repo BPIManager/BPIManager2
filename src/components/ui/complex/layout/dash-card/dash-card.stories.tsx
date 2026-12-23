@@ -4,7 +4,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
 
 const meta = {
-  title: "Card/DashCard",
+  title: "Layout/DashCard",
   component: DashCard,
   args: { children: null },
   parameters: { layout: "padded" },

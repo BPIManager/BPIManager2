@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/table";
 
 const meta = {
-  title: "Value/Table",
+  title: "Data/Table",
   component: Table,
 } satisfies Meta<typeof Table>;
 

@@ -1,5 +1,5 @@
 /**
- * コード中の Box・Flex・Grid・Text の style props を集め、Tailwind に作らせるクラスを返す（scripts/gen-box-safelist.ts）。
+ * コード中の Box・Flex・Grid・Text の style props を集め、Tailwind に作らせるクラスを返す（tools/boxSafelist/gen-safelist.ts）。
  * 値は TypeScript の型で決まる範囲（リテラルとその和集合）だけを読む。読めない値はエラーにする
  */
 import path from "node:path";

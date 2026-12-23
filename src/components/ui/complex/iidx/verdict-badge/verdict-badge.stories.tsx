@@ -3,7 +3,7 @@ import { Swords, User } from "lucide-react";
 import VerdictBadge from "@/components/ui/complex/iidx/verdict-badge/verdict-badge";
 
 const meta = {
-  title: "Value/VerdictBadge",
+  title: "IIDX/VerdictBadge",
   component: VerdictBadge,
   args: { verdict: "strong" },
 } satisfies Meta<typeof VerdictBadge>;

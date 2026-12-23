@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 
 const meta = {
-  title: "Status/FetchErrorState",
+  title: "Feedback/FetchErrorState",
   component: FetchErrorState,
   args: { onRetry: () => {} },
 } satisfies Meta<typeof FetchErrorState>;

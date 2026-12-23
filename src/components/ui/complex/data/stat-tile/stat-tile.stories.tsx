@@ -3,7 +3,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
 
 const meta = {
-  title: "Card/StatTile",
+  title: "Data/StatTile",
   component: StatTile,
   args: { label: "総合BPI", value: "42.15" },
 } satisfies Meta<typeof StatTile>;

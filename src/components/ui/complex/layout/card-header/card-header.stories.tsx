@@ -6,7 +6,7 @@ import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 
 const meta = {
-  title: "Card/CardHeader",
+  title: "Layout/CardHeader",
   component: CardHeader,
   args: { title: "総合BPI推移" },
   decorators: [

@@ -8,7 +8,7 @@ import HelpTooltip, {
 const openPanel: Story["play"] = async ({ canvasElement }) => {
   const trigger = within(canvasElement.ownerDocument.body).getAllByRole(
     "button",
-    { name: "ヘルプ" },
+    { name: /^(ヘルプ|Help|說明|도움말)$/ },
   )[0];
   await userEvent.click(trigger);
   await expect(
@@ -17,7 +17,7 @@ const openPanel: Story["play"] = async ({ canvasElement }) => {
 };
 
 const meta = {
-  title: "UI/HelpTooltip",
+  title: "Feedback/HelpTooltip",
   component: HelpTooltip,
   args: { align: "left", children: null },
   parameters: { layout: "padded" },
@@ -99,7 +99,7 @@ export const InsideDialog: Story = {
   ),
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(body.getByRole("button", { name: "ヘルプ" }));
+    await userEvent.click(body.getByRole("button", { name: /^(ヘルプ|Help|說明|도움말)$/ }));
     await expect(body.getAllByRole("dialog")).toHaveLength(2);
   },
 };

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 
 const meta = {
-  title: "Value/DifficultyBadge",
+  title: "IIDX/DifficultyBadge",
   component: DifficultyBadge,
   args: { difficulty: "ANOTHER", level: 12 },
 } satisfies Meta<typeof DifficultyBadge>;

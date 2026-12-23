@@ -3,7 +3,7 @@ import ScoreRow from "@/components/ui/complex/iidx/score-row/score-row";
 import Delta from "@/components/ui/complex/data/delta/delta";
 
 const meta = {
-  title: "Value/ScoreRow",
+  title: "IIDX/ScoreRow",
   component: ScoreRow,
   args: {
     title: "CHRONO DIVER -NORNIR-",

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
 
 const meta = {
-  title: "Value/LampBar",
+  title: "IIDX/LampBar",
   component: LampBar,
   args: { clearState: "HARD CLEAR", placement: "inline" },
 } satisfies Meta<typeof LampBar>;

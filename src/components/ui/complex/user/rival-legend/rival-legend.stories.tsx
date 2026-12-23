@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 
 const meta = {
-  title: "Chart/RivalLegend",
+  title: "User/RivalLegend",
   component: RivalLegend,
   args: { myName: "あなた", rivalName: "ライバル" },
 } satisfies Meta<typeof RivalLegend>;

@@ -6,7 +6,7 @@ import TierText, {
 } from "@/components/ui/complex/iidx/tier-text/tier-text";
 
 const meta = {
-  title: "Value/TierText",
+  title: "IIDX/TierText",
   component: TierText,
   args: { tier: "gold", textStyle: "title", numeric: true, children: "1" },
 } satisfies Meta<typeof TierText>;

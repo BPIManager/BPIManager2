@@ -4,7 +4,7 @@ import AaaTile, {
 } from "@/components/ui/complex/iidx/aaa-tile/aaa-tile";
 
 const meta = {
-  title: "Value/AaaTile",
+  title: "IIDX/AaaTile",
   component: AaaTile,
   args: {
     step: "near",

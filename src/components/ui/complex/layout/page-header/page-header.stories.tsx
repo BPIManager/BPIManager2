@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/complex/layout/page-header/page-header";
 
 const meta = {
-  title: "Page/PageHeader",
+  title: "Layout/PageHeader",
   component: PageHeader,
   parameters: { layout: "fullscreen" },
   args: {

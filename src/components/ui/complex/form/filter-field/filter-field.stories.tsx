@@ -12,7 +12,7 @@ import FilterField from "@/components/ui/complex/form/filter-field/filter-field"
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 const meta = {
-  title: "Filter/FilterField",
+  title: "Form/FilterField",
   component: FilterField,
   args: { label: "バージョン", children: null },
   parameters: { layout: "padded" },
