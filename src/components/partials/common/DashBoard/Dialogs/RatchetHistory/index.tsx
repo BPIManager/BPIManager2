@@ -24,6 +24,8 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export interface Props {
+  /** 総合BPIの母数にした譜面の範囲（例: "☆11+☆12"） */
+  scopeLabel: string;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   data?: BpiHistoryItem[];
@@ -33,6 +35,7 @@ export interface Props {
 }
 
 export const RatchetHistoryDialog = ({
+  scopeLabel,
   isOpen,
   onOpenChange,
   data,
@@ -108,7 +111,9 @@ export const RatchetHistoryDialog = ({
     <ResponsiveSheet
       open={isOpen}
       onOpenChange={onOpenChange}
-      title={t("dashboard.currentBpi.ratchetHistory.title")}
+      title={tFormat("dashboard.currentBpi.ratchetHistory.title", {
+        scope: scopeLabel,
+      })}
       size="xl"
       height="tall"
       gap={0}

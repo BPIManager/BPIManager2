@@ -5218,7 +5218,7 @@
       "get": {
         "summary": "TotalBPI取得",
         "deprecated": false,
-        "description": "指定バージョンのTotalBPI・推定アリーナランク・プレイ済み曲数・全曲数を返します。`asOf`で任意時点のスナップショットを取得可能。",
+        "description": "指定バージョンのTotalBPI・推定アリーナランク・プレイ済み曲数・全曲数を返します。`asOf`で任意時点のスナップショットを取得可能。`level`・`difficulty`を省略すると☆12・全難易度の値（過去最高を下回らない）を返し、それ以外の絞り込みではその譜面だけで計算した値（同じ範囲の過去最高を下回らない）を返します。",
         "tags": [
           "Stats"
         ],
@@ -5250,6 +5250,44 @@
             "schema": {
               "type": "string",
               "format": "date-time"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "description": "難易度レベルでフィルタ（複数可）",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "description": "難易度でフィルタ（複数可）",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Difficulty"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Difficulty"
+                  }
+                }
+              ]
             }
           }
         ],
