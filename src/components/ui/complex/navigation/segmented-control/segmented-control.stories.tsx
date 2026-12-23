@@ -5,32 +5,31 @@ import SegmentedControl, {
   type SegmentedOption,
 } from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 
-const PERIODS: SegmentedOption<string>[] = [
+const PERIODS: SegmentedOption<string | number>[] = [
   { value: "day", label: "日" },
   { value: "week", label: "週" },
   { value: "season", label: "シーズン" },
 ];
 
-const CHART_TYPES: SegmentedOption<string>[] = [
+const CHART_TYPES: SegmentedOption<string | number>[] = [
   { value: "bar", label: "棒グラフ", icon: BarChart2 },
   { value: "pie", label: "円グラフ", icon: PieChart },
 ];
 
-const Controlled = (
-  props: Omit<
-    React.ComponentProps<typeof SegmentedControl<string>>,
-    "value" | "onChange"
-  >,
-) => {
-  const [value, setValue] = useState(props.options[0].value);
-  return <SegmentedControl {...props} value={value} onChange={setValue} />;
-};
-
 const meta = {
   title: "Navigation/SegmentedControl",
-  component: Controlled,
-  args: { options: PERIODS, label: "集計期間" },
-} satisfies Meta<typeof Controlled>;
+  component: SegmentedControl,
+  args: {
+    options: PERIODS,
+    value: PERIODS[0].value,
+    label: "集計期間",
+    onChange: () => {},
+  },
+  render: function Render(args) {
+    const [value, setValue] = useState(args.value);
+    return <SegmentedControl {...args} value={value} onChange={setValue} />;
+  },
+} satisfies Meta<typeof SegmentedControl>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -51,18 +50,20 @@ export const FullWidth: Story = {
 export const IconOnly: Story = {
   args: {
     options: CHART_TYPES,
+    value: "bar",
     label: "グラフの種類",
     iconOnly: true,
     size: "sm",
   },
 };
 export const IconWithLabel: Story = {
-  args: { options: CHART_TYPES, label: "グラフの種類" },
+  args: { options: CHART_TYPES, value: "bar", label: "グラフの種類" },
 };
 export const WithDescription: Story = {
   args: {
     fullWidth: true,
     label: "探索の方法",
+    value: "fastest",
     options: [
       {
         value: "fastest",
@@ -72,4 +73,27 @@ export const WithDescription: Story = {
       { value: "flexible", label: "柔軟", description: "得意な曲を優先する" },
     ],
   },
+};
+/** 並べきれない選択肢を右端のメニューにまとめる */
+export const WithMore: Story = {
+  args: {
+    fullWidth: true,
+    label: "重視する要素",
+    options: [
+      { value: "total", label: "全体" },
+      { value: "scratch", label: "皿複合" },
+    ],
+    value: "total",
+    more: {
+      label: "その他",
+      options: [
+        { value: "chord", label: "同時押し" },
+        { value: "jack", label: "縦連" },
+      ],
+    },
+  },
+};
+/** まとめた中の 1 つを選んでいるとき */
+export const WithMorePicked: Story = {
+  args: { ...WithMore.args, value: "jack" },
 };
