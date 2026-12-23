@@ -11,7 +11,7 @@
 
 ### 最上位のカードは `DashCard`
 
-- ページ直下のカードは `ui/complex/layout/dash-card/dash-card.tsx` の `DashCard` で描き、`rounded-* border bg-bpim-surface` を手書きしない。余白だけを `className` の `p-*` で変える（既定は `p-5`）
+- ページ直下のカードは `ui/complex/layout/dash-card/dash-card.tsx` の `DashCard` で描き、`rounded-* border bg-bpim-surface` を手書きしない。余白は `padding`（none / sm / md / default / lg / xl。既定は `p-5`）、中身の間隔は `gap` で選び、`className` には書かない
 
 ### 角丸の目安
 

@@ -83,13 +83,16 @@ const TINT = {
 } as const;
 
 export type SurfaceVariant = keyof typeof VARIANT;
+export type SurfaceShape = keyof typeof SHAPE;
+export const SURFACE_VARIANTS = Object.keys(VARIANT) as SurfaceVariant[];
+export const SURFACE_SHAPES = Object.keys(SHAPE) as SurfaceShape[];
 export type SurfacePadding = keyof typeof PADDING;
 export type SurfaceProps<T extends ElementType = "div"> = BoxProps<T> & {
   variant?: SurfaceVariant;
   /** 内側の余白 */
   padding?: SurfacePadding;
   /** 角の形。既定は rounded-lg（カードの内側なのでカードより小さい） */
-  shape?: keyof typeof SHAPE;
+  shape?: SurfaceShape;
   /** 触れたときに少し明るくする（押せる面） */
   interactive?: boolean;
   /** 選んでいる状態（標準の選択中の枠） */
