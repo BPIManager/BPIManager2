@@ -53,4 +53,8 @@ export const manageClientSchema = z.object({
   redirect_uris: redirectUrisSchema,
 });
 
+export const revokeConnectionSchema = z.object({
+  client_id: z.string().min(1).max(255),
+});
+
 export type ManageClientInput = z.output<typeof manageClientSchema>;

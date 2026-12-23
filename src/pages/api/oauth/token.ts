@@ -89,8 +89,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
     const client = await oauthRepo.findClientById(client_id);
 
+    // コードの発行後に削除されたクライアントには発行しない
+    if (!client) return res.status(401).json({ error: "invalid_client" });
+
     // userId が設定された（Settings から手動発行の）クライアントは confidential とし client_secret の一致を必須にする。DCR の public クライアントは PKCE のみで完結する。
-    if (client?.userId) {
+    if (client.userId) {
       if (
         !client_secret ||
         !client.clientSecret ||

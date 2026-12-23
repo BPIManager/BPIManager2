@@ -1,6 +1,10 @@
 import type { NextApiRequest } from "next";
 import crypto from "crypto";
 import { oauthRepo } from "@/lib/db/domains/oauth";
+import {
+  deleteUserOAuthClient,
+  reissueUserOAuthClient,
+} from "@/lib/db/orchestrators/oauthRevocation";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { manageClientSchema } from "@/schemas/oauth";
@@ -51,7 +55,7 @@ export async function handleUpsertOauthClient(
   try {
     const clientId = crypto.randomBytes(16).toString("hex");
     const clientSecret = crypto.randomBytes(32).toString("hex");
-    await oauthRepo.upsertUserClient({
+    await reissueUserOAuthClient({
       userId: uid,
       clientId,
       clientSecret,
@@ -81,7 +85,7 @@ export async function handleDeleteOauthClient(
 ): Promise<HandleOutcome<{ deleted: true }>> {
   const uid = authUidOf(req);
   try {
-    await oauthRepo.deleteClientByUserId(uid);
+    await deleteUserOAuthClient(uid);
     return {
       result: ok({ deleted: true }),
       targetUserId: uid,

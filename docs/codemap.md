@@ -129,6 +129,7 @@
 - `/api/v2/me` (pages/api/v2/me.ts) → lib/subhandlers/profile{getMe} ← `contexts/users/UserContext.tsx`
 - `/api/v2/new-bpi/players` (pages/api/v2/new-bpi/players.ts) → lib/subhandlers/newBpiPlayers{handleNewBpiPlayers} ← `hooks/newBpi/usePlayersList.ts`
 - `/api/v2/oauthClient` (pages/api/v2/oauthClient.ts) → lib/subhandlers/auth{handleGetOauthClient,handleUpsertOauthClient,handleDeleteOauthClient} ← `hooks/users/useOAuthClient.ts`
+- `/api/v2/oauthConnections` (pages/api/v2/oauthConnections.ts) → lib/subhandlers/auth{handleListOauthConnections,handleRevokeOauthConnection} ← `hooks/users/useOAuthConnections.ts`
 - `/api/v2/site/arena/official` (pages/api/v2/site/arena/official.ts) → lib/subhandlers/site{handleOfficialArena} ← `hooks/siteStats/useOfficialArena.ts`
 - `/api/v2/site/ogp-sample` (pages/api/v2/site/ogp-sample.ts) → lib/subhandlers/stats{generateSampleMonthlyReviewOgpImage} ← —
 - `/api/v2/site/songs/popular` (pages/api/v2/site/songs/popular.ts) → lib/subhandlers/site{handleSongPopulation} ← `hooks/siteStats/useSongPopulation.ts`
@@ -499,7 +500,7 @@
   - `upsertOfficialArenaStats` ← `lib/cron/arena/distribution.ts`
   - `getArenaStatsHistory` ← `lib/db/aggregates/monthly-review/activity.ts`, `lib/subhandlers/stats/arenaHistory.ts`
 - `lib/db/domains/arenaPrivacy/index.ts`
-  - `getStatsPrivacy` ← `lib/db/aggregates/userProfiles/profile.ts`
+  - `getStatsPrivacy` ← `lib/arena/visibility.ts`, `lib/db/aggregates/userProfiles/profile.ts`
   - `upsertStatsPrivacy` ← `lib/subhandlers/profile/profile.ts`
 - `lib/db/domains/bpiOptimizer/mapping.ts`
   - `roundBpi` ← —
@@ -653,13 +654,16 @@
     - `.consumeAuthorizationCode` ← `pages/api/oauth/token.ts`
     - `.createAccessToken` ← `pages/api/oauth/token.ts`
     - `.createAuthorizationCode` ← `pages/api/oauth/consent.ts`
-    - `.deleteClientByUserId` ← `lib/subhandlers/auth/oauthClient.ts`
+    - `.deleteClientByUserId` ← `lib/db/orchestrators/oauthRevocation.ts`
+    - `.deleteGrants` ← `lib/db/orchestrators/oauthRevocation.ts`
     - `.findAccessToken` ← `lib/mcp/auth.ts`
     - `.findAuthorizationCode` ← `pages/api/oauth/token.ts`
     - `.findClientById` ← `pages/api/oauth/client.ts`, `pages/api/oauth/consent.ts`, `pages/api/oauth/token.ts`
     - `.findClientByUserId` ← `lib/subhandlers/auth/oauthClient.ts`
+    - `.listConnections` ← `lib/subhandlers/auth/oauthConnections.ts`
+    - `.lockClientIdByUserId` ← `lib/db/orchestrators/oauthRevocation.ts`
     - `.registerClient` ← `pages/api/oauth/register.ts`
-    - `.upsertUserClient` ← `lib/subhandlers/auth/oauthClient.ts`
+    - `.upsertUserClient` ← `lib/db/orchestrators/oauthRevocation.ts`
 - `lib/db/domains/profileSettings/index.ts`
   - `profileSettingsRepo`
     - `.get` ← `lib/db/aggregates/userProfiles/profile.ts`
@@ -837,7 +841,7 @@
   - `db`
     - `.insertInto` ← `lib/db/domains/resultImages/index.ts`, `lib/db/domains/songOptionVotes/index.ts`
     - `.selectFrom` ← `lib/db/domains/chartElements/index.ts`, `lib/db/domains/chartFeatures/index.ts`, `lib/db/domains/songBpiOffsets/index.ts`, `lib/db/domains/songPatterns/index.ts`, `lib/db/domains/users/index.ts`, `lib/db/shared/songDef.ts`
-    - `.transaction` ← `lib/db/domains/arenaHistory/index.ts`, `lib/db/domains/bpiOptimizer/memos.ts`, `lib/db/domains/chartElements/index.ts`, `lib/db/domains/dashboardRankingTabs/index.ts`, `lib/db/domains/songRankingCache/index.ts`, `lib/db/orchestrators/batchDeletion.ts` 他9件
+    - `.transaction` ← `lib/db/domains/arenaHistory/index.ts`, `lib/db/domains/bpiOptimizer/memos.ts`, `lib/db/domains/chartElements/index.ts`, `lib/db/domains/dashboardRankingTabs/index.ts`, `lib/db/domains/songRankingCache/index.ts`, `lib/db/orchestrators/batchDeletion.ts` 他10件
     - `.updateTable` ← `lib/db/domains/allScores/index.ts`, `lib/db/domains/scores/write.ts`
 
 ### orchestrators
@@ -857,6 +861,10 @@
   - `saveRadarSnapshot` ← `lib/db/orchestrators/bpiImport.ts`, `lib/db/orchestrators/manualScoreUpdate.ts`
 - `lib/db/orchestrators/manualScoreUpdate.ts`
   - `saveManualScoreUpdate` ← `lib/subhandlers/scores/manual.ts`
+- `lib/db/orchestrators/oauthRevocation.ts`
+  - `reissueUserOAuthClient` ← `lib/subhandlers/auth/oauthClient.ts`
+  - `deleteUserOAuthClient` ← `lib/subhandlers/auth/oauthClient.ts`
+  - `revokeOAuthConnection` ← `lib/subhandlers/auth/oauthConnections.ts`
 - `lib/db/orchestrators/totalBpiSeriesRewrite.ts`
   - `rewriteTotalBpiSeries` ← `lib/cron/totalBpi/backfill.ts`
 - `lib/db/orchestrators/unfollow.ts`
@@ -873,8 +881,9 @@
 ### shared
 - `lib/db/shared/arenaClassVisibility.ts`
   - `maskedArenaClass`
-    - `.as` ← `lib/db/aggregates/topRankers/ranking.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
-  - `arenaClassIsPublic` ← `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
+    - `.as` ← `lib/db/aggregates/rivalScores/followedWinLoss.ts`, `lib/db/aggregates/topRankers/ranking.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/ranking.ts`
+  - `arenaClassIsPublic`
+    - `.as` ← `lib/db/aggregates/followList/index.ts`
 - `lib/db/shared/latestScore/correlated.ts`
   - `correlatedLatestLogId` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/rivalScores/pairwise.ts`, `lib/db/aggregates/rivalScores/winLoss.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/domains/scores/timeline.ts`
 - `lib/db/shared/latestScore/perSong.ts`

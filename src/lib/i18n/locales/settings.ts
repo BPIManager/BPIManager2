@@ -759,6 +759,48 @@ export const settingsTranslations = {
     "zh-TW": "已複製",
     ko: "복사됨",
   },
+  "settings.oauthConnections.title": {
+    ja: "連携中のクライアント",
+    en: "Connected clients",
+    "zh-TW": "已連線的客戶端",
+    ko: "연결된 클라이언트",
+  },
+  "settings.oauthConnections.empty": {
+    ja: "連携中のクライアントはありません",
+    en: "No connected clients",
+    "zh-TW": "沒有已連線的客戶端",
+    ko: "연결된 클라이언트가 없습니다",
+  },
+  "settings.oauthConnections.expires": {
+    ja: "{date} まで有効",
+    en: "Valid until {date}",
+    "zh-TW": "有效至 {date}",
+    ko: "{date}까지 유효",
+  },
+  "settings.oauthConnections.revoke": {
+    ja: "連携を解除",
+    en: "Disconnect",
+    "zh-TW": "解除連線",
+    ko: "연결 해제",
+  },
+  "settings.oauthConnections.revokeTitle": {
+    ja: "連携の解除",
+    en: "Disconnect client",
+    "zh-TW": "解除連線",
+    ko: "연결 해제",
+  },
+  "settings.oauthConnections.revokeDesc": {
+    ja: "{name} との連携を解除しますか？発行済みのアクセスはすぐに無効になります。",
+    en: "Disconnect {name}? Its access will be revoked immediately.",
+    "zh-TW": "要解除與 {name} 的連線嗎？已授予的存取權將立即失效。",
+    ko: "{name} 연결을 해제하시겠습니까? 발급된 액세스는 즉시 무효화됩니다.",
+  },
+  "settings.oauthConnections.revoked": {
+    ja: "連携を解除しました",
+    en: "Disconnected.",
+    "zh-TW": "已解除連線",
+    ko: "연결을 해제했습니다",
+  },
 
   "settings.deletion.title": {
     ja: "アカウント削除",
