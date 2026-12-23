@@ -7,22 +7,25 @@ export type SRandomTier = (typeof S_RANDOM_TIERS)[number];
 export interface SRandomSong {
   title: string;
   difficulty: IidxDifficulty;
-  /** 推奨オプションに S-RANDOM を出すか。鍵盤の間隔が 102 ms（BPM 147 の 16 分）より短い所が 10 回以下で皿の少ない譜面のうち、向くか迷うものを除く */
+  /**
+   * 推奨オプションに S-RANDOM を出すか。鍵盤の間隔が 102 ms（BPM 147 の 16 分）より短い所が、少なく（20 か所未満）、
+   * 長く続かず（20 連未満）、皿も少ない譜面のうち、向かないものと向くか迷うものを除く
+   */
   recommended: boolean;
 }
 
 /** S-RANDOM 難易度表。各段階の先頭が基準曲 */
 export const S_RANDOM_SONGS: Record<SRandomTier, readonly SRandomSong[]> = {
   S: [
-    { title: "Blue Rain", difficulty: "LEGGENDARIA", recommended: true },
-    { title: "Timepiece phase II", difficulty: "ANOTHER", recommended: true },
-    { title: "龍王の霊廟(Mausoleum Of The Primal Dragon)", difficulty: "LEGGENDARIA", recommended: true },
-    { title: "Rise'n Beauty", difficulty: "LEGGENDARIA", recommended: true },
+    { title: "Blue Rain", difficulty: "LEGGENDARIA", recommended: false },
+    { title: "Timepiece phase II", difficulty: "ANOTHER", recommended: false },
+    { title: "龍王の霊廟(Mausoleum Of The Primal Dragon)", difficulty: "LEGGENDARIA", recommended: false },
+    { title: "Rise'n Beauty", difficulty: "LEGGENDARIA", recommended: false },
     { title: "fffff", difficulty: "ANOTHER", recommended: false },
   ],
   A: [
     { title: "thunder HOUSE NATION Remix", difficulty: "LEGGENDARIA", recommended: true },
-    { title: "Timepiece phase II (CN Ver.)", difficulty: "ANOTHER", recommended: true },
+    { title: "Timepiece phase II (CN Ver.)", difficulty: "ANOTHER", recommended: false },
     { title: "DRUNK MONKY", difficulty: "ANOTHER", recommended: true },
     { title: "255", difficulty: "ANOTHER", recommended: true },
     { title: "量子の海のリントヴルム", difficulty: "ANOTHER", recommended: true },
@@ -35,13 +38,13 @@ export const S_RANDOM_SONGS: Record<SRandomTier, readonly SRandomSong[]> = {
   B: [
     { title: "INORI", difficulty: "ANOTHER", recommended: true },
     { title: "IMPLANTATION", difficulty: "ANOTHER", recommended: true },
-    { title: "Inner Spirit", difficulty: "ANOTHER", recommended: true },
     { title: "龍王の霊廟(Mausoleum Of The Primal Dragon)", difficulty: "ANOTHER", recommended: true },
     { title: "Around The Galaxy", difficulty: "ANOTHER", recommended: true },
-    { title: "IDOL syndrome.", difficulty: "LEGGENDARIA", recommended: true },
+    { title: "IDOL syndrome.", difficulty: "LEGGENDARIA", recommended: false },
     { title: "THE DEEP STRIKER", difficulty: "LEGGENDARIA", recommended: true },
     { title: "DREAM OF SPACE UFO ABDUCTION", difficulty: "ANOTHER", recommended: false },
-    { title: "THE FALLEN", difficulty: "ANOTHER", recommended: true },
+    { title: "THE FALLEN", difficulty: "ANOTHER", recommended: false },
+    { title: "Inner Spirit", difficulty: "ANOTHER", recommended: false },
     { title: "神のシナリオ", difficulty: "ANOTHER", recommended: false },
     { title: "Sense 2007", difficulty: "ANOTHER", recommended: false },
     { title: "Y&Co. is dead or alive", difficulty: "ANOTHER", recommended: false },
@@ -55,9 +58,9 @@ export const S_RANDOM_SONGS: Record<SRandomTier, readonly SRandomSong[]> = {
   C: [
     { title: "GRID KNIGHT", difficulty: "LEGGENDARIA", recommended: true },
     { title: "(This Is Not) The Angels", difficulty: "ANOTHER", recommended: true },
-    { title: "SABER WING", difficulty: "ANOTHER", recommended: true },
-    { title: "Explorer feat. ぷにぷに電機", difficulty: "LEGGENDARIA", recommended: true },
-    { title: "LIKE A VAMPIRE", difficulty: "ANOTHER", recommended: true },
+    { title: "SABER WING", difficulty: "ANOTHER", recommended: false },
+    { title: "Explorer feat. ぷにぷに電機", difficulty: "LEGGENDARIA", recommended: false },
+    { title: "LIKE A VAMPIRE", difficulty: "ANOTHER", recommended: false },
     { title: "Beyond The Seven", difficulty: "ANOTHER", recommended: false },
     { title: "Blue Rain", difficulty: "ANOTHER", recommended: true },
     { title: "カゴノトリ～弐式～", difficulty: "ANOTHER", recommended: true },
@@ -87,7 +90,7 @@ export const S_RANDOM_SONGS: Record<SRandomTier, readonly SRandomSong[]> = {
     { title: "OOO", difficulty: "LEGGENDARIA", recommended: true },
     { title: "PLEASE DON'T GO", difficulty: "ANOTHER", recommended: true },
     { title: "Broadbanded", difficulty: "ANOTHER", recommended: true },
-    { title: "Kailua", difficulty: "ANOTHER", recommended: true },
+    { title: "Kailua", difficulty: "ANOTHER", recommended: false },
     { title: "Rave*it!! Rave*it!!", difficulty: "ANOTHER", recommended: true },
     { title: "Logic Board", difficulty: "ANOTHER", recommended: true },
     { title: "TRIP THE DEEP", difficulty: "ANOTHER", recommended: false },

@@ -20,6 +20,10 @@ export const TEXT_STYLES = {
   display: "text-xl font-bold md:text-2xl",
   /** いちばん大きな数値 */
   hero: "text-3xl font-black leading-none md:text-4xl",
+  /** 見出しのすぐ下に詰めて置く大きな数値 */
+  displayTight: "text-lg font-bold leading-none md:text-2xl",
+  /** 見出しと displayTight の 2 行の隣に置き、その高さを 1 行で埋める数値 */
+  heroLg: "text-4xl font-black leading-none tracking-tight md:text-5xl",
   /** 親の大きさのまま太くする */
   strong: "font-bold",
 } as const;

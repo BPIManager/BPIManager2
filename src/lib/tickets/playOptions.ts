@@ -4,7 +4,7 @@ import type { PatternFilter, PlayOptionResult, PlayOptionsBySide, PlayOptionsSid
 /** 5040 通りの上位この割合に入る並びを「当たり」、下位この割合を「ハズレ」とする */
 export const HIT_RATIO = 0.1;
 export const MISS_RATIO = 0.2;
-/** BPI は最高スコアで決まるので、RANDOM と R-RANDOM は、この回数だけ引いたうちの最良の並びで比べる */
+/** BPI は最高スコアで決まるので、RANDOM と R-RANDOM は、この回数だけ引いたうちの最良の並びで正規・MIRROR と比べる */
 const DRAWS = 3;
 /** 期待できる位置の差がこれより小さければ、同じくらいのおすすめとみなす */
 const SAME_MARGIN = 0.05;
@@ -41,6 +41,18 @@ function expectedBest(ratios: readonly number[], draws: number): number {
 
 const share = (ratios: readonly number[], test: (r: number) => boolean) => ratios.filter(test).length / ratios.length;
 
+/** R-RANDOM と RANDOM の評価。画面の当たり確率と食い違わないよう、当たり確率の高いほうに、2 つのうち良いほうの期待値を付ける */
+function rateDrawn(rRandom: readonly number[]): Rated[] {
+  const hitRate = share(rRandom, (r) => r <= HIT_RATIO);
+  const results: PlayOptionResult[] = [
+    { option: "R-RANDOM", hitRate, missRate: share(rRandom, (r) => r > 1 - MISS_RATIO) },
+    { option: "RANDOM", hitRate: HIT_RATIO, missRate: MISS_RATIO },
+  ];
+  if (hitRate <= HIT_RATIO) results.reverse();
+  const expected = [expectedBest(rRandom, DRAWS), 1 / (DRAWS + 1)].sort((a, b) => a - b);
+  return results.map((result, i) => ({ result, expected: expected[i]! }));
+}
+
 /**
  * 正規・MIRROR・R-RANDOM・RANDOM の評価と、おすすめのオプション。向く譜面では S-RANDOM を先頭に加える。
  * 2P は並びを左右逆にして 1P の点で測るので、正規と MIRROR が入れ替わる
@@ -50,14 +62,7 @@ const share = (ratios: readonly number[], test: (r: number) => boolean) => ratio
 export function evaluatePlayOptions(topRatios: ReadonlyMap<string, number>, sRandomTier: SRandomTier | null = null): PlayOptionsBySide | null {
   if (OPTION_PATTERNS.some((p) => !topRatios.has(p))) return null;
   const at = (p: string) => topRatios.get(p)!;
-  const rRandom = R_RANDOM_PATTERNS.map(at);
-  const drawn: Rated[] = [
-    {
-      result: { option: "R-RANDOM", hitRate: share(rRandom, (r) => r <= HIT_RATIO), missRate: share(rRandom, (r) => r > 1 - MISS_RATIO) },
-      expected: expectedBest(rRandom, DRAWS),
-    },
-    { result: { option: "RANDOM", hitRate: HIT_RATIO, missRate: MISS_RATIO }, expected: 1 / (DRAWS + 1) },
-  ];
+  const drawn = rateDrawn(R_RANDOM_PATTERNS.map(at));
   const fixed = (option: "正規" | "MIRROR", pattern: string): Rated => ({ result: { option, topRatio: at(pattern) }, expected: at(pattern) });
   const side = (normal: string, mirror: string): PlayOptionsSide => {
     const rated = [fixed("正規", normal), fixed("MIRROR", mirror), ...drawn].sort((a, b) => a.expected - b.expected);

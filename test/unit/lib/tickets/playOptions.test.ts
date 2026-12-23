@@ -24,11 +24,23 @@ describe("evaluatePlayOptions", () => {
   it("上位 10% をわずかに外れる並びでも、ほかより良ければすすめる", () => {
     expect(evaluatePlayOptions(ratios({ [MIRROR]: 0.102 }))!["1P"].recommended).toEqual(["MIRROR"]);
   });
-  it("引き直すと良い並びが出やすい R-RANDOM は、RANDOM より上に来る", () => {
-    // 3 回引いて 1 度でも 4 つの良い並びが出る確率は 1 − (8/12)^3 ≒ 70%
+  it("当たりの出る確率が RANDOM より高い R-RANDOM は、RANDOM より上に来る", () => {
     const r = evaluatePlayOptions(ratios(allOf(R_RANDOM_PATTERNS.slice(0, 4), 0.02)));
     expect(names(r)[0]).toBe("R-RANDOM");
     expect(r!["1P"].options[0]).toMatchObject({ hitRate: 4 / 12, missRate: 0 });
+  });
+  it("R-RANDOM と RANDOM の上下は、当たりの出る確率だけで決める", () => {
+    // 当たりは 2/12 ≒ 17% で RANDOM の 10% より高いが、ほかの 10 通りが悪く、3 回引いた最良の期待値は RANDOM に負ける
+    const more = evaluatePlayOptions(ratios({ ...allOf([NORMAL, MIRROR], 0.95), ...allOf(R_RANDOM_PATTERNS, 0.9), ...allOf(R_RANDOM_PATTERNS.slice(0, 2), 0.1) }));
+    expect(names(more).slice(0, 2)).toEqual(["R-RANDOM", "RANDOM"]);
+    // 当たりは 1/12 ≒ 8% だが、ほかの 11 通りが当たりに近く、期待値では RANDOM に勝つ
+    const less = evaluatePlayOptions(ratios({ ...allOf(R_RANDOM_PATTERNS, 0.15), ...allOf(R_RANDOM_PATTERNS.slice(0, 1), 0.1) }));
+    expect(names(less).slice(0, 2)).toEqual(["RANDOM", "R-RANDOM"]);
+  });
+  it("R-RANDOM と RANDOM の上下が入れ替わっても、正規・MIRROR との比較は変わらない", () => {
+    // R-RANDOM のほうが当たりは出やすいが期待値は悪い。真ん中の正規・MIRROR は、RANDOM の期待値（上位 25%）に負けたまま
+    const r = evaluatePlayOptions(ratios({ ...allOf(R_RANDOM_PATTERNS, 0.9), ...allOf(R_RANDOM_PATTERNS.slice(0, 2), 0.1) }));
+    expect(names(r)).toEqual(["R-RANDOM", "正規", "MIRROR", "RANDOM"]);
   });
   it("正規・MIRROR・R-RANDOM がどれも並みなら、引き直せる RANDOM をすすめる", () => {
     expect(evaluatePlayOptions(ratios())!["1P"].recommended).toEqual(["RANDOM"]);

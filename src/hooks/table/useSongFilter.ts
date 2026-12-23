@@ -10,6 +10,11 @@ import {
 import { filterSongsFrontend } from "@/utils/songs/filter";
 import { sortSongs } from "@/utils/songs/sort";
 
+import { filterByPlayOptions } from "@/utils/songs/playOptions";
+import { usePlaySide } from "@/hooks/songs/usePlaySide";
+import { useRecommendedPlayOptions } from "@/hooks/songs/useRecommendedPlayOptions";
+import { PLAY_OPTIONS } from "@/types/songs/playOptions";
+
 import { PAGE_SIZE } from "@/constants/logic/pagination";
 
 /** URL値 → プレイ状態。"any" は未プレイ・プレイ済の両方を含む（null） */
@@ -117,8 +122,19 @@ export const useSongFilter = (
       radarCategories: q.radarCategories
         ? q.radarCategories.split(",")
         : [],
+      playOptions: PLAY_OPTIONS.filter((o) =>
+        q.playOptions?.split(",").includes(o),
+      ),
     };
   }, [query, isReady, defaults]);
+
+  const [side] = usePlaySide();
+  const hasPlayOptions = (params.playOptions?.length ?? 0) > 0;
+  const {
+    items: recommendedOptions,
+    error: filterError,
+    isLoading: isFilterLoading,
+  } = useRecommendedPlayOptions(hasPlayOptions);
 
   const prevFilterKey = useRef<string | null>(null);
   useEffect(() => {
@@ -166,12 +182,21 @@ export const useSongFilter = (
       params.missCountMin !== undefined ||
       params.missCountMax !== undefined ||
       (params.scoreFilters?.length ?? 0) > 0 ||
-      (params.radarCategories?.length ?? 0) > 0;
+      (params.radarCategories?.length ?? 0) > 0 ||
+      hasPlayOptions;
 
     if (!hasFilter) {
       return [];
     }
     let filtered = filterSongsFrontend(data, params);
+    if (hasPlayOptions) {
+      filtered = filterByPlayOptions(
+        filtered,
+        recommendedOptions ?? [],
+        side,
+        params.playOptions ?? [],
+      );
+    }
     if (typeof params.isMyPlayed === "boolean") {
       filtered = filtered.filter((s) =>
         params.isMyPlayed ? s.exScore !== null : s.exScore === null,
@@ -192,7 +217,7 @@ export const useSongFilter = (
       });
     }
     return sortSongs(filtered, params);
-  }, [data, params]);
+  }, [data, params, hasPlayOptions, recommendedOptions, side]);
 
   const totalCount = displaySongs.length;
 
@@ -258,5 +283,9 @@ export const useSongFilter = (
     visibleSongs,
     totalCount,
     totalPages,
+    /** 絞り込みに使うデータ（推奨オプション）の取得中。この間の一覧は空になる */
+    isFilterLoading,
+    /** 絞り込みに使うデータを取得できなかったときのエラー */
+    filterError,
   };
 };

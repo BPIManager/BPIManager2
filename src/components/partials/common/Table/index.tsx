@@ -105,6 +105,8 @@ const SongsTable = ({
     pageSize,
     totalCount,
     visibleSongs: rawVisible,
+    isFilterLoading,
+    filterError,
   } = useSongFilter(
     songs,
     goalSteps
@@ -197,8 +199,10 @@ const SongsTable = ({
       )}
 
       <Box as="main" flex={1}>
-        {isLoading ? (
+        {isLoading || isFilterLoading ? (
           <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
         ) : (
           <SongList
             songs={mergedVisible}

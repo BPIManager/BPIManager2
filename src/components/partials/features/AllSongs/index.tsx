@@ -75,6 +75,8 @@ const AllSongsTable = ({
     setPageSize,
     totalCount,
     visibleSongs: rawVisible,
+    isFilterLoading,
+    filterError,
   } = useSongFilter(songs, {
     levels: ALL_LEVELS,
     difficulties: ALL_DIFFICULTIES,
@@ -163,8 +165,10 @@ const AllSongsTable = ({
       )}
 
       <Box as="main" flex={1}>
-        {isLoading ? (
+        {isLoading || isFilterLoading ? (
           <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
         ) : (
           <SongList
             songs={mergedVisible}

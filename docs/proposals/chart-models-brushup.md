@@ -178,7 +178,7 @@ R2 にある同意済みの解析結果（`result.json`）から重みを求め�
 ### 4. 推奨オプション
 
 1. 当たり譜面の一覧と同じ基準の順位を使う（実装済み。`src/lib/subhandlers/songs/patternOptions.ts`、`src/lib/db/domains/songPatterns/index.ts` の `getTopRatios`）
-2. 当たり・ハズレの確率ではなく、**3 回引いて最もよかった並びが上位何 % か**の期待値で比べる（実装済み。`src/lib/tickets/playOptions.ts`）。BPI は最高スコアで決まるため。正規と MIRROR は並びが 1 つなので、その順位のまま。差が 5 ポイント以内なら並べて出す
+2. 当たり・ハズレの確率ではなく、**3 回引いて最もよかった並びが上位何 % か**の期待値で比べる（実装済み。`src/lib/tickets/playOptions.ts`）。BPI は最高スコアで決まるため。正規と MIRROR は並びが 1 つなので、その順位のまま。R-RANDOM と RANDOM の上下だけは、画面に出す当たり確率の高いほうを上にする。推奨として目立たせるのは一番上の 1 つで、それが正規か MIRROR で、もう一方も当たり（上位 10%）なら両方にする
 3. 結果（☆11・☆12 の 1,479 譜面。S-RANDOM を除く。新しい当たり譜面の順位）: RANDOM 979、R-RANDOM と RANDOM 169、R-RANDOM 119、MIRROR 69、正規 40 ほか。今までの順位と比べて 46% の譜面で変わり、RANDOM だけを勧める譜面が 656 から増えた
 4. 使用オプションの記録で補正する。オプションごとの差を「モデルの予想値＋曲ごとのずれ」とし、記録が少ない曲ほどモデルの値に寄せる
    - 1 曲だけで 2 BPI の差を見分けるには、オプションごとに約 140 件、3 BPI でも約 60 件要る。曲をまたいで推定しないと使えない
@@ -205,7 +205,20 @@ S-RANDOM は #750 で入れ、#752 で外した。当時の条件は「ガチ押
 | シル・ヴ・プレジデント[L] | 向かない | 36 | 25% |
 | Broken Sword[A] | 向かない | 64 | 84% |
 
-条件は、**かたまり 10 以下・細かい打鍵 12% 以下・皿 15% 未満**。☆11・☆12 の 1,366 譜面のうち 43 譜面が当たる。おすすめはそのうち 40 譜面で、向くか迷う Chronos[A]・Beyond The Seven[A]・DREAM OF SPACE UFO ABDUCTION[A] は外し、難易度表にだけ載せる。
+条件は、**かたまり 10 以下・細かい打鍵 12% 以下・皿 15% 未満**。☆11・☆12 の 1,366 譜面のうち 43 譜面が当たる。おすすめはそのうち 28 譜面。向くか迷う Chronos[A]・Beyond The Seven[A]・DREAM OF SPACE UFO ABDUCTION[A] と、本人の判断で向かない段階 S の 4 譜面（Blue Rain[L]・Timepiece phase II[A]・龍王の霊廟[L]・Rise'n Beauty[L]。どれも BPM 144 前後の 16 分が続く）と、下の 8 譜面は外し、難易度表にだけ載せる。
+
+上の条件は、かたまりの数と割合だけを見るので、少ないが長い譜面と、短いが何度も混ざる譜面を外せない。30ms 未満のずれを同時押しにまとめて数え直し、**102ms 未満が 20 連以上続く、または 20 か所以上ある**譜面も外す（向くと判断している 255[A] は最長 17 連・9 か所）。
+
+| 譜面 | 最長 | か所 |
+| --- | --- | --- |
+| Inner Spirit[A] | 49 連（51ms） | 7 |
+| LIKE A VAMPIRE[A] | 28 連（64ms） | 2 |
+| THE FALLEN[A] | 25 連（60ms） | 6 |
+| SABER WING[A] | 25 連（68ms） | 3 |
+| Explorer feat. ぷにぷに電機[L] | 25 連（76ms） | 4 |
+| Timepiece phase II (CN Ver.)[A] | 24 連（64ms） | 44 |
+| Kailua[A] | 3 連（51ms） | 75 |
+| IDOL syndrome.[L] | 9 連（52ms） | 28 |
 
 | 16 分の速さ | ☆12 | ☆11 |
 | --- | --- | --- |
@@ -224,22 +237,22 @@ S-RANDOM は #750 で入れ、#752 で外した。当時の条件は「ガチ押
 
 **入れ方**
 
-1. ほかのオプションの当たり確率とは比べず、おすすめの 40 譜面にだけ S-RANDOM の行を出す。当たり確率の代わりに難易度（S〜D）を出す（実装済み）
+1. ほかのオプションの当たり確率とは比べず、おすすめの 28 譜面にだけ S-RANDOM の行を出す。当たり確率の代わりに難易度（S〜D）を出す（実装済み）
 2. 一覧は確定したものを持つ。新曲は条件で候補を出し、確認してから加える
 3. `songOptionVotes` の option に S-RANDOM を加え、高評価で見直す（実装済み。SQL は `migrations/20261222_song_option_votes_s_random.sql`）
 4. 動画の判定で「同じ人の S-RANDOM と RANDOM」を比べる。練習で S-RANDOM を使う人もいるので、使われた回数はおすすめの根拠にしない
 
 #### S-RANDOM 難易度表
 
-S〜D の 5 段階で作れる。段階は、S-RANDOM にしたときの 1 秒あたりの負担（手の間隔＋同じ鍵盤の打ち直し。乱数 12 回の平均）だけで決め、個人の難度表は使わない。載せるのは、細かい打鍵のかたまり 20 以下・細かい打鍵 20% 以下・皿 20% 未満の 75 譜面。★ はおすすめの 40 譜面。
+S〜D の 5 段階で作れる。段階は、S-RANDOM にしたときの 1 秒あたりの負担（手の間隔＋同じ鍵盤の打ち直し。乱数 12 回の平均）だけで決め、個人の難度表は使わない。載せるのは、細かい打鍵のかたまり 20 以下・細かい打鍵 20% 以下・皿 20% 未満の 75 譜面。★ はおすすめの 28 譜面。段階 S からは、本人の判断でおすすめに入れない。
 
 | 段階 | 基準曲 | ★ | ★ 以外 |
 | --- | --- | --- | --- |
-| S（5） | Blue Rain[L] | Timepiece phase II[A]、龍王の霊廟[L]、Rise'n Beauty[L] | fffff[A] |
-| A（10） | thunder HOUSE NATION Remix[L] | Timepiece phase II (CN Ver.)[A]、DRUNK MONKY[A]、255[A]、量子の海のリントヴルム[A] | BITTER CHOCOLATE STRIKER[A]、GO OVER WITH GLARE -ROOTAGE 26-[A]、Raspberry Railgun[A]、CODE:1 [revision1.0.1][A]、神っぽいな[L] |
-| B（18） | INORI[A] | IMPLANTATION[A]、Inner Spirit[A]、龍王の霊廟[A]、Around The Galaxy[A]、IDOL syndrome.[L]、THE DEEP STRIKER[L]、THE FALLEN[A] | DREAM OF SPACE UFO ABDUCTION[A]、神のシナリオ[A]、Sense 2007[A]、Y&Co. is dead or alive[A]、Caldwell 99[L]、eRAseRmOToRpHAntOM[A]、MENTAL MELTDOWN[A]、Constellation[A]、SEQUENCE CAT[A]、Chronos[L] |
-| C（24） | GRID KNIGHT[L] | (This Is Not) The Angels[A]、SABER WING[A]、Explorer feat. ぷにぷに電機[L]、LIKE A VAMPIRE[A]、Blue Rain[A]、カゴノトリ～弐式～[A]、Line 4 Ruin[A]、Programmed Sun[A]、THE DEEP STRIKER[A]、Love Is Eternity[A]、Pollinosis[A]、BLOCKS[A] | Beyond The Seven[A]、mosaic[A]、ミラージュ・レジデンス[L]、WISE UP![L]、GIGANT[L]、Into The Madness[A]、Caldwell 99[A]、2 tribe 4 K[A]、Red Soul[A]、Lawes's Parotia[A]、Exhaust Hype[A] |
-| D（18） | SPACE FIGHT[A] | Harmony and Lovely[A]、Insane Techniques[A]、Wanna Party?[L]、OOO[L]、PLEASE DON'T GO[A]、Broadbanded[A]、Kailua[A]、Rave*it!! Rave*it!![A]、Logic Board[A] | Chronos[A]、TRIP THE DEEP[A]、AFRO KNUCKLE[A]、HIGH[L]、Click Again[A]、SWEETEST SAVAGE[A]、Sinus Iridum[H]、Sense 2007[H] |
+| S（5） | Blue Rain[L]（★ ではない） | なし | Timepiece phase II[A]、龍王の霊廟[L]、Rise'n Beauty[L]、fffff[A] |
+| A（10） | thunder HOUSE NATION Remix[L] | DRUNK MONKY[A]、255[A]、量子の海のリントヴルム[A] | Timepiece phase II (CN Ver.)[A]、BITTER CHOCOLATE STRIKER[A]、GO OVER WITH GLARE -ROOTAGE 26-[A]、Raspberry Railgun[A]、CODE:1 [revision1.0.1][A]、神っぽいな[L] |
+| B（18） | INORI[A] | IMPLANTATION[A]、龍王の霊廟[A]、Around The Galaxy[A]、THE DEEP STRIKER[L] | IDOL syndrome.[L]、THE FALLEN[A]、DREAM OF SPACE UFO ABDUCTION[A]、Inner Spirit[A]、神のシナリオ[A]、Sense 2007[A]、Y&Co. is dead or alive[A]、Caldwell 99[L]、eRAseRmOToRpHAntOM[A]、MENTAL MELTDOWN[A]、Constellation[A]、SEQUENCE CAT[A]、Chronos[L] |
+| C（24） | GRID KNIGHT[L] | (This Is Not) The Angels[A]、Blue Rain[A]、カゴノトリ～弐式～[A]、Line 4 Ruin[A]、Programmed Sun[A]、THE DEEP STRIKER[A]、Love Is Eternity[A]、Pollinosis[A]、BLOCKS[A] | SABER WING[A]、Explorer feat. ぷにぷに電機[L]、LIKE A VAMPIRE[A]、Beyond The Seven[A]、mosaic[A]、ミラージュ・レジデンス[L]、WISE UP![L]、GIGANT[L]、Into The Madness[A]、Caldwell 99[A]、2 tribe 4 K[A]、Red Soul[A]、Lawes's Parotia[A]、Exhaust Hype[A] |
+| D（18） | SPACE FIGHT[A] | Harmony and Lovely[A]、Insane Techniques[A]、Wanna Party?[L]、OOO[L]、PLEASE DON'T GO[A]、Broadbanded[A]、Rave*it!! Rave*it!![A]、Logic Board[A] | Kailua[A]、Chronos[A]、TRIP THE DEEP[A]、AFRO KNUCKLE[A]、HIGH[L]、Click Again[A]、SWEETEST SAVAGE[A]、Sinus Iridum[H]、Sense 2007[H] |
 
 - 個人の難度表に合わせて重みを決めた最初の案とは、43 譜面の並びがほぼ同じ（順位相関 0.99）。段階が変わったのは (This Is Not) The Angels[A]（D → C）と Harmony and Lovely[A]（C → D）だけ
 - 個人の難度表（☆11・☆12 の 16 譜面）との順位相関は 0.61

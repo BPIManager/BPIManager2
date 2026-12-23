@@ -15,14 +15,14 @@ const CurrentBpiSkeleton = () => (
     </Flex>
 
     <Flex direction="row" align="end" gap={8}>
-      <Box asChild h={{ base: 12, md: 14 }} w={{ base: 32, md: 44 }}>
+      <Box asChild h={{ base: 9, md: 12 }} w={{ base: 32, md: 44 }}>
         <Skeleton />
       </Box>
-      <Flex direction="col" gap={2}>
+      <Flex direction="col" gap={1}>
         <Box asChild h={3} w={16}>
           <Skeleton />
         </Box>
-        <Box asChild h={7} w={24}>
+        <Box asChild h={{ base: 5, md: 7 }} w={24}>
           <Skeleton />
         </Box>
       </Flex>

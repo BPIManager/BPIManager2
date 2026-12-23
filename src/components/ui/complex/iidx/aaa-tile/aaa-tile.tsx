@@ -1,16 +1,19 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** 目標 BPI との差の段。AAA 達成表の配色（表の慣習に合わせた固定色） */
+/**
+ * 目標 BPI との差の段。AAA 達成表の配色（表の慣習に合わせた固定色）。
+ * 背景がテーマで変わらないので、薄い色と濃い色の上の文字もテーマによらない色にする
+ */
 const STEP = {
   none: "bg-bpim-surface-2 text-bpim-text",
   far: "bg-[#FF3131] text-bpim-text",
-  behind: "bg-[#FF8C8C] text-bpim-bg",
-  near: "bg-[#FFE999] text-bpim-bg",
-  even: "bg-[#EAEFF9] text-bpim-bg",
+  behind: "bg-[#FF8C8C] text-slate-950",
+  near: "bg-[#FFE999] text-slate-950",
+  even: "bg-[#EAEFF9] text-slate-950",
   ahead: "bg-[#6C9BD2] text-bpim-text",
-  wellAhead: "bg-[#187FC4] text-bpim-text",
-  top: "bg-[#003567] text-bpim-text",
+  wellAhead: "bg-[#187FC4] text-white",
+  top: "bg-[#003567] text-white",
 } as const;
 
 export type AaaTileStep = keyof typeof STEP;

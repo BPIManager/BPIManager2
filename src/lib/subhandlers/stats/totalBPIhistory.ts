@@ -9,7 +9,7 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { ok } from "@/middlewares/api/apiResult";
 import { MemoryCache } from "@/lib/cache/memoryCache";
 import { createEventLoopYielder } from "@/utils/common/eventLoop";
-import { groupByOf, DIFFICULTY_LABELS } from "./_shared";
+import { groupByOf, inScope, isRecordedScope, DIFFICULTY_LABELS } from "./_shared";
 import type { StatsQuery } from "@/types/stats/query";
 import type { HandlerResult } from "@/types/api";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
@@ -60,22 +60,32 @@ export async function handleStatsTotalBpiHistory(
   q: StatsQuery,
   req: NextApiRequest,
 ): Promise<HandlerResult<unknown>> {
-  const groupBy = groupByOf(req);
+  return ok(await getTotalBpiHistory(q, groupByOf(req)));
+}
+
+/** 絞り込んだ範囲の総合BPIの推移。どの範囲でも、その範囲の過去最高を下回らない値（totalBpi）と、都度計算した値（rawTotalBpi）を持つ */
+export async function getTotalBpiHistory(
+  q: StatsQuery,
+  groupBy: StatsGroupBy,
+): Promise<TotalBpiHistory> {
   const [fullLogs, fullMaster, recordedLogs] = await Promise.all([
     statsSongTablesRepo.getScoreHistory(q.userId, q.version, [], []),
     songMasterRepo.getSongMasterWithDef(undefined, q.version as IIDXVersion),
-    userStatusLogsReadRepo.getTotalBpiLogsInRange(
-      q.userId,
-      q.version,
-      new Date(0),
-      new Date(),
-    ),
+    // 記録は☆12・全難易度の値なので、ほかの絞り込みでは使わない
+    isRecordedScope(q.levels, q.difficulties)
+      ? userStatusLogsReadRepo.getTotalBpiLogsInRange(
+          q.userId,
+          q.version,
+          new Date(0),
+          new Date(),
+        )
+      : [],
   ]);
 
   const cacheKey = [q.userId, q.version, [...q.levels].sort().join(","), [...q.difficulties].sort().join(","), groupBy].join("|");
   const fingerprint = fingerprintOf(fullLogs, fullMaster, recordedLogs);
   const cached = historyCache.get(cacheKey);
-  if (cached?.fingerprint === fingerprint) return ok(cached.body);
+  if (cached?.fingerprint === fingerprint) return cached.body;
 
   const flightKey = `${cacheKey}|${fingerprint}`;
   let pending = inFlight.get(flightKey);
@@ -87,7 +97,7 @@ export async function handleStatsTotalBpiHistory(
   }
   const body = await pending;
   historyCache.set(cacheKey, { fingerprint, body });
-  return ok(body);
+  return body;
 }
 
 async function buildTotalBpiHistory(
@@ -98,13 +108,7 @@ async function buildTotalBpiHistory(
   recordedLogs: RecordedTotalBpiLogs,
 ) {
   const yieldToOthers = createEventLoopYielder();
-  const scopedMaster = fullMaster.filter(
-    (s) =>
-      (q.levels.length === 0 ||
-        (s.difficultyLevel != null && q.levels.includes(s.difficultyLevel))) &&
-      (q.difficulties.length === 0 ||
-        (s.difficulty != null && q.difficulties.includes(s.difficulty))),
-  );
+  const scopedMaster = fullMaster.filter((s) => inScope(s, q));
   const scopedSongIds = new Set(scopedMaster.map((s) => s.songId));
   const scopedLogs = fullLogs.filter(
     (log) => log.songId != null && scopedSongIds.has(log.songId),
@@ -150,13 +154,14 @@ async function buildTotalBpiHistory(
     return day >= startDay && day <= endDay;
   });
 
-  // Pass 1: バッチ単位で全期間を安く計算する(日単位だと同日内の境界が拾えずPass2の起点がズレる)
+  // Pass 1: 1日ごとに、その日の終わりの値を全期間ぶん計算する。
+  // 1回の取り込みには古いプレー日のスコアも混ざるため、取り込み単位でまとめると日付の順番が崩れる
   const stepGroups = new Map<string, typeof logsInRange>();
-  logsInRange.forEach((log, index) => {
-    const stepKey = log.batchId ? `batch:${log.batchId}` : `row:${index}`;
-    if (!stepGroups.has(stepKey)) stepGroups.set(stepKey, []);
-    stepGroups.get(stepKey)!.push(log);
-  });
+  for (const log of logsInRange) {
+    const date = toJSTDateStr(log.lastPlayed as Date | string);
+    if (!stepGroups.has(date)) stepGroups.set(date, []);
+    stepGroups.get(date)!.push(log);
+  }
   // logsInRangeはlastPlayed昇順・Mapは初出順保持なので、この反復順がそのまま時系列順になる
   const sortedStepKeys = Array.from(stepGroups.keys());
 
@@ -174,48 +179,30 @@ async function buildTotalBpiHistory(
   for (const stepKey of sortedStepKeys) {
     const stepLogs = stepGroups.get(stepKey)!;
 
-    // バッチが複数日分のプレイをまとめて含む場合、最終値を先頭ログの日付に丸めると未記録の日に伸びが先行するため、日付が変わるごとに段階的に反映する。
-     // Pass2 のシーク（stepResults）はバッチ単位のまま。
-    let idx = 0;
-    let freshTotalBpi = 0;
-    let latentSkill: number | null = null;
-    while (idx < stepLogs.length) {
-      await yieldToOthers();
-      const subDateStr = toJSTDateStr(stepLogs[idx].lastPlayed as Date | string);
-      while (
-        idx < stepLogs.length &&
-        toJSTDateStr(stepLogs[idx].lastPlayed as Date | string) === subDateStr
-      ) {
-        const log = stepLogs[idx];
-        if (log.songId != null) latestExScoresBySong.set(log.songId, log.exScore);
-        idx++;
-      }
-      const observations: IBpiScoreObservation[] = Array.from(
-        latestExScoresBySong.entries(),
-      ).map(([songId, exScore]) => ({
-        songId,
-        notes: songNotesById.get(songId) ?? 0,
-        exScore,
-      }));
-      freshTotalBpi = BpiCalculator.calculateTotalBPI(observations, scopedMaster);
-      latentSkill = BpiCalculator.estimateLatentSkill(observations, scopedMaster);
-      bestTotalBpiSoFar = BpiCalculator.ratchetTotalBpi(
-        bestTotalBpiSoFar,
-        freshTotalBpi,
-      );
-      dayTotalBpi.set(subDateStr, bestTotalBpiSoFar);
-      dayRawTotalBpi.set(subDateStr, freshTotalBpi);
-      dayLatentSkill.set(subDateStr, latentSkill);
+    await yieldToOthers();
+    for (const log of stepLogs) {
+      if (log.songId != null) latestExScoresBySong.set(log.songId, log.exScore);
     }
+    const observations: IBpiScoreObservation[] = Array.from(
+      latestExScoresBySong.entries(),
+    ).map(([songId, exScore]) => ({
+      songId,
+      notes: songNotesById.get(songId) ?? 0,
+      exScore,
+    }));
+    const freshTotalBpi = BpiCalculator.calculateTotalBPI(observations, scopedMaster);
+    const latentSkill = BpiCalculator.estimateLatentSkill(observations, scopedMaster);
+    bestTotalBpiSoFar = BpiCalculator.ratchetTotalBpi(bestTotalBpiSoFar, freshTotalBpi);
+    dayTotalBpi.set(stepKey, bestTotalBpiSoFar);
+    dayRawTotalBpi.set(stepKey, freshTotalBpi);
+    dayLatentSkill.set(stepKey, latentSkill);
 
     const scopedCount = stepLogs.filter(
       (log) => log.songId != null && scopedSongIds.has(log.songId),
     ).length;
     stepResults.push({
       rawAfter: freshTotalBpi,
-      // stepLogsは必ず1件以上あるため、while内で最低1回はratchetTotalBpiが
-      // 実行されbestTotalBpiSoFarはnumberになっている
-      bestAfter: bestTotalBpiSoFar as number,
+      bestAfter: bestTotalBpiSoFar,
       latentSkillAfter: latentSkill,
       scopedCount,
     });
@@ -306,10 +293,7 @@ async function buildTotalBpiHistory(
         observations,
         scopedMaster,
       );
-      const newBestTotalBpi = BpiCalculator.ratchetTotalBpi(
-        prevBestTotalBpi,
-        freshTotalBpi,
-      );
+      const newBestTotalBpi = BpiCalculator.ratchetTotalBpi(prevBestTotalBpi, freshTotalBpi);
 
       if (log.songId != null && scopedSongIds.has(log.songId)) {
         const noBaseline = windowCoversFullHistory && isFirstScopedRowInWindow;

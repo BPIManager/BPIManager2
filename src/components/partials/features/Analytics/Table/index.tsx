@@ -149,6 +149,8 @@ const AnalyticsComparisonTable = ({
     displaySongs,
     visibleSongs,
     totalCount,
+    isFilterLoading,
+    filterError,
   } = useSongFilter(songs, { isMyPlayed: true, isRivalPlayed: true });
 
   const handleDownloadCsv = () => {
@@ -258,8 +260,10 @@ const AnalyticsComparisonTable = ({
       )}
 
       <Box as="main" flex={1}>
-        {isLoading ? (
+        {isLoading || isFilterLoading ? (
           <SongListSkeleton />
+        ) : filterError ? (
+          <FetchErrorState error={filterError} />
         ) : (
           <Box overflowX={isMulti ? "auto" : undefined}>
             <Flex
