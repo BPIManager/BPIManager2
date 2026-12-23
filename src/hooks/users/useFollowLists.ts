@@ -1,8 +1,11 @@
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
-import { unwrapApiResponse } from "@/services/swr/fetchV2";
+import {
+  createFollowList,
+  deleteFollowList,
+  updateFollowList,
+} from "@/services/swr/follows/followLists";
 import { invalidateFollowListsCache } from "./followListsCache";
 import type { FollowListSummary } from "@/types/users/followList";
 
@@ -32,50 +35,26 @@ export const useFollowLists = (userId?: string | boolean) => {
     isPublic: boolean,
   ): Promise<number | undefined> => {
     if (!fbUser) return undefined;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists`,
-      "POST",
-      fbUser,
-      { name, isPublic },
-    );
-    if (!res.ok) throw new Error("Failed to create follow list");
-    const { id } = await unwrapApiResponse<{ id: number }>(res);
+    const { id } = await createFollowList(fbUser, name, isPublic);
     await invalidateFollowListsCache(fbUser.uid);
     return id;
   };
 
   const renameList = async (listId: number, name: string) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists/${listId}`,
-      "PATCH",
-      fbUser,
-      { name },
-    );
-    if (!res.ok) throw new Error("Failed to rename follow list");
+    await updateFollowList(fbUser, listId, { name });
     await invalidateFollowListsCache(fbUser.uid);
   };
 
   const setListPublic = async (listId: number, isPublic: boolean) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists/${listId}`,
-      "PATCH",
-      fbUser,
-      { isPublic },
-    );
-    if (!res.ok) throw new Error("Failed to update follow list");
+    await updateFollowList(fbUser, listId, { isPublic });
     await invalidateFollowListsCache(fbUser.uid);
   };
 
   const deleteList = async (listId: number) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists/${listId}`,
-      "DELETE",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to delete follow list");
+    await deleteFollowList(fbUser, listId);
     // 削除したリストへの所属は連鎖削除されるため、フォロー中一覧側の
     // listIdsキャッシュ(useFollowingWithLists)も合わせて再検証する
     await invalidateFollowListsCache(fbUser.uid);

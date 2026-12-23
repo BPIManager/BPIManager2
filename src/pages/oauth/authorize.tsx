@@ -6,6 +6,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
+import {
+  fetchOAuthClientIdentity,
+  submitOAuthConsent,
+  type OAuthClientIdentity,
+} from "@/services/swr/oauth/authorize";
 import { isSafeRedirectUri } from "@/schemas/oauth";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -16,18 +21,12 @@ function getStringParam(value: string | string[] | undefined) {
   return typeof value === "string" ? value : undefined;
 }
 
-interface ClientIdentity {
-  clientName: string | null;
-  redirectHosts: string[];
-  redirectUriRegistered: boolean;
-}
-
 export default function OAuthAuthorizePage() {
   const router = useRouter();
   const { fbUser, user, isLoading } = useUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [clientIdentity, setClientIdentity] = useState<ClientIdentity | null>(
+  const [clientIdentity, setClientIdentity] = useState<OAuthClientIdentity | null>(
     null,
   );
   const [clientLookupFailed, setClientLookupFailed] = useState(false);
@@ -52,14 +51,8 @@ export default function OAuthAuthorizePage() {
     if (!paramsAreValid || !clientId) return;
 
     let cancelled = false;
-    fetch(
-      `/api/oauth/client?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri ?? "")}`,
-    )
-      .then((res) => {
-        if (!res.ok) throw new Error("client lookup failed");
-        return res.json();
-      })
-      .then((data: ClientIdentity) => {
+    fetchOAuthClientIdentity(clientId, redirectUri ?? "")
+      .then((data) => {
         if (!cancelled) setClientIdentity(data);
       })
       .catch(() => {
@@ -146,37 +139,24 @@ export default function OAuthAuthorizePage() {
     setError(null);
 
     try {
-      const idToken = await fbUser.getIdToken();
-
-      const res = await fetch("/api/oauth/consent", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${idToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          client_id: clientId,
-          redirect_uri: redirectUri,
-          code_challenge: codeChallenge,
-          code_challenge_method: codeChallengeMethod,
-          state,
-        }),
+      const result = await submitOAuthConsent(fbUser, {
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        code_challenge: codeChallenge,
+        code_challenge_method: codeChallengeMethod,
+        state,
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message ?? "許可処理に失敗しました。");
+      if (
+        !("redirectUrl" in result) ||
+        !isSafeRedirectUri(result.redirectUrl)
+      ) {
+        const message = "message" in result ? result.message : undefined;
+        setError(message ?? "許可処理に失敗しました。");
         setIsSubmitting(false);
         return;
       }
-
-      if (!isSafeRedirectUri(data.redirectUrl)) {
-        setError("許可処理に失敗しました。");
-        setIsSubmitting(false);
-        return;
-      }
-      window.location.href = data.redirectUrl;
+      window.location.href = result.redirectUrl;
     } catch {
       setError("許可処理に失敗しました。");
       setIsSubmitting(false);
