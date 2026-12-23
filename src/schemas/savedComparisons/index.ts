@@ -55,5 +55,3 @@ export const rankingTabsBodySchema = z.object({
       message: "duplicate tab key",
     }),
 });
-
-export type RankingTabsBodyInput = z.output<typeof rankingTabsBodySchema>;

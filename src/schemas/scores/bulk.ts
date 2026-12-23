@@ -19,5 +19,3 @@ export const scoresBulkBodySchema = z.object({
   version: z.enum(IIDX_VERSIONS),
   csvRows: z.array(csvRowSchema).max(10000),
 });
-
-export type ScoresBulkBodyInput = z.output<typeof scoresBulkBodySchema>;

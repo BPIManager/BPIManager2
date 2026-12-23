@@ -86,5 +86,3 @@ export const profileUpsertSchema = z.object({
   // 見た目・並びの設定。省略した項目は今の値を変えない（背景・称号は null で消す）
   settings: profileSettingsPatchSchema.optional(),
 });
-
-export type ProfileUpsertInput = z.infer<typeof profileUpsertSchema>;

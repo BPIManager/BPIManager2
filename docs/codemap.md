@@ -203,7 +203,7 @@
 - `/api/v2/users/[userId]/rivals/[rivalId]/scores/[songId]` (pages/api/v2/users/[userId]/rivals/[rivalId]/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalScoreDetail} ← —
 - `/api/v2/users/[userId]/rivals/[rivalId]/win-loss-history` (pages/api/v2/users/[userId]/rivals/[rivalId]/win-loss-history.ts) → lib/subhandlers/rivals{handleRivalWinLossHistory} ← `hooks/social/useWinLossHistory.ts`
 - `/api/v2/users/[userId]/rivals/following/avg-scores` (pages/api/v2/users/[userId]/rivals/following/avg-scores.ts) → lib/subhandlers/rivals{handleRivalFollowingAvgScores} ← `hooks/analytics/useComparisonSources.ts`, `hooks/metrics/useRivalScoresForSong.ts`
-- `/api/v2/users/[userId]/rivals/following/list` (pages/api/v2/users/[userId]/rivals/following/list.ts) → lib/subhandlers/rivals{handleRivalFollowingList} ← `hooks/social/useRivalFollowingList.ts`
+- `/api/v2/users/[userId]/rivals/following/list` (pages/api/v2/users/[userId]/rivals/following/list.ts) → lib/subhandlers/rivals{handleRivalFollowingList} ← —
 - `/api/v2/users/[userId]/rivals/following/monthly-review-summary` (pages/api/v2/users/[userId]/rivals/following/monthly-review-summary.ts) → lib/subhandlers/rivals{handleRivalMonthlyReviewSummary} ← `hooks/social/useRivalMonthlyReviewSummary.ts`
 - `/api/v2/users/[userId]/rivals/following/scores` (pages/api/v2/users/[userId]/rivals/following/scores.ts) → lib/subhandlers/rivals{handleRivalFollowingScoresList} ← `hooks/stats/dashboardRankingCache.ts`, `hooks/stats/useRivalNearLose.ts`
 - `/api/v2/users/[userId]/rivals/following/scores/[songId]` (pages/api/v2/users/[userId]/rivals/following/scores/[songId].ts) → lib/subhandlers/rivals{handleRivalFollowingScoresForSong} ← `hooks/social/useRivalScores.ts`

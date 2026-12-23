@@ -17,5 +17,3 @@ export const scoresManualBodySchema = z.object({
   /** true なら保存せず、保存した場合の結果（総合BPIの変動など）だけを返す（#714） */
   preview: z.boolean().optional(),
 });
-
-export type ScoresManualBodyInput = z.output<typeof scoresManualBodySchema>;

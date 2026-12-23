@@ -11,9 +11,6 @@ export const JUDGE_COLOR: Record<Judge, string> = {
 
 export const TIMING_COLOR: Record<Timing, string> = { fast: "#3fd5ff", slow: "#ff6a3d", "?": "#c8ccd6" };
 
-/** 譜面のノーツの色（皿・白鍵・黒鍵）。globals.css の --note-* と同じ */
-export const NOTE_COLOR = ["#ff4b55", "#e9ecf2", "#4d9bff"] as const;
-
 /** 空 POOR の印の色 */
 export const EMPTY_POOR_COLOR = "#c084fc";
 

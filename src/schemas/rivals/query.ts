@@ -9,5 +9,3 @@ export const rivalScoresQuerySchema = scoresQuerySchema.extend({
   /** ライバル側だけ別バージョンのスコアと比較する場合に指定（未指定は version と同じ） */
   rivalVersion: z.enum(IIDX_VERSIONS).optional(),
 });
-
-export type RivalScoresQueryOutput = z.output<typeof rivalScoresQuerySchema>;

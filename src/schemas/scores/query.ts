@@ -42,14 +42,10 @@ export const scoresQuerySchema = z.object({
   sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
-export type ScoresQueryOutput = z.output<typeof scoresQuerySchema>;
-
 export const songHistoryQuerySchema = z.object({
   userId: z.string().min(1),
   songId: z.coerce.number().int().positive(),
 });
-
-export type SongHistoryQueryOutput = z.output<typeof songHistoryQuerySchema>;
 
 export const selfVersionComparisonQuerySchema = z
   .object({

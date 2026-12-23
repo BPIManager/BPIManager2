@@ -20,6 +20,3 @@ export const statsQuerySchema = z.object({
     )
     .default([]),
 });
-
-export type StatsQueryInput = z.input<typeof statsQuerySchema>;
-export type StatsQueryOutput = z.output<typeof statsQuerySchema>;
