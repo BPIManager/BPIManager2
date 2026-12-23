@@ -19,7 +19,7 @@ const RankingRowComponent = ({ entry, onClick, style }: RankingRowProps) => (
     self={entry.isSelf}
     sub={
       entry.arenaClass && (
-        <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
+        <ArenaClassBadge arenaClass={entry.arenaClass} />
       )
     }
     onClick={onClick ? () => onClick(entry.userId) : undefined}

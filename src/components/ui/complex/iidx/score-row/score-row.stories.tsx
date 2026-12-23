@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
 import ScoreRow from "@/components/ui/complex/iidx/score-row/score-row";
 import Delta from "@/components/ui/complex/data/delta/delta";
 
@@ -87,5 +88,28 @@ export const NoPlay: Story = {
       { label: "BPI", value: "---" },
     ],
     dim: "medium",
+  },
+};
+/** 長い曲名は省略し、右の値を押し出さない */
+export const LongTitle: Story = {
+  args: {
+    title:
+      "とても長い曲名を付けた譜面で名前が省略されて右の値を押し出さないことを確かめる -Extended Long Version-",
+  },
+};
+
+/** 行の下に、要素の強さと予想スコアを足す */
+export const WithTendency: Story = {
+  args: {
+    children: (
+      <SongTendencyBar
+        exScore={4220}
+        tendency={{
+          label: "皿複合",
+          ratio: 0.72,
+          predicted: { exScore: 4251, low: 4200, high: 4300, top: 4350, bpi: 34.1 },
+        }}
+      />
+    ),
   },
 };

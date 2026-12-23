@@ -62,7 +62,7 @@ const RivalSummaryCard = ({
               {rival.role && <RoleBadge {...rival.role} />}
             </Flex>
             <Flex align="center" gap={2}>
-              <ArenaClassBadge arenaClass={arenaClass} size="sm" />
+              <ArenaClassBadge arenaClass={arenaClass} />
               <Text textStyle="caption" numeric tone="muted">
                 {formatIIDXId(iidxId || "")}
               </Text>

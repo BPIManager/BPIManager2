@@ -12,11 +12,14 @@ const meta = {
     description: "公式サイトのデータを取り込むと、ここに一覧が表示されます。",
   },
   decorators: [
-    (Story) => (
-      <DashCard className="max-w-xl">
+    (Story, { args }) =>
+      args.size === "page" ? (
         <Story />
-      </DashCard>
-    ),
+      ) : (
+        <DashCard className="max-w-xl">
+          <Story />
+        </DashCard>
+      ),
   ],
 } satisfies Meta<typeof EmptyState>;
 
@@ -42,4 +45,8 @@ export const Compact: Story = {
     title: "ライバルがいません",
     description: undefined,
   },
+};
+/** ページにまだ何も無いとき。破線のカードごと描く */
+export const Page: Story = {
+  args: { size: "page", icon: Import, action: <Button>取り込む</Button> },
 };

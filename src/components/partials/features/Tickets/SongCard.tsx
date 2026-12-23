@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { useUser } from "@/contexts/users/UserContext";
-import ElementChips from "@/components/partials/common/Songs/ElementChips";
+import ElementChips from "@/components/ui/complex/iidx/element-chips/element-chips";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { Badge } from "@/components/ui/badge";
 import { voteSongPattern } from "@/services/swr/songs/patternVotes";

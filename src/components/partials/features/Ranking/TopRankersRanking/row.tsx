@@ -26,7 +26,7 @@ const TopRankersRankingRowComponent = ({
       density="compact"
       sub={
         entry.arenaClass && (
-          <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
+          <ArenaClassBadge arenaClass={entry.arenaClass} />
         )
       }
       onClick={onClick ? () => onClick(entry.userId) : undefined}

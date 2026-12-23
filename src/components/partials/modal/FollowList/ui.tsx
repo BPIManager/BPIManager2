@@ -57,7 +57,7 @@ const UserFollowCard = ({
           )}
         </Flex>
         <Flex align="center" gap={2}>
-          <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
+          <ArenaClassBadge arenaClass={user.arenaClass} />
           <Text textStyle="bodyStrong" numeric tone="primary">
             総合BPI: {user.totalBpi?.toFixed(2) ?? "N/A"}
           </Text>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ElementId } from "@bpim/chart-detect";
 import ElementAccordion from "@/components/partials/common/Songs/ElementAccordion";
-import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
+import LevelCheckboxes from "@/components/ui/complex/form/level-checkboxes/level-checkboxes";
 import PracticeSongRow from "@/components/partials/common/Songs/PracticeSongRow";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import type { PracticeSong } from "@/types/songs/practice";

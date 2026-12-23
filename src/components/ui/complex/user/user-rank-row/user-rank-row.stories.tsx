@@ -11,7 +11,7 @@ const meta = {
   args: {
     rank: 12,
     name: "POCHI",
-    sub: <ArenaClassBadge arenaClass="A1" size="sm" />,
+    sub: <ArenaClassBadge arenaClass="A1" />,
     children: <BpiChip bpi={52.31} variant="outline" />,
     onClick: () => {},
   },

@@ -1,6 +1,6 @@
 import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import LevelCheckboxes from "@/components/partials/common/Songs/LevelCheckboxes";
+import LevelCheckboxes from "@/components/ui/complex/form/level-checkboxes/level-checkboxes";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";

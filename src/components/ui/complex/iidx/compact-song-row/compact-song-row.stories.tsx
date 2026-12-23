@@ -64,3 +64,10 @@ export const NearLose: Story = {
     ],
   },
 };
+/** 長い曲名は省略し、右の値を押し出さない */
+export const LongTitle: Story = {
+  args: {
+    title:
+      "とても長い曲名を付けた譜面で名前が省略されて右の値を押し出さないことを確かめる -Extended Long Version-",
+  },
+};

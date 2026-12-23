@@ -1,31 +1,27 @@
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { UserPlus } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalWinLossSummaryNotFound = () => {
   const { t } = useTranslation();
   return (
-    <Flex asChild direction="col" align="center" justify="center" gap={4}>
-      <DashCard padding="xl" gap={2}>
-        <Box as={UserPlus} h={10} w={10} tone="muted" />
-        <Flex direction="col" align="center" gap={1} textAlign="center">
-          <Text as="p" textStyle="strong" tone="default">
-            {t("dashboard.rivals.noRivals")}
-          </Text>
-          <Text as="p" textStyle="body" tone="muted">
-            {t("dashboard.rivals.noRivalsDesc")}
-          </Text>
-        </Flex>
-        <Button asChild variant="caution" size="sm">
-          <Link href="/rivals/search">{t("dashboard.rivals.findSimilar")}</Link>
-        </Button>
-      </DashCard>
-    </Flex>
+    <DashCard padding="none">
+      <EmptyState
+        icon={UserPlus}
+        title={t("dashboard.rivals.noRivals")}
+        description={t("dashboard.rivals.noRivalsDesc")}
+        action={
+          <Button asChild variant="caution" size="sm">
+            <Link href="/rivals/search">
+              {t("dashboard.rivals.findSimilar")}
+            </Link>
+          </Button>
+        }
+      />
+    </DashCard>
   );
 };
 

@@ -34,7 +34,7 @@ const BpiHistoryTable = ({ stats }: { stats: StatEntry[] }) => (
             {stat.version}
           </Text>
           <Flex justify="center">
-            <ArenaClassBadge arenaClass={stat.arenaClass} size="sm" />
+            <ArenaClassBadge arenaClass={stat.arenaClass} />
           </Flex>
           <Text textAlign="right" textStyle="bodyStrong" numeric tone="primary">
             {stat.totalBpi != null ? stat.totalBpi.toFixed(2) : "-"}

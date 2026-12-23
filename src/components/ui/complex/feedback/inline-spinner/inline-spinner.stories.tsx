@@ -6,10 +6,13 @@ import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inlin
 const meta = {
   title: "Feedback/InlineSpinner",
   component: InlineSpinner,
+  args: { size: "md", tone: "muted" },
 } satisfies Meta<typeof InlineSpinner>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
 
 /** 大きさの段と、アイコンの差し替え */
 export const Sizes: Story = {

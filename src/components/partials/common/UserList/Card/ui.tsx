@@ -81,7 +81,7 @@ const UserRecommendationCard = ({
               {user.role && <RoleBadge {...user.role} />}
             </Flex>
             <Flex align="center" gap={1.5} wrap="wrap">
-              <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
+              <ArenaClassBadge arenaClass={user.arenaClass} />
               <Text textStyle="caption" numeric tone="muted">
                 ID: {formatIIDXId(user.iidxId)}
               </Text>

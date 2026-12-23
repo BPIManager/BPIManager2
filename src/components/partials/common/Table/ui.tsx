@@ -2,7 +2,7 @@ import { SongWithScore } from "@/types/songs/score";
 import { RefObject } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
-import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
+import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import ScoreRow, {

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
-import ElementChips from "@/components/partials/common/Songs/ElementChips";
+import ElementChips from "@/components/ui/complex/iidx/element-chips/element-chips";
 import SongInfoRow, {
   SongInfoTag,
 } from "@/components/ui/complex/iidx/song-info-row/song-info-row";
