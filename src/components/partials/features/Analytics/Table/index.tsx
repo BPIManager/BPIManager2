@@ -203,9 +203,8 @@ const AnalyticsComparisonTable = ({
       />
 
       <SongFilterBar
-        withRivals={"full"}
+        preset={withBestVersionFilter ? "rivalsBestVersion" : "rivals"}
         rivalLabels={labels}
-        withBestVersionFilter={withBestVersionFilter}
         params={params}
         onParamsChange={updateParams}
         totalCount={totalCount}

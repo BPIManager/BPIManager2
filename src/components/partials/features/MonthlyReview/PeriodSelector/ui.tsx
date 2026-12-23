@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Calendar } from "lucide-react";
 import {
   Popover,
@@ -9,54 +10,24 @@ import {
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { btnActive, btnBase } from "./_shared";
-import { MonthGrid } from "./MonthGrid";
-import { YearGrid } from "./YearGrid";
-import { AllPanel } from "./AllPanel";
+
+export type PeriodGranularity = "month" | "year" | "all";
 
 interface Props {
-  currentVersion: string;
-  currentPeriod: string;
-  granularity: "month" | "year" | "all";
+  granularity: PeriodGranularity;
+  onGranularityChange: (g: PeriodGranularity) => void;
   version: string;
-  isLoading: boolean;
-  isCurrentYearMode: boolean;
-  isCurrentAllMode: boolean;
-  onGranularityChange: (g: "month" | "year" | "all") => void;
   onVersionChange: (v: string) => void;
-  onAllClick: () => void;
-  calendarYear: string;
-  canPrevYear: boolean;
-  canNextYear: boolean;
-  onPrevYear: () => void;
-  onNextYear: () => void;
-  availableMonths: string[];
-  availableSet: Set<string>;
-  onMonthClick: (monthStr: string) => void;
-  availableYears: string[];
-  onYearClick: (year: string) => void;
+  /** 選んだ粒度に応じた期間の選択肢 */
+  children: ReactNode;
 }
 
 const PeriodSelectorUI = ({
-  currentVersion,
-  currentPeriod,
   granularity,
-  version,
-  isLoading,
-  isCurrentYearMode,
-  isCurrentAllMode,
   onGranularityChange,
+  version,
   onVersionChange,
-  onAllClick,
-  calendarYear,
-  canPrevYear,
-  canNextYear,
-  onPrevYear,
-  onNextYear,
-  availableMonths,
-  availableSet,
-  onMonthClick,
-  availableYears,
-  onYearClick,
+  children,
 }: Props) => {
   const { t } = useTranslation();
   return (
@@ -129,55 +100,7 @@ const PeriodSelectorUI = ({
           </div>
         </div>
 
-        {granularity === "all" ? (
-          <AllPanel
-            version={version}
-            currentVersion={currentVersion}
-            isCurrentAllMode={isCurrentAllMode}
-            onAllClick={onAllClick}
-          />
-        ) : isLoading ? (
-          <div className="flex h-24 items-center justify-center">
-            <span
-              className="text-2xs"
-              style={{ color: "rgba(255,255,255,0.25)" }}
-            >
-              {t("monthlyReview.period.loading")}
-            </span>
-          </div>
-        ) : availableMonths.length === 0 ? (
-          <div className="flex h-16 items-center justify-center">
-            <span
-              className="text-2xs"
-              style={{ color: "rgba(255,255,255,0.25)" }}
-            >
-              {t("monthlyReview.period.noData")}
-            </span>
-          </div>
-        ) : granularity === "month" ? (
-          <MonthGrid
-            calendarYear={calendarYear}
-            canPrevYear={canPrevYear}
-            canNextYear={canNextYear}
-            onPrevYear={onPrevYear}
-            onNextYear={onNextYear}
-            availableSet={availableSet}
-            onMonthClick={onMonthClick}
-            isCurrentYearMode={isCurrentYearMode}
-            currentPeriod={currentPeriod}
-            version={version}
-            currentVersion={currentVersion}
-          />
-        ) : (
-          <YearGrid
-            availableYears={availableYears}
-            onYearClick={onYearClick}
-            isCurrentYearMode={isCurrentYearMode}
-            currentPeriod={currentPeriod}
-            version={version}
-            currentVersion={currentVersion}
-          />
-        )}
+        {children}
       </PopoverContent>
     </Popover>
   );
