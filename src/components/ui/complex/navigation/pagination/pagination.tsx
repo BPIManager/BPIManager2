@@ -37,7 +37,7 @@ const Pagination = ({ p, hasMore, onPageChange }: Props) => {
       </Button>
 
       <div className="px-4">
-        <span className="font-mono text-sm font-bold text-bpim-text">
+        <span className="font-num text-sm font-bold text-bpim-text">
           PAGE {p}
         </span>
       </div>

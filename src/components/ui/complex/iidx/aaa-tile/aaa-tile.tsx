@@ -54,16 +54,16 @@ export default function AaaTile({
       {...props}
     >
       <h5 className="truncate text-xs font-bold">
-        {title} <span className="font-mono opacity-60">[{difficulty}]</span>
+        {title} <span className="font-num opacity-60">[{difficulty}]</span>
       </h5>
       <div className="flex items-end justify-between">
         <div className="flex flex-col">
           <span className="text-2xs font-bold opacity-60">{target.label}</span>
-          <span className="font-mono text-sm font-bold">{target.value}</span>
+          <span className="font-num text-sm font-bold">{target.value}</span>
         </div>
         <div className="flex flex-col items-end">
           <span className="text-2xs font-bold opacity-60">{mine.label}</span>
-          <span className="font-mono text-sm font-bold">{mine.value}</span>
+          <span className="font-num text-sm font-bold">{mine.value}</span>
         </div>
       </div>
     </div>

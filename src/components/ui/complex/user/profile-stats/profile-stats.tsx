@@ -40,7 +40,7 @@ export default function ProfileStats({
         <dl className="-mr-px -mb-px grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div className="col-span-3 flex min-w-0 items-center justify-between gap-1 border-r border-b border-bpim-border px-4 py-3 sm:flex-col sm:items-start sm:justify-start lg:col-span-1">
             <dt className="text-xs text-bpim-muted">{main.label}</dt>
-            <dd className="flex items-center gap-2 font-mono text-2xl font-black text-bpim-primary sm:text-3xl">
+            <dd className="flex items-center gap-2 font-num text-2xl font-black text-bpim-primary sm:text-3xl">
               {main.value}
             </dd>
           </div>

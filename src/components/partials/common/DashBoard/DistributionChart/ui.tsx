@@ -7,6 +7,7 @@ import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend"
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
+import { segmentUnit } from "@/utils/chart/segmentUnit";
 import type { ChartData } from "@/types/ui/chart";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BarChart2, PieChartIcon, Percent, Medal } from "lucide-react";
@@ -64,7 +65,7 @@ const DistributionChart = ({
   getAction,
 }: DistributionChartProps) => {
   const c = useChartColors();
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
   const effectiveRivalName = rivalComparison?.rivalName ?? t("dashboard.rival");
   const rivalData = rivalComparison?.rivalData;
@@ -99,6 +100,8 @@ const DistributionChart = ({
     1,
   );
 
+  const countPerSegment = segmentUnit(maxCount);
+
   const unit: "bpi" | "scoreRate" | undefined =
     stepControl === undefined
       ? undefined
@@ -110,6 +113,13 @@ const DistributionChart = ({
     <DashCard gap={4} stale={isStale}>
       <CardHeader
         title={title}
+        description={
+          chartType === "bar"
+            ? tFormat("dashboard.distribution.perSegment", {
+                count: countPerSegment,
+              })
+            : undefined
+        }
         actions={
           <>
             {rivalData && chartType === "bar" && (
@@ -195,6 +205,7 @@ const DistributionChart = ({
                   myCount={item.count}
                   rivalCount={rivalMap?.get(item.label)}
                   maxCount={maxCount}
+                  countPerSegment={countPerSegment}
                   color={getColor(item.label)}
                   index={i}
                   totalCount={myData.length}

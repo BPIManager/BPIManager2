@@ -42,6 +42,7 @@ const ChartBarUnit = ({
   myCount,
   rivalCount,
   maxCount,
+  countPerSegment,
   color,
   index,
   totalCount,
@@ -71,6 +72,8 @@ const ChartBarUnit = ({
   myCount: number;
   rivalCount?: number;
   maxCount: number;
+  /** 棒の 1 目盛りが表す曲数 */
+  countPerSegment: number;
   color: string;
   index: number;
   totalCount: number;
@@ -88,6 +91,7 @@ const ChartBarUnit = ({
   const hasRival = rivalCount !== undefined;
   const myHeight = `${(myCount / maxCount) * 100}%`;
   const rivalHeight = hasRival ? `${(rivalCount! / maxCount) * 100}%` : "0%";
+  const segment = (countPerSegment / maxCount) * 100;
   const animDelay = `${Math.min((index / totalCount) * 0.5, 0.5)}s`;
 
   return (
@@ -134,8 +138,9 @@ const ChartBarUnit = ({
                 {showCount && (
                   <Text
                     whitespace="nowrap"
-                    textStyle="label"
-                    tone="primary"
+                    textStyle="bodyStrong"
+                    numeric
+                    tone="default"
                     visibility={myCount > 0 ? "visible" : undefined}
                     display={myCount > 0 ? undefined : "hidden"}
                     position={hasRival ? "absolute" : "relative"}
@@ -151,8 +156,9 @@ const ChartBarUnit = ({
                 )}
                 <GrowBar
                   height={myHeight}
+                  segment={segment}
                   color={color}
-                  edgeColor={primaryColor}
+                  edgeColor={hasRival ? primaryColor : undefined}
                   delay={animDelay}
                 />
               </Flex>
@@ -168,6 +174,7 @@ const ChartBarUnit = ({
                 >
                   <GrowBar
                     height={rivalHeight}
+                    segment={segment}
                     color={color}
                     edgeColor={warningColor}
                     faint
@@ -197,7 +204,7 @@ const ChartBarUnit = ({
           <Swatch paint="track" shape="square" h="px" w="full" />
           <Flex h={hasRival ? 7.5 : 6} align="center" justify="center">
             {showLabel && (
-              <Text whitespace="nowrap" textStyle="label" tone="muted">
+              <Text whitespace="nowrap" textStyle="label" numeric tone="muted">
                 {axisLabel ?? label}
               </Text>
             )}

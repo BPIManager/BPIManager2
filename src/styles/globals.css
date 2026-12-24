@@ -40,10 +40,10 @@
     --bpim-warning: 38 92% 55%;
     --bpim-info: 199 89% 48%;
     --activity-0: #161b22;
-    --activity-1: #0e4429;
-    --activity-2: #006d32;
-    --activity-3: #26a641;
-    --activity-4: #39d353;
+    --activity-1: #0c2a5e;
+    --activity-2: #1747a6;
+    --activity-3: #2a6ae0;
+    --activity-4: #7db4ff;
   }
 
   [data-theme="dark-green"] {
@@ -589,6 +589,49 @@
   --sidebar-ring: hsl(var(--bpim-primary));
 }
 
+@font-face {
+  font-family: "Oxanium";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./fonts/oxanium-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Oxanium";
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("./fonts/oxanium-latin-800-normal.woff2") format("woff2");
+}
+
+/* 目盛りの切れ目。1 目盛りの長さ --segment（%）は、決まった量を表すように使う側で渡す */
+@utility segments-x {
+  mask-image: repeating-linear-gradient(
+    to right,
+    #000 0 calc(var(--segment) - 1.5px),
+    #0000 calc(var(--segment) - 1.5px) var(--segment)
+  );
+}
+@utility segments-y {
+  mask-image: repeating-linear-gradient(
+    to top,
+    #000 0 calc(var(--segment) - 2px),
+    #0000 calc(var(--segment) - 2px) var(--segment)
+  );
+}
+
+/* テーマの色で塗った面の中では、文字も状態の色もすべて背景色（ink）で描く */
+@utility on-primary {
+  --bpim-text: var(--bpim-bg);
+  --bpim-text-muted: var(--bpim-bg);
+  --bpim-text-subtle: var(--bpim-bg);
+  --bpim-success: var(--bpim-bg);
+  --bpim-danger: var(--bpim-bg);
+  --bpim-warning: var(--bpim-bg);
+  --bpim-border: var(--bpim-bg) / 0.3;
+  --bpim-surface-2: var(--bpim-bg) / 0.12;
+  --bpim-overlay: var(--bpim-bg) / 0.16;
+  color: hsl(var(--bpim-bg));
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -633,6 +676,8 @@
   --text-2xs: 0.625rem;
   --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
+  /* 数値の書体。英数字だけを持つので、日本語は本文の書体で出る */
+  --font-num: "Oxanium", var(--bpim-font-family, ui-sans-serif), sans-serif;
 
   /* 少し行き過ぎて戻るばね。値は src/lib/motion の SPRING_EASING と同じ式 */
   --ease-spring: linear(

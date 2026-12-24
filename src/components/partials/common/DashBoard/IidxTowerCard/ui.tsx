@@ -68,7 +68,7 @@ const StatHeader = ({
         {title}
       </Text>
       <Flex align="baseline" gap={2}>
-        <Text as="p" textStyle="display" className={textColorClass}>
+        <Text as="p" textStyle="display" numeric className={textColorClass}>
           {fmt(latestCount)}
         </Text>
         <Text

@@ -11,8 +11,9 @@ const PADDING = {
 } as const;
 
 const VARIANT = {
-  default:
-    "border border-bpim-border bg-bpim-surface inset-shadow-[0_1px_0_hsl(var(--bpim-text)/0.05)]",
+  default: "border border-transparent bg-bpim-surface",
+  /** 画面の主役。テーマの色で塗り、中の文字は背景色で描く */
+  poster: "border border-transparent bg-bpim-primary on-primary",
   /** 追加・作成を促す空の枠 */
   dashed:
     "border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 transition-colors hover:border-bpim-primary/50",

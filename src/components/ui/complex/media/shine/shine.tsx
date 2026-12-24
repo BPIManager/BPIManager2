@@ -14,7 +14,7 @@ export default function Shine({ active, children }: ShineProps) {
       {active && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-full animate-[bpimShine_1.1s_ease-in-out_0.5s] bg-linear-to-r from-transparent via-bpim-primary/30 to-transparent motion-reduce:hidden"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-full animate-[bpimShine_1.1s_ease-in-out_0.5s] bg-linear-to-r from-transparent via-white/35 to-transparent motion-reduce:hidden"
         />
       )}
     </div>

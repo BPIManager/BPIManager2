@@ -26,8 +26,8 @@ const RadarDefs = ({
   <svg style={{ height: 0, width: 0, position: "absolute" }} aria-hidden="true">
     <defs>
       <radialGradient id="radarMeGradient" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.1} />
-        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.5} />
+        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.45} />
+        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.75} />
       </radialGradient>
       <radialGradient id="radarRivalGradient" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor={warningColor} stopOpacity={0.1} />
@@ -290,7 +290,7 @@ const RadarSectionChart = ({
           {!isMini && (
             <PolarAngleAxis
               dataKey="category"
-              tick={{ fill: c.muted, fontSize: 10, fontWeight: "bold" }}
+              tick={{ fill: c.muted, fontSize: 11, fontWeight: "bold" }}
             />
           )}
           <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
@@ -307,7 +307,7 @@ const RadarSectionChart = ({
               name={labels?.me ?? "YOU"}
               dataKey="value"
               stroke={c.primary}
-              strokeWidth={1.5}
+              strokeWidth={2.5}
               fill="url(#radarMeGradient)"
               fillOpacity={1}
               dot={

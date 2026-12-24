@@ -76,6 +76,7 @@ const BpmBpiDistributionSection = ({
     <DashCard gap={4}>
       <CardHeader
         title={t("dashboard.bpmBpi.title")}
+        description={t("dashboard.bpmBpi.scale")}
         actions={
           effectiveRivalUserId && (
             <RivalLegend

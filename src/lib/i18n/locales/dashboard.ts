@@ -58,6 +58,36 @@ export const dashboardTranslations = {
     "zh-TW": "綜合BPI（{scope}）",
     ko: "종합BPI({scope})",
   },
+  "dashboard.distribution.perSegment": {
+    ja: "1目盛り {count}曲",
+    en: "1 block = {count} songs",
+    "zh-TW": "1格 {count}首",
+    ko: "한 칸 {count}곡",
+  },
+  "dashboard.bpmBpi.scale": {
+    ja: "1目盛り BPI 5",
+    en: "1 block = 5 BPI",
+    "zh-TW": "1格 BPI 5",
+    ko: "한 칸 BPI 5",
+  },
+  "dashboard.radar.gaugeScale": {
+    ja: "ゲージはBPI 0から100、1目盛り5",
+    en: "Gauge runs from BPI 0 to 100, 5 per block",
+    "zh-TW": "量表為BPI 0至100，1格5",
+    ko: "게이지는 BPI 0부터 100, 한 칸 5",
+  },
+  "dashboard.currentBpi.scaleMin": {
+    ja: "0 アリーナA帯の平均",
+    en: "0 Arena A average",
+    "zh-TW": "0 競技場A段平均",
+    ko: "0 아레나 A 평균",
+  },
+  "dashboard.currentBpi.scaleMax": {
+    ja: "100 世界記録",
+    en: "100 World record",
+    "zh-TW": "100 世界紀錄",
+    ko: "100 세계 기록",
+  },
   "dashboard.currentBpi.compareHistory": {
     ja: "過去の特定時点と比較",
     en: "Compare with a past date",
@@ -956,7 +986,6 @@ export const dashboardTranslations = {
     ko: "궁금할 때는 문서 확인",
   },
 
-
   "dashboard.layoutSettings.reorder": {
     ja: "ドラッグで並び替え・移動",
     en: "Drag to reorder",
@@ -1118,7 +1147,8 @@ export const dashboardTranslations = {
   "dashboard.arenaHistory.active.help.algo": {
     ja: "公式のアリーナキューブランキングで、最終プレー日時が直近30分以内のプレイヤーをSPのアリーナクラス別に数えています。",
     en: "Counts players whose last play in the official ARENA cube ranking was within the last 30 minutes, grouped by SP arena class.",
-    "zh-TW": "統計官方ARENA方塊排行中，最後遊玩時間在近30分鐘內的玩家，並依SP等級分類。",
+    "zh-TW":
+      "統計官方ARENA方塊排行中，最後遊玩時間在近30分鐘內的玩家，並依SP等級分類。",
     ko: "공식 아레나 큐브 랭킹에서 최종 플레이 일시가 최근 30분 이내인 플레이어를 SP 아레나 클래스별로 집계합니다.",
   },
   "dashboard.arenaHistory.active.help.scope": {

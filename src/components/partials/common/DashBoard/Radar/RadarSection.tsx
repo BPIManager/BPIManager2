@@ -22,7 +22,7 @@ import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend"
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
+import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
 import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -59,12 +59,7 @@ const RadarSection = ({
     radar: latestRadar,
     isLoading,
     isError,
-  } = useRadar(
-    userId,
-    levels,
-    diffs,
-    version,
-  );
+  } = useRadar(userId, levels, diffs, version);
   const {
     radar: rivalRadar,
     isLoading: rivalLoading,
@@ -92,7 +87,8 @@ const RadarSection = ({
     });
   }, [radar]);
 
-  if ((isLoading && !isStale) || (isRivalMode && rivalLoading)) return <RadarSkeleton />;
+  if ((isLoading && !isStale) || (isRivalMode && rivalLoading))
+    return <RadarSkeleton />;
   if (isError || (isRivalMode && rivalError)) {
     return (
       <DashCard>
@@ -112,6 +108,7 @@ const RadarSection = ({
     <DashCard gap={4} stale={isStale}>
       <CardHeader
         title={t("dashboard.radar.title")}
+        description={t("dashboard.radar.gaugeScale")}
         actions={
           isRivalMode && (
             <RivalLegend
@@ -140,35 +137,32 @@ const RadarSection = ({
                     ? t("dashboard.distribution.showList")
                     : undefined
                 }
-                align="center"
-                justify="between"
-                variant="inset"
-                padding="sm"
+                direction="col"
+                gap={1}
+                variant="ghost"
+                padding="xs"
                 interactive={showListAction}
                 display="flex"
               >
-                <Flex align="center" gap={2} minW={0}>
-                  <Swatch
-                    paint="data"
-                    shape="bar"
-                    h={4}
-                    w={1}
-                    shrink={0}
-                    style={{ backgroundColor: style.bg }}
-                  />
+                <Flex align="baseline" justify="between" gap={2}>
                   <Text textStyle="label" tone="muted" truncate>
                     {key}
                   </Text>
+                  <Flex align="baseline" gap={3} textStyle="title" numeric>
+                    {isRivalMode && rivalBpi !== undefined && (
+                      <Text tone="warning">{rivalBpi.toFixed(2)}</Text>
+                    )}
+                    <Text tone="default">
+                      <RollingNumber value={bpi.toFixed(2)} />
+                    </Text>
+                  </Flex>
                 </Flex>
-
-                <Flex align="baseline" gap={4} textStyle="heading" numeric>
-                  {isRivalMode && rivalBpi !== undefined && (
-                    <Text tone="warning">{rivalBpi.toFixed(2)}</Text>
-                  )}
-                  <Text tone="default">
-                    <RollingNumber value={bpi.toFixed(2)} />
-                  </Text>
-                </Flex>
+                <SegmentGauge
+                  size="sm"
+                  segments={20}
+                  value={bpi / 100}
+                  color={style.bg}
+                />
               </Surface>
             );
           })}

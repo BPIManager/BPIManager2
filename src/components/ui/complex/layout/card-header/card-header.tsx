@@ -35,7 +35,7 @@ export default function CardHeader({
     >
       <div className="flex min-w-0 flex-col gap-1">
         <div className="flex items-center gap-1.5">
-          <Heading className="truncate text-sm font-bold text-bpim-text">
+          <Heading className="truncate text-base font-black text-bpim-text">
             {title}
           </Heading>
           {help && <HelpTooltip>{help}</HelpTooltip>}
