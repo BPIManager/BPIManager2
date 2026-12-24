@@ -6,7 +6,6 @@ import RadarSkeleton from "./skeleton";
 import RadarSectionChart from "./index";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -17,7 +16,7 @@ import {
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -104,20 +103,39 @@ const RadarSection = ({
       )
     : undefined;
 
+  const top = sortedData[0];
+  const bottom = sortedData[sortedData.length - 1];
+
   return (
-    <DashCard gap={4} stale={isStale}>
-      <CardHeader
+    <DashCard hue="radar" gap={3} stale={isStale}>
+      <CardLead
         title={t("dashboard.radar.title")}
         description={t("dashboard.radar.gaugeScale")}
-        actions={
-          isRivalMode && (
-            <RivalLegend
-              myName={t("dashboard.radar.me")}
-              rivalName={effectiveRivalName}
-            />
-          )
+        figure={
+          top && bottom
+            ? {
+                value: radar[top].totalBpi.toFixed(2),
+                label: top,
+                sub: t("dashboard.figure.highest"),
+                aside: [
+                  {
+                    label: `${t("dashboard.figure.lowest")} ${bottom}`,
+                    value: radar[bottom].totalBpi.toFixed(2),
+                  },
+                ],
+              }
+            : undefined
         }
       />
+
+      {isRivalMode && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={t("dashboard.radar.me")}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
 
       <Grid cols={{ base: 1, md: 2 }} gap={{ base: 4, md: 8 }} align="center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
@@ -126,8 +144,6 @@ const RadarSection = ({
           {sortedData.map((key) => {
             const bpi = radar[key].totalBpi;
             const rivalBpi = rivalRadar ? rivalRadar[key]?.totalBpi : undefined;
-            const style = getBpiColorStyle(bpi);
-
             return (
               <Surface
                 key={key}
@@ -157,12 +173,9 @@ const RadarSection = ({
                     </Text>
                   </Flex>
                 </Flex>
-                <SegmentGauge
-                  size="sm"
-                  segments={20}
-                  value={bpi / 100}
-                  color={style.bg}
-                />
+                <Text display="block" tone="primary">
+                  <SegmentGauge size="sm" segments={20} value={bpi / 100} />
+                </Text>
               </Surface>
             );
           })}

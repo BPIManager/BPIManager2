@@ -9,6 +9,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useDjRankDistribution } from "@/hooks/stats/useDJRankDistribution";
 import { useBPIDistribution } from "@/hooks/stats/useBPIDistribution";
 import { useScoreRateDistribution } from "@/hooks/stats/useScoreRateDistribution";
+import { useDistributionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
 import DistributionChart from "./ui";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
@@ -118,7 +119,11 @@ const DistributionSection = ({
       scoreRateStep,
     );
 
-  const latestMyDist = isBpi ? myBpiDist : isScoreRate ? myScoreRateDist : myRankDist;
+  const latestMyDist = isBpi
+    ? myBpiDist
+    : isScoreRate
+      ? myScoreRateDist
+      : myRankDist;
   const latestRivalDist = isBpi
     ? rivalBpiDist
     : isScoreRate
@@ -153,6 +158,18 @@ const DistributionSection = ({
 
   const bpiSkeletonCount = Math.floor(110 / bpiStep) + 2;
   const scoreRateSkeletonCount = Math.floor(100 / scoreRateStep) + 1;
+
+  const headline = useDistributionHeadline({
+    data: myDist,
+    rival:
+      effectiveRivalUserId && rivalDist
+        ? { data: rivalDist, name: effectiveRivalName }
+        : undefined,
+    step: isBpi ? bpiStep : isScoreRate ? scoreRateStep : undefined,
+    type,
+  });
+
+  const hue = isBpi ? "bpi" : "rank";
 
   const config = {
     rank: {
@@ -204,6 +221,7 @@ const DistributionSection = ({
     return (
       <DistributionChart
         title={config.title}
+        hue={hue}
         myData={[]}
         isLoading={true}
         getColor={config.getColor}
@@ -243,6 +261,8 @@ const DistributionSection = ({
   return (
     <DistributionChart
       title={config.title}
+      hue={hue}
+      headline={headline}
       myData={myDist || []}
       isLoading={false}
       isStale={isMyStale || isRivalStale}

@@ -21,6 +21,26 @@ const VARIANT = {
   warning: "border border-bpim-warning/40 bg-bpim-warning/5",
 } as const;
 
+/** カードの種類の色。中の主色（大きな数字・グラフ）がこの色になる */
+const HUE = {
+  /** 総合BPIとその推移。テーマの色のまま */
+  growth: "",
+  /** 更新・打鍵 */
+  activity: "hue-activity",
+  /** DJ RANK */
+  rank: "hue-rank",
+  /** BPI の帯・BPM 帯 */
+  bpi: "hue-bpi",
+  /** バージョン・過去の自分 */
+  version: "hue-version",
+  rival: "hue-rival",
+  radar: "hue-radar",
+  goal: "hue-goal",
+  arena: "hue-arena",
+} as const;
+
+export type CardHue = keyof typeof HUE;
+
 const GAP = {
   1: "flex flex-col gap-1",
   2: "flex flex-col gap-2",
@@ -38,6 +58,8 @@ export interface DashCardProps extends HTMLAttributes<HTMLElement> {
   /** 内側の余白。既定・lg・xl は画面幅で広がる */
   padding?: keyof typeof PADDING;
   variant?: keyof typeof VARIANT;
+  /** カードの種類の色 */
+  hue?: CardHue;
   /** 中身を縦に積むときの間隔 */
   gap?: keyof typeof GAP;
   /** 選んでいる状態（標準の選択中の枠） */
@@ -58,6 +80,7 @@ export default function DashCard({
   as: Tag = "div",
   padding = "default",
   variant = "default",
+  hue,
   gap,
   selected,
   stale,
@@ -75,6 +98,7 @@ export default function DashCard({
         "w-full rounded-xl",
         VARIANT[variant],
         PADDING[padding],
+        hue && HUE[hue],
         gap !== undefined && GAP[gap],
         selected &&
           "border-bpim-primary bg-bpim-primary/5 shadow-sm shadow-bpim-primary/20",

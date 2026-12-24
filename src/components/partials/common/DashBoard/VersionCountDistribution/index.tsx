@@ -10,6 +10,7 @@ import {
   verNameArr,
   versionTitles,
 } from "@/constants/iidx/versionTitles";
+import { useVersionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface VersionCountDistributionSectionProps {
@@ -68,6 +69,12 @@ const VersionCountDistributionSection = ({
   } = useVersionCountDistribution(myUserId, levels, diffs);
   const { distribution: rivalDist, isLoading: rivalLoading } =
     useVersionCountDistribution(effectiveRivalUserId, levels, diffs);
+
+  const headline = useVersionHeadline(
+    myDist ?? [],
+    version,
+    getVersionNameFromNumber(version),
+  );
 
   const formatLabel = (label: string) =>
     label === UNKNOWN_LABEL
@@ -135,6 +142,8 @@ const VersionCountDistributionSection = ({
   return (
     <DistributionChart
       title={t("dashboard.versionCount.title")}
+      hue="version"
+      headline={headline}
       myData={align(myDist)}
       isLoading={isLoading}
       getColor={(label) => versionColor(label, version)}

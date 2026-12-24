@@ -15,7 +15,7 @@ export interface SegmentGaugeProps {
   color?: string;
 }
 
-const SIZE = { sm: "h-1.5", md: "h-4" } as const;
+const SIZE = { sm: "h-2.5", md: "h-4" } as const;
 
 /** 目盛りの並んだ横のゲージ。点いていない目盛りも薄く見せて、全体のどこにいるかを伝える */
 export default function SegmentGauge({

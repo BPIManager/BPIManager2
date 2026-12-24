@@ -10,6 +10,8 @@ export interface ReachBarProps {
   color: string;
   /** ライバル等の比べる側を薄く描く */
   faint?: boolean;
+  /** 太さ。行ごとに 1 本だけのときは lg にする */
+  size?: "sm" | "lg";
   /** 伸びはじめを遅らせる（秒）。上から順に伸ばす */
   delay?: number;
 }
@@ -20,6 +22,7 @@ export default function ReachBar({
   segment,
   color,
   faint = false,
+  size = "sm",
   delay = 0,
 }: ReachBarProps) {
   const style = {
@@ -33,7 +36,8 @@ export default function ReachBar({
     <div
       data-capture-no-anim=""
       className={cn(
-        "h-3 origin-left animate-[bpimBarInX_0.5s_ease-out_both] motion-reduce:animate-none",
+        "origin-left animate-[bpimBarInX_0.5s_ease-out_both] motion-reduce:animate-none",
+        size === "lg" ? "h-5" : "h-3",
         segment !== undefined && "segments-x",
         faint && "opacity-45",
       )}

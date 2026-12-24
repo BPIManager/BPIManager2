@@ -1,3 +1,4 @@
+import { useDistributionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
 import {
@@ -168,13 +169,23 @@ const LogsDetailContent = ({
     );
   };
 
+  const bpiData = getBpiDistribution(details?.songs ?? [], bpiStep);
+  const rankData = getRankDistribution(details?.songs ?? []);
+  const bpiHeadline = useDistributionHeadline({
+    type: "bpi",
+    data: bpiData,
+    step: bpiStep,
+  });
+  const rankHeadline = useDistributionHeadline({
+    type: "rank",
+    data: rankData,
+  });
+
   if (isLoading) return <LogsDetailContentSkeleton />;
   if (isError || !details)
     return <FetchErrorState error={isError} onRetry={() => mutate()} />;
 
   const currentBpi = details.pagination.current?.totalBpi ?? -15;
-  const bpiData = getBpiDistribution(details.songs, bpiStep);
-  const rankData = getRankDistribution(details.songs);
 
   return (
     <Flex direction="col" gap={6} w="full">
@@ -316,6 +327,8 @@ const LogsDetailContent = ({
                   <Grid cols={{ base: 1, lg: 2 }} gap={4}>
                     <DistributionChart
                       title={t("logs.detail.bpiDist")}
+                      hue="bpi"
+                      headline={bpiHeadline}
                       myData={bpiData}
                       isLoading={isLoading}
                       getColor={getBpiColor}
@@ -329,6 +342,8 @@ const LogsDetailContent = ({
                     />
                     <DistributionChart
                       title={t("logs.detail.rankDist")}
+                      hue="rank"
+                      headline={rankHeadline}
                       myData={rankData}
                       isLoading={isLoading}
                       getColor={(l) => RANK_COLORS[l]}

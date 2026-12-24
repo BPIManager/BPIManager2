@@ -35,7 +35,8 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import { Button } from "@/components/ui/button";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -47,50 +48,6 @@ interface Props {
 }
 
 const fmt = (n: number) => n.toLocaleString("ja-JP");
-
-const StatHeader = ({
-  title,
-  latestCount,
-  rank,
-  totalCount,
-  textColorClass,
-}: {
-  title: string;
-  latestCount: number;
-  rank: number;
-  totalCount: number;
-  textColorClass: string;
-}) => {
-  const { t } = useTranslation();
-  return (
-    <Flex direction="col" gap={1} minW={0}>
-      <Text as="h4" textStyle="label" tone="muted">
-        {title}
-      </Text>
-      <Flex align="baseline" gap={2}>
-        <Text as="p" textStyle="display" numeric className={textColorClass}>
-          {fmt(latestCount)}
-        </Text>
-        <Text
-          as="p"
-          textStyle="caption"
-          dim="medium"
-          className={textColorClass}
-        >
-          #{rank}
-        </Text>
-      </Flex>
-      <Flex align="baseline" gap={1} whitespace="nowrap">
-        <Text textStyle="caption" tone="muted">
-          {t("dashboard.iidxTower.periodTotal")}
-        </Text>
-        <Text textStyle="bodyStrong" tone="default">
-          {fmt(totalCount)}
-        </Text>
-      </Flex>
-    </Flex>
-  );
-};
 
 const getIntensityStyle = (value: number, max: number, type: "key" | "scr") => {
   if (max === 0) return {};
@@ -108,7 +65,7 @@ const IidxTowerCard = ({
   showImportAlert = true,
   defaultPeriod = 30,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const [periodDays, setPeriodDays] = useState<number>(defaultPeriod);
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -225,43 +182,53 @@ const IidxTowerCard = ({
 
   const scratchLabel = t("dashboard.iidxTower.scratch");
   const keyLabel = t("dashboard.iidxTower.key");
+  const latestDay = dayjs(latest.playDate).format("M/D");
+  const rankLabel = (ranks: Map<string, number>) => {
+    const rank = ranks.get(latest.playDate);
+    return rank
+      ? tFormat("dashboard.iidxTower.rankInPeriod", { rank })
+      : undefined;
+  };
 
   return (
-    <DashCard gap={4}>
-      <Flex align="start" justify="between">
-        <Text as="p" mt={1} textStyle="label" tone="muted">
-          {t("dashboard.iidxTower.lastPlayed")}:{" "}
-          {dayjs(latest.playDate).format("YYYY/MM/DD")}
-        </Text>
-        <SegmentedControl
+    <DashCard hue="activity" gap={3}>
+      <CardLead
+        title={t("dashboard.iidxTower.title")}
+        actions={
+          <SegmentedControl
+            size="sm"
+            label={t("dashboard.iidxTower.strokeCompare")}
+            value={periodDays}
+            onChange={setPeriodDays}
+            options={PERIODS.map((p) => ({ value: p.days, label: p.label }))}
+          />
+        }
+        figure={{
+          value: fmt(latest.keyCount),
+          label: `${keyLabel} ${latestDay}`,
+          sub: rankLabel(keyRanks),
+          aside: [
+            {
+              label: t("dashboard.iidxTower.periodTotal"),
+              value: fmt(totals.key),
+            },
+          ],
+        }}
+      >
+        <CardFigure
           size="sm"
-          label={t("dashboard.iidxTower.strokeCompare")}
-          value={periodDays}
-          onChange={setPeriodDays}
-          options={PERIODS.map((p) => ({ value: p.days, label: p.label }))}
+          tone="warning"
+          value={fmt(latest.scratchCount)}
+          label={`${scratchLabel} ${latestDay}`}
+          sub={rankLabel(scrRanks)}
+          aside={[
+            {
+              label: t("dashboard.iidxTower.periodTotal"),
+              value: fmt(totals.scratch),
+            },
+          ]}
         />
-      </Flex>
-
-      <Grid cols={2} gap={4} rule="betweenX">
-        <Box padR="sm">
-          <StatHeader
-            title={keyLabel}
-            latestCount={latest.keyCount}
-            rank={keyRanks.get(latest.playDate) || 0}
-            totalCount={totals.key}
-            textColorClass="text-bpim-primary"
-          />
-        </Box>
-        <Box padL="lg">
-          <StatHeader
-            title={scratchLabel}
-            latestCount={latest.scratchCount}
-            rank={scrRanks.get(latest.playDate) || 0}
-            totalCount={totals.scratch}
-            textColorClass="text-bpim-warning"
-          />
-        </Box>
-      </Grid>
+      </CardLead>
 
       {chartData.length > 0 && (
         <Box h={{ base: 40, lg: 48 }}>
@@ -345,7 +312,7 @@ const IidxTowerCard = ({
                 dataKey="key"
                 name={keyLabel}
                 stackId="a"
-                fill="var(--color-bpim-primary)"
+                fill="hsl(var(--bpim-primary))"
                 radius={[2, 2, 0, 0]}
                 barSize={16}
               />

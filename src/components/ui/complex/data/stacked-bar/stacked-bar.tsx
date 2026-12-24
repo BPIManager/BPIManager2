@@ -1,9 +1,24 @@
 import { cn } from "@/lib/utils";
 
 const TONE = {
-  primary: { fill: "bg-bpim-primary", edge: "text-bpim-warning" },
-  neutral: { fill: "bg-bpim-overlay", edge: "text-bpim-muted" },
-  danger: { fill: "bg-bpim-danger", edge: "text-bpim-primary" },
+  /** 自分の側。カードの種類の色 */
+  primary: {
+    fill: "bg-bpim-primary",
+    text: "text-bpim-on-primary",
+    edge: "text-bpim-text",
+  },
+  /** 相手の側 */
+  overlay: {
+    fill: "bg-bpim-overlay",
+    text: "text-bpim-text",
+    edge: "text-bpim-text",
+  },
+  /** どちらでもない分 */
+  neutral: {
+    fill: "bg-bpim-muted",
+    text: "text-bpim-bg",
+    edge: "text-bpim-muted",
+  },
 } as const;
 
 export interface StackedBarSegment {
@@ -20,15 +35,18 @@ const INSIDE_MIN = 12;
  */
 export default function StackedBar({
   segments,
+  midline = false,
 }: {
   segments: StackedBarSegment[];
+  /** 中央に線を引き、左の区間が半分を超えたかを見せる */
+  midline?: boolean;
 }) {
   const total = segments.reduce((s, x) => s + x.count, 0) || 1;
   const pct = segments.map((s) => (s.count / total) * 100);
   const first = segments[0];
   const last = segments[segments.length - 1];
   return (
-    <div className="relative h-5 w-full overflow-hidden">
+    <div className="relative h-6 w-full overflow-hidden">
       <div className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none">
         {segments.map((s, i) => (
           <div
@@ -43,8 +61,9 @@ export default function StackedBar({
             {pct[i] > INSIDE_MIN && (
               <span
                 className={cn(
-                  "relative flex h-full items-center px-1.5 font-num text-xs font-bold text-white",
+                  "relative flex h-full items-center px-2 font-num text-sm font-extrabold",
                   TONE[s.tone].fill,
+                  TONE[s.tone].text,
                 )}
               >
                 {s.count}
@@ -53,6 +72,9 @@ export default function StackedBar({
           </div>
         ))}
       </div>
+      {midline && (
+        <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-bpim-surface" />
+      )}
       {first && pct[0] <= INSIDE_MIN && first.count > 0 && (
         <span
           className={cn(

@@ -19,6 +19,7 @@ import type { OptimizeMemoResponse } from "@/hooks/analytics/useOptimizeMemo";
 import type { GoalSongStep } from "@/types/songs/goal";
 import {
   buildStepProgress,
+  countAchievedGoals,
   goalProgressPct,
   isGoalAchieved,
   remainingScoreToGoal,
@@ -30,6 +31,8 @@ import {
 } from "@/utils/goals/sort";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import OptimizerProgressSkeleton from "./skeleton";
+import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
@@ -92,7 +95,7 @@ const StepProgressRow = ({
             shrink={0}
             textStyle="bodyStrong"
             numeric
-            tone={isAchieved ? "success" : "muted"}
+            tone={isAchieved ? "primary" : "muted"}
           >
             {isAchieved
               ? t("dashboard.optimizerProgress.achieved")
@@ -109,7 +112,7 @@ const StepProgressRow = ({
           <Swatch
             h="full"
             style={{ width: `${Math.max(pct, 3)}%` }}
-            paint={isAchieved ? "success" : "primary"}
+            paint="primary"
             shape="round"
           />
         </Swatch>
@@ -180,84 +183,110 @@ const OptimizerProgressCard = ({
     sortOrder,
   );
 
+  const achieved = countAchievedGoals(steps);
+  const pointsLeft = steps.reduce((sum, s) => sum + remainingScoreToGoal(s), 0);
+
   return (
-    <DashCard gap={4}>
-      <Flex align="center" justify="between" gap={2}>
-        <Text textStyle="heading" tone="default">
-          {t("dashboard.optimizerProgress.title")}
-        </Text>
-        <Flex align="center" gap={1}>
-          {memos.length > 1 && (
-            <>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                disabled={clampedIndex === 0}
-                onClick={() => onSelectIndex(clampedIndex - 1)}
-                aria-label={t("common.prev")}
-              >
-                <Box as={ChevronLeft} h={4} w={4} />
-              </Button>
-              <Text
-                minW={11}
-                textAlign="center"
-                textStyle="bodyStrong"
-                numeric
-                tone="muted"
-              >
-                {tFormat("dashboard.optimizerProgress.pager", {
-                  current: clampedIndex + 1,
-                  total: memos.length,
-                })}
-              </Text>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                disabled={clampedIndex === memos.length - 1}
-                onClick={() => onSelectIndex(clampedIndex + 1)}
-                aria-label={t("common.next")}
-              >
-                <Box as={ChevronRight} h={4} w={4} />
-              </Button>
-            </>
-          )}
-          {steps.length > 1 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+    <DashCard hue="goal" gap={3}>
+      <CardLead
+        title={t("dashboard.optimizerProgress.title")}
+        actions={
+          <Flex align="center" gap={1}>
+            {memos.length > 1 && (
+              <>
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  title={t(`optimizer.memo.stepSort.${sortOrder}`)}
-                  aria-label={t(`optimizer.memo.stepSort.${sortOrder}`)}
+                  disabled={clampedIndex === 0}
+                  onClick={() => onSelectIndex(clampedIndex - 1)}
+                  aria-label={t("common.prev")}
                 >
-                  <Box as={ArrowUpDown} h={4} w={4} />
+                  <Box as={ChevronLeft} h={4} w={4} />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {STEP_SORT_ORDERS.map((order) => (
-                  <DropdownMenuCheckboxItem
-                    key={order}
-                    checked={sortOrder === order}
-                    onCheckedChange={() => onSortOrderChange(order)}
+                <Text
+                  minW={11}
+                  textAlign="center"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="muted"
+                >
+                  {tFormat("dashboard.optimizerProgress.pager", {
+                    current: clampedIndex + 1,
+                    total: memos.length,
+                  })}
+                </Text>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  disabled={clampedIndex === memos.length - 1}
+                  onClick={() => onSelectIndex(clampedIndex + 1)}
+                  aria-label={t("common.next")}
+                >
+                  <Box as={ChevronRight} h={4} w={4} />
+                </Button>
+              </>
+            )}
+            {steps.length > 1 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    title={t(`optimizer.memo.stepSort.${sortOrder}`)}
+                    aria-label={t(`optimizer.memo.stepSort.${sortOrder}`)}
                   >
-                    {t(`optimizer.memo.stepSort.${order}`)}
-                  </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-          <NextLink href="/optimizer">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              title={t("dashboard.optimizerProgress.cta")}
-              aria-label={t("dashboard.optimizerProgress.cta")}
-            >
-              <Box as={ArrowUpRight} h={4} w={4} />
-            </Button>
-          </NextLink>
-        </Flex>
-      </Flex>
+                    <Box as={ArrowUpDown} h={4} w={4} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {STEP_SORT_ORDERS.map((order) => (
+                    <DropdownMenuCheckboxItem
+                      key={order}
+                      checked={sortOrder === order}
+                      onCheckedChange={() => onSortOrderChange(order)}
+                    >
+                      {t(`optimizer.memo.stepSort.${order}`)}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+            <NextLink href="/optimizer">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={t("dashboard.optimizerProgress.cta")}
+                aria-label={t("dashboard.optimizerProgress.cta")}
+              >
+                <Box as={ArrowUpRight} h={4} w={4} />
+              </Button>
+            </NextLink>
+          </Flex>
+        }
+        figure={{
+          value: String(achieved),
+          unit: tFormat("dashboard.figure.goalsOf", { total: steps.length }),
+          label: t("dashboard.figure.goalsDone"),
+          sub: tFormat("dashboard.figure.goalBpi", {
+            bpi: memo.targetBpi.toFixed(2),
+          }),
+          aside: [
+            {
+              label: t("dashboard.figure.goalsLeft"),
+              value: tFormat("dashboard.figure.goalPoints", {
+                count: pointsLeft,
+              }),
+            },
+          ],
+        }}
+      >
+        <Text display="block" tone="primary">
+          <SegmentGauge
+            segments={Math.max(steps.length, 1)}
+            value={steps.length > 0 ? achieved / steps.length : 0}
+          />
+        </Text>
+      </CardLead>
 
       <Flex maxH={56} direction="col" gap={3} overflowY="auto" padR="xs">
         {steps.map((step) => (

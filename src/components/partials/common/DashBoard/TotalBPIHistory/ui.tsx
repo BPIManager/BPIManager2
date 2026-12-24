@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   ComposedChart,
   Line,
@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
   Brush,
   Rectangle,
+  Area,
+  ReferenceLine,
 } from "recharts";
 import { ChartSplineIcon } from "lucide-react";
 import {
@@ -23,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -300,8 +302,28 @@ const TotalBpiHistoryChart = ({
     };
   }, [myData, rivalData, groupBy]);
 
+  // 下のつまみで選んだ範囲。データが変わったら既定の範囲に戻す
+  const [picked, setPicked] = useState<{
+    data: typeof chartData;
+    start: number;
+    end: number;
+  } | null>(null);
+
   if (isLoading) return <TotalBpiHistorySkeleton />;
   if (chartData.length === 0) return null;
+
+  const range =
+    picked?.data === chartData
+      ? picked
+      : { start: startIndex, end: chartData.length - 1 };
+  const shown = chartData.slice(range.start, range.end + 1);
+  const first = shown[0];
+  const last = shown[shown.length - 1];
+  const growthOf = (from?: number, to?: number) => {
+    const diff = (to ?? 0) - (from ?? 0);
+    return `${diff > 0 ? "+" : ""}${diff.toFixed(2)}`;
+  };
+  const updates = shown.reduce((sum, d) => sum + d.updateCount, 0);
 
   const formatDate = (value: string, index: number) => {
     if (groupBy === "month") {
@@ -319,39 +341,63 @@ const TotalBpiHistoryChart = ({
   };
 
   return (
-    <Flex asChild h={{ base: 80, lg: 105 }} direction="col">
-      <DashCard gap={4} stale={isStale}>
-        <Box asChild shrink={0} align="start">
-          <CardHeader
-            title={TITLE_MAP[groupBy]}
-            actions={
-              <>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-                  onClick={() => ratchetHistory.onOpenChange(true)}
-                >
-                  <Box as={ChartSplineIcon} size={4} />
-                </Button>
-                <SegmentedControl
-                  size="sm"
-                  label={TITLE_MAP[groupBy]}
-                  value={groupBy}
-                  onChange={onGroupByChange}
-                  options={GROUP_BY_OPTIONS}
-                />
-                {rivalData && (
-                  <RivalLegend
-                    marker="line"
-                    myName={effectiveMyName}
-                    rivalName={effectiveRivalName}
-                  />
-                )}
-              </>
-            }
-          />
-        </Box>
+    <Flex asChild h={{ base: 90, lg: 110 }} direction="col">
+      <DashCard hue="growth" gap={3} stale={isStale}>
+        <CardLead
+          title={TITLE_MAP[groupBy]}
+          figure={{
+            value: growthOf(first?.myBpi, last?.myBpi),
+            label: t("dashboard.figure.growth"),
+            sub: tFormat("dashboard.figure.since", {
+              date: first?.date ?? "",
+            }),
+            aside: rivalData
+              ? [
+                  {
+                    label: tFormat("dashboard.figure.rivalGrowth", {
+                      name: effectiveRivalName,
+                    }),
+                    value: growthOf(first?.rivalBpi, last?.rivalBpi),
+                  },
+                ]
+              : [
+                  {
+                    label: t("dashboard.figure.updates"),
+                    value: tFormat("dashboard.figure.songs", {
+                      count: updates,
+                    }),
+                  },
+                ],
+          }}
+          actions={
+            <>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+                onClick={() => ratchetHistory.onOpenChange(true)}
+              >
+                <Box as={ChartSplineIcon} size={4} />
+              </Button>
+              <SegmentedControl
+                size="sm"
+                label={TITLE_MAP[groupBy]}
+                value={groupBy}
+                onChange={onGroupByChange}
+                options={GROUP_BY_OPTIONS}
+              />
+            </>
+          }
+        />
+        {rivalData && (
+          <Flex justify="end">
+            <RivalLegend
+              marker="line"
+              myName={effectiveMyName}
+              rivalName={effectiveRivalName}
+            />
+          </Flex>
+        )}
         <Box flex={1} w="full" minH={0}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
@@ -410,11 +456,32 @@ const TotalBpiHistoryChart = ({
                 />
               )}
 
+              {!rivalData && first?.myBpi !== undefined && (
+                <ReferenceLine
+                  y={first.myBpi}
+                  stroke={c.primary}
+                  strokeDasharray="2 4"
+                />
+              )}
+              {!rivalData && first?.myBpi !== undefined && (
+                <Area
+                  type="monotone"
+                  dataKey="myBpi"
+                  baseValue={first.myBpi}
+                  stroke="none"
+                  fill={c.primary}
+                  fillOpacity={0.28}
+                  activeDot={false}
+                  connectNulls
+                  animationDuration={1000}
+                />
+              )}
+
               <Line
                 type="monotone"
                 dataKey="myBpi"
                 stroke={c.primary}
-                strokeWidth={2}
+                strokeWidth={3}
                 dot={false}
                 activeDot={{
                   r: 4,
@@ -446,6 +513,13 @@ const TotalBpiHistoryChart = ({
                 fill={c.surface}
                 startIndex={startIndex}
                 tickFormatter={() => ""}
+                onChange={({ startIndex: start, endIndex: end }) =>
+                  setPicked({
+                    data: chartData,
+                    start: start ?? startIndex,
+                    end: end ?? chartData.length - 1,
+                  })
+                }
               />
             </ComposedChart>
           </ResponsiveContainer>

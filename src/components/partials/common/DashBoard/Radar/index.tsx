@@ -283,7 +283,10 @@ const RadarSectionChart = ({
       h={isMini ? undefined : { base: 60, md: 82.5 }}
       style={isMini ? { height: miniHeight } : undefined}
     >
-      <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
+      <RadarDefs
+        primaryColor="hsl(var(--bpim-primary))"
+        warningColor={c.warning}
+      />
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
           <PolarGrid stroke={`${c.grid}`} />
@@ -306,12 +309,15 @@ const RadarSectionChart = ({
             <Radar
               name={labels?.me ?? "YOU"}
               dataKey="value"
-              stroke={c.primary}
+              stroke="hsl(var(--bpim-primary))"
               strokeWidth={2.5}
               fill="url(#radarMeGradient)"
               fillOpacity={1}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />
@@ -326,7 +332,10 @@ const RadarSectionChart = ({
               fill="url(#radarRivalGradient)"
               fillOpacity={0.6}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />

@@ -183,6 +183,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
                 <Grid cols={{ base: 1, lg: 2 }} gap={4}>
                   <DistributionChart
                     title="BPI分布（現バージョン）"
+                    hue="bpi"
                     myData={bpiData}
                     isLoading={false}
                     getColor={getBpiColor}
@@ -196,6 +197,7 @@ const VersionCompareContent = ({ userId, version }: Props) => {
                   />
                   <DistributionChart
                     title="ランク分布（現バージョン）"
+                    hue="rank"
                     myData={rankData}
                     isLoading={false}
                     getColor={(l) => RANK_COLORS[l]}

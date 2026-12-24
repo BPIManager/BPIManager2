@@ -118,7 +118,7 @@ export default function SegmentedControl<T extends string | number>({
             ? "h-7 px-2.5 text-xs"
             : "h-8 px-3 text-xs",
       selected
-        ? "text-white"
+        ? "text-bpim-on-primary"
         : "text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",
     );
 
@@ -136,7 +136,9 @@ export default function SegmentedControl<T extends string | number>({
       )}
       style={
         fullWidth
-          ? { gridTemplateColumns: `repeat(${options.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))` }
+          ? {
+              gridTemplateColumns: `repeat(${options.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))`,
+            }
           : undefined
       }
     >

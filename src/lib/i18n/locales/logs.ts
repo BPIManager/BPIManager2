@@ -223,7 +223,8 @@ export const logsTranslations = {
   "logs.perf.note": {
     ja: "推定プレイ時間は最初と最後のスコア更新の間隔です。プレイしてもスコアが更新されなかった曲は含まれません。",
     en: "Estimated play time is the span between the first and last score updates. Songs played without a score update are not included.",
-    "zh-TW": "推定遊玩時間為最初與最後一次分數更新的間隔，遊玩後未更新分數的曲目不包含在內。",
+    "zh-TW":
+      "推定遊玩時間為最初與最後一次分數更新的間隔，遊玩後未更新分數的曲目不包含在內。",
     ko: "추정 플레이 시간은 첫 점수 갱신과 마지막 점수 갱신 사이의 간격이며, 플레이했지만 점수가 갱신되지 않은 곡은 포함되지 않습니다.",
   },
   "logs.perf.openSongs": {
@@ -313,7 +314,8 @@ export const logsTranslations = {
   "logs.detail.radarGrowth.mode.help": {
     ja: "相対評価は、レーダーの描画だけを更新前=1.00とした伸び（BPIの下限-15を原点にした比）で表します。右側の数値は常にBPIそのものです。",
     en: "Relative only affects how the radar is drawn: growth with the before value as 1.00 (ratio based on the BPI floor of -15). The numbers on the right are always raw BPI.",
-    "zh-TW": "相對評價以更新前為 1.00 表示成長（以 BPI 下限 -15 為原點的比值）。",
+    "zh-TW":
+      "相對評價以更新前為 1.00 表示成長（以 BPI 下限 -15 為原點的比值）。",
     ko: "상대 평가는 업데이트 전을 1.00으로 한 성장입니다(BPI 하한 -15를 기준으로 한 비율).",
   },
   "logs.detail.radarGrowth.songs.title": {
@@ -337,7 +339,8 @@ export const logsTranslations = {
   "logs.detail.radarGrowth.songs.impactHelp": {
     ja: "その曲の更新だけを取り消した場合との、カテゴリ総合BPIの差です。曲どうしは影響し合うため、合計は総合BPIの伸びと一致しません。",
     en: "The difference in the category total BPI compared with undoing only that song's update. Songs affect each other, so the sum does not equal the total gain.",
-    "zh-TW": "與僅取消該曲更新時相比的類別總合 BPI 差。曲目之間會互相影響，因此合計不一定等於總成長。",
+    "zh-TW":
+      "與僅取消該曲更新時相比的類別總合 BPI 差。曲目之間會互相影響，因此合計不一定等於總成長。",
     ko: "해당 곡의 업데이트만 취소했을 때와의 카테고리 종합 BPI 차이입니다. 곡끼리 영향을 주므로 합계는 전체 상승분과 일치하지 않습니다.",
   },
   "logs.detail.radarGrowth.songs.empty": {
@@ -397,7 +400,8 @@ export const logsTranslations = {
   "logs.detail.delete.notLatestDesc": {
     ja: "総合BPIの整合性を保つため、削除できるのは最新のバッチのみです。このバッチより新しい更新が存在するため削除できません。",
     en: "Only the most recent update can be deleted, to keep your Total BPI consistent. This update has newer updates after it, so it can't be deleted.",
-    "zh-TW": "為保持綜合BPI的一致性，僅能刪除最新的更新。此更新之後還有更新的紀錄，因此無法刪除。",
+    "zh-TW":
+      "為保持綜合BPI的一致性，僅能刪除最新的更新。此更新之後還有更新的紀錄，因此無法刪除。",
     ko: "종합 BPI의 일관성을 유지하기 위해 가장 최근 업데이트만 삭제할 수 있습니다. 이 업데이트보다 최신 업데이트가 존재하므로 삭제할 수 없습니다.",
   },
   // BatchTotalBpiCard
@@ -415,6 +419,36 @@ export const logsTranslations = {
   },
 
   // BatchSummaryCards
+  "logs.summary.title": {
+    ja: "更新した曲",
+    en: "Updated songs",
+    "zh-TW": "更新的歌曲",
+    ko: "갱신한 곡",
+  },
+  "logs.summary.total": {
+    ja: "今回の更新",
+    en: "In this log",
+    "zh-TW": "本次更新",
+    ko: "이번 갱신",
+  },
+  "logs.detail.radarGrowth.most": {
+    ja: "いちばん伸びた項目",
+    en: "Biggest gain",
+    "zh-TW": "成長最多",
+    ko: "가장 많이 오른 항목",
+  },
+  "logs.detail.radarGrowth.grown": {
+    ja: "伸びた項目",
+    en: "Categories up",
+    "zh-TW": "成長項目",
+    ko: "오른 항목",
+  },
+  "logs.detail.radarGrowth.scale": {
+    ja: "棒は伸びた分、1目盛り BPI {unit}",
+    en: "Bars show the gain, {unit} BPI per block",
+    "zh-TW": "長條為成長量，1格 BPI {unit}",
+    ko: "막대는 상승분, 한 칸 BPI {unit}",
+  },
   "logs.summary.batchBpi": {
     ja: "今日のBPI",
     en: "Session BPI",
@@ -442,7 +476,8 @@ export const logsTranslations = {
   "logs.summary.batchBpi.tooltip": {
     ja: "今回更新した☆12のスコアだけを反映した総合BPI。☆12の更新が無い日は算出できません(—表示)。",
     en: "Total BPI reflecting only the ☆12 scores updated this session. Not available (—) on days without a ☆12 update.",
-    "zh-TW": "僅反映本次更新的☆12分數的綜合BPI。當天若無☆12更新則無法計算(顯示—)。",
+    "zh-TW":
+      "僅反映本次更新的☆12分數的綜合BPI。當天若無☆12更新則無法計算(顯示—)。",
     ko: "이번에 업데이트한 ☆12 스코어만 반영한 종합 BPI. ☆12 업데이트가 없는 날은 산출할 수 없습니다(— 표시).",
   },
   "logs.summary.updated": {
@@ -480,7 +515,8 @@ export const logsTranslations = {
   "logs.rank.overtake.tooltip": {
     ja: "このスコアを出した瞬間に、ライバルを上回っていたものを表示しています。（その後にライバルに抜き返されても、この時の更新結果は変わりません）",
     en: "Shows rivals you surpassed at the moment this score was recorded. Results are not updated even if the rival overtakes you later.",
-    "zh-TW": "顯示在取得此分數瞬間超越的對手。（即使之後被對手反超，此次的更新結果也不會改變）",
+    "zh-TW":
+      "顯示在取得此分數瞬間超越的對手。（即使之後被對手反超，此次的更新結果也不會改變）",
     ko: "이 스코어를 달성한 순간 라이벌을 앞선 결과를 표시합니다. (이후 라이벌에게 역전당해도 이 업데이트 결과는 변하지 않습니다)",
   },
   "logs.rank.versionOvertake.title": {
@@ -491,9 +527,10 @@ export const logsTranslations = {
   },
   "logs.rank.versionOvertake.tooltip": {
     ja: "この期間にプレイした楽曲について、他バージョンでの自分のスコアとの差分を勝敗問わず表示しています。「新規勝ち越しのみ表示」をオンにすると、このスコアを出した瞬間に新たに上回ったものだけに絞り込みます（その後に更新されても、この時の判定結果は変わりません）。",
-    en: "Shows diffs against your own scores in other versions for songs played in this period, win or lose. Turn on \"New wins only\" to narrow down to versions you newly surpassed at the moment this score was recorded (not affected by later updates).",
-    "zh-TW": "顯示此期間內遊玩樂曲與其他版本自己分數的差異，無論勝負。開啟「僅顯示新超越」可篩選為僅顯示取得此分數瞬間新超越的版本（即使之後有更新，此判定結果也不會改變）。",
-    ko: "이 기간에 플레이한 곡에 대해 다른 버전의 자신의 스코어와의 차이를 승패와 관계없이 표시합니다. \"신규 역전만 표시\"를 켜면 이 스코어를 달성한 순간 새로 앞선 것만으로 좁힙니다 (이후 업데이트되어도 이 판정 결과는 변하지 않습니다).",
+    en: 'Shows diffs against your own scores in other versions for songs played in this period, win or lose. Turn on "New wins only" to narrow down to versions you newly surpassed at the moment this score was recorded (not affected by later updates).',
+    "zh-TW":
+      "顯示此期間內遊玩樂曲與其他版本自己分數的差異，無論勝負。開啟「僅顯示新超越」可篩選為僅顯示取得此分數瞬間新超越的版本（即使之後有更新，此判定結果也不會改變）。",
+    ko: '이 기간에 플레이한 곡에 대해 다른 버전의 자신의 스코어와의 차이를 승패와 관계없이 표시합니다. "신규 역전만 표시"를 켜면 이 스코어를 달성한 순간 새로 앞선 것만으로 좁힙니다 (이후 업데이트되어도 이 판정 결과는 변하지 않습니다).',
   },
   "logs.rank.versionOvertake.newOnly": {
     ja: "新規勝ち越しのみ表示",

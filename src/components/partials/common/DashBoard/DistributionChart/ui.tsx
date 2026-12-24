@@ -1,7 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import DashCard, {
+  type CardHue,
+} from "@/components/ui/complex/layout/dash-card/dash-card";
+import type { CardFigureProps } from "@/components/ui/complex/data/card-figure/card-figure";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,12 +30,22 @@ interface RivalComparison {
   rivalName?: string;
 }
 
+/** カードの大きな数字と、その数字が数えている棒 */
+export interface DistributionHeadline extends CardFigureProps {
+  labels: string[];
+}
+
 interface DistributionChartProps {
   title: string;
+  /** カードの種類の色 */
+  hue: CardHue;
+  /** 指定すると大きな数字を出し、数えた棒だけを濃く塗る */
+  headline?: DistributionHeadline;
   myData: ChartData[];
   isLoading: boolean;
   /** 絞り込みを変えた直後で、前の条件の値を出している */
   isStale?: boolean;
+  /** 円グラフの区間の色。棒は 1 色で、数えた区間を濃くする */
   getColor: (label: string) => string;
   myName?: string;
   skeletonCount?: number;
@@ -51,6 +64,8 @@ interface DistributionChartProps {
 
 const DistributionChart = ({
   title,
+  hue,
+  headline,
   myData,
   isLoading,
   isStale = false,
@@ -110,9 +125,10 @@ const DistributionChart = ({
         : "bpi";
 
   return (
-    <DashCard gap={4} stale={isStale}>
-      <CardHeader
+    <DashCard hue={hue} gap={3} stale={isStale}>
+      <CardLead
         title={title}
+        figure={headline}
         description={
           chartType === "bar"
             ? tFormat("dashboard.distribution.perSegment", {
@@ -122,12 +138,6 @@ const DistributionChart = ({
         }
         actions={
           <>
-            {rivalData && chartType === "bar" && (
-              <RivalLegend
-                myName={effectiveMyName}
-                rivalName={effectiveRivalName}
-              />
-            )}
             {displayMode && (
               <SegmentedControl
                 size="sm"
@@ -173,6 +183,15 @@ const DistributionChart = ({
         }
       />
 
+      {rivalData && chartType === "bar" && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={effectiveMyName}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
+
       {chartType === "bar" ? (
         <TooltipProvider>
           <Flex
@@ -206,10 +225,15 @@ const DistributionChart = ({
                   rivalCount={rivalMap?.get(item.label)}
                   maxCount={maxCount}
                   countPerSegment={countPerSegment}
-                  color={getColor(item.label)}
+                  color="hsl(var(--bpim-primary))"
+                  outOfFocus={
+                    !!headline &&
+                    !rivalData &&
+                    !headline.labels.includes(item.label)
+                  }
                   index={i}
                   totalCount={myData.length}
-                  primaryColor={c.primary}
+                  primaryColor="hsl(var(--bpim-primary))"
                   warningColor={c.warning}
                   showLabel={showLabel}
                   showCount={showCount}
