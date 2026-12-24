@@ -231,7 +231,7 @@ const SongFilterBar = ({
           onChange={(val) => onParamsChange({ search: val })}
         />
         {features.selfCompare && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.compareVersion || ""}
@@ -248,7 +248,7 @@ const SongFilterBar = ({
           </Box>
         )}
         {features.bestVersion && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.bestVersion || "all"}
@@ -267,7 +267,7 @@ const SongFilterBar = ({
           </Box>
         )}
         {features.selfCompare && features.compareResult && hasCompare && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.compareResult || "all"}

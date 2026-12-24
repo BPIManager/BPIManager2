@@ -70,12 +70,6 @@ export const dashboardTranslations = {
     "zh-TW": "{rank}以上",
     ko: "{rank} 이상",
   },
-  "dashboard.figure.versionBest": {
-    ja: "{version}が歴代",
-    en: "Best set in {version}",
-    "zh-TW": "{version}為歷代最佳",
-    ko: "{version}이 역대 최고",
-  },
   "dashboard.figure.activeDays": {
     ja: "更新した日",
     en: "Days updated",

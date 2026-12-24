@@ -38,7 +38,7 @@ export const FilterSearchInput = ({
   );
 
   return (
-    <Box position="relative" flex={1} h={9}>
+    <Box position="relative" flex={1} minW={0} h={9}>
       <Box
         position="absolute"
         left={3}

@@ -64,7 +64,7 @@ export function useVersionHeadline(
     labels: found.labels,
     value: String(found.count),
     unit: t("dashboard.songUnit"),
-    label: tFormat("dashboard.figure.versionBest", { version: versionName }),
+    label: versionName,
     sub: tFormat("dashboard.figure.share", {
       total: found.total,
       percent: found.percent,
