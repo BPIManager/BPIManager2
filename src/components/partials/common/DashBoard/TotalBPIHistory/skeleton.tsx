@@ -13,7 +13,7 @@ const TotalBpiHistorySkeleton = () => {
   );
 
   return (
-    <Box asChild h={105}>
+    <Box asChild h={{ base: 90, lg: 110 }}>
       <DashCard gap={6}>
         <Box asChild h={4} w={35}>
           <Skeleton />
@@ -21,7 +21,7 @@ const TotalBpiHistorySkeleton = () => {
 
         <Flex
           position="relative"
-          h={60}
+          h={{ base: 40, lg: 60 }}
           w="full"
           align="end"
           justify="between"

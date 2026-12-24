@@ -20,6 +20,11 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import {
+  ACTIVITY_WINDOW_DAYS,
+  summarizeActivity,
+} from "@/utils/dashboard/activitySummary";
 
 interface ActivityData {
   date: string;
@@ -32,21 +37,31 @@ interface Props {
   version: string;
 }
 
-const ACTIVITY_VARS = [
-  "var(--activity-0)",
-  "var(--activity-1)",
-  "var(--activity-2)",
-  "var(--activity-3)",
-  "var(--activity-4)",
+/** 件数が多いほど濃い、カードの種類の色 */
+const ACTIVITY_COLORS = [
+  "hsl(var(--bpim-overlay))",
+  "hsl(var(--bpim-primary) / 0.28)",
+  "hsl(var(--bpim-primary) / 0.5)",
+  "hsl(var(--bpim-primary) / 0.75)",
+  "hsl(var(--bpim-primary))",
+] as const;
+
+/** 色の段階ごとの件数。凡例にも出す */
+const ACTIVITY_STEPS = [
+  { count: 0, label: "0" },
+  { count: 5, label: "1〜5" },
+  { count: 15, label: "6〜15" },
+  { count: 30, label: "16〜30" },
+  { count: 31, label: "31〜" },
 ] as const;
 
 const getActivityColor = (count: number, isFuture: boolean): string => {
   if (isFuture) return "transparent";
-  if (count === 0) return ACTIVITY_VARS[0];
-  if (count <= 5) return ACTIVITY_VARS[1];
-  if (count <= 15) return ACTIVITY_VARS[2];
-  if (count <= 30) return ACTIVITY_VARS[3];
-  return ACTIVITY_VARS[4];
+  if (count === 0) return ACTIVITY_COLORS[0];
+  if (count <= 5) return ACTIVITY_COLORS[1];
+  if (count <= 15) return ACTIVITY_COLORS[2];
+  if (count <= 30) return ACTIVITY_COLORS[3];
+  return ACTIVITY_COLORS[4];
 };
 
 interface ActivityCellProps {
@@ -121,7 +136,7 @@ const ActivityCell = ({
 
 const ActivityCalendar = ({ data, userId, version }: Props) => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const { close: closeCells, getProps: getCellOpenProps } = useSingleOpen();
 
   const lastMonthStr = dayjs().tz().subtract(1, "month").format("YYYY-MM");
@@ -142,6 +157,12 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
     return days;
   }, [data]);
 
+  const todayStr = dayjs().tz().format("YYYY-MM-DD");
+  const summary = useMemo(
+    () => summarizeActivity(data, todayStr),
+    [data, todayStr],
+  );
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
@@ -149,21 +170,43 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
   }, [calendarDays]);
 
   return (
-    <DashCard gap={4}>
-      <Flex align="center" justify="between">
-        <Text as="p" textStyle="heading" tone="muted">
-          {t("dashboard.activity.title")}
-        </Text>
-        <Box asChild h={6} textStyle="caption">
-          <Button asChild size="sm" variant="outline">
-            <NextLink
-              href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
-            >
-              {t("monthlyReview.activityCalendar.button")}
-            </NextLink>
-          </Button>
-        </Box>
-      </Flex>
+    <DashCard hue="activity" gap={3}>
+      <CardLead
+        figure={{
+          value: String(summary.days),
+          unit: tFormat("dashboard.figure.daysOf", {
+            days: ACTIVITY_WINDOW_DAYS,
+          }),
+          label: t("dashboard.figure.activeDays"),
+          sub: tFormat("dashboard.figure.activeWindow", {
+            days: ACTIVITY_WINDOW_DAYS,
+          }),
+          aside: [
+            {
+              label: t("dashboard.figure.updates"),
+              value: `${summary.count}${t("dashboard.activity.countUnit")}`,
+            },
+            {
+              label: t("dashboard.figure.streak"),
+              value: tFormat("dashboard.figure.days", {
+                count: summary.streak,
+              }),
+            },
+          ],
+        }}
+        title={t("dashboard.activity.title")}
+        actions={
+          <Box asChild h={6} textStyle="caption">
+            <Button asChild size="sm" variant="outline">
+              <NextLink
+                href={`/users/${userId}/monthly-review/${lastMonthStr}?version=${version}`}
+              >
+                {t("monthlyReview.activityCalendar.button")}
+              </NextLink>
+            </Button>
+          </Box>
+        }
+      />
 
       <ScrollStrip ref={scrollRef}>
         <Flex align="start" gap={3} style={{ minWidth: "720px" }}>
@@ -220,24 +263,22 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
       <Flex
         align="center"
         justify="end"
-        gap={1}
+        gap={3}
         textStyle="caption"
         tone="muted"
       >
-        <span>Less</span>
-        {[0, 5, 15, 30, 50].map((v) => (
-          <Swatch
-            paint="data"
-            shape="bar"
-            as="div"
-            display="block"
-            key={v}
-            h={2.5}
-            w={2.5}
-            style={{ backgroundColor: getActivityColor(v, false) }}
-          />
+        {ACTIVITY_STEPS.map((step) => (
+          <Flex key={step.count} align="center" gap={1}>
+            <Swatch
+              paint="data"
+              shape="bar"
+              h={2.5}
+              w={2.5}
+              style={{ backgroundColor: getActivityColor(step.count, false) }}
+            />
+            {step.label}
+          </Flex>
         ))}
-        <span>More</span>
       </Flex>
     </DashCard>
   );

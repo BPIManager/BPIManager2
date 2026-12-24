@@ -1,5 +1,6 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
@@ -72,19 +73,38 @@ const BpmBpiDistributionSection = ({
   }
   if (!myDist || myDist.length === 0) return null;
 
+  const played = [...myDist].sort((a, b) => b.totalBpi - a.totalBpi);
+  const best = played[0];
+  const worst = played[played.length - 1];
+
   return (
-    <DashCard gap={4}>
-      <CardHeader
+    <DashCard hue="bpi" gap={3}>
+      <CardLead
         title={t("dashboard.bpmBpi.title")}
-        actions={
-          effectiveRivalUserId && (
-            <RivalLegend
-              myName={effectiveMyName}
-              rivalName={effectiveRivalName}
-            />
-          )
-        }
+        description={t("dashboard.bpmBpi.scale")}
+        figure={{
+          value: best.totalBpi.toFixed(1),
+          label: `BPM ${best.label}`,
+          sub: t("dashboard.figure.highest"),
+          aside:
+            played.length > 1
+              ? [
+                  {
+                    label: `${t("dashboard.figure.lowest")} ${worst.label}`,
+                    value: worst.totalBpi.toFixed(1),
+                  },
+                ]
+              : undefined,
+        }}
       />
+      {effectiveRivalUserId && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={effectiveMyName}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}

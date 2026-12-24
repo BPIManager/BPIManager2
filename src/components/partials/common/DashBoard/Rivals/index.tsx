@@ -8,7 +8,7 @@ import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorState
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
@@ -21,22 +21,52 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
     difficulties: diffs,
   });
   const [showAll, setShowAll] = useState(false);
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
 
   const displayCount = 5;
   const hasMore = rivals.length > displayCount;
   const visibleItems = showAll ? rivals : rivals.slice(0, displayCount);
 
+  const ahead = rivals.filter((r) => r.stats.win > r.stats.lose).length;
+  const wins = rivals.reduce((sum, r) => sum + r.stats.win, 0);
+  const losses = rivals.reduce((sum, r) => sum + r.stats.lose, 0);
+  const decided = wins + losses;
+
   return (
-    <DashCard gap={4}>
-      <CardHeader title={t("dashboard.rivals.title")} />
+    <DashCard hue="rival" gap={3}>
+      <CardLead
+        figure={
+          rivals.length > 0
+            ? {
+                value: String(ahead),
+                unit: tFormat("dashboard.figure.rivalsOf", {
+                  total: rivals.length,
+                }),
+                label: t("dashboard.figure.rivalsAhead"),
+                aside:
+                  decided > 0
+                    ? [
+                        {
+                          label: t("dashboard.figure.winRate"),
+                          value: `${Math.round((wins / decided) * 100)}%`,
+                        },
+                      ]
+                    : undefined,
+              }
+            : undefined
+        }
+        title={t("dashboard.rivals.title")}
+        description={
+          rivals.length > 0 ? t("dashboard.figure.rivalsScale") : undefined
+        }
+      />
 
       {isLoading ? (
         <RivalWinLossSummarySkeleton />
       ) : rivals.length === 0 ? (
         <RivalWinLossSummaryNotFound />
       ) : (
-        <Flex direction="col" gap={4}>
+        <Flex direction="col" gap={3}>
           {visibleItems.map((rival) => (
             <RivalComparisonRow key={rival.userId} rival={rival} />
           ))}

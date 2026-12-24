@@ -99,7 +99,7 @@ export default function Trophy({
     >
       {metal ? (
         <>
-          <span className="relative font-mono text-xl font-black">{tier}</span>
+          <span className="relative font-num text-xl font-black">{tier}</span>
           <span
             aria-hidden
             className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/70 to-transparent motion-safe:animate-[trophyShine_4.2s_ease-in-out_infinite] motion-reduce:hidden"
@@ -142,7 +142,7 @@ export default function Trophy({
       )}
       <span className="text-xs font-bold text-bpim-text">{label}</span>
       {caption && (
-        <span className="font-mono text-2xs text-bpim-muted">{caption}</span>
+        <span className="font-num text-2xs text-bpim-muted">{caption}</span>
       )}
     </div>
   );
@@ -171,7 +171,7 @@ export function TrophyTitle({ label, tier, className }: TrophyTitleProps) {
     >
       <TrophyIcon className="h-3 w-3" aria-hidden />
       <span>
-        {label} <span className="font-mono">{tier}</span>
+        {label} <span className="font-num">{tier}</span>
       </span>
       <span
         aria-hidden

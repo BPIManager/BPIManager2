@@ -24,6 +24,7 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
   const { t } = useTranslation();
   const { userName, profileImage, userId } = rival;
   const { win, lose, draw, totalCount } = rival.stats;
+  const margin = win - lose;
 
   return (
     <Flex direction="col" gap={1}>
@@ -45,17 +46,28 @@ const RivalComparisonRow = ({ rival }: RivalComparisonRowProps) => {
             <Link href={`/rivals/${userId}`}>{userName}</Link>
           </TextLink>
         </Flex>
-        <Text textStyle="label" tone="muted" whitespace="nowrap">
-          {totalCount}
-          {t("dashboard.songUnit")}
-        </Text>
+        <Flex align="baseline" gap={2} whitespace="nowrap">
+          <Text textStyle="caption" tone="muted">
+            {totalCount}
+            {t("dashboard.songUnit")}
+          </Text>
+          <Text
+            textStyle="title"
+            numeric
+            tone={margin > 0 ? "default" : "muted"}
+          >
+            {margin > 0 ? "+" : ""}
+            {margin}
+          </Text>
+        </Flex>
       </Flex>
 
       <StackedBar
+        midline
         segments={[
           { count: win, tone: "primary" },
           { count: draw, tone: "neutral" },
-          { count: lose, tone: "danger" },
+          { count: lose, tone: "overlay" },
         ]}
       />
     </Flex>

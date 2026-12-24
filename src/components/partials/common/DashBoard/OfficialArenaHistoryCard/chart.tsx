@@ -137,9 +137,9 @@ function ArenaChart({ data, maxWinsDelta, hasRank, hasWins }: ArenaChartProps) {
             yAxisId="class"
             type="stepAfter"
             dataKey="classNum"
-            stroke="var(--color-bpim-primary)"
+            stroke="hsl(var(--bpim-primary))"
             strokeWidth={2}
-            dot={{ r: 3, fill: "var(--color-bpim-primary)" }}
+            dot={{ r: 3, fill: "hsl(var(--bpim-primary))" }}
             connectNulls={false}
           />
           {hasRank && (

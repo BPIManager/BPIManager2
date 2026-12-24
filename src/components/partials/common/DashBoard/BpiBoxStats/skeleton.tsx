@@ -20,7 +20,7 @@ const BpiBoxStatsSkeleton = () => {
   );
 
   return (
-    <Box asChild h={105}>
+    <Box asChild h={{ base: 90, lg: 110 }}>
       <DashCard gap={6}>
         <Box asChild h={4} w={45}>
           <Skeleton />
@@ -28,7 +28,7 @@ const BpiBoxStatsSkeleton = () => {
 
         <Flex
           position="relative"
-          h={65}
+          h={{ base: 40, lg: 65 }}
           w="full"
           align="end"
           justify="between"

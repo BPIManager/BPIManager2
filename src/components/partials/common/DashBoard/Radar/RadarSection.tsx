@@ -1,11 +1,11 @@
 import { useRadar } from "@/hooks/stats/useRadar";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
+import { useHeldData } from "@/hooks/common/useHeldData";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RadarSkeleton from "./skeleton";
 import RadarSectionChart from "./index";
 import { RadarCategory } from "@/types/stats/radar";
 import { useMemo } from "react";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -16,11 +16,13 @@ import {
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RadarSectionProps {
@@ -52,17 +54,18 @@ const RadarSection = ({
     ? (rivalName ?? t("dashboard.rival"))
     : getVersionNameFromNumber(compareVersion);
 
-  const { radar, isLoading, isError } = useRadar(
-    userId,
-    levels,
-    diffs,
-    version,
-  );
+  const {
+    radar: latestRadar,
+    isLoading,
+    isError,
+  } = useRadar(userId, levels, diffs, version);
   const {
     radar: rivalRadar,
     isLoading: rivalLoading,
     isError: rivalError,
   } = useRadar(effectiveRivalUserId, levels, diffs, effectiveRivalVersion);
+
+  const { data: radar, isStale } = useHeldData(latestRadar, isLoading, userId);
 
   const isRivalMode = !!effectiveRivalUserId;
 
@@ -83,7 +86,8 @@ const RadarSection = ({
     });
   }, [radar]);
 
-  if (isLoading || (isRivalMode && rivalLoading)) return <RadarSkeleton />;
+  if ((isLoading && !isStale) || (isRivalMode && rivalLoading))
+    return <RadarSkeleton />;
   if (isError || (isRivalMode && rivalError)) {
     return (
       <DashCard>
@@ -99,29 +103,47 @@ const RadarSection = ({
       )
     : undefined;
 
+  const top = sortedData[0];
+  const bottom = sortedData[sortedData.length - 1];
+
   return (
-    <DashCard gap={4}>
-      <CardHeader
+    <DashCard hue="radar" gap={3} stale={isStale}>
+      <CardLead
         title={t("dashboard.radar.title")}
-        actions={
-          isRivalMode && (
-            <RivalLegend
-              myName={t("dashboard.radar.me")}
-              rivalName={effectiveRivalName}
-            />
-          )
+        description={t("dashboard.radar.gaugeScale")}
+        figure={
+          top && bottom
+            ? {
+                value: radar[top].totalBpi.toFixed(2),
+                label: top,
+                sub: t("dashboard.figure.highest"),
+                aside: [
+                  {
+                    label: `${t("dashboard.figure.lowest")} ${bottom}`,
+                    value: radar[bottom].totalBpi.toFixed(2),
+                  },
+                ],
+              }
+            : undefined
         }
       />
 
-      <Grid cols={{ base: 1, md: 2 }} gap={8} align="center">
+      {isRivalMode && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={t("dashboard.radar.me")}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
+
+      <Grid cols={{ base: 1, md: 2 }} gap={{ base: 4, md: 8 }} align="center">
         <RadarSectionChart data={radar} rivalData={rivalDataFlat} />
 
-        <Flex direction="col" gap={2}>
+        <Grid cols={{ base: isRivalMode ? 1 : 2, md: 1 }} gap={2}>
           {sortedData.map((key) => {
             const bpi = radar[key].totalBpi;
             const rivalBpi = rivalRadar ? rivalRadar[key]?.totalBpi : undefined;
-            const style = getBpiColorStyle(bpi);
-
             return (
               <Surface
                 key={key}
@@ -131,55 +153,33 @@ const RadarSection = ({
                     ? t("dashboard.distribution.showList")
                     : undefined
                 }
-                align="center"
-                justify="between"
-                variant="inset"
-                padding="sm"
+                direction="col"
+                gap={1}
+                variant="ghost"
+                padding="xs"
                 interactive={showListAction}
                 display="flex"
               >
-                <Text textStyle="bodyStrong" tone="default">
-                  {key}
-                </Text>
-
-                <Flex align="center" gap={2}>
-                  {isRivalMode && rivalBpi !== undefined && (
-                    <Surface
-                      display="inline-flex"
-                      variant="warning"
-                      padding="sm"
-                      minW={16}
-                      align="center"
-                      justify="center"
-                      textStyle="heading"
-                      numeric
-                      tone="warning"
-                    >
-                      {rivalBpi.toFixed(2)}
-                    </Surface>
-                  )}
-                  <Surface
-                    display="inline-flex"
-                    variant="outline"
-                    padding="sm"
-                    minW={16}
-                    align="center"
-                    justify="center"
-                    textStyle="heading"
-                    numeric
-                    tone="default"
-                    style={{
-                      borderColor: style.bg,
-                      backgroundColor: `${style.bg}15`,
-                    }}
-                  >
-                    {bpi.toFixed(2)}
-                  </Surface>
+                <Flex align="baseline" justify="between" gap={2}>
+                  <Text textStyle="label" tone="muted" truncate>
+                    {key}
+                  </Text>
+                  <Flex align="baseline" gap={3} textStyle="title" numeric>
+                    {isRivalMode && rivalBpi !== undefined && (
+                      <Text tone="warning">{rivalBpi.toFixed(2)}</Text>
+                    )}
+                    <Text tone="default">
+                      <RollingNumber value={bpi.toFixed(2)} />
+                    </Text>
+                  </Flex>
                 </Flex>
+                <Text display="block" tone="primary">
+                  <SegmentGauge size="sm" segments={20} value={bpi / 100} />
+                </Text>
               </Surface>
             );
           })}
-        </Flex>
+        </Grid>
       </Grid>
     </DashCard>
   );

@@ -26,8 +26,8 @@ const RadarDefs = ({
   <svg style={{ height: 0, width: 0, position: "absolute" }} aria-hidden="true">
     <defs>
       <radialGradient id="radarMeGradient" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.1} />
-        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.5} />
+        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.45} />
+        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.75} />
       </radialGradient>
       <radialGradient id="radarRivalGradient" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor={warningColor} stopOpacity={0.1} />
@@ -275,23 +275,25 @@ const RadarSectionChart = ({
     return [Math.floor(min - padding), Math.ceil(max + padding)];
   }, [chartData, rivalOnly, domainOverride]);
 
-  const chartHeight = isMini ? miniHeight : 330;
-
   return (
     <Box
       position="relative"
       w="full"
       overflow="visible"
-      style={{ height: chartHeight }}
+      h={isMini ? undefined : { base: 60, md: 82.5 }}
+      style={isMini ? { height: miniHeight } : undefined}
     >
-      <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
+      <RadarDefs
+        primaryColor="hsl(var(--bpim-primary))"
+        warningColor={c.warning}
+      />
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
           <PolarGrid stroke={`${c.grid}`} />
           {!isMini && (
             <PolarAngleAxis
               dataKey="category"
-              tick={{ fill: c.muted, fontSize: 10, fontWeight: "bold" }}
+              tick={{ fill: c.muted, fontSize: 11, fontWeight: "bold" }}
             />
           )}
           <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
@@ -307,12 +309,15 @@ const RadarSectionChart = ({
             <Radar
               name={labels?.me ?? "YOU"}
               dataKey="value"
-              stroke={c.primary}
-              strokeWidth={1.5}
+              stroke="hsl(var(--bpim-primary))"
+              strokeWidth={2.5}
               fill="url(#radarMeGradient)"
               fillOpacity={1}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />
@@ -327,7 +332,10 @@ const RadarSectionChart = ({
               fill="url(#radarRivalGradient)"
               fillOpacity={0.6}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />

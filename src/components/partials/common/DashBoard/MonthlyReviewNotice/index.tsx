@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles, X } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
@@ -53,35 +53,35 @@ function MonthlyReviewNotice() {
   };
 
   return (
-    <Box asChild padR="2xl">
-      <Alert variant="info">
-        <Sparkles />
-        <AlertTitle>
-          {tFormat("dashboard.monthlyReviewNotice.title", {
-            year: lastMonth.format("YYYY"),
-            month: lastMonth.format("M"),
-          })}
-        </AlertTitle>
-        <AlertDescription>
-          <TextLink asChild>
-            <Link href={reviewUrl}>
-              {t("dashboard.monthlyReviewNotice.linkText")}
-              <Box as={ArrowRight} h={3} w={3} />
-            </Link>
-          </TextLink>
-        </AlertDescription>
-        <Box asChild position="absolute" right={2} top={2}>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={dismiss}
-            aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
-          >
-            <X aria-hidden />
-          </Button>
-        </Box>
-      </Alert>
-    </Box>
+    <Surface
+      variant="tint"
+      padding="sm"
+      display="flex"
+      align="center"
+      gap={2}
+      padY="xs"
+    >
+      <Box as={Sparkles} size={3.5} shrink={0} tone="primary" />
+      <Box flex={1} minW={0} textStyle="bodyStrong">
+        <TextLink asChild>
+          <Link href={reviewUrl}>
+            {tFormat("dashboard.monthlyReviewNotice.title", {
+              year: lastMonth.format("YYYY"),
+              month: lastMonth.format("M"),
+            })}
+            <Box as={ArrowRight} h={3} w={3} />
+          </Link>
+        </TextLink>
+      </Box>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={dismiss}
+        aria-label={t("dashboard.monthlyReviewNotice.dismiss")}
+      >
+        <X aria-hidden />
+      </Button>
+    </Surface>
   );
 }
 

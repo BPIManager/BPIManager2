@@ -14,7 +14,7 @@ import type { StatsGroupBy, BpiBoxStatsItem } from "@/types/stats/bpiBoxStats";
 import BpiBoxStatsSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiBoxHelpContent from "./HelpContent";
@@ -183,86 +183,91 @@ const BpiBoxStatsChart = ({
 
   if (isLoading) return <BpiBoxStatsSkeleton />;
   if (!data || chartData.length === 0) return null;
+  const latest = chartData[chartData.length - 1];
 
   return (
-    <Flex asChild h={105} direction="col">
-      <DashCard gap={4}>
-        <Box asChild align="start">
-          <CardHeader
-            title={TITLE_MAP[groupBy]}
-            help={<BpiBoxHelpContent />}
-            actions={
-              <Flex direction="col" align="end" gap={2}>
-                <SegmentedControl
-                  size="sm"
-                  label={TITLE_MAP[groupBy]}
-                  value={groupBy}
-                  onChange={onGroupByChange}
-                  options={[
-                    { value: "day", label: t("dashboard.bpiHistory.day") },
-                    { value: "week", label: t("dashboard.bpiHistory.week") },
-                    { value: "month", label: t("dashboard.bpiHistory.month") },
-                  ]}
-                />
-
-                <Flex
-                  wrap="wrap"
-                  align="center"
-                  justify="end"
-                  gapX={3}
-                  gapY={1.5}
-                  textStyle="caption"
-                  tone="muted"
-                >
-                  <Flex
-                    as="button"
-                    onClick={() => setEfficiencyOverride(!efficiencyVisible)}
-                    align="center"
-                    gap={1}
-                    dim={efficiencyVisible ? undefined : "strong"}
-                  >
-                    <LegendMark kind="dash" tone="warning" />{" "}
-                    {t("dashboard.bpiBoxStats.efficiencyPct")}
-                  </Flex>
-                  <Flex
-                    as="button"
-                    onClick={() =>
-                      setVisible((v) => ({ ...v, median: !v.median }))
-                    }
-                    align="center"
-                    gap={1}
-                    dim={visible.median ? undefined : "strong"}
-                  >
-                    <LegendMark kind="dot" />{" "}
-                    {t("dashboard.bpiBoxStats.periodBpi")}
-                  </Flex>
-                  <Flex
-                    as="button"
-                    onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
-                    align="center"
-                    gap={1}
-                    dim={visible.band ? undefined : "strong"}
-                  >
-                    <LegendMark kind="band" />{" "}
-                    {t("dashboard.bpiBoxStats.band2575")}
-                  </Flex>
-                  <Flex
-                    as="button"
-                    onClick={() =>
-                      setVisible((v) => ({ ...v, minMax: !v.minMax }))
-                    }
-                    align="center"
-                    gap={1}
-                    dim={visible.minMax ? undefined : "strong"}
-                  >
-                    <LegendMark kind="dash" tone="muted" />{" "}
-                    {t("dashboard.bpiBoxStats.minMax")}
-                  </Flex>
-                </Flex>
-              </Flex>
-            }
-          />
-        </Box>
+    <Flex asChild h={{ base: 90, lg: 110 }} direction="col">
+      <DashCard hue="growth" gap={3}>
+        <CardLead
+          title={TITLE_MAP[groupBy]}
+          figure={{
+            value: latest.totalBpi.toFixed(2),
+            label: t("dashboard.bpiBoxStats.periodBpi"),
+            sub: latest.date,
+            aside: [
+              {
+                label: t("dashboard.bpiBoxStats.top25"),
+                value: latest.totalBpiTop25.toFixed(1),
+              },
+              {
+                label: t("dashboard.bpiBoxStats.top75"),
+                value: latest.totalBpiTop75.toFixed(1),
+              },
+            ],
+          }}
+          help={<BpiBoxHelpContent />}
+          actions={
+            <SegmentedControl
+              size="sm"
+              label={TITLE_MAP[groupBy]}
+              value={groupBy}
+              onChange={onGroupByChange}
+              options={[
+                { value: "day", label: t("dashboard.bpiHistory.day") },
+                { value: "week", label: t("dashboard.bpiHistory.week") },
+                { value: "month", label: t("dashboard.bpiHistory.month") },
+              ]}
+            />
+          }
+        />
+        <Flex
+          wrap="wrap"
+          align="center"
+          justify="center"
+          gapX={3}
+          gapY={1.5}
+          textStyle="caption"
+          tone="muted"
+        >
+          <Flex
+            as="button"
+            onClick={() => setEfficiencyOverride(!efficiencyVisible)}
+            align="center"
+            gap={1}
+            dim={efficiencyVisible ? undefined : "strong"}
+          >
+            <LegendMark kind="dash" tone="warning" />{" "}
+            {t("dashboard.bpiBoxStats.efficiencyPct")}
+          </Flex>
+          <Flex
+            as="button"
+            onClick={() => setVisible((v) => ({ ...v, median: !v.median }))}
+            align="center"
+            gap={1}
+            dim={visible.median ? undefined : "strong"}
+          >
+            <LegendMark kind="dot" /> {t("dashboard.bpiBoxStats.periodBpi")}
+          </Flex>
+          <Flex
+            as="button"
+            onClick={() => setVisible((v) => ({ ...v, band: !v.band }))}
+            align="center"
+            gap={1}
+            dim={visible.band ? undefined : "strong"}
+          >
+            <LegendMark kind="band" /> {t("dashboard.bpiBoxStats.band2575")}
+          </Flex>
+          <Flex
+            as="button"
+            onClick={() => setVisible((v) => ({ ...v, minMax: !v.minMax }))}
+            align="center"
+            gap={1}
+            dim={visible.minMax ? undefined : "strong"}
+          >
+            <LegendMark kind="dash" tone="muted" />{" "}
+            {t("dashboard.bpiBoxStats.minMax")}
+          </Flex>
+        </Flex>
 
         <Box flex={1} w="full" minH={0}>
           <ResponsiveContainer width="100%" height="100%">
@@ -346,7 +351,7 @@ const BpiBoxStatsChart = ({
                   type="monotone"
                   dataKey="totalBpiBandHeight"
                   fill={c.primary}
-                  fillOpacity={0.15}
+                  fillOpacity={0.28}
                   stroke="none"
                   stackId="band"
                   connectNulls
@@ -384,7 +389,7 @@ const BpiBoxStatsChart = ({
                   type="monotone"
                   dataKey="totalBpi"
                   stroke={c.primary}
-                  strokeWidth={2}
+                  strokeWidth={3}
                   dot={false}
                   activeDot={{ r: 4, strokeWidth: 0 }}
                   connectNulls

@@ -3,6 +3,7 @@ import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
 import TotalBpiHistoryChart from "./ui";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
+import { useHeldData } from "@/hooks/common/useHeldData";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import {
   resolveTotalBpiScope,
@@ -37,7 +38,7 @@ const BpiHistorySection = ({
     : getVersionNameFromNumber(compareVersion);
 
   const {
-    history: myHistory,
+    history: latestMyHistory,
     isLoading: myLoading,
     isError: myError,
   } = useTotalBpiHistory(myUserId, version, scope, groupBy);
@@ -47,6 +48,8 @@ const BpiHistorySection = ({
     scope,
     groupBy,
   );
+
+  const my = useHeldData(latestMyHistory, myLoading, myUserId);
 
   const { history: ratchetHistory, isLoading: isRatchetHistoryLoading } =
     useTotalBpiHistory(
@@ -67,9 +70,12 @@ const BpiHistorySection = ({
   return (
     <TotalBpiHistoryChart
       scopeLabel={totalBpiScopeLabel(scope)}
-      myData={myHistory}
+      myData={my.data}
       rivalData={effectiveRivalUserId ? rivalHistory : undefined}
-      isLoading={myLoading || (!!effectiveRivalUserId && rivalLoading)}
+      isLoading={
+        (myLoading && !my.isStale) || (!!effectiveRivalUserId && rivalLoading)
+      }
+      isStale={my.isStale}
       myName={myName}
       rivalName={effectiveRivalName}
       groupBy={groupBy}

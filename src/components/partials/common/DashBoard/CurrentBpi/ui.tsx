@@ -16,12 +16,13 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import BpiPoster from "@/components/ui/complex/iidx/bpi-poster/bpi-poster";
 import type { TotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
 import CurrentBpiSkeleton from "./skeleton";
 import CalendarPicker from "./calendar";
 import RatchetHistoryDialog from "../Dialogs/RatchetHistory";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
@@ -44,6 +45,8 @@ interface CurrentBpiCardProps {
   activeDates: string[];
   isActiveDatesLoading: boolean;
   isLoading: boolean;
+  /** 絞り込みを変えた直後で、前の条件の値を出している */
+  isStale: boolean;
   selectedDate: string | null;
   onDateSelect: (date: string | null) => void;
   historicalComparison: HistoricalComparisonData;
@@ -81,22 +84,16 @@ const HistoricalComparison = ({
       : null;
 
   return (
-    <Box minH={10.5}>
+    <Box minH={5}>
       {effectiveDate ? (
-        <Surface
-          display="flex"
-          padding="sm"
-          selected={!!selectedDate}
-          align="center"
-          gap={3}
-        >
+        <Flex align="center" wrap="wrap" gapX={3} gapY={1}>
           <Flex align="center" gap={2} shrink={0}>
             <Box as={HistoryIcon} size={3} tone="muted" />
             <Text textStyle="bodyStrong" numeric tone="muted">
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
             </Text>
           </Flex>
-          <Flex align="center" gap={3} flex={1}>
+          <Flex align="center" gap={3}>
             {comparison.isLoading ? (
               <Box asChild h={4} w={24}>
                 <Skeleton />
@@ -143,7 +140,7 @@ const HistoricalComparison = ({
               <Box as={XIcon} size={3.5} />
             </Surface>
           )}
-        </Surface>
+        </Flex>
       ) : (
         <Surface
           variant="dashed"
@@ -151,7 +148,6 @@ const HistoricalComparison = ({
           h="full"
           align="center"
           justify="center"
-          padY="sm"
         >
           <Text textStyle="label" tone="subtle">
             {t("dashboard.currentBpi.setDateHint")}
@@ -168,6 +164,7 @@ const CurrentBpiCard = ({
   activeDates,
   isActiveDatesLoading,
   isLoading,
+  isStale,
   selectedDate,
   onDateSelect,
   historicalComparison,
@@ -201,118 +198,114 @@ const CurrentBpiCard = ({
   if (isLoading) return <CurrentBpiSkeleton />;
 
   return (
-    <DashCard gap={4} selected={!!selectedDate}>
-      <Flex align="start" justify="between">
-        <Text textStyle="heading" tone="muted">
-          {tFormat("dashboard.currentBpi.label", { scope: scopeLabel })}
-        </Text>
+    <>
+      <BpiPoster
+        label={tFormat("dashboard.currentBpi.label", { scope: scopeLabel })}
+        bpi={bpi}
+        prevBpi={historicalComparison.stats?.totalBpi}
+        stale={isStale}
+        scale={{
+          min: t("dashboard.currentBpi.scaleMin"),
+          max: t("dashboard.currentBpi.scaleMax"),
+        }}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+              onClick={() => ratchetHistory.onOpenChange(true)}
+            >
+              <Box as={ChartSplineIcon} size={4} />
+            </Button>
 
-        <Flex align="center" gap={1}>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-            onClick={() => ratchetHistory.onOpenChange(true)}
-          >
-            <Box as={ChartSplineIcon} size={4} />
-          </Button>
-
-          <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                variant={selectedDate ? "default" : "ghost"}
-                size="icon-sm"
-                aria-label={t("common.openCalendar")}
-              >
-                <Box as={CalendarIcon} size={4} />
-              </Button>
-            </PopoverTrigger>
-            <Box asChild w="auto" pad="xs">
-              <PopoverContent align="end">
-                {isActiveDatesLoading ? (
-                  <Flex h={40} align="center" justify="center" padX="2xl">
-                    <Box asChild h={3} w={24}>
-                      <Skeleton />
-                    </Box>
-                  </Flex>
-                ) : (
-                  <Flex gap={2} direction="col">
-                    <Flex
-                      align="center"
-                      gap={1.5}
-                      rule="bottom"
-                      padX="xs"
-                      padB="sm"
-                    >
-                      <Box as={HistoryIcon} size={3} tone="primary" />
-                      <Text textStyle="bodyStrong" tone="default">
-                        {t("dashboard.currentBpi.compareHistory")}
-                      </Text>
+            <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={selectedDate ? "outline" : "ghost"}
+                  size="icon-sm"
+                  aria-label={t("common.openCalendar")}
+                >
+                  <Box as={CalendarIcon} size={4} />
+                </Button>
+              </PopoverTrigger>
+              <Box asChild w="auto" pad="xs">
+                <PopoverContent align="end">
+                  {isActiveDatesLoading ? (
+                    <Flex h={40} align="center" justify="center" padX="2xl">
+                      <Box asChild h={3} w={24}>
+                        <Skeleton />
+                      </Box>
                     </Flex>
+                  ) : (
+                    <Flex gap={2} direction="col">
+                      <Flex
+                        align="center"
+                        gap={1.5}
+                        rule="bottom"
+                        padX="xs"
+                        padB="sm"
+                      >
+                        <Box as={HistoryIcon} size={3} tone="primary" />
+                        <Text textStyle="bodyStrong" tone="default">
+                          {t("dashboard.currentBpi.compareHistory")}
+                        </Text>
+                      </Flex>
 
-                    <CalendarPicker
-                      activeDates={activeDateSet}
-                      selectedDate={selectedDate}
-                      onSelect={(date) => {
-                        onDateSelect(date === selectedDate ? null : date);
-                        setCalendarOpen(false);
-                      }}
-                      initialMonth={initialMonth}
-                    />
-                  </Flex>
-                )}
-              </PopoverContent>
-            </Box>
-          </Popover>
-        </Flex>
-      </Flex>
-
-      {/* 総合BPIの数字の上端と下端を、右の列の見出しと値にそろえる */}
-      <Flex direction="row" align="center" gap={{ base: 3, md: 4 }}>
-        <Text textStyle="heroLg" numeric tone="default">
-          {bpi.toFixed(2)}
-        </Text>
-        <Flex direction="col">
-          <Text textStyle="label" tone="muted">
-            {t("dashboard.currentBpi.estimatedRank")}
-          </Text>
-          <Flex
-            h={{ base: 5, md: 6 }}
-            align="baseline"
-            gap={1}
-            textStyle="displayTight"
-            whitespace="nowrap"
-            tone="default"
-          >
-            ~{rank.toLocaleString()}
-            <Text textStyle="lead" tone="muted">
-              {t("dashboard.currentBpi.rankUnit")}
-            </Text>
-          </Flex>
-        </Flex>
-        {areaRank?.areaRank != null &&
-          areaRank.area != null &&
-          areaRank.totalInArea != null && (
-            <Flex direction="col">
-              <Text textStyle="label" tone="muted">
-                {areaRank.area}
+                      <CalendarPicker
+                        activeDates={activeDateSet}
+                        selectedDate={selectedDate}
+                        onSelect={(date) => {
+                          onDateSelect(date === selectedDate ? null : date);
+                          setCalendarOpen(false);
+                        }}
+                        initialMonth={initialMonth}
+                      />
+                    </Flex>
+                  )}
+                </PopoverContent>
+              </Box>
+            </Popover>
+          </>
+        }
+        aside={
+          <>
+            <Flex direction="col" gap={0.5}>
+              <Text textStyle="label">
+                {t("dashboard.currentBpi.estimatedRank")}
               </Text>
-              <Flex h={{ base: 5, md: 6 }} align="center" whitespace="nowrap">
-                <AreaRankBadge
-                  area={areaRank.area}
-                  areaRank={areaRank.areaRank}
-                  totalInArea={areaRank.totalInArea}
-                />
+              <Flex align="baseline" gap={0.5} whitespace="nowrap">
+                <Text textStyle="displayTight" numeric>
+                  <RollingNumber value={rank.toLocaleString()} />
+                </Text>
+                <Text textStyle="bodyStrong">
+                  {t("dashboard.currentBpi.rankUnit")}
+                </Text>
               </Flex>
             </Flex>
-          )}
-      </Flex>
-
-      <HistoricalComparison
-        bpi={bpi}
-        selectedDate={selectedDate}
-        onDateSelect={onDateSelect}
-        comparison={historicalComparison}
+            {areaRank?.areaRank != null &&
+              areaRank.area != null &&
+              areaRank.totalInArea != null && (
+                <Flex direction="col" gap={0.5} align="start">
+                  <Text textStyle="label">{areaRank.area}</Text>
+                  <AreaRankBadge
+                    solid
+                    area={areaRank.area}
+                    areaRank={areaRank.areaRank}
+                    totalInArea={areaRank.totalInArea}
+                  />
+                </Flex>
+              )}
+          </>
+        }
+        footer={
+          <HistoricalComparison
+            bpi={bpi}
+            selectedDate={selectedDate}
+            onDateSelect={onDateSelect}
+            comparison={historicalComparison}
+          />
+        }
       />
 
       <RatchetHistoryDialog
@@ -324,7 +317,7 @@ const CurrentBpiCard = ({
         groupBy={ratchetHistory.groupBy}
         onGroupByChange={ratchetHistory.onGroupByChange}
       />
-    </DashCard>
+    </>
   );
 };
 

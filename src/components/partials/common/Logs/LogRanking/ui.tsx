@@ -14,7 +14,10 @@ import OvertakeRankItem from "../LogOvertaken/item";
 import VersionOvertakeRankItem from "../LogVersionOvertaken/item";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
-import type { LucideIcon } from "lucide-react";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import DashCard, {
+  type CardHue,
+} from "@/components/ui/complex/layout/dash-card/dash-card";
 import type { ReactNode } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -47,7 +50,7 @@ interface DetailModalProps {
 interface LogRankViewProps {
   type: "growth" | "top" | "overtake" | "versionOvertake";
   isSharing?: boolean;
-  config: { title: ReactNode; icon: LucideIcon; accentColor: string };
+  config: { title: ReactNode; help?: ReactNode; hue: CardHue };
   hideNew: { visible: boolean; value: boolean; onChange: (v: boolean) => void };
   newOnly: { visible: boolean; value: boolean; onChange: (v: boolean) => void };
   rivalFilter?: FilterSelect;
@@ -110,56 +113,54 @@ const LogRankView = ({
   detailModal,
 }: LogRankViewProps) => {
   const { t, tFormat } = useTranslation();
-  const Icon = config.icon;
 
   return (
-    <Flex w="full" direction="col" gap={4}>
-      <Flex align="center" justify="between">
-        <Flex align="center" gap={2}>
-          <Box asChild h={4} w={4}>
-            <Icon className={config.accentColor} />
-          </Box>
-          <Box textStyle="heading" tone="default">
-            {config.title}
-          </Box>
-        </Flex>
+    <DashCard hue={config.hue} padding="none">
+      <Flex direction="col" gap={3} pad="lg">
+        <CardLead
+          title={config.title}
+          help={config.help}
+          actions={
+            <>
+              {hideNew.visible && (
+                <Flex align="center" gap={2}>
+                  <Text textStyle="label" tone="muted">
+                    {t("logs.rank.hideNew")}
+                  </Text>
+                  <Switch
+                    checked={hideNew.value}
+                    onCheckedChange={hideNew.onChange}
+                  />
+                </Flex>
+              )}
 
-        {hideNew.visible && (
-          <Flex align="center" gap={2}>
-            <Text textStyle="label" tone="muted">
-              {t("logs.rank.hideNew")}
-            </Text>
-            <Switch
-              checked={hideNew.value}
-              onCheckedChange={hideNew.onChange}
-            />
-          </Flex>
+              {newOnly.visible && (
+                <Flex align="center" gap={2}>
+                  <Text textStyle="label" tone="muted">
+                    {t("logs.rank.versionOvertake.newOnly")}
+                  </Text>
+                  <Switch
+                    checked={newOnly.value}
+                    onCheckedChange={newOnly.onChange}
+                  />
+                </Flex>
+              )}
+            </>
+          }
+        />
+
+        {rivalFilter && rivalFilter.options.length > 0 && (
+          <FilterSelectField filter={rivalFilter} />
         )}
 
-        {newOnly.visible && (
-          <Flex align="center" gap={2}>
-            <Text textStyle="label" tone="muted">
-              {t("logs.rank.versionOvertake.newOnly")}
-            </Text>
-            <Switch
-              checked={newOnly.value}
-              onCheckedChange={newOnly.onChange}
-            />
-          </Flex>
+        {versionFilter && versionFilter.options.length > 0 && (
+          <FilterSelectField filter={versionFilter} />
         )}
       </Flex>
-
-      {rivalFilter && rivalFilter.options.length > 0 && (
-        <FilterSelectField filter={rivalFilter} />
-      )}
-
-      {versionFilter && versionFilter.options.length > 0 && (
-        <FilterSelectField filter={versionFilter} />
-      )}
-
       <Surface
         display="flex"
-        variant="sunken"
+        variant="plain"
+        shape="square"
         direction="col"
         overflow="hidden"
       >
@@ -205,13 +206,15 @@ const LogRankView = ({
       </Surface>
 
       {pagination.hasMore && (
-        <Box asChild tone="muted">
-          <Button variant="ghost" size="sm" onClick={pagination.onLoadMore}>
-            {tFormat("logs.rank.loadMore", {
-              count: pagination.remainingCount,
-            })}
-          </Button>
-        </Box>
+        <Flex justify="center" pad="sm">
+          <Box asChild tone="muted">
+            <Button variant="ghost" size="sm" onClick={pagination.onLoadMore}>
+              {tFormat("logs.rank.loadMore", {
+                count: pagination.remainingCount,
+              })}
+            </Button>
+          </Box>
+        </Flex>
       )}
 
       {detailModal.song && (
@@ -225,7 +228,7 @@ const LogRankView = ({
           onSaved={detailModal.onSaved}
         />
       )}
-    </Flex>
+    </DashCard>
   );
 };
 

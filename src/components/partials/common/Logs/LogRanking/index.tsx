@@ -2,8 +2,6 @@ import { useMemo, useState } from "react";
 import { useLogRank } from "@/hooks/batches/useLogRank";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
-import { LabelWithTooltip } from "../LogSummary/ui";
-import { Swords, TrendingUp, Trophy } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import LogRankView from "./ui";
 
@@ -34,37 +32,23 @@ const LogRank = ({
   const RANK_CONFIG = {
     growth: {
       title: t("logs.rank.growth.title"),
-      icon: TrendingUp,
-      accentColor: "text-bpim-success",
+      hue: "growth",
     },
     top: {
       title: t("logs.rank.top.title"),
-      icon: Trophy,
-      accentColor: "text-yellow-400",
+      hue: "bpi",
     },
     overtake: {
-      title: (
-        <LabelWithTooltip
-          label={t("logs.rank.overtake.title")}
-          isSharing={false}
-          tooltipText={t("logs.rank.overtake.tooltip")}
-        />
-      ),
-      icon: Swords,
-      accentColor: "text-bpim-warning",
+      title: t("logs.rank.overtake.title"),
+      help: t("logs.rank.overtake.tooltip"),
+      hue: "rival",
     },
     versionOvertake: {
-      title: (
-        <LabelWithTooltip
-          label={t("logs.rank.versionOvertake.title")}
-          isSharing={false}
-          tooltipText={t("logs.rank.versionOvertake.tooltip")}
-        />
-      ),
-      icon: Swords,
-      accentColor: "text-bpim-warning",
+      title: t("logs.rank.versionOvertake.title"),
+      help: t("logs.rank.versionOvertake.tooltip"),
+      hue: "version",
     },
-  };
+  } as const;
 
   const config = RANK_CONFIG[type];
 

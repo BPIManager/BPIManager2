@@ -220,6 +220,7 @@ export default function ListSummary({ rows }: Props) {
 
       <DistributionChart
         title={t("newBpi.listSummary.bandDistribution")}
+        hue="bpi"
         myData={bpiCurrent}
         isLoading={false}
         getColor={getBpiColor}

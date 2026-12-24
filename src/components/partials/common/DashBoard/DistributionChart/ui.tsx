@@ -1,12 +1,16 @@
 import { useState, useRef, useEffect } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import DashCard, {
+  type CardHue,
+} from "@/components/ui/complex/layout/dash-card/dash-card";
+import type { CardFigureProps } from "@/components/ui/complex/data/card-figure/card-figure";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
+import { segmentUnit } from "@/utils/chart/segmentUnit";
 import type { ChartData } from "@/types/ui/chart";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BarChart2, PieChartIcon, Percent, Medal } from "lucide-react";
@@ -15,15 +19,6 @@ import ChartBarUnit from "./ChartBarUnit";
 import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
 import Flex from "@/components/ui/complex/layout/box/flex";
-
-const animationStyles = `
-  @keyframes bounceGrow {
-    0%   { transform: scaleY(0); }
-    60%  { transform: scaleY(1.1); }
-    80%  { transform: scaleY(0.95); }
-    100% { transform: scaleY(1); }
-  }
-`;
 
 interface DisplayModeControl {
   mode: RankDisplayMode;
@@ -35,10 +30,22 @@ interface RivalComparison {
   rivalName?: string;
 }
 
+/** カードの大きな数字と、その数字が数えている棒 */
+export interface DistributionHeadline extends CardFigureProps {
+  labels: string[];
+}
+
 interface DistributionChartProps {
   title: string;
+  /** カードの種類の色 */
+  hue: CardHue;
+  /** 指定すると大きな数字を出し、数えた棒だけを濃く塗る */
+  headline?: DistributionHeadline;
   myData: ChartData[];
   isLoading: boolean;
+  /** 絞り込みを変えた直後で、前の条件の値を出している */
+  isStale?: boolean;
+  /** 円グラフの区間の色。棒は 1 色で、数えた区間を濃くする */
   getColor: (label: string) => string;
   myName?: string;
   skeletonCount?: number;
@@ -57,8 +64,11 @@ interface DistributionChartProps {
 
 const DistributionChart = ({
   title,
+  hue,
+  headline,
   myData,
   isLoading,
+  isStale = false,
   getColor,
   myName,
   skeletonCount = 10,
@@ -70,7 +80,7 @@ const DistributionChart = ({
   getAction,
 }: DistributionChartProps) => {
   const c = useChartColors();
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
   const effectiveRivalName = rivalComparison?.rivalName ?? t("dashboard.rival");
   const rivalData = rivalComparison?.rivalData;
@@ -105,6 +115,8 @@ const DistributionChart = ({
     1,
   );
 
+  const countPerSegment = segmentUnit(maxCount);
+
   const unit: "bpi" | "scoreRate" | undefined =
     stepControl === undefined
       ? undefined
@@ -113,19 +125,19 @@ const DistributionChart = ({
         : "bpi";
 
   return (
-    <DashCard gap={6}>
-      <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
-
-      <CardHeader
+    <DashCard hue={hue} gap={3} stale={isStale}>
+      <CardLead
         title={title}
+        figure={headline}
+        description={
+          chartType === "bar"
+            ? tFormat("dashboard.distribution.perSegment", {
+                count: countPerSegment,
+              })
+            : undefined
+        }
         actions={
           <>
-            {rivalData && chartType === "bar" && (
-              <RivalLegend
-                myName={effectiveMyName}
-                rivalName={effectiveRivalName}
-              />
-            )}
             {displayMode && (
               <SegmentedControl
                 size="sm"
@@ -171,6 +183,15 @@ const DistributionChart = ({
         }
       />
 
+      {rivalData && chartType === "bar" && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={effectiveMyName}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
+
       {chartType === "bar" ? (
         <TooltipProvider>
           <Flex
@@ -203,10 +224,16 @@ const DistributionChart = ({
                   myCount={item.count}
                   rivalCount={rivalMap?.get(item.label)}
                   maxCount={maxCount}
-                  color={getColor(item.label)}
+                  countPerSegment={countPerSegment}
+                  color="hsl(var(--bpim-primary))"
+                  outOfFocus={
+                    !!headline &&
+                    !rivalData &&
+                    !headline.labels.includes(item.label)
+                  }
                   index={i}
                   totalCount={myData.length}
-                  primaryColor={c.primary}
+                  primaryColor="hsl(var(--bpim-primary))"
                   warningColor={c.warning}
                   showLabel={showLabel}
                   showCount={showCount}
