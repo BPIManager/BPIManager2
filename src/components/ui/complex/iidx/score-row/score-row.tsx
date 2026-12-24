@@ -62,7 +62,7 @@ interface ScoreRowProps {
   children?: ReactNode;
 }
 
-/** 楽曲一覧の 1 曲。カードの中に区切り線で詰めて並べる。左端にランプの線、曲名の下に次のDJ RANKまでの進み具合、右に値の列 */
+/** 楽曲一覧の 1 曲のカード。左端にランプの線、曲名の下に次のDJ RANKまでの進み具合、右に値の列 */
 export default function ScoreRow({
   title,
   difficulty,
@@ -81,7 +81,7 @@ export default function ScoreRow({
       position="relative"
       w="full"
       overflow="hidden"
-      variant="divided"
+      variant="plain"
       interactive
       dim={dim}
     >

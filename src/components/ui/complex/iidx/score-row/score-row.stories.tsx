@@ -21,7 +21,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-140 overflow-hidden rounded-xl bg-bpim-surface">
+      <div className="w-140">
         <Story />
       </div>
     ),

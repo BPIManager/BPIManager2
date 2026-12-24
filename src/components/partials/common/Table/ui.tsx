@@ -3,8 +3,6 @@ import { RefObject } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import ScoreRow, {
@@ -149,24 +147,18 @@ const SongList = ({
   onSongSelect: (s: SongWithScore) => void;
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
-  if (songs.length === 0) return null;
-
   return (
-    <Box container w="full" pad="sm" ref={listRef}>
-      <Box asChild overflow="hidden">
-        <DashCard padding="none">
-          {songs.map((song) => (
-            <SongItem
-              key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}
-              song={song}
-              compareVersion={compareVersion}
-              metric={metric}
-              onClick={() => onSongSelect(song)}
-            />
-          ))}
-        </DashCard>
-      </Box>
-    </Box>
+    <Flex container w="full" pad="sm" direction="col" gap={2} ref={listRef}>
+      {songs.map((song) => (
+        <SongItem
+          key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}
+          song={song}
+          compareVersion={compareVersion}
+          metric={metric}
+          onClick={() => onSongSelect(song)}
+        />
+      ))}
+    </Flex>
   );
 };
 
