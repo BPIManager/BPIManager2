@@ -3,6 +3,7 @@ import { z } from "zod";
 import { iidxTowerRepo } from "@/lib/db/domains/iidxTower";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 
@@ -72,7 +73,7 @@ export async function handleIidxTowerPost(
   const parsed = postBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(400, "Invalid request body"),
+      result: invalidBody(parsed.error, postBodySchema, "Invalid request body"),
       targetUserId: uid,
       viewerId: uid,
     };

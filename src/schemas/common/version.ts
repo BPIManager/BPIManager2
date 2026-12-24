@@ -12,4 +12,5 @@ export const iidxVersionQuerySchema = z
       (IIDX_VERSIONS as readonly string[]).includes(v),
     { message: "Missing or invalid version parameter." },
   )
+  .meta({ enum: [...IIDX_VERSIONS] })
   .default(latestVersion);

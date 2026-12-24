@@ -4,6 +4,7 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { BpiCalculator } from "@/lib/bpi";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { songContributionBodySchema } from "@/schemas/optimizeMemo/songContribution";
 import type {
@@ -29,10 +30,7 @@ export async function handleSongContribution(
   const parsed = songContributionBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, songContributionBodySchema),
       targetUserId: userId,
       viewerId,
     };

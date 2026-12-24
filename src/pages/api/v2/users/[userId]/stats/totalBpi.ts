@@ -1,12 +1,12 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { totalBpiSchema } from "@/schemas/stats/totalBpi";
-import { parseQuery } from "@/lib/nextRequest/parseBody";
+import { parseQueryV2 } from "@/lib/nextRequest/parseBody";
 import { handleStatsTotalBpi } from "@/lib/subhandlers/stats";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
   (req, res) => {
-    const q = parseQuery(totalBpiSchema, req.query, res);
+    const q = parseQueryV2(totalBpiSchema, req.query, res);
     if (!q) return null;
     if (req.method !== "GET") {
       res.setHeader("Allow", ["GET"]);

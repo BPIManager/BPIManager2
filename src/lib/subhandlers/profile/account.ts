@@ -3,6 +3,7 @@ import { accountDeletionSchema } from "@/schemas/account/deletion";
 import { adminAuth } from "@/lib/firebase/admin";
 import { backupAndDeleteUser } from "@/lib/db/orchestrators/userDeletion";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { usersRepo } from "@/lib/db/domains/users";
 import { resultImagesRepo } from "@/lib/db/domains/resultImages";
 import { deleteR2Object } from "@/lib/storage/r2";
@@ -16,10 +17,7 @@ export async function deleteAccount(
   const parsed = accountDeletionSchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, accountDeletionSchema),
       ...base,
     };
   }

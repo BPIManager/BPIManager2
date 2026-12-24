@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import crypto from "crypto";
 import { oauthRepo } from "@/lib/db/domains/oauth";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { manageClientSchema } from "@/schemas/oauth";
 
@@ -40,10 +41,7 @@ export async function handleUpsertOauthClient(
   const parsed = manageClientSchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, manageClientSchema),
       targetUserId: uid,
       viewerId: uid,
     };

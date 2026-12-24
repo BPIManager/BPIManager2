@@ -1,11 +1,11 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { performanceSchema } from "@/schemas/stats/performance";
-import { parseQuery } from "@/lib/nextRequest/parseBody";
+import { parseQueryV2 } from "@/lib/nextRequest/parseBody";
 import { handleStatsPerformance } from "@/lib/subhandlers/performance";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
-  (req, res) => parseQuery(performanceSchema, req.query, res),
+  (req, res) => parseQueryV2(performanceSchema, req.query, res),
   async (req, res, query, access) => {
     if (req.method !== "GET") {
       writeV2Result(res, err(405, "Method Not Allowed"));
