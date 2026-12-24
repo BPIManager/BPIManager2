@@ -52,24 +52,12 @@ const ScoreImportView = (props: ScoreImportProps) => {
       : null;
 
   return (
-    <Flex direction="col" gap={6}>
+    <Flex direction="col" gap={4}>
       <StepCard
         step={1}
         title={
           <Box asChild textStyle="heading" tone="default">
-            <Label htmlFor="csv-data">
-              {t("import.csv.label")}(
-              <TextLink
-                variant="inline"
-                href={iidxUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="primary"
-              >
-                {t("import.csv.officialDownload")}
-              </TextLink>
-              )
-            </Label>
+            <Label htmlFor="csv-data">{t("import.csv.label")}</Label>
           </Box>
         }
       >
@@ -78,6 +66,16 @@ const ScoreImportView = (props: ScoreImportProps) => {
           <br />
           {t("import.csv.clipboardHint")}
         </Text>
+        <TextLink
+          variant="inline"
+          href={iidxUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          textStyle="bodyStrong"
+          tone="primary"
+        >
+          {t("import.csv.officialDownload")}
+        </TextLink>
         <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
           <Textarea
             id="csv-data"

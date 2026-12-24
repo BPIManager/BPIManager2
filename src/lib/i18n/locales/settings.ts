@@ -1,4 +1,28 @@
 export const settingsTranslations = {
+  "settings.group.account": {
+    ja: "アカウント",
+    en: "Account",
+    "zh-TW": "帳號",
+    ko: "계정",
+  },
+  "settings.group.display": {
+    ja: "表示",
+    en: "Display",
+    "zh-TW": "顯示",
+    ko: "표시",
+  },
+  "settings.group.connect": {
+    ja: "外部連携",
+    en: "Integrations",
+    "zh-TW": "外部連結",
+    ko: "외부 연동",
+  },
+  "settings.group.data": {
+    ja: "データ",
+    en: "Data",
+    "zh-TW": "資料",
+    ko: "데이터",
+  },
   "settings.profile.title": {
     ja: "プロフィール設定",
     en: "Profile Settings",

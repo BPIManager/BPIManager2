@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { BadgeX, Trash2 } from "lucide-react";
+import { BadgeX } from "lucide-react";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { useAccountDeletion } from "@/hooks/users/useAccountDeletion";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 
 export default function AccountDeletionUi() {
   const {
@@ -25,34 +25,24 @@ export default function AccountDeletionUi() {
 
   return (
     <>
-      <Surface
-        display="flex"
-        variant="danger"
-        padding="xl"
-        direction={{ base: "col", md: "row" }}
-        gap={6}
-        align={{ md: "center" }}
-        justify={{ md: "between" }}
-      >
-        <Flex direction="col" gap={1}>
-          <Flex align="center" gap={2} tone="danger">
-            <Box as={BadgeX} h={4} w={4} />
-            <Text textStyle="strong">{t("settings.deletion.title")}</Text>
-          </Flex>
-          <Text as="p" textStyle="lead" tone="muted">
+      <SettingRow
+        danger
+        icon={BadgeX}
+        title={t("settings.deletion.title")}
+        description={
+          <>
             {t("settings.deletion.desc")}
-          </Text>
-          <Text as="p" textStyle="caption" tone="muted">
+            <br />
             {t("settings.deletion.irreversible")}
-          </Text>
-        </Flex>
-        <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
-          <Button variant="destructive" onClick={handleOpen}>
-            <Box as={Trash2} h={4} w={4} />
+          </>
+        }
+      >
+        <Box asChild shrink={0}>
+          <Button variant="destructive" size="sm" onClick={handleOpen}>
             {t("common.confirm")}
           </Button>
         </Box>
-      </Surface>
+      </SettingRow>
 
       <ActionConfirmDialog
         isOpen={isOpen}

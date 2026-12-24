@@ -67,14 +67,7 @@ const WhySection = () => {
               </Flex>
             </Flex>
 
-            <Surface
-              display="flex"
-              variant="sunken"
-              padding="lg"
-              direction="col"
-              justify="center"
-              gap={4}
-            >
+            <Flex direction="col" justify="center" gap={4}>
               <Flex align="start" gap={3}>
                 <Swatch
                   display="flex"
@@ -126,7 +119,7 @@ const WhySection = () => {
                   </Text>
                 </Flex>
               </Flex>
-            </Surface>
+            </Flex>
           </Grid>
         </DashCard>
       </Box>

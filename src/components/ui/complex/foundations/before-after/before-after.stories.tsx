@@ -459,7 +459,7 @@ export const Setting: Story = {
           title="ダッシュボードのレイアウト"
           description="表示するカードと並び順を変更します。"
         >
-          <Button variant="outline" className="w-full md:w-auto gap-2">
+          <Button variant="outline" size="sm">
             編集する
           </Button>
         </SettingRow>
