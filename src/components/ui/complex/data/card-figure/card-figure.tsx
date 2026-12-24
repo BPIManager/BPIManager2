@@ -22,7 +22,7 @@ export interface CardFigureProps {
   /** 値のすぐ右に付ける単位 */
   unit?: ReactNode;
   /** 値が何の数かを言う短い文 */
-  label: ReactNode;
+  label?: ReactNode;
   /** 母数・割合・期間等の補足 */
   sub?: ReactNode;
   tone?: keyof typeof TONE;
@@ -64,10 +64,12 @@ export default function CardFigure({
             </span>
             {unit && <span className="text-base leading-none">{unit}</span>}
           </span>
-          <span className="flex min-w-0 flex-col">
-            <span className="text-xs font-black text-bpim-text">{label}</span>
-            {sub && <span className="text-2xs text-bpim-muted">{sub}</span>}
-          </span>
+          {(label || sub) && (
+            <span className="flex min-w-0 flex-col">
+              <span className="text-xs font-black text-bpim-text">{label}</span>
+              {sub && <span className="text-2xs text-bpim-muted">{sub}</span>}
+            </span>
+          )}
         </div>
         {aside && aside.length > 0 && (
           <dl className="ml-auto flex gap-4 text-right">
