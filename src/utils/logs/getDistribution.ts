@@ -3,7 +3,7 @@ import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
 import { BatchDetailItem } from "@/types/logs/batchDetail";
 
 export const getBpiDistribution = (
-  details: BatchDetailItem[],
+  details: { current: Pick<BatchDetailItem["current"], "bpi"> }[],
   step: number = 10,
 ): ChartData[] => {
   const buckets: ChartData[] = [{ label: "<-10", count: 0 }];
@@ -28,7 +28,12 @@ export const getBpiDistribution = (
   return buckets;
 };
 
-export const getRankDistribution = (details: BatchDetailItem[]): ChartData[] => {
+export const getRankDistribution = (
+  details: {
+    notes: number;
+    current: Pick<BatchDetailItem["current"], "exScore">;
+  }[],
+): ChartData[] => {
   const targetLabels = RANK_THRESHOLDS.map((item) => item.label).reverse();
 
   const counts: Record<string, number> = {};

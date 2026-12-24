@@ -42,6 +42,7 @@ describe("groupLogs", () => {
       totalBpi: 12,
     });
     expect(day.logs).toHaveLength(2);
+    expect(groupLogs(LOGS, "week")[0].dayCount).toBe(2);
     expect(prev.section).toBe("2026-11");
   });
   it("同じ曲は高い方だけを残し、BPIの高い順に並べる", () => {
@@ -64,6 +65,13 @@ describe("groupLogs", () => {
 
 it("sectionTotals は見出しごとに合計する", () => {
   const totals = sectionTotals(groupLogs(LOGS, "day"));
-  expect(totals.get("2026-12")).toMatchObject({ songCount: 8, bpiDelta: 1.5 });
-  expect(totals.get("2026-11")).toMatchObject({ songCount: 7 });
+  expect(totals.get("2026-12")).toMatchObject({
+    bpiDelta: 1.5,
+    totalBpi: 12,
+    maxDelta: 1.5,
+  });
+  expect(totals.get("2026-11")).toMatchObject({
+    bpiDelta: 2,
+    totalBpi: 10.5,
+  });
 });

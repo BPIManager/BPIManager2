@@ -45,20 +45,20 @@ interface LogsRowProps {
   group: LogGroup;
   granularity: LogGranularity;
   href: { pathname: string; query: Record<string, string> };
-  /** 棒の右端になる曲数 */
-  maxSongs: number;
-  /** 棒の 1 目盛りの曲数 */
+  /** 棒の右端になる、同じ月・年でいちばん大きい伸び */
+  maxDelta: number;
+  /** 棒の 1 目盛りの BPI */
   perSegment: number;
   /** 同じ日に何度もインポートしたとき、1 回ごとの時刻と曲数を下に並べる */
   batchHref?: (batchId: string) => LogsRowProps["href"];
 }
 
-/** 更新ログ一覧の 1 行（1 日・1 週・1 か月）。棒の長さが更新した曲数、右が総合BPIの変動 */
+/** 更新ログ一覧の 1 行（1 日・1 週・1 か月）。棒の長さが総合BPIの伸び、右がその値と更新後の総合BPI */
 const LogsRow = ({
   group,
   granularity,
   href,
-  maxSongs,
+  maxDelta,
   perSegment,
   batchHref,
 }: LogsRowProps) => {
@@ -95,40 +95,32 @@ const LogsRow = ({
         </Flex>
 
         <Flex direction="col" gap={1} flex={1} minW={0}>
-          <Flex align="center" gap={2} maxW="md">
-            <Swatch paint="track" shape="square" flex={1} h={3}>
-              {group.songCount > 0 && (
+          <Box maxW="md">
+            <Swatch paint="track" shape="square" h={3}>
+              {group.bpiDelta > 0 && (
                 <ReachBar
-                  percent={(group.songCount / maxSongs) * 100}
-                  segment={(perSegment / maxSongs) * 100}
+                  percent={(group.bpiDelta / maxDelta) * 100}
+                  segment={(perSegment / maxDelta) * 100}
                   color="hsl(var(--bpim-primary))"
                 />
               )}
             </Swatch>
-            <Text
-              textStyle="bodyStrong"
-              tone="default"
-              numeric
-              w={11}
-              textAlign="right"
-              shrink={0}
-            >
-              {tFormat("dashboard.figure.songs", { count: group.songCount })}
-            </Text>
-          </Flex>
-          {group.topScores.length > 0 && (
-            <Text textStyle="caption" tone="muted" truncate>
-              {group.topScores.map((s) => (
-                <Fragment key={s.title}>
-                  {s.title}{" "}
-                  <Text textStyle="strong" numeric tone="default">
-                    {s.bpi.toFixed(1)}
-                  </Text>
-                  {"\u2003"}
-                </Fragment>
-              ))}
-            </Text>
-          )}
+          </Box>
+          <Text textStyle="caption" tone="muted" truncate>
+            {granularity === "day"
+              ? tFormat("dashboard.figure.songs", { count: group.songCount })
+              : tFormat("logs.list.days", { count: group.dayCount })}
+            {"\u2003"}
+            {group.topScores.map((s) => (
+              <Fragment key={s.title}>
+                {s.title}{" "}
+                <Text textStyle="strong" numeric tone="default">
+                  {s.bpi.toFixed(1)}
+                </Text>
+                {"\u2003"}
+              </Fragment>
+            ))}
+          </Text>
         </Flex>
 
         <Flex direction="col" align="end" shrink={0} w={14} numeric>

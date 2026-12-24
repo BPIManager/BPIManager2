@@ -1,4 +1,11 @@
-import { useDistributionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
+import type { DistributionHeadline } from "@/components/partials/common/DashBoard/DistributionChart/ui";
+import type { ChartData } from "@/types/ui/chart";
+import {
+  averageBpi,
+  averageScoreRate,
+  type SongAverage,
+} from "@/utils/logs/songAverages";
+import DifficultyAverages from "./difficultyAverages";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
 import {
@@ -171,15 +178,44 @@ const LogsDetailContent = ({
 
   const bpiData = getBpiDistribution(details?.songs ?? [], bpiStep);
   const rankData = getRankDistribution(details?.songs ?? []);
-  const bpiHeadline = useDistributionHeadline({
-    type: "bpi",
-    data: bpiData,
-    step: bpiStep,
-  });
-  const rankHeadline = useDistributionHeadline({
-    type: "rank",
-    data: rankData,
-  });
+  const headlineOf = (
+    average: SongAverage | null,
+    label: string,
+    unit: string | undefined,
+    format: (value: number, digits: number) => string,
+    bandOf: (average: number) => ChartData[],
+  ): DistributionHeadline | undefined =>
+    average
+      ? {
+          value: format(average.value, 2),
+          unit,
+          label,
+          sub: t("logs.detail.averageBand"),
+          labels: bandOf(average.value)
+            .filter((d) => d.count > 0)
+            .map((d) => d.label),
+          breakdown: (
+            <DifficultyAverages
+              items={average.byDifficulty}
+              format={(v) => format(v, 1)}
+            />
+          ),
+        }
+      : undefined;
+  const bpiHeadline = headlineOf(
+    averageBpi(details?.songs ?? []),
+    t("logs.detail.averageBpi"),
+    undefined,
+    (v, digits) => v.toFixed(digits),
+    (v) => getBpiDistribution([{ current: { bpi: v } }], bpiStep),
+  );
+  const rankHeadline = headlineOf(
+    averageScoreRate(details?.songs ?? []),
+    t("logs.detail.averageScoreRate"),
+    "%",
+    (v, digits) => (v * 100).toFixed(digits),
+    (v) => getRankDistribution([{ notes: 1, current: { exScore: v * 2 } }]),
+  );
 
   if (isLoading) return <LogsDetailContentSkeleton />;
   if (isError || !details)

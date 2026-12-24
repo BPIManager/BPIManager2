@@ -16,6 +16,8 @@ export interface LogGroup {
   /** 新しい順 */
   logs: UpdateLog[];
   songCount: number;
+  /** 更新した日の数 */
+  dayCount: number;
   bpiDelta: number;
   /** 期間の終わりの総合BPI */
   totalBpi: number;
@@ -25,8 +27,11 @@ export interface LogGroup {
 
 export interface LogSection {
   key: string;
-  songCount: number;
   bpiDelta: number;
+  /** 月・年の終わりの総合BPI */
+  totalBpi: number;
+  /** いちばん伸びた行の伸び。棒の右端になる */
+  maxDelta: number;
 }
 
 const keyOf = (createdAt: string, granularity: LogGranularity) => {
@@ -66,6 +71,7 @@ export function groupLogs(
     section: key.slice(0, granularity === "month" ? 4 : 7),
     logs: items,
     songCount: items.reduce((n, l) => n + (l.songCount || 0), 0),
+    dayCount: new Set(items.map((l) => keyOf(l.createdAt, "day"))).size,
     bpiDelta: items.reduce((n, l) => n + (l.diff || 0), 0),
     totalBpi: items[0].totalBpi,
     topScores: topOf(items),
@@ -79,8 +85,9 @@ export function sectionTotals(groups: LogGroup[]): Map<string, LogSection> {
     const s = totals.get(g.section);
     totals.set(g.section, {
       key: g.section,
-      songCount: (s?.songCount ?? 0) + g.songCount,
       bpiDelta: (s?.bpiDelta ?? 0) + g.bpiDelta,
+      totalBpi: s?.totalBpi ?? g.totalBpi,
+      maxDelta: Math.max(s?.maxDelta ?? 0, g.bpiDelta),
     });
   }
   return totals;

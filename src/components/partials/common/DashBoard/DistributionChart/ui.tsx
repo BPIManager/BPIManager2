@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import DistributionChartSkeleton from "@/components/partials/common/DashBoard/DistributionChart/skeleton";
 import DashCard, {
   type CardHue,
@@ -30,9 +30,11 @@ interface RivalComparison {
   rivalName?: string;
 }
 
-/** カードの大きな数字と、その数字が数えている棒 */
+/** カードの大きな数字と、濃く塗る棒（数字が数えている棒、平均なら平均の入る棒） */
 export interface DistributionHeadline extends CardFigureProps {
   labels: string[];
+  /** 数字のすぐ下に置く内訳 */
+  breakdown?: ReactNode;
 }
 
 interface DistributionChartProps {
@@ -124,6 +126,8 @@ const DistributionChart = ({
         ? "scoreRate"
         : "bpi";
 
+  const { breakdown, labels: focused } = headline ?? {};
+
   return (
     <DashCard hue={hue} gap={3} stale={isStale}>
       <CardLead
@@ -181,7 +185,9 @@ const DistributionChart = ({
             />
           </>
         }
-      />
+      >
+        {breakdown}
+      </CardLead>
 
       {rivalData && chartType === "bar" && (
         <Flex justify="end">
@@ -227,9 +233,7 @@ const DistributionChart = ({
                   countPerSegment={countPerSegment}
                   color="hsl(var(--bpim-primary))"
                   outOfFocus={
-                    !!headline &&
-                    !rivalData &&
-                    !headline.labels.includes(item.label)
+                    !!focused && !rivalData && !focused.includes(item.label)
                   }
                   index={i}
                   totalCount={myData.length}
