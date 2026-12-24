@@ -20,6 +20,7 @@ import type { BpiTrailPoint } from "@/components/ui/complex/media/bpi-trail/bpi-
 import BpiPoster from "@/components/ui/complex/iidx/bpi-poster/bpi-poster";
 import type { TotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
+import AlertDot from "@/components/ui/complex/feedback/alert-dot/alert-dot";
 import CurrentBpiSkeleton from "./skeleton";
 import CalendarPicker from "./calendar";
 import RatchetHistoryDialog from "../Dialogs/RatchetHistory";
@@ -65,6 +66,8 @@ interface CurrentBpiCardProps {
     isLoading: boolean;
     groupBy: StatsGroupBy;
     onGroupByChange: (g: StatsGroupBy) => void;
+    /** 推定値がベスト値を下回っている。開くボタンに印を付ける */
+    hasGap: boolean;
   };
 }
 
@@ -201,6 +204,11 @@ const CurrentBpiCard = ({
 
   if (isLoading) return <CurrentBpiSkeleton />;
 
+  const historyTrigger = t("dashboard.currentBpi.ratchetHistory.trigger");
+  const historyLabel = ratchetHistory.hasGap
+    ? `${historyTrigger}: ${t("dashboard.currentBpi.ratchetHistory.gapAlert")}`
+    : historyTrigger;
+
   return (
     <>
       <BpiPoster
@@ -211,14 +219,18 @@ const CurrentBpiCard = ({
         trail={trail}
         actions={
           <>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-              onClick={() => ratchetHistory.onOpenChange(true)}
-            >
-              <Box as={ChartSplineIcon} size={4} />
-            </Button>
+            <Box position="relative">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={historyLabel}
+                aria-label={historyLabel}
+                onClick={() => ratchetHistory.onOpenChange(true)}
+              >
+                <Box as={ChartSplineIcon} size={4} />
+              </Button>
+              {ratchetHistory.hasGap && <AlertDot />}
+            </Box>
 
             <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
               <PopoverTrigger asChild>

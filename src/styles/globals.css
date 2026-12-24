@@ -28,6 +28,8 @@
     --bpim-hue-ink: 222 47% 6%;
     /* on-primary の中でも変わらない、テーマの文字の色。塗った面の地の模様に使う */
     --bpim-ink: var(--bpim-text);
+    /* on-primary の中でも黄色のままの、注意の印の色 */
+    --bpim-alert: 45 96% 55%;
     /* 更新・打鍵 */
     --bpim-hue-activity: 150 45% 56%;
     /* DJ RANK */

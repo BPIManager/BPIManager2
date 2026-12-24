@@ -1,5 +1,6 @@
 "use client";
 
+import { MIN_GAP } from "@/lib/bpi/gapCauses";
 import { useState, useMemo } from "react";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import {
@@ -94,6 +95,9 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
     [history],
   );
 
+  const latest = history?.[history.length - 1];
+  const hasGap = !!latest && latest.totalBpi - latest.rawTotalBpi >= MIN_GAP;
+
   return (
     <CurrentBpiCard
       trail={trail}
@@ -118,6 +122,7 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
         isLoading: isRatchetHistoryLoading,
         groupBy: ratchetGroupBy,
         onGroupByChange: setRatchetGroupBy,
+        hasGap,
       }}
     />
   );
