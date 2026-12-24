@@ -1,3 +1,4 @@
+import CardLeadSkeleton from "@/components/ui/complex/layout/card-lead/card-lead-skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -6,27 +7,16 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface BaseSkeletonProps {
   count?: number;
-  hasButton?: boolean;
 }
 
 const DistributionChartSkeleton = ({
   count = 9,
-  hasButton = false,
 }: BaseSkeletonProps) => {
   const heights = ["20%", "45%", "30%", "65%", "80%", "75%", "90%"];
 
   return (
-    <DashCard gap={4}>
-      <Flex align="center" justify="between">
-        <Box asChild h={4} w={35}>
-          <Skeleton />
-        </Box>
-        {hasButton && (
-          <Box asChild h={7} w={25}>
-            <Skeleton />
-          </Box>
-        )}
-      </Flex>
+    <DashCard gap={3}>
+      <CardLeadSkeleton />
 
       <Flex align="end" justify="between" gap={1} padX="xs">
         {[...Array(count)].map((_, i) => (

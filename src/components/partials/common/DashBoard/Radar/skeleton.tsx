@@ -1,3 +1,4 @@
+import CardLeadSkeleton from "@/components/ui/complex/layout/card-lead/card-lead-skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -8,10 +9,8 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 
 const RadarSkeleton = () => {
   return (
-    <DashCard gap={4}>
-      <Box asChild h={3.5} w={25}>
-        <Skeleton />
-      </Box>
+    <DashCard gap={3}>
+      <CardLeadSkeleton />
 
       <Grid cols={{ base: 1, md: 2 }} align="center" gap={{ base: 4, md: 8 }}>
         <Flex h={{ base: 60, md: 82.5 }} align="center" justify="center">

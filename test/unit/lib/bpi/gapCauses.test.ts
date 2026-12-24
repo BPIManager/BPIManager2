@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BpiCalculator } from "@/lib/bpi";
-import { findGapCauses } from "@/lib/bpi/gapCauses";
+import { findGapCauses, lowestBpiLogs } from "@/lib/bpi/gapCauses";
 
 const songs = Array.from({ length: 30 }, (_, i) => ({
   songId: i + 1,
@@ -64,5 +64,12 @@ describe("findGapCauses", () => {
   it("多くても5曲まで", async () => {
     const after = Array.from({ length: 8 }, (_, i) => log(11 + i, 0));
     expect(await causesOf(before, after)).toHaveLength(5);
+  });
+});
+
+describe("lowestBpiLogs", () => {
+  it("曲ごとの今のスコアから、BPIの低い順に5曲まで選ぶ", () => {
+    const logs = [log(1, 0), ...[10, 20, 30, 40, 50].map((bpi, i) => log(i + 2, bpi)), log(1, 60)];
+    expect(lowestBpiLogs(logs).map((l) => l.songId)).toEqual([2, 3, 4, 5, 6]);
   });
 });

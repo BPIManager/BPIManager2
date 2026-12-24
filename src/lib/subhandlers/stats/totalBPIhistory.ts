@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { NextApiRequest } from "next";
 import dayjs from "@/lib/dayjs";
 import { BpiCalculator } from "@/lib/bpi";
-import { findGapCauses, MIN_GAP } from "@/lib/bpi/gapCauses";
+import { findGapCauses, lowestBpiLogs, MIN_GAP } from "@/lib/bpi/gapCauses";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
@@ -403,6 +403,13 @@ async function buildTotalBpiHistory(
       bpi: log.bpi ?? -15,
       loss,
     }));
+    if (causes.length === 0) {
+      latest.gapSuggestions = lowestBpiLogs(scopedLogs).map((log) => ({
+        title: `${log.title}${DIFFICULTY_LABELS[log.difficulty as string] || ""}`,
+        exScore: log.exScore,
+        bpi: log.bpi,
+      }));
+    }
   }
 
   if (groupBy === "day") return trend;
@@ -428,6 +435,7 @@ async function buildTotalBpiHistory(
         count: item.count,
         updatedSongs: [...item.updatedSongs],
         gapCauses: item.gapCauses,
+        gapSuggestions: item.gapSuggestions,
       });
     } else {
       existing.totalBpi = item.totalBpi;
@@ -436,6 +444,7 @@ async function buildTotalBpiHistory(
       existing.count = item.count;
       existing.updatedSongs.push(...item.updatedSongs);
       existing.gapCauses = item.gapCauses;
+      existing.gapSuggestions = item.gapSuggestions;
     }
   }
   return Array.from(grouped.values());

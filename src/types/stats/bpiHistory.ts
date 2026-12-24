@@ -50,4 +50,6 @@ export interface BpiHistoryItem {
   updatedSongs: BpiHistoryUpdatedSong[];
   /** 最新の項目だけが持つ。ベスト値と推定値に差があるときの、原因と想定される曲（下げ幅の大きい順） */
   gapCauses?: BpiGapCause[];
+  /** gapCauses が空のときだけ持つ、単曲BPIの低い曲（低い順） */
+  gapSuggestions?: Omit<BpiGapCause, "loss">[];
 }

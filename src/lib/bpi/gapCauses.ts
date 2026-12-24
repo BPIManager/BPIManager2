@@ -71,3 +71,17 @@ export async function findGapCauses<T extends ScoreLog>(
   }
   return causes.sort((a, b) => b.loss - a.loss).slice(0, MAX_CAUSES);
 }
+
+/**
+ * 原因の曲が見つからないときに出す、単曲BPIの低い曲。実力より低いスコアは潜在スキルの推定を下げるので、伸ばすと推定値が上がりやすい。
+ *
+ * @param logs - 集計対象のスコア（古い順）
+ * @returns 曲ごとの今のスコアのうち、BPIの低い順
+ */
+export function lowestBpiLogs<T extends ScoreLog>(logs: T[]): (T & { bpi: number })[] {
+  const current = new Map(logs.map((l) => [l.songId, l]));
+  return [...current.values()]
+    .filter((l): l is T & { bpi: number } => l.songId !== null && l.bpi !== null)
+    .sort((a, b) => a.bpi - b.bpi)
+    .slice(0, MAX_CAUSES);
+}

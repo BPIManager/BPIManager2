@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import CardLeadSkeleton from "@/components/ui/complex/layout/card-lead/card-lead-skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -20,61 +21,57 @@ const BpiBoxStatsSkeleton = () => {
   );
 
   return (
-    <Box asChild h={{ base: 90, lg: 110 }}>
-      <DashCard gap={6}>
-        <Box asChild h={4} w={45}>
+    <DashCard gap={3}>
+      <CardLeadSkeleton />
+
+      <Flex
+        position="relative"
+        h={{ base: 40, lg: 65 }}
+        w="full"
+        align="end"
+        justify="between"
+        padX="sm"
+      >
+        {bars.map((bar, i) => (
+          <Flex
+            key={i}
+            flex={1}
+            direction="col"
+            align="center"
+            justify="end"
+            gap={0.5}
+          >
+            <Box asChild w={2}>
+              <Skeleton shape="bar" style={{ height: `${bar.h1}%` }} />
+            </Box>
+            <Box asChild w={2}>
+              <Skeleton shape="bar" style={{ height: `${bar.h2}%` }} />
+            </Box>
+            <Box asChild w={2}>
+              <Skeleton shape="bar" style={{ height: `${bar.h3}%` }} />
+            </Box>
+          </Flex>
+        ))}
+      </Flex>
+
+      <Flex justify="between" padX="2xl">
+        <Box asChild h={2.5} w={10}>
           <Skeleton />
         </Box>
-
-        <Flex
-          position="relative"
-          h={{ base: 40, lg: 65 }}
-          w="full"
-          align="end"
-          justify="between"
-          padX="sm"
-        >
-          {bars.map((bar, i) => (
-            <Flex
-              key={i}
-              flex={1}
-              direction="col"
-              align="center"
-              justify="end"
-              gap={0.5}
-            >
-              <Box asChild w={2}>
-                <Skeleton shape="bar" style={{ height: `${bar.h1}%` }} />
-              </Box>
-              <Box asChild w={2}>
-                <Skeleton shape="bar" style={{ height: `${bar.h2}%` }} />
-              </Box>
-              <Box asChild w={2}>
-                <Skeleton shape="bar" style={{ height: `${bar.h3}%` }} />
-              </Box>
-            </Flex>
-          ))}
-        </Flex>
-
-        <Flex justify="between" padX="2xl">
-          <Box asChild h={2.5} w={10}>
-            <Skeleton />
-          </Box>
-          <Box asChild h={2.5} w={10}>
-            <Skeleton />
-          </Box>
-          <Box asChild h={2.5} w={10}>
-            <Skeleton />
-          </Box>
-        </Flex>
-
-        <Box padX="sm">
-          <Box asChild h={7.5} w="full">
-            <Skeleton />
-          </Box>
+        <Box asChild h={2.5} w={10}>
+          <Skeleton />
         </Box>
-      </DashCard>
-    </Box>
+        <Box asChild h={2.5} w={10}>
+          <Skeleton />
+        </Box>
+      </Flex>
+
+      <Box padX="sm">
+        <Box asChild h={7.5} w="full">
+          <Skeleton />
+        </Box>
+      </Box>
+    </DashCard>
   );
 };
 

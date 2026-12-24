@@ -114,13 +114,13 @@ const AAATableContent = ({
   }, [groupedData, goal, showAbove, showBelow, maxDiffFilter, radarCategories]);
 
   const achieved = useMemo(() => {
-    const items = Object.values(groupedData).flat();
+    const items = Object.values(filteredGroupedData).flat();
     return {
       total: items.length,
       done: items.filter((i) => isGoalAchieved(i, goal)).length,
       ranks: rankBreakdown(items, goal),
     };
-  }, [groupedData, goal]);
+  }, [filteredGroupedData, goal]);
 
   if (isError) {
     return <FetchErrorState error={isError} />;

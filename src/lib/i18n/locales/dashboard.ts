@@ -310,11 +310,11 @@ export const dashboardTranslations = {
     "zh-TW": "推測為原因的樂曲",
     ko: "원인으로 추정되는 곡",
   },
-  "dashboard.currentBpi.ratchetHistory.gapNoCause": {
-    ja: "原因と想定される曲は見つかりませんでした",
-    en: "No likely cause was found among your songs",
-    "zh-TW": "找不到推測為原因的樂曲",
-    ko: "원인으로 추정되는 곡을 찾지 못했습니다",
+  "dashboard.currentBpi.ratchetHistory.gapSuggestions": {
+    ja: "BPIの低い曲",
+    en: "Your lowest BPI songs",
+    "zh-TW": "BPI 偏低的樂曲",
+    ko: "BPI가 낮은 곡",
   },
   "dashboard.currentBpi.ratchetHistory.atBest": {
     ja: "ベストと同じ",

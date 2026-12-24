@@ -112,7 +112,10 @@ export const RatchetHistoryDialog = ({
         ))}
 
       {metric === "bpi" && gap >= 0.005 && (
-        <GapAlert causes={data?.[data.length - 1]?.gapCauses ?? []} />
+        <GapAlert
+          causes={data?.[data.length - 1]?.gapCauses ?? []}
+          suggestions={data?.[data.length - 1]?.gapSuggestions ?? []}
+        />
       )}
 
       <Flex direction="col" gap={2}>
