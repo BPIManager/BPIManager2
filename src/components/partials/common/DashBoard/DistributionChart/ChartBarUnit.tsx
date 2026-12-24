@@ -95,7 +95,7 @@ const ChartBarUnit = ({
       <TooltipTrigger asChild>
         <Flex
           ref={maxRef}
-          h={45}
+          h={hasRival ? 45 : 37}
           cursor="default"
           direction="col"
           align="stretch"
@@ -112,10 +112,10 @@ const ChartBarUnit = ({
             if (action) onOpenChange(true);
           }}
         >
-          <Box position="relative" h={37.5} w="full">
+          <Box position="relative" h={hasRival ? 37.5 : 31} w="full">
             <Flex
               position="absolute"
-              bottom={6.25}
+              bottom={hasRival ? 6.25 : 0}
               left={0}
               right={0}
               h={25}
@@ -195,7 +195,7 @@ const ChartBarUnit = ({
           </Box>
 
           <Swatch paint="track" shape="square" h="px" w="full" />
-          <Flex h={7.5} align="center" justify="center">
+          <Flex h={hasRival ? 7.5 : 6} align="center" justify="center">
             {showLabel && (
               <Text whitespace="nowrap" textStyle="label" tone="muted">
                 {axisLabel ?? label}

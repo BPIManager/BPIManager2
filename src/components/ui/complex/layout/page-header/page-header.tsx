@@ -7,6 +7,8 @@ interface PageHeaderProps {
   description?: string;
   icon?: LucideIcon;
   rightElement?: React.ReactNode;
+  /** スマホでも rightElement を見出しと同じ行に置く（短いボタン 1 つのとき） */
+  inlineAction?: boolean;
 }
 
 export const PageHeader = ({
@@ -14,9 +16,17 @@ export const PageHeader = ({
   description,
   icon: Icon,
   rightElement,
+  inlineAction = false,
 }: PageHeaderProps) => (
   <header className="mb-2 border-b border-bpim-border bg-bpim-bg">
-    <div className="mx-auto flex w-full max-w-480 flex-col items-start justify-between gap-3 px-3 pt-6 pb-4 sm:flex-row sm:items-end md:px-8 md:pt-8 md:pb-5 lg:px-16">
+    <div
+      className={cn(
+        "mx-auto flex w-full max-w-480 justify-between gap-3 px-3 sm:flex-row sm:items-end md:px-8 md:pt-8 md:pb-5 lg:px-16",
+        inlineAction
+          ? "flex-row items-center pt-4 pb-3"
+          : "flex-col items-start pt-6 pb-4",
+      )}
+    >
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-center gap-2">
           {Icon && (

@@ -275,14 +275,13 @@ const RadarSectionChart = ({
     return [Math.floor(min - padding), Math.ceil(max + padding)];
   }, [chartData, rivalOnly, domainOverride]);
 
-  const chartHeight = isMini ? miniHeight : 330;
-
   return (
     <Box
       position="relative"
       w="full"
       overflow="visible"
-      style={{ height: chartHeight }}
+      h={isMini ? undefined : { base: 60, md: 82.5 }}
+      style={isMini ? { height: miniHeight } : undefined}
     >
       <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
       <ResponsiveContainer width="100%" height="100%">

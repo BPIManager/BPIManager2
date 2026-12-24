@@ -219,6 +219,8 @@ interface UnifiedBpiHistoryChartProps {
   myData?: BpiHistoryItem[];
   rivalData?: BpiHistoryItem[];
   isLoading: boolean;
+  /** 期間や絞り込みを変えた直後で、前の条件の値を出している */
+  isStale?: boolean;
   myName?: string;
   rivalName?: string;
   groupBy: StatsGroupBy;
@@ -231,6 +233,7 @@ const TotalBpiHistoryChart = ({
   myData,
   rivalData,
   isLoading,
+  isStale = false,
   myName,
   rivalName,
   groupBy,
@@ -316,8 +319,8 @@ const TotalBpiHistoryChart = ({
   };
 
   return (
-    <Flex asChild h={105} direction="col">
-      <DashCard gap={4}>
+    <Flex asChild h={{ base: 80, lg: 105 }} direction="col">
+      <DashCard gap={4} stale={isStale}>
         <Box asChild shrink={0} align="start">
           <CardHeader
             title={TITLE_MAP[groupBy]}

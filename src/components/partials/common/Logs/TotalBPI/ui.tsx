@@ -1,6 +1,8 @@
 import { BpiCalculator } from "@/lib/bpi";
 import { ChevronRight } from "lucide-react";
 import Delta, { DeltaFill } from "@/components/ui/complex/data/delta/delta";
+import Shine from "@/components/ui/complex/media/shine/shine";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { LordiconAnimation } from "@/components/ui/lordicon-animation";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -28,76 +30,80 @@ const BatchTotalBpiCard = ({
   const bpiIconToken =
     bpiDiff > 0 ? "primary" : bpiDiff < 0 ? "danger" : "text-muted";
 
+  const isRecord = pagination.prev?.totalBpi !== undefined && bpiDiff > 0;
+
   return (
-    <DashCard padding="lg">
-      <Flex
-        direction={{ base: "col", md: "row" }}
-        gap={{ base: 4, md: 8 }}
-        align={{ md: "center" }}
-      >
-        <Flex w={{ base: "full", md: "auto" }} align="center" gap={4}>
-          <DeltaFill value={bpiDiff} up="primary">
-            <LordiconAnimation
-              src="/lottie/trending-up.json"
-              trigger="once"
-              colorToken={bpiIconToken}
-            />
-          </DeltaFill>
-        </Flex>
+    <Shine active={isRecord}>
+      <DashCard padding="lg">
+        <Flex
+          direction={{ base: "col", md: "row" }}
+          gap={{ base: 4, md: 8 }}
+          align={{ md: "center" }}
+        >
+          <Box display={{ base: "hidden", md: "block" }}>
+            <DeltaFill value={bpiDiff} up="primary">
+              <LordiconAnimation
+                src="/lottie/trending-up.json"
+                trigger="once"
+                colorToken={bpiIconToken}
+              />
+            </DeltaFill>
+          </Box>
 
-        <Flex flex={1} direction="col" align="start" gap={1} w="full">
-          <Text textStyle="label" tone="muted">
-            {t("logs.totalBpi.cardLabel")}
-          </Text>
-          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-            <Text textStyle="title" numeric tone="muted">
-              {prevBpi.toFixed(2)}
+          <Flex flex={1} direction="col" align="start" gap={1} w="full">
+            <Text textStyle="label" tone="muted">
+              {t("logs.totalBpi.cardLabel")}
             </Text>
-            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
-            <Text textStyle="hero" numeric tone="default">
-              {currentBpi.toFixed(2)}
-            </Text>
-            <Delta
-              value={bpiDiff}
-              digits={2}
-              up="primary"
-              variant="pill"
-              size="md"
-            />
-          </Flex>
-        </Flex>
-
-        <Flex flex={1} direction="col" align="start" gap={1} w="full">
-          <Text textStyle="label" tone="muted">
-            {t("logs.estimatedRank.label")}
-          </Text>
-          <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
-            <Box textStyle="display" numeric tone="muted">
-              {prevRank.toLocaleString()}
-              <Text ml={0.5} textStyle="caption">
-                {t("logs.rank.rankUnit")}
+            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+              <Text textStyle="title" numeric tone="muted">
+                {prevBpi.toFixed(2)}
               </Text>
-            </Box>
-            <Box as={ChevronRight} h={3} w={3} tone="subtle" />
-            <Box textStyle="display" numeric tone="warning">
-              {currentRank.toLocaleString()}
-              <Text ml={0.5} textStyle="body">
-                {t("logs.rank.rankUnit")}
+              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+              <Text textStyle="hero" numeric tone="default">
+                <RollingNumber value={currentBpi.toFixed(2)} />
               </Text>
-            </Box>
-            {rankDiff !== 0 && (
               <Delta
-                value={rankDiff}
-                abs
-                up="warning"
-                downTone={false}
+                value={bpiDiff}
+                digits={2}
+                up="primary"
+                variant="pill"
                 size="md"
               />
-            )}
+            </Flex>
+          </Flex>
+
+          <Flex flex={1} direction="col" align="start" gap={1} w="full">
+            <Text textStyle="label" tone="muted">
+              {t("logs.estimatedRank.label")}
+            </Text>
+            <Flex wrap="wrap" align="baseline" gap={{ base: 2, md: 3 }}>
+              <Box textStyle="display" numeric tone="muted">
+                {prevRank.toLocaleString()}
+                <Text ml={0.5} textStyle="caption">
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Box>
+              <Box as={ChevronRight} h={3} w={3} tone="subtle" />
+              <Box textStyle="display" numeric tone="warning">
+                <RollingNumber value={currentRank.toLocaleString()} />
+                <Text ml={0.5} textStyle="body">
+                  {t("logs.rank.rankUnit")}
+                </Text>
+              </Box>
+              {rankDiff !== 0 && (
+                <Delta
+                  value={rankDiff}
+                  abs
+                  up="warning"
+                  downTone={false}
+                  size="md"
+                />
+              )}
+            </Flex>
           </Flex>
         </Flex>
-      </Flex>
-    </DashCard>
+      </DashCard>
+    </Shine>
   );
 };
 

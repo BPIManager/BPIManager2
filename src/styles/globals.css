@@ -634,6 +634,12 @@
   --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
 
+  /* 少し行き過ぎて戻るばね。値は src/lib/motion の SPRING_EASING と同じ式 */
+  --ease-spring: linear(
+    0, 0.137, 0.4, 0.653, 0.841, 0.957, 1.016, 1.037, 1.037, 1.028, 1.017,
+    1.009, 1.003, 1, 0.999, 0.999, 1
+  );
+
   --color-bpim-bg: hsl(var(--bpim-bg));
   --color-bpim-surface: hsl(var(--bpim-surface));
   --color-bpim-surface-2: hsl(var(--bpim-surface-2));
@@ -763,6 +769,31 @@ body {
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes bpimRollIn {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bpimRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes bpimReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes bpimShine {
+  to {
+    transform: translateX(200%);
   }
 }
 

@@ -29,12 +29,12 @@ export default function StackedBar({
   const last = segments[segments.length - 1];
   return (
     <div className="relative h-5 w-full overflow-hidden rounded-sm bg-bpim-overlay">
-      <div className="flex h-full w-full">
+      <div className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none">
         {segments.map((s, i) => (
           <div
             key={i}
             className={cn(
-              "flex h-full items-center justify-center transition-[width] duration-1000 ease-out",
+              "flex h-full items-center justify-center",
               TONE[s.tone].fill,
             )}
             style={{ width: `${pct[i]}%` }}

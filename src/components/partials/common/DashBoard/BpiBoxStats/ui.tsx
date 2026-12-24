@@ -185,7 +185,7 @@ const BpiBoxStatsChart = ({
   if (!data || chartData.length === 0) return null;
 
   return (
-    <Flex asChild h={105} direction="col">
+    <Flex asChild h={{ base: 80, lg: 105 }} direction="col">
       <DashCard gap={4}>
         <Box asChild align="start">
           <CardHeader

@@ -22,6 +22,7 @@ import { AreaRankBadge } from "@/components/ui/area-rank-badge";
 import CurrentBpiSkeleton from "./skeleton";
 import CalendarPicker from "./calendar";
 import RatchetHistoryDialog from "../Dialogs/RatchetHistory";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
@@ -44,6 +45,8 @@ interface CurrentBpiCardProps {
   activeDates: string[];
   isActiveDatesLoading: boolean;
   isLoading: boolean;
+  /** 絞り込みを変えた直後で、前の条件の値を出している */
+  isStale: boolean;
   selectedDate: string | null;
   onDateSelect: (date: string | null) => void;
   historicalComparison: HistoricalComparisonData;
@@ -88,7 +91,9 @@ const HistoricalComparison = ({
           padding="sm"
           selected={!!selectedDate}
           align="center"
-          gap={3}
+          wrap="wrap"
+          gapX={3}
+          gapY={1}
         >
           <Flex align="center" gap={2} shrink={0}>
             <Box as={HistoryIcon} size={3} tone="muted" />
@@ -96,7 +101,7 @@ const HistoricalComparison = ({
               {dayjs(effectiveDate).format("YYYY-MM-DD")}
             </Text>
           </Flex>
-          <Flex align="center" gap={3} flex={1}>
+          <Flex align="center" gap={3}>
             {comparison.isLoading ? (
               <Box asChild h={4} w={24}>
                 <Skeleton />
@@ -168,6 +173,7 @@ const CurrentBpiCard = ({
   activeDates,
   isActiveDatesLoading,
   isLoading,
+  isStale,
   selectedDate,
   onDateSelect,
   historicalComparison,
@@ -201,9 +207,9 @@ const CurrentBpiCard = ({
   if (isLoading) return <CurrentBpiSkeleton />;
 
   return (
-    <DashCard gap={4} selected={!!selectedDate}>
+    <DashCard gap={4} selected={!!selectedDate} stale={isStale}>
       <Flex align="start" justify="between">
-        <Text textStyle="heading" tone="muted">
+        <Text textStyle="heading" tone="default">
           {tFormat("dashboard.currentBpi.label", { scope: scopeLabel })}
         </Text>
 
@@ -268,9 +274,15 @@ const CurrentBpiCard = ({
       </Flex>
 
       {/* 総合BPIの数字の上端と下端を、右の列の見出しと値にそろえる */}
-      <Flex direction="row" align="center" gap={{ base: 3, md: 4 }}>
+      <Flex
+        direction="row"
+        wrap="wrap"
+        align="center"
+        gapX={{ base: 3, md: 4 }}
+        gapY={2}
+      >
         <Text textStyle="heroLg" numeric tone="default">
-          {bpi.toFixed(2)}
+          <RollingNumber value={bpi.toFixed(2)} />
         </Text>
         <Flex direction="col">
           <Text textStyle="label" tone="muted">
@@ -284,7 +296,9 @@ const CurrentBpiCard = ({
             whitespace="nowrap"
             tone="default"
           >
-            ~{rank.toLocaleString()}
+            <span>
+              ~<RollingNumber value={rank.toLocaleString()} />
+            </span>
             <Text textStyle="lead" tone="muted">
               {t("dashboard.currentBpi.rankUnit")}
             </Text>

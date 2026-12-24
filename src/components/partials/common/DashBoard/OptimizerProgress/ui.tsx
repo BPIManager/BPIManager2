@@ -122,7 +122,7 @@ const OptimizerProgressEmpty = () => {
   const { t } = useTranslation();
   return (
     <DashCard>
-      <Text textStyle="heading" tone="muted">
+      <Text textStyle="heading" tone="default">
         {t("dashboard.optimizerProgress.title")}
       </Text>
       <Flex direction="col" align="center" gap={3} padY="xl" textAlign="center">
@@ -183,7 +183,7 @@ const OptimizerProgressCard = ({
   return (
     <DashCard gap={4}>
       <Flex align="center" justify="between" gap={2}>
-        <Text textStyle="heading" tone="muted">
+        <Text textStyle="heading" tone="default">
           {t("dashboard.optimizerProgress.title")}
         </Text>
         <Flex align="center" gap={1}>

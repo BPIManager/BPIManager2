@@ -9,3 +9,13 @@
 - durationは`duration-200`をデフォルトとする。shadcn/uiのオーバーレイ系プリミティブ（dialog/sheet/select/popover/dropdown/combobox）は`duration-100`に揃えられているため、それらに合わせて触る場合は`duration-100`のままにする。データに応じて伸縮する演出のみ`duration-500`以上を使ってよい
 - `transform`・`animate-*`を使う動きには、`motion-reduce:`の代替（動きを止める・opacityのみにする）か`motion-safe:`を付ける。動きがなくても内容が読める（初期状態で表示されている）ようにする
 - 1要素に対するホバーの合図は1種類にする。カードを全て`hover:scale-*`で拡大させる、といった多用はしない
+
+## ばねの動き
+
+データが変わったことを伝える動きは、少し行き過ぎて戻るばね（650ms）に揃える。CSS では `ease-spring`（`var(--ease-spring)`）、JS では `src/lib/motion` の `animateSpring` を使う。動きを減らす設定のときは `animateSpring` が何もしない。CSS では `motion-reduce:` を付ける。
+
+- 並んだ要素は 45ms ずつ遅らせる。遅れは 8 個分までにして、下の要素を長く待たせない
+- 値やグラフは「前の値から」動かす。絞り込みを変えて取り直す間は `useHeldData` で前の値を持ち、`DashCard` の `stale` で薄くして、まだ前の条件の値だと分かるようにする。読み込み中の骨組みに戻すのは最初の 1 回だけ
+- 使う部品: 主役の数値は `RollingNumber`、選択中の背景は `SegmentedControl`（自動で滑る）、棒は `GrowBar`、カードの登場は `RiseIn`
+- `Shine`（光が横切る）は、総合BPIの記録更新のような特別なときだけに使う。普段の表示や押した合図には使わない
+- 画像に写す要素（`useShareResult`）の中で transform を使って値を見せる部品には `data-capture-no-anim="keep"` を付け、写す間は動きだけを止める

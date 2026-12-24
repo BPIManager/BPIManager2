@@ -63,34 +63,30 @@ const StatHeader = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Flex direction="col" justify="between">
-      <Flex align="end" justify="between">
-        <Flex direction="col" gap={1}>
-          <Text as="h4" textStyle="label" tone="subtle">
-            {title}
-          </Text>
-          <Flex align="baseline" gap={2}>
-            <Text as="p" textStyle="display" className={textColorClass}>
-              {fmt(latestCount)}
-            </Text>
-            <Text
-              as="p"
-              textStyle="caption"
-              dim="medium"
-              className={textColorClass}
-            >
-              #{rank}
-            </Text>
-          </Flex>
-        </Flex>
-        <Box textAlign="right">
-          <Text as="p" textStyle="caption" tone="subtle">
-            {t("dashboard.iidxTower.periodTotal")}
-          </Text>
-          <Text as="p" textStyle="heading" tone="default">
-            {fmt(totalCount)}
-          </Text>
-        </Box>
+    <Flex direction="col" gap={1} minW={0}>
+      <Text as="h4" textStyle="label" tone="muted">
+        {title}
+      </Text>
+      <Flex align="baseline" gap={2}>
+        <Text as="p" textStyle="display" className={textColorClass}>
+          {fmt(latestCount)}
+        </Text>
+        <Text
+          as="p"
+          textStyle="caption"
+          dim="medium"
+          className={textColorClass}
+        >
+          #{rank}
+        </Text>
+      </Flex>
+      <Flex align="baseline" gap={1} whitespace="nowrap">
+        <Text textStyle="caption" tone="muted">
+          {t("dashboard.iidxTower.periodTotal")}
+        </Text>
+        <Text textStyle="bodyStrong" tone="default">
+          {fmt(totalCount)}
+        </Text>
       </Flex>
     </Flex>
   );
@@ -268,7 +264,7 @@ const IidxTowerCard = ({
       </Grid>
 
       {chartData.length > 0 && (
-        <Box h={48}>
+        <Box h={{ base: 40, lg: 48 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
@@ -466,7 +462,7 @@ const IidxTowerCard = ({
       )}
 
       {showImportAlert && (
-        <Flex gap={2}>
+        <Flex gap={2} wrap="wrap">
           <Box asChild flex={1}>
             <Button variant="secondary" asChild>
               <Link

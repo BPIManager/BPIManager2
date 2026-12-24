@@ -149,9 +149,9 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
   }, [calendarDays]);
 
   return (
-    <DashCard gap={4}>
+    <DashCard gap={3}>
       <Flex align="center" justify="between">
-        <Text as="p" textStyle="heading" tone="muted">
+        <Text as="p" textStyle="heading" tone="default">
           {t("dashboard.activity.title")}
         </Text>
         <Box asChild h={6} textStyle="caption">

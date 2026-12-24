@@ -5,13 +5,14 @@ const PADDING = {
   none: "p-0",
   sm: "p-3",
   md: "p-4",
-  default: "p-5",
+  default: "p-4 sm:p-5",
   lg: "p-4 md:p-6",
   xl: "p-6 md:p-8",
 } as const;
 
 const VARIANT = {
-  default: "border border-bpim-border bg-bpim-surface",
+  default:
+    "border border-bpim-border bg-bpim-surface inset-shadow-[0_1px_0_hsl(var(--bpim-text)/0.05)]",
   /** 追加・作成を促す空の枠 */
   dashed:
     "border-2 border-dashed border-bpim-primary/30 bg-bpim-primary/5 transition-colors hover:border-bpim-primary/50",
@@ -33,13 +34,15 @@ export interface DashCardProps extends HTMLAttributes<HTMLElement> {
   ref?: Ref<HTMLElement>;
   /** 見出しを持つまとまりは section にする */
   as?: "div" | "section";
-  /** 内側の余白。既定は p-5、lg・xl は画面幅で広がる */
+  /** 内側の余白。既定・lg・xl は画面幅で広がる */
   padding?: keyof typeof PADDING;
   variant?: keyof typeof VARIANT;
   /** 中身を縦に積むときの間隔 */
   gap?: keyof typeof GAP;
   /** 選んでいる状態（標準の選択中の枠） */
   selected?: boolean;
+  /** 新しい条件の値を待つ間、前の値を薄く見せる */
+  stale?: boolean;
   /** 読み込み中に点滅させる */
   pulse?: boolean;
   className?: string;
@@ -56,6 +59,7 @@ export default function DashCard({
   variant = "default",
   gap,
   selected,
+  stale,
   pulse,
   className,
   ref,
@@ -65,6 +69,7 @@ export default function DashCard({
     <Tag
       // div と section のどちらでも同じ ref を受ける
       ref={ref as Ref<HTMLDivElement>}
+      aria-busy={stale || undefined}
       className={cn(
         "w-full rounded-xl",
         VARIANT[variant],
@@ -72,6 +77,8 @@ export default function DashCard({
         gap !== undefined && GAP[gap],
         selected &&
           "border-bpim-primary bg-bpim-primary/5 shadow-sm shadow-bpim-primary/20",
+        stale !== undefined && "transition-opacity duration-200",
+        stale && "opacity-60",
         pulse && "animate-pulse",
         className,
       )}

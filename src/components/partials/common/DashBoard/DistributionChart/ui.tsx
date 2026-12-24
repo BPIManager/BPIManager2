@@ -16,15 +16,6 @@ import DistributionPie from "./DistributionPie";
 import HistogramStepControl, { type StepControl } from "./HistogramStepControl";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
-const animationStyles = `
-  @keyframes bounceGrow {
-    0%   { transform: scaleY(0); }
-    60%  { transform: scaleY(1.1); }
-    80%  { transform: scaleY(0.95); }
-    100% { transform: scaleY(1); }
-  }
-`;
-
 interface DisplayModeControl {
   mode: RankDisplayMode;
   onModeChange: (mode: RankDisplayMode) => void;
@@ -39,6 +30,8 @@ interface DistributionChartProps {
   title: string;
   myData: ChartData[];
   isLoading: boolean;
+  /** 絞り込みを変えた直後で、前の条件の値を出している */
+  isStale?: boolean;
   getColor: (label: string) => string;
   myName?: string;
   skeletonCount?: number;
@@ -59,6 +52,7 @@ const DistributionChart = ({
   title,
   myData,
   isLoading,
+  isStale = false,
   getColor,
   myName,
   skeletonCount = 10,
@@ -113,9 +107,7 @@ const DistributionChart = ({
         : "bpi";
 
   return (
-    <DashCard gap={6}>
-      <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
-
+    <DashCard gap={4} stale={isStale}>
       <CardHeader
         title={title}
         actions={

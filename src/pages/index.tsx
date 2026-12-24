@@ -38,6 +38,7 @@ import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import RiseIn from "@/components/ui/complex/media/rise-in/rise-in";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 function WidgetRenderer({
@@ -135,6 +136,7 @@ export default function DashboardPage() {
         <PageHeader
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
+          inlineAction
           rightElement={
             <Flex asChild align="center" gap={1.5} tone="muted">
               <Button
@@ -150,7 +152,7 @@ export default function DashboardPage() {
         />
 
         <PageContainer>
-          <Flex direction="col" gap={6}>
+          <Flex direction="col" gap={{ base: 3, lg: 6 }}>
             <MonthlyReviewNotice />
             <BpiChangeNotice />
             <DashBoardFilter withCompare />
@@ -163,19 +165,20 @@ export default function DashboardPage() {
                 "2xl": hasSidebar ? 3 : undefined,
               }}
               align="start"
-              gap={6}
+              gap={{ base: 3, lg: 6 }}
             >
               <Flex
                 direction="col"
-                gap={4}
+                gap={{ base: 3, lg: 4 }}
                 colSpan={{ "2xl": hasSidebar ? 2 : undefined }}
               >
                 <Grid
-                  gap={4}
+                  gap={{ base: 3, lg: 4 }}
                   cols={{ base: 1, sm: config.mainCols === 2 ? 2 : undefined }}
                 >
-                  {visibleMainWidgets.map((widget) => (
+                  {visibleMainWidgets.map((widget, i) => (
                     <Box
+                      asChild
                       key={widget.id}
                       colSpan={{
                         sm:
@@ -184,10 +187,9 @@ export default function DashboardPage() {
                             : undefined,
                       }}
                     >
-                      <WidgetRenderer
-                        id={widget.id}
-                        userId={fbUser.uid}
-                      />
+                      <RiseIn index={i}>
+                        <WidgetRenderer id={widget.id} userId={fbUser.uid} />
+                      </RiseIn>
                     </Box>
                   ))}
                 </Grid>
@@ -197,17 +199,15 @@ export default function DashboardPage() {
                 <Flex
                   as="aside"
                   direction="col"
-                  gap={6}
+                  gap={{ base: 3, lg: 6 }}
                   position={{ lg: "sticky" }}
                   top={{ lg: 24 }}
                   h={{ lg: "fit" }}
                 >
-                  {visibleSidebarWidgets.map((widget) => (
-                    <WidgetRenderer
-                      key={widget.id}
-                      id={widget.id}
-                      userId={fbUser.uid}
-                    />
+                  {visibleSidebarWidgets.map((widget, i) => (
+                    <RiseIn key={widget.id} index={i}>
+                      <WidgetRenderer id={widget.id} userId={fbUser.uid} />
+                    </RiseIn>
                   ))}
                 </Flex>
               )}

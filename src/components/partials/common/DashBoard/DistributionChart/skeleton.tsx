@@ -16,7 +16,7 @@ const DistributionChartSkeleton = ({
   const heights = ["20%", "45%", "30%", "65%", "80%", "75%", "90%"];
 
   return (
-    <DashCard gap={6}>
+    <DashCard gap={4}>
       <Flex align="center" justify="between">
         <Box asChild h={4} w={35}>
           <Skeleton />
@@ -32,7 +32,7 @@ const DistributionChartSkeleton = ({
         {[...Array(count)].map((_, i) => (
           <Flex
             key={i}
-            h={45}
+            h={37}
             minW={0}
             maxW={15}
             flex={1}
@@ -43,13 +43,12 @@ const DistributionChartSkeleton = ({
             <Flex
               gap={1}
               position="relative"
-              h={37.5}
+              h={31}
               w="full"
               direction="col"
               align="center"
               justify="end"
               padX="xs"
-              padB="2xl"
             >
               <Box asChild h={2.5} w="[80%]">
                 <Skeleton />
@@ -61,7 +60,7 @@ const DistributionChartSkeleton = ({
 
             <Swatch paint="track" shape="square" h="px" w="full" />
 
-            <Flex h={7.5} align="center" justify="center">
+            <Flex h={6} align="center" justify="center">
               <Box asChild h={2.5} w="[70%]">
                 <Skeleton />
               </Box>
