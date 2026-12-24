@@ -11,7 +11,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
-import { cn } from "@/lib/utils";
 import { ArrowUpDown, ChevronUp, ChevronDown } from "lucide-react";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { RANK_THRESHOLDS } from "@/constants/theme/rankThreshold";
@@ -32,12 +31,20 @@ export const getRankInfo = (rate: number) => {
   return rank || RANK_THRESHOLDS[RANK_THRESHOLDS.length - 1];
 };
 
-const getBpiColor = (bpi: number): { bg: string; text: string } => {
-  if (bpi >= 100) return { bg: "bg-orange-500", text: "text-slate-950" };
-  if (bpi >= 50) return { bg: "bg-yellow-400", text: "text-black" };
-  if (bpi >= 20) return { bg: "bg-green-400", text: "text-slate-900" };
-  if (bpi >= 0) return { bg: "bg-bpim-primary", text: "text-slate-900" };
-  return { bg: "bg-slate-600", text: "text-bpim-text" };
+/** DJ RANK ごとのマスの地色。数字の読みやすさを保つため薄く敷く */
+const RANK_TINT: Partial<Record<string, string>> = {
+  "MAX-": "rgb(249 115 22 / 0.35)",
+  AAA: "rgb(250 204 21 / 0.25)",
+  AA: "rgb(74 222 128 / 0.16)",
+  A: "rgb(59 130 246 / 0.16)",
+};
+
+const getBpiTint = (bpi: number): string | undefined => {
+  if (bpi >= 100) return RANK_TINT["MAX-"];
+  if (bpi >= 50) return RANK_TINT.AAA;
+  if (bpi >= 20) return RANK_TINT.AA;
+  if (bpi >= 0) return RANK_TINT.A;
+  return undefined;
 };
 
 const SortIcon = ({
@@ -67,7 +74,7 @@ const ArenaRow = memo(function ArenaRow({
 }) {
   return (
     <TableRow>
-      <Box asChild minW={50} maxW={62.5}>
+      <Box asChild minW={36} maxW={50}>
         <TableCell sticky>
           <Flex direction="col" gap={0.5}>
             <Text truncate textStyle="bodyStrong" tone="default">
@@ -99,11 +106,10 @@ const ArenaRow = memo(function ArenaRow({
               </Box>
             );
           }
-          const { bg, text } = getBpiColor(bpi);
           return (
             <Box asChild key={rankName} textAlign="center">
-              <TableCell className={cn(bg, text)}>
-                <Text textStyle="bodyStrong" numeric>
+              <TableCell style={{ backgroundColor: getBpiTint(bpi) }}>
+                <Text textStyle="heading" numeric tone="default">
                   {bpi.toFixed(1)}
                 </Text>
               </TableCell>
@@ -111,26 +117,29 @@ const ArenaRow = memo(function ArenaRow({
           );
         }
 
-        const rankInfo = getRankInfo(stats.rate);
         return (
           <Box asChild key={rankName} textAlign="center">
-            <TableCell className={cn(rankInfo.bg, rankInfo.text)}>
+            <TableCell
+              style={{
+                backgroundColor: RANK_TINT[getRankInfo(stats.rate).label],
+              }}
+            >
               <Flex direction="col" align="center" gap={0}>
                 {displayMetric === "exScore" ? (
                   <>
-                    <Text textStyle="bodyStrong" numeric>
+                    <Text textStyle="heading" numeric tone="default">
                       {Math.round(stats.avgExScore)}
                     </Text>
-                    <Text textStyle="label" numeric dim="medium">
+                    <Text textStyle="label" numeric tone="muted">
                       {stats.rate.toFixed(1)}%
                     </Text>
                   </>
                 ) : (
                   <>
-                    <Text textStyle="bodyStrong" numeric>
+                    <Text textStyle="heading" numeric tone="default">
                       {stats.rate.toFixed(1)}%
                     </Text>
-                    <Text textStyle="label" numeric dim="medium">
+                    <Text textStyle="label" numeric tone="muted">
                       {Math.round(stats.avgExScore)}
                     </Text>
                   </>
@@ -206,7 +215,7 @@ const ArenaAverageTable = ({
 
   return (
     <Flex w="full" direction="col" gap={4}>
-      <Surface variant="floating" position="relative" overflow="hidden">
+      <Surface variant="plain" position="relative" overflow="hidden">
         <Box overflowX="auto">
           <Table>
             <TableHeader sticky>
@@ -223,7 +232,7 @@ const ArenaAverageTable = ({
                 </TableHead>
 
                 {A_RANKS.map((rank) => (
-                  <Box asChild key={rank} minW={21.25} textAlign="center">
+                  <Box asChild key={rank} minW={16} textAlign="center">
                     <TableHead sortable onClick={() => handleSort(rank)}>
                       <Flex direction="col" align="center" justify="center">
                         <span>{rank}</span>

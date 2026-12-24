@@ -14,6 +14,7 @@ import AaaTile, {
   type AaaTileStep,
 } from "@/components/ui/complex/iidx/aaa-tile/aaa-tile";
 import Box from "@/components/ui/complex/layout/box/box";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 const AAAGridItem = ({
   item,
@@ -24,6 +25,7 @@ const AAAGridItem = ({
   goal: GoalType;
   cardDisplay: CardDisplay;
 }) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const target =
@@ -45,6 +47,12 @@ const AAAGridItem = ({
     if (bpiGap <= 10) return "ahead";
     return "wellAhead";
   })();
+  const signed = (v: number, digits: number) =>
+    `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
+  const gapText = (() => {
+    if (item.user.exScore <= 0) return "-";
+    return cardDisplay === "bpi" ? signed(bpiGap, 2) : signed(target.diff, 0);
+  })();
   const diffChar = item.difficulty.slice(0, 1).toUpperCase();
 
   return (
@@ -60,13 +68,14 @@ const AAAGridItem = ({
             active={open}
             title={item.title}
             difficulty={diffChar}
+            gap={gapText}
             target={{
-              label: "Target",
+              label: t("aaa.filter.goal"),
               value:
                 cardDisplay === "bpi" ? targetBpi.toFixed(2) : target.exScore,
             }}
             mine={{
-              label: cardDisplay === "bpi" ? "My BPI" : "My EX",
+              label: t("common.you"),
               value:
                 item.user.exScore > 0
                   ? cardDisplay === "bpi"

@@ -10,7 +10,6 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import { useTranslation } from "@/hooks/common/useTranslation";
 
 /** eBPI と差の列は幅を決めておき、行をまたいで数値の桁をそろえる */
 const ROW_TEMPLATE = {
@@ -85,14 +84,14 @@ export function CompareRow({
     <li>
       <Surface
         asChild
-        variant="ghost"
+        variant="plain"
         interactive
         display="grid"
         template={ROW_TEMPLATE}
         align="center"
         gapX={4}
         gapY={1}
-        padX="lg"
+        padX="md"
         padY="md"
       >
         <Link href={href}>
@@ -147,31 +146,5 @@ export function CompareRow({
         </Link>
       </Surface>
     </li>
-  );
-}
-
-export function CompareHeader({ className }: { className?: string }) {
-  const { t } = useTranslation();
-  return (
-    <Surface
-      variant="divided"
-      textStyle="body"
-      tone="muted"
-      display="grid"
-      template={ROW_TEMPLATE}
-      align="center"
-      gapX={4}
-      padX="lg"
-      padY="sm"
-      className={className}
-    >
-      <Text colSpan={2}>{t("tendency.goal.col.tendency")}</Text>
-      <Text display={{ base: "hidden", "@2xl": "block" }}>
-        {t("tendency.goal.col.gap")}
-      </Text>
-      <Text textAlign="right">eBPI</Text>
-      <Text textAlign="right">{t("tendency.detail.diff")}</Text>
-      <span />
-    </Surface>
   );
 }

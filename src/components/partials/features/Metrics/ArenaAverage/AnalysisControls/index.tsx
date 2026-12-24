@@ -1,20 +1,9 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 
 const AnalysisControls = ({
   version,
@@ -33,69 +22,28 @@ const AnalysisControls = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <DashCard padding="md">
-      <Grid cols={{ base: 1, sm: 3 }} gap={4}>
-        <FilterField
+    <Grid cols={{ base: 2, sm: 3 }} gap={2}>
+      <Box colSpan={{ base: 2, sm: 1 }}>
+        <FilterSelect
           label={t("filter.label.version")}
-          htmlFor="arena-analysis-version"
-        >
-          <Select value={version} onValueChange={onVersionChange}>
-            <Box asChild h={9} textStyle="body" tone="default">
-              <SelectTrigger id="arena-analysis-version">
-                <SelectValue />
-              </SelectTrigger>
-            </Box>
-            <SelectContent>
-              {versionsNonDisabledCollection.map((v) => (
-                <Box asChild key={v.value} textStyle="body">
-                  <SelectItem value={v.value}>{v.label}</SelectItem>
-                </Box>
-              ))}
-            </SelectContent>
-          </Select>
-        </FilterField>
-
-        <FilterField
-          label={t("page.arenaAverage.rank")}
-          htmlFor="arena-analysis-rank"
-        >
-          <Select value={rank} onValueChange={onRankChange}>
-            <Box asChild h={9} textStyle="heading" tone="default">
-              <SelectTrigger id="arena-analysis-rank">
-                <SelectValue />
-              </SelectTrigger>
-            </Box>
-            <SelectContent>
-              {A_RANKS.map((r) => (
-                <Box asChild key={r} textStyle="heading">
-                  <SelectItem value={r}>{r}</SelectItem>
-                </Box>
-              ))}
-            </SelectContent>
-          </Select>
-        </FilterField>
-
-        <FilterField label={t("filter.label.level")}>
-          <Flex asChild h={9} align="center" gap={8}>
-            <RadioGroup value={level} onValueChange={onLevelChange}>
-              {["11", "12"].map((lv) => (
-                <Flex key={lv} align="center" gap={2}>
-                  <RadioGroupItem value={lv} id={`analysis-lv-${lv}`} />
-                  <Box
-                    asChild
-                    cursor="pointer"
-                    textStyle="heading"
-                    tone="default"
-                  >
-                    <Label htmlFor={`analysis-lv-${lv}`}>☆{lv}</Label>
-                  </Box>
-                </Flex>
-              ))}
-            </RadioGroup>
-          </Flex>
-        </FilterField>
-      </Grid>
-    </DashCard>
+          value={version}
+          onValueChange={onVersionChange}
+          options={versionsNonDisabledCollection}
+        />
+      </Box>
+      <FilterSelect
+        label={t("page.arenaAverage.rank")}
+        value={rank}
+        onValueChange={onRankChange}
+        options={A_RANKS.map((r) => ({ value: r, label: r }))}
+      />
+      <FilterSelect
+        label={t("filter.label.level")}
+        value={level}
+        onValueChange={onLevelChange}
+        options={["12", "11"].map((lv) => ({ value: lv, label: `☆${lv}` }))}
+      />
+    </Grid>
   );
 };
 

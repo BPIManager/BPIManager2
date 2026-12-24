@@ -21,10 +21,9 @@ import {
 } from "@/utils/stats/elementTendency";
 import { GapBar, RankText } from "../parts";
 import VerdictBadge from "@/components/ui/complex/iidx/verdict-badge/verdict-badge";
-import { CompareHeader, CompareRow } from "./compare";
+import { CompareRow } from "./compare";
 import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -96,14 +95,14 @@ function ElementRow({
     <li>
       <Surface
         asChild
-        variant="ghost"
+        variant="plain"
         interactive
         display="grid"
         template={ROW_TEMPLATE}
         align="center"
-        gapX={4}
+        gapX={3}
         gapY={1}
-        padX="lg"
+        padX="md"
         padY="md"
       >
         <Link href={href}>
@@ -111,8 +110,8 @@ function ElementRow({
             <ElementPreview element={element} />
           </Box>
           <Flex minW={0} direction="col" gap={0.5}>
-            <Flex align="center" gap={2}>
-              <Text textStyle="heading" tone="default">
+            <Flex align="center" gapX={2} gapY={0.5} wrap="wrap">
+              <Text textStyle="heading" tone="default" whitespace="nowrap">
                 {ELEMENT_LABELS[element]}
               </Text>
               <VerdictBadge verdict={verdict} />
@@ -131,10 +130,15 @@ function ElementRow({
             <GapBar gap={bpiGap} verdict={verdict} max={max} />
           </Box>
           <Flex direction="col" align="end">
-            <Text as="p" textStyle="heading" numeric tone="default">
-              {playedCount > 0 ? totalBpi.toFixed(2) : "-"}
-            </Text>
-            <Text as="p" textStyle="lead">
+            <Flex align="baseline" gap={1}>
+              <Text textStyle="label" tone="muted">
+                eBPI
+              </Text>
+              <Text textStyle="display" numeric tone="default">
+                {playedCount > 0 ? totalBpi.toFixed(2) : "-"}
+              </Text>
+            </Flex>
+            <Text as="p" textStyle="body">
               <RankText rank={rank} total={total} />
             </Text>
           </Flex>
@@ -142,31 +146,6 @@ function ElementRow({
         </Link>
       </Surface>
     </li>
-  );
-}
-
-function ListHeader({ className }: { className?: string }) {
-  const { t } = useTranslation();
-  return (
-    <Surface
-      variant="divided"
-      textStyle="body"
-      tone="muted"
-      display="grid"
-      template={ROW_TEMPLATE}
-      align="center"
-      gapX={4}
-      padX="lg"
-      padY="sm"
-      className={className}
-    >
-      <Text colSpan={2}>{t("tendency.goal.col.tendency")}</Text>
-      <Text display={{ base: "hidden", "@2xl": "block" }}>
-        {t("tendency.goal.col.gap")}
-      </Text>
-      <Text textAlign="right">eBPI</Text>
-      <span />
-    </Surface>
   );
 }
 
@@ -213,51 +192,34 @@ function TendencyOverviewView({
     ),
   );
   const half = Math.ceil(rows.length / 2);
-  const Header = rival ? CompareHeader : ListHeader;
   return (
-    <Grid
-      asChild
-      overflow="hidden"
-      cols={{ "@3xl/tendency": 2 }}
-      rule="betweenFlip"
-    >
-      <DashCard padding="none">
-        {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
-          <Box key={i} container minW={0}>
-            <Box
-              asChild
-              display={{
-                base: i === 1 ? "hidden" : undefined,
-                "@3xl/tendency": i === 1 ? "grid" : undefined,
-              }}
-            >
-              <Header />
-            </Box>
-            <Flex as="ul" direction="col" rule="betweenY">
-              {column.map(({ tendency, rival: r }) => {
-                const href = hrefOf(data.version, tendency.element);
-                return r && rival ? (
-                  <CompareRow
-                    key={tendency.element}
-                    tendency={tendency}
-                    rival={r}
-                    rivalName={rival.name}
-                    max={max}
-                    href={href}
-                  />
-                ) : (
-                  <ElementRow
-                    key={tendency.element}
-                    tendency={tendency}
-                    max={max}
-                    href={href}
-                  />
-                );
-              })}
-            </Flex>
-          </Box>
-        ))}
-      </DashCard>
+    <Grid cols={{ "@3xl/tendency": 2 }} gap={2} align="start">
+      {[rows.slice(0, half), rows.slice(half)].map((column, i) => (
+        <Box key={i} container minW={0}>
+          <Flex as="ul" direction="col" gap={2}>
+            {column.map(({ tendency, rival: r }) => {
+              const href = hrefOf(data.version, tendency.element);
+              return r && rival ? (
+                <CompareRow
+                  key={tendency.element}
+                  tendency={tendency}
+                  rival={r}
+                  rivalName={rival.name}
+                  max={max}
+                  href={href}
+                />
+              ) : (
+                <ElementRow
+                  key={tendency.element}
+                  tendency={tendency}
+                  max={max}
+                  href={href}
+                />
+              );
+            })}
+          </Flex>
+        </Box>
+      ))}
     </Grid>
   );
 }

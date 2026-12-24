@@ -121,7 +121,7 @@ export const ArenaMetricsView = ({
       />
 
       <PageContainer>
-        <Flex asChild direction="col" gap={6}>
+        <Flex asChild direction="col" gap={4}>
           <Tabs defaultValue="list">
             <Box asChild w="full">
               <TabsList>
@@ -135,7 +135,7 @@ export const ArenaMetricsView = ({
             </Box>
 
             <TabsContent value="list">
-              <Flex direction="col" gap={6}>
+              <Flex direction="col" gap={4}>
                 {isInitialLoading ? (
                   <ArenaAverageFilterSkeleton />
                 ) : (
@@ -176,7 +176,7 @@ export const ArenaMetricsView = ({
             </TabsContent>
 
             <TabsContent value="analysis">
-              <Flex direction="col" gap={6}>
+              <Flex direction="col" gap={4}>
                 <AnalysisControls
                   version={v}
                   onVersionChange={(newV) => handleFilterChange(newV, level)}

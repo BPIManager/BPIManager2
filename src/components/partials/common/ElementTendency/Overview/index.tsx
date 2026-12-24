@@ -12,7 +12,6 @@ import EbpiGuide from "../EbpiGuide";
 import TendencyOverviewSkeleton from "./skeleton";
 import TendencyOverviewView, { VersionSelect } from "./ui";
 import { CompareLegend } from "./compare";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
@@ -44,25 +43,20 @@ function TendencyOverview({
 
   return (
     <Flex container="tendency" direction="col" gap={4}>
-      <DashCard padding="md">
-        <Flex align="end" gap={4} wrap="wrap">
-          <Flex align="end" gap={2}>
-            <VersionSelect
-              version={version}
-              onChange={(v) => router.push(hrefOf(v))}
-            />
-            <EbpiGuide />
-          </Flex>
-          {rival && (
-            <Flex h={9} align="center">
-              <CompareLegend
-                myName={t("page.rival.me")}
-                rivalName={rivalName}
-              />
-            </Flex>
-          )}
+      <Flex align="end" gap={4} wrap="wrap">
+        <Flex align="end" gap={2}>
+          <VersionSelect
+            version={version}
+            onChange={(v) => router.push(hrefOf(v))}
+          />
+          <EbpiGuide />
         </Flex>
-      </DashCard>
+        {rival && (
+          <Flex h={9} align="center">
+            <CompareLegend myName={t("page.rival.me")} rivalName={rivalName} />
+          </Flex>
+        )}
+      </Flex>
       {isError ? (
         <Box asChild minH={64}>
           <FetchErrorState error={isError} />
