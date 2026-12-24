@@ -21,7 +21,7 @@ const FONT_TIMEOUT_MS = 2500;
 /** 使う文字のフォントを読み込む。遅いときは待たずに手元のフォントで描く */
 async function loadFonts(input: ShareCardInput): Promise<void> {
   const text = [
-    "BPIM2 CLEAR HARD EASY ASSIST FAILED FULLCOMBO 0123456789+-.…",
+    "BPIM2 CLEAR HARD EASY ASSIST FAILED FULLCOMBO NOTES CHORD PEAK CHARGE SCRATCH SOFLAN 0123456789+-.…",
     input.period,
     input.userName ?? "",
     ...Object.values(input.labels),
@@ -29,7 +29,7 @@ async function loadFonts(input: ShareCardInput): Promise<void> {
   ].join("");
   const family = fontFamily();
   const load = Promise.all(
-    [600, 700, 900].map((w) =>
+    [600, 700, 800].map((w) =>
       document.fonts.load(`${w} 40px ${family}`, text),
     ),
   ).catch(() => []);

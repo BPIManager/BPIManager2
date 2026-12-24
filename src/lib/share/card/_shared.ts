@@ -1,5 +1,3 @@
-import type { ShareCardSong } from "@/types/share/card";
-
 const cssVar = (name: string): string =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -13,6 +11,7 @@ export function readPalette() {
     muted: color("text-muted"),
     subtle: color("text-subtle"),
     primary: color("primary"),
+    overlay: color("overlay"),
     success: color("success"),
     danger: color("danger"),
   };
@@ -43,12 +42,9 @@ export function lampPaint(clearState: string | null, c: Palette) {
 export const signed = (value: number, digits = 0): string =>
   `${value > 0 ? "+" : ""}${value.toFixed(digits)}`;
 
-/** 前の記録からの BPI の伸び。初めての記録は 0 として並べる */
-export const growthOf = (song: ShareCardSong): number =>
-  song.prevBpi === null ? 0 : song.bpi - song.prevBpi;
-
+/** 英数字は数値の書体、日本語は本文の書体で出す */
 export const fontFamily = (): string =>
-  getComputedStyle(document.body).fontFamily || "sans-serif";
+  `Oxanium, ${getComputedStyle(document.body).fontFamily || "sans-serif"}`;
 
 export interface TextOptions {
   color: string;
@@ -95,27 +91,48 @@ export function drawText(
 /** カードの外側の余白 */
 export const PAD = 56;
 
-/** 上端の帯。左に BPIM2 と名前、右に更新した日 */
-export function drawHeader(
+/** ゲージの 1 目盛りが表す BPI。0〜100 を 50 目盛りにする */
+const BPI_PER_SEGMENT = 2;
+
+/** 0〜100 のゲージを両端の数字つきで描く。from から bpi までを伸びた分として濃く塗る */
+export function drawBpiGauge(
   ctx: CanvasRenderingContext2D,
-  c: Palette,
-  input: { userName: string | null; period: string },
-  right: number,
-  y: number,
-  size: number,
+  color: string,
+  { x, y, w, h }: { x: number; y: number; w: number; h: number },
+  bpi: number,
+  from: number | null,
 ): void {
-  const small = Math.round(size * 0.86);
-  const periodWidth = drawText(ctx, input.period, right, y, {
-    color: c.muted,
-    size: small,
-    align: "right",
-  });
-  const logoWidth = drawText(ctx, "BPIM2", PAD, y, { color: c.text, size });
-  if (!input.userName) return;
-  const x = PAD + logoWidth + 22;
-  drawText(ctx, input.userName, x, y, {
-    color: c.muted,
-    size: small,
-    maxWidth: right - periodWidth - 24 - x,
-  });
+  const label = { color, size: h * 0.9 };
+  const baseline = y + h * 0.82;
+  const left = x + drawText(ctx, "0", x, baseline, label) + h * 0.4;
+  const right =
+    x +
+    w -
+    drawText(ctx, "100", x + w, baseline, { ...label, align: "right" }) -
+    h * 0.4;
+  const count = 100 / BPI_PER_SEGMENT;
+  const step = (right - left) / count;
+  const xOf = (value: number) =>
+    left + (Math.max(0, Math.min(100, value)) / 100) * (right - left);
+
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i < count; i++) {
+    // 10 ごとに切れ目を広げて、数えやすくする
+    const gap = i % 5 === 4 ? step * 0.5 : step * 0.24;
+    ctx.rect(left + i * step, y, step - gap, h);
+  }
+  ctx.clip();
+  ctx.fillStyle = color;
+  const fill = (start: number, end: number, alpha: number) => {
+    ctx.globalAlpha = alpha;
+    ctx.fillRect(start, y, end - start, h);
+  };
+  fill(xOf(bpi), right, 0.2);
+  const base = Math.min(from ?? bpi, bpi);
+  fill(left, xOf(base), from === null ? 1 : 0.55);
+  // 伸びが細すぎて見えなくならないように、最低でも 1 目盛り分の幅で塗る
+  if (from !== null && bpi > from)
+    fill(Math.min(xOf(base), xOf(bpi) - step), xOf(bpi), 1);
+  ctx.restore();
 }

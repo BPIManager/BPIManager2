@@ -3,12 +3,17 @@ import { toast } from "sonner";
 import { BpiCalculator } from "@/lib/bpi";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { useBatchRadarGrowth } from "@/hooks/batches/useBatchRadarGrowth";
 import { useShareCard } from "@/hooks/share/useShareCard";
 import { useShareResult } from "@/hooks/share/useShare";
 import { saveImage, shareImage } from "@/hooks/share/shareImage";
 import { bestSongIndex, toShareCardSong } from "@/utils/share/shareCardInput";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
-import type { ShareCardInput, ShareCardShape } from "@/types/share/card";
+import type {
+  ShareCardInput,
+  ShareCardOrder,
+  ShareCardShape,
+} from "@/types/share/card";
 import ShareResultModalUI, { type ScreenTarget, type ShareTab } from "./ui";
 
 interface ShareResultModalProps {
@@ -18,6 +23,14 @@ interface ShareResultModalProps {
   /** 更新した日・週・月の表示 */
   period: string;
   totalBpi: { current: number; prev: number | null };
+  /** レーダーの伸びを取得する対象 */
+  radarTarget: {
+    userId?: string;
+    version?: string;
+    periodKey?: string;
+    type: "batch" | "day" | "week" | "month";
+    groupedBy: string;
+  };
   /** 「画面の画像」で写す要素。写す前に、その要素のあるタブへ切り替えてもらう */
   screen: Record<ScreenTarget, RefObject<HTMLElement | null>> & {
     onTargetChange: (target: ScreenTarget) => void;
@@ -30,6 +43,7 @@ const ShareResultModal = ({
   songs,
   period,
   totalBpi,
+  radarTarget,
   screen,
 }: ShareResultModalProps) => {
   const { t, tFormat } = useTranslation();
@@ -37,10 +51,19 @@ const ShareResultModal = ({
   const { share: shareScreen, isSharing: isCapturing } = useShareResult();
   const [tab, setTab] = useState<ShareTab>("day");
   const [shape, setShape] = useState<ShareCardShape>("wide");
+  const [order, setOrder] = useState<ShareCardOrder>("top");
   const [showName, setShowName] = useState(true);
   const [pickedIndex, setPickedIndex] = useState<number | null>(null);
   const [target, setTarget] = useState<ScreenTarget>("summary");
   const [isSharingCard, setIsSharingCard] = useState(false);
+
+  const { data: radar } = useBatchRadarGrowth(
+    isOpen ? radarTarget.userId : undefined,
+    radarTarget.version,
+    radarTarget.periodKey,
+    radarTarget.type,
+    radarTarget.groupedBy,
+  );
 
   const cardSongs = useMemo(() => songs.map(toShareCardSong), [songs]);
   const songIndex =
@@ -55,12 +78,22 @@ const ShareResultModal = ({
     period,
     userName: showName ? (user?.userName ?? null) : null,
     totalBpi: totalBpi.current,
-    bpiDiff,
+    prevTotalBpi: totalBpi.prev,
+    rank: BpiCalculator.estimateRank(totalBpi.current),
+    prevRank:
+      totalBpi.prev === null ? null : BpiCalculator.estimateRank(totalBpi.prev),
     songs: cardSongs,
+    order,
     songIndex,
+    radar: radar?.categories ?? null,
     labels: {
       totalBpi: t("logs.totalBpi.cardLabel"),
-      growth: t("share.card.growth"),
+      rank: t("logs.estimatedRank.label"),
+      rankUnit: t("logs.rank.rankUnit"),
+      best: t("share.card.best"),
+      prev: t("share.card.prev"),
+      songs: t(`share.order.${order}`),
+      radar: t("share.card.radar"),
       updated: tFormat(
         newCount > 0 ? "share.card.updatedWithNew" : "share.card.updated",
         { count: cardSongs.length, new: newCount },
@@ -130,6 +163,8 @@ const ShareResultModal = ({
         url: card.url,
         isRendering: card.isRendering,
         isError: card.isError,
+        order,
+        onOrderChange: setOrder,
         shape,
         onShapeChange: setShape,
         showName,

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { bestSongIndex, toShareCardSong } from "@/utils/share/shareCardInput";
+import {
+  bestSongIndex,
+  sortShareCardSongs,
+  toShareCardSong,
+} from "@/utils/share/shareCardInput";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 
 const song = (over: Partial<BatchDetailItem> = {}): BatchDetailItem =>
@@ -25,6 +29,19 @@ describe("toShareCardSong", () => {
     );
   });
 
+  it("歴代との差は他のバージョンも含めたベストと比べ、届かなければ負になる", () => {
+    const versionOvertaken = [
+      { targetVersion: "33", targetScore: 2607 },
+      { targetVersion: "32", targetScore: 2500 },
+    ] as BatchDetailItem["versionOvertaken"];
+    expect(toShareCardSong(song()).bestDiff).toBe(27);
+    expect(toShareCardSong(song({ versionOvertaken })).bestDiff).toBe(-9);
+    expect(
+      toShareCardSong(song({ previous: null, versionOvertaken })),
+    ).toMatchObject({ exDiff: null, bestDiff: -9 });
+    expect(toShareCardSong(song({ previous: null })).bestDiff).toBeNull();
+  });
+
   it("初めての記録は差を null にする", () => {
     expect(toShareCardSong(song({ previous: null }))).toMatchObject({
       exDiff: null,
@@ -46,5 +63,22 @@ describe("bestSongIndex", () => {
 
   it("全曲が初めてなら BPI がいちばん高い曲を選ぶ", () => {
     expect(bestSongIndex([card(20, null), card(50, null)])).toBe(1);
+  });
+});
+
+describe("sortShareCardSongs", () => {
+  const card = (title: string, bpi: number, prevBpi: number | null) => ({
+    ...toShareCardSong(song()),
+    title,
+    bpi,
+    prevBpi,
+  });
+  const songs = [card("a", 40, 30), card("b", 60, 59), card("c", 50, null)];
+
+  it("top は BPI が高い順、growth は伸びた順に並べる", () => {
+    const titles = (order: "top" | "growth") =>
+      sortShareCardSongs(songs, order).map((s) => s.title);
+    expect(titles("top")).toEqual(["b", "c", "a"]);
+    expect(titles("growth")).toEqual(["a", "b", "c"]);
   });
 });

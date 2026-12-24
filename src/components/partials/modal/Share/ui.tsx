@@ -10,7 +10,11 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import type { ShareCardShape, ShareCardSong } from "@/types/share/card";
+import type {
+  ShareCardOrder,
+  ShareCardShape,
+  ShareCardSong,
+} from "@/types/share/card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -24,6 +28,8 @@ interface CardProps {
   url: string | null;
   isRendering: boolean;
   isError: boolean;
+  order: ShareCardOrder;
+  onOrderChange: (order: ShareCardOrder) => void;
   shape: ShareCardShape;
   onShapeChange: (shape: ShareCardShape) => void;
   showName: boolean;
@@ -62,9 +68,7 @@ const CardSection = ({ card, tab }: { card: CardProps; tab: ShareTab }) => {
         shape={card.shape}
         busy={card.isRendering}
       />
-      {card.isError && (
-        <Notice tone="danger">{t("share.card.error")}</Notice>
-      )}
+      {card.isError && <Notice tone="danger">{t("share.card.error")}</Notice>}
 
       {tab === "song" && (
         <FilterField label={t("share.card.song")} htmlFor="share-card-song">
@@ -80,6 +84,20 @@ const CardSection = ({ card, tab }: { card: CardProps; tab: ShareTab }) => {
             ))}
           </NativeSelect>
         </FilterField>
+      )}
+
+      {tab === "day" && (
+        <SegmentedControl
+          fullWidth
+          size="sm"
+          label={t("share.order.label")}
+          value={card.order}
+          onChange={card.onOrderChange}
+          options={[
+            { value: "top", label: t("share.order.top") },
+            { value: "growth", label: t("share.order.growth") },
+          ]}
+        />
       )}
 
       <Flex align="center" justify="between" wrap="wrap" gap={3}>
@@ -213,12 +231,12 @@ const ShareResultModalUI = ({
       title={t("share.title")}
       footer={
         <>
-          <Box asChild flex={1} tone="muted">
+          <Box asChild flex={{ sm: 1 }} tone="muted">
             <Button variant="ghost" onClick={onClose} disabled={isBusy}>
               {t("common.cancel")}
             </Button>
           </Box>
-          <Box asChild flex={1} textStyle="strong">
+          <Box asChild flex={{ sm: 1 }} textStyle="strong">
             <Button disabled={isBusy || !canShare} onClick={onShare}>
               {isBusy ? <LoadingSpinner size="sm" /> : null}
               {isBusy ? t("share.processing") : t("share.share")}

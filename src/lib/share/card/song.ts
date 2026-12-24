@@ -1,7 +1,7 @@
 import type { ShareCardInput, ShareCardShape } from "@/types/share/card";
 import {
   PAD,
-  drawHeader,
+  drawBpiGauge,
   drawText,
   lampPaint,
   signed,
@@ -22,28 +22,36 @@ export function drawSongCard(
   const wide = shape === "wide";
   const { fill, ink } = lampPaint(song.clearState, c);
 
-  // ランプの色の面と、右下から広がる円弧
+  // クリアランプの色の面
   const panelX = wide ? 690 : 0;
   const panelY = wide ? 0 : 790;
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(panelX, panelY, width - panelX, height - panelY);
-  ctx.clip();
   ctx.fillStyle = fill;
   ctx.fillRect(panelX, panelY, width - panelX, height - panelY);
-  ctx.strokeStyle = ink;
-  for (let i = 0; i < 9; i++) {
-    const major = i % 3 === 0;
-    ctx.globalAlpha = major ? 0.2 : 0.1;
-    ctx.lineWidth = major ? 9 : 3;
-    ctx.beginPath();
-    ctx.arc(width - 30, height - 20, 70 + i * 48, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
 
   const right = wide ? panelX - 48 : width - PAD;
-  drawHeader(ctx, c, input, right, wide ? 84 : 104, wide ? 30 : 42);
+  const headY = wide ? 84 : 104;
+  const headSize = wide ? 30 : 42;
+  const small = headSize * 0.86;
+  const periodWidth = drawText(ctx, input.period, right, headY, {
+    color: c.muted,
+    size: small,
+    align: "right",
+  });
+  const nameX =
+    PAD +
+    24 +
+    drawText(ctx, "BPIM2", PAD, headY, {
+      color: c.primary,
+      size: headSize,
+      weight: 800,
+    });
+  if (input.userName) {
+    drawText(ctx, input.userName, nameX, headY, {
+      color: c.muted,
+      size: small,
+      maxWidth: right - periodWidth - 24 - nameX,
+    });
+  }
 
   drawText(ctx, song.title, PAD, wide ? 214 : 270, {
     color: c.text,
@@ -67,7 +75,7 @@ export function drawSongCard(
     minSize: 80,
   });
   const isNew = song.exDiff === null;
-  drawText(
+  const diffWidth = drawText(
     ctx,
     isNew ? labels.newRecord : signed(song.exDiff ?? 0),
     PAD,
@@ -77,6 +85,21 @@ export function drawSongCard(
       size: wide ? 58 : 74,
     },
   );
+
+  if (song.bestDiff !== null) {
+    const y = wide ? 570 : 740;
+    const size = wide ? 34 : 44;
+    const bestX = PAD + diffWidth + 32;
+    const labelWidth = drawText(ctx, labels.best, bestX, y, {
+      color: c.muted,
+      size,
+    });
+    drawText(ctx, signed(song.bestDiff), bestX + labelWidth + 12, y, {
+      color:
+        song.bestDiff > 0 ? c.success : song.bestDiff < 0 ? c.danger : c.muted,
+      size: size * 1.25,
+    });
+  }
 
   const x = wide ? panelX + 56 : PAD;
   const panelWidth = width - PAD - x;
@@ -97,9 +120,16 @@ export function drawSongCard(
     minSize: 80,
   });
   if (song.prevBpi !== null) {
-    drawText(ctx, signed(song.bpi - song.prevBpi, 2), x, wide ? 570 : 1276, {
+    drawText(ctx, signed(song.bpi - song.prevBpi, 2), x, wide ? 570 : 1262, {
       color: ink,
       size: wide ? 58 : 78,
     });
   }
+  drawBpiGauge(
+    ctx,
+    ink,
+    { x, y: wide ? 602 : 1288, w: panelWidth, h: wide ? 24 : 32 },
+    song.bpi,
+    song.prevBpi,
+  );
 }

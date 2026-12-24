@@ -216,6 +216,13 @@ const LogsDetailContent = ({
           current: currentBpi,
           prev: details.pagination.prev?.totalBpi ?? null,
         }}
+        radarTarget={{
+          userId,
+          version,
+          periodKey: type === "batch" ? batchId : date,
+          type: type === "batch" ? "batch" : apiType,
+          groupedBy,
+        }}
         screen={{
           summary: summaryRef,
           ranking: rankRef,
