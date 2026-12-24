@@ -49,7 +49,9 @@ const RivalListContainer = () => {
     listId,
   });
 
-  const { lists, isLoading: listsLoading } = useFollowLists(user?.userId || false);
+  const { lists, isLoading: listsLoading } = useFollowLists(
+    user?.userId || false,
+  );
 
   const [isEditMode, setIsEditMode] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -110,7 +112,7 @@ const RivalListContainer = () => {
         }
       />
       <PageContainer>
-        <Flex w="full" direction="col" gap={8}>
+        <Flex w="full" direction="col" gap={4}>
           {isEditMode ? (
             user && <RivalListEditRows userId={user.userId} lists={lists} />
           ) : (

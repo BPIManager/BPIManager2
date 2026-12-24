@@ -96,17 +96,11 @@ export const rankingTranslations = {
     "zh-TW": "此列表的排名使用預先計算的數值，反映最多需24小時。點擊曲名可查看該曲目的即時排名。",
     ko: "이 목록의 순위는 사전 계산된 값이므로 반영까지 최대 24시간이 소요될 수 있습니다. 곡 이름을 탭하면 실시간 순위를 확인할 수 있습니다.",
   },
-  "ranking.selfRank.outOf": {
-    ja: "全 ",
-    en: "Out of ",
-    "zh-TW": "共 ",
-    ko: "전체 ",
-  },
-  "ranking.selfRank.people": {
-    ja: " 人中",
-    en: " players",
-    "zh-TW": " 人中",
-    ko: "명 중",
+  "ranking.selfRank.of": {
+    ja: "{total}人中",
+    en: "of {total} players",
+    "zh-TW": "共 {total} 人",
+    ko: "{total}명 중",
   },
   "ranking.selfRank.label": {
     ja: "現在の順位",

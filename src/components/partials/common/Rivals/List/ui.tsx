@@ -1,17 +1,12 @@
 import { formatIIDXId } from "@/utils/common/formatIidxId";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
+import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
-import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
-import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
+import UserCardHead from "@/components/partials/common/UserList/Card/head";
 import dayjs from "@/lib/dayjs";
-import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalSummaryCard = ({
   rival,
@@ -20,123 +15,56 @@ const RivalSummaryCard = ({
   rival: RivalSummaryResult;
   onClick: () => void;
 }) => {
-  const {
-    stats,
-    radar,
-    viewerRadar,
-    totalBpi,
-    userName,
-    profileImage,
-    arenaClass,
-    iidxId,
-    lastUpdated,
-  } = rival;
-
-  const winRate =
-    stats.totalCount > 0 ? (stats.win / stats.totalCount) * 100 : 0;
-  const loseRate =
-    stats.totalCount > 0 ? (stats.lose / stats.totalCount) * 100 : 0;
-  const drawRate =
-    stats.totalCount > 0 ? (stats.draw / stats.totalCount) * 100 : 0;
-  const bpiStyle = getBpiColorStyle(totalBpi ?? -15);
+  const { t, tFormat } = useTranslation();
+  const { stats, totalBpi, userName, lastUpdated } = rival;
+  const margin = stats.win - stats.lose;
 
   return (
     <UserCardFrame
       onClick={onClick}
       label={userName}
-      stripeColor={bpiStyle.bg}
+      stripeColor={getBpiColorStyle(totalBpi ?? -15).bg}
       role={rival.role?.role}
+      hue="rival"
     >
-      <Flex flex={1} direction="col" gap={3} minW={0}>
-        <Flex w="full" align="center" gap={3}>
-          <UserAvatar
-            name={userName}
-            src={profileImage}
-            size="fluid"
-          />
-          <Flex flex={1} direction="col" minW={0}>
-            <Flex align="center" gap={1.5} minW={0}>
-              <Text truncate textStyle="heading" tone="default">
-                {userName}
-              </Text>
-              {rival.role && <RoleBadge {...rival.role} />}
-            </Flex>
-            <Flex align="center" gap={2}>
-              <ArenaClassBadge arenaClass={arenaClass} />
-              <Text textStyle="caption" numeric tone="muted">
-                {formatIIDXId(iidxId || "")}
-              </Text>
-            </Flex>
-          </Flex>
-          <Box ml="auto" textAlign="right">
-            <Text display="block" textStyle="label" tone="muted">
-              Total BPI
-            </Text>
-            <Text textStyle="title" numeric tone="default">
-              {totalBpi?.toFixed(2) ?? "-15.00"}
-            </Text>
-          </Box>
-        </Flex>
-
-        <Flex direction="col" gap={1.5}>
-          <Flex justify="between" textStyle="bodyStrong">
-            <Text tone="primary">WIN: {stats.win}</Text>
-            <Text tone="muted">LOSE: {stats.lose}</Text>
-          </Flex>
-
-          <Swatch
-            display="flex"
-            paint="track"
-            h={1.5}
-            w="full"
-            overflow="hidden"
-          >
-            <Swatch
-              paint="primary"
-              shape="square"
-              h="full"
-              style={{ width: `${winRate}%` }}
-            />
-            <Swatch
-              paint="track"
-              shape="square"
-              h="full"
-              style={{ width: `${drawRate}%` }}
-            />
-            <Swatch
-              paint="danger"
-              shape="square"
-              h="full"
-              style={{ width: `${loseRate}%` }}
-            />
-          </Swatch>
-
-          <Flex justify="between" textStyle="label" tone="muted">
-            <span>{winRate.toFixed(1)}% Win</span>
-            <span>{stats.totalCount} Songs</span>
-          </Flex>
-
-          {lastUpdated && (
-            <Text textStyle="caption" tone="muted">
-              最終更新: {dayjs(lastUpdated).fromNow()}
-            </Text>
-          )}
-        </Flex>
-      </Flex>
-
-      <Surface
-        display="flex"
-        variant="sunken"
-        padding="xs"
-        h={{ base: 22.5, sm: 27.5, md: 32.5 }}
-        w={{ base: 22.5, sm: 27.5, md: 32.5 }}
-        shrink={0}
-        self="center"
-        align="center"
-        justify="center"
-      >
-        <RadarSectionChart data={viewerRadar} rivalData={radar} isMini={true} />
-      </Surface>
+      <UserCardHead
+        user={rival}
+        sub={formatIIDXId(rival.iidxId || "")}
+        radar={rival.radar}
+        viewerRadar={rival.viewerRadar}
+      />
+      <CardFigure
+        size="sm"
+        value={margin > 0 ? `+${margin}` : String(margin)}
+        tone={margin > 0 ? "primary" : "default"}
+        label={t(
+          margin > 0
+            ? "rivals.card.ahead"
+            : margin < 0
+              ? "rivals.card.behind"
+              : "rivals.card.even",
+        )}
+        sub={[
+          tFormat("dashboard.figure.songs", { count: stats.totalCount }),
+          lastUpdated && dayjs(lastUpdated).fromNow(),
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+        aside={[
+          {
+            label: t("profile.sidebar.totalBpi"),
+            value: (totalBpi ?? -15).toFixed(2),
+          },
+        ]}
+      />
+      <StackedBar
+        midline
+        segments={[
+          { count: stats.win, tone: "primary" },
+          { count: stats.draw, tone: "neutral" },
+          { count: stats.lose, tone: "overlay" },
+        ]}
+      />
     </UserCardFrame>
   );
 };

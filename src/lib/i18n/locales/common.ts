@@ -207,6 +207,12 @@ export const commonTranslations = {
     ko: "난이도",
   },
   "filter.label.sort": { ja: "ソート", en: "Sort", "zh-TW": "排序", ko: "정렬" },
+  "filter.sortBy": {
+    ja: "並び: {name}",
+    en: "Sort: {name}",
+    "zh-TW": "排序：{name}",
+    ko: "정렬: {name}",
+  },
   "filter.label.order": { ja: "順序", en: "Order", "zh-TW": "順序", ko: "순서" },
   "filter.label.compare": {
     ja: "比較",

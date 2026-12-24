@@ -1,18 +1,9 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { JAPAN_PREFECTURES } from "@/constants/iidx/rankingPrefectures";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 interface RankingFiltersProps {
   version: { value: string; onChange: (v: string) => void };
@@ -44,127 +35,51 @@ const RankingFilters = ({
   areaArenaFilter,
 }: RankingFiltersProps) => {
   const { t } = useTranslation();
+  const allOf = (name: string) => `${name}: ${t("ranking.filter.all")}`;
 
   return (
-    <DashCard padding="md" gap={3}>
-      <Flex gap={3}>
-        <Box asChild flex={1}>
-          <FilterField
-            label={t("filter.label.version")}
-            htmlFor="ranking-version"
-          >
-            <Select value={version.value} onValueChange={version.onChange}>
-              <Box asChild w="full" h={9} tone="default">
-                <SelectTrigger id="ranking-version">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild tone="default">
-                <SelectContent>
-                  {versionsNonDisabledCollection.map((v) => (
-                    <SelectItem key={v.value} value={v.value}>
-                      {v.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </FilterField>
-        </Box>
-
-        <Box asChild flex={1}>
-          <FilterField
-            label={t("filter.label.category")}
-            htmlFor="ranking-category"
-          >
-            <Select value={category.value} onValueChange={category.onChange}>
-              <Box asChild w="full" h={9} tone="default">
-                <SelectTrigger id="ranking-category">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <Box asChild tone="default">
-                <SelectContent>
-                  {category.options
-                    .filter((c) =>
-                      c.value === "topRankers"
-                        ? category.hasTopRankers
-                        : category.isLatestVersion ||
-                          c.value === "totalBpi" ||
-                          c.value === "songs",
-                    )
-                    .map((c) => (
-                      <SelectItem key={c.value} value={c.value}>
-                        {c.label}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Box>
-            </Select>
-          </FilterField>
-        </Box>
-      </Flex>
-
+    <Grid cols={2} gap={2}>
+      <FilterSelect
+        label={t("filter.label.version")}
+        value={version.value}
+        onValueChange={version.onChange}
+        options={versionsNonDisabledCollection}
+      />
+      <FilterSelect
+        label={t("filter.label.category")}
+        value={category.value}
+        onValueChange={category.onChange}
+        options={category.options.filter((c) =>
+          c.value === "topRankers"
+            ? category.hasTopRankers
+            : category.isLatestVersion ||
+              c.value === "totalBpi" ||
+              c.value === "songs",
+        )}
+      />
       {areaArenaFilter && (
-        <Flex gap={3}>
-          <Box asChild flex={1}>
-            <FilterField
-              label={t("ranking.filter.area")}
-              htmlFor="ranking-area"
-            >
-              <Select
-                value={areaArenaFilter.area || "all"}
-                onValueChange={areaArenaFilter.onAreaChange}
-              >
-                <Box asChild w="full" h={9} tone="default">
-                  <SelectTrigger id="ranking-area">
-                    <SelectValue />
-                  </SelectTrigger>
-                </Box>
-                <Box asChild tone="default">
-                  <SelectContent>
-                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                    {JAPAN_PREFECTURES.map((pref) => (
-                      <SelectItem key={pref} value={pref}>
-                        {pref}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Box>
-              </Select>
-            </FilterField>
-          </Box>
-
-          <Box asChild flex={1}>
-            <FilterField
-              label={t("ranking.filter.arenaClass")}
-              htmlFor="ranking-arena-class"
-            >
-              <Select
-                value={areaArenaFilter.arenaClass || "all"}
-                onValueChange={areaArenaFilter.onArenaClassChange}
-              >
-                <Box asChild w="full" h={9} tone="default">
-                  <SelectTrigger id="ranking-arena-class">
-                    <SelectValue />
-                  </SelectTrigger>
-                </Box>
-                <Box asChild tone="default">
-                  <SelectContent>
-                    <SelectItem value="all">{t("ranking.filter.all")}</SelectItem>
-                    {ARENA_RANK_ORDER.map((cls) => (
-                      <SelectItem key={cls} value={cls}>
-                        {cls}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Box>
-              </Select>
-            </FilterField>
-          </Box>
-        </Flex>
+        <>
+          <FilterSelect
+            label={t("ranking.filter.area")}
+            value={areaArenaFilter.area || "all"}
+            onValueChange={areaArenaFilter.onAreaChange}
+            options={[
+              { value: "all", label: allOf(t("ranking.filter.area")) },
+              ...JAPAN_PREFECTURES.map((p) => ({ value: p, label: p })),
+            ]}
+          />
+          <FilterSelect
+            label={t("ranking.filter.arenaClass")}
+            value={areaArenaFilter.arenaClass || "all"}
+            onValueChange={areaArenaFilter.onArenaClassChange}
+            options={[
+              { value: "all", label: allOf(t("ranking.filter.arenaClass")) },
+              ...ARENA_RANK_ORDER.map((c) => ({ value: c, label: c })),
+            ]}
+          />
+        </>
       )}
-    </DashCard>
+    </Grid>
   );
 };
 

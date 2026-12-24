@@ -7,13 +7,28 @@ import UserRankRow, {
   RankValue,
 } from "@/components/ui/complex/user/user-rank-row/user-rank-row";
 
+export type TowerType = "total" | "key" | "scratch";
+const TYPES: TowerType[] = ["total", "key", "scratch"];
+
 interface TowerRankingRowProps {
   entry: TowerRankingEntry;
+  /** 並び順に使っている値。大きく出す */
+  sortBy: TowerType;
   onClick?: (userId: string) => void;
 }
 
-const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
+const TowerRankingRowComponent = ({
+  entry,
+  sortBy,
+  onClick,
+}: TowerRankingRowProps) => {
   const { t } = useTranslation();
+  const counts: Record<TowerType, number> = {
+    total: entry.totalCount,
+    key: entry.keyCount,
+    scratch: entry.scratchCount,
+  };
+  const rest = TYPES.filter((type) => type !== sortBy);
   return (
     <UserRankRow
       rank={entry.rank}
@@ -23,25 +38,17 @@ const TowerRankingRowComponent = ({ entry, onClick }: TowerRankingRowProps) => {
       self={entry.isSelf}
       density="compact"
       sub={
-        entry.iidxId && (
-          <Text textStyle="caption" tone="muted">
-            {entry.iidxId}
-          </Text>
-        )
+        <Flex gap={2} numeric>
+          {rest.map((type) => (
+            <Text key={type} textStyle="caption" tone="muted">
+              {t(`tower.col.${type}`)} {counts[type].toLocaleString()}
+            </Text>
+          ))}
+        </Flex>
       }
       onClick={onClick ? () => onClick(entry.userId) : undefined}
     >
-      <Flex align="center" gap={1} shrink={0}>
-        <RankValue label={t("tower.col.total")}>
-          {entry.totalCount.toLocaleString()}
-        </RankValue>
-        <RankValue label={t("tower.col.key")} tone="primary">
-          {entry.keyCount.toLocaleString()}
-        </RankValue>
-        <RankValue label={t("tower.col.scratch")} tone="warning">
-          {entry.scratchCount.toLocaleString()}
-        </RankValue>
-      </Flex>
+      <RankValue lead>{counts[sortBy].toLocaleString()}</RankValue>
     </UserRankRow>
   );
 };

@@ -11,7 +11,7 @@ import type { GoalSongStep } from "@/types/songs/goal";
 import { ShareGoalModal } from "./ShareGoalModal";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 const GoalSummary = ({
   memo,
@@ -28,15 +28,8 @@ const GoalSummary = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   return (
-    <Surface
-      display="flex"
-      variant="divided"
-      padding="lg"
-      as="section"
-      direction="col"
-      gap={4}
-    >
-      <Flex wrap="wrap" align="center" justify="between" gap={2}>
+    <Flex direction="col" gap={3} pad="md">
+      <Flex align="center" justify="between" gap={2}>
         <Box asChild gap={1}>
           <Button asChild variant="ghost" size="sm">
             <NextLink href="/optimizer">
@@ -45,36 +38,37 @@ const GoalSummary = ({
             </NextLink>
           </Button>
         </Box>
-        <Flex align="center" gap={3}>
-          <GoalMeta memo={memo} />
-          <Box asChild shrink={0} gap={1.5}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setIsShareOpen(true)}
-            >
-              <Box as={Share2} h={3.5} w={3.5} aria-hidden />
-              {t("optimizer.memo.shareShort")}
-            </Button>
-          </Box>
-        </Flex>
+        <Box asChild shrink={0} gap={1.5}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setIsShareOpen(true)}
+          >
+            <Box as={Share2} h={3.5} w={3.5} aria-hidden />
+            {t("optimizer.memo.shareShort")}
+          </Button>
+        </Box>
       </Flex>
 
-      <GoalNameEditor memo={memo} onRename={onRename} />
-
-      <GoalBpiJourney
-        memo={memo}
-        liveCurrentTotalBpi={liveCurrentTotalBpi}
-        steps={steps}
-      />
+      <DashCard as="section" hue="goal" gap={4}>
+        <Flex direction="col" gap={1}>
+          <GoalNameEditor memo={memo} onRename={onRename} />
+          <GoalMeta memo={memo} />
+        </Flex>
+        <GoalBpiJourney
+          memo={memo}
+          liveCurrentTotalBpi={liveCurrentTotalBpi}
+          steps={steps}
+        />
+      </DashCard>
 
       <ShareGoalModal
         reportId={memo.reportId}
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
       />
-    </Surface>
+    </Flex>
   );
 };
 

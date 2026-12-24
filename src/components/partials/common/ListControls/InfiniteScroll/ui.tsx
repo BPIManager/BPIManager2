@@ -20,6 +20,8 @@ interface InfiniteScrollContainerProps<T> {
   maxH?: string;
   emptyMessage?: string;
   header?: React.ReactNode;
+  /** 項目の間を空ける */
+  spaced?: boolean;
   className?: string;
 }
 
@@ -33,6 +35,7 @@ function InfiniteScrollContainer<T>({
   maxH = "500px",
   emptyMessage,
   header,
+  spaced = false,
   className,
 }: InfiniteScrollContainerProps<T>) {
   const { t } = useTranslation();
@@ -67,7 +70,9 @@ function InfiniteScrollContainer<T>({
         </Surface>
       )}
 
-      <Flex direction="col">{items.map((item, i) => renderItem(item, i))}</Flex>
+      <Flex direction="col" gap={spaced ? 2 : 0}>
+        {items.map((item, i) => renderItem(item, i))}
+      </Flex>
 
       <Flex
         ref={observerTarget}

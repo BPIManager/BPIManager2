@@ -4,15 +4,12 @@ import { useCallback, useMemo, useState } from "react";
 import { List } from "react-window";
 import type { RowComponentProps } from "react-window";
 import { useRouter } from "next/router";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
+import {
+  FilterCheckboxGroup,
+  FilterSelect,
+} from "@/components/partials/common/ListControls/FilterControls";
+import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import { ALL_DIFFICULTIES, ALL_LEVELS } from "@/constants/iidx/songLevels";
@@ -23,14 +20,12 @@ import {
 import { toggleArrayItem } from "@/hooks/common/useToggleArray";
 import { useTopRankersRanking } from "@/hooks/stats/useTopRankersRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import type { TopRankersRankingEntry } from "@/types/users/ranking";
 import TopRankersRankingRow from "./row";
+import SelfRankCard from "@/components/partials/common/SelfRank";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const ITEM_SIZE = 58;
 
@@ -49,8 +44,7 @@ const VirtualRow = ({
   <div
     style={{
       ...style,
-      paddingLeft: 8,
-      paddingRight: 8,
+      paddingRight: 4,
       paddingTop: 3,
       paddingBottom: 3,
     }}
@@ -103,42 +97,19 @@ const TopRankersRanking = ({ version }: { version: string }) => {
 
   return (
     <Flex direction="col" gap={4}>
-      <DashCard padding="md" gap={3}>
-        <FilterField
+      <Flex direction="col" gap={2}>
+        <FilterSelect
           label={t("ranking.filter.area")}
-          htmlFor="top-rankers-area"
-        >
-          <Select value={area} onValueChange={(v) => pushQuery({ area: v })}>
-            <Box asChild h={9} w="full" tone="default">
-              <SelectTrigger id="top-rankers-area">
-                <SelectValue />
-              </SelectTrigger>
-            </Box>
-            <Box asChild tone="default">
-              <SelectContent>
-                {TOP_RANKER_AREA_NAMES.map((name, areaId) => (
-                  <SelectItem key={areaId} value={String(areaId)}>
-                    {name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Box>
-          </Select>
-        </FilterField>
-
-        <Flex wrap="wrap" align="center" gap={6}>
+          value={area}
+          onValueChange={(v) => pushQuery({ area: v })}
+          options={TOP_RANKER_AREA_NAMES.map((name, areaId) => ({
+            value: String(areaId),
+            label: name,
+          }))}
+        />
+        <Flex align="center" gapX={4} gapY={2} wrap="wrap" minH={8}>
           <FilterCheckboxGroup
-            label={t("filter.label.level")}
-            items={ALL_LEVELS}
-            selected={levels}
-            onToggle={(lv) =>
-              pushQuery({
-                levels: toggleArrayItem(levels, lv).join(",") || undefined,
-              })
-            }
-            getLabel={(lv) => `☆${lv}`}
-          />
-          <FilterCheckboxGroup
+            inline
             label={t("filter.label.difficulty")}
             items={ALL_DIFFICULTIES}
             selected={difficulties}
@@ -151,30 +122,23 @@ const TopRankersRanking = ({ version }: { version: string }) => {
             getLabel={(d) => d[0]}
           />
         </Flex>
-      </DashCard>
+        <ScrollStrip>
+          <FilterCheckboxGroup
+            inline
+            label={t("filter.label.level")}
+            items={ALL_LEVELS}
+            selected={levels}
+            onToggle={(lv) =>
+              pushQuery({
+                levels: toggleArrayItem(levels, lv).join(",") || undefined,
+              })
+            }
+            getLabel={(lv) => `☆${lv}`}
+          />
+        </ScrollStrip>
+      </Flex>
 
-      {selfRank > 0 && (
-        <Surface padding="lg">
-          <Flex align="center" justify="between">
-            <Text as="p" tone="muted">
-              {t("ranking.selfRank.outOf")}
-              {data?.totalCount ?? 0}
-              {t("ranking.selfRank.people")}
-            </Text>
-            <Box textAlign="right">
-              <Text textStyle="body" tone="muted">
-                {t("ranking.selfRank.label")}
-              </Text>
-              <Box textStyle="display" numeric tone="default">
-                <Text tone="primary">{selfRank}</Text>
-                <Text ml={0.5} textStyle="lead">
-                  {t("ranking.selfRank.suffix")}
-                </Text>
-              </Box>
-            </Box>
-          </Flex>
-        </Surface>
-      )}
+      <SelfRankCard rank={selfRank} total={data?.totalCount ?? 0} hue="rank" />
 
       {isLoading ? (
         <Flex direction="col" gap={2}>
@@ -199,17 +163,15 @@ const TopRankersRanking = ({ version }: { version: string }) => {
           {t("ranking.topRankers.noData")}
         </Surface>
       ) : (
-        <Surface asChild variant="outline" shape="card">
-          <List
-            rowComponent={VirtualRow}
-            rowCount={rankings.length}
-            rowHeight={ITEM_SIZE}
-            rowProps={rowProps}
-            defaultHeight={500}
-            overscanCount={5}
-            style={{ height: "calc(100svh - 520px)", minHeight: "300px" }}
-          />
-        </Surface>
+        <List
+          rowComponent={VirtualRow}
+          rowCount={rankings.length}
+          rowHeight={ITEM_SIZE}
+          rowProps={rowProps}
+          defaultHeight={500}
+          overscanCount={5}
+          style={{ height: "calc(100svh - 520px)", minHeight: "300px" }}
+        />
       )}
 
       {selectedUserId && (

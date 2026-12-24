@@ -43,22 +43,21 @@ export default function UserRankRow({
   const body = (
     <span
       className={cn(
-        "flex w-full items-center rounded-lg border px-3 py-2 text-left transition-colors",
+        "flex w-full items-center rounded-lg px-3 py-2 text-left transition-colors",
         compact ? "gap-2" : "gap-3",
-        self
-          ? "border-bpim-primary/30 bg-bpim-primary/10"
-          : "border-bpim-border bg-bpim-surface-2/60",
+        self ? "bg-bpim-primary/15" : "bg-bpim-surface",
         clickable && "hover:bg-bpim-overlay/50",
         locked && "opacity-50",
       )}
     >
       <span
         className={cn(
-          "shrink-0 text-right text-xs font-bold text-bpim-muted tabular-nums",
-          compact ? "w-7" : "w-8",
+          "shrink-0 text-center font-num text-base font-extrabold tabular-nums",
+          compact ? "w-8" : "w-10",
+          self ? "text-bpim-primary" : "text-bpim-muted",
         )}
       >
-        #{rank}
+        {rank}
       </span>
       <UserAvatar
         name={name}
@@ -70,7 +69,7 @@ export default function UserRankRow({
       <span className="flex min-w-0 flex-1 flex-col items-start">
         <span
           className={cn(
-            "block w-full truncate text-xs font-bold",
+            "block w-full truncate text-sm font-bold",
             self ? "text-bpim-primary" : "text-bpim-text",
           )}
         >
@@ -100,26 +99,28 @@ export default function UserRankRow({
   );
 }
 
-/** 右に並べる値の 1 つ（小さな見出しと数値の札） */
+/** 右に並べる値の 1 つ（小さな見出しと数値） */
 export function RankValue({
   label,
   tone = "default",
+  lead = false,
   children,
 }: {
   label?: string;
   tone?: "default" | "primary" | "warning";
+  /** 並び順を決めている値。大きく出す */
+  lead?: boolean;
   children: ReactNode;
 }) {
   return (
-    <span className="flex shrink-0 flex-col items-center gap-0.5">
+    <span className="flex shrink-0 flex-col items-end">
       {label && <span className="text-2xs text-bpim-muted">{label}</span>}
       <span
         className={cn(
-          "inline-flex min-w-11 items-center justify-center rounded-lg px-2 py-0.5 text-xs font-bold tabular-nums",
-          tone === "primary" &&
-            "border border-bpim-primary/30 bg-bpim-primary/10 text-bpim-primary",
-          tone === "warning" &&
-            "border border-bpim-warning/30 bg-bpim-warning/10 text-bpim-warning",
+          "font-num font-extrabold tabular-nums",
+          lead ? "text-lg leading-tight" : "text-sm",
+          tone === "primary" && "text-bpim-primary",
+          tone === "warning" && "text-bpim-warning",
           tone === "default" && "text-bpim-text",
         )}
       >

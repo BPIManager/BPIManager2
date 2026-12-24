@@ -55,3 +55,8 @@ export const Practice: Story = {
     trailing: <SongInfoTag>主な要素</SongInfoTag>,
   },
 };
+
+/** 並び替え中の要素を大きく出す */
+export const Figure: Story = {
+  args: { figure: { label: "縦連", value: "42%" } },
+};

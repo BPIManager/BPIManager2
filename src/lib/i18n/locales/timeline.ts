@@ -13,7 +13,7 @@ export const timelineTranslations = {
   },
   "timeline.mode.all": { ja: "すべて", en: "All", "zh-TW": "全部", ko: "전체" },
   "timeline.mode.played": {
-    ja: "自分がプレイ済み",
+    ja: "プレイ済みの曲",
     en: "Played by Me",
     "zh-TW": "我已遊玩",
     ko: "내가 플레이한 곡",
@@ -23,6 +23,12 @@ export const timelineTranslations = {
     en: "Overtaken Songs",
     "zh-TW": "被超越的曲目",
     ko: "역전당한 곡",
+  },
+  "timeline.overtaken": {
+    ja: "逆転された",
+    en: "Overtaken",
+    "zh-TW": "被反超",
+    ko: "역전당함",
   },
   "timeline.search.placeholder": {
     ja: "プレイヤー名または楽曲名で絞り込み...",

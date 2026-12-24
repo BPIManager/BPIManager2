@@ -101,22 +101,7 @@ const BpiScatterChart = ({
   return (
     <Flex asChild direction="col" gap={4}>
       <DashCard>
-        <CardHeader
-          title={resolvedTitle}
-          description={
-            <>
-              {t("scatter.diagonalDescPre")}
-              {resolvedXLabel}
-              {t("scatter.diagonalDescMid")}
-              {!user && t("scatter.loginToCompare")}
-              {user && userLoading && t("arenaAnalysis.loading")}
-              {user &&
-                !userLoading &&
-                scatterPoints.length === 0 &&
-                t("scatter.noVersionData")}
-            </>
-          }
-        />
+        <CardHeader title={resolvedTitle} />
 
         {scatterPoints.length > 0 ? (
           <Flex direction="col" gap={2}>
@@ -253,7 +238,11 @@ const BpiScatterChart = ({
             textStyle="body"
             tone="muted"
           >
-            {!user ? t("scatter.loginToCompareEmpty") : t("scatter.noData")}
+            {!user
+              ? t("scatter.loginToCompareEmpty")
+              : userLoading
+                ? t("arenaAnalysis.loading")
+                : t("scatter.noData")}
           </Surface>
         )}
       </DashCard>
