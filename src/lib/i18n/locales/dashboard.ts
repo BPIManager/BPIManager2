@@ -1452,12 +1452,6 @@ export const dashboardTranslations = {
     "zh-TW": "回顧 {year}年{month}月的遊玩紀錄",
     ko: "{year}년 {month}월 플레이 돌아보기",
   },
-  "dashboard.monthlyReviewNotice.linkText": {
-    ja: "振り返りを見る",
-    en: "View your review",
-    "zh-TW": "查看回顧",
-    ko: "리뷰 보기",
-  },
   "dashboard.monthlyReviewNotice.dismiss": {
     ja: "閉じる",
     en: "Dismiss",

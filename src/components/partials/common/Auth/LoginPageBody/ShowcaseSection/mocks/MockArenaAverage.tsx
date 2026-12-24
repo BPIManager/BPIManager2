@@ -7,8 +7,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
-import { getRankInfo } from "@/components/partials/common/Charts/ArenaAverage/ui";
+import {
+  getRankInfo,
+  RANK_TINT,
+} from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ARENA_MOCK_DATA } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
@@ -60,7 +62,9 @@ export const MockArenaAverage = () => {
                     const rankInfo = getRankInfo(rate);
                     return (
                       <Box asChild key={rank} textAlign="center">
-                        <TableCell className={cn(rankInfo.bg, rankInfo.text)}>
+                        <TableCell
+                          style={{ backgroundColor: RANK_TINT[rankInfo.label] }}
+                        >
                           <Flex direction="col" align="center" gap={0}>
                             <Text textStyle="bodyStrong" numeric>
                               {avgScore}
@@ -75,7 +79,7 @@ export const MockArenaAverage = () => {
                   })}
                   <TableCell
                     mine
-                    className={cn(myRankInfo.bg, myRankInfo.text)}
+                    style={{ backgroundColor: RANK_TINT[myRankInfo.label] }}
                   >
                     <Flex direction="col" align="center" gap={0}>
                       <Text textStyle="bodyStrong" numeric>

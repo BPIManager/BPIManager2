@@ -17,10 +17,10 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import type { NewBpiRow } from "./ui";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
+import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
 
 /** BPI帯の分布集計に使うバケット幅。既存のBPI分布グラフ(step=10)に合わせる。 */
 const BPI_BUCKET_STEP = 10;
@@ -132,39 +132,32 @@ export default function ListSummary({ rows }: Props) {
   if (rows.length === 0) return null;
 
   return (
-    <Flex direction="col" gap={4}>
-      <Grid cols={{ base: 2, sm: 4 }} gap={4}>
-        <DashCard gap={1}>
-          <Box textStyle="body" tone="muted">
-            {t("newBpi.listSummary.increase")}
-          </Box>
-          <Box textStyle="display" tone="success">
-            {increaseCount}
-          </Box>
-        </DashCard>
-        <DashCard gap={1}>
-          <Box textStyle="body" tone="muted">
-            {t("newBpi.listSummary.decrease")}
-          </Box>
-          <Box textStyle="display" tone="danger">
-            {decreaseCount}
-          </Box>
-        </DashCard>
-        <DashCard gap={1}>
-          <Box textStyle="body" tone="muted">
-            {t("newBpi.listSummary.unchanged")}
-          </Box>
-          <Box textStyle="display">{unchangedCount}</Box>
-        </DashCard>
-        <DashCard gap={1}>
-          <Box textStyle="body" tone="muted">
-            {t("newBpi.listSummary.noParam")}
-          </Box>
-          <Box textStyle="display" tone="muted">
-            {noParamCount}
-          </Box>
-        </DashCard>
-      </Grid>
+    <Flex direction="col" gap={3}>
+      <DashCard hue="growth" gap={3}>
+        <CardFigure
+          tone="primary"
+          value={String(increaseCount)}
+          label={t("newBpi.listSummary.increase")}
+          sub={`${t("newBpi.listSummary.noParam")} ${noParamCount}`}
+          aside={[
+            {
+              label: t("newBpi.listSummary.unchanged"),
+              value: String(unchangedCount),
+            },
+            {
+              label: t("newBpi.listSummary.decrease"),
+              value: String(decreaseCount),
+            },
+          ]}
+        />
+        <StackedBar
+          segments={[
+            { count: increaseCount, tone: "primary" },
+            { count: unchangedCount, tone: "neutral" },
+            { count: decreaseCount, tone: "overlay" },
+          ]}
+        />
+      </DashCard>
 
       <DashCard gap={4}>
         <CardHeader title={t("newBpi.listSummary.deltaHistogram")} />

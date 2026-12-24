@@ -887,12 +887,6 @@ export const settingsTranslations = {
     "zh-TW": "選擇應用程式的配色及字型。設定儲存於瀏覽器。",
     ko: "앱 전체의 배색과 폰트를 선택합니다. 설정은 브라우저에 저장됩니다.",
   },
-  "settings.theme.customize": {
-    ja: "外観を変更",
-    en: "Customize Appearance",
-    "zh-TW": "更改外觀",
-    ko: "외관 변경",
-  },
   "settings.theme.savedInBrowser": {
     ja: "設定はブラウザに保存されます",
     en: "Saved in your browser",
@@ -1034,12 +1028,6 @@ export const settingsTranslations = {
     en: "Toggle, reorder, and set columns for widgets. Saved on this device only.",
     "zh-TW": "設定小工具的顯示・隱藏、排序及欄數。設定僅儲存於此裝置。",
     ko: "위젯의 표시・숨기기, 정렬 순서, 컬럼 수를 설정합니다. 설정은 이 기기에만 저장됩니다.",
-  },
-  "settings.layout.edit": {
-    ja: "レイアウトを編集",
-    en: "Edit Layout",
-    "zh-TW": "編輯版面",
-    ko: "레이아웃 편집",
   },
 
   "settings.language.title": {

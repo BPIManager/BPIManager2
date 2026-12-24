@@ -98,12 +98,6 @@ export const commonTranslations = {
     "zh-TW": "BPI計算邏輯（npm: @bpim/bpicalc）",
     ko: "BPI 계산 로직 (npm: @bpim/bpicalc)",
   },
-  "common.lastUpdated": {
-    ja: "最終更新: ",
-    en: "Last updated: ",
-    "zh-TW": "最後更新：",
-    ko: "마지막 업데이트：",
-  },
   "common.error.fetchFailed": {
     ja: "データの取得に失敗しました。",
     en: "Failed to load data.",
@@ -183,12 +177,6 @@ export const commonTranslations = {
     "zh-TW": "M月D日",
     ko: "M월 D일",
   },
-  "format.fullDate": {
-    ja: "YYYY年M月D日",
-    en: "MM/DD/YYYY",
-    "zh-TW": "YYYY年M月D日",
-    ko: "YYYY년 M월 D일",
-  },
   "format.weekRangeSep": { ja: "〜", en: " – ", "zh-TW": "～", ko: "～" },
 
   // Filter UI (shared across pages)
@@ -227,7 +215,6 @@ export const commonTranslations = {
     ko: "카테고리",
   },
   "filter.label.list": { ja: "リスト", en: "List", "zh-TW": "清單", ko: "리스트" },
-  "filter.label.search": { ja: "検索", en: "Search", "zh-TW": "搜尋", ko: "검색" },
   "filter.searchPlaceholder": {
     ja: "曲名で検索...",
     en: "Search songs…",

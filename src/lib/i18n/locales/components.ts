@@ -636,24 +636,6 @@ export const componentsTranslations = {
     "zh-TW": "共 {total} 首",
     ko: "총 {total}곡",
   },
-  "siteInfo.songPop.song": {
-    ja: "楽曲名",
-    en: "Song",
-    "zh-TW": "曲名",
-    ko: "곡명",
-  },
-  "siteInfo.songPop.difficulty": {
-    ja: "難易度",
-    en: "Difficulty",
-    "zh-TW": "難度",
-    ko: "난이도",
-  },
-  "siteInfo.songPop.players": {
-    ja: "プレイ人数",
-    en: "Players",
-    "zh-TW": "遊玩人數",
-    ko: "플레이 인원",
-  },
   "siteInfo.songPop.showMore": {
     ja: "もっと表示 (+10件)",
     en: "Show more (+10)",
